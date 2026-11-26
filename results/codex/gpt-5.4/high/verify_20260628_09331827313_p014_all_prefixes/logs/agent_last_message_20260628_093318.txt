@@ -1,0 +1,10 @@
+Work is not complete.
+
+`symexec` succeeds on the active C file, and [`p014_all_prefixes_proof_manual.v`](/home/yangfp/CAV/DLC/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260628_09331827313_p014_all_prefixes/p014_all_prefixes_proof_manual.v) now has a real proof for `proof_of_all_prefixes_entail_wit_9` in addition to the earlier solved witnesses. The remaining blocker is `proof_of_all_prefixes_return_wit_1`: the Coq proof is down to the semantic `problem_14_spec_z` argument, specifically the list/string prefix proof in the nonempty case.
+
+Current compile status:
+- `symexec`: passes in the active case workspace.
+- `proof_manual.v`: still fails to compile because `proof_of_all_prefixes_return_wit_1` is unfinished.
+- I did not run the final dependency-ordered `goal_check.v` sequence, and I did not write `issues.md` / `metrics.md`, because the case is not yet in an acceptable final state.
+
+If you want, I can continue from the current proof state and keep pushing on the remaining `problem_14_spec_z` lemma path.

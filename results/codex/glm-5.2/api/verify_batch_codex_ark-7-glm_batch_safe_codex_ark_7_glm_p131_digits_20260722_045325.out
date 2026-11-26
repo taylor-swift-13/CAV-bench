@@ -1,0 +1,4 @@
+[codex-ark-7-glm] START p131_digits ts=20260722_0453254289
+[codex-ark-7-glm] RUN_DONE p131_digits rc=1 workspace=output/verify_20260722_0453254289_p131_digits
+[codex-ark-7-glm] COPIED p131_digits -> /home/yangfp/CAV/main/CAV-bench/results/codex/glm-5.2/api/verify_20260722_0453254289_p131_digits
+[codex-ark-7-glm] DONE p131_digits rc=1 workspace=output/verify_20260722_0453254289_p131_digits

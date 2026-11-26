@@ -1,0 +1,31 @@
+# Verify Metrics
+
+- Stage: `verify`
+- Status: `Fail`
+- Attempts: `1`
+- Last agent exit code: `124`
+- Start time: `2026-07-21 02:57:44 +0800`
+- End time: `2026-07-21 04:28:31 +0800`
+- Wall-clock time (seconds): `5447.46`
+- Agent: `opencode`
+- Model: `glm-5.2`
+- Reasoning effort: `api`
+- Input C: `/home/yangfp/CAV/main/CAV-bench/input/humaneval/p141_file_name_check.c`
+- Input V: `/home/yangfp/CAV/main/CAV-bench/input/humaneval/p141_file_name_check.v`
+- Annotated C snapshot: `/home/yangfp/CAV/main/CAV-bench/results/opencode/glm-5.2/api/verify_20260721_0257444247_p141_file_name_check/annotated/verify_20260721_0257444247_p141_file_name_check.c`
+- Annotated C global cleanup: `deleted /home/yangfp/CAV/main/CAV-bench/annotated/verify_20260721_0257444247_p141_file_name_check.c`
+- Prompt file: `/home/yangfp/CAV/main/CAV-bench/results/opencode/glm-5.2/api/verify_20260721_0257444247_p141_file_name_check/logs/agent_prompt_20260721_025744.txt`
+- Agent stdout: `/home/yangfp/CAV/main/CAV-bench/results/opencode/glm-5.2/api/verify_20260721_0257444247_p141_file_name_check/logs/agent_stdout_20260721_025744.jsonl`
+- Agent stdout timeline: `/home/yangfp/CAV/main/CAV-bench/results/opencode/glm-5.2/api/verify_20260721_0257444247_p141_file_name_check/logs/agent_stdout_20260721_025744.jsonl.timeline.tsv`
+- Agent stderr: `/home/yangfp/CAV/main/CAV-bench/results/opencode/glm-5.2/api/verify_20260721_0257444247_p141_file_name_check/logs/agent_stderr_20260721_025744.log`
+- Agent last message: `/home/yangfp/CAV/main/CAV-bench/results/opencode/glm-5.2/api/verify_20260721_0257444247_p141_file_name_check/logs/agent_last_message_20260721_025744.txt`
+- Agent CLI input_tokens: `31337376`
+- Agent CLI output_tokens: `263997`
+- Agent CLI total_tokens: `31601373`
+- Agent CLI reasoning_output_tokens: `0`
+- Agent CLI uncached_input_tokens: `372064`
+- Agent CLI cached_input_tokens: `30965312`
+- Agent CLI cache_creation_input_tokens: `0`
+- Agent CLI opencode_usage_events: `144`
+- Experience updates: none
+Final Result: Fail

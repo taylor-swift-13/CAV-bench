@@ -1,0 +1,19 @@
+{
+  "ok": true,
+  "workspace": "/home/yangfp/CAV/2.0.4/CAV-bench/output/verify_20260713_07073224923_p151_double_the_difference",
+  "case": "p151_double_the_difference",
+  "inputs": {
+    "input_c": "/home/yangfp/CAV/2.0.4/CAV-bench/input/humaneval/p151_double_the_difference.c",
+    "input_v": "/home/yangfp/CAV/2.0.4/CAV-bench/input/humaneval/p151_double_the_difference.v",
+    "annotated_c": "/home/yangfp/CAV/2.0.4/CAV-bench/annotated/verify_20260713_07073224923_p151_double_the_difference.c"
+  },
+  "summary": {
+    "findings": 0,
+    "errors": 0,
+    "warnings": 0,
+    "groups": {},
+    "categories": {},
+    "ok": true
+  },
+  "findings": []
+}

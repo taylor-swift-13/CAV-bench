@@ -1,0 +1,9 @@
+2026-06-09T08:16:41.354856Z ERROR codex_core::tools::router: error=apply_patch verification failed: Failed to find expected lines in /home/yangfp/CAV/C/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260609_1600432037_p096_count_up_to/verify_20260609_1600432037_p096_count_up_to.c:
+                data[output_size] = i;
+                /*@ Assert
+                    out != 0 &&
+                    data == out -> data &&
+                    out -> size == 0 &&
+                    i == 2 &&
+2026-06-09T08:17:41.827420Z ERROR codex_core::tools::router: error=exec_command failed for `/bin/bash -lc 'bash SeparationLogic/examples/CAV/verify_20260609_1600432037_p096_count_up_to/run_audit.sh'`: CreateProcess { message: "Rejected(\"Failed to create unified exec process: No such file or directory (os error 2)\")" }
+2026-06-09T08:18:27.328326Z ERROR codex_core::tools::router: error=exec_command failed for `/bin/bash -lc 'bash SeparationLogic/examples/CAV/verify_20260609_1600432037_p096_count_up_to/run_audit.sh'`: CreateProcess { message: "Rejected(\"Failed to create unified exec process: No such file or directory (os error 2)\")" }

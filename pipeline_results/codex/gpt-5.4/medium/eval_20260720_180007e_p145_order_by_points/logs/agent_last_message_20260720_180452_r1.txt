@@ -1,0 +1,8 @@
+Wrote the required verdict files under `../output/eval_20260720_180007e_p145_order_by_points/logs`.
+
+The judgment is `Spec verdict: Correct`, `Judge verdict: Pass`, `Final Result: Success`. The contract is semantically adequate: its preconditions are safety-driven rather than over-strong, it covers both allocation-failure and success paths, and the success postcondition is complete because `p145_order_by_points_output_spec` specifies a stable sorted permutation by the defined signed-digit score instead of a weak shape-only property.
+
+Files:
+- `../output/eval_20260720_180007e_p145_order_by_points/logs/issues.md`
+- `../output/eval_20260720_180007e_p145_order_by_points/logs/metrics.md`
+- `../output/eval_20260720_180007e_p145_order_by_points/logs/final_result.md`

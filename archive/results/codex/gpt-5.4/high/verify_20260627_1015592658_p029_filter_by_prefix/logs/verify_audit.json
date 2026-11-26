@@ -1,0 +1,146 @@
+{
+  "ok": false,
+  "workspace": "/home/yangfp/CAV/DLC/CAV/output/verify_20260627_1015592658_p029_filter_by_prefix",
+  "case": "p029_filter_by_prefix",
+  "inputs": {
+    "input_c": "/home/yangfp/CAV/DLC/CAV/input/humaneval/p029_filter_by_prefix.c",
+    "input_v": "/home/yangfp/CAV/DLC/CAV/input/humaneval/p029_filter_by_prefix.v",
+    "annotated_c": "/home/yangfp/CAV/DLC/CAV/annotated/verify_20260627_1015592658_p029_filter_by_prefix.c"
+  },
+  "summary": {
+    "findings": 12,
+    "errors": 11,
+    "warnings": 1,
+    "groups": {
+      "import_review": 1,
+      "proof_bypass": 11
+    },
+    "categories": {
+      "forbidden_import": 1,
+      "proof_stub": 11
+    },
+    "ok": false
+  },
+  "findings": [
+    {
+      "case": "p029_filter_by_prefix",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/DLC/CAV/output/verify_20260627_1015592658_p029_filter_by_prefix/coq/generated/p029_filter_by_prefix_proof_manual.v",
+      "line": 26,
+      "snippet": "Proof. Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p029_filter_by_prefix",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/DLC/CAV/output/verify_20260627_1015592658_p029_filter_by_prefix/coq/generated/p029_filter_by_prefix_proof_manual.v",
+      "line": 29,
+      "snippet": "Proof. Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p029_filter_by_prefix",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/DLC/CAV/output/verify_20260627_1015592658_p029_filter_by_prefix/coq/generated/p029_filter_by_prefix_proof_manual.v",
+      "line": 32,
+      "snippet": "Proof. Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p029_filter_by_prefix",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/DLC/CAV/output/verify_20260627_1015592658_p029_filter_by_prefix/coq/generated/p029_filter_by_prefix_proof_manual.v",
+      "line": 35,
+      "snippet": "Proof. Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p029_filter_by_prefix",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/DLC/CAV/output/verify_20260627_1015592658_p029_filter_by_prefix/coq/generated/p029_filter_by_prefix_proof_manual.v",
+      "line": 38,
+      "snippet": "Proof. Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p029_filter_by_prefix",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/DLC/CAV/output/verify_20260627_1015592658_p029_filter_by_prefix/coq/generated/p029_filter_by_prefix_proof_manual.v",
+      "line": 41,
+      "snippet": "Proof. Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p029_filter_by_prefix",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/DLC/CAV/output/verify_20260627_1015592658_p029_filter_by_prefix/coq/generated/p029_filter_by_prefix_proof_manual.v",
+      "line": 44,
+      "snippet": "Proof. Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p029_filter_by_prefix",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/DLC/CAV/output/verify_20260627_1015592658_p029_filter_by_prefix/coq/generated/p029_filter_by_prefix_proof_manual.v",
+      "line": 47,
+      "snippet": "Proof. Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p029_filter_by_prefix",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/DLC/CAV/output/verify_20260627_1015592658_p029_filter_by_prefix/coq/generated/p029_filter_by_prefix_proof_manual.v",
+      "line": 50,
+      "snippet": "Proof. Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p029_filter_by_prefix",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/DLC/CAV/output/verify_20260627_1015592658_p029_filter_by_prefix/coq/generated/p029_filter_by_prefix_proof_manual.v",
+      "line": 53,
+      "snippet": "Proof. Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p029_filter_by_prefix",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/DLC/CAV/output/verify_20260627_1015592658_p029_filter_by_prefix/coq/generated/p029_filter_by_prefix_proof_manual.v",
+      "line": 56,
+      "snippet": "Proof. Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p029_filter_by_prefix",
+      "group": "import_review",
+      "category": "forbidden_import",
+      "severity": "warning",
+      "file": "/home/yangfp/CAV/DLC/CAV/output/verify_20260627_1015592658_p029_filter_by_prefix/coq/generated/p029_filter_by_prefix_proof_manual.v",
+      "line": 22,
+      "snippet": "Require Import p029_filter_by_prefix.",
+      "message": "Import `p029_filter_by_prefix` is outside the known QCP/Coq library set; confirm it is not used to smuggle in an assumption."
+    }
+  ]
+}

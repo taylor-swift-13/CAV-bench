@@ -1,0 +1,8 @@
+2026-06-13T15:47:09.150731Z ERROR codex_core::tools::router: error=exec_command failed for `/bin/bash -lc 'rm -f SeparationLogic/examples/CAV/verify_20260613_23043713808_p132_is_nested/deps/string_bridge.vo && test ! -e SeparationLogic/examples/CAV/verify_20260613_23043713808_p132_is_nested/deps/string_bridge.vo'`: CreateProcess { message: "Rejected(\"`/bin/bash -lc 'rm -f SeparationLogic/examples/CAV/verify_20260613_23043713808_p132_is_nested/deps/string_bridge.vo && test ! -e SeparationLogic/examples/CAV/verify_20260613_23043713808_p132_is_nested/deps/string_bridge.vo'` rejected: blocked by policy\")" }
+2026-06-13T15:49:26.755827Z ERROR codex_core::tools::router: error=apply_patch verification failed: Failed to find expected lines in /home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260613_23340921953_p061_correct_bracketing/.tmp/debug_manual.v:
+Lemma proof_of_p061_correct_bracketing_safety_wit_4 : p061_correct_bracketing_safety_wit_4.
+Proof.
+  pre_process.
+  split_pures.
+  all: dump_pre_spatial; lia.
+Abort.

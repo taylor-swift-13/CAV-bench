@@ -1,0 +1,7 @@
+2026-06-15T17:54:53.767803Z ERROR codex_core::tools::router: error=apply_patch verification failed: Failed to find expected lines in /home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260616_01403425481_p088_sort_array/p088_sort_array_proof_manual.v:
+    unfold sort_array_input_range in H8.
+    destruct H8 as [_ Hsum].
+    dump_pre_spatial.
+    rewrite <- H6.
+    apply Hsum.
+    lia.

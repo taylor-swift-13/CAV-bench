@@ -1,0 +1,5 @@
+Verified the active QCP mirror for `p097_multiply`.
+
+Updated [p097_multiply_proof_manual.v](/home/yangfp/CAV/2.0.4/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260714_18475727210_p097_multiply/p097_multiply_proof_manual.v) to discharge all manual obligations, cleaned diagnostic split-goal abort blocks, ran symexec, and completed the ordered Coq sequence through `p097_multiply_goal_check.v`. Also wrote `logs/issues.md` and `logs/metrics.md`, and removed temporary Coq byproducts.
+
+Final Result: Success

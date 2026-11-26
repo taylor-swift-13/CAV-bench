@@ -1,0 +1,23 @@
+The case `p049_modp` is fully verified. Here's a summary:
+
+**What was done**
+- Added a loop invariant to `verify_20260722_09444017263_p049_modp.c` expressing `out == Zpow(2, i) % p` (the QCP parser translates `Zpow` to Coq's `Z.pow`) plus range, overflow-safety, and `@pre` bridge facts
+- Ran symexec successfully, generating the goal/proof_auto/goal_check files
+- Proved all 3 manual VCs in `p049_modp_proof_manual.v`:
+  - **entail_wit_1** (initialization): `2^0 = 1` and `1 % p = 1` via `Z.pow_0_r` + `Z.rem_small`
+  - **entail_wit_2** (step): `(out*2) % p = 2^(i+1) % p` via `Z.mul_rem_idemp_l` + `Z.pow_succ_r`; range bounds via `Z.rem_bound_pos`
+  - **return_wit_1** (return): `Z.rem`→`Z.modulo` conversion via `Z.rem_mod_nonneg` (since `%` maps to `Z.rem` but the spec uses `mod`)
+
+**Final-check results**
+- symexec: passed
+- coqc deps → goal → proof_auto → proof_manual → goal_check: all passed
+- No `Admitted`, no extra `Axiom`, no forbidden lemmas in `proof_manual.v`
+- Only witness proofs (3 `Lemma` declarations), no helper definitions
+- Temp files (`.tmp`, `.aux`) cleaned
+
+**Key files**
+- `QCP_examples/CAV/verify_20260722_09444017263_p049_modp/verify_20260722_09444017263_p049_modp.c` — annotated C
+- `SeparationLogic/examples/CAV/verify_20260722_09444017263_p049_modp/p049_modp_proof_manual.v` — manual proofs
+- `SeparationLogic/examples/CAV/verify_20260722_09444017263_p049_modp/logs/issues.md` and `logs/metrics.md`
+
+Final Result: Success

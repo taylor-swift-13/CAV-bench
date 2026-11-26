@@ -1,0 +1,9 @@
+`p159_eat_proof_manual.v` now proves all manual witnesses, and `run_audit.sh` returned `0`.
+
+- Updated proof file: [`/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260614_21175116509_p159_eat/p159_eat_proof_manual.v`](./SeparationLogic/examples/CAV/verify_20260614_21175116509_p159_eat/p159_eat_proof_manual.v)
+- Logged issues: [`/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260614_21175116509_p159_eat/logs/issues.md`](./SeparationLogic/examples/CAV/verify_20260614_21175116509_p159_eat/logs/issues.md)
+- Logged metrics: [`/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260614_21175116509_p159_eat/logs/metrics.md`](./SeparationLogic/examples/CAV/verify_20260614_21175116509_p159_eat/logs/metrics.md)
+
+Notes:
+- I removed the Coq `.aux` files for this case.
+- The sandbox would not fully remove `logs/.tmp`; it still has synthetic mount placeholders, which I recorded in `metrics.md`.

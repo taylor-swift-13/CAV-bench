@@ -1,0 +1,15 @@
+The case is complete. Here's a summary of what was done:
+
+**Annotation**: Added an `Inv Assert` loop invariant to the `for` loop in `p042_incr_list`, following the `array_copy1` pattern from `QCP_examples/QCP_demos_LLM/array_cases.c`. The invariant tracks the written prefix via `IntArray::seg(data, 0, i, sublist(0, i, map_incr(input_l)))`, the unwritten suffix via `IntArray::undef_seg(data, i, l_size@pre)`, the preserved input array, the `out` struct fields, and the overflow safety fact `list_incr_int_range(input_l)`.
+
+**4 manual VCs proved** in `p042_incr_list_proof_manual.v`:
+- `safety_wit_3` — overflow safety for `l[i] + 1`, discharged via the `list_incr_int_range` hypothesis
+- `entail_wit_1` — loop init: `undef_full_to_undef_seg` + `seg_empty`
+- `entail_wit_2` — loop step: `sublist_split` + `sublist_single` + `map_incr_Znth` helper
+- `return_wit_1` — return: `sublist_self` + `undef_seg_empty` + `seg_to_full` + `problem_42_spec_map_incr` helper
+
+**3 local helper lemmas** (all genuinely proved, no `Admitted`/`Axiom`): `Zlength_map_incr`, `map_incr_Znth`, `problem_42_spec_map_incr`.
+
+**Final check**: symexec → deps → goal → proof_auto → proof_manual → goal_check all compile successfully. No `Admitted` or extra `Axiom` in `proof_manual.v` or `deps/p042_incr_list.v`. Temporary files (`.tmp`, `.aux`) cleaned. `issues.md` and `metrics.md` written to the logs directory.
+
+Final Result: Success

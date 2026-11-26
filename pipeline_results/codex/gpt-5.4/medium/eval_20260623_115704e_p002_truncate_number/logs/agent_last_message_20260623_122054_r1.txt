@@ -1,0 +1,9 @@
+已完成 eval-only 语义判定，并按要求写入：
+
+- `../output/eval_20260623_115704e_p002_truncate_number/logs/issues.md`
+- `../output/eval_20260623_115704e_p002_truncate_number/logs/metrics.md`
+- `../output/eval_20260623_115704e_p002_truncate_number/logs/final_result.md`
+
+最终结论是 `Spec verdict: Correct`、`Judge verdict: Pass`、`Final Result: Success`。判断依据是：前置条件对 `fp32` 上的 `int` 转换安全域刻画充分且不过强，后置条件通过 companion `.v` 中可见的 definition-only 谓词精确给出了 `x - trunc(x)` 的结果关系，也没有依赖缺失或不透明的外部语义定义。
+
+这次只做了 eval 阶段的语义 adequacy 判断；没有接管 contract runner 负责的 `check_spec_wellformed`、`.v` 编译门、annotation scan 或 forbidden-assumption scan。

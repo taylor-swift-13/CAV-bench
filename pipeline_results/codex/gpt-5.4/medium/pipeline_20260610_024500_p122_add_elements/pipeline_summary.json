@@ -1,0 +1,12 @@
+{
+  "status": "audit_check_failed",
+  "name": "p122_add_elements",
+  "workspaces": [
+    "/home/yangfp/CAV/C/CAV/pipeline_results/codex/gpt-5.4/medium/contract_20260610_024500c_p122_add_elements",
+    "/home/yangfp/CAV/C/CAV/pipeline_results/codex/gpt-5.4/medium/eval_20260610_024500e_p122_add_elements",
+    "/home/yangfp/CAV/C/CAV/pipeline_results/codex/gpt-5.4/medium/verify_20260610_024500v_p122_add_elements"
+  ],
+  "generated_input": "/home/yangfp/CAV/C/CAV/mid/humaneval/p122_add_elements.c",
+  "generated_input_dir": "/home/yangfp/CAV/C/CAV/mid/humaneval",
+  "generated_input_cleanup": "deleted /home/yangfp/CAV/C/CAV/mid/humaneval/p122_add_elements.c, /home/yangfp/CAV/C/CAV/mid/humaneval/p122_add_elements.v"
+}

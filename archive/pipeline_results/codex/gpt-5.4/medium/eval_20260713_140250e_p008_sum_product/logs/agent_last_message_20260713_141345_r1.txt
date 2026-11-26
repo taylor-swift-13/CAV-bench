@@ -1,0 +1,7 @@
+Wrote the required verdict files under [logs](../output/eval_20260713_140250e_p008_sum_product/logs):
+
+- [issues.md](../output/eval_20260713_140250e_p008_sum_product/logs/issues.md)
+- [metrics.md](../output/eval_20260713_140250e_p008_sum_product/logs/metrics.md)
+- [final_result.md](../output/eval_20260713_140250e_p008_sum_product/logs/final_result.md)
+
+Result is `Spec verdict: Buggy`, `Judge verdict: Fail`, `Final Result: Fail`. The decisive issue is `Precondition strength`: in [p008_sum_product.c](../mid/humaneval/p008_sum_product.c), the contract requires `numbers_size < INT_MAX`, which excludes `numbers_size == INT_MAX` without a visible problem-domain or C-safety justification. I also recorded that the two mandatory QCP spec-quality docs were missing at the exact user-specified paths, so the evaluation used the repo-level eval skill summary plus the visible C/V artifacts.

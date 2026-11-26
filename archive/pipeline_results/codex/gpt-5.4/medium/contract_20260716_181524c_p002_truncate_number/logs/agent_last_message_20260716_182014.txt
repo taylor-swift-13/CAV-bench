@@ -1,0 +1,5 @@
+已重写 [p002_truncate_number.c](/home/yangfp/CAV/2.0.4/CAV-bench/mid/humaneval/p002_truncate_number.c) 的 contract 和函数体，去掉了 `math.h`/`floorf` 依赖，改成对正数输入等价的“先转 `int` 再相减”形式。这样 precondition 现在显式排除了 float-to-int cast 的 UB：要求存在 `k : Z`，满足 `0 <= k <= 2147483647`，且 `number` 是有限浮点并落在 `[k, k+1)`，postcondition 仍刻画返回小数部分且结果在 `[0, 1)`。
+
+我也更新了 [issues.md](/home/yangfp/CAV/2.0.4/CAV-bench/pipeline_results/codex/gpt-5.4/medium/contract_20260716_181524c_p002_truncate_number/logs/issues.md) 和 [metrics.md](/home/yangfp/CAV/2.0.4/CAV-bench/pipeline_results/codex/gpt-5.4/medium/contract_20260716_181524c_p002_truncate_number/logs/metrics.md)，把这次 retry 的修复和实际 gate 状态记清楚了。你要求的几份 `annotation-filling/docs/...` 文件在当前仓库里不存在同名路径；我改为读取现有同主题文档并在 `metrics.md` 里标明了替代关系。
+
+验证上，`gcc -fsyntax-only ../mid/humaneval/p002_truncate_number.c` 已通过。`check_spec_wellformed` 和 `symexec` 在当前 shell 都不存在，所以我无法在这里把 QCP wellformed gate 跑到通过。

@@ -1,0 +1,46 @@
+{
+  "ok": false,
+  "workspace": "/home/yangfp/CAV/C/CAV/output/verify_20260623_19065428271_p072_will_it_fly",
+  "case": "p072_will_it_fly",
+  "inputs": {
+    "input_c": "/home/yangfp/CAV/C/CAV/input/humaneval/p072_will_it_fly.c",
+    "input_v": "/home/yangfp/CAV/C/CAV/input/humaneval/p072_will_it_fly.v",
+    "annotated_c": "/home/yangfp/CAV/C/CAV/annotated/verify_20260623_19065428271_p072_will_it_fly.c"
+  },
+  "summary": {
+    "findings": 2,
+    "errors": 1,
+    "warnings": 1,
+    "groups": {
+      "import_review": 1,
+      "proof_bypass": 1
+    },
+    "categories": {
+      "forbidden_import": 1,
+      "proof_stub": 1
+    },
+    "ok": false
+  },
+  "findings": [
+    {
+      "case": "p072_will_it_fly",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/C/CAV/output/verify_20260623_19065428271_p072_will_it_fly/coq/generated/p072_will_it_fly_proof_manual.v",
+      "line": 53,
+      "snippet": "(* ===== Helper lemmas (genuinely proved, no Admitted/Axiom) ===== *)",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p072_will_it_fly",
+      "group": "import_review",
+      "category": "forbidden_import",
+      "severity": "warning",
+      "file": "/home/yangfp/CAV/C/CAV/output/verify_20260623_19065428271_p072_will_it_fly/coq/generated/p072_will_it_fly_proof_manual.v",
+      "line": 50,
+      "snippet": "Require Import p072_will_it_fly.",
+      "message": "Import `p072_will_it_fly` is outside the known QCP/Coq library set; confirm it is not used to smuggle in an assumption."
+    }
+  ]
+}

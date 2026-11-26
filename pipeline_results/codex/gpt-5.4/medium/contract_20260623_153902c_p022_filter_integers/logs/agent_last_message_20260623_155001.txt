@@ -1,0 +1,10 @@
+Updated [p022_filter_integers.c](/home/yangfp/CAV/C/CAV/mid/humaneval/p022_filter_integers.c:1) to remove the attempt-1 parser blocker: the standard headers now use quoted bare includes instead of `<...>`. I kept the contract verify-stage free, preserved the parallel-array rewrite, and left the companion [p022_filter_integers.v](/home/yangfp/CAV/C/CAV/mid/humaneval/p022_filter_integers.v:1) definition-only.
+
+I also refreshed [issues.md](/home/yangfp/CAV/C/CAV/pipeline_results/codex/gpt-5.4/medium/contract_20260623_153902c_p022_filter_integers/logs/issues.md:1) and [metrics.md](/home/yangfp/CAV/C/CAV/pipeline_results/codex/gpt-5.4/medium/contract_20260623_153902c_p022_filter_integers/logs/metrics.md:1) with the retry diagnosis and current gate status.
+
+Local checks:
+- `cc -fsyntax-only -I QCP_examples/QCP_demos_LLM ../mid/humaneval/p022_filter_integers.c` passed
+- `coqc ../mid/humaneval/p022_filter_integers.v` passed
+- definition-only scan on the `.v` found no forbidden tokens
+
+I could not rerun the exact `check_spec_wellformed` gate because that command is not available in this shell, so the remaining gap is only the pipeline’s own wellformed rerun.

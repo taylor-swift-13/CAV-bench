@@ -1,0 +1,44 @@
+{
+  "ok": true,
+  "workspace": "/home/yangfp/CAV/C/CAV/output/proof_20260626_0506075447_p118_get_closest_vowel",
+  "case": "proof_20260626_0506075447_p118_get_closest_vowel",
+  "inputs": {
+    "input_c": "/home/yangfp/CAV/C/CAV/annotated_input/humaneval/p118_get_closest_vowel.c",
+    "input_v": "/home/yangfp/CAV/C/CAV/annotated_input/humaneval/p118_get_closest_vowel.v",
+    "annotated_c": "/home/yangfp/CAV/C/CAV/annotated/proof_20260626_0506075447_p118_get_closest_vowel.c"
+  },
+  "summary": {
+    "findings": 2,
+    "errors": 0,
+    "warnings": 2,
+    "groups": {
+      "import_review": 2
+    },
+    "categories": {
+      "forbidden_import": 2
+    },
+    "ok": true
+  },
+  "findings": [
+    {
+      "case": "proof_20260626_0506075447_p118_get_closest_vowel",
+      "group": "import_review",
+      "category": "forbidden_import",
+      "severity": "warning",
+      "file": "/home/yangfp/CAV/C/CAV/output/proof_20260626_0506075447_p118_get_closest_vowel/coq/generated/p118_get_closest_vowel_proof_manual.v",
+      "line": 20,
+      "snippet": "Require Import string_bridge.",
+      "message": "Import `string_bridge` is outside the known QCP/Coq library set; confirm it is not used to smuggle in an assumption."
+    },
+    {
+      "case": "proof_20260626_0506075447_p118_get_closest_vowel",
+      "group": "import_review",
+      "category": "forbidden_import",
+      "severity": "warning",
+      "file": "/home/yangfp/CAV/C/CAV/output/proof_20260626_0506075447_p118_get_closest_vowel/coq/generated/p118_get_closest_vowel_proof_manual.v",
+      "line": 21,
+      "snippet": "Require Import p118_get_closest_vowel.",
+      "message": "Import `p118_get_closest_vowel` is outside the known QCP/Coq library set; confirm it is not used to smuggle in an assumption."
+    }
+  ]
+}

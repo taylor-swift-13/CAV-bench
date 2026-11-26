@@ -1,0 +1,7 @@
+$ coqc /home/yangfp/CAV/main/CAV-bench/mid/humaneval/p119_match_parens.v
+rc=0
+
+# stdout
+
+# stderr
+

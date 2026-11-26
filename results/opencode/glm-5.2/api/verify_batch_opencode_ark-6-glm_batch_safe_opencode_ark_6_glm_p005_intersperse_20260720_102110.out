@@ -1,0 +1,4 @@
+[opencode-ark-6-glm] START p005_intersperse ts=20260720_10211011555
+[opencode-ark-6-glm] RUN_DONE p005_intersperse rc=1 workspace=output/verify_20260720_10211011555_p005_intersperse
+[opencode-ark-6-glm] COPIED p005_intersperse -> /home/yangfp/CAV/main/CAV-bench/results/opencode/glm-5.2/api/verify_20260720_10211011555_p005_intersperse
+[opencode-ark-6-glm] DONE p005_intersperse rc=1 workspace=output/verify_20260720_10211011555_p005_intersperse

@@ -1,0 +1,5 @@
+Final Result: Success
+
+Completed the case in the active QCP mirror. I added the loop invariant to [verify_20260622_14381025595_p152_compare.c](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260622_14381025595_p152_compare/verify_20260622_14381025595_p152_compare.c), regenerated the QCP Coq files with the prescribed `symexec`, and replaced all seven manual `Admitted` proofs in [p152_compare_proof_manual.v](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260622_14381025595_p152_compare/p152_compare_proof_manual.v).
+
+Final checks passed in dependency order: staged dep, goal, proof_auto, proof_manual, and goal_check. Manual/deps review found no `Admitted.` or extra `Axiom`. Required logs are written at `logs/issues.md` and `logs/metrics.md`, both ending with `Final Result: Success`.

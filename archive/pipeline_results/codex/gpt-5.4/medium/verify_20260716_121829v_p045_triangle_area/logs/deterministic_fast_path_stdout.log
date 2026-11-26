@@ -1,0 +1,4 @@
+# symexec
+Start to symbolic execution on program : /home/yangfp/CAV/2.0.4/CAV-bench/annotated/verify_20260716_121829v_p045_triangle_area.c
+Symbolic Execution into function p045_triangle_area
+invalid type in FpTerm_str

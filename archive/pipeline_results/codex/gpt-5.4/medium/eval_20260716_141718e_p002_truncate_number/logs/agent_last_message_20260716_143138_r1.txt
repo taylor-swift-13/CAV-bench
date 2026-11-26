@@ -1,0 +1,9 @@
+评估已完成，结果已写入指定目录：
+
+- [issues.md](/home/yangfp/CAV/2.0.4/CAV-bench/pipeline_results/codex/gpt-5.4/medium/eval_20260716_141718e_p002_truncate_number/logs/issues.md)
+- [metrics.md](/home/yangfp/CAV/2.0.4/CAV-bench/pipeline_results/codex/gpt-5.4/medium/eval_20260716_141718e_p002_truncate_number/logs/metrics.md)
+- [final_result.md](/home/yangfp/CAV/2.0.4/CAV-bench/pipeline_results/codex/gpt-5.4/medium/eval_20260716_141718e_p002_truncate_number/logs/final_result.md)
+
+判定是 `Spec verdict: Buggy`，`Judge verdict: Fail`。核心原因是 [p002_truncate_number.c](/home/yangfp/CAV/2.0.4/CAV-bench/mid/humaneval/p002_truncate_number.c:8) 的 contract 在 [9](/home/yangfp/CAV/2.0.4/CAV-bench/mid/humaneval/p002_truncate_number.c:9)-[12](/home/yangfp/CAV/2.0.4/CAV-bench/mid/humaneval/p002_truncate_number.c:12) 仅为 `emp`/`emp`，没有刻画返回值与 `number` 的数学关系，因此 `Postcondition strength`、`Parameter coverage`、`Path coverage`、`Completeness` 失败。
+
+另有一个环境问题已记录：你要求先读的 `.agents/skills/annotation-filling/docs/predicate-first-annotation.md` 在当前 workspace 中不存在。

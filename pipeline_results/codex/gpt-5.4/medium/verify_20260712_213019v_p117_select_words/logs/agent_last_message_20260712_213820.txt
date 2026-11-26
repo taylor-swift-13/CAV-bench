@@ -1,0 +1,8 @@
+Work is not complete. I read the required repo/QCP skill files and worked inside the active mirror only.
+
+Current state:
+- I advanced `symexec` from the initial string-literal failure to the second pass pointer-array write.
+- The active edits are in [verify_20260712_213019v_p117_select_words.c](/home/yangfp/CAV/DLC/CAV-bench/QualifiedCProgramming/QCP_examples/CAV/verify_20260712_213019v_p117_select_words/verify_20260712_213019v_p117_select_words.c) and [ptr_array_prefix.strategies](/home/yangfp/CAV/DLC/CAV-bench/QualifiedCProgramming/QCP_examples/CAV/verify_20260712_213019v_p117_select_words/ptr_array_prefix.strategies).
+- The current blocker is still `symexec` at `out.data[count] = word` around [verify_20260712_213019v_p117_select_words.c:224](/home/yangfp/CAV/DLC/CAV-bench/QualifiedCProgramming/QCP_examples/CAV/verify_20260712_213019v_p117_select_words/verify_20260712_213019v_p117_select_words.c:224), where the pointer-array slot resource shape is still not accepted by QCP.
+
+I did not reach a successful `symexec`, so I did not run the dependency-ordered `coqc` final-check sequence and I did not write `logs/issues.md` / `logs/metrics.md` with a final result.

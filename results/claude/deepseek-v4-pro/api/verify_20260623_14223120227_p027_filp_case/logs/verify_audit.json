@@ -1,0 +1,106 @@
+{
+  "ok": false,
+  "workspace": "/home/yangfp/CAV/C/CAV/output/verify_20260623_14223120227_p027_filp_case",
+  "case": "p027_filp_case",
+  "inputs": {
+    "input_c": "/home/yangfp/CAV/C/CAV/input/humaneval/p027_filp_case.c",
+    "input_v": "/home/yangfp/CAV/C/CAV/input/humaneval/p027_filp_case.v",
+    "annotated_c": "/home/yangfp/CAV/C/CAV/annotated/verify_20260623_14223120227_p027_filp_case.c"
+  },
+  "summary": {
+    "findings": 8,
+    "errors": 7,
+    "warnings": 1,
+    "groups": {
+      "import_review": 1,
+      "proof_bypass": 7
+    },
+    "categories": {
+      "forbidden_import": 1,
+      "proof_stub": 7
+    },
+    "ok": false
+  },
+  "findings": [
+    {
+      "case": "p027_filp_case",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/C/CAV/output/verify_20260623_14223120227_p027_filp_case/coq/generated/p027_filp_case_proof_manual.v",
+      "line": 24,
+      "snippet": "Proof. Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p027_filp_case",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/C/CAV/output/verify_20260623_14223120227_p027_filp_case/coq/generated/p027_filp_case_proof_manual.v",
+      "line": 27,
+      "snippet": "Proof. Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p027_filp_case",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/C/CAV/output/verify_20260623_14223120227_p027_filp_case/coq/generated/p027_filp_case_proof_manual.v",
+      "line": 30,
+      "snippet": "Proof. Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p027_filp_case",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/C/CAV/output/verify_20260623_14223120227_p027_filp_case/coq/generated/p027_filp_case_proof_manual.v",
+      "line": 33,
+      "snippet": "Proof. Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p027_filp_case",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/C/CAV/output/verify_20260623_14223120227_p027_filp_case/coq/generated/p027_filp_case_proof_manual.v",
+      "line": 36,
+      "snippet": "Proof. Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p027_filp_case",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/C/CAV/output/verify_20260623_14223120227_p027_filp_case/coq/generated/p027_filp_case_proof_manual.v",
+      "line": 39,
+      "snippet": "Proof. Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p027_filp_case",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/C/CAV/output/verify_20260623_14223120227_p027_filp_case/coq/generated/p027_filp_case_proof_manual.v",
+      "line": 42,
+      "snippet": "Proof. Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p027_filp_case",
+      "group": "import_review",
+      "category": "forbidden_import",
+      "severity": "warning",
+      "file": "/home/yangfp/CAV/C/CAV/output/verify_20260623_14223120227_p027_filp_case/coq/generated/p027_filp_case_proof_manual.v",
+      "line": 20,
+      "snippet": "Require Import p027_filp_case.",
+      "message": "Import `p027_filp_case` is outside the known QCP/Coq library set; confirm it is not used to smuggle in an assumption."
+    }
+  ]
+}

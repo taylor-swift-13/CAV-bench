@@ -1,0 +1,5 @@
+Verification is not complete.
+
+I added the loop invariant in [verify_20260715_2236187319_p062_derivative.c](/home/yangfp/CAV/2.0.4/CAV-bench/QualifiedCProgramming/QCP_examples/CAV/verify_20260715_2236187319_p062_derivative/verify_20260715_2236187319_p062_derivative.c:1), reran symexec successfully, and generated the target Coq files. I also built a near-complete [p062_derivative_proof_manual.v](/home/yangfp/CAV/2.0.4/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260715_2236187319_p062_derivative/p062_derivative_proof_manual.v:1) and got past the manual safety and entailment witnesses.
+
+The remaining blocker is `proof_of_derivative_return_wit_1` in `p062_derivative_proof_manual.v`: the proof is still left with open goals, so the ordered Coq check does not pass yet. I did not write `logs/issues.md` or `logs/metrics.md`, and I did not write `Final Result: Success` or `Final Result: Fail`, because this is not a contract/program mismatch and the case is not runner-ready.

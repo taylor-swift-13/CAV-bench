@@ -1,0 +1,5 @@
+Completed the case in [p134_check_if_last_char_is_a_letter_proof_manual.v](/home/yangfp/CAV/C/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260710_04290913511_p134_check_if_last_char_is_a_letter/p134_check_if_last_char_is_a_letter_proof_manual.v). The active annotated C did not need changes; I replaced the 10 manual return-witness `Admitted` proofs with real proofs.
+
+Verified the mirror with symexec and the full sequential `coqc` chain: `deps -> goal -> proof_auto -> proof_manual -> goal_check`. I also cleaned the case-local `.tmp` backup and `.aux` files, and wrote the runner-facing logs to [issues.md](/home/yangfp/CAV/C/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260710_04290913511_p134_check_if_last_char_is_a_letter/logs/issues.md) and [metrics.md](/home/yangfp/CAV/C/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260710_04290913511_p134_check_if_last_char_is_a_letter/logs/metrics.md).
+
+Final Result: Success

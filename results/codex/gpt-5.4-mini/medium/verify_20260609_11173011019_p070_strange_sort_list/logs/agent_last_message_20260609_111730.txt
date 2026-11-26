@@ -1,0 +1,10 @@
+Blocked on QCP symexec, not on the contract text.
+
+- `run_audit.sh` source-integrity check passes.
+- `symexec` repeatedly fails on the second loop annotation with `cannot find the program variable i(403) in assertion`.
+- I tried multiple annotation shapes and placements, but the failure persisted while keeping the executable source unchanged.
+- I recorded the blocker evidence in [issues.md](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260609_11173011019_p070_strange_sort_list/logs/issues.md) and [metrics.md](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260609_11173011019_p070_strange_sort_list/logs/metrics.md).
+
+Next options:
+1. I keep working on a QCP-compatible annotation pattern for the second loop.
+2. You decide whether this case should be treated as a toolchain blocker and reworked with a different QCP strategy.

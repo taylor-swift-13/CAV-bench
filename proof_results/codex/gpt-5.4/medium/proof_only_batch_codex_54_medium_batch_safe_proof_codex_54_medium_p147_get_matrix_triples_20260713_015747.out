@@ -1,0 +1,4 @@
+[codex-54-medium] START_PROOF_ONLY p147_get_matrix_triples ts=20260713_01574723142 annotated=/home/yangfp/CAV/DLC/CAV-bench/annotated_input/humaneval/p147_get_matrix_triples.c
+[codex-54-medium] RUN_DONE p147_get_matrix_triples rc=1 workspace=output/proof_20260713_01574723142_p147_get_matrix_triples
+[codex-54-medium] COPIED p147_get_matrix_triples -> /home/yangfp/CAV/DLC/CAV-bench/proof_results/codex/gpt-5.4/medium/proof_20260713_01574723142_p147_get_matrix_triples
+[codex-54-medium] DONE p147_get_matrix_triples rc=1 workspace=output/proof_20260713_01574723142_p147_get_matrix_triples

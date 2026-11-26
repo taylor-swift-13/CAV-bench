@@ -1,0 +1,23 @@
+{
+  "summary": {
+    "transcripts": 1,
+    "findings": 1,
+    "errors": 1,
+    "categories": [
+      "cav_parent_scan"
+    ],
+    "clean": false
+  },
+  "findings": [
+    {
+      "case": "verify_20260718_115627v_p005_intersperse",
+      "transcript": "/home/yangfp/CAV/2.0.4/CAV-bench/pipeline_results/codex/gpt-5.4/medium/verify_20260718_115627v_p005_intersperse/logs/agent_stdout_20260718_120059.jsonl",
+      "line": 57,
+      "tool": "Bash",
+      "category": "cav_parent_scan",
+      "severity": "error",
+      "snippet": "/bin/bash -lc \"find SeparationLogic/examples/CAV -maxdepth 2 -type d -name 'verify_20260718_115627v_p005_intersperse' -o -type f | sed -n '1,240p'\"",
+      "message": "Agent scanned the QCP CAV parent directory instead of the current workspace."
+    }
+  ]
+}

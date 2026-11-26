@@ -30,6 +30,9 @@ Local Open Scope list_scope.
 
 (* Proof helpers moved from p086_anti_shuffle.v so public contract files expose definitions only. *)
 
+Require Import gt_qcp210_compat.
+Ltac pre_process ::= gt_pre_process.
+
 Lemma nat_of_ascii_ascii_of : forall z,
   0 <= z < 256 ->
   nat_of_ascii (ascii_of z) = Z.to_nat z.
@@ -651,3 +654,9 @@ Proof.
   rewrite Zlength_sort_chars.
   lia.
 Qed. 
+
+Lemma proof_of_p086_anti_shuffle_partial_solve_wit_1_pure : p086_anti_shuffle_partial_solve_wit_1_pure.
+Proof.
+  pre_process.
+  all: try solve [(entailer!; intros; lia) | entailer! | lia | nia | tauto].
+Qed.

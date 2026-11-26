@@ -1,0 +1,10 @@
+Completed the eval-only judgment and wrote the required verdict files under `../output/eval_20260720_091358e_p094_skjkasdkd/logs`.
+
+Verdict: `Correct / Pass`, so `Final Result: Success`.
+
+Files written:
+- `../output/eval_20260720_091358e_p094_skjkasdkd/logs/issues.md`
+- `../output/eval_20260720_091358e_p094_skjkasdkd/logs/metrics.md`
+- `../output/eval_20260720_091358e_p094_skjkasdkd/logs/final_result.md`
+
+Basis: the contract’s precondition is minimal and safety-relevant, the postcondition fully ties the return value to the largest prime in the input list via definition-backed mathematical predicates, and the companion `.v` definitions are predicate-first rather than algorithm mirrors.

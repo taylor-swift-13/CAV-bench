@@ -1,0 +1,5 @@
+Completed the proof-only run for `p030_get_positive`. I ran symexec exactly once, replaced the four `Admitted` obligations in [p030_get_positive_proof_manual.v](/home/yangfp/CAV/2.0.4/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/proof_20260715_2223467176_p030_get_positive/p030_get_positive_proof_manual.v), and the final compile/audit sequence now passes via `run_audit.sh`.
+
+The only non-proof blocker was an ambiguous bare import caused by stale compiled Coq artifacts from an older unrelated workspace; I removed only those compiled outputs and reran the audit successfully. The required logs are in [issues.md](/home/yangfp/CAV/2.0.4/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/proof_20260715_2223467176_p030_get_positive/logs/issues.md) and [metrics.md](/home/yangfp/CAV/2.0.4/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/proof_20260715_2223467176_p030_get_positive/logs/metrics.md).
+
+Final Result: Success

@@ -1,0 +1,5 @@
+Final Result: Success
+
+`[p005_intersperse_proof_manual.v](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/proof_20260622_2111459378_p005_intersperse/p005_intersperse_proof_manual.v)` now contains real proofs for the three generated manual obligations, with no annotation or staged C changes. I ran symexec exactly once, then compiled `deps -> goal -> proof_auto -> proof_manual -> goal_check` successfully for the active case using the working case load-path that includes `-Q examples/CAV/proof_20260622_2111459378_p005_intersperse ''`.
+
+The required logs were written to `[issues.md](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/proof_20260622_2111459378_p005_intersperse/logs/issues.md)` and `[metrics.md](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/proof_20260622_2111459378_p005_intersperse/logs/metrics.md)`.

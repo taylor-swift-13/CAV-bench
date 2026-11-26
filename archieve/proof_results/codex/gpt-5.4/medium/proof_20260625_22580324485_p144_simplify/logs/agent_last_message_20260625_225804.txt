@@ -1,0 +1,8 @@
+`run-proof` was started correctly: I read the required skills/docs, ran the requested symexec exactly once from the repo root, and kept the annotated C unchanged. The C hash is still `862a2718f52d23f579aa7d0cfac7f20153a39f84ea0b54b4c4a7fc14ca46ef38`.
+
+The proof stage is blocked upstream by the staged Coq artifacts, before `p144_simplify_proof_manual.v` can be validated. I recorded the exact failures in [issues.md](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/proof_20260625_22580324485_p144_simplify/logs/issues.md) and the run summary in [metrics.md](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/proof_20260625_22580324485_p144_simplify/logs/metrics.md). The two concrete blockers were:
+
+- the provided `coqc` deps step hit a bare-library collision on `string_bridge`
+- after isolating that collision, `p144_simplify_goal.v` still failed with `ascii_range` not found
+
+Because this is not a confirmed `contract_program_mismatch_blocker`, I did not write `Final Result: Fail`, and I cannot truthfully report `Final Result: Success`.

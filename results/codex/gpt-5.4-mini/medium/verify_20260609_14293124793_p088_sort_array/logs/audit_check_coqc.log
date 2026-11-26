@@ -1,0 +1,39 @@
+acquired QCP mirror lock: /home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/_cav_locks/verify_20260609_14293124793_p088_sort_array
+
+staged annotated C: /home/yangfp/CAV/C/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260609_14293124793_p088_sort_array/verify_20260609_14293124793_p088_sort_array.c <- /home/yangfp/CAV/C/CAV/annotated/verify_20260609_14293124793_p088_sort_array.c
+
+staged input header: /home/yangfp/CAV/C/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260609_14293124793_p088_sort_array/char_array_def.h <- /home/yangfp/CAV/C/CAV/input/humaneval/char_array_def.h
+
+staged input header: /home/yangfp/CAV/C/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260609_14293124793_p088_sort_array/int_array_def.h <- /home/yangfp/CAV/C/CAV/input/humaneval/int_array_def.h
+
+staged input header: /home/yangfp/CAV/C/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260609_14293124793_p088_sort_array/long_array_def.h <- /home/yangfp/CAV/C/CAV/input/humaneval/long_array_def.h
+
+staged input header: /home/yangfp/CAV/C/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260609_14293124793_p088_sort_array/verification_list.h <- /home/yangfp/CAV/C/CAV/input/humaneval/verification_list.h
+
+staged input header: /home/yangfp/CAV/C/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260609_14293124793_p088_sort_array/verification_stdlib.h <- /home/yangfp/CAV/C/CAV/input/humaneval/verification_stdlib.h
+
+staged read-only bare spec dep: /home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260609_14293124793_p088_sort_array/deps/p088_sort_array.v <- /home/yangfp/CAV/C/CAV/input/humaneval/p088_sort_array.v
+
+staged proof_manual: /home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260609_14293124793_p088_sort_array/p088_sort_array_proof_manual.v <- /home/yangfp/CAV/C/CAV/output/verify_20260609_14293124793_p088_sort_array/coq/generated/p088_sort_array_proof_manual.v
+
+$ /home/yangfp/CAV/C/CAV/QualifiedCProgramming/linux-binary/symexec --goal-file=SeparationLogic/examples/CAV/verify_20260609_14293124793_p088_sort_array/p088_sort_array_goal.v --proof-auto-file=SeparationLogic/examples/CAV/verify_20260609_14293124793_p088_sort_array/p088_sort_array_proof_auto.v --proof-manual-file=SeparationLogic/examples/CAV/verify_20260609_14293124793_p088_sort_array/p088_sort_array_proof_manual.v --coq-logic-path=SimpleC.EE.CAV.verify_20260609_14293124793_p088_sort_array -slp QCP_examples/QCP_demos_LLM/ SimpleC.EE.QCP_demos_LLM --input-file=QCP_examples/CAV/verify_20260609_14293124793_p088_sort_array/verify_20260609_14293124793_p088_sort_array.c --no-exec-info
+rc=1
+Start to symbolic execution on program : QCP_examples/CAV/verify_20260609_14293124793_p088_sort_array/verify_20260609_14293124793_p088_sort_array.c
+Start to parse strategies file int_array
+File Path: /home/yangfp/CAV/C/CAV/QualifiedCProgramming/QCP_examples/QCP_demos_LLM/int_array.strategies
+Finish parsing strategies file int_array
+Start to parse strategies file uint_array
+File Path: /home/yangfp/CAV/C/CAV/QualifiedCProgramming/QCP_examples/QCP_demos_LLM/uint_array.strategies
+Finish parsing strategies file uint_array
+Start to parse strategies file undef_uint_array
+File Path: /home/yangfp/CAV/C/CAV/QualifiedCProgramming/QCP_examples/QCP_demos_LLM/undef_uint_array.strategies
+Finish parsing strategies file undef_uint_array
+Start to parse strategies file array_shape
+File Path: /home/yangfp/CAV/C/CAV/QualifiedCProgramming/QCP_examples/QCP_demos_LLM/array_shape.strategies
+Finish parsing strategies file array_shape
+Start to parse function declaration of function malloc_int_array_struct
+Start to parse function declaration of function malloc_int_array
+Start to parse function declaration of function sort_int_array
+Symbolic Execution into function p088_sort_array
+[1;31mfatal error: [0mcannot find the program variable i(380) in assertion, please check the @pre or related which implies in QCP_examples/CAV/verify_20260609_14293124793_p088_sort_array/verify_20260609_14293124793_p088_sort_array.c:136:8
+

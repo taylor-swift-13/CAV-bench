@@ -138,9 +138,6 @@ Proof. Admitted.
 Lemma proof_of_by_length_safety_wit_39 : by_length_safety_wit_39.
 Proof. Admitted. 
 
-Lemma proof_of_by_length_entail_wit_12 : by_length_entail_wit_12.
-Proof. Admitted. 
-
 Lemma proof_of_by_length_partial_solve_wit_1 : by_length_partial_solve_wit_1.
 Proof. Admitted. 
 

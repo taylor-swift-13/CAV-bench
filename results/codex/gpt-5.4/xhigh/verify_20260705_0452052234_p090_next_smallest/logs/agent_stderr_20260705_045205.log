@@ -1,0 +1,2 @@
+2026-07-04T20:57:07.112453Z ERROR codex_core::tools::router: error=Full-history forked agents inherit the parent agent type, model, and reasoning effort; omit agent_type, model, and reasoning_effort, or spawn without a full-history fork.
+2026-07-04T20:57:29.139095Z ERROR codex_core::tools::router: error=collab spawn failed: no thread with id: 019f2ee7-2c7e-7862-88c1-ba2a1ff849dc

@@ -26,6 +26,9 @@ Local Open Scope list_scope.
 
 (* Proof helpers moved from p136_largest_smallest_integers.v so public contract files expose definitions only. *)
 
+Require Import gt_qcp210_compat.
+Ltac pre_process ::= gt_pre_process.
+
 Lemma sublist_snoc_Znth_136 : forall (l : list Z) i,
   0 <= i < Zlength l ->
   sublist 0 (i + 1) l = sublist 0 i l ++ Znth i l 0 :: nil.
@@ -382,42 +385,42 @@ Proof.
   lia.
 Qed.
 
-Lemma proof_of_p136_largest_smallest_integers_entail_wit_2_1 : p136_largest_smallest_integers_entail_wit_2_1.
+Lemma proof_of_p136_largest_smallest_integers_entail_wit_2_2 : p136_largest_smallest_integers_entail_wit_2_2.
 Proof.
   pre_process.
   entailer!.
   apply largest_smallest_prefix_min_zero with (minpos := minpos); try assumption; lia.
 Qed.
 
-Lemma proof_of_p136_largest_smallest_integers_entail_wit_2_2 : p136_largest_smallest_integers_entail_wit_2_2.
+Lemma proof_of_p136_largest_smallest_integers_entail_wit_2_1 : p136_largest_smallest_integers_entail_wit_2_1.
 Proof.
   pre_process.
   entailer!.
   apply largest_smallest_prefix_min_smaller with (minpos := minpos); try assumption; lia.
 Qed.
 
-Lemma proof_of_p136_largest_smallest_integers_entail_wit_2_3 : p136_largest_smallest_integers_entail_wit_2_3.
+Lemma proof_of_p136_largest_smallest_integers_entail_wit_2_5 : p136_largest_smallest_integers_entail_wit_2_5.
 Proof.
   pre_process.
   entailer!.
   apply largest_smallest_prefix_max_zero with (maxneg := maxneg); try assumption; lia.
 Qed.
 
-Lemma proof_of_p136_largest_smallest_integers_entail_wit_2_4 : p136_largest_smallest_integers_entail_wit_2_4.
+Lemma proof_of_p136_largest_smallest_integers_entail_wit_2_6 : p136_largest_smallest_integers_entail_wit_2_6.
 Proof.
   pre_process.
   entailer!.
   apply largest_smallest_prefix_max_bigger with (maxneg := maxneg); try assumption; lia.
 Qed.
 
-Lemma proof_of_p136_largest_smallest_integers_entail_wit_2_5 : p136_largest_smallest_integers_entail_wit_2_5.
+Lemma proof_of_p136_largest_smallest_integers_entail_wit_2_4 : p136_largest_smallest_integers_entail_wit_2_4.
 Proof.
   pre_process.
   entailer!.
   apply largest_smallest_prefix_keep_zero; try assumption; lia.
 Qed.
 
-Lemma proof_of_p136_largest_smallest_integers_entail_wit_2_6 : p136_largest_smallest_integers_entail_wit_2_6.
+Lemma proof_of_p136_largest_smallest_integers_entail_wit_2_3 : p136_largest_smallest_integers_entail_wit_2_3.
 Proof.
   pre_process.
   entailer!.

@@ -1,0 +1,14 @@
+`run_audit.sh` is still failing at symexec, not at Coq.
+
+Current blocker:
+- `linux-binary/symexec` stops on the zero-fill `for (j = 0; j < digits; j++)` in `QCP_examples/CAV/verify_20260609_0118166976_p015_string_sequence/verify_20260609_0118166976_p015_string_sequence.c`
+- The last failure is:
+  - `cannot find the program variable j in assertion`
+  - at line `95:12` in the current file
+- Source integrity is still passing, so the executable shape is now aligned with the audit script; the issue is the loop annotation/frame around that inner `for`.
+
+What I changed:
+- Restored the C file to the audit-prescribed single-function executable shape.
+- Iterated through several loop-invariant variants for the `digits` zero-fill loop, but symexec still rejects the `for` loop framing on `j`.
+
+I have not written `issues.md` or `metrics.md` yet because the audit has not reached a clean pass.

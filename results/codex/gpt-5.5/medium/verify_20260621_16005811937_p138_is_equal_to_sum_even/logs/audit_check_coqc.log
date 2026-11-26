@@ -1,0 +1,81 @@
+acquired QCP mirror lock: /home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/_cav_locks/verify_20260621_16005811937_p138_is_equal_to_sum_even
+
+staged annotated C: /home/yangfp/CAV/C/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260621_16005811937_p138_is_equal_to_sum_even/verify_20260621_16005811937_p138_is_equal_to_sum_even.c <- /home/yangfp/CAV/C/CAV/annotated/verify_20260621_16005811937_p138_is_equal_to_sum_even.c
+
+staged input header: /home/yangfp/CAV/C/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260621_16005811937_p138_is_equal_to_sum_even/char_array_def.h <- /home/yangfp/CAV/C/CAV/input/humaneval/char_array_def.h
+
+staged input header: /home/yangfp/CAV/C/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260621_16005811937_p138_is_equal_to_sum_even/int_array_def.h <- /home/yangfp/CAV/C/CAV/input/humaneval/int_array_def.h
+
+staged input header: /home/yangfp/CAV/C/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260621_16005811937_p138_is_equal_to_sum_even/long_array_def.h <- /home/yangfp/CAV/C/CAV/input/humaneval/long_array_def.h
+
+staged input header: /home/yangfp/CAV/C/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260621_16005811937_p138_is_equal_to_sum_even/verification_list.h <- /home/yangfp/CAV/C/CAV/input/humaneval/verification_list.h
+
+staged input header: /home/yangfp/CAV/C/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260621_16005811937_p138_is_equal_to_sum_even/verification_stdlib.h <- /home/yangfp/CAV/C/CAV/input/humaneval/verification_stdlib.h
+
+staged read-only bare spec dep: /home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260621_16005811937_p138_is_equal_to_sum_even/deps/p138_is_equal_to_sum_even.v <- /home/yangfp/CAV/C/CAV/input/humaneval/p138_is_equal_to_sum_even.v
+
+staged proof_manual: /home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260621_16005811937_p138_is_equal_to_sum_even/p138_is_equal_to_sum_even_proof_manual.v <- /home/yangfp/CAV/C/CAV/output/verify_20260621_16005811937_p138_is_equal_to_sum_even/coq/generated/p138_is_equal_to_sum_even_proof_manual.v
+
+$ /home/yangfp/CAV/C/CAV/QualifiedCProgramming/linux-binary/symexec --goal-file=SeparationLogic/examples/CAV/verify_20260621_16005811937_p138_is_equal_to_sum_even/p138_is_equal_to_sum_even_goal.v --proof-auto-file=SeparationLogic/examples/CAV/verify_20260621_16005811937_p138_is_equal_to_sum_even/p138_is_equal_to_sum_even_proof_auto.v --proof-manual-file=SeparationLogic/examples/CAV/verify_20260621_16005811937_p138_is_equal_to_sum_even/p138_is_equal_to_sum_even_proof_manual.v --coq-logic-path=SimpleC.EE.CAV.verify_20260621_16005811937_p138_is_equal_to_sum_even -slp QCP_examples/QCP_demos_LLM/ SimpleC.EE.QCP_demos_LLM --input-file=QCP_examples/CAV/verify_20260621_16005811937_p138_is_equal_to_sum_even/verify_20260621_16005811937_p138_is_equal_to_sum_even.c --no-exec-info
+rc=0
+Start to symbolic execution on program : QCP_examples/CAV/verify_20260621_16005811937_p138_is_equal_to_sum_even/verify_20260621_16005811937_p138_is_equal_to_sum_even.c
+Symbolic Execution into function p138_is_equal_to_sum_even
+End of symbolic execution of function p138_is_equal_to_sum_even
+Warning: manual proof file not updated. file open failed or file already exists.
+Successfully finished symbolic execution
+
+
+[artifact_audit] generated_freshness_passed
+
+$ coqc /home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260621_16005811937_p138_is_equal_to_sum_even/deps/p138_is_equal_to_sum_even.v
+rc=0
+Warning:
+/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260621_16005811937_p138_is_equal_to_sum_even/deps
+was previously bound to
+SimpleC.EE.CAV.verify_20260621_16005811937_p138_is_equal_to_sum_even.deps; it
+is remapped to <> [overriding-logical-loadpath,filesystem,default]
+
+
+$ coqc /home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260621_16005811937_p138_is_equal_to_sum_even/p138_is_equal_to_sum_even_goal.v
+rc=0
+Warning:
+/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260621_16005811937_p138_is_equal_to_sum_even/deps
+was previously bound to
+SimpleC.EE.CAV.verify_20260621_16005811937_p138_is_equal_to_sum_even.deps; it
+is remapped to <> [overriding-logical-loadpath,filesystem,default]
+
+
+$ coqc /home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260621_16005811937_p138_is_equal_to_sum_even/p138_is_equal_to_sum_even_proof_auto.v
+rc=0
+Warning:
+/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260621_16005811937_p138_is_equal_to_sum_even/deps
+was previously bound to
+SimpleC.EE.CAV.verify_20260621_16005811937_p138_is_equal_to_sum_even.deps; it
+is remapped to <> [overriding-logical-loadpath,filesystem,default]
+
+
+$ coqc /home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260621_16005811937_p138_is_equal_to_sum_even/p138_is_equal_to_sum_even_proof_manual.v
+rc=0
+Warning:
+/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260621_16005811937_p138_is_equal_to_sum_even/deps
+was previously bound to
+SimpleC.EE.CAV.verify_20260621_16005811937_p138_is_equal_to_sum_even.deps; it
+is remapped to <> [overriding-logical-loadpath,filesystem,default]
+
+
+$ coqc /home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260621_16005811937_p138_is_equal_to_sum_even/p138_is_equal_to_sum_even_goal_check.v
+rc=0
+Warning:
+/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260621_16005811937_p138_is_equal_to_sum_even/deps
+was previously bound to
+SimpleC.EE.CAV.verify_20260621_16005811937_p138_is_equal_to_sum_even.deps; it
+is remapped to <> [overriding-logical-loadpath,filesystem,default]
+
+
+collected final QCP artifact: /home/yangfp/CAV/C/CAV/output/verify_20260621_16005811937_p138_is_equal_to_sum_even/coq/generated/p138_is_equal_to_sum_even_goal.v <- /home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260621_16005811937_p138_is_equal_to_sum_even/p138_is_equal_to_sum_even_goal.v
+
+collected final QCP artifact: /home/yangfp/CAV/C/CAV/output/verify_20260621_16005811937_p138_is_equal_to_sum_even/coq/generated/p138_is_equal_to_sum_even_proof_auto.v <- /home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260621_16005811937_p138_is_equal_to_sum_even/p138_is_equal_to_sum_even_proof_auto.v
+
+collected final QCP artifact: /home/yangfp/CAV/C/CAV/output/verify_20260621_16005811937_p138_is_equal_to_sum_even/coq/generated/p138_is_equal_to_sum_even_proof_manual.v <- /home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260621_16005811937_p138_is_equal_to_sum_even/p138_is_equal_to_sum_even_proof_manual.v
+
+collected final QCP artifact: /home/yangfp/CAV/C/CAV/output/verify_20260621_16005811937_p138_is_equal_to_sum_even/coq/generated/p138_is_equal_to_sum_even_goal_check.v <- /home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260621_16005811937_p138_is_equal_to_sum_even/p138_is_equal_to_sum_even_goal_check.v

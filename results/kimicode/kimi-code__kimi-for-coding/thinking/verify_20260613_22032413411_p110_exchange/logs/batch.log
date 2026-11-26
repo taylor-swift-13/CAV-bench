@@ -1,0 +1,26 @@
+[kimi-thinking] START p110_exchange ts=20260613_22032413411
+[verify] workspace=/home/yangfp/CAV/C/CAV/output/verify_20260613_22032413411_p110_exchange
+[verify] input_c=/home/yangfp/CAV/C/CAV/input/humaneval/p110_exchange.c
+[verify] function_name=p110_exchange
+[verify] input_v=/home/yangfp/CAV/C/CAV/input/humaneval/p110_exchange.v
+[verify] annotated_c=/home/yangfp/CAV/C/CAV/annotated/verify_20260613_22032413411_p110_exchange.c
+[verify] qcp_agent_c=/home/yangfp/CAV/C/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260613_22032413411_p110_exchange/verify_20260613_22032413411_p110_exchange.c
+[verify] agent=kimicode
+[verify] model=kimi-code/kimi-for-coding
+[verify] reasoning_effort=thinking
+[verify] reasoning_effort_supported=False
+[verify] claude_effort_supported=False
+[verify] agent_exec_start attempt=1 round_timeout_seconds=5399 total_budget_seconds=5400
+[verify] deps_spec_integrity=passed
+[verify] agent_exec_completed attempt=1 exit_code=0
+[verify] annotated_collection=collected QCP annotated C: /home/yangfp/CAV/C/CAV/annotated/verify_20260613_22032413411_p110_exchange.c <- /home/yangfp/CAV/C/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260613_22032413411_p110_exchange/verify_20260613_22032413411_p110_exchange.c
+[verify] log_collection count=0
+[verify] artifact_collection count=4
+[verify] verify_completed=source_integrity_success:/home/yangfp/CAV/C/CAV/output/verify_20260613_22032413411_p110_exchange/logs/source_integrity_gate.log;audit_check_success:/home/yangfp/CAV/C/CAV/output/verify_20260613_22032413411_p110_exchange/logs/audit_check_coqc.log
+[verify] cleaned_compile_artifacts count=0
+[verify] stdout_jsonl=/home/yangfp/CAV/C/CAV/output/verify_20260613_22032413411_p110_exchange/logs/agent_stdout_20260613_220324.jsonl
+[verify] stdout_timeline=/home/yangfp/CAV/C/CAV/output/verify_20260613_22032413411_p110_exchange/logs/agent_stdout_20260613_220324.jsonl.timeline.tsv
+[verify] stderr_log=/home/yangfp/CAV/C/CAV/output/verify_20260613_22032413411_p110_exchange/logs/agent_stderr_20260613_220324.log
+[verify] last_message=/home/yangfp/CAV/C/CAV/output/verify_20260613_22032413411_p110_exchange/logs/agent_last_message_20260613_220324.txt
+/home/yangfp/CAV/C/CAV/output/verify_20260613_22032413411_p110_exchange
+[kimi-thinking] RUN_DONE p110_exchange rc=0 workspace=output/verify_20260613_22032413411_p110_exchange

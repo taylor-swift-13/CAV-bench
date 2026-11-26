@@ -1,0 +1,56 @@
+2026-07-04T04:46:16.614424Z ERROR codex_core::tools::router: error=apply_patch verification failed: Failed to find expected lines in /home/yangfp/CAV/C/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260704_12143629128_p058_common/p058_common_proof_manual.v:
+Lemma proof_of_contains_entail_wit_2 : contains_entail_wit_2.
+Proof.
+  pre_process.
+  Exists (prefix_2 ++ Znth 0 suffix_2 0 :: nil) (sublist 1 (n_pre - i) suffix_2).
+2026-07-04T04:56:35.506843Z ERROR codex_core::tools::router: error=apply_patch verification failed: Failed to find expected lines in /home/yangfp/CAV/C/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260704_12143629128_p058_common/p058_common_proof_manual.v:
+  }
+  Exists (output_l_2 ++ Znth i input_l1 0 :: nil) (sublist 0 (i + 1) input_l1) (sublist (i + 1) l1_size_pre input_l1).
+  split_pure_spatial.
+  - first [exact Hsub_i1 | cancel].
+  - split_pure_spatial.
+    + cancel.
+    + split_pures.
+      * dump_pre_spatial. exact H7.
+      * dump_pre_spatial. exact H8.
+      * dump_pre_spatial. exact H9.
+      * dump_pre_spatial. exact H10.
+      * dump_pre_spatial. exact H11.
+      * dump_pre_spatial. exact H12.
+      * dump_pre_spatial. exact H14.
+      * dump_pre_spatial. exact H15.
+      * dump_pre_spatial.
+        rewrite <- (sublist_self input_l1 l1_size_pre) at 1 by exact H11.
+        rewrite (sublist_split 0 l1_size_pre (i + 1) input_l1) by lia.
+        reflexivity.
+      * dump_pre_spatial.
+        rewrite Hsub_i1.
+        rewrite Zlength_app, Zlength_cons, Zlength_nil.
+        lia.
+      * dump_pre_spatial. lia.
+      * dump_pre_spatial. lia.
+      * dump_pre_spatial. lia.
+      * dump_pre_spatial. lia.
+      * dump_pre_spatial.
+        rewrite Zlength_app, Zlength_cons, Zlength_nil.
+        rewrite H22.
+        lia.
+      * dump_pre_spatial.
+        unfold common_first_loop in *.
+        destruct H23 as [Hrange Hloop].
+        split.
+        -- lia.
+        -- subst output_l_2.
+           unfold common_values.
+           rewrite Hsub_i1.
+           rewrite Haux_app.
+           simpl.
+           unfold list_not_contains in H4.
+           unfold list_contains in H0.
+           destruct (in_dec Z.eq_dec (Znth i input_l1 0) (common_values_aux [] (sublist 0 i input_l1) input_l2)) as [Hin_seen | Hnot_seen].
+           ++ exfalso. apply H4. exact Hin_seen.
+           ++ destruct (in_dec Z.eq_dec (Znth i input_l1 0) input_l2) as [Hin_l2 | Hnot_l2].
+              ** reflexivity.
+              ** exfalso. apply Hnot_l2. exact H0.
+Qed.
+2026-07-04T05:12:55.795337Z ERROR codex_core::tools::router: error=exec_command failed for `/bin/bash -lc 'rm -rf examples/CAV/verify_20260704_12143629128_p058_common/.tmp && rm -f examples/CAV/verify_20260704_12143629128_p058_common/.p058_common_goal.aux examples/CAV/verify_20260704_12143629128_p058_common/.p058_common_goal_check.aux examples/CAV/verify_20260704_12143629128_p058_common/.p058_common_proof_auto.aux examples/CAV/verify_20260704_12143629128_p058_common/.p058_common_proof_manual.aux examples/CAV/verify_20260704_12143629128_p058_common/deps/.p058_common.aux'`: CreateProcess { message: "Rejected(\"`/bin/bash -lc 'rm -rf examples/CAV/verify_20260704_12143629128_p058_common/.tmp && rm -f examples/CAV/verify_20260704_12143629128_p058_common/.p058_common_goal.aux examples/CAV/verify_20260704_12143629128_p058_common/.p058_common_goal_check.aux examples/CAV/verify_20260704_12143629128_p058_common/.p058_common_proof_auto.aux examples/CAV/verify_20260704_12143629128_p058_common/.p058_common_proof_manual.aux examples/CAV/verify_20260704_12143629128_p058_common/deps/.p058_common.aux'` rejected: blocked by policy\")" }

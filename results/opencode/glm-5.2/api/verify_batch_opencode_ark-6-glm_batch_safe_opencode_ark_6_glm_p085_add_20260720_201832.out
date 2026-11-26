@@ -1,0 +1,4 @@
+[opencode-ark-6-glm] START p085_add ts=20260720_20183213408
+[opencode-ark-6-glm] RUN_DONE p085_add rc=0 workspace=output/verify_20260720_20183213408_p085_add
+[opencode-ark-6-glm] COPIED p085_add -> /home/yangfp/CAV/main/CAV-bench/results/opencode/glm-5.2/api/verify_20260720_20183213408_p085_add
+[opencode-ark-6-glm] DONE p085_add rc=0 workspace=output/verify_20260720_20183213408_p085_add

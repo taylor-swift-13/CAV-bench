@@ -30,6 +30,9 @@ Local Open Scope list_scope.
 
 (* Proof helpers moved from p144_simplify.v so public contract files expose definitions only. *)
 
+Require Import gt_qcp210_compat.
+Ltac pre_process ::= gt_pre_process.
+
 Lemma parse_digits_aux_app_single : forall l c acc,
   parse_digits_z_aux (l ++ [c]) acc =
   parse_digits_z_aux l acc * 10 + digit_value c.
@@ -606,3 +609,23 @@ Proof.
     + reflexivity.
     + contradiction.
 Qed. 
+
+Lemma proof_of_p144_simplify_entail_wit_7 : p144_simplify_entail_wit_7.
+Proof.
+  pre_process.
+  subst.
+  entailer!.
+  all: intros; try lia; try nia; try assumption.
+Qed.
+
+Lemma proof_of_p144_simplify_partial_solve_wit_1_pure : p144_simplify_partial_solve_wit_1_pure.
+Proof.
+  pre_process.
+  all: try solve [(entailer!; intros; lia) | entailer! | lia | nia | tauto].
+Qed.
+
+Lemma proof_of_p144_simplify_partial_solve_wit_5_pure : p144_simplify_partial_solve_wit_5_pure.
+Proof.
+  pre_process.
+  all: try solve [(entailer!; intros; lia) | entailer! | lia | nia | tauto].
+Qed.

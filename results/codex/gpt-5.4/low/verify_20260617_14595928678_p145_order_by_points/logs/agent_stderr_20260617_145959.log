@@ -1,0 +1,2 @@
+2026-06-17T07:04:20.882101Z ERROR codex_core::tools::router: error=apply_patch verification failed: Failed to find expected lines in /home/yangfp/CAV/C/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260617_14595928678_p145_order_by_points/verify_20260617_14595928678_p145_order_by_points.c:
+            INT_MIN < x && x < INT_MAX &&

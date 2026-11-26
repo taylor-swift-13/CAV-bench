@@ -1,0 +1,7 @@
+$ coqc /home/yangfp/CAV/main/CAV-bench/mid/humaneval/p141_file_name_check.v
+rc=0
+
+# stdout
+
+# stderr
+

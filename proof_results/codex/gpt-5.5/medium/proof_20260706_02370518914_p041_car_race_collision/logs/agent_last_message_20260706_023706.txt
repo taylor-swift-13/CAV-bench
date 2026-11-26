@@ -1,0 +1,16 @@
+Final Result: Fail
+
+Symexec ran exactly once and succeeded. The proof stage is blocked before `proof_manual.v` can be checked because `p041_car_race_collision_goal.v` imports `coins_41`, but the active deps directory only contains `p041_car_race_collision.v`.
+
+Failing gate:
+
+```text
+Error: Cannot find a physical path bound to logical path coins_41.
+```
+
+I did not edit the annotated C, deps, generated files, or `proof_manual.v`. I recorded the blocker in:
+
+- [issues.md](/home/yangfp/CAV/DLC/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/proof_20260706_02370518914_p041_car_race_collision/logs/issues.md)
+- [metrics.md](/home/yangfp/CAV/DLC/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/proof_20260706_02370518914_p041_car_race_collision/logs/metrics.md)
+
+I cleaned the generated Coq compile artifacts for this case. The only remaining temp entries are sandbox mount points under `logs/.tmp` that were busy from inside this running process.

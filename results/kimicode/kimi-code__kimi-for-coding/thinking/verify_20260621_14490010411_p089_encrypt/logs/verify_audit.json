@@ -1,0 +1,19 @@
+{
+  "ok": true,
+  "workspace": "/home/yangfp/CAV/C/CAV/output/verify_20260621_14490010411_p089_encrypt",
+  "case": "p089_encrypt",
+  "inputs": {
+    "input_c": "/home/yangfp/CAV/C/CAV/input/humaneval/p089_encrypt.c",
+    "input_v": "/home/yangfp/CAV/C/CAV/input/humaneval/p089_encrypt.v",
+    "annotated_c": "/home/yangfp/CAV/C/CAV/annotated/verify_20260621_14490010411_p089_encrypt.c"
+  },
+  "summary": {
+    "findings": 0,
+    "errors": 0,
+    "warnings": 0,
+    "groups": {},
+    "categories": {},
+    "ok": true
+  },
+  "findings": []
+}

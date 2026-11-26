@@ -1,0 +1,11 @@
+{
+  "status": "eval_gate_failed",
+  "name": "p085_add",
+  "workspaces": [
+    "/home/yangfp/CAV/C/CAV/pipeline_results/codex/gpt-5.4/medium/contract_20260610_023318c_p085_add",
+    "/home/yangfp/CAV/C/CAV/pipeline_results/codex/gpt-5.4/medium/eval_20260610_023318e_p085_add"
+  ],
+  "generated_input": "/home/yangfp/CAV/C/CAV/mid/humaneval/p085_add.c",
+  "generated_input_dir": "/home/yangfp/CAV/C/CAV/mid/humaneval",
+  "generated_input_cleanup": "deleted /home/yangfp/CAV/C/CAV/mid/humaneval/p085_add.c, /home/yangfp/CAV/C/CAV/mid/humaneval/p085_add.v"
+}

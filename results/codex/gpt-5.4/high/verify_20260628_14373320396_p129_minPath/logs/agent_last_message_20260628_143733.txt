@@ -1,0 +1,10 @@
+The case is not runner-ready yet.
+
+I left the mirror in a stable intermediate state:
+- Symexec succeeds on [verify_20260628_14373320396_p129_minPath.c](/home/yangfp/CAV/DLC/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260628_14373320396_p129_minPath/verify_20260628_14373320396_p129_minPath.c).
+- [p129_minPath_proof_manual.v](/home/yangfp/CAV/DLC/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260628_14373320396_p129_minPath/p129_minPath_proof_manual.v) compiles and now contains 5 proven manual witnesses: `safety_wit_9`, `entail_wit_1`, `entail_wit_2`, `entail_wit_4_1`, `entail_wit_4_2`.
+- `goal_check` now fails at the next concrete missing witness: `proof_of_minPath_entail_wit_5`.
+
+I recorded the current state in [issues.md](/home/yangfp/CAV/DLC/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260628_14373320396_p129_minPath/logs/issues.md) and [metrics.md](/home/yangfp/CAV/DLC/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260628_14373320396_p129_minPath/logs/metrics.md).
+
+No `Final Result` tag is appropriate here: this is not a confirmed contract-program mismatch blocker, but the mirror does not yet pass `p129_minPath_goal_check.v`.

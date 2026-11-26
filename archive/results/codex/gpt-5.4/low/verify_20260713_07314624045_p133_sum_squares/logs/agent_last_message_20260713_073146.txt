@@ -1,0 +1,5 @@
+不能把这个 case 做到 runner 可验收的 `Success`，原因不是 annotation/proof 未完成，而是 staged case 自身前置不一致。
+
+我已把证据写到 [issues.md](/home/yangfp/CAV/2.0.4/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260713_07314624045_p133_sum_squares/logs/issues.md) 和 [metrics.md](/home/yangfp/CAV/2.0.4/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260713_07314624045_p133_sum_squares/logs/metrics.md)。结论是：当前 active C 被 `run_audit.sh` 锁定为带 `#include <...>` 的 stub，但给定 `symexec` 对该源码在第 1 行就报 `unexpected PT_LESS, expecting PT_STRINGLIT`，也就是它不接受这份必须保持不变的 executable token stream。修改源码可规避 parser，但会立刻触发 audit 的 “executable C changed” 失败；不修改源码则无法进入 annotation/symexec/proof 流程。
+
+这不是 `contract_program_mismatch_blocker`，而是 runner-staged source 与 required symexec parser 的兼容性冲突。我没有改动 annotated C 或 Coq artifacts。

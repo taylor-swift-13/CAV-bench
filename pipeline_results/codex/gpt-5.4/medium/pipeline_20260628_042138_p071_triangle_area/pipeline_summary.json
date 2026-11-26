@@ -1,0 +1,10 @@
+{
+  "status": "contract_gate_failed",
+  "name": "p071_triangle_area",
+  "workspaces": [
+    "/home/yangfp/CAV/C/CAV/pipeline_results/codex/gpt-5.4/medium/contract_20260628_042138c_p071_triangle_area"
+  ],
+  "generated_input": "/home/yangfp/CAV/C/CAV/mid/humaneval/p071_triangle_area.c",
+  "generated_input_dir": "/home/yangfp/CAV/C/CAV/mid/humaneval",
+  "generated_input_cleanup": "deleted /home/yangfp/CAV/C/CAV/mid/humaneval/p071_triangle_area.c, /home/yangfp/CAV/C/CAV/mid/humaneval/p071_triangle_area.v, /home/yangfp/CAV/C/CAV/mid/humaneval/p071_triangle_area.vo, /home/yangfp/CAV/C/CAV/mid/humaneval/p071_triangle_area.glob, /home/yangfp/CAV/C/CAV/mid/humaneval/p071_triangle_area.vok, /home/yangfp/CAV/C/CAV/mid/humaneval/p071_triangle_area.vos, /home/yangfp/CAV/C/CAV/mid/humaneval/.p071_triangle_area.aux"
+}

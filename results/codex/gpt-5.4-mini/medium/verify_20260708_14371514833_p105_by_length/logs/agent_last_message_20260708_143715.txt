@@ -1,0 +1,13 @@
+Blocked on the first manual proof obligation in `p105_by_length_proof_manual.v`.
+
+What I verified:
+- `symexec` generated the expected `*_goal.v`, `*_proof_auto.v`, `*_proof_manual.v`, and `*_goal_check.v`.
+- The generated manual proof surface is required by `goal_check`.
+- The remaining blocker is the actual proof of `proof_of_by_length_entail_wit_1`; the spatial half can be normalized, but the pure half expands into 41 concrete goals and my current proof script does not close them.
+
+Current state:
+- I only touched scratch files under `SeparationLogic/.tmp/`.
+- The formal manual file is still not in a compile-ready state for the exact QCP sequence.
+- I have not written final `issues.md` / `metrics.md` because the case is not complete.
+
+If you want, I can continue from the current scratch state and keep pushing the manual proof until the exact compile sequence passes.

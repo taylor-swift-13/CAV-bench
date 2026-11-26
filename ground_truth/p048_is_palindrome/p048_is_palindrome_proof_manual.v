@@ -25,7 +25,7 @@ Require Import string_bridge.
 Require Import p048_is_palindrome.
 Local Open Scope sac.
 
-Lemma proof_of_p048_is_palindrome_entail_wit_2 : p048_is_palindrome_entail_wit_2.
+Lemma gt_legacy_proof_of_p048_is_palindrome_entail_wit_2 : p048_is_palindrome_entail_wit_2.
 Proof.
   pre_process.
   entailer!.
@@ -120,4 +120,16 @@ Proof.
         lia.
       * intros _.
         reflexivity.
+Qed.
+
+Lemma proof_of_p048_is_palindrome_entail_wit_1 : p048_is_palindrome_entail_wit_1.
+Proof.
+  pre_process.
+  all: try solve [(entailer!; intros; lia) | entailer! | lia | nia | tauto].
+Qed.
+
+Lemma proof_of_p048_is_palindrome_partial_solve_wit_1_pure : p048_is_palindrome_partial_solve_wit_1_pure.
+Proof.
+  pre_process.
+  all: try solve [(entailer!; intros; lia) | entailer! | lia | nia | tauto].
 Qed.

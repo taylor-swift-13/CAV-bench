@@ -1,0 +1,7 @@
+$ coqc /home/yangfp/CAV/main/CAV-bench/mid/humaneval/p132_is_nested.v
+rc=0
+
+# stdout
+
+# stderr
+

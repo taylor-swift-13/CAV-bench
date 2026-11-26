@@ -1,0 +1,8 @@
+Follow this skill as the complete workflow: /home/yangfp/CAV/C/CAV/skills/contract/SKILL.md
+
+Inputs:
+- Raw markdown: `/home/yangfp/CAV/C/CAV/raw/humaneval/p114_minSubArraySum.md`
+- Target function: `p114_minSubArraySum`
+- Workspace: `/home/yangfp/CAV/C/CAV/pipeline_results/codex/gpt-5.4/medium/contract_20260610_032825c_p114_minSubArraySum`
+- Output C: `/home/yangfp/CAV/C/CAV/mid/humaneval/p114_minSubArraySum.c`
+- Optional output V: `/home/yangfp/CAV/C/CAV/mid/humaneval/p114_minSubArraySum.v`

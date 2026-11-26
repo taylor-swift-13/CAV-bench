@@ -1,0 +1,18 @@
+Verification of `p011_string_xor` is complete and the QCP mirror is ready for runner acceptance.
+
+## Summary
+
+**Function**: `p011_string_xor` — byte-wise XOR/compare of two C strings into a freshly `malloc`'d buffer (`'0'` where chars match, `'1'` where they differ; length = `min(len a, len b)`). Direct proof; contract uses only builtin `CharArray::full` predicates, so `deps/` stayed empty and no external library was needed.
+
+**Annotation** (contract and program body left untouched — only a single `Inv Assert` added before the `for` loop): tracks the loop bound, the `min` disjunction `((na<=nb && n==na)||(nb<na && n==nb))`, `@pre` bridges for the parameters, `Zlength` facts, and the key hidden property `forall k<i, (l1[k]==l2[k] && out[k]==48) || (l1[k]!=l2[k] && out[k]==49)`. symexec accepted it on the first try and emitted **8 manual obligations**.
+
+**Proofs** (`proof_manual.v`, all 8 discharged with real proofs — no `Admitted`, extra `Axiom`, or helper definitions):
+- `entail_wit_2_1/2_2` — loop entry per `if` branch (2_2 needed an `na=nb` case split).
+- `entail_wit_3_1..3_4` — loop-body preservation (2 branches × 2 min-cases), using `app_Znth1` to strip the `++[0]` terminator on the read chars and `Znth_replace_Znth_Same/Diff` for the written cell.
+- `return_wit_1/2` — after the terminator write, proving `replace_Znth n 0 out_l0 = sublist 0 n out_l0 ++ [0]` inline via the sublist/replace library lemmas.
+
+**Two issues hit and fixed**: `cancel.` left identical program-variable stores open → switched to `cancel; entailer!`; and a mis-targeted `subst na` in the `na=nb` branch → replaced with a controlled `rewrite (nb=na) in *`.
+
+**Final-check**: dependency-ordered `coqc` (goal → proof_auto → proof_manual → goal_check) all exit 0 from a clean tree; `goal_check.v` builds `VC_Correctness : VC_Correct`, confirming every VC is discharged. Build artifacts and `.tmp/` probes removed; `logs/issues.md` and `logs/metrics.md` written.
+
+Final Result: Success

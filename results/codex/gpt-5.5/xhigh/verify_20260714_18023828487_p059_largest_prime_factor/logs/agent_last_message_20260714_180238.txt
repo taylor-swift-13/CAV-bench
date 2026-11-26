@@ -1,0 +1,9 @@
+Completed the case in the active QCP mirror.
+
+Final checks passed:
+- Canonical symexec reached function end.
+- Ordered Coq sequence passed: deps, goal, proof_auto, proof_manual, goal_check.
+- `proof_manual.v` has only witness lemmas and no `Admitted.`, `Axiom`, `Abort.`, forbidden lemma usage, or helper declarations.
+- Wrote `logs/issues.md` and `logs/metrics.md`.
+
+Final Result: Success

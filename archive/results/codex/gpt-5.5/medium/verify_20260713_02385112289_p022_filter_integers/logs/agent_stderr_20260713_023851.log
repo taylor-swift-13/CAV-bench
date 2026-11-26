@@ -1,0 +1,36 @@
+2026-07-12T18:44:48.973336Z ERROR codex_core::tools::router: error=apply_patch verification failed: Failed to find expected lines in /home/yangfp/CAV/2.0.4/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260713_02385112289_p022_filter_integers/p022_filter_integers_proof_manual.v:
+Lemma proof_of_p022_filter_integers_safety_wit_1 : p022_filter_integers_safety_wit_1.
+Proof. Admitted. 
+
+Lemma proof_of_p022_filter_integers_safety_wit_2 : p022_filter_integers_safety_wit_2.
+Proof. Admitted. 
+
+Lemma proof_of_p022_filter_integers_safety_wit_3 : p022_filter_integers_safety_wit_3.
+Proof. Admitted. 
+
+Lemma proof_of_p022_filter_integers_safety_wit_4 : p022_filter_integers_safety_wit_4.
+Proof. Admitted. 
+
+Lemma proof_of_p022_filter_integers_return_wit_1 : p022_filter_integers_return_wit_1.
+Proof. Admitted. 
+
+Lemma proof_of_p022_filter_integers_return_wit_2 : p022_filter_integers_return_wit_2.
+Proof. Admitted. 
+
+Lemma proof_of_p022_filter_integers_partial_solve_wit_1_pure : p022_filter_integers_partial_solve_wit_1_pure.
+Proof. Admitted. 
+
+Lemma proof_of_p022_filter_integers_partial_solve_wit_1 : p022_filter_integers_partial_solve_wit_1.
+Proof. Admitted. 
+
+Lemma proof_of_p022_filter_integers_partial_solve_wit_2_pure : p022_filter_integers_partial_solve_wit_2_pure.
+Proof. Admitted. 
+
+Lemma proof_of_p022_filter_integers_partial_solve_wit_2 : p022_filter_integers_partial_solve_wit_2.
+Proof. Admitted. 
+
+Lemma proof_of_p022_filter_integers_partial_solve_wit_3_pure : p022_filter_integers_partial_solve_wit_3_pure.
+Proof. Admitted. 
+
+Lemma proof_of_p022_filter_integers_partial_solve_wit_3 : p022_filter_integers_partial_solve_wit_3.
+Proof. Admitted. 

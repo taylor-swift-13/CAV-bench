@@ -1,0 +1,12 @@
+{
+  "status": "audit_check_failed",
+  "name": "p019_sort_numbers",
+  "workspaces": [
+    "/home/yangfp/CAV/C/CAV/pipeline_results/codex/gpt-5.4/medium/contract_20260611_115803c_p019_sort_numbers",
+    "/home/yangfp/CAV/C/CAV/pipeline_results/codex/gpt-5.4/medium/eval_20260611_115803e_p019_sort_numbers",
+    "/home/yangfp/CAV/C/CAV/pipeline_results/codex/gpt-5.4/medium/verify_20260611_115803v_p019_sort_numbers"
+  ],
+  "generated_input": "/home/yangfp/CAV/C/CAV/mid/humaneval/p019_sort_numbers.c",
+  "generated_input_dir": "/home/yangfp/CAV/C/CAV/mid/humaneval",
+  "generated_input_cleanup": "deleted /home/yangfp/CAV/C/CAV/mid/humaneval/p019_sort_numbers.c, /home/yangfp/CAV/C/CAV/mid/humaneval/p019_sort_numbers.v"
+}

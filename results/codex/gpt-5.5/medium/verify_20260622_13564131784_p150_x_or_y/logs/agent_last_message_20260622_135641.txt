@@ -1,0 +1,10 @@
+Final Result: Success
+
+Completed the case in the active QCP mirror:
+- Added the verified divisor-loop invariant in `verify_20260622_13564131784_p150_x_or_y.c`.
+- Regenerated `p150_x_or_y_goal.v`, `p150_x_or_y_proof_auto.v`, and `p150_x_or_y_goal_check.v` via symexec.
+- Proved all 10 manual obligations in `p150_x_or_y_proof_manual.v`.
+- Final sequence passed: symexec, dep coqc, goal coqc, proof_auto coqc, proof_manual coqc, goal_check coqc.
+- Wrote `logs/issues.md` and `logs/metrics.md` with `Final Result: Success`.
+
+Normal `.tmp` scratch and Coq build products were cleaned. A busy environment-owned `logs/.tmp` runtime mount could not be removed from inside this process.

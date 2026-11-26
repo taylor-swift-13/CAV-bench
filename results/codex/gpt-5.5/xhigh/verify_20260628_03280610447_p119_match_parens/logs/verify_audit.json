@@ -1,0 +1,34 @@
+{
+  "ok": false,
+  "workspace": "/home/yangfp/CAV/C/CAV/output/verify_20260628_03280610447_p119_match_parens",
+  "case": "p119_match_parens",
+  "inputs": {
+    "input_c": "/home/yangfp/CAV/C/CAV/input/humaneval/p119_match_parens.c",
+    "input_v": "/home/yangfp/CAV/C/CAV/input/humaneval/p119_match_parens.v",
+    "annotated_c": "/home/yangfp/CAV/C/CAV/annotated/verify_20260628_03280610447_p119_match_parens.c"
+  },
+  "summary": {
+    "findings": 1,
+    "errors": 1,
+    "warnings": 0,
+    "groups": {
+      "source_integrity": 1
+    },
+    "categories": {
+      "executable_c_changed": 1
+    },
+    "ok": false
+  },
+  "findings": [
+    {
+      "case": "p119_match_parens",
+      "group": "source_integrity",
+      "category": "executable_c_changed",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/C/CAV/annotated/verify_20260628_03280610447_p119_match_parens.c",
+      "line": 0,
+      "snippet": "",
+      "message": "Verified C changes executable code after removing comments/QCP annotations."
+    }
+  ]
+}

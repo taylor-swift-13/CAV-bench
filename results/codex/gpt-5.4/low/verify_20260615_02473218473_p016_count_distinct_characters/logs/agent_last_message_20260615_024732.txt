@@ -1,0 +1,23 @@
+未完成。
+
+我已经把 case 推进到：
+- `symexec` 通过，生成文件已刷新。
+- `deps/string_bridge.v`、`deps/p016_count_distinct_characters.v`、case-local `p016_count_distinct_characters_lib.v`、`goal.v`、`proof_auto.v` 都能编译。
+- `proof_manual.v` 已补上 `safety_wit_25` 的证明。
+- 修了两个关键 annotation 问题：
+  - `strlen(str)` 调用加了 `/*@ where l = l, n = len */`
+  - 外层/内层循环 invariant 补了 `0 <= len && len < INT_MAX`
+
+我还新增了 case-local lib：
+- [p016_count_distinct_characters_lib.v](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260615_02473218473_p016_count_distinct_characters/p016_count_distinct_characters_lib.v)
+
+当前阻塞点不是 contract/program mismatch，而是还存在一批未补的 manual witness：
+- `proof_of_p016_count_distinct_characters_entail_wit_1`
+- `entail_wit_2_1` 到 `entail_wit_4_2`
+- `return_wit_1`
+这些是 `goal_check` 现在继续报缺的字段。
+
+当前最后失败是：
+- `p016_count_distinct_characters_goal_check.v` 编译失败，提示缺 `proof_of_p016_count_distinct_characters_entail_wit_1`
+
+我没有写 `issues.md` / `metrics.md`，因为 audit 还没成功。

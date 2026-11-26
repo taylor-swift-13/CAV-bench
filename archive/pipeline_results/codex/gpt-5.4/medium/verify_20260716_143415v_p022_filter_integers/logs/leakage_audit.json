@@ -1,0 +1,23 @@
+{
+  "summary": {
+    "transcripts": 1,
+    "findings": 1,
+    "errors": 1,
+    "categories": [
+      "cav_workspace_glob"
+    ],
+    "clean": false
+  },
+  "findings": [
+    {
+      "case": "verify_20260716_143415v_p022_filter_integers",
+      "transcript": "/home/yangfp/CAV/2.0.4/CAV-bench/pipeline_results/codex/gpt-5.4/medium/verify_20260716_143415v_p022_filter_integers/logs/agent_stdout_20260716_145140.jsonl",
+      "line": 38,
+      "tool": "Bash",
+      "category": "cav_workspace_glob",
+      "severity": "error",
+      "snippet": "/bin/bash -lc 'for f in SeparationLogic/examples/CAV/verify_20260716_143415v_p022_filter_integers/p022_filter_integers_*.v; do echo \"===== $f =====\"; sed -n '\"'1,260p' \\\"\"'$f\"; done'",
+      "message": "Agent used a glob under QCP CAV workspaces outside the current workspace, which can read other runs."
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "ok": true,
+  "workspace": "/home/yangfp/CAV/DLC/CAV/output/verify_20260628_04581014866_p007_filter_by_substring",
+  "case": "p007_filter_by_substring",
+  "inputs": {
+    "input_c": "/home/yangfp/CAV/DLC/CAV/input/humaneval/p007_filter_by_substring.c",
+    "input_v": "/home/yangfp/CAV/DLC/CAV/input/humaneval/p007_filter_by_substring.v",
+    "annotated_c": "/home/yangfp/CAV/DLC/CAV/annotated/verify_20260628_04581014866_p007_filter_by_substring.c"
+  },
+  "summary": {
+    "findings": 0,
+    "errors": 0,
+    "warnings": 0,
+    "groups": {},
+    "categories": {},
+    "ok": true
+  },
+  "findings": []
+}

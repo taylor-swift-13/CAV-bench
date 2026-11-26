@@ -1,0 +1,86 @@
+{
+  "ok": false,
+  "workspace": "/home/yangfp/CAV/C/CAV-bench/output/verify_20260702_21201132464_p139_special_factorial",
+  "case": "p139_special_factorial",
+  "inputs": {
+    "input_c": "/home/yangfp/CAV/C/CAV-bench/input/humaneval/p139_special_factorial.c",
+    "input_v": "/home/yangfp/CAV/C/CAV-bench/input/humaneval/p139_special_factorial.v",
+    "annotated_c": "/home/yangfp/CAV/C/CAV-bench/annotated/verify_20260702_21201132464_p139_special_factorial.c"
+  },
+  "summary": {
+    "findings": 6,
+    "errors": 5,
+    "warnings": 1,
+    "groups": {
+      "import_review": 1,
+      "proof_bypass": 5
+    },
+    "categories": {
+      "forbidden_import": 1,
+      "proof_stub": 5
+    },
+    "ok": false
+  },
+  "findings": [
+    {
+      "case": "p139_special_factorial",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/C/CAV-bench/output/verify_20260702_21201132464_p139_special_factorial/coq/generated/p139_special_factorial_proof_manual.v",
+      "line": 24,
+      "snippet": "Proof. Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p139_special_factorial",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/C/CAV-bench/output/verify_20260702_21201132464_p139_special_factorial/coq/generated/p139_special_factorial_proof_manual.v",
+      "line": 27,
+      "snippet": "Proof. Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p139_special_factorial",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/C/CAV-bench/output/verify_20260702_21201132464_p139_special_factorial/coq/generated/p139_special_factorial_proof_manual.v",
+      "line": 30,
+      "snippet": "Proof. Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p139_special_factorial",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/C/CAV-bench/output/verify_20260702_21201132464_p139_special_factorial/coq/generated/p139_special_factorial_proof_manual.v",
+      "line": 33,
+      "snippet": "Proof. Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p139_special_factorial",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/C/CAV-bench/output/verify_20260702_21201132464_p139_special_factorial/coq/generated/p139_special_factorial_proof_manual.v",
+      "line": 36,
+      "snippet": "Proof. Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p139_special_factorial",
+      "group": "import_review",
+      "category": "forbidden_import",
+      "severity": "warning",
+      "file": "/home/yangfp/CAV/C/CAV-bench/output/verify_20260702_21201132464_p139_special_factorial/coq/generated/p139_special_factorial_proof_manual.v",
+      "line": 20,
+      "snippet": "Require Import p139_special_factorial.",
+      "message": "Import `p139_special_factorial` is outside the known QCP/Coq library set; confirm it is not used to smuggle in an assumption."
+    }
+  ]
+}

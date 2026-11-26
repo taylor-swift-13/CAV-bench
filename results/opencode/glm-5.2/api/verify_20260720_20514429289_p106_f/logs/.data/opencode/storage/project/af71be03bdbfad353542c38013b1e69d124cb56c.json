@@ -1,0 +1,12 @@
+{
+  "id": "af71be03bdbfad353542c38013b1e69d124cb56c",
+  "worktree": "/home/yangfp/CAV/OS/CAV-bench/.git/worktrees/CAV-JAVA/modules",
+  "vcs": "git",
+  "sandboxes": [
+    "/home/yangfp/CAV/main/CAV-bench/QualifiedCProgramming"
+  ],
+  "time": {
+    "created": 1784551905531,
+    "updated": 1784551905531
+  }
+}

@@ -1,0 +1,3 @@
+Completed in the active QCP mirror. Symexec succeeded, the ordered Coq sequence passed through `p062_derivative_goal_check.v`, `proof_manual.v` has no manual obligations/placeholders, and `issues.md` / `metrics.md` are written.
+
+Final Result: Success

@@ -1,0 +1,15 @@
+Final Result: Success
+
+Completed the QCP verification for `p124_valid_date`.
+
+Changed:
+- [verify_20260621_10180217567_p124_valid_date.c](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260621_10180217567_p124_valid_date/verify_20260621_10180217567_p124_valid_date.c): added the checked `string_bridge` import and loop invariant for `date_prefix_valid`.
+- [p124_valid_date_proof_manual.v](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260621_10180217567_p124_valid_date/p124_valid_date_proof_manual.v): replaced all manual `Admitted` witness proofs with real proofs.
+- [issues.md](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260621_10180217567_p124_valid_date/logs/issues.md) and [metrics.md](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260621_10180217567_p124_valid_date/logs/metrics.md): written with `Final Result: Success`.
+
+Verified:
+- Final symexec passed.
+- Ordered `coqc` passed for `string_bridge.v`, `p124_valid_date.v`, `p124_valid_date_goal.v`, `p124_valid_date_proof_auto.v`, `p124_valid_date_proof_manual.v`, and `p124_valid_date_goal_check.v`.
+- Manual proof audit found no `Admitted`, extra `Axiom`, or forbidden top-level helper declarations.
+
+Cleanup note: normal scratch/probe files and `.aux` files were removed. The environment kept recreating sandbox-owned `logs/.tmp` mount/cache residues (`.agents`, `.codex`, `codex-bwrap-synthetic-mount-targets-1000`); I recorded that in the logs.

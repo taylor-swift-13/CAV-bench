@@ -1,0 +1,8 @@
+Blocked on `p136_largest_smallest_integers_proof_manual.v`: the `proof_of_p136_largest_smallest_integers_entail_wit_2_1` branch is still not compiling, so `goal_check.v` and `run_audit.sh` do not pass yet.
+
+Current state:
+- `wit_1` is proven.
+- The loop annotation is accepted by symexec.
+- The remaining blocker is the inductive step proof for the prefix update case.
+
+I did not reach a `run_audit.sh` return code of `0`, so I’m not claiming completion.

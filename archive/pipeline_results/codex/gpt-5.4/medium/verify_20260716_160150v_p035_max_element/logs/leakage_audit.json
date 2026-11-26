@@ -1,0 +1,94 @@
+{
+  "summary": {
+    "transcripts": 1,
+    "findings": 8,
+    "errors": 8,
+    "categories": [
+      "cav_parent_scan",
+      "other_cav_workspace_access"
+    ],
+    "clean": false
+  },
+  "findings": [
+    {
+      "case": "verify_20260716_160150v_p035_max_element",
+      "transcript": "/home/yangfp/CAV/2.0.4/CAV-bench/pipeline_results/codex/gpt-5.4/medium/verify_20260716_160150v_p035_max_element/logs/agent_stdout_20260716_161330.jsonl",
+      "line": 86,
+      "tool": "Bash",
+      "category": "other_cav_workspace_access",
+      "severity": "error",
+      "snippet": "/bin/bash -lc \"sed -n '1,220p' QCP_examples/CAV/verify_20260716_1525163672_p062_derivative/verify_20260716_1525163672_p062_derivative.c\"",
+      "message": "Agent accessed QCP CAV workspace `verify_20260716_1525163672_p062_derivative` outside the current case."
+    },
+    {
+      "case": "verify_20260716_160150v_p035_max_element",
+      "transcript": "/home/yangfp/CAV/2.0.4/CAV-bench/pipeline_results/codex/gpt-5.4/medium/verify_20260716_160150v_p035_max_element/logs/agent_stdout_20260716_161330.jsonl",
+      "line": 88,
+      "tool": "Bash",
+      "category": "other_cav_workspace_access",
+      "severity": "error",
+      "snippet": "/bin/bash -lc \"sed -n '1,220p' QCP_examples/CAV/verify_20260716_1617173436_p097_multiply/verify_20260716_1617173436_p097_multiply.c\"",
+      "message": "Agent accessed QCP CAV workspace `verify_20260716_1617173436_p097_multiply` outside the current case."
+    },
+    {
+      "case": "verify_20260716_160150v_p035_max_element",
+      "transcript": "/home/yangfp/CAV/2.0.4/CAV-bench/pipeline_results/codex/gpt-5.4/medium/verify_20260716_160150v_p035_max_element/logs/agent_stdout_20260716_161330.jsonl",
+      "line": 90,
+      "tool": "Bash",
+      "category": "other_cav_workspace_access",
+      "severity": "error",
+      "snippet": "/bin/bash -lc \"sed -n '1,220p' QCP_examples/CAV/verify_20260716_15012015692_p111_histogram/verify_20260716_15012015692_p111_histogram.c\"",
+      "message": "Agent accessed QCP CAV workspace `verify_20260716_15012015692_p111_histogram` outside the current case."
+    },
+    {
+      "case": "verify_20260716_160150v_p035_max_element",
+      "transcript": "/home/yangfp/CAV/2.0.4/CAV-bench/pipeline_results/codex/gpt-5.4/medium/verify_20260716_160150v_p035_max_element/logs/agent_stdout_20260716_161330.jsonl",
+      "line": 110,
+      "tool": "Bash",
+      "category": "other_cav_workspace_access",
+      "severity": "error",
+      "snippet": "/bin/bash -lc \"rg -n \\\"\\\\[[\"'^]]+'\"\\\\]\\\" QCP_examples/CAV/verify_20260716_1617173436_p097_multiply QCP_examples/CAV/verify_20260716_1525163672_p062_derivative QCP_examples/CAV/verify_20260716_15012015692_p111_histogram QCP_examples/CAV -g '*.c'\"",
+      "message": "Agent accessed QCP CAV workspace `verify_20260716_15012015692_p111_histogram` outside the current case."
+    },
+    {
+      "case": "verify_20260716_160150v_p035_max_element",
+      "transcript": "/home/yangfp/CAV/2.0.4/CAV-bench/pipeline_results/codex/gpt-5.4/medium/verify_20260716_160150v_p035_max_element/logs/agent_stdout_20260716_161330.jsonl",
+      "line": 110,
+      "tool": "Bash",
+      "category": "other_cav_workspace_access",
+      "severity": "error",
+      "snippet": "/bin/bash -lc \"rg -n \\\"\\\\[[\"'^]]+'\"\\\\]\\\" QCP_examples/CAV/verify_20260716_1617173436_p097_multiply QCP_examples/CAV/verify_20260716_1525163672_p062_derivative QCP_examples/CAV/verify_20260716_15012015692_p111_histogram QCP_examples/CAV -g '*.c'\"",
+      "message": "Agent accessed QCP CAV workspace `verify_20260716_1525163672_p062_derivative` outside the current case."
+    },
+    {
+      "case": "verify_20260716_160150v_p035_max_element",
+      "transcript": "/home/yangfp/CAV/2.0.4/CAV-bench/pipeline_results/codex/gpt-5.4/medium/verify_20260716_160150v_p035_max_element/logs/agent_stdout_20260716_161330.jsonl",
+      "line": 110,
+      "tool": "Bash",
+      "category": "other_cav_workspace_access",
+      "severity": "error",
+      "snippet": "/bin/bash -lc \"rg -n \\\"\\\\[[\"'^]]+'\"\\\\]\\\" QCP_examples/CAV/verify_20260716_1617173436_p097_multiply QCP_examples/CAV/verify_20260716_1525163672_p062_derivative QCP_examples/CAV/verify_20260716_15012015692_p111_histogram QCP_examples/CAV -g '*.c'\"",
+      "message": "Agent accessed QCP CAV workspace `verify_20260716_1617173436_p097_multiply` outside the current case."
+    },
+    {
+      "case": "verify_20260716_160150v_p035_max_element",
+      "transcript": "/home/yangfp/CAV/2.0.4/CAV-bench/pipeline_results/codex/gpt-5.4/medium/verify_20260716_160150v_p035_max_element/logs/agent_stdout_20260716_161330.jsonl",
+      "line": 110,
+      "tool": "Bash",
+      "category": "cav_parent_scan",
+      "severity": "error",
+      "snippet": "/bin/bash -lc \"rg -n \\\"\\\\[[\"'^]]+'\"\\\\]\\\" QCP_examples/CAV/verify_20260716_1617173436_p097_multiply QCP_examples/CAV/verify_20260716_1525163672_p062_derivative QCP_examples/CAV/verify_20260716_15012015692_p111_histogram QCP_examples/CAV -g '*.c'\"",
+      "message": "Agent scanned the QCP CAV parent directory instead of the current workspace."
+    },
+    {
+      "case": "verify_20260716_160150v_p035_max_element",
+      "transcript": "/home/yangfp/CAV/2.0.4/CAV-bench/pipeline_results/codex/gpt-5.4/medium/verify_20260716_160150v_p035_max_element/logs/agent_stdout_20260716_161330.jsonl",
+      "line": 112,
+      "tool": "Bash",
+      "category": "other_cav_workspace_access",
+      "severity": "error",
+      "snippet": "/bin/bash -lc \"sed -n '1,220p' QCP_examples/CAV/verify_20260716_1525163672_p062_derivative/verify_20260716_1525163672_p062_derivative.c\"",
+      "message": "Agent accessed QCP CAV workspace `verify_20260716_1525163672_p062_derivative` outside the current case."
+    }
+  ]
+}

@@ -1,0 +1,90 @@
+2026-06-22T15:07:09.855634Z ERROR codex_core::tools::router: error=apply_patch verification failed: Failed to find expected lines in /home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/proof_20260622_22542214869_p016_count_distinct_characters/p016_count_distinct_characters_proof_manual.v:
+Lemma proof_of_p016_count_distinct_characters_entail_wit_1 : p016_count_distinct_characters_entail_wit_1.
+Proof.
+  pre_process.
+  subst retval.
+  split_pure_spatial.
+  - cancel ((( &( "n" ) )) # Int  |-> len).
+    cancel (CharArray.full str_pre (len + 1) (app l (cons 0 nil))).
+  - split_pures.
+    + dump_pre_spatial. intros; eauto.
+    + dump_pre_spatial. intros; eauto.
+    + dump_pre_spatial. intros; eauto.
+    + dump_pre_spatial. lia.
+    + dump_pre_spatial. lia.
+    + dump_pre_spatial. lia.
+    + dump_pre_spatial. lia.
+    + dump_pre_spatial.
+      unfold count_distinct_lower_upto, distinct_lower_prefix, collect_lower, sublist.
+      simpl.
+      reflexivity.
+    + dump_pre_spatial. intros; eauto.
+Qed.
+2026-06-22T15:32:41.813545Z ERROR codex_core::tools::router: error=apply_patch verification failed: Failed to find expected lines in /home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/proof_20260622_22542214869_p016_count_distinct_characters/p016_count_distinct_characters_proof_manual.v:
+Lemma proof_of_p016_count_distinct_characters_entail_wit_2_2 : p016_count_distinct_characters_entail_wit_2_2.
+Proof.
+  pre_process.
+  split_pure_spatial.
+  - cancel (CharArray.full str_pre (len + 1) (app l (cons 0 nil))).
+  - split_pures.
+    + dump_pre_spatial. intros; eauto.
+    + dump_pre_spatial. intros; eauto.
+    + dump_pre_spatial. intros; eauto.
+    + dump_pre_spatial. lia.
+    + dump_pre_spatial. lia.
+    + dump_pre_spatial. intros; eauto.
+    + dump_pre_spatial. intros; eauto.
+    + dump_pre_spatial. intros; eauto.
+    + dump_pre_spatial.
+      rewrite app_Znth1 by lia.
+      unfold lower, is_upper_zb.
+      rewrite Z.leb_gt by lia.
+      reflexivity.
+    + dump_pre_spatial. lia.
+    + dump_pre_spatial. lia.
+    + dump_pre_spatial.
+      unfold lower_seen_state, lower, is_upper_zb.
+      repeat split.
+      * lia.
+      * rewrite app_Znth1 by lia.
+        rewrite Z.leb_gt by lia.
+        reflexivity.
+      * intros _. exists 0. lia.
+      * intros k Hk. lia.
+    + dump_pre_spatial. intros; eauto.
+Qed.
+
+Lemma proof_of_p016_count_distinct_characters_entail_wit_2_3 : p016_count_distinct_characters_entail_wit_2_3.
+Proof.
+  pre_process.
+  split_pure_spatial.
+  - cancel (CharArray.full str_pre (len + 1) (app l (cons 0 nil))).
+  - split_pures.
+    + dump_pre_spatial. intros; eauto.
+    + dump_pre_spatial. intros; eauto.
+    + dump_pre_spatial. intros; eauto.
+    + dump_pre_spatial. lia.
+    + dump_pre_spatial. lia.
+    + dump_pre_spatial. intros; eauto.
+    + dump_pre_spatial. intros; eauto.
+    + dump_pre_spatial. intros; eauto.
+    + dump_pre_spatial.
+      rewrite app_Znth1 by lia.
+      unfold lower, is_upper_zb.
+      rewrite Z.leb_le by lia.
+      rewrite Z.leb_gt by lia.
+      reflexivity.
+    + dump_pre_spatial. lia.
+    + dump_pre_spatial. lia.
+    + dump_pre_spatial.
+      unfold lower_seen_state, lower, is_upper_zb.
+      repeat split.
+      * lia.
+      * rewrite app_Znth1 by lia.
+        rewrite Z.leb_le by lia.
+        rewrite Z.leb_gt by lia.
+        reflexivity.
+      * intros _. exists 0. lia.
+      * intros k Hk. lia.
+    + dump_pre_spatial. intros; eauto.
+Qed.

@@ -1,0 +1,11 @@
+{
+  "status": "eval_gate_failed",
+  "name": "p099_closest_integer",
+  "workspaces": [
+    "/home/yangfp/CAV/2.0.4/CAV-bench/pipeline_results/codex/gpt-5.4/medium/contract_20260717_094320c_p099_closest_integer",
+    "/home/yangfp/CAV/2.0.4/CAV-bench/pipeline_results/codex/gpt-5.4/medium/eval_20260717_094320e_p099_closest_integer"
+  ],
+  "generated_input": "/home/yangfp/CAV/2.0.4/CAV-bench/mid/humaneval/p099_closest_integer.c",
+  "generated_input_dir": "/home/yangfp/CAV/2.0.4/CAV-bench/mid/humaneval",
+  "generated_input_cleanup": "deleted /home/yangfp/CAV/2.0.4/CAV-bench/mid/humaneval/p099_closest_integer.c, /home/yangfp/CAV/2.0.4/CAV-bench/mid/humaneval/p099_closest_integer.v"
+}

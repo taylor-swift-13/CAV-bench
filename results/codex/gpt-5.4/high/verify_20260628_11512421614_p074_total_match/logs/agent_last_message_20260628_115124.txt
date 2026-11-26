@@ -1,0 +1,5 @@
+Work is not complete.
+
+`symexec` succeeds and the generated `goal.v`, `proof_auto.v`, and `goal_check.v` are current, but `p074_total_match_proof_manual.v` still does not compile. The current failure is in [p074_total_match_proof_manual.v](/home/yangfp/CAV/DLC/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260628_11512421614_p074_total_match/p074_total_match_proof_manual.v), in the manual witness proofs around the `entail_wit_3/4/7/8` family. I rewrote the C annotations so symexec reaches the end, and I added substantial manual-proof scaffolding, but the Coq proof script still has unresolved goal-order/spatial-rewrite issues.
+
+No `issues.md` or `metrics.md` were written because the case is not yet in an acceptance-ready state.

@@ -1,0 +1,7 @@
+`linux-binary/symexec` was run exactly once and succeeded. It regenerated the case files in [SeparationLogic/examples/CAV/proof_20260626_0624506791_p144_simplify](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/proof_20260626_0624506791_p144_simplify), and I started replacing `Admitted` in [p144_simplify_proof_manual.v](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/proof_20260626_0624506791_p144_simplify/p144_simplify_proof_manual.v). I also recorded the current state in [issues.md](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/proof_20260626_0624506791_p144_simplify/logs/issues.md) and [metrics.md](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/proof_20260626_0624506791_p144_simplify/logs/metrics.md).
+
+The proof/final-check stage is blocked by Coq loadpath resolution in this workspace, not by the contract or annotations. The generated case files mix short imports like `Require Import string_bridge.` with prefixed imports like `From SimpleC.EE.CAV... Require Import ...`; with the repo’s current compiled artifacts, the exact final-check compile sequence alternates between:
+- collisions from unrelated case artifacts with the same blank-namespace names
+- narrowed active-case loadpaths that then fail to resolve `string_bridge`
+
+So I cannot honestly report `Final Result: Success`, and this is not a `contract_program_mismatch_blocker`.

@@ -1,0 +1,10 @@
+未完成。
+
+我已经把 case 推进到最新 `symexec` 可通过，并补了大部分 `proof_manual.v`，但在最后一轮把 `lst1_size < INT_MAX` / `lst2_size < INT_MAX` 加回 loop invariant 之后，`goal.v` 又刷新了，现有 manual proof 需要按最新 VC 形状再对齐一次。
+
+当前有效状态：
+[verify_20260615_20065527991_p110_exchange.c](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260615_20065527991_p110_exchange/verify_20260615_20065527991_p110_exchange.c)
+[p110_exchange_proof_manual.v](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260615_20065527991_p110_exchange/p110_exchange_proof_manual.v)
+[agent_audit.log](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260615_20065527991_p110_exchange/logs/agent_audit.log)
+
+当前阻塞点不是 contract/program mismatch，而是最新 `goal.v` 与现有 manual proof 已再次失配。最新失败仍在 `p110_exchange_proof_manual.v` 的 step-entailment 证明上，需要基于刷新后的 `p110_exchange_goal.v` 继续改 proof，然后重跑 audit。

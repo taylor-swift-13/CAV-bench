@@ -1,0 +1,19 @@
+{
+  "ok": true,
+  "workspace": "/home/yangfp/CAV/DLC/CAV/output/proof_20260629_2017005260_p007_filter_by_substring",
+  "case": "proof_20260629_2017005260_p007_filter_by_substring",
+  "inputs": {
+    "input_c": "/home/yangfp/CAV/DLC/CAV/annotated_input/humaneval/p007_filter_by_substring.c",
+    "input_v": "/home/yangfp/CAV/DLC/CAV/annotated_input/humaneval/p007_filter_by_substring.v",
+    "annotated_c": "/home/yangfp/CAV/DLC/CAV/annotated/proof_20260629_2017005260_p007_filter_by_substring.c"
+  },
+  "summary": {
+    "findings": 0,
+    "errors": 0,
+    "warnings": 0,
+    "groups": {},
+    "categories": {},
+    "ok": true
+  },
+  "findings": []
+}

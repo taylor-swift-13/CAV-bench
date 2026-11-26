@@ -1,0 +1,5 @@
+Patched `../mid/humaneval/p004_mean_absolute_deviation.c` so the earlier wellformed blockers are gone. The file now has only a function-level contract, no verify-stage annotations, no angle-bracket includes, and no `fabsf` dependency; the absolute value is computed inline at [p004_mean_absolute_deviation.c](../mid/humaneval/p004_mean_absolute_deviation.c:1).
+
+I also revalidated with local `linux-binary/symexec` and updated `../output/contract_20260713_131240c_p004_mean_absolute_deviation/logs/issues.md` and `../output/contract_20260713_131240c_p004_mean_absolute_deviation/logs/metrics.md`. The current blocker is no longer syntax: `symexec` now reaches the first `numbers[i]` read and fails because this checkout exposes no visible float-array predicate/strategy, so there is no supported QCP way here to provide readable spatial resources or a math-level float-sequence spec for `float* numbers`.
+
+I could not satisfy the “read these QCP docs before editing” requirement literally because all seven requested `.agents/...` doc paths are missing in this checkout, and I did not read any forbidden repo-level files.

@@ -1,0 +1,1 @@
+2026-07-15T14:22:34.820498Z ERROR codex_core::tools::router: error=failed to parse function arguments: duplicate field `workdir` at line 1 column 141

@@ -1,0 +1,9 @@
+Wrote the required eval artifacts under [logs](</home/yangfp/CAV/2.0.4/CAV-bench/pipeline_results/codex/gpt-5.4/medium/eval_20260720_205300e_p083_starts_one_ends/logs>):
+
+- [issues.md](/home/yangfp/CAV/2.0.4/CAV-bench/pipeline_results/codex/gpt-5.4/medium/eval_20260720_205300e_p083_starts_one_ends/logs/issues.md)
+- [metrics.md](/home/yangfp/CAV/2.0.4/CAV-bench/pipeline_results/codex/gpt-5.4/medium/eval_20260720_205300e_p083_starts_one_ends/logs/metrics.md)
+- [final_result.md](/home/yangfp/CAV/2.0.4/CAV-bench/pipeline_results/codex/gpt-5.4/medium/eval_20260720_205300e_p083_starts_one_ends/logs/final_result.md)
+
+Verdict is `Spec verdict: Buggy`, `Judge verdict: Fail`, `Final Result: Fail`. The main reasons are that `Require n <= 10` in [p083_starts_one_ends.c](/home/yangfp/CAV/2.0.4/CAV-bench/mid/humaneval/p083_starts_one_ends.c:2) is over-strong as a semantic contract, and the `Ensure` clause at [lines 3-14](/home/yangfp/CAV/2.0.4/CAV-bench/mid/humaneval/p083_starts_one_ends.c:3) is only a bounded lookup table rather than a mathematical specification of the function’s effect.
+
+I also recorded that the requested path `.agents/skills/annotation-filling/docs/predicate-first-annotation.md` does not exist in this workspace, so the evaluation used the specified eval skill plus the available spec-quality checklist.

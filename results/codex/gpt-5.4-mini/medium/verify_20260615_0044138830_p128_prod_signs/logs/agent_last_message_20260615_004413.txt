@@ -1,0 +1,11 @@
+Final Result: Success
+
+What changed:
+- Fixed the manual proof in [`p128_prod_signs_proof_manual.v`](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260615_0044138830_p128_prod_signs/p128_prod_signs_proof_manual.v).
+- Re-ran the case audit script successfully.
+- Wrote the required case logs in [`issues.md`](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260615_0044138830_p128_prod_signs/logs/issues.md) and [`metrics.md`](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260615_0044138830_p128_prod_signs/logs/metrics.md).
+
+Verification status:
+- `run_audit.sh` passed.
+- `deps`, `goal`, `proof_auto`, `proof_manual`, and `goal_check` all compiled in the audit run.
+- Temporary `.tmp` probe files and stale `.aux` files were removed.

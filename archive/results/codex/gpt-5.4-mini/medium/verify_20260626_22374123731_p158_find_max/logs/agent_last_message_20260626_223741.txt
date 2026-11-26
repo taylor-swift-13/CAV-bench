@@ -1,0 +1,17 @@
+Fixed the case and ran the full QCP compile path successfully.
+
+What changed:
+- Added the missing header strategy mirror: [string.strategies](/home/yangfp/CAV/DLC/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260626_22374123731_p158_find_max/string.strategies)
+- Restored the full annotation structure in the C source: [verify_20260626_22374123731_p158_find_max.c](/home/yangfp/CAV/DLC/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260626_22374123731_p158_find_max/verify_20260626_22374123731_p158_find_max.c)
+- Populated the manual proof with the same-case proof bodies and retargeted imports to the current namespace: [p158_find_max_proof_manual.v](/home/yangfp/CAV/DLC/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260626_22374123731_p158_find_max/p158_find_max_proof_manual.v)
+
+Validation:
+- `symexec` completed successfully.
+- `coqc` completed for deps, goal, proof_auto, proof_manual, and goal_check.
+- Final audit found no `Admitted`, extra `Axiom`, or forbidden lemma names in the manual proof.
+
+Run logs:
+- [issues.md](/home/yangfp/CAV/DLC/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260626_22374123731_p158_find_max/logs/issues.md)
+- [metrics.md](/home/yangfp/CAV/DLC/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260626_22374123731_p158_find_max/logs/metrics.md)
+
+Final Result: Success

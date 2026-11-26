@@ -1,0 +1,20 @@
+2026-06-27T09:51:35.220101Z ERROR codex_core::tools::router: error=Full-history forked agents inherit the parent agent type, model, and reasoning effort; omit agent_type, model, and reasoning_effort, or spawn without a full-history fork.
+2026-06-27T09:51:55.703923Z ERROR codex_core::tools::router: error=collab spawn failed: no thread with id: 019f087a-2442-7882-ad29-fa27b93737b2
+2026-06-27T10:05:52.311875Z ERROR codex_core::tools::router: error=failed to parse function arguments: missing field `tool_type` at line 1 column 2
+2026-06-27T10:08:40.087236Z ERROR codex_core::tools::router: error=failed to parse function arguments: missing field `tool_type` at line 1 column 2
+2026-06-27T10:08:40.087296Z ERROR codex_core::tools::router: error=failed to parse function arguments: missing field `tool_type` at line 1 column 2
+2026-06-27T10:08:40.110230Z ERROR codex_core::tools::router: error=failed to parse function arguments: missing field `tool_type` at line 1 column 2
+2026-06-27T10:43:03.856547Z ERROR codex_core::tools::router: error=failed to parse function arguments: missing field `tool_type` at line 1 column 2
+2026-06-27T10:46:03.425821Z ERROR codex_core::tools::router: error=failed to parse function arguments: missing field `tool_type` at line 5 column 1
+2026-06-27T10:46:03.489777Z ERROR codex_core::tools::router: error=failed to parse function arguments: missing field `tool_type` at line 1 column 2
+2026-06-27T10:46:03.544601Z ERROR codex_core::tools::router: error=failed to parse function arguments: missing field `tool_type` at line 1 column 2
+2026-06-27T10:52:56.397890Z ERROR codex_core::tools::router: error=failed to parse function arguments: missing field `tool_type` at line 4 column 9
+2026-06-27T10:52:56.485822Z ERROR codex_core::tools::router: error=failed to parse function arguments: missing field `tool_type` at line 16 column 31
+2026-06-27T10:57:40.748832Z ERROR codex_core::tools::router: error=request_user_input can only be used by the root thread
+2026-06-27T10:57:40.750838Z ERROR codex_core::tools::router: error=request_user_input can only be used by the root thread
+2026-06-27T10:59:02.586655Z ERROR codex_core::tools::router: error=failed to parse function arguments: missing field `tool_type` at line 1 column 2
+2026-06-27T11:13:08.624635Z ERROR codex_core::tools::router: error=apply_patch verification failed: Failed to find expected lines in /home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260627_17472730983_p103_rounded_avg/.tmp/probe_safety28.v:
+  pre_process.
+  split_pures.
+Abort.
+2026-06-27T11:13:28.998528Z ERROR codex_core::tools::router: error=failed to parse function arguments: missing field `cmd` at line 1 column 137

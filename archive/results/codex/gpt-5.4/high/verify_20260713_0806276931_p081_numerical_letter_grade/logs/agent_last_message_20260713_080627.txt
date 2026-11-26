@@ -1,0 +1,5 @@
+无法把这个 case 推到 runner 可验收状态。
+
+我按要求读了指定 skill/docs，并在当前 mirror 内尝试把 case 拉通。最终确认的 blocker 有两个：QCP symexec 对这个 case 的按值 `struct` 返回前端处理会卡住，且在允许读取的 examples/stdlib 范围内找不到可用于 `const float *grades` 的数组内存模型；绕过 struct-return 前端后，symexec 稳定停在 `grades[i]` 的第一次读取，报 `Cannot derive the precondition of Memory Read.`。这不是 `contract_program_mismatch_blocker`，所以我没有写 `Final Result: Fail`。
+
+我已经把目标 C 恢复到 runner 初始内容，删除了探索过程中生成的 stale `.v` 文件，并把证据写到了 [issues.md](/home/yangfp/CAV/2.0.4/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260713_0806276931_p081_numerical_letter_grade/logs/issues.md) 和 [metrics.md](/home/yangfp/CAV/2.0.4/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260713_0806276931_p081_numerical_letter_grade/logs/metrics.md)。

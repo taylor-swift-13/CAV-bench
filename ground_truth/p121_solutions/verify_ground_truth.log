@@ -1,0 +1,54 @@
+$ /home/yangfp/CAV/gt-qcp210-audit-20261126/QCP/linux-binary/symexec --goal-file=Rocq/examples/CAV/ground_truth_p121_solutions/p121_solutions_goal.v --proof-auto-file=Rocq/examples/CAV/ground_truth_p121_solutions/p121_solutions_proof_auto.v --proof-manual-file=Rocq/examples/CAV/ground_truth_p121_solutions/p121_solutions_proof_manual.v --coq-logic-path=SimpleC.EE.CAV.ground_truth_p121_solutions -IQCP_examples/stdlib/ -slp QCP_examples/stdlib/ SimpleC.StdLib -IQCP_examples/QCP_demos_LLM/ -slp QCP_examples/QCP_demos_LLM/ SimpleC.EE.QCP_demos_LLM --input-file=QCP_examples/CAV/ground_truth_p121_solutions/p121_solutions.c --no-exec-info
+rc=0 elapsed=0.17s
+Program: `QCP_examples/CAV/ground_truth_p121_solutions/p121_solutions.c`
+Start to parse strategies file int_array
+File Path: /home/yangfp/CAV/gt-qcp210-audit-20261126/QCP/QCP_examples/QCP_demos_LLM/int_array.strategies
+Finish parsing strategies file int_array
+Start to parse strategies file uint_array
+File Path: /home/yangfp/CAV/gt-qcp210-audit-20261126/QCP/QCP_examples/QCP_demos_LLM/uint_array.strategies
+Finish parsing strategies file uint_array
+Start to parse strategies file undef_uint_array
+File Path: /home/yangfp/CAV/gt-qcp210-audit-20261126/QCP/QCP_examples/QCP_demos_LLM/undef_uint_array.strategies
+Finish parsing strategies file undef_uint_array
+Start to parse strategies file array_shape
+File Path: /home/yangfp/CAV/gt-qcp210-audit-20261126/QCP/QCP_examples/QCP_demos_LLM/array_shape.strategies
+Finish parsing strategies file array_shape
+Start to parse strategies file common
+File Path: builtin/common.strategies
+Finish parsing strategies file common
+Start to parse strategies file string_literal
+File Path: builtin/string_literal.strategies
+Finish parsing strategies file string_literal
+Start to parse strategies file int_array
+File Path: builtin/int_array.strategies
+Finish parsing strategies file int_array
+Start to parse strategies file undef_int_array
+File Path: builtin/undef_int_array.strategies
+Finish parsing strategies file undef_int_array
+Start to parse strategies file mixed_int_array
+File Path: builtin/mixed_int_array.strategies
+Finish parsing strategies file mixed_int_array
+Start to parse strategies file int_array_shape
+File Path: builtin/int_array_shape.strategies
+Finish parsing strategies file int_array_shape
+Function `p121_solutions`
+End of function `p121_solutions`
+Successfully finished symbolic execution
+
+symexec replay succeeded
+$ /home/yangfp/.opam/qcp-8.20/bin/coqc -R /home/yangfp/CAV/gt-qcp210-audit-20261126/QCP/Rocq/flocq/src Flocq -R /home/yangfp/CAV/gt-qcp210-audit-20261126/QCP/Rocq/SeparationLogic SimpleC.SL -R /home/yangfp/CAV/gt-qcp210-audit-20261126/QCP/Rocq/unifysl Logic -R /home/yangfp/CAV/gt-qcp210-audit-20261126/QCP/Rocq/sets SetsClass -R /home/yangfp/CAV/gt-qcp210-audit-20261126/QCP/Rocq/compcert_lib compcert.lib -R /home/yangfp/CAV/gt-qcp210-audit-20261126/QCP/Rocq/auxlibs AUXLib -Q /home/yangfp/CAV/gt-qcp210-audit-20261126/QCP/Rocq/examples SimpleC.EE -R /home/yangfp/CAV/gt-qcp210-audit-20261126/QCP/Rocq/stdlib SimpleC.StdLib -R /home/yangfp/CAV/gt-qcp210-audit-20261126/QCP/Rocq/StrategyLib SimpleC.StrategyLib -R /home/yangfp/CAV/gt-qcp210-audit-20261126/QCP/Rocq/Common SimpleC.Common -R /home/yangfp/CAV/gt-qcp210-audit-20261126/QCP/Rocq/fixedpoints FP -R /home/yangfp/CAV/gt-qcp210-audit-20261126/QCP/Rocq/MonadLib MonadLib -R /home/yangfp/CAV/gt-qcp210-audit-20261126/QCP/Rocq/listlib ListLib -R /home/yangfp/CAV/gt-qcp210-audit-20261126/QCP/Rocq/MaxMinLib MaxMinLib -R /home/yangfp/CAV/gt-qcp210-audit-20261126/QCP/Rocq/GraphLib GraphLib -R /home/yangfp/CAV/gt-qcp210-audit-20261126/QCP/Rocq/SumLib SumLib -R /home/yangfp/CAV/gt-qcp210-audit-20261126/QCP/Rocq/tracelib TraceLib -R /home/yangfp/CAV/gt-qcp210-audit-20261126/QCP/Rocq/coq-record-update/src RecordUpdate -Q /home/yangfp/CAV/gt-qcp210-audit-20261126/QCP/Rocq/algorithms Algorithms -R /home/yangfp/CAV/gt-qcp210-audit-20261126/QCP/Rocq/examples/CAV/ground_truth_p121_solutions SimpleC.EE.CAV.ground_truth_p121_solutions p121_solutions.v
+rc=0 elapsed=4.83s
+[OK] support
+[OK] strategy
+$ /home/yangfp/.opam/qcp-8.20/bin/coqc -R /home/yangfp/CAV/gt-qcp210-audit-20261126/QCP/Rocq/flocq/src Flocq -R /home/yangfp/CAV/gt-qcp210-audit-20261126/QCP/Rocq/SeparationLogic SimpleC.SL -R /home/yangfp/CAV/gt-qcp210-audit-20261126/QCP/Rocq/unifysl Logic -R /home/yangfp/CAV/gt-qcp210-audit-20261126/QCP/Rocq/sets SetsClass -R /home/yangfp/CAV/gt-qcp210-audit-20261126/QCP/Rocq/compcert_lib compcert.lib -R /home/yangfp/CAV/gt-qcp210-audit-20261126/QCP/Rocq/auxlibs AUXLib -Q /home/yangfp/CAV/gt-qcp210-audit-20261126/QCP/Rocq/examples SimpleC.EE -R /home/yangfp/CAV/gt-qcp210-audit-20261126/QCP/Rocq/stdlib SimpleC.StdLib -R /home/yangfp/CAV/gt-qcp210-audit-20261126/QCP/Rocq/StrategyLib SimpleC.StrategyLib -R /home/yangfp/CAV/gt-qcp210-audit-20261126/QCP/Rocq/Common SimpleC.Common -R /home/yangfp/CAV/gt-qcp210-audit-20261126/QCP/Rocq/fixedpoints FP -R /home/yangfp/CAV/gt-qcp210-audit-20261126/QCP/Rocq/MonadLib MonadLib -R /home/yangfp/CAV/gt-qcp210-audit-20261126/QCP/Rocq/listlib ListLib -R /home/yangfp/CAV/gt-qcp210-audit-20261126/QCP/Rocq/MaxMinLib MaxMinLib -R /home/yangfp/CAV/gt-qcp210-audit-20261126/QCP/Rocq/GraphLib GraphLib -R /home/yangfp/CAV/gt-qcp210-audit-20261126/QCP/Rocq/SumLib SumLib -R /home/yangfp/CAV/gt-qcp210-audit-20261126/QCP/Rocq/tracelib TraceLib -R /home/yangfp/CAV/gt-qcp210-audit-20261126/QCP/Rocq/coq-record-update/src RecordUpdate -Q /home/yangfp/CAV/gt-qcp210-audit-20261126/QCP/Rocq/algorithms Algorithms -R /home/yangfp/CAV/gt-qcp210-audit-20261126/QCP/Rocq/examples/CAV/ground_truth_p121_solutions SimpleC.EE.CAV.ground_truth_p121_solutions p121_solutions_goal.v
+rc=0 elapsed=5.34s
+[OK] goal
+$ /home/yangfp/.opam/qcp-8.20/bin/coqc -R /home/yangfp/CAV/gt-qcp210-audit-20261126/QCP/Rocq/flocq/src Flocq -R /home/yangfp/CAV/gt-qcp210-audit-20261126/QCP/Rocq/SeparationLogic SimpleC.SL -R /home/yangfp/CAV/gt-qcp210-audit-20261126/QCP/Rocq/unifysl Logic -R /home/yangfp/CAV/gt-qcp210-audit-20261126/QCP/Rocq/sets SetsClass -R /home/yangfp/CAV/gt-qcp210-audit-20261126/QCP/Rocq/compcert_lib compcert.lib -R /home/yangfp/CAV/gt-qcp210-audit-20261126/QCP/Rocq/auxlibs AUXLib -Q /home/yangfp/CAV/gt-qcp210-audit-20261126/QCP/Rocq/examples SimpleC.EE -R /home/yangfp/CAV/gt-qcp210-audit-20261126/QCP/Rocq/stdlib SimpleC.StdLib -R /home/yangfp/CAV/gt-qcp210-audit-20261126/QCP/Rocq/StrategyLib SimpleC.StrategyLib -R /home/yangfp/CAV/gt-qcp210-audit-20261126/QCP/Rocq/Common SimpleC.Common -R /home/yangfp/CAV/gt-qcp210-audit-20261126/QCP/Rocq/fixedpoints FP -R /home/yangfp/CAV/gt-qcp210-audit-20261126/QCP/Rocq/MonadLib MonadLib -R /home/yangfp/CAV/gt-qcp210-audit-20261126/QCP/Rocq/listlib ListLib -R /home/yangfp/CAV/gt-qcp210-audit-20261126/QCP/Rocq/MaxMinLib MaxMinLib -R /home/yangfp/CAV/gt-qcp210-audit-20261126/QCP/Rocq/GraphLib GraphLib -R /home/yangfp/CAV/gt-qcp210-audit-20261126/QCP/Rocq/SumLib SumLib -R /home/yangfp/CAV/gt-qcp210-audit-20261126/QCP/Rocq/tracelib TraceLib -R /home/yangfp/CAV/gt-qcp210-audit-20261126/QCP/Rocq/coq-record-update/src RecordUpdate -Q /home/yangfp/CAV/gt-qcp210-audit-20261126/QCP/Rocq/algorithms Algorithms -R /home/yangfp/CAV/gt-qcp210-audit-20261126/QCP/Rocq/examples/CAV/ground_truth_p121_solutions SimpleC.EE.CAV.ground_truth_p121_solutions p121_solutions_proof_auto.v
+rc=0 elapsed=4.68s
+[OK] proof_auto
+$ /home/yangfp/.opam/qcp-8.20/bin/coqc -R /home/yangfp/CAV/gt-qcp210-audit-20261126/QCP/Rocq/flocq/src Flocq -R /home/yangfp/CAV/gt-qcp210-audit-20261126/QCP/Rocq/SeparationLogic SimpleC.SL -R /home/yangfp/CAV/gt-qcp210-audit-20261126/QCP/Rocq/unifysl Logic -R /home/yangfp/CAV/gt-qcp210-audit-20261126/QCP/Rocq/sets SetsClass -R /home/yangfp/CAV/gt-qcp210-audit-20261126/QCP/Rocq/compcert_lib compcert.lib -R /home/yangfp/CAV/gt-qcp210-audit-20261126/QCP/Rocq/auxlibs AUXLib -Q /home/yangfp/CAV/gt-qcp210-audit-20261126/QCP/Rocq/examples SimpleC.EE -R /home/yangfp/CAV/gt-qcp210-audit-20261126/QCP/Rocq/stdlib SimpleC.StdLib -R /home/yangfp/CAV/gt-qcp210-audit-20261126/QCP/Rocq/StrategyLib SimpleC.StrategyLib -R /home/yangfp/CAV/gt-qcp210-audit-20261126/QCP/Rocq/Common SimpleC.Common -R /home/yangfp/CAV/gt-qcp210-audit-20261126/QCP/Rocq/fixedpoints FP -R /home/yangfp/CAV/gt-qcp210-audit-20261126/QCP/Rocq/MonadLib MonadLib -R /home/yangfp/CAV/gt-qcp210-audit-20261126/QCP/Rocq/listlib ListLib -R /home/yangfp/CAV/gt-qcp210-audit-20261126/QCP/Rocq/MaxMinLib MaxMinLib -R /home/yangfp/CAV/gt-qcp210-audit-20261126/QCP/Rocq/GraphLib GraphLib -R /home/yangfp/CAV/gt-qcp210-audit-20261126/QCP/Rocq/SumLib SumLib -R /home/yangfp/CAV/gt-qcp210-audit-20261126/QCP/Rocq/tracelib TraceLib -R /home/yangfp/CAV/gt-qcp210-audit-20261126/QCP/Rocq/coq-record-update/src RecordUpdate -Q /home/yangfp/CAV/gt-qcp210-audit-20261126/QCP/Rocq/algorithms Algorithms -R /home/yangfp/CAV/gt-qcp210-audit-20261126/QCP/Rocq/examples/CAV/ground_truth_p121_solutions SimpleC.EE.CAV.ground_truth_p121_solutions p121_solutions_proof_manual.v
+rc=0 elapsed=6.76s
+[OK] proof_manual
+$ /home/yangfp/.opam/qcp-8.20/bin/coqc -R /home/yangfp/CAV/gt-qcp210-audit-20261126/QCP/Rocq/flocq/src Flocq -R /home/yangfp/CAV/gt-qcp210-audit-20261126/QCP/Rocq/SeparationLogic SimpleC.SL -R /home/yangfp/CAV/gt-qcp210-audit-20261126/QCP/Rocq/unifysl Logic -R /home/yangfp/CAV/gt-qcp210-audit-20261126/QCP/Rocq/sets SetsClass -R /home/yangfp/CAV/gt-qcp210-audit-20261126/QCP/Rocq/compcert_lib compcert.lib -R /home/yangfp/CAV/gt-qcp210-audit-20261126/QCP/Rocq/auxlibs AUXLib -Q /home/yangfp/CAV/gt-qcp210-audit-20261126/QCP/Rocq/examples SimpleC.EE -R /home/yangfp/CAV/gt-qcp210-audit-20261126/QCP/Rocq/stdlib SimpleC.StdLib -R /home/yangfp/CAV/gt-qcp210-audit-20261126/QCP/Rocq/StrategyLib SimpleC.StrategyLib -R /home/yangfp/CAV/gt-qcp210-audit-20261126/QCP/Rocq/Common SimpleC.Common -R /home/yangfp/CAV/gt-qcp210-audit-20261126/QCP/Rocq/fixedpoints FP -R /home/yangfp/CAV/gt-qcp210-audit-20261126/QCP/Rocq/MonadLib MonadLib -R /home/yangfp/CAV/gt-qcp210-audit-20261126/QCP/Rocq/listlib ListLib -R /home/yangfp/CAV/gt-qcp210-audit-20261126/QCP/Rocq/MaxMinLib MaxMinLib -R /home/yangfp/CAV/gt-qcp210-audit-20261126/QCP/Rocq/GraphLib GraphLib -R /home/yangfp/CAV/gt-qcp210-audit-20261126/QCP/Rocq/SumLib SumLib -R /home/yangfp/CAV/gt-qcp210-audit-20261126/QCP/Rocq/tracelib TraceLib -R /home/yangfp/CAV/gt-qcp210-audit-20261126/QCP/Rocq/coq-record-update/src RecordUpdate -Q /home/yangfp/CAV/gt-qcp210-audit-20261126/QCP/Rocq/algorithms Algorithms -R /home/yangfp/CAV/gt-qcp210-audit-20261126/QCP/Rocq/examples/CAV/ground_truth_p121_solutions SimpleC.EE.CAV.ground_truth_p121_solutions p121_solutions_goal_check.v
+rc=0 elapsed=3.92s
+[OK] goal_check

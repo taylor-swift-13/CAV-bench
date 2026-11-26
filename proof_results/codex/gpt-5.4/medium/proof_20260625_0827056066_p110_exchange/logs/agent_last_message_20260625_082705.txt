@@ -1,0 +1,5 @@
+Proof stage completed successfully. `symexec` was run exactly once, I proved all 9 manual witness obligations in [p110_exchange_proof_manual.v](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/proof_20260625_0827056066_p110_exchange/p110_exchange_proof_manual.v), and then ran the full final-check compile order: `deps -> goal -> proof_auto -> proof_manual -> goal_check`, all passing.
+
+The staged C stayed unchanged. I also wrote the case logs to [issues.md](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/proof_20260625_0827056066_p110_exchange/logs/issues.md) and [metrics.md](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/proof_20260625_0827056066_p110_exchange/logs/metrics.md), and removed the case-local `.aux` files. The only remaining `Admitted`/`Axiom` occurrences are the expected generated ones in `p110_exchange_proof_auto.v` and `p110_exchange_goal.v`.
+
+Final Result: Success

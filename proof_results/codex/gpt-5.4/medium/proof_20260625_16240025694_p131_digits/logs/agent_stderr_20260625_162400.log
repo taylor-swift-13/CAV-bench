@@ -1,0 +1,10 @@
+2026-06-25T08:27:10.273254Z ERROR codex_models_manager::manager: failed to refresh available models: timeout waiting for child process to exit
+2026-06-25T08:34:58.822478Z ERROR codex_core::tools::router: error=apply_patch verification failed: Failed to find expected lines in /tmp/p131_digits_test.v:
+Lemma fuel_irrelevant :
+  forall fuel n prod has,
+    0 <= n ->
+    n <= Z.of_nat fuel ->
+    tail_odd_prod_fuel fuel n prod has = digits_state n prod has.
+Proof.
+Admitted.
+Qed.

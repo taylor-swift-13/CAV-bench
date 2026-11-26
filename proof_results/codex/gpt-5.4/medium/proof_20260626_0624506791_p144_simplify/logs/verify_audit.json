@@ -1,0 +1,176 @@
+{
+  "ok": false,
+  "workspace": "/home/yangfp/CAV/C/CAV/output/proof_20260626_0624506791_p144_simplify",
+  "case": "proof_20260626_0624506791_p144_simplify",
+  "inputs": {
+    "input_c": "/home/yangfp/CAV/C/CAV/annotated_input/humaneval/p144_simplify.c",
+    "input_v": "/home/yangfp/CAV/C/CAV/annotated_input/humaneval/p144_simplify.v",
+    "annotated_c": "/home/yangfp/CAV/C/CAV/annotated/proof_20260626_0624506791_p144_simplify.c"
+  },
+  "summary": {
+    "findings": 15,
+    "errors": 13,
+    "warnings": 2,
+    "groups": {
+      "import_review": 2,
+      "proof_bypass": 13
+    },
+    "categories": {
+      "forbidden_import": 2,
+      "proof_stub": 13
+    },
+    "ok": false
+  },
+  "findings": [
+    {
+      "case": "proof_20260626_0624506791_p144_simplify",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/C/CAV/output/proof_20260626_0624506791_p144_simplify/coq/generated/p144_simplify_proof_manual.v",
+      "line": 130,
+      "snippet": "Proof. Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "proof_20260626_0624506791_p144_simplify",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/C/CAV/output/proof_20260626_0624506791_p144_simplify/coq/generated/p144_simplify_proof_manual.v",
+      "line": 133,
+      "snippet": "Proof. Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "proof_20260626_0624506791_p144_simplify",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/C/CAV/output/proof_20260626_0624506791_p144_simplify/coq/generated/p144_simplify_proof_manual.v",
+      "line": 136,
+      "snippet": "Proof. Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "proof_20260626_0624506791_p144_simplify",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/C/CAV/output/proof_20260626_0624506791_p144_simplify/coq/generated/p144_simplify_proof_manual.v",
+      "line": 139,
+      "snippet": "Proof. Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "proof_20260626_0624506791_p144_simplify",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/C/CAV/output/proof_20260626_0624506791_p144_simplify/coq/generated/p144_simplify_proof_manual.v",
+      "line": 142,
+      "snippet": "Proof. Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "proof_20260626_0624506791_p144_simplify",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/C/CAV/output/proof_20260626_0624506791_p144_simplify/coq/generated/p144_simplify_proof_manual.v",
+      "line": 145,
+      "snippet": "Proof. Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "proof_20260626_0624506791_p144_simplify",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/C/CAV/output/proof_20260626_0624506791_p144_simplify/coq/generated/p144_simplify_proof_manual.v",
+      "line": 148,
+      "snippet": "Proof. Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "proof_20260626_0624506791_p144_simplify",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/C/CAV/output/proof_20260626_0624506791_p144_simplify/coq/generated/p144_simplify_proof_manual.v",
+      "line": 151,
+      "snippet": "Proof. Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "proof_20260626_0624506791_p144_simplify",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/C/CAV/output/proof_20260626_0624506791_p144_simplify/coq/generated/p144_simplify_proof_manual.v",
+      "line": 154,
+      "snippet": "Proof. Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "proof_20260626_0624506791_p144_simplify",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/C/CAV/output/proof_20260626_0624506791_p144_simplify/coq/generated/p144_simplify_proof_manual.v",
+      "line": 157,
+      "snippet": "Proof. Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "proof_20260626_0624506791_p144_simplify",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/C/CAV/output/proof_20260626_0624506791_p144_simplify/coq/generated/p144_simplify_proof_manual.v",
+      "line": 160,
+      "snippet": "Proof. Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "proof_20260626_0624506791_p144_simplify",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/C/CAV/output/proof_20260626_0624506791_p144_simplify/coq/generated/p144_simplify_proof_manual.v",
+      "line": 163,
+      "snippet": "Proof. Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "proof_20260626_0624506791_p144_simplify",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/C/CAV/output/proof_20260626_0624506791_p144_simplify/coq/generated/p144_simplify_proof_manual.v",
+      "line": 166,
+      "snippet": "Proof. Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "proof_20260626_0624506791_p144_simplify",
+      "group": "import_review",
+      "category": "forbidden_import",
+      "severity": "warning",
+      "file": "/home/yangfp/CAV/C/CAV/output/proof_20260626_0624506791_p144_simplify/coq/generated/p144_simplify_proof_manual.v",
+      "line": 20,
+      "snippet": "Require Import string_bridge.",
+      "message": "Import `string_bridge` is outside the known QCP/Coq library set; confirm it is not used to smuggle in an assumption."
+    },
+    {
+      "case": "proof_20260626_0624506791_p144_simplify",
+      "group": "import_review",
+      "category": "forbidden_import",
+      "severity": "warning",
+      "file": "/home/yangfp/CAV/C/CAV/output/proof_20260626_0624506791_p144_simplify/coq/generated/p144_simplify_proof_manual.v",
+      "line": 21,
+      "snippet": "Require Import p144_simplify.",
+      "message": "Import `p144_simplify` is outside the known QCP/Coq library set; confirm it is not used to smuggle in an assumption."
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+Created the contract C file at [p157_right_angle_triangle.c](/home/yangfp/CAV/2.0.4/CAV-bench/mid/humaneval/p157_right_angle_triangle.c:1) and updated the task logs at [issues.md](/home/yangfp/CAV/2.0.4/CAV-bench/pipeline_results/codex/gpt-5.4/medium/contract_20260717_102611c_p157_right_angle_triangle/logs/issues.md:1) and [metrics.md](/home/yangfp/CAV/2.0.4/CAV-bench/pipeline_results/codex/gpt-5.4/medium/contract_20260717_102611c_p157_right_angle_triangle/logs/metrics.md:1).
+
+The contract uses direct `fp32_*` semantics for the three Pythagorean checks and avoids a companion `.v` by stating the full functional effect inline. I also repaired the raw sketch’s `abs(...)` misuse on float expressions by rewriting the implementation to the intended epsilon-window test and recorded that in the log.
+
+Validation status is partial: `cc -fsyntax-only -IQCP_examples/QCP_demos_LLM ../mid/humaneval/p157_right_angle_triangle.c` passed, but the official `check_spec_wellformed` gate could not be run because `check_spec_wellformed` is not installed in this shell.

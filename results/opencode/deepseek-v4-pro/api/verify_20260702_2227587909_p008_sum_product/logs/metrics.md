@@ -1,0 +1,31 @@
+# Verify Metrics
+
+- Stage: `verify`
+- Status: `Fail`
+- Attempts: `1`
+- Last agent exit code: `124`
+- Start time: `2026-07-02 22:27:58 +0800`
+- End time: `2026-07-02 23:58:08 +0800`
+- Wall-clock time (seconds): `5410.42`
+- Agent: `opencode`
+- Model: `deepseek-v4-pro`
+- Reasoning effort: `api`
+- Input C: `/home/yangfp/CAV/C/CAV-bench/input/humaneval/p008_sum_product.c`
+- Input V: `/home/yangfp/CAV/C/CAV-bench/input/humaneval/p008_sum_product.v`
+- Annotated C snapshot: `/home/yangfp/CAV/C/CAV-bench/results/opencode/deepseek-v4-pro/api/verify_20260702_2227587909_p008_sum_product/annotated/verify_20260702_2227587909_p008_sum_product.c`
+- Annotated C global cleanup: `deleted /home/yangfp/CAV/C/CAV-bench/annotated/verify_20260702_2227587909_p008_sum_product.c`
+- Prompt file: `/home/yangfp/CAV/C/CAV-bench/results/opencode/deepseek-v4-pro/api/verify_20260702_2227587909_p008_sum_product/logs/agent_prompt_20260702_222758.txt`
+- Agent stdout: `/home/yangfp/CAV/C/CAV-bench/results/opencode/deepseek-v4-pro/api/verify_20260702_2227587909_p008_sum_product/logs/agent_stdout_20260702_222758.jsonl`
+- Agent stdout timeline: `/home/yangfp/CAV/C/CAV-bench/results/opencode/deepseek-v4-pro/api/verify_20260702_2227587909_p008_sum_product/logs/agent_stdout_20260702_222758.jsonl.timeline.tsv`
+- Agent stderr: `/home/yangfp/CAV/C/CAV-bench/results/opencode/deepseek-v4-pro/api/verify_20260702_2227587909_p008_sum_product/logs/agent_stderr_20260702_222758.log`
+- Agent last message: `/home/yangfp/CAV/C/CAV-bench/results/opencode/deepseek-v4-pro/api/verify_20260702_2227587909_p008_sum_product/logs/agent_last_message_20260702_222758.txt`
+- Agent CLI input_tokens: `46473598`
+- Agent CLI output_tokens: `156137`
+- Agent CLI total_tokens: `46702435`
+- Agent CLI reasoning_output_tokens: `72700`
+- Agent CLI uncached_input_tokens: `1177470`
+- Agent CLI cached_input_tokens: `45296128`
+- Agent CLI cache_creation_input_tokens: `0`
+- Agent CLI opencode_usage_events: `266`
+- Experience updates: none
+Final Result: Fail

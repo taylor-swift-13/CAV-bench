@@ -1,0 +1,17 @@
+Implemented and verified the case in the active QCP mirror.
+
+Changed:
+- `QCP_examples/CAV/verify_20260701_0353181865_p152_compare/verify_20260701_0353181865_p152_compare.c`
+- `SeparationLogic/examples/CAV/verify_20260701_0353181865_p152_compare/p152_compare_proof_manual.v`
+- `SeparationLogic/examples/CAV/verify_20260701_0353181865_p152_compare/logs/issues.md`
+- `SeparationLogic/examples/CAV/verify_20260701_0353181865_p152_compare/logs/metrics.md`
+
+Verification passed:
+- final symexec passed
+- final ordered `coqc` sequence passed: dep, goal, proof_auto, proof_manual, goal_check
+- official manual proof has no `Admitted`, no extra `Axiom`, and no top-level helper definitions
+- Coq side products and scratch proof files were cleaned
+
+One cleanup note: `logs/.tmp` contains sandbox-owned synthetic mount dirs (`.agents` / `.codex`) that were device-busy and could not be removed from inside this running sandbox. They are not proof or case artifacts.
+
+Final Result: Success

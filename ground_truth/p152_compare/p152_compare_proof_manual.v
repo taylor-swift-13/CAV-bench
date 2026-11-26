@@ -26,6 +26,9 @@ Local Open Scope list_scope.
 
 (* Proof helpers moved from p152_compare.v so public contract files expose definitions only. *)
 
+Require Import gt_qcp210_compat.
+Ltac pre_process ::= gt_pre_process.
+
 Lemma compare_list_length : forall game guess,
   length game = length guess ->
   length (compare_list game guess) = length game.

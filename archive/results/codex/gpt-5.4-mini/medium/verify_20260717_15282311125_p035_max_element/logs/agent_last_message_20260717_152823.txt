@@ -1,0 +1,15 @@
+Case is ready for runner acceptance.
+
+- Added the missing loop invariant in [verify_20260717_15282311125_p035_max_element.c](/home/yangfp/CAV/2.0.4/CAV-bench/QualifiedCProgramming/QCP_examples/CAV/verify_20260717_15282311125_p035_max_element/verify_20260717_15282311125_p035_max_element.c)
+- Verified the full QCP sequence passed:
+  - symexec
+  - deps
+  - goal
+  - proof_auto
+  - proof_manual
+  - goal_check
+- Wrote logs to:
+  - [issues.md](/home/yangfp/CAV/2.0.4/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260717_15282311125_p035_max_element/logs/issues.md)
+  - [metrics.md](/home/yangfp/CAV/2.0.4/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260717_15282311125_p035_max_element/logs/metrics.md)
+
+Final Result: Success

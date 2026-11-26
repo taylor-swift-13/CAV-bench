@@ -1,0 +1,537 @@
+acquired QCP mirror lock: /home/yangfp/CAV/DLC/CAV/QualifiedCProgramming/SeparationLogic/_cav_locks/verify_20260628_0738505021_p029_filter_by_prefix
+
+staged annotated C: /home/yangfp/CAV/DLC/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260628_0738505021_p029_filter_by_prefix/verify_20260628_0738505021_p029_filter_by_prefix.c <- /home/yangfp/CAV/DLC/CAV/annotated/verify_20260628_0738505021_p029_filter_by_prefix.c
+
+staged input header: /home/yangfp/CAV/DLC/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260628_0738505021_p029_filter_by_prefix/char_array_def.h <- /home/yangfp/CAV/DLC/CAV/input/humaneval/char_array_def.h
+
+staged input header: /home/yangfp/CAV/DLC/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260628_0738505021_p029_filter_by_prefix/int_array_def.h <- /home/yangfp/CAV/DLC/CAV/input/humaneval/int_array_def.h
+
+staged input header: /home/yangfp/CAV/DLC/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260628_0738505021_p029_filter_by_prefix/int_ptr_array2_def.h <- /home/yangfp/CAV/DLC/CAV/input/humaneval/int_ptr_array2_def.h
+
+staged input header: /home/yangfp/CAV/DLC/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260628_0738505021_p029_filter_by_prefix/long_array_def.h <- /home/yangfp/CAV/DLC/CAV/input/humaneval/long_array_def.h
+
+staged input header: /home/yangfp/CAV/DLC/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260628_0738505021_p029_filter_by_prefix/ptr_array2_def.h <- /home/yangfp/CAV/DLC/CAV/input/humaneval/ptr_array2_def.h
+
+staged input header: /home/yangfp/CAV/DLC/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260628_0738505021_p029_filter_by_prefix/string.h <- /home/yangfp/CAV/DLC/CAV/input/humaneval/string.h
+
+staged input header: /home/yangfp/CAV/DLC/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260628_0738505021_p029_filter_by_prefix/verification_list.h <- /home/yangfp/CAV/DLC/CAV/input/humaneval/verification_list.h
+
+staged input header: /home/yangfp/CAV/DLC/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260628_0738505021_p029_filter_by_prefix/verification_stdlib.h <- /home/yangfp/CAV/DLC/CAV/input/humaneval/verification_stdlib.h
+
+staged read-only bare spec dep: /home/yangfp/CAV/DLC/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260628_0738505021_p029_filter_by_prefix/deps/p029_filter_by_prefix.v <- /home/yangfp/CAV/DLC/CAV/input/humaneval/p029_filter_by_prefix.v
+
+staged proof_manual: /home/yangfp/CAV/DLC/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260628_0738505021_p029_filter_by_prefix/p029_filter_by_prefix_proof_manual.v <- /home/yangfp/CAV/DLC/CAV/output/verify_20260628_0738505021_p029_filter_by_prefix/coq/generated/p029_filter_by_prefix_proof_manual.v
+
+$ /home/yangfp/CAV/DLC/CAV/QualifiedCProgramming/linux-binary/symexec --goal-file=SeparationLogic/examples/CAV/verify_20260628_0738505021_p029_filter_by_prefix/p029_filter_by_prefix_goal.v --proof-auto-file=SeparationLogic/examples/CAV/verify_20260628_0738505021_p029_filter_by_prefix/p029_filter_by_prefix_proof_auto.v --proof-manual-file=SeparationLogic/examples/CAV/verify_20260628_0738505021_p029_filter_by_prefix/p029_filter_by_prefix_proof_manual.v --coq-logic-path=SimpleC.EE.CAV.verify_20260628_0738505021_p029_filter_by_prefix -IQCP_examples/stdlib/ -slp QCP_examples/stdlib/ SimpleC.StdLib -IQCP_examples/QCP_demos_LLM/ -slp QCP_examples/QCP_demos_LLM/ SimpleC.EE.QCP_demos_LLM --input-file=QCP_examples/CAV/verify_20260628_0738505021_p029_filter_by_prefix/verify_20260628_0738505021_p029_filter_by_prefix.c --no-exec-info
+rc=1
+Start to symbolic execution on program : QCP_examples/CAV/verify_20260628_0738505021_p029_filter_by_prefix/verify_20260628_0738505021_p029_filter_by_prefix.c
+Start to parse strategies file ptr_array2
+File Path: /home/yangfp/CAV/DLC/CAV/QualifiedCProgramming/QCP_examples/QCP_demos_LLM/ptr_array2.strategies
+Finish parsing strategies file ptr_array2
+Start to parse strategies file char_array
+File Path: /home/yangfp/CAV/DLC/CAV/QualifiedCProgramming/QCP_examples/QCP_demos_LLM/char_array.strategies
+Finish parsing strategies file char_array
+Start to parse strategies file string
+File Path: /home/yangfp/CAV/DLC/CAV/QualifiedCProgramming/QCP_examples/stdlib/string.strategies
+Finish parsing strategies file string
+Start to parse function declaration of function strlen
+Start to parse function declaration of function memcpy
+Start to parse function declaration of function memmove
+Start to parse function declaration of function memset
+Start to parse function declaration of function memchr
+Start to parse function declaration of function strchr
+Start to parse function declaration of function strstr
+Start to parse function declaration of function strcmp
+Start to parse function declaration of function strncmp
+Start to parse function declaration of function strcpy
+Start to parse function declaration of function strncpy
+Start to parse function declaration of function strcat
+Start to parse function declaration of function strncat
+Start to parse function declaration of function malloc_str_array_struct
+Start to parse function declaration of function malloc_char_ptr_array
+Symbolic Execution into function filter_by_prefix
+-----------This is the assertion that Partial Solve Failed-----------
+=============================================================================================
+Try to solve entailment with scope: core 
+try to find scope:core
+Get scope :core (0x615caa726da0)
+---------------------------------------------------------------------------------------------
+Goal:
+@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@Begin@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+branch name : NULL
+next branch name : NULL
+spec name : NULL
+EX output_ptrs_642 output_rows_641 output_size_654_value data_653_value out_652_value cmp_v_644 row_ptr_643 plen_647_value strings_size_646_value i_645_value 
+PROP[
+  0  <= i_645_value;
+ i_645_value < strings_size_646_value;
+  0  <= strings_size_646_value;
+ strings_size_646_value <=  100 ;
+ rows_well_formed_29_508(rows_540_free, strings_size_646_value);
+ valid_string_91(prefix_l_539_free);
+  0  <= plen_647_value;
+ plen_647_value == string_length(prefix_l_539_free);
+ string_length(prefix_l_539_free) < INT_MAX;
+ problem_29_pre_z_506(rows_540_free);
+ Zlength(list_4(Z_1 ), rows_540_free) == strings_size_646_value;
+ Znth(list_4(Z_1 ), i_645_value, rows_540_free, nil(Z_1)) == c_string(row_payload_z_29(Znth(list_4(Z_1 ), i_645_value, rows_540_free, nil(Z_1))));
+ valid_string_91(row_payload_z_29(Znth(list_4(Z_1 ), i_645_value, rows_540_free, nil(Z_1))));
+ row_len_z_29(Znth(list_4(Z_1 ), i_645_value, rows_540_free, nil(Z_1))) < INT_MAX;
+ out_652_value !=  0 ;
+ data_653_value !=  0 ;
+ output_size_654_value == Zlength(list_4(Z_1 ), output_rows_641);
+ output_size_654_value == Zlength(Z_1, output_ptrs_642);
+  0  <= output_size_654_value;
+ output_size_654_value <= i_645_value;
+ filter_prefix_state_29_512(rows_540_free, prefix_l_539_free, i_645_value, output_rows_641) ]
+LOCAL[
+  Temp i i_579_addr;
+  Temp cur cur_576_addr;
+  Temp cmp cmp_573_addr;
+  Temp output_size output_size_570_addr;
+  Temp data data_567_addr;
+  Temp out out_559_addr;
+  Temp plen plen_552_addr;
+  Temp strings strings_538_addr;
+  Temp strings_size strings_size_535_addr;
+  Temp prefix prefix_532_addr ]
+SEP[
+ store ( i_579_addr , i_645_value , signed int );
+ store ( strings_size_535_addr , strings_size_646_value , signed int );
+ store ( plen_552_addr , plen_647_value , signed int );
+ store ( strings_538_addr , strings_537_pre , signed I8** );
+ store ( prefix_532_addr , prefix_531_pre , signed I8* );
+ store ( cur_576_addr , row_ptr_643 , signed I8* );
+ store ( cmp_573_addr , cmp_v_644 , signed int );
+ store ( out_559_addr , out_652_value , struct <anonymous struct>* );
+ store ( data_567_addr , data_653_value , signed I8** );
+ store ( output_size_570_addr , output_size_654_value , signed int );
+ store ( &(out_652_value->data) , data_653_value , signed I8** );
+ store ( &(out_652_value->size) ,  0  , signed int );
+ CharPtrArray2.missing_i (strings_537_pre, strings_size_646_value, i_645_value, row_ptr_643, rows_540_free);
+ store ( (strings_537_pre + (i_645_value * (Size_of signed I8*))) , row_ptr_643 , signed I8* );
+ store_string (row_ptr_643, row_payload_z_29(Znth(list_4(Z_1 ), i_645_value, rows_540_free, nil(Z_1))));
+ store_string (prefix_531_pre, prefix_l_539_free);
+ PtrArray.seg (data_653_value,  0 , output_size_654_value, output_ptrs_642);
+ PtrArray.undef_seg (data_653_value, output_size_654_value, strings_size_646_value) ]
+|--
+branch name : NULL
+next branch name : NULL
+spec name : NULL
+EX output_size_701_value data_702_value out_703_value plen_704_value strings_size_705_value i_706_value output_rows_707_free output_ptrs_708_free row_ptr_709_free cmp_v_710_free 
+PROP[
+  0  <= i_706_value;
+ i_706_value < strings_size_705_value;
+  0  <= strings_size_705_value;
+ strings_size_705_value <=  100 ;
+ rows_well_formed_29_508(rows_540_free, strings_size_705_value);
+ valid_string_91(prefix_l_539_free);
+  0  <= plen_704_value;
+ plen_704_value == string_length(prefix_l_539_free);
+ string_length(prefix_l_539_free) < INT_MAX;
+ problem_29_pre_z_506(rows_540_free);
+ Zlength(list_4(Z_1 ), rows_540_free) == strings_size_705_value;
+ Znth(list_4(Z_1 ), i_706_value, rows_540_free, nil(Z_1)) == c_string(row_payload_z_29(Znth(list_4(Z_1 ), i_706_value, rows_540_free, nil(Z_1))));
+ valid_string_91(row_payload_z_29(Znth(list_4(Z_1 ), i_706_value, rows_540_free, nil(Z_1))));
+ row_len_z_29(Znth(list_4(Z_1 ), i_706_value, rows_540_free, nil(Z_1))) < INT_MAX;
+ out_703_value !=  0 ;
+ data_702_value !=  0 ;
+ output_size_701_value == Zlength(list_4(Z_1 ), output_rows_707_free);
+ output_size_701_value == Zlength(Z_1, output_ptrs_708_free);
+  0  <= output_size_701_value;
+ output_size_701_value <= i_706_value;
+ filter_prefix_state_29_512(rows_540_free, prefix_l_539_free, i_706_value, output_rows_707_free) ]
+LOCAL[]
+SEP[
+ store ( i_579_addr , i_706_value , signed int );
+ store ( strings_size_535_addr , strings_size_705_value , signed int );
+ store ( plen_552_addr , plen_704_value , signed int );
+ store ( strings_538_addr , strings_537_pre , signed I8** );
+ store ( prefix_532_addr , prefix_531_pre , signed I8* );
+ store ( cur_576_addr , row_ptr_709_free , signed I8* );
+ store ( cmp_573_addr , cmp_v_710_free , signed int );
+ store ( out_559_addr , out_703_value , struct <anonymous struct>* );
+ store ( data_567_addr , data_702_value , signed I8** );
+ store ( output_size_570_addr , output_size_701_value , signed int );
+ store ( &(out_703_value->data) , data_702_value , signed I8** );
+ store ( &(out_703_value->size) ,  0  , signed int );
+ CharPtrArray2.missing_i (strings_537_pre, strings_size_705_value, i_706_value, row_ptr_709_free, rows_540_free);
+ store ( (strings_537_pre + (i_706_value * (Size_of signed I8*))) , row_ptr_709_free , signed I8* );
+ store_string (row_ptr_709_free, row_payload_z_29(Znth(list_4(Z_1 ), i_706_value, rows_540_free, nil(Z_1))));
+ store_string (prefix_531_pre, prefix_l_539_free);
+ PtrArray.seg (data_702_value,  0 , output_size_701_value, output_ptrs_708_free);
+ PtrArray.undef_seg (data_702_value, output_size_701_value, strings_size_705_value) ]
+@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@End@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+applying rule (builtin/common.strategies, 6)
+applying rule (builtin/common.strategies, 6)
+applying rule (builtin/common.strategies, 6)
+applying rule (builtin/common.strategies, 6)
+applying rule (builtin/common.strategies, 1)
+applying rule (builtin/common.strategies, 6)
+applying rule (builtin/common.strategies, 1)
+applying rule (builtin/common.strategies, 6)
+applying rule (builtin/common.strategies, 6)
+applying rule (builtin/common.strategies, 6)
+applying rule (builtin/common.strategies, 6)
+applying rule (builtin/common.strategies, 6)
+applying rule (string, 1)
+applying rule (char_array, 6)
+applying rule (string, 1)
+applying rule (char_array, 6)
+applying rule (string, 2)
+applying rule (string, 2)
+applying rule (char_array, 4)
+applying rule (builtin/common.strategies, 1)
+applying rule (builtin/common.strategies, 3)
+applying rule (builtin/common.strategies, 1)
+applying rule (builtin/common.strategies, 6)
+applying rule (builtin/common.strategies, 3)
+applying rule (builtin/common.strategies, 1)
+applying rule (builtin/common.strategies, 6)
+applying rule (builtin/common.strategies, 3)
+applying rule (builtin/common.strategies, 1)
+applying rule (builtin/common.strategies, 6)
+applying rule (builtin/common.strategies, 1)
+applying rule (builtin/common.strategies, 3)
+applying rule (builtin/common.strategies, 1)
+applying rule (builtin/common.strategies, 6)
+applying rule (builtin/common.strategies, 1)
+applying rule (builtin/common.strategies, 6)
+applying rule (builtin/common.strategies, 1)
+applying rule (builtin/common.strategies, 3)
+applying rule (builtin/common.strategies, 1)
+applying rule (builtin/common.strategies, 6)
+applying rule (builtin/common.strategies, 1)
+applying rule (builtin/common.strategies, 3)
+applying rule (builtin/common.strategies, 1)
+applying rule (builtin/common.strategies, 6)
+applying rule (builtin/common.strategies, 1)
+applying rule (builtin/common.strategies, 3)
+applying rule (builtin/common.strategies, 1)
+applying rule (builtin/common.strategies, 6)
+applying rule (builtin/common.strategies, 1)
+applying rule (builtin/common.strategies, 3)
+applying rule (builtin/common.strategies, 1)
+applying rule (builtin/common.strategies, 6)
+applying rule (builtin/common.strategies, 1)
+applying rule (ptr_array2, 5)
+applying rule (char_array, 4)
+applying rule (builtin/common.strategies, 1)
+applying rule (builtin/common.strategies, 7)
+applying rule (builtin/common.strategies, 7)
+applying rule (builtin/common.strategies, 7)
+applying rule (builtin/common.strategies, 7)
+applying rule (builtin/common.strategies, 7)
+applying rule (builtin/common.strategies, 7)
+applying rule (builtin/common.strategies, 7)
+applying rule (builtin/common.strategies, 7)
+applying rule (builtin/common.strategies, 7)
+applying rule (builtin/common.strategies, 7)
+applying rule (builtin/common.strategies, 7)
+applying rule (builtin/common.strategies, 8)
+applying rule (builtin/common.strategies, 8)
+After applying strategies:
+!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!Begin!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+branch name : NULL
+next branch name : NULL
+spec name : NULL
+EX output_ptrs_642 output_rows_641 output_size_654_value data_653_value out_652_value cmp_v_644 row_ptr_643 plen_647_value strings_size_646_value i_645_value 
+PROP[
+ should_be_equal_100(Z_1, i_645_value, i_645_value);
+ should_be_equal_100(Z_1, strings_size_646_value, strings_size_646_value);
+ should_be_equal_100(Z_1, row_ptr_643, row_ptr_643);
+ should_be_equal_100(Z_1, cmp_v_644, cmp_v_644);
+ should_be_equal_100(Z_1,  0 ,  0 );
+ should_be_equal_100(Z_1, out_652_value, out_652_value);
+ should_be_equal_100(Z_1, data_653_value, data_653_value);
+ should_be_equal_100(Z_1, output_size_654_value, Zlength(list_4(Z_1 ), output_rows_707_free));
+ should_be_equal_100(Z_1, plen_647_value, string_length(prefix_l_539_free));
+  0  <= (string_length(prefix_l_539_free) +  1 );
+  0  <= (string_length(row_payload_z_29(Znth(list_4(Z_1 ), i_645_value, rows_540_free, nil(Z_1)))) +  1 );
+ should_be_equal_100(Z_1, output_size_654_value, output_size_701_value);
+ should_be_equal_100(Z_1, data_653_value, data_702_value);
+ should_be_equal_100(Z_1, out_652_value, out_703_value);
+ should_be_equal_100(Z_1, cmp_v_644, cmp_v_710_free);
+ should_be_equal_100(Z_1, row_ptr_643, row_ptr_709_free);
+ should_be_equal_100(Z_1, prefix_531_pre, prefix_531_pre);
+ should_be_equal_100(Z_1, strings_537_pre, strings_537_pre);
+ should_be_equal_100(Z_1, plen_647_value, plen_704_value);
+ should_be_equal_100(Z_1, strings_size_646_value, strings_size_705_value);
+ should_be_equal_100(Z_1, i_645_value, i_706_value);
+  0  <= i_645_value;
+ i_645_value < strings_size_646_value;
+  0  <= strings_size_646_value;
+ strings_size_646_value <=  100 ;
+ rows_well_formed_29_508(rows_540_free, strings_size_646_value);
+ valid_string_91(prefix_l_539_free);
+  0  <= plen_647_value;
+ plen_647_value == string_length(prefix_l_539_free);
+ string_length(prefix_l_539_free) < INT_MAX;
+ problem_29_pre_z_506(rows_540_free);
+ Zlength(list_4(Z_1 ), rows_540_free) == strings_size_646_value;
+ Znth(list_4(Z_1 ), i_645_value, rows_540_free, nil(Z_1)) == c_string(row_payload_z_29(Znth(list_4(Z_1 ), i_645_value, rows_540_free, nil(Z_1))));
+ valid_string_91(row_payload_z_29(Znth(list_4(Z_1 ), i_645_value, rows_540_free, nil(Z_1))));
+ row_len_z_29(Znth(list_4(Z_1 ), i_645_value, rows_540_free, nil(Z_1))) < INT_MAX;
+ out_652_value !=  0 ;
+ data_653_value !=  0 ;
+ output_size_654_value == Zlength(list_4(Z_1 ), output_rows_641);
+ output_size_654_value == Zlength(Z_1, output_ptrs_642);
+  0  <= output_size_654_value;
+ output_size_654_value <= i_645_value;
+ filter_prefix_state_29_512(rows_540_free, prefix_l_539_free, i_645_value, output_rows_641) ]
+LOCAL[
+  Temp i i_579_addr;
+  Temp cur cur_576_addr;
+  Temp cmp cmp_573_addr;
+  Temp output_size output_size_570_addr;
+  Temp data data_567_addr;
+  Temp out out_559_addr;
+  Temp plen plen_552_addr;
+  Temp strings strings_538_addr;
+  Temp strings_size strings_size_535_addr;
+  Temp prefix prefix_532_addr ]
+SEP[
+ PtrArray.seg (data_653_value,  0 , output_size_654_value, output_ptrs_642);
+ PtrArray.undef_seg (data_653_value, output_size_654_value, strings_size_646_value) ]
+|--
+branch name : NULL
+next branch name : NULL
+spec name : NULL
+EX output_rows_707_free output_ptrs_708_free 
+PROP[
+ output_size_654_value == Zlength(list_4(Z_1 ), output_rows_707_free);
+ plen_647_value == string_length(prefix_l_539_free);
+ output_size_654_value == Zlength(list_4(Z_1 ), output_rows_707_free);
+ plen_647_value == string_length(prefix_l_539_free);
+  0  <= i_645_value;
+ i_645_value < strings_size_646_value;
+  0  <= strings_size_646_value;
+ strings_size_646_value <=  100 ;
+ rows_well_formed_29_508(rows_540_free, strings_size_646_value);
+ valid_string_91(prefix_l_539_free);
+  0  <= string_length(prefix_l_539_free);
+ string_length(prefix_l_539_free) < INT_MAX;
+ problem_29_pre_z_506(rows_540_free);
+ Zlength(list_4(Z_1 ), rows_540_free) == strings_size_646_value;
+ Znth(list_4(Z_1 ), i_645_value, rows_540_free, nil(Z_1)) == c_string(row_payload_z_29(Znth(list_4(Z_1 ), i_645_value, rows_540_free, nil(Z_1))));
+ valid_string_91(row_payload_z_29(Znth(list_4(Z_1 ), i_645_value, rows_540_free, nil(Z_1))));
+ row_len_z_29(Znth(list_4(Z_1 ), i_645_value, rows_540_free, nil(Z_1))) < INT_MAX;
+ out_652_value !=  0 ;
+ data_653_value !=  0 ;
+ Zlength(list_4(Z_1 ), output_rows_707_free) == Zlength(Z_1, output_ptrs_708_free);
+  0  <= Zlength(list_4(Z_1 ), output_rows_707_free);
+ Zlength(list_4(Z_1 ), output_rows_707_free) <= i_645_value;
+ filter_prefix_state_29_512(rows_540_free, prefix_l_539_free, i_645_value, output_rows_707_free) ]
+LOCAL[]
+SEP[
+ PtrArray.seg (data_653_value,  0 , Zlength(list_4(Z_1 ), output_rows_707_free), output_ptrs_708_free);
+ PtrArray.undef_seg (data_653_value, Zlength(list_4(Z_1 ), output_rows_707_free), strings_size_646_value) ]
+!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!End!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+left_added:
+exist_mapping:
+710 -> cmp_v_644
+709 -> row_ptr_643
+708 -> NULL
+707 -> NULL
+706 -> i_645_value
+705 -> strings_size_646_value
+704 -> string_length(prefix_l_539_free)
+703 -> out_652_value
+702 -> data_653_value
+701 -> Zlength(list_4(Z_1 ), output_rows_707_free)
+---------------------------------------------------------------------------------------------
+Before unification:
+branch name : NULL
+next branch name : NULL
+spec name : NULL
+EX output_ptrs_642 output_rows_641 output_size_654_value data_653_value out_652_value cmp_v_644 row_ptr_643 plen_647_value strings_size_646_value i_645_value 
+PROP[
+ should_be_equal_100(Z_1, i_645_value, i_645_value);
+ should_be_equal_100(Z_1, strings_size_646_value, strings_size_646_value);
+ should_be_equal_100(Z_1, row_ptr_643, row_ptr_643);
+ should_be_equal_100(Z_1, cmp_v_644, cmp_v_644);
+ should_be_equal_100(Z_1,  0 ,  0 );
+ should_be_equal_100(Z_1, out_652_value, out_652_value);
+ should_be_equal_100(Z_1, data_653_value, data_653_value);
+ should_be_equal_100(Z_1, output_size_654_value, Zlength(list_4(Z_1 ), output_rows_707_free));
+ should_be_equal_100(Z_1, plen_647_value, string_length(prefix_l_539_free));
+  0  <= (string_length(prefix_l_539_free) +  1 );
+  0  <= (string_length(row_payload_z_29(Znth(list_4(Z_1 ), i_645_value, rows_540_free, nil(Z_1)))) +  1 );
+ should_be_equal_100(Z_1, output_size_654_value, output_size_701_value);
+ should_be_equal_100(Z_1, data_653_value, data_702_value);
+ should_be_equal_100(Z_1, out_652_value, out_703_value);
+ should_be_equal_100(Z_1, cmp_v_644, cmp_v_710_free);
+ should_be_equal_100(Z_1, row_ptr_643, row_ptr_709_free);
+ should_be_equal_100(Z_1, prefix_531_pre, prefix_531_pre);
+ should_be_equal_100(Z_1, strings_537_pre, strings_537_pre);
+ should_be_equal_100(Z_1, plen_647_value, plen_704_value);
+ should_be_equal_100(Z_1, strings_size_646_value, strings_size_705_value);
+ should_be_equal_100(Z_1, i_645_value, i_706_value);
+  0  <= i_645_value;
+ i_645_value < strings_size_646_value;
+  0  <= strings_size_646_value;
+ strings_size_646_value <=  100 ;
+ rows_well_formed_29_508(rows_540_free, strings_size_646_value);
+ valid_string_91(prefix_l_539_free);
+  0  <= plen_647_value;
+ plen_647_value == string_length(prefix_l_539_free);
+ string_length(prefix_l_539_free) < INT_MAX;
+ problem_29_pre_z_506(rows_540_free);
+ Zlength(list_4(Z_1 ), rows_540_free) == strings_size_646_value;
+ Znth(list_4(Z_1 ), i_645_value, rows_540_free, nil(Z_1)) == c_string(row_payload_z_29(Znth(list_4(Z_1 ), i_645_value, rows_540_free, nil(Z_1))));
+ valid_string_91(row_payload_z_29(Znth(list_4(Z_1 ), i_645_value, rows_540_free, nil(Z_1))));
+ row_len_z_29(Znth(list_4(Z_1 ), i_645_value, rows_540_free, nil(Z_1))) < INT_MAX;
+ out_652_value !=  0 ;
+ data_653_value !=  0 ;
+ output_size_654_value == Zlength(list_4(Z_1 ), output_rows_641);
+ output_size_654_value == Zlength(Z_1, output_ptrs_642);
+  0  <= output_size_654_value;
+ output_size_654_value <= i_645_value;
+ filter_prefix_state_29_512(rows_540_free, prefix_l_539_free, i_645_value, output_rows_641) ]
+LOCAL[
+  Temp i i_579_addr;
+  Temp cur cur_576_addr;
+  Temp cmp cmp_573_addr;
+  Temp output_size output_size_570_addr;
+  Temp data data_567_addr;
+  Temp out out_559_addr;
+  Temp plen plen_552_addr;
+  Temp strings strings_538_addr;
+  Temp strings_size strings_size_535_addr;
+  Temp prefix prefix_532_addr ]
+SEP[
+ PtrArray.seg (data_653_value,  0 , output_size_654_value, output_ptrs_642);
+ PtrArray.undef_seg (data_653_value, output_size_654_value, strings_size_646_value) ]
+|--
+branch name : NULL
+next branch name : NULL
+spec name : NULL
+EX output_rows_707_free output_ptrs_708_free 
+PROP[
+ output_size_654_value == Zlength(list_4(Z_1 ), output_rows_707_free);
+ plen_647_value == string_length(prefix_l_539_free);
+ output_size_654_value == Zlength(list_4(Z_1 ), output_rows_707_free);
+ plen_647_value == string_length(prefix_l_539_free);
+  0  <= i_645_value;
+ i_645_value < strings_size_646_value;
+  0  <= strings_size_646_value;
+ strings_size_646_value <=  100 ;
+ rows_well_formed_29_508(rows_540_free, strings_size_646_value);
+ valid_string_91(prefix_l_539_free);
+  0  <= string_length(prefix_l_539_free);
+ string_length(prefix_l_539_free) < INT_MAX;
+ problem_29_pre_z_506(rows_540_free);
+ Zlength(list_4(Z_1 ), rows_540_free) == strings_size_646_value;
+ Znth(list_4(Z_1 ), i_645_value, rows_540_free, nil(Z_1)) == c_string(row_payload_z_29(Znth(list_4(Z_1 ), i_645_value, rows_540_free, nil(Z_1))));
+ valid_string_91(row_payload_z_29(Znth(list_4(Z_1 ), i_645_value, rows_540_free, nil(Z_1))));
+ row_len_z_29(Znth(list_4(Z_1 ), i_645_value, rows_540_free, nil(Z_1))) < INT_MAX;
+ out_652_value !=  0 ;
+ data_653_value !=  0 ;
+ Zlength(list_4(Z_1 ), output_rows_707_free) == Zlength(Z_1, output_ptrs_708_free);
+  0  <= Zlength(list_4(Z_1 ), output_rows_707_free);
+ Zlength(list_4(Z_1 ), output_rows_707_free) <= i_645_value;
+ filter_prefix_state_29_512(rows_540_free, prefix_l_539_free, i_645_value, output_rows_707_free) ]
+LOCAL[]
+SEP[
+ PtrArray.seg (data_653_value,  0 , Zlength(list_4(Z_1 ), output_rows_707_free), output_ptrs_708_free);
+ PtrArray.undef_seg (data_653_value, Zlength(list_4(Z_1 ), output_rows_707_free), strings_size_646_value) ]
+After unification:
+branch name : NULL
+next branch name : NULL
+spec name : NULL
+EX output_ptrs_642 output_rows_641 output_size_654_value data_653_value out_652_value cmp_v_644 row_ptr_643 plen_647_value strings_size_646_value i_645_value 
+PROP[
+ should_be_equal_100(Z_1, i_645_value, i_645_value);
+ should_be_equal_100(Z_1, strings_size_646_value, strings_size_646_value);
+ should_be_equal_100(Z_1, row_ptr_643, row_ptr_643);
+ should_be_equal_100(Z_1, cmp_v_644, cmp_v_644);
+ should_be_equal_100(Z_1,  0 ,  0 );
+ should_be_equal_100(Z_1, out_652_value, out_652_value);
+ should_be_equal_100(Z_1, data_653_value, data_653_value);
+ should_be_equal_100(Z_1, output_size_654_value, Zlength(list_4(Z_1 ), output_rows_707_free));
+ should_be_equal_100(Z_1, plen_647_value, string_length(prefix_l_539_free));
+  0  <= (string_length(prefix_l_539_free) +  1 );
+  0  <= (string_length(row_payload_z_29(Znth(list_4(Z_1 ), i_645_value, rows_540_free, nil(Z_1)))) +  1 );
+ should_be_equal_100(Z_1, output_size_654_value, output_size_701_value);
+ should_be_equal_100(Z_1, data_653_value, data_702_value);
+ should_be_equal_100(Z_1, out_652_value, out_703_value);
+ should_be_equal_100(Z_1, cmp_v_644, cmp_v_710_free);
+ should_be_equal_100(Z_1, row_ptr_643, row_ptr_709_free);
+ should_be_equal_100(Z_1, prefix_531_pre, prefix_531_pre);
+ should_be_equal_100(Z_1, strings_537_pre, strings_537_pre);
+ should_be_equal_100(Z_1, plen_647_value, plen_704_value);
+ should_be_equal_100(Z_1, strings_size_646_value, strings_size_705_value);
+ should_be_equal_100(Z_1, i_645_value, i_706_value);
+  0  <= i_645_value;
+ i_645_value < strings_size_646_value;
+  0  <= strings_size_646_value;
+ strings_size_646_value <=  100 ;
+ rows_well_formed_29_508(rows_540_free, strings_size_646_value);
+ valid_string_91(prefix_l_539_free);
+  0  <= plen_647_value;
+ plen_647_value == string_length(prefix_l_539_free);
+ string_length(prefix_l_539_free) < INT_MAX;
+ problem_29_pre_z_506(rows_540_free);
+ Zlength(list_4(Z_1 ), rows_540_free) == strings_size_646_value;
+ Znth(list_4(Z_1 ), i_645_value, rows_540_free, nil(Z_1)) == c_string(row_payload_z_29(Znth(list_4(Z_1 ), i_645_value, rows_540_free, nil(Z_1))));
+ valid_string_91(row_payload_z_29(Znth(list_4(Z_1 ), i_645_value, rows_540_free, nil(Z_1))));
+ row_len_z_29(Znth(list_4(Z_1 ), i_645_value, rows_540_free, nil(Z_1))) < INT_MAX;
+ out_652_value !=  0 ;
+ data_653_value !=  0 ;
+ output_size_654_value == Zlength(list_4(Z_1 ), output_rows_641);
+ output_size_654_value == Zlength(Z_1, output_ptrs_642);
+  0  <= output_size_654_value;
+ output_size_654_value <= i_645_value;
+ filter_prefix_state_29_512(rows_540_free, prefix_l_539_free, i_645_value, output_rows_641) ]
+LOCAL[
+  Temp i i_579_addr;
+  Temp cur cur_576_addr;
+  Temp cmp cmp_573_addr;
+  Temp output_size output_size_570_addr;
+  Temp data data_567_addr;
+  Temp out out_559_addr;
+  Temp plen plen_552_addr;
+  Temp strings strings_538_addr;
+  Temp strings_size strings_size_535_addr;
+  Temp prefix prefix_532_addr ]
+SEP[
+ PtrArray.seg (data_653_value,  0 , output_size_654_value, output_ptrs_642);
+ PtrArray.undef_seg (data_653_value, output_size_654_value, strings_size_646_value) ]
+|--
+branch name : NULL
+next branch name : NULL
+spec name : NULL
+EX output_rows_707_free output_ptrs_708_free 
+PROP[
+  0  <= string_length(prefix_l_539_free);
+ Zlength(list_4(Z_1 ), output_rows_707_free) == Zlength(Z_1, output_ptrs_708_free);
+  0  <= Zlength(list_4(Z_1 ), output_rows_707_free);
+ Zlength(list_4(Z_1 ), output_rows_707_free) <= i_645_value ]
+LOCAL[]
+SEP[
+ PtrArray.seg (data_653_value,  0 , Zlength(list_4(Z_1 ), output_rows_707_free), output_ptrs_708_free);
+ PtrArray.undef_seg (data_653_value, Zlength(list_4(Z_1 ), output_rows_707_free), Zlength(list_4(Z_1 ), rows_540_free)) ]
+branch name : NULL
+next branch name : NULL
+spec name : NULL
+exists i_645_value data_653_value ,
+( 0  <= string_length(prefix_l)) && 
+(Zlength(output_rows) == Zlength(output_ptrs)) && 
+( 0  <= Zlength(output_rows)) && 
+(Zlength(output_rows) <= i_645_value) && 
+PtrArray.seg (data_653_value,  0 , Zlength(output_rows), output_ptrs) * 
+PtrArray.undef_seg (data_653_value, Zlength(output_rows), Zlength(rows))
+707 -> output_rows_641
+708 -> NULL
+---------------------------------------------------------------------------------------------
+-----------------------------------------------------------------------------
+[1;31mfatal error: [0mFinish Printing Partial Solve Which Implies Error in QCP_examples/CAV/verify_20260628_0738505021_p029_filter_by_prefix/verify_20260628_0738505021_p029_filter_by_prefix.c:165:8
+Partial Solve Failed for Partial Implies
+Here are the checked results:
+Sep cannot be fully solved
+The Sep is:
+SEP[
+ PtrArray.seg(data_653_value, (Ez_val 0), Zlength(list(Z ), output_rows_707_free), output_ptrs_708_free);
+ PtrArray.undef_seg(data_653_value, Zlength(list(Z ), output_rows_707_free), Zlength(list(Z ), rows_540_free)) ]
+=============================================================================================
+

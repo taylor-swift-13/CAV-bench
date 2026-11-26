@@ -1,0 +1,11 @@
+`QCP_examples/CAV/verify_20260627_1455408820_p012_longest/verify_20260627_1455408820_p012_longest.c` is now annotated well enough for `symexec` to reach the end, and the generated `goal/proof_auto/goal_check` files are present. The remaining blocker is in `SeparationLogic/examples/CAV/verify_20260627_1455408820_p012_longest/p012_longest_proof_manual.v`: `goal_check` still fails because the manual witness proofs are incomplete, starting with `proof_of_longest_entail_wit_2` and the related heap-shape normalization around the selected row.
+
+I did not write `Final Result: Success` because the mirror is not yet runner-acceptable. The current concrete state is:
+- `symexec`: passes
+- `deps/p012_longest.v`: compiles
+- `p012_longest_goal.v`: compiles
+- `p012_longest_proof_auto.v`: compiles
+- `p012_longest_proof_manual.v`: does not compile cleanly yet
+- `p012_longest_goal_check.v`: fails because required manual witnesses are still missing/incomplete
+
+The next step is to finish the manual proof file by discharging the remaining entailment witnesses with the correct `CharPtrArray2.full_split_to_missing_i` / `missing_i_merge_to_full` heap normalization and then rerun the same dependency-ordered `coqc` sequence.

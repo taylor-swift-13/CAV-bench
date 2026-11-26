@@ -6,13 +6,15 @@
   "bins": {
     "codex": "codex",
     "claude": "claude",
-    "kimicode": "kimi"
+    "kimicode": "kimi",
+    "opencode": "opencode"
   },
   "models": {
-    "_comment": "codex/claude/kimicode = default model per backend. kimicode uses kimi --model and kimi --thinking/--no-thinking.",
+    "_comment": "codex/claude/kimicode/opencode = default model per backend. kimicode uses kimi --model and kimi --thinking/--no-thinking.",
     "codex": "gpt-5.4",
     "claude": "sonnet",
-    "kimicode": "kimi-code/kimi-for-coding"
+    "kimicode": "kimi-code/kimi-for-coding",
+    "opencode": "opencode/gpt-5-nano"
   },
   "model_display": {
     "kimicode": "Kimi-k2.6"

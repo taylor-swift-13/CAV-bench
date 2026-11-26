@@ -1,0 +1,16 @@
+Symexec and the dependency-ordered Coq checks are complete for `p117_select_words`.
+
+- Updated the active C annotation file at [verify_20260712_15560428647_p117_select_words.c](/home/yangfp/CAV/DLC/CAV-bench/QualifiedCProgramming/QCP_examples/CAV/verify_20260712_15560428647_p117_select_words/verify_20260712_15560428647_p117_select_words.c)
+- Updated the manual proof at [p117_select_words_proof_manual.v](/home/yangfp/CAV/DLC/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260712_15560428647_p117_select_words/p117_select_words_proof_manual.v)
+- Wrote case logs:
+  - [issues.md](/home/yangfp/CAV/DLC/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260712_15560428647_p117_select_words/logs/issues.md)
+  - [metrics.md](/home/yangfp/CAV/DLC/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260712_15560428647_p117_select_words/logs/metrics.md)
+
+Checks passed:
+- `deps/p117_select_words.v`
+- `p117_select_words_goal.v`
+- `p117_select_words_proof_auto.v`
+- `p117_select_words_proof_manual.v`
+- `p117_select_words_goal_check.v`
+
+Final Result: Success

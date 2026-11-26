@@ -35,6 +35,9 @@ Local Open Scope sac.
 
 
 
+
+Require Import gt_qcp210_heap_compat.
+
 Lemma Zlength_rev_112 : forall {A : Type} (l : list A),
   Zlength (rev l) = Zlength l.
 Proof.
@@ -912,7 +915,7 @@ Qed.
 Lemma proof_of_reverse_delete_entail_wit_6 : reverse_delete_entail_wit_6.
 Proof.
   pre_process_default.
-  eapply derivable1_trans; [| apply derivable1_orp_intros1].
+  try (eapply derivable1_trans; [| apply derivable1_orp_intros1]).
   Exists filtered_l_2.
   subst pal.
   entailer!;
@@ -932,7 +935,7 @@ Qed.
 Lemma proof_of_reverse_delete_entail_wit_7_1 : reverse_delete_entail_wit_7_1.
 Proof.
   pre_process_default.
-  eapply derivable1_trans; [| apply derivable1_orp_intros1].
+  try (eapply derivable1_trans; [| apply derivable1_orp_intros1]).
   Exists filtered_l_2.
   subst pal.
   assert (Hk_nonneg : 0 <= k) by (rewrite PreH6; apply Zlength_nonneg).
@@ -963,7 +966,7 @@ Qed.
 Lemma proof_of_reverse_delete_entail_wit_7_2 : reverse_delete_entail_wit_7_2.
 Proof.
   pre_process_default.
-  eapply derivable1_trans; [| apply derivable1_orp_intros2].
+  try (eapply derivable1_trans; [| apply derivable1_orp_intros2]).
   Exists filtered_l_2.
   subst pal.
   assert (Hk_nonneg : 0 <= k) by (rewrite PreH6; apply Zlength_nonneg).
@@ -976,10 +979,10 @@ Proof.
   - split; [lia|rewrite <- PreH6; lia].
 Qed.
 
-Lemma proof_of_reverse_delete_entail_wit_8_1 : reverse_delete_entail_wit_8_1.
+Lemma proof_of_reverse_delete_entail_wit_8_4 : reverse_delete_entail_wit_8_4.
 Proof.
   pre_process_default.
-  eapply derivable1_trans; [| apply derivable1_orp_intros1].
+  try (eapply derivable1_trans; [| apply derivable1_orp_intros1]).
   Exists filtered_l_2.
   subst pal.
   assert (Hk_nonneg : 0 <= k) by (rewrite PreH9; apply Zlength_nonneg).
@@ -993,10 +996,10 @@ Proof.
   - split; [lia|rewrite <- PreH9; exact Hquot_le_k].
 Qed.
 
-Lemma proof_of_reverse_delete_entail_wit_8_2 : reverse_delete_entail_wit_8_2.
+Lemma proof_of_reverse_delete_entail_wit_8_3 : reverse_delete_entail_wit_8_3.
 Proof.
   pre_process_default.
-  eapply derivable1_trans; [| apply derivable1_orp_intros1].
+  try (eapply derivable1_trans; [| apply derivable1_orp_intros1]).
   Exists filtered_l_2.
   subst pal.
   assert (Hk_nonneg : 0 <= k) by (rewrite PreH9; apply Zlength_nonneg).
@@ -1034,10 +1037,10 @@ Proof.
   - split; [lia|rewrite <- PreH9; exact Hquot_le_k].
 Qed.
 
-Lemma proof_of_reverse_delete_entail_wit_8_3 : reverse_delete_entail_wit_8_3.
+Lemma proof_of_reverse_delete_entail_wit_8_2 : reverse_delete_entail_wit_8_2.
 Proof.
   pre_process_default.
-  eapply derivable1_trans; [| apply derivable1_orp_intros1].
+  try (eapply derivable1_trans; [| apply derivable1_orp_intros1]).
   Exists filtered_l_2.
   subst pal.
   assert (Hi_done : i = k ÷ 2) by lia.
@@ -1046,10 +1049,10 @@ Proof.
   entailer!.
 Qed.
 
-Lemma proof_of_reverse_delete_entail_wit_8_4 : reverse_delete_entail_wit_8_4.
+Lemma proof_of_reverse_delete_entail_wit_8_1 : reverse_delete_entail_wit_8_1.
 Proof.
   pre_process_default.
-  eapply derivable1_trans; [| apply derivable1_orp_intros2].
+  try (eapply derivable1_trans; [| apply derivable1_orp_intros2]).
   Exists filtered_l_2.
   subst pal.
   assert (Hi_done : i = k ÷ 2) by lia.
@@ -1058,10 +1061,10 @@ Proof.
   entailer!.
 Qed.
 
-Lemma proof_of_reverse_delete_entail_wit_13_1 : reverse_delete_entail_wit_13_1.
+Lemma proof_of_reverse_delete_entail_wit_13_2 : reverse_delete_entail_wit_13_2.
 Proof.
   pre_process_default.
-  eapply derivable1_trans; [| apply derivable1_orp_intros1].
+  try (eapply derivable1_trans; [| apply derivable1_orp_intros1]).
   unfold string_length in *.
   subst n pal.
   assert (Hfiltered : filtered_l_2 = filter_not_in_z_112 s_l c_l).
@@ -1086,10 +1089,10 @@ Proof.
   - rewrite Hrows. apply problem_112_spec_z_reverse_delete_rows_112. exact PreH16.
 Qed.
 
-Lemma proof_of_reverse_delete_entail_wit_13_2 : reverse_delete_entail_wit_13_2.
+Lemma proof_of_reverse_delete_entail_wit_13_1 : reverse_delete_entail_wit_13_1.
 Proof.
   pre_process_default.
-  eapply derivable1_trans; [| apply derivable1_orp_intros2].
+  try (eapply derivable1_trans; [| apply derivable1_orp_intros2]).
   unfold string_length in *.
   subst n pal.
   assert (Hfiltered : filtered_l_2 = filter_not_in_z_112 s_l c_l).

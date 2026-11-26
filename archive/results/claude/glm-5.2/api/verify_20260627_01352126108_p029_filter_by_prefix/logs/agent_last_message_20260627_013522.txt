@@ -1,0 +1,10 @@
+All 9 lemmas are defined and all 9 have `Qed.` (no `Admitted`). The case is complete:
+
+- **Annotated C**: Full predicate-first annotation with `Inv Assert`, `Assert` blocks, and `where` clauses
+- **symexec**: Successfully generated goal/proof files
+- **proof_manual.v**: All 9 manual obligations discharged with real proofs, no `Admitted` or `Axiom`
+- **Compilation**: All 5 steps (deps → goal → proof_auto → proof_manual → goal_check) pass with exit code 0
+- **Source integrity**: Contracts and executable C unchanged from runner expectations
+- **Logs**: `issues.md` and `metrics.md` written to active QCP logs directory
+
+Final Result: Success

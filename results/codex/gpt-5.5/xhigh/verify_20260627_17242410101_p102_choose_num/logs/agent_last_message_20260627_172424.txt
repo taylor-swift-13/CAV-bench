@@ -1,0 +1,13 @@
+Completed the case in the active QCP mirror.
+
+Updated [p102_choose_num_proof_manual.v](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260627_17242410101_p102_choose_num/p102_choose_num_proof_manual.v:23) with real proofs for all five manual return witnesses. No C annotation changes were needed.
+
+Final checks passed:
+- symexec reached the end of `p102_choose_num`
+- `coqc` passed in order for dep, goal, proof_auto, proof_manual, and goal_check
+- formal manual scan found no `Admitted`, extra `Axiom`, or forbidden top-level definitions
+- wrote [issues.md](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260627_17242410101_p102_choose_num/logs/issues.md:1) and [metrics.md](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260627_17242410101_p102_choose_num/logs/metrics.md:1)
+
+Active Coq `.tmp` scratch and `.aux` files were cleaned. The sandbox-managed `logs/.tmp` mount points were busy and left untouched.
+
+Final Result: Success

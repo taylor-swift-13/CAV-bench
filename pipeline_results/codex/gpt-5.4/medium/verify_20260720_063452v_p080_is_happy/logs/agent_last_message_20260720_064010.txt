@@ -1,0 +1,7 @@
+Updated [verify_20260720_063452v_p080_is_happy.c](/home/yangfp/CAV/main/CAV-bench/QualifiedCProgramming/QCP_examples/CAV/verify_20260720_063452v_p080_is_happy/verify_20260720_063452v_p080_is_happy.c) and [p080_is_happy_proof_manual.v](/home/yangfp/CAV/main/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260720_063452v_p080_is_happy/p080_is_happy_proof_manual.v). The C-side fixes were: explicit `strlen` instantiation, loop invariant for the processed prefix, and carrying both `Zlength(l) == len` and the base fact `l[0] != l[1]`. The manual file now proves the missing `entail` and `return` witnesses.
+
+I reran `symexec` and then compiled, in order, `p080_is_happy_goal.v`, `p080_is_happy_proof_auto.v`, `p080_is_happy_proof_manual.v`, and `p080_is_happy_goal_check.v`. All passed on Sunday, July 19, 2026. I also wrote [issues.md](/home/yangfp/CAV/main/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260720_063452v_p080_is_happy/logs/issues.md) and [metrics.md](/home/yangfp/CAV/main/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260720_063452v_p080_is_happy/logs/metrics.md).
+
+One residual remains: `logs/.tmp` contains runner/sandbox-owned busy mount directories that the sandbox would not let me remove. The verification artifacts themselves are complete.
+
+Final Result: Success

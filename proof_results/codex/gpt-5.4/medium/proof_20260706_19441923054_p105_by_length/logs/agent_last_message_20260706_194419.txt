@@ -1,0 +1,5 @@
+`p105_by_length_proof_manual.v` now has real proofs for `proof_of_by_length_entail_wit_1` through `proof_of_by_length_entail_wit_5`. I ran `symexec` exactly once, and I did not edit the annotated C, deps, or generated goal/auto/check files. The manual proof file still compiles, but later witnesses remain `Admitted`.
+
+I did not run the QCP final-check sequence, because the proof stage is still incomplete and final-check would fail on the remaining `Admitted`s. I recorded the current state in [issues.md](/home/yangfp/CAV/DLC/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/proof_20260706_19441923054_p105_by_length/logs/issues.md) and [metrics.md](/home/yangfp/CAV/DLC/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/proof_20260706_19441923054_p105_by_length/logs/metrics.md).
+
+I cannot truthfully end with `Final Result: Success`, and this is not a confirmed `contract_program_mismatch_blocker`, so I am also not ending with `Final Result: Fail`.

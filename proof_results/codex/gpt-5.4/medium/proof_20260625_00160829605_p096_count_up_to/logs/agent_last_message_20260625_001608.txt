@@ -1,0 +1,3 @@
+`linux-binary/symexec` was run exactly once and succeeded, generating the four case files under [SeparationLogic/examples/CAV/proof_20260625_00160829605_p096_count_up_to](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/proof_20260625_00160829605_p096_count_up_to:1).
+
+I started replacing `Admitted` in [p096_count_up_to_proof_manual.v](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/proof_20260625_00160829605_p096_count_up_to/p096_count_up_to_proof_manual.v:1), but the manual proof is not yet complete and the file does not compile. The current first failing point is inside the early safety proofs, so I did not proceed to final-check or write `logs/issues.md` / `logs/metrics.md`.

@@ -1,0 +1,18 @@
+2026-06-28T16:50:31.742190Z ERROR codex_models_manager::manager: failed to refresh available models: timeout waiting for child process to exit
+2026-06-28T17:04:17.101870Z ERROR codex_core::tools::router: error=failed to parse function arguments: duplicate field `login` at line 1 column 266
+2026-06-28T17:11:13.995776Z ERROR codex_core::tools::router: error=apply_patch verification failed: Failed to find expected lines in /home/yangfp/CAV/DLC/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260629_00442412005_p007_filter_by_substring/verify_20260629_00442412005_p007_filter_by_substring.c:
+            rows_well_formed_7(rows, strings_size) &&
+            valid_string(substring_l) &&
+            string_length(substring_l) < INT_MAX &&
+            cur == cur &&
+            has_permission(&cur) *
+            has_ptr_permission(&hit) *
+            store(&(out -> data), data) *
+            store(&(out -> size), 0) *
+2026-06-28T17:14:21.668310Z ERROR codex_core::tools::router: error=apply_patch verification failed: Failed to find expected lines in /home/yangfp/CAV/DLC/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260629_00442412005_p007_filter_by_substring/verify_20260629_00442412005_p007_filter_by_substring.c:
+            rows_well_formed_7(rows, strings_size) &&
+            valid_string(substring_l) &&
+            string_length(substring_l) < INT_MAX &&
+            cur == cur &&
+            has_permission(&cur) *
+            CharPtrArray2::full(strings, strings_size, rows) *

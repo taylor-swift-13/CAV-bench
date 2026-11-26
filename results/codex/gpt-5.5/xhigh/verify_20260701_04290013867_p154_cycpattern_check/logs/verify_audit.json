@@ -1,0 +1,44 @@
+{
+  "ok": true,
+  "workspace": "/home/yangfp/CAV/C/CAV-bench/output/verify_20260701_04290013867_p154_cycpattern_check",
+  "case": "p154_cycpattern_check",
+  "inputs": {
+    "input_c": "/home/yangfp/CAV/C/CAV-bench/input/humaneval/p154_cycpattern_check.c",
+    "input_v": "/home/yangfp/CAV/C/CAV-bench/input/humaneval/p154_cycpattern_check.v",
+    "annotated_c": "/home/yangfp/CAV/C/CAV-bench/annotated/verify_20260701_04290013867_p154_cycpattern_check.c"
+  },
+  "summary": {
+    "findings": 2,
+    "errors": 0,
+    "warnings": 2,
+    "groups": {
+      "import_review": 2
+    },
+    "categories": {
+      "forbidden_import": 2
+    },
+    "ok": true
+  },
+  "findings": [
+    {
+      "case": "p154_cycpattern_check",
+      "group": "import_review",
+      "category": "forbidden_import",
+      "severity": "warning",
+      "file": "/home/yangfp/CAV/C/CAV-bench/output/verify_20260701_04290013867_p154_cycpattern_check/coq/generated/p154_cycpattern_check_proof_manual.v",
+      "line": 20,
+      "snippet": "Require Import string_bridge.",
+      "message": "Import `string_bridge` is outside the known QCP/Coq library set; confirm it is not used to smuggle in an assumption."
+    },
+    {
+      "case": "p154_cycpattern_check",
+      "group": "import_review",
+      "category": "forbidden_import",
+      "severity": "warning",
+      "file": "/home/yangfp/CAV/C/CAV-bench/output/verify_20260701_04290013867_p154_cycpattern_check/coq/generated/p154_cycpattern_check_proof_manual.v",
+      "line": 21,
+      "snippet": "Require Import p154_cycpattern_check.",
+      "message": "Import `p154_cycpattern_check` is outside the known QCP/Coq library set; confirm it is not used to smuggle in an assumption."
+    }
+  ]
+}

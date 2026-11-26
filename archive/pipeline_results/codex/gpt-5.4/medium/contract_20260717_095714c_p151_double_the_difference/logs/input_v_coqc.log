@@ -1,0 +1,11 @@
+$ coqc /home/yangfp/CAV/2.0.4/CAV-bench/mid/humaneval/p151_double_the_difference.v
+rc=0
+
+# stdout
+
+# stderr
+File "/home/yangfp/CAV/2.0.4/CAV-bench/mid/humaneval/p151_double_the_difference.v", line 21, characters 26-30:
+Warning: The constant 1e-4 is not a binary64 floating-point value. A closest
+value 0x1.a36e2eb1c432dp-14 will be used and unambiguously printed 0.0001.
+[inexact-float,parsing,default]
+

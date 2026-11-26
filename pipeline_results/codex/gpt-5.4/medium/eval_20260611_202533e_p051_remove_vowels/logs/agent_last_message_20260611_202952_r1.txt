@@ -1,0 +1,9 @@
+已完成 eval-only 判定，并写入这三个文件：
+
+[issues.md](/home/yangfp/CAV/C/CAV/pipeline_results/codex/gpt-5.4/medium/eval_20260611_202533e_p051_remove_vowels/logs/issues.md)  
+[metrics.md](/home/yangfp/CAV/C/CAV/pipeline_results/codex/gpt-5.4/medium/eval_20260611_202533e_p051_remove_vowels/logs/metrics.md)  
+[final_result.md](/home/yangfp/CAV/C/CAV/pipeline_results/codex/gpt-5.4/medium/eval_20260611_202533e_p051_remove_vowels/logs/final_result.md)
+
+结论是 `Spec verdict: Correct`，`Judge verdict: Pass`，`Final Result: Success`。依据是：`Require` 只施加了合法 C 字符串和整数安全所需条件；`Ensure` 结合 companion `.v` 中已定义的 `problem_51_spec`，完整刻画了“按原顺序删除元音并返回新字符串”的数学效果，而不是仅给范围/内存性质。
+
+按你给的 stage boundary，这轮没有做 coqc/parse/test gate，它们仍属于 contract runner。

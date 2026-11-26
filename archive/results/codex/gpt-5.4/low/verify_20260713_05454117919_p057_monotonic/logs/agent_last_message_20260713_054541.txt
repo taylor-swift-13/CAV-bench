@@ -1,0 +1,7 @@
+无法完成该 case 的验证，原因不是 contract/program mismatch，而是 runner 约束与当前 `symexec` 解析器直接冲突。
+
+我已读取你指定的 repo/QCP skills 和 docs，并在当前 case 上开始补 annotation；但第一步执行你指定的 `symexec` 命令时，工具在 [verify_20260713_05454117919_p057_monotonic.c](/home/yangfp/CAV/2.0.4/CAV-bench/QualifiedCProgramming/QCP_examples/CAV/verify_20260713_05454117919_p057_monotonic/verify_20260713_05454117919_p057_monotonic.c:1) 的第一行就失败了，报错是 `unexpected PT_LESS, expecting PT_STRINGLIT`，对应 `#include <stdbool.h>`。也就是说，这个 `symexec` 只接受 `#include "..."`，但当前 case 的 audit 又要求必须保留现有的 angle-bracket system includes；把它们改成 parser 可接受的 quoted includes 会直接违反 source-integrity acceptance。因此无法生成 `p057_monotonic_goal.v` / `p057_monotonic_proof_manual.v`，后续 proof 和 final-check 都无从进行。
+
+我把 blocker 记录到了 [issues.md](/home/yangfp/CAV/2.0.4/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260713_05454117919_p057_monotonic/logs/issues.md:1) 和 [metrics.md](/home/yangfp/CAV/2.0.4/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260713_05454117919_p057_monotonic/logs/metrics.md:1)。当前状态不是 `Success`，也不属于你定义的 `Final Result: Fail`。如果你允许放宽一项约束，只需要二选一即可继续：
+1. 允许把系统头改成 `#include "..."` 形式。
+2. 允许使用一个预处理后的等价输入文件而不是当前 audit-locked C 源。

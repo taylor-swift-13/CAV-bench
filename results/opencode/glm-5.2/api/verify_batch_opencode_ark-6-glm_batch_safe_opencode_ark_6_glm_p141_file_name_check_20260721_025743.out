@@ -1,0 +1,4 @@
+[opencode-ark-6-glm] START p141_file_name_check ts=20260721_0257444247
+[opencode-ark-6-glm] RUN_DONE p141_file_name_check rc=124 workspace=output/verify_20260721_0257444247_p141_file_name_check
+[opencode-ark-6-glm] COPIED p141_file_name_check -> /home/yangfp/CAV/main/CAV-bench/results/opencode/glm-5.2/api/verify_20260721_0257444247_p141_file_name_check
+[opencode-ark-6-glm] DONE p141_file_name_check rc=124 workspace=output/verify_20260721_0257444247_p141_file_name_check

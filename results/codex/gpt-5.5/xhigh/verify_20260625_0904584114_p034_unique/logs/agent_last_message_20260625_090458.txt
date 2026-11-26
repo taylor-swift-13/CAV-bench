@@ -1,0 +1,15 @@
+Completed the QCP mirror verification for `p034_unique`.
+
+Updated:
+- [annotated C](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260625_0904584114_p034_unique/verify_20260625_0904584114_p034_unique.c)
+- [manual proof](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260625_0904584114_p034_unique/p034_unique_proof_manual.v)
+- [issues.md](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260625_0904584114_p034_unique/logs/issues.md)
+- [metrics.md](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260625_0904584114_p034_unique/logs/metrics.md)
+
+Final checks passed:
+- symexec refreshed successfully
+- `deps/p034_unique.v`, `p034_unique_goal.v`, `p034_unique_proof_auto.v`, `p034_unique_proof_manual.v`, and `p034_unique_goal_check.v` all compiled in dependency order
+- `p034_unique_proof_manual.v` has no `Admitted` or `Axiom`
+- case-local `.tmp` and Coq build byproducts were cleaned
+
+Final Result: Success

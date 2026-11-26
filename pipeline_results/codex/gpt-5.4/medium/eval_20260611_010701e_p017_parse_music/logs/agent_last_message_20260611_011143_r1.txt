@@ -1,0 +1,9 @@
+完成了 eval 判定，并把结果写到指定目录：
+
+- `../output/eval_20260611_010701e_p017_parse_music/logs/issues.md`
+- `../output/eval_20260611_010701e_p017_parse_music/logs/metrics.md`
+- `../output/eval_20260611_010701e_p017_parse_music/logs/final_result.md`
+
+结论是 `Spec verdict: Correct`、`Judge verdict: Pass`、`Final Result: Success`。依据是：`p017_parse_music` 的 `Ensure` 直接把返回 beats 列表绑定到 companion `.v` 中可见的 `parse_music_spec`，而该 spec 用 token 分割和音符语义定义了解析结果，不是对 C 状态机的一比一算法镜像；前置条件也只要求字符串有效性和必要的整数安全边界，没有额外缩小题目输入域。
+
+我没有运行 proof/compile/test gate；按你给的 stage boundary，这一轮只做语义充分性评审。

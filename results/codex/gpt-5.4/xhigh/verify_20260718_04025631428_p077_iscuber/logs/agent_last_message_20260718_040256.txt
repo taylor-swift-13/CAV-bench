@@ -1,0 +1,5 @@
+Updated [verify_20260718_04025631428_p077_iscuber.c](/home/yangfp/CAV/2.0.4/CAV-bench/QualifiedCProgramming/QCP_examples/CAV/verify_20260718_04025631428_p077_iscuber/verify_20260718_04025631428_p077_iscuber.c) and completed [p077_iscuber_proof_manual.v](/home/yangfp/CAV/2.0.4/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260718_04025631428_p077_iscuber/p077_iscuber_proof_manual.v). The active-mirror sequence `symexec -> deps -> goal -> proof_auto -> proof_manual -> goal_check` passes on Friday, July 17, 2026.
+
+Wrote the required case logs to [issues.md](/home/yangfp/CAV/2.0.4/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260718_04025631428_p077_iscuber/logs/issues.md) and [metrics.md](/home/yangfp/CAV/2.0.4/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260718_04025631428_p077_iscuber/logs/metrics.md).
+
+Final Result: Success

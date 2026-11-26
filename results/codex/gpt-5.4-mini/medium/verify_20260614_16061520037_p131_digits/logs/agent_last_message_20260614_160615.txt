@@ -1,0 +1,13 @@
+Blocked on `proof_of_p131_digits_safety_wit_12` in `SeparationLogic/examples/CAV/verify_20260614_16061520037_p131_digits/p131_digits_proof_manual.v`.
+
+What I confirmed:
+- The generated obligations and audit contract are consistent.
+- The easy witnesses are straightforward with `pre_process_default`.
+- I proved a useful helper lemma in a temp probe:
+  - `0 <= p -> p <= tail_odd_prod_fuel fuel n p 1`
+
+Where it stalls:
+- Witness 12 needs the upper bound `prod * (n % 10) <= INT_MAX`.
+- After unfolding the recursive invariant, I can get the lower-bound side and expose the recursive `tail_odd_prod_fuel` shape, but I do not yet have a sound lemma in the current context that closes the `INT_MAX` upper bound.
+
+I did not write a final proof/manual file or run the audit to success.

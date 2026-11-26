@@ -1,0 +1,12 @@
+更新已完成。
+
+我修正了 annotated C 的 Coq import，使它和当前 deps 文件一致：[verify_20260705_2018104167_p049_modp.c](/home/yangfp/CAV/DLC/CAV-bench/QualifiedCProgramming/QCP_examples/CAV/verify_20260705_2018104167_p049_modp/verify_20260705_2018104167_p049_modp.c)。随后重跑了 symexec，并在 [p049_modp_proof_manual.v](/home/yangfp/CAV/DLC/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260705_2018104167_p049_modp/p049_modp_proof_manual.v) 里完成了全部手工义务，去掉了所有 `Admitted`。
+
+按你给的顺序，我已成功跑通：
+`deps/p049_modp.v -> p049_modp_goal.v -> p049_modp_proof_auto.v -> p049_modp_proof_manual.v -> p049_modp_goal_check.v`
+
+同时已清理 case 内 `.aux` 和 `.tmp` 临时产物，并写入：
+[issues.md](/home/yangfp/CAV/DLC/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260705_2018104167_p049_modp/logs/issues.md)
+[metrics.md](/home/yangfp/CAV/DLC/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260705_2018104167_p049_modp/logs/metrics.md)
+
+Final Result: Success

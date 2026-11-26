@@ -1,0 +1,8 @@
+Evaluated `p014_all_prefixes` under the requested eval skill and QCP spec-quality rules. The result is `Spec verdict: Correct`, `Judge verdict: Pass`, so `Final Result: Success`.
+
+Wrote the required files here:
+- [issues.md](/home/yangfp/CAV/DLC/CAV/pipeline_results/codex/gpt-5.4/medium/eval_20260629_210843e_p014_all_prefixes/logs/issues.md)
+- [metrics.md](/home/yangfp/CAV/DLC/CAV/pipeline_results/codex/gpt-5.4/medium/eval_20260629_210843e_p014_all_prefixes/logs/metrics.md)
+- [final_result.md](/home/yangfp/CAV/DLC/CAV/pipeline_results/codex/gpt-5.4/medium/eval_20260629_210843e_p014_all_prefixes/logs/final_result.md)
+
+The key basis is that the contract in `../mid/humaneval/p014_all_prefixes.c` fully states the mathematical effect: the returned array has exactly one row per non-empty prefix, row `i` is exactly the first `i+1` characters plus `0`, `out_size` is updated to the string length, and the input string is preserved.

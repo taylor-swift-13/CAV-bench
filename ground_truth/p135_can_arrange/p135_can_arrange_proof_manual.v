@@ -26,6 +26,9 @@ Local Open Scope list_scope.
 
 (* Proof helpers moved from p135_can_arrange.v so public contract files expose definitions only. *)
 
+Require Import gt_qcp210_compat.
+Ltac pre_process ::= gt_pre_process.
+
 Lemma can_arrange_prefix_init : forall l,
   0 <= Zlength l ->
   can_arrange_prefix 0 l (-1).

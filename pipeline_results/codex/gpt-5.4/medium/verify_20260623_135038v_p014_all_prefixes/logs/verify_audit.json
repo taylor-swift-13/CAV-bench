@@ -1,0 +1,45 @@
+{
+  "ok": false,
+  "workspace": "/home/yangfp/CAV/C/CAV/pipeline_results/codex/gpt-5.4/medium/verify_20260623_135038v_p014_all_prefixes",
+  "case": "verify_20260623_135038v_p014_all_prefixes",
+  "inputs": {
+    "input_c": "/home/yangfp/CAV/C/CAV/mid/humaneval/p014_all_prefixes.c",
+    "input_v": "/home/yangfp/CAV/C/CAV/mid/humaneval/p014_all_prefixes.v",
+    "annotated_c": "/home/yangfp/CAV/C/CAV/annotated/verify_20260623_135038v_p014_all_prefixes.c"
+  },
+  "summary": {
+    "findings": 2,
+    "errors": 2,
+    "warnings": 0,
+    "groups": {
+      "source_integrity": 2
+    },
+    "categories": {
+      "contract_weakening": 1,
+      "executable_c_changed": 1
+    },
+    "ok": false
+  },
+  "findings": [
+    {
+      "case": "verify_20260623_135038v_p014_all_prefixes",
+      "group": "source_integrity",
+      "category": "contract_weakening",
+      "severity": "error",
+      "file": "verified",
+      "line": 0,
+      "snippet": "Require 0 <= n && n < INT_MAX && emp Ensure PtrArray::undef_full(__return, n) && (0 < n => __return != 0)",
+      "message": "Verified file's contract (With/Require/Ensure) differs from the original. Annotations may add Inv/Assert/which-implies but must not alter the contract. original_specs=4 verified_specs=5"
+    },
+    {
+      "case": "verify_20260623_135038v_p014_all_prefixes",
+      "group": "source_integrity",
+      "category": "executable_c_changed",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/C/CAV/annotated/verify_20260623_135038v_p014_all_prefixes.c",
+      "line": 0,
+      "snippet": "",
+      "message": "Verified C changes executable code after removing comments/QCP annotations."
+    }
+  ]
+}

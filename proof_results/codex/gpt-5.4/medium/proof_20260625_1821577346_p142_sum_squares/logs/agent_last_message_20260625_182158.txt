@@ -1,0 +1,5 @@
+Proof stage completed in [p142_sum_squares_proof_manual.v](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/proof_20260625_1821577346_p142_sum_squares/p142_sum_squares_proof_manual.v). I ran `symexec` exactly once, proved the 11 generated manual witnesses, and then completed the final-check compile chain through `goal_check`.
+
+Validation passed with one environment-specific workaround: the generated case uses bare `Require Import p142_sum_squares`, but the runner-style direct `coqc` load path bound `deps/` under `...deps.p142_sum_squares`. I resolved that by compiling the final chain from `deps/` through a temporary overlay that preserved the generated case module names. I recorded that in [issues.md](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/proof_20260625_1821577346_p142_sum_squares/logs/issues.md) and the outcome in [metrics.md](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/proof_20260625_1821577346_p142_sum_squares/logs/metrics.md). Temporary overlays and local `.aux` files were removed.
+
+Final Result: Success

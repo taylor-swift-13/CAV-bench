@@ -1,0 +1,5 @@
+2026-07-12T15:19:23.400093Z ERROR codex_core::tools::router: error=Full-history forked agents inherit the parent agent type, model, and reasoning effort; omit agent_type, model, and reasoning_effort, or spawn without a full-history fork.
+2026-07-12T15:19:31.107145Z ERROR codex_core::tools::router: error=collab spawn failed: no thread with id: 019f56e7-435c-7361-a5e6-bccb9c3643d1
+2026-07-12T15:26:11.870460Z ERROR codex_models_manager::manager: failed to refresh available models: timeout waiting for child process to exit
+2026-07-12T15:52:08.857988Z ERROR codex_core::tools::router: error=exec_command failed for `/bin/bash -lc 'rm -f SeparationLogic/examples/CAV/verify_20260712_23170128419_p125_split_words/p125_split_words_proof_manual.v'`: CreateProcess { message: "Rejected(\"`/bin/bash -lc 'rm -f SeparationLogic/examples/CAV/verify_20260712_23170128419_p125_split_words/p125_split_words_proof_manual.v'` rejected: blocked by policy\")" }
+2026-07-12T16:20:52.530541Z ERROR codex_models_manager::manager: failed to refresh available models: timeout waiting for child process to exit

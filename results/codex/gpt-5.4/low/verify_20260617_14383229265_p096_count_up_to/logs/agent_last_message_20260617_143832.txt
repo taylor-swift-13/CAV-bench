@@ -1,0 +1,7 @@
+未完成。当前进展是把 case 从 `symexec` 直接段错误推进到了稳定的 annotation-level 失败，并补上了外层/内层循环的初版 invariant，编辑在 [verify_20260617_14383229265_p096_count_up_to.c](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260617_14383229265_p096_count_up_to/verify_20260617_14383229265_p096_count_up_to.c)。
+
+现状卡在 `symexec` 的内层 `for` 条件数组读取：
+[verify_20260617_14383229265_p096_count_up_to.c](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260617_14383229265_p096_count_up_to/verify_20260617_14383229265_p096_count_up_to.c:144)
+报错是 `Cannot derive the precondition of Memory Read.`。这说明问题已经从变量绑定/数组写入推进到 `data[j]` 在 loop condition 中的读前提塑形，下一步大概率需要把内层 invariant 改成更接近 `missing_i + store` 的形状，而不是现在的 `IntArray::full(...output_size...)`。
+
+我没有写 `issues.md` / `metrics.md`，也没有跑到 audit 成功；`run_audit.sh` 目前仍然失败在 `symexec`。

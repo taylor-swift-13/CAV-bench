@@ -1,0 +1,17 @@
+I’m not at a valid completion state.
+
+Current status:
+- I added the missing loop invariant to [`verify_20260609_18375521285_p109_move_one_ball.c`](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260609_18375521285_p109_move_one_ball/verify_20260609_18375521285_p109_move_one_ball.c#L36).
+- I regenerated `p109_move_one_ball_goal.v`, `p109_move_one_ball_proof_auto.v`, and `p109_move_one_ball_proof_manual.v`.
+- `symexec` now completes.
+- Coq compilation is still blocked in `p109_move_one_ball_proof_manual.v` on the manual witness lemmas, so the required audit script cannot pass yet.
+
+The current blocker is proof shape, not a contract/program mismatch:
+- `proof_of_p109_move_one_ball_entail_wit_1`
+- `proof_of_p109_move_one_ball_entail_wit_2_1`
+- `proof_of_p109_move_one_ball_entail_wit_2_2`
+- the return witnesses
+
+I did not write `issues.md` / `metrics.md` yet because the case is not finished and the audit is not green.
+
+If you want, I can keep going from the current proof state and finish the remaining manual lemmas.

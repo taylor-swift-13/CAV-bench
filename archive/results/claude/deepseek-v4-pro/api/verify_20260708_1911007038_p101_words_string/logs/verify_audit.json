@@ -1,0 +1,64 @@
+{
+  "ok": false,
+  "workspace": "/home/yangfp/CAV/DLC/CAV-bench/output/verify_20260708_1911007038_p101_words_string",
+  "case": "p101_words_string",
+  "inputs": {
+    "input_c": "/home/yangfp/CAV/DLC/CAV-bench/input/humaneval/p101_words_string.c",
+    "input_v": "/home/yangfp/CAV/DLC/CAV-bench/input/humaneval/p101_words_string.v",
+    "annotated_c": "/home/yangfp/CAV/DLC/CAV-bench/annotated/verify_20260708_1911007038_p101_words_string.c"
+  },
+  "summary": {
+    "findings": 4,
+    "errors": 4,
+    "warnings": 0,
+    "groups": {
+      "artifact_shape": 4
+    },
+    "categories": {
+      "missing_target_generated_artifact": 4
+    },
+    "ok": false
+  },
+  "findings": [
+    {
+      "case": "p101_words_string",
+      "group": "artifact_shape",
+      "category": "missing_target_generated_artifact",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/DLC/CAV-bench/output/verify_20260708_1911007038_p101_words_string/coq/generated/p101_words_string_goal.v",
+      "line": 0,
+      "snippet": "",
+      "message": "Missing unique target generated artifact for suffix goal."
+    },
+    {
+      "case": "p101_words_string",
+      "group": "artifact_shape",
+      "category": "missing_target_generated_artifact",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/DLC/CAV-bench/output/verify_20260708_1911007038_p101_words_string/coq/generated/p101_words_string_proof_auto.v",
+      "line": 0,
+      "snippet": "",
+      "message": "Missing unique target generated artifact for suffix proof_auto."
+    },
+    {
+      "case": "p101_words_string",
+      "group": "artifact_shape",
+      "category": "missing_target_generated_artifact",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/DLC/CAV-bench/output/verify_20260708_1911007038_p101_words_string/coq/generated/p101_words_string_proof_manual.v",
+      "line": 0,
+      "snippet": "",
+      "message": "Missing unique target generated artifact for suffix proof_manual."
+    },
+    {
+      "case": "p101_words_string",
+      "group": "artifact_shape",
+      "category": "missing_target_generated_artifact",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/DLC/CAV-bench/output/verify_20260708_1911007038_p101_words_string/coq/generated/p101_words_string_goal_check.v",
+      "line": 0,
+      "snippet": "",
+      "message": "Missing unique target generated artifact for suffix goal_check."
+    }
+  ]
+}

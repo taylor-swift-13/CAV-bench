@@ -1,0 +1,14 @@
+The verification is complete. Summary of what was done for `p074_total_match`:
+
+**Annotations added** (contract + program body preserved; only verification annotations):
+- Two partial `Inv` loop invariants carrying `total_prefix_state_74(rows, i, num)` + `rows_well_formed_74` facts (partial `Inv` auto-frames the two `CharPtrArray2::full` heaps and unmodified locals).
+- Per loop: a split `Assert` that materializes the current row as `store_string` (holding it in a non-mergeable form so the post-priority auto-merge can't dissolve it), and a merge `Assert` reconstituting `CharPtrArray2::full`.
+- `where str = row_payload_z_74(Znth(i, rowsX, nil))` on the two `strlen` calls.
+
+**Key obstacles solved** (documented in `logs/issues.md`): full `Assert` dropping scratch locals (`cannot find program variable cur`), `which implies` fighting the auto-merge and duplicating program-variable stores, and the `strlen` precondition needing `valid_string`/`string_length < INT_MAX` as explicit pure facts.
+
+**Proofs** — all 12 manual witnesses (`safety_wit_6/9`, `entail_wit_1..8`, `return_wit_1/2`) discharged with `Qed` via genuine helper lemmas: prefix-sum arithmetic (`total_prefix_step/full/bound/…`), the `CharArray::full ↔ store_string` bridge, and the spec bridge `rows_total_len_z_74 = Z.of_nat (fold_left (+ String.length) …)` connecting the Z accumulator to `problem_74_spec`'s nat `sum`.
+
+**Final-check**: symexec succeeds and matches the current C; the dependency-ordered chain `deps → goal → proof_auto → proof_manual → goal_check` all compile (exit 0); 0 `Admitted`, 0 extra `Axiom`, 0 forbidden lemmas (replaced an initial `derivable1_refl` with `entailer!`). Temp probes/backups cleaned; `logs/issues.md` and `logs/metrics.md` written.
+
+Final Result: Success

@@ -28,6 +28,9 @@ Local Open Scope list_scope.
 
 (* Proof helpers moved from p072_will_it_fly.v so public contract files expose definitions only. *)
 
+Require Import gt_qcp210_compat.
+Ltac pre_process ::= gt_pre_process.
+
 Lemma fold_left_Zadd_sum : forall l acc,
   fold_left Z.add l acc = acc + sum l.
 Proof.

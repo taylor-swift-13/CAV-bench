@@ -1,0 +1,44 @@
+{
+  "ok": true,
+  "workspace": "/home/yangfp/CAV/DLC/CAV-bench/output/verify_20260710_06031522513_p101_words_string",
+  "case": "p101_words_string",
+  "inputs": {
+    "input_c": "/home/yangfp/CAV/DLC/CAV-bench/input/humaneval/p101_words_string.c",
+    "input_v": "/home/yangfp/CAV/DLC/CAV-bench/input/humaneval/p101_words_string.v",
+    "annotated_c": "/home/yangfp/CAV/DLC/CAV-bench/annotated/verify_20260710_06031522513_p101_words_string.c"
+  },
+  "summary": {
+    "findings": 2,
+    "errors": 0,
+    "warnings": 2,
+    "groups": {
+      "import_review": 2
+    },
+    "categories": {
+      "forbidden_import": 2
+    },
+    "ok": true
+  },
+  "findings": [
+    {
+      "case": "p101_words_string",
+      "group": "import_review",
+      "category": "forbidden_import",
+      "severity": "warning",
+      "file": "/home/yangfp/CAV/DLC/CAV-bench/output/verify_20260710_06031522513_p101_words_string/coq/generated/p101_words_string_proof_manual.v",
+      "line": 15,
+      "snippet": "Require Import Lia.",
+      "message": "Import `Lia` is outside the known QCP/Coq library set; confirm it is not used to smuggle in an assumption."
+    },
+    {
+      "case": "p101_words_string",
+      "group": "import_review",
+      "category": "forbidden_import",
+      "severity": "warning",
+      "file": "/home/yangfp/CAV/DLC/CAV-bench/output/verify_20260710_06031522513_p101_words_string/coq/generated/p101_words_string_proof_manual.v",
+      "line": 23,
+      "snippet": "Require Import p101_words_string.",
+      "message": "Import `p101_words_string` is outside the known QCP/Coq library set; confirm it is not used to smuggle in an assumption."
+    }
+  ]
+}

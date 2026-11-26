@@ -1,0 +1,5 @@
+Updated the contract in [p002_truncate_number.c](../mid/humaneval/p002_truncate_number.c:1) to remove the QCP parser-breaking `#include <math.h>` and replace it with `extern float floorf(float x);`, while keeping the implementation unchanged. The function contract is now formatted in the available QCP example style with `Require` / `Ensure` plus `emp`, and it excludes `NaN` and positive infinity via a finite float bound at [p002_truncate_number.c](../mid/humaneval/p002_truncate_number.c:8).
+
+I also updated the required workspace logs in [issues.md](../output/contract_20260713_123858c_p002_truncate_number/logs/issues.md:1) and [metrics.md](../output/contract_20260713_123858c_p002_truncate_number/logs/metrics.md:1), including the retry fix and path sanitization.
+
+Verification status: `gcc -fsyntax-only -IQCP_examples/QCP_demos_LLM ../mid/humaneval/p002_truncate_number.c` passed. I could not run the required QCP wellformed gate because `check_spec_wellformed` is not installed on `PATH` in this environment, and the mandated `.agents/...` QCP docs are also missing from this checkout, so this run remains partial rather than a confirmed success.

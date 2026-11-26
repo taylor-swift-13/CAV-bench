@@ -1,0 +1,12 @@
+{
+  "status": "success",
+  "name": "p097_multiply",
+  "workspaces": [
+    "/home/yangfp/CAV/C/CAV/pipeline_results/codex/gpt-5.4/medium/contract_20260609_225746c_p097_multiply",
+    "/home/yangfp/CAV/C/CAV/pipeline_results/codex/gpt-5.4/medium/eval_20260609_225746e_p097_multiply",
+    "/home/yangfp/CAV/C/CAV/pipeline_results/codex/gpt-5.4/medium/verify_20260609_225746v_p097_multiply"
+  ],
+  "generated_input": "/home/yangfp/CAV/C/CAV/mid/humaneval/p097_multiply.c",
+  "generated_input_dir": "/home/yangfp/CAV/C/CAV/mid/humaneval",
+  "generated_input_cleanup": "deleted /home/yangfp/CAV/C/CAV/mid/humaneval/p097_multiply.c, /home/yangfp/CAV/C/CAV/mid/humaneval/p097_multiply.v"
+}

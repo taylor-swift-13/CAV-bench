@@ -1,0 +1,4 @@
+2026-07-16T06:34:22.324374Z ERROR codex_models_manager::manager: failed to refresh available models: timeout waiting for child process to exit
+2026-07-16T06:34:35.598994Z ERROR rmcp::transport::worker: worker quit with fatal: Transport channel closed, when Client(HttpRequest(HttpRequest("http/request failed: error sending request for url (https://chatgpt.com/backend-api/ps/mcp)")))
+2026-07-16T06:34:55.989548Z ERROR rmcp::transport::worker: worker quit with fatal: Client error: HTTP request failed: http/request failed: error sending request for url (https://chatgpt.com/backend-api/ps/mcp), when send initialized notification
+2026-07-16T06:37:27.328958Z ERROR codex_models_manager::manager: failed to refresh available models: timeout waiting for child process to exit

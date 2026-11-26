@@ -1,0 +1,19 @@
+{
+  "ok": true,
+  "workspace": "/home/yangfp/CAV/DLC/CAV-bench/output/verify_20260706_1232537327_p024_largest_divisor",
+  "case": "p024_largest_divisor",
+  "inputs": {
+    "input_c": "/home/yangfp/CAV/DLC/CAV-bench/input/humaneval/p024_largest_divisor.c",
+    "input_v": "/home/yangfp/CAV/DLC/CAV-bench/input/humaneval/p024_largest_divisor.v",
+    "annotated_c": "/home/yangfp/CAV/DLC/CAV-bench/annotated/verify_20260706_1232537327_p024_largest_divisor.c"
+  },
+  "summary": {
+    "findings": 0,
+    "errors": 0,
+    "warnings": 0,
+    "groups": {},
+    "categories": {},
+    "ok": true
+  },
+  "findings": []
+}

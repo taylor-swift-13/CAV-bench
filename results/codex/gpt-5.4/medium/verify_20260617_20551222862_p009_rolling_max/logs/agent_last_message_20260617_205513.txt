@@ -1,0 +1,10 @@
+Progress is in place but the case is not finished.
+
+I read the required repo/QCP skill files and stayed within the mirror boundaries. I updated [verify_20260617_20551222862_p009_rolling_max.c](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260617_20551222862_p009_rolling_max/verify_20260617_20551222862_p009_rolling_max.c) with a full loop invariant and body asserts, and `symexec` now reaches the end successfully. I also backed up the previous generated `.v` files into [`.tmp`](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260617_20551222862_p009_rolling_max/.tmp).
+
+The current blocker is in the regenerated manual VC set. The stronger annotation split some difficult obligations, but the new `goal.v` changed witness names/shapes again, and [p009_rolling_max_proof_manual.v](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260617_20551222862_p009_rolling_max/p009_rolling_max_proof_manual.v) is not yet consistent with the refreshed goals, so `coqc`/audit still do not pass. The useful state now is:
+- `symexec` succeeds on the edited C.
+- The refreshed goals include extra bridge facts such as `Znth (i - 1) out_prefix 0 = running_max_val ...`, which should make the remaining proofs tractable.
+- The current unfinished proof work is in the regenerated `entail_wit_*` chain, not in source integrity or symbolic execution.
+
+I have not written `logs/issues.md` or `logs/metrics.md`, because the audit is still nonzero and the case is not complete.

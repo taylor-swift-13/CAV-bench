@@ -1,0 +1,4 @@
+[codex-ark-6-glm] START p085_add ts=20260722_02145616351
+[codex-ark-6-glm] RUN_DONE p085_add rc=0 workspace=output/verify_20260722_02145616351_p085_add
+[codex-ark-6-glm] COPIED p085_add -> /home/yangfp/CAV/main/CAV-bench/results/codex/glm-5.2/api/verify_20260722_02145616351_p085_add
+[codex-ark-6-glm] DONE p085_add rc=0 workspace=output/verify_20260722_02145616351_p085_add

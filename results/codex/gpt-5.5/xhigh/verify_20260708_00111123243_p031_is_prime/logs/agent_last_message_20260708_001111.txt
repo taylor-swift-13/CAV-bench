@@ -1,0 +1,11 @@
+Completed the QCP mirror verification for `p031_is_prime`.
+
+Updated [p031_is_prime_proof_manual.v](/home/yangfp/CAV/DLC/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260708_00111123243_p031_is_prime/p031_is_prime_proof_manual.v) with real proofs for all five manual witnesses. Wrote [issues.md](/home/yangfp/CAV/DLC/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260708_00111123243_p031_is_prime/logs/issues.md) and [metrics.md](/home/yangfp/CAV/DLC/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260708_00111123243_p031_is_prime/logs/metrics.md).
+
+Verified:
+- Symexec passed with the provided command.
+- `coqc` passed in order: dep, goal, proof_auto, proof_manual, goal_check.
+- Manual proof has no `Admitted.`, `Axiom`, `Abort.`, or forbidden lemma hits.
+- Case scratch and Coq build artifacts were cleaned.
+
+Final Result: Success

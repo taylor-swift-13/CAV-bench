@@ -1,0 +1,9 @@
+Blocked on `p009_rolling_max_entail_wit_2_1` and `p009_rolling_max_entail_wit_2_2` in [p009_rolling_max_proof_manual.v](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260609_00150530491_p009_rolling_max/p009_rolling_max_proof_manual.v).
+
+What I established:
+- `sep_apply_l_atomic (IntArray.seg_shape_single ...)` is valid after `pre_process` and `normalize`.
+- The remaining proof splits into two obligations.
+- `entailer!` closes the merge-side obligation, but leaves a second frame-side obligation open.
+- The reverse attempt, using the merge lemma directly on the framed goal, still fails with `Cannot find witness`.
+
+I did not reach a compileable `proof_manual.v`, so I also did not run the full `coqc` sequence or `run_audit.sh` to completion.

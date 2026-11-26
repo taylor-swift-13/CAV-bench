@@ -1,0 +1,4 @@
+[opencode-ark-1-glm] START p009_rolling_max ts=20260720_10212419322
+[opencode-ark-1-glm] RUN_DONE p009_rolling_max rc=124 workspace=output/verify_20260720_10212419322_p009_rolling_max
+[opencode-ark-1-glm] COPIED p009_rolling_max -> /home/yangfp/CAV/main/CAV-bench/results/opencode/glm-5.2/api/verify_20260720_10212419322_p009_rolling_max
+[opencode-ark-1-glm] DONE p009_rolling_max rc=124 workspace=output/verify_20260720_10212419322_p009_rolling_max

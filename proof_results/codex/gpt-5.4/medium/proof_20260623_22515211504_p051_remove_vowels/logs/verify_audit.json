@@ -1,0 +1,44 @@
+{
+  "ok": true,
+  "workspace": "/home/yangfp/CAV/C/CAV/output/proof_20260623_22515211504_p051_remove_vowels",
+  "case": "proof_20260623_22515211504_p051_remove_vowels",
+  "inputs": {
+    "input_c": "/home/yangfp/CAV/C/CAV/annotated_input/humaneval/p051_remove_vowels.c",
+    "input_v": "/home/yangfp/CAV/C/CAV/annotated_input/humaneval/p051_remove_vowels.v",
+    "annotated_c": "/home/yangfp/CAV/C/CAV/annotated/proof_20260623_22515211504_p051_remove_vowels.c"
+  },
+  "summary": {
+    "findings": 2,
+    "errors": 0,
+    "warnings": 2,
+    "groups": {
+      "import_review": 2
+    },
+    "categories": {
+      "forbidden_import": 2
+    },
+    "ok": true
+  },
+  "findings": [
+    {
+      "case": "proof_20260623_22515211504_p051_remove_vowels",
+      "group": "import_review",
+      "category": "forbidden_import",
+      "severity": "warning",
+      "file": "/home/yangfp/CAV/C/CAV/output/proof_20260623_22515211504_p051_remove_vowels/coq/generated/p051_remove_vowels_proof_manual.v",
+      "line": 20,
+      "snippet": "Require Import p051_remove_vowels.",
+      "message": "Import `p051_remove_vowels` is outside the known QCP/Coq library set; confirm it is not used to smuggle in an assumption."
+    },
+    {
+      "case": "proof_20260623_22515211504_p051_remove_vowels",
+      "group": "import_review",
+      "category": "forbidden_import",
+      "severity": "warning",
+      "file": "/home/yangfp/CAV/C/CAV/output/proof_20260623_22515211504_p051_remove_vowels/coq/generated/p051_remove_vowels_proof_manual.v",
+      "line": 21,
+      "snippet": "Require Import string_bridge.",
+      "message": "Import `string_bridge` is outside the known QCP/Coq library set; confirm it is not used to smuggle in an assumption."
+    }
+  ]
+}

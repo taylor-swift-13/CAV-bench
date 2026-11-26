@@ -1,0 +1,12 @@
+Blocked on the final manual VC proofs.
+
+Status:
+- Symexec and annotation are done.
+- `p104_unique_digits_proof_manual.v` currently proves only `proof_of_has_only_odd_digits_int_entail_wit_1`.
+- `coqc` for `p104_unique_digits_goal_check.v` still fails because the remaining manual obligations are missing:
+  - `proof_of_has_only_odd_digits_int_entail_wit_2_1`
+  - `proof_of_has_only_odd_digits_int_entail_wit_2_2`
+  - `proof_of_has_only_odd_digits_int_return_wit_1`
+  - `proof_of_has_only_odd_digits_int_return_wit_2`
+
+I did not run `run_audit.sh` to completion because the proof file is not complete yet, so there is no valid success result to report.

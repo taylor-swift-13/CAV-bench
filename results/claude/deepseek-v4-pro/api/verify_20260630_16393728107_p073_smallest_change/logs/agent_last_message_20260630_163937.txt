@@ -1,0 +1,17 @@
+All compilation steps passed. The case is complete.
+
+**Final Result: Success**
+
+## Summary
+
+| Step | Status |
+|------|--------|
+| Annotation (loop invariant) | ✓ Added `Inv Assert` with logical invariant |
+| Symexec | ✓ All VCs auto-proved |
+| deps compile | ✓ |
+| goal compile | ✓ |
+| proof_auto compile | ✓ |
+| proof_manual compile | ✓ (empty, no manual obligations) |
+| goal_check compile | ✓ |
+
+The `p073_smallest_change` function counts mismatches between symmetric array pairs. The annotation was completed by adding a loop invariant expressing `out == count_half_mismatches_upto(i, lv)` at each iteration, with proper bounds (`0 <= i`, `2*i <= arr_size`) and `@pre` bridging. All verification conditions were discharged automatically by QCP strategies — no manual proof obligations were generated.

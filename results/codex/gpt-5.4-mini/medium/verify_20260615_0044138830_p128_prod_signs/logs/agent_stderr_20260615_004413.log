@@ -1,0 +1,153 @@
+2026-06-14T16:53:19.294899Z ERROR codex_core::tools::router: error=apply_patch verification failed: Failed to find expected lines in /home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260615_0044138830_p128_prod_signs/p128_prod_signs_proof_manual.v:
+Lemma proof_of_abs_return_wit_1 : abs_return_wit_1.
+Proof. Admitted. 
+
+Lemma proof_of_abs_return_wit_2 : abs_return_wit_2.
+Proof. Admitted. 
+
+Lemma proof_of_p128_prod_signs_safety_wit_7 : p128_prod_signs_safety_wit_7.
+Proof. Admitted. 
+
+Lemma proof_of_p128_prod_signs_safety_wit_17 : p128_prod_signs_safety_wit_17.
+Proof. Admitted. 
+
+Lemma proof_of_p128_prod_signs_entail_wit_1 : p128_prod_signs_entail_wit_1.
+Proof. Admitted. 
+
+Lemma proof_of_p128_prod_signs_entail_wit_2_1 : p128_prod_signs_entail_wit_2_1.
+Proof. Admitted. 
+
+Lemma proof_of_p128_prod_signs_entail_wit_2_2 : p128_prod_signs_entail_wit_2_2.
+Proof. Admitted. 
+
+Lemma proof_of_p128_prod_signs_entail_wit_2_3 : p128_prod_signs_entail_wit_2_3.
+Proof. Admitted. 
+
+Lemma proof_of_p128_prod_signs_return_wit_1 : p128_prod_signs_return_wit_1.
+Proof. Admitted. 
+
+Lemma proof_of_p128_prod_signs_return_wit_2 : p128_prod_signs_return_wit_2.
+Proof. Admitted. 
+
+Lemma proof_of_p128_prod_signs_partial_solve_wit_2_pure : p128_prod_signs_partial_solve_wit_2_pure.
+Proof. Admitted. 
+
+Lemma proof_of_p128_prod_signs_partial_solve_wit_2_aux : p128_prod_signs_partial_solve_wit_2_aux.
+Proof. Admitted. 
+
+Lemma proof_of_p128_prod_signs_partial_solve_wit_2 : p128_prod_signs_partial_solve_wit_2.
+Proof. Admitted. 
+2026-06-14T17:26:55.895242Z ERROR codex_core::tools::router: error=apply_patch verification failed: Failed to find expected lines in /home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260615_0044138830_p128_prod_signs/p128_prod_signs_proof_manual.v:
+  - repeat split_pures.
+    + dump_pre_spatial. exact H4.
+    + dump_pre_spatial. exact H.
+    + dump_pre_spatial.
+      rewrite Hsum_next.
+      destruct (Hsum_range (i + 1) Hnext_range) as [Hlo Hhi].
+      exact Hlo.
+    + dump_pre_spatial.
+      rewrite Hsum_next.
+      destruct (Hsum_range (i + 1) Hnext_range) as [Hlo Hhi].
+      exact Hhi.
+    + dump_pre_spatial.
+      unfold prod_signs_prefix, sum_abs_prefix, prod_sgn_prefix.
+      simpl.
+      split.
+      * lia.
+      * split; reflexivity.
+    + dump_pre_spatial.
+      rewrite Hsum_next.
+      destruct (Hsum_range (i + 1) Hnext_range) as [Hlo Hhi].
+      exact Hlo.
+    + dump_pre_spatial.
+      rewrite Hsum_next.
+      destruct (Hsum_range (i + 1) Hnext_range) as [Hlo Hhi].
+      exact Hhi.
+Qed.
+2026-06-14T17:27:17.019989Z ERROR codex_core::tools::router: error=apply_patch verification failed: Failed to find expected lines in /home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260615_0044138830_p128_prod_signs/p128_prod_signs_proof_manual.v:
+  - cancel.
+  - repeat split_pures.
+    + dump_pre_spatial. exact H4.
+    + dump_pre_spatial. exact H.
+    + dump_pre_spatial.
+      rewrite Hsum_next.
+      destruct (Hsum_range (i + 1) Hnext_range) as [Hlo Hhi].
+      exact Hlo.
+    + dump_pre_spatial.
+      rewrite Hsum_next.
+      destruct (Hsum_range (i + 1) Hnext_range) as [Hlo Hhi].
+      exact Hhi.
+    + dump_pre_spatial.
+      unfold prod_signs_prefix, sum_abs_prefix, prod_sgn_prefix.
+      simpl.
+      split.
+      * lia.
+      * split; reflexivity.
+    + dump_pre_spatial.
+      rewrite Hsum_next.
+      destruct (Hsum_range (i + 1) Hnext_range) as [Hlo Hhi].
+      exact Hlo.
+    + dump_pre_spatial.
+      rewrite Hsum_next.
+      destruct (Hsum_range (i + 1) Hnext_range) as [Hlo Hhi].
+      exact Hhi.
+Qed.
+2026-06-14T17:27:27.411323Z ERROR codex_core::tools::router: error=apply_patch verification failed: Failed to find expected lines in /home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260615_0044138830_p128_prod_signs/p128_prod_signs_proof_manual.v:
+Lemma proof_of_p128_prod_signs_entail_wit_1 : p128_prod_signs_entail_wit_1.
+Proof.
+  pre_process.
+  split_pure_spatial.
+  - cancel.
+  - repeat split_pures.
+    + dump_pre_spatial. exact H4.
+    + dump_pre_spatial. exact H.
+    + dump_pre_spatial.
+      rewrite Hsum_next.
+      destruct (Hsum_range (i + 1) Hnext_range) as [Hlo Hhi].
+      exact Hlo.
+    + dump_pre_spatial.
+      rewrite Hsum_next.
+      destruct (Hsum_range (i + 1) Hnext_range) as [Hlo Hhi].
+      exact Hhi.
+    + dump_pre_spatial.
+      unfold prod_signs_prefix, sum_abs_prefix, prod_sgn_prefix.
+      simpl.
+      split.
+      * lia.
+      * split; reflexivity.
+    + dump_pre_spatial.
+      rewrite Hsum_next.
+      destruct (Hsum_range (i + 1) Hnext_range) as [Hlo Hhi].
+      exact Hlo.
+    + dump_pre_spatial.
+      rewrite Hsum_next.
+      destruct (Hsum_range (i + 1) Hnext_range) as [Hlo Hhi].
+      exact Hhi.
+Qed.
+2026-06-14T17:33:01.723671Z ERROR codex_core::tools::router: error=apply_patch verification failed: Failed to find expected lines in /home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260615_0044138830_p128_prod_signs/p128_prod_signs_proof_manual.v:
+  split_pure_spatial.
+  - cancel.
+  - repeat split_pures.
+    + dump_pre_spatial.
+      split.
+      * exact Hvalue_range.
+      * exact Hsum_range.
+    + dump_pre_spatial. exact H5.
+    + first [dump_pre_spatial; lia | lia].
+    + first [dump_pre_spatial; lia | lia].
+    + first [dump_pre_spatial;
+             unfold prod_signs_prefix, sum_abs_prefix, prod_sgn_prefix;
+             simpl;
+             split;
+             [lia | split; reflexivity]
+            | unfold prod_signs_prefix, sum_abs_prefix, prod_sgn_prefix;
+              simpl;
+              split;
+              [lia | split; reflexivity]].
+    + first [dump_pre_spatial; lia | lia].
+    + first [dump_pre_spatial; lia | lia].
+    + first [dump_pre_spatial; lia | lia].
+    + first [dump_pre_spatial; lia | lia].
+Qed.
+2026-06-14T17:40:40.569499Z ERROR codex_core::tools::router: error=exec_command failed for `/bin/bash -lc 'nl -ba SeparationLogic/examples/CAV/verify_20260615_0044138830_p128_prod_signs/p128_prod_signs_proof_manual.v | tail -n 40'`: CreateProcess { message: "Rejected(\"Failed to create unified exec process: No such file or directory (os error 2)\")" }
+2026-06-14T17:40:46.679806Z ERROR codex_core::tools::router: error=exec_command failed for `/bin/bash -lc 'nl -ba SeparationLogic/examples/CAV/verify_20260615_0044138830_p128_prod_signs/p128_prod_signs_proof_manual.v | tail -n 40'`: CreateProcess { message: "Rejected(\"Failed to create unified exec process: No such file or directory (os error 2)\")" }

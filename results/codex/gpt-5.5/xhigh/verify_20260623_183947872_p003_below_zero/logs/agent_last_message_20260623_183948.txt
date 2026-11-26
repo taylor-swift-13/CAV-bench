@@ -1,0 +1,13 @@
+Completed the case in the active QCP mirror.
+
+Changed:
+- Added loop annotation/assertion in `verify_20260623_183947872_p003_below_zero.c`
+- Replaced all 5 `Admitted` manual VC proofs in `p003_below_zero_proof_manual.v`
+- Wrote `logs/issues.md` and `logs/metrics.md`
+
+Verified:
+- Formal symexec passed
+- Final ordered `coqc` sequence passed: dep, goal, proof_auto, proof_manual, goal_check
+- Manual proof scan passed: no `Admitted.`, no top-level `Axiom`, no helper definitions
+
+Final Result: Success

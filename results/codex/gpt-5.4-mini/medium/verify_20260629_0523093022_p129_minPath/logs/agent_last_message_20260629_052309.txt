@@ -1,0 +1,17 @@
+Blocked on `proof_of_minPath_entail_wit_1`.
+
+What I got through:
+- `symexec` succeeded for `p129_minPath`.
+- [`p129_minPath_goal.v`](/home/yangfp/CAV/DLC/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260629_0523093022_p129_minPath/p129_minPath_goal.v)
+- [`p129_minPath_proof_auto.v`](/home/yangfp/CAV/DLC/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260629_0523093022_p129_minPath/p129_minPath_proof_auto.v)
+- [`p129_minPath_proof_manual.v`](/home/yangfp/CAV/DLC/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260629_0523093022_p129_minPath/p129_minPath_proof_manual.v) compiles for the safety witnesses I finished.
+
+What remains:
+- [`p129_minPath_goal_check.v`](/home/yangfp/CAV/DLC/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260629_0523093022_p129_minPath/p129_minPath_goal_check.v) still fails because `proof_of_minPath_entail_wit_1` is missing from `VC_Correctness`.
+- I did not complete a real proof for that entailment witness.
+
+I also wrote the blocker summary to:
+- [`issues.md`](/home/yangfp/CAV/DLC/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260629_0523093022_p129_minPath/logs/issues.md)
+- [`metrics.md`](/home/yangfp/CAV/DLC/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260629_0523093022_p129_minPath/logs/metrics.md)
+
+If you want, I can keep working specifically on `proof_of_minPath_entail_wit_1` next.

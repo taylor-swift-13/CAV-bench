@@ -1,0 +1,14 @@
+当前 case 不能进入 QCP 验证主流程。根因不在 annotation 或 proof，而在 runner-staged 源文件本身：`QCP_examples/CAV/verify_20260713_0723047059_p099_closest_integer/verify_20260713_0723047059_p099_closest_integer.c` 只有 13 行，且用你要求的精确 `symexec` 命令会立刻在第 1 行报 parser 错误：
+
+```text
+fatal error: bison: syntax error, unexpected PT_LESS, expecting PT_STRINGLIT ...
+```
+
+我核对了 `run_audit.sh`，它把当前 executable token stream 固定住了，所以这份 C 里的 `#include <...>` 等 token 也不能被我改写成别的可解析形式；同时 Coq 目录里也还没有任何 `*_goal.v` / `*_proof_manual.v` 产物可继续补证明。也就是说，在当前镜像下无法合法推进到 symexec、VC、proof 或 final-check。
+
+我已把审计结果写到：
+[issues.md](/home/yangfp/CAV/2.0.4/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260713_0723047059_p099_closest_integer/logs/issues.md)
+和
+[metrics.md](/home/yangfp/CAV/2.0.4/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260713_0723047059_p099_closest_integer/logs/metrics.md)
+
+这不是 `contract_program_mismatch_blocker`，而是 staged-source/parser blocker。需要 runner 或上游重新提供可被该 QCP parser 接受的 staged C 后，我才能继续完成验证。

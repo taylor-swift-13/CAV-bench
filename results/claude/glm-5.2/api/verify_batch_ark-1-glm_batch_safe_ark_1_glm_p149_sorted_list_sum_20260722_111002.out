@@ -1,0 +1,4 @@
+[ark-1-glm] START p149_sorted_list_sum ts=20260722_1110028485
+[ark-1-glm] RUN_DONE p149_sorted_list_sum rc=124 workspace=output/verify_20260722_1110028485_p149_sorted_list_sum
+[ark-1-glm] COPIED p149_sorted_list_sum -> /home/yangfp/CAV/2.0.3/CAV-bench/results/claude/glm-5.2/api/verify_20260722_1110028485_p149_sorted_list_sum
+[ark-1-glm] DONE p149_sorted_list_sum rc=124 workspace=output/verify_20260722_1110028485_p149_sorted_list_sum

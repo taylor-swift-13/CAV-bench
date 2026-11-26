@@ -20,6 +20,41 @@ p087_get_row({
 p087_get_row({}, 1) == {}
 p087_get_row({{}, {1}, {1, 2, 3}}, 3) == {{2, 2}}
 
+## Stub Function Specifications
+
+Contract stage must preserve every helper/external function called by the reference implementation as an explicit stub with a function contract. Implement logical meaning with definition-only Coq in the companion `.v`. Do not use `Axiom`, `Parameter`, `Hypothesis`, `Admitted`, or proof-only assumptions for stub semantics.
+
+### `malloc` for `int` arrays
+
+Raw allocation pattern: `(int*)malloc((size_t)size * sizeof(int))`. In QCP input, replace it with a typed integer-array allocator stub.
+
+Contract shape:
+
+```c
+int *malloc_int_array(int size)
+/*@ Require 0 <= size && size < INT_MAX && emp
+    Ensure __return != 0 && IntArray::undef_full(__return, size)
+*/;
+```
+
+### `realloc` for `int` arrays
+
+Raw allocation pattern: `(int*)realloc(old, (size_t)new_size * sizeof(int))`. In QCP input, either replace it with this typed grow-array stub or rewrite the program to allocate a provable upper bound up front.
+
+Contract shape:
+
+```c
+int *realloc_int_array(int *old, int old_size, int new_size)
+/*@ With old_l
+    Require 0 <= old_size && old_size <= new_size && new_size < INT_MAX &&
+            Zlength(old_l) == old_size &&
+            IntArray::full(old, old_size, old_l)
+    Ensure __return != 0 &&
+           IntArray::full(__return, old_size, old_l) *
+           IntArray::undef_seg(__return, old_size, new_size)
+*/;
+```
+
 ## Reference Implementation
 
 ```c

@@ -1,0 +1,18 @@
+当前进展：
+
+`p140_fix_spaces.c` 的 annotation 已补齐并通过 `symexec`，生成文件也刷新成功。`deps/p140_fix_spaces.v`、`p140_fix_spaces_goal.v`、`p140_fix_spaces_proof_auto.v`、新的 `p140_fix_spaces_proof_manual.v` 都已生成并可编译到对应阶段。
+
+当前未完成点：
+
+`p140_fix_spaces_goal_check.v` 仍未通过，因为 `p140_fix_spaces_proof_manual.v` 里生成了 20 个待证明 manual obligations，主要是：
+`p140_fix_spaces_safety_wit_18/34/38/41/45`
+`p140_fix_spaces_entail_wit_2`
+`p140_fix_spaces_entail_wit_3_1` 到 `3_4`
+`p140_fix_spaces_entail_wit_4_1`、`4_2`
+`p140_fix_spaces_entail_wit_5`
+`p140_fix_spaces_entail_wit_6_1` 到 `6_4`
+`p140_fix_spaces_entail_wit_7`
+`p140_fix_spaces_return_wit_1`
+`p140_fix_spaces_partial_solve_wit_2_pure`
+
+实质上，annotation 现在能跑通，但当前 loop invariant 产生的 VC 还需要真实 Rocq 证明，尤其是 `FixSpacesOutput` 与“尾随空格 flush”相关的 entailment。这个阶段我还没有完成，所以当前 case 还不能写 `Final Result: Success`。

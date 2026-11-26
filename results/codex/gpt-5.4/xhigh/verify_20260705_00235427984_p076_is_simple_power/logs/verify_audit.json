@@ -1,0 +1,34 @@
+{
+  "ok": true,
+  "workspace": "/home/yangfp/CAV/C/CAV-bench/output/verify_20260705_00235427984_p076_is_simple_power",
+  "case": "p076_is_simple_power",
+  "inputs": {
+    "input_c": "/home/yangfp/CAV/C/CAV-bench/input/humaneval/p076_is_simple_power.c",
+    "input_v": "/home/yangfp/CAV/C/CAV-bench/input/humaneval/p076_is_simple_power.v",
+    "annotated_c": "/home/yangfp/CAV/C/CAV-bench/annotated/verify_20260705_00235427984_p076_is_simple_power.c"
+  },
+  "summary": {
+    "findings": 1,
+    "errors": 0,
+    "warnings": 1,
+    "groups": {
+      "import_review": 1
+    },
+    "categories": {
+      "forbidden_import": 1
+    },
+    "ok": true
+  },
+  "findings": [
+    {
+      "case": "p076_is_simple_power",
+      "group": "import_review",
+      "category": "forbidden_import",
+      "severity": "warning",
+      "file": "/home/yangfp/CAV/C/CAV-bench/output/verify_20260705_00235427984_p076_is_simple_power/coq/generated/p076_is_simple_power_proof_manual.v",
+      "line": 20,
+      "snippet": "Require Import p076_is_simple_power.",
+      "message": "Import `p076_is_simple_power` is outside the known QCP/Coq library set; confirm it is not used to smuggle in an assumption."
+    }
+  ]
+}

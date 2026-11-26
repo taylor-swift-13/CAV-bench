@@ -1,0 +1,33 @@
+# Verify Metrics
+
+- Stage: `verify`
+- Status: `Success`
+- Attempts: `1`
+- Last agent exit code: `0`
+- Start time: `2026-06-29 22:28:41 +0800`
+- End time: `2026-06-29 23:21:16 +0800`
+- Wall-clock time (seconds): `3155.54`
+- Agent: `claude`
+- Model: `deepseek-v4-pro`
+- Reasoning effort: `api`
+- Input C: `/home/yangfp/CAV/C/CAV/input/humaneval/p052_below_threshold.c`
+- Input V: `/home/yangfp/CAV/C/CAV/input/humaneval/p052_below_threshold.v`
+- Annotated C snapshot: `/home/yangfp/CAV/C/CAV/output/verify_20260629_22284017349_p052_below_threshold/annotated/verify_20260629_22284017349_p052_below_threshold.c`
+- Annotated C global cleanup: `deleted /home/yangfp/CAV/C/CAV/annotated/verify_20260629_22284017349_p052_below_threshold.c`
+- Prompt file: `/home/yangfp/CAV/C/CAV/output/verify_20260629_22284017349_p052_below_threshold/logs/agent_prompt_20260629_222841.txt`
+- Agent stdout: `/home/yangfp/CAV/C/CAV/output/verify_20260629_22284017349_p052_below_threshold/logs/agent_stdout_20260629_222841.jsonl`
+- Agent stdout timeline: `/home/yangfp/CAV/C/CAV/output/verify_20260629_22284017349_p052_below_threshold/logs/agent_stdout_20260629_222841.jsonl.timeline.tsv`
+- Agent stderr: `/home/yangfp/CAV/C/CAV/output/verify_20260629_22284017349_p052_below_threshold/logs/agent_stderr_20260629_222841.log`
+- Agent last message: `/home/yangfp/CAV/C/CAV/output/verify_20260629_22284017349_p052_below_threshold/logs/agent_last_message_20260629_222841.txt`
+- Agent CLI input_tokens: `24701332`
+- Agent CLI output_tokens: `121386`
+- Agent CLI total_tokens: `24822718`
+- Agent CLI uncached_input_tokens: `845716`
+- Agent CLI cache_creation_input_tokens: `0`
+- Agent CLI cache_read_input_tokens: `23855616`
+- Agent CLI claude_stream_input_tokens: `56313020`
+- Agent CLI claude_stream_output_tokens: `469`
+- Agent CLI claude_stream_cache_read_input_tokens: `0`
+- Agent CLI claude_stream_assistant_events: `468`
+- Experience updates: none
+Final Result: Success

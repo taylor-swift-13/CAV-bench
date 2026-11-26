@@ -1,0 +1,11 @@
+Verification is still blocked.
+
+What I changed:
+- Kept the active case file in the QCP mirror and tried multiple annotation shapes for the read-only float array traversal.
+- Wrote blocker notes to [issues.md](/home/yangfp/CAV/2.0.4/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260713_04372811742_p000_has_close_elements/logs/issues.md) and [metrics.md](/home/yangfp/CAV/2.0.4/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260713_04372811742_p000_has_close_elements/logs/metrics.md).
+
+Current blocker:
+- `linux-binary/symexec` still fails with `Cannot derive the precondition of Memory Read` on the first array access in `p000_has_close_elements`.
+- I did not get to the `coqc` sequence because symexec never completed.
+
+I do not have a confirmed contract/program mismatch, so I am not marking this as a terminal fail.

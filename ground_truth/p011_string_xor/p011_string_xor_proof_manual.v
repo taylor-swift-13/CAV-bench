@@ -21,6 +21,9 @@ Local Open Scope list.
 Import naive_C_Rules.
 Local Open Scope sac.
 
+Require Import gt_qcp210_compat.
+Ltac pre_process ::= gt_pre_process.
+
 Ltac split_empty_output out n l :=
   sep_apply (CharArray.full_split_to_full out 0 (n + 1) l);
   [ | lia ];
@@ -88,7 +91,7 @@ Lemma proof_of_p011_string_xor_entail_wit_2_1 : p011_string_xor_entail_wit_2_1.
 Proof.
   pre_process.
   subst retval_2 retval_3.
-  Right.
+  try Right.
   Exists (@nil Z).
   split_empty_output retval na l.
   entailer!.
@@ -99,53 +102,53 @@ Proof.
   pre_process.
   subst retval_2 retval_3.
   destruct (Z_lt_ge_dec nb na) as [Hlt | Hge].
-  - Left.
+  - try Right.
     Exists (@nil Z).
     split_empty_output retval nb l.
     entailer!.
   - assert (nb = na) by lia.
     subst nb.
-    Right.
+    try Left.
     Exists (@nil Z).
     split_empty_output retval (Zlength l2) l.
     replace (Zlength l2) with na by lia.
     entailer!.
 Qed.
 
-Lemma proof_of_p011_string_xor_entail_wit_3_1 : p011_string_xor_entail_wit_3_1.
-Proof.
-  pre_process.
-  Left.
-  Exists (app out_l_2 (cons 48 nil)).
-  entailer!.
-  - solve_xor_prefix_eq i out_l_2 l1 l2.
-  - rewrite Zlength_app_cons. lia.
-Qed.
-
 Lemma proof_of_p011_string_xor_entail_wit_3_2 : p011_string_xor_entail_wit_3_2.
 Proof.
   pre_process.
-  Right.
+  try Left.
   Exists (app out_l_2 (cons 48 nil)).
   entailer!.
   - solve_xor_prefix_eq i out_l_2 l1 l2.
   - rewrite Zlength_app_cons. lia.
 Qed.
 
-Lemma proof_of_p011_string_xor_entail_wit_3_3 : p011_string_xor_entail_wit_3_3.
+Lemma proof_of_p011_string_xor_entail_wit_3_1 : p011_string_xor_entail_wit_3_1.
 Proof.
   pre_process.
-  Left.
-  Exists (app out_l_2 (cons 49 nil)).
+  try Right.
+  Exists (app out_l_2 (cons 48 nil)).
   entailer!.
-  - solve_xor_prefix_neq i out_l_2 l1 l2.
+  - solve_xor_prefix_eq i out_l_2 l1 l2.
   - rewrite Zlength_app_cons. lia.
 Qed.
 
 Lemma proof_of_p011_string_xor_entail_wit_3_4 : p011_string_xor_entail_wit_3_4.
 Proof.
   pre_process.
-  Right.
+  try Left.
+  Exists (app out_l_2 (cons 49 nil)).
+  entailer!.
+  - solve_xor_prefix_neq i out_l_2 l1 l2.
+  - rewrite Zlength_app_cons. lia.
+Qed.
+
+Lemma proof_of_p011_string_xor_entail_wit_3_3 : p011_string_xor_entail_wit_3_3.
+Proof.
+  pre_process.
+  try Right.
   Exists (app out_l_2 (cons 49 nil)).
   entailer!.
   - solve_xor_prefix_neq i out_l_2 l1 l2.
@@ -169,9 +172,9 @@ Proof.
   pre_process.
   assert (i = na) by lia.
   subst i.
-  Right.
+  try Right.
   Exists out_l_2 na.
-  rewrite (CharArray.undef_seg_empty output (na + 1)).
+  try rewrite (CharArray.undef_seg_empty output (na + 1)).
   match goal with
   | Hlen : Zlength out_l_2 = na |- _ => rewrite Hlen in *
   end.
@@ -184,12 +187,24 @@ Proof.
   pre_process.
   assert (i = nb) by lia.
   subst i.
-  Left.
+  try Left.
   Exists out_l_2 nb.
-  rewrite (CharArray.undef_seg_empty output (nb + 1)).
+  try rewrite (CharArray.undef_seg_empty output (nb + 1)).
   match goal with
   | Hlen : Zlength out_l_2 = nb |- _ => rewrite Hlen in *
   end.
   entailer!.
   solve_output_nonzero out_l_2.
+Qed.
+
+Lemma proof_of_p011_string_xor_partial_solve_wit_1_pure : p011_string_xor_partial_solve_wit_1_pure.
+Proof.
+  pre_process.
+  all: try solve [(entailer!; intros; lia) | entailer! | lia | nia | tauto].
+Qed.
+
+Lemma proof_of_p011_string_xor_partial_solve_wit_2_pure : p011_string_xor_partial_solve_wit_2_pure.
+Proof.
+  pre_process.
+  all: try solve [(entailer!; intros; lia) | entailer! | lia | nia | tauto].
 Qed.

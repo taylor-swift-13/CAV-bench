@@ -1,0 +1,33 @@
+# Verify Metrics
+
+- Stage: `verify`
+- Status: `Success`
+- Attempts: `1`
+- Last agent exit code: `0`
+- Start time: `2026-07-19 12:12:20 +0800`
+- End time: `2026-07-19 13:34:10 +0800`
+- Wall-clock time (seconds): `4909.71`
+- Agent: `claude`
+- Model: `glm-5.2`
+- Reasoning effort: `api`
+- Input C: `/home/yangfp/CAV/main/CAV-bench/input/humaneval/p009_rolling_max.c`
+- Input V: `/home/yangfp/CAV/main/CAV-bench/input/humaneval/p009_rolling_max.v`
+- Annotated C snapshot: `/home/yangfp/CAV/main/CAV-bench/results/claude/glm-5.2/api/verify_20260719_1212205114_p009_rolling_max/annotated/verify_20260719_1212205114_p009_rolling_max.c`
+- Annotated C global cleanup: `deleted /home/yangfp/CAV/main/CAV-bench/annotated/verify_20260719_1212205114_p009_rolling_max.c`
+- Prompt file: `/home/yangfp/CAV/main/CAV-bench/results/claude/glm-5.2/api/verify_20260719_1212205114_p009_rolling_max/logs/agent_prompt_20260719_121220.txt`
+- Agent stdout: `/home/yangfp/CAV/main/CAV-bench/results/claude/glm-5.2/api/verify_20260719_1212205114_p009_rolling_max/logs/agent_stdout_20260719_121220.jsonl`
+- Agent stdout timeline: `/home/yangfp/CAV/main/CAV-bench/results/claude/glm-5.2/api/verify_20260719_1212205114_p009_rolling_max/logs/agent_stdout_20260719_121220.jsonl.timeline.tsv`
+- Agent stderr: `/home/yangfp/CAV/main/CAV-bench/results/claude/glm-5.2/api/verify_20260719_1212205114_p009_rolling_max/logs/agent_stderr_20260719_121220.log`
+- Agent last message: `/home/yangfp/CAV/main/CAV-bench/results/claude/glm-5.2/api/verify_20260719_1212205114_p009_rolling_max/logs/agent_last_message_20260719_121220.txt`
+- Agent CLI input_tokens: `24234417`
+- Agent CLI output_tokens: `286784`
+- Agent CLI total_tokens: `24521201`
+- Agent CLI uncached_input_tokens: `530673`
+- Agent CLI cache_creation_input_tokens: `0`
+- Agent CLI cache_read_input_tokens: `23703744`
+- Agent CLI claude_stream_input_tokens: `0`
+- Agent CLI claude_stream_output_tokens: `0`
+- Agent CLI claude_stream_cache_read_input_tokens: `0`
+- Agent CLI claude_stream_assistant_events: `267`
+- Experience updates: none
+Final Result: Success

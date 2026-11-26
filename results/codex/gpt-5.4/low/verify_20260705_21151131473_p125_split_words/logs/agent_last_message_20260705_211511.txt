@@ -1,0 +1,10 @@
+Current state is not runner-ready.
+
+I completed the environment-side fixes needed to start verification in the active case workspace:
+- updated the C-side Coq import to the case-local logical path in [verify_20260705_21151131473_p125_split_words.c](/home/yangfp/CAV/DLC/CAV-bench/QualifiedCProgramming/QCP_examples/CAV/verify_20260705_21151131473_p125_split_words/verify_20260705_21151131473_p125_split_words.c:32)
+- added a missing case-local Coq module at [coins_125.v](/home/yangfp/CAV/DLC/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260705_21151131473_p125_split_words/coins_125.v:1)
+- reran `symexec`; it reaches file end successfully
+- compiled `coins_125.v`, `deps/p125_split_words.v`, `p125_split_words_goal.v`, and `p125_split_words_proof_auto.v`
+- `p125_split_words_proof_manual.v` compiles only because it still contains many `Admitted`, so final-check still fails the repository rules
+
+The remaining blocker is real proof completion in [p125_split_words_proof_manual.v](/home/yangfp/CAV/DLC/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260705_21151131473_p125_split_words/p125_split_words_proof_manual.v:1). I started probing the first nontrivial obligation (`write_decimal_safety_wit_4`) in `.tmp`, but did not finish replacing the manual file’s placeholders with genuine proofs. I also have not yet written `logs/issues.md` and `logs/metrics.md`, because the case is not in a successful final-check state.

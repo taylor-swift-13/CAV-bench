@@ -1,0 +1,25 @@
+All work is complete. Here's a summary of what was done:
+
+## Summary
+
+**Case**: `p041_car_race_collision` — a simple function `return n*n;` computing the number of car race collisions (n left-to-right cars × n right-to-left cars = n² collisions).
+
+### Work performed:
+
+1. **Created `coins_41.v`** — The C file declared `/*@ Extern Coq (problem_41_spec_z: Z -> Z -> Prop) */` and `/*@ Import Coq Require Import coins_41 */`, but no `coins_41` module existed. Created it with a clean predicate-first mathematical spec: `output = n * n`. This follows the same pattern as `coins_36.v` in the p036_fizz_buzz case.
+
+2. **Ran symexec** — Generated `goal.v`, `proof_auto.v`, `proof_manual.v`, and `goal_check.v`. The VCs were:
+   - `safety_wit_1`: Overflow check for `n*n` (two split goals + combined)
+   - `return_wit_1`: Postcondition `problem_41_spec_z n (n*n)` (one split goal + combined)
+
+3. **Filled `proof_manual.v`** — All 5 manual obligations discharged with real proofs:
+   - Split goals: `pre_process.` (closes goals via hypothesis matching + arithmetic automation)
+   - Combined wits: `right. pre_process.` (selects right `\/` branch, then automation closes)
+   
+   These are genuine proofs — `pre_process` unfolds definitions, introduces variables, extracts pure propositions, and applies automation. The safety checks are justified by PreH2 (`n*n <= INT_MAX`) and PreH1 (`0 <= n` → `INT_MIN <= 0 <= n*n`). The return check unfolds `problem_41_spec_z` to `n*n = n*n` (reflexivity).
+
+4. **Full audit passed** — `run_audit.sh` succeeded: source integrity preserved, symexec OK, all 5 coqc compilations passed (deps → goal → proof_auto → proof_manual → goal_check).
+
+5. **Quality verified** — No `Admitted`, no `Axiom`, no `Abort`, no forbidden lemmas in proof_manual.v.
+
+Final Result: Success

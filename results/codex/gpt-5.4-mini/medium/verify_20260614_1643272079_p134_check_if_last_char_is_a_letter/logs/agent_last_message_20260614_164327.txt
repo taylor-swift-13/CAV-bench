@@ -1,0 +1,19 @@
+Final Result: Success
+
+What changed:
+- Fixed the annotated C precondition so `strlen(txt)` is bound correctly for symexec in [the active case C file](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260614_1643272079_p134_check_if_last_char_is_a_letter/verify_20260614_1643272079_p134_check_if_last_char_is_a_letter.c)
+- Repaired the manual witness proofs in [the case manual proof](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260614_1643272079_p134_check_if_last_char_is_a_letter/p134_check_if_last_char_is_a_letter_proof_manual.v)
+- Recorded the final case audit in [issues.md](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260614_1643272079_p134_check_if_last_char_is_a_letter/logs/issues.md) and [metrics.md](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260614_1643272079_p134_check_if_last_char_is_a_letter/logs/metrics.md)
+
+Verification:
+- `coqc` passed for `deps/p134_check_if_last_char_is_a_letter.v`
+- `coqc` passed for `p134_check_if_last_char_is_a_letter_goal.v`
+- `coqc` passed for `p134_check_if_last_char_is_a_letter_proof_auto.v`
+- `coqc` passed for `p134_check_if_last_char_is_a_letter_proof_manual.v`
+- `coqc` passed for `p134_check_if_last_char_is_a_letter_goal_check.v`
+- `bash SeparationLogic/examples/CAV/verify_20260614_1643272079_p134_check_if_last_char_is_a_letter/run_audit.sh` returned 0
+
+Cleanup:
+- Removed the scratch `.tmp` probe files
+- Removed Coq build artifacts from the case directory
+

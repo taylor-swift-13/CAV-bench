@@ -1,0 +1,7 @@
+Blocked on the Rocq side.
+
+I completed the annotation work in [verify_20260615_1917126631_p056_correct_bracketing.c](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260615_1917126631_p056_correct_bracketing/verify_20260615_1917126631_p056_correct_bracketing.c:1): added the required `strlen` `where` clause, introduced a loop invariant for the prefix-level semantics, preserved the nonzero-string fact across the loop, and added `0 <= level <= i` so symexec now passes.
+
+I also identified and locally worked around an environment issue in the audit chain: `coqc` is picking up bare `string_bridge` artifacts from other CAV workspaces, so the stock audit script needs a PATH-injected `coqc` wrapper to compile this case cleanly. With that wrapper, the pipeline reaches `p056_correct_bracketing_proof_manual.v`, and the remaining work is manual Rocq proof completion.
+
+The current blocker is that [p056_correct_bracketing_proof_manual.v](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260615_1917126631_p056_correct_bracketing/p056_correct_bracketing_proof_manual.v:1) is still incomplete. I started drafting the missing witness lemmas, but the first one, `proof_of_p056_correct_bracketing_safety_wit_4`, still has open goals under the current tactic script, so the required audit script does not return `0` yet. I did not write `issues.md` / `metrics.md` because the case is not complete.

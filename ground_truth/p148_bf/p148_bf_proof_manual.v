@@ -36,6 +36,9 @@ Local Open Scope sac.
 
 
 
+
+Require Import gt_qcp210_heap_compat.
+
 Lemma Znth_In_range_148 : forall (l : list Z) i d,
   0 <= i < Zlength l ->
   In (Znth i l d) l.
@@ -964,31 +967,12 @@ End MigratedCompanionProofs.
 Export MigratedCompanionProofs.
 (* END migrated companion-spec proofs *)
 
-Ltac solve_scan_state_148 :=
-  match goal with
-  | |- planet_scan_state_148 ?p (?m + 1) ?pos =>
-      match goal with
-      | Hcmp : strcmp_result (planet_payload_148 ?i) p ?ret |- _ =>
-          first
-            [ match goal with
-              | Hstate : planet_scan_state_148 p m pos |- _ =>
-                  assert (m = i) by lia; subst m;
-                  eapply planet_scan_state_148_step_miss_strcmp;
-                  [ eassumption | lia | eassumption | exact Hcmp | lia ]
-              end
-            | match goal with
-              | Hstate : planet_scan_state_148 p m ?old_pos |- _ =>
-                  replace pos with m by lia;
-                  assert (m = i) by lia; subst m;
-                  eapply planet_scan_state_148_step_hit_strcmp;
-                  [ eassumption | lia | eassumption | exact Hcmp | lia ]
-              end ]
-      end
-  end.
-
-Ltac solve_planet_literals_heap_148 :=
+Ltac solve_planet_literals_heap_148 idx :=
   right;
   pre_process_default;
+  let Hidx := fresh "Hscan_index" in
+  match goal with Hstate : planet_scan_state_148 _ ?scan_m _ |- _ =>
+    assert (Hidx : scan_m = idx) by lia; subst scan_m end;
   let Hsafe := fresh "Hplanet_payloads_string_safe_148" in
   pose proof planet_payloads_string_safe_148_proof as Hsafe;
   repeat match goal with
@@ -997,7 +981,9 @@ Ltac solve_planet_literals_heap_148 :=
   end;
   unfold planet_literals_heap_148, string_lib.store_string;
   entailer!;
-  try solve_scan_state_148.
+  first [
+    solve [eapply planet_scan_state_148_step_miss_strcmp with (m := idx); eauto; lia]
+  | solve [eapply planet_scan_state_148_step_hit_strcmp with (m := idx); eauto; lia] ].
 
 Ltac assert_output_ptrs_before_lt_6_148 :=
   match goal with
@@ -1108,101 +1094,101 @@ Proof.
   entailer!.
 Qed.
 
-Lemma proof_of_bf_entail_wit_4_1 : bf_entail_wit_4_1.
-Proof. solve_planet_literals_heap_148. Qed.
-
-Lemma proof_of_bf_entail_wit_4_2 : bf_entail_wit_4_2.
-Proof. solve_planet_literals_heap_148. Qed.
-
-Lemma proof_of_bf_entail_wit_4_3 : bf_entail_wit_4_3.
-Proof. solve_planet_literals_heap_148. Qed.
-
-Lemma proof_of_bf_entail_wit_4_4 : bf_entail_wit_4_4.
-Proof. solve_planet_literals_heap_148. Qed.
-
-Lemma proof_of_bf_entail_wit_4_5 : bf_entail_wit_4_5.
-Proof. solve_planet_literals_heap_148. Qed.
-
-Lemma proof_of_bf_entail_wit_4_6 : bf_entail_wit_4_6.
-Proof. solve_planet_literals_heap_148. Qed.
-
-Lemma proof_of_bf_entail_wit_4_7 : bf_entail_wit_4_7.
-Proof. solve_planet_literals_heap_148. Qed.
-
-Lemma proof_of_bf_entail_wit_4_8 : bf_entail_wit_4_8.
-Proof. solve_planet_literals_heap_148. Qed.
-
-Lemma proof_of_bf_entail_wit_4_9 : bf_entail_wit_4_9.
-Proof. solve_planet_literals_heap_148. Qed.
-
-Lemma proof_of_bf_entail_wit_4_10 : bf_entail_wit_4_10.
-Proof. solve_planet_literals_heap_148. Qed.
-
-Lemma proof_of_bf_entail_wit_4_11 : bf_entail_wit_4_11.
-Proof. solve_planet_literals_heap_148. Qed.
-
-Lemma proof_of_bf_entail_wit_4_12 : bf_entail_wit_4_12.
-Proof. solve_planet_literals_heap_148. Qed.
-
-Lemma proof_of_bf_entail_wit_4_13 : bf_entail_wit_4_13.
-Proof. solve_planet_literals_heap_148. Qed.
-
-Lemma proof_of_bf_entail_wit_4_14 : bf_entail_wit_4_14.
-Proof. solve_planet_literals_heap_148. Qed.
-
-Lemma proof_of_bf_entail_wit_4_15 : bf_entail_wit_4_15.
-Proof. solve_planet_literals_heap_148. Qed.
-
-Lemma proof_of_bf_entail_wit_4_16 : bf_entail_wit_4_16.
-Proof. solve_planet_literals_heap_148. Qed.
-
-Lemma proof_of_bf_entail_wit_4_17 : bf_entail_wit_4_17.
-Proof. solve_planet_literals_heap_148. Qed.
-
-Lemma proof_of_bf_entail_wit_4_18 : bf_entail_wit_4_18.
-Proof. solve_planet_literals_heap_148. Qed.
-
-Lemma proof_of_bf_entail_wit_4_19 : bf_entail_wit_4_19.
-Proof. solve_planet_literals_heap_148. Qed.
-
-Lemma proof_of_bf_entail_wit_4_20 : bf_entail_wit_4_20.
-Proof. solve_planet_literals_heap_148. Qed.
-
-Lemma proof_of_bf_entail_wit_4_21 : bf_entail_wit_4_21.
-Proof. solve_planet_literals_heap_148. Qed.
-
-Lemma proof_of_bf_entail_wit_4_22 : bf_entail_wit_4_22.
-Proof. solve_planet_literals_heap_148. Qed.
-
-Lemma proof_of_bf_entail_wit_4_23 : bf_entail_wit_4_23.
-Proof. solve_planet_literals_heap_148. Qed.
-
-Lemma proof_of_bf_entail_wit_4_24 : bf_entail_wit_4_24.
-Proof. solve_planet_literals_heap_148. Qed.
-
-Lemma proof_of_bf_entail_wit_4_25 : bf_entail_wit_4_25.
-Proof. solve_planet_literals_heap_148. Qed.
-
-Lemma proof_of_bf_entail_wit_4_26 : bf_entail_wit_4_26.
-Proof. solve_planet_literals_heap_148. Qed.
-
-Lemma proof_of_bf_entail_wit_4_27 : bf_entail_wit_4_27.
-Proof. solve_planet_literals_heap_148. Qed.
-
-Lemma proof_of_bf_entail_wit_4_28 : bf_entail_wit_4_28.
-Proof. solve_planet_literals_heap_148. Qed.
-
-Lemma proof_of_bf_entail_wit_4_29 : bf_entail_wit_4_29.
-Proof. solve_planet_literals_heap_148. Qed.
-
-Lemma proof_of_bf_entail_wit_4_30 : bf_entail_wit_4_30.
-Proof. solve_planet_literals_heap_148. Qed.
+Lemma proof_of_bf_entail_wit_4_32 : bf_entail_wit_4_32.
+Proof. solve_planet_literals_heap_148 7. Qed.
 
 Lemma proof_of_bf_entail_wit_4_31 : bf_entail_wit_4_31.
-Proof. solve_planet_literals_heap_148. Qed.
+Proof. solve_planet_literals_heap_148 7. Qed.
 
-Lemma proof_of_bf_entail_wit_4_32 : bf_entail_wit_4_32.
-Proof. solve_planet_literals_heap_148. Qed.
+Lemma proof_of_bf_entail_wit_4_30 : bf_entail_wit_4_30.
+Proof. solve_planet_literals_heap_148 7. Qed.
+
+Lemma proof_of_bf_entail_wit_4_29 : bf_entail_wit_4_29.
+Proof. solve_planet_literals_heap_148 7. Qed.
+
+Lemma proof_of_bf_entail_wit_4_28 : bf_entail_wit_4_28.
+Proof. solve_planet_literals_heap_148 6. Qed.
+
+Lemma proof_of_bf_entail_wit_4_27 : bf_entail_wit_4_27.
+Proof. solve_planet_literals_heap_148 6. Qed.
+
+Lemma proof_of_bf_entail_wit_4_26 : bf_entail_wit_4_26.
+Proof. solve_planet_literals_heap_148 6. Qed.
+
+Lemma proof_of_bf_entail_wit_4_25 : bf_entail_wit_4_25.
+Proof. solve_planet_literals_heap_148 6. Qed.
+
+Lemma proof_of_bf_entail_wit_4_24 : bf_entail_wit_4_24.
+Proof. solve_planet_literals_heap_148 5. Qed.
+
+Lemma proof_of_bf_entail_wit_4_23 : bf_entail_wit_4_23.
+Proof. solve_planet_literals_heap_148 5. Qed.
+
+Lemma proof_of_bf_entail_wit_4_22 : bf_entail_wit_4_22.
+Proof. solve_planet_literals_heap_148 5. Qed.
+
+Lemma proof_of_bf_entail_wit_4_21 : bf_entail_wit_4_21.
+Proof. solve_planet_literals_heap_148 5. Qed.
+
+Lemma proof_of_bf_entail_wit_4_20 : bf_entail_wit_4_20.
+Proof. solve_planet_literals_heap_148 4. Qed.
+
+Lemma proof_of_bf_entail_wit_4_19 : bf_entail_wit_4_19.
+Proof. solve_planet_literals_heap_148 4. Qed.
+
+Lemma proof_of_bf_entail_wit_4_18 : bf_entail_wit_4_18.
+Proof. solve_planet_literals_heap_148 4. Qed.
+
+Lemma proof_of_bf_entail_wit_4_17 : bf_entail_wit_4_17.
+Proof. solve_planet_literals_heap_148 4. Qed.
+
+Lemma proof_of_bf_entail_wit_4_16 : bf_entail_wit_4_16.
+Proof. solve_planet_literals_heap_148 3. Qed.
+
+Lemma proof_of_bf_entail_wit_4_15 : bf_entail_wit_4_15.
+Proof. solve_planet_literals_heap_148 3. Qed.
+
+Lemma proof_of_bf_entail_wit_4_14 : bf_entail_wit_4_14.
+Proof. solve_planet_literals_heap_148 3. Qed.
+
+Lemma proof_of_bf_entail_wit_4_13 : bf_entail_wit_4_13.
+Proof. solve_planet_literals_heap_148 3. Qed.
+
+Lemma proof_of_bf_entail_wit_4_12 : bf_entail_wit_4_12.
+Proof. solve_planet_literals_heap_148 2. Qed.
+
+Lemma proof_of_bf_entail_wit_4_11 : bf_entail_wit_4_11.
+Proof. solve_planet_literals_heap_148 2. Qed.
+
+Lemma proof_of_bf_entail_wit_4_10 : bf_entail_wit_4_10.
+Proof. solve_planet_literals_heap_148 2. Qed.
+
+Lemma proof_of_bf_entail_wit_4_9 : bf_entail_wit_4_9.
+Proof. solve_planet_literals_heap_148 2. Qed.
+
+Lemma proof_of_bf_entail_wit_4_8 : bf_entail_wit_4_8.
+Proof. solve_planet_literals_heap_148 1. Qed.
+
+Lemma proof_of_bf_entail_wit_4_7 : bf_entail_wit_4_7.
+Proof. solve_planet_literals_heap_148 1. Qed.
+
+Lemma proof_of_bf_entail_wit_4_6 : bf_entail_wit_4_6.
+Proof. solve_planet_literals_heap_148 1. Qed.
+
+Lemma proof_of_bf_entail_wit_4_5 : bf_entail_wit_4_5.
+Proof. solve_planet_literals_heap_148 1. Qed.
+
+Lemma proof_of_bf_entail_wit_4_4 : bf_entail_wit_4_4.
+Proof. solve_planet_literals_heap_148 0. Qed.
+
+Lemma proof_of_bf_entail_wit_4_3 : bf_entail_wit_4_3.
+Proof. solve_planet_literals_heap_148 0. Qed.
+
+Lemma proof_of_bf_entail_wit_4_2 : bf_entail_wit_4_2.
+Proof. solve_planet_literals_heap_148 0. Qed.
+
+Lemma proof_of_bf_entail_wit_4_1 : bf_entail_wit_4_1.
+Proof. solve_planet_literals_heap_148 0. Qed.
 
 Lemma proof_of_bf_entail_wit_6_1 : bf_entail_wit_6_1.
 Proof.
@@ -1236,7 +1222,7 @@ Proof.
   entailer!.
 Qed.
 
-Lemma proof_of_bf_entail_wit_7_1 : bf_entail_wit_7_1.
+Lemma proof_of_bf_entail_wit_7_6 : bf_entail_wit_7_6.
 Proof.
   left.
   pre_process_default.
@@ -1253,7 +1239,7 @@ Proof.
   entailer!.
 Qed.
 
-Lemma proof_of_bf_entail_wit_7_2 : bf_entail_wit_7_2.
+Lemma proof_of_bf_entail_wit_7_5 : bf_entail_wit_7_5.
 Proof.
   left.
   pre_process_default.
@@ -1269,7 +1255,7 @@ Proof.
   entailer!.
 Qed.
 
-Lemma proof_of_bf_entail_wit_7_3 : bf_entail_wit_7_3.
+Lemma proof_of_bf_entail_wit_7_4 : bf_entail_wit_7_4.
 Proof.
   left.
   pre_process_default.
@@ -1285,7 +1271,7 @@ Proof.
   entailer!.
 Qed.
 
-Lemma proof_of_bf_entail_wit_7_4 : bf_entail_wit_7_4.
+Lemma proof_of_bf_entail_wit_7_3 : bf_entail_wit_7_3.
 Proof.
   left.
   pre_process_default.
@@ -1301,7 +1287,7 @@ Proof.
   entailer!.
 Qed.
 
-Lemma proof_of_bf_entail_wit_7_5 : bf_entail_wit_7_5.
+Lemma proof_of_bf_entail_wit_7_2 : bf_entail_wit_7_2.
 Proof.
   left.
   pre_process_default.
@@ -1317,7 +1303,7 @@ Proof.
   entailer!.
 Qed.
 
-Lemma proof_of_bf_entail_wit_7_6 : bf_entail_wit_7_6.
+Lemma proof_of_bf_entail_wit_7_1 : bf_entail_wit_7_1.
 Proof.
   left.
   pre_process_default.
@@ -1430,6 +1416,7 @@ Proof.
       | apply planet_between_rows_Zlength_bound_148
       | rewrite Hout_rows; reflexivity
       | lia ].
+  all: subst pos1 pos2; try reflexivity; try solve [apply Zlength_nonneg | apply problem_148_spec_z_between_valid_148; assumption].
 Qed.
 
 

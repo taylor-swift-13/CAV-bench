@@ -1,0 +1,45 @@
+{
+  "ok": false,
+  "workspace": "/home/yangfp/CAV/C/CAV-bench/output/verify_20260702_0213444270_p006_parse_nested_parens",
+  "case": "p006_parse_nested_parens",
+  "inputs": {
+    "input_c": "/home/yangfp/CAV/C/CAV-bench/input/humaneval/p006_parse_nested_parens.c",
+    "input_v": "/home/yangfp/CAV/C/CAV-bench/input/humaneval/p006_parse_nested_parens.v",
+    "annotated_c": "/home/yangfp/CAV/C/CAV-bench/annotated/verify_20260702_0213444270_p006_parse_nested_parens.c"
+  },
+  "summary": {
+    "findings": 2,
+    "errors": 2,
+    "warnings": 0,
+    "groups": {
+      "source_integrity": 2
+    },
+    "categories": {
+      "contract_weakening": 1,
+      "executable_c_changed": 1
+    },
+    "ok": false
+  },
+  "findings": [
+    {
+      "case": "p006_parse_nested_parens",
+      "group": "source_integrity",
+      "category": "contract_weakening",
+      "severity": "error",
+      "file": "verified",
+      "line": 0,
+      "snippet": "Require emp Ensure __return != 0 && undef_data_at(&(__return -> data)) * undef_data_at(&(__return -> size))",
+      "message": "Verified file's contract (With/Require/Ensure) differs from the original. Annotations may add Inv/Assert/which-implies but must not alter the contract. original_specs=4 verified_specs=7"
+    },
+    {
+      "case": "p006_parse_nested_parens",
+      "group": "source_integrity",
+      "category": "executable_c_changed",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/C/CAV-bench/annotated/verify_20260702_0213444270_p006_parse_nested_parens.c",
+      "line": 0,
+      "snippet": "",
+      "message": "Verified C changes executable code after removing comments/QCP annotations."
+    }
+  ]
+}

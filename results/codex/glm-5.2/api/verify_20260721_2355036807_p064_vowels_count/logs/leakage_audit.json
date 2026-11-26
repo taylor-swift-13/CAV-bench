@@ -1,0 +1,23 @@
+{
+  "summary": {
+    "transcripts": 1,
+    "findings": 1,
+    "errors": 1,
+    "categories": [
+      "cav_parent_scan"
+    ],
+    "clean": false
+  },
+  "findings": [
+    {
+      "case": "verify_20260721_2355036807_p064_vowels_count",
+      "transcript": "/home/yangfp/CAV/main/CAV-bench/output/verify_20260721_2355036807_p064_vowels_count/logs/agent_stdout_20260721_235503.jsonl",
+      "line": 147,
+      "tool": "Bash",
+      "category": "cav_parent_scan",
+      "severity": "error",
+      "snippet": "/bin/bash -lc 'find SeparationLogic/examples/CAV/ -name \"*_proof_manual.v\" -newer SeparationLogic/examples/CAV/verify_20260721_2355036807_p064_vowels_count/deps/p064_vowels_count.v 2>/dev/null | head -5; echo \"===\"; find SeparationLogic/examples/LLM_bench/ -name \"*_proof_manual.v\" | head -5'",
+      "message": "Agent scanned the QCP CAV parent directory instead of the current workspace."
+    }
+  ]
+}

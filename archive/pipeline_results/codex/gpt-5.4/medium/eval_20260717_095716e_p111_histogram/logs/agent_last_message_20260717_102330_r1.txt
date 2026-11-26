@@ -1,0 +1,5 @@
+Evaluation artifacts are written under `../output/eval_20260717_095716e_p111_histogram/logs/`.
+
+The verdict is `Buggy` / `Fail`. The decisive issue is that [`../mid/humaneval/p111_histogram.c`](../mid/humaneval/p111_histogram.c) declares `p111_histogram_spec` but never uses it in the function contract; the `Ensure` clause only preserves `store_string(test, str)` and says nothing about the returned `CharIntMap`. Under the QCP spec-quality rules, that leaves the result semantics, return-structure coverage, and success/failure path behavior underconstrained.
+
+I also recorded that the requested `.agents/skills/annotation-filling/docs/predicate-first-annotation.md` file is absent in this repo snapshot, so the judgment used the closest same-directory fallback docs: `pure-proposition-predicates.md` and `incorrect-examples/algorithm-mirror.md`.

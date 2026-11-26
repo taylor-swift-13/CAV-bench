@@ -1,0 +1,46 @@
+{
+  "ok": false,
+  "workspace": "/home/yangfp/CAV/C/CAV-bench/output/verify_20260709_2317271198_p120_maximum",
+  "case": "p120_maximum",
+  "inputs": {
+    "input_c": "/home/yangfp/CAV/C/CAV-bench/input/humaneval/p120_maximum.c",
+    "input_v": "/home/yangfp/CAV/C/CAV-bench/input/humaneval/p120_maximum.v",
+    "annotated_c": "/home/yangfp/CAV/C/CAV-bench/annotated/verify_20260709_2317271198_p120_maximum.c"
+  },
+  "summary": {
+    "findings": 2,
+    "errors": 1,
+    "warnings": 1,
+    "groups": {
+      "import_review": 1,
+      "source_integrity": 1
+    },
+    "categories": {
+      "executable_c_changed": 1,
+      "forbidden_import": 1
+    },
+    "ok": false
+  },
+  "findings": [
+    {
+      "case": "p120_maximum",
+      "group": "source_integrity",
+      "category": "executable_c_changed",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/C/CAV-bench/annotated/verify_20260709_2317271198_p120_maximum.c",
+      "line": 0,
+      "snippet": "",
+      "message": "Verified C changes executable code after removing comments/QCP annotations."
+    },
+    {
+      "case": "p120_maximum",
+      "group": "import_review",
+      "category": "forbidden_import",
+      "severity": "warning",
+      "file": "/home/yangfp/CAV/C/CAV-bench/output/verify_20260709_2317271198_p120_maximum/coq/generated/p120_maximum_proof_manual.v",
+      "line": 21,
+      "snippet": "Require Import p120_maximum.",
+      "message": "Import `p120_maximum` is outside the known QCP/Coq library set; confirm it is not used to smuggle in an assumption."
+    }
+  ]
+}

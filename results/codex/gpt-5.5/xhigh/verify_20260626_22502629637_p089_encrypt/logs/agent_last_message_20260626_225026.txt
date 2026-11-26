@@ -1,0 +1,13 @@
+Completed the `p089_encrypt` case in the active QCP mirror.
+
+Updated:
+- [annotated C](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260626_22502629637_p089_encrypt/verify_20260626_22502629637_p089_encrypt.c)
+- [manual proof](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260626_22502629637_p089_encrypt/p089_encrypt_proof_manual.v)
+- [issues.md](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260626_22502629637_p089_encrypt/logs/issues.md)
+- [metrics.md](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260626_22502629637_p089_encrypt/logs/metrics.md)
+
+Final validation passed: symexec reached the end, then ordered `coqc` passed for `string_bridge.v`, `p089_encrypt.v`, goal, proof_auto, proof_manual, and goal_check. The manual proof has the seven required witness lemmas, with no `Admitted`, no `Axiom`, and no top-level helper lemmas.
+
+Cleanup removed case scratch contents and `.aux` files. The remaining `logs/.tmp` entries are live sandbox/tool mount points reported busy by the OS, not case proof/probe files.
+
+Final Result: Success

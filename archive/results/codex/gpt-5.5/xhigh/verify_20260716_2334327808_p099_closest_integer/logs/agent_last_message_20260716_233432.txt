@@ -1,0 +1,5 @@
+Completed. Updated `p099_closest_integer_proof_manual.v` and wrote the required `logs/issues.md` and `logs/metrics.md`.
+
+Checks passed: symexec, staged dep, goal, proof_auto, proof_manual, and goal_check. Manual/spec scans are clean for unfinished proofs, axioms, and forbidden lemma names.
+
+Final Result: Success

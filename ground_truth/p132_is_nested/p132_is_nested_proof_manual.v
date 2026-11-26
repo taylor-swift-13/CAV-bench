@@ -263,3 +263,9 @@ Proof.
   rewrite <- Hfull.
   exact Hstate4.
 Qed.
+
+Lemma proof_of_p132_is_nested_partial_solve_wit_1_pure : p132_is_nested_partial_solve_wit_1_pure.
+Proof.
+  pre_process.
+  all: try solve [(entailer!; intros; lia) | entailer! | lia | nia | tauto].
+Qed.

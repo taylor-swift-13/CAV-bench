@@ -1,0 +1,4 @@
+[codex-54-medium] START_PROOF_ONLY p149_sorted_list_sum ts=20260713_0210442389 annotated=/home/yangfp/CAV/DLC/CAV-bench/annotated_input/humaneval/p149_sorted_list_sum.c
+[codex-54-medium] RUN_DONE p149_sorted_list_sum rc=1 workspace=output/proof_20260713_0210442389_p149_sorted_list_sum
+[codex-54-medium] COPIED p149_sorted_list_sum -> /home/yangfp/CAV/DLC/CAV-bench/proof_results/codex/gpt-5.4/medium/proof_20260713_0210442389_p149_sorted_list_sum
+[codex-54-medium] DONE p149_sorted_list_sum rc=1 workspace=output/proof_20260713_0210442389_p149_sorted_list_sum

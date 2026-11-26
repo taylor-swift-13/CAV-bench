@@ -1,0 +1,216 @@
+{
+  "ok": false,
+  "workspace": "/home/yangfp/CAV/C/CAV/output/verify_20260623_13232627494_p065_circular_shift",
+  "case": "p065_circular_shift",
+  "inputs": {
+    "input_c": "/home/yangfp/CAV/C/CAV/input/humaneval/p065_circular_shift.c",
+    "input_v": "/home/yangfp/CAV/C/CAV/input/humaneval/p065_circular_shift.v",
+    "annotated_c": "/home/yangfp/CAV/C/CAV/annotated/verify_20260623_13232627494_p065_circular_shift.c"
+  },
+  "summary": {
+    "findings": 19,
+    "errors": 17,
+    "warnings": 2,
+    "groups": {
+      "import_review": 2,
+      "proof_bypass": 17
+    },
+    "categories": {
+      "forbidden_import": 2,
+      "proof_stub": 17
+    },
+    "ok": false
+  },
+  "findings": [
+    {
+      "case": "p065_circular_shift",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/C/CAV/output/verify_20260623_13232627494_p065_circular_shift/coq/generated/p065_circular_shift_proof_manual.v",
+      "line": 152,
+      "snippet": "Proof. Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p065_circular_shift",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/C/CAV/output/verify_20260623_13232627494_p065_circular_shift/coq/generated/p065_circular_shift_proof_manual.v",
+      "line": 155,
+      "snippet": "Proof. Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p065_circular_shift",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/C/CAV/output/verify_20260623_13232627494_p065_circular_shift/coq/generated/p065_circular_shift_proof_manual.v",
+      "line": 158,
+      "snippet": "Proof. Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p065_circular_shift",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/C/CAV/output/verify_20260623_13232627494_p065_circular_shift/coq/generated/p065_circular_shift_proof_manual.v",
+      "line": 161,
+      "snippet": "Proof. Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p065_circular_shift",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/C/CAV/output/verify_20260623_13232627494_p065_circular_shift/coq/generated/p065_circular_shift_proof_manual.v",
+      "line": 164,
+      "snippet": "Proof. Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p065_circular_shift",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/C/CAV/output/verify_20260623_13232627494_p065_circular_shift/coq/generated/p065_circular_shift_proof_manual.v",
+      "line": 167,
+      "snippet": "Proof. Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p065_circular_shift",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/C/CAV/output/verify_20260623_13232627494_p065_circular_shift/coq/generated/p065_circular_shift_proof_manual.v",
+      "line": 170,
+      "snippet": "Proof. Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p065_circular_shift",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/C/CAV/output/verify_20260623_13232627494_p065_circular_shift/coq/generated/p065_circular_shift_proof_manual.v",
+      "line": 173,
+      "snippet": "Proof. Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p065_circular_shift",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/C/CAV/output/verify_20260623_13232627494_p065_circular_shift/coq/generated/p065_circular_shift_proof_manual.v",
+      "line": 176,
+      "snippet": "Proof. Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p065_circular_shift",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/C/CAV/output/verify_20260623_13232627494_p065_circular_shift/coq/generated/p065_circular_shift_proof_manual.v",
+      "line": 179,
+      "snippet": "Proof. Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p065_circular_shift",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/C/CAV/output/verify_20260623_13232627494_p065_circular_shift/coq/generated/p065_circular_shift_proof_manual.v",
+      "line": 182,
+      "snippet": "Proof. Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p065_circular_shift",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/C/CAV/output/verify_20260623_13232627494_p065_circular_shift/coq/generated/p065_circular_shift_proof_manual.v",
+      "line": 185,
+      "snippet": "Proof. Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p065_circular_shift",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/C/CAV/output/verify_20260623_13232627494_p065_circular_shift/coq/generated/p065_circular_shift_proof_manual.v",
+      "line": 188,
+      "snippet": "Proof. Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p065_circular_shift",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/C/CAV/output/verify_20260623_13232627494_p065_circular_shift/coq/generated/p065_circular_shift_proof_manual.v",
+      "line": 191,
+      "snippet": "Proof. Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p065_circular_shift",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/C/CAV/output/verify_20260623_13232627494_p065_circular_shift/coq/generated/p065_circular_shift_proof_manual.v",
+      "line": 194,
+      "snippet": "Proof. Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p065_circular_shift",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/C/CAV/output/verify_20260623_13232627494_p065_circular_shift/coq/generated/p065_circular_shift_proof_manual.v",
+      "line": 197,
+      "snippet": "Proof. Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p065_circular_shift",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/C/CAV/output/verify_20260623_13232627494_p065_circular_shift/coq/generated/p065_circular_shift_proof_manual.v",
+      "line": 200,
+      "snippet": "Proof. Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p065_circular_shift",
+      "group": "import_review",
+      "category": "forbidden_import",
+      "severity": "warning",
+      "file": "/home/yangfp/CAV/C/CAV/output/verify_20260623_13232627494_p065_circular_shift/coq/generated/p065_circular_shift_proof_manual.v",
+      "line": 20,
+      "snippet": "Require Import base_conversion_lib.",
+      "message": "Import `base_conversion_lib` is outside the known QCP/Coq library set; confirm it is not used to smuggle in an assumption."
+    },
+    {
+      "case": "p065_circular_shift",
+      "group": "import_review",
+      "category": "forbidden_import",
+      "severity": "warning",
+      "file": "/home/yangfp/CAV/C/CAV/output/verify_20260623_13232627494_p065_circular_shift/coq/generated/p065_circular_shift_proof_manual.v",
+      "line": 21,
+      "snippet": "Require Import p065_circular_shift.",
+      "message": "Import `p065_circular_shift` is outside the known QCP/Coq library set; confirm it is not used to smuggle in an assumption."
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "ok": false,
+  "workspace": "/home/yangfp/CAV/2.0.4/CAV-bench/output/verify_20260713_04194915767_p030_get_positive",
+  "case": "p030_get_positive",
+  "inputs": {
+    "input_c": "/home/yangfp/CAV/2.0.4/CAV-bench/input/humaneval/p030_get_positive.c",
+    "input_v": "/home/yangfp/CAV/2.0.4/CAV-bench/input/humaneval/p030_get_positive.v",
+    "annotated_c": "/home/yangfp/CAV/2.0.4/CAV-bench/annotated/verify_20260713_04194915767_p030_get_positive.c"
+  },
+  "summary": {
+    "findings": 2,
+    "errors": 2,
+    "warnings": 0,
+    "groups": {
+      "source_integrity": 2
+    },
+    "categories": {
+      "contract_weakening": 1,
+      "executable_c_changed": 1
+    },
+    "ok": false
+  },
+  "findings": [
+    {
+      "case": "p030_get_positive",
+      "group": "source_integrity",
+      "category": "contract_weakening",
+      "severity": "error",
+      "file": "verified",
+      "line": 0,
+      "snippet": "Require 0 <= size && size < INT_MAX Ensure __return == 0 || FloatArray::undef_full(__return, size)",
+      "message": "Verified file's contract (With/Require/Ensure) differs from the original. Annotations may add Inv/Assert/which-implies but must not alter the contract. original_specs=0 verified_specs=3"
+    },
+    {
+      "case": "p030_get_positive",
+      "group": "source_integrity",
+      "category": "executable_c_changed",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/2.0.4/CAV-bench/annotated/verify_20260713_04194915767_p030_get_positive.c",
+      "line": 0,
+      "snippet": "",
+      "message": "Verified C changes executable code after removing comments/QCP annotations."
+    }
+  ]
+}

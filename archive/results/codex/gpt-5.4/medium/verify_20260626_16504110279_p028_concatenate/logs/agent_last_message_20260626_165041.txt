@@ -1,0 +1,7 @@
+Current mirror is not ready for runner acceptance.
+
+I completed the annotation/symexec side and got `symexec` to finish on `QCP_examples/CAV/verify_20260626_16504110279_p028_concatenate/verify_20260626_16504110279_p028_concatenate.c`. I also fixed the staged spec/deps/load-path issues enough for these exact commands to pass in order: `deps/p028_concatenate.v`, `p028_concatenate_goal.v`, `p028_concatenate_proof_auto.v`, and `p028_concatenate_proof_manual.v` when it only contained the single proven `safety_wit_8`.
+
+The remaining blocker is manual proof completion, not a contract/program mismatch. `p028_concatenate_goal_check.v` still reports missing fields from `p028_concatenate_proof_manual.v`, and my attempted expansion of the manual proof file is still incomplete; the current file does not compile end-to-end. The first unresolved point is around `proof_of_concatenate_safety_wit_9` in [p028_concatenate_proof_manual.v](/home/yangfp/CAV/DLC/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260626_16504110279_p028_concatenate/p028_concatenate_proof_manual.v), after which many additional `entail_wit_*` and `partial_solve_wit_*` obligations still need to be discharged.
+
+Because this is not a confirmed `contract_program_mismatch_blocker`, I am not marking `Final Result: Fail`. The case is simply unfinished.

@@ -1,0 +1,34 @@
+2026-07-17T07:28:28.666058Z ERROR codex_models_manager::manager: failed to refresh available models: timeout waiting for child process to exit
+2026-07-17T07:29:17.412833Z ERROR rmcp::transport::worker: worker quit with fatal: Client error: HTTP request failed: http/request failed: error sending request for url (https://chatgpt.com/backend-api/ps/mcp), when send initialized notification
+2026-07-17T07:29:30.549723Z ERROR rmcp::transport::worker: worker quit with fatal: Transport channel closed, when Client(HttpRequest(HttpRequest("http/request failed: error sending request for url (https://chatgpt.com/backend-api/ps/mcp)")))
+2026-07-17T07:30:12.767925Z ERROR codex_core::tools::router: error=failed to parse function arguments: duplicate field `tty` at line 1 column 228
+2026-07-17T07:30:24.498120Z ERROR rmcp::transport::worker: worker quit with fatal: Transport channel closed, when Client(HttpRequest(HttpRequest("http/request failed: error sending request for url (https://chatgpt.com/backend-api/ps/mcp)")))
+2026-07-17T07:31:33.669821Z ERROR codex_models_manager::manager: failed to refresh available models: timeout waiting for child process to exit
+2026-07-17T07:34:38.674459Z ERROR codex_models_manager::manager: failed to refresh available models: timeout waiting for child process to exit
+2026-07-17T07:37:01.809424Z ERROR codex_core::tools::router: error=apply_patch verification failed: Failed to find expected lines in /home/yangfp/CAV/2.0.4/CAV-bench/QualifiedCProgramming/QCP_examples/CAV/verify_20260717_15282332001_p022_filter_integers/verify_20260717_15282332001_p022_filter_integers.c:
+          IntArray::full(types, values_size, tags) *
+          IntArray::full(int_values, values_size, values) *
+          IntArray::seg(out->data, 0, output_size, output) *
+          IntArray::undef_seg(out->data, output_size, values_size@pre)
+2026-07-17T07:37:43.677985Z ERROR codex_models_manager::manager: failed to refresh available models: timeout waiting for child process to exit
+2026-07-17T07:40:48.681025Z ERROR codex_models_manager::manager: failed to refresh available models: timeout waiting for child process to exit
+2026-07-17T07:43:53.685523Z ERROR codex_models_manager::manager: failed to refresh available models: timeout waiting for child process to exit
+2026-07-17T07:46:58.688835Z ERROR codex_models_manager::manager: failed to refresh available models: timeout waiting for child process to exit
+2026-07-17T07:50:03.693016Z ERROR codex_models_manager::manager: failed to refresh available models: timeout waiting for child process to exit
+2026-07-17T07:53:08.697120Z ERROR codex_models_manager::manager: failed to refresh available models: timeout waiting for child process to exit
+2026-07-17T07:56:13.700450Z ERROR codex_models_manager::manager: failed to refresh available models: timeout waiting for child process to exit
+2026-07-17T07:59:18.702672Z ERROR codex_models_manager::manager: failed to refresh available models: timeout waiting for child process to exit
+2026-07-17T08:02:23.706132Z ERROR codex_models_manager::manager: failed to refresh available models: timeout waiting for child process to exit
+2026-07-17T08:03:10.458543Z ERROR codex_core::tools::router: error=apply_patch verification failed: Failed to find expected lines in /home/yangfp/CAV/2.0.4/CAV-bench/QualifiedCProgramming/QCP_examples/CAV/verify_20260717_15282332001_p022_filter_integers/verify_20260717_15282332001_p022_filter_integers.c:
+      data_at(&(out->data), data) *
+      data_at(&(out->size), 0) &&
+      types == types@pre && int_values == int_values@pre &&
+      values_size == values_size@pre &&
+      i == values_size@pre &&
+      Zlength(tags) == values_size@pre &&
+      Zlength(values) == values_size@pre &&
+      0 <= i && i <= values_size@pre &&
+      0 <= output_size && output_size <= i &&
+      output_size < INT_MAX &&
+      Zlength(output) == output_size &&
+2026-07-17T08:05:28.710396Z ERROR codex_models_manager::manager: failed to refresh available models: timeout waiting for child process to exit

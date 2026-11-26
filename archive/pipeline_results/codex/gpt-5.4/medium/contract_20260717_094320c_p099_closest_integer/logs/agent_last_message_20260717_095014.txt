@@ -1,0 +1,5 @@
+Updated [p099_closest_integer.c](/home/yangfp/CAV/2.0.4/CAV-bench/mid/humaneval/p099_closest_integer.c:1) to remove the float-typed `Extern Coq` declarations that were causing the QCP parser failure. The helper stubs now use parse-safe builtin facts (`fp64_isFinite`, integer bounds, and the required string resource/no-zero conditions), while the top-level contract still states `p099_closest_integer_spec(l, __return)`.
+
+`coqc` on [p099_closest_integer.v](/home/yangfp/CAV/2.0.4/CAV-bench/mid/humaneval/p099_closest_integer.v:1) passes. I also updated the required workspace logs in [issues.md](/home/yangfp/CAV/2.0.4/CAV-bench/pipeline_results/codex/gpt-5.4/medium/contract_20260717_094320c_p099_closest_integer/logs/issues.md:1) and [metrics.md](/home/yangfp/CAV/2.0.4/CAV-bench/pipeline_results/codex/gpt-5.4/medium/contract_20260717_094320c_p099_closest_integer/logs/metrics.md:1).
+
+The exact QCP wellformed gate is still not runnable in this shell because no `check_spec_wellformed`-style command is installed on `PATH`, so I could not locally confirm the repaired C file with that specific gate.

@@ -1,0 +1,2 @@
+2026-06-23T05:28:59.233017Z ERROR codex_core::tools::router: error=apply_patch verification failed: Failed to read file to update /home/yangfp/CAV/C/CAV/QualifiedCProgramming/mid/humaneval/p007_filter_by_substring.c: No such file or directory (os error 2)
+2026-06-23T05:31:10.286726Z ERROR codex_core::tools::router: error=apply_patch verification failed: Failed to read /home/yangfp/CAV/C/CAV/output/contract_20260623_130104c_p007_filter_by_substring/logs/metrics.md: No such file or directory (os error 2)

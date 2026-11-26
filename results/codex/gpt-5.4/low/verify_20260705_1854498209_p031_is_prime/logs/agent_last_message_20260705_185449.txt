@@ -1,0 +1,17 @@
+Updated the active case so the prescribed QCP sequence passes in-place.
+
+I added a case-local wrapper [coins_31.v](/home/yangfp/CAV/DLC/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260705_1854498209_p031_is_prime/coins_31.v) and changed the staged C file [verify_20260705_1854498209_p031_is_prime.c](/home/yangfp/CAV/DLC/CAV-bench/QualifiedCProgramming/QCP_examples/CAV/verify_20260705_1854498209_p031_is_prime/verify_20260705_1854498209_p031_is_prime.c) to import it, which fixes the broken staged dep/import mismatch without touching the read-only dep. I then replaced the manual proof stubs in [p031_is_prime_proof_manual.v](/home/yangfp/CAV/DLC/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260705_1854498209_p031_is_prime/p031_is_prime_proof_manual.v) with real proofs.
+
+Verified:
+- `symexec` passed
+- `deps/p031_is_prime.v` compiled
+- `p031_is_prime_goal.v` compiled
+- `p031_is_prime_proof_auto.v` compiled
+- `p031_is_prime_proof_manual.v` compiled
+- `p031_is_prime_goal_check.v` compiled
+
+I also cleaned the case-local `.tmp` backups and `.aux` files, and wrote the required logs:
+- [issues.md](/home/yangfp/CAV/DLC/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260705_1854498209_p031_is_prime/logs/issues.md)
+- [metrics.md](/home/yangfp/CAV/DLC/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260705_1854498209_p031_is_prime/logs/metrics.md)
+
+Final Result: Success

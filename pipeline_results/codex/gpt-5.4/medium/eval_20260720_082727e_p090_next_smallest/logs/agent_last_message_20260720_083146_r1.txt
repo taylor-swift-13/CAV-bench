@@ -1,0 +1,10 @@
+Evaluation is complete. I used only `../skills/eval/SKILL.md`, the two specified QCP docs, and the target `C`/`V` inputs.
+
+The contract for `p090_next_smallest` is semantically adequate: `Spec verdict: Correct`, `Judge verdict: Pass`, `Final Result: Success`.
+
+Written files:
+- `../output/eval_20260720_082727e_p090_next_smallest/logs/issues.md`
+- `../output/eval_20260720_082727e_p090_next_smallest/logs/metrics.md`
+- `../output/eval_20260720_082727e_p090_next_smallest/logs/final_result.md`
+
+The key reason is that the postcondition states both observable effects: the array is sorted/permuted appropriately, and the return value is characterized on the original logical list by a mathematical second-distinct-smallest predicate, not by an algorithm mirror.

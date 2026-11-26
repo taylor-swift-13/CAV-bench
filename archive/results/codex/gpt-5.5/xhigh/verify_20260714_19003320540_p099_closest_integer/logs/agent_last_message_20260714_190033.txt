@@ -1,0 +1,5 @@
+Completed in the active QCP mirror. Symexec passed, the dependency-ordered Coq sequence passed through `goal_check`, `proof_manual.v` has no manual obligations, and final scans found no unfinished proofs, extra axioms, forbidden declarations, or forbidden lemmas.
+
+Wrote [issues.md](/home/yangfp/CAV/2.0.4/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260714_19003320540_p099_closest_integer/logs/issues.md) and [metrics.md](/home/yangfp/CAV/2.0.4/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260714_19003320540_p099_closest_integer/logs/metrics.md).
+
+Final Result: Success

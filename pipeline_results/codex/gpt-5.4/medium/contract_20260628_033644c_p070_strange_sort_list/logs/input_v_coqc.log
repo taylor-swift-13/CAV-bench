@@ -1,0 +1,7 @@
+$ coqc /home/yangfp/CAV/C/CAV/mid/humaneval/p070_strange_sort_list.v
+rc=0
+
+# stdout
+
+# stderr
+

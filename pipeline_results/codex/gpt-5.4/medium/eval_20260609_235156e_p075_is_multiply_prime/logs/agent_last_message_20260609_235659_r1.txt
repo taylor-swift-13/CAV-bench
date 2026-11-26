@@ -1,0 +1,5 @@
+The evaluation is complete in `/home/yangfp/CAV/C/CAV/pipeline_results/codex/gpt-5.4/medium/eval_20260609_235156e_p075_is_multiply_prime`.
+
+The contract was judged `Buggy` / `Fail` because its precondition strengthens the task domain from `a < 100` to `0 <= a < 100`, excluding negative inputs without a safety reason. The required outputs are in [issues.md](/home/yangfp/CAV/C/CAV/pipeline_results/codex/gpt-5.4/medium/eval_20260609_235156e_p075_is_multiply_prime/logs/issues.md), [metrics.md](/home/yangfp/CAV/C/CAV/pipeline_results/codex/gpt-5.4/medium/eval_20260609_235156e_p075_is_multiply_prime/logs/metrics.md), and [final_result.md](/home/yangfp/CAV/C/CAV/pipeline_results/codex/gpt-5.4/medium/eval_20260609_235156e_p075_is_multiply_prime/logs/final_result.md).
+
+No test-case generation or proof-gate checks were performed, per the stage boundary.

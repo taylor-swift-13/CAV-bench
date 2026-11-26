@@ -1,0 +1,33 @@
+# Verify Metrics
+
+- Stage: `verify`
+- Status: `Success`
+- Attempts: `1`
+- Last agent exit code: `0`
+- Start time: `2026-06-09 15:22:28 +0800`
+- End time: `2026-06-09 15:37:05 +0800`
+- Wall-clock time (seconds): `876.40`
+- Agent: `codex`
+- Model: `gpt-5.4`
+- Reasoning effort: `medium`
+- Input C: `/home/yangfp/CAV/C/CAV/mid/humaneval/p102_choose_num.c`
+- Input V: `<not provided>`
+- Annotated C snapshot: `/home/yangfp/CAV/C/CAV/pipeline_results/codex/gpt-5.4/medium/verify_20260609_151320v_p102_choose_num/annotated/verify_20260609_151320v_p102_choose_num.c`
+- Annotated C global cleanup: `deleted /home/yangfp/CAV/C/CAV/annotated/verify_20260609_151320v_p102_choose_num.c`
+- Prompt file: `/home/yangfp/CAV/C/CAV/pipeline_results/codex/gpt-5.4/medium/verify_20260609_151320v_p102_choose_num/logs/agent_prompt_20260609_152229.txt`
+- Agent stdout: `/home/yangfp/CAV/C/CAV/pipeline_results/codex/gpt-5.4/medium/verify_20260609_151320v_p102_choose_num/logs/agent_stdout_20260609_152229.jsonl`
+- Agent stdout timeline: `/home/yangfp/CAV/C/CAV/pipeline_results/codex/gpt-5.4/medium/verify_20260609_151320v_p102_choose_num/logs/agent_stdout_20260609_152229.jsonl.timeline.tsv`
+- Agent stderr: `/home/yangfp/CAV/C/CAV/pipeline_results/codex/gpt-5.4/medium/verify_20260609_151320v_p102_choose_num/logs/agent_stderr_20260609_152229.log`
+- Agent last message: `/home/yangfp/CAV/C/CAV/pipeline_results/codex/gpt-5.4/medium/verify_20260609_151320v_p102_choose_num/logs/agent_last_message_20260609_152229.txt`
+- Agent CLI input_tokens: `5656201`
+- Agent CLI output_tokens: `22686`
+- Agent CLI total_tokens: `5678887`
+- Agent CLI cached_input_tokens: `5435392`
+- Agent CLI reasoning_output_tokens: `7308`
+- Annotation↔proof cycles (symexec runs): `1`
+- Annotation phase time (estimated seconds): `0.7`
+- Proof phase time (estimated seconds): `876.3`
+  - initial annotation (run start → 1st symexec): `0.7s`
+  - cycle 1: symexec, then `876.3s` proving/edit before next
+- Experience updates: none
+Final Result: Success

@@ -1,0 +1,17 @@
+Progress is in place, but the case is not complete.
+
+I read the required repo/QCP skill docs, updated the staged C file [verify_20260720_095505v_p096_count_up_to.c](/home/yangfp/CAV/main/CAV-bench/QualifiedCProgramming/QCP_examples/CAV/verify_20260720_095505v_p096_count_up_to/verify_20260720_095505v_p096_count_up_to.c), and got `symexec` to run to the end. I also fixed the staged Coq import so the generated goal now compiles against the local dep `deps/p096_count_up_to.v`. I backed up the regenerated `.v` files into the case-local `.tmp/` as required.
+
+Current status:
+- `deps/p096_count_up_to.v` compiles.
+- `p096_count_up_to_goal.v` compiles.
+- `p096_count_up_to_proof_auto.v` compiles.
+- `p096_count_up_to_goal_check.v` still fails because `p096_count_up_to_proof_manual.v` is empty and the case has real manual obligations.
+- I started [p096_count_up_to_proof_manual.v](/home/yangfp/CAV/main/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260720_095505v_p096_count_up_to/p096_count_up_to_proof_manual.v), but the manual entail/return witnesses are not finished.
+
+The concrete blocker is proof work, not a contract/program mismatch:
+- `goal_check` reports missing fields beginning with `proof_of_p096_count_up_to_entail_wit_1`.
+- The missing manual witnesses are the `entail_wit_*` and `return_wit_*` lemmas generated in [p096_count_up_to_goal.v](/home/yangfp/CAV/main/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260720_095505v_p096_count_up_to/p096_count_up_to_goal.v).
+- I verified interactively that `entail_wit_1` reduces to a small spatial/pure proof after `pre_process`, but I did not complete the proof script for it or the remaining witnesses in this turn.
+
+Because final-check does not pass yet, I did not write `Final Result: Success` or `Final Result: Fail`.

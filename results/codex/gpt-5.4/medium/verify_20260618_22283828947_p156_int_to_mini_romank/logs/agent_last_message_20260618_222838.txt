@@ -1,0 +1,9 @@
+当前没有完成 runner 验收。
+
+我已经把 annotation 补到 `symexec` 可通过，并生成了当前 case 的 `goal/proof_auto/proof_manual/goal_check`。`deps`、`goal`、`proof_auto`、空的 `proof_manual` 都能单独 `coqc`，但 `goal_check` 暴露出一批缺失的 manual fields。随后我开始在 [verify_20260618_22283828947_p156_int_to_mini_romank.c](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260618_22283828947_p156_int_to_mini_romank/verify_20260618_22283828947_p156_int_to_mini_romank.c) 和 [p156_int_to_mini_romank_proof_manual.v](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260618_22283828947_p156_int_to_mini_romank/p156_int_to_mini_romank_proof_manual.v) 上补桥接 annotation 和 manual proofs。
+
+现状是：
+`symexec` 成功。
+`goal_check.v` 仍未通过。
+`proof_manual.v` 还卡在 `proof_of_p156_int_to_mini_romank_entail_wit_1_1` 之后的一组 manual entail/return witnesses，尚未收敛到可编译状态。
+我没有写 `logs/issues.md` / `metrics.md`，因为 case 还没到可交付状态。

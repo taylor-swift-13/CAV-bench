@@ -1,0 +1,13 @@
+Work is not complete. `run_audit.sh` still fails during `symexec`, so this case is not at `Final Result: Success`, and I do not have evidence for a `contract_program_mismatch_blocker`.
+
+What I established:
+- The original failure was at the first `nums[0]` read.
+- `symexec` only started progressing once body annotations switched from `LongArray::full` to `Int64Array::full` in local assertions.
+- With that bridge, it now gets into the loop, but still fails on the branch read at [verify_20260615_23481528817_p114_minSubArraySum.c](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260615_23481528817_p114_minSubArraySum/verify_20260615_23481528817_p114_minSubArraySum.c:117).
+- Latest audit evidence is in [agent_audit.log](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260615_23481528817_p114_minSubArraySum/logs/agent_audit.log:1).
+
+Current blocker:
+- `symexec` still reports `Cannot derive the precondition of Memory Read` for `nums[i]` in the `current < 0` branch.
+- So no `*_goal.v` / `*_proof_manual.v` were generated yet, and proof/final-check cannot start.
+
+I left my in-progress annotation edits in [verify_20260615_23481528817_p114_minSubArraySum.c](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260615_23481528817_p114_minSubArraySum/verify_20260615_23481528817_p114_minSubArraySum.c:12).

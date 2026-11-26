@@ -1,0 +1,5 @@
+已生成 contract 产物 [p145_order_by_points.c](/home/yangfp/CAV/main/CAV-bench/mid/humaneval/p145_order_by_points.c) 和 companion [p145_order_by_points.v](/home/yangfp/CAV/main/CAV-bench/mid/humaneval/p145_order_by_points.v)，并更新了 workspace 日志 [issues.md](/home/yangfp/CAV/main/CAV-bench/pipeline_results/codex/gpt-5.4/medium/contract_20260720_180007c_p145_order_by_points/logs/issues.md) 与 [metrics.md](/home/yangfp/CAV/main/CAV-bench/pipeline_results/codex/gpt-5.4/medium/contract_20260720_180007c_p145_order_by_points/logs/metrics.md)。
+
+这版 contract 做了两点关键处理：一是把排序结果规格写成 companion `.v` 里的数学模型，按“按 signed digit score 升序，分数相同保持原始索引顺序”约束输出；二是对实现做了等价的 verification-friendly 重写，避免 `p * 10` 的有符号溢出 UB，并把失败路径规整成 `size == 0 && data == 0` 的空结果。
+
+验证方面，`coqc ../mid/humaneval/p145_order_by_points.v` 通过，`gcc -fsyntax-only ../mid/humaneval/p145_order_by_points.c` 通过。官方 gate `check_spec_wellformed ../mid/humaneval/p145_order_by_points.c` 在当前环境不可用，具体是 `command not found`，所以我没有把它记成成功。

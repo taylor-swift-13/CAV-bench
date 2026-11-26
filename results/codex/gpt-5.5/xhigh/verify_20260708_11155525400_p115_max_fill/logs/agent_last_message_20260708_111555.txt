@@ -1,0 +1,15 @@
+Completed the case in the active QCP mirror.
+
+Updated:
+- [verify_20260708_11155525400_p115_max_fill.c](/home/yangfp/CAV/DLC/CAV-bench/QualifiedCProgramming/QCP_examples/CAV/verify_20260708_11155525400_p115_max_fill/verify_20260708_11155525400_p115_max_fill.c)
+- [p115_max_fill_proof_manual.v](/home/yangfp/CAV/DLC/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260708_11155525400_p115_max_fill/p115_max_fill_proof_manual.v)
+- [issues.md](/home/yangfp/CAV/DLC/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260708_11155525400_p115_max_fill/logs/issues.md)
+- [metrics.md](/home/yangfp/CAV/DLC/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260708_11155525400_p115_max_fill/logs/metrics.md)
+
+Verified:
+- Formal symexec completed successfully.
+- `coqc` passed in order: dep, goal, proof_auto, proof_manual, goal_check.
+- Active manual proof has no `Admitted`, no extra `Axiom`, and no forbidden lemma hits.
+- Case `.tmp` and Coq compile artifacts were cleaned.
+
+Final Result: Success

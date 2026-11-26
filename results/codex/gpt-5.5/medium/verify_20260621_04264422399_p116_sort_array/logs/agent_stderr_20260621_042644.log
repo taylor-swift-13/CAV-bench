@@ -1,0 +1,16 @@
+2026-06-20T20:28:20.399911Z ERROR codex_core::tools::router: error=Full-history forked agents inherit the parent agent type, model, and reasoning effort; omit agent_type, model, and reasoning_effort, or spawn without a full-history fork.
+2026-06-20T20:28:31.673350Z ERROR codex_core::tools::router: error=collab spawn failed: no thread with id: 019ee6b6-dda1-7fd2-b7a3-493a8df048b9
+2026-06-20T20:44:05.217482Z ERROR codex_core::tools::router: error=apply_patch verification failed: Failed to find expected lines in /home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260621_04264422399_p116_sort_array/p116_sort_array_proof_manual.v:
+    split_pures; dump_pre_spatial; try lia; try exact H9; try exact H10.
+    unfold sort_score_prefix_116.
+    simpl.
+    rewrite Zsublist_nil by lia.
+    repeat split; auto; lia.
+Qed.
+2026-06-20T20:45:41.153926Z ERROR codex_core::tools::router: error=apply_patch verification failed: Failed to find expected lines in /home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260621_04264422399_p116_sort_array/p116_sort_array_proof_manual.v:
+      unfold sort_score_prefix_116.
+      simpl.
+      repeat split; auto; try lia.
+      rewrite Zsublist_nil by lia.
+      reflexivity.
+Qed.

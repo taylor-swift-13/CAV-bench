@@ -1,0 +1,5 @@
+未完成。`symexec` 仍在 `QCP_examples/CAV/verify_20260615_23425710371_p130_tri/verify_20260615_23425710371_p130_tri.c:107` 的奇分支赋值处报 `Assign Exec fail`，所以还没有进入 VC/proof 阶段，也不能写 `Final Result: Success` 或确认 `contract_program_mismatch_blocker`。
+
+我已按要求先读完 repo/QCP skill 与 docs，并只改了活跃 QCP mirror 下的注解文件与日志。当前修改集中在给 `for` 循环补部分初始化数组的 invariant，以及给奇偶分支补局部断言；同时把问题记录到 [issues.md](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260615_23425710371_p130_tri/logs/issues.md) 和 [metrics.md](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260615_23425710371_p130_tri/logs/metrics.md)。现阶段最可能的卡点是：QCP 的 `int_array` 策略对同一 `IntArray::seg` 的两次读支持不足，而该语句需要从已初始化前缀里同时读 `data[i-1]` 和 `data[i-2]` 再写 `data[i]`。
+
+如果你要我继续，我会从这个方向继续重构 odd-branch 前的 spatial 断言，目标是让两次读分别落在独立的 cell/store 资源上，再次推进 `symexec`。

@@ -1,0 +1,14 @@
+Completed the case in the QCP mirror.
+
+- Fixed the manual proof in [p013_greatest_common_divisor_proof_manual.v](/home/yangfp/CAV/DLC/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260708_09115121942_p013_greatest_common_divisor/p013_greatest_common_divisor_proof_manual.v).
+- Wrote case logs in [issues.md](/home/yangfp/CAV/DLC/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260708_09115121942_p013_greatest_common_divisor/logs/issues.md) and [metrics.md](/home/yangfp/CAV/DLC/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260708_09115121942_p013_greatest_common_divisor/logs/metrics.md).
+- Verified successfully:
+  - symbolic execution
+  - `coqc` on deps
+  - `coqc` on goal
+  - `coqc` on proof_auto
+  - `coqc` on proof_manual
+  - `coqc` on goal_check
+- Scanned the manual/deps files for `Admitted` and `Axiom`: none found.
+
+Final Result: Success

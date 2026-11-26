@@ -1,0 +1,11 @@
+{
+  "status": "eval_gate_failed",
+  "name": "p111_histogram",
+  "workspaces": [
+    "/home/yangfp/CAV/2.0.4/CAV-bench/pipeline_results/codex/gpt-5.4/medium/contract_20260717_095716c_p111_histogram",
+    "/home/yangfp/CAV/2.0.4/CAV-bench/pipeline_results/codex/gpt-5.4/medium/eval_20260717_095716e_p111_histogram"
+  ],
+  "generated_input": "/home/yangfp/CAV/2.0.4/CAV-bench/mid/humaneval/p111_histogram.c",
+  "generated_input_dir": "/home/yangfp/CAV/2.0.4/CAV-bench/mid/humaneval",
+  "generated_input_cleanup": "deleted /home/yangfp/CAV/2.0.4/CAV-bench/mid/humaneval/p111_histogram.c, /home/yangfp/CAV/2.0.4/CAV-bench/mid/humaneval/p111_histogram.v"
+}

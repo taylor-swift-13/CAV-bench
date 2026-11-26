@@ -1,0 +1,6 @@
+**Blocked**
+- Symexec still does not get past `p084_solve.c` annotation in the final fill loop, so `p084_solve_goal.v`, `p084_solve_proof_manual.v`, and `p084_solve_goal_check.v` remain empty.
+- The latest failure is still in the fill-loop region, now on the block-local source alias around `verify_20260609_14054928308_p084_solve.c:112:16`; earlier attempts moved the failure across `cnt`, `total`, `out`, `i`, and `sum`, but did not clear the executor.
+- I wrote the run notes to [issues.md](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260609_14054928308_p084_solve/logs/issues.md) and [metrics.md](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260609_14054928308_p084_solve/logs/metrics.md).
+
+If you want, I can keep iterating on the fill-loop annotation next, but this run is not at success yet.

@@ -1,0 +1,7 @@
+2026-06-29T07:50:15.612437Z ERROR codex_core::tools::router: error=apply_patch verification failed: Failed to find expected lines in /home/yangfp/CAV/DLC/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260629_15443314283_p158_find_max/verify_20260629_15443314283_p158_find_max.c:
+                best_prefix_state_158(rows, i, best_idx, maxu) &&
+                cur != 0 &&
+                len == Zlength(row_payload_z_158(Znth(i, rows, nil))) &&
+                0 <= j && j <= len &&
+                0 <= unique && unique <= 128 &&
+                0 <= maxu && maxu <= 128 &&

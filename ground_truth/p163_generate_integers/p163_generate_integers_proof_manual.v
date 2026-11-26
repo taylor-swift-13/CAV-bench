@@ -28,6 +28,9 @@ Local Open Scope list_scope.
 
 (* Proof helpers moved from p163_generate_integers.v so public contract files expose definitions only. *)
 
+Require Import gt_qcp210_compat.
+Ltac pre_process ::= gt_pre_process.
+
 Lemma generate_prefix_length_le_4 : forall lo i hi output,
   generate_prefix lo i hi output ->
   Zlength output <= 4.
@@ -218,7 +221,7 @@ Proof.
     lia.
 Qed.
 
-Lemma proof_of_p163_generate_integers_entail_wit_1_1 : p163_generate_integers_entail_wit_1_1.
+Lemma proof_of_p163_generate_integers_entail_wit_1_2 : p163_generate_integers_entail_wit_1_2.
 Proof.
   pre_process.
   Exists (@nil Z).
@@ -233,7 +236,7 @@ Proof.
     split; reflexivity.
 Qed.
 
-Lemma proof_of_p163_generate_integers_entail_wit_1_2 : p163_generate_integers_entail_wit_1_2.
+Lemma proof_of_p163_generate_integers_entail_wit_1_1 : p163_generate_integers_entail_wit_1_1.
 Proof.
   pre_process.
   Exists (@nil Z).

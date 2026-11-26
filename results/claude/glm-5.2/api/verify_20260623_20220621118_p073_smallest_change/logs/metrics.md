@@ -1,0 +1,33 @@
+# Verify Metrics
+
+- Stage: `verify`
+- Status: `Success`
+- Attempts: `1`
+- Last agent exit code: `0`
+- Start time: `2026-06-23 20:22:07 +0800`
+- End time: `2026-06-23 21:00:17 +0800`
+- Wall-clock time (seconds): `2289.92`
+- Agent: `claude`
+- Model: `glm-5.2`
+- Reasoning effort: `api`
+- Input C: `/home/yangfp/CAV/C/CAV/input/humaneval/p073_smallest_change.c`
+- Input V: `/home/yangfp/CAV/C/CAV/input/humaneval/p073_smallest_change.v`
+- Annotated C snapshot: `/home/yangfp/CAV/C/CAV/output/verify_20260623_20220621118_p073_smallest_change/annotated/verify_20260623_20220621118_p073_smallest_change.c`
+- Annotated C global cleanup: `deleted /home/yangfp/CAV/C/CAV/annotated/verify_20260623_20220621118_p073_smallest_change.c`
+- Prompt file: `/home/yangfp/CAV/C/CAV/output/verify_20260623_20220621118_p073_smallest_change/logs/agent_prompt_20260623_202207.txt`
+- Agent stdout: `/home/yangfp/CAV/C/CAV/output/verify_20260623_20220621118_p073_smallest_change/logs/agent_stdout_20260623_202207.jsonl`
+- Agent stdout timeline: `/home/yangfp/CAV/C/CAV/output/verify_20260623_20220621118_p073_smallest_change/logs/agent_stdout_20260623_202207.jsonl.timeline.tsv`
+- Agent stderr: `/home/yangfp/CAV/C/CAV/output/verify_20260623_20220621118_p073_smallest_change/logs/agent_stderr_20260623_202207.log`
+- Agent last message: `/home/yangfp/CAV/C/CAV/output/verify_20260623_20220621118_p073_smallest_change/logs/agent_last_message_20260623_202207.txt`
+- Agent CLI input_tokens: `5843357`
+- Agent CLI output_tokens: `94019`
+- Agent CLI total_tokens: `5937376`
+- Agent CLI uncached_input_tokens: `167197`
+- Agent CLI cache_creation_input_tokens: `0`
+- Agent CLI cache_read_input_tokens: `5676160`
+- Agent CLI claude_stream_input_tokens: `0`
+- Agent CLI claude_stream_output_tokens: `0`
+- Agent CLI claude_stream_cache_read_input_tokens: `0`
+- Agent CLI claude_stream_assistant_events: `141`
+- Experience updates: none
+Final Result: Success

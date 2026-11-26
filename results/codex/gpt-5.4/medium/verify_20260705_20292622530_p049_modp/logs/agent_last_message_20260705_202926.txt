@@ -1,0 +1,5 @@
+更新了 [verify_20260705_20292622530_p049_modp.c](/home/yangfp/CAV/DLC/CAV-bench/QualifiedCProgramming/QCP_examples/CAV/verify_20260705_20292622530_p049_modp/verify_20260705_20292622530_p049_modp.c) 的 Coq import，补完了 [p049_modp_proof_manual.v](/home/yangfp/CAV/DLC/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260705_20292622530_p049_modp/p049_modp_proof_manual.v) 的全部手工 witness proof，并新增了本 case 本地唯一的 spec wrapper [coins_49.v](/home/yangfp/CAV/DLC/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260705_20292622530_p049_modp/coins_49.v) 来避开 bare dep 名冲突。`issues.md` 和 `metrics.md` 已写到 [logs](/home/yangfp/CAV/DLC/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260705_20292622530_p049_modp/logs)。
+
+已按当前 case 的顺序跑通：`symexec`、`deps/p049_modp.v`、`coins_49.v`、`p049_modp_goal.v`、`p049_modp_proof_auto.v`、`p049_modp_proof_manual.v`、`p049_modp_goal_check.v`。手写文件的 `Admitted` / `Axiom` / forbidden lemma 扫描为 clean，active case 下的 `.tmp` 和 `.aux` 也已清理。
+
+Final Result: Success

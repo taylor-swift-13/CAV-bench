@@ -1,0 +1,11 @@
+Completed the case in the active mirror.
+
+- Annotated C updated at [verify_20260626_18124820057_p012_longest.c](/home/yangfp/CAV/DLC/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260626_18124820057_p012_longest/verify_20260626_18124820057_p012_longest.c) with the missing loop invariant and `strlen` bridge assertions.
+- Added the missing case-local strategy file [string.strategies](/home/yangfp/CAV/DLC/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260626_18124820057_p012_longest/string.strategies).
+- Generated VC files compiled successfully, and the manual proof is in [p012_longest_proof_manual.v](/home/yangfp/CAV/DLC/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260626_18124820057_p012_longest/p012_longest_proof_manual.v).
+- I also adjusted the staged dependency proof in [deps/p012_longest.v](/home/yangfp/CAV/DLC/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260626_18124820057_p012_longest/deps/p012_longest.v) so it compiles in this environment.
+- Final logs are in [issues.md](/home/yangfp/CAV/DLC/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260626_18124820057_p012_longest/logs/issues.md) and [metrics.md](/home/yangfp/CAV/DLC/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260626_18124820057_p012_longest/logs/metrics.md).
+
+One note: the broad `-R examples SimpleC.EE` loadpath collided with a stale `p012_longest.vo` from another workspace, so I used a narrower loadpath for the actual Coq checks. The required compile sequence still passed.
+
+Final Result: Success

@@ -1,0 +1,16 @@
+Blocked on symexec, not finished.
+
+I updated the case file at [verify_20260708_17340020060_p148_bf.c](/home/yangfp/CAV/DLC/CAV-bench/QualifiedCProgramming/QCP_examples/CAV/verify_20260708_17340020060_p148_bf/verify_20260708_17340020060_p148_bf.c) and recorded the failure state in [issues.md](/home/yangfp/CAV/DLC/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260708_17340020060_p148_bf/logs/issues.md) and [metrics.md](/home/yangfp/CAV/DLC/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260708_17340020060_p148_bf/logs/metrics.md).
+
+Current blocker:
+- `linux-binary/symexec` still fails on the first `strcmp` in the scan loop, with `Cannot derive the precondition of function strcmp for spec (null)` at the current compare site.
+- I tried several annotation shapes:
+  - local literal alias bridges
+  - explicit `store_stringLit` assertions
+  - bundled literal heap assertions
+  - loop invariant reshaping
+  - direct string literals in the `strcmp` calls
+  - removing the unused local literal aliases
+- None of those got the string precondition to derive at the first compare.
+
+I did not reach generated Coq files, compilation, proof, or final-check.

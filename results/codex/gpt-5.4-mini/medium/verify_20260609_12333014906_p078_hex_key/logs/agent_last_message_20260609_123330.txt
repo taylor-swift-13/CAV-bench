@@ -1,0 +1,17 @@
+Blocked on remaining manual VC proofs.
+
+What I completed:
+- Updated the formal C annotation in [verify_20260609_12333014906_p078_hex_key.c](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260609_12333014906_p078_hex_key/verify_20260609_12333014906_p078_hex_key.c) so `symexec` now runs through the function.
+- `symexec` succeeds and generates the `goal/proof_auto/proof_manual/goal_check` files.
+- I proved and kept compile-clean the manual safety witnesses I added in [p078_hex_key_proof_manual.v](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260609_12333014906_p078_hex_key/p078_hex_key_proof_manual.v).
+
+Current blocker:
+- `goal_check` still reports missing entailment witnesses, starting with `proof_of_p078_hex_key_entail_wit_1`.
+- I attempted the entailment proof, but it was not completed cleanly in this workspace, so I removed the incomplete lemma to keep the manual file compileable.
+
+Net result:
+- `p078_hex_key_proof_manual.v` compiles.
+- `p078_hex_key_goal_check.v` does not yet compile.
+- I did not run the final audit script because the required `goal_check` gate is still open.
+
+If you want, I can keep going on the remaining entailment witnesses next.

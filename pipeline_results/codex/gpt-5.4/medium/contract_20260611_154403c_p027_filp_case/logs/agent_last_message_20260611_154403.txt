@@ -1,0 +1,10 @@
+已完成 contract 产物：
+
+- `../mid/humaneval/p027_filp_case.c`
+- `../mid/humaneval/p027_filp_case.v`
+- `../output/contract_20260611_154403c_p027_filp_case/logs/issues.md`
+- `../output/contract_20260611_154403c_p027_filp_case/logs/metrics.md`
+
+`p027_filp_case.c` 现在包含完整的函数级 contract，保留了题目要求的 `malloc_char_array` 和 `strlen` stub contract，并把目标函数的数学效果写成 `flip_case_list(l)`。`p027_filp_case.v` 是 definition-only companion，定义了 `flip_case_char` 和 `flip_case_list`，没有引入任何 `Axiom`/`Admitted`。
+
+验证状态是：`coqc ../mid/humaneval/p027_filp_case.v` 通过，`gcc -fsyntax-only ../mid/humaneval/p027_filp_case.c` 通过但有一个 `strlen` builtin 名称警告。官方 gate `check_spec_wellformed` 在当前环境不可用，`type -a check_spec_wellformed` 返回 `not found`，所以这一项我没法在本机完成，已如实记到 `logs/issues.md` 和 `logs/metrics.md`。

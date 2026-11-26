@@ -1,0 +1,14 @@
+Completed the case in the active QCP mirror.
+
+Changed:
+- [verify_20260630_1433567496_p126_is_sorted.c](/home/yangfp/CAV/C/CAV-bench/QualifiedCProgramming/QCP_examples/CAV/verify_20260630_1433567496_p126_is_sorted/verify_20260630_1433567496_p126_is_sorted.c): added predicate-first loop annotations using `sorted_no_triple_prefix`.
+- [p126_is_sorted_proof_manual.v](/home/yangfp/CAV/C/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260630_1433567496_p126_is_sorted/p126_is_sorted_proof_manual.v): replaced all seven `Admitted` witness proofs with real proofs.
+- [issues.md](/home/yangfp/CAV/C/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260630_1433567496_p126_is_sorted/logs/issues.md) and [metrics.md](/home/yangfp/CAV/C/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260630_1433567496_p126_is_sorted/logs/metrics.md): written.
+
+Verified:
+- `symexec` reached end of `p126_is_sorted`.
+- Dependency-ordered `coqc` passed for deps, goal, proof_auto, proof_manual, and goal_check.
+- Manual proof scan has no `Admitted`, no extra `Axiom`, and no helper definitions.
+- Cleaned active case `.tmp` contents and Coq build artifacts.
+
+Final Result: Success

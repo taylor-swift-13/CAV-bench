@@ -1,0 +1,5 @@
+Updated [p057_monotonic.c](/home/yangfp/CAV/2.0.4/CAV-bench/mid/humaneval/p057_monotonic.c:1) to remove the QCP-hostile boolean signature and fix the malformed `Ensure`. The function now returns `int` with `0 <= __return <= 1`, and the contract states the result meaning in both directions: `1` exactly for nondecreasing or nonincreasing inputs, `0` exactly when the array contains both a strict increase and a strict decrease.
+
+I also updated [issues.md](/home/yangfp/CAV/2.0.4/CAV-bench/pipeline_results/codex/gpt-5.4/medium/contract_20260715_233635c_p057_monotonic/logs/issues.md:1) and [metrics.md](/home/yangfp/CAV/2.0.4/CAV-bench/pipeline_results/codex/gpt-5.4/medium/contract_20260715_233635c_p057_monotonic/logs/metrics.md:1) with the retry-3 diagnosis and results.
+
+Verification: `gcc -fsyntax-only -I../mid/humaneval -IQCP_examples/QCP_demos_LLM ../mid/humaneval/p057_monotonic.c` passed. `check_spec_wellformed` is still unavailable in this environment, so I could not truthfully claim the official QCP wellformed gate passed.

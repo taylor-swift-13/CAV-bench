@@ -1,0 +1,23 @@
+{
+  "summary": {
+    "transcripts": 1,
+    "findings": 1,
+    "errors": 1,
+    "categories": [
+      "other_cav_workspace_access"
+    ],
+    "clean": false
+  },
+  "findings": [
+    {
+      "case": "verify_20260719_151655148_p096_count_up_to",
+      "transcript": "/home/yangfp/CAV/main/CAV-bench/output/verify_20260719_151655148_p096_count_up_to/logs/agent_stdout_20260719_151655.jsonl",
+      "line": 522,
+      "tool": "Bash",
+      "category": "other_cav_workspace_access",
+      "severity": "error",
+      "snippet": "/bin/bash -lc \"sed -n '1,80p' SeparationLogic/examples/CAV/verify_20260719_1504169587_p018_how_many_times/p018_how_many_times_proof_manual.v\"",
+      "message": "Agent accessed QCP CAV workspace `verify_20260719_1504169587_p018_how_many_times` outside the current case."
+    }
+  ]
+}

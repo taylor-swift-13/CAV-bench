@@ -1,0 +1,9 @@
+Final Result: Success
+
+The active QCP mirror is ready for runner acceptance. I updated the annotated C loop invariant/assertion, regenerated QCP artifacts with `symexec`, filled the five manual witness proofs in `p121_solutions_proof_manual.v`, and ran the full dependency-ordered final-check sequence successfully:
+
+`deps/p121_solutions.v -> p121_solutions_goal.v -> p121_solutions_proof_auto.v -> p121_solutions_proof_manual.v -> p121_solutions_goal_check.v`
+
+Required logs are written:
+- `SeparationLogic/examples/CAV/verify_20260628_16401430751_p121_solutions/logs/issues.md`
+- `SeparationLogic/examples/CAV/verify_20260628_16401430751_p121_solutions/logs/metrics.md`

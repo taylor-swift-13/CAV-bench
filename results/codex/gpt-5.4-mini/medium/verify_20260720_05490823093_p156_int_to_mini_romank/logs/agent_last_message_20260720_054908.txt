@@ -1,0 +1,14 @@
+Symexec is now working and the generated VC files were refreshed for this case. The remaining blocker is the manual proof file: [`p156_int_to_mini_romank_proof_manual.v`](/home/yangfp/CAV/main/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260720_05490823093_p156_int_to_mini_romank/p156_int_to_mini_romank_proof_manual.v) still fails to compile on the first return witness with a Coq bullet-focus error at line 35.
+
+What I changed:
+- Added a bridge assertion in the C file to make the first `append_roman_digit` precondition derivable: [`verify_20260720_05490823093_p156_int_to_mini_romank.c`](/home/yangfp/CAV/main/CAV-bench/QualifiedCProgramming/QCP_examples/CAV/verify_20260720_05490823093_p156_int_to_mini_romank/verify_20260720_05490823093_p156_int_to_mini_romank.c)
+- Regenerated the goal/auto/check files with `symexec`
+- Started the manual proof file and proved part of the append-return cases, but it is not yet compiling cleanly
+
+Current state:
+- `symexec`: passed
+- `coqc` on deps / goal / proof_auto: passed
+- `coqc` on `proof_manual.v`: still failing
+- `coqc` on `goal_check.v`: still failing because the manual proof is incomplete
+
+The immediate issue is in the first append-return proof inside [`p156_int_to_mini_romank_proof_manual.v`](/home/yangfp/CAV/main/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260720_05490823093_p156_int_to_mini_romank/p156_int_to_mini_romank_proof_manual.v), where Coq reports a remaining unfinished bullet.

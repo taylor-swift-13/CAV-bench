@@ -1,0 +1,3 @@
+Created the contract in [p059_largest_prime_factor.c](/home/yangfp/CAV/C/CAV/mid/humaneval/p059_largest_prime_factor.c:1) and updated the required logs in [issues.md](/home/yangfp/CAV/C/CAV/pipeline_results/codex/gpt-5.4/medium/contract_20260610_005206c_p059_largest_prime_factor/logs/issues.md:1) and [metrics.md](/home/yangfp/CAV/C/CAV/pipeline_results/codex/gpt-5.4/medium/contract_20260610_005206c_p059_largest_prime_factor/logs/metrics.md:1).
+
+The contract is self-contained, so no `.v` file was needed. `check_spec_wellformed` passed with `well_formed` and `symexec_exit=1`, which is acceptable because symbolic execution started and the spec parsed successfully.

@@ -1,0 +1,19 @@
+{
+  "ok": true,
+  "workspace": "/home/yangfp/CAV/C/CAV/output/verify_20260626_20320421365_p086_anti_shuffle",
+  "case": "p086_anti_shuffle",
+  "inputs": {
+    "input_c": "/home/yangfp/CAV/C/CAV/input/humaneval/p086_anti_shuffle.c",
+    "input_v": "/home/yangfp/CAV/C/CAV/input/humaneval/p086_anti_shuffle.v",
+    "annotated_c": "/home/yangfp/CAV/C/CAV/annotated/verify_20260626_20320421365_p086_anti_shuffle.c"
+  },
+  "summary": {
+    "findings": 0,
+    "errors": 0,
+    "warnings": 0,
+    "groups": {},
+    "categories": {},
+    "ok": true
+  },
+  "findings": []
+}

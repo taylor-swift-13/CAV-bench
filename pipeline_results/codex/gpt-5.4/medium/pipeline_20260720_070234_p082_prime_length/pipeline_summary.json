@@ -1,0 +1,11 @@
+{
+  "status": "eval_gate_failed",
+  "name": "p082_prime_length",
+  "workspaces": [
+    "/home/yangfp/CAV/main/CAV-bench/pipeline_results/codex/gpt-5.4/medium/contract_20260720_070234c_p082_prime_length",
+    "/home/yangfp/CAV/main/CAV-bench/pipeline_results/codex/gpt-5.4/medium/eval_20260720_070234e_p082_prime_length"
+  ],
+  "generated_input": "/home/yangfp/CAV/main/CAV-bench/mid/humaneval/p082_prime_length.c",
+  "generated_input_dir": "/home/yangfp/CAV/main/CAV-bench/mid/humaneval",
+  "generated_input_cleanup": "deleted /home/yangfp/CAV/main/CAV-bench/mid/humaneval/p082_prime_length.c"
+}

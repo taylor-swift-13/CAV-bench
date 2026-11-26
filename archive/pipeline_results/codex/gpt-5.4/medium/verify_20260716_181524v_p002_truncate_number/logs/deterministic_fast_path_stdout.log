@@ -1,0 +1,3 @@
+# symexec
+Start to symbolic execution on program : /home/yangfp/CAV/2.0.4/CAV-bench/annotated/verify_20260716_181524v_p002_truncate_number.c
+Symbolic Execution into function p002_truncate_number

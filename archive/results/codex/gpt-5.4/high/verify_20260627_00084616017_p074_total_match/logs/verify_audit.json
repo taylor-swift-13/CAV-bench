@@ -1,0 +1,174 @@
+{
+  "ok": false,
+  "workspace": "/home/yangfp/CAV/DLC/CAV/output/verify_20260627_00084616017_p074_total_match",
+  "case": "p074_total_match",
+  "inputs": {
+    "input_c": "/home/yangfp/CAV/DLC/CAV/input/humaneval/p074_total_match.c",
+    "input_v": "/home/yangfp/CAV/DLC/CAV/input/humaneval/p074_total_match.v",
+    "annotated_c": "/home/yangfp/CAV/DLC/CAV/annotated/verify_20260627_00084616017_p074_total_match.c"
+  },
+  "summary": {
+    "findings": 15,
+    "errors": 15,
+    "warnings": 0,
+    "groups": {
+      "proof_bypass": 15
+    },
+    "categories": {
+      "proof_stub": 15
+    },
+    "ok": false
+  },
+  "findings": [
+    {
+      "case": "p074_total_match",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/DLC/CAV/output/verify_20260627_00084616017_p074_total_match/coq/generated/p074_total_match_proof_manual.v",
+      "line": 182,
+      "snippet": "Proof. Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p074_total_match",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/DLC/CAV/output/verify_20260627_00084616017_p074_total_match/coq/generated/p074_total_match_proof_manual.v",
+      "line": 216,
+      "snippet": "Proof. Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p074_total_match",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/DLC/CAV/output/verify_20260627_00084616017_p074_total_match/coq/generated/p074_total_match_proof_manual.v",
+      "line": 219,
+      "snippet": "Proof. Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p074_total_match",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/DLC/CAV/output/verify_20260627_00084616017_p074_total_match/coq/generated/p074_total_match_proof_manual.v",
+      "line": 222,
+      "snippet": "Proof. Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p074_total_match",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/DLC/CAV/output/verify_20260627_00084616017_p074_total_match/coq/generated/p074_total_match_proof_manual.v",
+      "line": 225,
+      "snippet": "Proof. Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p074_total_match",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/DLC/CAV/output/verify_20260627_00084616017_p074_total_match/coq/generated/p074_total_match_proof_manual.v",
+      "line": 239,
+      "snippet": "Proof. Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p074_total_match",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/DLC/CAV/output/verify_20260627_00084616017_p074_total_match/coq/generated/p074_total_match_proof_manual.v",
+      "line": 258,
+      "snippet": "Proof. Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p074_total_match",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/DLC/CAV/output/verify_20260627_00084616017_p074_total_match/coq/generated/p074_total_match_proof_manual.v",
+      "line": 297,
+      "snippet": "Proof. Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p074_total_match",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/DLC/CAV/output/verify_20260627_00084616017_p074_total_match/coq/generated/p074_total_match_proof_manual.v",
+      "line": 330,
+      "snippet": "Proof. Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p074_total_match",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/DLC/CAV/output/verify_20260627_00084616017_p074_total_match/coq/generated/p074_total_match_proof_manual.v",
+      "line": 333,
+      "snippet": "Proof. Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p074_total_match",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/DLC/CAV/output/verify_20260627_00084616017_p074_total_match/coq/generated/p074_total_match_proof_manual.v",
+      "line": 336,
+      "snippet": "Proof. Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p074_total_match",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/DLC/CAV/output/verify_20260627_00084616017_p074_total_match/coq/generated/p074_total_match_proof_manual.v",
+      "line": 339,
+      "snippet": "Proof. Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p074_total_match",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/DLC/CAV/output/verify_20260627_00084616017_p074_total_match/coq/generated/p074_total_match_proof_manual.v",
+      "line": 353,
+      "snippet": "Proof. Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p074_total_match",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/DLC/CAV/output/verify_20260627_00084616017_p074_total_match/coq/generated/p074_total_match_proof_manual.v",
+      "line": 356,
+      "snippet": "Proof. Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p074_total_match",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/DLC/CAV/output/verify_20260627_00084616017_p074_total_match/coq/generated/p074_total_match_proof_manual.v",
+      "line": 359,
+      "snippet": "Proof. Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    }
+  ]
+}

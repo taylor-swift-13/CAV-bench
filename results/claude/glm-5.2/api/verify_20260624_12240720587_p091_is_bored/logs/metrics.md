@@ -1,0 +1,31 @@
+# Verify Metrics
+
+- Stage: `verify`
+- Status: `Fail`
+- Attempts: `1`
+- Last agent exit code: `124`
+- Start time: `2026-06-24 12:24:08 +0800`
+- End time: `2026-06-24 13:54:23 +0800`
+- Wall-clock time (seconds): `5415.17`
+- Agent: `claude`
+- Model: `glm-5.2`
+- Reasoning effort: `api`
+- Input C: `/home/yangfp/CAV/C/CAV/input/humaneval/p091_is_bored.c`
+- Input V: `/home/yangfp/CAV/C/CAV/input/humaneval/p091_is_bored.v`
+- Annotated C snapshot: `/home/yangfp/CAV/C/CAV/output/verify_20260624_12240720587_p091_is_bored/annotated/verify_20260624_12240720587_p091_is_bored.c`
+- Annotated C global cleanup: `deleted /home/yangfp/CAV/C/CAV/annotated/verify_20260624_12240720587_p091_is_bored.c`
+- Prompt file: `/home/yangfp/CAV/C/CAV/output/verify_20260624_12240720587_p091_is_bored/logs/agent_prompt_20260624_122408.txt`
+- Agent stdout: `/home/yangfp/CAV/C/CAV/output/verify_20260624_12240720587_p091_is_bored/logs/agent_stdout_20260624_122408.jsonl`
+- Agent stdout timeline: `/home/yangfp/CAV/C/CAV/output/verify_20260624_12240720587_p091_is_bored/logs/agent_stdout_20260624_122408.jsonl.timeline.tsv`
+- Agent stderr: `/home/yangfp/CAV/C/CAV/output/verify_20260624_12240720587_p091_is_bored/logs/agent_stderr_20260624_122408.log`
+- Agent last message: `/home/yangfp/CAV/C/CAV/output/verify_20260624_12240720587_p091_is_bored/logs/agent_last_message_20260624_122408.txt`
+- Agent CLI input_tokens: `697698`
+- Agent CLI output_tokens: `8718`
+- Agent CLI total_tokens: `706416`
+- Agent CLI claude_stream_input_tokens: `162`
+- Agent CLI claude_stream_output_tokens: `8718`
+- Agent CLI claude_stream_cache_creation_input_tokens: `0`
+- Agent CLI claude_stream_cache_read_input_tokens: `697536`
+- Agent CLI claude_stream_assistant_events: `318`
+- Experience updates: none
+Final Result: Fail

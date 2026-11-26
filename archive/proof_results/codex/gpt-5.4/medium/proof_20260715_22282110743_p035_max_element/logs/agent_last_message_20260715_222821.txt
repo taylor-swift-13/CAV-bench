@@ -1,0 +1,5 @@
+Completed the proof-only run for `p035_max_element`. I ran symexec exactly once, proved the four manual obligations in [p035_max_element_proof_manual.v](/home/yangfp/CAV/2.0.4/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/proof_20260715_22282110743_p035_max_element/p035_max_element_proof_manual.v), and kept the staged C, deps, `goal.v`, `proof_auto.v`, and `goal_check.v` unchanged.
+
+The final check sequence passed: `deps/p035_max_element.v`, `p035_max_element_goal.v`, `p035_max_element_proof_auto.v`, `p035_max_element_proof_manual.v`, and `p035_max_element_goal_check.v` all compiled successfully, and the manual/spec scans found no `Admitted.`, no extra `Axiom`, and no forbidden lemmas. Required logs were written to [issues.md](/home/yangfp/CAV/2.0.4/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/proof_20260715_22282110743_p035_max_element/logs/issues.md) and [metrics.md](/home/yangfp/CAV/2.0.4/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/proof_20260715_22282110743_p035_max_element/logs/metrics.md).
+
+Final Result: Success

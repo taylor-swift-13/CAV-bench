@@ -1,0 +1,12 @@
+Not complete.
+
+I fixed the annotation-side structural issue by changing the mirror C so each loop index lives in its own block, then reran `symexec` successfully. The regenerated source `p120_maximum_goal.v` no longer contains the impossible first-loop witness with the live `i` stack cell on the left.
+
+The remaining work is in the Coq pipeline. I did not finish the manual witness proofs, and the proof scratch compile is still not stabilized against the case’s compile environment. I also have not completed a clean sequential final-check run, and I have not written `logs/issues.md` or `logs/metrics.md`.
+
+Current state:
+- Updated [verify_20260618_19071112465_p120_maximum.c](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260618_19071112465_p120_maximum/verify_20260618_19071112465_p120_maximum.c)
+- `symexec` succeeds on that file
+- Generated goal source changed in the right direction
+- Manual proof file is still unfinished
+- Final Result: not success, not a confirmed contract-program mismatch blocker

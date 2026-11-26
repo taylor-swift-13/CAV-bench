@@ -1,0 +1,5 @@
+Not complete.
+
+`p075_is_multiply_prime_proof_manual.v` was updated and the required single `symexec` pass succeeded, but the manual proof still does not compile. The current blocking compile error is in the local factor-count proof inside [p075_is_multiply_prime_proof_manual.v](/home/yangfp/CAV/2.0.4/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/proof_20260716_15292623420_p075_is_multiply_prime/p075_is_multiply_prime_proof_manual.v:319): Coq reports `The variable pp was not found in the current environment.`
+
+I did not run the final audit sequence, and I did not write `logs/issues.md` or `logs/metrics.md`, because the proof stage is still failing and this is not a confirmed `contract_program_mismatch_blocker`.

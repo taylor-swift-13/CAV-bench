@@ -1,0 +1,7 @@
+$ coqc /home/yangfp/CAV/DLC/CAV/mid/humaneval/p012_longest.v
+rc=0
+
+# stdout
+
+# stderr
+

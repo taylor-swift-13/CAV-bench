@@ -1,0 +1,15 @@
+Blocked.
+
+The case is not at a passing audit state yet. I got `symexec` and the generated `goal/proof_auto/proof_manual/goal_check` chain far enough to expose the real blocker, but the repository-wide Coq loadpath is colliding on shared library names:
+
+- `deps/p089_encrypt.v` fails on bare `Require Import string_bridge` because multiple cases export `string_bridge.vo`.
+- Attempts to work around that with local bridge wrappers then hit further library-resolution failures (`ListLib.Base`, inconsistent assumptions across previously compiled `.vo`s).
+
+I did update the case files in the workspace:
+
+- [`QCP_examples/CAV/verify_20260609_14435229746_p089_encrypt/verify_20260609_14435229746_p089_encrypt.c`](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260609_14435229746_p089_encrypt/verify_20260609_14435229746_p089_encrypt.c)
+- [`SeparationLogic/examples/CAV/verify_20260609_14435229746_p089_encrypt/p089_encrypt_bridge.v`](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260609_14435229746_p089_encrypt/p089_encrypt_bridge.v)
+- [`SeparationLogic/examples/CAV/verify_20260609_14435229746_p089_encrypt/p089_encrypt_proof_manual.v`](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260609_14435229746_p089_encrypt/p089_encrypt_proof_manual.v)
+- [`SeparationLogic/examples/CAV/verify_20260609_14435229746_p089_encrypt/string_bridge.v`](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260609_14435229746_p089_encrypt/string_bridge.v)
+
+But I do not have a clean compile path through `goal_check` yet, so I’m not claiming success.

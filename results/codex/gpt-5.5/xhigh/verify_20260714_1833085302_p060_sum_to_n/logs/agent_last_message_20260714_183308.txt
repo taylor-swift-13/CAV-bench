@@ -1,0 +1,5 @@
+Completed the case in the active QCP mirror.
+
+Updated `p060_sum_to_n_proof_manual.v` with a real proof for `proof_of_sum_to_n_return_wit_1`, removed the generated diagnostic `Abort`, and left `proof_auto.v` untouched. Ran symexec and the dependency-ordered Coq checks through `p060_sum_to_n_goal_check.v`; all passed. Wrote `logs/issues.md` and `logs/metrics.md`, and cleaned temporary probe/build side products.
+
+Final Result: Success

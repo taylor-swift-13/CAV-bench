@@ -1,0 +1,7 @@
+$ coqc /home/yangfp/CAV/main/CAV-bench/mid/humaneval/p084_solve.v
+rc=0
+
+# stdout
+
+# stderr
+

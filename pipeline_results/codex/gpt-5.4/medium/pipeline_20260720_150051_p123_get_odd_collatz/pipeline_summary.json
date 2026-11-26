@@ -1,0 +1,12 @@
+{
+  "status": "audit_check_failed",
+  "name": "p123_get_odd_collatz",
+  "workspaces": [
+    "/home/yangfp/CAV/main/CAV-bench/pipeline_results/codex/gpt-5.4/medium/contract_20260720_150051c_p123_get_odd_collatz",
+    "/home/yangfp/CAV/main/CAV-bench/pipeline_results/codex/gpt-5.4/medium/eval_20260720_150051e_p123_get_odd_collatz",
+    "/home/yangfp/CAV/main/CAV-bench/pipeline_results/codex/gpt-5.4/medium/verify_20260720_150051v_p123_get_odd_collatz"
+  ],
+  "generated_input": "/home/yangfp/CAV/main/CAV-bench/mid/humaneval/p123_get_odd_collatz.c",
+  "generated_input_dir": "/home/yangfp/CAV/main/CAV-bench/mid/humaneval",
+  "generated_input_cleanup": "deleted /home/yangfp/CAV/main/CAV-bench/mid/humaneval/p123_get_odd_collatz.c, /home/yangfp/CAV/main/CAV-bench/mid/humaneval/p123_get_odd_collatz.v"
+}

@@ -1,0 +1,14 @@
+Final Result: Success
+
+Implemented and verified `p054_same_chars` in the active QCP mirror.
+
+Changed:
+- Added predicate-first loop invariants in [verify_20260620_00121421733_p054_same_chars.c](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260620_00121421733_p054_same_chars/verify_20260620_00121421733_p054_same_chars.c:79).
+- Replaced all 9 manual `Admitted` witness proofs in [p054_same_chars_proof_manual.v](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260620_00121421733_p054_same_chars/p054_same_chars_proof_manual.v:24).
+- Wrote [issues.md](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260620_00121421733_p054_same_chars/logs/issues.md:1) and [metrics.md](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260620_00121421733_p054_same_chars/logs/metrics.md:1).
+
+Verified:
+- `symexec` passed.
+- `coqc` passed for `deps/string_bridge.v`, `deps/p054_same_chars.v`, `p054_same_chars_goal.v`, `p054_same_chars_proof_auto.v`, `p054_same_chars_proof_manual.v`, and `p054_same_chars_goal_check.v`.
+- No `Admitted.` or extra `Axiom` remains in the handwritten manual proof or staged deps.
+- Case-owned `.tmp` and `.aux` artifacts were cleaned. The only unremovable temp exception is an environment-held busy bind mount under `logs/.tmp`, recorded in `metrics.md`.

@@ -1,0 +1,21 @@
+The mirror is ready for runner acceptance. Here's a summary of the completed work.
+
+## Summary
+
+**Case:** `p073_smallest_change` — counts the minimum element changes to make an integer array palindromic (loop `i < arr_size - 1 - i`, counting `arr[i] != arr[arr_size-1-i]` mismatches).
+
+**Work completed in the active QCP mirror:**
+
+1. **Annotation (predicate-first):** The staged C had the function contract but no loop invariant, so symexec failed with `Lack of assertions in some paths for the loop!`. I added one `Inv Assert` exposing the loop's hidden property `out == count_half_mismatches_upto(i, lv)` plus range facts (`0 <= i`, `i + i <= arr_size`, `arr_size == Zlength(lv)`), the carried `smallest_change_int_range(lv)` hypothesis, and `IntArray::full(arr, arr_size, lv)`. Fixed two annotation-syntax issues along the way: `2*i` (star parsed as sep conjunction → `i + i`) and Coq-style application `f i lv` → C-style `f(i, lv)`. Original executable C and contract preserved.
+
+2. **Manual proofs:** All 5 `Admitted` holes in `proof_manual.v` replaced with real proofs (no helper lemmas/definitions/Axioms):
+   - `safety_wit_9`: overflow of `out+1` via instantiating `smallest_change_int_range`.
+   - `entail_wit_1`: init, closed by `pre_process`.
+   - `entail_wit_2_1` / `entail_wit_2_2`: invariant step via the `count_half_mismatches_upto (i+1)` recurrence (proved with `Z2Nat.inj_add`/`Z2Nat.id`/`cbn`), case-splitting on the equality.
+   - `return_wit_1`: exit, proving `i = arr_size/2` from `arr_size-1 <= 2*i <= arr_size` using `Z.div_add_l` + `Z.div_small` + `(2*i) mod 2 = 0`.
+
+3. **Final-check:** Full `run_audit.sh` chain (source integrity → symexec → deps → goal → proof_auto → proof_manual → goal_check) reports `[audit] SUCCESS` (exit 0). `.tmp/` probes cleaned up.
+
+`logs/issues.md` and `logs/metrics.md` written.
+
+Final Result: Success

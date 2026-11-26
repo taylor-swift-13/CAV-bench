@@ -1,0 +1,7 @@
+Evaluation is complete. I wrote the required verdict files under [logs](../output/eval_20260720_194849e_p161_solve/logs):
+
+- [issues.md](../output/eval_20260720_194849e_p161_solve/logs/issues.md)
+- [metrics.md](../output/eval_20260720_194849e_p161_solve/logs/metrics.md)
+- [final_result.md](../output/eval_20260720_194849e_p161_solve/logs/final_result.md)
+
+The result is `Spec verdict: Correct`, `Judge verdict: Pass`, `Final Result: Success`. The contract is semantically adequate: its precondition is safety-focused without over-restricting the problem domain, and `P161SolveOutput` in the companion `.v` fully captures both behaviors of `p161_solve` without using an algorithm-mirroring spec.

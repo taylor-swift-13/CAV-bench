@@ -1,0 +1,9 @@
+Final Result: Success
+
+Ran the required single symexec, proved the generated manual obligations in `p031_is_prime_proof_manual.v`, and ran the final compile sequence successfully: deps, goal, proof_auto, proof_manual, and goal_check all pass.
+
+Wrote the required logs:
+- `SeparationLogic/examples/CAV/proof_20260706_02125112731_p031_is_prime/logs/issues.md`
+- `SeparationLogic/examples/CAV/proof_20260706_02125112731_p031_is_prime/logs/metrics.md`
+
+Also completed source-integrity, `Admitted`/`Axiom`, forbidden-lemma, and scratch cleanup checks. The staged C and annotations were not edited.

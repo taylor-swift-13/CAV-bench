@@ -1,0 +1,35 @@
+2026-06-17T18:02:58.662033Z ERROR codex_core::tools::router: error=apply_patch verification failed: Failed to find expected lines in /home/yangfp/CAV/C/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260618_0149097793_p088_sort_array/verify_20260618_0149097793_p088_sort_array.c:
+                0 < array_size &&
+                0 <= i && i < array_size / 2 &&
+                t == cur_t &&
+                array_size == Zlength(sorted_l) &&
+                sorted_int_list_by(1, sorted_l) &&
+                Permutation(input_l, sorted_l) &&
+                sort_array_input_range(sorted_l) &&
+2026-06-17T18:17:48.944540Z ERROR codex_core::tools::router: error=apply_patch verification failed: Failed to find expected lines in /home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260618_0149097793_p088_sort_array/.tmp/debug_wit6.v:
+Goal p088_sort_array_safety_wit_6.
+  pre_process.
+  unfold sort_array_input_range in *.
+  repeat match goal with
+  | H : _ /\ _ |- _ => destruct H
+  end.
+  lazymatch goal with
+  | Hrange : forall j : Z, 0 <= j < Zlength input_l -> 0 <= Znth j input_l 0 <= INT_MAX,
+    Hsum : 0 < Zlength input_l -> Znth 0 input_l 0 + Znth (Zlength input_l - 1) input_l 0 <= INT_MAX,
+    Heq : array_size_pre = Zlength input_l |- _ =>
+      assert (Hz0 : 0 <= Znth 0 input_l 0) by
+        (specialize (Hrange 0 ltac:(lia)); lia);
+      assert (Hzlast : 0 <= Znth (Zlength input_l - 1) input_l 0) by
+        (specialize (Hrange (Zlength input_l - 1) ltac:(lia)); lia);
+      rewrite Heq;
+      split_pures
+  end.
+  - dump_pre_spatial.
+    match goal with
+    | Hsum : 0 < Zlength input_l ->
+        Znth 0 input_l 0 + Znth (Zlength input_l - 1) input_l 0 <= INT_MAX |- _ =>
+        apply Hsum; lia
+    end.
+  - dump_pre_spatial.
+    Show 1.
+Abort.

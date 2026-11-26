@@ -1,0 +1,15 @@
+未完成。
+
+我已经把 case 推进到 insertion loop 的中段，当前 `symexec` 不再卡在最开始的 `strlen` 或 `return out`，而是卡在插入循环体里的后续读前提：
+
+- 文件: [verify_20260712_215809v_p149_sorted_list_sum.c](/home/yangfp/CAV/DLC/CAV-bench/QualifiedCProgramming/QCP_examples/CAV/verify_20260712_215809v_p149_sorted_list_sum/verify_20260712_215809v_p149_sorted_list_sum.c)
+- 当前失败: `Cannot derive the precondition of Memory Read`
+- 位置: 第 380 行附近的 insertion loop 读操作
+- 我已做的工作:
+  - 补了首个计数 loop 的 invariant 和输入字符串桥接
+  - 让 `even_count == 0` 分支可以越过 struct-return 问题
+  - 补了 copy loop 的 invariant
+  - 把插入逻辑改成“先尾插、再左移 copy”的等价写法，避免 hole 状态
+  - 为 insertion loop 补了初步 invariant / body assert
+
+现在还需要继续把 insertion loop 的数组资源拆分到足以支持 `out_data[pos - 1]` 的重复读取与后续 `strcmp`/shift。生成文件还未稳定到可进入 Coq 编译，更没有进入 manual proof / final-check。

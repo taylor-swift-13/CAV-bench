@@ -1,0 +1,33 @@
+# Verify Metrics
+
+- Stage: `verify`
+- Status: `Success`
+- Attempts: `1`
+- Last agent exit code: `0`
+- Start time: `2026-06-25 15:04:26 +0800`
+- End time: `2026-06-25 15:24:39 +0800`
+- Wall-clock time (seconds): `1212.43`
+- Agent: `claude`
+- Model: `glm-5.2`
+- Reasoning effort: `api`
+- Input C: `/home/yangfp/CAV/C/CAV/input/humaneval/p138_is_equal_to_sum_even.c`
+- Input V: `/home/yangfp/CAV/C/CAV/input/humaneval/p138_is_equal_to_sum_even.v`
+- Annotated C snapshot: `/home/yangfp/CAV/C/CAV/output/verify_20260625_15042621076_p138_is_equal_to_sum_even/annotated/verify_20260625_15042621076_p138_is_equal_to_sum_even.c`
+- Annotated C global cleanup: `deleted /home/yangfp/CAV/C/CAV/annotated/verify_20260625_15042621076_p138_is_equal_to_sum_even.c`
+- Prompt file: `/home/yangfp/CAV/C/CAV/output/verify_20260625_15042621076_p138_is_equal_to_sum_even/logs/agent_prompt_20260625_150426.txt`
+- Agent stdout: `/home/yangfp/CAV/C/CAV/output/verify_20260625_15042621076_p138_is_equal_to_sum_even/logs/agent_stdout_20260625_150426.jsonl`
+- Agent stdout timeline: `/home/yangfp/CAV/C/CAV/output/verify_20260625_15042621076_p138_is_equal_to_sum_even/logs/agent_stdout_20260625_150426.jsonl.timeline.tsv`
+- Agent stderr: `/home/yangfp/CAV/C/CAV/output/verify_20260625_15042621076_p138_is_equal_to_sum_even/logs/agent_stderr_20260625_150426.log`
+- Agent last message: `/home/yangfp/CAV/C/CAV/output/verify_20260625_15042621076_p138_is_equal_to_sum_even/logs/agent_last_message_20260625_150426.txt`
+- Agent CLI input_tokens: `3773374`
+- Agent CLI output_tokens: `43064`
+- Agent CLI total_tokens: `3816438`
+- Agent CLI uncached_input_tokens: `96254`
+- Agent CLI cache_creation_input_tokens: `0`
+- Agent CLI cache_read_input_tokens: `3677120`
+- Agent CLI claude_stream_input_tokens: `0`
+- Agent CLI claude_stream_output_tokens: `0`
+- Agent CLI claude_stream_cache_read_input_tokens: `0`
+- Agent CLI claude_stream_assistant_events: `139`
+- Experience updates: none
+Final Result: Success

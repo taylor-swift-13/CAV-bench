@@ -1,0 +1,5 @@
+Implemented the contract in [p035_max_element.c](/home/yangfp/CAV/2.0.4/CAV-bench/mid/humaneval/p035_max_element.c:1) and updated the task logs in [issues.md](/home/yangfp/CAV/2.0.4/CAV-bench/pipeline_results/codex/gpt-5.4/medium/contract_20260716_185442c_p035_max_element/logs/issues.md:1) and [metrics.md](/home/yangfp/CAV/2.0.4/CAV-bench/pipeline_results/codex/gpt-5.4/medium/contract_20260716_185442c_p035_max_element/logs/metrics.md:1).
+
+The contract stays faithful to the actual C implementation: it returns a value that upper-bounds every array element and is either `-10000` or an attained array element. I also recorded the important semantic mismatch with the raw problem statement: for non-empty inputs where every element is below `-10000`, the implementation does not return the true maximum element.
+
+Validation is partial. `check_spec_wellformed` is not available on `PATH` in this environment, and no companion `.v` was needed, so there was no `coqc` step to run for this task. I also noted in the issue log that one workspace-local search accidentally touched a forbidden harness transcript artifact path and that no further such reads were performed.

@@ -1,0 +1,19 @@
+{
+  "ok": true,
+  "workspace": "/home/yangfp/CAV/2.0.4/CAV-bench/output/verify_20260714_20561321045_p157_right_angle_triangle",
+  "case": "p157_right_angle_triangle",
+  "inputs": {
+    "input_c": "/home/yangfp/CAV/2.0.4/CAV-bench/input/humaneval/p157_right_angle_triangle.c",
+    "input_v": "/home/yangfp/CAV/2.0.4/CAV-bench/input/humaneval/p157_right_angle_triangle.v",
+    "annotated_c": "/home/yangfp/CAV/2.0.4/CAV-bench/annotated/verify_20260714_20561321045_p157_right_angle_triangle.c"
+  },
+  "summary": {
+    "findings": 0,
+    "errors": 0,
+    "warnings": 0,
+    "groups": {},
+    "categories": {},
+    "ok": true
+  },
+  "findings": []
+}

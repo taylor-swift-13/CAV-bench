@@ -1,0 +1,11 @@
+Completed the QCP mirror verification for `p071_triangle_area`.
+
+Updated the manual proofs in [p071_triangle_area_proof_manual.v](/home/yangfp/CAV/2.0.4/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260716_2309427369_p071_triangle_area/p071_triangle_area_proof_manual.v), and wrote the required runner logs:
+[issues.md](/home/yangfp/CAV/2.0.4/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260716_2309427369_p071_triangle_area/logs/issues.md) and [metrics.md](/home/yangfp/CAV/2.0.4/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260716_2309427369_p071_triangle_area/logs/metrics.md).
+
+Verified:
+- `symexec` passed and reached the end of `triangle_area`.
+- Ordered `coqc` pass succeeded for dependency, goal, proof_auto, proof_manual, and goal_check.
+- Manual proof audit found no `Admitted.`, `Abort.`, extra `Axiom`, forbidden lemma, or forbidden top-level declaration.
+
+Final Result: Success

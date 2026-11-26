@@ -1,0 +1,9 @@
+Final Result: Success
+
+Completed the case in the active QCP mirror. Added the loop invariant to the annotated C, generated the QCP target files, filled `p052_below_threshold_proof_manual.v` with the three required witness proofs, and ran the full required final-check sequence successfully: symexec, dep, goal, proof_auto, proof_manual, and goal_check.
+
+Wrote:
+- `logs/issues.md`
+- `logs/metrics.md`
+
+Also removed Coq compile artifacts (`.vo`, `.vos`, `.vok`, `.glob`, `.aux`). The manual proof has no `Admitted` or `Axiom`.

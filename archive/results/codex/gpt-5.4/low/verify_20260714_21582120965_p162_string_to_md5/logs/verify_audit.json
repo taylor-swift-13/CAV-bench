@@ -1,0 +1,19 @@
+{
+  "ok": true,
+  "workspace": "/home/yangfp/CAV/2.0.4/CAV-bench/output/verify_20260714_21582120965_p162_string_to_md5",
+  "case": "p162_string_to_md5",
+  "inputs": {
+    "input_c": "/home/yangfp/CAV/2.0.4/CAV-bench/input/humaneval/p162_string_to_md5.c",
+    "input_v": "/home/yangfp/CAV/2.0.4/CAV-bench/input/humaneval/p162_string_to_md5.v",
+    "annotated_c": "/home/yangfp/CAV/2.0.4/CAV-bench/annotated/verify_20260714_21582120965_p162_string_to_md5.c"
+  },
+  "summary": {
+    "findings": 0,
+    "errors": 0,
+    "warnings": 0,
+    "groups": {},
+    "categories": {},
+    "ok": true
+  },
+  "findings": []
+}

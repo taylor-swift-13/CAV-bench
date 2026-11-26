@@ -1,0 +1,9 @@
+Runner-acceptable success was not reachable for this case. I restored [verify_20260713_041240691_p037_sort_even.c](/home/yangfp/CAV/2.0.4/CAV-bench/QualifiedCProgramming/QCP_examples/CAV/verify_20260713_041240691_p037_sort_even/verify_20260713_041240691_p037_sort_even.c) to the original executable form and recorded the full audit trail in [issues.md](/home/yangfp/CAV/2.0.4/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260713_041240691_p037_sort_even/logs/issues.md) and [metrics.md](/home/yangfp/CAV/2.0.4/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260713_041240691_p037_sort_even/logs/metrics.md).
+
+The hard blockers were:
+- The required `symexec` command fails immediately on the original source because this QCP parser rejects `#include <...>` and expects a string-literal include at line 1. A temporary quote-include shim let `symexec` run, but [run_audit.sh](/home/yangfp/CAV/2.0.4/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260713_041240691_p037_sort_even/run_audit.sh) then rejects the source as `executable C changed`.
+- Under that temporary shim, the exact deps `coqc` command passed, but the exact `p037_sort_even_goal.v` compile command failed on `AUXLib.ListLib` logical-path resolution, so the mirror still could not reach `goal_check.v`.
+
+If you want this case to become runnable, the environment needs one of:
+1. A parser/preprocessing path that accepts the original angle-bracket includes unchanged.
+2. A relaxed source-integrity audit that allows the quote-include shim, plus a fix for the `AUXLib.ListLib` Coq load-path failure.

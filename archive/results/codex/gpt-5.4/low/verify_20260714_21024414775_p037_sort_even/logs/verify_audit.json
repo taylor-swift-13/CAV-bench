@@ -1,0 +1,34 @@
+{
+  "ok": false,
+  "workspace": "/home/yangfp/CAV/2.0.4/CAV-bench/output/verify_20260714_21024414775_p037_sort_even",
+  "case": "p037_sort_even",
+  "inputs": {
+    "input_c": "/home/yangfp/CAV/2.0.4/CAV-bench/input/humaneval/p037_sort_even.c",
+    "input_v": "/home/yangfp/CAV/2.0.4/CAV-bench/input/humaneval/p037_sort_even.v",
+    "annotated_c": "/home/yangfp/CAV/2.0.4/CAV-bench/annotated/verify_20260714_21024414775_p037_sort_even.c"
+  },
+  "summary": {
+    "findings": 1,
+    "errors": 1,
+    "warnings": 0,
+    "groups": {
+      "source_integrity": 1
+    },
+    "categories": {
+      "executable_c_changed": 1
+    },
+    "ok": false
+  },
+  "findings": [
+    {
+      "case": "p037_sort_even",
+      "group": "source_integrity",
+      "category": "executable_c_changed",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/2.0.4/CAV-bench/annotated/verify_20260714_21024414775_p037_sort_even.c",
+      "line": 0,
+      "snippet": "",
+      "message": "Verified C changes executable code after removing comments/QCP annotations."
+    }
+  ]
+}

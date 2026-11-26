@@ -1,0 +1,5 @@
+Final Result: Success
+
+Updated the loop annotation in [verify_20260703_01071332748_p023_strlen.c](/home/yangfp/CAV/C/CAV-bench/QualifiedCProgramming/QCP_examples/CAV/verify_20260703_01071332748_p023_strlen/verify_20260703_01071332748_p023_strlen.c) and filled the two missing witness proofs in [p023_strlen_proof_manual.v](/home/yangfp/CAV/C/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260703_01071332748_p023_strlen/p023_strlen_proof_manual.v). The full QCP sequence now passes: `symexec`, deps, `goal.v`, `proof_auto.v`, `proof_manual.v`, and `goal_check.v`.
+
+Wrote the run notes to [issues.md](/home/yangfp/CAV/C/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260703_01071332748_p023_strlen/logs/issues.md) and [metrics.md](/home/yangfp/CAV/C/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260703_01071332748_p023_strlen/logs/metrics.md). Case-local scratch and `.aux` files were removed; the only leftover is `logs/.tmp`, which is a system-managed busy mount and could not be removed from this session.

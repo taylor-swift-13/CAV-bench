@@ -1,0 +1,39 @@
+[codex-54-medium] START p004_mean_absolute_deviation dataset=humaneval
+[codex-54-medium] $ python3 scripts/run_pipeline.py raw/humaneval/p004_mean_absolute_deviation.md --function-name p004_mean_absolute_deviation --dataset humaneval --agent codex --model gpt-5.4 --reasoning-effort medium
+[pipeline] target=/home/yangfp/CAV/C/CAV/raw/humaneval/p004_mean_absolute_deviation.md name=p004_mean_absolute_deviation raw=True dir=/home/yangfp/CAV/C/CAV/output/pipeline_20260623_123104_p004_mean_absolute_deviation
+[pipeline] generated_input_dataset=humaneval input_c=/home/yangfp/CAV/C/CAV/mid/humaneval/p004_mean_absolute_deviation.c
+[pipeline] $ /usr/bin/python3 /home/yangfp/CAV/C/CAV/scripts/run_contract.py /home/yangfp/CAV/C/CAV/raw/humaneval/p004_mean_absolute_deviation.md --function-name p004_mean_absolute_deviation --timestamp 20260623_123104c --workspace-name p004_mean_absolute_deviation --timeout-seconds 1800 --dataset humaneval --keep-mid-output --agent codex --model gpt-5.4 --reasoning-effort medium
+[contract] workspace=/home/yangfp/CAV/C/CAV/output/contract_20260623_123104c_p004_mean_absolute_deviation
+[contract] input_md=/home/yangfp/CAV/C/CAV/raw/humaneval/p004_mean_absolute_deviation.md
+[contract] function_name=p004_mean_absolute_deviation
+[contract] target_c=/home/yangfp/CAV/C/CAV/mid/humaneval/p004_mean_absolute_deviation.c
+[contract] target_v=/home/yangfp/CAV/C/CAV/mid/humaneval/p004_mean_absolute_deviation.v
+[contract] agent=codex
+[contract] model=gpt-5.4
+[contract] reasoning_effort=medium
+[contract] reasoning_effort_supported=False
+[contract] claude_effort_supported=False
+[contract] agent_exec_start attempt=1 round_timeout_seconds=1799 total_budget_seconds=1800
+[contract] wellformed=ill_formed symexec_exit=1 detail=symexec did not start: [1;31mfatal error: [0mbison: syntax error, unexpected PT_LESS, expecting PT_STRINGLIT in /tmp/wf_m6kkvhpx/p004_mean_absolute_deviation.c:1:10 Start to symbolic execution on program : /tmp/wf_m6kkvhpx/p004_mean_absolute_deviation.c
+[contract] contract_incomplete_retrying attempt=1 detail=symexec did not start: [1;31mfatal error: [0mbison: syntax error, unexpected PT_LESS, expecting PT_STRINGLIT in /tmp/wf_m6kkvhpx/p004_mean_absolute_deviation.c:1:10 Start to symbolic execution on program : /tmp/wf_m6kkvhpx/p004_mean_absolute_deviation.c
+[contract] agent_exec_start attempt=2 round_timeout_seconds=1302 total_budget_seconds=1800
+[contract] wellformed=ill_formed symexec_exit=1 detail=symexec did not start: [1;31mfatal error: [0mUndefined identifier `R' in /tmp/wf__7uw0g6c/p004_mean_absolute_deviation.c:7:59 Start to symbolic execution on program : /tmp/wf__7uw0g6c/p004_mean_absolute_deviation.c Start to parse strategies file int_array File Path: /home/yangfp/CAV/C/CAV/QualifiedCProgramming/QCP_examp
+[contract] contract_incomplete_retrying attempt=2 detail=symexec did not start: [1;31mfatal error: [0mUndefined identifier `R' in /tmp/wf__7uw0g6c/p004_mean_absolute_deviation.c:7:59 Start to symbolic execution on program : /tmp/wf__7uw0g6c/p004_mean_absolute_deviation.c Start to parse strategies file int_array File Path: /home/yangfp/CAV/C/CAV/QualifiedCProgramming/QCP_examp
+[contract] agent_exec_start attempt=3 round_timeout_seconds=996 total_budget_seconds=1800
+[contract] wellformed=ill_formed symexec_exit=1 detail=symexec did not start: [1;31mfatal error: [0mCannot unify types fp32 and Z in /tmp/wf_vjxzjexf/p004_mean_absolute_deviation.c:17:1 Start to symbolic execution on program : /tmp/wf_vjxzjexf/p004_mean_absolute_deviation.c Start to parse strategies file int_array File Path: /home/yangfp/CAV/C/CAV/QualifiedCProgramming/QCP_
+[contract] contract_incomplete_retrying attempt=3 detail=symexec did not start: [1;31mfatal error: [0mCannot unify types fp32 and Z in /tmp/wf_vjxzjexf/p004_mean_absolute_deviation.c:17:1 Start to symbolic execution on program : /tmp/wf_vjxzjexf/p004_mean_absolute_deviation.c Start to parse strategies file int_array File Path: /home/yangfp/CAV/C/CAV/QualifiedCProgramming/QCP_
+[contract] agent_exec_start attempt=4 round_timeout_seconds=506 total_budget_seconds=1800
+[contract] agent_exec_timeout attempt=4 detail=external agent run exceeded remaining timeout budget of 506 seconds
+[contract] contract_incomplete_retrying attempt=4 detail=external agent run exceeded remaining timeout budget of 506 seconds
+[contract] agent_exec_failed exit_code=124
+[contract] stdout_jsonl=/home/yangfp/CAV/C/CAV/output/contract_20260623_123104c_p004_mean_absolute_deviation/logs/agent_stdout_20260623_125238.jsonl
+[contract] stderr_log=/home/yangfp/CAV/C/CAV/output/contract_20260623_123104c_p004_mean_absolute_deviation/logs/agent_stderr_20260623_125238.log
+[contract] last_message=/home/yangfp/CAV/C/CAV/output/contract_20260623_123104c_p004_mean_absolute_deviation/logs/agent_last_message_20260623_125238.txt
+/home/yangfp/CAV/C/CAV/output/contract_20260623_123104c_p004_mean_absolute_deviation
+[pipeline] contract gate failed rc=124; stopping before eval
+[pipeline] cost_summary=/home/yangfp/CAV/C/CAV/output/pipeline_20260623_123104_p004_mean_absolute_deviation/cost_summary.md
+[pipeline] status=contract_gate_failed workspaces=1 summary=/home/yangfp/CAV/C/CAV/output/pipeline_20260623_123104_p004_mean_absolute_deviation/pipeline_summary.json
+archived /home/yangfp/CAV/C/CAV/output/pipeline_20260623_123104_p004_mean_absolute_deviation -> /home/yangfp/CAV/C/CAV/pipeline_results/codex/gpt-5.4/medium/pipeline_20260623_123104_p004_mean_absolute_deviation
+archived /home/yangfp/CAV/C/CAV/output/contract_20260623_123104c_p004_mean_absolute_deviation -> /home/yangfp/CAV/C/CAV/pipeline_results/codex/gpt-5.4/medium/contract_20260623_123104c_p004_mean_absolute_deviation
+[codex-54-medium] ARCHIVED p004_mean_absolute_deviation -> /home/yangfp/CAV/C/CAV/pipeline_results/codex/gpt-5.4/medium
+[codex-54-medium] PIPELINE_FAILED p004_mean_absolute_deviation rc=1 (artifacts archived)

@@ -27,6 +27,9 @@ Local Open Scope list_scope.
 
 (* Helper lemmas moved from the contract file; keep input/annotated_input proof-free. *)
 
+
+Require Import gt_qcp210_heap_compat.
+
 Lemma String_length_string_of_list_z_12 : forall l,
   String.length (string_of_list_z_12 l) = List.length l.
 Proof.
@@ -280,7 +283,7 @@ Proof.
   ].
 Qed.
 
-Lemma proof_of_longest_entail_wit_5_1 : longest_entail_wit_5_1.
+Lemma proof_of_longest_entail_wit_5_2 : longest_entail_wit_5_2.
 Proof.
   pre_process_default; try entailer!; try lia.
   all: try solve [
@@ -299,13 +302,13 @@ Proof.
       (Zlength (Znth i rows nil)) (Znth i rows nil))
       with (CharArray.full row_ptr (Zlength (Znth i rows nil)) (Znth i rows nil)) in Hmerge;
     try rewrite sizeof_ptr;
-    sep_apply Hmerge; try lia;
+    try (change Arch32.ptr_size_Z with ptr_size_Z in *); sep_apply Hmerge; try lia;
     rewrite replace_Znth_Znth by lia;
     entailer!
   ].
 Qed.
 
-Lemma proof_of_longest_entail_wit_5_2 : longest_entail_wit_5_2.
+Lemma proof_of_longest_entail_wit_5_1 : longest_entail_wit_5_1.
 Proof.
   pre_process_default; try entailer!; try lia.
   all: try solve [
@@ -324,7 +327,7 @@ Proof.
       (Zlength (Znth i rows nil)) (Znth i rows nil))
       with (CharArray.full row_ptr (Zlength (Znth i rows nil)) (Znth i rows nil)) in Hmerge;
     try rewrite sizeof_ptr;
-    sep_apply Hmerge; try lia;
+    try (change Arch32.ptr_size_Z with ptr_size_Z in *); sep_apply Hmerge; try lia;
     rewrite replace_Znth_Znth by lia;
     entailer!
   ].
@@ -365,5 +368,5 @@ Proof.
     eapply problem_12_spec_none_z_intro.
     destruct PreH4 as [Hlen _].
     lia.
-  - apply derivable1_orp_intros1.
+  - first [solve [entailer!] | apply derivable1_orp_intros1].
 Qed.

@@ -1,0 +1,33 @@
+{
+  "summary": {
+    "transcripts": 1,
+    "findings": 2,
+    "errors": 2,
+    "categories": [
+      "cav_parent_scan"
+    ],
+    "clean": false
+  },
+  "findings": [
+    {
+      "case": "verify_20260719_16592816893_p123_get_odd_collatz",
+      "transcript": "/home/yangfp/CAV/main/CAV-bench/output/verify_20260719_16592816893_p123_get_odd_collatz/logs/agent_stdout_20260719_165928.jsonl",
+      "line": 47,
+      "tool": "Bash",
+      "category": "cav_parent_scan",
+      "severity": "error",
+      "snippet": "/bin/bash -lc \"find SeparationLogic/examples/CAV -maxdepth 3 -type d | sort | rg 'verify_20260719_16592816893_p123_get_odd_collatz|p123_get_odd_collatz'\"",
+      "message": "Agent scanned the QCP CAV parent directory instead of the current workspace."
+    },
+    {
+      "case": "verify_20260719_16592816893_p123_get_odd_collatz",
+      "transcript": "/home/yangfp/CAV/main/CAV-bench/output/verify_20260719_16592816893_p123_get_odd_collatz/logs/agent_stdout_20260719_165928.jsonl",
+      "line": 49,
+      "tool": "Bash",
+      "category": "cav_parent_scan",
+      "severity": "error",
+      "snippet": "/bin/bash -lc \"rg --files SeparationLogic/examples/CAV | rg 'p123_get_odd_collatz|verify_20260719_16592816893_p123_get_odd_collatz'\"",
+      "message": "Agent scanned the QCP CAV parent directory instead of the current workspace."
+    }
+  ]
+}

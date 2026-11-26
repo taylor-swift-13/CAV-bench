@@ -1,0 +1,5 @@
+I added `../mid/humaneval/p007_filter_by_substring.c` and `../mid/humaneval/p007_filter_by_substring.v`, plus updated `../output/contract_20260623_130104c_p007_filter_by_substring/logs/issues.md` and `logs/metrics.md`.
+
+The contract models the input as a pointer array plus a separately owned string pool, and the result as a newly allocated pointer array whose contents satisfy `FilteredPtrsBySubstring`. That avoids duplicating ownership of the input strings in the return value, but it does impose a stronger aliasing assumption: input string buffers are modeled as separately owned, and `substring` is separately owned as well. I recorded that explicitly in `logs/issues.md`.
+
+Verification status: `coqc` on `../mid/humaneval/p007_filter_by_substring.v` passed, the definition-only scan passed, and `gcc -fsyntax-only` on the C file passed. The only missing gate is `check_spec_wellformed`; there was no available PATH command or installed Python module with that name, and I did not read `../scripts/` per your restriction. If you want the full runner gate executed, I need an allowed entrypoint for it.

@@ -1,0 +1,17 @@
+[codex-54-medium] START_PROOF_ONLY p048_is_palindrome ts=20260623_22193030173 annotated=/home/yangfp/CAV/C/CAV/annotated_input/humaneval/p048_is_palindrome.c
+[proof] workspace=/home/yangfp/CAV/C/CAV/output/proof_20260623_22193030173_p048_is_palindrome
+[proof] input_c=/home/yangfp/CAV/C/CAV/annotated_input/humaneval/p048_is_palindrome.c
+[proof] annotated_input_c=/home/yangfp/CAV/C/CAV/annotated_input/humaneval/p048_is_palindrome.c
+[proof] function_name=p048_is_palindrome
+[proof] qcp_agent_c=/home/yangfp/CAV/C/CAV/QualifiedCProgramming/QCP_examples/CAV/proof_20260623_22193030173_p048_is_palindrome/proof_20260623_22193030173_p048_is_palindrome.c
+[proof] agent=codex
+[proof] model=gpt-5.4
+[proof] reasoning_effort=medium
+[proof] agent_exec_completed exit_code=0
+[proof] annotated_collection=collected QCP annotated C: /home/yangfp/CAV/C/CAV/annotated/proof_20260623_22193030173_p048_is_palindrome.c <- /home/yangfp/CAV/C/CAV/QualifiedCProgramming/QCP_examples/CAV/proof_20260623_22193030173_p048_is_palindrome/proof_20260623_22193030173_p048_is_palindrome.c
+[proof] log_collection count=2
+[proof] artifact_collection count=4
+[proof] proof_incomplete detail=proof_audit_failed:/home/yangfp/CAV/C/CAV/output/proof_20260623_22193030173_p048_is_palindrome/logs/audit_check_coqc.log
+[proof] cleaned_compile_artifacts count=0
+/home/yangfp/CAV/C/CAV/output/proof_20260623_22193030173_p048_is_palindrome
+[codex-54-medium] RUN_DONE p048_is_palindrome rc=1 workspace=output/proof_20260623_22193030173_p048_is_palindrome

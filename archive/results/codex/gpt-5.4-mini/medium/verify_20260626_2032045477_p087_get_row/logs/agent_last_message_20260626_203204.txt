@@ -1,0 +1,12 @@
+Validation is complete.
+
+- Added the missing loop annotations in [verify_20260626_2032045477_p087_get_row.c](/home/yangfp/CAV/DLC/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260626_2032045477_p087_get_row/verify_20260626_2032045477_p087_get_row.c), including the prefix-sum loop invariant and the nested scan-loop invariant.
+- Restored the manual proof script in [p087_get_row_proof_manual.v](/home/yangfp/CAV/DLC/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260626_2032045477_p087_get_row/p087_get_row_proof_manual.v) so the generated `goal_check` field is populated again.
+- Wrote the audit logs to [issues.md](/home/yangfp/CAV/DLC/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260626_2032045477_p087_get_row/logs/issues.md) and [metrics.md](/home/yangfp/CAV/DLC/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260626_2032045477_p087_get_row/logs/metrics.md).
+
+Verification results:
+- `symexec` succeeded after the annotation fixes.
+- `coqc` passed for `deps/p087_get_row.v`, `p087_get_row_goal.v`, `p087_get_row_proof_auto.v`, `p087_get_row_proof_manual.v`, and `p087_get_row_goal_check.v`.
+- No `Admitted`, extra `Axiom`, or forbidden-lemma hits were found in the staged formal files.
+
+Final Result: Success

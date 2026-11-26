@@ -1,0 +1,12 @@
+The proof run is blocked before manual proof validation. `symexec` succeeded once and generated the case files, but the required final-check compile sequence fails at [p018_how_many_times_goal.v](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/proof_20260623_18071712726_p018_how_many_times/p018_how_many_times_goal.v:35) with:
+
+```text
+Error: The reference ascii_range was not found in the current environment.
+```
+
+I confirmed on the main thread that:
+- [string_bridge.v](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/proof_20260623_18071712726_p018_how_many_times/deps/string_bridge.v:32) compiles and defines `ascii_range`
+- [p018_how_many_times.v](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/proof_20260623_18071712726_p018_how_many_times/deps/p018_how_many_times.v:1) compiles
+- the staged/generated [p018_how_many_times_goal.v](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/proof_20260623_18071712726_p018_how_many_times/p018_how_many_times_goal.v:35) still fails under the exact required `coqc` command
+
+I did not edit the annotated C, deps, generated goal files, or `proof_manual.v`. I wrote the blocker details to [issues.md](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/proof_20260623_18071712726_p018_how_many_times/logs/issues.md:1) and [metrics.md](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/proof_20260623_18071712726_p018_how_many_times/logs/metrics.md:1). This is not a confirmed `contract_program_mismatch_blocker`; it is a staged deps/generated-environment blocker, so the case cannot be brought to `Final Result: Success` under the current file restrictions.

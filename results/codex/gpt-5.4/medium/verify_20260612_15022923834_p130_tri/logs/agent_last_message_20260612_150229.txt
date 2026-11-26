@@ -1,0 +1,14 @@
+未完成。
+
+当前状态：
+`QCP_examples/CAV/verify_20260612_15022923834_p130_tri/verify_20260612_15022923834_p130_tri.c` 的 invariant 已修正，`symexec` 已成功跑到文件尾，`p130_tri_goal.v` / `p130_tri_proof_auto.v` / `p130_tri_goal_check.v` 已刷新。
+`SeparationLogic/examples/CAV/verify_20260612_15022923834_p130_tri/p130_tri_proof_manual.v` 已补入缺失 manual witness，并且最难的 odd-branch safety witness 已基本打通。
+
+当前卡点在 `proof_of_p130_tri_entail_wit_1` 的空间重组：左侧两格显式 `data[i]` store 加 `IntArray.undef_seg` 需要重组为右侧的 `IntArray.full retval_2 2 ... * IntArray.undef_seg ...`。我尝试了 `seg_single` / `seg_merge_to_seg` / `seg_to_full` 路线，但当前 lemma 匹配不到现有空间项，`proof_manual.v` 还没有编过，因此还不能继续 `goal_check` 和 `run_audit.sh`。
+
+还没达到：
+- `p130_tri_proof_manual.v` 编译通过
+- `p130_tri_goal_check.v` 编译通过
+- `bash SeparationLogic/examples/CAV/verify_20260612_15022923834_p130_tri/run_audit.sh` 返回 0
+
+所以现在不能写 `Final Result: Success`，也没有证据表明是 `contract_program_mismatch_blocker`。

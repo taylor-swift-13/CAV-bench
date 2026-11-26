@@ -1,0 +1,27 @@
+[codex-54-mini-medium] START p124_valid_date ts=20260720_01525514791
+[verify] workspace=/home/yangfp/CAV/main/CAV-bench/output/verify_20260720_01525514791_p124_valid_date
+[verify] input_c=/home/yangfp/CAV/main/CAV-bench/input/humaneval/p124_valid_date.c
+[verify] function_name=p124_valid_date
+[verify] input_v=/home/yangfp/CAV/main/CAV-bench/input/humaneval/p124_valid_date.v
+[verify] annotated_c=/home/yangfp/CAV/main/CAV-bench/annotated/verify_20260720_01525514791_p124_valid_date.c
+[verify] qcp_agent_c=/home/yangfp/CAV/main/CAV-bench/QualifiedCProgramming/QCP_examples/CAV/verify_20260720_01525514791_p124_valid_date/verify_20260720_01525514791_p124_valid_date.c
+[verify] agent=codex
+[verify] model=gpt-5.4-mini
+[verify] reasoning_effort=medium
+[verify] reasoning_effort_supported=False
+[verify] claude_effort_supported=False
+[verify] agent_exec_start attempt=1 round_timeout_seconds=5399 total_budget_seconds=5400
+[verify] codex_reasoning_effort_mode=config value=medium
+[verify] deps_spec_integrity=passed
+[verify] agent_exec_completed attempt=1 exit_code=0
+[verify] annotated_collection=collected QCP annotated C: /home/yangfp/CAV/main/CAV-bench/annotated/verify_20260720_01525514791_p124_valid_date.c <- /home/yangfp/CAV/main/CAV-bench/QualifiedCProgramming/QCP_examples/CAV/verify_20260720_01525514791_p124_valid_date/verify_20260720_01525514791_p124_valid_date.c
+[verify] log_collection count=0
+[verify] artifact_collection count=4
+[verify] verify_incomplete attempt=1 final_result=missing_metrics:/home/yangfp/CAV/main/CAV-bench/output/verify_20260720_01525514791_p124_valid_date/logs/metrics.md detail=leakage_audit_failed:/home/yangfp/CAV/main/CAV-bench/output/verify_20260720_01525514791_p124_valid_date/logs/leakage_audit.json:categories=cav_parent_scan
+[verify] cleaned_compile_artifacts count=0
+[verify] stdout_jsonl=/home/yangfp/CAV/main/CAV-bench/output/verify_20260720_01525514791_p124_valid_date/logs/agent_stdout_20260720_015255.jsonl
+[verify] stdout_timeline=/home/yangfp/CAV/main/CAV-bench/output/verify_20260720_01525514791_p124_valid_date/logs/agent_stdout_20260720_015255.jsonl.timeline.tsv
+[verify] stderr_log=/home/yangfp/CAV/main/CAV-bench/output/verify_20260720_01525514791_p124_valid_date/logs/agent_stderr_20260720_015255.log
+[verify] last_message=/home/yangfp/CAV/main/CAV-bench/output/verify_20260720_01525514791_p124_valid_date/logs/agent_last_message_20260720_015255.txt
+/home/yangfp/CAV/main/CAV-bench/output/verify_20260720_01525514791_p124_valid_date
+[codex-54-mini-medium] RUN_DONE p124_valid_date rc=1 workspace=output/verify_20260720_01525514791_p124_valid_date

@@ -1,0 +1,7 @@
+Implemented and verified the active QCP case.
+
+Symexec passed, then the dependency-ordered `coqc` sequence passed for `deps/p012_longest.v`, `p012_longest_goal.v`, `p012_longest_proof_auto.v`, `p012_longest_proof_manual.v`, and `p012_longest_goal_check.v`.
+
+Manual proof audit is clean: no `Admitted`, no `Axiom`, no forbidden lemma matches, and only witness `proof_of_*` lemmas are present. Wrote `logs/issues.md` and `logs/metrics.md`. Removed case-local `.tmp` and `.aux` artifacts; `logs/.tmp` contains live runner-managed mounts and was left in place.
+
+Final Result: Success

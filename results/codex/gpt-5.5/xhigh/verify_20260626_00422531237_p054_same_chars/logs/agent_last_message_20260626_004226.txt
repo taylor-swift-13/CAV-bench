@@ -1,0 +1,9 @@
+Final Result: Success
+
+Completed the case in the active QCP mirror. Symexec finished successfully, all 12 manual proof obligations in `p054_same_chars_proof_manual.v` are proved, and the serial QCP `coqc` sequence passed through `p054_same_chars_goal_check.v`.
+
+I also wrote:
+- `SeparationLogic/examples/CAV/verify_20260626_00422531237_p054_same_chars/logs/issues.md`
+- `SeparationLogic/examples/CAV/verify_20260626_00422531237_p054_same_chars/logs/metrics.md`
+
+Scans found no remaining `Admitted` or added top-level `Axiom` in the manual proof or staged spec deps.

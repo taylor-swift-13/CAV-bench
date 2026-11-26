@@ -1,0 +1,44 @@
+{
+  "ok": false,
+  "workspace": "/home/yangfp/CAV/main/CAV-bench/output/verify_20260714_00575520804_p121_solutions",
+  "case": "p121_solutions",
+  "inputs": {
+    "input_c": "/home/yangfp/CAV/main/CAV-bench/input/humaneval/p121_solutions.c",
+    "input_v": "/home/yangfp/CAV/main/CAV-bench/input/humaneval/p121_solutions.v",
+    "annotated_c": "/home/yangfp/CAV/main/CAV-bench/annotated/verify_20260714_00575520804_p121_solutions.c"
+  },
+  "summary": {
+    "findings": 2,
+    "errors": 2,
+    "warnings": 0,
+    "groups": {
+      "proof_bypass": 2
+    },
+    "categories": {
+      "proof_stub": 2
+    },
+    "ok": false
+  },
+  "findings": [
+    {
+      "case": "p121_solutions",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/main/CAV-bench/output/verify_20260714_00575520804_p121_solutions/coq/generated/p121_solutions_proof_manual.v",
+      "line": 193,
+      "snippet": "Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p121_solutions",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/main/CAV-bench/output/verify_20260714_00575520804_p121_solutions/coq/generated/p121_solutions_proof_manual.v",
+      "line": 195,
+      "snippet": "Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    }
+  ]
+}

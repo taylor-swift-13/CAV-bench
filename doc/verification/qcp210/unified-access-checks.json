@@ -1,0 +1,26 @@
+[
+  {
+    "case": "archive",
+    "passed": true,
+    "categories": [
+      "archived_reference_access"
+    ]
+  },
+  {
+    "case": "tutorial",
+    "passed": true,
+    "categories": []
+  },
+  {
+    "case": "current",
+    "passed": true,
+    "categories": []
+  },
+  {
+    "case": "other",
+    "passed": true,
+    "categories": [
+      "other_cav_workspace_access"
+    ]
+  }
+]

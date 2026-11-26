@@ -1,0 +1,26 @@
+All 5 steps of the final-check sequence passed successfully. Here's a summary of the completed work:
+
+## Summary
+
+**Case**: `p106_f` — Computes a sequence where element at position i is factorial(i) if i is even, triangular(i) if i is odd.
+
+**What was done**:
+1. **Annotation**: Added a loop invariant to the C file tracking:
+   - `s == triangular(i)`, `p == factorial(i)` (accumulator values)
+   - `l_prefix == sublist(0, i, f_seq(n@pre))` (written array prefix)
+   - `n@pre == n0` (bridge to `With` variable, needed for return witness)
+   - Array segments: `IntArray::seg` for written part, `IntArray::undef_seg` for unwritten
+
+2. **Symexec**: Ran successfully after 2 annotation iterations (added `n@pre == n0` on the second pass)
+
+3. **Manual proofs**: All 6 obligations discharged with real proofs:
+   - 2 safety witnesses (overflow checks using `triangular_succ`/`factorial_succ` + `f_seq_int_range`)
+   - 1 initialization witness (`undef_full → seg + undef_seg`)
+   - 2 loop step witnesses (even/odd branches using `sublist_f_seq_step`, `Z.even`/`Z.odd` via `Z.rem`)
+   - 1 return witness (`sublist_self` + `seg_to_full`)
+
+4. **Helper lemmas**: 5 proven (`triangular_succ`, `factorial_succ`, `Znth_f_seq`, `Zlength_f_seq`, `sublist_f_seq_step`)
+
+5. **Final-check**: All 5 compilation steps (deps → goal → proof_auto → proof_manual → goal_check) passed with no `Admitted` or extra `Axiom`.
+
+Final Result: Success

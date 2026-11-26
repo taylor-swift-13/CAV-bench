@@ -1,0 +1,7 @@
+$ coqc /home/yangfp/CAV/C/CAV/mid/humaneval/p131_digits.v
+rc=0
+
+# stdout
+
+# stderr
+

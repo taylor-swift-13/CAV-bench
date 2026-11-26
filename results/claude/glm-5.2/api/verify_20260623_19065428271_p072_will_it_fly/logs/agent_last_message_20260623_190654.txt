@@ -1,0 +1,23 @@
+The QCP mirror is ready for runner acceptance. Summary of what was done:
+
+## Summary
+
+**Case:** `p072_will_it_fly` â verify whether an object "flies" (palindrome vector with element-sum â¤ max weight).
+
+**Annotation** (predicate-first, no Rocq algorithm mirror): Added one `Inv Assert` over the `for` loop tracking:
+- `s == sum(sublist(0, i, lv))` â accumulated prefix sum
+- `(forall k, 0 <= k < i => Znth(k,lv,0) == Znth(Zlength(lv)-1-k,lv,0))` â palindrome property of the processed prefix
+- range facts, `@pre` bridges, and `IntArray::full` spatial resource
+
+Function contract (`Require`/`Ensure`) and executable C preserved (confirmed by `run_audit.sh` source-integrity check).
+
+**Symexec** ran clean after fixing annotation syntax (comma/paren application, typed `forall ... =>` form, removing a stale 0-byte manual file), producing 6 manual obligations.
+
+**Proof** (`proof_manual.v`): All 6 manual VCs discharged with real proofs, no `Admitted`, no extra `Axiom`. Four genuinely-proved helper lemmas support the witnesses:
+- `nth_rev_helper` (nth on rev, by induction â `nth_rev` isn't in this Coq)
+- `pal_rev` / `pal_rev_neg` (element-wise palindrome â `lv = rev lv`, via `list_eq_ext`)
+- `sum_fold_left_eq` (links `sum` to the spec's `fold_left`)
+
+**Final-check:** Full dependency-ordered `coqc` chain (deps â goal â proof_auto â proof_manual â goal_check) compiles; `run_audit.sh` reports `SUCCESS`. `logs/issues.md` and `logs/metrics.md` written.
+
+Final Result: Success

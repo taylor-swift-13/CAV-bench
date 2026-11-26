@@ -1,0 +1,5 @@
+当前还没到可验收状态。
+
+我已经按要求读取了 repo/QCP workflow 文档、官方注解与 proof docs，并把 case 的扫描段注解推进到能穿过第一轮二维数组读取：`grid[i][j]` 的扫描前置条件问题已经解决。现在卡在邻居最小值分支的状态合流上，`symexec` 仍然在 [verify_20260626_20151512233_p129_minPath.c](/home/yangfp/CAV/DLC/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260626_20151512233_p129_minPath/verify_20260626_20151512233_p129_minPath.c:262) 附近报错：`cannot find the program variable min ... in assertion`。这不是 `contract_program_mismatch_blocker`，只是 annotation / QCP 作用域整形还没收敛，所以我不能写 `Final Result: Fail`，也不能冒充 `Success`。
+
+已修改的正式文件只有 [verify_20260626_20151512233_p129_minPath.c](/home/yangfp/CAV/DLC/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260626_20151512233_p129_minPath/verify_20260626_20151512233_p129_minPath.c)。还没有生成可用的 `goal/proof_manual/goal_check`，因此我也没有写 `issues.md` / `metrics.md` 或进入 final-check。

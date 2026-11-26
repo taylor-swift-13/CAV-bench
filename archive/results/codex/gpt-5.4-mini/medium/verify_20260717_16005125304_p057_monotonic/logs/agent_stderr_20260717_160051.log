@@ -1,0 +1,20 @@
+2026-07-17T08:04:01.250935Z ERROR codex_models_manager::manager: failed to refresh available models: timeout waiting for child process to exit
+2026-07-17T08:07:06.254007Z ERROR codex_models_manager::manager: failed to refresh available models: timeout waiting for child process to exit
+2026-07-17T08:10:11.258352Z ERROR codex_models_manager::manager: failed to refresh available models: timeout waiting for child process to exit
+2026-07-17T08:13:16.261637Z ERROR codex_models_manager::manager: failed to refresh available models: timeout waiting for child process to exit
+2026-07-17T08:16:21.266030Z ERROR codex_models_manager::manager: failed to refresh available models: timeout waiting for child process to exit
+2026-07-17T08:19:26.276265Z ERROR codex_models_manager::manager: failed to refresh available models: timeout waiting for child process to exit
+2026-07-17T08:20:48.308798Z ERROR codex_core::tools::router: error=apply_patch verification failed: Failed to find expected lines in /home/yangfp/CAV/2.0.4/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260717_16005125304_p057_monotonic/p057_monotonic_proof_manual.v:
+    + right. split; [exact Hinc0 |].
+      intro Hnew.
+      apply Hndnot.
+      intros j Hj.
+      apply Hnew; lia.
+    + left. split; [exact Hdec1 |].
+      intros j Hj.
+      assert (j < i \/ j = i) by lia.
+      destruct H as [Hlt | ->].
+      * apply Hni; lia.
+      * lia.
+2026-07-17T08:22:31.281641Z ERROR codex_models_manager::manager: failed to refresh available models: timeout waiting for child process to exit
+2026-07-17T08:25:36.289361Z ERROR codex_models_manager::manager: failed to refresh available models: timeout waiting for child process to exit

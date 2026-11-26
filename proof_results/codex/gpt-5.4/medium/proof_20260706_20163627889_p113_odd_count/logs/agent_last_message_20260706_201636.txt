@@ -1,0 +1,16 @@
+Proof stage is not complete.
+
+I ran the required single `symexec` pass exactly once and then worked only in [p113_odd_count_proof_manual.v](/home/yangfp/CAV/DLC/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/proof_20260706_20163627889_p113_odd_count/p113_odd_count_proof_manual.v). The safety witnesses `25/26/27/40` are now proved, `entail_wit_1` is repaired, and `entail_wit_2` is largely repaired. The current compile blocker is still inside `proof_of_odd_count_entail_wit_3`, where the first branch of `split_pure_spatial` is not fully discharged yet.
+
+Current failing command:
+```bash
+cd SeparationLogic && coqc -Q examples/CAV/proof_20260706_20163627889_p113_odd_count/deps '' -R SeparationLogic SimpleC.SL -R unifysl Logic -R sets SetsClass -R compcert_lib compcert.lib -R auxlibs AUXLib -R examples SimpleC.EE -R stdlib SimpleC.StdLib -R StrategyLib SimpleC.StrategyLib -R Common SimpleC.Common -R fixedpoints FP -R MonadLib MonadLib -R listlib ListLib examples/CAV/proof_20260706_20163627889_p113_odd_count/p113_odd_count_proof_manual.v
+```
+
+Current error:
+```text
+File "./examples/CAV/proof_20260706_20163627889_p113_odd_count/p113_odd_count_proof_manual.v", line 208, characters 2-3:
+Error: [Focus] Wrong bullet -: Current bullet - is not finished.
+```
+
+I did not run final-check, because `p113_odd_count_proof_manual.v` does not compile yet. This is not a confirmed `contract_program_mismatch_blocker`; it is an unfinished manual proof.

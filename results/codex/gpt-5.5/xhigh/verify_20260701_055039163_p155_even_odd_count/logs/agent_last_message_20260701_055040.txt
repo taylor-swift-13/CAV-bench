@@ -1,0 +1,5 @@
+Implemented the case in the active QCP mirror. Added checked annotations to [verify_20260701_055039163_p155_even_odd_count.c](/home/yangfp/CAV/C/CAV-bench/QualifiedCProgramming/QCP_examples/CAV/verify_20260701_055039163_p155_even_odd_count/verify_20260701_055039163_p155_even_odd_count.c) and discharged all 11 manual obligations in [p155_even_odd_count_proof_manual.v](/home/yangfp/CAV/C/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260701_055039163_p155_even_odd_count/p155_even_odd_count_proof_manual.v).
+
+Final checks passed: symexec, `coqc` for deps, goal, proof_auto, proof_manual, and goal_check. I also wrote `logs/issues.md` and `logs/metrics.md`, and cleaned active case `.tmp` plus Coq build artifacts.
+
+Final Result: Success

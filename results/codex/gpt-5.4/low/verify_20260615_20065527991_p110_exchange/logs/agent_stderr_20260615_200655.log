@@ -1,0 +1,9 @@
+2026-06-15T12:27:37.712722Z ERROR codex_core::tools::router: error=apply_patch verification failed: Failed to find expected lines in /home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260615_20065527991_p110_exchange/p110_exchange_proof_manual.v:
+  prop_apply IntArray.full_Zlength.
+2026-06-15T12:29:18.002201Z ERROR codex_core::tools::router: error=apply_patch verification failed: Failed to find expected lines in /home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260615_20065527991_p110_exchange/p110_exchange_proof_manual.v:
+      prop_apply (IntArray.full_Zlength lst2_pre).
+      Intros_p Hlen2.
+      dump_pre_spatial.
+      rewrite <- Hlen2.
+      lia.
+2026-06-15T12:32:58.034460Z ERROR codex_core::tools::router: error=apply_patch verification failed: Failed to read file to update /home/yangfp/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260615_20065527991_p110_exchange/p110_exchange_proof_manual.v: No such file or directory (os error 2)

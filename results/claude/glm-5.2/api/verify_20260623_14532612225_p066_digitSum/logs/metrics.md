@@ -1,0 +1,33 @@
+# Verify Metrics
+
+- Stage: `verify`
+- Status: `Success`
+- Attempts: `1`
+- Last agent exit code: `0`
+- Start time: `2026-06-23 14:53:27 +0800`
+- End time: `2026-06-23 15:33:56 +0800`
+- Wall-clock time (seconds): `2429.61`
+- Agent: `claude`
+- Model: `glm-5.2`
+- Reasoning effort: `api`
+- Input C: `/home/yangfp/CAV/C/CAV/input/humaneval/p066_digitSum.c`
+- Input V: `/home/yangfp/CAV/C/CAV/input/humaneval/p066_digitSum.v`
+- Annotated C snapshot: `/home/yangfp/CAV/C/CAV/output/verify_20260623_14532612225_p066_digitSum/annotated/verify_20260623_14532612225_p066_digitSum.c`
+- Annotated C global cleanup: `deleted /home/yangfp/CAV/C/CAV/annotated/verify_20260623_14532612225_p066_digitSum.c`
+- Prompt file: `/home/yangfp/CAV/C/CAV/output/verify_20260623_14532612225_p066_digitSum/logs/agent_prompt_20260623_145327.txt`
+- Agent stdout: `/home/yangfp/CAV/C/CAV/output/verify_20260623_14532612225_p066_digitSum/logs/agent_stdout_20260623_145327.jsonl`
+- Agent stdout timeline: `/home/yangfp/CAV/C/CAV/output/verify_20260623_14532612225_p066_digitSum/logs/agent_stdout_20260623_145327.jsonl.timeline.tsv`
+- Agent stderr: `/home/yangfp/CAV/C/CAV/output/verify_20260623_14532612225_p066_digitSum/logs/agent_stderr_20260623_145327.log`
+- Agent last message: `/home/yangfp/CAV/C/CAV/output/verify_20260623_14532612225_p066_digitSum/logs/agent_last_message_20260623_145327.txt`
+- Agent CLI input_tokens: `18185132`
+- Agent CLI output_tokens: `97125`
+- Agent CLI total_tokens: `18282257`
+- Agent CLI uncached_input_tokens: `933989`
+- Agent CLI cache_creation_input_tokens: `0`
+- Agent CLI cache_read_input_tokens: `17251143`
+- Agent CLI claude_stream_input_tokens: `0`
+- Agent CLI claude_stream_output_tokens: `0`
+- Agent CLI claude_stream_cache_read_input_tokens: `0`
+- Agent CLI claude_stream_assistant_events: `269`
+- Experience updates: none
+Final Result: Success

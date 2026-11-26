@@ -1,0 +1,9 @@
+# Issues
+
+- Initial state: the active Coq case directory did not yet contain generated `p099_closest_integer_{goal,proof_auto,proof_manual,goal_check}.v` files, so the exact runner-provided `symexec` command was executed first to generate the case artifacts.
+- Proof issue: the generated `p099_closest_integer_proof_manual.v` contained admitted safety and return witnesses for the quotient/remainder rounding branches. These were discharged by direct arithmetic proofs over `problem_99_pre_ratio` and `round_away_99`, with branch proofs aligned to the generated boolean tests.
+- Proof-shape issue: some wrapper witness goals did not unify cleanly with helper split-goal lemmas after `pre_process`. Resolved by proving the wrapper witnesses directly instead of reusing the split-goal lemmas through `apply`.
+- Parser/normalization issue: one proof used `%` notation in a `replace`, which Coq parsed poorly in this context. Resolved by switching to explicit `Z.rem` and using explicit boolean case splits where rewrite-by-hypothesis was brittle.
+- References read under allowed scope: `../skills/verify/SKILL.md`, `QualifiedCProgramming/.agents/skills/{verification-orchestrator,annotation-filling,annotation-checking,vc-checking,group-worker-proving,final-check}/SKILL.md`, `QualifiedCProgramming/.agents/skills/annotation-checking/docs/spec-quality-checklist.md`, `QualifiedCProgramming/.agents/skills/annotation-filling/docs/{annotation-guide,pure-proposition-predicates,array-string-guide}.md`, `QualifiedCProgramming/.agents/skills/group-worker-proving/docs/{coq-tooling-policy,separation-logic-whole-proof-tactics,refinement-proof-tactics,pure-proposition-proof-patterns,reference-cases}.md`, and `QualifiedCProgramming/.agents/skills/final-check/docs/final-check-guide.md`.
+
+Final Result: Success

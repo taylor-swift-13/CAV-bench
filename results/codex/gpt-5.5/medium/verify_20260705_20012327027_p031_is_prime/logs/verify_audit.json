@@ -1,0 +1,19 @@
+{
+  "ok": true,
+  "workspace": "/home/yangfp/CAV/DLC/CAV-bench/output/verify_20260705_20012327027_p031_is_prime",
+  "case": "p031_is_prime",
+  "inputs": {
+    "input_c": "/home/yangfp/CAV/DLC/CAV-bench/input/humaneval/p031_is_prime.c",
+    "input_v": "/home/yangfp/CAV/DLC/CAV-bench/input/humaneval/p031_is_prime.v",
+    "annotated_c": "/home/yangfp/CAV/DLC/CAV-bench/annotated/verify_20260705_20012327027_p031_is_prime.c"
+  },
+  "summary": {
+    "findings": 0,
+    "errors": 0,
+    "warnings": 0,
+    "groups": {},
+    "categories": {},
+    "ok": true
+  },
+  "findings": []
+}

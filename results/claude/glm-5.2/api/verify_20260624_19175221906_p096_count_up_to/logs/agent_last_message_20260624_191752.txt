@@ -1,0 +1,9 @@
+All target files compile. Summary:
+
+- Modified the active QCP annotated C file to add 2 `Inv Assert` annotations for the outer and inner loops.
+- Ran symexec which generated 13 manual obligations.
+- Wrote `proof_manual.v` with 13 helper lemmas + 13 witness proofs (no `Admitted`, no `Axiom`).
+- Final-check sequence (deps → goal → proof_auto → proof_manual → goal_check) all compile cleanly.
+- Wrote `issues.md` and `metrics.md` in the active QCP logs directory.
+
+Final Result: Success

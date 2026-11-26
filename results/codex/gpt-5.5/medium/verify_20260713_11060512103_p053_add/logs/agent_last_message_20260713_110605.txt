@@ -1,0 +1,9 @@
+Updated the active case annotation in [verify_20260713_11060512103_p053_add.c](/home/yangfp/CAV/2.0.4/CAV-bench/QualifiedCProgramming/QCP_examples/CAV/verify_20260713_11060512103_p053_add/verify_20260713_11060512103_p053_add.c:1). Symexec now succeeds and generated the four target Coq files. `p053_add_proof_manual.v` is empty, so there are no manual obligations to fill.
+
+Final-check could not complete in this workspace: `p053_add_goal.v` fails because the QCP support libraries are absent from the mirror:
+
+```text
+Error: Cannot find a physical path bound to logical path int_auto with prefix AUXLib.
+```
+
+I wrote the allowed logs at [issues.md](/home/yangfp/CAV/2.0.4/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260713_11060512103_p053_add/logs/issues.md:1) and [metrics.md](/home/yangfp/CAV/2.0.4/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260713_11060512103_p053_add/logs/metrics.md:1). This is an environment/toolchain availability blocker, not a confirmed contract/program mismatch.

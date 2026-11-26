@@ -1,0 +1,1 @@
+2026-06-08T23:17:47.909749Z ERROR codex_core::tools::router: error=exec_command failed for `/bin/bash -lc "sed -n '1,260p' SeparationLogic/examples/CAV/verify_20260609_07161832115_p048_is_palindrome/p048_is_palindrome_proof_manual.v"`: CreateProcess { message: "Rejected(\"Failed to create unified exec process: No such file or directory (os error 2)\")" }

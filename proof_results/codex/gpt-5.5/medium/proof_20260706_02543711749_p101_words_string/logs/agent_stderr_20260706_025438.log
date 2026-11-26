@@ -1,0 +1,7 @@
+2026-07-05T18:56:18.421641Z ERROR codex_core::tools::router: error=Full-history forked agents inherit the parent agent type, model, and reasoning effort; omit agent_type, model, and reasoning_effort, or spawn without a full-history fork.
+2026-07-05T18:56:23.967928Z ERROR codex_core::tools::router: error=collab spawn failed: no thread with id: 019f33a1-ef7f-78e0-8f3f-ff69daf32b81
+2026-07-05T19:08:07.066663Z ERROR codex_core::tools::router: error=apply_patch verification failed: Failed to find expected lines in /home/yangfp/CAV/DLC/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/proof_20260706_02543711749_p101_words_string/p101_words_string_proof_manual.v:
+      rewrite <- Hrow_len.
+      apply words_rows_heap_101_app_single.
+      lia.
+2026-07-05T19:15:33.621252Z ERROR codex_core::tools::router: error=exec_command failed for `/bin/bash -lc 'rm -f /tmp/p101_manual_initial.v && test ! -e /tmp/p101_manual_initial.v'`: CreateProcess { message: "Rejected(\"`/bin/bash -lc 'rm -f /tmp/p101_manual_initial.v && test ! -e /tmp/p101_manual_initial.v'` rejected: blocked by policy\")" }

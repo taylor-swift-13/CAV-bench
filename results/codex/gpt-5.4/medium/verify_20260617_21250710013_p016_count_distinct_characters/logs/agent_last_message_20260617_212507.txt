@@ -1,0 +1,8 @@
+当前没有完成到 `audit=0`。我已经把 case 的 annotation 往前推进了一步，在 [verify_20260617_21250710013_p016_count_distinct_characters.c](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260617_21250710013_p016_count_distinct_characters/verify_20260617_21250710013_p016_count_distinct_characters.c) 里补了外层/内层 loop annotation，并反复按官方 `run_audit.sh` 重跑。
+
+现在稳定卡在 inner loop 的 `str[j]` 读前提：`symexec` 报 `Cannot derive the precondition of Memory Read`，最新位置是该 C 文件里 inner-loop body 的 `int d = str[j];`。也就是说还没进入 VC / Coq 证明阶段，生成的 `.v` 文件仍是空的。当前尝试记录和失败轨迹已经写到 [issues.md](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260617_21250710013_p016_count_distinct_characters/logs/issues.md) 和 [metrics.md](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260617_21250710013_p016_count_distinct_characters/logs/metrics.md)。
+
+本轮实际执行过多次：
+`bash SeparationLogic/examples/CAV/verify_20260617_21250710013_p016_count_distinct_characters/run_audit.sh`
+
+还没有 `Final Result: Success`，也不是 `contract_program_mismatch_blocker`。

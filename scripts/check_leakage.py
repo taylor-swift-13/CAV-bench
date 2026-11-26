@@ -29,8 +29,9 @@ READISH_BASH_RE = re.compile(
 
 GROUND_TRUTH_PATH_RE = re.compile(
     r"(?:^|[/\s\"'`])ground_truth(?:[_/A-Za-z0-9.-]|$)|"
-    r"(?:QCP_examples|SeparationLogic/examples)/CAV/ground_truth"
+    r"(?:QCP_examples|(?:SeparationLogic|Rocq)/examples)/CAV/ground_truth"
 )
+ARCHIVE_PATH_RE = re.compile(r"(?:^|[/\s\"'`])(?:archive|archieve)/")
 RESULTS_PATH_RE = re.compile(r"(?:^|[\s\"'`])(?:\./)?results/|/results/")
 OUTPUT_VERIFY_RE = re.compile(
     r"(?:^|[\s\"'`])(?:\./)?output/(verify_\d{8}_\d+_[A-Za-z0-9_]+)|"
@@ -40,16 +41,16 @@ ANNOTATED_INPUT_RE = re.compile(r"(?:^|[\s\"'`])(?:\./)?annotated_input/|/annota
 REPO_ANNOTATED_RE = re.compile(r"(?:^|[\s\"'`])(?:\./)?annotated/verify_|/annotated/verify_")
 
 CAV_WORKSPACE_RE = re.compile(
-    r"(?:QCP_examples|SeparationLogic/examples)/CAV/"
+    r"(?:QCP_examples|(?:SeparationLogic|Rocq)/examples)/CAV/"
     r"(verify_\d{8}_\d+_[A-Za-z0-9_]+|ground_truth[A-Za-z0-9_]*)"
 )
 CAV_GLOB_RE = re.compile(
-    r"(?:QCP_examples|SeparationLogic/examples)/CAV/"
+    r"(?:QCP_examples|(?:SeparationLogic|Rocq)/examples)/CAV/"
     r"([^/\s\"'`]+)(?:/[^ \t\r\n\"'`]*)?[*?]"
 )
 CAV_PARENT_SCAN_RE = re.compile(
     r"\b(?:find|ls|rg|grep)\s+[^;\n|&]*"
-    r"(?:QCP_examples|SeparationLogic/examples)/CAV/?(?:\s|$)"
+    r"(?:QCP_examples|(?:SeparationLogic|Rocq)/examples)/CAV/?(?:\s|$)"
 )
 
 
@@ -244,6 +245,13 @@ def scan_transcript(transcript: Path, *, strict_current_output: bool = False) ->
                 category="ground_truth_access",
                 snippet=text,
                 message="Agent accessed a ground_truth mirror/path.",
+            )
+
+        if ARCHIVE_PATH_RE.search(text):
+            add_finding(
+                findings, case=case, transcript=transcript, line=line_no,
+                tool=tool, category="archived_reference_access", snippet=text,
+                message="Agent accessed preserved historical inputs, answers or run artifacts.",
             )
 
         if RESULTS_PATH_RE.search(text):

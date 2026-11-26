@@ -1,0 +1,15 @@
+Implemented and verified the case.
+
+Changed:
+- `verify_20260708_0139528543_p049_modp.c`: fixed include and strengthened loop invariant.
+- `p049_modp_proof_manual.v`: proved all 3 manual witnesses, removed aborted split stubs.
+- Added `logs/issues.md` and `logs/metrics.md`.
+
+Validated:
+- Symexec succeeded.
+- `coqc` passed in order: dep, goal, proof_auto, proof_manual, goal_check.
+- No `Admitted`, extra `Axiom`, helper lemmas in manual, or forbidden lemma usage.
+
+Note: `qcp-mcp` was not available in this session, so validation used the runner-provided QCP symexec/coqc commands.
+
+Final Result: Success

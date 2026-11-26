@@ -27,6 +27,9 @@ Local Open Scope list_scope.
 
 (* Proof helpers moved from p042_incr_list.v so public contract files expose definitions only. *)
 
+Require Import gt_qcp210_compat.
+Ltac pre_process ::= gt_pre_process.
+
 Lemma map_incr_Zlength :
   forall l, Zlength (map_incr l) = Zlength l.
 Proof.

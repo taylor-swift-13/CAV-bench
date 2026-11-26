@@ -1,0 +1,284 @@
+2026-06-09T12:04:48.292796Z ERROR codex_core::tools::router: error=exec_command failed for `/bin/bash -lc "rg -n \"sum_odd_at_even|odd elements|even positions|IntArray::full\" QCP_examples/ SeparationLogic/examples/CAV -g '"'!**/*.vo'"' -g '"'!**/*.glob'"' -g '"'!**/*.aux'"' | sed -n '1,200p'"`: CreateProcess { message: "Rejected(\"Failed to create unified exec process: No such file or directory (os error 2)\")" }
+2026-06-09T12:04:48.311439Z ERROR codex_core::tools::router: error=exec_command failed for `/bin/bash -lc "rg -n \"Lack of assertions in some paths for the loop|remove permission failed|Inv Assert|Assert\" QCP_examples/QCP_demos_LLM SeparationLogic/examples/CAV/verify_20260609_200301622_p121_solutions -g '"'!**/*.vo'"' -g '"'!**/*.glob'"' -g '"'!**/*.aux'"' | sed -n '1,200p'"`: CreateProcess { message: "Rejected(\"Failed to create unified exec process: No such file or directory (os error 2)\")" }
+2026-06-09T12:05:19.539116Z ERROR codex_core::tools::router: error=exec_command failed for `/bin/bash -lc "sed -n '1,220p' QCP_examples/QCP_demos_LLM/sortArray.c"`: CreateProcess { message: "Rejected(\"Failed to create unified exec process: No such file or directory (os error 2)\")" }
+2026-06-09T12:05:19.600683Z ERROR codex_core::tools::router: error=exec_command failed for `/bin/bash -lc "sed -n '1,220p' QCP_examples/QCP_demos_LLM/eval.c"`: CreateProcess { message: "Rejected(\"Failed to create unified exec process: No such file or directory (os error 2)\")" }
+2026-06-09T12:05:55.694438Z ERROR codex_core::tools::router: error=exec_command failed for `/bin/bash -lc "sed -n '1,220p' QCP_examples/QCP_demos_LLM/functional_queue.c"`: CreateProcess { message: "Rejected(\"Failed to create unified exec process: No such file or directory (os error 2)\")" }
+2026-06-09T12:05:55.694448Z ERROR codex_core::tools::router: error=exec_command failed for `/bin/bash -lc "sed -n '1,220p' QCP_examples/QCP_demos_LLM/bst_fp_insert.c"`: CreateProcess { message: "Rejected(\"Failed to create unified exec process: No such file or directory (os error 2)\")" }
+2026-06-09T12:06:24.720100Z ERROR codex_core::tools::router: error=exec_command failed for `/bin/bash -lc "rg -n \"i \\* 2|2 \\* i|\\[i\\*2\\]|\\[2 \\* i\\]\" QCP_examples/QCP_demos_LLM QCP_examples/CAV -g '"'!**/*.vo'"' -g '"'!**/*.glob'"' -g '"'!**/*.aux'"' | sed -n '1,160p'"`: CreateProcess { message: "Rejected(\"Failed to create unified exec process: No such file or directory (os error 2)\")" }
+2026-06-09T12:06:24.720328Z ERROR codex_core::tools::router: error=exec_command failed for `/bin/bash -lc "rg -n \"sum_odd|odd.*even|even.*odd\" QCP_examples/QCP_demos_LLM QCP_examples/CAV -g '"'!**/*.vo'"' -g '"'!**/*.glob'"' -g '"'!**/*.aux'"' | sed -n '1,120p'"`: CreateProcess { message: "Rejected(\"Failed to create unified exec process: No such file or directory (os error 2)\")" }
+2026-06-09T12:07:25.658918Z ERROR codex_core::tools::router: error=exec_command failed for `/bin/bash -lc "sed -n '1,120p' QCP_examples/CAV/verify_20260609_200301622_p121_solutions/verify_20260609_200301622_p121_solutions.c"`: CreateProcess { message: "Rejected(\"Failed to create unified exec process: No such file or directory (os error 2)\")" }
+2026-06-09T12:08:03.450925Z ERROR codex_core::tools::router: error=exec_command failed for `/bin/bash -lc "sed -n '1,120p' QCP_examples/QCP_demos_LLM/eval.c"`: CreateProcess { message: "Rejected(\"Failed to create unified exec process: No such file or directory (os error 2)\")" }
+2026-06-09T12:08:55.262981Z ERROR codex_core::tools::router: error=exec_command failed for `/bin/bash -lc "sed -n '1,200p' SeparationLogic/examples/CAV/verify_20260609_200301622_p121_solutions/p121_solutions_goal_check.v"`: CreateProcess { message: "Rejected(\"Failed to create unified exec process: No such file or directory (os error 2)\")" }
+2026-06-09T12:08:55.263239Z ERROR codex_core::tools::router: error=exec_command failed for `/bin/bash -lc "sed -n '1,260p' SeparationLogic/examples/CAV/verify_20260609_200301622_p121_solutions/p121_solutions_goal.v"`: CreateProcess { message: "Rejected(\"Failed to create unified exec process: No such file or directory (os error 2)\")" }
+2026-06-09T12:08:55.263346Z ERROR codex_core::tools::router: error=exec_command failed for `/bin/bash -lc "sed -n '1,260p' SeparationLogic/examples/CAV/verify_20260609_200301622_p121_solutions/p121_solutions_proof_auto.v"`: CreateProcess { message: "Rejected(\"Failed to create unified exec process: No such file or directory (os error 2)\")" }
+2026-06-09T12:09:04.679026Z ERROR codex_core::tools::router: error=exec_command failed for `/bin/bash -lc "sed -n '1,200p' SeparationLogic/examples/CAV/verify_20260609_200301622_p121_solutions/p121_solutions_goal_check.v"`: CreateProcess { message: "Rejected(\"Failed to create unified exec process: No such file or directory (os error 2)\")" }
+2026-06-09T12:09:46.479189Z ERROR codex_core::tools::router: error=exec_command failed for `/bin/bash -lc "rg -n \"Lemma proof_of_.*:.*\\.|Theorem proof_of_.*:.*\\.\" SeparationLogic/examples/CAV -g '*_proof_manual.v' | sed -n '1,80p'"`: CreateProcess { message: "Rejected(\"Failed to create unified exec process: No such file or directory (os error 2)\")" }
+2026-06-09T12:09:56.216548Z ERROR codex_core::tools::router: error=exec_command failed for `/bin/bash -lc "sed -n '170,260p' SeparationLogic/examples/CAV/verify_20260609_200301622_p121_solutions/p121_solutions_goal.v"`: CreateProcess { message: "Rejected(\"Failed to create unified exec process: No such file or directory (os error 2)\")" }
+2026-06-09T12:10:11.896991Z ERROR codex_core::tools::router: error=exec_command failed for `/bin/bash -lc "find QCP_examples -name '*_proof_manual.v' | head -n 20"`: CreateProcess { message: "Rejected(\"Failed to create unified exec process: No such file or directory (os error 2)\")" }
+2026-06-09T12:10:27.813696Z ERROR codex_core::tools::router: error=exec_command failed for `/bin/bash -lc "rg -n \"safety_wit_10|sum_odd_at_even_int_range|Znth\" SeparationLogic/examples/CAV/verify_20260609_200301622_p121_solutions -g '*.v' | sed -n '1,160p'"`: CreateProcess { message: "Rejected(\"Failed to create unified exec process: No such file or directory (os error 2)\")" }
+2026-06-09T12:15:37.830858Z ERROR codex_core::tools::router: error=exec_command failed for `/bin/bash -lc "sed -n '520,620p' SeparationLogic/examples/CAV/verify_20260609_200301622_p121_solutions/p121_solutions_goal.v"`: CreateProcess { message: "Rejected(\"Failed to create unified exec process: No such file or directory (os error 2)\")" }
+2026-06-09T12:15:49.105812Z ERROR codex_core::tools::router: error=exec_command failed for `/bin/bash -lc "sed -n '274,430p' SeparationLogic/examples/CAV/verify_20260609_200301622_p121_solutions/p121_solutions_goal.v"`: CreateProcess { message: "Rejected(\"Failed to create unified exec process: No such file or directory (os error 2)\")" }
+2026-06-09T12:15:49.190245Z ERROR codex_core::tools::router: error=exec_command failed for `/bin/bash -lc "sed -n '430,470p' SeparationLogic/examples/CAV/verify_20260609_200301622_p121_solutions/p121_solutions_goal.v"`: CreateProcess { message: "Rejected(\"Failed to create unified exec process: No such file or directory (os error 2)\")" }
+2026-06-09T12:16:27.705357Z ERROR codex_core::tools::router: error=exec_command failed for `/bin/bash -lc "rg -n \"Znth .* 0\" SeparationLogic/examples/CAV/verify_20260609_200301622_p121_solutions/deps/p121_solutions.v SeparationLogic/examples/QCP_demos_human -g '*.v' | sed -n '1,160p'"`: CreateProcess { message: "Rejected(\"Failed to create unified exec process: No such file or directory (os error 2)\")" }
+2026-06-09T12:18:30.749178Z ERROR codex_core::tools::router: error=exec_command failed for `/bin/bash -lc "rg -n \"Znth .* default\" SeparationLogic/listlib/Base/Positional.v SeparationLogic/listlib/General/Length.v | sed -n '1,120p'"`: CreateProcess { message: "Rejected(\"Failed to create unified exec process: No such file or directory (os error 2)\")" }
+2026-06-09T12:18:37.065656Z ERROR codex_core::tools::router: error=exec_command failed for `/bin/bash -lc "sed -n '1,120p' SeparationLogic/listlib/Base/Positional.v"`: CreateProcess { message: "Rejected(\"Failed to create unified exec process: No such file or directory (os error 2)\")" }
+2026-06-09T12:55:28.075723Z ERROR codex_core::tools::router: error=apply_patch verification failed: Failed to find expected lines in /home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260609_200301622_p121_solutions/p121_solutions_proof_manual.v:
+  assert (Hspatial : IntArray.full lst_pre lst_size_pre lv |-- IntArray.full lst_pre lst_size_pre lv).
+  { apply derivable1_refl. }
+  assert (Hsum : IntArray.full lst_pre lst_size_pre lv
+                |-- “ s = sum_odd_at_even_upto (i + 1) lv ” && IntArray.full lst_pre lst_size_pre lv).
+  { apply coq_prop_andp_right.
+    - exact Hspatial.
+    - exact H4.
+  }
+  assert (Hproblem : IntArray.full lst_pre lst_size_pre lv
+                    |-- “ problem_121_pre lv ” &&
+                        (“ s = sum_odd_at_even_upto (i + 1) lv ” && IntArray.full lst_pre lst_size_pre lv)).
+  { apply coq_prop_andp_right.
+    - exact Hsum.
+    - exact H2.
+  }
+  assert (Heq : IntArray.full lst_pre lst_size_pre lv
+               |-- “ lst_size_pre = Zlength lv ” &&
+                   (“ problem_121_pre lv ” &&
+                    (“ s = sum_odd_at_even_upto (i + 1) lv ” && IntArray.full lst_pre lst_size_pre lv))).
+  { apply coq_prop_andp_right.
+    - exact Hproblem.
+    - exact H1.
+  }
+  assert (Hsum_range : IntArray.full lst_pre lst_size_pre lv
+                      |-- “ 2 * (i + 1) <= lst_size_pre + 1 ” &&
+                          (“ lst_size_pre = Zlength lv ” &&
+                           (“ problem_121_pre lv ” &&
+                            (“ s = sum_odd_at_even_upto (i + 1) lv ” && IntArray.full lst_pre lst_size_pre lv)))).
+  { apply coq_prop_andp_right.
+    - exact Heq.
+    - exact Hlt_sum.
+  }
+  assert (Htail : IntArray.full lst_pre lst_size_pre lv
+                 |-- “ 0 <= i + 1 ” &&
+                     (“ 2 * (i + 1) <= lst_size_pre + 1 ” &&
+                      (“ lst_size_pre = Zlength lv ” &&
+                       (“ problem_121_pre lv ” &&
+                        (“ s = sum_odd_at_even_upto (i + 1) lv ” && IntArray.full lst_pre lst_size_pre lv))))).
+  { apply coq_prop_andp_right.
+    - exact Hsum_range.
+    - exact Hlt_i1.
+  }
+  assert (Htail_with_bound : IntArray.full lst_pre lst_size_pre lv
+                            |-- “ lst_size_pre < INT_MAX ” &&
+                                (“ 0 <= i + 1 ” &&
+                                 (“ 2 * (i + 1) <= lst_size_pre + 1 ” &&
+                                  (“ lst_size_pre = Zlength lv ” &&
+                                   (“ problem_121_pre lv ” &&
+                                    (“ s = sum_odd_at_even_upto (i + 1) lv ” && IntArray.full lst_pre lst_size_pre lv))))))
+  by (eapply derivable1s_truep_intros; [ exact Hsize_bound | exact Htail ]).
+  apply coq_prop_andp_right.
+  - exact Htail_with_bound.
+  - lia.
+Qed.
+2026-06-09T12:55:48.296290Z ERROR codex_core::tools::router: error=apply_patch verification failed: Failed to find expected lines in /home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260609_200301622_p121_solutions/p121_solutions_proof_manual.v:
+  assert (Hsum : IntArray.full lst_pre lst_size_pre lv
+                |-- “ s = sum_odd_at_even_upto (i + 1) lv ” && IntArray.full lst_pre lst_size_pre lv).
+  { apply coq_prop_andp_right.
+    - exact Hspatial.
+    - exact H4.
+  }
+  assert (Hproblem : IntArray.full lst_pre lst_size_pre lv
+                    |-- “ problem_121_pre lv ” &&
+                        (“ s = sum_odd_at_even_upto (i + 1) lv ” && IntArray.full lst_pre lst_size_pre lv)).
+  { apply coq_prop_andp_right.
+    - exact Hsum.
+    - exact H2.
+  }
+  assert (Heq : IntArray.full lst_pre lst_size_pre lv
+               |-- “ lst_size_pre = Zlength lv ” &&
+                   (“ problem_121_pre lv ” &&
+                    (“ s = sum_odd_at_even_upto (i + 1) lv ” && IntArray.full lst_pre lst_size_pre lv))).
+  { apply coq_prop_andp_right.
+    - exact Hproblem.
+    - exact H1.
+  }
+  assert (Hsum_range : IntArray.full lst_pre lst_size_pre lv
+                      |-- “ 2 * (i + 1) <= lst_size_pre + 1 ” &&
+                          (“ lst_size_pre = Zlength lv ” &&
+                           (“ problem_121_pre lv ” &&
+                            (“ s = sum_odd_at_even_upto (i + 1) lv ” && IntArray.full lst_pre lst_size_pre lv)))).
+  { apply coq_prop_andp_right.
+    - exact Heq.
+    - exact Hlt_sum.
+  }
+  assert (Htail : IntArray.full lst_pre lst_size_pre lv
+                 |-- “ 0 <= i + 1 ” &&
+                     (“ 2 * (i + 1) <= lst_size_pre + 1 ” &&
+                      (“ lst_size_pre = Zlength lv ” &&
+                       (“ problem_121_pre lv ” &&
+                        (“ s = sum_odd_at_even_upto (i + 1) lv ” && IntArray.full lst_pre lst_size_pre lv))))).
+  { apply coq_prop_andp_right.
+    - exact Hsum_range.
+    - exact Hlt_i1.
+  }
+  assert (Htail_with_bound : IntArray.full lst_pre lst_size_pre lv
+                            |-- “ lst_size_pre < INT_MAX ” &&
+                                (“ 0 <= i + 1 ” &&
+                                 (“ 2 * (i + 1) <= lst_size_pre + 1 ” &&
+                                  (“ lst_size_pre = Zlength lv ” &&
+                                   (“ problem_121_pre lv ” &&
+                                    (“ s = sum_odd_at_even_upto (i + 1) lv ” && IntArray.full lst_pre lst_size_pre lv))))))
+  by (eapply derivable1s_truep_intros; [ exact Hsize_bound | exact Htail ]).
+  apply coq_prop_andp_right.
+  - exact Htail_with_bound.
+  - lia.
+2026-06-09T12:56:13.340833Z ERROR codex_core::tools::router: error=apply_patch verification failed: Failed to find expected lines in /home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260609_200301622_p121_solutions/p121_solutions_proof_manual.v:
+Lemma proof_of_p121_solutions_entail_wit_3 : p121_solutions_entail_wit_3.
+Proof.
+  pre_process_default.
+  assert (Hlt_i1 : 0 <= i + 1) by lia.
+  assert (Hlt_sum : 2 * (i + 1) <= lst_size_pre + 1) by lia.
+  assert (Hsize_bound : IntArray.full lst_pre lst_size_pre lv |-- “ lst_size_pre < INT_MAX ”).
+  {
+    eapply derivable1_trans.
+    - apply IntArray.full_length_range.
+    - apply coq_prop_imply.
+      intros Hrange.
+      rewrite sizeof_int in Hrange.
+      change (Int.max_unsigned + 1) with 4294967296 in Hrange.
+      change INT_MAX with 2147483647.
+      lia.
+  }
+  assert (Hspatial : IntArray.full lst_pre lst_size_pre lv |-- IntArray.full lst_pre lst_size_pre lv).
+  { apply derivable1_refl. }
+  assert (Hsum : IntArray.full lst_pre lst_size_pre lv
+                |-- “ s = sum_odd_at_even_upto (i + 1) lv ” && IntArray.full lst_pre lst_size_pre lv).
+  { apply coq_prop_andp_right.
+    - exact Hspatial.
+    - exact H4.
+  }
+  assert (Hproblem : IntArray.full lst_pre lst_size_pre lv
+                    |-- “ problem_121_pre lv ” &&
+                        (“ s = sum_odd_at_even_upto (i + 1) lv ” && IntArray.full lst_pre lst_size_pre lv)).
+  { apply coq_prop_andp_right.
+    - exact Hsum.
+    - exact H2.
+  }
+  assert (Heq : IntArray.full lst_pre lst_size_pre lv
+               |-- “ lst_size_pre = Zlength lv ” &&
+                   (“ problem_121_pre lv ” &&
+                    (“ s = sum_odd_at_even_upto (i + 1) lv ” && IntArray.full lst_pre lst_size_pre lv))).
+  { apply coq_prop_andp_right.
+    - exact Hproblem.
+    - exact H1.
+  }
+  assert (Hsum_range : IntArray.full lst_pre lst_size_pre lv
+                      |-- “ 2 * (i + 1) <= lst_size_pre + 1 ” &&
+                          (“ lst_size_pre = Zlength lv ” &&
+                           (“ problem_121_pre lv ” &&
+                            (“ s = sum_odd_at_even_upto (i + 1) lv ” && IntArray.full lst_pre lst_size_pre lv)))).
+  { apply coq_prop_andp_right.
+    - exact Heq.
+    - exact Hlt_sum.
+  }
+  assert (Htail : IntArray.full lst_pre lst_size_pre lv
+                 |-- “ 0 <= i + 1 ” &&
+                     (“ 2 * (i + 1) <= lst_size_pre + 1 ” &&
+                      (“ lst_size_pre = Zlength lv ” &&
+                       (“ problem_121_pre lv ” &&
+                        (“ s = sum_odd_at_even_upto (i + 1) lv ” && IntArray.full lst_pre lst_size_pre lv))))).
+  { apply coq_prop_andp_right.
+    - exact Hsum_range.
+    - exact Hlt_i1.
+  }
+  assert (Htail_with_bound : IntArray.full lst_pre lst_size_pre lv
+                            |-- “ lst_size_pre < INT_MAX ” &&
+                                (“ 0 <= i + 1 ” &&
+                                 (“ 2 * (i + 1) <= lst_size_pre + 1 ” &&
+                                  (“ lst_size_pre = Zlength lv ” &&
+                                   (“ problem_121_pre lv ” &&
+                                    (“ s = sum_odd_at_even_upto (i + 1) lv ” && IntArray.full lst_pre lst_size_pre lv))))))
+  by (eapply derivable1s_truep_intros; [ exact Hsize_bound | exact Htail ]).
+  apply coq_prop_andp_right.
+  - exact Htail_with_bound.
+  - lia.
+Qed.
+2026-06-09T13:01:44.752349Z ERROR codex_core::tools::router: error=apply_patch verification failed: Failed to find expected lines in /home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260609_200301622_p121_solutions/p121_solutions_proof_manual.v:
+Lemma proof_of_p121_solutions_entail_wit_3 : p121_solutions_entail_wit_3.
+Proof.
+  pre_process_default.
+  assert (Hlt_i1 : 0 <= i + 1) by lia.
+  assert (Hlt_sum : 2 * (i + 1) <= lst_size_pre + 1) by lia.
+  assert (Hsize_bound : IntArray.full lst_pre lst_size_pre lv |-- “ lst_size_pre < INT_MAX ”).
+  {
+    eapply derivable1_trans.
+    - apply IntArray.full_length_range.
+    - apply coq_prop_imply.
+      intros Hrange.
+      rewrite sizeof_int in Hrange.
+      change (Int.max_unsigned + 1) with 4294967296 in Hrange.
+      change INT_MAX with 2147483647.
+      lia.
+  }
+  assert (Hspatial : IntArray.full lst_pre lst_size_pre lv |-- IntArray.full lst_pre lst_size_pre lv).
+  { apply derivable1_refl. }
+  pose proof (coq_prop_andp_right
+                (s = sum_odd_at_even_upto (i + 1) lv)
+                (IntArray.full lst_pre lst_size_pre lv)
+                (IntArray.full lst_pre lst_size_pre lv)
+                Hspatial H4) as Hsum.
+  pose proof (coq_prop_andp_right
+                (sum_odd_at_even_int_range lv)
+                (“ s = sum_odd_at_even_upto (i + 1) lv ” && IntArray.full lst_pre lst_size_pre lv)
+                (IntArray.full lst_pre lst_size_pre lv)
+                Hsum H3) as Hrangeinfo.
+  pose proof (coq_prop_andp_right
+                (problem_121_pre lv)
+                (“ sum_odd_at_even_int_range lv ” &&
+                 (“ s = sum_odd_at_even_upto (i + 1) lv ” && IntArray.full lst_pre lst_size_pre lv))
+                (IntArray.full lst_pre lst_size_pre lv)
+                Hrangeinfo H2) as Hproblem.
+  pose proof (coq_prop_andp_right
+                (lst_size_pre = Zlength lv)
+                (“ problem_121_pre lv ” &&
+                 (“ sum_odd_at_even_int_range lv ” &&
+                  (“ s = sum_odd_at_even_upto (i + 1) lv ” && IntArray.full lst_pre lst_size_pre lv))))
+                (IntArray.full lst_pre lst_size_pre lv)
+                Hproblem H1) as Heq.
+  pose proof (coq_prop_andp_right
+                (2 * (i + 1) <= lst_size_pre + 1)
+                (“ lst_size_pre = Zlength lv ” &&
+                 (“ problem_121_pre lv ” &&
+                  (“ sum_odd_at_even_int_range lv ” &&
+                   (“ s = sum_odd_at_even_upto (i + 1) lv ” && IntArray.full lst_pre lst_size_pre lv))))))
+                (IntArray.full lst_pre lst_size_pre lv)
+                Heq Hlt_sum) as Hsum_range.
+  pose proof (coq_prop_andp_right
+                (0 <= i + 1)
+                (“ 2 * (i + 1) <= lst_size_pre + 1 ” &&
+                 (“ lst_size_pre = Zlength lv ” &&
+                  (“ problem_121_pre lv ” &&
+                   (“ sum_odd_at_even_int_range lv ” &&
+                    (“ s = sum_odd_at_even_upto (i + 1) lv ” && IntArray.full lst_pre lst_size_pre lv))))))
+                (IntArray.full lst_pre lst_size_pre lv)
+                Hsum_range Hlt_i1) as Htail.
+  pose proof (derivable1s_truep_intros
+                (IntArray.full lst_pre lst_size_pre lv)
+                (“ lst_size_pre < INT_MAX ”)
+                (“ 0 <= i + 1 ” &&
+                 (“ 2 * (i + 1) <= lst_size_pre + 1 ” &&
+                  (“ lst_size_pre = Zlength lv ” &&
+                   (“ problem_121_pre lv ” &&
+                    (“ sum_odd_at_even_int_range lv ” &&
+                     (“ s = sum_odd_at_even_upto (i + 1) lv ” && IntArray.full lst_pre lst_size_pre lv)))))))
+                Hsize_bound Htail) as Htail_with_bound.
+  assert (Hbound1 : 1 <= lst_size_pre) by lia.
+  exact (coq_prop_andp_right
+           (1 <= lst_size_pre)
+           (“ lst_size_pre < INT_MAX ” &&
+            (“ 0 <= i + 1 ” &&
+             (“ 2 * (i + 1) <= lst_size_pre + 1 ” &&
+              (“ lst_size_pre = Zlength lv ” &&
+               (“ problem_121_pre lv ” &&
+                (“ sum_odd_at_even_int_range lv ” &&
+                 (“ s = sum_odd_at_even_upto (i + 1) lv ” && IntArray.full lst_pre lst_size_pre lv)))))))
+           (IntArray.full lst_pre lst_size_pre lv)
+           Htail_with_bound Hbound1).
+Qed.

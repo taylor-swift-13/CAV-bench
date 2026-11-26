@@ -1,0 +1,12 @@
+Wrote the required verdict files under `../output/eval_20260712_215218e_p147_get_matrix_triples/logs`.
+
+Result: `Spec verdict: Buggy`, `Judge verdict: Fail`, `Final Result: Fail`.
+
+The two substantive reasons are:
+1. The precondition is over-strong: `n <= 1004` is not justified by the visible task semantics and is stricter than the actual C overflow-safety cutoff for this code path.
+2. The postcondition is implementation-shaped: `get_matrix_triples_147` in the companion `.v` just restates the same arithmetic formula, rather than defining the mathematical meaning of “matrix triples” under the QCP spec-quality rules.
+
+Files written:
+- `../output/eval_20260712_215218e_p147_get_matrix_triples/logs/issues.md`
+- `../output/eval_20260712_215218e_p147_get_matrix_triples/logs/metrics.md`
+- `../output/eval_20260712_215218e_p147_get_matrix_triples/logs/final_result.md`

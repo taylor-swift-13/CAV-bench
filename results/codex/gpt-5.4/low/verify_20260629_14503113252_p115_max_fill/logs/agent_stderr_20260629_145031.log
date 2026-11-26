@@ -1,0 +1,8 @@
+2026-06-29T06:59:50.164311Z ERROR codex_core::tools::router: error=apply_patch verification failed: Failed to find expected lines in /home/yangfp/CAV/DLC/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260629_14503113252_p115_max_fill/p115_max_fill_proof_manual.v:
+  pre_process.
+  assert (Hcell : 0 <= Znth j (Znth i rows __default__List_Z) 0 <= 1).
+  { apply PreH15. lia. }
+  split_pures.
+  - dump_pre_spatial. lia.
+  - dump_pre_spatial. lia.
+Qed.

@@ -34,6 +34,9 @@ Local Open Scope list_scope.
 
 (* Proof helpers moved from p084_solve.v so public contract files expose definitions only. *)
 
+Require Import gt_qcp210_compat.
+Ltac pre_process ::= gt_pre_process.
+
 Lemma Zlength_repeat_Z : forall {A : Type} (a : A) n,
   0 <= n -> Zlength (repeat_Z a n) = n.
 Proof.

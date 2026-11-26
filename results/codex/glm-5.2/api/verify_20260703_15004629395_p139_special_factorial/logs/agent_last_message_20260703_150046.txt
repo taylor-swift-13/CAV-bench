@@ -1,0 +1,22 @@
+Verification complete. Here's the summary:
+
+**Case**: `p139_special_factorial` — Brazilian factorial (`1!*2!*...*n!` for `1≤n≤8`), direct proof mode.
+
+**What was verified**:
+- **Symexec**: re-ran successfully, preserved the proven `proof_manual.v` (confirmed via md5 match)
+- **Full coqc chain** (deps → goal → proof_auto → proof_manual → goal_check): all exit 0
+- **`proof_manual.v` audit**: 0 `Admitted`, 0 extra `Axiom`, 0 forbidden top-level definitions — contains 6 local helper lemmas + 5 witness proofs (safety_wit_4/5, entail_wit_1/2, return_wit_1), consistent with the `QCP_demos_LLM` convention
+- **`proof_auto.v`**: 4 `Admitted` (safety_wit_1/2/3/6 — trivial constant-range auto obligations), unedited per rules; matches standard demo pattern
+
+**Key proof challenges** (documented in `logs/issues.md`):
+- `lia`/`nia` can't reason about opaque `factorial`/`bfact_coq` → 8-way case split + `reflexivity` computation
+- Safety witnesses have pure-only postconditions → `pre_process; split` with explicit `change` instead of `split_pure_spatial`
+- Entailment/return witnesses needed `change` to unwrap model-wrapped propositions
+
+**Cleanup**: `.tmp/` directory and all `.aux` files removed. No temp files remain in the Coq directory.
+
+**Logs written**:
+- `SeparationLogic/examples/CAV/verify_20260703_15004629395_p139_special_factorial/logs/issues.md`
+- `SeparationLogic/examples/CAV/verify_20260703_15004629395_p139_special_factorial/logs/metrics.md` — ends with `Final Result: Success`
+
+The mirror is ready for runner acceptance.

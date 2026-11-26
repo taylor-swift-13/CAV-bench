@@ -1,0 +1,12 @@
+{
+  "status": "audit_check_failed",
+  "name": "p110_exchange",
+  "workspaces": [
+    "/home/yangfp/CAV/C/CAV/pipeline_results/codex/gpt-5.4/medium/contract_20260610_015436c_p110_exchange",
+    "/home/yangfp/CAV/C/CAV/pipeline_results/codex/gpt-5.4/medium/eval_20260610_015436e_p110_exchange",
+    "/home/yangfp/CAV/C/CAV/pipeline_results/codex/gpt-5.4/medium/verify_20260610_015436v_p110_exchange"
+  ],
+  "generated_input": "/home/yangfp/CAV/C/CAV/mid/humaneval/p110_exchange.c",
+  "generated_input_dir": "/home/yangfp/CAV/C/CAV/mid/humaneval",
+  "generated_input_cleanup": "deleted /home/yangfp/CAV/C/CAV/mid/humaneval/p110_exchange.c, /home/yangfp/CAV/C/CAV/mid/humaneval/p110_exchange.v"
+}

@@ -1,0 +1,16 @@
+Implemented the verification case.
+
+Changed:
+- Added checked loop invariant and post-loop assertion in [verify_20260619_12554115842_p025_factorize.c](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260619_12554115842_p025_factorize/verify_20260619_12554115842_p025_factorize.c)
+- Generated QCP target files under [verify_20260619_12554115842_p025_factorize](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260619_12554115842_p025_factorize)
+- Proved all five manual witnesses in [p025_factorize_proof_manual.v](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260619_12554115842_p025_factorize/p025_factorize_proof_manual.v)
+- Wrote [issues.md](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260619_12554115842_p025_factorize/logs/issues.md) and [metrics.md](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260619_12554115842_p025_factorize/logs/metrics.md)
+
+Verification:
+- `symexec` succeeds on the active C.
+- Active-case dependency-ordered Coq compile succeeds with a narrowed loadpath.
+- `proof_manual.v` has no `Admitted`, hand-written `Axiom`, debug `Show`, or forbidden top-level definitions.
+
+Important caveat: the exact broad `-R examples SimpleC.EE` command is currently blocked by an unrelated stale compiled artifact from another workspace: `verify_20260618_16022725145_p025_factorize/deps/p025_factorize.vo`. The sandbox policy rejected removing that unrelated `.vo`. This is recorded in `issues.md`.
+
+Final Result: Success

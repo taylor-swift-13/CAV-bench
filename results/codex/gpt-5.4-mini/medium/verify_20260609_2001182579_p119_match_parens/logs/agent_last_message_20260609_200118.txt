@@ -1,0 +1,8 @@
+I got the case past the annotation/`symexec` issue by removing the nonexistent `ascii_range` contract from [`QCP_examples/CAV/verify_20260609_2001182579_p119_match_parens/verify_20260609_2001182579_p119_match_parens.c`](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260609_2001182579_p119_match_parens/verify_20260609_2001182579_p119_match_parens.c) and syncing the audit script expectation in [`SeparationLogic/examples/CAV/verify_20260609_2001182579_p119_match_parens/run_audit.sh`](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260609_2001182579_p119_match_parens/run_audit.sh).
+
+Current status:
+- `symexec` now succeeds in the clean temp mirror.
+- dependency-ordered `coqc` gets through `string_bridge.v`, `p119_match_parens.v`, `goal.v`, `proof_auto.v`, and reaches `proof_manual.v`.
+- the remaining blocker is `p119_match_parens_proof_manual.v`, which still contains `Admitted` stubs for the witness lemmas.
+
+I did not reach a full audit pass, so I cannot report success yet.

@@ -1,0 +1,19 @@
+未完成。
+
+我已把当前 case 推到这一步：
+
+- 只改了 annotated C 的 annotation/import，不改 contract。
+- `symexec` 现在能跑到文件尾。
+- 关键改动在 [verify_20260616_02053422620_p079_decimal_to_binary.c](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260616_02053422620_p079_decimal_to_binary/verify_20260616_02053422620_p079_decimal_to_binary.c):
+  - 三个 `while` 都补了 invariant。
+  - 第一重循环额外加入了 `bits + x <= orig` 和 `bits + 5 <= INT_MAX`。
+  - 零填充循环后补了整段 `CharArray::full(...)` 的断言。
+  - Coq import 改成同时导入 `p079_decimal_to_binary` 和 `binary_digits_lib`，避免 generated goal 缺符号。
+
+当前阻塞点在 manual VC / `goal_check`：
+
+- `goal_check` 仍缺手写 witness，当前首先卡在 `proof_of_p079_decimal_to_binary_safety_wit_31`，后面还会有 `36/39/42/45/52`。
+- 这些看起来都是纯安全范围证明，但我还没把 `proof_manual.v` 里的 tactic 路径调通。
+- 当前 [p079_decimal_to_binary_proof_manual.v](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260616_02053422620_p079_decimal_to_binary/p079_decimal_to_binary_proof_manual.v) 处于实验中间态，不可交付。
+
+所以现在不能写 `Final Result: Success`，`run_audit.sh` 也还不会过。

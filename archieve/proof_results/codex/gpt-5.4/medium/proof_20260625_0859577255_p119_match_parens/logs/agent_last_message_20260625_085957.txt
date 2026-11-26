@@ -1,0 +1,9 @@
+`symexec` was run exactly once on June 25, 2026 and succeeded, generating the four case `.v` files.
+
+The run is blocked before manual proof validation: [p119_match_parens_goal.v](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/proof_20260625_0859577255_p119_match_parens/p119_match_parens_goal.v:36) references `ascii_range`, but its imports do not bring that name into scope. The runner’s compile command fails there first with:
+
+```text
+Error: The reference ascii_range was not found in the current environment.
+```
+
+I recorded the blocker in [issues.md](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/proof_20260625_0859577255_p119_match_parens/logs/issues.md:1) and the run status in [metrics.md](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/proof_20260625_0859577255_p119_match_parens/logs/metrics.md:1). This is not a `contract_program_mismatch_blocker`; it is a generated-goal/dependency import blocker, and under your write constraints I cannot fix it because that would require editing generated `goal.v` or `deps/`.

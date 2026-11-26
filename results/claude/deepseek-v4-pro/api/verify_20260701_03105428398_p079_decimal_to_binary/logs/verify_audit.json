@@ -1,0 +1,19 @@
+{
+  "ok": true,
+  "workspace": "/home/yangfp/CAV/C/CAV-bench/output/verify_20260701_03105428398_p079_decimal_to_binary",
+  "case": "p079_decimal_to_binary",
+  "inputs": {
+    "input_c": "/home/yangfp/CAV/C/CAV-bench/input/humaneval/p079_decimal_to_binary.c",
+    "input_v": "/home/yangfp/CAV/C/CAV-bench/input/humaneval/p079_decimal_to_binary.v",
+    "annotated_c": "/home/yangfp/CAV/C/CAV-bench/annotated/verify_20260701_03105428398_p079_decimal_to_binary.c"
+  },
+  "summary": {
+    "findings": 0,
+    "errors": 0,
+    "warnings": 0,
+    "groups": {},
+    "categories": {},
+    "ok": true
+  },
+  "findings": []
+}

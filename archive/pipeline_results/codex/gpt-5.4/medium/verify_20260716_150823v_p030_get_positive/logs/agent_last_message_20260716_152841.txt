@@ -1,0 +1,7 @@
+Confirmed `contract_program_mismatch_blocker`.
+
+`p030_get_positive_return_wit_1` is the blocking VC in [p030_get_positive_goal.v](/home/yangfp/CAV/2.0.4/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260716_150823v_p030_get_positive/p030_get_positive_goal.v:368). The program allocates `l_size` ints once and returns the base pointer, so after the loop the strongest truthful resource is `IntArray.seg(data, 0, out_size, out) * IntArray.undef_seg(data, out_size, l_size)`. The contract instead requires only `IntArray::full(*out_data, __return, out)`. When `out_size < l_size`, that leftover suffix ownership is real and cannot be removed by annotation or proof, so this is a semantic conflict between the contract and the original program, not a proof gap.
+
+I did get `symexec` to pass and recompiled `deps`, `goal`, and `proof_auto` after fixing the annotation-side issues. I wrote the blocker record to [issues.md](/home/yangfp/CAV/2.0.4/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260716_150823v_p030_get_positive/logs/issues.md:1) and the run summary to [metrics.md](/home/yangfp/CAV/2.0.4/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260716_150823v_p030_get_positive/logs/metrics.md:1).
+
+Final Result: Fail

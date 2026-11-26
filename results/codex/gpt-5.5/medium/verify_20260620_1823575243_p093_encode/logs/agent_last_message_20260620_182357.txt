@@ -1,0 +1,17 @@
+Implemented and verified the QCP case.
+
+Changed:
+- Added loop/final annotations in `verify_20260620_1823575243_p093_encode.c`
+- Added needed Coq import for `string_bridge`
+- Proved all manual witnesses in `p093_encode_proof_manual.v`
+- Added proved helper lemmas to the case formal dependency `deps/p093_encode.v`
+- Wrote `logs/issues.md` and `logs/metrics.md`
+
+Checks completed:
+- Final symexec passed
+- `string_bridge.v`, `p093_encode.v`, `p093_encode_goal.v`, `p093_encode_proof_auto.v`, `p093_encode_proof_manual.v`, and `p093_encode_goal_check.v` compiled
+- No `Admitted.` or extra `Axiom` in the manual proof or case formal dependency
+
+Note: there was a local load-path conflict from an unrelated stale `string_bridge.vo`; I cleaned that generated artifact. `logs/.tmp` is environment-mounted and could not be removed because its entries were busy.
+
+Final Result: Success

@@ -1,0 +1,836 @@
+{
+  "ok": false,
+  "workspace": "/home/yangfp/CAV/DLC/CAV-bench/output/verify_20260701_01330928467_p129_minPath",
+  "case": "p129_minPath",
+  "inputs": {
+    "input_c": "/home/yangfp/CAV/DLC/CAV-bench/input/humaneval/p129_minPath.c",
+    "input_v": "/home/yangfp/CAV/DLC/CAV-bench/input/humaneval/p129_minPath.v",
+    "annotated_c": "/home/yangfp/CAV/DLC/CAV-bench/annotated/verify_20260701_01330928467_p129_minPath.c"
+  },
+  "summary": {
+    "findings": 81,
+    "errors": 80,
+    "warnings": 1,
+    "groups": {
+      "import_review": 1,
+      "proof_bypass": 80
+    },
+    "categories": {
+      "forbidden_import": 1,
+      "proof_stub": 80
+    },
+    "ok": false
+  },
+  "findings": [
+    {
+      "case": "p129_minPath",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/DLC/CAV-bench/output/verify_20260701_01330928467_p129_minPath/coq/generated/p129_minPath_proof_manual.v",
+      "line": 25,
+      "snippet": "Proof. Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p129_minPath",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/DLC/CAV-bench/output/verify_20260701_01330928467_p129_minPath/coq/generated/p129_minPath_proof_manual.v",
+      "line": 28,
+      "snippet": "Proof. Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p129_minPath",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/DLC/CAV-bench/output/verify_20260701_01330928467_p129_minPath/coq/generated/p129_minPath_proof_manual.v",
+      "line": 36,
+      "snippet": "Proof. Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p129_minPath",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/DLC/CAV-bench/output/verify_20260701_01330928467_p129_minPath/coq/generated/p129_minPath_proof_manual.v",
+      "line": 39,
+      "snippet": "Proof. Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p129_minPath",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/DLC/CAV-bench/output/verify_20260701_01330928467_p129_minPath/coq/generated/p129_minPath_proof_manual.v",
+      "line": 42,
+      "snippet": "Proof. Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p129_minPath",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/DLC/CAV-bench/output/verify_20260701_01330928467_p129_minPath/coq/generated/p129_minPath_proof_manual.v",
+      "line": 50,
+      "snippet": "Proof. Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p129_minPath",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/DLC/CAV-bench/output/verify_20260701_01330928467_p129_minPath/coq/generated/p129_minPath_proof_manual.v",
+      "line": 53,
+      "snippet": "Proof. Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p129_minPath",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/DLC/CAV-bench/output/verify_20260701_01330928467_p129_minPath/coq/generated/p129_minPath_proof_manual.v",
+      "line": 56,
+      "snippet": "Proof. Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p129_minPath",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/DLC/CAV-bench/output/verify_20260701_01330928467_p129_minPath/coq/generated/p129_minPath_proof_manual.v",
+      "line": 80,
+      "snippet": "Proof. Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p129_minPath",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/DLC/CAV-bench/output/verify_20260701_01330928467_p129_minPath/coq/generated/p129_minPath_proof_manual.v",
+      "line": 83,
+      "snippet": "Proof. Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p129_minPath",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/DLC/CAV-bench/output/verify_20260701_01330928467_p129_minPath/coq/generated/p129_minPath_proof_manual.v",
+      "line": 93,
+      "snippet": "Proof. Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p129_minPath",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/DLC/CAV-bench/output/verify_20260701_01330928467_p129_minPath/coq/generated/p129_minPath_proof_manual.v",
+      "line": 96,
+      "snippet": "Proof. Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p129_minPath",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/DLC/CAV-bench/output/verify_20260701_01330928467_p129_minPath/coq/generated/p129_minPath_proof_manual.v",
+      "line": 115,
+      "snippet": "Proof. Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p129_minPath",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/DLC/CAV-bench/output/verify_20260701_01330928467_p129_minPath/coq/generated/p129_minPath_proof_manual.v",
+      "line": 118,
+      "snippet": "Proof. Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p129_minPath",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/DLC/CAV-bench/output/verify_20260701_01330928467_p129_minPath/coq/generated/p129_minPath_proof_manual.v",
+      "line": 121,
+      "snippet": "Proof. Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p129_minPath",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/DLC/CAV-bench/output/verify_20260701_01330928467_p129_minPath/coq/generated/p129_minPath_proof_manual.v",
+      "line": 149,
+      "snippet": "Proof. Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p129_minPath",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/DLC/CAV-bench/output/verify_20260701_01330928467_p129_minPath/coq/generated/p129_minPath_proof_manual.v",
+      "line": 152,
+      "snippet": "Proof. Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p129_minPath",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/DLC/CAV-bench/output/verify_20260701_01330928467_p129_minPath/coq/generated/p129_minPath_proof_manual.v",
+      "line": 155,
+      "snippet": "Proof. Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p129_minPath",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/DLC/CAV-bench/output/verify_20260701_01330928467_p129_minPath/coq/generated/p129_minPath_proof_manual.v",
+      "line": 158,
+      "snippet": "Proof. Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p129_minPath",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/DLC/CAV-bench/output/verify_20260701_01330928467_p129_minPath/coq/generated/p129_minPath_proof_manual.v",
+      "line": 161,
+      "snippet": "Proof. Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p129_minPath",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/DLC/CAV-bench/output/verify_20260701_01330928467_p129_minPath/coq/generated/p129_minPath_proof_manual.v",
+      "line": 164,
+      "snippet": "Proof. Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p129_minPath",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/DLC/CAV-bench/output/verify_20260701_01330928467_p129_minPath/coq/generated/p129_minPath_proof_manual.v",
+      "line": 167,
+      "snippet": "Proof. Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p129_minPath",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/DLC/CAV-bench/output/verify_20260701_01330928467_p129_minPath/coq/generated/p129_minPath_proof_manual.v",
+      "line": 170,
+      "snippet": "Proof. Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p129_minPath",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/DLC/CAV-bench/output/verify_20260701_01330928467_p129_minPath/coq/generated/p129_minPath_proof_manual.v",
+      "line": 193,
+      "snippet": "Proof. Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p129_minPath",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/DLC/CAV-bench/output/verify_20260701_01330928467_p129_minPath/coq/generated/p129_minPath_proof_manual.v",
+      "line": 196,
+      "snippet": "Proof. Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p129_minPath",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/DLC/CAV-bench/output/verify_20260701_01330928467_p129_minPath/coq/generated/p129_minPath_proof_manual.v",
+      "line": 199,
+      "snippet": "Proof. Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p129_minPath",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/DLC/CAV-bench/output/verify_20260701_01330928467_p129_minPath/coq/generated/p129_minPath_proof_manual.v",
+      "line": 226,
+      "snippet": "Proof. Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p129_minPath",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/DLC/CAV-bench/output/verify_20260701_01330928467_p129_minPath/coq/generated/p129_minPath_proof_manual.v",
+      "line": 229,
+      "snippet": "Proof. Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p129_minPath",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/DLC/CAV-bench/output/verify_20260701_01330928467_p129_minPath/coq/generated/p129_minPath_proof_manual.v",
+      "line": 232,
+      "snippet": "Proof. Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p129_minPath",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/DLC/CAV-bench/output/verify_20260701_01330928467_p129_minPath/coq/generated/p129_minPath_proof_manual.v",
+      "line": 235,
+      "snippet": "Proof. Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p129_minPath",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/DLC/CAV-bench/output/verify_20260701_01330928467_p129_minPath/coq/generated/p129_minPath_proof_manual.v",
+      "line": 243,
+      "snippet": "Proof. Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p129_minPath",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/DLC/CAV-bench/output/verify_20260701_01330928467_p129_minPath/coq/generated/p129_minPath_proof_manual.v",
+      "line": 246,
+      "snippet": "Proof. Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p129_minPath",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/DLC/CAV-bench/output/verify_20260701_01330928467_p129_minPath/coq/generated/p129_minPath_proof_manual.v",
+      "line": 249,
+      "snippet": "Proof. Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p129_minPath",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/DLC/CAV-bench/output/verify_20260701_01330928467_p129_minPath/coq/generated/p129_minPath_proof_manual.v",
+      "line": 252,
+      "snippet": "Proof. Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p129_minPath",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/DLC/CAV-bench/output/verify_20260701_01330928467_p129_minPath/coq/generated/p129_minPath_proof_manual.v",
+      "line": 281,
+      "snippet": "Proof. Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p129_minPath",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/DLC/CAV-bench/output/verify_20260701_01330928467_p129_minPath/coq/generated/p129_minPath_proof_manual.v",
+      "line": 284,
+      "snippet": "Proof. Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p129_minPath",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/DLC/CAV-bench/output/verify_20260701_01330928467_p129_minPath/coq/generated/p129_minPath_proof_manual.v",
+      "line": 287,
+      "snippet": "Proof. Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p129_minPath",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/DLC/CAV-bench/output/verify_20260701_01330928467_p129_minPath/coq/generated/p129_minPath_proof_manual.v",
+      "line": 290,
+      "snippet": "Proof. Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p129_minPath",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/DLC/CAV-bench/output/verify_20260701_01330928467_p129_minPath/coq/generated/p129_minPath_proof_manual.v",
+      "line": 345,
+      "snippet": "Proof. Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p129_minPath",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/DLC/CAV-bench/output/verify_20260701_01330928467_p129_minPath/coq/generated/p129_minPath_proof_manual.v",
+      "line": 348,
+      "snippet": "Proof. Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p129_minPath",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/DLC/CAV-bench/output/verify_20260701_01330928467_p129_minPath/coq/generated/p129_minPath_proof_manual.v",
+      "line": 351,
+      "snippet": "Proof. Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p129_minPath",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/DLC/CAV-bench/output/verify_20260701_01330928467_p129_minPath/coq/generated/p129_minPath_proof_manual.v",
+      "line": 378,
+      "snippet": "Proof. Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p129_minPath",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/DLC/CAV-bench/output/verify_20260701_01330928467_p129_minPath/coq/generated/p129_minPath_proof_manual.v",
+      "line": 381,
+      "snippet": "Proof. Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p129_minPath",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/DLC/CAV-bench/output/verify_20260701_01330928467_p129_minPath/coq/generated/p129_minPath_proof_manual.v",
+      "line": 384,
+      "snippet": "Proof. Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p129_minPath",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/DLC/CAV-bench/output/verify_20260701_01330928467_p129_minPath/coq/generated/p129_minPath_proof_manual.v",
+      "line": 405,
+      "snippet": "Proof. Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p129_minPath",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/DLC/CAV-bench/output/verify_20260701_01330928467_p129_minPath/coq/generated/p129_minPath_proof_manual.v",
+      "line": 408,
+      "snippet": "Proof. Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p129_minPath",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/DLC/CAV-bench/output/verify_20260701_01330928467_p129_minPath/coq/generated/p129_minPath_proof_manual.v",
+      "line": 411,
+      "snippet": "Proof. Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p129_minPath",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/DLC/CAV-bench/output/verify_20260701_01330928467_p129_minPath/coq/generated/p129_minPath_proof_manual.v",
+      "line": 419,
+      "snippet": "Proof. Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p129_minPath",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/DLC/CAV-bench/output/verify_20260701_01330928467_p129_minPath/coq/generated/p129_minPath_proof_manual.v",
+      "line": 422,
+      "snippet": "Proof. Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p129_minPath",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/DLC/CAV-bench/output/verify_20260701_01330928467_p129_minPath/coq/generated/p129_minPath_proof_manual.v",
+      "line": 425,
+      "snippet": "Proof. Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p129_minPath",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/DLC/CAV-bench/output/verify_20260701_01330928467_p129_minPath/coq/generated/p129_minPath_proof_manual.v",
+      "line": 428,
+      "snippet": "Proof. Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p129_minPath",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/DLC/CAV-bench/output/verify_20260701_01330928467_p129_minPath/coq/generated/p129_minPath_proof_manual.v",
+      "line": 436,
+      "snippet": "Proof. Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p129_minPath",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/DLC/CAV-bench/output/verify_20260701_01330928467_p129_minPath/coq/generated/p129_minPath_proof_manual.v",
+      "line": 439,
+      "snippet": "Proof. Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p129_minPath",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/DLC/CAV-bench/output/verify_20260701_01330928467_p129_minPath/coq/generated/p129_minPath_proof_manual.v",
+      "line": 442,
+      "snippet": "Proof. Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p129_minPath",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/DLC/CAV-bench/output/verify_20260701_01330928467_p129_minPath/coq/generated/p129_minPath_proof_manual.v",
+      "line": 450,
+      "snippet": "Proof. Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p129_minPath",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/DLC/CAV-bench/output/verify_20260701_01330928467_p129_minPath/coq/generated/p129_minPath_proof_manual.v",
+      "line": 453,
+      "snippet": "Proof. Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p129_minPath",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/DLC/CAV-bench/output/verify_20260701_01330928467_p129_minPath/coq/generated/p129_minPath_proof_manual.v",
+      "line": 456,
+      "snippet": "Proof. Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p129_minPath",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/DLC/CAV-bench/output/verify_20260701_01330928467_p129_minPath/coq/generated/p129_minPath_proof_manual.v",
+      "line": 464,
+      "snippet": "Proof. Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p129_minPath",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/DLC/CAV-bench/output/verify_20260701_01330928467_p129_minPath/coq/generated/p129_minPath_proof_manual.v",
+      "line": 467,
+      "snippet": "Proof. Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p129_minPath",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/DLC/CAV-bench/output/verify_20260701_01330928467_p129_minPath/coq/generated/p129_minPath_proof_manual.v",
+      "line": 470,
+      "snippet": "Proof. Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p129_minPath",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/DLC/CAV-bench/output/verify_20260701_01330928467_p129_minPath/coq/generated/p129_minPath_proof_manual.v",
+      "line": 478,
+      "snippet": "Proof. Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p129_minPath",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/DLC/CAV-bench/output/verify_20260701_01330928467_p129_minPath/coq/generated/p129_minPath_proof_manual.v",
+      "line": 481,
+      "snippet": "Proof. Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p129_minPath",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/DLC/CAV-bench/output/verify_20260701_01330928467_p129_minPath/coq/generated/p129_minPath_proof_manual.v",
+      "line": 484,
+      "snippet": "Proof. Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p129_minPath",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/DLC/CAV-bench/output/verify_20260701_01330928467_p129_minPath/coq/generated/p129_minPath_proof_manual.v",
+      "line": 487,
+      "snippet": "Proof. Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p129_minPath",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/DLC/CAV-bench/output/verify_20260701_01330928467_p129_minPath/coq/generated/p129_minPath_proof_manual.v",
+      "line": 495,
+      "snippet": "Proof. Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p129_minPath",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/DLC/CAV-bench/output/verify_20260701_01330928467_p129_minPath/coq/generated/p129_minPath_proof_manual.v",
+      "line": 498,
+      "snippet": "Proof. Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p129_minPath",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/DLC/CAV-bench/output/verify_20260701_01330928467_p129_minPath/coq/generated/p129_minPath_proof_manual.v",
+      "line": 501,
+      "snippet": "Proof. Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p129_minPath",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/DLC/CAV-bench/output/verify_20260701_01330928467_p129_minPath/coq/generated/p129_minPath_proof_manual.v",
+      "line": 509,
+      "snippet": "Proof. Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p129_minPath",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/DLC/CAV-bench/output/verify_20260701_01330928467_p129_minPath/coq/generated/p129_minPath_proof_manual.v",
+      "line": 512,
+      "snippet": "Proof. Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p129_minPath",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/DLC/CAV-bench/output/verify_20260701_01330928467_p129_minPath/coq/generated/p129_minPath_proof_manual.v",
+      "line": 515,
+      "snippet": "Proof. Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p129_minPath",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/DLC/CAV-bench/output/verify_20260701_01330928467_p129_minPath/coq/generated/p129_minPath_proof_manual.v",
+      "line": 523,
+      "snippet": "Proof. Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p129_minPath",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/DLC/CAV-bench/output/verify_20260701_01330928467_p129_minPath/coq/generated/p129_minPath_proof_manual.v",
+      "line": 526,
+      "snippet": "Proof. Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p129_minPath",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/DLC/CAV-bench/output/verify_20260701_01330928467_p129_minPath/coq/generated/p129_minPath_proof_manual.v",
+      "line": 529,
+      "snippet": "Proof. Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p129_minPath",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/DLC/CAV-bench/output/verify_20260701_01330928467_p129_minPath/coq/generated/p129_minPath_proof_manual.v",
+      "line": 537,
+      "snippet": "Proof. Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p129_minPath",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/DLC/CAV-bench/output/verify_20260701_01330928467_p129_minPath/coq/generated/p129_minPath_proof_manual.v",
+      "line": 540,
+      "snippet": "Proof. Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p129_minPath",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/DLC/CAV-bench/output/verify_20260701_01330928467_p129_minPath/coq/generated/p129_minPath_proof_manual.v",
+      "line": 543,
+      "snippet": "Proof. Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p129_minPath",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/DLC/CAV-bench/output/verify_20260701_01330928467_p129_minPath/coq/generated/p129_minPath_proof_manual.v",
+      "line": 546,
+      "snippet": "Proof. Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p129_minPath",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/DLC/CAV-bench/output/verify_20260701_01330928467_p129_minPath/coq/generated/p129_minPath_proof_manual.v",
+      "line": 554,
+      "snippet": "Proof. Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p129_minPath",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/DLC/CAV-bench/output/verify_20260701_01330928467_p129_minPath/coq/generated/p129_minPath_proof_manual.v",
+      "line": 562,
+      "snippet": "Proof. Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p129_minPath",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/DLC/CAV-bench/output/verify_20260701_01330928467_p129_minPath/coq/generated/p129_minPath_proof_manual.v",
+      "line": 570,
+      "snippet": "Proof. Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p129_minPath",
+      "group": "import_review",
+      "category": "forbidden_import",
+      "severity": "warning",
+      "file": "/home/yangfp/CAV/DLC/CAV-bench/output/verify_20260701_01330928467_p129_minPath/coq/generated/p129_minPath_proof_manual.v",
+      "line": 21,
+      "snippet": "Require Import p129_minPath.",
+      "message": "Import `p129_minPath` is outside the known QCP/Coq library set; confirm it is not used to smuggle in an assumption."
+    }
+  ]
+}

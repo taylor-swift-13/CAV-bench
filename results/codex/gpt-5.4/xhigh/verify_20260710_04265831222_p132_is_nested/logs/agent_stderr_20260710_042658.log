@@ -1,0 +1,1 @@
+2026-07-09T20:59:51.630541Z ERROR codex_core::tools::router: error=exec_command failed for `/bin/bash -lc 'rm -rf SeparationLogic/examples/CAV/verify_20260710_04265831222_p132_is_nested/.tmp'`: CreateProcess { message: "Rejected(\"`/bin/bash -lc 'rm -rf SeparationLogic/examples/CAV/verify_20260710_04265831222_p132_is_nested/.tmp'` rejected: blocked by policy\")" }

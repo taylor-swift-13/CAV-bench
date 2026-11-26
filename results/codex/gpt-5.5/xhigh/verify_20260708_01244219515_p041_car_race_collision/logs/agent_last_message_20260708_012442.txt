@@ -1,0 +1,5 @@
+Implemented the manual proofs in [p041_car_race_collision_proof_manual.v](/home/yangfp/CAV/DLC/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260708_01244219515_p041_car_race_collision/p041_car_race_collision_proof_manual.v:30).
+
+Final checks passed: symexec succeeded, then dependency-ordered `coqc` succeeded for dep, goal, proof_auto, proof_manual, and goal_check. I also wrote [issues.md](/home/yangfp/CAV/DLC/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260708_01244219515_p041_car_race_collision/logs/issues.md) and [metrics.md](/home/yangfp/CAV/DLC/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260708_01244219515_p041_car_race_collision/logs/metrics.md). The proof scratch and `.aux` files were cleaned; sandbox-created `logs/.tmp/.agents` and `.codex` mount points were busy and are noted in metrics.
+
+Final Result: Success

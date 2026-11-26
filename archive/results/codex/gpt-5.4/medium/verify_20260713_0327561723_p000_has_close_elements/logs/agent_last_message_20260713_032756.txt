@@ -1,0 +1,3 @@
+无法继续到 annotation/proof 阶段。对恢复后的原始 staged C，按你给定的精确命令运行 `symexec`，会在 `QCP_examples/CAV/verify_20260713_0327561723_p000_has_close_elements/verify_20260713_0327561723_p000_has_close_elements.c:1:9` 直接报错：`unexpected PT_LESS, expecting PT_STRINGLIT`，命中 `#include <stdbool.h>` 的 `<`，因此连首轮 VC 都生成不了。
+
+我已经把 active C 恢复成 pristine 状态，并把诊断写进了 [issues.md](/home/yangfp/CAV/2.0.4/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260713_0327561723_p000_has_close_elements/logs/issues.md) 和 [metrics.md](/home/yangfp/CAV/2.0.4/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260713_0327561723_p000_has_close_elements/logs/metrics.md)。当前 blocker 是 toolchain/input parse 问题，不是 `contract_program_mismatch_blocker`。

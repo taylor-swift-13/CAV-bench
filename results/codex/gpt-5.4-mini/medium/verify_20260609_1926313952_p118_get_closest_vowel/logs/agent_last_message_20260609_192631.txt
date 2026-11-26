@@ -1,0 +1,17 @@
+Blocked on symexec, not on Coq proof.
+
+The current case still fails the required audit script at symexec, with the same loop-local state error in [the annotated C file](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260609_1926313952_p118_get_closest_vowel/verify_20260609_1926313952_p118_get_closest_vowel.c#L145):
+- `cannot find the program variable cur in assertion`
+- it reports at the `cur = word[i];` loop body read
+
+I tried:
+- explicit `strlen(...)` `where` instantiation
+- loop invariant simplification
+- cumulative loop-body assertions
+- existential loop-local state
+- `where` on the vowel-check calls
+- `which implies` experiments
+
+I reverted the last invalid syntax experiment so the C file is parseable again. The audit still does not pass, so I did not write `issues.md` or `metrics.md`.
+
+If you want, I can keep going with a different annotation strategy, but I do not have a passing audit yet.

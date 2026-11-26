@@ -1,0 +1,4 @@
+2026-06-12T08:29:20.885982Z ERROR codex_core::tools::router: error=exec_command failed for `/bin/bash -lc "find SeparationLogic/examples/CAV/verify_20260612_1600239522_p132_is_nested -name '*.aux' -delete
+rm -rf SeparationLogic/examples/CAV/verify_20260612_1600239522_p132_is_nested/.tmp
+rm -rf SeparationLogic/examples/CAV/verify_20260612_1600239522_p132_is_nested/logs/.tmp
+rm -f /tmp/p132_manual_coqc.txt /tmp/p132_audit_stdout.txt"`: CreateProcess { message: "Rejected(\"`/bin/bash -lc \\\"find SeparationLogic/examples/CAV/verify_20260612_1600239522_p132_is_nested -name '*.aux' -delete\\nrm -rf SeparationLogic/examples/CAV/verify_20260612_1600239522_p132_is_nested/.tmp\\nrm -rf SeparationLogic/examples/CAV/verify_20260612_1600239522_p132_is_nested/logs/.tmp\\nrm -f /tmp/p132_manual_coqc.txt /tmp/p132_audit_stdout.txt\\\"` rejected: blocked by policy\")" }

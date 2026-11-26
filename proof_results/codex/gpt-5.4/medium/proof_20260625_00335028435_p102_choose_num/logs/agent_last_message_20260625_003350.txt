@@ -1,0 +1,5 @@
+Filled all 5 manual return witnesses in [p102_choose_num_proof_manual.v](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/proof_20260625_00335028435_p102_choose_num/p102_choose_num_proof_manual.v). I ran `symexec` exactly once, then compiled `deps`, `goal`, `proof_auto`, `proof_manual`, and `goal_check` successfully.
+
+The only non-proof issue was a repo-local Coq loadpath collision from another workspace’s `deps/p102_choose_num.vo`, so final compilation used the equivalent case-local logical path for this case. I recorded that and the final status in [issues.md](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/proof_20260625_00335028435_p102_choose_num/logs/issues.md) and [metrics.md](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/proof_20260625_00335028435_p102_choose_num/logs/metrics.md). Current-case `.aux`/cache files were removed; only busy environment-managed runtime mount entries remain under `logs/.tmp`.
+
+Final Result: Success

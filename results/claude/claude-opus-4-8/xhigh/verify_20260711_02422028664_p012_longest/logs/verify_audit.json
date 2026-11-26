@@ -1,0 +1,116 @@
+{
+  "ok": false,
+  "workspace": "/home/yangfp/CAV/DLC/CAV-bench/output/verify_20260711_02422028664_p012_longest",
+  "case": "p012_longest",
+  "inputs": {
+    "input_c": "/home/yangfp/CAV/DLC/CAV-bench/input/humaneval/p012_longest.c",
+    "input_v": "/home/yangfp/CAV/DLC/CAV-bench/input/humaneval/p012_longest.v",
+    "annotated_c": "/home/yangfp/CAV/DLC/CAV-bench/annotated/verify_20260711_02422028664_p012_longest.c"
+  },
+  "summary": {
+    "findings": 9,
+    "errors": 8,
+    "warnings": 1,
+    "groups": {
+      "import_review": 1,
+      "proof_bypass": 8
+    },
+    "categories": {
+      "forbidden_import": 1,
+      "proof_stub": 8
+    },
+    "ok": false
+  },
+  "findings": [
+    {
+      "case": "p012_longest",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/DLC/CAV-bench/output/verify_20260711_02422028664_p012_longest/coq/generated/p012_longest_proof_manual.v",
+      "line": 241,
+      "snippet": "Proof. Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p012_longest",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/DLC/CAV-bench/output/verify_20260711_02422028664_p012_longest/coq/generated/p012_longest_proof_manual.v",
+      "line": 251,
+      "snippet": "Proof. Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p012_longest",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/DLC/CAV-bench/output/verify_20260711_02422028664_p012_longest/coq/generated/p012_longest_proof_manual.v",
+      "line": 267,
+      "snippet": "Proof. Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p012_longest",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/DLC/CAV-bench/output/verify_20260711_02422028664_p012_longest/coq/generated/p012_longest_proof_manual.v",
+      "line": 316,
+      "snippet": "Proof. Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p012_longest",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/DLC/CAV-bench/output/verify_20260711_02422028664_p012_longest/coq/generated/p012_longest_proof_manual.v",
+      "line": 327,
+      "snippet": "Proof. Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p012_longest",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/DLC/CAV-bench/output/verify_20260711_02422028664_p012_longest/coq/generated/p012_longest_proof_manual.v",
+      "line": 330,
+      "snippet": "Proof. Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p012_longest",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/DLC/CAV-bench/output/verify_20260711_02422028664_p012_longest/coq/generated/p012_longest_proof_manual.v",
+      "line": 333,
+      "snippet": "Proof. Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p012_longest",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/DLC/CAV-bench/output/verify_20260711_02422028664_p012_longest/coq/generated/p012_longest_proof_manual.v",
+      "line": 354,
+      "snippet": "Proof. Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p012_longest",
+      "group": "import_review",
+      "category": "forbidden_import",
+      "severity": "warning",
+      "file": "/home/yangfp/CAV/DLC/CAV-bench/output/verify_20260711_02422028664_p012_longest/coq/generated/p012_longest_proof_manual.v",
+      "line": 22,
+      "snippet": "Require Import p012_longest.",
+      "message": "Import `p012_longest` is outside the known QCP/Coq library set; confirm it is not used to smuggle in an assumption."
+    }
+  ]
+}

@@ -1,0 +1,136 @@
+{
+  "ok": false,
+  "workspace": "/home/yangfp/CAV/C/CAV/output/proof_20260626_01145531865_p156_int_to_mini_romank",
+  "case": "proof_20260626_01145531865_p156_int_to_mini_romank",
+  "inputs": {
+    "input_c": "/home/yangfp/CAV/C/CAV/annotated_input/humaneval/p156_int_to_mini_romank.c",
+    "input_v": "/home/yangfp/CAV/C/CAV/annotated_input/humaneval/p156_int_to_mini_romank.v",
+    "annotated_c": "/home/yangfp/CAV/C/CAV/annotated/proof_20260626_01145531865_p156_int_to_mini_romank.c"
+  },
+  "summary": {
+    "findings": 11,
+    "errors": 9,
+    "warnings": 2,
+    "groups": {
+      "import_review": 2,
+      "proof_bypass": 9
+    },
+    "categories": {
+      "forbidden_import": 2,
+      "proof_stub": 9
+    },
+    "ok": false
+  },
+  "findings": [
+    {
+      "case": "proof_20260626_01145531865_p156_int_to_mini_romank",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/C/CAV/output/proof_20260626_01145531865_p156_int_to_mini_romank/coq/generated/p156_int_to_mini_romank_proof_manual.v",
+      "line": 202,
+      "snippet": "Proof. Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "proof_20260626_01145531865_p156_int_to_mini_romank",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/C/CAV/output/proof_20260626_01145531865_p156_int_to_mini_romank/coq/generated/p156_int_to_mini_romank_proof_manual.v",
+      "line": 205,
+      "snippet": "Proof. Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "proof_20260626_01145531865_p156_int_to_mini_romank",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/C/CAV/output/proof_20260626_01145531865_p156_int_to_mini_romank/coq/generated/p156_int_to_mini_romank_proof_manual.v",
+      "line": 208,
+      "snippet": "Proof. Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "proof_20260626_01145531865_p156_int_to_mini_romank",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/C/CAV/output/proof_20260626_01145531865_p156_int_to_mini_romank/coq/generated/p156_int_to_mini_romank_proof_manual.v",
+      "line": 211,
+      "snippet": "Proof. Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "proof_20260626_01145531865_p156_int_to_mini_romank",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/C/CAV/output/proof_20260626_01145531865_p156_int_to_mini_romank/coq/generated/p156_int_to_mini_romank_proof_manual.v",
+      "line": 214,
+      "snippet": "Proof. Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "proof_20260626_01145531865_p156_int_to_mini_romank",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/C/CAV/output/proof_20260626_01145531865_p156_int_to_mini_romank/coq/generated/p156_int_to_mini_romank_proof_manual.v",
+      "line": 217,
+      "snippet": "Proof. Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "proof_20260626_01145531865_p156_int_to_mini_romank",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/C/CAV/output/proof_20260626_01145531865_p156_int_to_mini_romank/coq/generated/p156_int_to_mini_romank_proof_manual.v",
+      "line": 220,
+      "snippet": "Proof. Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "proof_20260626_01145531865_p156_int_to_mini_romank",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/C/CAV/output/proof_20260626_01145531865_p156_int_to_mini_romank/coq/generated/p156_int_to_mini_romank_proof_manual.v",
+      "line": 223,
+      "snippet": "Proof. Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "proof_20260626_01145531865_p156_int_to_mini_romank",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/C/CAV/output/proof_20260626_01145531865_p156_int_to_mini_romank/coq/generated/p156_int_to_mini_romank_proof_manual.v",
+      "line": 226,
+      "snippet": "Proof. Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "proof_20260626_01145531865_p156_int_to_mini_romank",
+      "group": "import_review",
+      "category": "forbidden_import",
+      "severity": "warning",
+      "file": "/home/yangfp/CAV/C/CAV/output/proof_20260626_01145531865_p156_int_to_mini_romank/coq/generated/p156_int_to_mini_romank_proof_manual.v",
+      "line": 20,
+      "snippet": "Require Import string_bridge.",
+      "message": "Import `string_bridge` is outside the known QCP/Coq library set; confirm it is not used to smuggle in an assumption."
+    },
+    {
+      "case": "proof_20260626_01145531865_p156_int_to_mini_romank",
+      "group": "import_review",
+      "category": "forbidden_import",
+      "severity": "warning",
+      "file": "/home/yangfp/CAV/C/CAV/output/proof_20260626_01145531865_p156_int_to_mini_romank/coq/generated/p156_int_to_mini_romank_proof_manual.v",
+      "line": 21,
+      "snippet": "Require Import p156_int_to_mini_romank.",
+      "message": "Import `p156_int_to_mini_romank` is outside the known QCP/Coq library set; confirm it is not used to smuggle in an assumption."
+    }
+  ]
+}

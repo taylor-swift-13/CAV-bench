@@ -1,0 +1,21 @@
+未完成。
+
+当前状态：
+- 已按要求读取 repo/QCP skill 与 docs。
+- 已在 [verify_20260720_091358v_p094_skjkasdkd.c](/home/yangfp/CAV/main/CAV-bench/QualifiedCProgramming/QCP_examples/CAV/verify_20260720_091358v_p094_skjkasdkd/verify_20260720_091358v_p094_skjkasdkd.c) 上完成 annotation 调整，并能成功跑通 `symexec`。
+- `deps/p094_skjkasdkd.v`、`p094_skjkasdkd_goal.v`、`p094_skjkasdkd_proof_auto.v` 可以顺序编译。
+- 当前卡在 [p094_skjkasdkd_proof_manual.v](/home/yangfp/CAV/main/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260720_091358v_p094_skjkasdkd/p094_skjkasdkd_proof_manual.v) 的 manual witness 重建，尚未让 `goal_check.v` 编译通过。
+
+具体 blocker：
+- 去掉内层 invariant 里的 `x <= INT_MAX` 后，`entail_wit_2` 变简单了，但 `safety_wit_10/11` 失去原先可直接利用的上界信息。
+- 现在需要一个稳健证明，把 `IntArray.full` 或局部 `# Int |-> x` 的存储语义转成 `x <= INT_MAX` 这类纯事实，再统一喂给 `safety_wit_10/11` 与可能的后续 entailment witness。
+- 我已经确认这不是 `contract_program_mismatch_blocker`；是 Coq 证明层面的未完成状态。
+
+当前已写入的临时参考：
+- 旧版生成文件备份在 `SeparationLogic/examples/CAV/verify_20260720_091358v_p094_skjkasdkd/.tmp/regenerated_3/`
+
+如果继续，下一步应当是：
+1. 先在 `proof_manual.v` 中稳定证明一个“`# Int |-> x` 推出 `x` 在 int 有界范围内”的可复用引理，或把它内联到 `safety_wit_10/11`。
+2. 视情况决定是否恢复 `x <= INT_MAX` invariant，并改为证明 `entail_wit_2` 的数组元素上界。
+3. 顺序重编 `proof_manual.v` 与 `goal_check.v`，直到所有 witness 补齐。
+4. 通过后再写 `logs/issues.md`、`logs/metrics.md`，并做最终清理。

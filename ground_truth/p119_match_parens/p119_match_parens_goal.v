@@ -25,111 +25,51 @@ From SimpleC.EE.QCP_demos_LLM Require Import char_array_strategy_proof.
 (*----- Function p119_match_parens -----*)
 
 Definition p119_match_parens_safety_wit_1 := 
-forall (s2_pre: Z) (s1_pre: Z) (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z)) ,
-  “ (0 <= len1) ” 
-  &&  “ (len1 < INT_MAX) ” 
-  &&  “ (0 <= len2) ” 
-  &&  “ (len2 < INT_MAX) ” 
-  &&  “ ((len1 + len2 ) < INT_MAX) ” 
-  &&  “ ((Zlength (l1)) = len1) ” 
-  &&  “ ((Zlength (l2)) = len2) ” 
-  &&  “ (problem_119_pre l1 l2 ) ” 
-  &&  “ (ascii_range l1 ) ” 
-  &&  “ (ascii_range l2 ) ” 
-  &&  “ forall (k: Z) , (((0 <= k) /\ (k < len1)) -> ((Znth (k) (l1) (0)) <> 0)) ” 
-  &&  “ forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < len2)) -> ((Znth (k_2) (l2) (0)) <> 0)) ”
-  &&  ((( &( "count" ) )) # Int  |->_)
+forall (s2_pre: Z) (s1_pre: Z) (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z)) (PreH1 : (0 <= len1)) (PreH2 : (len1 < INT_MAX)) (PreH3 : (0 <= len2)) (PreH4 : (len2 < INT_MAX)) (PreH5 : ((len1 + len2 ) < INT_MAX)) (PreH6 : ((Zlength (l1)) = len1)) (PreH7 : ((Zlength (l2)) = len2)) (PreH8 : (problem_119_pre l1 l2 )) (PreH9 : (ascii_range l1 )) (PreH10 : (ascii_range l2 )) (PreH11 : forall (k: Z) , (((0 <= k) /\ (k < len1)) -> ((Znth (k) (l1) (0)) <> 0))) (PreH12 : forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < len2)) -> ((Znth (k_2) (l2) (0)) <> 0))) ,
+  ((( &( "count" ) )) # Int  |->_)
   **  ((( &( "i" ) )) # Int  |->_)
-  **  ((( &( "s2" ) )) # Ptr  |-> s2_pre)
   **  ((( &( "s1" ) )) # Ptr  |-> s1_pre)
-  **  (CharArray.full s1_pre (len1 + 1 ) (app (l1) ((cons (0) (nil)))) )
-  **  (CharArray.full s2_pre (len2 + 1 ) (app (l2) ((cons (0) (nil)))) )
+  **  ((( &( "s2" ) )) # Ptr  |-> s2_pre)
+  **  (CharArray.full s1_pre (len1 + 1 ) (app (l1) ((cons (0) ((@nil Z))))) )
+  **  (CharArray.full s2_pre (len2 + 1 ) (app (l2) ((cons (0) ((@nil Z))))) )
 |--
   “ (0 <= INT_MAX) ” 
   &&  “ ((INT_MIN) <= 0) ”
 .
 
 Definition p119_match_parens_safety_wit_2 := 
-forall (s2_pre: Z) (s1_pre: Z) (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z)) ,
-  “ (0 <= len1) ” 
-  &&  “ (len1 < INT_MAX) ” 
-  &&  “ (0 <= len2) ” 
-  &&  “ (len2 < INT_MAX) ” 
-  &&  “ ((len1 + len2 ) < INT_MAX) ” 
-  &&  “ ((Zlength (l1)) = len1) ” 
-  &&  “ ((Zlength (l2)) = len2) ” 
-  &&  “ (problem_119_pre l1 l2 ) ” 
-  &&  “ (ascii_range l1 ) ” 
-  &&  “ (ascii_range l2 ) ” 
-  &&  “ forall (k: Z) , (((0 <= k) /\ (k < len1)) -> ((Znth (k) (l1) (0)) <> 0)) ” 
-  &&  “ forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < len2)) -> ((Znth (k_2) (l2) (0)) <> 0)) ”
-  &&  ((( &( "can" ) )) # Int  |->_)
+forall (s2_pre: Z) (s1_pre: Z) (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z)) (PreH1 : (0 <= len1)) (PreH2 : (len1 < INT_MAX)) (PreH3 : (0 <= len2)) (PreH4 : (len2 < INT_MAX)) (PreH5 : ((len1 + len2 ) < INT_MAX)) (PreH6 : ((Zlength (l1)) = len1)) (PreH7 : ((Zlength (l2)) = len2)) (PreH8 : (problem_119_pre l1 l2 )) (PreH9 : (ascii_range l1 )) (PreH10 : (ascii_range l2 )) (PreH11 : forall (k: Z) , (((0 <= k) /\ (k < len1)) -> ((Znth (k) (l1) (0)) <> 0))) (PreH12 : forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < len2)) -> ((Znth (k_2) (l2) (0)) <> 0))) ,
+  ((( &( "can" ) )) # Int  |->_)
   **  ((( &( "count" ) )) # Int  |-> 0)
   **  ((( &( "i" ) )) # Int  |->_)
-  **  ((( &( "s2" ) )) # Ptr  |-> s2_pre)
   **  ((( &( "s1" ) )) # Ptr  |-> s1_pre)
-  **  (CharArray.full s1_pre (len1 + 1 ) (app (l1) ((cons (0) (nil)))) )
-  **  (CharArray.full s2_pre (len2 + 1 ) (app (l2) ((cons (0) (nil)))) )
+  **  ((( &( "s2" ) )) # Ptr  |-> s2_pre)
+  **  (CharArray.full s1_pre (len1 + 1 ) (app (l1) ((cons (0) ((@nil Z))))) )
+  **  (CharArray.full s2_pre (len2 + 1 ) (app (l2) ((cons (0) ((@nil Z))))) )
 |--
   “ (1 <= INT_MAX) ” 
   &&  “ ((INT_MIN) <= 1) ”
 .
 
 Definition p119_match_parens_safety_wit_3 := 
-forall (s2_pre: Z) (s1_pre: Z) (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z)) (retval: Z) (retval_2: Z) ,
-  “ (retval_2 = len2) ” 
-  &&  “ forall (k: Z) , (((0 <= k) /\ (k < len2)) -> ((Znth (k) (l2) (0)) <> 0)) ” 
-  &&  “ (0 <= (len1 + 1 )) ” 
-  &&  “ (retval = len1) ” 
-  &&  “ forall (k: Z) , (((0 <= k) /\ (k < len1)) -> ((Znth (k) (l1) (0)) <> 0)) ” 
-  &&  “ (0 <= (len2 + 1 )) ” 
-  &&  “ (0 <= len1) ” 
-  &&  “ (len1 < INT_MAX) ” 
-  &&  “ (0 <= len2) ” 
-  &&  “ (len2 < INT_MAX) ” 
-  &&  “ ((len1 + len2 ) < INT_MAX) ” 
-  &&  “ ((Zlength (l1)) = len1) ” 
-  &&  “ ((Zlength (l2)) = len2) ” 
-  &&  “ (problem_119_pre l1 l2 ) ” 
-  &&  “ (ascii_range l1 ) ” 
-  &&  “ (ascii_range l2 ) ” 
-  &&  “ forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < len1)) -> ((Znth (k_2) (l1) (0)) <> 0)) ” 
-  &&  “ forall (k_3: Z) , (((0 <= k_3) /\ (k_3 < len2)) -> ((Znth (k_3) (l2) (0)) <> 0)) ”
-  &&  (CharArray.full s2_pre (len2 + 1 ) (app (l2) ((cons (0) (nil)))) )
+forall (s2_pre: Z) (s1_pre: Z) (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z)) (retval: Z) (retval_2: Z) (PreH1 : (retval_2 = len2)) (PreH2 : forall (k: Z) , (((0 <= k) /\ (k < len2)) -> ((Znth (k) (l2) (0)) <> 0))) (PreH3 : (0 <= (len1 + 1 ))) (PreH4 : (retval = len1)) (PreH5 : forall (k: Z) , (((0 <= k) /\ (k < len1)) -> ((Znth (k) (l1) (0)) <> 0))) (PreH6 : (0 <= (len2 + 1 ))) (PreH7 : (0 <= len1)) (PreH8 : (len1 < INT_MAX)) (PreH9 : (0 <= len2)) (PreH10 : (len2 < INT_MAX)) (PreH11 : ((len1 + len2 ) < INT_MAX)) (PreH12 : ((Zlength (l1)) = len1)) (PreH13 : ((Zlength (l2)) = len2)) (PreH14 : (problem_119_pre l1 l2 )) (PreH15 : (ascii_range l1 )) (PreH16 : (ascii_range l2 )) (PreH17 : forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < len1)) -> ((Znth (k_2) (l1) (0)) <> 0))) (PreH18 : forall (k_3: Z) , (((0 <= k_3) /\ (k_3 < len2)) -> ((Znth (k_3) (l2) (0)) <> 0))) ,
+  (CharArray.full s2_pre (len2 + 1 ) (app (l2) ((cons (0) ((@nil Z))))) )
   **  ((( &( "n2" ) )) # Int  |-> retval_2)
-  **  (CharArray.full s1_pre (len1 + 1 ) (app (l1) ((cons (0) (nil)))) )
+  **  (CharArray.full s1_pre (len1 + 1 ) (app (l1) ((cons (0) ((@nil Z))))) )
   **  ((( &( "n1" ) )) # Int  |-> retval)
   **  ((( &( "can" ) )) # Int  |-> 1)
   **  ((( &( "count" ) )) # Int  |-> 0)
   **  ((( &( "i" ) )) # Int  |->_)
-  **  ((( &( "s2" ) )) # Ptr  |-> s2_pre)
   **  ((( &( "s1" ) )) # Ptr  |-> s1_pre)
+  **  ((( &( "s2" ) )) # Ptr  |-> s2_pre)
 |--
   “ (0 <= INT_MAX) ” 
   &&  “ ((INT_MIN) <= 0) ”
 .
 
 Definition p119_match_parens_safety_wit_4 := 
-forall (s2_pre: Z) (s1_pre: Z) (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z)) (can: Z) (count: Z) (i: Z) ,
-  “ (0 <= (len2 + 1 )) ” 
-  &&  “ (i < len1) ” 
-  &&  “ (0 <= len1) ” 
-  &&  “ (len1 < INT_MAX) ” 
-  &&  “ (0 <= len2) ” 
-  &&  “ (len2 < INT_MAX) ” 
-  &&  “ ((len1 + len2 ) < INT_MAX) ” 
-  &&  “ ((Zlength (l1)) = len1) ” 
-  &&  “ ((Zlength (l2)) = len2) ” 
-  &&  “ (problem_119_pre l1 l2 ) ” 
-  &&  “ (ascii_range l1 ) ” 
-  &&  “ (ascii_range l2 ) ” 
-  &&  “ (0 <= i) ” 
-  &&  “ (i <= len1) ” 
-  &&  “ ((-i) <= count) ” 
-  &&  “ (count <= i) ” 
-  &&  “ (count = (paren_level_upto (i) ((app (l1) (l2))))) ” 
-  &&  “ (can = (paren_good_prefix_flag (i) ((app (l1) (l2))))) ”
-  &&  (CharArray.full s1_pre (len1 + 1 ) (app (l1) ((cons (0) (nil)))) )
+forall (s2_pre: Z) (s1_pre: Z) (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z)) (can: Z) (count: Z) (i: Z) (PreH1 : (0 <= (len2 + 1 ))) (PreH2 : (i < len1)) (PreH3 : (0 <= len1)) (PreH4 : (len1 < INT_MAX)) (PreH5 : (0 <= len2)) (PreH6 : (len2 < INT_MAX)) (PreH7 : ((len1 + len2 ) < INT_MAX)) (PreH8 : ((Zlength (l1)) = len1)) (PreH9 : ((Zlength (l2)) = len2)) (PreH10 : (problem_119_pre l1 l2 )) (PreH11 : (ascii_range l1 )) (PreH12 : (ascii_range l2 )) (PreH13 : (0 <= i)) (PreH14 : (i <= len1)) (PreH15 : ((-i) <= count)) (PreH16 : (count <= i)) (PreH17 : (count = (paren_level_upto (i) ((app (l1) (l2)))))) (PreH18 : (can = (paren_good_prefix_flag (i) ((app (l1) (l2)))))) ,
+  (CharArray.full s1_pre (len1 + 1 ) (app (l1) ((cons (0) ((@nil Z))))) )
   **  ((( &( "s1" ) )) # Ptr  |-> s1_pre)
   **  ((( &( "s2" ) )) # Ptr  |-> s2_pre)
   **  ((( &( "n1" ) )) # Int  |-> len1)
@@ -137,34 +77,15 @@ forall (s2_pre: Z) (s1_pre: Z) (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "count" ) )) # Int  |-> count)
   **  ((( &( "can" ) )) # Int  |-> can)
-  **  (CharArray.full s2_pre (len2 + 1 ) (app (l2) ((cons (0) (nil)))) )
+  **  (CharArray.full s2_pre (len2 + 1 ) (app (l2) ((cons (0) ((@nil Z))))) )
 |--
   “ (40 <= INT_MAX) ” 
   &&  “ ((INT_MIN) <= 40) ”
 .
 
 Definition p119_match_parens_safety_wit_5 := 
-forall (s2_pre: Z) (s1_pre: Z) (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z)) (can: Z) (count: Z) (i: Z) ,
-  “ ((Znth i (app (l1) ((cons (0) (nil)))) 0) = 40) ” 
-  &&  “ (0 <= (len2 + 1 )) ” 
-  &&  “ (i < len1) ” 
-  &&  “ (0 <= len1) ” 
-  &&  “ (len1 < INT_MAX) ” 
-  &&  “ (0 <= len2) ” 
-  &&  “ (len2 < INT_MAX) ” 
-  &&  “ ((len1 + len2 ) < INT_MAX) ” 
-  &&  “ ((Zlength (l1)) = len1) ” 
-  &&  “ ((Zlength (l2)) = len2) ” 
-  &&  “ (problem_119_pre l1 l2 ) ” 
-  &&  “ (ascii_range l1 ) ” 
-  &&  “ (ascii_range l2 ) ” 
-  &&  “ (0 <= i) ” 
-  &&  “ (i <= len1) ” 
-  &&  “ ((-i) <= count) ” 
-  &&  “ (count <= i) ” 
-  &&  “ (count = (paren_level_upto (i) ((app (l1) (l2))))) ” 
-  &&  “ (can = (paren_good_prefix_flag (i) ((app (l1) (l2))))) ”
-  &&  (CharArray.full s1_pre (len1 + 1 ) (app (l1) ((cons (0) (nil)))) )
+forall (s2_pre: Z) (s1_pre: Z) (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z)) (can: Z) (count: Z) (i: Z) (PreH1 : ((Znth i (app (l1) ((cons (0) ((@nil Z))))) 0) = 40)) (PreH2 : (0 <= (len2 + 1 ))) (PreH3 : (i < len1)) (PreH4 : (0 <= len1)) (PreH5 : (len1 < INT_MAX)) (PreH6 : (0 <= len2)) (PreH7 : (len2 < INT_MAX)) (PreH8 : ((len1 + len2 ) < INT_MAX)) (PreH9 : ((Zlength (l1)) = len1)) (PreH10 : ((Zlength (l2)) = len2)) (PreH11 : (problem_119_pre l1 l2 )) (PreH12 : (ascii_range l1 )) (PreH13 : (ascii_range l2 )) (PreH14 : (0 <= i)) (PreH15 : (i <= len1)) (PreH16 : ((-i) <= count)) (PreH17 : (count <= i)) (PreH18 : (count = (paren_level_upto (i) ((app (l1) (l2)))))) (PreH19 : (can = (paren_good_prefix_flag (i) ((app (l1) (l2)))))) ,
+  (CharArray.full s1_pre (len1 + 1 ) (app (l1) ((cons (0) ((@nil Z))))) )
   **  ((( &( "s1" ) )) # Ptr  |-> s1_pre)
   **  ((( &( "s2" ) )) # Ptr  |-> s2_pre)
   **  ((( &( "n1" ) )) # Int  |-> len1)
@@ -172,34 +93,15 @@ forall (s2_pre: Z) (s1_pre: Z) (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "count" ) )) # Int  |-> count)
   **  ((( &( "can" ) )) # Int  |-> can)
-  **  (CharArray.full s2_pre (len2 + 1 ) (app (l2) ((cons (0) (nil)))) )
+  **  (CharArray.full s2_pre (len2 + 1 ) (app (l2) ((cons (0) ((@nil Z))))) )
 |--
   “ ((count + 1 ) <= INT_MAX) ” 
   &&  “ ((INT_MIN) <= (count + 1 )) ”
 .
 
 Definition p119_match_parens_safety_wit_6 := 
-forall (s2_pre: Z) (s1_pre: Z) (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z)) (can: Z) (count: Z) (i: Z) ,
-  “ ((Znth i (app (l1) ((cons (0) (nil)))) 0) = 40) ” 
-  &&  “ (0 <= (len2 + 1 )) ” 
-  &&  “ (i < len1) ” 
-  &&  “ (0 <= len1) ” 
-  &&  “ (len1 < INT_MAX) ” 
-  &&  “ (0 <= len2) ” 
-  &&  “ (len2 < INT_MAX) ” 
-  &&  “ ((len1 + len2 ) < INT_MAX) ” 
-  &&  “ ((Zlength (l1)) = len1) ” 
-  &&  “ ((Zlength (l2)) = len2) ” 
-  &&  “ (problem_119_pre l1 l2 ) ” 
-  &&  “ (ascii_range l1 ) ” 
-  &&  “ (ascii_range l2 ) ” 
-  &&  “ (0 <= i) ” 
-  &&  “ (i <= len1) ” 
-  &&  “ ((-i) <= count) ” 
-  &&  “ (count <= i) ” 
-  &&  “ (count = (paren_level_upto (i) ((app (l1) (l2))))) ” 
-  &&  “ (can = (paren_good_prefix_flag (i) ((app (l1) (l2))))) ”
-  &&  (CharArray.full s1_pre (len1 + 1 ) (app (l1) ((cons (0) (nil)))) )
+forall (s2_pre: Z) (s1_pre: Z) (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z)) (can: Z) (count: Z) (i: Z) (PreH1 : ((Znth i (app (l1) ((cons (0) ((@nil Z))))) 0) = 40)) (PreH2 : (0 <= (len2 + 1 ))) (PreH3 : (i < len1)) (PreH4 : (0 <= len1)) (PreH5 : (len1 < INT_MAX)) (PreH6 : (0 <= len2)) (PreH7 : (len2 < INT_MAX)) (PreH8 : ((len1 + len2 ) < INT_MAX)) (PreH9 : ((Zlength (l1)) = len1)) (PreH10 : ((Zlength (l2)) = len2)) (PreH11 : (problem_119_pre l1 l2 )) (PreH12 : (ascii_range l1 )) (PreH13 : (ascii_range l2 )) (PreH14 : (0 <= i)) (PreH15 : (i <= len1)) (PreH16 : ((-i) <= count)) (PreH17 : (count <= i)) (PreH18 : (count = (paren_level_upto (i) ((app (l1) (l2)))))) (PreH19 : (can = (paren_good_prefix_flag (i) ((app (l1) (l2)))))) ,
+  (CharArray.full s1_pre (len1 + 1 ) (app (l1) ((cons (0) ((@nil Z))))) )
   **  ((( &( "s1" ) )) # Ptr  |-> s1_pre)
   **  ((( &( "s2" ) )) # Ptr  |-> s2_pre)
   **  ((( &( "n1" ) )) # Int  |-> len1)
@@ -207,34 +109,15 @@ forall (s2_pre: Z) (s1_pre: Z) (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "count" ) )) # Int  |-> count)
   **  ((( &( "can" ) )) # Int  |-> can)
-  **  (CharArray.full s2_pre (len2 + 1 ) (app (l2) ((cons (0) (nil)))) )
+  **  (CharArray.full s2_pre (len2 + 1 ) (app (l2) ((cons (0) ((@nil Z))))) )
 |--
   “ (1 <= INT_MAX) ” 
   &&  “ ((INT_MIN) <= 1) ”
 .
 
 Definition p119_match_parens_safety_wit_7 := 
-forall (s2_pre: Z) (s1_pre: Z) (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z)) (can: Z) (count: Z) (i: Z) ,
-  “ ((Znth i (app (l1) ((cons (0) (nil)))) 0) <> 40) ” 
-  &&  “ (0 <= (len2 + 1 )) ” 
-  &&  “ (i < len1) ” 
-  &&  “ (0 <= len1) ” 
-  &&  “ (len1 < INT_MAX) ” 
-  &&  “ (0 <= len2) ” 
-  &&  “ (len2 < INT_MAX) ” 
-  &&  “ ((len1 + len2 ) < INT_MAX) ” 
-  &&  “ ((Zlength (l1)) = len1) ” 
-  &&  “ ((Zlength (l2)) = len2) ” 
-  &&  “ (problem_119_pre l1 l2 ) ” 
-  &&  “ (ascii_range l1 ) ” 
-  &&  “ (ascii_range l2 ) ” 
-  &&  “ (0 <= i) ” 
-  &&  “ (i <= len1) ” 
-  &&  “ ((-i) <= count) ” 
-  &&  “ (count <= i) ” 
-  &&  “ (count = (paren_level_upto (i) ((app (l1) (l2))))) ” 
-  &&  “ (can = (paren_good_prefix_flag (i) ((app (l1) (l2))))) ”
-  &&  (CharArray.full s1_pre (len1 + 1 ) (app (l1) ((cons (0) (nil)))) )
+forall (s2_pre: Z) (s1_pre: Z) (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z)) (can: Z) (count: Z) (i: Z) (PreH1 : ((Znth i (app (l1) ((cons (0) ((@nil Z))))) 0) <> 40)) (PreH2 : (0 <= (len2 + 1 ))) (PreH3 : (i < len1)) (PreH4 : (0 <= len1)) (PreH5 : (len1 < INT_MAX)) (PreH6 : (0 <= len2)) (PreH7 : (len2 < INT_MAX)) (PreH8 : ((len1 + len2 ) < INT_MAX)) (PreH9 : ((Zlength (l1)) = len1)) (PreH10 : ((Zlength (l2)) = len2)) (PreH11 : (problem_119_pre l1 l2 )) (PreH12 : (ascii_range l1 )) (PreH13 : (ascii_range l2 )) (PreH14 : (0 <= i)) (PreH15 : (i <= len1)) (PreH16 : ((-i) <= count)) (PreH17 : (count <= i)) (PreH18 : (count = (paren_level_upto (i) ((app (l1) (l2)))))) (PreH19 : (can = (paren_good_prefix_flag (i) ((app (l1) (l2)))))) ,
+  (CharArray.full s1_pre (len1 + 1 ) (app (l1) ((cons (0) ((@nil Z))))) )
   **  ((( &( "s1" ) )) # Ptr  |-> s1_pre)
   **  ((( &( "s2" ) )) # Ptr  |-> s2_pre)
   **  ((( &( "n1" ) )) # Int  |-> len1)
@@ -242,35 +125,15 @@ forall (s2_pre: Z) (s1_pre: Z) (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "count" ) )) # Int  |-> count)
   **  ((( &( "can" ) )) # Int  |-> can)
-  **  (CharArray.full s2_pre (len2 + 1 ) (app (l2) ((cons (0) (nil)))) )
+  **  (CharArray.full s2_pre (len2 + 1 ) (app (l2) ((cons (0) ((@nil Z))))) )
 |--
   “ (41 <= INT_MAX) ” 
   &&  “ ((INT_MIN) <= 41) ”
 .
 
 Definition p119_match_parens_safety_wit_8 := 
-forall (s2_pre: Z) (s1_pre: Z) (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z)) (can: Z) (count: Z) (i: Z) ,
-  “ ((Znth i (app (l1) ((cons (0) (nil)))) 0) = 41) ” 
-  &&  “ ((Znth i (app (l1) ((cons (0) (nil)))) 0) <> 40) ” 
-  &&  “ (0 <= (len2 + 1 )) ” 
-  &&  “ (i < len1) ” 
-  &&  “ (0 <= len1) ” 
-  &&  “ (len1 < INT_MAX) ” 
-  &&  “ (0 <= len2) ” 
-  &&  “ (len2 < INT_MAX) ” 
-  &&  “ ((len1 + len2 ) < INT_MAX) ” 
-  &&  “ ((Zlength (l1)) = len1) ” 
-  &&  “ ((Zlength (l2)) = len2) ” 
-  &&  “ (problem_119_pre l1 l2 ) ” 
-  &&  “ (ascii_range l1 ) ” 
-  &&  “ (ascii_range l2 ) ” 
-  &&  “ (0 <= i) ” 
-  &&  “ (i <= len1) ” 
-  &&  “ ((-i) <= count) ” 
-  &&  “ (count <= i) ” 
-  &&  “ (count = (paren_level_upto (i) ((app (l1) (l2))))) ” 
-  &&  “ (can = (paren_good_prefix_flag (i) ((app (l1) (l2))))) ”
-  &&  (CharArray.full s1_pre (len1 + 1 ) (app (l1) ((cons (0) (nil)))) )
+forall (s2_pre: Z) (s1_pre: Z) (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z)) (can: Z) (count: Z) (i: Z) (PreH1 : ((Znth i (app (l1) ((cons (0) ((@nil Z))))) 0) = 41)) (PreH2 : ((Znth i (app (l1) ((cons (0) ((@nil Z))))) 0) <> 40)) (PreH3 : (0 <= (len2 + 1 ))) (PreH4 : (i < len1)) (PreH5 : (0 <= len1)) (PreH6 : (len1 < INT_MAX)) (PreH7 : (0 <= len2)) (PreH8 : (len2 < INT_MAX)) (PreH9 : ((len1 + len2 ) < INT_MAX)) (PreH10 : ((Zlength (l1)) = len1)) (PreH11 : ((Zlength (l2)) = len2)) (PreH12 : (problem_119_pre l1 l2 )) (PreH13 : (ascii_range l1 )) (PreH14 : (ascii_range l2 )) (PreH15 : (0 <= i)) (PreH16 : (i <= len1)) (PreH17 : ((-i) <= count)) (PreH18 : (count <= i)) (PreH19 : (count = (paren_level_upto (i) ((app (l1) (l2)))))) (PreH20 : (can = (paren_good_prefix_flag (i) ((app (l1) (l2)))))) ,
+  (CharArray.full s1_pre (len1 + 1 ) (app (l1) ((cons (0) ((@nil Z))))) )
   **  ((( &( "s1" ) )) # Ptr  |-> s1_pre)
   **  ((( &( "s2" ) )) # Ptr  |-> s2_pre)
   **  ((( &( "n1" ) )) # Int  |-> len1)
@@ -278,35 +141,15 @@ forall (s2_pre: Z) (s1_pre: Z) (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "count" ) )) # Int  |-> count)
   **  ((( &( "can" ) )) # Int  |-> can)
-  **  (CharArray.full s2_pre (len2 + 1 ) (app (l2) ((cons (0) (nil)))) )
+  **  (CharArray.full s2_pre (len2 + 1 ) (app (l2) ((cons (0) ((@nil Z))))) )
 |--
   “ ((count - 1 ) <= INT_MAX) ” 
   &&  “ ((INT_MIN) <= (count - 1 )) ”
 .
 
 Definition p119_match_parens_safety_wit_9 := 
-forall (s2_pre: Z) (s1_pre: Z) (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z)) (can: Z) (count: Z) (i: Z) ,
-  “ ((Znth i (app (l1) ((cons (0) (nil)))) 0) = 41) ” 
-  &&  “ ((Znth i (app (l1) ((cons (0) (nil)))) 0) <> 40) ” 
-  &&  “ (0 <= (len2 + 1 )) ” 
-  &&  “ (i < len1) ” 
-  &&  “ (0 <= len1) ” 
-  &&  “ (len1 < INT_MAX) ” 
-  &&  “ (0 <= len2) ” 
-  &&  “ (len2 < INT_MAX) ” 
-  &&  “ ((len1 + len2 ) < INT_MAX) ” 
-  &&  “ ((Zlength (l1)) = len1) ” 
-  &&  “ ((Zlength (l2)) = len2) ” 
-  &&  “ (problem_119_pre l1 l2 ) ” 
-  &&  “ (ascii_range l1 ) ” 
-  &&  “ (ascii_range l2 ) ” 
-  &&  “ (0 <= i) ” 
-  &&  “ (i <= len1) ” 
-  &&  “ ((-i) <= count) ” 
-  &&  “ (count <= i) ” 
-  &&  “ (count = (paren_level_upto (i) ((app (l1) (l2))))) ” 
-  &&  “ (can = (paren_good_prefix_flag (i) ((app (l1) (l2))))) ”
-  &&  (CharArray.full s1_pre (len1 + 1 ) (app (l1) ((cons (0) (nil)))) )
+forall (s2_pre: Z) (s1_pre: Z) (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z)) (can: Z) (count: Z) (i: Z) (PreH1 : ((Znth i (app (l1) ((cons (0) ((@nil Z))))) 0) = 41)) (PreH2 : ((Znth i (app (l1) ((cons (0) ((@nil Z))))) 0) <> 40)) (PreH3 : (0 <= (len2 + 1 ))) (PreH4 : (i < len1)) (PreH5 : (0 <= len1)) (PreH6 : (len1 < INT_MAX)) (PreH7 : (0 <= len2)) (PreH8 : (len2 < INT_MAX)) (PreH9 : ((len1 + len2 ) < INT_MAX)) (PreH10 : ((Zlength (l1)) = len1)) (PreH11 : ((Zlength (l2)) = len2)) (PreH12 : (problem_119_pre l1 l2 )) (PreH13 : (ascii_range l1 )) (PreH14 : (ascii_range l2 )) (PreH15 : (0 <= i)) (PreH16 : (i <= len1)) (PreH17 : ((-i) <= count)) (PreH18 : (count <= i)) (PreH19 : (count = (paren_level_upto (i) ((app (l1) (l2)))))) (PreH20 : (can = (paren_good_prefix_flag (i) ((app (l1) (l2)))))) ,
+  (CharArray.full s1_pre (len1 + 1 ) (app (l1) ((cons (0) ((@nil Z))))) )
   **  ((( &( "s1" ) )) # Ptr  |-> s1_pre)
   **  ((( &( "s2" ) )) # Ptr  |-> s2_pre)
   **  ((( &( "n1" ) )) # Int  |-> len1)
@@ -314,71 +157,31 @@ forall (s2_pre: Z) (s1_pre: Z) (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "count" ) )) # Int  |-> count)
   **  ((( &( "can" ) )) # Int  |-> can)
-  **  (CharArray.full s2_pre (len2 + 1 ) (app (l2) ((cons (0) (nil)))) )
+  **  (CharArray.full s2_pre (len2 + 1 ) (app (l2) ((cons (0) ((@nil Z))))) )
 |--
   “ (1 <= INT_MAX) ” 
   &&  “ ((INT_MIN) <= 1) ”
 .
 
 Definition p119_match_parens_safety_wit_10 := 
-forall (s2_pre: Z) (s1_pre: Z) (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z)) (can: Z) (count: Z) (i: Z) ,
-  “ ((Znth i (app (l1) ((cons (0) (nil)))) 0) <> 41) ” 
-  &&  “ ((Znth i (app (l1) ((cons (0) (nil)))) 0) <> 40) ” 
-  &&  “ (0 <= (len2 + 1 )) ” 
-  &&  “ (i < len1) ” 
-  &&  “ (0 <= len1) ” 
-  &&  “ (len1 < INT_MAX) ” 
-  &&  “ (0 <= len2) ” 
-  &&  “ (len2 < INT_MAX) ” 
-  &&  “ ((len1 + len2 ) < INT_MAX) ” 
-  &&  “ ((Zlength (l1)) = len1) ” 
-  &&  “ ((Zlength (l2)) = len2) ” 
-  &&  “ (problem_119_pre l1 l2 ) ” 
-  &&  “ (ascii_range l1 ) ” 
-  &&  “ (ascii_range l2 ) ” 
-  &&  “ (0 <= i) ” 
-  &&  “ (i <= len1) ” 
-  &&  “ ((-i) <= count) ” 
-  &&  “ (count <= i) ” 
-  &&  “ (count = (paren_level_upto (i) ((app (l1) (l2))))) ” 
-  &&  “ (can = (paren_good_prefix_flag (i) ((app (l1) (l2))))) ”
-  &&  (CharArray.full s1_pre (len1 + 1 ) (app (l1) ((cons (0) (nil)))) )
+forall (s2_pre: Z) (s1_pre: Z) (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z)) (can: Z) (count: Z) (i: Z) (PreH1 : ((Znth i (app (l1) ((cons (0) ((@nil Z))))) 0) = 40)) (PreH2 : (0 <= (len2 + 1 ))) (PreH3 : (i < len1)) (PreH4 : (0 <= len1)) (PreH5 : (len1 < INT_MAX)) (PreH6 : (0 <= len2)) (PreH7 : (len2 < INT_MAX)) (PreH8 : ((len1 + len2 ) < INT_MAX)) (PreH9 : ((Zlength (l1)) = len1)) (PreH10 : ((Zlength (l2)) = len2)) (PreH11 : (problem_119_pre l1 l2 )) (PreH12 : (ascii_range l1 )) (PreH13 : (ascii_range l2 )) (PreH14 : (0 <= i)) (PreH15 : (i <= len1)) (PreH16 : ((-i) <= count)) (PreH17 : (count <= i)) (PreH18 : (count = (paren_level_upto (i) ((app (l1) (l2)))))) (PreH19 : (can = (paren_good_prefix_flag (i) ((app (l1) (l2)))))) ,
+  (CharArray.full s1_pre (len1 + 1 ) (app (l1) ((cons (0) ((@nil Z))))) )
   **  ((( &( "s1" ) )) # Ptr  |-> s1_pre)
   **  ((( &( "s2" ) )) # Ptr  |-> s2_pre)
   **  ((( &( "n1" ) )) # Int  |-> len1)
   **  ((( &( "n2" ) )) # Int  |-> len2)
   **  ((( &( "i" ) )) # Int  |-> i)
-  **  ((( &( "count" ) )) # Int  |-> count)
+  **  ((( &( "count" ) )) # Int  |-> (count + 1 ))
   **  ((( &( "can" ) )) # Int  |-> can)
-  **  (CharArray.full s2_pre (len2 + 1 ) (app (l2) ((cons (0) (nil)))) )
+  **  (CharArray.full s2_pre (len2 + 1 ) (app (l2) ((cons (0) ((@nil Z))))) )
 |--
   “ (0 <= INT_MAX) ” 
   &&  “ ((INT_MIN) <= 0) ”
 .
 
 Definition p119_match_parens_safety_wit_11 := 
-forall (s2_pre: Z) (s1_pre: Z) (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z)) (can: Z) (count: Z) (i: Z) ,
-  “ ((Znth i (app (l1) ((cons (0) (nil)))) 0) = 41) ” 
-  &&  “ ((Znth i (app (l1) ((cons (0) (nil)))) 0) <> 40) ” 
-  &&  “ (0 <= (len2 + 1 )) ” 
-  &&  “ (i < len1) ” 
-  &&  “ (0 <= len1) ” 
-  &&  “ (len1 < INT_MAX) ” 
-  &&  “ (0 <= len2) ” 
-  &&  “ (len2 < INT_MAX) ” 
-  &&  “ ((len1 + len2 ) < INT_MAX) ” 
-  &&  “ ((Zlength (l1)) = len1) ” 
-  &&  “ ((Zlength (l2)) = len2) ” 
-  &&  “ (problem_119_pre l1 l2 ) ” 
-  &&  “ (ascii_range l1 ) ” 
-  &&  “ (ascii_range l2 ) ” 
-  &&  “ (0 <= i) ” 
-  &&  “ (i <= len1) ” 
-  &&  “ ((-i) <= count) ” 
-  &&  “ (count <= i) ” 
-  &&  “ (count = (paren_level_upto (i) ((app (l1) (l2))))) ” 
-  &&  “ (can = (paren_good_prefix_flag (i) ((app (l1) (l2))))) ”
-  &&  (CharArray.full s1_pre (len1 + 1 ) (app (l1) ((cons (0) (nil)))) )
+forall (s2_pre: Z) (s1_pre: Z) (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z)) (can: Z) (count: Z) (i: Z) (PreH1 : ((Znth i (app (l1) ((cons (0) ((@nil Z))))) 0) = 41)) (PreH2 : ((Znth i (app (l1) ((cons (0) ((@nil Z))))) 0) <> 40)) (PreH3 : (0 <= (len2 + 1 ))) (PreH4 : (i < len1)) (PreH5 : (0 <= len1)) (PreH6 : (len1 < INT_MAX)) (PreH7 : (0 <= len2)) (PreH8 : (len2 < INT_MAX)) (PreH9 : ((len1 + len2 ) < INT_MAX)) (PreH10 : ((Zlength (l1)) = len1)) (PreH11 : ((Zlength (l2)) = len2)) (PreH12 : (problem_119_pre l1 l2 )) (PreH13 : (ascii_range l1 )) (PreH14 : (ascii_range l2 )) (PreH15 : (0 <= i)) (PreH16 : (i <= len1)) (PreH17 : ((-i) <= count)) (PreH18 : (count <= i)) (PreH19 : (count = (paren_level_upto (i) ((app (l1) (l2)))))) (PreH20 : (can = (paren_good_prefix_flag (i) ((app (l1) (l2)))))) ,
+  (CharArray.full s1_pre (len1 + 1 ) (app (l1) ((cons (0) ((@nil Z))))) )
   **  ((( &( "s1" ) )) # Ptr  |-> s1_pre)
   **  ((( &( "s2" ) )) # Ptr  |-> s2_pre)
   **  ((( &( "n1" ) )) # Int  |-> len1)
@@ -386,70 +189,31 @@ forall (s2_pre: Z) (s1_pre: Z) (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "count" ) )) # Int  |-> (count - 1 ))
   **  ((( &( "can" ) )) # Int  |-> can)
-  **  (CharArray.full s2_pre (len2 + 1 ) (app (l2) ((cons (0) (nil)))) )
+  **  (CharArray.full s2_pre (len2 + 1 ) (app (l2) ((cons (0) ((@nil Z))))) )
 |--
   “ (0 <= INT_MAX) ” 
   &&  “ ((INT_MIN) <= 0) ”
 .
 
 Definition p119_match_parens_safety_wit_12 := 
-forall (s2_pre: Z) (s1_pre: Z) (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z)) (can: Z) (count: Z) (i: Z) ,
-  “ ((Znth i (app (l1) ((cons (0) (nil)))) 0) = 40) ” 
-  &&  “ (0 <= (len2 + 1 )) ” 
-  &&  “ (i < len1) ” 
-  &&  “ (0 <= len1) ” 
-  &&  “ (len1 < INT_MAX) ” 
-  &&  “ (0 <= len2) ” 
-  &&  “ (len2 < INT_MAX) ” 
-  &&  “ ((len1 + len2 ) < INT_MAX) ” 
-  &&  “ ((Zlength (l1)) = len1) ” 
-  &&  “ ((Zlength (l2)) = len2) ” 
-  &&  “ (problem_119_pre l1 l2 ) ” 
-  &&  “ (ascii_range l1 ) ” 
-  &&  “ (ascii_range l2 ) ” 
-  &&  “ (0 <= i) ” 
-  &&  “ (i <= len1) ” 
-  &&  “ ((-i) <= count) ” 
-  &&  “ (count <= i) ” 
-  &&  “ (count = (paren_level_upto (i) ((app (l1) (l2))))) ” 
-  &&  “ (can = (paren_good_prefix_flag (i) ((app (l1) (l2))))) ”
-  &&  (CharArray.full s1_pre (len1 + 1 ) (app (l1) ((cons (0) (nil)))) )
+forall (s2_pre: Z) (s1_pre: Z) (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z)) (can: Z) (count: Z) (i: Z) (PreH1 : ((Znth i (app (l1) ((cons (0) ((@nil Z))))) 0) <> 41)) (PreH2 : ((Znth i (app (l1) ((cons (0) ((@nil Z))))) 0) <> 40)) (PreH3 : (0 <= (len2 + 1 ))) (PreH4 : (i < len1)) (PreH5 : (0 <= len1)) (PreH6 : (len1 < INT_MAX)) (PreH7 : (0 <= len2)) (PreH8 : (len2 < INT_MAX)) (PreH9 : ((len1 + len2 ) < INT_MAX)) (PreH10 : ((Zlength (l1)) = len1)) (PreH11 : ((Zlength (l2)) = len2)) (PreH12 : (problem_119_pre l1 l2 )) (PreH13 : (ascii_range l1 )) (PreH14 : (ascii_range l2 )) (PreH15 : (0 <= i)) (PreH16 : (i <= len1)) (PreH17 : ((-i) <= count)) (PreH18 : (count <= i)) (PreH19 : (count = (paren_level_upto (i) ((app (l1) (l2)))))) (PreH20 : (can = (paren_good_prefix_flag (i) ((app (l1) (l2)))))) ,
+  (CharArray.full s1_pre (len1 + 1 ) (app (l1) ((cons (0) ((@nil Z))))) )
   **  ((( &( "s1" ) )) # Ptr  |-> s1_pre)
   **  ((( &( "s2" ) )) # Ptr  |-> s2_pre)
   **  ((( &( "n1" ) )) # Int  |-> len1)
   **  ((( &( "n2" ) )) # Int  |-> len2)
   **  ((( &( "i" ) )) # Int  |-> i)
-  **  ((( &( "count" ) )) # Int  |-> (count + 1 ))
+  **  ((( &( "count" ) )) # Int  |-> count)
   **  ((( &( "can" ) )) # Int  |-> can)
-  **  (CharArray.full s2_pre (len2 + 1 ) (app (l2) ((cons (0) (nil)))) )
+  **  (CharArray.full s2_pre (len2 + 1 ) (app (l2) ((cons (0) ((@nil Z))))) )
 |--
   “ (0 <= INT_MAX) ” 
   &&  “ ((INT_MIN) <= 0) ”
 .
 
 Definition p119_match_parens_safety_wit_13 := 
-forall (s2_pre: Z) (s1_pre: Z) (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z)) (can: Z) (count: Z) (i: Z) ,
-  “ ((count + 1 ) < 0) ” 
-  &&  “ ((Znth i (app (l1) ((cons (0) (nil)))) 0) = 40) ” 
-  &&  “ (0 <= (len2 + 1 )) ” 
-  &&  “ (i < len1) ” 
-  &&  “ (0 <= len1) ” 
-  &&  “ (len1 < INT_MAX) ” 
-  &&  “ (0 <= len2) ” 
-  &&  “ (len2 < INT_MAX) ” 
-  &&  “ ((len1 + len2 ) < INT_MAX) ” 
-  &&  “ ((Zlength (l1)) = len1) ” 
-  &&  “ ((Zlength (l2)) = len2) ” 
-  &&  “ (problem_119_pre l1 l2 ) ” 
-  &&  “ (ascii_range l1 ) ” 
-  &&  “ (ascii_range l2 ) ” 
-  &&  “ (0 <= i) ” 
-  &&  “ (i <= len1) ” 
-  &&  “ ((-i) <= count) ” 
-  &&  “ (count <= i) ” 
-  &&  “ (count = (paren_level_upto (i) ((app (l1) (l2))))) ” 
-  &&  “ (can = (paren_good_prefix_flag (i) ((app (l1) (l2))))) ”
-  &&  (CharArray.full s1_pre (len1 + 1 ) (app (l1) ((cons (0) (nil)))) )
+forall (s2_pre: Z) (s1_pre: Z) (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z)) (can: Z) (count: Z) (i: Z) (PreH1 : ((count + 1 ) < 0)) (PreH2 : ((Znth i (app (l1) ((cons (0) ((@nil Z))))) 0) = 40)) (PreH3 : (0 <= (len2 + 1 ))) (PreH4 : (i < len1)) (PreH5 : (0 <= len1)) (PreH6 : (len1 < INT_MAX)) (PreH7 : (0 <= len2)) (PreH8 : (len2 < INT_MAX)) (PreH9 : ((len1 + len2 ) < INT_MAX)) (PreH10 : ((Zlength (l1)) = len1)) (PreH11 : ((Zlength (l2)) = len2)) (PreH12 : (problem_119_pre l1 l2 )) (PreH13 : (ascii_range l1 )) (PreH14 : (ascii_range l2 )) (PreH15 : (0 <= i)) (PreH16 : (i <= len1)) (PreH17 : ((-i) <= count)) (PreH18 : (count <= i)) (PreH19 : (count = (paren_level_upto (i) ((app (l1) (l2)))))) (PreH20 : (can = (paren_good_prefix_flag (i) ((app (l1) (l2)))))) ,
+  (CharArray.full s1_pre (len1 + 1 ) (app (l1) ((cons (0) ((@nil Z))))) )
   **  ((( &( "s1" ) )) # Ptr  |-> s1_pre)
   **  ((( &( "s2" ) )) # Ptr  |-> s2_pre)
   **  ((( &( "n1" ) )) # Int  |-> len1)
@@ -457,36 +221,15 @@ forall (s2_pre: Z) (s1_pre: Z) (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "count" ) )) # Int  |-> (count + 1 ))
   **  ((( &( "can" ) )) # Int  |-> can)
-  **  (CharArray.full s2_pre (len2 + 1 ) (app (l2) ((cons (0) (nil)))) )
+  **  (CharArray.full s2_pre (len2 + 1 ) (app (l2) ((cons (0) ((@nil Z))))) )
 |--
   “ (0 <= INT_MAX) ” 
   &&  “ ((INT_MIN) <= 0) ”
 .
 
 Definition p119_match_parens_safety_wit_14 := 
-forall (s2_pre: Z) (s1_pre: Z) (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z)) (can: Z) (count: Z) (i: Z) ,
-  “ ((count - 1 ) < 0) ” 
-  &&  “ ((Znth i (app (l1) ((cons (0) (nil)))) 0) = 41) ” 
-  &&  “ ((Znth i (app (l1) ((cons (0) (nil)))) 0) <> 40) ” 
-  &&  “ (0 <= (len2 + 1 )) ” 
-  &&  “ (i < len1) ” 
-  &&  “ (0 <= len1) ” 
-  &&  “ (len1 < INT_MAX) ” 
-  &&  “ (0 <= len2) ” 
-  &&  “ (len2 < INT_MAX) ” 
-  &&  “ ((len1 + len2 ) < INT_MAX) ” 
-  &&  “ ((Zlength (l1)) = len1) ” 
-  &&  “ ((Zlength (l2)) = len2) ” 
-  &&  “ (problem_119_pre l1 l2 ) ” 
-  &&  “ (ascii_range l1 ) ” 
-  &&  “ (ascii_range l2 ) ” 
-  &&  “ (0 <= i) ” 
-  &&  “ (i <= len1) ” 
-  &&  “ ((-i) <= count) ” 
-  &&  “ (count <= i) ” 
-  &&  “ (count = (paren_level_upto (i) ((app (l1) (l2))))) ” 
-  &&  “ (can = (paren_good_prefix_flag (i) ((app (l1) (l2))))) ”
-  &&  (CharArray.full s1_pre (len1 + 1 ) (app (l1) ((cons (0) (nil)))) )
+forall (s2_pre: Z) (s1_pre: Z) (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z)) (can: Z) (count: Z) (i: Z) (PreH1 : ((count - 1 ) < 0)) (PreH2 : ((Znth i (app (l1) ((cons (0) ((@nil Z))))) 0) = 41)) (PreH3 : ((Znth i (app (l1) ((cons (0) ((@nil Z))))) 0) <> 40)) (PreH4 : (0 <= (len2 + 1 ))) (PreH5 : (i < len1)) (PreH6 : (0 <= len1)) (PreH7 : (len1 < INT_MAX)) (PreH8 : (0 <= len2)) (PreH9 : (len2 < INT_MAX)) (PreH10 : ((len1 + len2 ) < INT_MAX)) (PreH11 : ((Zlength (l1)) = len1)) (PreH12 : ((Zlength (l2)) = len2)) (PreH13 : (problem_119_pre l1 l2 )) (PreH14 : (ascii_range l1 )) (PreH15 : (ascii_range l2 )) (PreH16 : (0 <= i)) (PreH17 : (i <= len1)) (PreH18 : ((-i) <= count)) (PreH19 : (count <= i)) (PreH20 : (count = (paren_level_upto (i) ((app (l1) (l2)))))) (PreH21 : (can = (paren_good_prefix_flag (i) ((app (l1) (l2)))))) ,
+  (CharArray.full s1_pre (len1 + 1 ) (app (l1) ((cons (0) ((@nil Z))))) )
   **  ((( &( "s1" ) )) # Ptr  |-> s1_pre)
   **  ((( &( "s2" ) )) # Ptr  |-> s2_pre)
   **  ((( &( "n1" ) )) # Int  |-> len1)
@@ -494,36 +237,15 @@ forall (s2_pre: Z) (s1_pre: Z) (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "count" ) )) # Int  |-> (count - 1 ))
   **  ((( &( "can" ) )) # Int  |-> can)
-  **  (CharArray.full s2_pre (len2 + 1 ) (app (l2) ((cons (0) (nil)))) )
+  **  (CharArray.full s2_pre (len2 + 1 ) (app (l2) ((cons (0) ((@nil Z))))) )
 |--
   “ (0 <= INT_MAX) ” 
   &&  “ ((INT_MIN) <= 0) ”
 .
 
 Definition p119_match_parens_safety_wit_15 := 
-forall (s2_pre: Z) (s1_pre: Z) (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z)) (can: Z) (count: Z) (i: Z) ,
-  “ (count < 0) ” 
-  &&  “ ((Znth i (app (l1) ((cons (0) (nil)))) 0) <> 41) ” 
-  &&  “ ((Znth i (app (l1) ((cons (0) (nil)))) 0) <> 40) ” 
-  &&  “ (0 <= (len2 + 1 )) ” 
-  &&  “ (i < len1) ” 
-  &&  “ (0 <= len1) ” 
-  &&  “ (len1 < INT_MAX) ” 
-  &&  “ (0 <= len2) ” 
-  &&  “ (len2 < INT_MAX) ” 
-  &&  “ ((len1 + len2 ) < INT_MAX) ” 
-  &&  “ ((Zlength (l1)) = len1) ” 
-  &&  “ ((Zlength (l2)) = len2) ” 
-  &&  “ (problem_119_pre l1 l2 ) ” 
-  &&  “ (ascii_range l1 ) ” 
-  &&  “ (ascii_range l2 ) ” 
-  &&  “ (0 <= i) ” 
-  &&  “ (i <= len1) ” 
-  &&  “ ((-i) <= count) ” 
-  &&  “ (count <= i) ” 
-  &&  “ (count = (paren_level_upto (i) ((app (l1) (l2))))) ” 
-  &&  “ (can = (paren_good_prefix_flag (i) ((app (l1) (l2))))) ”
-  &&  (CharArray.full s1_pre (len1 + 1 ) (app (l1) ((cons (0) (nil)))) )
+forall (s2_pre: Z) (s1_pre: Z) (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z)) (can: Z) (count: Z) (i: Z) (PreH1 : (count < 0)) (PreH2 : ((Znth i (app (l1) ((cons (0) ((@nil Z))))) 0) <> 41)) (PreH3 : ((Znth i (app (l1) ((cons (0) ((@nil Z))))) 0) <> 40)) (PreH4 : (0 <= (len2 + 1 ))) (PreH5 : (i < len1)) (PreH6 : (0 <= len1)) (PreH7 : (len1 < INT_MAX)) (PreH8 : (0 <= len2)) (PreH9 : (len2 < INT_MAX)) (PreH10 : ((len1 + len2 ) < INT_MAX)) (PreH11 : ((Zlength (l1)) = len1)) (PreH12 : ((Zlength (l2)) = len2)) (PreH13 : (problem_119_pre l1 l2 )) (PreH14 : (ascii_range l1 )) (PreH15 : (ascii_range l2 )) (PreH16 : (0 <= i)) (PreH17 : (i <= len1)) (PreH18 : ((-i) <= count)) (PreH19 : (count <= i)) (PreH20 : (count = (paren_level_upto (i) ((app (l1) (l2)))))) (PreH21 : (can = (paren_good_prefix_flag (i) ((app (l1) (l2)))))) ,
+  (CharArray.full s1_pre (len1 + 1 ) (app (l1) ((cons (0) ((@nil Z))))) )
   **  ((( &( "s1" ) )) # Ptr  |-> s1_pre)
   **  ((( &( "s2" ) )) # Ptr  |-> s2_pre)
   **  ((( &( "n1" ) )) # Int  |-> len1)
@@ -531,286 +253,127 @@ forall (s2_pre: Z) (s1_pre: Z) (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "count" ) )) # Int  |-> count)
   **  ((( &( "can" ) )) # Int  |-> can)
-  **  (CharArray.full s2_pre (len2 + 1 ) (app (l2) ((cons (0) (nil)))) )
+  **  (CharArray.full s2_pre (len2 + 1 ) (app (l2) ((cons (0) ((@nil Z))))) )
 |--
   “ (0 <= INT_MAX) ” 
   &&  “ ((INT_MIN) <= 0) ”
 .
 
 Definition p119_match_parens_safety_wit_16 := 
-forall (s2_pre: Z) (s1_pre: Z) (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z)) (can: Z) (count: Z) (i: Z) ,
-  “ ((count + 1 ) >= 0) ” 
-  &&  “ ((Znth i (app (l1) ((cons (0) (nil)))) 0) = 40) ” 
-  &&  “ (0 <= (len2 + 1 )) ” 
-  &&  “ (i < len1) ” 
-  &&  “ (0 <= len1) ” 
-  &&  “ (len1 < INT_MAX) ” 
-  &&  “ (0 <= len2) ” 
-  &&  “ (len2 < INT_MAX) ” 
-  &&  “ ((len1 + len2 ) < INT_MAX) ” 
-  &&  “ ((Zlength (l1)) = len1) ” 
-  &&  “ ((Zlength (l2)) = len2) ” 
-  &&  “ (problem_119_pre l1 l2 ) ” 
-  &&  “ (ascii_range l1 ) ” 
-  &&  “ (ascii_range l2 ) ” 
-  &&  “ (0 <= i) ” 
-  &&  “ (i <= len1) ” 
-  &&  “ ((-i) <= count) ” 
-  &&  “ (count <= i) ” 
-  &&  “ (count = (paren_level_upto (i) ((app (l1) (l2))))) ” 
-  &&  “ (can = (paren_good_prefix_flag (i) ((app (l1) (l2))))) ”
-  &&  (CharArray.full s1_pre (len1 + 1 ) (app (l1) ((cons (0) (nil)))) )
+forall (s2_pre: Z) (s1_pre: Z) (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z)) (can: Z) (count: Z) (i: Z) (PreH1 : ((count + 1 ) < 0)) (PreH2 : ((Znth i (app (l1) ((cons (0) ((@nil Z))))) 0) = 40)) (PreH3 : (0 <= (len2 + 1 ))) (PreH4 : (i < len1)) (PreH5 : (0 <= len1)) (PreH6 : (len1 < INT_MAX)) (PreH7 : (0 <= len2)) (PreH8 : (len2 < INT_MAX)) (PreH9 : ((len1 + len2 ) < INT_MAX)) (PreH10 : ((Zlength (l1)) = len1)) (PreH11 : ((Zlength (l2)) = len2)) (PreH12 : (problem_119_pre l1 l2 )) (PreH13 : (ascii_range l1 )) (PreH14 : (ascii_range l2 )) (PreH15 : (0 <= i)) (PreH16 : (i <= len1)) (PreH17 : ((-i) <= count)) (PreH18 : (count <= i)) (PreH19 : (count = (paren_level_upto (i) ((app (l1) (l2)))))) (PreH20 : (can = (paren_good_prefix_flag (i) ((app (l1) (l2)))))) ,
+  (CharArray.full s1_pre (len1 + 1 ) (app (l1) ((cons (0) ((@nil Z))))) )
   **  ((( &( "s1" ) )) # Ptr  |-> s1_pre)
   **  ((( &( "s2" ) )) # Ptr  |-> s2_pre)
   **  ((( &( "n1" ) )) # Int  |-> len1)
   **  ((( &( "n2" ) )) # Int  |-> len2)
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "count" ) )) # Int  |-> (count + 1 ))
-  **  ((( &( "can" ) )) # Int  |-> can)
-  **  (CharArray.full s2_pre (len2 + 1 ) (app (l2) ((cons (0) (nil)))) )
+  **  ((( &( "can" ) )) # Int  |-> 0)
+  **  (CharArray.full s2_pre (len2 + 1 ) (app (l2) ((cons (0) ((@nil Z))))) )
 |--
   “ ((i + 1 ) <= INT_MAX) ” 
   &&  “ ((INT_MIN) <= (i + 1 )) ”
 .
 
 Definition p119_match_parens_safety_wit_17 := 
-forall (s2_pre: Z) (s1_pre: Z) (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z)) (can: Z) (count: Z) (i: Z) ,
-  “ ((count - 1 ) >= 0) ” 
-  &&  “ ((Znth i (app (l1) ((cons (0) (nil)))) 0) = 41) ” 
-  &&  “ ((Znth i (app (l1) ((cons (0) (nil)))) 0) <> 40) ” 
-  &&  “ (0 <= (len2 + 1 )) ” 
-  &&  “ (i < len1) ” 
-  &&  “ (0 <= len1) ” 
-  &&  “ (len1 < INT_MAX) ” 
-  &&  “ (0 <= len2) ” 
-  &&  “ (len2 < INT_MAX) ” 
-  &&  “ ((len1 + len2 ) < INT_MAX) ” 
-  &&  “ ((Zlength (l1)) = len1) ” 
-  &&  “ ((Zlength (l2)) = len2) ” 
-  &&  “ (problem_119_pre l1 l2 ) ” 
-  &&  “ (ascii_range l1 ) ” 
-  &&  “ (ascii_range l2 ) ” 
-  &&  “ (0 <= i) ” 
-  &&  “ (i <= len1) ” 
-  &&  “ ((-i) <= count) ” 
-  &&  “ (count <= i) ” 
-  &&  “ (count = (paren_level_upto (i) ((app (l1) (l2))))) ” 
-  &&  “ (can = (paren_good_prefix_flag (i) ((app (l1) (l2))))) ”
-  &&  (CharArray.full s1_pre (len1 + 1 ) (app (l1) ((cons (0) (nil)))) )
+forall (s2_pre: Z) (s1_pre: Z) (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z)) (can: Z) (count: Z) (i: Z) (PreH1 : ((count - 1 ) < 0)) (PreH2 : ((Znth i (app (l1) ((cons (0) ((@nil Z))))) 0) = 41)) (PreH3 : ((Znth i (app (l1) ((cons (0) ((@nil Z))))) 0) <> 40)) (PreH4 : (0 <= (len2 + 1 ))) (PreH5 : (i < len1)) (PreH6 : (0 <= len1)) (PreH7 : (len1 < INT_MAX)) (PreH8 : (0 <= len2)) (PreH9 : (len2 < INT_MAX)) (PreH10 : ((len1 + len2 ) < INT_MAX)) (PreH11 : ((Zlength (l1)) = len1)) (PreH12 : ((Zlength (l2)) = len2)) (PreH13 : (problem_119_pre l1 l2 )) (PreH14 : (ascii_range l1 )) (PreH15 : (ascii_range l2 )) (PreH16 : (0 <= i)) (PreH17 : (i <= len1)) (PreH18 : ((-i) <= count)) (PreH19 : (count <= i)) (PreH20 : (count = (paren_level_upto (i) ((app (l1) (l2)))))) (PreH21 : (can = (paren_good_prefix_flag (i) ((app (l1) (l2)))))) ,
+  (CharArray.full s1_pre (len1 + 1 ) (app (l1) ((cons (0) ((@nil Z))))) )
   **  ((( &( "s1" ) )) # Ptr  |-> s1_pre)
   **  ((( &( "s2" ) )) # Ptr  |-> s2_pre)
   **  ((( &( "n1" ) )) # Int  |-> len1)
   **  ((( &( "n2" ) )) # Int  |-> len2)
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "count" ) )) # Int  |-> (count - 1 ))
-  **  ((( &( "can" ) )) # Int  |-> can)
-  **  (CharArray.full s2_pre (len2 + 1 ) (app (l2) ((cons (0) (nil)))) )
+  **  ((( &( "can" ) )) # Int  |-> 0)
+  **  (CharArray.full s2_pre (len2 + 1 ) (app (l2) ((cons (0) ((@nil Z))))) )
 |--
   “ ((i + 1 ) <= INT_MAX) ” 
   &&  “ ((INT_MIN) <= (i + 1 )) ”
 .
 
 Definition p119_match_parens_safety_wit_18 := 
-forall (s2_pre: Z) (s1_pre: Z) (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z)) (can: Z) (count: Z) (i: Z) ,
-  “ (count >= 0) ” 
-  &&  “ ((Znth i (app (l1) ((cons (0) (nil)))) 0) <> 41) ” 
-  &&  “ ((Znth i (app (l1) ((cons (0) (nil)))) 0) <> 40) ” 
-  &&  “ (0 <= (len2 + 1 )) ” 
-  &&  “ (i < len1) ” 
-  &&  “ (0 <= len1) ” 
-  &&  “ (len1 < INT_MAX) ” 
-  &&  “ (0 <= len2) ” 
-  &&  “ (len2 < INT_MAX) ” 
-  &&  “ ((len1 + len2 ) < INT_MAX) ” 
-  &&  “ ((Zlength (l1)) = len1) ” 
-  &&  “ ((Zlength (l2)) = len2) ” 
-  &&  “ (problem_119_pre l1 l2 ) ” 
-  &&  “ (ascii_range l1 ) ” 
-  &&  “ (ascii_range l2 ) ” 
-  &&  “ (0 <= i) ” 
-  &&  “ (i <= len1) ” 
-  &&  “ ((-i) <= count) ” 
-  &&  “ (count <= i) ” 
-  &&  “ (count = (paren_level_upto (i) ((app (l1) (l2))))) ” 
-  &&  “ (can = (paren_good_prefix_flag (i) ((app (l1) (l2))))) ”
-  &&  (CharArray.full s1_pre (len1 + 1 ) (app (l1) ((cons (0) (nil)))) )
+forall (s2_pre: Z) (s1_pre: Z) (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z)) (can: Z) (count: Z) (i: Z) (PreH1 : (count < 0)) (PreH2 : ((Znth i (app (l1) ((cons (0) ((@nil Z))))) 0) <> 41)) (PreH3 : ((Znth i (app (l1) ((cons (0) ((@nil Z))))) 0) <> 40)) (PreH4 : (0 <= (len2 + 1 ))) (PreH5 : (i < len1)) (PreH6 : (0 <= len1)) (PreH7 : (len1 < INT_MAX)) (PreH8 : (0 <= len2)) (PreH9 : (len2 < INT_MAX)) (PreH10 : ((len1 + len2 ) < INT_MAX)) (PreH11 : ((Zlength (l1)) = len1)) (PreH12 : ((Zlength (l2)) = len2)) (PreH13 : (problem_119_pre l1 l2 )) (PreH14 : (ascii_range l1 )) (PreH15 : (ascii_range l2 )) (PreH16 : (0 <= i)) (PreH17 : (i <= len1)) (PreH18 : ((-i) <= count)) (PreH19 : (count <= i)) (PreH20 : (count = (paren_level_upto (i) ((app (l1) (l2)))))) (PreH21 : (can = (paren_good_prefix_flag (i) ((app (l1) (l2)))))) ,
+  (CharArray.full s1_pre (len1 + 1 ) (app (l1) ((cons (0) ((@nil Z))))) )
   **  ((( &( "s1" ) )) # Ptr  |-> s1_pre)
   **  ((( &( "s2" ) )) # Ptr  |-> s2_pre)
   **  ((( &( "n1" ) )) # Int  |-> len1)
   **  ((( &( "n2" ) )) # Int  |-> len2)
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "count" ) )) # Int  |-> count)
-  **  ((( &( "can" ) )) # Int  |-> can)
-  **  (CharArray.full s2_pre (len2 + 1 ) (app (l2) ((cons (0) (nil)))) )
+  **  ((( &( "can" ) )) # Int  |-> 0)
+  **  (CharArray.full s2_pre (len2 + 1 ) (app (l2) ((cons (0) ((@nil Z))))) )
 |--
   “ ((i + 1 ) <= INT_MAX) ” 
   &&  “ ((INT_MIN) <= (i + 1 )) ”
 .
 
 Definition p119_match_parens_safety_wit_19 := 
-forall (s2_pre: Z) (s1_pre: Z) (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z)) (can: Z) (count: Z) (i: Z) ,
-  “ (count < 0) ” 
-  &&  “ ((Znth i (app (l1) ((cons (0) (nil)))) 0) <> 41) ” 
-  &&  “ ((Znth i (app (l1) ((cons (0) (nil)))) 0) <> 40) ” 
-  &&  “ (0 <= (len2 + 1 )) ” 
-  &&  “ (i < len1) ” 
-  &&  “ (0 <= len1) ” 
-  &&  “ (len1 < INT_MAX) ” 
-  &&  “ (0 <= len2) ” 
-  &&  “ (len2 < INT_MAX) ” 
-  &&  “ ((len1 + len2 ) < INT_MAX) ” 
-  &&  “ ((Zlength (l1)) = len1) ” 
-  &&  “ ((Zlength (l2)) = len2) ” 
-  &&  “ (problem_119_pre l1 l2 ) ” 
-  &&  “ (ascii_range l1 ) ” 
-  &&  “ (ascii_range l2 ) ” 
-  &&  “ (0 <= i) ” 
-  &&  “ (i <= len1) ” 
-  &&  “ ((-i) <= count) ” 
-  &&  “ (count <= i) ” 
-  &&  “ (count = (paren_level_upto (i) ((app (l1) (l2))))) ” 
-  &&  “ (can = (paren_good_prefix_flag (i) ((app (l1) (l2))))) ”
-  &&  (CharArray.full s1_pre (len1 + 1 ) (app (l1) ((cons (0) (nil)))) )
+forall (s2_pre: Z) (s1_pre: Z) (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z)) (can: Z) (count: Z) (i: Z) (PreH1 : ((count + 1 ) >= 0)) (PreH2 : ((Znth i (app (l1) ((cons (0) ((@nil Z))))) 0) = 40)) (PreH3 : (0 <= (len2 + 1 ))) (PreH4 : (i < len1)) (PreH5 : (0 <= len1)) (PreH6 : (len1 < INT_MAX)) (PreH7 : (0 <= len2)) (PreH8 : (len2 < INT_MAX)) (PreH9 : ((len1 + len2 ) < INT_MAX)) (PreH10 : ((Zlength (l1)) = len1)) (PreH11 : ((Zlength (l2)) = len2)) (PreH12 : (problem_119_pre l1 l2 )) (PreH13 : (ascii_range l1 )) (PreH14 : (ascii_range l2 )) (PreH15 : (0 <= i)) (PreH16 : (i <= len1)) (PreH17 : ((-i) <= count)) (PreH18 : (count <= i)) (PreH19 : (count = (paren_level_upto (i) ((app (l1) (l2)))))) (PreH20 : (can = (paren_good_prefix_flag (i) ((app (l1) (l2)))))) ,
+  (CharArray.full s1_pre (len1 + 1 ) (app (l1) ((cons (0) ((@nil Z))))) )
   **  ((( &( "s1" ) )) # Ptr  |-> s1_pre)
   **  ((( &( "s2" ) )) # Ptr  |-> s2_pre)
   **  ((( &( "n1" ) )) # Int  |-> len1)
   **  ((( &( "n2" ) )) # Int  |-> len2)
   **  ((( &( "i" ) )) # Int  |-> i)
-  **  ((( &( "count" ) )) # Int  |-> count)
-  **  ((( &( "can" ) )) # Int  |-> 0)
-  **  (CharArray.full s2_pre (len2 + 1 ) (app (l2) ((cons (0) (nil)))) )
+  **  ((( &( "count" ) )) # Int  |-> (count + 1 ))
+  **  ((( &( "can" ) )) # Int  |-> can)
+  **  (CharArray.full s2_pre (len2 + 1 ) (app (l2) ((cons (0) ((@nil Z))))) )
 |--
   “ ((i + 1 ) <= INT_MAX) ” 
   &&  “ ((INT_MIN) <= (i + 1 )) ”
 .
 
 Definition p119_match_parens_safety_wit_20 := 
-forall (s2_pre: Z) (s1_pre: Z) (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z)) (can: Z) (count: Z) (i: Z) ,
-  “ ((count - 1 ) < 0) ” 
-  &&  “ ((Znth i (app (l1) ((cons (0) (nil)))) 0) = 41) ” 
-  &&  “ ((Znth i (app (l1) ((cons (0) (nil)))) 0) <> 40) ” 
-  &&  “ (0 <= (len2 + 1 )) ” 
-  &&  “ (i < len1) ” 
-  &&  “ (0 <= len1) ” 
-  &&  “ (len1 < INT_MAX) ” 
-  &&  “ (0 <= len2) ” 
-  &&  “ (len2 < INT_MAX) ” 
-  &&  “ ((len1 + len2 ) < INT_MAX) ” 
-  &&  “ ((Zlength (l1)) = len1) ” 
-  &&  “ ((Zlength (l2)) = len2) ” 
-  &&  “ (problem_119_pre l1 l2 ) ” 
-  &&  “ (ascii_range l1 ) ” 
-  &&  “ (ascii_range l2 ) ” 
-  &&  “ (0 <= i) ” 
-  &&  “ (i <= len1) ” 
-  &&  “ ((-i) <= count) ” 
-  &&  “ (count <= i) ” 
-  &&  “ (count = (paren_level_upto (i) ((app (l1) (l2))))) ” 
-  &&  “ (can = (paren_good_prefix_flag (i) ((app (l1) (l2))))) ”
-  &&  (CharArray.full s1_pre (len1 + 1 ) (app (l1) ((cons (0) (nil)))) )
+forall (s2_pre: Z) (s1_pre: Z) (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z)) (can: Z) (count: Z) (i: Z) (PreH1 : ((count - 1 ) >= 0)) (PreH2 : ((Znth i (app (l1) ((cons (0) ((@nil Z))))) 0) = 41)) (PreH3 : ((Znth i (app (l1) ((cons (0) ((@nil Z))))) 0) <> 40)) (PreH4 : (0 <= (len2 + 1 ))) (PreH5 : (i < len1)) (PreH6 : (0 <= len1)) (PreH7 : (len1 < INT_MAX)) (PreH8 : (0 <= len2)) (PreH9 : (len2 < INT_MAX)) (PreH10 : ((len1 + len2 ) < INT_MAX)) (PreH11 : ((Zlength (l1)) = len1)) (PreH12 : ((Zlength (l2)) = len2)) (PreH13 : (problem_119_pre l1 l2 )) (PreH14 : (ascii_range l1 )) (PreH15 : (ascii_range l2 )) (PreH16 : (0 <= i)) (PreH17 : (i <= len1)) (PreH18 : ((-i) <= count)) (PreH19 : (count <= i)) (PreH20 : (count = (paren_level_upto (i) ((app (l1) (l2)))))) (PreH21 : (can = (paren_good_prefix_flag (i) ((app (l1) (l2)))))) ,
+  (CharArray.full s1_pre (len1 + 1 ) (app (l1) ((cons (0) ((@nil Z))))) )
   **  ((( &( "s1" ) )) # Ptr  |-> s1_pre)
   **  ((( &( "s2" ) )) # Ptr  |-> s2_pre)
   **  ((( &( "n1" ) )) # Int  |-> len1)
   **  ((( &( "n2" ) )) # Int  |-> len2)
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "count" ) )) # Int  |-> (count - 1 ))
-  **  ((( &( "can" ) )) # Int  |-> 0)
-  **  (CharArray.full s2_pre (len2 + 1 ) (app (l2) ((cons (0) (nil)))) )
+  **  ((( &( "can" ) )) # Int  |-> can)
+  **  (CharArray.full s2_pre (len2 + 1 ) (app (l2) ((cons (0) ((@nil Z))))) )
 |--
   “ ((i + 1 ) <= INT_MAX) ” 
   &&  “ ((INT_MIN) <= (i + 1 )) ”
 .
 
 Definition p119_match_parens_safety_wit_21 := 
-forall (s2_pre: Z) (s1_pre: Z) (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z)) (can: Z) (count: Z) (i: Z) ,
-  “ ((count + 1 ) < 0) ” 
-  &&  “ ((Znth i (app (l1) ((cons (0) (nil)))) 0) = 40) ” 
-  &&  “ (0 <= (len2 + 1 )) ” 
-  &&  “ (i < len1) ” 
-  &&  “ (0 <= len1) ” 
-  &&  “ (len1 < INT_MAX) ” 
-  &&  “ (0 <= len2) ” 
-  &&  “ (len2 < INT_MAX) ” 
-  &&  “ ((len1 + len2 ) < INT_MAX) ” 
-  &&  “ ((Zlength (l1)) = len1) ” 
-  &&  “ ((Zlength (l2)) = len2) ” 
-  &&  “ (problem_119_pre l1 l2 ) ” 
-  &&  “ (ascii_range l1 ) ” 
-  &&  “ (ascii_range l2 ) ” 
-  &&  “ (0 <= i) ” 
-  &&  “ (i <= len1) ” 
-  &&  “ ((-i) <= count) ” 
-  &&  “ (count <= i) ” 
-  &&  “ (count = (paren_level_upto (i) ((app (l1) (l2))))) ” 
-  &&  “ (can = (paren_good_prefix_flag (i) ((app (l1) (l2))))) ”
-  &&  (CharArray.full s1_pre (len1 + 1 ) (app (l1) ((cons (0) (nil)))) )
+forall (s2_pre: Z) (s1_pre: Z) (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z)) (can: Z) (count: Z) (i: Z) (PreH1 : (count >= 0)) (PreH2 : ((Znth i (app (l1) ((cons (0) ((@nil Z))))) 0) <> 41)) (PreH3 : ((Znth i (app (l1) ((cons (0) ((@nil Z))))) 0) <> 40)) (PreH4 : (0 <= (len2 + 1 ))) (PreH5 : (i < len1)) (PreH6 : (0 <= len1)) (PreH7 : (len1 < INT_MAX)) (PreH8 : (0 <= len2)) (PreH9 : (len2 < INT_MAX)) (PreH10 : ((len1 + len2 ) < INT_MAX)) (PreH11 : ((Zlength (l1)) = len1)) (PreH12 : ((Zlength (l2)) = len2)) (PreH13 : (problem_119_pre l1 l2 )) (PreH14 : (ascii_range l1 )) (PreH15 : (ascii_range l2 )) (PreH16 : (0 <= i)) (PreH17 : (i <= len1)) (PreH18 : ((-i) <= count)) (PreH19 : (count <= i)) (PreH20 : (count = (paren_level_upto (i) ((app (l1) (l2)))))) (PreH21 : (can = (paren_good_prefix_flag (i) ((app (l1) (l2)))))) ,
+  (CharArray.full s1_pre (len1 + 1 ) (app (l1) ((cons (0) ((@nil Z))))) )
   **  ((( &( "s1" ) )) # Ptr  |-> s1_pre)
   **  ((( &( "s2" ) )) # Ptr  |-> s2_pre)
   **  ((( &( "n1" ) )) # Int  |-> len1)
   **  ((( &( "n2" ) )) # Int  |-> len2)
   **  ((( &( "i" ) )) # Int  |-> i)
-  **  ((( &( "count" ) )) # Int  |-> (count + 1 ))
-  **  ((( &( "can" ) )) # Int  |-> 0)
-  **  (CharArray.full s2_pre (len2 + 1 ) (app (l2) ((cons (0) (nil)))) )
+  **  ((( &( "count" ) )) # Int  |-> count)
+  **  ((( &( "can" ) )) # Int  |-> can)
+  **  (CharArray.full s2_pre (len2 + 1 ) (app (l2) ((cons (0) ((@nil Z))))) )
 |--
   “ ((i + 1 ) <= INT_MAX) ” 
   &&  “ ((INT_MIN) <= (i + 1 )) ”
 .
 
 Definition p119_match_parens_safety_wit_22 := 
-forall (s2_pre: Z) (s1_pre: Z) (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z)) (can: Z) (count: Z) (i: Z) ,
-  “ (i >= len1) ” 
-  &&  “ (0 <= len1) ” 
-  &&  “ (len1 < INT_MAX) ” 
-  &&  “ (0 <= len2) ” 
-  &&  “ (len2 < INT_MAX) ” 
-  &&  “ ((len1 + len2 ) < INT_MAX) ” 
-  &&  “ ((Zlength (l1)) = len1) ” 
-  &&  “ ((Zlength (l2)) = len2) ” 
-  &&  “ (problem_119_pre l1 l2 ) ” 
-  &&  “ (ascii_range l1 ) ” 
-  &&  “ (ascii_range l2 ) ” 
-  &&  “ (0 <= i) ” 
-  &&  “ (i <= len1) ” 
-  &&  “ ((-i) <= count) ” 
-  &&  “ (count <= i) ” 
-  &&  “ (count = (paren_level_upto (i) ((app (l1) (l2))))) ” 
-  &&  “ (can = (paren_good_prefix_flag (i) ((app (l1) (l2))))) ”
-  &&  ((( &( "s1" ) )) # Ptr  |-> s1_pre)
+forall (s2_pre: Z) (s1_pre: Z) (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z)) (can: Z) (count: Z) (i: Z) (PreH1 : (i >= len1)) (PreH2 : (0 <= len1)) (PreH3 : (len1 < INT_MAX)) (PreH4 : (0 <= len2)) (PreH5 : (len2 < INT_MAX)) (PreH6 : ((len1 + len2 ) < INT_MAX)) (PreH7 : ((Zlength (l1)) = len1)) (PreH8 : ((Zlength (l2)) = len2)) (PreH9 : (problem_119_pre l1 l2 )) (PreH10 : (ascii_range l1 )) (PreH11 : (ascii_range l2 )) (PreH12 : (0 <= i)) (PreH13 : (i <= len1)) (PreH14 : ((-i) <= count)) (PreH15 : (count <= i)) (PreH16 : (count = (paren_level_upto (i) ((app (l1) (l2)))))) (PreH17 : (can = (paren_good_prefix_flag (i) ((app (l1) (l2)))))) ,
+  ((( &( "s1" ) )) # Ptr  |-> s1_pre)
   **  ((( &( "s2" ) )) # Ptr  |-> s2_pre)
   **  ((( &( "n1" ) )) # Int  |-> len1)
   **  ((( &( "n2" ) )) # Int  |-> len2)
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "count" ) )) # Int  |-> count)
   **  ((( &( "can" ) )) # Int  |-> can)
-  **  (CharArray.full s1_pre (len1 + 1 ) (app (l1) ((cons (0) (nil)))) )
-  **  (CharArray.full s2_pre (len2 + 1 ) (app (l2) ((cons (0) (nil)))) )
+  **  (CharArray.full s1_pre (len1 + 1 ) (app (l1) ((cons (0) ((@nil Z))))) )
+  **  (CharArray.full s2_pre (len2 + 1 ) (app (l2) ((cons (0) ((@nil Z))))) )
 |--
   “ (0 <= INT_MAX) ” 
   &&  “ ((INT_MIN) <= 0) ”
 .
 
 Definition p119_match_parens_safety_wit_23 := 
-forall (s2_pre: Z) (s1_pre: Z) (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z)) (can: Z) (count: Z) (i: Z) ,
-  “ (0 <= (len1 + 1 )) ” 
-  &&  “ (i < len2) ” 
-  &&  “ (0 <= len1) ” 
-  &&  “ (len1 < INT_MAX) ” 
-  &&  “ (0 <= len2) ” 
-  &&  “ (len2 < INT_MAX) ” 
-  &&  “ ((len1 + len2 ) < INT_MAX) ” 
-  &&  “ ((Zlength (l1)) = len1) ” 
-  &&  “ ((Zlength (l2)) = len2) ” 
-  &&  “ (problem_119_pre l1 l2 ) ” 
-  &&  “ (ascii_range l1 ) ” 
-  &&  “ (ascii_range l2 ) ” 
-  &&  “ (0 <= i) ” 
-  &&  “ (i <= len2) ” 
-  &&  “ ((-(len1 + i )) <= count) ” 
-  &&  “ (count <= (len1 + i )) ” 
-  &&  “ (count = (paren_level_upto ((len1 + i )) ((app (l1) (l2))))) ” 
-  &&  “ (can = (paren_good_prefix_flag ((len1 + i )) ((app (l1) (l2))))) ”
-  &&  (CharArray.full s2_pre (len2 + 1 ) (app (l2) ((cons (0) (nil)))) )
+forall (s2_pre: Z) (s1_pre: Z) (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z)) (can: Z) (count: Z) (i: Z) (PreH1 : (0 <= (len1 + 1 ))) (PreH2 : (i < len2)) (PreH3 : (0 <= len1)) (PreH4 : (len1 < INT_MAX)) (PreH5 : (0 <= len2)) (PreH6 : (len2 < INT_MAX)) (PreH7 : ((len1 + len2 ) < INT_MAX)) (PreH8 : ((Zlength (l1)) = len1)) (PreH9 : ((Zlength (l2)) = len2)) (PreH10 : (problem_119_pre l1 l2 )) (PreH11 : (ascii_range l1 )) (PreH12 : (ascii_range l2 )) (PreH13 : (0 <= i)) (PreH14 : (i <= len2)) (PreH15 : ((-(len1 + i )) <= count)) (PreH16 : (count <= (len1 + i ))) (PreH17 : (count = (paren_level_upto ((len1 + i )) ((app (l1) (l2)))))) (PreH18 : (can = (paren_good_prefix_flag ((len1 + i )) ((app (l1) (l2)))))) ,
+  (CharArray.full s2_pre (len2 + 1 ) (app (l2) ((cons (0) ((@nil Z))))) )
   **  ((( &( "s1" ) )) # Ptr  |-> s1_pre)
   **  ((( &( "s2" ) )) # Ptr  |-> s2_pre)
   **  ((( &( "n1" ) )) # Int  |-> len1)
@@ -818,34 +381,15 @@ forall (s2_pre: Z) (s1_pre: Z) (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "count" ) )) # Int  |-> count)
   **  ((( &( "can" ) )) # Int  |-> can)
-  **  (CharArray.full s1_pre (len1 + 1 ) (app (l1) ((cons (0) (nil)))) )
+  **  (CharArray.full s1_pre (len1 + 1 ) (app (l1) ((cons (0) ((@nil Z))))) )
 |--
   “ (40 <= INT_MAX) ” 
   &&  “ ((INT_MIN) <= 40) ”
 .
 
 Definition p119_match_parens_safety_wit_24 := 
-forall (s2_pre: Z) (s1_pre: Z) (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z)) (can: Z) (count: Z) (i: Z) ,
-  “ ((Znth i (app (l2) ((cons (0) (nil)))) 0) = 40) ” 
-  &&  “ (0 <= (len1 + 1 )) ” 
-  &&  “ (i < len2) ” 
-  &&  “ (0 <= len1) ” 
-  &&  “ (len1 < INT_MAX) ” 
-  &&  “ (0 <= len2) ” 
-  &&  “ (len2 < INT_MAX) ” 
-  &&  “ ((len1 + len2 ) < INT_MAX) ” 
-  &&  “ ((Zlength (l1)) = len1) ” 
-  &&  “ ((Zlength (l2)) = len2) ” 
-  &&  “ (problem_119_pre l1 l2 ) ” 
-  &&  “ (ascii_range l1 ) ” 
-  &&  “ (ascii_range l2 ) ” 
-  &&  “ (0 <= i) ” 
-  &&  “ (i <= len2) ” 
-  &&  “ ((-(len1 + i )) <= count) ” 
-  &&  “ (count <= (len1 + i )) ” 
-  &&  “ (count = (paren_level_upto ((len1 + i )) ((app (l1) (l2))))) ” 
-  &&  “ (can = (paren_good_prefix_flag ((len1 + i )) ((app (l1) (l2))))) ”
-  &&  (CharArray.full s2_pre (len2 + 1 ) (app (l2) ((cons (0) (nil)))) )
+forall (s2_pre: Z) (s1_pre: Z) (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z)) (can: Z) (count: Z) (i: Z) (PreH1 : ((Znth i (app (l2) ((cons (0) ((@nil Z))))) 0) = 40)) (PreH2 : (0 <= (len1 + 1 ))) (PreH3 : (i < len2)) (PreH4 : (0 <= len1)) (PreH5 : (len1 < INT_MAX)) (PreH6 : (0 <= len2)) (PreH7 : (len2 < INT_MAX)) (PreH8 : ((len1 + len2 ) < INT_MAX)) (PreH9 : ((Zlength (l1)) = len1)) (PreH10 : ((Zlength (l2)) = len2)) (PreH11 : (problem_119_pre l1 l2 )) (PreH12 : (ascii_range l1 )) (PreH13 : (ascii_range l2 )) (PreH14 : (0 <= i)) (PreH15 : (i <= len2)) (PreH16 : ((-(len1 + i )) <= count)) (PreH17 : (count <= (len1 + i ))) (PreH18 : (count = (paren_level_upto ((len1 + i )) ((app (l1) (l2)))))) (PreH19 : (can = (paren_good_prefix_flag ((len1 + i )) ((app (l1) (l2)))))) ,
+  (CharArray.full s2_pre (len2 + 1 ) (app (l2) ((cons (0) ((@nil Z))))) )
   **  ((( &( "s1" ) )) # Ptr  |-> s1_pre)
   **  ((( &( "s2" ) )) # Ptr  |-> s2_pre)
   **  ((( &( "n1" ) )) # Int  |-> len1)
@@ -853,34 +397,15 @@ forall (s2_pre: Z) (s1_pre: Z) (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "count" ) )) # Int  |-> count)
   **  ((( &( "can" ) )) # Int  |-> can)
-  **  (CharArray.full s1_pre (len1 + 1 ) (app (l1) ((cons (0) (nil)))) )
+  **  (CharArray.full s1_pre (len1 + 1 ) (app (l1) ((cons (0) ((@nil Z))))) )
 |--
   “ ((count + 1 ) <= INT_MAX) ” 
   &&  “ ((INT_MIN) <= (count + 1 )) ”
 .
 
 Definition p119_match_parens_safety_wit_25 := 
-forall (s2_pre: Z) (s1_pre: Z) (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z)) (can: Z) (count: Z) (i: Z) ,
-  “ ((Znth i (app (l2) ((cons (0) (nil)))) 0) = 40) ” 
-  &&  “ (0 <= (len1 + 1 )) ” 
-  &&  “ (i < len2) ” 
-  &&  “ (0 <= len1) ” 
-  &&  “ (len1 < INT_MAX) ” 
-  &&  “ (0 <= len2) ” 
-  &&  “ (len2 < INT_MAX) ” 
-  &&  “ ((len1 + len2 ) < INT_MAX) ” 
-  &&  “ ((Zlength (l1)) = len1) ” 
-  &&  “ ((Zlength (l2)) = len2) ” 
-  &&  “ (problem_119_pre l1 l2 ) ” 
-  &&  “ (ascii_range l1 ) ” 
-  &&  “ (ascii_range l2 ) ” 
-  &&  “ (0 <= i) ” 
-  &&  “ (i <= len2) ” 
-  &&  “ ((-(len1 + i )) <= count) ” 
-  &&  “ (count <= (len1 + i )) ” 
-  &&  “ (count = (paren_level_upto ((len1 + i )) ((app (l1) (l2))))) ” 
-  &&  “ (can = (paren_good_prefix_flag ((len1 + i )) ((app (l1) (l2))))) ”
-  &&  (CharArray.full s2_pre (len2 + 1 ) (app (l2) ((cons (0) (nil)))) )
+forall (s2_pre: Z) (s1_pre: Z) (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z)) (can: Z) (count: Z) (i: Z) (PreH1 : ((Znth i (app (l2) ((cons (0) ((@nil Z))))) 0) = 40)) (PreH2 : (0 <= (len1 + 1 ))) (PreH3 : (i < len2)) (PreH4 : (0 <= len1)) (PreH5 : (len1 < INT_MAX)) (PreH6 : (0 <= len2)) (PreH7 : (len2 < INT_MAX)) (PreH8 : ((len1 + len2 ) < INT_MAX)) (PreH9 : ((Zlength (l1)) = len1)) (PreH10 : ((Zlength (l2)) = len2)) (PreH11 : (problem_119_pre l1 l2 )) (PreH12 : (ascii_range l1 )) (PreH13 : (ascii_range l2 )) (PreH14 : (0 <= i)) (PreH15 : (i <= len2)) (PreH16 : ((-(len1 + i )) <= count)) (PreH17 : (count <= (len1 + i ))) (PreH18 : (count = (paren_level_upto ((len1 + i )) ((app (l1) (l2)))))) (PreH19 : (can = (paren_good_prefix_flag ((len1 + i )) ((app (l1) (l2)))))) ,
+  (CharArray.full s2_pre (len2 + 1 ) (app (l2) ((cons (0) ((@nil Z))))) )
   **  ((( &( "s1" ) )) # Ptr  |-> s1_pre)
   **  ((( &( "s2" ) )) # Ptr  |-> s2_pre)
   **  ((( &( "n1" ) )) # Int  |-> len1)
@@ -888,34 +413,15 @@ forall (s2_pre: Z) (s1_pre: Z) (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "count" ) )) # Int  |-> count)
   **  ((( &( "can" ) )) # Int  |-> can)
-  **  (CharArray.full s1_pre (len1 + 1 ) (app (l1) ((cons (0) (nil)))) )
+  **  (CharArray.full s1_pre (len1 + 1 ) (app (l1) ((cons (0) ((@nil Z))))) )
 |--
   “ (1 <= INT_MAX) ” 
   &&  “ ((INT_MIN) <= 1) ”
 .
 
 Definition p119_match_parens_safety_wit_26 := 
-forall (s2_pre: Z) (s1_pre: Z) (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z)) (can: Z) (count: Z) (i: Z) ,
-  “ ((Znth i (app (l2) ((cons (0) (nil)))) 0) <> 40) ” 
-  &&  “ (0 <= (len1 + 1 )) ” 
-  &&  “ (i < len2) ” 
-  &&  “ (0 <= len1) ” 
-  &&  “ (len1 < INT_MAX) ” 
-  &&  “ (0 <= len2) ” 
-  &&  “ (len2 < INT_MAX) ” 
-  &&  “ ((len1 + len2 ) < INT_MAX) ” 
-  &&  “ ((Zlength (l1)) = len1) ” 
-  &&  “ ((Zlength (l2)) = len2) ” 
-  &&  “ (problem_119_pre l1 l2 ) ” 
-  &&  “ (ascii_range l1 ) ” 
-  &&  “ (ascii_range l2 ) ” 
-  &&  “ (0 <= i) ” 
-  &&  “ (i <= len2) ” 
-  &&  “ ((-(len1 + i )) <= count) ” 
-  &&  “ (count <= (len1 + i )) ” 
-  &&  “ (count = (paren_level_upto ((len1 + i )) ((app (l1) (l2))))) ” 
-  &&  “ (can = (paren_good_prefix_flag ((len1 + i )) ((app (l1) (l2))))) ”
-  &&  (CharArray.full s2_pre (len2 + 1 ) (app (l2) ((cons (0) (nil)))) )
+forall (s2_pre: Z) (s1_pre: Z) (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z)) (can: Z) (count: Z) (i: Z) (PreH1 : ((Znth i (app (l2) ((cons (0) ((@nil Z))))) 0) <> 40)) (PreH2 : (0 <= (len1 + 1 ))) (PreH3 : (i < len2)) (PreH4 : (0 <= len1)) (PreH5 : (len1 < INT_MAX)) (PreH6 : (0 <= len2)) (PreH7 : (len2 < INT_MAX)) (PreH8 : ((len1 + len2 ) < INT_MAX)) (PreH9 : ((Zlength (l1)) = len1)) (PreH10 : ((Zlength (l2)) = len2)) (PreH11 : (problem_119_pre l1 l2 )) (PreH12 : (ascii_range l1 )) (PreH13 : (ascii_range l2 )) (PreH14 : (0 <= i)) (PreH15 : (i <= len2)) (PreH16 : ((-(len1 + i )) <= count)) (PreH17 : (count <= (len1 + i ))) (PreH18 : (count = (paren_level_upto ((len1 + i )) ((app (l1) (l2)))))) (PreH19 : (can = (paren_good_prefix_flag ((len1 + i )) ((app (l1) (l2)))))) ,
+  (CharArray.full s2_pre (len2 + 1 ) (app (l2) ((cons (0) ((@nil Z))))) )
   **  ((( &( "s1" ) )) # Ptr  |-> s1_pre)
   **  ((( &( "s2" ) )) # Ptr  |-> s2_pre)
   **  ((( &( "n1" ) )) # Int  |-> len1)
@@ -923,35 +429,15 @@ forall (s2_pre: Z) (s1_pre: Z) (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "count" ) )) # Int  |-> count)
   **  ((( &( "can" ) )) # Int  |-> can)
-  **  (CharArray.full s1_pre (len1 + 1 ) (app (l1) ((cons (0) (nil)))) )
+  **  (CharArray.full s1_pre (len1 + 1 ) (app (l1) ((cons (0) ((@nil Z))))) )
 |--
   “ (41 <= INT_MAX) ” 
   &&  “ ((INT_MIN) <= 41) ”
 .
 
 Definition p119_match_parens_safety_wit_27 := 
-forall (s2_pre: Z) (s1_pre: Z) (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z)) (can: Z) (count: Z) (i: Z) ,
-  “ ((Znth i (app (l2) ((cons (0) (nil)))) 0) = 41) ” 
-  &&  “ ((Znth i (app (l2) ((cons (0) (nil)))) 0) <> 40) ” 
-  &&  “ (0 <= (len1 + 1 )) ” 
-  &&  “ (i < len2) ” 
-  &&  “ (0 <= len1) ” 
-  &&  “ (len1 < INT_MAX) ” 
-  &&  “ (0 <= len2) ” 
-  &&  “ (len2 < INT_MAX) ” 
-  &&  “ ((len1 + len2 ) < INT_MAX) ” 
-  &&  “ ((Zlength (l1)) = len1) ” 
-  &&  “ ((Zlength (l2)) = len2) ” 
-  &&  “ (problem_119_pre l1 l2 ) ” 
-  &&  “ (ascii_range l1 ) ” 
-  &&  “ (ascii_range l2 ) ” 
-  &&  “ (0 <= i) ” 
-  &&  “ (i <= len2) ” 
-  &&  “ ((-(len1 + i )) <= count) ” 
-  &&  “ (count <= (len1 + i )) ” 
-  &&  “ (count = (paren_level_upto ((len1 + i )) ((app (l1) (l2))))) ” 
-  &&  “ (can = (paren_good_prefix_flag ((len1 + i )) ((app (l1) (l2))))) ”
-  &&  (CharArray.full s2_pre (len2 + 1 ) (app (l2) ((cons (0) (nil)))) )
+forall (s2_pre: Z) (s1_pre: Z) (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z)) (can: Z) (count: Z) (i: Z) (PreH1 : ((Znth i (app (l2) ((cons (0) ((@nil Z))))) 0) = 41)) (PreH2 : ((Znth i (app (l2) ((cons (0) ((@nil Z))))) 0) <> 40)) (PreH3 : (0 <= (len1 + 1 ))) (PreH4 : (i < len2)) (PreH5 : (0 <= len1)) (PreH6 : (len1 < INT_MAX)) (PreH7 : (0 <= len2)) (PreH8 : (len2 < INT_MAX)) (PreH9 : ((len1 + len2 ) < INT_MAX)) (PreH10 : ((Zlength (l1)) = len1)) (PreH11 : ((Zlength (l2)) = len2)) (PreH12 : (problem_119_pre l1 l2 )) (PreH13 : (ascii_range l1 )) (PreH14 : (ascii_range l2 )) (PreH15 : (0 <= i)) (PreH16 : (i <= len2)) (PreH17 : ((-(len1 + i )) <= count)) (PreH18 : (count <= (len1 + i ))) (PreH19 : (count = (paren_level_upto ((len1 + i )) ((app (l1) (l2)))))) (PreH20 : (can = (paren_good_prefix_flag ((len1 + i )) ((app (l1) (l2)))))) ,
+  (CharArray.full s2_pre (len2 + 1 ) (app (l2) ((cons (0) ((@nil Z))))) )
   **  ((( &( "s1" ) )) # Ptr  |-> s1_pre)
   **  ((( &( "s2" ) )) # Ptr  |-> s2_pre)
   **  ((( &( "n1" ) )) # Int  |-> len1)
@@ -959,35 +445,15 @@ forall (s2_pre: Z) (s1_pre: Z) (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "count" ) )) # Int  |-> count)
   **  ((( &( "can" ) )) # Int  |-> can)
-  **  (CharArray.full s1_pre (len1 + 1 ) (app (l1) ((cons (0) (nil)))) )
+  **  (CharArray.full s1_pre (len1 + 1 ) (app (l1) ((cons (0) ((@nil Z))))) )
 |--
   “ ((count - 1 ) <= INT_MAX) ” 
   &&  “ ((INT_MIN) <= (count - 1 )) ”
 .
 
 Definition p119_match_parens_safety_wit_28 := 
-forall (s2_pre: Z) (s1_pre: Z) (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z)) (can: Z) (count: Z) (i: Z) ,
-  “ ((Znth i (app (l2) ((cons (0) (nil)))) 0) = 41) ” 
-  &&  “ ((Znth i (app (l2) ((cons (0) (nil)))) 0) <> 40) ” 
-  &&  “ (0 <= (len1 + 1 )) ” 
-  &&  “ (i < len2) ” 
-  &&  “ (0 <= len1) ” 
-  &&  “ (len1 < INT_MAX) ” 
-  &&  “ (0 <= len2) ” 
-  &&  “ (len2 < INT_MAX) ” 
-  &&  “ ((len1 + len2 ) < INT_MAX) ” 
-  &&  “ ((Zlength (l1)) = len1) ” 
-  &&  “ ((Zlength (l2)) = len2) ” 
-  &&  “ (problem_119_pre l1 l2 ) ” 
-  &&  “ (ascii_range l1 ) ” 
-  &&  “ (ascii_range l2 ) ” 
-  &&  “ (0 <= i) ” 
-  &&  “ (i <= len2) ” 
-  &&  “ ((-(len1 + i )) <= count) ” 
-  &&  “ (count <= (len1 + i )) ” 
-  &&  “ (count = (paren_level_upto ((len1 + i )) ((app (l1) (l2))))) ” 
-  &&  “ (can = (paren_good_prefix_flag ((len1 + i )) ((app (l1) (l2))))) ”
-  &&  (CharArray.full s2_pre (len2 + 1 ) (app (l2) ((cons (0) (nil)))) )
+forall (s2_pre: Z) (s1_pre: Z) (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z)) (can: Z) (count: Z) (i: Z) (PreH1 : ((Znth i (app (l2) ((cons (0) ((@nil Z))))) 0) = 41)) (PreH2 : ((Znth i (app (l2) ((cons (0) ((@nil Z))))) 0) <> 40)) (PreH3 : (0 <= (len1 + 1 ))) (PreH4 : (i < len2)) (PreH5 : (0 <= len1)) (PreH6 : (len1 < INT_MAX)) (PreH7 : (0 <= len2)) (PreH8 : (len2 < INT_MAX)) (PreH9 : ((len1 + len2 ) < INT_MAX)) (PreH10 : ((Zlength (l1)) = len1)) (PreH11 : ((Zlength (l2)) = len2)) (PreH12 : (problem_119_pre l1 l2 )) (PreH13 : (ascii_range l1 )) (PreH14 : (ascii_range l2 )) (PreH15 : (0 <= i)) (PreH16 : (i <= len2)) (PreH17 : ((-(len1 + i )) <= count)) (PreH18 : (count <= (len1 + i ))) (PreH19 : (count = (paren_level_upto ((len1 + i )) ((app (l1) (l2)))))) (PreH20 : (can = (paren_good_prefix_flag ((len1 + i )) ((app (l1) (l2)))))) ,
+  (CharArray.full s2_pre (len2 + 1 ) (app (l2) ((cons (0) ((@nil Z))))) )
   **  ((( &( "s1" ) )) # Ptr  |-> s1_pre)
   **  ((( &( "s2" ) )) # Ptr  |-> s2_pre)
   **  ((( &( "n1" ) )) # Int  |-> len1)
@@ -995,71 +461,31 @@ forall (s2_pre: Z) (s1_pre: Z) (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "count" ) )) # Int  |-> count)
   **  ((( &( "can" ) )) # Int  |-> can)
-  **  (CharArray.full s1_pre (len1 + 1 ) (app (l1) ((cons (0) (nil)))) )
+  **  (CharArray.full s1_pre (len1 + 1 ) (app (l1) ((cons (0) ((@nil Z))))) )
 |--
   “ (1 <= INT_MAX) ” 
   &&  “ ((INT_MIN) <= 1) ”
 .
 
 Definition p119_match_parens_safety_wit_29 := 
-forall (s2_pre: Z) (s1_pre: Z) (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z)) (can: Z) (count: Z) (i: Z) ,
-  “ ((Znth i (app (l2) ((cons (0) (nil)))) 0) <> 41) ” 
-  &&  “ ((Znth i (app (l2) ((cons (0) (nil)))) 0) <> 40) ” 
-  &&  “ (0 <= (len1 + 1 )) ” 
-  &&  “ (i < len2) ” 
-  &&  “ (0 <= len1) ” 
-  &&  “ (len1 < INT_MAX) ” 
-  &&  “ (0 <= len2) ” 
-  &&  “ (len2 < INT_MAX) ” 
-  &&  “ ((len1 + len2 ) < INT_MAX) ” 
-  &&  “ ((Zlength (l1)) = len1) ” 
-  &&  “ ((Zlength (l2)) = len2) ” 
-  &&  “ (problem_119_pre l1 l2 ) ” 
-  &&  “ (ascii_range l1 ) ” 
-  &&  “ (ascii_range l2 ) ” 
-  &&  “ (0 <= i) ” 
-  &&  “ (i <= len2) ” 
-  &&  “ ((-(len1 + i )) <= count) ” 
-  &&  “ (count <= (len1 + i )) ” 
-  &&  “ (count = (paren_level_upto ((len1 + i )) ((app (l1) (l2))))) ” 
-  &&  “ (can = (paren_good_prefix_flag ((len1 + i )) ((app (l1) (l2))))) ”
-  &&  (CharArray.full s2_pre (len2 + 1 ) (app (l2) ((cons (0) (nil)))) )
+forall (s2_pre: Z) (s1_pre: Z) (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z)) (can: Z) (count: Z) (i: Z) (PreH1 : ((Znth i (app (l2) ((cons (0) ((@nil Z))))) 0) = 40)) (PreH2 : (0 <= (len1 + 1 ))) (PreH3 : (i < len2)) (PreH4 : (0 <= len1)) (PreH5 : (len1 < INT_MAX)) (PreH6 : (0 <= len2)) (PreH7 : (len2 < INT_MAX)) (PreH8 : ((len1 + len2 ) < INT_MAX)) (PreH9 : ((Zlength (l1)) = len1)) (PreH10 : ((Zlength (l2)) = len2)) (PreH11 : (problem_119_pre l1 l2 )) (PreH12 : (ascii_range l1 )) (PreH13 : (ascii_range l2 )) (PreH14 : (0 <= i)) (PreH15 : (i <= len2)) (PreH16 : ((-(len1 + i )) <= count)) (PreH17 : (count <= (len1 + i ))) (PreH18 : (count = (paren_level_upto ((len1 + i )) ((app (l1) (l2)))))) (PreH19 : (can = (paren_good_prefix_flag ((len1 + i )) ((app (l1) (l2)))))) ,
+  (CharArray.full s2_pre (len2 + 1 ) (app (l2) ((cons (0) ((@nil Z))))) )
   **  ((( &( "s1" ) )) # Ptr  |-> s1_pre)
   **  ((( &( "s2" ) )) # Ptr  |-> s2_pre)
   **  ((( &( "n1" ) )) # Int  |-> len1)
   **  ((( &( "n2" ) )) # Int  |-> len2)
   **  ((( &( "i" ) )) # Int  |-> i)
-  **  ((( &( "count" ) )) # Int  |-> count)
+  **  ((( &( "count" ) )) # Int  |-> (count + 1 ))
   **  ((( &( "can" ) )) # Int  |-> can)
-  **  (CharArray.full s1_pre (len1 + 1 ) (app (l1) ((cons (0) (nil)))) )
+  **  (CharArray.full s1_pre (len1 + 1 ) (app (l1) ((cons (0) ((@nil Z))))) )
 |--
   “ (0 <= INT_MAX) ” 
   &&  “ ((INT_MIN) <= 0) ”
 .
 
 Definition p119_match_parens_safety_wit_30 := 
-forall (s2_pre: Z) (s1_pre: Z) (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z)) (can: Z) (count: Z) (i: Z) ,
-  “ ((Znth i (app (l2) ((cons (0) (nil)))) 0) = 41) ” 
-  &&  “ ((Znth i (app (l2) ((cons (0) (nil)))) 0) <> 40) ” 
-  &&  “ (0 <= (len1 + 1 )) ” 
-  &&  “ (i < len2) ” 
-  &&  “ (0 <= len1) ” 
-  &&  “ (len1 < INT_MAX) ” 
-  &&  “ (0 <= len2) ” 
-  &&  “ (len2 < INT_MAX) ” 
-  &&  “ ((len1 + len2 ) < INT_MAX) ” 
-  &&  “ ((Zlength (l1)) = len1) ” 
-  &&  “ ((Zlength (l2)) = len2) ” 
-  &&  “ (problem_119_pre l1 l2 ) ” 
-  &&  “ (ascii_range l1 ) ” 
-  &&  “ (ascii_range l2 ) ” 
-  &&  “ (0 <= i) ” 
-  &&  “ (i <= len2) ” 
-  &&  “ ((-(len1 + i )) <= count) ” 
-  &&  “ (count <= (len1 + i )) ” 
-  &&  “ (count = (paren_level_upto ((len1 + i )) ((app (l1) (l2))))) ” 
-  &&  “ (can = (paren_good_prefix_flag ((len1 + i )) ((app (l1) (l2))))) ”
-  &&  (CharArray.full s2_pre (len2 + 1 ) (app (l2) ((cons (0) (nil)))) )
+forall (s2_pre: Z) (s1_pre: Z) (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z)) (can: Z) (count: Z) (i: Z) (PreH1 : ((Znth i (app (l2) ((cons (0) ((@nil Z))))) 0) = 41)) (PreH2 : ((Znth i (app (l2) ((cons (0) ((@nil Z))))) 0) <> 40)) (PreH3 : (0 <= (len1 + 1 ))) (PreH4 : (i < len2)) (PreH5 : (0 <= len1)) (PreH6 : (len1 < INT_MAX)) (PreH7 : (0 <= len2)) (PreH8 : (len2 < INT_MAX)) (PreH9 : ((len1 + len2 ) < INT_MAX)) (PreH10 : ((Zlength (l1)) = len1)) (PreH11 : ((Zlength (l2)) = len2)) (PreH12 : (problem_119_pre l1 l2 )) (PreH13 : (ascii_range l1 )) (PreH14 : (ascii_range l2 )) (PreH15 : (0 <= i)) (PreH16 : (i <= len2)) (PreH17 : ((-(len1 + i )) <= count)) (PreH18 : (count <= (len1 + i ))) (PreH19 : (count = (paren_level_upto ((len1 + i )) ((app (l1) (l2)))))) (PreH20 : (can = (paren_good_prefix_flag ((len1 + i )) ((app (l1) (l2)))))) ,
+  (CharArray.full s2_pre (len2 + 1 ) (app (l2) ((cons (0) ((@nil Z))))) )
   **  ((( &( "s1" ) )) # Ptr  |-> s1_pre)
   **  ((( &( "s2" ) )) # Ptr  |-> s2_pre)
   **  ((( &( "n1" ) )) # Int  |-> len1)
@@ -1067,70 +493,31 @@ forall (s2_pre: Z) (s1_pre: Z) (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "count" ) )) # Int  |-> (count - 1 ))
   **  ((( &( "can" ) )) # Int  |-> can)
-  **  (CharArray.full s1_pre (len1 + 1 ) (app (l1) ((cons (0) (nil)))) )
+  **  (CharArray.full s1_pre (len1 + 1 ) (app (l1) ((cons (0) ((@nil Z))))) )
 |--
   “ (0 <= INT_MAX) ” 
   &&  “ ((INT_MIN) <= 0) ”
 .
 
 Definition p119_match_parens_safety_wit_31 := 
-forall (s2_pre: Z) (s1_pre: Z) (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z)) (can: Z) (count: Z) (i: Z) ,
-  “ ((Znth i (app (l2) ((cons (0) (nil)))) 0) = 40) ” 
-  &&  “ (0 <= (len1 + 1 )) ” 
-  &&  “ (i < len2) ” 
-  &&  “ (0 <= len1) ” 
-  &&  “ (len1 < INT_MAX) ” 
-  &&  “ (0 <= len2) ” 
-  &&  “ (len2 < INT_MAX) ” 
-  &&  “ ((len1 + len2 ) < INT_MAX) ” 
-  &&  “ ((Zlength (l1)) = len1) ” 
-  &&  “ ((Zlength (l2)) = len2) ” 
-  &&  “ (problem_119_pre l1 l2 ) ” 
-  &&  “ (ascii_range l1 ) ” 
-  &&  “ (ascii_range l2 ) ” 
-  &&  “ (0 <= i) ” 
-  &&  “ (i <= len2) ” 
-  &&  “ ((-(len1 + i )) <= count) ” 
-  &&  “ (count <= (len1 + i )) ” 
-  &&  “ (count = (paren_level_upto ((len1 + i )) ((app (l1) (l2))))) ” 
-  &&  “ (can = (paren_good_prefix_flag ((len1 + i )) ((app (l1) (l2))))) ”
-  &&  (CharArray.full s2_pre (len2 + 1 ) (app (l2) ((cons (0) (nil)))) )
+forall (s2_pre: Z) (s1_pre: Z) (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z)) (can: Z) (count: Z) (i: Z) (PreH1 : ((Znth i (app (l2) ((cons (0) ((@nil Z))))) 0) <> 41)) (PreH2 : ((Znth i (app (l2) ((cons (0) ((@nil Z))))) 0) <> 40)) (PreH3 : (0 <= (len1 + 1 ))) (PreH4 : (i < len2)) (PreH5 : (0 <= len1)) (PreH6 : (len1 < INT_MAX)) (PreH7 : (0 <= len2)) (PreH8 : (len2 < INT_MAX)) (PreH9 : ((len1 + len2 ) < INT_MAX)) (PreH10 : ((Zlength (l1)) = len1)) (PreH11 : ((Zlength (l2)) = len2)) (PreH12 : (problem_119_pre l1 l2 )) (PreH13 : (ascii_range l1 )) (PreH14 : (ascii_range l2 )) (PreH15 : (0 <= i)) (PreH16 : (i <= len2)) (PreH17 : ((-(len1 + i )) <= count)) (PreH18 : (count <= (len1 + i ))) (PreH19 : (count = (paren_level_upto ((len1 + i )) ((app (l1) (l2)))))) (PreH20 : (can = (paren_good_prefix_flag ((len1 + i )) ((app (l1) (l2)))))) ,
+  (CharArray.full s2_pre (len2 + 1 ) (app (l2) ((cons (0) ((@nil Z))))) )
   **  ((( &( "s1" ) )) # Ptr  |-> s1_pre)
   **  ((( &( "s2" ) )) # Ptr  |-> s2_pre)
   **  ((( &( "n1" ) )) # Int  |-> len1)
   **  ((( &( "n2" ) )) # Int  |-> len2)
   **  ((( &( "i" ) )) # Int  |-> i)
-  **  ((( &( "count" ) )) # Int  |-> (count + 1 ))
+  **  ((( &( "count" ) )) # Int  |-> count)
   **  ((( &( "can" ) )) # Int  |-> can)
-  **  (CharArray.full s1_pre (len1 + 1 ) (app (l1) ((cons (0) (nil)))) )
+  **  (CharArray.full s1_pre (len1 + 1 ) (app (l1) ((cons (0) ((@nil Z))))) )
 |--
   “ (0 <= INT_MAX) ” 
   &&  “ ((INT_MIN) <= 0) ”
 .
 
 Definition p119_match_parens_safety_wit_32 := 
-forall (s2_pre: Z) (s1_pre: Z) (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z)) (can: Z) (count: Z) (i: Z) ,
-  “ ((count + 1 ) < 0) ” 
-  &&  “ ((Znth i (app (l2) ((cons (0) (nil)))) 0) = 40) ” 
-  &&  “ (0 <= (len1 + 1 )) ” 
-  &&  “ (i < len2) ” 
-  &&  “ (0 <= len1) ” 
-  &&  “ (len1 < INT_MAX) ” 
-  &&  “ (0 <= len2) ” 
-  &&  “ (len2 < INT_MAX) ” 
-  &&  “ ((len1 + len2 ) < INT_MAX) ” 
-  &&  “ ((Zlength (l1)) = len1) ” 
-  &&  “ ((Zlength (l2)) = len2) ” 
-  &&  “ (problem_119_pre l1 l2 ) ” 
-  &&  “ (ascii_range l1 ) ” 
-  &&  “ (ascii_range l2 ) ” 
-  &&  “ (0 <= i) ” 
-  &&  “ (i <= len2) ” 
-  &&  “ ((-(len1 + i )) <= count) ” 
-  &&  “ (count <= (len1 + i )) ” 
-  &&  “ (count = (paren_level_upto ((len1 + i )) ((app (l1) (l2))))) ” 
-  &&  “ (can = (paren_good_prefix_flag ((len1 + i )) ((app (l1) (l2))))) ”
-  &&  (CharArray.full s2_pre (len2 + 1 ) (app (l2) ((cons (0) (nil)))) )
+forall (s2_pre: Z) (s1_pre: Z) (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z)) (can: Z) (count: Z) (i: Z) (PreH1 : ((count + 1 ) < 0)) (PreH2 : ((Znth i (app (l2) ((cons (0) ((@nil Z))))) 0) = 40)) (PreH3 : (0 <= (len1 + 1 ))) (PreH4 : (i < len2)) (PreH5 : (0 <= len1)) (PreH6 : (len1 < INT_MAX)) (PreH7 : (0 <= len2)) (PreH8 : (len2 < INT_MAX)) (PreH9 : ((len1 + len2 ) < INT_MAX)) (PreH10 : ((Zlength (l1)) = len1)) (PreH11 : ((Zlength (l2)) = len2)) (PreH12 : (problem_119_pre l1 l2 )) (PreH13 : (ascii_range l1 )) (PreH14 : (ascii_range l2 )) (PreH15 : (0 <= i)) (PreH16 : (i <= len2)) (PreH17 : ((-(len1 + i )) <= count)) (PreH18 : (count <= (len1 + i ))) (PreH19 : (count = (paren_level_upto ((len1 + i )) ((app (l1) (l2)))))) (PreH20 : (can = (paren_good_prefix_flag ((len1 + i )) ((app (l1) (l2)))))) ,
+  (CharArray.full s2_pre (len2 + 1 ) (app (l2) ((cons (0) ((@nil Z))))) )
   **  ((( &( "s1" ) )) # Ptr  |-> s1_pre)
   **  ((( &( "s2" ) )) # Ptr  |-> s2_pre)
   **  ((( &( "n1" ) )) # Int  |-> len1)
@@ -1138,36 +525,15 @@ forall (s2_pre: Z) (s1_pre: Z) (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "count" ) )) # Int  |-> (count + 1 ))
   **  ((( &( "can" ) )) # Int  |-> can)
-  **  (CharArray.full s1_pre (len1 + 1 ) (app (l1) ((cons (0) (nil)))) )
+  **  (CharArray.full s1_pre (len1 + 1 ) (app (l1) ((cons (0) ((@nil Z))))) )
 |--
   “ (0 <= INT_MAX) ” 
   &&  “ ((INT_MIN) <= 0) ”
 .
 
 Definition p119_match_parens_safety_wit_33 := 
-forall (s2_pre: Z) (s1_pre: Z) (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z)) (can: Z) (count: Z) (i: Z) ,
-  “ ((count - 1 ) < 0) ” 
-  &&  “ ((Znth i (app (l2) ((cons (0) (nil)))) 0) = 41) ” 
-  &&  “ ((Znth i (app (l2) ((cons (0) (nil)))) 0) <> 40) ” 
-  &&  “ (0 <= (len1 + 1 )) ” 
-  &&  “ (i < len2) ” 
-  &&  “ (0 <= len1) ” 
-  &&  “ (len1 < INT_MAX) ” 
-  &&  “ (0 <= len2) ” 
-  &&  “ (len2 < INT_MAX) ” 
-  &&  “ ((len1 + len2 ) < INT_MAX) ” 
-  &&  “ ((Zlength (l1)) = len1) ” 
-  &&  “ ((Zlength (l2)) = len2) ” 
-  &&  “ (problem_119_pre l1 l2 ) ” 
-  &&  “ (ascii_range l1 ) ” 
-  &&  “ (ascii_range l2 ) ” 
-  &&  “ (0 <= i) ” 
-  &&  “ (i <= len2) ” 
-  &&  “ ((-(len1 + i )) <= count) ” 
-  &&  “ (count <= (len1 + i )) ” 
-  &&  “ (count = (paren_level_upto ((len1 + i )) ((app (l1) (l2))))) ” 
-  &&  “ (can = (paren_good_prefix_flag ((len1 + i )) ((app (l1) (l2))))) ”
-  &&  (CharArray.full s2_pre (len2 + 1 ) (app (l2) ((cons (0) (nil)))) )
+forall (s2_pre: Z) (s1_pre: Z) (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z)) (can: Z) (count: Z) (i: Z) (PreH1 : ((count - 1 ) < 0)) (PreH2 : ((Znth i (app (l2) ((cons (0) ((@nil Z))))) 0) = 41)) (PreH3 : ((Znth i (app (l2) ((cons (0) ((@nil Z))))) 0) <> 40)) (PreH4 : (0 <= (len1 + 1 ))) (PreH5 : (i < len2)) (PreH6 : (0 <= len1)) (PreH7 : (len1 < INT_MAX)) (PreH8 : (0 <= len2)) (PreH9 : (len2 < INT_MAX)) (PreH10 : ((len1 + len2 ) < INT_MAX)) (PreH11 : ((Zlength (l1)) = len1)) (PreH12 : ((Zlength (l2)) = len2)) (PreH13 : (problem_119_pre l1 l2 )) (PreH14 : (ascii_range l1 )) (PreH15 : (ascii_range l2 )) (PreH16 : (0 <= i)) (PreH17 : (i <= len2)) (PreH18 : ((-(len1 + i )) <= count)) (PreH19 : (count <= (len1 + i ))) (PreH20 : (count = (paren_level_upto ((len1 + i )) ((app (l1) (l2)))))) (PreH21 : (can = (paren_good_prefix_flag ((len1 + i )) ((app (l1) (l2)))))) ,
+  (CharArray.full s2_pre (len2 + 1 ) (app (l2) ((cons (0) ((@nil Z))))) )
   **  ((( &( "s1" ) )) # Ptr  |-> s1_pre)
   **  ((( &( "s2" ) )) # Ptr  |-> s2_pre)
   **  ((( &( "n1" ) )) # Int  |-> len1)
@@ -1175,36 +541,15 @@ forall (s2_pre: Z) (s1_pre: Z) (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "count" ) )) # Int  |-> (count - 1 ))
   **  ((( &( "can" ) )) # Int  |-> can)
-  **  (CharArray.full s1_pre (len1 + 1 ) (app (l1) ((cons (0) (nil)))) )
+  **  (CharArray.full s1_pre (len1 + 1 ) (app (l1) ((cons (0) ((@nil Z))))) )
 |--
   “ (0 <= INT_MAX) ” 
   &&  “ ((INT_MIN) <= 0) ”
 .
 
 Definition p119_match_parens_safety_wit_34 := 
-forall (s2_pre: Z) (s1_pre: Z) (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z)) (can: Z) (count: Z) (i: Z) ,
-  “ (count < 0) ” 
-  &&  “ ((Znth i (app (l2) ((cons (0) (nil)))) 0) <> 41) ” 
-  &&  “ ((Znth i (app (l2) ((cons (0) (nil)))) 0) <> 40) ” 
-  &&  “ (0 <= (len1 + 1 )) ” 
-  &&  “ (i < len2) ” 
-  &&  “ (0 <= len1) ” 
-  &&  “ (len1 < INT_MAX) ” 
-  &&  “ (0 <= len2) ” 
-  &&  “ (len2 < INT_MAX) ” 
-  &&  “ ((len1 + len2 ) < INT_MAX) ” 
-  &&  “ ((Zlength (l1)) = len1) ” 
-  &&  “ ((Zlength (l2)) = len2) ” 
-  &&  “ (problem_119_pre l1 l2 ) ” 
-  &&  “ (ascii_range l1 ) ” 
-  &&  “ (ascii_range l2 ) ” 
-  &&  “ (0 <= i) ” 
-  &&  “ (i <= len2) ” 
-  &&  “ ((-(len1 + i )) <= count) ” 
-  &&  “ (count <= (len1 + i )) ” 
-  &&  “ (count = (paren_level_upto ((len1 + i )) ((app (l1) (l2))))) ” 
-  &&  “ (can = (paren_good_prefix_flag ((len1 + i )) ((app (l1) (l2))))) ”
-  &&  (CharArray.full s2_pre (len2 + 1 ) (app (l2) ((cons (0) (nil)))) )
+forall (s2_pre: Z) (s1_pre: Z) (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z)) (can: Z) (count: Z) (i: Z) (PreH1 : (count < 0)) (PreH2 : ((Znth i (app (l2) ((cons (0) ((@nil Z))))) 0) <> 41)) (PreH3 : ((Znth i (app (l2) ((cons (0) ((@nil Z))))) 0) <> 40)) (PreH4 : (0 <= (len1 + 1 ))) (PreH5 : (i < len2)) (PreH6 : (0 <= len1)) (PreH7 : (len1 < INT_MAX)) (PreH8 : (0 <= len2)) (PreH9 : (len2 < INT_MAX)) (PreH10 : ((len1 + len2 ) < INT_MAX)) (PreH11 : ((Zlength (l1)) = len1)) (PreH12 : ((Zlength (l2)) = len2)) (PreH13 : (problem_119_pre l1 l2 )) (PreH14 : (ascii_range l1 )) (PreH15 : (ascii_range l2 )) (PreH16 : (0 <= i)) (PreH17 : (i <= len2)) (PreH18 : ((-(len1 + i )) <= count)) (PreH19 : (count <= (len1 + i ))) (PreH20 : (count = (paren_level_upto ((len1 + i )) ((app (l1) (l2)))))) (PreH21 : (can = (paren_good_prefix_flag ((len1 + i )) ((app (l1) (l2)))))) ,
+  (CharArray.full s2_pre (len2 + 1 ) (app (l2) ((cons (0) ((@nil Z))))) )
   **  ((( &( "s1" ) )) # Ptr  |-> s1_pre)
   **  ((( &( "s2" ) )) # Ptr  |-> s2_pre)
   **  ((( &( "n1" ) )) # Int  |-> len1)
@@ -1212,484 +557,223 @@ forall (s2_pre: Z) (s1_pre: Z) (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "count" ) )) # Int  |-> count)
   **  ((( &( "can" ) )) # Int  |-> can)
-  **  (CharArray.full s1_pre (len1 + 1 ) (app (l1) ((cons (0) (nil)))) )
+  **  (CharArray.full s1_pre (len1 + 1 ) (app (l1) ((cons (0) ((@nil Z))))) )
 |--
   “ (0 <= INT_MAX) ” 
   &&  “ ((INT_MIN) <= 0) ”
 .
 
 Definition p119_match_parens_safety_wit_35 := 
-forall (s2_pre: Z) (s1_pre: Z) (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z)) (can: Z) (count: Z) (i: Z) ,
-  “ ((count + 1 ) >= 0) ” 
-  &&  “ ((Znth i (app (l2) ((cons (0) (nil)))) 0) = 40) ” 
-  &&  “ (0 <= (len1 + 1 )) ” 
-  &&  “ (i < len2) ” 
-  &&  “ (0 <= len1) ” 
-  &&  “ (len1 < INT_MAX) ” 
-  &&  “ (0 <= len2) ” 
-  &&  “ (len2 < INT_MAX) ” 
-  &&  “ ((len1 + len2 ) < INT_MAX) ” 
-  &&  “ ((Zlength (l1)) = len1) ” 
-  &&  “ ((Zlength (l2)) = len2) ” 
-  &&  “ (problem_119_pre l1 l2 ) ” 
-  &&  “ (ascii_range l1 ) ” 
-  &&  “ (ascii_range l2 ) ” 
-  &&  “ (0 <= i) ” 
-  &&  “ (i <= len2) ” 
-  &&  “ ((-(len1 + i )) <= count) ” 
-  &&  “ (count <= (len1 + i )) ” 
-  &&  “ (count = (paren_level_upto ((len1 + i )) ((app (l1) (l2))))) ” 
-  &&  “ (can = (paren_good_prefix_flag ((len1 + i )) ((app (l1) (l2))))) ”
-  &&  (CharArray.full s2_pre (len2 + 1 ) (app (l2) ((cons (0) (nil)))) )
+forall (s2_pre: Z) (s1_pre: Z) (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z)) (can: Z) (count: Z) (i: Z) (PreH1 : ((count + 1 ) < 0)) (PreH2 : ((Znth i (app (l2) ((cons (0) ((@nil Z))))) 0) = 40)) (PreH3 : (0 <= (len1 + 1 ))) (PreH4 : (i < len2)) (PreH5 : (0 <= len1)) (PreH6 : (len1 < INT_MAX)) (PreH7 : (0 <= len2)) (PreH8 : (len2 < INT_MAX)) (PreH9 : ((len1 + len2 ) < INT_MAX)) (PreH10 : ((Zlength (l1)) = len1)) (PreH11 : ((Zlength (l2)) = len2)) (PreH12 : (problem_119_pre l1 l2 )) (PreH13 : (ascii_range l1 )) (PreH14 : (ascii_range l2 )) (PreH15 : (0 <= i)) (PreH16 : (i <= len2)) (PreH17 : ((-(len1 + i )) <= count)) (PreH18 : (count <= (len1 + i ))) (PreH19 : (count = (paren_level_upto ((len1 + i )) ((app (l1) (l2)))))) (PreH20 : (can = (paren_good_prefix_flag ((len1 + i )) ((app (l1) (l2)))))) ,
+  (CharArray.full s2_pre (len2 + 1 ) (app (l2) ((cons (0) ((@nil Z))))) )
   **  ((( &( "s1" ) )) # Ptr  |-> s1_pre)
   **  ((( &( "s2" ) )) # Ptr  |-> s2_pre)
   **  ((( &( "n1" ) )) # Int  |-> len1)
   **  ((( &( "n2" ) )) # Int  |-> len2)
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "count" ) )) # Int  |-> (count + 1 ))
-  **  ((( &( "can" ) )) # Int  |-> can)
-  **  (CharArray.full s1_pre (len1 + 1 ) (app (l1) ((cons (0) (nil)))) )
+  **  ((( &( "can" ) )) # Int  |-> 0)
+  **  (CharArray.full s1_pre (len1 + 1 ) (app (l1) ((cons (0) ((@nil Z))))) )
 |--
   “ ((i + 1 ) <= INT_MAX) ” 
   &&  “ ((INT_MIN) <= (i + 1 )) ”
 .
 
 Definition p119_match_parens_safety_wit_36 := 
-forall (s2_pre: Z) (s1_pre: Z) (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z)) (can: Z) (count: Z) (i: Z) ,
-  “ ((count - 1 ) >= 0) ” 
-  &&  “ ((Znth i (app (l2) ((cons (0) (nil)))) 0) = 41) ” 
-  &&  “ ((Znth i (app (l2) ((cons (0) (nil)))) 0) <> 40) ” 
-  &&  “ (0 <= (len1 + 1 )) ” 
-  &&  “ (i < len2) ” 
-  &&  “ (0 <= len1) ” 
-  &&  “ (len1 < INT_MAX) ” 
-  &&  “ (0 <= len2) ” 
-  &&  “ (len2 < INT_MAX) ” 
-  &&  “ ((len1 + len2 ) < INT_MAX) ” 
-  &&  “ ((Zlength (l1)) = len1) ” 
-  &&  “ ((Zlength (l2)) = len2) ” 
-  &&  “ (problem_119_pre l1 l2 ) ” 
-  &&  “ (ascii_range l1 ) ” 
-  &&  “ (ascii_range l2 ) ” 
-  &&  “ (0 <= i) ” 
-  &&  “ (i <= len2) ” 
-  &&  “ ((-(len1 + i )) <= count) ” 
-  &&  “ (count <= (len1 + i )) ” 
-  &&  “ (count = (paren_level_upto ((len1 + i )) ((app (l1) (l2))))) ” 
-  &&  “ (can = (paren_good_prefix_flag ((len1 + i )) ((app (l1) (l2))))) ”
-  &&  (CharArray.full s2_pre (len2 + 1 ) (app (l2) ((cons (0) (nil)))) )
+forall (s2_pre: Z) (s1_pre: Z) (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z)) (can: Z) (count: Z) (i: Z) (PreH1 : ((count - 1 ) < 0)) (PreH2 : ((Znth i (app (l2) ((cons (0) ((@nil Z))))) 0) = 41)) (PreH3 : ((Znth i (app (l2) ((cons (0) ((@nil Z))))) 0) <> 40)) (PreH4 : (0 <= (len1 + 1 ))) (PreH5 : (i < len2)) (PreH6 : (0 <= len1)) (PreH7 : (len1 < INT_MAX)) (PreH8 : (0 <= len2)) (PreH9 : (len2 < INT_MAX)) (PreH10 : ((len1 + len2 ) < INT_MAX)) (PreH11 : ((Zlength (l1)) = len1)) (PreH12 : ((Zlength (l2)) = len2)) (PreH13 : (problem_119_pre l1 l2 )) (PreH14 : (ascii_range l1 )) (PreH15 : (ascii_range l2 )) (PreH16 : (0 <= i)) (PreH17 : (i <= len2)) (PreH18 : ((-(len1 + i )) <= count)) (PreH19 : (count <= (len1 + i ))) (PreH20 : (count = (paren_level_upto ((len1 + i )) ((app (l1) (l2)))))) (PreH21 : (can = (paren_good_prefix_flag ((len1 + i )) ((app (l1) (l2)))))) ,
+  (CharArray.full s2_pre (len2 + 1 ) (app (l2) ((cons (0) ((@nil Z))))) )
   **  ((( &( "s1" ) )) # Ptr  |-> s1_pre)
   **  ((( &( "s2" ) )) # Ptr  |-> s2_pre)
   **  ((( &( "n1" ) )) # Int  |-> len1)
   **  ((( &( "n2" ) )) # Int  |-> len2)
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "count" ) )) # Int  |-> (count - 1 ))
-  **  ((( &( "can" ) )) # Int  |-> can)
-  **  (CharArray.full s1_pre (len1 + 1 ) (app (l1) ((cons (0) (nil)))) )
+  **  ((( &( "can" ) )) # Int  |-> 0)
+  **  (CharArray.full s1_pre (len1 + 1 ) (app (l1) ((cons (0) ((@nil Z))))) )
 |--
   “ ((i + 1 ) <= INT_MAX) ” 
   &&  “ ((INT_MIN) <= (i + 1 )) ”
 .
 
 Definition p119_match_parens_safety_wit_37 := 
-forall (s2_pre: Z) (s1_pre: Z) (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z)) (can: Z) (count: Z) (i: Z) ,
-  “ (count >= 0) ” 
-  &&  “ ((Znth i (app (l2) ((cons (0) (nil)))) 0) <> 41) ” 
-  &&  “ ((Znth i (app (l2) ((cons (0) (nil)))) 0) <> 40) ” 
-  &&  “ (0 <= (len1 + 1 )) ” 
-  &&  “ (i < len2) ” 
-  &&  “ (0 <= len1) ” 
-  &&  “ (len1 < INT_MAX) ” 
-  &&  “ (0 <= len2) ” 
-  &&  “ (len2 < INT_MAX) ” 
-  &&  “ ((len1 + len2 ) < INT_MAX) ” 
-  &&  “ ((Zlength (l1)) = len1) ” 
-  &&  “ ((Zlength (l2)) = len2) ” 
-  &&  “ (problem_119_pre l1 l2 ) ” 
-  &&  “ (ascii_range l1 ) ” 
-  &&  “ (ascii_range l2 ) ” 
-  &&  “ (0 <= i) ” 
-  &&  “ (i <= len2) ” 
-  &&  “ ((-(len1 + i )) <= count) ” 
-  &&  “ (count <= (len1 + i )) ” 
-  &&  “ (count = (paren_level_upto ((len1 + i )) ((app (l1) (l2))))) ” 
-  &&  “ (can = (paren_good_prefix_flag ((len1 + i )) ((app (l1) (l2))))) ”
-  &&  (CharArray.full s2_pre (len2 + 1 ) (app (l2) ((cons (0) (nil)))) )
+forall (s2_pre: Z) (s1_pre: Z) (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z)) (can: Z) (count: Z) (i: Z) (PreH1 : (count < 0)) (PreH2 : ((Znth i (app (l2) ((cons (0) ((@nil Z))))) 0) <> 41)) (PreH3 : ((Znth i (app (l2) ((cons (0) ((@nil Z))))) 0) <> 40)) (PreH4 : (0 <= (len1 + 1 ))) (PreH5 : (i < len2)) (PreH6 : (0 <= len1)) (PreH7 : (len1 < INT_MAX)) (PreH8 : (0 <= len2)) (PreH9 : (len2 < INT_MAX)) (PreH10 : ((len1 + len2 ) < INT_MAX)) (PreH11 : ((Zlength (l1)) = len1)) (PreH12 : ((Zlength (l2)) = len2)) (PreH13 : (problem_119_pre l1 l2 )) (PreH14 : (ascii_range l1 )) (PreH15 : (ascii_range l2 )) (PreH16 : (0 <= i)) (PreH17 : (i <= len2)) (PreH18 : ((-(len1 + i )) <= count)) (PreH19 : (count <= (len1 + i ))) (PreH20 : (count = (paren_level_upto ((len1 + i )) ((app (l1) (l2)))))) (PreH21 : (can = (paren_good_prefix_flag ((len1 + i )) ((app (l1) (l2)))))) ,
+  (CharArray.full s2_pre (len2 + 1 ) (app (l2) ((cons (0) ((@nil Z))))) )
   **  ((( &( "s1" ) )) # Ptr  |-> s1_pre)
   **  ((( &( "s2" ) )) # Ptr  |-> s2_pre)
   **  ((( &( "n1" ) )) # Int  |-> len1)
   **  ((( &( "n2" ) )) # Int  |-> len2)
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "count" ) )) # Int  |-> count)
-  **  ((( &( "can" ) )) # Int  |-> can)
-  **  (CharArray.full s1_pre (len1 + 1 ) (app (l1) ((cons (0) (nil)))) )
+  **  ((( &( "can" ) )) # Int  |-> 0)
+  **  (CharArray.full s1_pre (len1 + 1 ) (app (l1) ((cons (0) ((@nil Z))))) )
 |--
   “ ((i + 1 ) <= INT_MAX) ” 
   &&  “ ((INT_MIN) <= (i + 1 )) ”
 .
 
 Definition p119_match_parens_safety_wit_38 := 
-forall (s2_pre: Z) (s1_pre: Z) (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z)) (can: Z) (count: Z) (i: Z) ,
-  “ (count < 0) ” 
-  &&  “ ((Znth i (app (l2) ((cons (0) (nil)))) 0) <> 41) ” 
-  &&  “ ((Znth i (app (l2) ((cons (0) (nil)))) 0) <> 40) ” 
-  &&  “ (0 <= (len1 + 1 )) ” 
-  &&  “ (i < len2) ” 
-  &&  “ (0 <= len1) ” 
-  &&  “ (len1 < INT_MAX) ” 
-  &&  “ (0 <= len2) ” 
-  &&  “ (len2 < INT_MAX) ” 
-  &&  “ ((len1 + len2 ) < INT_MAX) ” 
-  &&  “ ((Zlength (l1)) = len1) ” 
-  &&  “ ((Zlength (l2)) = len2) ” 
-  &&  “ (problem_119_pre l1 l2 ) ” 
-  &&  “ (ascii_range l1 ) ” 
-  &&  “ (ascii_range l2 ) ” 
-  &&  “ (0 <= i) ” 
-  &&  “ (i <= len2) ” 
-  &&  “ ((-(len1 + i )) <= count) ” 
-  &&  “ (count <= (len1 + i )) ” 
-  &&  “ (count = (paren_level_upto ((len1 + i )) ((app (l1) (l2))))) ” 
-  &&  “ (can = (paren_good_prefix_flag ((len1 + i )) ((app (l1) (l2))))) ”
-  &&  (CharArray.full s2_pre (len2 + 1 ) (app (l2) ((cons (0) (nil)))) )
+forall (s2_pre: Z) (s1_pre: Z) (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z)) (can: Z) (count: Z) (i: Z) (PreH1 : ((count + 1 ) >= 0)) (PreH2 : ((Znth i (app (l2) ((cons (0) ((@nil Z))))) 0) = 40)) (PreH3 : (0 <= (len1 + 1 ))) (PreH4 : (i < len2)) (PreH5 : (0 <= len1)) (PreH6 : (len1 < INT_MAX)) (PreH7 : (0 <= len2)) (PreH8 : (len2 < INT_MAX)) (PreH9 : ((len1 + len2 ) < INT_MAX)) (PreH10 : ((Zlength (l1)) = len1)) (PreH11 : ((Zlength (l2)) = len2)) (PreH12 : (problem_119_pre l1 l2 )) (PreH13 : (ascii_range l1 )) (PreH14 : (ascii_range l2 )) (PreH15 : (0 <= i)) (PreH16 : (i <= len2)) (PreH17 : ((-(len1 + i )) <= count)) (PreH18 : (count <= (len1 + i ))) (PreH19 : (count = (paren_level_upto ((len1 + i )) ((app (l1) (l2)))))) (PreH20 : (can = (paren_good_prefix_flag ((len1 + i )) ((app (l1) (l2)))))) ,
+  (CharArray.full s2_pre (len2 + 1 ) (app (l2) ((cons (0) ((@nil Z))))) )
   **  ((( &( "s1" ) )) # Ptr  |-> s1_pre)
   **  ((( &( "s2" ) )) # Ptr  |-> s2_pre)
   **  ((( &( "n1" ) )) # Int  |-> len1)
   **  ((( &( "n2" ) )) # Int  |-> len2)
   **  ((( &( "i" ) )) # Int  |-> i)
-  **  ((( &( "count" ) )) # Int  |-> count)
-  **  ((( &( "can" ) )) # Int  |-> 0)
-  **  (CharArray.full s1_pre (len1 + 1 ) (app (l1) ((cons (0) (nil)))) )
+  **  ((( &( "count" ) )) # Int  |-> (count + 1 ))
+  **  ((( &( "can" ) )) # Int  |-> can)
+  **  (CharArray.full s1_pre (len1 + 1 ) (app (l1) ((cons (0) ((@nil Z))))) )
 |--
   “ ((i + 1 ) <= INT_MAX) ” 
   &&  “ ((INT_MIN) <= (i + 1 )) ”
 .
 
 Definition p119_match_parens_safety_wit_39 := 
-forall (s2_pre: Z) (s1_pre: Z) (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z)) (can: Z) (count: Z) (i: Z) ,
-  “ ((count - 1 ) < 0) ” 
-  &&  “ ((Znth i (app (l2) ((cons (0) (nil)))) 0) = 41) ” 
-  &&  “ ((Znth i (app (l2) ((cons (0) (nil)))) 0) <> 40) ” 
-  &&  “ (0 <= (len1 + 1 )) ” 
-  &&  “ (i < len2) ” 
-  &&  “ (0 <= len1) ” 
-  &&  “ (len1 < INT_MAX) ” 
-  &&  “ (0 <= len2) ” 
-  &&  “ (len2 < INT_MAX) ” 
-  &&  “ ((len1 + len2 ) < INT_MAX) ” 
-  &&  “ ((Zlength (l1)) = len1) ” 
-  &&  “ ((Zlength (l2)) = len2) ” 
-  &&  “ (problem_119_pre l1 l2 ) ” 
-  &&  “ (ascii_range l1 ) ” 
-  &&  “ (ascii_range l2 ) ” 
-  &&  “ (0 <= i) ” 
-  &&  “ (i <= len2) ” 
-  &&  “ ((-(len1 + i )) <= count) ” 
-  &&  “ (count <= (len1 + i )) ” 
-  &&  “ (count = (paren_level_upto ((len1 + i )) ((app (l1) (l2))))) ” 
-  &&  “ (can = (paren_good_prefix_flag ((len1 + i )) ((app (l1) (l2))))) ”
-  &&  (CharArray.full s2_pre (len2 + 1 ) (app (l2) ((cons (0) (nil)))) )
+forall (s2_pre: Z) (s1_pre: Z) (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z)) (can: Z) (count: Z) (i: Z) (PreH1 : ((count - 1 ) >= 0)) (PreH2 : ((Znth i (app (l2) ((cons (0) ((@nil Z))))) 0) = 41)) (PreH3 : ((Znth i (app (l2) ((cons (0) ((@nil Z))))) 0) <> 40)) (PreH4 : (0 <= (len1 + 1 ))) (PreH5 : (i < len2)) (PreH6 : (0 <= len1)) (PreH7 : (len1 < INT_MAX)) (PreH8 : (0 <= len2)) (PreH9 : (len2 < INT_MAX)) (PreH10 : ((len1 + len2 ) < INT_MAX)) (PreH11 : ((Zlength (l1)) = len1)) (PreH12 : ((Zlength (l2)) = len2)) (PreH13 : (problem_119_pre l1 l2 )) (PreH14 : (ascii_range l1 )) (PreH15 : (ascii_range l2 )) (PreH16 : (0 <= i)) (PreH17 : (i <= len2)) (PreH18 : ((-(len1 + i )) <= count)) (PreH19 : (count <= (len1 + i ))) (PreH20 : (count = (paren_level_upto ((len1 + i )) ((app (l1) (l2)))))) (PreH21 : (can = (paren_good_prefix_flag ((len1 + i )) ((app (l1) (l2)))))) ,
+  (CharArray.full s2_pre (len2 + 1 ) (app (l2) ((cons (0) ((@nil Z))))) )
   **  ((( &( "s1" ) )) # Ptr  |-> s1_pre)
   **  ((( &( "s2" ) )) # Ptr  |-> s2_pre)
   **  ((( &( "n1" ) )) # Int  |-> len1)
   **  ((( &( "n2" ) )) # Int  |-> len2)
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "count" ) )) # Int  |-> (count - 1 ))
-  **  ((( &( "can" ) )) # Int  |-> 0)
-  **  (CharArray.full s1_pre (len1 + 1 ) (app (l1) ((cons (0) (nil)))) )
+  **  ((( &( "can" ) )) # Int  |-> can)
+  **  (CharArray.full s1_pre (len1 + 1 ) (app (l1) ((cons (0) ((@nil Z))))) )
 |--
   “ ((i + 1 ) <= INT_MAX) ” 
   &&  “ ((INT_MIN) <= (i + 1 )) ”
 .
 
 Definition p119_match_parens_safety_wit_40 := 
-forall (s2_pre: Z) (s1_pre: Z) (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z)) (can: Z) (count: Z) (i: Z) ,
-  “ ((count + 1 ) < 0) ” 
-  &&  “ ((Znth i (app (l2) ((cons (0) (nil)))) 0) = 40) ” 
-  &&  “ (0 <= (len1 + 1 )) ” 
-  &&  “ (i < len2) ” 
-  &&  “ (0 <= len1) ” 
-  &&  “ (len1 < INT_MAX) ” 
-  &&  “ (0 <= len2) ” 
-  &&  “ (len2 < INT_MAX) ” 
-  &&  “ ((len1 + len2 ) < INT_MAX) ” 
-  &&  “ ((Zlength (l1)) = len1) ” 
-  &&  “ ((Zlength (l2)) = len2) ” 
-  &&  “ (problem_119_pre l1 l2 ) ” 
-  &&  “ (ascii_range l1 ) ” 
-  &&  “ (ascii_range l2 ) ” 
-  &&  “ (0 <= i) ” 
-  &&  “ (i <= len2) ” 
-  &&  “ ((-(len1 + i )) <= count) ” 
-  &&  “ (count <= (len1 + i )) ” 
-  &&  “ (count = (paren_level_upto ((len1 + i )) ((app (l1) (l2))))) ” 
-  &&  “ (can = (paren_good_prefix_flag ((len1 + i )) ((app (l1) (l2))))) ”
-  &&  (CharArray.full s2_pre (len2 + 1 ) (app (l2) ((cons (0) (nil)))) )
+forall (s2_pre: Z) (s1_pre: Z) (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z)) (can: Z) (count: Z) (i: Z) (PreH1 : (count >= 0)) (PreH2 : ((Znth i (app (l2) ((cons (0) ((@nil Z))))) 0) <> 41)) (PreH3 : ((Znth i (app (l2) ((cons (0) ((@nil Z))))) 0) <> 40)) (PreH4 : (0 <= (len1 + 1 ))) (PreH5 : (i < len2)) (PreH6 : (0 <= len1)) (PreH7 : (len1 < INT_MAX)) (PreH8 : (0 <= len2)) (PreH9 : (len2 < INT_MAX)) (PreH10 : ((len1 + len2 ) < INT_MAX)) (PreH11 : ((Zlength (l1)) = len1)) (PreH12 : ((Zlength (l2)) = len2)) (PreH13 : (problem_119_pre l1 l2 )) (PreH14 : (ascii_range l1 )) (PreH15 : (ascii_range l2 )) (PreH16 : (0 <= i)) (PreH17 : (i <= len2)) (PreH18 : ((-(len1 + i )) <= count)) (PreH19 : (count <= (len1 + i ))) (PreH20 : (count = (paren_level_upto ((len1 + i )) ((app (l1) (l2)))))) (PreH21 : (can = (paren_good_prefix_flag ((len1 + i )) ((app (l1) (l2)))))) ,
+  (CharArray.full s2_pre (len2 + 1 ) (app (l2) ((cons (0) ((@nil Z))))) )
   **  ((( &( "s1" ) )) # Ptr  |-> s1_pre)
   **  ((( &( "s2" ) )) # Ptr  |-> s2_pre)
   **  ((( &( "n1" ) )) # Int  |-> len1)
   **  ((( &( "n2" ) )) # Int  |-> len2)
   **  ((( &( "i" ) )) # Int  |-> i)
-  **  ((( &( "count" ) )) # Int  |-> (count + 1 ))
-  **  ((( &( "can" ) )) # Int  |-> 0)
-  **  (CharArray.full s1_pre (len1 + 1 ) (app (l1) ((cons (0) (nil)))) )
+  **  ((( &( "count" ) )) # Int  |-> count)
+  **  ((( &( "can" ) )) # Int  |-> can)
+  **  (CharArray.full s1_pre (len1 + 1 ) (app (l1) ((cons (0) ((@nil Z))))) )
 |--
   “ ((i + 1 ) <= INT_MAX) ” 
   &&  “ ((INT_MIN) <= (i + 1 )) ”
 .
 
 Definition p119_match_parens_safety_wit_41 := 
-forall (s2_pre: Z) (s1_pre: Z) (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z)) (can: Z) (count: Z) (i: Z) ,
-  “ (i >= len2) ” 
-  &&  “ (0 <= len1) ” 
-  &&  “ (len1 < INT_MAX) ” 
-  &&  “ (0 <= len2) ” 
-  &&  “ (len2 < INT_MAX) ” 
-  &&  “ ((len1 + len2 ) < INT_MAX) ” 
-  &&  “ ((Zlength (l1)) = len1) ” 
-  &&  “ ((Zlength (l2)) = len2) ” 
-  &&  “ (problem_119_pre l1 l2 ) ” 
-  &&  “ (ascii_range l1 ) ” 
-  &&  “ (ascii_range l2 ) ” 
-  &&  “ (0 <= i) ” 
-  &&  “ (i <= len2) ” 
-  &&  “ ((-(len1 + i )) <= count) ” 
-  &&  “ (count <= (len1 + i )) ” 
-  &&  “ (count = (paren_level_upto ((len1 + i )) ((app (l1) (l2))))) ” 
-  &&  “ (can = (paren_good_prefix_flag ((len1 + i )) ((app (l1) (l2))))) ”
-  &&  ((( &( "s1" ) )) # Ptr  |-> s1_pre)
+forall (s2_pre: Z) (s1_pre: Z) (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z)) (can: Z) (count: Z) (i: Z) (PreH1 : (i >= len2)) (PreH2 : (0 <= len1)) (PreH3 : (len1 < INT_MAX)) (PreH4 : (0 <= len2)) (PreH5 : (len2 < INT_MAX)) (PreH6 : ((len1 + len2 ) < INT_MAX)) (PreH7 : ((Zlength (l1)) = len1)) (PreH8 : ((Zlength (l2)) = len2)) (PreH9 : (problem_119_pre l1 l2 )) (PreH10 : (ascii_range l1 )) (PreH11 : (ascii_range l2 )) (PreH12 : (0 <= i)) (PreH13 : (i <= len2)) (PreH14 : ((-(len1 + i )) <= count)) (PreH15 : (count <= (len1 + i ))) (PreH16 : (count = (paren_level_upto ((len1 + i )) ((app (l1) (l2)))))) (PreH17 : (can = (paren_good_prefix_flag ((len1 + i )) ((app (l1) (l2)))))) ,
+  ((( &( "s1" ) )) # Ptr  |-> s1_pre)
   **  ((( &( "s2" ) )) # Ptr  |-> s2_pre)
   **  ((( &( "n1" ) )) # Int  |-> len1)
   **  ((( &( "n2" ) )) # Int  |-> len2)
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "count" ) )) # Int  |-> count)
   **  ((( &( "can" ) )) # Int  |-> can)
-  **  (CharArray.full s1_pre (len1 + 1 ) (app (l1) ((cons (0) (nil)))) )
-  **  (CharArray.full s2_pre (len2 + 1 ) (app (l2) ((cons (0) (nil)))) )
+  **  (CharArray.full s1_pre (len1 + 1 ) (app (l1) ((cons (0) ((@nil Z))))) )
+  **  (CharArray.full s2_pre (len2 + 1 ) (app (l2) ((cons (0) ((@nil Z))))) )
 |--
   “ (0 <= INT_MAX) ” 
   &&  “ ((INT_MIN) <= 0) ”
 .
 
 Definition p119_match_parens_safety_wit_42 := 
-forall (s2_pre: Z) (s1_pre: Z) (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z)) (can: Z) (count: Z) (i: Z) ,
-  “ (count <> 0) ” 
-  &&  “ (i >= len2) ” 
-  &&  “ (0 <= len1) ” 
-  &&  “ (len1 < INT_MAX) ” 
-  &&  “ (0 <= len2) ” 
-  &&  “ (len2 < INT_MAX) ” 
-  &&  “ ((len1 + len2 ) < INT_MAX) ” 
-  &&  “ ((Zlength (l1)) = len1) ” 
-  &&  “ ((Zlength (l2)) = len2) ” 
-  &&  “ (problem_119_pre l1 l2 ) ” 
-  &&  “ (ascii_range l1 ) ” 
-  &&  “ (ascii_range l2 ) ” 
-  &&  “ (0 <= i) ” 
-  &&  “ (i <= len2) ” 
-  &&  “ ((-(len1 + i )) <= count) ” 
-  &&  “ (count <= (len1 + i )) ” 
-  &&  “ (count = (paren_level_upto ((len1 + i )) ((app (l1) (l2))))) ” 
-  &&  “ (can = (paren_good_prefix_flag ((len1 + i )) ((app (l1) (l2))))) ”
-  &&  ((( &( "s1" ) )) # Ptr  |-> s1_pre)
+forall (s2_pre: Z) (s1_pre: Z) (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z)) (can: Z) (count: Z) (i: Z) (PreH1 : (count <> 0)) (PreH2 : (i >= len2)) (PreH3 : (0 <= len1)) (PreH4 : (len1 < INT_MAX)) (PreH5 : (0 <= len2)) (PreH6 : (len2 < INT_MAX)) (PreH7 : ((len1 + len2 ) < INT_MAX)) (PreH8 : ((Zlength (l1)) = len1)) (PreH9 : ((Zlength (l2)) = len2)) (PreH10 : (problem_119_pre l1 l2 )) (PreH11 : (ascii_range l1 )) (PreH12 : (ascii_range l2 )) (PreH13 : (0 <= i)) (PreH14 : (i <= len2)) (PreH15 : ((-(len1 + i )) <= count)) (PreH16 : (count <= (len1 + i ))) (PreH17 : (count = (paren_level_upto ((len1 + i )) ((app (l1) (l2)))))) (PreH18 : (can = (paren_good_prefix_flag ((len1 + i )) ((app (l1) (l2)))))) ,
+  ((( &( "s1" ) )) # Ptr  |-> s1_pre)
   **  ((( &( "s2" ) )) # Ptr  |-> s2_pre)
   **  ((( &( "n1" ) )) # Int  |-> len1)
   **  ((( &( "n2" ) )) # Int  |-> len2)
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "count" ) )) # Int  |-> count)
   **  ((( &( "can" ) )) # Int  |-> can)
-  **  (CharArray.full s1_pre (len1 + 1 ) (app (l1) ((cons (0) (nil)))) )
-  **  (CharArray.full s2_pre (len2 + 1 ) (app (l2) ((cons (0) (nil)))) )
+  **  (CharArray.full s1_pre (len1 + 1 ) (app (l1) ((cons (0) ((@nil Z))))) )
+  **  (CharArray.full s2_pre (len2 + 1 ) (app (l2) ((cons (0) ((@nil Z))))) )
 |--
   “ (0 <= INT_MAX) ” 
   &&  “ ((INT_MIN) <= 0) ”
 .
 
 Definition p119_match_parens_safety_wit_43 := 
-forall (s2_pre: Z) (s1_pre: Z) (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z)) (can: Z) (count: Z) (i: Z) ,
-  “ (count = 0) ” 
-  &&  “ (i >= len2) ” 
-  &&  “ (0 <= len1) ” 
-  &&  “ (len1 < INT_MAX) ” 
-  &&  “ (0 <= len2) ” 
-  &&  “ (len2 < INT_MAX) ” 
-  &&  “ ((len1 + len2 ) < INT_MAX) ” 
-  &&  “ ((Zlength (l1)) = len1) ” 
-  &&  “ ((Zlength (l2)) = len2) ” 
-  &&  “ (problem_119_pre l1 l2 ) ” 
-  &&  “ (ascii_range l1 ) ” 
-  &&  “ (ascii_range l2 ) ” 
-  &&  “ (0 <= i) ” 
-  &&  “ (i <= len2) ” 
-  &&  “ ((-(len1 + i )) <= count) ” 
-  &&  “ (count <= (len1 + i )) ” 
-  &&  “ (count = (paren_level_upto ((len1 + i )) ((app (l1) (l2))))) ” 
-  &&  “ (can = (paren_good_prefix_flag ((len1 + i )) ((app (l1) (l2))))) ”
-  &&  ((( &( "s1" ) )) # Ptr  |-> s1_pre)
+forall (s2_pre: Z) (s1_pre: Z) (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z)) (can: Z) (count: Z) (i: Z) (PreH1 : (count = 0)) (PreH2 : (i >= len2)) (PreH3 : (0 <= len1)) (PreH4 : (len1 < INT_MAX)) (PreH5 : (0 <= len2)) (PreH6 : (len2 < INT_MAX)) (PreH7 : ((len1 + len2 ) < INT_MAX)) (PreH8 : ((Zlength (l1)) = len1)) (PreH9 : ((Zlength (l2)) = len2)) (PreH10 : (problem_119_pre l1 l2 )) (PreH11 : (ascii_range l1 )) (PreH12 : (ascii_range l2 )) (PreH13 : (0 <= i)) (PreH14 : (i <= len2)) (PreH15 : ((-(len1 + i )) <= count)) (PreH16 : (count <= (len1 + i ))) (PreH17 : (count = (paren_level_upto ((len1 + i )) ((app (l1) (l2)))))) (PreH18 : (can = (paren_good_prefix_flag ((len1 + i )) ((app (l1) (l2)))))) ,
+  ((( &( "s1" ) )) # Ptr  |-> s1_pre)
   **  ((( &( "s2" ) )) # Ptr  |-> s2_pre)
   **  ((( &( "n1" ) )) # Int  |-> len1)
   **  ((( &( "n2" ) )) # Int  |-> len2)
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "count" ) )) # Int  |-> count)
   **  ((( &( "can" ) )) # Int  |-> can)
-  **  (CharArray.full s1_pre (len1 + 1 ) (app (l1) ((cons (0) (nil)))) )
-  **  (CharArray.full s2_pre (len2 + 1 ) (app (l2) ((cons (0) (nil)))) )
+  **  (CharArray.full s1_pre (len1 + 1 ) (app (l1) ((cons (0) ((@nil Z))))) )
+  **  (CharArray.full s2_pre (len2 + 1 ) (app (l2) ((cons (0) ((@nil Z))))) )
 |--
   “ (1 <= INT_MAX) ” 
   &&  “ ((INT_MIN) <= 1) ”
 .
 
 Definition p119_match_parens_safety_wit_44 := 
-forall (s2_pre: Z) (s1_pre: Z) (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z)) (can: Z) (count: Z) (i: Z) ,
-  “ (can = 1) ” 
-  &&  “ (count = 0) ” 
-  &&  “ (i >= len2) ” 
-  &&  “ (0 <= len1) ” 
-  &&  “ (len1 < INT_MAX) ” 
-  &&  “ (0 <= len2) ” 
-  &&  “ (len2 < INT_MAX) ” 
-  &&  “ ((len1 + len2 ) < INT_MAX) ” 
-  &&  “ ((Zlength (l1)) = len1) ” 
-  &&  “ ((Zlength (l2)) = len2) ” 
-  &&  “ (problem_119_pre l1 l2 ) ” 
-  &&  “ (ascii_range l1 ) ” 
-  &&  “ (ascii_range l2 ) ” 
-  &&  “ (0 <= i) ” 
-  &&  “ (i <= len2) ” 
-  &&  “ ((-(len1 + i )) <= count) ” 
-  &&  “ (count <= (len1 + i )) ” 
-  &&  “ (count = (paren_level_upto ((len1 + i )) ((app (l1) (l2))))) ” 
-  &&  “ (can = (paren_good_prefix_flag ((len1 + i )) ((app (l1) (l2))))) ”
-  &&  ((( &( "s1" ) )) # Ptr  |-> s1_pre)
+forall (s2_pre: Z) (s1_pre: Z) (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z)) (can: Z) (count: Z) (i: Z) (PreH1 : (can = 1)) (PreH2 : (count = 0)) (PreH3 : (i >= len2)) (PreH4 : (0 <= len1)) (PreH5 : (len1 < INT_MAX)) (PreH6 : (0 <= len2)) (PreH7 : (len2 < INT_MAX)) (PreH8 : ((len1 + len2 ) < INT_MAX)) (PreH9 : ((Zlength (l1)) = len1)) (PreH10 : ((Zlength (l2)) = len2)) (PreH11 : (problem_119_pre l1 l2 )) (PreH12 : (ascii_range l1 )) (PreH13 : (ascii_range l2 )) (PreH14 : (0 <= i)) (PreH15 : (i <= len2)) (PreH16 : ((-(len1 + i )) <= count)) (PreH17 : (count <= (len1 + i ))) (PreH18 : (count = (paren_level_upto ((len1 + i )) ((app (l1) (l2)))))) (PreH19 : (can = (paren_good_prefix_flag ((len1 + i )) ((app (l1) (l2)))))) ,
+  ((( &( "s1" ) )) # Ptr  |-> s1_pre)
   **  ((( &( "s2" ) )) # Ptr  |-> s2_pre)
   **  ((( &( "n1" ) )) # Int  |-> len1)
   **  ((( &( "n2" ) )) # Int  |-> len2)
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "count" ) )) # Int  |-> count)
   **  ((( &( "can" ) )) # Int  |-> can)
-  **  (CharArray.full s1_pre (len1 + 1 ) (app (l1) ((cons (0) (nil)))) )
-  **  (CharArray.full s2_pre (len2 + 1 ) (app (l2) ((cons (0) (nil)))) )
+  **  (CharArray.full s1_pre (len1 + 1 ) (app (l1) ((cons (0) ((@nil Z))))) )
+  **  (CharArray.full s2_pre (len2 + 1 ) (app (l2) ((cons (0) ((@nil Z))))) )
 |--
   “ (1 <= INT_MAX) ” 
   &&  “ ((INT_MIN) <= 1) ”
 .
 
 Definition p119_match_parens_safety_wit_45 := 
-forall (s2_pre: Z) (s1_pre: Z) (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z)) (count: Z) (can: Z) (i: Z) ,
-  “ (0 <= len1) ” 
-  &&  “ (len1 < INT_MAX) ” 
-  &&  “ (0 <= len2) ” 
-  &&  “ (len2 < INT_MAX) ” 
-  &&  “ ((len1 + len2 ) < INT_MAX) ” 
-  &&  “ ((Zlength (l1)) = len1) ” 
-  &&  “ ((Zlength (l2)) = len2) ” 
-  &&  “ (problem_119_pre l1 l2 ) ” 
-  &&  “ (ascii_range l1 ) ” 
-  &&  “ (ascii_range l2 ) ” 
-  &&  “ (count = 0) ” 
-  &&  “ (can = 0) ” 
-  &&  “ (i = len2) ” 
-  &&  “ ((paren_level_upto ((len1 + len2 )) ((app (l1) (l2)))) = 0) ” 
-  &&  “ ((paren_good_prefix_flag ((len1 + len2 )) ((app (l1) (l2)))) = 0) ”
-  &&  ((( &( "s1" ) )) # Ptr  |-> s1_pre)
+forall (s2_pre: Z) (s1_pre: Z) (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z)) (count: Z) (can: Z) (i: Z) (PreH1 : (0 <= len1)) (PreH2 : (len1 < INT_MAX)) (PreH3 : (0 <= len2)) (PreH4 : (len2 < INT_MAX)) (PreH5 : ((len1 + len2 ) < INT_MAX)) (PreH6 : ((Zlength (l1)) = len1)) (PreH7 : ((Zlength (l2)) = len2)) (PreH8 : (problem_119_pre l1 l2 )) (PreH9 : (ascii_range l1 )) (PreH10 : (ascii_range l2 )) (PreH11 : (count = 0)) (PreH12 : (can = 0)) (PreH13 : (i = len2)) (PreH14 : ((paren_level_upto ((len1 + len2 )) ((app (l1) (l2)))) = 0)) (PreH15 : ((paren_good_prefix_flag ((len1 + len2 )) ((app (l1) (l2)))) = 0)) ,
+  ((( &( "s1" ) )) # Ptr  |-> s1_pre)
   **  ((( &( "s2" ) )) # Ptr  |-> s2_pre)
   **  ((( &( "n1" ) )) # Int  |-> len1)
   **  ((( &( "n2" ) )) # Int  |-> len2)
   **  ((( &( "count" ) )) # Int  |-> count)
   **  ((( &( "can" ) )) # Int  |-> can)
   **  ((( &( "i" ) )) # Int  |-> i)
-  **  (CharArray.full s1_pre (len1 + 1 ) (app (l1) ((cons (0) (nil)))) )
-  **  (CharArray.full s2_pre (len2 + 1 ) (app (l2) ((cons (0) (nil)))) )
+  **  (CharArray.full s1_pre (len1 + 1 ) (app (l1) ((cons (0) ((@nil Z))))) )
+  **  (CharArray.full s2_pre (len2 + 1 ) (app (l2) ((cons (0) ((@nil Z))))) )
 |--
   “ (0 <= INT_MAX) ” 
   &&  “ ((INT_MIN) <= 0) ”
 .
 
 Definition p119_match_parens_safety_wit_46 := 
-forall (s2_pre: Z) (s1_pre: Z) (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z)) (count: Z) (can: Z) (i: Z) ,
-  “ (0 <= len1) ” 
-  &&  “ (len1 < INT_MAX) ” 
-  &&  “ (0 <= len2) ” 
-  &&  “ (len2 < INT_MAX) ” 
-  &&  “ ((len1 + len2 ) < INT_MAX) ” 
-  &&  “ ((Zlength (l1)) = len1) ” 
-  &&  “ ((Zlength (l2)) = len2) ” 
-  &&  “ (problem_119_pre l1 l2 ) ” 
-  &&  “ (ascii_range l1 ) ” 
-  &&  “ (ascii_range l2 ) ” 
-  &&  “ (count = 0) ” 
-  &&  “ (can = 0) ” 
-  &&  “ (i = len2) ” 
-  &&  “ ((paren_level_upto ((len1 + len2 )) ((app (l1) (l2)))) = 0) ” 
-  &&  “ ((paren_good_prefix_flag ((len1 + len2 )) ((app (l1) (l2)))) = 0) ”
-  &&  ((( &( "s1" ) )) # Ptr  |-> s1_pre)
+forall (s2_pre: Z) (s1_pre: Z) (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z)) (count: Z) (can: Z) (i: Z) (PreH1 : (0 <= len1)) (PreH2 : (len1 < INT_MAX)) (PreH3 : (0 <= len2)) (PreH4 : (len2 < INT_MAX)) (PreH5 : ((len1 + len2 ) < INT_MAX)) (PreH6 : ((Zlength (l1)) = len1)) (PreH7 : ((Zlength (l2)) = len2)) (PreH8 : (problem_119_pre l1 l2 )) (PreH9 : (ascii_range l1 )) (PreH10 : (ascii_range l2 )) (PreH11 : (count = 0)) (PreH12 : (can = 0)) (PreH13 : (i = len2)) (PreH14 : ((paren_level_upto ((len1 + len2 )) ((app (l1) (l2)))) = 0)) (PreH15 : ((paren_good_prefix_flag ((len1 + len2 )) ((app (l1) (l2)))) = 0)) ,
+  ((( &( "s1" ) )) # Ptr  |-> s1_pre)
   **  ((( &( "s2" ) )) # Ptr  |-> s2_pre)
   **  ((( &( "n1" ) )) # Int  |-> len1)
   **  ((( &( "n2" ) )) # Int  |-> len2)
   **  ((( &( "count" ) )) # Int  |-> 0)
   **  ((( &( "can" ) )) # Int  |-> can)
   **  ((( &( "i" ) )) # Int  |-> i)
-  **  (CharArray.full s1_pre (len1 + 1 ) (app (l1) ((cons (0) (nil)))) )
-  **  (CharArray.full s2_pre (len2 + 1 ) (app (l2) ((cons (0) (nil)))) )
+  **  (CharArray.full s1_pre (len1 + 1 ) (app (l1) ((cons (0) ((@nil Z))))) )
+  **  (CharArray.full s2_pre (len2 + 1 ) (app (l2) ((cons (0) ((@nil Z))))) )
 |--
   “ (1 <= INT_MAX) ” 
   &&  “ ((INT_MIN) <= 1) ”
 .
 
 Definition p119_match_parens_safety_wit_47 := 
-forall (s2_pre: Z) (s1_pre: Z) (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z)) (count: Z) (can: Z) (i: Z) ,
-  “ (0 <= len1) ” 
-  &&  “ (len1 < INT_MAX) ” 
-  &&  “ (0 <= len2) ” 
-  &&  “ (len2 < INT_MAX) ” 
-  &&  “ ((len1 + len2 ) < INT_MAX) ” 
-  &&  “ ((Zlength (l1)) = len1) ” 
-  &&  “ ((Zlength (l2)) = len2) ” 
-  &&  “ (problem_119_pre l1 l2 ) ” 
-  &&  “ (ascii_range l1 ) ” 
-  &&  “ (ascii_range l2 ) ” 
-  &&  “ (count = 0) ” 
-  &&  “ (can = 0) ” 
-  &&  “ (i = len2) ” 
-  &&  “ ((paren_level_upto ((len1 + len2 )) ((app (l1) (l2)))) = 0) ” 
-  &&  “ ((paren_good_prefix_flag ((len1 + len2 )) ((app (l1) (l2)))) = 0) ”
-  &&  ((( &( "s1" ) )) # Ptr  |-> s1_pre)
+forall (s2_pre: Z) (s1_pre: Z) (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z)) (count: Z) (can: Z) (i: Z) (PreH1 : (0 <= len1)) (PreH2 : (len1 < INT_MAX)) (PreH3 : (0 <= len2)) (PreH4 : (len2 < INT_MAX)) (PreH5 : ((len1 + len2 ) < INT_MAX)) (PreH6 : ((Zlength (l1)) = len1)) (PreH7 : ((Zlength (l2)) = len2)) (PreH8 : (problem_119_pre l1 l2 )) (PreH9 : (ascii_range l1 )) (PreH10 : (ascii_range l2 )) (PreH11 : (count = 0)) (PreH12 : (can = 0)) (PreH13 : (i = len2)) (PreH14 : ((paren_level_upto ((len1 + len2 )) ((app (l1) (l2)))) = 0)) (PreH15 : ((paren_good_prefix_flag ((len1 + len2 )) ((app (l1) (l2)))) = 0)) ,
+  ((( &( "s1" ) )) # Ptr  |-> s1_pre)
   **  ((( &( "s2" ) )) # Ptr  |-> s2_pre)
   **  ((( &( "n1" ) )) # Int  |-> len1)
   **  ((( &( "n2" ) )) # Int  |-> len2)
   **  ((( &( "count" ) )) # Int  |-> 0)
   **  ((( &( "can" ) )) # Int  |-> 1)
   **  ((( &( "i" ) )) # Int  |-> i)
-  **  (CharArray.full s1_pre (len1 + 1 ) (app (l1) ((cons (0) (nil)))) )
-  **  (CharArray.full s2_pre (len2 + 1 ) (app (l2) ((cons (0) (nil)))) )
+  **  (CharArray.full s1_pre (len1 + 1 ) (app (l1) ((cons (0) ((@nil Z))))) )
+  **  (CharArray.full s2_pre (len2 + 1 ) (app (l2) ((cons (0) ((@nil Z))))) )
 |--
   “ (0 <= INT_MAX) ” 
   &&  “ ((INT_MIN) <= 0) ”
 .
 
 Definition p119_match_parens_safety_wit_48 := 
-forall (s2_pre: Z) (s1_pre: Z) (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z)) (can: Z) (count: Z) (i: Z) ,
-  “ (0 <= (len1 + 1 )) ” 
-  &&  “ (i < len2) ” 
-  &&  “ (0 <= len1) ” 
-  &&  “ (len1 < INT_MAX) ” 
-  &&  “ (0 <= len2) ” 
-  &&  “ (len2 < INT_MAX) ” 
-  &&  “ ((len1 + len2 ) < INT_MAX) ” 
-  &&  “ ((Zlength (l1)) = len1) ” 
-  &&  “ ((Zlength (l2)) = len2) ” 
-  &&  “ (problem_119_pre l1 l2 ) ” 
-  &&  “ (ascii_range l1 ) ” 
-  &&  “ (ascii_range l2 ) ” 
-  &&  “ ((paren_level_upto ((len1 + len2 )) ((app (l1) (l2)))) = 0) ” 
-  &&  “ ((paren_good_prefix_flag ((len1 + len2 )) ((app (l1) (l2)))) = 0) ” 
-  &&  “ (0 <= i) ” 
-  &&  “ (i <= len2) ” 
-  &&  “ ((-i) <= count) ” 
-  &&  “ (count <= i) ” 
-  &&  “ (count = (paren_level_upto (i) ((app (l2) (l1))))) ” 
-  &&  “ (can = (paren_good_prefix_flag (i) ((app (l2) (l1))))) ”
-  &&  (CharArray.full s2_pre (len2 + 1 ) (app (l2) ((cons (0) (nil)))) )
+forall (s2_pre: Z) (s1_pre: Z) (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z)) (can: Z) (count: Z) (i: Z) (PreH1 : (0 <= (len1 + 1 ))) (PreH2 : (i < len2)) (PreH3 : (0 <= len1)) (PreH4 : (len1 < INT_MAX)) (PreH5 : (0 <= len2)) (PreH6 : (len2 < INT_MAX)) (PreH7 : ((len1 + len2 ) < INT_MAX)) (PreH8 : ((Zlength (l1)) = len1)) (PreH9 : ((Zlength (l2)) = len2)) (PreH10 : (problem_119_pre l1 l2 )) (PreH11 : (ascii_range l1 )) (PreH12 : (ascii_range l2 )) (PreH13 : ((paren_level_upto ((len1 + len2 )) ((app (l1) (l2)))) = 0)) (PreH14 : ((paren_good_prefix_flag ((len1 + len2 )) ((app (l1) (l2)))) = 0)) (PreH15 : (0 <= i)) (PreH16 : (i <= len2)) (PreH17 : ((-i) <= count)) (PreH18 : (count <= i)) (PreH19 : (count = (paren_level_upto (i) ((app (l2) (l1)))))) (PreH20 : (can = (paren_good_prefix_flag (i) ((app (l2) (l1)))))) ,
+  (CharArray.full s2_pre (len2 + 1 ) (app (l2) ((cons (0) ((@nil Z))))) )
   **  ((( &( "s1" ) )) # Ptr  |-> s1_pre)
   **  ((( &( "s2" ) )) # Ptr  |-> s2_pre)
   **  ((( &( "n1" ) )) # Int  |-> len1)
@@ -1697,36 +781,15 @@ forall (s2_pre: Z) (s1_pre: Z) (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "count" ) )) # Int  |-> count)
   **  ((( &( "can" ) )) # Int  |-> can)
-  **  (CharArray.full s1_pre (len1 + 1 ) (app (l1) ((cons (0) (nil)))) )
+  **  (CharArray.full s1_pre (len1 + 1 ) (app (l1) ((cons (0) ((@nil Z))))) )
 |--
   “ (40 <= INT_MAX) ” 
   &&  “ ((INT_MIN) <= 40) ”
 .
 
 Definition p119_match_parens_safety_wit_49 := 
-forall (s2_pre: Z) (s1_pre: Z) (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z)) (can: Z) (count: Z) (i: Z) ,
-  “ ((Znth i (app (l2) ((cons (0) (nil)))) 0) = 40) ” 
-  &&  “ (0 <= (len1 + 1 )) ” 
-  &&  “ (i < len2) ” 
-  &&  “ (0 <= len1) ” 
-  &&  “ (len1 < INT_MAX) ” 
-  &&  “ (0 <= len2) ” 
-  &&  “ (len2 < INT_MAX) ” 
-  &&  “ ((len1 + len2 ) < INT_MAX) ” 
-  &&  “ ((Zlength (l1)) = len1) ” 
-  &&  “ ((Zlength (l2)) = len2) ” 
-  &&  “ (problem_119_pre l1 l2 ) ” 
-  &&  “ (ascii_range l1 ) ” 
-  &&  “ (ascii_range l2 ) ” 
-  &&  “ ((paren_level_upto ((len1 + len2 )) ((app (l1) (l2)))) = 0) ” 
-  &&  “ ((paren_good_prefix_flag ((len1 + len2 )) ((app (l1) (l2)))) = 0) ” 
-  &&  “ (0 <= i) ” 
-  &&  “ (i <= len2) ” 
-  &&  “ ((-i) <= count) ” 
-  &&  “ (count <= i) ” 
-  &&  “ (count = (paren_level_upto (i) ((app (l2) (l1))))) ” 
-  &&  “ (can = (paren_good_prefix_flag (i) ((app (l2) (l1))))) ”
-  &&  (CharArray.full s2_pre (len2 + 1 ) (app (l2) ((cons (0) (nil)))) )
+forall (s2_pre: Z) (s1_pre: Z) (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z)) (can: Z) (count: Z) (i: Z) (PreH1 : ((Znth i (app (l2) ((cons (0) ((@nil Z))))) 0) = 40)) (PreH2 : (0 <= (len1 + 1 ))) (PreH3 : (i < len2)) (PreH4 : (0 <= len1)) (PreH5 : (len1 < INT_MAX)) (PreH6 : (0 <= len2)) (PreH7 : (len2 < INT_MAX)) (PreH8 : ((len1 + len2 ) < INT_MAX)) (PreH9 : ((Zlength (l1)) = len1)) (PreH10 : ((Zlength (l2)) = len2)) (PreH11 : (problem_119_pre l1 l2 )) (PreH12 : (ascii_range l1 )) (PreH13 : (ascii_range l2 )) (PreH14 : ((paren_level_upto ((len1 + len2 )) ((app (l1) (l2)))) = 0)) (PreH15 : ((paren_good_prefix_flag ((len1 + len2 )) ((app (l1) (l2)))) = 0)) (PreH16 : (0 <= i)) (PreH17 : (i <= len2)) (PreH18 : ((-i) <= count)) (PreH19 : (count <= i)) (PreH20 : (count = (paren_level_upto (i) ((app (l2) (l1)))))) (PreH21 : (can = (paren_good_prefix_flag (i) ((app (l2) (l1)))))) ,
+  (CharArray.full s2_pre (len2 + 1 ) (app (l2) ((cons (0) ((@nil Z))))) )
   **  ((( &( "s1" ) )) # Ptr  |-> s1_pre)
   **  ((( &( "s2" ) )) # Ptr  |-> s2_pre)
   **  ((( &( "n1" ) )) # Int  |-> len1)
@@ -1734,36 +797,15 @@ forall (s2_pre: Z) (s1_pre: Z) (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "count" ) )) # Int  |-> count)
   **  ((( &( "can" ) )) # Int  |-> can)
-  **  (CharArray.full s1_pre (len1 + 1 ) (app (l1) ((cons (0) (nil)))) )
+  **  (CharArray.full s1_pre (len1 + 1 ) (app (l1) ((cons (0) ((@nil Z))))) )
 |--
   “ ((count + 1 ) <= INT_MAX) ” 
   &&  “ ((INT_MIN) <= (count + 1 )) ”
 .
 
 Definition p119_match_parens_safety_wit_50 := 
-forall (s2_pre: Z) (s1_pre: Z) (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z)) (can: Z) (count: Z) (i: Z) ,
-  “ ((Znth i (app (l2) ((cons (0) (nil)))) 0) = 40) ” 
-  &&  “ (0 <= (len1 + 1 )) ” 
-  &&  “ (i < len2) ” 
-  &&  “ (0 <= len1) ” 
-  &&  “ (len1 < INT_MAX) ” 
-  &&  “ (0 <= len2) ” 
-  &&  “ (len2 < INT_MAX) ” 
-  &&  “ ((len1 + len2 ) < INT_MAX) ” 
-  &&  “ ((Zlength (l1)) = len1) ” 
-  &&  “ ((Zlength (l2)) = len2) ” 
-  &&  “ (problem_119_pre l1 l2 ) ” 
-  &&  “ (ascii_range l1 ) ” 
-  &&  “ (ascii_range l2 ) ” 
-  &&  “ ((paren_level_upto ((len1 + len2 )) ((app (l1) (l2)))) = 0) ” 
-  &&  “ ((paren_good_prefix_flag ((len1 + len2 )) ((app (l1) (l2)))) = 0) ” 
-  &&  “ (0 <= i) ” 
-  &&  “ (i <= len2) ” 
-  &&  “ ((-i) <= count) ” 
-  &&  “ (count <= i) ” 
-  &&  “ (count = (paren_level_upto (i) ((app (l2) (l1))))) ” 
-  &&  “ (can = (paren_good_prefix_flag (i) ((app (l2) (l1))))) ”
-  &&  (CharArray.full s2_pre (len2 + 1 ) (app (l2) ((cons (0) (nil)))) )
+forall (s2_pre: Z) (s1_pre: Z) (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z)) (can: Z) (count: Z) (i: Z) (PreH1 : ((Znth i (app (l2) ((cons (0) ((@nil Z))))) 0) = 40)) (PreH2 : (0 <= (len1 + 1 ))) (PreH3 : (i < len2)) (PreH4 : (0 <= len1)) (PreH5 : (len1 < INT_MAX)) (PreH6 : (0 <= len2)) (PreH7 : (len2 < INT_MAX)) (PreH8 : ((len1 + len2 ) < INT_MAX)) (PreH9 : ((Zlength (l1)) = len1)) (PreH10 : ((Zlength (l2)) = len2)) (PreH11 : (problem_119_pre l1 l2 )) (PreH12 : (ascii_range l1 )) (PreH13 : (ascii_range l2 )) (PreH14 : ((paren_level_upto ((len1 + len2 )) ((app (l1) (l2)))) = 0)) (PreH15 : ((paren_good_prefix_flag ((len1 + len2 )) ((app (l1) (l2)))) = 0)) (PreH16 : (0 <= i)) (PreH17 : (i <= len2)) (PreH18 : ((-i) <= count)) (PreH19 : (count <= i)) (PreH20 : (count = (paren_level_upto (i) ((app (l2) (l1)))))) (PreH21 : (can = (paren_good_prefix_flag (i) ((app (l2) (l1)))))) ,
+  (CharArray.full s2_pre (len2 + 1 ) (app (l2) ((cons (0) ((@nil Z))))) )
   **  ((( &( "s1" ) )) # Ptr  |-> s1_pre)
   **  ((( &( "s2" ) )) # Ptr  |-> s2_pre)
   **  ((( &( "n1" ) )) # Int  |-> len1)
@@ -1771,36 +813,15 @@ forall (s2_pre: Z) (s1_pre: Z) (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "count" ) )) # Int  |-> count)
   **  ((( &( "can" ) )) # Int  |-> can)
-  **  (CharArray.full s1_pre (len1 + 1 ) (app (l1) ((cons (0) (nil)))) )
+  **  (CharArray.full s1_pre (len1 + 1 ) (app (l1) ((cons (0) ((@nil Z))))) )
 |--
   “ (1 <= INT_MAX) ” 
   &&  “ ((INT_MIN) <= 1) ”
 .
 
 Definition p119_match_parens_safety_wit_51 := 
-forall (s2_pre: Z) (s1_pre: Z) (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z)) (can: Z) (count: Z) (i: Z) ,
-  “ ((Znth i (app (l2) ((cons (0) (nil)))) 0) <> 40) ” 
-  &&  “ (0 <= (len1 + 1 )) ” 
-  &&  “ (i < len2) ” 
-  &&  “ (0 <= len1) ” 
-  &&  “ (len1 < INT_MAX) ” 
-  &&  “ (0 <= len2) ” 
-  &&  “ (len2 < INT_MAX) ” 
-  &&  “ ((len1 + len2 ) < INT_MAX) ” 
-  &&  “ ((Zlength (l1)) = len1) ” 
-  &&  “ ((Zlength (l2)) = len2) ” 
-  &&  “ (problem_119_pre l1 l2 ) ” 
-  &&  “ (ascii_range l1 ) ” 
-  &&  “ (ascii_range l2 ) ” 
-  &&  “ ((paren_level_upto ((len1 + len2 )) ((app (l1) (l2)))) = 0) ” 
-  &&  “ ((paren_good_prefix_flag ((len1 + len2 )) ((app (l1) (l2)))) = 0) ” 
-  &&  “ (0 <= i) ” 
-  &&  “ (i <= len2) ” 
-  &&  “ ((-i) <= count) ” 
-  &&  “ (count <= i) ” 
-  &&  “ (count = (paren_level_upto (i) ((app (l2) (l1))))) ” 
-  &&  “ (can = (paren_good_prefix_flag (i) ((app (l2) (l1))))) ”
-  &&  (CharArray.full s2_pre (len2 + 1 ) (app (l2) ((cons (0) (nil)))) )
+forall (s2_pre: Z) (s1_pre: Z) (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z)) (can: Z) (count: Z) (i: Z) (PreH1 : ((Znth i (app (l2) ((cons (0) ((@nil Z))))) 0) <> 40)) (PreH2 : (0 <= (len1 + 1 ))) (PreH3 : (i < len2)) (PreH4 : (0 <= len1)) (PreH5 : (len1 < INT_MAX)) (PreH6 : (0 <= len2)) (PreH7 : (len2 < INT_MAX)) (PreH8 : ((len1 + len2 ) < INT_MAX)) (PreH9 : ((Zlength (l1)) = len1)) (PreH10 : ((Zlength (l2)) = len2)) (PreH11 : (problem_119_pre l1 l2 )) (PreH12 : (ascii_range l1 )) (PreH13 : (ascii_range l2 )) (PreH14 : ((paren_level_upto ((len1 + len2 )) ((app (l1) (l2)))) = 0)) (PreH15 : ((paren_good_prefix_flag ((len1 + len2 )) ((app (l1) (l2)))) = 0)) (PreH16 : (0 <= i)) (PreH17 : (i <= len2)) (PreH18 : ((-i) <= count)) (PreH19 : (count <= i)) (PreH20 : (count = (paren_level_upto (i) ((app (l2) (l1)))))) (PreH21 : (can = (paren_good_prefix_flag (i) ((app (l2) (l1)))))) ,
+  (CharArray.full s2_pre (len2 + 1 ) (app (l2) ((cons (0) ((@nil Z))))) )
   **  ((( &( "s1" ) )) # Ptr  |-> s1_pre)
   **  ((( &( "s2" ) )) # Ptr  |-> s2_pre)
   **  ((( &( "n1" ) )) # Int  |-> len1)
@@ -1808,37 +829,15 @@ forall (s2_pre: Z) (s1_pre: Z) (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "count" ) )) # Int  |-> count)
   **  ((( &( "can" ) )) # Int  |-> can)
-  **  (CharArray.full s1_pre (len1 + 1 ) (app (l1) ((cons (0) (nil)))) )
+  **  (CharArray.full s1_pre (len1 + 1 ) (app (l1) ((cons (0) ((@nil Z))))) )
 |--
   “ (41 <= INT_MAX) ” 
   &&  “ ((INT_MIN) <= 41) ”
 .
 
 Definition p119_match_parens_safety_wit_52 := 
-forall (s2_pre: Z) (s1_pre: Z) (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z)) (can: Z) (count: Z) (i: Z) ,
-  “ ((Znth i (app (l2) ((cons (0) (nil)))) 0) = 41) ” 
-  &&  “ ((Znth i (app (l2) ((cons (0) (nil)))) 0) <> 40) ” 
-  &&  “ (0 <= (len1 + 1 )) ” 
-  &&  “ (i < len2) ” 
-  &&  “ (0 <= len1) ” 
-  &&  “ (len1 < INT_MAX) ” 
-  &&  “ (0 <= len2) ” 
-  &&  “ (len2 < INT_MAX) ” 
-  &&  “ ((len1 + len2 ) < INT_MAX) ” 
-  &&  “ ((Zlength (l1)) = len1) ” 
-  &&  “ ((Zlength (l2)) = len2) ” 
-  &&  “ (problem_119_pre l1 l2 ) ” 
-  &&  “ (ascii_range l1 ) ” 
-  &&  “ (ascii_range l2 ) ” 
-  &&  “ ((paren_level_upto ((len1 + len2 )) ((app (l1) (l2)))) = 0) ” 
-  &&  “ ((paren_good_prefix_flag ((len1 + len2 )) ((app (l1) (l2)))) = 0) ” 
-  &&  “ (0 <= i) ” 
-  &&  “ (i <= len2) ” 
-  &&  “ ((-i) <= count) ” 
-  &&  “ (count <= i) ” 
-  &&  “ (count = (paren_level_upto (i) ((app (l2) (l1))))) ” 
-  &&  “ (can = (paren_good_prefix_flag (i) ((app (l2) (l1))))) ”
-  &&  (CharArray.full s2_pre (len2 + 1 ) (app (l2) ((cons (0) (nil)))) )
+forall (s2_pre: Z) (s1_pre: Z) (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z)) (can: Z) (count: Z) (i: Z) (PreH1 : ((Znth i (app (l2) ((cons (0) ((@nil Z))))) 0) = 41)) (PreH2 : ((Znth i (app (l2) ((cons (0) ((@nil Z))))) 0) <> 40)) (PreH3 : (0 <= (len1 + 1 ))) (PreH4 : (i < len2)) (PreH5 : (0 <= len1)) (PreH6 : (len1 < INT_MAX)) (PreH7 : (0 <= len2)) (PreH8 : (len2 < INT_MAX)) (PreH9 : ((len1 + len2 ) < INT_MAX)) (PreH10 : ((Zlength (l1)) = len1)) (PreH11 : ((Zlength (l2)) = len2)) (PreH12 : (problem_119_pre l1 l2 )) (PreH13 : (ascii_range l1 )) (PreH14 : (ascii_range l2 )) (PreH15 : ((paren_level_upto ((len1 + len2 )) ((app (l1) (l2)))) = 0)) (PreH16 : ((paren_good_prefix_flag ((len1 + len2 )) ((app (l1) (l2)))) = 0)) (PreH17 : (0 <= i)) (PreH18 : (i <= len2)) (PreH19 : ((-i) <= count)) (PreH20 : (count <= i)) (PreH21 : (count = (paren_level_upto (i) ((app (l2) (l1)))))) (PreH22 : (can = (paren_good_prefix_flag (i) ((app (l2) (l1)))))) ,
+  (CharArray.full s2_pre (len2 + 1 ) (app (l2) ((cons (0) ((@nil Z))))) )
   **  ((( &( "s1" ) )) # Ptr  |-> s1_pre)
   **  ((( &( "s2" ) )) # Ptr  |-> s2_pre)
   **  ((( &( "n1" ) )) # Int  |-> len1)
@@ -1846,37 +845,15 @@ forall (s2_pre: Z) (s1_pre: Z) (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "count" ) )) # Int  |-> count)
   **  ((( &( "can" ) )) # Int  |-> can)
-  **  (CharArray.full s1_pre (len1 + 1 ) (app (l1) ((cons (0) (nil)))) )
+  **  (CharArray.full s1_pre (len1 + 1 ) (app (l1) ((cons (0) ((@nil Z))))) )
 |--
   “ ((count - 1 ) <= INT_MAX) ” 
   &&  “ ((INT_MIN) <= (count - 1 )) ”
 .
 
 Definition p119_match_parens_safety_wit_53 := 
-forall (s2_pre: Z) (s1_pre: Z) (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z)) (can: Z) (count: Z) (i: Z) ,
-  “ ((Znth i (app (l2) ((cons (0) (nil)))) 0) = 41) ” 
-  &&  “ ((Znth i (app (l2) ((cons (0) (nil)))) 0) <> 40) ” 
-  &&  “ (0 <= (len1 + 1 )) ” 
-  &&  “ (i < len2) ” 
-  &&  “ (0 <= len1) ” 
-  &&  “ (len1 < INT_MAX) ” 
-  &&  “ (0 <= len2) ” 
-  &&  “ (len2 < INT_MAX) ” 
-  &&  “ ((len1 + len2 ) < INT_MAX) ” 
-  &&  “ ((Zlength (l1)) = len1) ” 
-  &&  “ ((Zlength (l2)) = len2) ” 
-  &&  “ (problem_119_pre l1 l2 ) ” 
-  &&  “ (ascii_range l1 ) ” 
-  &&  “ (ascii_range l2 ) ” 
-  &&  “ ((paren_level_upto ((len1 + len2 )) ((app (l1) (l2)))) = 0) ” 
-  &&  “ ((paren_good_prefix_flag ((len1 + len2 )) ((app (l1) (l2)))) = 0) ” 
-  &&  “ (0 <= i) ” 
-  &&  “ (i <= len2) ” 
-  &&  “ ((-i) <= count) ” 
-  &&  “ (count <= i) ” 
-  &&  “ (count = (paren_level_upto (i) ((app (l2) (l1))))) ” 
-  &&  “ (can = (paren_good_prefix_flag (i) ((app (l2) (l1))))) ”
-  &&  (CharArray.full s2_pre (len2 + 1 ) (app (l2) ((cons (0) (nil)))) )
+forall (s2_pre: Z) (s1_pre: Z) (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z)) (can: Z) (count: Z) (i: Z) (PreH1 : ((Znth i (app (l2) ((cons (0) ((@nil Z))))) 0) = 41)) (PreH2 : ((Znth i (app (l2) ((cons (0) ((@nil Z))))) 0) <> 40)) (PreH3 : (0 <= (len1 + 1 ))) (PreH4 : (i < len2)) (PreH5 : (0 <= len1)) (PreH6 : (len1 < INT_MAX)) (PreH7 : (0 <= len2)) (PreH8 : (len2 < INT_MAX)) (PreH9 : ((len1 + len2 ) < INT_MAX)) (PreH10 : ((Zlength (l1)) = len1)) (PreH11 : ((Zlength (l2)) = len2)) (PreH12 : (problem_119_pre l1 l2 )) (PreH13 : (ascii_range l1 )) (PreH14 : (ascii_range l2 )) (PreH15 : ((paren_level_upto ((len1 + len2 )) ((app (l1) (l2)))) = 0)) (PreH16 : ((paren_good_prefix_flag ((len1 + len2 )) ((app (l1) (l2)))) = 0)) (PreH17 : (0 <= i)) (PreH18 : (i <= len2)) (PreH19 : ((-i) <= count)) (PreH20 : (count <= i)) (PreH21 : (count = (paren_level_upto (i) ((app (l2) (l1)))))) (PreH22 : (can = (paren_good_prefix_flag (i) ((app (l2) (l1)))))) ,
+  (CharArray.full s2_pre (len2 + 1 ) (app (l2) ((cons (0) ((@nil Z))))) )
   **  ((( &( "s1" ) )) # Ptr  |-> s1_pre)
   **  ((( &( "s2" ) )) # Ptr  |-> s2_pre)
   **  ((( &( "n1" ) )) # Int  |-> len1)
@@ -1884,75 +861,31 @@ forall (s2_pre: Z) (s1_pre: Z) (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "count" ) )) # Int  |-> count)
   **  ((( &( "can" ) )) # Int  |-> can)
-  **  (CharArray.full s1_pre (len1 + 1 ) (app (l1) ((cons (0) (nil)))) )
+  **  (CharArray.full s1_pre (len1 + 1 ) (app (l1) ((cons (0) ((@nil Z))))) )
 |--
   “ (1 <= INT_MAX) ” 
   &&  “ ((INT_MIN) <= 1) ”
 .
 
 Definition p119_match_parens_safety_wit_54 := 
-forall (s2_pre: Z) (s1_pre: Z) (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z)) (can: Z) (count: Z) (i: Z) ,
-  “ ((Znth i (app (l2) ((cons (0) (nil)))) 0) <> 41) ” 
-  &&  “ ((Znth i (app (l2) ((cons (0) (nil)))) 0) <> 40) ” 
-  &&  “ (0 <= (len1 + 1 )) ” 
-  &&  “ (i < len2) ” 
-  &&  “ (0 <= len1) ” 
-  &&  “ (len1 < INT_MAX) ” 
-  &&  “ (0 <= len2) ” 
-  &&  “ (len2 < INT_MAX) ” 
-  &&  “ ((len1 + len2 ) < INT_MAX) ” 
-  &&  “ ((Zlength (l1)) = len1) ” 
-  &&  “ ((Zlength (l2)) = len2) ” 
-  &&  “ (problem_119_pre l1 l2 ) ” 
-  &&  “ (ascii_range l1 ) ” 
-  &&  “ (ascii_range l2 ) ” 
-  &&  “ ((paren_level_upto ((len1 + len2 )) ((app (l1) (l2)))) = 0) ” 
-  &&  “ ((paren_good_prefix_flag ((len1 + len2 )) ((app (l1) (l2)))) = 0) ” 
-  &&  “ (0 <= i) ” 
-  &&  “ (i <= len2) ” 
-  &&  “ ((-i) <= count) ” 
-  &&  “ (count <= i) ” 
-  &&  “ (count = (paren_level_upto (i) ((app (l2) (l1))))) ” 
-  &&  “ (can = (paren_good_prefix_flag (i) ((app (l2) (l1))))) ”
-  &&  (CharArray.full s2_pre (len2 + 1 ) (app (l2) ((cons (0) (nil)))) )
+forall (s2_pre: Z) (s1_pre: Z) (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z)) (can: Z) (count: Z) (i: Z) (PreH1 : ((Znth i (app (l2) ((cons (0) ((@nil Z))))) 0) = 40)) (PreH2 : (0 <= (len1 + 1 ))) (PreH3 : (i < len2)) (PreH4 : (0 <= len1)) (PreH5 : (len1 < INT_MAX)) (PreH6 : (0 <= len2)) (PreH7 : (len2 < INT_MAX)) (PreH8 : ((len1 + len2 ) < INT_MAX)) (PreH9 : ((Zlength (l1)) = len1)) (PreH10 : ((Zlength (l2)) = len2)) (PreH11 : (problem_119_pre l1 l2 )) (PreH12 : (ascii_range l1 )) (PreH13 : (ascii_range l2 )) (PreH14 : ((paren_level_upto ((len1 + len2 )) ((app (l1) (l2)))) = 0)) (PreH15 : ((paren_good_prefix_flag ((len1 + len2 )) ((app (l1) (l2)))) = 0)) (PreH16 : (0 <= i)) (PreH17 : (i <= len2)) (PreH18 : ((-i) <= count)) (PreH19 : (count <= i)) (PreH20 : (count = (paren_level_upto (i) ((app (l2) (l1)))))) (PreH21 : (can = (paren_good_prefix_flag (i) ((app (l2) (l1)))))) ,
+  (CharArray.full s2_pre (len2 + 1 ) (app (l2) ((cons (0) ((@nil Z))))) )
   **  ((( &( "s1" ) )) # Ptr  |-> s1_pre)
   **  ((( &( "s2" ) )) # Ptr  |-> s2_pre)
   **  ((( &( "n1" ) )) # Int  |-> len1)
   **  ((( &( "n2" ) )) # Int  |-> len2)
   **  ((( &( "i" ) )) # Int  |-> i)
-  **  ((( &( "count" ) )) # Int  |-> count)
+  **  ((( &( "count" ) )) # Int  |-> (count + 1 ))
   **  ((( &( "can" ) )) # Int  |-> can)
-  **  (CharArray.full s1_pre (len1 + 1 ) (app (l1) ((cons (0) (nil)))) )
+  **  (CharArray.full s1_pre (len1 + 1 ) (app (l1) ((cons (0) ((@nil Z))))) )
 |--
   “ (0 <= INT_MAX) ” 
   &&  “ ((INT_MIN) <= 0) ”
 .
 
 Definition p119_match_parens_safety_wit_55 := 
-forall (s2_pre: Z) (s1_pre: Z) (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z)) (can: Z) (count: Z) (i: Z) ,
-  “ ((Znth i (app (l2) ((cons (0) (nil)))) 0) = 41) ” 
-  &&  “ ((Znth i (app (l2) ((cons (0) (nil)))) 0) <> 40) ” 
-  &&  “ (0 <= (len1 + 1 )) ” 
-  &&  “ (i < len2) ” 
-  &&  “ (0 <= len1) ” 
-  &&  “ (len1 < INT_MAX) ” 
-  &&  “ (0 <= len2) ” 
-  &&  “ (len2 < INT_MAX) ” 
-  &&  “ ((len1 + len2 ) < INT_MAX) ” 
-  &&  “ ((Zlength (l1)) = len1) ” 
-  &&  “ ((Zlength (l2)) = len2) ” 
-  &&  “ (problem_119_pre l1 l2 ) ” 
-  &&  “ (ascii_range l1 ) ” 
-  &&  “ (ascii_range l2 ) ” 
-  &&  “ ((paren_level_upto ((len1 + len2 )) ((app (l1) (l2)))) = 0) ” 
-  &&  “ ((paren_good_prefix_flag ((len1 + len2 )) ((app (l1) (l2)))) = 0) ” 
-  &&  “ (0 <= i) ” 
-  &&  “ (i <= len2) ” 
-  &&  “ ((-i) <= count) ” 
-  &&  “ (count <= i) ” 
-  &&  “ (count = (paren_level_upto (i) ((app (l2) (l1))))) ” 
-  &&  “ (can = (paren_good_prefix_flag (i) ((app (l2) (l1))))) ”
-  &&  (CharArray.full s2_pre (len2 + 1 ) (app (l2) ((cons (0) (nil)))) )
+forall (s2_pre: Z) (s1_pre: Z) (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z)) (can: Z) (count: Z) (i: Z) (PreH1 : ((Znth i (app (l2) ((cons (0) ((@nil Z))))) 0) = 41)) (PreH2 : ((Znth i (app (l2) ((cons (0) ((@nil Z))))) 0) <> 40)) (PreH3 : (0 <= (len1 + 1 ))) (PreH4 : (i < len2)) (PreH5 : (0 <= len1)) (PreH6 : (len1 < INT_MAX)) (PreH7 : (0 <= len2)) (PreH8 : (len2 < INT_MAX)) (PreH9 : ((len1 + len2 ) < INT_MAX)) (PreH10 : ((Zlength (l1)) = len1)) (PreH11 : ((Zlength (l2)) = len2)) (PreH12 : (problem_119_pre l1 l2 )) (PreH13 : (ascii_range l1 )) (PreH14 : (ascii_range l2 )) (PreH15 : ((paren_level_upto ((len1 + len2 )) ((app (l1) (l2)))) = 0)) (PreH16 : ((paren_good_prefix_flag ((len1 + len2 )) ((app (l1) (l2)))) = 0)) (PreH17 : (0 <= i)) (PreH18 : (i <= len2)) (PreH19 : ((-i) <= count)) (PreH20 : (count <= i)) (PreH21 : (count = (paren_level_upto (i) ((app (l2) (l1)))))) (PreH22 : (can = (paren_good_prefix_flag (i) ((app (l2) (l1)))))) ,
+  (CharArray.full s2_pre (len2 + 1 ) (app (l2) ((cons (0) ((@nil Z))))) )
   **  ((( &( "s1" ) )) # Ptr  |-> s1_pre)
   **  ((( &( "s2" ) )) # Ptr  |-> s2_pre)
   **  ((( &( "n1" ) )) # Int  |-> len1)
@@ -1960,74 +893,31 @@ forall (s2_pre: Z) (s1_pre: Z) (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "count" ) )) # Int  |-> (count - 1 ))
   **  ((( &( "can" ) )) # Int  |-> can)
-  **  (CharArray.full s1_pre (len1 + 1 ) (app (l1) ((cons (0) (nil)))) )
+  **  (CharArray.full s1_pre (len1 + 1 ) (app (l1) ((cons (0) ((@nil Z))))) )
 |--
   “ (0 <= INT_MAX) ” 
   &&  “ ((INT_MIN) <= 0) ”
 .
 
 Definition p119_match_parens_safety_wit_56 := 
-forall (s2_pre: Z) (s1_pre: Z) (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z)) (can: Z) (count: Z) (i: Z) ,
-  “ ((Znth i (app (l2) ((cons (0) (nil)))) 0) = 40) ” 
-  &&  “ (0 <= (len1 + 1 )) ” 
-  &&  “ (i < len2) ” 
-  &&  “ (0 <= len1) ” 
-  &&  “ (len1 < INT_MAX) ” 
-  &&  “ (0 <= len2) ” 
-  &&  “ (len2 < INT_MAX) ” 
-  &&  “ ((len1 + len2 ) < INT_MAX) ” 
-  &&  “ ((Zlength (l1)) = len1) ” 
-  &&  “ ((Zlength (l2)) = len2) ” 
-  &&  “ (problem_119_pre l1 l2 ) ” 
-  &&  “ (ascii_range l1 ) ” 
-  &&  “ (ascii_range l2 ) ” 
-  &&  “ ((paren_level_upto ((len1 + len2 )) ((app (l1) (l2)))) = 0) ” 
-  &&  “ ((paren_good_prefix_flag ((len1 + len2 )) ((app (l1) (l2)))) = 0) ” 
-  &&  “ (0 <= i) ” 
-  &&  “ (i <= len2) ” 
-  &&  “ ((-i) <= count) ” 
-  &&  “ (count <= i) ” 
-  &&  “ (count = (paren_level_upto (i) ((app (l2) (l1))))) ” 
-  &&  “ (can = (paren_good_prefix_flag (i) ((app (l2) (l1))))) ”
-  &&  (CharArray.full s2_pre (len2 + 1 ) (app (l2) ((cons (0) (nil)))) )
+forall (s2_pre: Z) (s1_pre: Z) (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z)) (can: Z) (count: Z) (i: Z) (PreH1 : ((Znth i (app (l2) ((cons (0) ((@nil Z))))) 0) <> 41)) (PreH2 : ((Znth i (app (l2) ((cons (0) ((@nil Z))))) 0) <> 40)) (PreH3 : (0 <= (len1 + 1 ))) (PreH4 : (i < len2)) (PreH5 : (0 <= len1)) (PreH6 : (len1 < INT_MAX)) (PreH7 : (0 <= len2)) (PreH8 : (len2 < INT_MAX)) (PreH9 : ((len1 + len2 ) < INT_MAX)) (PreH10 : ((Zlength (l1)) = len1)) (PreH11 : ((Zlength (l2)) = len2)) (PreH12 : (problem_119_pre l1 l2 )) (PreH13 : (ascii_range l1 )) (PreH14 : (ascii_range l2 )) (PreH15 : ((paren_level_upto ((len1 + len2 )) ((app (l1) (l2)))) = 0)) (PreH16 : ((paren_good_prefix_flag ((len1 + len2 )) ((app (l1) (l2)))) = 0)) (PreH17 : (0 <= i)) (PreH18 : (i <= len2)) (PreH19 : ((-i) <= count)) (PreH20 : (count <= i)) (PreH21 : (count = (paren_level_upto (i) ((app (l2) (l1)))))) (PreH22 : (can = (paren_good_prefix_flag (i) ((app (l2) (l1)))))) ,
+  (CharArray.full s2_pre (len2 + 1 ) (app (l2) ((cons (0) ((@nil Z))))) )
   **  ((( &( "s1" ) )) # Ptr  |-> s1_pre)
   **  ((( &( "s2" ) )) # Ptr  |-> s2_pre)
   **  ((( &( "n1" ) )) # Int  |-> len1)
   **  ((( &( "n2" ) )) # Int  |-> len2)
   **  ((( &( "i" ) )) # Int  |-> i)
-  **  ((( &( "count" ) )) # Int  |-> (count + 1 ))
+  **  ((( &( "count" ) )) # Int  |-> count)
   **  ((( &( "can" ) )) # Int  |-> can)
-  **  (CharArray.full s1_pre (len1 + 1 ) (app (l1) ((cons (0) (nil)))) )
+  **  (CharArray.full s1_pre (len1 + 1 ) (app (l1) ((cons (0) ((@nil Z))))) )
 |--
   “ (0 <= INT_MAX) ” 
   &&  “ ((INT_MIN) <= 0) ”
 .
 
 Definition p119_match_parens_safety_wit_57 := 
-forall (s2_pre: Z) (s1_pre: Z) (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z)) (can: Z) (count: Z) (i: Z) ,
-  “ ((count + 1 ) < 0) ” 
-  &&  “ ((Znth i (app (l2) ((cons (0) (nil)))) 0) = 40) ” 
-  &&  “ (0 <= (len1 + 1 )) ” 
-  &&  “ (i < len2) ” 
-  &&  “ (0 <= len1) ” 
-  &&  “ (len1 < INT_MAX) ” 
-  &&  “ (0 <= len2) ” 
-  &&  “ (len2 < INT_MAX) ” 
-  &&  “ ((len1 + len2 ) < INT_MAX) ” 
-  &&  “ ((Zlength (l1)) = len1) ” 
-  &&  “ ((Zlength (l2)) = len2) ” 
-  &&  “ (problem_119_pre l1 l2 ) ” 
-  &&  “ (ascii_range l1 ) ” 
-  &&  “ (ascii_range l2 ) ” 
-  &&  “ ((paren_level_upto ((len1 + len2 )) ((app (l1) (l2)))) = 0) ” 
-  &&  “ ((paren_good_prefix_flag ((len1 + len2 )) ((app (l1) (l2)))) = 0) ” 
-  &&  “ (0 <= i) ” 
-  &&  “ (i <= len2) ” 
-  &&  “ ((-i) <= count) ” 
-  &&  “ (count <= i) ” 
-  &&  “ (count = (paren_level_upto (i) ((app (l2) (l1))))) ” 
-  &&  “ (can = (paren_good_prefix_flag (i) ((app (l2) (l1))))) ”
-  &&  (CharArray.full s2_pre (len2 + 1 ) (app (l2) ((cons (0) (nil)))) )
+forall (s2_pre: Z) (s1_pre: Z) (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z)) (can: Z) (count: Z) (i: Z) (PreH1 : ((count + 1 ) < 0)) (PreH2 : ((Znth i (app (l2) ((cons (0) ((@nil Z))))) 0) = 40)) (PreH3 : (0 <= (len1 + 1 ))) (PreH4 : (i < len2)) (PreH5 : (0 <= len1)) (PreH6 : (len1 < INT_MAX)) (PreH7 : (0 <= len2)) (PreH8 : (len2 < INT_MAX)) (PreH9 : ((len1 + len2 ) < INT_MAX)) (PreH10 : ((Zlength (l1)) = len1)) (PreH11 : ((Zlength (l2)) = len2)) (PreH12 : (problem_119_pre l1 l2 )) (PreH13 : (ascii_range l1 )) (PreH14 : (ascii_range l2 )) (PreH15 : ((paren_level_upto ((len1 + len2 )) ((app (l1) (l2)))) = 0)) (PreH16 : ((paren_good_prefix_flag ((len1 + len2 )) ((app (l1) (l2)))) = 0)) (PreH17 : (0 <= i)) (PreH18 : (i <= len2)) (PreH19 : ((-i) <= count)) (PreH20 : (count <= i)) (PreH21 : (count = (paren_level_upto (i) ((app (l2) (l1)))))) (PreH22 : (can = (paren_good_prefix_flag (i) ((app (l2) (l1)))))) ,
+  (CharArray.full s2_pre (len2 + 1 ) (app (l2) ((cons (0) ((@nil Z))))) )
   **  ((( &( "s1" ) )) # Ptr  |-> s1_pre)
   **  ((( &( "s2" ) )) # Ptr  |-> s2_pre)
   **  ((( &( "n1" ) )) # Int  |-> len1)
@@ -2035,38 +925,15 @@ forall (s2_pre: Z) (s1_pre: Z) (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "count" ) )) # Int  |-> (count + 1 ))
   **  ((( &( "can" ) )) # Int  |-> can)
-  **  (CharArray.full s1_pre (len1 + 1 ) (app (l1) ((cons (0) (nil)))) )
+  **  (CharArray.full s1_pre (len1 + 1 ) (app (l1) ((cons (0) ((@nil Z))))) )
 |--
   “ (0 <= INT_MAX) ” 
   &&  “ ((INT_MIN) <= 0) ”
 .
 
 Definition p119_match_parens_safety_wit_58 := 
-forall (s2_pre: Z) (s1_pre: Z) (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z)) (can: Z) (count: Z) (i: Z) ,
-  “ ((count - 1 ) < 0) ” 
-  &&  “ ((Znth i (app (l2) ((cons (0) (nil)))) 0) = 41) ” 
-  &&  “ ((Znth i (app (l2) ((cons (0) (nil)))) 0) <> 40) ” 
-  &&  “ (0 <= (len1 + 1 )) ” 
-  &&  “ (i < len2) ” 
-  &&  “ (0 <= len1) ” 
-  &&  “ (len1 < INT_MAX) ” 
-  &&  “ (0 <= len2) ” 
-  &&  “ (len2 < INT_MAX) ” 
-  &&  “ ((len1 + len2 ) < INT_MAX) ” 
-  &&  “ ((Zlength (l1)) = len1) ” 
-  &&  “ ((Zlength (l2)) = len2) ” 
-  &&  “ (problem_119_pre l1 l2 ) ” 
-  &&  “ (ascii_range l1 ) ” 
-  &&  “ (ascii_range l2 ) ” 
-  &&  “ ((paren_level_upto ((len1 + len2 )) ((app (l1) (l2)))) = 0) ” 
-  &&  “ ((paren_good_prefix_flag ((len1 + len2 )) ((app (l1) (l2)))) = 0) ” 
-  &&  “ (0 <= i) ” 
-  &&  “ (i <= len2) ” 
-  &&  “ ((-i) <= count) ” 
-  &&  “ (count <= i) ” 
-  &&  “ (count = (paren_level_upto (i) ((app (l2) (l1))))) ” 
-  &&  “ (can = (paren_good_prefix_flag (i) ((app (l2) (l1))))) ”
-  &&  (CharArray.full s2_pre (len2 + 1 ) (app (l2) ((cons (0) (nil)))) )
+forall (s2_pre: Z) (s1_pre: Z) (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z)) (can: Z) (count: Z) (i: Z) (PreH1 : ((count - 1 ) < 0)) (PreH2 : ((Znth i (app (l2) ((cons (0) ((@nil Z))))) 0) = 41)) (PreH3 : ((Znth i (app (l2) ((cons (0) ((@nil Z))))) 0) <> 40)) (PreH4 : (0 <= (len1 + 1 ))) (PreH5 : (i < len2)) (PreH6 : (0 <= len1)) (PreH7 : (len1 < INT_MAX)) (PreH8 : (0 <= len2)) (PreH9 : (len2 < INT_MAX)) (PreH10 : ((len1 + len2 ) < INT_MAX)) (PreH11 : ((Zlength (l1)) = len1)) (PreH12 : ((Zlength (l2)) = len2)) (PreH13 : (problem_119_pre l1 l2 )) (PreH14 : (ascii_range l1 )) (PreH15 : (ascii_range l2 )) (PreH16 : ((paren_level_upto ((len1 + len2 )) ((app (l1) (l2)))) = 0)) (PreH17 : ((paren_good_prefix_flag ((len1 + len2 )) ((app (l1) (l2)))) = 0)) (PreH18 : (0 <= i)) (PreH19 : (i <= len2)) (PreH20 : ((-i) <= count)) (PreH21 : (count <= i)) (PreH22 : (count = (paren_level_upto (i) ((app (l2) (l1)))))) (PreH23 : (can = (paren_good_prefix_flag (i) ((app (l2) (l1)))))) ,
+  (CharArray.full s2_pre (len2 + 1 ) (app (l2) ((cons (0) ((@nil Z))))) )
   **  ((( &( "s1" ) )) # Ptr  |-> s1_pre)
   **  ((( &( "s2" ) )) # Ptr  |-> s2_pre)
   **  ((( &( "n1" ) )) # Int  |-> len1)
@@ -2074,38 +941,15 @@ forall (s2_pre: Z) (s1_pre: Z) (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "count" ) )) # Int  |-> (count - 1 ))
   **  ((( &( "can" ) )) # Int  |-> can)
-  **  (CharArray.full s1_pre (len1 + 1 ) (app (l1) ((cons (0) (nil)))) )
+  **  (CharArray.full s1_pre (len1 + 1 ) (app (l1) ((cons (0) ((@nil Z))))) )
 |--
   “ (0 <= INT_MAX) ” 
   &&  “ ((INT_MIN) <= 0) ”
 .
 
 Definition p119_match_parens_safety_wit_59 := 
-forall (s2_pre: Z) (s1_pre: Z) (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z)) (can: Z) (count: Z) (i: Z) ,
-  “ (count < 0) ” 
-  &&  “ ((Znth i (app (l2) ((cons (0) (nil)))) 0) <> 41) ” 
-  &&  “ ((Znth i (app (l2) ((cons (0) (nil)))) 0) <> 40) ” 
-  &&  “ (0 <= (len1 + 1 )) ” 
-  &&  “ (i < len2) ” 
-  &&  “ (0 <= len1) ” 
-  &&  “ (len1 < INT_MAX) ” 
-  &&  “ (0 <= len2) ” 
-  &&  “ (len2 < INT_MAX) ” 
-  &&  “ ((len1 + len2 ) < INT_MAX) ” 
-  &&  “ ((Zlength (l1)) = len1) ” 
-  &&  “ ((Zlength (l2)) = len2) ” 
-  &&  “ (problem_119_pre l1 l2 ) ” 
-  &&  “ (ascii_range l1 ) ” 
-  &&  “ (ascii_range l2 ) ” 
-  &&  “ ((paren_level_upto ((len1 + len2 )) ((app (l1) (l2)))) = 0) ” 
-  &&  “ ((paren_good_prefix_flag ((len1 + len2 )) ((app (l1) (l2)))) = 0) ” 
-  &&  “ (0 <= i) ” 
-  &&  “ (i <= len2) ” 
-  &&  “ ((-i) <= count) ” 
-  &&  “ (count <= i) ” 
-  &&  “ (count = (paren_level_upto (i) ((app (l2) (l1))))) ” 
-  &&  “ (can = (paren_good_prefix_flag (i) ((app (l2) (l1))))) ”
-  &&  (CharArray.full s2_pre (len2 + 1 ) (app (l2) ((cons (0) (nil)))) )
+forall (s2_pre: Z) (s1_pre: Z) (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z)) (can: Z) (count: Z) (i: Z) (PreH1 : (count < 0)) (PreH2 : ((Znth i (app (l2) ((cons (0) ((@nil Z))))) 0) <> 41)) (PreH3 : ((Znth i (app (l2) ((cons (0) ((@nil Z))))) 0) <> 40)) (PreH4 : (0 <= (len1 + 1 ))) (PreH5 : (i < len2)) (PreH6 : (0 <= len1)) (PreH7 : (len1 < INT_MAX)) (PreH8 : (0 <= len2)) (PreH9 : (len2 < INT_MAX)) (PreH10 : ((len1 + len2 ) < INT_MAX)) (PreH11 : ((Zlength (l1)) = len1)) (PreH12 : ((Zlength (l2)) = len2)) (PreH13 : (problem_119_pre l1 l2 )) (PreH14 : (ascii_range l1 )) (PreH15 : (ascii_range l2 )) (PreH16 : ((paren_level_upto ((len1 + len2 )) ((app (l1) (l2)))) = 0)) (PreH17 : ((paren_good_prefix_flag ((len1 + len2 )) ((app (l1) (l2)))) = 0)) (PreH18 : (0 <= i)) (PreH19 : (i <= len2)) (PreH20 : ((-i) <= count)) (PreH21 : (count <= i)) (PreH22 : (count = (paren_level_upto (i) ((app (l2) (l1)))))) (PreH23 : (can = (paren_good_prefix_flag (i) ((app (l2) (l1)))))) ,
+  (CharArray.full s2_pre (len2 + 1 ) (app (l2) ((cons (0) ((@nil Z))))) )
   **  ((( &( "s1" ) )) # Ptr  |-> s1_pre)
   **  ((( &( "s2" ) )) # Ptr  |-> s2_pre)
   **  ((( &( "n1" ) )) # Int  |-> len1)
@@ -2113,302 +957,127 @@ forall (s2_pre: Z) (s1_pre: Z) (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "count" ) )) # Int  |-> count)
   **  ((( &( "can" ) )) # Int  |-> can)
-  **  (CharArray.full s1_pre (len1 + 1 ) (app (l1) ((cons (0) (nil)))) )
+  **  (CharArray.full s1_pre (len1 + 1 ) (app (l1) ((cons (0) ((@nil Z))))) )
 |--
   “ (0 <= INT_MAX) ” 
   &&  “ ((INT_MIN) <= 0) ”
 .
 
 Definition p119_match_parens_safety_wit_60 := 
-forall (s2_pre: Z) (s1_pre: Z) (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z)) (can: Z) (count: Z) (i: Z) ,
-  “ ((count + 1 ) >= 0) ” 
-  &&  “ ((Znth i (app (l2) ((cons (0) (nil)))) 0) = 40) ” 
-  &&  “ (0 <= (len1 + 1 )) ” 
-  &&  “ (i < len2) ” 
-  &&  “ (0 <= len1) ” 
-  &&  “ (len1 < INT_MAX) ” 
-  &&  “ (0 <= len2) ” 
-  &&  “ (len2 < INT_MAX) ” 
-  &&  “ ((len1 + len2 ) < INT_MAX) ” 
-  &&  “ ((Zlength (l1)) = len1) ” 
-  &&  “ ((Zlength (l2)) = len2) ” 
-  &&  “ (problem_119_pre l1 l2 ) ” 
-  &&  “ (ascii_range l1 ) ” 
-  &&  “ (ascii_range l2 ) ” 
-  &&  “ ((paren_level_upto ((len1 + len2 )) ((app (l1) (l2)))) = 0) ” 
-  &&  “ ((paren_good_prefix_flag ((len1 + len2 )) ((app (l1) (l2)))) = 0) ” 
-  &&  “ (0 <= i) ” 
-  &&  “ (i <= len2) ” 
-  &&  “ ((-i) <= count) ” 
-  &&  “ (count <= i) ” 
-  &&  “ (count = (paren_level_upto (i) ((app (l2) (l1))))) ” 
-  &&  “ (can = (paren_good_prefix_flag (i) ((app (l2) (l1))))) ”
-  &&  (CharArray.full s2_pre (len2 + 1 ) (app (l2) ((cons (0) (nil)))) )
+forall (s2_pre: Z) (s1_pre: Z) (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z)) (can: Z) (count: Z) (i: Z) (PreH1 : ((count + 1 ) < 0)) (PreH2 : ((Znth i (app (l2) ((cons (0) ((@nil Z))))) 0) = 40)) (PreH3 : (0 <= (len1 + 1 ))) (PreH4 : (i < len2)) (PreH5 : (0 <= len1)) (PreH6 : (len1 < INT_MAX)) (PreH7 : (0 <= len2)) (PreH8 : (len2 < INT_MAX)) (PreH9 : ((len1 + len2 ) < INT_MAX)) (PreH10 : ((Zlength (l1)) = len1)) (PreH11 : ((Zlength (l2)) = len2)) (PreH12 : (problem_119_pre l1 l2 )) (PreH13 : (ascii_range l1 )) (PreH14 : (ascii_range l2 )) (PreH15 : ((paren_level_upto ((len1 + len2 )) ((app (l1) (l2)))) = 0)) (PreH16 : ((paren_good_prefix_flag ((len1 + len2 )) ((app (l1) (l2)))) = 0)) (PreH17 : (0 <= i)) (PreH18 : (i <= len2)) (PreH19 : ((-i) <= count)) (PreH20 : (count <= i)) (PreH21 : (count = (paren_level_upto (i) ((app (l2) (l1)))))) (PreH22 : (can = (paren_good_prefix_flag (i) ((app (l2) (l1)))))) ,
+  (CharArray.full s2_pre (len2 + 1 ) (app (l2) ((cons (0) ((@nil Z))))) )
   **  ((( &( "s1" ) )) # Ptr  |-> s1_pre)
   **  ((( &( "s2" ) )) # Ptr  |-> s2_pre)
   **  ((( &( "n1" ) )) # Int  |-> len1)
   **  ((( &( "n2" ) )) # Int  |-> len2)
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "count" ) )) # Int  |-> (count + 1 ))
-  **  ((( &( "can" ) )) # Int  |-> can)
-  **  (CharArray.full s1_pre (len1 + 1 ) (app (l1) ((cons (0) (nil)))) )
+  **  ((( &( "can" ) )) # Int  |-> 0)
+  **  (CharArray.full s1_pre (len1 + 1 ) (app (l1) ((cons (0) ((@nil Z))))) )
 |--
   “ ((i + 1 ) <= INT_MAX) ” 
   &&  “ ((INT_MIN) <= (i + 1 )) ”
 .
 
 Definition p119_match_parens_safety_wit_61 := 
-forall (s2_pre: Z) (s1_pre: Z) (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z)) (can: Z) (count: Z) (i: Z) ,
-  “ ((count - 1 ) >= 0) ” 
-  &&  “ ((Znth i (app (l2) ((cons (0) (nil)))) 0) = 41) ” 
-  &&  “ ((Znth i (app (l2) ((cons (0) (nil)))) 0) <> 40) ” 
-  &&  “ (0 <= (len1 + 1 )) ” 
-  &&  “ (i < len2) ” 
-  &&  “ (0 <= len1) ” 
-  &&  “ (len1 < INT_MAX) ” 
-  &&  “ (0 <= len2) ” 
-  &&  “ (len2 < INT_MAX) ” 
-  &&  “ ((len1 + len2 ) < INT_MAX) ” 
-  &&  “ ((Zlength (l1)) = len1) ” 
-  &&  “ ((Zlength (l2)) = len2) ” 
-  &&  “ (problem_119_pre l1 l2 ) ” 
-  &&  “ (ascii_range l1 ) ” 
-  &&  “ (ascii_range l2 ) ” 
-  &&  “ ((paren_level_upto ((len1 + len2 )) ((app (l1) (l2)))) = 0) ” 
-  &&  “ ((paren_good_prefix_flag ((len1 + len2 )) ((app (l1) (l2)))) = 0) ” 
-  &&  “ (0 <= i) ” 
-  &&  “ (i <= len2) ” 
-  &&  “ ((-i) <= count) ” 
-  &&  “ (count <= i) ” 
-  &&  “ (count = (paren_level_upto (i) ((app (l2) (l1))))) ” 
-  &&  “ (can = (paren_good_prefix_flag (i) ((app (l2) (l1))))) ”
-  &&  (CharArray.full s2_pre (len2 + 1 ) (app (l2) ((cons (0) (nil)))) )
+forall (s2_pre: Z) (s1_pre: Z) (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z)) (can: Z) (count: Z) (i: Z) (PreH1 : ((count - 1 ) < 0)) (PreH2 : ((Znth i (app (l2) ((cons (0) ((@nil Z))))) 0) = 41)) (PreH3 : ((Znth i (app (l2) ((cons (0) ((@nil Z))))) 0) <> 40)) (PreH4 : (0 <= (len1 + 1 ))) (PreH5 : (i < len2)) (PreH6 : (0 <= len1)) (PreH7 : (len1 < INT_MAX)) (PreH8 : (0 <= len2)) (PreH9 : (len2 < INT_MAX)) (PreH10 : ((len1 + len2 ) < INT_MAX)) (PreH11 : ((Zlength (l1)) = len1)) (PreH12 : ((Zlength (l2)) = len2)) (PreH13 : (problem_119_pre l1 l2 )) (PreH14 : (ascii_range l1 )) (PreH15 : (ascii_range l2 )) (PreH16 : ((paren_level_upto ((len1 + len2 )) ((app (l1) (l2)))) = 0)) (PreH17 : ((paren_good_prefix_flag ((len1 + len2 )) ((app (l1) (l2)))) = 0)) (PreH18 : (0 <= i)) (PreH19 : (i <= len2)) (PreH20 : ((-i) <= count)) (PreH21 : (count <= i)) (PreH22 : (count = (paren_level_upto (i) ((app (l2) (l1)))))) (PreH23 : (can = (paren_good_prefix_flag (i) ((app (l2) (l1)))))) ,
+  (CharArray.full s2_pre (len2 + 1 ) (app (l2) ((cons (0) ((@nil Z))))) )
   **  ((( &( "s1" ) )) # Ptr  |-> s1_pre)
   **  ((( &( "s2" ) )) # Ptr  |-> s2_pre)
   **  ((( &( "n1" ) )) # Int  |-> len1)
   **  ((( &( "n2" ) )) # Int  |-> len2)
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "count" ) )) # Int  |-> (count - 1 ))
-  **  ((( &( "can" ) )) # Int  |-> can)
-  **  (CharArray.full s1_pre (len1 + 1 ) (app (l1) ((cons (0) (nil)))) )
+  **  ((( &( "can" ) )) # Int  |-> 0)
+  **  (CharArray.full s1_pre (len1 + 1 ) (app (l1) ((cons (0) ((@nil Z))))) )
 |--
   “ ((i + 1 ) <= INT_MAX) ” 
   &&  “ ((INT_MIN) <= (i + 1 )) ”
 .
 
 Definition p119_match_parens_safety_wit_62 := 
-forall (s2_pre: Z) (s1_pre: Z) (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z)) (can: Z) (count: Z) (i: Z) ,
-  “ (count >= 0) ” 
-  &&  “ ((Znth i (app (l2) ((cons (0) (nil)))) 0) <> 41) ” 
-  &&  “ ((Znth i (app (l2) ((cons (0) (nil)))) 0) <> 40) ” 
-  &&  “ (0 <= (len1 + 1 )) ” 
-  &&  “ (i < len2) ” 
-  &&  “ (0 <= len1) ” 
-  &&  “ (len1 < INT_MAX) ” 
-  &&  “ (0 <= len2) ” 
-  &&  “ (len2 < INT_MAX) ” 
-  &&  “ ((len1 + len2 ) < INT_MAX) ” 
-  &&  “ ((Zlength (l1)) = len1) ” 
-  &&  “ ((Zlength (l2)) = len2) ” 
-  &&  “ (problem_119_pre l1 l2 ) ” 
-  &&  “ (ascii_range l1 ) ” 
-  &&  “ (ascii_range l2 ) ” 
-  &&  “ ((paren_level_upto ((len1 + len2 )) ((app (l1) (l2)))) = 0) ” 
-  &&  “ ((paren_good_prefix_flag ((len1 + len2 )) ((app (l1) (l2)))) = 0) ” 
-  &&  “ (0 <= i) ” 
-  &&  “ (i <= len2) ” 
-  &&  “ ((-i) <= count) ” 
-  &&  “ (count <= i) ” 
-  &&  “ (count = (paren_level_upto (i) ((app (l2) (l1))))) ” 
-  &&  “ (can = (paren_good_prefix_flag (i) ((app (l2) (l1))))) ”
-  &&  (CharArray.full s2_pre (len2 + 1 ) (app (l2) ((cons (0) (nil)))) )
+forall (s2_pre: Z) (s1_pre: Z) (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z)) (can: Z) (count: Z) (i: Z) (PreH1 : (count < 0)) (PreH2 : ((Znth i (app (l2) ((cons (0) ((@nil Z))))) 0) <> 41)) (PreH3 : ((Znth i (app (l2) ((cons (0) ((@nil Z))))) 0) <> 40)) (PreH4 : (0 <= (len1 + 1 ))) (PreH5 : (i < len2)) (PreH6 : (0 <= len1)) (PreH7 : (len1 < INT_MAX)) (PreH8 : (0 <= len2)) (PreH9 : (len2 < INT_MAX)) (PreH10 : ((len1 + len2 ) < INT_MAX)) (PreH11 : ((Zlength (l1)) = len1)) (PreH12 : ((Zlength (l2)) = len2)) (PreH13 : (problem_119_pre l1 l2 )) (PreH14 : (ascii_range l1 )) (PreH15 : (ascii_range l2 )) (PreH16 : ((paren_level_upto ((len1 + len2 )) ((app (l1) (l2)))) = 0)) (PreH17 : ((paren_good_prefix_flag ((len1 + len2 )) ((app (l1) (l2)))) = 0)) (PreH18 : (0 <= i)) (PreH19 : (i <= len2)) (PreH20 : ((-i) <= count)) (PreH21 : (count <= i)) (PreH22 : (count = (paren_level_upto (i) ((app (l2) (l1)))))) (PreH23 : (can = (paren_good_prefix_flag (i) ((app (l2) (l1)))))) ,
+  (CharArray.full s2_pre (len2 + 1 ) (app (l2) ((cons (0) ((@nil Z))))) )
   **  ((( &( "s1" ) )) # Ptr  |-> s1_pre)
   **  ((( &( "s2" ) )) # Ptr  |-> s2_pre)
   **  ((( &( "n1" ) )) # Int  |-> len1)
   **  ((( &( "n2" ) )) # Int  |-> len2)
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "count" ) )) # Int  |-> count)
-  **  ((( &( "can" ) )) # Int  |-> can)
-  **  (CharArray.full s1_pre (len1 + 1 ) (app (l1) ((cons (0) (nil)))) )
+  **  ((( &( "can" ) )) # Int  |-> 0)
+  **  (CharArray.full s1_pre (len1 + 1 ) (app (l1) ((cons (0) ((@nil Z))))) )
 |--
   “ ((i + 1 ) <= INT_MAX) ” 
   &&  “ ((INT_MIN) <= (i + 1 )) ”
 .
 
 Definition p119_match_parens_safety_wit_63 := 
-forall (s2_pre: Z) (s1_pre: Z) (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z)) (can: Z) (count: Z) (i: Z) ,
-  “ (count < 0) ” 
-  &&  “ ((Znth i (app (l2) ((cons (0) (nil)))) 0) <> 41) ” 
-  &&  “ ((Znth i (app (l2) ((cons (0) (nil)))) 0) <> 40) ” 
-  &&  “ (0 <= (len1 + 1 )) ” 
-  &&  “ (i < len2) ” 
-  &&  “ (0 <= len1) ” 
-  &&  “ (len1 < INT_MAX) ” 
-  &&  “ (0 <= len2) ” 
-  &&  “ (len2 < INT_MAX) ” 
-  &&  “ ((len1 + len2 ) < INT_MAX) ” 
-  &&  “ ((Zlength (l1)) = len1) ” 
-  &&  “ ((Zlength (l2)) = len2) ” 
-  &&  “ (problem_119_pre l1 l2 ) ” 
-  &&  “ (ascii_range l1 ) ” 
-  &&  “ (ascii_range l2 ) ” 
-  &&  “ ((paren_level_upto ((len1 + len2 )) ((app (l1) (l2)))) = 0) ” 
-  &&  “ ((paren_good_prefix_flag ((len1 + len2 )) ((app (l1) (l2)))) = 0) ” 
-  &&  “ (0 <= i) ” 
-  &&  “ (i <= len2) ” 
-  &&  “ ((-i) <= count) ” 
-  &&  “ (count <= i) ” 
-  &&  “ (count = (paren_level_upto (i) ((app (l2) (l1))))) ” 
-  &&  “ (can = (paren_good_prefix_flag (i) ((app (l2) (l1))))) ”
-  &&  (CharArray.full s2_pre (len2 + 1 ) (app (l2) ((cons (0) (nil)))) )
+forall (s2_pre: Z) (s1_pre: Z) (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z)) (can: Z) (count: Z) (i: Z) (PreH1 : ((count + 1 ) >= 0)) (PreH2 : ((Znth i (app (l2) ((cons (0) ((@nil Z))))) 0) = 40)) (PreH3 : (0 <= (len1 + 1 ))) (PreH4 : (i < len2)) (PreH5 : (0 <= len1)) (PreH6 : (len1 < INT_MAX)) (PreH7 : (0 <= len2)) (PreH8 : (len2 < INT_MAX)) (PreH9 : ((len1 + len2 ) < INT_MAX)) (PreH10 : ((Zlength (l1)) = len1)) (PreH11 : ((Zlength (l2)) = len2)) (PreH12 : (problem_119_pre l1 l2 )) (PreH13 : (ascii_range l1 )) (PreH14 : (ascii_range l2 )) (PreH15 : ((paren_level_upto ((len1 + len2 )) ((app (l1) (l2)))) = 0)) (PreH16 : ((paren_good_prefix_flag ((len1 + len2 )) ((app (l1) (l2)))) = 0)) (PreH17 : (0 <= i)) (PreH18 : (i <= len2)) (PreH19 : ((-i) <= count)) (PreH20 : (count <= i)) (PreH21 : (count = (paren_level_upto (i) ((app (l2) (l1)))))) (PreH22 : (can = (paren_good_prefix_flag (i) ((app (l2) (l1)))))) ,
+  (CharArray.full s2_pre (len2 + 1 ) (app (l2) ((cons (0) ((@nil Z))))) )
   **  ((( &( "s1" ) )) # Ptr  |-> s1_pre)
   **  ((( &( "s2" ) )) # Ptr  |-> s2_pre)
   **  ((( &( "n1" ) )) # Int  |-> len1)
   **  ((( &( "n2" ) )) # Int  |-> len2)
   **  ((( &( "i" ) )) # Int  |-> i)
-  **  ((( &( "count" ) )) # Int  |-> count)
-  **  ((( &( "can" ) )) # Int  |-> 0)
-  **  (CharArray.full s1_pre (len1 + 1 ) (app (l1) ((cons (0) (nil)))) )
+  **  ((( &( "count" ) )) # Int  |-> (count + 1 ))
+  **  ((( &( "can" ) )) # Int  |-> can)
+  **  (CharArray.full s1_pre (len1 + 1 ) (app (l1) ((cons (0) ((@nil Z))))) )
 |--
   “ ((i + 1 ) <= INT_MAX) ” 
   &&  “ ((INT_MIN) <= (i + 1 )) ”
 .
 
 Definition p119_match_parens_safety_wit_64 := 
-forall (s2_pre: Z) (s1_pre: Z) (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z)) (can: Z) (count: Z) (i: Z) ,
-  “ ((count - 1 ) < 0) ” 
-  &&  “ ((Znth i (app (l2) ((cons (0) (nil)))) 0) = 41) ” 
-  &&  “ ((Znth i (app (l2) ((cons (0) (nil)))) 0) <> 40) ” 
-  &&  “ (0 <= (len1 + 1 )) ” 
-  &&  “ (i < len2) ” 
-  &&  “ (0 <= len1) ” 
-  &&  “ (len1 < INT_MAX) ” 
-  &&  “ (0 <= len2) ” 
-  &&  “ (len2 < INT_MAX) ” 
-  &&  “ ((len1 + len2 ) < INT_MAX) ” 
-  &&  “ ((Zlength (l1)) = len1) ” 
-  &&  “ ((Zlength (l2)) = len2) ” 
-  &&  “ (problem_119_pre l1 l2 ) ” 
-  &&  “ (ascii_range l1 ) ” 
-  &&  “ (ascii_range l2 ) ” 
-  &&  “ ((paren_level_upto ((len1 + len2 )) ((app (l1) (l2)))) = 0) ” 
-  &&  “ ((paren_good_prefix_flag ((len1 + len2 )) ((app (l1) (l2)))) = 0) ” 
-  &&  “ (0 <= i) ” 
-  &&  “ (i <= len2) ” 
-  &&  “ ((-i) <= count) ” 
-  &&  “ (count <= i) ” 
-  &&  “ (count = (paren_level_upto (i) ((app (l2) (l1))))) ” 
-  &&  “ (can = (paren_good_prefix_flag (i) ((app (l2) (l1))))) ”
-  &&  (CharArray.full s2_pre (len2 + 1 ) (app (l2) ((cons (0) (nil)))) )
+forall (s2_pre: Z) (s1_pre: Z) (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z)) (can: Z) (count: Z) (i: Z) (PreH1 : ((count - 1 ) >= 0)) (PreH2 : ((Znth i (app (l2) ((cons (0) ((@nil Z))))) 0) = 41)) (PreH3 : ((Znth i (app (l2) ((cons (0) ((@nil Z))))) 0) <> 40)) (PreH4 : (0 <= (len1 + 1 ))) (PreH5 : (i < len2)) (PreH6 : (0 <= len1)) (PreH7 : (len1 < INT_MAX)) (PreH8 : (0 <= len2)) (PreH9 : (len2 < INT_MAX)) (PreH10 : ((len1 + len2 ) < INT_MAX)) (PreH11 : ((Zlength (l1)) = len1)) (PreH12 : ((Zlength (l2)) = len2)) (PreH13 : (problem_119_pre l1 l2 )) (PreH14 : (ascii_range l1 )) (PreH15 : (ascii_range l2 )) (PreH16 : ((paren_level_upto ((len1 + len2 )) ((app (l1) (l2)))) = 0)) (PreH17 : ((paren_good_prefix_flag ((len1 + len2 )) ((app (l1) (l2)))) = 0)) (PreH18 : (0 <= i)) (PreH19 : (i <= len2)) (PreH20 : ((-i) <= count)) (PreH21 : (count <= i)) (PreH22 : (count = (paren_level_upto (i) ((app (l2) (l1)))))) (PreH23 : (can = (paren_good_prefix_flag (i) ((app (l2) (l1)))))) ,
+  (CharArray.full s2_pre (len2 + 1 ) (app (l2) ((cons (0) ((@nil Z))))) )
   **  ((( &( "s1" ) )) # Ptr  |-> s1_pre)
   **  ((( &( "s2" ) )) # Ptr  |-> s2_pre)
   **  ((( &( "n1" ) )) # Int  |-> len1)
   **  ((( &( "n2" ) )) # Int  |-> len2)
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "count" ) )) # Int  |-> (count - 1 ))
-  **  ((( &( "can" ) )) # Int  |-> 0)
-  **  (CharArray.full s1_pre (len1 + 1 ) (app (l1) ((cons (0) (nil)))) )
+  **  ((( &( "can" ) )) # Int  |-> can)
+  **  (CharArray.full s1_pre (len1 + 1 ) (app (l1) ((cons (0) ((@nil Z))))) )
 |--
   “ ((i + 1 ) <= INT_MAX) ” 
   &&  “ ((INT_MIN) <= (i + 1 )) ”
 .
 
 Definition p119_match_parens_safety_wit_65 := 
-forall (s2_pre: Z) (s1_pre: Z) (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z)) (can: Z) (count: Z) (i: Z) ,
-  “ ((count + 1 ) < 0) ” 
-  &&  “ ((Znth i (app (l2) ((cons (0) (nil)))) 0) = 40) ” 
-  &&  “ (0 <= (len1 + 1 )) ” 
-  &&  “ (i < len2) ” 
-  &&  “ (0 <= len1) ” 
-  &&  “ (len1 < INT_MAX) ” 
-  &&  “ (0 <= len2) ” 
-  &&  “ (len2 < INT_MAX) ” 
-  &&  “ ((len1 + len2 ) < INT_MAX) ” 
-  &&  “ ((Zlength (l1)) = len1) ” 
-  &&  “ ((Zlength (l2)) = len2) ” 
-  &&  “ (problem_119_pre l1 l2 ) ” 
-  &&  “ (ascii_range l1 ) ” 
-  &&  “ (ascii_range l2 ) ” 
-  &&  “ ((paren_level_upto ((len1 + len2 )) ((app (l1) (l2)))) = 0) ” 
-  &&  “ ((paren_good_prefix_flag ((len1 + len2 )) ((app (l1) (l2)))) = 0) ” 
-  &&  “ (0 <= i) ” 
-  &&  “ (i <= len2) ” 
-  &&  “ ((-i) <= count) ” 
-  &&  “ (count <= i) ” 
-  &&  “ (count = (paren_level_upto (i) ((app (l2) (l1))))) ” 
-  &&  “ (can = (paren_good_prefix_flag (i) ((app (l2) (l1))))) ”
-  &&  (CharArray.full s2_pre (len2 + 1 ) (app (l2) ((cons (0) (nil)))) )
+forall (s2_pre: Z) (s1_pre: Z) (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z)) (can: Z) (count: Z) (i: Z) (PreH1 : (count >= 0)) (PreH2 : ((Znth i (app (l2) ((cons (0) ((@nil Z))))) 0) <> 41)) (PreH3 : ((Znth i (app (l2) ((cons (0) ((@nil Z))))) 0) <> 40)) (PreH4 : (0 <= (len1 + 1 ))) (PreH5 : (i < len2)) (PreH6 : (0 <= len1)) (PreH7 : (len1 < INT_MAX)) (PreH8 : (0 <= len2)) (PreH9 : (len2 < INT_MAX)) (PreH10 : ((len1 + len2 ) < INT_MAX)) (PreH11 : ((Zlength (l1)) = len1)) (PreH12 : ((Zlength (l2)) = len2)) (PreH13 : (problem_119_pre l1 l2 )) (PreH14 : (ascii_range l1 )) (PreH15 : (ascii_range l2 )) (PreH16 : ((paren_level_upto ((len1 + len2 )) ((app (l1) (l2)))) = 0)) (PreH17 : ((paren_good_prefix_flag ((len1 + len2 )) ((app (l1) (l2)))) = 0)) (PreH18 : (0 <= i)) (PreH19 : (i <= len2)) (PreH20 : ((-i) <= count)) (PreH21 : (count <= i)) (PreH22 : (count = (paren_level_upto (i) ((app (l2) (l1)))))) (PreH23 : (can = (paren_good_prefix_flag (i) ((app (l2) (l1)))))) ,
+  (CharArray.full s2_pre (len2 + 1 ) (app (l2) ((cons (0) ((@nil Z))))) )
   **  ((( &( "s1" ) )) # Ptr  |-> s1_pre)
   **  ((( &( "s2" ) )) # Ptr  |-> s2_pre)
   **  ((( &( "n1" ) )) # Int  |-> len1)
   **  ((( &( "n2" ) )) # Int  |-> len2)
   **  ((( &( "i" ) )) # Int  |-> i)
-  **  ((( &( "count" ) )) # Int  |-> (count + 1 ))
-  **  ((( &( "can" ) )) # Int  |-> 0)
-  **  (CharArray.full s1_pre (len1 + 1 ) (app (l1) ((cons (0) (nil)))) )
+  **  ((( &( "count" ) )) # Int  |-> count)
+  **  ((( &( "can" ) )) # Int  |-> can)
+  **  (CharArray.full s1_pre (len1 + 1 ) (app (l1) ((cons (0) ((@nil Z))))) )
 |--
   “ ((i + 1 ) <= INT_MAX) ” 
   &&  “ ((INT_MIN) <= (i + 1 )) ”
 .
 
 Definition p119_match_parens_safety_wit_66 := 
-forall (s2_pre: Z) (s1_pre: Z) (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z)) (can: Z) (count: Z) (i: Z) ,
-  “ (i >= len2) ” 
-  &&  “ (0 <= len1) ” 
-  &&  “ (len1 < INT_MAX) ” 
-  &&  “ (0 <= len2) ” 
-  &&  “ (len2 < INT_MAX) ” 
-  &&  “ ((len1 + len2 ) < INT_MAX) ” 
-  &&  “ ((Zlength (l1)) = len1) ” 
-  &&  “ ((Zlength (l2)) = len2) ” 
-  &&  “ (problem_119_pre l1 l2 ) ” 
-  &&  “ (ascii_range l1 ) ” 
-  &&  “ (ascii_range l2 ) ” 
-  &&  “ ((paren_level_upto ((len1 + len2 )) ((app (l1) (l2)))) = 0) ” 
-  &&  “ ((paren_good_prefix_flag ((len1 + len2 )) ((app (l1) (l2)))) = 0) ” 
-  &&  “ (0 <= i) ” 
-  &&  “ (i <= len2) ” 
-  &&  “ ((-i) <= count) ” 
-  &&  “ (count <= i) ” 
-  &&  “ (count = (paren_level_upto (i) ((app (l2) (l1))))) ” 
-  &&  “ (can = (paren_good_prefix_flag (i) ((app (l2) (l1))))) ”
-  &&  ((( &( "s1" ) )) # Ptr  |-> s1_pre)
+forall (s2_pre: Z) (s1_pre: Z) (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z)) (can: Z) (count: Z) (i: Z) (PreH1 : (i >= len2)) (PreH2 : (0 <= len1)) (PreH3 : (len1 < INT_MAX)) (PreH4 : (0 <= len2)) (PreH5 : (len2 < INT_MAX)) (PreH6 : ((len1 + len2 ) < INT_MAX)) (PreH7 : ((Zlength (l1)) = len1)) (PreH8 : ((Zlength (l2)) = len2)) (PreH9 : (problem_119_pre l1 l2 )) (PreH10 : (ascii_range l1 )) (PreH11 : (ascii_range l2 )) (PreH12 : ((paren_level_upto ((len1 + len2 )) ((app (l1) (l2)))) = 0)) (PreH13 : ((paren_good_prefix_flag ((len1 + len2 )) ((app (l1) (l2)))) = 0)) (PreH14 : (0 <= i)) (PreH15 : (i <= len2)) (PreH16 : ((-i) <= count)) (PreH17 : (count <= i)) (PreH18 : (count = (paren_level_upto (i) ((app (l2) (l1)))))) (PreH19 : (can = (paren_good_prefix_flag (i) ((app (l2) (l1)))))) ,
+  ((( &( "s1" ) )) # Ptr  |-> s1_pre)
   **  ((( &( "s2" ) )) # Ptr  |-> s2_pre)
   **  ((( &( "n1" ) )) # Int  |-> len1)
   **  ((( &( "n2" ) )) # Int  |-> len2)
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "count" ) )) # Int  |-> count)
   **  ((( &( "can" ) )) # Int  |-> can)
-  **  (CharArray.full s1_pre (len1 + 1 ) (app (l1) ((cons (0) (nil)))) )
-  **  (CharArray.full s2_pre (len2 + 1 ) (app (l2) ((cons (0) (nil)))) )
+  **  (CharArray.full s1_pre (len1 + 1 ) (app (l1) ((cons (0) ((@nil Z))))) )
+  **  (CharArray.full s2_pre (len2 + 1 ) (app (l2) ((cons (0) ((@nil Z))))) )
 |--
   “ (0 <= INT_MAX) ” 
   &&  “ ((INT_MIN) <= 0) ”
 .
 
 Definition p119_match_parens_safety_wit_67 := 
-forall (s2_pre: Z) (s1_pre: Z) (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z)) (can: Z) (count: Z) (i: Z) ,
-  “ (0 <= (len2 + 1 )) ” 
-  &&  “ (i < len1) ” 
-  &&  “ (0 <= len1) ” 
-  &&  “ (len1 < INT_MAX) ” 
-  &&  “ (0 <= len2) ” 
-  &&  “ (len2 < INT_MAX) ” 
-  &&  “ ((len1 + len2 ) < INT_MAX) ” 
-  &&  “ ((Zlength (l1)) = len1) ” 
-  &&  “ ((Zlength (l2)) = len2) ” 
-  &&  “ (problem_119_pre l1 l2 ) ” 
-  &&  “ (ascii_range l1 ) ” 
-  &&  “ (ascii_range l2 ) ” 
-  &&  “ ((paren_level_upto ((len1 + len2 )) ((app (l1) (l2)))) = 0) ” 
-  &&  “ ((paren_good_prefix_flag ((len1 + len2 )) ((app (l1) (l2)))) = 0) ” 
-  &&  “ (0 <= i) ” 
-  &&  “ (i <= len1) ” 
-  &&  “ ((-(len2 + i )) <= count) ” 
-  &&  “ (count <= (len2 + i )) ” 
-  &&  “ (count = (paren_level_upto ((len2 + i )) ((app (l2) (l1))))) ” 
-  &&  “ (can = (paren_good_prefix_flag ((len2 + i )) ((app (l2) (l1))))) ”
-  &&  (CharArray.full s1_pre (len1 + 1 ) (app (l1) ((cons (0) (nil)))) )
+forall (s2_pre: Z) (s1_pre: Z) (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z)) (can: Z) (count: Z) (i: Z) (PreH1 : (0 <= (len2 + 1 ))) (PreH2 : (i < len1)) (PreH3 : (0 <= len1)) (PreH4 : (len1 < INT_MAX)) (PreH5 : (0 <= len2)) (PreH6 : (len2 < INT_MAX)) (PreH7 : ((len1 + len2 ) < INT_MAX)) (PreH8 : ((Zlength (l1)) = len1)) (PreH9 : ((Zlength (l2)) = len2)) (PreH10 : (problem_119_pre l1 l2 )) (PreH11 : (ascii_range l1 )) (PreH12 : (ascii_range l2 )) (PreH13 : ((paren_level_upto ((len1 + len2 )) ((app (l1) (l2)))) = 0)) (PreH14 : ((paren_good_prefix_flag ((len1 + len2 )) ((app (l1) (l2)))) = 0)) (PreH15 : (0 <= i)) (PreH16 : (i <= len1)) (PreH17 : ((-(len2 + i )) <= count)) (PreH18 : (count <= (len2 + i ))) (PreH19 : (count = (paren_level_upto ((len2 + i )) ((app (l2) (l1)))))) (PreH20 : (can = (paren_good_prefix_flag ((len2 + i )) ((app (l2) (l1)))))) ,
+  (CharArray.full s1_pre (len1 + 1 ) (app (l1) ((cons (0) ((@nil Z))))) )
   **  ((( &( "s1" ) )) # Ptr  |-> s1_pre)
   **  ((( &( "s2" ) )) # Ptr  |-> s2_pre)
   **  ((( &( "n1" ) )) # Int  |-> len1)
@@ -2416,36 +1085,15 @@ forall (s2_pre: Z) (s1_pre: Z) (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "count" ) )) # Int  |-> count)
   **  ((( &( "can" ) )) # Int  |-> can)
-  **  (CharArray.full s2_pre (len2 + 1 ) (app (l2) ((cons (0) (nil)))) )
+  **  (CharArray.full s2_pre (len2 + 1 ) (app (l2) ((cons (0) ((@nil Z))))) )
 |--
   “ (40 <= INT_MAX) ” 
   &&  “ ((INT_MIN) <= 40) ”
 .
 
 Definition p119_match_parens_safety_wit_68 := 
-forall (s2_pre: Z) (s1_pre: Z) (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z)) (can: Z) (count: Z) (i: Z) ,
-  “ ((Znth i (app (l1) ((cons (0) (nil)))) 0) = 40) ” 
-  &&  “ (0 <= (len2 + 1 )) ” 
-  &&  “ (i < len1) ” 
-  &&  “ (0 <= len1) ” 
-  &&  “ (len1 < INT_MAX) ” 
-  &&  “ (0 <= len2) ” 
-  &&  “ (len2 < INT_MAX) ” 
-  &&  “ ((len1 + len2 ) < INT_MAX) ” 
-  &&  “ ((Zlength (l1)) = len1) ” 
-  &&  “ ((Zlength (l2)) = len2) ” 
-  &&  “ (problem_119_pre l1 l2 ) ” 
-  &&  “ (ascii_range l1 ) ” 
-  &&  “ (ascii_range l2 ) ” 
-  &&  “ ((paren_level_upto ((len1 + len2 )) ((app (l1) (l2)))) = 0) ” 
-  &&  “ ((paren_good_prefix_flag ((len1 + len2 )) ((app (l1) (l2)))) = 0) ” 
-  &&  “ (0 <= i) ” 
-  &&  “ (i <= len1) ” 
-  &&  “ ((-(len2 + i )) <= count) ” 
-  &&  “ (count <= (len2 + i )) ” 
-  &&  “ (count = (paren_level_upto ((len2 + i )) ((app (l2) (l1))))) ” 
-  &&  “ (can = (paren_good_prefix_flag ((len2 + i )) ((app (l2) (l1))))) ”
-  &&  (CharArray.full s1_pre (len1 + 1 ) (app (l1) ((cons (0) (nil)))) )
+forall (s2_pre: Z) (s1_pre: Z) (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z)) (can: Z) (count: Z) (i: Z) (PreH1 : ((Znth i (app (l1) ((cons (0) ((@nil Z))))) 0) = 40)) (PreH2 : (0 <= (len2 + 1 ))) (PreH3 : (i < len1)) (PreH4 : (0 <= len1)) (PreH5 : (len1 < INT_MAX)) (PreH6 : (0 <= len2)) (PreH7 : (len2 < INT_MAX)) (PreH8 : ((len1 + len2 ) < INT_MAX)) (PreH9 : ((Zlength (l1)) = len1)) (PreH10 : ((Zlength (l2)) = len2)) (PreH11 : (problem_119_pre l1 l2 )) (PreH12 : (ascii_range l1 )) (PreH13 : (ascii_range l2 )) (PreH14 : ((paren_level_upto ((len1 + len2 )) ((app (l1) (l2)))) = 0)) (PreH15 : ((paren_good_prefix_flag ((len1 + len2 )) ((app (l1) (l2)))) = 0)) (PreH16 : (0 <= i)) (PreH17 : (i <= len1)) (PreH18 : ((-(len2 + i )) <= count)) (PreH19 : (count <= (len2 + i ))) (PreH20 : (count = (paren_level_upto ((len2 + i )) ((app (l2) (l1)))))) (PreH21 : (can = (paren_good_prefix_flag ((len2 + i )) ((app (l2) (l1)))))) ,
+  (CharArray.full s1_pre (len1 + 1 ) (app (l1) ((cons (0) ((@nil Z))))) )
   **  ((( &( "s1" ) )) # Ptr  |-> s1_pre)
   **  ((( &( "s2" ) )) # Ptr  |-> s2_pre)
   **  ((( &( "n1" ) )) # Int  |-> len1)
@@ -2453,36 +1101,15 @@ forall (s2_pre: Z) (s1_pre: Z) (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "count" ) )) # Int  |-> count)
   **  ((( &( "can" ) )) # Int  |-> can)
-  **  (CharArray.full s2_pre (len2 + 1 ) (app (l2) ((cons (0) (nil)))) )
+  **  (CharArray.full s2_pre (len2 + 1 ) (app (l2) ((cons (0) ((@nil Z))))) )
 |--
   “ ((count + 1 ) <= INT_MAX) ” 
   &&  “ ((INT_MIN) <= (count + 1 )) ”
 .
 
 Definition p119_match_parens_safety_wit_69 := 
-forall (s2_pre: Z) (s1_pre: Z) (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z)) (can: Z) (count: Z) (i: Z) ,
-  “ ((Znth i (app (l1) ((cons (0) (nil)))) 0) = 40) ” 
-  &&  “ (0 <= (len2 + 1 )) ” 
-  &&  “ (i < len1) ” 
-  &&  “ (0 <= len1) ” 
-  &&  “ (len1 < INT_MAX) ” 
-  &&  “ (0 <= len2) ” 
-  &&  “ (len2 < INT_MAX) ” 
-  &&  “ ((len1 + len2 ) < INT_MAX) ” 
-  &&  “ ((Zlength (l1)) = len1) ” 
-  &&  “ ((Zlength (l2)) = len2) ” 
-  &&  “ (problem_119_pre l1 l2 ) ” 
-  &&  “ (ascii_range l1 ) ” 
-  &&  “ (ascii_range l2 ) ” 
-  &&  “ ((paren_level_upto ((len1 + len2 )) ((app (l1) (l2)))) = 0) ” 
-  &&  “ ((paren_good_prefix_flag ((len1 + len2 )) ((app (l1) (l2)))) = 0) ” 
-  &&  “ (0 <= i) ” 
-  &&  “ (i <= len1) ” 
-  &&  “ ((-(len2 + i )) <= count) ” 
-  &&  “ (count <= (len2 + i )) ” 
-  &&  “ (count = (paren_level_upto ((len2 + i )) ((app (l2) (l1))))) ” 
-  &&  “ (can = (paren_good_prefix_flag ((len2 + i )) ((app (l2) (l1))))) ”
-  &&  (CharArray.full s1_pre (len1 + 1 ) (app (l1) ((cons (0) (nil)))) )
+forall (s2_pre: Z) (s1_pre: Z) (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z)) (can: Z) (count: Z) (i: Z) (PreH1 : ((Znth i (app (l1) ((cons (0) ((@nil Z))))) 0) = 40)) (PreH2 : (0 <= (len2 + 1 ))) (PreH3 : (i < len1)) (PreH4 : (0 <= len1)) (PreH5 : (len1 < INT_MAX)) (PreH6 : (0 <= len2)) (PreH7 : (len2 < INT_MAX)) (PreH8 : ((len1 + len2 ) < INT_MAX)) (PreH9 : ((Zlength (l1)) = len1)) (PreH10 : ((Zlength (l2)) = len2)) (PreH11 : (problem_119_pre l1 l2 )) (PreH12 : (ascii_range l1 )) (PreH13 : (ascii_range l2 )) (PreH14 : ((paren_level_upto ((len1 + len2 )) ((app (l1) (l2)))) = 0)) (PreH15 : ((paren_good_prefix_flag ((len1 + len2 )) ((app (l1) (l2)))) = 0)) (PreH16 : (0 <= i)) (PreH17 : (i <= len1)) (PreH18 : ((-(len2 + i )) <= count)) (PreH19 : (count <= (len2 + i ))) (PreH20 : (count = (paren_level_upto ((len2 + i )) ((app (l2) (l1)))))) (PreH21 : (can = (paren_good_prefix_flag ((len2 + i )) ((app (l2) (l1)))))) ,
+  (CharArray.full s1_pre (len1 + 1 ) (app (l1) ((cons (0) ((@nil Z))))) )
   **  ((( &( "s1" ) )) # Ptr  |-> s1_pre)
   **  ((( &( "s2" ) )) # Ptr  |-> s2_pre)
   **  ((( &( "n1" ) )) # Int  |-> len1)
@@ -2490,36 +1117,15 @@ forall (s2_pre: Z) (s1_pre: Z) (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "count" ) )) # Int  |-> count)
   **  ((( &( "can" ) )) # Int  |-> can)
-  **  (CharArray.full s2_pre (len2 + 1 ) (app (l2) ((cons (0) (nil)))) )
+  **  (CharArray.full s2_pre (len2 + 1 ) (app (l2) ((cons (0) ((@nil Z))))) )
 |--
   “ (1 <= INT_MAX) ” 
   &&  “ ((INT_MIN) <= 1) ”
 .
 
 Definition p119_match_parens_safety_wit_70 := 
-forall (s2_pre: Z) (s1_pre: Z) (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z)) (can: Z) (count: Z) (i: Z) ,
-  “ ((Znth i (app (l1) ((cons (0) (nil)))) 0) <> 40) ” 
-  &&  “ (0 <= (len2 + 1 )) ” 
-  &&  “ (i < len1) ” 
-  &&  “ (0 <= len1) ” 
-  &&  “ (len1 < INT_MAX) ” 
-  &&  “ (0 <= len2) ” 
-  &&  “ (len2 < INT_MAX) ” 
-  &&  “ ((len1 + len2 ) < INT_MAX) ” 
-  &&  “ ((Zlength (l1)) = len1) ” 
-  &&  “ ((Zlength (l2)) = len2) ” 
-  &&  “ (problem_119_pre l1 l2 ) ” 
-  &&  “ (ascii_range l1 ) ” 
-  &&  “ (ascii_range l2 ) ” 
-  &&  “ ((paren_level_upto ((len1 + len2 )) ((app (l1) (l2)))) = 0) ” 
-  &&  “ ((paren_good_prefix_flag ((len1 + len2 )) ((app (l1) (l2)))) = 0) ” 
-  &&  “ (0 <= i) ” 
-  &&  “ (i <= len1) ” 
-  &&  “ ((-(len2 + i )) <= count) ” 
-  &&  “ (count <= (len2 + i )) ” 
-  &&  “ (count = (paren_level_upto ((len2 + i )) ((app (l2) (l1))))) ” 
-  &&  “ (can = (paren_good_prefix_flag ((len2 + i )) ((app (l2) (l1))))) ”
-  &&  (CharArray.full s1_pre (len1 + 1 ) (app (l1) ((cons (0) (nil)))) )
+forall (s2_pre: Z) (s1_pre: Z) (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z)) (can: Z) (count: Z) (i: Z) (PreH1 : ((Znth i (app (l1) ((cons (0) ((@nil Z))))) 0) <> 40)) (PreH2 : (0 <= (len2 + 1 ))) (PreH3 : (i < len1)) (PreH4 : (0 <= len1)) (PreH5 : (len1 < INT_MAX)) (PreH6 : (0 <= len2)) (PreH7 : (len2 < INT_MAX)) (PreH8 : ((len1 + len2 ) < INT_MAX)) (PreH9 : ((Zlength (l1)) = len1)) (PreH10 : ((Zlength (l2)) = len2)) (PreH11 : (problem_119_pre l1 l2 )) (PreH12 : (ascii_range l1 )) (PreH13 : (ascii_range l2 )) (PreH14 : ((paren_level_upto ((len1 + len2 )) ((app (l1) (l2)))) = 0)) (PreH15 : ((paren_good_prefix_flag ((len1 + len2 )) ((app (l1) (l2)))) = 0)) (PreH16 : (0 <= i)) (PreH17 : (i <= len1)) (PreH18 : ((-(len2 + i )) <= count)) (PreH19 : (count <= (len2 + i ))) (PreH20 : (count = (paren_level_upto ((len2 + i )) ((app (l2) (l1)))))) (PreH21 : (can = (paren_good_prefix_flag ((len2 + i )) ((app (l2) (l1)))))) ,
+  (CharArray.full s1_pre (len1 + 1 ) (app (l1) ((cons (0) ((@nil Z))))) )
   **  ((( &( "s1" ) )) # Ptr  |-> s1_pre)
   **  ((( &( "s2" ) )) # Ptr  |-> s2_pre)
   **  ((( &( "n1" ) )) # Int  |-> len1)
@@ -2527,37 +1133,15 @@ forall (s2_pre: Z) (s1_pre: Z) (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "count" ) )) # Int  |-> count)
   **  ((( &( "can" ) )) # Int  |-> can)
-  **  (CharArray.full s2_pre (len2 + 1 ) (app (l2) ((cons (0) (nil)))) )
+  **  (CharArray.full s2_pre (len2 + 1 ) (app (l2) ((cons (0) ((@nil Z))))) )
 |--
   “ (41 <= INT_MAX) ” 
   &&  “ ((INT_MIN) <= 41) ”
 .
 
 Definition p119_match_parens_safety_wit_71 := 
-forall (s2_pre: Z) (s1_pre: Z) (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z)) (can: Z) (count: Z) (i: Z) ,
-  “ ((Znth i (app (l1) ((cons (0) (nil)))) 0) = 41) ” 
-  &&  “ ((Znth i (app (l1) ((cons (0) (nil)))) 0) <> 40) ” 
-  &&  “ (0 <= (len2 + 1 )) ” 
-  &&  “ (i < len1) ” 
-  &&  “ (0 <= len1) ” 
-  &&  “ (len1 < INT_MAX) ” 
-  &&  “ (0 <= len2) ” 
-  &&  “ (len2 < INT_MAX) ” 
-  &&  “ ((len1 + len2 ) < INT_MAX) ” 
-  &&  “ ((Zlength (l1)) = len1) ” 
-  &&  “ ((Zlength (l2)) = len2) ” 
-  &&  “ (problem_119_pre l1 l2 ) ” 
-  &&  “ (ascii_range l1 ) ” 
-  &&  “ (ascii_range l2 ) ” 
-  &&  “ ((paren_level_upto ((len1 + len2 )) ((app (l1) (l2)))) = 0) ” 
-  &&  “ ((paren_good_prefix_flag ((len1 + len2 )) ((app (l1) (l2)))) = 0) ” 
-  &&  “ (0 <= i) ” 
-  &&  “ (i <= len1) ” 
-  &&  “ ((-(len2 + i )) <= count) ” 
-  &&  “ (count <= (len2 + i )) ” 
-  &&  “ (count = (paren_level_upto ((len2 + i )) ((app (l2) (l1))))) ” 
-  &&  “ (can = (paren_good_prefix_flag ((len2 + i )) ((app (l2) (l1))))) ”
-  &&  (CharArray.full s1_pre (len1 + 1 ) (app (l1) ((cons (0) (nil)))) )
+forall (s2_pre: Z) (s1_pre: Z) (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z)) (can: Z) (count: Z) (i: Z) (PreH1 : ((Znth i (app (l1) ((cons (0) ((@nil Z))))) 0) = 41)) (PreH2 : ((Znth i (app (l1) ((cons (0) ((@nil Z))))) 0) <> 40)) (PreH3 : (0 <= (len2 + 1 ))) (PreH4 : (i < len1)) (PreH5 : (0 <= len1)) (PreH6 : (len1 < INT_MAX)) (PreH7 : (0 <= len2)) (PreH8 : (len2 < INT_MAX)) (PreH9 : ((len1 + len2 ) < INT_MAX)) (PreH10 : ((Zlength (l1)) = len1)) (PreH11 : ((Zlength (l2)) = len2)) (PreH12 : (problem_119_pre l1 l2 )) (PreH13 : (ascii_range l1 )) (PreH14 : (ascii_range l2 )) (PreH15 : ((paren_level_upto ((len1 + len2 )) ((app (l1) (l2)))) = 0)) (PreH16 : ((paren_good_prefix_flag ((len1 + len2 )) ((app (l1) (l2)))) = 0)) (PreH17 : (0 <= i)) (PreH18 : (i <= len1)) (PreH19 : ((-(len2 + i )) <= count)) (PreH20 : (count <= (len2 + i ))) (PreH21 : (count = (paren_level_upto ((len2 + i )) ((app (l2) (l1)))))) (PreH22 : (can = (paren_good_prefix_flag ((len2 + i )) ((app (l2) (l1)))))) ,
+  (CharArray.full s1_pre (len1 + 1 ) (app (l1) ((cons (0) ((@nil Z))))) )
   **  ((( &( "s1" ) )) # Ptr  |-> s1_pre)
   **  ((( &( "s2" ) )) # Ptr  |-> s2_pre)
   **  ((( &( "n1" ) )) # Int  |-> len1)
@@ -2565,37 +1149,15 @@ forall (s2_pre: Z) (s1_pre: Z) (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "count" ) )) # Int  |-> count)
   **  ((( &( "can" ) )) # Int  |-> can)
-  **  (CharArray.full s2_pre (len2 + 1 ) (app (l2) ((cons (0) (nil)))) )
+  **  (CharArray.full s2_pre (len2 + 1 ) (app (l2) ((cons (0) ((@nil Z))))) )
 |--
   “ ((count - 1 ) <= INT_MAX) ” 
   &&  “ ((INT_MIN) <= (count - 1 )) ”
 .
 
 Definition p119_match_parens_safety_wit_72 := 
-forall (s2_pre: Z) (s1_pre: Z) (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z)) (can: Z) (count: Z) (i: Z) ,
-  “ ((Znth i (app (l1) ((cons (0) (nil)))) 0) = 41) ” 
-  &&  “ ((Znth i (app (l1) ((cons (0) (nil)))) 0) <> 40) ” 
-  &&  “ (0 <= (len2 + 1 )) ” 
-  &&  “ (i < len1) ” 
-  &&  “ (0 <= len1) ” 
-  &&  “ (len1 < INT_MAX) ” 
-  &&  “ (0 <= len2) ” 
-  &&  “ (len2 < INT_MAX) ” 
-  &&  “ ((len1 + len2 ) < INT_MAX) ” 
-  &&  “ ((Zlength (l1)) = len1) ” 
-  &&  “ ((Zlength (l2)) = len2) ” 
-  &&  “ (problem_119_pre l1 l2 ) ” 
-  &&  “ (ascii_range l1 ) ” 
-  &&  “ (ascii_range l2 ) ” 
-  &&  “ ((paren_level_upto ((len1 + len2 )) ((app (l1) (l2)))) = 0) ” 
-  &&  “ ((paren_good_prefix_flag ((len1 + len2 )) ((app (l1) (l2)))) = 0) ” 
-  &&  “ (0 <= i) ” 
-  &&  “ (i <= len1) ” 
-  &&  “ ((-(len2 + i )) <= count) ” 
-  &&  “ (count <= (len2 + i )) ” 
-  &&  “ (count = (paren_level_upto ((len2 + i )) ((app (l2) (l1))))) ” 
-  &&  “ (can = (paren_good_prefix_flag ((len2 + i )) ((app (l2) (l1))))) ”
-  &&  (CharArray.full s1_pre (len1 + 1 ) (app (l1) ((cons (0) (nil)))) )
+forall (s2_pre: Z) (s1_pre: Z) (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z)) (can: Z) (count: Z) (i: Z) (PreH1 : ((Znth i (app (l1) ((cons (0) ((@nil Z))))) 0) = 41)) (PreH2 : ((Znth i (app (l1) ((cons (0) ((@nil Z))))) 0) <> 40)) (PreH3 : (0 <= (len2 + 1 ))) (PreH4 : (i < len1)) (PreH5 : (0 <= len1)) (PreH6 : (len1 < INT_MAX)) (PreH7 : (0 <= len2)) (PreH8 : (len2 < INT_MAX)) (PreH9 : ((len1 + len2 ) < INT_MAX)) (PreH10 : ((Zlength (l1)) = len1)) (PreH11 : ((Zlength (l2)) = len2)) (PreH12 : (problem_119_pre l1 l2 )) (PreH13 : (ascii_range l1 )) (PreH14 : (ascii_range l2 )) (PreH15 : ((paren_level_upto ((len1 + len2 )) ((app (l1) (l2)))) = 0)) (PreH16 : ((paren_good_prefix_flag ((len1 + len2 )) ((app (l1) (l2)))) = 0)) (PreH17 : (0 <= i)) (PreH18 : (i <= len1)) (PreH19 : ((-(len2 + i )) <= count)) (PreH20 : (count <= (len2 + i ))) (PreH21 : (count = (paren_level_upto ((len2 + i )) ((app (l2) (l1)))))) (PreH22 : (can = (paren_good_prefix_flag ((len2 + i )) ((app (l2) (l1)))))) ,
+  (CharArray.full s1_pre (len1 + 1 ) (app (l1) ((cons (0) ((@nil Z))))) )
   **  ((( &( "s1" ) )) # Ptr  |-> s1_pre)
   **  ((( &( "s2" ) )) # Ptr  |-> s2_pre)
   **  ((( &( "n1" ) )) # Int  |-> len1)
@@ -2603,75 +1165,31 @@ forall (s2_pre: Z) (s1_pre: Z) (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "count" ) )) # Int  |-> count)
   **  ((( &( "can" ) )) # Int  |-> can)
-  **  (CharArray.full s2_pre (len2 + 1 ) (app (l2) ((cons (0) (nil)))) )
+  **  (CharArray.full s2_pre (len2 + 1 ) (app (l2) ((cons (0) ((@nil Z))))) )
 |--
   “ (1 <= INT_MAX) ” 
   &&  “ ((INT_MIN) <= 1) ”
 .
 
 Definition p119_match_parens_safety_wit_73 := 
-forall (s2_pre: Z) (s1_pre: Z) (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z)) (can: Z) (count: Z) (i: Z) ,
-  “ ((Znth i (app (l1) ((cons (0) (nil)))) 0) <> 41) ” 
-  &&  “ ((Znth i (app (l1) ((cons (0) (nil)))) 0) <> 40) ” 
-  &&  “ (0 <= (len2 + 1 )) ” 
-  &&  “ (i < len1) ” 
-  &&  “ (0 <= len1) ” 
-  &&  “ (len1 < INT_MAX) ” 
-  &&  “ (0 <= len2) ” 
-  &&  “ (len2 < INT_MAX) ” 
-  &&  “ ((len1 + len2 ) < INT_MAX) ” 
-  &&  “ ((Zlength (l1)) = len1) ” 
-  &&  “ ((Zlength (l2)) = len2) ” 
-  &&  “ (problem_119_pre l1 l2 ) ” 
-  &&  “ (ascii_range l1 ) ” 
-  &&  “ (ascii_range l2 ) ” 
-  &&  “ ((paren_level_upto ((len1 + len2 )) ((app (l1) (l2)))) = 0) ” 
-  &&  “ ((paren_good_prefix_flag ((len1 + len2 )) ((app (l1) (l2)))) = 0) ” 
-  &&  “ (0 <= i) ” 
-  &&  “ (i <= len1) ” 
-  &&  “ ((-(len2 + i )) <= count) ” 
-  &&  “ (count <= (len2 + i )) ” 
-  &&  “ (count = (paren_level_upto ((len2 + i )) ((app (l2) (l1))))) ” 
-  &&  “ (can = (paren_good_prefix_flag ((len2 + i )) ((app (l2) (l1))))) ”
-  &&  (CharArray.full s1_pre (len1 + 1 ) (app (l1) ((cons (0) (nil)))) )
+forall (s2_pre: Z) (s1_pre: Z) (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z)) (can: Z) (count: Z) (i: Z) (PreH1 : ((Znth i (app (l1) ((cons (0) ((@nil Z))))) 0) = 40)) (PreH2 : (0 <= (len2 + 1 ))) (PreH3 : (i < len1)) (PreH4 : (0 <= len1)) (PreH5 : (len1 < INT_MAX)) (PreH6 : (0 <= len2)) (PreH7 : (len2 < INT_MAX)) (PreH8 : ((len1 + len2 ) < INT_MAX)) (PreH9 : ((Zlength (l1)) = len1)) (PreH10 : ((Zlength (l2)) = len2)) (PreH11 : (problem_119_pre l1 l2 )) (PreH12 : (ascii_range l1 )) (PreH13 : (ascii_range l2 )) (PreH14 : ((paren_level_upto ((len1 + len2 )) ((app (l1) (l2)))) = 0)) (PreH15 : ((paren_good_prefix_flag ((len1 + len2 )) ((app (l1) (l2)))) = 0)) (PreH16 : (0 <= i)) (PreH17 : (i <= len1)) (PreH18 : ((-(len2 + i )) <= count)) (PreH19 : (count <= (len2 + i ))) (PreH20 : (count = (paren_level_upto ((len2 + i )) ((app (l2) (l1)))))) (PreH21 : (can = (paren_good_prefix_flag ((len2 + i )) ((app (l2) (l1)))))) ,
+  (CharArray.full s1_pre (len1 + 1 ) (app (l1) ((cons (0) ((@nil Z))))) )
   **  ((( &( "s1" ) )) # Ptr  |-> s1_pre)
   **  ((( &( "s2" ) )) # Ptr  |-> s2_pre)
   **  ((( &( "n1" ) )) # Int  |-> len1)
   **  ((( &( "n2" ) )) # Int  |-> len2)
   **  ((( &( "i" ) )) # Int  |-> i)
-  **  ((( &( "count" ) )) # Int  |-> count)
+  **  ((( &( "count" ) )) # Int  |-> (count + 1 ))
   **  ((( &( "can" ) )) # Int  |-> can)
-  **  (CharArray.full s2_pre (len2 + 1 ) (app (l2) ((cons (0) (nil)))) )
+  **  (CharArray.full s2_pre (len2 + 1 ) (app (l2) ((cons (0) ((@nil Z))))) )
 |--
   “ (0 <= INT_MAX) ” 
   &&  “ ((INT_MIN) <= 0) ”
 .
 
 Definition p119_match_parens_safety_wit_74 := 
-forall (s2_pre: Z) (s1_pre: Z) (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z)) (can: Z) (count: Z) (i: Z) ,
-  “ ((Znth i (app (l1) ((cons (0) (nil)))) 0) = 41) ” 
-  &&  “ ((Znth i (app (l1) ((cons (0) (nil)))) 0) <> 40) ” 
-  &&  “ (0 <= (len2 + 1 )) ” 
-  &&  “ (i < len1) ” 
-  &&  “ (0 <= len1) ” 
-  &&  “ (len1 < INT_MAX) ” 
-  &&  “ (0 <= len2) ” 
-  &&  “ (len2 < INT_MAX) ” 
-  &&  “ ((len1 + len2 ) < INT_MAX) ” 
-  &&  “ ((Zlength (l1)) = len1) ” 
-  &&  “ ((Zlength (l2)) = len2) ” 
-  &&  “ (problem_119_pre l1 l2 ) ” 
-  &&  “ (ascii_range l1 ) ” 
-  &&  “ (ascii_range l2 ) ” 
-  &&  “ ((paren_level_upto ((len1 + len2 )) ((app (l1) (l2)))) = 0) ” 
-  &&  “ ((paren_good_prefix_flag ((len1 + len2 )) ((app (l1) (l2)))) = 0) ” 
-  &&  “ (0 <= i) ” 
-  &&  “ (i <= len1) ” 
-  &&  “ ((-(len2 + i )) <= count) ” 
-  &&  “ (count <= (len2 + i )) ” 
-  &&  “ (count = (paren_level_upto ((len2 + i )) ((app (l2) (l1))))) ” 
-  &&  “ (can = (paren_good_prefix_flag ((len2 + i )) ((app (l2) (l1))))) ”
-  &&  (CharArray.full s1_pre (len1 + 1 ) (app (l1) ((cons (0) (nil)))) )
+forall (s2_pre: Z) (s1_pre: Z) (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z)) (can: Z) (count: Z) (i: Z) (PreH1 : ((Znth i (app (l1) ((cons (0) ((@nil Z))))) 0) = 41)) (PreH2 : ((Znth i (app (l1) ((cons (0) ((@nil Z))))) 0) <> 40)) (PreH3 : (0 <= (len2 + 1 ))) (PreH4 : (i < len1)) (PreH5 : (0 <= len1)) (PreH6 : (len1 < INT_MAX)) (PreH7 : (0 <= len2)) (PreH8 : (len2 < INT_MAX)) (PreH9 : ((len1 + len2 ) < INT_MAX)) (PreH10 : ((Zlength (l1)) = len1)) (PreH11 : ((Zlength (l2)) = len2)) (PreH12 : (problem_119_pre l1 l2 )) (PreH13 : (ascii_range l1 )) (PreH14 : (ascii_range l2 )) (PreH15 : ((paren_level_upto ((len1 + len2 )) ((app (l1) (l2)))) = 0)) (PreH16 : ((paren_good_prefix_flag ((len1 + len2 )) ((app (l1) (l2)))) = 0)) (PreH17 : (0 <= i)) (PreH18 : (i <= len1)) (PreH19 : ((-(len2 + i )) <= count)) (PreH20 : (count <= (len2 + i ))) (PreH21 : (count = (paren_level_upto ((len2 + i )) ((app (l2) (l1)))))) (PreH22 : (can = (paren_good_prefix_flag ((len2 + i )) ((app (l2) (l1)))))) ,
+  (CharArray.full s1_pre (len1 + 1 ) (app (l1) ((cons (0) ((@nil Z))))) )
   **  ((( &( "s1" ) )) # Ptr  |-> s1_pre)
   **  ((( &( "s2" ) )) # Ptr  |-> s2_pre)
   **  ((( &( "n1" ) )) # Int  |-> len1)
@@ -2679,74 +1197,31 @@ forall (s2_pre: Z) (s1_pre: Z) (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "count" ) )) # Int  |-> (count - 1 ))
   **  ((( &( "can" ) )) # Int  |-> can)
-  **  (CharArray.full s2_pre (len2 + 1 ) (app (l2) ((cons (0) (nil)))) )
+  **  (CharArray.full s2_pre (len2 + 1 ) (app (l2) ((cons (0) ((@nil Z))))) )
 |--
   “ (0 <= INT_MAX) ” 
   &&  “ ((INT_MIN) <= 0) ”
 .
 
 Definition p119_match_parens_safety_wit_75 := 
-forall (s2_pre: Z) (s1_pre: Z) (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z)) (can: Z) (count: Z) (i: Z) ,
-  “ ((Znth i (app (l1) ((cons (0) (nil)))) 0) = 40) ” 
-  &&  “ (0 <= (len2 + 1 )) ” 
-  &&  “ (i < len1) ” 
-  &&  “ (0 <= len1) ” 
-  &&  “ (len1 < INT_MAX) ” 
-  &&  “ (0 <= len2) ” 
-  &&  “ (len2 < INT_MAX) ” 
-  &&  “ ((len1 + len2 ) < INT_MAX) ” 
-  &&  “ ((Zlength (l1)) = len1) ” 
-  &&  “ ((Zlength (l2)) = len2) ” 
-  &&  “ (problem_119_pre l1 l2 ) ” 
-  &&  “ (ascii_range l1 ) ” 
-  &&  “ (ascii_range l2 ) ” 
-  &&  “ ((paren_level_upto ((len1 + len2 )) ((app (l1) (l2)))) = 0) ” 
-  &&  “ ((paren_good_prefix_flag ((len1 + len2 )) ((app (l1) (l2)))) = 0) ” 
-  &&  “ (0 <= i) ” 
-  &&  “ (i <= len1) ” 
-  &&  “ ((-(len2 + i )) <= count) ” 
-  &&  “ (count <= (len2 + i )) ” 
-  &&  “ (count = (paren_level_upto ((len2 + i )) ((app (l2) (l1))))) ” 
-  &&  “ (can = (paren_good_prefix_flag ((len2 + i )) ((app (l2) (l1))))) ”
-  &&  (CharArray.full s1_pre (len1 + 1 ) (app (l1) ((cons (0) (nil)))) )
+forall (s2_pre: Z) (s1_pre: Z) (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z)) (can: Z) (count: Z) (i: Z) (PreH1 : ((Znth i (app (l1) ((cons (0) ((@nil Z))))) 0) <> 41)) (PreH2 : ((Znth i (app (l1) ((cons (0) ((@nil Z))))) 0) <> 40)) (PreH3 : (0 <= (len2 + 1 ))) (PreH4 : (i < len1)) (PreH5 : (0 <= len1)) (PreH6 : (len1 < INT_MAX)) (PreH7 : (0 <= len2)) (PreH8 : (len2 < INT_MAX)) (PreH9 : ((len1 + len2 ) < INT_MAX)) (PreH10 : ((Zlength (l1)) = len1)) (PreH11 : ((Zlength (l2)) = len2)) (PreH12 : (problem_119_pre l1 l2 )) (PreH13 : (ascii_range l1 )) (PreH14 : (ascii_range l2 )) (PreH15 : ((paren_level_upto ((len1 + len2 )) ((app (l1) (l2)))) = 0)) (PreH16 : ((paren_good_prefix_flag ((len1 + len2 )) ((app (l1) (l2)))) = 0)) (PreH17 : (0 <= i)) (PreH18 : (i <= len1)) (PreH19 : ((-(len2 + i )) <= count)) (PreH20 : (count <= (len2 + i ))) (PreH21 : (count = (paren_level_upto ((len2 + i )) ((app (l2) (l1)))))) (PreH22 : (can = (paren_good_prefix_flag ((len2 + i )) ((app (l2) (l1)))))) ,
+  (CharArray.full s1_pre (len1 + 1 ) (app (l1) ((cons (0) ((@nil Z))))) )
   **  ((( &( "s1" ) )) # Ptr  |-> s1_pre)
   **  ((( &( "s2" ) )) # Ptr  |-> s2_pre)
   **  ((( &( "n1" ) )) # Int  |-> len1)
   **  ((( &( "n2" ) )) # Int  |-> len2)
   **  ((( &( "i" ) )) # Int  |-> i)
-  **  ((( &( "count" ) )) # Int  |-> (count + 1 ))
+  **  ((( &( "count" ) )) # Int  |-> count)
   **  ((( &( "can" ) )) # Int  |-> can)
-  **  (CharArray.full s2_pre (len2 + 1 ) (app (l2) ((cons (0) (nil)))) )
+  **  (CharArray.full s2_pre (len2 + 1 ) (app (l2) ((cons (0) ((@nil Z))))) )
 |--
   “ (0 <= INT_MAX) ” 
   &&  “ ((INT_MIN) <= 0) ”
 .
 
 Definition p119_match_parens_safety_wit_76 := 
-forall (s2_pre: Z) (s1_pre: Z) (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z)) (can: Z) (count: Z) (i: Z) ,
-  “ ((count + 1 ) < 0) ” 
-  &&  “ ((Znth i (app (l1) ((cons (0) (nil)))) 0) = 40) ” 
-  &&  “ (0 <= (len2 + 1 )) ” 
-  &&  “ (i < len1) ” 
-  &&  “ (0 <= len1) ” 
-  &&  “ (len1 < INT_MAX) ” 
-  &&  “ (0 <= len2) ” 
-  &&  “ (len2 < INT_MAX) ” 
-  &&  “ ((len1 + len2 ) < INT_MAX) ” 
-  &&  “ ((Zlength (l1)) = len1) ” 
-  &&  “ ((Zlength (l2)) = len2) ” 
-  &&  “ (problem_119_pre l1 l2 ) ” 
-  &&  “ (ascii_range l1 ) ” 
-  &&  “ (ascii_range l2 ) ” 
-  &&  “ ((paren_level_upto ((len1 + len2 )) ((app (l1) (l2)))) = 0) ” 
-  &&  “ ((paren_good_prefix_flag ((len1 + len2 )) ((app (l1) (l2)))) = 0) ” 
-  &&  “ (0 <= i) ” 
-  &&  “ (i <= len1) ” 
-  &&  “ ((-(len2 + i )) <= count) ” 
-  &&  “ (count <= (len2 + i )) ” 
-  &&  “ (count = (paren_level_upto ((len2 + i )) ((app (l2) (l1))))) ” 
-  &&  “ (can = (paren_good_prefix_flag ((len2 + i )) ((app (l2) (l1))))) ”
-  &&  (CharArray.full s1_pre (len1 + 1 ) (app (l1) ((cons (0) (nil)))) )
+forall (s2_pre: Z) (s1_pre: Z) (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z)) (can: Z) (count: Z) (i: Z) (PreH1 : ((count + 1 ) < 0)) (PreH2 : ((Znth i (app (l1) ((cons (0) ((@nil Z))))) 0) = 40)) (PreH3 : (0 <= (len2 + 1 ))) (PreH4 : (i < len1)) (PreH5 : (0 <= len1)) (PreH6 : (len1 < INT_MAX)) (PreH7 : (0 <= len2)) (PreH8 : (len2 < INT_MAX)) (PreH9 : ((len1 + len2 ) < INT_MAX)) (PreH10 : ((Zlength (l1)) = len1)) (PreH11 : ((Zlength (l2)) = len2)) (PreH12 : (problem_119_pre l1 l2 )) (PreH13 : (ascii_range l1 )) (PreH14 : (ascii_range l2 )) (PreH15 : ((paren_level_upto ((len1 + len2 )) ((app (l1) (l2)))) = 0)) (PreH16 : ((paren_good_prefix_flag ((len1 + len2 )) ((app (l1) (l2)))) = 0)) (PreH17 : (0 <= i)) (PreH18 : (i <= len1)) (PreH19 : ((-(len2 + i )) <= count)) (PreH20 : (count <= (len2 + i ))) (PreH21 : (count = (paren_level_upto ((len2 + i )) ((app (l2) (l1)))))) (PreH22 : (can = (paren_good_prefix_flag ((len2 + i )) ((app (l2) (l1)))))) ,
+  (CharArray.full s1_pre (len1 + 1 ) (app (l1) ((cons (0) ((@nil Z))))) )
   **  ((( &( "s1" ) )) # Ptr  |-> s1_pre)
   **  ((( &( "s2" ) )) # Ptr  |-> s2_pre)
   **  ((( &( "n1" ) )) # Int  |-> len1)
@@ -2754,38 +1229,15 @@ forall (s2_pre: Z) (s1_pre: Z) (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "count" ) )) # Int  |-> (count + 1 ))
   **  ((( &( "can" ) )) # Int  |-> can)
-  **  (CharArray.full s2_pre (len2 + 1 ) (app (l2) ((cons (0) (nil)))) )
+  **  (CharArray.full s2_pre (len2 + 1 ) (app (l2) ((cons (0) ((@nil Z))))) )
 |--
   “ (0 <= INT_MAX) ” 
   &&  “ ((INT_MIN) <= 0) ”
 .
 
 Definition p119_match_parens_safety_wit_77 := 
-forall (s2_pre: Z) (s1_pre: Z) (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z)) (can: Z) (count: Z) (i: Z) ,
-  “ ((count - 1 ) < 0) ” 
-  &&  “ ((Znth i (app (l1) ((cons (0) (nil)))) 0) = 41) ” 
-  &&  “ ((Znth i (app (l1) ((cons (0) (nil)))) 0) <> 40) ” 
-  &&  “ (0 <= (len2 + 1 )) ” 
-  &&  “ (i < len1) ” 
-  &&  “ (0 <= len1) ” 
-  &&  “ (len1 < INT_MAX) ” 
-  &&  “ (0 <= len2) ” 
-  &&  “ (len2 < INT_MAX) ” 
-  &&  “ ((len1 + len2 ) < INT_MAX) ” 
-  &&  “ ((Zlength (l1)) = len1) ” 
-  &&  “ ((Zlength (l2)) = len2) ” 
-  &&  “ (problem_119_pre l1 l2 ) ” 
-  &&  “ (ascii_range l1 ) ” 
-  &&  “ (ascii_range l2 ) ” 
-  &&  “ ((paren_level_upto ((len1 + len2 )) ((app (l1) (l2)))) = 0) ” 
-  &&  “ ((paren_good_prefix_flag ((len1 + len2 )) ((app (l1) (l2)))) = 0) ” 
-  &&  “ (0 <= i) ” 
-  &&  “ (i <= len1) ” 
-  &&  “ ((-(len2 + i )) <= count) ” 
-  &&  “ (count <= (len2 + i )) ” 
-  &&  “ (count = (paren_level_upto ((len2 + i )) ((app (l2) (l1))))) ” 
-  &&  “ (can = (paren_good_prefix_flag ((len2 + i )) ((app (l2) (l1))))) ”
-  &&  (CharArray.full s1_pre (len1 + 1 ) (app (l1) ((cons (0) (nil)))) )
+forall (s2_pre: Z) (s1_pre: Z) (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z)) (can: Z) (count: Z) (i: Z) (PreH1 : ((count - 1 ) < 0)) (PreH2 : ((Znth i (app (l1) ((cons (0) ((@nil Z))))) 0) = 41)) (PreH3 : ((Znth i (app (l1) ((cons (0) ((@nil Z))))) 0) <> 40)) (PreH4 : (0 <= (len2 + 1 ))) (PreH5 : (i < len1)) (PreH6 : (0 <= len1)) (PreH7 : (len1 < INT_MAX)) (PreH8 : (0 <= len2)) (PreH9 : (len2 < INT_MAX)) (PreH10 : ((len1 + len2 ) < INT_MAX)) (PreH11 : ((Zlength (l1)) = len1)) (PreH12 : ((Zlength (l2)) = len2)) (PreH13 : (problem_119_pre l1 l2 )) (PreH14 : (ascii_range l1 )) (PreH15 : (ascii_range l2 )) (PreH16 : ((paren_level_upto ((len1 + len2 )) ((app (l1) (l2)))) = 0)) (PreH17 : ((paren_good_prefix_flag ((len1 + len2 )) ((app (l1) (l2)))) = 0)) (PreH18 : (0 <= i)) (PreH19 : (i <= len1)) (PreH20 : ((-(len2 + i )) <= count)) (PreH21 : (count <= (len2 + i ))) (PreH22 : (count = (paren_level_upto ((len2 + i )) ((app (l2) (l1)))))) (PreH23 : (can = (paren_good_prefix_flag ((len2 + i )) ((app (l2) (l1)))))) ,
+  (CharArray.full s1_pre (len1 + 1 ) (app (l1) ((cons (0) ((@nil Z))))) )
   **  ((( &( "s1" ) )) # Ptr  |-> s1_pre)
   **  ((( &( "s2" ) )) # Ptr  |-> s2_pre)
   **  ((( &( "n1" ) )) # Int  |-> len1)
@@ -2793,38 +1245,15 @@ forall (s2_pre: Z) (s1_pre: Z) (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "count" ) )) # Int  |-> (count - 1 ))
   **  ((( &( "can" ) )) # Int  |-> can)
-  **  (CharArray.full s2_pre (len2 + 1 ) (app (l2) ((cons (0) (nil)))) )
+  **  (CharArray.full s2_pre (len2 + 1 ) (app (l2) ((cons (0) ((@nil Z))))) )
 |--
   “ (0 <= INT_MAX) ” 
   &&  “ ((INT_MIN) <= 0) ”
 .
 
 Definition p119_match_parens_safety_wit_78 := 
-forall (s2_pre: Z) (s1_pre: Z) (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z)) (can: Z) (count: Z) (i: Z) ,
-  “ (count < 0) ” 
-  &&  “ ((Znth i (app (l1) ((cons (0) (nil)))) 0) <> 41) ” 
-  &&  “ ((Znth i (app (l1) ((cons (0) (nil)))) 0) <> 40) ” 
-  &&  “ (0 <= (len2 + 1 )) ” 
-  &&  “ (i < len1) ” 
-  &&  “ (0 <= len1) ” 
-  &&  “ (len1 < INT_MAX) ” 
-  &&  “ (0 <= len2) ” 
-  &&  “ (len2 < INT_MAX) ” 
-  &&  “ ((len1 + len2 ) < INT_MAX) ” 
-  &&  “ ((Zlength (l1)) = len1) ” 
-  &&  “ ((Zlength (l2)) = len2) ” 
-  &&  “ (problem_119_pre l1 l2 ) ” 
-  &&  “ (ascii_range l1 ) ” 
-  &&  “ (ascii_range l2 ) ” 
-  &&  “ ((paren_level_upto ((len1 + len2 )) ((app (l1) (l2)))) = 0) ” 
-  &&  “ ((paren_good_prefix_flag ((len1 + len2 )) ((app (l1) (l2)))) = 0) ” 
-  &&  “ (0 <= i) ” 
-  &&  “ (i <= len1) ” 
-  &&  “ ((-(len2 + i )) <= count) ” 
-  &&  “ (count <= (len2 + i )) ” 
-  &&  “ (count = (paren_level_upto ((len2 + i )) ((app (l2) (l1))))) ” 
-  &&  “ (can = (paren_good_prefix_flag ((len2 + i )) ((app (l2) (l1))))) ”
-  &&  (CharArray.full s1_pre (len1 + 1 ) (app (l1) ((cons (0) (nil)))) )
+forall (s2_pre: Z) (s1_pre: Z) (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z)) (can: Z) (count: Z) (i: Z) (PreH1 : (count < 0)) (PreH2 : ((Znth i (app (l1) ((cons (0) ((@nil Z))))) 0) <> 41)) (PreH3 : ((Znth i (app (l1) ((cons (0) ((@nil Z))))) 0) <> 40)) (PreH4 : (0 <= (len2 + 1 ))) (PreH5 : (i < len1)) (PreH6 : (0 <= len1)) (PreH7 : (len1 < INT_MAX)) (PreH8 : (0 <= len2)) (PreH9 : (len2 < INT_MAX)) (PreH10 : ((len1 + len2 ) < INT_MAX)) (PreH11 : ((Zlength (l1)) = len1)) (PreH12 : ((Zlength (l2)) = len2)) (PreH13 : (problem_119_pre l1 l2 )) (PreH14 : (ascii_range l1 )) (PreH15 : (ascii_range l2 )) (PreH16 : ((paren_level_upto ((len1 + len2 )) ((app (l1) (l2)))) = 0)) (PreH17 : ((paren_good_prefix_flag ((len1 + len2 )) ((app (l1) (l2)))) = 0)) (PreH18 : (0 <= i)) (PreH19 : (i <= len1)) (PreH20 : ((-(len2 + i )) <= count)) (PreH21 : (count <= (len2 + i ))) (PreH22 : (count = (paren_level_upto ((len2 + i )) ((app (l2) (l1)))))) (PreH23 : (can = (paren_good_prefix_flag ((len2 + i )) ((app (l2) (l1)))))) ,
+  (CharArray.full s1_pre (len1 + 1 ) (app (l1) ((cons (0) ((@nil Z))))) )
   **  ((( &( "s1" ) )) # Ptr  |-> s1_pre)
   **  ((( &( "s2" ) )) # Ptr  |-> s2_pre)
   **  ((( &( "n1" ) )) # Int  |-> len1)
@@ -2832,374 +1261,162 @@ forall (s2_pre: Z) (s1_pre: Z) (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "count" ) )) # Int  |-> count)
   **  ((( &( "can" ) )) # Int  |-> can)
-  **  (CharArray.full s2_pre (len2 + 1 ) (app (l2) ((cons (0) (nil)))) )
+  **  (CharArray.full s2_pre (len2 + 1 ) (app (l2) ((cons (0) ((@nil Z))))) )
 |--
   “ (0 <= INT_MAX) ” 
   &&  “ ((INT_MIN) <= 0) ”
 .
 
 Definition p119_match_parens_safety_wit_79 := 
-forall (s2_pre: Z) (s1_pre: Z) (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z)) (can: Z) (count: Z) (i: Z) ,
-  “ ((count + 1 ) >= 0) ” 
-  &&  “ ((Znth i (app (l1) ((cons (0) (nil)))) 0) = 40) ” 
-  &&  “ (0 <= (len2 + 1 )) ” 
-  &&  “ (i < len1) ” 
-  &&  “ (0 <= len1) ” 
-  &&  “ (len1 < INT_MAX) ” 
-  &&  “ (0 <= len2) ” 
-  &&  “ (len2 < INT_MAX) ” 
-  &&  “ ((len1 + len2 ) < INT_MAX) ” 
-  &&  “ ((Zlength (l1)) = len1) ” 
-  &&  “ ((Zlength (l2)) = len2) ” 
-  &&  “ (problem_119_pre l1 l2 ) ” 
-  &&  “ (ascii_range l1 ) ” 
-  &&  “ (ascii_range l2 ) ” 
-  &&  “ ((paren_level_upto ((len1 + len2 )) ((app (l1) (l2)))) = 0) ” 
-  &&  “ ((paren_good_prefix_flag ((len1 + len2 )) ((app (l1) (l2)))) = 0) ” 
-  &&  “ (0 <= i) ” 
-  &&  “ (i <= len1) ” 
-  &&  “ ((-(len2 + i )) <= count) ” 
-  &&  “ (count <= (len2 + i )) ” 
-  &&  “ (count = (paren_level_upto ((len2 + i )) ((app (l2) (l1))))) ” 
-  &&  “ (can = (paren_good_prefix_flag ((len2 + i )) ((app (l2) (l1))))) ”
-  &&  (CharArray.full s1_pre (len1 + 1 ) (app (l1) ((cons (0) (nil)))) )
+forall (s2_pre: Z) (s1_pre: Z) (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z)) (can: Z) (count: Z) (i: Z) (PreH1 : ((count + 1 ) < 0)) (PreH2 : ((Znth i (app (l1) ((cons (0) ((@nil Z))))) 0) = 40)) (PreH3 : (0 <= (len2 + 1 ))) (PreH4 : (i < len1)) (PreH5 : (0 <= len1)) (PreH6 : (len1 < INT_MAX)) (PreH7 : (0 <= len2)) (PreH8 : (len2 < INT_MAX)) (PreH9 : ((len1 + len2 ) < INT_MAX)) (PreH10 : ((Zlength (l1)) = len1)) (PreH11 : ((Zlength (l2)) = len2)) (PreH12 : (problem_119_pre l1 l2 )) (PreH13 : (ascii_range l1 )) (PreH14 : (ascii_range l2 )) (PreH15 : ((paren_level_upto ((len1 + len2 )) ((app (l1) (l2)))) = 0)) (PreH16 : ((paren_good_prefix_flag ((len1 + len2 )) ((app (l1) (l2)))) = 0)) (PreH17 : (0 <= i)) (PreH18 : (i <= len1)) (PreH19 : ((-(len2 + i )) <= count)) (PreH20 : (count <= (len2 + i ))) (PreH21 : (count = (paren_level_upto ((len2 + i )) ((app (l2) (l1)))))) (PreH22 : (can = (paren_good_prefix_flag ((len2 + i )) ((app (l2) (l1)))))) ,
+  (CharArray.full s1_pre (len1 + 1 ) (app (l1) ((cons (0) ((@nil Z))))) )
   **  ((( &( "s1" ) )) # Ptr  |-> s1_pre)
   **  ((( &( "s2" ) )) # Ptr  |-> s2_pre)
   **  ((( &( "n1" ) )) # Int  |-> len1)
   **  ((( &( "n2" ) )) # Int  |-> len2)
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "count" ) )) # Int  |-> (count + 1 ))
-  **  ((( &( "can" ) )) # Int  |-> can)
-  **  (CharArray.full s2_pre (len2 + 1 ) (app (l2) ((cons (0) (nil)))) )
+  **  ((( &( "can" ) )) # Int  |-> 0)
+  **  (CharArray.full s2_pre (len2 + 1 ) (app (l2) ((cons (0) ((@nil Z))))) )
 |--
   “ ((i + 1 ) <= INT_MAX) ” 
   &&  “ ((INT_MIN) <= (i + 1 )) ”
 .
 
 Definition p119_match_parens_safety_wit_80 := 
-forall (s2_pre: Z) (s1_pre: Z) (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z)) (can: Z) (count: Z) (i: Z) ,
-  “ ((count - 1 ) >= 0) ” 
-  &&  “ ((Znth i (app (l1) ((cons (0) (nil)))) 0) = 41) ” 
-  &&  “ ((Znth i (app (l1) ((cons (0) (nil)))) 0) <> 40) ” 
-  &&  “ (0 <= (len2 + 1 )) ” 
-  &&  “ (i < len1) ” 
-  &&  “ (0 <= len1) ” 
-  &&  “ (len1 < INT_MAX) ” 
-  &&  “ (0 <= len2) ” 
-  &&  “ (len2 < INT_MAX) ” 
-  &&  “ ((len1 + len2 ) < INT_MAX) ” 
-  &&  “ ((Zlength (l1)) = len1) ” 
-  &&  “ ((Zlength (l2)) = len2) ” 
-  &&  “ (problem_119_pre l1 l2 ) ” 
-  &&  “ (ascii_range l1 ) ” 
-  &&  “ (ascii_range l2 ) ” 
-  &&  “ ((paren_level_upto ((len1 + len2 )) ((app (l1) (l2)))) = 0) ” 
-  &&  “ ((paren_good_prefix_flag ((len1 + len2 )) ((app (l1) (l2)))) = 0) ” 
-  &&  “ (0 <= i) ” 
-  &&  “ (i <= len1) ” 
-  &&  “ ((-(len2 + i )) <= count) ” 
-  &&  “ (count <= (len2 + i )) ” 
-  &&  “ (count = (paren_level_upto ((len2 + i )) ((app (l2) (l1))))) ” 
-  &&  “ (can = (paren_good_prefix_flag ((len2 + i )) ((app (l2) (l1))))) ”
-  &&  (CharArray.full s1_pre (len1 + 1 ) (app (l1) ((cons (0) (nil)))) )
+forall (s2_pre: Z) (s1_pre: Z) (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z)) (can: Z) (count: Z) (i: Z) (PreH1 : ((count - 1 ) < 0)) (PreH2 : ((Znth i (app (l1) ((cons (0) ((@nil Z))))) 0) = 41)) (PreH3 : ((Znth i (app (l1) ((cons (0) ((@nil Z))))) 0) <> 40)) (PreH4 : (0 <= (len2 + 1 ))) (PreH5 : (i < len1)) (PreH6 : (0 <= len1)) (PreH7 : (len1 < INT_MAX)) (PreH8 : (0 <= len2)) (PreH9 : (len2 < INT_MAX)) (PreH10 : ((len1 + len2 ) < INT_MAX)) (PreH11 : ((Zlength (l1)) = len1)) (PreH12 : ((Zlength (l2)) = len2)) (PreH13 : (problem_119_pre l1 l2 )) (PreH14 : (ascii_range l1 )) (PreH15 : (ascii_range l2 )) (PreH16 : ((paren_level_upto ((len1 + len2 )) ((app (l1) (l2)))) = 0)) (PreH17 : ((paren_good_prefix_flag ((len1 + len2 )) ((app (l1) (l2)))) = 0)) (PreH18 : (0 <= i)) (PreH19 : (i <= len1)) (PreH20 : ((-(len2 + i )) <= count)) (PreH21 : (count <= (len2 + i ))) (PreH22 : (count = (paren_level_upto ((len2 + i )) ((app (l2) (l1)))))) (PreH23 : (can = (paren_good_prefix_flag ((len2 + i )) ((app (l2) (l1)))))) ,
+  (CharArray.full s1_pre (len1 + 1 ) (app (l1) ((cons (0) ((@nil Z))))) )
   **  ((( &( "s1" ) )) # Ptr  |-> s1_pre)
   **  ((( &( "s2" ) )) # Ptr  |-> s2_pre)
   **  ((( &( "n1" ) )) # Int  |-> len1)
   **  ((( &( "n2" ) )) # Int  |-> len2)
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "count" ) )) # Int  |-> (count - 1 ))
-  **  ((( &( "can" ) )) # Int  |-> can)
-  **  (CharArray.full s2_pre (len2 + 1 ) (app (l2) ((cons (0) (nil)))) )
+  **  ((( &( "can" ) )) # Int  |-> 0)
+  **  (CharArray.full s2_pre (len2 + 1 ) (app (l2) ((cons (0) ((@nil Z))))) )
 |--
   “ ((i + 1 ) <= INT_MAX) ” 
   &&  “ ((INT_MIN) <= (i + 1 )) ”
 .
 
 Definition p119_match_parens_safety_wit_81 := 
-forall (s2_pre: Z) (s1_pre: Z) (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z)) (can: Z) (count: Z) (i: Z) ,
-  “ (count >= 0) ” 
-  &&  “ ((Znth i (app (l1) ((cons (0) (nil)))) 0) <> 41) ” 
-  &&  “ ((Znth i (app (l1) ((cons (0) (nil)))) 0) <> 40) ” 
-  &&  “ (0 <= (len2 + 1 )) ” 
-  &&  “ (i < len1) ” 
-  &&  “ (0 <= len1) ” 
-  &&  “ (len1 < INT_MAX) ” 
-  &&  “ (0 <= len2) ” 
-  &&  “ (len2 < INT_MAX) ” 
-  &&  “ ((len1 + len2 ) < INT_MAX) ” 
-  &&  “ ((Zlength (l1)) = len1) ” 
-  &&  “ ((Zlength (l2)) = len2) ” 
-  &&  “ (problem_119_pre l1 l2 ) ” 
-  &&  “ (ascii_range l1 ) ” 
-  &&  “ (ascii_range l2 ) ” 
-  &&  “ ((paren_level_upto ((len1 + len2 )) ((app (l1) (l2)))) = 0) ” 
-  &&  “ ((paren_good_prefix_flag ((len1 + len2 )) ((app (l1) (l2)))) = 0) ” 
-  &&  “ (0 <= i) ” 
-  &&  “ (i <= len1) ” 
-  &&  “ ((-(len2 + i )) <= count) ” 
-  &&  “ (count <= (len2 + i )) ” 
-  &&  “ (count = (paren_level_upto ((len2 + i )) ((app (l2) (l1))))) ” 
-  &&  “ (can = (paren_good_prefix_flag ((len2 + i )) ((app (l2) (l1))))) ”
-  &&  (CharArray.full s1_pre (len1 + 1 ) (app (l1) ((cons (0) (nil)))) )
+forall (s2_pre: Z) (s1_pre: Z) (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z)) (can: Z) (count: Z) (i: Z) (PreH1 : (count < 0)) (PreH2 : ((Znth i (app (l1) ((cons (0) ((@nil Z))))) 0) <> 41)) (PreH3 : ((Znth i (app (l1) ((cons (0) ((@nil Z))))) 0) <> 40)) (PreH4 : (0 <= (len2 + 1 ))) (PreH5 : (i < len1)) (PreH6 : (0 <= len1)) (PreH7 : (len1 < INT_MAX)) (PreH8 : (0 <= len2)) (PreH9 : (len2 < INT_MAX)) (PreH10 : ((len1 + len2 ) < INT_MAX)) (PreH11 : ((Zlength (l1)) = len1)) (PreH12 : ((Zlength (l2)) = len2)) (PreH13 : (problem_119_pre l1 l2 )) (PreH14 : (ascii_range l1 )) (PreH15 : (ascii_range l2 )) (PreH16 : ((paren_level_upto ((len1 + len2 )) ((app (l1) (l2)))) = 0)) (PreH17 : ((paren_good_prefix_flag ((len1 + len2 )) ((app (l1) (l2)))) = 0)) (PreH18 : (0 <= i)) (PreH19 : (i <= len1)) (PreH20 : ((-(len2 + i )) <= count)) (PreH21 : (count <= (len2 + i ))) (PreH22 : (count = (paren_level_upto ((len2 + i )) ((app (l2) (l1)))))) (PreH23 : (can = (paren_good_prefix_flag ((len2 + i )) ((app (l2) (l1)))))) ,
+  (CharArray.full s1_pre (len1 + 1 ) (app (l1) ((cons (0) ((@nil Z))))) )
   **  ((( &( "s1" ) )) # Ptr  |-> s1_pre)
   **  ((( &( "s2" ) )) # Ptr  |-> s2_pre)
   **  ((( &( "n1" ) )) # Int  |-> len1)
   **  ((( &( "n2" ) )) # Int  |-> len2)
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "count" ) )) # Int  |-> count)
-  **  ((( &( "can" ) )) # Int  |-> can)
-  **  (CharArray.full s2_pre (len2 + 1 ) (app (l2) ((cons (0) (nil)))) )
+  **  ((( &( "can" ) )) # Int  |-> 0)
+  **  (CharArray.full s2_pre (len2 + 1 ) (app (l2) ((cons (0) ((@nil Z))))) )
 |--
   “ ((i + 1 ) <= INT_MAX) ” 
   &&  “ ((INT_MIN) <= (i + 1 )) ”
 .
 
 Definition p119_match_parens_safety_wit_82 := 
-forall (s2_pre: Z) (s1_pre: Z) (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z)) (can: Z) (count: Z) (i: Z) ,
-  “ (count < 0) ” 
-  &&  “ ((Znth i (app (l1) ((cons (0) (nil)))) 0) <> 41) ” 
-  &&  “ ((Znth i (app (l1) ((cons (0) (nil)))) 0) <> 40) ” 
-  &&  “ (0 <= (len2 + 1 )) ” 
-  &&  “ (i < len1) ” 
-  &&  “ (0 <= len1) ” 
-  &&  “ (len1 < INT_MAX) ” 
-  &&  “ (0 <= len2) ” 
-  &&  “ (len2 < INT_MAX) ” 
-  &&  “ ((len1 + len2 ) < INT_MAX) ” 
-  &&  “ ((Zlength (l1)) = len1) ” 
-  &&  “ ((Zlength (l2)) = len2) ” 
-  &&  “ (problem_119_pre l1 l2 ) ” 
-  &&  “ (ascii_range l1 ) ” 
-  &&  “ (ascii_range l2 ) ” 
-  &&  “ ((paren_level_upto ((len1 + len2 )) ((app (l1) (l2)))) = 0) ” 
-  &&  “ ((paren_good_prefix_flag ((len1 + len2 )) ((app (l1) (l2)))) = 0) ” 
-  &&  “ (0 <= i) ” 
-  &&  “ (i <= len1) ” 
-  &&  “ ((-(len2 + i )) <= count) ” 
-  &&  “ (count <= (len2 + i )) ” 
-  &&  “ (count = (paren_level_upto ((len2 + i )) ((app (l2) (l1))))) ” 
-  &&  “ (can = (paren_good_prefix_flag ((len2 + i )) ((app (l2) (l1))))) ”
-  &&  (CharArray.full s1_pre (len1 + 1 ) (app (l1) ((cons (0) (nil)))) )
-  **  ((( &( "s1" ) )) # Ptr  |-> s1_pre)
-  **  ((( &( "s2" ) )) # Ptr  |-> s2_pre)
-  **  ((( &( "n1" ) )) # Int  |-> len1)
-  **  ((( &( "n2" ) )) # Int  |-> len2)
-  **  ((( &( "i" ) )) # Int  |-> i)
-  **  ((( &( "count" ) )) # Int  |-> count)
-  **  ((( &( "can" ) )) # Int  |-> 0)
-  **  (CharArray.full s2_pre (len2 + 1 ) (app (l2) ((cons (0) (nil)))) )
-|--
-  “ ((i + 1 ) <= INT_MAX) ” 
-  &&  “ ((INT_MIN) <= (i + 1 )) ”
-.
-
-Definition p119_match_parens_safety_wit_83 := 
-forall (s2_pre: Z) (s1_pre: Z) (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z)) (can: Z) (count: Z) (i: Z) ,
-  “ ((count - 1 ) < 0) ” 
-  &&  “ ((Znth i (app (l1) ((cons (0) (nil)))) 0) = 41) ” 
-  &&  “ ((Znth i (app (l1) ((cons (0) (nil)))) 0) <> 40) ” 
-  &&  “ (0 <= (len2 + 1 )) ” 
-  &&  “ (i < len1) ” 
-  &&  “ (0 <= len1) ” 
-  &&  “ (len1 < INT_MAX) ” 
-  &&  “ (0 <= len2) ” 
-  &&  “ (len2 < INT_MAX) ” 
-  &&  “ ((len1 + len2 ) < INT_MAX) ” 
-  &&  “ ((Zlength (l1)) = len1) ” 
-  &&  “ ((Zlength (l2)) = len2) ” 
-  &&  “ (problem_119_pre l1 l2 ) ” 
-  &&  “ (ascii_range l1 ) ” 
-  &&  “ (ascii_range l2 ) ” 
-  &&  “ ((paren_level_upto ((len1 + len2 )) ((app (l1) (l2)))) = 0) ” 
-  &&  “ ((paren_good_prefix_flag ((len1 + len2 )) ((app (l1) (l2)))) = 0) ” 
-  &&  “ (0 <= i) ” 
-  &&  “ (i <= len1) ” 
-  &&  “ ((-(len2 + i )) <= count) ” 
-  &&  “ (count <= (len2 + i )) ” 
-  &&  “ (count = (paren_level_upto ((len2 + i )) ((app (l2) (l1))))) ” 
-  &&  “ (can = (paren_good_prefix_flag ((len2 + i )) ((app (l2) (l1))))) ”
-  &&  (CharArray.full s1_pre (len1 + 1 ) (app (l1) ((cons (0) (nil)))) )
-  **  ((( &( "s1" ) )) # Ptr  |-> s1_pre)
-  **  ((( &( "s2" ) )) # Ptr  |-> s2_pre)
-  **  ((( &( "n1" ) )) # Int  |-> len1)
-  **  ((( &( "n2" ) )) # Int  |-> len2)
-  **  ((( &( "i" ) )) # Int  |-> i)
-  **  ((( &( "count" ) )) # Int  |-> (count - 1 ))
-  **  ((( &( "can" ) )) # Int  |-> 0)
-  **  (CharArray.full s2_pre (len2 + 1 ) (app (l2) ((cons (0) (nil)))) )
-|--
-  “ ((i + 1 ) <= INT_MAX) ” 
-  &&  “ ((INT_MIN) <= (i + 1 )) ”
-.
-
-Definition p119_match_parens_safety_wit_84 := 
-forall (s2_pre: Z) (s1_pre: Z) (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z)) (can: Z) (count: Z) (i: Z) ,
-  “ ((count + 1 ) < 0) ” 
-  &&  “ ((Znth i (app (l1) ((cons (0) (nil)))) 0) = 40) ” 
-  &&  “ (0 <= (len2 + 1 )) ” 
-  &&  “ (i < len1) ” 
-  &&  “ (0 <= len1) ” 
-  &&  “ (len1 < INT_MAX) ” 
-  &&  “ (0 <= len2) ” 
-  &&  “ (len2 < INT_MAX) ” 
-  &&  “ ((len1 + len2 ) < INT_MAX) ” 
-  &&  “ ((Zlength (l1)) = len1) ” 
-  &&  “ ((Zlength (l2)) = len2) ” 
-  &&  “ (problem_119_pre l1 l2 ) ” 
-  &&  “ (ascii_range l1 ) ” 
-  &&  “ (ascii_range l2 ) ” 
-  &&  “ ((paren_level_upto ((len1 + len2 )) ((app (l1) (l2)))) = 0) ” 
-  &&  “ ((paren_good_prefix_flag ((len1 + len2 )) ((app (l1) (l2)))) = 0) ” 
-  &&  “ (0 <= i) ” 
-  &&  “ (i <= len1) ” 
-  &&  “ ((-(len2 + i )) <= count) ” 
-  &&  “ (count <= (len2 + i )) ” 
-  &&  “ (count = (paren_level_upto ((len2 + i )) ((app (l2) (l1))))) ” 
-  &&  “ (can = (paren_good_prefix_flag ((len2 + i )) ((app (l2) (l1))))) ”
-  &&  (CharArray.full s1_pre (len1 + 1 ) (app (l1) ((cons (0) (nil)))) )
+forall (s2_pre: Z) (s1_pre: Z) (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z)) (can: Z) (count: Z) (i: Z) (PreH1 : ((count + 1 ) >= 0)) (PreH2 : ((Znth i (app (l1) ((cons (0) ((@nil Z))))) 0) = 40)) (PreH3 : (0 <= (len2 + 1 ))) (PreH4 : (i < len1)) (PreH5 : (0 <= len1)) (PreH6 : (len1 < INT_MAX)) (PreH7 : (0 <= len2)) (PreH8 : (len2 < INT_MAX)) (PreH9 : ((len1 + len2 ) < INT_MAX)) (PreH10 : ((Zlength (l1)) = len1)) (PreH11 : ((Zlength (l2)) = len2)) (PreH12 : (problem_119_pre l1 l2 )) (PreH13 : (ascii_range l1 )) (PreH14 : (ascii_range l2 )) (PreH15 : ((paren_level_upto ((len1 + len2 )) ((app (l1) (l2)))) = 0)) (PreH16 : ((paren_good_prefix_flag ((len1 + len2 )) ((app (l1) (l2)))) = 0)) (PreH17 : (0 <= i)) (PreH18 : (i <= len1)) (PreH19 : ((-(len2 + i )) <= count)) (PreH20 : (count <= (len2 + i ))) (PreH21 : (count = (paren_level_upto ((len2 + i )) ((app (l2) (l1)))))) (PreH22 : (can = (paren_good_prefix_flag ((len2 + i )) ((app (l2) (l1)))))) ,
+  (CharArray.full s1_pre (len1 + 1 ) (app (l1) ((cons (0) ((@nil Z))))) )
   **  ((( &( "s1" ) )) # Ptr  |-> s1_pre)
   **  ((( &( "s2" ) )) # Ptr  |-> s2_pre)
   **  ((( &( "n1" ) )) # Int  |-> len1)
   **  ((( &( "n2" ) )) # Int  |-> len2)
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "count" ) )) # Int  |-> (count + 1 ))
-  **  ((( &( "can" ) )) # Int  |-> 0)
-  **  (CharArray.full s2_pre (len2 + 1 ) (app (l2) ((cons (0) (nil)))) )
+  **  ((( &( "can" ) )) # Int  |-> can)
+  **  (CharArray.full s2_pre (len2 + 1 ) (app (l2) ((cons (0) ((@nil Z))))) )
+|--
+  “ ((i + 1 ) <= INT_MAX) ” 
+  &&  “ ((INT_MIN) <= (i + 1 )) ”
+.
+
+Definition p119_match_parens_safety_wit_83 := 
+forall (s2_pre: Z) (s1_pre: Z) (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z)) (can: Z) (count: Z) (i: Z) (PreH1 : ((count - 1 ) >= 0)) (PreH2 : ((Znth i (app (l1) ((cons (0) ((@nil Z))))) 0) = 41)) (PreH3 : ((Znth i (app (l1) ((cons (0) ((@nil Z))))) 0) <> 40)) (PreH4 : (0 <= (len2 + 1 ))) (PreH5 : (i < len1)) (PreH6 : (0 <= len1)) (PreH7 : (len1 < INT_MAX)) (PreH8 : (0 <= len2)) (PreH9 : (len2 < INT_MAX)) (PreH10 : ((len1 + len2 ) < INT_MAX)) (PreH11 : ((Zlength (l1)) = len1)) (PreH12 : ((Zlength (l2)) = len2)) (PreH13 : (problem_119_pre l1 l2 )) (PreH14 : (ascii_range l1 )) (PreH15 : (ascii_range l2 )) (PreH16 : ((paren_level_upto ((len1 + len2 )) ((app (l1) (l2)))) = 0)) (PreH17 : ((paren_good_prefix_flag ((len1 + len2 )) ((app (l1) (l2)))) = 0)) (PreH18 : (0 <= i)) (PreH19 : (i <= len1)) (PreH20 : ((-(len2 + i )) <= count)) (PreH21 : (count <= (len2 + i ))) (PreH22 : (count = (paren_level_upto ((len2 + i )) ((app (l2) (l1)))))) (PreH23 : (can = (paren_good_prefix_flag ((len2 + i )) ((app (l2) (l1)))))) ,
+  (CharArray.full s1_pre (len1 + 1 ) (app (l1) ((cons (0) ((@nil Z))))) )
+  **  ((( &( "s1" ) )) # Ptr  |-> s1_pre)
+  **  ((( &( "s2" ) )) # Ptr  |-> s2_pre)
+  **  ((( &( "n1" ) )) # Int  |-> len1)
+  **  ((( &( "n2" ) )) # Int  |-> len2)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "count" ) )) # Int  |-> (count - 1 ))
+  **  ((( &( "can" ) )) # Int  |-> can)
+  **  (CharArray.full s2_pre (len2 + 1 ) (app (l2) ((cons (0) ((@nil Z))))) )
+|--
+  “ ((i + 1 ) <= INT_MAX) ” 
+  &&  “ ((INT_MIN) <= (i + 1 )) ”
+.
+
+Definition p119_match_parens_safety_wit_84 := 
+forall (s2_pre: Z) (s1_pre: Z) (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z)) (can: Z) (count: Z) (i: Z) (PreH1 : (count >= 0)) (PreH2 : ((Znth i (app (l1) ((cons (0) ((@nil Z))))) 0) <> 41)) (PreH3 : ((Znth i (app (l1) ((cons (0) ((@nil Z))))) 0) <> 40)) (PreH4 : (0 <= (len2 + 1 ))) (PreH5 : (i < len1)) (PreH6 : (0 <= len1)) (PreH7 : (len1 < INT_MAX)) (PreH8 : (0 <= len2)) (PreH9 : (len2 < INT_MAX)) (PreH10 : ((len1 + len2 ) < INT_MAX)) (PreH11 : ((Zlength (l1)) = len1)) (PreH12 : ((Zlength (l2)) = len2)) (PreH13 : (problem_119_pre l1 l2 )) (PreH14 : (ascii_range l1 )) (PreH15 : (ascii_range l2 )) (PreH16 : ((paren_level_upto ((len1 + len2 )) ((app (l1) (l2)))) = 0)) (PreH17 : ((paren_good_prefix_flag ((len1 + len2 )) ((app (l1) (l2)))) = 0)) (PreH18 : (0 <= i)) (PreH19 : (i <= len1)) (PreH20 : ((-(len2 + i )) <= count)) (PreH21 : (count <= (len2 + i ))) (PreH22 : (count = (paren_level_upto ((len2 + i )) ((app (l2) (l1)))))) (PreH23 : (can = (paren_good_prefix_flag ((len2 + i )) ((app (l2) (l1)))))) ,
+  (CharArray.full s1_pre (len1 + 1 ) (app (l1) ((cons (0) ((@nil Z))))) )
+  **  ((( &( "s1" ) )) # Ptr  |-> s1_pre)
+  **  ((( &( "s2" ) )) # Ptr  |-> s2_pre)
+  **  ((( &( "n1" ) )) # Int  |-> len1)
+  **  ((( &( "n2" ) )) # Int  |-> len2)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "count" ) )) # Int  |-> count)
+  **  ((( &( "can" ) )) # Int  |-> can)
+  **  (CharArray.full s2_pre (len2 + 1 ) (app (l2) ((cons (0) ((@nil Z))))) )
 |--
   “ ((i + 1 ) <= INT_MAX) ” 
   &&  “ ((INT_MIN) <= (i + 1 )) ”
 .
 
 Definition p119_match_parens_safety_wit_85 := 
-forall (s2_pre: Z) (s1_pre: Z) (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z)) (can: Z) (count: Z) (i: Z) ,
-  “ (i >= len1) ” 
-  &&  “ (0 <= len1) ” 
-  &&  “ (len1 < INT_MAX) ” 
-  &&  “ (0 <= len2) ” 
-  &&  “ (len2 < INT_MAX) ” 
-  &&  “ ((len1 + len2 ) < INT_MAX) ” 
-  &&  “ ((Zlength (l1)) = len1) ” 
-  &&  “ ((Zlength (l2)) = len2) ” 
-  &&  “ (problem_119_pre l1 l2 ) ” 
-  &&  “ (ascii_range l1 ) ” 
-  &&  “ (ascii_range l2 ) ” 
-  &&  “ ((paren_level_upto ((len1 + len2 )) ((app (l1) (l2)))) = 0) ” 
-  &&  “ ((paren_good_prefix_flag ((len1 + len2 )) ((app (l1) (l2)))) = 0) ” 
-  &&  “ (0 <= i) ” 
-  &&  “ (i <= len1) ” 
-  &&  “ ((-(len2 + i )) <= count) ” 
-  &&  “ (count <= (len2 + i )) ” 
-  &&  “ (count = (paren_level_upto ((len2 + i )) ((app (l2) (l1))))) ” 
-  &&  “ (can = (paren_good_prefix_flag ((len2 + i )) ((app (l2) (l1))))) ”
-  &&  ((( &( "s1" ) )) # Ptr  |-> s1_pre)
+forall (s2_pre: Z) (s1_pre: Z) (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z)) (can: Z) (count: Z) (i: Z) (PreH1 : (i >= len1)) (PreH2 : (0 <= len1)) (PreH3 : (len1 < INT_MAX)) (PreH4 : (0 <= len2)) (PreH5 : (len2 < INT_MAX)) (PreH6 : ((len1 + len2 ) < INT_MAX)) (PreH7 : ((Zlength (l1)) = len1)) (PreH8 : ((Zlength (l2)) = len2)) (PreH9 : (problem_119_pre l1 l2 )) (PreH10 : (ascii_range l1 )) (PreH11 : (ascii_range l2 )) (PreH12 : ((paren_level_upto ((len1 + len2 )) ((app (l1) (l2)))) = 0)) (PreH13 : ((paren_good_prefix_flag ((len1 + len2 )) ((app (l1) (l2)))) = 0)) (PreH14 : (0 <= i)) (PreH15 : (i <= len1)) (PreH16 : ((-(len2 + i )) <= count)) (PreH17 : (count <= (len2 + i ))) (PreH18 : (count = (paren_level_upto ((len2 + i )) ((app (l2) (l1)))))) (PreH19 : (can = (paren_good_prefix_flag ((len2 + i )) ((app (l2) (l1)))))) ,
+  ((( &( "s1" ) )) # Ptr  |-> s1_pre)
   **  ((( &( "s2" ) )) # Ptr  |-> s2_pre)
   **  ((( &( "n1" ) )) # Int  |-> len1)
   **  ((( &( "n2" ) )) # Int  |-> len2)
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "count" ) )) # Int  |-> count)
   **  ((( &( "can" ) )) # Int  |-> can)
-  **  (CharArray.full s1_pre (len1 + 1 ) (app (l1) ((cons (0) (nil)))) )
-  **  (CharArray.full s2_pre (len2 + 1 ) (app (l2) ((cons (0) (nil)))) )
+  **  (CharArray.full s1_pre (len1 + 1 ) (app (l1) ((cons (0) ((@nil Z))))) )
+  **  (CharArray.full s2_pre (len2 + 1 ) (app (l2) ((cons (0) ((@nil Z))))) )
 |--
   “ (1 <= INT_MAX) ” 
   &&  “ ((INT_MIN) <= 1) ”
 .
 
 Definition p119_match_parens_safety_wit_86 := 
-forall (s2_pre: Z) (s1_pre: Z) (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z)) (can: Z) (count: Z) (i: Z) ,
-  “ (can = 1) ” 
-  &&  “ (i >= len1) ” 
-  &&  “ (0 <= len1) ” 
-  &&  “ (len1 < INT_MAX) ” 
-  &&  “ (0 <= len2) ” 
-  &&  “ (len2 < INT_MAX) ” 
-  &&  “ ((len1 + len2 ) < INT_MAX) ” 
-  &&  “ ((Zlength (l1)) = len1) ” 
-  &&  “ ((Zlength (l2)) = len2) ” 
-  &&  “ (problem_119_pre l1 l2 ) ” 
-  &&  “ (ascii_range l1 ) ” 
-  &&  “ (ascii_range l2 ) ” 
-  &&  “ ((paren_level_upto ((len1 + len2 )) ((app (l1) (l2)))) = 0) ” 
-  &&  “ ((paren_good_prefix_flag ((len1 + len2 )) ((app (l1) (l2)))) = 0) ” 
-  &&  “ (0 <= i) ” 
-  &&  “ (i <= len1) ” 
-  &&  “ ((-(len2 + i )) <= count) ” 
-  &&  “ (count <= (len2 + i )) ” 
-  &&  “ (count = (paren_level_upto ((len2 + i )) ((app (l2) (l1))))) ” 
-  &&  “ (can = (paren_good_prefix_flag ((len2 + i )) ((app (l2) (l1))))) ”
-  &&  ((( &( "s1" ) )) # Ptr  |-> s1_pre)
+forall (s2_pre: Z) (s1_pre: Z) (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z)) (can: Z) (count: Z) (i: Z) (PreH1 : (can = 1)) (PreH2 : (i >= len1)) (PreH3 : (0 <= len1)) (PreH4 : (len1 < INT_MAX)) (PreH5 : (0 <= len2)) (PreH6 : (len2 < INT_MAX)) (PreH7 : ((len1 + len2 ) < INT_MAX)) (PreH8 : ((Zlength (l1)) = len1)) (PreH9 : ((Zlength (l2)) = len2)) (PreH10 : (problem_119_pre l1 l2 )) (PreH11 : (ascii_range l1 )) (PreH12 : (ascii_range l2 )) (PreH13 : ((paren_level_upto ((len1 + len2 )) ((app (l1) (l2)))) = 0)) (PreH14 : ((paren_good_prefix_flag ((len1 + len2 )) ((app (l1) (l2)))) = 0)) (PreH15 : (0 <= i)) (PreH16 : (i <= len1)) (PreH17 : ((-(len2 + i )) <= count)) (PreH18 : (count <= (len2 + i ))) (PreH19 : (count = (paren_level_upto ((len2 + i )) ((app (l2) (l1)))))) (PreH20 : (can = (paren_good_prefix_flag ((len2 + i )) ((app (l2) (l1)))))) ,
+  ((( &( "s1" ) )) # Ptr  |-> s1_pre)
   **  ((( &( "s2" ) )) # Ptr  |-> s2_pre)
   **  ((( &( "n1" ) )) # Int  |-> len1)
   **  ((( &( "n2" ) )) # Int  |-> len2)
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "count" ) )) # Int  |-> count)
   **  ((( &( "can" ) )) # Int  |-> can)
-  **  (CharArray.full s1_pre (len1 + 1 ) (app (l1) ((cons (0) (nil)))) )
-  **  (CharArray.full s2_pre (len2 + 1 ) (app (l2) ((cons (0) (nil)))) )
+  **  (CharArray.full s1_pre (len1 + 1 ) (app (l1) ((cons (0) ((@nil Z))))) )
+  **  (CharArray.full s2_pre (len2 + 1 ) (app (l2) ((cons (0) ((@nil Z))))) )
 |--
   “ (1 <= INT_MAX) ” 
   &&  “ ((INT_MIN) <= 1) ”
 .
 
 Definition p119_match_parens_safety_wit_87 := 
-forall (s2_pre: Z) (s1_pre: Z) (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z)) (can: Z) (count: Z) (i: Z) ,
-  “ (can <> 1) ” 
-  &&  “ (i >= len1) ” 
-  &&  “ (0 <= len1) ” 
-  &&  “ (len1 < INT_MAX) ” 
-  &&  “ (0 <= len2) ” 
-  &&  “ (len2 < INT_MAX) ” 
-  &&  “ ((len1 + len2 ) < INT_MAX) ” 
-  &&  “ ((Zlength (l1)) = len1) ” 
-  &&  “ ((Zlength (l2)) = len2) ” 
-  &&  “ (problem_119_pre l1 l2 ) ” 
-  &&  “ (ascii_range l1 ) ” 
-  &&  “ (ascii_range l2 ) ” 
-  &&  “ ((paren_level_upto ((len1 + len2 )) ((app (l1) (l2)))) = 0) ” 
-  &&  “ ((paren_good_prefix_flag ((len1 + len2 )) ((app (l1) (l2)))) = 0) ” 
-  &&  “ (0 <= i) ” 
-  &&  “ (i <= len1) ” 
-  &&  “ ((-(len2 + i )) <= count) ” 
-  &&  “ (count <= (len2 + i )) ” 
-  &&  “ (count = (paren_level_upto ((len2 + i )) ((app (l2) (l1))))) ” 
-  &&  “ (can = (paren_good_prefix_flag ((len2 + i )) ((app (l2) (l1))))) ”
-  &&  ((( &( "s1" ) )) # Ptr  |-> s1_pre)
+forall (s2_pre: Z) (s1_pre: Z) (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z)) (can: Z) (count: Z) (i: Z) (PreH1 : (can <> 1)) (PreH2 : (i >= len1)) (PreH3 : (0 <= len1)) (PreH4 : (len1 < INT_MAX)) (PreH5 : (0 <= len2)) (PreH6 : (len2 < INT_MAX)) (PreH7 : ((len1 + len2 ) < INT_MAX)) (PreH8 : ((Zlength (l1)) = len1)) (PreH9 : ((Zlength (l2)) = len2)) (PreH10 : (problem_119_pre l1 l2 )) (PreH11 : (ascii_range l1 )) (PreH12 : (ascii_range l2 )) (PreH13 : ((paren_level_upto ((len1 + len2 )) ((app (l1) (l2)))) = 0)) (PreH14 : ((paren_good_prefix_flag ((len1 + len2 )) ((app (l1) (l2)))) = 0)) (PreH15 : (0 <= i)) (PreH16 : (i <= len1)) (PreH17 : ((-(len2 + i )) <= count)) (PreH18 : (count <= (len2 + i ))) (PreH19 : (count = (paren_level_upto ((len2 + i )) ((app (l2) (l1)))))) (PreH20 : (can = (paren_good_prefix_flag ((len2 + i )) ((app (l2) (l1)))))) ,
+  ((( &( "s1" ) )) # Ptr  |-> s1_pre)
   **  ((( &( "s2" ) )) # Ptr  |-> s2_pre)
   **  ((( &( "n1" ) )) # Int  |-> len1)
   **  ((( &( "n2" ) )) # Int  |-> len2)
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "count" ) )) # Int  |-> count)
   **  ((( &( "can" ) )) # Int  |-> can)
-  **  (CharArray.full s1_pre (len1 + 1 ) (app (l1) ((cons (0) (nil)))) )
-  **  (CharArray.full s2_pre (len2 + 1 ) (app (l2) ((cons (0) (nil)))) )
+  **  (CharArray.full s1_pre (len1 + 1 ) (app (l1) ((cons (0) ((@nil Z))))) )
+  **  (CharArray.full s2_pre (len2 + 1 ) (app (l2) ((cons (0) ((@nil Z))))) )
 |--
   “ (0 <= INT_MAX) ” 
   &&  “ ((INT_MIN) <= 0) ”
 .
 
 Definition p119_match_parens_entail_wit_1 := 
-forall (s2_pre: Z) (s1_pre: Z) (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z)) (retval: Z) (retval_2: Z) ,
-  “ (retval_2 = len2) ” 
-  &&  “ forall (k: Z) , (((0 <= k) /\ (k < len2)) -> ((Znth (k) (l2) (0)) <> 0)) ” 
-  &&  “ (0 <= (len1 + 1 )) ” 
-  &&  “ (retval = len1) ” 
-  &&  “ forall (k: Z) , (((0 <= k) /\ (k < len1)) -> ((Znth (k) (l1) (0)) <> 0)) ” 
-  &&  “ (0 <= (len2 + 1 )) ” 
-  &&  “ (0 <= len1) ” 
-  &&  “ (len1 < INT_MAX) ” 
-  &&  “ (0 <= len2) ” 
-  &&  “ (len2 < INT_MAX) ” 
-  &&  “ ((len1 + len2 ) < INT_MAX) ” 
-  &&  “ ((Zlength (l1)) = len1) ” 
-  &&  “ ((Zlength (l2)) = len2) ” 
-  &&  “ (problem_119_pre l1 l2 ) ” 
-  &&  “ (ascii_range l1 ) ” 
-  &&  “ (ascii_range l2 ) ” 
-  &&  “ forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < len1)) -> ((Znth (k_2) (l1) (0)) <> 0)) ” 
-  &&  “ forall (k_3: Z) , (((0 <= k_3) /\ (k_3 < len2)) -> ((Znth (k_3) (l2) (0)) <> 0)) ”
-  &&  (CharArray.full s2_pre (len2 + 1 ) (app (l2) ((cons (0) (nil)))) )
+(
+forall (s2_pre: Z) (s1_pre: Z) (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z)) (retval: Z) (retval_2: Z) (PreH1 : (retval_2 = len2)) (PreH2 : forall (k: Z) , (((0 <= k) /\ (k < len2)) -> ((Znth (k) (l2) (0)) <> 0))) (PreH3 : (0 <= (len1 + 1 ))) (PreH4 : (retval = len1)) (PreH5 : forall (k: Z) , (((0 <= k) /\ (k < len1)) -> ((Znth (k) (l1) (0)) <> 0))) (PreH6 : (0 <= (len2 + 1 ))) (PreH7 : (0 <= len1)) (PreH8 : (len1 < INT_MAX)) (PreH9 : (0 <= len2)) (PreH10 : (len2 < INT_MAX)) (PreH11 : ((len1 + len2 ) < INT_MAX)) (PreH12 : ((Zlength (l1)) = len1)) (PreH13 : ((Zlength (l2)) = len2)) (PreH14 : (problem_119_pre l1 l2 )) (PreH15 : (ascii_range l1 )) (PreH16 : (ascii_range l2 )) (PreH17 : forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < len1)) -> ((Znth (k_2) (l1) (0)) <> 0))) (PreH18 : forall (k_3: Z) , (((0 <= k_3) /\ (k_3 < len2)) -> ((Znth (k_3) (l2) (0)) <> 0))) ,
+  (CharArray.full s2_pre (len2 + 1 ) (app (l2) ((cons (0) ((@nil Z))))) )
   **  ((( &( "n2" ) )) # Int  |-> retval_2)
-  **  (CharArray.full s1_pre (len1 + 1 ) (app (l1) ((cons (0) (nil)))) )
+  **  (CharArray.full s1_pre (len1 + 1 ) (app (l1) ((cons (0) ((@nil Z))))) )
   **  ((( &( "n1" ) )) # Int  |-> retval)
 |--
   “ (0 <= len1) ” 
@@ -3220,34 +1437,33 @@ forall (s2_pre: Z) (s1_pre: Z) (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z
   &&  “ (1 = (paren_good_prefix_flag (0) ((app (l1) (l2))))) ”
   &&  ((( &( "n1" ) )) # Int  |-> len1)
   **  ((( &( "n2" ) )) # Int  |-> len2)
-  **  (CharArray.full s1_pre (len1 + 1 ) (app (l1) ((cons (0) (nil)))) )
-  **  (CharArray.full s2_pre (len2 + 1 ) (app (l2) ((cons (0) (nil)))) )
+  **  (CharArray.full s1_pre (len1 + 1 ) (app (l1) ((cons (0) ((@nil Z))))) )
+  **  (CharArray.full s2_pre (len2 + 1 ) (app (l2) ((cons (0) ((@nil Z))))) )
+) \/
+(
+forall (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z)) (retval: Z) (retval_2: Z) (PreH1 : (retval_2 = len2)) (PreH2 : forall (k: Z) , (((0 <= k) /\ (k < len2)) -> ((Znth (k) (l2) (0)) <> 0))) (PreH3 : (0 <= (len1 + 1 ))) (PreH4 : (retval = len1)) (PreH5 : forall (k: Z) , (((0 <= k) /\ (k < len1)) -> ((Znth (k) (l1) (0)) <> 0))) (PreH6 : (0 <= (len2 + 1 ))) (PreH7 : (0 <= len1)) (PreH8 : (len1 < INT_MAX)) (PreH9 : (0 <= len2)) (PreH10 : (len2 < INT_MAX)) (PreH11 : ((len1 + len2 ) < INT_MAX)) (PreH12 : ((Zlength (l1)) = len1)) (PreH13 : ((Zlength (l2)) = len2)) (PreH14 : (problem_119_pre l1 l2 )) (PreH15 : (ascii_range l1 )) (PreH16 : (ascii_range l2 )) (PreH17 : forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < len1)) -> ((Znth (k_2) (l1) (0)) <> 0))) (PreH18 : forall (k_3: Z) , (((0 <= k_3) /\ (k_3 < len2)) -> ((Znth (k_3) (l2) (0)) <> 0))) ,
+  TT && emp 
+|--
+  “ (1 = (paren_good_prefix_flag (0) ((app (l1) (l2))))) ” 
+  &&  “ (0 = (paren_level_upto (0) ((app (l1) (l2))))) ”
+  &&  emp
+).
+
+Definition p119_match_parens_entail_wit_1_split_goal_1 := 
+forall (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z)) (retval: Z) (retval_2: Z) (PreH1 : (retval_2 = len2)) (PreH2 : forall (k: Z) , (((0 <= k) /\ (k < len2)) -> ((Znth (k) (l2) (0)) <> 0))) (PreH3 : (0 <= (len1 + 1 ))) (PreH4 : (retval = len1)) (PreH5 : forall (k: Z) , (((0 <= k) /\ (k < len1)) -> ((Znth (k) (l1) (0)) <> 0))) (PreH6 : (0 <= (len2 + 1 ))) (PreH7 : (0 <= len1)) (PreH8 : (len1 < INT_MAX)) (PreH9 : (0 <= len2)) (PreH10 : (len2 < INT_MAX)) (PreH11 : ((len1 + len2 ) < INT_MAX)) (PreH12 : ((Zlength (l1)) = len1)) (PreH13 : ((Zlength (l2)) = len2)) (PreH14 : (problem_119_pre l1 l2 )) (PreH15 : (ascii_range l1 )) (PreH16 : (ascii_range l2 )) (PreH17 : forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < len1)) -> ((Znth (k_2) (l1) (0)) <> 0))) (PreH18 : forall (k_3: Z) , (((0 <= k_3) /\ (k_3 < len2)) -> ((Znth (k_3) (l2) (0)) <> 0))) ,
+  (1 = (paren_good_prefix_flag (0) ((app (l1) (l2)))))
+.
+
+Definition p119_match_parens_entail_wit_1_split_goal_2 := 
+forall (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z)) (retval: Z) (retval_2: Z) (PreH1 : (retval_2 = len2)) (PreH2 : forall (k: Z) , (((0 <= k) /\ (k < len2)) -> ((Znth (k) (l2) (0)) <> 0))) (PreH3 : (0 <= (len1 + 1 ))) (PreH4 : (retval = len1)) (PreH5 : forall (k: Z) , (((0 <= k) /\ (k < len1)) -> ((Znth (k) (l1) (0)) <> 0))) (PreH6 : (0 <= (len2 + 1 ))) (PreH7 : (0 <= len1)) (PreH8 : (len1 < INT_MAX)) (PreH9 : (0 <= len2)) (PreH10 : (len2 < INT_MAX)) (PreH11 : ((len1 + len2 ) < INT_MAX)) (PreH12 : ((Zlength (l1)) = len1)) (PreH13 : ((Zlength (l2)) = len2)) (PreH14 : (problem_119_pre l1 l2 )) (PreH15 : (ascii_range l1 )) (PreH16 : (ascii_range l2 )) (PreH17 : forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < len1)) -> ((Znth (k_2) (l1) (0)) <> 0))) (PreH18 : forall (k_3: Z) , (((0 <= k_3) /\ (k_3 < len2)) -> ((Znth (k_3) (l2) (0)) <> 0))) ,
+  (0 = (paren_level_upto (0) ((app (l1) (l2)))))
 .
 
 Definition p119_match_parens_entail_wit_2_1 := 
-forall (s2_pre: Z) (s1_pre: Z) (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z)) (can: Z) (count: Z) (i: Z) ,
-  “ ((count + 1 ) < 0) ” 
-  &&  “ ((Znth i (app (l1) ((cons (0) (nil)))) 0) = 40) ” 
-  &&  “ (0 <= (len2 + 1 )) ” 
-  &&  “ (i < len1) ” 
-  &&  “ (0 <= len1) ” 
-  &&  “ (len1 < INT_MAX) ” 
-  &&  “ (0 <= len2) ” 
-  &&  “ (len2 < INT_MAX) ” 
-  &&  “ ((len1 + len2 ) < INT_MAX) ” 
-  &&  “ ((Zlength (l1)) = len1) ” 
-  &&  “ ((Zlength (l2)) = len2) ” 
-  &&  “ (problem_119_pre l1 l2 ) ” 
-  &&  “ (ascii_range l1 ) ” 
-  &&  “ (ascii_range l2 ) ” 
-  &&  “ (0 <= i) ” 
-  &&  “ (i <= len1) ” 
-  &&  “ ((-i) <= count) ” 
-  &&  “ (count <= i) ” 
-  &&  “ (count = (paren_level_upto (i) ((app (l1) (l2))))) ” 
-  &&  “ (can = (paren_good_prefix_flag (i) ((app (l1) (l2))))) ”
-  &&  (CharArray.full s1_pre (len1 + 1 ) (app (l1) ((cons (0) (nil)))) )
-  **  (CharArray.full s2_pre (len2 + 1 ) (app (l2) ((cons (0) (nil)))) )
+(
+forall (s2_pre: Z) (s1_pre: Z) (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z)) (can: Z) (count: Z) (i: Z) (PreH1 : ((count + 1 ) < 0)) (PreH2 : ((Znth i (app (l1) ((cons (0) ((@nil Z))))) 0) = 40)) (PreH3 : (0 <= (len2 + 1 ))) (PreH4 : (i < len1)) (PreH5 : (0 <= len1)) (PreH6 : (len1 < INT_MAX)) (PreH7 : (0 <= len2)) (PreH8 : (len2 < INT_MAX)) (PreH9 : ((len1 + len2 ) < INT_MAX)) (PreH10 : ((Zlength (l1)) = len1)) (PreH11 : ((Zlength (l2)) = len2)) (PreH12 : (problem_119_pre l1 l2 )) (PreH13 : (ascii_range l1 )) (PreH14 : (ascii_range l2 )) (PreH15 : (0 <= i)) (PreH16 : (i <= len1)) (PreH17 : ((-i) <= count)) (PreH18 : (count <= i)) (PreH19 : (count = (paren_level_upto (i) ((app (l1) (l2)))))) (PreH20 : (can = (paren_good_prefix_flag (i) ((app (l1) (l2)))))) ,
+  (CharArray.full s1_pre (len1 + 1 ) (app (l1) ((cons (0) ((@nil Z))))) )
+  **  (CharArray.full s2_pre (len2 + 1 ) (app (l2) ((cons (0) ((@nil Z))))) )
 |--
   “ (0 <= len1) ” 
   &&  “ (len1 < INT_MAX) ” 
@@ -3265,35 +1481,33 @@ forall (s2_pre: Z) (s1_pre: Z) (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z
   &&  “ ((count + 1 ) <= (i + 1 )) ” 
   &&  “ ((count + 1 ) = (paren_level_upto ((i + 1 )) ((app (l1) (l2))))) ” 
   &&  “ (0 = (paren_good_prefix_flag ((i + 1 )) ((app (l1) (l2))))) ”
-  &&  (CharArray.full s1_pre (len1 + 1 ) (app (l1) ((cons (0) (nil)))) )
-  **  (CharArray.full s2_pre (len2 + 1 ) (app (l2) ((cons (0) (nil)))) )
+  &&  (CharArray.full s1_pre (len1 + 1 ) (app (l1) ((cons (0) ((@nil Z))))) )
+  **  (CharArray.full s2_pre (len2 + 1 ) (app (l2) ((cons (0) ((@nil Z))))) )
+) \/
+(
+forall (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z)) (can: Z) (count: Z) (i: Z) (PreH1 : ((count + 1 ) < 0)) (PreH2 : ((Znth i (app (l1) ((cons (0) ((@nil Z))))) 0) = 40)) (PreH3 : (0 <= (len2 + 1 ))) (PreH4 : (i < len1)) (PreH5 : (0 <= len1)) (PreH6 : (len1 < INT_MAX)) (PreH7 : (0 <= len2)) (PreH8 : (len2 < INT_MAX)) (PreH9 : ((len1 + len2 ) < INT_MAX)) (PreH10 : ((Zlength (l1)) = len1)) (PreH11 : ((Zlength (l2)) = len2)) (PreH12 : (problem_119_pre l1 l2 )) (PreH13 : (ascii_range l1 )) (PreH14 : (ascii_range l2 )) (PreH15 : (0 <= i)) (PreH16 : (i <= len1)) (PreH17 : ((-i) <= count)) (PreH18 : (count <= i)) (PreH19 : (count = (paren_level_upto (i) ((app (l1) (l2)))))) (PreH20 : (can = (paren_good_prefix_flag (i) ((app (l1) (l2)))))) ,
+  TT && emp 
+|--
+  “ (0 = (paren_good_prefix_flag ((i + 1 )) ((app (l1) (l2))))) ” 
+  &&  “ ((count + 1 ) = (paren_level_upto ((i + 1 )) ((app (l1) (l2))))) ”
+  &&  emp
+).
+
+Definition p119_match_parens_entail_wit_2_1_split_goal_1 := 
+forall (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z)) (can: Z) (count: Z) (i: Z) (PreH1 : ((count + 1 ) < 0)) (PreH2 : ((Znth i (app (l1) ((cons (0) ((@nil Z))))) 0) = 40)) (PreH3 : (0 <= (len2 + 1 ))) (PreH4 : (i < len1)) (PreH5 : (0 <= len1)) (PreH6 : (len1 < INT_MAX)) (PreH7 : (0 <= len2)) (PreH8 : (len2 < INT_MAX)) (PreH9 : ((len1 + len2 ) < INT_MAX)) (PreH10 : ((Zlength (l1)) = len1)) (PreH11 : ((Zlength (l2)) = len2)) (PreH12 : (problem_119_pre l1 l2 )) (PreH13 : (ascii_range l1 )) (PreH14 : (ascii_range l2 )) (PreH15 : (0 <= i)) (PreH16 : (i <= len1)) (PreH17 : ((-i) <= count)) (PreH18 : (count <= i)) (PreH19 : (count = (paren_level_upto (i) ((app (l1) (l2)))))) (PreH20 : (can = (paren_good_prefix_flag (i) ((app (l1) (l2)))))) ,
+  (0 = (paren_good_prefix_flag ((i + 1 )) ((app (l1) (l2)))))
+.
+
+Definition p119_match_parens_entail_wit_2_1_split_goal_2 := 
+forall (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z)) (can: Z) (count: Z) (i: Z) (PreH1 : ((count + 1 ) < 0)) (PreH2 : ((Znth i (app (l1) ((cons (0) ((@nil Z))))) 0) = 40)) (PreH3 : (0 <= (len2 + 1 ))) (PreH4 : (i < len1)) (PreH5 : (0 <= len1)) (PreH6 : (len1 < INT_MAX)) (PreH7 : (0 <= len2)) (PreH8 : (len2 < INT_MAX)) (PreH9 : ((len1 + len2 ) < INT_MAX)) (PreH10 : ((Zlength (l1)) = len1)) (PreH11 : ((Zlength (l2)) = len2)) (PreH12 : (problem_119_pre l1 l2 )) (PreH13 : (ascii_range l1 )) (PreH14 : (ascii_range l2 )) (PreH15 : (0 <= i)) (PreH16 : (i <= len1)) (PreH17 : ((-i) <= count)) (PreH18 : (count <= i)) (PreH19 : (count = (paren_level_upto (i) ((app (l1) (l2)))))) (PreH20 : (can = (paren_good_prefix_flag (i) ((app (l1) (l2)))))) ,
+  ((count + 1 ) = (paren_level_upto ((i + 1 )) ((app (l1) (l2)))))
 .
 
 Definition p119_match_parens_entail_wit_2_2 := 
-forall (s2_pre: Z) (s1_pre: Z) (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z)) (can: Z) (count: Z) (i: Z) ,
-  “ ((count - 1 ) < 0) ” 
-  &&  “ ((Znth i (app (l1) ((cons (0) (nil)))) 0) = 41) ” 
-  &&  “ ((Znth i (app (l1) ((cons (0) (nil)))) 0) <> 40) ” 
-  &&  “ (0 <= (len2 + 1 )) ” 
-  &&  “ (i < len1) ” 
-  &&  “ (0 <= len1) ” 
-  &&  “ (len1 < INT_MAX) ” 
-  &&  “ (0 <= len2) ” 
-  &&  “ (len2 < INT_MAX) ” 
-  &&  “ ((len1 + len2 ) < INT_MAX) ” 
-  &&  “ ((Zlength (l1)) = len1) ” 
-  &&  “ ((Zlength (l2)) = len2) ” 
-  &&  “ (problem_119_pre l1 l2 ) ” 
-  &&  “ (ascii_range l1 ) ” 
-  &&  “ (ascii_range l2 ) ” 
-  &&  “ (0 <= i) ” 
-  &&  “ (i <= len1) ” 
-  &&  “ ((-i) <= count) ” 
-  &&  “ (count <= i) ” 
-  &&  “ (count = (paren_level_upto (i) ((app (l1) (l2))))) ” 
-  &&  “ (can = (paren_good_prefix_flag (i) ((app (l1) (l2))))) ”
-  &&  (CharArray.full s1_pre (len1 + 1 ) (app (l1) ((cons (0) (nil)))) )
-  **  (CharArray.full s2_pre (len2 + 1 ) (app (l2) ((cons (0) (nil)))) )
+(
+forall (s2_pre: Z) (s1_pre: Z) (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z)) (can: Z) (count: Z) (i: Z) (PreH1 : ((count - 1 ) < 0)) (PreH2 : ((Znth i (app (l1) ((cons (0) ((@nil Z))))) 0) = 41)) (PreH3 : ((Znth i (app (l1) ((cons (0) ((@nil Z))))) 0) <> 40)) (PreH4 : (0 <= (len2 + 1 ))) (PreH5 : (i < len1)) (PreH6 : (0 <= len1)) (PreH7 : (len1 < INT_MAX)) (PreH8 : (0 <= len2)) (PreH9 : (len2 < INT_MAX)) (PreH10 : ((len1 + len2 ) < INT_MAX)) (PreH11 : ((Zlength (l1)) = len1)) (PreH12 : ((Zlength (l2)) = len2)) (PreH13 : (problem_119_pre l1 l2 )) (PreH14 : (ascii_range l1 )) (PreH15 : (ascii_range l2 )) (PreH16 : (0 <= i)) (PreH17 : (i <= len1)) (PreH18 : ((-i) <= count)) (PreH19 : (count <= i)) (PreH20 : (count = (paren_level_upto (i) ((app (l1) (l2)))))) (PreH21 : (can = (paren_good_prefix_flag (i) ((app (l1) (l2)))))) ,
+  (CharArray.full s1_pre (len1 + 1 ) (app (l1) ((cons (0) ((@nil Z))))) )
+  **  (CharArray.full s2_pre (len2 + 1 ) (app (l2) ((cons (0) ((@nil Z))))) )
 |--
   “ (0 <= len1) ” 
   &&  “ (len1 < INT_MAX) ” 
@@ -3311,35 +1525,33 @@ forall (s2_pre: Z) (s1_pre: Z) (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z
   &&  “ ((count - 1 ) <= (i + 1 )) ” 
   &&  “ ((count - 1 ) = (paren_level_upto ((i + 1 )) ((app (l1) (l2))))) ” 
   &&  “ (0 = (paren_good_prefix_flag ((i + 1 )) ((app (l1) (l2))))) ”
-  &&  (CharArray.full s1_pre (len1 + 1 ) (app (l1) ((cons (0) (nil)))) )
-  **  (CharArray.full s2_pre (len2 + 1 ) (app (l2) ((cons (0) (nil)))) )
+  &&  (CharArray.full s1_pre (len1 + 1 ) (app (l1) ((cons (0) ((@nil Z))))) )
+  **  (CharArray.full s2_pre (len2 + 1 ) (app (l2) ((cons (0) ((@nil Z))))) )
+) \/
+(
+forall (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z)) (can: Z) (count: Z) (i: Z) (PreH1 : ((count - 1 ) < 0)) (PreH2 : ((Znth i (app (l1) ((cons (0) ((@nil Z))))) 0) = 41)) (PreH3 : ((Znth i (app (l1) ((cons (0) ((@nil Z))))) 0) <> 40)) (PreH4 : (0 <= (len2 + 1 ))) (PreH5 : (i < len1)) (PreH6 : (0 <= len1)) (PreH7 : (len1 < INT_MAX)) (PreH8 : (0 <= len2)) (PreH9 : (len2 < INT_MAX)) (PreH10 : ((len1 + len2 ) < INT_MAX)) (PreH11 : ((Zlength (l1)) = len1)) (PreH12 : ((Zlength (l2)) = len2)) (PreH13 : (problem_119_pre l1 l2 )) (PreH14 : (ascii_range l1 )) (PreH15 : (ascii_range l2 )) (PreH16 : (0 <= i)) (PreH17 : (i <= len1)) (PreH18 : ((-i) <= count)) (PreH19 : (count <= i)) (PreH20 : (count = (paren_level_upto (i) ((app (l1) (l2)))))) (PreH21 : (can = (paren_good_prefix_flag (i) ((app (l1) (l2)))))) ,
+  TT && emp 
+|--
+  “ (0 = (paren_good_prefix_flag ((i + 1 )) ((app (l1) (l2))))) ” 
+  &&  “ ((count - 1 ) = (paren_level_upto ((i + 1 )) ((app (l1) (l2))))) ”
+  &&  emp
+).
+
+Definition p119_match_parens_entail_wit_2_2_split_goal_1 := 
+forall (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z)) (can: Z) (count: Z) (i: Z) (PreH1 : ((count - 1 ) < 0)) (PreH2 : ((Znth i (app (l1) ((cons (0) ((@nil Z))))) 0) = 41)) (PreH3 : ((Znth i (app (l1) ((cons (0) ((@nil Z))))) 0) <> 40)) (PreH4 : (0 <= (len2 + 1 ))) (PreH5 : (i < len1)) (PreH6 : (0 <= len1)) (PreH7 : (len1 < INT_MAX)) (PreH8 : (0 <= len2)) (PreH9 : (len2 < INT_MAX)) (PreH10 : ((len1 + len2 ) < INT_MAX)) (PreH11 : ((Zlength (l1)) = len1)) (PreH12 : ((Zlength (l2)) = len2)) (PreH13 : (problem_119_pre l1 l2 )) (PreH14 : (ascii_range l1 )) (PreH15 : (ascii_range l2 )) (PreH16 : (0 <= i)) (PreH17 : (i <= len1)) (PreH18 : ((-i) <= count)) (PreH19 : (count <= i)) (PreH20 : (count = (paren_level_upto (i) ((app (l1) (l2)))))) (PreH21 : (can = (paren_good_prefix_flag (i) ((app (l1) (l2)))))) ,
+  (0 = (paren_good_prefix_flag ((i + 1 )) ((app (l1) (l2)))))
+.
+
+Definition p119_match_parens_entail_wit_2_2_split_goal_2 := 
+forall (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z)) (can: Z) (count: Z) (i: Z) (PreH1 : ((count - 1 ) < 0)) (PreH2 : ((Znth i (app (l1) ((cons (0) ((@nil Z))))) 0) = 41)) (PreH3 : ((Znth i (app (l1) ((cons (0) ((@nil Z))))) 0) <> 40)) (PreH4 : (0 <= (len2 + 1 ))) (PreH5 : (i < len1)) (PreH6 : (0 <= len1)) (PreH7 : (len1 < INT_MAX)) (PreH8 : (0 <= len2)) (PreH9 : (len2 < INT_MAX)) (PreH10 : ((len1 + len2 ) < INT_MAX)) (PreH11 : ((Zlength (l1)) = len1)) (PreH12 : ((Zlength (l2)) = len2)) (PreH13 : (problem_119_pre l1 l2 )) (PreH14 : (ascii_range l1 )) (PreH15 : (ascii_range l2 )) (PreH16 : (0 <= i)) (PreH17 : (i <= len1)) (PreH18 : ((-i) <= count)) (PreH19 : (count <= i)) (PreH20 : (count = (paren_level_upto (i) ((app (l1) (l2)))))) (PreH21 : (can = (paren_good_prefix_flag (i) ((app (l1) (l2)))))) ,
+  ((count - 1 ) = (paren_level_upto ((i + 1 )) ((app (l1) (l2)))))
 .
 
 Definition p119_match_parens_entail_wit_2_3 := 
-forall (s2_pre: Z) (s1_pre: Z) (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z)) (can: Z) (count: Z) (i: Z) ,
-  “ (count < 0) ” 
-  &&  “ ((Znth i (app (l1) ((cons (0) (nil)))) 0) <> 41) ” 
-  &&  “ ((Znth i (app (l1) ((cons (0) (nil)))) 0) <> 40) ” 
-  &&  “ (0 <= (len2 + 1 )) ” 
-  &&  “ (i < len1) ” 
-  &&  “ (0 <= len1) ” 
-  &&  “ (len1 < INT_MAX) ” 
-  &&  “ (0 <= len2) ” 
-  &&  “ (len2 < INT_MAX) ” 
-  &&  “ ((len1 + len2 ) < INT_MAX) ” 
-  &&  “ ((Zlength (l1)) = len1) ” 
-  &&  “ ((Zlength (l2)) = len2) ” 
-  &&  “ (problem_119_pre l1 l2 ) ” 
-  &&  “ (ascii_range l1 ) ” 
-  &&  “ (ascii_range l2 ) ” 
-  &&  “ (0 <= i) ” 
-  &&  “ (i <= len1) ” 
-  &&  “ ((-i) <= count) ” 
-  &&  “ (count <= i) ” 
-  &&  “ (count = (paren_level_upto (i) ((app (l1) (l2))))) ” 
-  &&  “ (can = (paren_good_prefix_flag (i) ((app (l1) (l2))))) ”
-  &&  (CharArray.full s1_pre (len1 + 1 ) (app (l1) ((cons (0) (nil)))) )
-  **  (CharArray.full s2_pre (len2 + 1 ) (app (l2) ((cons (0) (nil)))) )
+(
+forall (s2_pre: Z) (s1_pre: Z) (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z)) (can: Z) (count: Z) (i: Z) (PreH1 : (count < 0)) (PreH2 : ((Znth i (app (l1) ((cons (0) ((@nil Z))))) 0) <> 41)) (PreH3 : ((Znth i (app (l1) ((cons (0) ((@nil Z))))) 0) <> 40)) (PreH4 : (0 <= (len2 + 1 ))) (PreH5 : (i < len1)) (PreH6 : (0 <= len1)) (PreH7 : (len1 < INT_MAX)) (PreH8 : (0 <= len2)) (PreH9 : (len2 < INT_MAX)) (PreH10 : ((len1 + len2 ) < INT_MAX)) (PreH11 : ((Zlength (l1)) = len1)) (PreH12 : ((Zlength (l2)) = len2)) (PreH13 : (problem_119_pre l1 l2 )) (PreH14 : (ascii_range l1 )) (PreH15 : (ascii_range l2 )) (PreH16 : (0 <= i)) (PreH17 : (i <= len1)) (PreH18 : ((-i) <= count)) (PreH19 : (count <= i)) (PreH20 : (count = (paren_level_upto (i) ((app (l1) (l2)))))) (PreH21 : (can = (paren_good_prefix_flag (i) ((app (l1) (l2)))))) ,
+  (CharArray.full s1_pre (len1 + 1 ) (app (l1) ((cons (0) ((@nil Z))))) )
+  **  (CharArray.full s2_pre (len2 + 1 ) (app (l2) ((cons (0) ((@nil Z))))) )
 |--
   “ (0 <= len1) ” 
   &&  “ (len1 < INT_MAX) ” 
@@ -3357,126 +1569,33 @@ forall (s2_pre: Z) (s1_pre: Z) (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z
   &&  “ (count <= (i + 1 )) ” 
   &&  “ (count = (paren_level_upto ((i + 1 )) ((app (l1) (l2))))) ” 
   &&  “ (0 = (paren_good_prefix_flag ((i + 1 )) ((app (l1) (l2))))) ”
-  &&  (CharArray.full s1_pre (len1 + 1 ) (app (l1) ((cons (0) (nil)))) )
-  **  (CharArray.full s2_pre (len2 + 1 ) (app (l2) ((cons (0) (nil)))) )
+  &&  (CharArray.full s1_pre (len1 + 1 ) (app (l1) ((cons (0) ((@nil Z))))) )
+  **  (CharArray.full s2_pre (len2 + 1 ) (app (l2) ((cons (0) ((@nil Z))))) )
+) \/
+(
+forall (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z)) (can: Z) (count: Z) (i: Z) (PreH1 : (count < 0)) (PreH2 : ((Znth i (app (l1) ((cons (0) ((@nil Z))))) 0) <> 41)) (PreH3 : ((Znth i (app (l1) ((cons (0) ((@nil Z))))) 0) <> 40)) (PreH4 : (0 <= (len2 + 1 ))) (PreH5 : (i < len1)) (PreH6 : (0 <= len1)) (PreH7 : (len1 < INT_MAX)) (PreH8 : (0 <= len2)) (PreH9 : (len2 < INT_MAX)) (PreH10 : ((len1 + len2 ) < INT_MAX)) (PreH11 : ((Zlength (l1)) = len1)) (PreH12 : ((Zlength (l2)) = len2)) (PreH13 : (problem_119_pre l1 l2 )) (PreH14 : (ascii_range l1 )) (PreH15 : (ascii_range l2 )) (PreH16 : (0 <= i)) (PreH17 : (i <= len1)) (PreH18 : ((-i) <= count)) (PreH19 : (count <= i)) (PreH20 : (count = (paren_level_upto (i) ((app (l1) (l2)))))) (PreH21 : (can = (paren_good_prefix_flag (i) ((app (l1) (l2)))))) ,
+  TT && emp 
+|--
+  “ (0 = (paren_good_prefix_flag ((i + 1 )) ((app (l1) (l2))))) ” 
+  &&  “ (count = (paren_level_upto ((i + 1 )) ((app (l1) (l2))))) ”
+  &&  emp
+).
+
+Definition p119_match_parens_entail_wit_2_3_split_goal_1 := 
+forall (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z)) (can: Z) (count: Z) (i: Z) (PreH1 : (count < 0)) (PreH2 : ((Znth i (app (l1) ((cons (0) ((@nil Z))))) 0) <> 41)) (PreH3 : ((Znth i (app (l1) ((cons (0) ((@nil Z))))) 0) <> 40)) (PreH4 : (0 <= (len2 + 1 ))) (PreH5 : (i < len1)) (PreH6 : (0 <= len1)) (PreH7 : (len1 < INT_MAX)) (PreH8 : (0 <= len2)) (PreH9 : (len2 < INT_MAX)) (PreH10 : ((len1 + len2 ) < INT_MAX)) (PreH11 : ((Zlength (l1)) = len1)) (PreH12 : ((Zlength (l2)) = len2)) (PreH13 : (problem_119_pre l1 l2 )) (PreH14 : (ascii_range l1 )) (PreH15 : (ascii_range l2 )) (PreH16 : (0 <= i)) (PreH17 : (i <= len1)) (PreH18 : ((-i) <= count)) (PreH19 : (count <= i)) (PreH20 : (count = (paren_level_upto (i) ((app (l1) (l2)))))) (PreH21 : (can = (paren_good_prefix_flag (i) ((app (l1) (l2)))))) ,
+  (0 = (paren_good_prefix_flag ((i + 1 )) ((app (l1) (l2)))))
+.
+
+Definition p119_match_parens_entail_wit_2_3_split_goal_2 := 
+forall (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z)) (can: Z) (count: Z) (i: Z) (PreH1 : (count < 0)) (PreH2 : ((Znth i (app (l1) ((cons (0) ((@nil Z))))) 0) <> 41)) (PreH3 : ((Znth i (app (l1) ((cons (0) ((@nil Z))))) 0) <> 40)) (PreH4 : (0 <= (len2 + 1 ))) (PreH5 : (i < len1)) (PreH6 : (0 <= len1)) (PreH7 : (len1 < INT_MAX)) (PreH8 : (0 <= len2)) (PreH9 : (len2 < INT_MAX)) (PreH10 : ((len1 + len2 ) < INT_MAX)) (PreH11 : ((Zlength (l1)) = len1)) (PreH12 : ((Zlength (l2)) = len2)) (PreH13 : (problem_119_pre l1 l2 )) (PreH14 : (ascii_range l1 )) (PreH15 : (ascii_range l2 )) (PreH16 : (0 <= i)) (PreH17 : (i <= len1)) (PreH18 : ((-i) <= count)) (PreH19 : (count <= i)) (PreH20 : (count = (paren_level_upto (i) ((app (l1) (l2)))))) (PreH21 : (can = (paren_good_prefix_flag (i) ((app (l1) (l2)))))) ,
+  (count = (paren_level_upto ((i + 1 )) ((app (l1) (l2)))))
 .
 
 Definition p119_match_parens_entail_wit_2_4 := 
-forall (s2_pre: Z) (s1_pre: Z) (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z)) (can: Z) (count: Z) (i: Z) ,
-  “ (count >= 0) ” 
-  &&  “ ((Znth i (app (l1) ((cons (0) (nil)))) 0) <> 41) ” 
-  &&  “ ((Znth i (app (l1) ((cons (0) (nil)))) 0) <> 40) ” 
-  &&  “ (0 <= (len2 + 1 )) ” 
-  &&  “ (i < len1) ” 
-  &&  “ (0 <= len1) ” 
-  &&  “ (len1 < INT_MAX) ” 
-  &&  “ (0 <= len2) ” 
-  &&  “ (len2 < INT_MAX) ” 
-  &&  “ ((len1 + len2 ) < INT_MAX) ” 
-  &&  “ ((Zlength (l1)) = len1) ” 
-  &&  “ ((Zlength (l2)) = len2) ” 
-  &&  “ (problem_119_pre l1 l2 ) ” 
-  &&  “ (ascii_range l1 ) ” 
-  &&  “ (ascii_range l2 ) ” 
-  &&  “ (0 <= i) ” 
-  &&  “ (i <= len1) ” 
-  &&  “ ((-i) <= count) ” 
-  &&  “ (count <= i) ” 
-  &&  “ (count = (paren_level_upto (i) ((app (l1) (l2))))) ” 
-  &&  “ (can = (paren_good_prefix_flag (i) ((app (l1) (l2))))) ”
-  &&  (CharArray.full s1_pre (len1 + 1 ) (app (l1) ((cons (0) (nil)))) )
-  **  (CharArray.full s2_pre (len2 + 1 ) (app (l2) ((cons (0) (nil)))) )
-|--
-  “ (0 <= len1) ” 
-  &&  “ (len1 < INT_MAX) ” 
-  &&  “ (0 <= len2) ” 
-  &&  “ (len2 < INT_MAX) ” 
-  &&  “ ((len1 + len2 ) < INT_MAX) ” 
-  &&  “ ((Zlength (l1)) = len1) ” 
-  &&  “ ((Zlength (l2)) = len2) ” 
-  &&  “ (problem_119_pre l1 l2 ) ” 
-  &&  “ (ascii_range l1 ) ” 
-  &&  “ (ascii_range l2 ) ” 
-  &&  “ (0 <= (i + 1 )) ” 
-  &&  “ ((i + 1 ) <= len1) ” 
-  &&  “ ((-(i + 1 )) <= count) ” 
-  &&  “ (count <= (i + 1 )) ” 
-  &&  “ (count = (paren_level_upto ((i + 1 )) ((app (l1) (l2))))) ” 
-  &&  “ (can = (paren_good_prefix_flag ((i + 1 )) ((app (l1) (l2))))) ”
-  &&  (CharArray.full s1_pre (len1 + 1 ) (app (l1) ((cons (0) (nil)))) )
-  **  (CharArray.full s2_pre (len2 + 1 ) (app (l2) ((cons (0) (nil)))) )
-.
-
-Definition p119_match_parens_entail_wit_2_5 := 
-forall (s2_pre: Z) (s1_pre: Z) (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z)) (can: Z) (count: Z) (i: Z) ,
-  “ ((count - 1 ) >= 0) ” 
-  &&  “ ((Znth i (app (l1) ((cons (0) (nil)))) 0) = 41) ” 
-  &&  “ ((Znth i (app (l1) ((cons (0) (nil)))) 0) <> 40) ” 
-  &&  “ (0 <= (len2 + 1 )) ” 
-  &&  “ (i < len1) ” 
-  &&  “ (0 <= len1) ” 
-  &&  “ (len1 < INT_MAX) ” 
-  &&  “ (0 <= len2) ” 
-  &&  “ (len2 < INT_MAX) ” 
-  &&  “ ((len1 + len2 ) < INT_MAX) ” 
-  &&  “ ((Zlength (l1)) = len1) ” 
-  &&  “ ((Zlength (l2)) = len2) ” 
-  &&  “ (problem_119_pre l1 l2 ) ” 
-  &&  “ (ascii_range l1 ) ” 
-  &&  “ (ascii_range l2 ) ” 
-  &&  “ (0 <= i) ” 
-  &&  “ (i <= len1) ” 
-  &&  “ ((-i) <= count) ” 
-  &&  “ (count <= i) ” 
-  &&  “ (count = (paren_level_upto (i) ((app (l1) (l2))))) ” 
-  &&  “ (can = (paren_good_prefix_flag (i) ((app (l1) (l2))))) ”
-  &&  (CharArray.full s1_pre (len1 + 1 ) (app (l1) ((cons (0) (nil)))) )
-  **  (CharArray.full s2_pre (len2 + 1 ) (app (l2) ((cons (0) (nil)))) )
-|--
-  “ (0 <= len1) ” 
-  &&  “ (len1 < INT_MAX) ” 
-  &&  “ (0 <= len2) ” 
-  &&  “ (len2 < INT_MAX) ” 
-  &&  “ ((len1 + len2 ) < INT_MAX) ” 
-  &&  “ ((Zlength (l1)) = len1) ” 
-  &&  “ ((Zlength (l2)) = len2) ” 
-  &&  “ (problem_119_pre l1 l2 ) ” 
-  &&  “ (ascii_range l1 ) ” 
-  &&  “ (ascii_range l2 ) ” 
-  &&  “ (0 <= (i + 1 )) ” 
-  &&  “ ((i + 1 ) <= len1) ” 
-  &&  “ ((-(i + 1 )) <= (count - 1 )) ” 
-  &&  “ ((count - 1 ) <= (i + 1 )) ” 
-  &&  “ ((count - 1 ) = (paren_level_upto ((i + 1 )) ((app (l1) (l2))))) ” 
-  &&  “ (can = (paren_good_prefix_flag ((i + 1 )) ((app (l1) (l2))))) ”
-  &&  (CharArray.full s1_pre (len1 + 1 ) (app (l1) ((cons (0) (nil)))) )
-  **  (CharArray.full s2_pre (len2 + 1 ) (app (l2) ((cons (0) (nil)))) )
-.
-
-Definition p119_match_parens_entail_wit_2_6 := 
-forall (s2_pre: Z) (s1_pre: Z) (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z)) (can: Z) (count: Z) (i: Z) ,
-  “ ((count + 1 ) >= 0) ” 
-  &&  “ ((Znth i (app (l1) ((cons (0) (nil)))) 0) = 40) ” 
-  &&  “ (0 <= (len2 + 1 )) ” 
-  &&  “ (i < len1) ” 
-  &&  “ (0 <= len1) ” 
-  &&  “ (len1 < INT_MAX) ” 
-  &&  “ (0 <= len2) ” 
-  &&  “ (len2 < INT_MAX) ” 
-  &&  “ ((len1 + len2 ) < INT_MAX) ” 
-  &&  “ ((Zlength (l1)) = len1) ” 
-  &&  “ ((Zlength (l2)) = len2) ” 
-  &&  “ (problem_119_pre l1 l2 ) ” 
-  &&  “ (ascii_range l1 ) ” 
-  &&  “ (ascii_range l2 ) ” 
-  &&  “ (0 <= i) ” 
-  &&  “ (i <= len1) ” 
-  &&  “ ((-i) <= count) ” 
-  &&  “ (count <= i) ” 
-  &&  “ (count = (paren_level_upto (i) ((app (l1) (l2))))) ” 
-  &&  “ (can = (paren_good_prefix_flag (i) ((app (l1) (l2))))) ”
-  &&  (CharArray.full s1_pre (len1 + 1 ) (app (l1) ((cons (0) (nil)))) )
-  **  (CharArray.full s2_pre (len2 + 1 ) (app (l2) ((cons (0) (nil)))) )
+(
+forall (s2_pre: Z) (s1_pre: Z) (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z)) (can: Z) (count: Z) (i: Z) (PreH1 : ((count + 1 ) >= 0)) (PreH2 : ((Znth i (app (l1) ((cons (0) ((@nil Z))))) 0) = 40)) (PreH3 : (0 <= (len2 + 1 ))) (PreH4 : (i < len1)) (PreH5 : (0 <= len1)) (PreH6 : (len1 < INT_MAX)) (PreH7 : (0 <= len2)) (PreH8 : (len2 < INT_MAX)) (PreH9 : ((len1 + len2 ) < INT_MAX)) (PreH10 : ((Zlength (l1)) = len1)) (PreH11 : ((Zlength (l2)) = len2)) (PreH12 : (problem_119_pre l1 l2 )) (PreH13 : (ascii_range l1 )) (PreH14 : (ascii_range l2 )) (PreH15 : (0 <= i)) (PreH16 : (i <= len1)) (PreH17 : ((-i) <= count)) (PreH18 : (count <= i)) (PreH19 : (count = (paren_level_upto (i) ((app (l1) (l2)))))) (PreH20 : (can = (paren_good_prefix_flag (i) ((app (l1) (l2)))))) ,
+  (CharArray.full s1_pre (len1 + 1 ) (app (l1) ((cons (0) ((@nil Z))))) )
+  **  (CharArray.full s2_pre (len2 + 1 ) (app (l2) ((cons (0) ((@nil Z))))) )
 |--
   “ (0 <= len1) ” 
   &&  “ (len1 < INT_MAX) ” 
@@ -3494,14 +1613,35 @@ forall (s2_pre: Z) (s1_pre: Z) (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z
   &&  “ ((count + 1 ) <= (i + 1 )) ” 
   &&  “ ((count + 1 ) = (paren_level_upto ((i + 1 )) ((app (l1) (l2))))) ” 
   &&  “ (can = (paren_good_prefix_flag ((i + 1 )) ((app (l1) (l2))))) ”
-  &&  (CharArray.full s1_pre (len1 + 1 ) (app (l1) ((cons (0) (nil)))) )
-  **  (CharArray.full s2_pre (len2 + 1 ) (app (l2) ((cons (0) (nil)))) )
+  &&  (CharArray.full s1_pre (len1 + 1 ) (app (l1) ((cons (0) ((@nil Z))))) )
+  **  (CharArray.full s2_pre (len2 + 1 ) (app (l2) ((cons (0) ((@nil Z))))) )
+) \/
+(
+forall (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z)) (can: Z) (count: Z) (i: Z) (PreH1 : ((count + 1 ) >= 0)) (PreH2 : ((Znth i (app (l1) ((cons (0) ((@nil Z))))) 0) = 40)) (PreH3 : (0 <= (len2 + 1 ))) (PreH4 : (i < len1)) (PreH5 : (0 <= len1)) (PreH6 : (len1 < INT_MAX)) (PreH7 : (0 <= len2)) (PreH8 : (len2 < INT_MAX)) (PreH9 : ((len1 + len2 ) < INT_MAX)) (PreH10 : ((Zlength (l1)) = len1)) (PreH11 : ((Zlength (l2)) = len2)) (PreH12 : (problem_119_pre l1 l2 )) (PreH13 : (ascii_range l1 )) (PreH14 : (ascii_range l2 )) (PreH15 : (0 <= i)) (PreH16 : (i <= len1)) (PreH17 : ((-i) <= count)) (PreH18 : (count <= i)) (PreH19 : (count = (paren_level_upto (i) ((app (l1) (l2)))))) (PreH20 : (can = (paren_good_prefix_flag (i) ((app (l1) (l2)))))) ,
+  TT && emp 
+|--
+  “ (can = (paren_good_prefix_flag ((i + 1 )) ((app (l1) (l2))))) ” 
+  &&  “ ((count + 1 ) = (paren_level_upto ((i + 1 )) ((app (l1) (l2))))) ”
+  &&  emp
+).
+
+Definition p119_match_parens_entail_wit_2_4_split_goal_1 := 
+forall (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z)) (can: Z) (count: Z) (i: Z) (PreH1 : ((count + 1 ) >= 0)) (PreH2 : ((Znth i (app (l1) ((cons (0) ((@nil Z))))) 0) = 40)) (PreH3 : (0 <= (len2 + 1 ))) (PreH4 : (i < len1)) (PreH5 : (0 <= len1)) (PreH6 : (len1 < INT_MAX)) (PreH7 : (0 <= len2)) (PreH8 : (len2 < INT_MAX)) (PreH9 : ((len1 + len2 ) < INT_MAX)) (PreH10 : ((Zlength (l1)) = len1)) (PreH11 : ((Zlength (l2)) = len2)) (PreH12 : (problem_119_pre l1 l2 )) (PreH13 : (ascii_range l1 )) (PreH14 : (ascii_range l2 )) (PreH15 : (0 <= i)) (PreH16 : (i <= len1)) (PreH17 : ((-i) <= count)) (PreH18 : (count <= i)) (PreH19 : (count = (paren_level_upto (i) ((app (l1) (l2)))))) (PreH20 : (can = (paren_good_prefix_flag (i) ((app (l1) (l2)))))) ,
+  (can = (paren_good_prefix_flag ((i + 1 )) ((app (l1) (l2)))))
 .
 
-Definition p119_match_parens_entail_wit_3 := 
-forall (s2_pre: Z) (s1_pre: Z) (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z)) (can: Z) (count: Z) (i: Z) ,
-  “ (i >= len1) ” 
-  &&  “ (0 <= len1) ” 
+Definition p119_match_parens_entail_wit_2_4_split_goal_2 := 
+forall (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z)) (can: Z) (count: Z) (i: Z) (PreH1 : ((count + 1 ) >= 0)) (PreH2 : ((Znth i (app (l1) ((cons (0) ((@nil Z))))) 0) = 40)) (PreH3 : (0 <= (len2 + 1 ))) (PreH4 : (i < len1)) (PreH5 : (0 <= len1)) (PreH6 : (len1 < INT_MAX)) (PreH7 : (0 <= len2)) (PreH8 : (len2 < INT_MAX)) (PreH9 : ((len1 + len2 ) < INT_MAX)) (PreH10 : ((Zlength (l1)) = len1)) (PreH11 : ((Zlength (l2)) = len2)) (PreH12 : (problem_119_pre l1 l2 )) (PreH13 : (ascii_range l1 )) (PreH14 : (ascii_range l2 )) (PreH15 : (0 <= i)) (PreH16 : (i <= len1)) (PreH17 : ((-i) <= count)) (PreH18 : (count <= i)) (PreH19 : (count = (paren_level_upto (i) ((app (l1) (l2)))))) (PreH20 : (can = (paren_good_prefix_flag (i) ((app (l1) (l2)))))) ,
+  ((count + 1 ) = (paren_level_upto ((i + 1 )) ((app (l1) (l2)))))
+.
+
+Definition p119_match_parens_entail_wit_2_5 := 
+(
+forall (s2_pre: Z) (s1_pre: Z) (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z)) (can: Z) (count: Z) (i: Z) (PreH1 : ((count - 1 ) >= 0)) (PreH2 : ((Znth i (app (l1) ((cons (0) ((@nil Z))))) 0) = 41)) (PreH3 : ((Znth i (app (l1) ((cons (0) ((@nil Z))))) 0) <> 40)) (PreH4 : (0 <= (len2 + 1 ))) (PreH5 : (i < len1)) (PreH6 : (0 <= len1)) (PreH7 : (len1 < INT_MAX)) (PreH8 : (0 <= len2)) (PreH9 : (len2 < INT_MAX)) (PreH10 : ((len1 + len2 ) < INT_MAX)) (PreH11 : ((Zlength (l1)) = len1)) (PreH12 : ((Zlength (l2)) = len2)) (PreH13 : (problem_119_pre l1 l2 )) (PreH14 : (ascii_range l1 )) (PreH15 : (ascii_range l2 )) (PreH16 : (0 <= i)) (PreH17 : (i <= len1)) (PreH18 : ((-i) <= count)) (PreH19 : (count <= i)) (PreH20 : (count = (paren_level_upto (i) ((app (l1) (l2)))))) (PreH21 : (can = (paren_good_prefix_flag (i) ((app (l1) (l2)))))) ,
+  (CharArray.full s1_pre (len1 + 1 ) (app (l1) ((cons (0) ((@nil Z))))) )
+  **  (CharArray.full s2_pre (len2 + 1 ) (app (l2) ((cons (0) ((@nil Z))))) )
+|--
+  “ (0 <= len1) ” 
   &&  “ (len1 < INT_MAX) ” 
   &&  “ (0 <= len2) ” 
   &&  “ (len2 < INT_MAX) ” 
@@ -3511,14 +1651,83 @@ forall (s2_pre: Z) (s1_pre: Z) (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z
   &&  “ (problem_119_pre l1 l2 ) ” 
   &&  “ (ascii_range l1 ) ” 
   &&  “ (ascii_range l2 ) ” 
-  &&  “ (0 <= i) ” 
-  &&  “ (i <= len1) ” 
-  &&  “ ((-i) <= count) ” 
-  &&  “ (count <= i) ” 
-  &&  “ (count = (paren_level_upto (i) ((app (l1) (l2))))) ” 
-  &&  “ (can = (paren_good_prefix_flag (i) ((app (l1) (l2))))) ”
-  &&  (CharArray.full s1_pre (len1 + 1 ) (app (l1) ((cons (0) (nil)))) )
-  **  (CharArray.full s2_pre (len2 + 1 ) (app (l2) ((cons (0) (nil)))) )
+  &&  “ (0 <= (i + 1 )) ” 
+  &&  “ ((i + 1 ) <= len1) ” 
+  &&  “ ((-(i + 1 )) <= (count - 1 )) ” 
+  &&  “ ((count - 1 ) <= (i + 1 )) ” 
+  &&  “ ((count - 1 ) = (paren_level_upto ((i + 1 )) ((app (l1) (l2))))) ” 
+  &&  “ (can = (paren_good_prefix_flag ((i + 1 )) ((app (l1) (l2))))) ”
+  &&  (CharArray.full s1_pre (len1 + 1 ) (app (l1) ((cons (0) ((@nil Z))))) )
+  **  (CharArray.full s2_pre (len2 + 1 ) (app (l2) ((cons (0) ((@nil Z))))) )
+) \/
+(
+forall (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z)) (can: Z) (count: Z) (i: Z) (PreH1 : ((count - 1 ) >= 0)) (PreH2 : ((Znth i (app (l1) ((cons (0) ((@nil Z))))) 0) = 41)) (PreH3 : ((Znth i (app (l1) ((cons (0) ((@nil Z))))) 0) <> 40)) (PreH4 : (0 <= (len2 + 1 ))) (PreH5 : (i < len1)) (PreH6 : (0 <= len1)) (PreH7 : (len1 < INT_MAX)) (PreH8 : (0 <= len2)) (PreH9 : (len2 < INT_MAX)) (PreH10 : ((len1 + len2 ) < INT_MAX)) (PreH11 : ((Zlength (l1)) = len1)) (PreH12 : ((Zlength (l2)) = len2)) (PreH13 : (problem_119_pre l1 l2 )) (PreH14 : (ascii_range l1 )) (PreH15 : (ascii_range l2 )) (PreH16 : (0 <= i)) (PreH17 : (i <= len1)) (PreH18 : ((-i) <= count)) (PreH19 : (count <= i)) (PreH20 : (count = (paren_level_upto (i) ((app (l1) (l2)))))) (PreH21 : (can = (paren_good_prefix_flag (i) ((app (l1) (l2)))))) ,
+  TT && emp 
+|--
+  “ (can = (paren_good_prefix_flag ((i + 1 )) ((app (l1) (l2))))) ” 
+  &&  “ ((count - 1 ) = (paren_level_upto ((i + 1 )) ((app (l1) (l2))))) ”
+  &&  emp
+).
+
+Definition p119_match_parens_entail_wit_2_5_split_goal_1 := 
+forall (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z)) (can: Z) (count: Z) (i: Z) (PreH1 : ((count - 1 ) >= 0)) (PreH2 : ((Znth i (app (l1) ((cons (0) ((@nil Z))))) 0) = 41)) (PreH3 : ((Znth i (app (l1) ((cons (0) ((@nil Z))))) 0) <> 40)) (PreH4 : (0 <= (len2 + 1 ))) (PreH5 : (i < len1)) (PreH6 : (0 <= len1)) (PreH7 : (len1 < INT_MAX)) (PreH8 : (0 <= len2)) (PreH9 : (len2 < INT_MAX)) (PreH10 : ((len1 + len2 ) < INT_MAX)) (PreH11 : ((Zlength (l1)) = len1)) (PreH12 : ((Zlength (l2)) = len2)) (PreH13 : (problem_119_pre l1 l2 )) (PreH14 : (ascii_range l1 )) (PreH15 : (ascii_range l2 )) (PreH16 : (0 <= i)) (PreH17 : (i <= len1)) (PreH18 : ((-i) <= count)) (PreH19 : (count <= i)) (PreH20 : (count = (paren_level_upto (i) ((app (l1) (l2)))))) (PreH21 : (can = (paren_good_prefix_flag (i) ((app (l1) (l2)))))) ,
+  (can = (paren_good_prefix_flag ((i + 1 )) ((app (l1) (l2)))))
+.
+
+Definition p119_match_parens_entail_wit_2_5_split_goal_2 := 
+forall (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z)) (can: Z) (count: Z) (i: Z) (PreH1 : ((count - 1 ) >= 0)) (PreH2 : ((Znth i (app (l1) ((cons (0) ((@nil Z))))) 0) = 41)) (PreH3 : ((Znth i (app (l1) ((cons (0) ((@nil Z))))) 0) <> 40)) (PreH4 : (0 <= (len2 + 1 ))) (PreH5 : (i < len1)) (PreH6 : (0 <= len1)) (PreH7 : (len1 < INT_MAX)) (PreH8 : (0 <= len2)) (PreH9 : (len2 < INT_MAX)) (PreH10 : ((len1 + len2 ) < INT_MAX)) (PreH11 : ((Zlength (l1)) = len1)) (PreH12 : ((Zlength (l2)) = len2)) (PreH13 : (problem_119_pre l1 l2 )) (PreH14 : (ascii_range l1 )) (PreH15 : (ascii_range l2 )) (PreH16 : (0 <= i)) (PreH17 : (i <= len1)) (PreH18 : ((-i) <= count)) (PreH19 : (count <= i)) (PreH20 : (count = (paren_level_upto (i) ((app (l1) (l2)))))) (PreH21 : (can = (paren_good_prefix_flag (i) ((app (l1) (l2)))))) ,
+  ((count - 1 ) = (paren_level_upto ((i + 1 )) ((app (l1) (l2)))))
+.
+
+Definition p119_match_parens_entail_wit_2_6 := 
+(
+forall (s2_pre: Z) (s1_pre: Z) (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z)) (can: Z) (count: Z) (i: Z) (PreH1 : (count >= 0)) (PreH2 : ((Znth i (app (l1) ((cons (0) ((@nil Z))))) 0) <> 41)) (PreH3 : ((Znth i (app (l1) ((cons (0) ((@nil Z))))) 0) <> 40)) (PreH4 : (0 <= (len2 + 1 ))) (PreH5 : (i < len1)) (PreH6 : (0 <= len1)) (PreH7 : (len1 < INT_MAX)) (PreH8 : (0 <= len2)) (PreH9 : (len2 < INT_MAX)) (PreH10 : ((len1 + len2 ) < INT_MAX)) (PreH11 : ((Zlength (l1)) = len1)) (PreH12 : ((Zlength (l2)) = len2)) (PreH13 : (problem_119_pre l1 l2 )) (PreH14 : (ascii_range l1 )) (PreH15 : (ascii_range l2 )) (PreH16 : (0 <= i)) (PreH17 : (i <= len1)) (PreH18 : ((-i) <= count)) (PreH19 : (count <= i)) (PreH20 : (count = (paren_level_upto (i) ((app (l1) (l2)))))) (PreH21 : (can = (paren_good_prefix_flag (i) ((app (l1) (l2)))))) ,
+  (CharArray.full s1_pre (len1 + 1 ) (app (l1) ((cons (0) ((@nil Z))))) )
+  **  (CharArray.full s2_pre (len2 + 1 ) (app (l2) ((cons (0) ((@nil Z))))) )
+|--
+  “ (0 <= len1) ” 
+  &&  “ (len1 < INT_MAX) ” 
+  &&  “ (0 <= len2) ” 
+  &&  “ (len2 < INT_MAX) ” 
+  &&  “ ((len1 + len2 ) < INT_MAX) ” 
+  &&  “ ((Zlength (l1)) = len1) ” 
+  &&  “ ((Zlength (l2)) = len2) ” 
+  &&  “ (problem_119_pre l1 l2 ) ” 
+  &&  “ (ascii_range l1 ) ” 
+  &&  “ (ascii_range l2 ) ” 
+  &&  “ (0 <= (i + 1 )) ” 
+  &&  “ ((i + 1 ) <= len1) ” 
+  &&  “ ((-(i + 1 )) <= count) ” 
+  &&  “ (count <= (i + 1 )) ” 
+  &&  “ (count = (paren_level_upto ((i + 1 )) ((app (l1) (l2))))) ” 
+  &&  “ (can = (paren_good_prefix_flag ((i + 1 )) ((app (l1) (l2))))) ”
+  &&  (CharArray.full s1_pre (len1 + 1 ) (app (l1) ((cons (0) ((@nil Z))))) )
+  **  (CharArray.full s2_pre (len2 + 1 ) (app (l2) ((cons (0) ((@nil Z))))) )
+) \/
+(
+forall (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z)) (can: Z) (count: Z) (i: Z) (PreH1 : (count >= 0)) (PreH2 : ((Znth i (app (l1) ((cons (0) ((@nil Z))))) 0) <> 41)) (PreH3 : ((Znth i (app (l1) ((cons (0) ((@nil Z))))) 0) <> 40)) (PreH4 : (0 <= (len2 + 1 ))) (PreH5 : (i < len1)) (PreH6 : (0 <= len1)) (PreH7 : (len1 < INT_MAX)) (PreH8 : (0 <= len2)) (PreH9 : (len2 < INT_MAX)) (PreH10 : ((len1 + len2 ) < INT_MAX)) (PreH11 : ((Zlength (l1)) = len1)) (PreH12 : ((Zlength (l2)) = len2)) (PreH13 : (problem_119_pre l1 l2 )) (PreH14 : (ascii_range l1 )) (PreH15 : (ascii_range l2 )) (PreH16 : (0 <= i)) (PreH17 : (i <= len1)) (PreH18 : ((-i) <= count)) (PreH19 : (count <= i)) (PreH20 : (count = (paren_level_upto (i) ((app (l1) (l2)))))) (PreH21 : (can = (paren_good_prefix_flag (i) ((app (l1) (l2)))))) ,
+  TT && emp 
+|--
+  “ (can = (paren_good_prefix_flag ((i + 1 )) ((app (l1) (l2))))) ” 
+  &&  “ (count = (paren_level_upto ((i + 1 )) ((app (l1) (l2))))) ”
+  &&  emp
+).
+
+Definition p119_match_parens_entail_wit_2_6_split_goal_1 := 
+forall (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z)) (can: Z) (count: Z) (i: Z) (PreH1 : (count >= 0)) (PreH2 : ((Znth i (app (l1) ((cons (0) ((@nil Z))))) 0) <> 41)) (PreH3 : ((Znth i (app (l1) ((cons (0) ((@nil Z))))) 0) <> 40)) (PreH4 : (0 <= (len2 + 1 ))) (PreH5 : (i < len1)) (PreH6 : (0 <= len1)) (PreH7 : (len1 < INT_MAX)) (PreH8 : (0 <= len2)) (PreH9 : (len2 < INT_MAX)) (PreH10 : ((len1 + len2 ) < INT_MAX)) (PreH11 : ((Zlength (l1)) = len1)) (PreH12 : ((Zlength (l2)) = len2)) (PreH13 : (problem_119_pre l1 l2 )) (PreH14 : (ascii_range l1 )) (PreH15 : (ascii_range l2 )) (PreH16 : (0 <= i)) (PreH17 : (i <= len1)) (PreH18 : ((-i) <= count)) (PreH19 : (count <= i)) (PreH20 : (count = (paren_level_upto (i) ((app (l1) (l2)))))) (PreH21 : (can = (paren_good_prefix_flag (i) ((app (l1) (l2)))))) ,
+  (can = (paren_good_prefix_flag ((i + 1 )) ((app (l1) (l2)))))
+.
+
+Definition p119_match_parens_entail_wit_2_6_split_goal_2 := 
+forall (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z)) (can: Z) (count: Z) (i: Z) (PreH1 : (count >= 0)) (PreH2 : ((Znth i (app (l1) ((cons (0) ((@nil Z))))) 0) <> 41)) (PreH3 : ((Znth i (app (l1) ((cons (0) ((@nil Z))))) 0) <> 40)) (PreH4 : (0 <= (len2 + 1 ))) (PreH5 : (i < len1)) (PreH6 : (0 <= len1)) (PreH7 : (len1 < INT_MAX)) (PreH8 : (0 <= len2)) (PreH9 : (len2 < INT_MAX)) (PreH10 : ((len1 + len2 ) < INT_MAX)) (PreH11 : ((Zlength (l1)) = len1)) (PreH12 : ((Zlength (l2)) = len2)) (PreH13 : (problem_119_pre l1 l2 )) (PreH14 : (ascii_range l1 )) (PreH15 : (ascii_range l2 )) (PreH16 : (0 <= i)) (PreH17 : (i <= len1)) (PreH18 : ((-i) <= count)) (PreH19 : (count <= i)) (PreH20 : (count = (paren_level_upto (i) ((app (l1) (l2)))))) (PreH21 : (can = (paren_good_prefix_flag (i) ((app (l1) (l2)))))) ,
+  (count = (paren_level_upto ((i + 1 )) ((app (l1) (l2)))))
+.
+
+Definition p119_match_parens_entail_wit_3 := 
+(
+forall (s2_pre: Z) (s1_pre: Z) (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z)) (can: Z) (count: Z) (i: Z) (PreH1 : (i >= len1)) (PreH2 : (0 <= len1)) (PreH3 : (len1 < INT_MAX)) (PreH4 : (0 <= len2)) (PreH5 : (len2 < INT_MAX)) (PreH6 : ((len1 + len2 ) < INT_MAX)) (PreH7 : ((Zlength (l1)) = len1)) (PreH8 : ((Zlength (l2)) = len2)) (PreH9 : (problem_119_pre l1 l2 )) (PreH10 : (ascii_range l1 )) (PreH11 : (ascii_range l2 )) (PreH12 : (0 <= i)) (PreH13 : (i <= len1)) (PreH14 : ((-i) <= count)) (PreH15 : (count <= i)) (PreH16 : (count = (paren_level_upto (i) ((app (l1) (l2)))))) (PreH17 : (can = (paren_good_prefix_flag (i) ((app (l1) (l2)))))) ,
+  (CharArray.full s1_pre (len1 + 1 ) (app (l1) ((cons (0) ((@nil Z))))) )
+  **  (CharArray.full s2_pre (len2 + 1 ) (app (l2) ((cons (0) ((@nil Z))))) )
 |--
   “ (0 <= len1) ” 
   &&  “ (len1 < INT_MAX) ” 
@@ -3536,34 +1745,33 @@ forall (s2_pre: Z) (s1_pre: Z) (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z
   &&  “ (count <= (len1 + 0 )) ” 
   &&  “ (count = (paren_level_upto ((len1 + 0 )) ((app (l1) (l2))))) ” 
   &&  “ (can = (paren_good_prefix_flag ((len1 + 0 )) ((app (l1) (l2))))) ”
-  &&  (CharArray.full s1_pre (len1 + 1 ) (app (l1) ((cons (0) (nil)))) )
-  **  (CharArray.full s2_pre (len2 + 1 ) (app (l2) ((cons (0) (nil)))) )
+  &&  (CharArray.full s1_pre (len1 + 1 ) (app (l1) ((cons (0) ((@nil Z))))) )
+  **  (CharArray.full s2_pre (len2 + 1 ) (app (l2) ((cons (0) ((@nil Z))))) )
+) \/
+(
+forall (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z)) (can: Z) (count: Z) (i: Z) (PreH1 : (i >= len1)) (PreH2 : (0 <= len1)) (PreH3 : (len1 < INT_MAX)) (PreH4 : (0 <= len2)) (PreH5 : (len2 < INT_MAX)) (PreH6 : ((len1 + len2 ) < INT_MAX)) (PreH7 : ((Zlength (l1)) = len1)) (PreH8 : ((Zlength (l2)) = len2)) (PreH9 : (problem_119_pre l1 l2 )) (PreH10 : (ascii_range l1 )) (PreH11 : (ascii_range l2 )) (PreH12 : (0 <= i)) (PreH13 : (i <= len1)) (PreH14 : ((-i) <= count)) (PreH15 : (count <= i)) (PreH16 : (count = (paren_level_upto (i) ((app (l1) (l2)))))) (PreH17 : (can = (paren_good_prefix_flag (i) ((app (l1) (l2)))))) ,
+  TT && emp 
+|--
+  “ (can = (paren_good_prefix_flag ((len1 + 0 )) ((app (l1) (l2))))) ” 
+  &&  “ (count = (paren_level_upto ((len1 + 0 )) ((app (l1) (l2))))) ”
+  &&  emp
+).
+
+Definition p119_match_parens_entail_wit_3_split_goal_1 := 
+forall (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z)) (can: Z) (count: Z) (i: Z) (PreH1 : (i >= len1)) (PreH2 : (0 <= len1)) (PreH3 : (len1 < INT_MAX)) (PreH4 : (0 <= len2)) (PreH5 : (len2 < INT_MAX)) (PreH6 : ((len1 + len2 ) < INT_MAX)) (PreH7 : ((Zlength (l1)) = len1)) (PreH8 : ((Zlength (l2)) = len2)) (PreH9 : (problem_119_pre l1 l2 )) (PreH10 : (ascii_range l1 )) (PreH11 : (ascii_range l2 )) (PreH12 : (0 <= i)) (PreH13 : (i <= len1)) (PreH14 : ((-i) <= count)) (PreH15 : (count <= i)) (PreH16 : (count = (paren_level_upto (i) ((app (l1) (l2)))))) (PreH17 : (can = (paren_good_prefix_flag (i) ((app (l1) (l2)))))) ,
+  (can = (paren_good_prefix_flag ((len1 + 0 )) ((app (l1) (l2)))))
+.
+
+Definition p119_match_parens_entail_wit_3_split_goal_2 := 
+forall (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z)) (can: Z) (count: Z) (i: Z) (PreH1 : (i >= len1)) (PreH2 : (0 <= len1)) (PreH3 : (len1 < INT_MAX)) (PreH4 : (0 <= len2)) (PreH5 : (len2 < INT_MAX)) (PreH6 : ((len1 + len2 ) < INT_MAX)) (PreH7 : ((Zlength (l1)) = len1)) (PreH8 : ((Zlength (l2)) = len2)) (PreH9 : (problem_119_pre l1 l2 )) (PreH10 : (ascii_range l1 )) (PreH11 : (ascii_range l2 )) (PreH12 : (0 <= i)) (PreH13 : (i <= len1)) (PreH14 : ((-i) <= count)) (PreH15 : (count <= i)) (PreH16 : (count = (paren_level_upto (i) ((app (l1) (l2)))))) (PreH17 : (can = (paren_good_prefix_flag (i) ((app (l1) (l2)))))) ,
+  (count = (paren_level_upto ((len1 + 0 )) ((app (l1) (l2)))))
 .
 
 Definition p119_match_parens_entail_wit_4_1 := 
-forall (s2_pre: Z) (s1_pre: Z) (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z)) (can: Z) (count: Z) (i: Z) ,
-  “ ((count + 1 ) < 0) ” 
-  &&  “ ((Znth i (app (l2) ((cons (0) (nil)))) 0) = 40) ” 
-  &&  “ (0 <= (len1 + 1 )) ” 
-  &&  “ (i < len2) ” 
-  &&  “ (0 <= len1) ” 
-  &&  “ (len1 < INT_MAX) ” 
-  &&  “ (0 <= len2) ” 
-  &&  “ (len2 < INT_MAX) ” 
-  &&  “ ((len1 + len2 ) < INT_MAX) ” 
-  &&  “ ((Zlength (l1)) = len1) ” 
-  &&  “ ((Zlength (l2)) = len2) ” 
-  &&  “ (problem_119_pre l1 l2 ) ” 
-  &&  “ (ascii_range l1 ) ” 
-  &&  “ (ascii_range l2 ) ” 
-  &&  “ (0 <= i) ” 
-  &&  “ (i <= len2) ” 
-  &&  “ ((-(len1 + i )) <= count) ” 
-  &&  “ (count <= (len1 + i )) ” 
-  &&  “ (count = (paren_level_upto ((len1 + i )) ((app (l1) (l2))))) ” 
-  &&  “ (can = (paren_good_prefix_flag ((len1 + i )) ((app (l1) (l2))))) ”
-  &&  (CharArray.full s2_pre (len2 + 1 ) (app (l2) ((cons (0) (nil)))) )
-  **  (CharArray.full s1_pre (len1 + 1 ) (app (l1) ((cons (0) (nil)))) )
+(
+forall (s2_pre: Z) (s1_pre: Z) (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z)) (can: Z) (count: Z) (i: Z) (PreH1 : ((count + 1 ) < 0)) (PreH2 : ((Znth i (app (l2) ((cons (0) ((@nil Z))))) 0) = 40)) (PreH3 : (0 <= (len1 + 1 ))) (PreH4 : (i < len2)) (PreH5 : (0 <= len1)) (PreH6 : (len1 < INT_MAX)) (PreH7 : (0 <= len2)) (PreH8 : (len2 < INT_MAX)) (PreH9 : ((len1 + len2 ) < INT_MAX)) (PreH10 : ((Zlength (l1)) = len1)) (PreH11 : ((Zlength (l2)) = len2)) (PreH12 : (problem_119_pre l1 l2 )) (PreH13 : (ascii_range l1 )) (PreH14 : (ascii_range l2 )) (PreH15 : (0 <= i)) (PreH16 : (i <= len2)) (PreH17 : ((-(len1 + i )) <= count)) (PreH18 : (count <= (len1 + i ))) (PreH19 : (count = (paren_level_upto ((len1 + i )) ((app (l1) (l2)))))) (PreH20 : (can = (paren_good_prefix_flag ((len1 + i )) ((app (l1) (l2)))))) ,
+  (CharArray.full s2_pre (len2 + 1 ) (app (l2) ((cons (0) ((@nil Z))))) )
+  **  (CharArray.full s1_pre (len1 + 1 ) (app (l1) ((cons (0) ((@nil Z))))) )
 |--
   “ (0 <= len1) ” 
   &&  “ (len1 < INT_MAX) ” 
@@ -3581,35 +1789,33 @@ forall (s2_pre: Z) (s1_pre: Z) (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z
   &&  “ ((count + 1 ) <= (len1 + (i + 1 ) )) ” 
   &&  “ ((count + 1 ) = (paren_level_upto ((len1 + (i + 1 ) )) ((app (l1) (l2))))) ” 
   &&  “ (0 = (paren_good_prefix_flag ((len1 + (i + 1 ) )) ((app (l1) (l2))))) ”
-  &&  (CharArray.full s1_pre (len1 + 1 ) (app (l1) ((cons (0) (nil)))) )
-  **  (CharArray.full s2_pre (len2 + 1 ) (app (l2) ((cons (0) (nil)))) )
+  &&  (CharArray.full s1_pre (len1 + 1 ) (app (l1) ((cons (0) ((@nil Z))))) )
+  **  (CharArray.full s2_pre (len2 + 1 ) (app (l2) ((cons (0) ((@nil Z))))) )
+) \/
+(
+forall (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z)) (can: Z) (count: Z) (i: Z) (PreH1 : ((count + 1 ) < 0)) (PreH2 : ((Znth i (app (l2) ((cons (0) ((@nil Z))))) 0) = 40)) (PreH3 : (0 <= (len1 + 1 ))) (PreH4 : (i < len2)) (PreH5 : (0 <= len1)) (PreH6 : (len1 < INT_MAX)) (PreH7 : (0 <= len2)) (PreH8 : (len2 < INT_MAX)) (PreH9 : ((len1 + len2 ) < INT_MAX)) (PreH10 : ((Zlength (l1)) = len1)) (PreH11 : ((Zlength (l2)) = len2)) (PreH12 : (problem_119_pre l1 l2 )) (PreH13 : (ascii_range l1 )) (PreH14 : (ascii_range l2 )) (PreH15 : (0 <= i)) (PreH16 : (i <= len2)) (PreH17 : ((-(len1 + i )) <= count)) (PreH18 : (count <= (len1 + i ))) (PreH19 : (count = (paren_level_upto ((len1 + i )) ((app (l1) (l2)))))) (PreH20 : (can = (paren_good_prefix_flag ((len1 + i )) ((app (l1) (l2)))))) ,
+  TT && emp 
+|--
+  “ (0 = (paren_good_prefix_flag ((len1 + (i + 1 ) )) ((app (l1) (l2))))) ” 
+  &&  “ ((count + 1 ) = (paren_level_upto ((len1 + (i + 1 ) )) ((app (l1) (l2))))) ”
+  &&  emp
+).
+
+Definition p119_match_parens_entail_wit_4_1_split_goal_1 := 
+forall (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z)) (can: Z) (count: Z) (i: Z) (PreH1 : ((count + 1 ) < 0)) (PreH2 : ((Znth i (app (l2) ((cons (0) ((@nil Z))))) 0) = 40)) (PreH3 : (0 <= (len1 + 1 ))) (PreH4 : (i < len2)) (PreH5 : (0 <= len1)) (PreH6 : (len1 < INT_MAX)) (PreH7 : (0 <= len2)) (PreH8 : (len2 < INT_MAX)) (PreH9 : ((len1 + len2 ) < INT_MAX)) (PreH10 : ((Zlength (l1)) = len1)) (PreH11 : ((Zlength (l2)) = len2)) (PreH12 : (problem_119_pre l1 l2 )) (PreH13 : (ascii_range l1 )) (PreH14 : (ascii_range l2 )) (PreH15 : (0 <= i)) (PreH16 : (i <= len2)) (PreH17 : ((-(len1 + i )) <= count)) (PreH18 : (count <= (len1 + i ))) (PreH19 : (count = (paren_level_upto ((len1 + i )) ((app (l1) (l2)))))) (PreH20 : (can = (paren_good_prefix_flag ((len1 + i )) ((app (l1) (l2)))))) ,
+  (0 = (paren_good_prefix_flag ((len1 + (i + 1 ) )) ((app (l1) (l2)))))
+.
+
+Definition p119_match_parens_entail_wit_4_1_split_goal_2 := 
+forall (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z)) (can: Z) (count: Z) (i: Z) (PreH1 : ((count + 1 ) < 0)) (PreH2 : ((Znth i (app (l2) ((cons (0) ((@nil Z))))) 0) = 40)) (PreH3 : (0 <= (len1 + 1 ))) (PreH4 : (i < len2)) (PreH5 : (0 <= len1)) (PreH6 : (len1 < INT_MAX)) (PreH7 : (0 <= len2)) (PreH8 : (len2 < INT_MAX)) (PreH9 : ((len1 + len2 ) < INT_MAX)) (PreH10 : ((Zlength (l1)) = len1)) (PreH11 : ((Zlength (l2)) = len2)) (PreH12 : (problem_119_pre l1 l2 )) (PreH13 : (ascii_range l1 )) (PreH14 : (ascii_range l2 )) (PreH15 : (0 <= i)) (PreH16 : (i <= len2)) (PreH17 : ((-(len1 + i )) <= count)) (PreH18 : (count <= (len1 + i ))) (PreH19 : (count = (paren_level_upto ((len1 + i )) ((app (l1) (l2)))))) (PreH20 : (can = (paren_good_prefix_flag ((len1 + i )) ((app (l1) (l2)))))) ,
+  ((count + 1 ) = (paren_level_upto ((len1 + (i + 1 ) )) ((app (l1) (l2)))))
 .
 
 Definition p119_match_parens_entail_wit_4_2 := 
-forall (s2_pre: Z) (s1_pre: Z) (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z)) (can: Z) (count: Z) (i: Z) ,
-  “ ((count - 1 ) < 0) ” 
-  &&  “ ((Znth i (app (l2) ((cons (0) (nil)))) 0) = 41) ” 
-  &&  “ ((Znth i (app (l2) ((cons (0) (nil)))) 0) <> 40) ” 
-  &&  “ (0 <= (len1 + 1 )) ” 
-  &&  “ (i < len2) ” 
-  &&  “ (0 <= len1) ” 
-  &&  “ (len1 < INT_MAX) ” 
-  &&  “ (0 <= len2) ” 
-  &&  “ (len2 < INT_MAX) ” 
-  &&  “ ((len1 + len2 ) < INT_MAX) ” 
-  &&  “ ((Zlength (l1)) = len1) ” 
-  &&  “ ((Zlength (l2)) = len2) ” 
-  &&  “ (problem_119_pre l1 l2 ) ” 
-  &&  “ (ascii_range l1 ) ” 
-  &&  “ (ascii_range l2 ) ” 
-  &&  “ (0 <= i) ” 
-  &&  “ (i <= len2) ” 
-  &&  “ ((-(len1 + i )) <= count) ” 
-  &&  “ (count <= (len1 + i )) ” 
-  &&  “ (count = (paren_level_upto ((len1 + i )) ((app (l1) (l2))))) ” 
-  &&  “ (can = (paren_good_prefix_flag ((len1 + i )) ((app (l1) (l2))))) ”
-  &&  (CharArray.full s2_pre (len2 + 1 ) (app (l2) ((cons (0) (nil)))) )
-  **  (CharArray.full s1_pre (len1 + 1 ) (app (l1) ((cons (0) (nil)))) )
+(
+forall (s2_pre: Z) (s1_pre: Z) (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z)) (can: Z) (count: Z) (i: Z) (PreH1 : ((count - 1 ) < 0)) (PreH2 : ((Znth i (app (l2) ((cons (0) ((@nil Z))))) 0) = 41)) (PreH3 : ((Znth i (app (l2) ((cons (0) ((@nil Z))))) 0) <> 40)) (PreH4 : (0 <= (len1 + 1 ))) (PreH5 : (i < len2)) (PreH6 : (0 <= len1)) (PreH7 : (len1 < INT_MAX)) (PreH8 : (0 <= len2)) (PreH9 : (len2 < INT_MAX)) (PreH10 : ((len1 + len2 ) < INT_MAX)) (PreH11 : ((Zlength (l1)) = len1)) (PreH12 : ((Zlength (l2)) = len2)) (PreH13 : (problem_119_pre l1 l2 )) (PreH14 : (ascii_range l1 )) (PreH15 : (ascii_range l2 )) (PreH16 : (0 <= i)) (PreH17 : (i <= len2)) (PreH18 : ((-(len1 + i )) <= count)) (PreH19 : (count <= (len1 + i ))) (PreH20 : (count = (paren_level_upto ((len1 + i )) ((app (l1) (l2)))))) (PreH21 : (can = (paren_good_prefix_flag ((len1 + i )) ((app (l1) (l2)))))) ,
+  (CharArray.full s2_pre (len2 + 1 ) (app (l2) ((cons (0) ((@nil Z))))) )
+  **  (CharArray.full s1_pre (len1 + 1 ) (app (l1) ((cons (0) ((@nil Z))))) )
 |--
   “ (0 <= len1) ” 
   &&  “ (len1 < INT_MAX) ” 
@@ -3627,35 +1833,33 @@ forall (s2_pre: Z) (s1_pre: Z) (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z
   &&  “ ((count - 1 ) <= (len1 + (i + 1 ) )) ” 
   &&  “ ((count - 1 ) = (paren_level_upto ((len1 + (i + 1 ) )) ((app (l1) (l2))))) ” 
   &&  “ (0 = (paren_good_prefix_flag ((len1 + (i + 1 ) )) ((app (l1) (l2))))) ”
-  &&  (CharArray.full s1_pre (len1 + 1 ) (app (l1) ((cons (0) (nil)))) )
-  **  (CharArray.full s2_pre (len2 + 1 ) (app (l2) ((cons (0) (nil)))) )
+  &&  (CharArray.full s1_pre (len1 + 1 ) (app (l1) ((cons (0) ((@nil Z))))) )
+  **  (CharArray.full s2_pre (len2 + 1 ) (app (l2) ((cons (0) ((@nil Z))))) )
+) \/
+(
+forall (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z)) (can: Z) (count: Z) (i: Z) (PreH1 : ((count - 1 ) < 0)) (PreH2 : ((Znth i (app (l2) ((cons (0) ((@nil Z))))) 0) = 41)) (PreH3 : ((Znth i (app (l2) ((cons (0) ((@nil Z))))) 0) <> 40)) (PreH4 : (0 <= (len1 + 1 ))) (PreH5 : (i < len2)) (PreH6 : (0 <= len1)) (PreH7 : (len1 < INT_MAX)) (PreH8 : (0 <= len2)) (PreH9 : (len2 < INT_MAX)) (PreH10 : ((len1 + len2 ) < INT_MAX)) (PreH11 : ((Zlength (l1)) = len1)) (PreH12 : ((Zlength (l2)) = len2)) (PreH13 : (problem_119_pre l1 l2 )) (PreH14 : (ascii_range l1 )) (PreH15 : (ascii_range l2 )) (PreH16 : (0 <= i)) (PreH17 : (i <= len2)) (PreH18 : ((-(len1 + i )) <= count)) (PreH19 : (count <= (len1 + i ))) (PreH20 : (count = (paren_level_upto ((len1 + i )) ((app (l1) (l2)))))) (PreH21 : (can = (paren_good_prefix_flag ((len1 + i )) ((app (l1) (l2)))))) ,
+  TT && emp 
+|--
+  “ (0 = (paren_good_prefix_flag ((len1 + (i + 1 ) )) ((app (l1) (l2))))) ” 
+  &&  “ ((count - 1 ) = (paren_level_upto ((len1 + (i + 1 ) )) ((app (l1) (l2))))) ”
+  &&  emp
+).
+
+Definition p119_match_parens_entail_wit_4_2_split_goal_1 := 
+forall (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z)) (can: Z) (count: Z) (i: Z) (PreH1 : ((count - 1 ) < 0)) (PreH2 : ((Znth i (app (l2) ((cons (0) ((@nil Z))))) 0) = 41)) (PreH3 : ((Znth i (app (l2) ((cons (0) ((@nil Z))))) 0) <> 40)) (PreH4 : (0 <= (len1 + 1 ))) (PreH5 : (i < len2)) (PreH6 : (0 <= len1)) (PreH7 : (len1 < INT_MAX)) (PreH8 : (0 <= len2)) (PreH9 : (len2 < INT_MAX)) (PreH10 : ((len1 + len2 ) < INT_MAX)) (PreH11 : ((Zlength (l1)) = len1)) (PreH12 : ((Zlength (l2)) = len2)) (PreH13 : (problem_119_pre l1 l2 )) (PreH14 : (ascii_range l1 )) (PreH15 : (ascii_range l2 )) (PreH16 : (0 <= i)) (PreH17 : (i <= len2)) (PreH18 : ((-(len1 + i )) <= count)) (PreH19 : (count <= (len1 + i ))) (PreH20 : (count = (paren_level_upto ((len1 + i )) ((app (l1) (l2)))))) (PreH21 : (can = (paren_good_prefix_flag ((len1 + i )) ((app (l1) (l2)))))) ,
+  (0 = (paren_good_prefix_flag ((len1 + (i + 1 ) )) ((app (l1) (l2)))))
+.
+
+Definition p119_match_parens_entail_wit_4_2_split_goal_2 := 
+forall (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z)) (can: Z) (count: Z) (i: Z) (PreH1 : ((count - 1 ) < 0)) (PreH2 : ((Znth i (app (l2) ((cons (0) ((@nil Z))))) 0) = 41)) (PreH3 : ((Znth i (app (l2) ((cons (0) ((@nil Z))))) 0) <> 40)) (PreH4 : (0 <= (len1 + 1 ))) (PreH5 : (i < len2)) (PreH6 : (0 <= len1)) (PreH7 : (len1 < INT_MAX)) (PreH8 : (0 <= len2)) (PreH9 : (len2 < INT_MAX)) (PreH10 : ((len1 + len2 ) < INT_MAX)) (PreH11 : ((Zlength (l1)) = len1)) (PreH12 : ((Zlength (l2)) = len2)) (PreH13 : (problem_119_pre l1 l2 )) (PreH14 : (ascii_range l1 )) (PreH15 : (ascii_range l2 )) (PreH16 : (0 <= i)) (PreH17 : (i <= len2)) (PreH18 : ((-(len1 + i )) <= count)) (PreH19 : (count <= (len1 + i ))) (PreH20 : (count = (paren_level_upto ((len1 + i )) ((app (l1) (l2)))))) (PreH21 : (can = (paren_good_prefix_flag ((len1 + i )) ((app (l1) (l2)))))) ,
+  ((count - 1 ) = (paren_level_upto ((len1 + (i + 1 ) )) ((app (l1) (l2)))))
 .
 
 Definition p119_match_parens_entail_wit_4_3 := 
-forall (s2_pre: Z) (s1_pre: Z) (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z)) (can: Z) (count: Z) (i: Z) ,
-  “ (count < 0) ” 
-  &&  “ ((Znth i (app (l2) ((cons (0) (nil)))) 0) <> 41) ” 
-  &&  “ ((Znth i (app (l2) ((cons (0) (nil)))) 0) <> 40) ” 
-  &&  “ (0 <= (len1 + 1 )) ” 
-  &&  “ (i < len2) ” 
-  &&  “ (0 <= len1) ” 
-  &&  “ (len1 < INT_MAX) ” 
-  &&  “ (0 <= len2) ” 
-  &&  “ (len2 < INT_MAX) ” 
-  &&  “ ((len1 + len2 ) < INT_MAX) ” 
-  &&  “ ((Zlength (l1)) = len1) ” 
-  &&  “ ((Zlength (l2)) = len2) ” 
-  &&  “ (problem_119_pre l1 l2 ) ” 
-  &&  “ (ascii_range l1 ) ” 
-  &&  “ (ascii_range l2 ) ” 
-  &&  “ (0 <= i) ” 
-  &&  “ (i <= len2) ” 
-  &&  “ ((-(len1 + i )) <= count) ” 
-  &&  “ (count <= (len1 + i )) ” 
-  &&  “ (count = (paren_level_upto ((len1 + i )) ((app (l1) (l2))))) ” 
-  &&  “ (can = (paren_good_prefix_flag ((len1 + i )) ((app (l1) (l2))))) ”
-  &&  (CharArray.full s2_pre (len2 + 1 ) (app (l2) ((cons (0) (nil)))) )
-  **  (CharArray.full s1_pre (len1 + 1 ) (app (l1) ((cons (0) (nil)))) )
+(
+forall (s2_pre: Z) (s1_pre: Z) (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z)) (can: Z) (count: Z) (i: Z) (PreH1 : (count < 0)) (PreH2 : ((Znth i (app (l2) ((cons (0) ((@nil Z))))) 0) <> 41)) (PreH3 : ((Znth i (app (l2) ((cons (0) ((@nil Z))))) 0) <> 40)) (PreH4 : (0 <= (len1 + 1 ))) (PreH5 : (i < len2)) (PreH6 : (0 <= len1)) (PreH7 : (len1 < INT_MAX)) (PreH8 : (0 <= len2)) (PreH9 : (len2 < INT_MAX)) (PreH10 : ((len1 + len2 ) < INT_MAX)) (PreH11 : ((Zlength (l1)) = len1)) (PreH12 : ((Zlength (l2)) = len2)) (PreH13 : (problem_119_pre l1 l2 )) (PreH14 : (ascii_range l1 )) (PreH15 : (ascii_range l2 )) (PreH16 : (0 <= i)) (PreH17 : (i <= len2)) (PreH18 : ((-(len1 + i )) <= count)) (PreH19 : (count <= (len1 + i ))) (PreH20 : (count = (paren_level_upto ((len1 + i )) ((app (l1) (l2)))))) (PreH21 : (can = (paren_good_prefix_flag ((len1 + i )) ((app (l1) (l2)))))) ,
+  (CharArray.full s2_pre (len2 + 1 ) (app (l2) ((cons (0) ((@nil Z))))) )
+  **  (CharArray.full s1_pre (len1 + 1 ) (app (l1) ((cons (0) ((@nil Z))))) )
 |--
   “ (0 <= len1) ” 
   &&  “ (len1 < INT_MAX) ” 
@@ -3673,126 +1877,33 @@ forall (s2_pre: Z) (s1_pre: Z) (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z
   &&  “ (count <= (len1 + (i + 1 ) )) ” 
   &&  “ (count = (paren_level_upto ((len1 + (i + 1 ) )) ((app (l1) (l2))))) ” 
   &&  “ (0 = (paren_good_prefix_flag ((len1 + (i + 1 ) )) ((app (l1) (l2))))) ”
-  &&  (CharArray.full s1_pre (len1 + 1 ) (app (l1) ((cons (0) (nil)))) )
-  **  (CharArray.full s2_pre (len2 + 1 ) (app (l2) ((cons (0) (nil)))) )
+  &&  (CharArray.full s1_pre (len1 + 1 ) (app (l1) ((cons (0) ((@nil Z))))) )
+  **  (CharArray.full s2_pre (len2 + 1 ) (app (l2) ((cons (0) ((@nil Z))))) )
+) \/
+(
+forall (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z)) (can: Z) (count: Z) (i: Z) (PreH1 : (count < 0)) (PreH2 : ((Znth i (app (l2) ((cons (0) ((@nil Z))))) 0) <> 41)) (PreH3 : ((Znth i (app (l2) ((cons (0) ((@nil Z))))) 0) <> 40)) (PreH4 : (0 <= (len1 + 1 ))) (PreH5 : (i < len2)) (PreH6 : (0 <= len1)) (PreH7 : (len1 < INT_MAX)) (PreH8 : (0 <= len2)) (PreH9 : (len2 < INT_MAX)) (PreH10 : ((len1 + len2 ) < INT_MAX)) (PreH11 : ((Zlength (l1)) = len1)) (PreH12 : ((Zlength (l2)) = len2)) (PreH13 : (problem_119_pre l1 l2 )) (PreH14 : (ascii_range l1 )) (PreH15 : (ascii_range l2 )) (PreH16 : (0 <= i)) (PreH17 : (i <= len2)) (PreH18 : ((-(len1 + i )) <= count)) (PreH19 : (count <= (len1 + i ))) (PreH20 : (count = (paren_level_upto ((len1 + i )) ((app (l1) (l2)))))) (PreH21 : (can = (paren_good_prefix_flag ((len1 + i )) ((app (l1) (l2)))))) ,
+  TT && emp 
+|--
+  “ (0 = (paren_good_prefix_flag ((len1 + (i + 1 ) )) ((app (l1) (l2))))) ” 
+  &&  “ (count = (paren_level_upto ((len1 + (i + 1 ) )) ((app (l1) (l2))))) ”
+  &&  emp
+).
+
+Definition p119_match_parens_entail_wit_4_3_split_goal_1 := 
+forall (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z)) (can: Z) (count: Z) (i: Z) (PreH1 : (count < 0)) (PreH2 : ((Znth i (app (l2) ((cons (0) ((@nil Z))))) 0) <> 41)) (PreH3 : ((Znth i (app (l2) ((cons (0) ((@nil Z))))) 0) <> 40)) (PreH4 : (0 <= (len1 + 1 ))) (PreH5 : (i < len2)) (PreH6 : (0 <= len1)) (PreH7 : (len1 < INT_MAX)) (PreH8 : (0 <= len2)) (PreH9 : (len2 < INT_MAX)) (PreH10 : ((len1 + len2 ) < INT_MAX)) (PreH11 : ((Zlength (l1)) = len1)) (PreH12 : ((Zlength (l2)) = len2)) (PreH13 : (problem_119_pre l1 l2 )) (PreH14 : (ascii_range l1 )) (PreH15 : (ascii_range l2 )) (PreH16 : (0 <= i)) (PreH17 : (i <= len2)) (PreH18 : ((-(len1 + i )) <= count)) (PreH19 : (count <= (len1 + i ))) (PreH20 : (count = (paren_level_upto ((len1 + i )) ((app (l1) (l2)))))) (PreH21 : (can = (paren_good_prefix_flag ((len1 + i )) ((app (l1) (l2)))))) ,
+  (0 = (paren_good_prefix_flag ((len1 + (i + 1 ) )) ((app (l1) (l2)))))
+.
+
+Definition p119_match_parens_entail_wit_4_3_split_goal_2 := 
+forall (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z)) (can: Z) (count: Z) (i: Z) (PreH1 : (count < 0)) (PreH2 : ((Znth i (app (l2) ((cons (0) ((@nil Z))))) 0) <> 41)) (PreH3 : ((Znth i (app (l2) ((cons (0) ((@nil Z))))) 0) <> 40)) (PreH4 : (0 <= (len1 + 1 ))) (PreH5 : (i < len2)) (PreH6 : (0 <= len1)) (PreH7 : (len1 < INT_MAX)) (PreH8 : (0 <= len2)) (PreH9 : (len2 < INT_MAX)) (PreH10 : ((len1 + len2 ) < INT_MAX)) (PreH11 : ((Zlength (l1)) = len1)) (PreH12 : ((Zlength (l2)) = len2)) (PreH13 : (problem_119_pre l1 l2 )) (PreH14 : (ascii_range l1 )) (PreH15 : (ascii_range l2 )) (PreH16 : (0 <= i)) (PreH17 : (i <= len2)) (PreH18 : ((-(len1 + i )) <= count)) (PreH19 : (count <= (len1 + i ))) (PreH20 : (count = (paren_level_upto ((len1 + i )) ((app (l1) (l2)))))) (PreH21 : (can = (paren_good_prefix_flag ((len1 + i )) ((app (l1) (l2)))))) ,
+  (count = (paren_level_upto ((len1 + (i + 1 ) )) ((app (l1) (l2)))))
 .
 
 Definition p119_match_parens_entail_wit_4_4 := 
-forall (s2_pre: Z) (s1_pre: Z) (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z)) (can: Z) (count: Z) (i: Z) ,
-  “ (count >= 0) ” 
-  &&  “ ((Znth i (app (l2) ((cons (0) (nil)))) 0) <> 41) ” 
-  &&  “ ((Znth i (app (l2) ((cons (0) (nil)))) 0) <> 40) ” 
-  &&  “ (0 <= (len1 + 1 )) ” 
-  &&  “ (i < len2) ” 
-  &&  “ (0 <= len1) ” 
-  &&  “ (len1 < INT_MAX) ” 
-  &&  “ (0 <= len2) ” 
-  &&  “ (len2 < INT_MAX) ” 
-  &&  “ ((len1 + len2 ) < INT_MAX) ” 
-  &&  “ ((Zlength (l1)) = len1) ” 
-  &&  “ ((Zlength (l2)) = len2) ” 
-  &&  “ (problem_119_pre l1 l2 ) ” 
-  &&  “ (ascii_range l1 ) ” 
-  &&  “ (ascii_range l2 ) ” 
-  &&  “ (0 <= i) ” 
-  &&  “ (i <= len2) ” 
-  &&  “ ((-(len1 + i )) <= count) ” 
-  &&  “ (count <= (len1 + i )) ” 
-  &&  “ (count = (paren_level_upto ((len1 + i )) ((app (l1) (l2))))) ” 
-  &&  “ (can = (paren_good_prefix_flag ((len1 + i )) ((app (l1) (l2))))) ”
-  &&  (CharArray.full s2_pre (len2 + 1 ) (app (l2) ((cons (0) (nil)))) )
-  **  (CharArray.full s1_pre (len1 + 1 ) (app (l1) ((cons (0) (nil)))) )
-|--
-  “ (0 <= len1) ” 
-  &&  “ (len1 < INT_MAX) ” 
-  &&  “ (0 <= len2) ” 
-  &&  “ (len2 < INT_MAX) ” 
-  &&  “ ((len1 + len2 ) < INT_MAX) ” 
-  &&  “ ((Zlength (l1)) = len1) ” 
-  &&  “ ((Zlength (l2)) = len2) ” 
-  &&  “ (problem_119_pre l1 l2 ) ” 
-  &&  “ (ascii_range l1 ) ” 
-  &&  “ (ascii_range l2 ) ” 
-  &&  “ (0 <= (i + 1 )) ” 
-  &&  “ ((i + 1 ) <= len2) ” 
-  &&  “ ((-(len1 + (i + 1 ) )) <= count) ” 
-  &&  “ (count <= (len1 + (i + 1 ) )) ” 
-  &&  “ (count = (paren_level_upto ((len1 + (i + 1 ) )) ((app (l1) (l2))))) ” 
-  &&  “ (can = (paren_good_prefix_flag ((len1 + (i + 1 ) )) ((app (l1) (l2))))) ”
-  &&  (CharArray.full s1_pre (len1 + 1 ) (app (l1) ((cons (0) (nil)))) )
-  **  (CharArray.full s2_pre (len2 + 1 ) (app (l2) ((cons (0) (nil)))) )
-.
-
-Definition p119_match_parens_entail_wit_4_5 := 
-forall (s2_pre: Z) (s1_pre: Z) (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z)) (can: Z) (count: Z) (i: Z) ,
-  “ ((count - 1 ) >= 0) ” 
-  &&  “ ((Znth i (app (l2) ((cons (0) (nil)))) 0) = 41) ” 
-  &&  “ ((Znth i (app (l2) ((cons (0) (nil)))) 0) <> 40) ” 
-  &&  “ (0 <= (len1 + 1 )) ” 
-  &&  “ (i < len2) ” 
-  &&  “ (0 <= len1) ” 
-  &&  “ (len1 < INT_MAX) ” 
-  &&  “ (0 <= len2) ” 
-  &&  “ (len2 < INT_MAX) ” 
-  &&  “ ((len1 + len2 ) < INT_MAX) ” 
-  &&  “ ((Zlength (l1)) = len1) ” 
-  &&  “ ((Zlength (l2)) = len2) ” 
-  &&  “ (problem_119_pre l1 l2 ) ” 
-  &&  “ (ascii_range l1 ) ” 
-  &&  “ (ascii_range l2 ) ” 
-  &&  “ (0 <= i) ” 
-  &&  “ (i <= len2) ” 
-  &&  “ ((-(len1 + i )) <= count) ” 
-  &&  “ (count <= (len1 + i )) ” 
-  &&  “ (count = (paren_level_upto ((len1 + i )) ((app (l1) (l2))))) ” 
-  &&  “ (can = (paren_good_prefix_flag ((len1 + i )) ((app (l1) (l2))))) ”
-  &&  (CharArray.full s2_pre (len2 + 1 ) (app (l2) ((cons (0) (nil)))) )
-  **  (CharArray.full s1_pre (len1 + 1 ) (app (l1) ((cons (0) (nil)))) )
-|--
-  “ (0 <= len1) ” 
-  &&  “ (len1 < INT_MAX) ” 
-  &&  “ (0 <= len2) ” 
-  &&  “ (len2 < INT_MAX) ” 
-  &&  “ ((len1 + len2 ) < INT_MAX) ” 
-  &&  “ ((Zlength (l1)) = len1) ” 
-  &&  “ ((Zlength (l2)) = len2) ” 
-  &&  “ (problem_119_pre l1 l2 ) ” 
-  &&  “ (ascii_range l1 ) ” 
-  &&  “ (ascii_range l2 ) ” 
-  &&  “ (0 <= (i + 1 )) ” 
-  &&  “ ((i + 1 ) <= len2) ” 
-  &&  “ ((-(len1 + (i + 1 ) )) <= (count - 1 )) ” 
-  &&  “ ((count - 1 ) <= (len1 + (i + 1 ) )) ” 
-  &&  “ ((count - 1 ) = (paren_level_upto ((len1 + (i + 1 ) )) ((app (l1) (l2))))) ” 
-  &&  “ (can = (paren_good_prefix_flag ((len1 + (i + 1 ) )) ((app (l1) (l2))))) ”
-  &&  (CharArray.full s1_pre (len1 + 1 ) (app (l1) ((cons (0) (nil)))) )
-  **  (CharArray.full s2_pre (len2 + 1 ) (app (l2) ((cons (0) (nil)))) )
-.
-
-Definition p119_match_parens_entail_wit_4_6 := 
-forall (s2_pre: Z) (s1_pre: Z) (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z)) (can: Z) (count: Z) (i: Z) ,
-  “ ((count + 1 ) >= 0) ” 
-  &&  “ ((Znth i (app (l2) ((cons (0) (nil)))) 0) = 40) ” 
-  &&  “ (0 <= (len1 + 1 )) ” 
-  &&  “ (i < len2) ” 
-  &&  “ (0 <= len1) ” 
-  &&  “ (len1 < INT_MAX) ” 
-  &&  “ (0 <= len2) ” 
-  &&  “ (len2 < INT_MAX) ” 
-  &&  “ ((len1 + len2 ) < INT_MAX) ” 
-  &&  “ ((Zlength (l1)) = len1) ” 
-  &&  “ ((Zlength (l2)) = len2) ” 
-  &&  “ (problem_119_pre l1 l2 ) ” 
-  &&  “ (ascii_range l1 ) ” 
-  &&  “ (ascii_range l2 ) ” 
-  &&  “ (0 <= i) ” 
-  &&  “ (i <= len2) ” 
-  &&  “ ((-(len1 + i )) <= count) ” 
-  &&  “ (count <= (len1 + i )) ” 
-  &&  “ (count = (paren_level_upto ((len1 + i )) ((app (l1) (l2))))) ” 
-  &&  “ (can = (paren_good_prefix_flag ((len1 + i )) ((app (l1) (l2))))) ”
-  &&  (CharArray.full s2_pre (len2 + 1 ) (app (l2) ((cons (0) (nil)))) )
-  **  (CharArray.full s1_pre (len1 + 1 ) (app (l1) ((cons (0) (nil)))) )
+(
+forall (s2_pre: Z) (s1_pre: Z) (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z)) (can: Z) (count: Z) (i: Z) (PreH1 : ((count + 1 ) >= 0)) (PreH2 : ((Znth i (app (l2) ((cons (0) ((@nil Z))))) 0) = 40)) (PreH3 : (0 <= (len1 + 1 ))) (PreH4 : (i < len2)) (PreH5 : (0 <= len1)) (PreH6 : (len1 < INT_MAX)) (PreH7 : (0 <= len2)) (PreH8 : (len2 < INT_MAX)) (PreH9 : ((len1 + len2 ) < INT_MAX)) (PreH10 : ((Zlength (l1)) = len1)) (PreH11 : ((Zlength (l2)) = len2)) (PreH12 : (problem_119_pre l1 l2 )) (PreH13 : (ascii_range l1 )) (PreH14 : (ascii_range l2 )) (PreH15 : (0 <= i)) (PreH16 : (i <= len2)) (PreH17 : ((-(len1 + i )) <= count)) (PreH18 : (count <= (len1 + i ))) (PreH19 : (count = (paren_level_upto ((len1 + i )) ((app (l1) (l2)))))) (PreH20 : (can = (paren_good_prefix_flag ((len1 + i )) ((app (l1) (l2)))))) ,
+  (CharArray.full s2_pre (len2 + 1 ) (app (l2) ((cons (0) ((@nil Z))))) )
+  **  (CharArray.full s1_pre (len1 + 1 ) (app (l1) ((cons (0) ((@nil Z))))) )
 |--
   “ (0 <= len1) ” 
   &&  “ (len1 < INT_MAX) ” 
@@ -3810,16 +1921,35 @@ forall (s2_pre: Z) (s1_pre: Z) (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z
   &&  “ ((count + 1 ) <= (len1 + (i + 1 ) )) ” 
   &&  “ ((count + 1 ) = (paren_level_upto ((len1 + (i + 1 ) )) ((app (l1) (l2))))) ” 
   &&  “ (can = (paren_good_prefix_flag ((len1 + (i + 1 ) )) ((app (l1) (l2))))) ”
-  &&  (CharArray.full s1_pre (len1 + 1 ) (app (l1) ((cons (0) (nil)))) )
-  **  (CharArray.full s2_pre (len2 + 1 ) (app (l2) ((cons (0) (nil)))) )
+  &&  (CharArray.full s1_pre (len1 + 1 ) (app (l1) ((cons (0) ((@nil Z))))) )
+  **  (CharArray.full s2_pre (len2 + 1 ) (app (l2) ((cons (0) ((@nil Z))))) )
+) \/
+(
+forall (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z)) (can: Z) (count: Z) (i: Z) (PreH1 : ((count + 1 ) >= 0)) (PreH2 : ((Znth i (app (l2) ((cons (0) ((@nil Z))))) 0) = 40)) (PreH3 : (0 <= (len1 + 1 ))) (PreH4 : (i < len2)) (PreH5 : (0 <= len1)) (PreH6 : (len1 < INT_MAX)) (PreH7 : (0 <= len2)) (PreH8 : (len2 < INT_MAX)) (PreH9 : ((len1 + len2 ) < INT_MAX)) (PreH10 : ((Zlength (l1)) = len1)) (PreH11 : ((Zlength (l2)) = len2)) (PreH12 : (problem_119_pre l1 l2 )) (PreH13 : (ascii_range l1 )) (PreH14 : (ascii_range l2 )) (PreH15 : (0 <= i)) (PreH16 : (i <= len2)) (PreH17 : ((-(len1 + i )) <= count)) (PreH18 : (count <= (len1 + i ))) (PreH19 : (count = (paren_level_upto ((len1 + i )) ((app (l1) (l2)))))) (PreH20 : (can = (paren_good_prefix_flag ((len1 + i )) ((app (l1) (l2)))))) ,
+  TT && emp 
+|--
+  “ (can = (paren_good_prefix_flag ((len1 + (i + 1 ) )) ((app (l1) (l2))))) ” 
+  &&  “ ((count + 1 ) = (paren_level_upto ((len1 + (i + 1 ) )) ((app (l1) (l2))))) ”
+  &&  emp
+).
+
+Definition p119_match_parens_entail_wit_4_4_split_goal_1 := 
+forall (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z)) (can: Z) (count: Z) (i: Z) (PreH1 : ((count + 1 ) >= 0)) (PreH2 : ((Znth i (app (l2) ((cons (0) ((@nil Z))))) 0) = 40)) (PreH3 : (0 <= (len1 + 1 ))) (PreH4 : (i < len2)) (PreH5 : (0 <= len1)) (PreH6 : (len1 < INT_MAX)) (PreH7 : (0 <= len2)) (PreH8 : (len2 < INT_MAX)) (PreH9 : ((len1 + len2 ) < INT_MAX)) (PreH10 : ((Zlength (l1)) = len1)) (PreH11 : ((Zlength (l2)) = len2)) (PreH12 : (problem_119_pre l1 l2 )) (PreH13 : (ascii_range l1 )) (PreH14 : (ascii_range l2 )) (PreH15 : (0 <= i)) (PreH16 : (i <= len2)) (PreH17 : ((-(len1 + i )) <= count)) (PreH18 : (count <= (len1 + i ))) (PreH19 : (count = (paren_level_upto ((len1 + i )) ((app (l1) (l2)))))) (PreH20 : (can = (paren_good_prefix_flag ((len1 + i )) ((app (l1) (l2)))))) ,
+  (can = (paren_good_prefix_flag ((len1 + (i + 1 ) )) ((app (l1) (l2)))))
 .
 
-Definition p119_match_parens_entail_wit_5 := 
-forall (s2_pre: Z) (s1_pre: Z) (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z)) (can: Z) (count: Z) (i: Z) ,
-  “ (can <> 1) ” 
-  &&  “ (count = 0) ” 
-  &&  “ (i >= len2) ” 
-  &&  “ (0 <= len1) ” 
+Definition p119_match_parens_entail_wit_4_4_split_goal_2 := 
+forall (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z)) (can: Z) (count: Z) (i: Z) (PreH1 : ((count + 1 ) >= 0)) (PreH2 : ((Znth i (app (l2) ((cons (0) ((@nil Z))))) 0) = 40)) (PreH3 : (0 <= (len1 + 1 ))) (PreH4 : (i < len2)) (PreH5 : (0 <= len1)) (PreH6 : (len1 < INT_MAX)) (PreH7 : (0 <= len2)) (PreH8 : (len2 < INT_MAX)) (PreH9 : ((len1 + len2 ) < INT_MAX)) (PreH10 : ((Zlength (l1)) = len1)) (PreH11 : ((Zlength (l2)) = len2)) (PreH12 : (problem_119_pre l1 l2 )) (PreH13 : (ascii_range l1 )) (PreH14 : (ascii_range l2 )) (PreH15 : (0 <= i)) (PreH16 : (i <= len2)) (PreH17 : ((-(len1 + i )) <= count)) (PreH18 : (count <= (len1 + i ))) (PreH19 : (count = (paren_level_upto ((len1 + i )) ((app (l1) (l2)))))) (PreH20 : (can = (paren_good_prefix_flag ((len1 + i )) ((app (l1) (l2)))))) ,
+  ((count + 1 ) = (paren_level_upto ((len1 + (i + 1 ) )) ((app (l1) (l2)))))
+.
+
+Definition p119_match_parens_entail_wit_4_5 := 
+(
+forall (s2_pre: Z) (s1_pre: Z) (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z)) (can: Z) (count: Z) (i: Z) (PreH1 : ((count - 1 ) >= 0)) (PreH2 : ((Znth i (app (l2) ((cons (0) ((@nil Z))))) 0) = 41)) (PreH3 : ((Znth i (app (l2) ((cons (0) ((@nil Z))))) 0) <> 40)) (PreH4 : (0 <= (len1 + 1 ))) (PreH5 : (i < len2)) (PreH6 : (0 <= len1)) (PreH7 : (len1 < INT_MAX)) (PreH8 : (0 <= len2)) (PreH9 : (len2 < INT_MAX)) (PreH10 : ((len1 + len2 ) < INT_MAX)) (PreH11 : ((Zlength (l1)) = len1)) (PreH12 : ((Zlength (l2)) = len2)) (PreH13 : (problem_119_pre l1 l2 )) (PreH14 : (ascii_range l1 )) (PreH15 : (ascii_range l2 )) (PreH16 : (0 <= i)) (PreH17 : (i <= len2)) (PreH18 : ((-(len1 + i )) <= count)) (PreH19 : (count <= (len1 + i ))) (PreH20 : (count = (paren_level_upto ((len1 + i )) ((app (l1) (l2)))))) (PreH21 : (can = (paren_good_prefix_flag ((len1 + i )) ((app (l1) (l2)))))) ,
+  (CharArray.full s2_pre (len2 + 1 ) (app (l2) ((cons (0) ((@nil Z))))) )
+  **  (CharArray.full s1_pre (len1 + 1 ) (app (l1) ((cons (0) ((@nil Z))))) )
+|--
+  “ (0 <= len1) ” 
   &&  “ (len1 < INT_MAX) ” 
   &&  “ (0 <= len2) ” 
   &&  “ (len2 < INT_MAX) ” 
@@ -3829,14 +1959,83 @@ forall (s2_pre: Z) (s1_pre: Z) (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z
   &&  “ (problem_119_pre l1 l2 ) ” 
   &&  “ (ascii_range l1 ) ” 
   &&  “ (ascii_range l2 ) ” 
-  &&  “ (0 <= i) ” 
-  &&  “ (i <= len2) ” 
-  &&  “ ((-(len1 + i )) <= count) ” 
-  &&  “ (count <= (len1 + i )) ” 
-  &&  “ (count = (paren_level_upto ((len1 + i )) ((app (l1) (l2))))) ” 
-  &&  “ (can = (paren_good_prefix_flag ((len1 + i )) ((app (l1) (l2))))) ”
-  &&  (CharArray.full s1_pre (len1 + 1 ) (app (l1) ((cons (0) (nil)))) )
-  **  (CharArray.full s2_pre (len2 + 1 ) (app (l2) ((cons (0) (nil)))) )
+  &&  “ (0 <= (i + 1 )) ” 
+  &&  “ ((i + 1 ) <= len2) ” 
+  &&  “ ((-(len1 + (i + 1 ) )) <= (count - 1 )) ” 
+  &&  “ ((count - 1 ) <= (len1 + (i + 1 ) )) ” 
+  &&  “ ((count - 1 ) = (paren_level_upto ((len1 + (i + 1 ) )) ((app (l1) (l2))))) ” 
+  &&  “ (can = (paren_good_prefix_flag ((len1 + (i + 1 ) )) ((app (l1) (l2))))) ”
+  &&  (CharArray.full s1_pre (len1 + 1 ) (app (l1) ((cons (0) ((@nil Z))))) )
+  **  (CharArray.full s2_pre (len2 + 1 ) (app (l2) ((cons (0) ((@nil Z))))) )
+) \/
+(
+forall (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z)) (can: Z) (count: Z) (i: Z) (PreH1 : ((count - 1 ) >= 0)) (PreH2 : ((Znth i (app (l2) ((cons (0) ((@nil Z))))) 0) = 41)) (PreH3 : ((Znth i (app (l2) ((cons (0) ((@nil Z))))) 0) <> 40)) (PreH4 : (0 <= (len1 + 1 ))) (PreH5 : (i < len2)) (PreH6 : (0 <= len1)) (PreH7 : (len1 < INT_MAX)) (PreH8 : (0 <= len2)) (PreH9 : (len2 < INT_MAX)) (PreH10 : ((len1 + len2 ) < INT_MAX)) (PreH11 : ((Zlength (l1)) = len1)) (PreH12 : ((Zlength (l2)) = len2)) (PreH13 : (problem_119_pre l1 l2 )) (PreH14 : (ascii_range l1 )) (PreH15 : (ascii_range l2 )) (PreH16 : (0 <= i)) (PreH17 : (i <= len2)) (PreH18 : ((-(len1 + i )) <= count)) (PreH19 : (count <= (len1 + i ))) (PreH20 : (count = (paren_level_upto ((len1 + i )) ((app (l1) (l2)))))) (PreH21 : (can = (paren_good_prefix_flag ((len1 + i )) ((app (l1) (l2)))))) ,
+  TT && emp 
+|--
+  “ (can = (paren_good_prefix_flag ((len1 + (i + 1 ) )) ((app (l1) (l2))))) ” 
+  &&  “ ((count - 1 ) = (paren_level_upto ((len1 + (i + 1 ) )) ((app (l1) (l2))))) ”
+  &&  emp
+).
+
+Definition p119_match_parens_entail_wit_4_5_split_goal_1 := 
+forall (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z)) (can: Z) (count: Z) (i: Z) (PreH1 : ((count - 1 ) >= 0)) (PreH2 : ((Znth i (app (l2) ((cons (0) ((@nil Z))))) 0) = 41)) (PreH3 : ((Znth i (app (l2) ((cons (0) ((@nil Z))))) 0) <> 40)) (PreH4 : (0 <= (len1 + 1 ))) (PreH5 : (i < len2)) (PreH6 : (0 <= len1)) (PreH7 : (len1 < INT_MAX)) (PreH8 : (0 <= len2)) (PreH9 : (len2 < INT_MAX)) (PreH10 : ((len1 + len2 ) < INT_MAX)) (PreH11 : ((Zlength (l1)) = len1)) (PreH12 : ((Zlength (l2)) = len2)) (PreH13 : (problem_119_pre l1 l2 )) (PreH14 : (ascii_range l1 )) (PreH15 : (ascii_range l2 )) (PreH16 : (0 <= i)) (PreH17 : (i <= len2)) (PreH18 : ((-(len1 + i )) <= count)) (PreH19 : (count <= (len1 + i ))) (PreH20 : (count = (paren_level_upto ((len1 + i )) ((app (l1) (l2)))))) (PreH21 : (can = (paren_good_prefix_flag ((len1 + i )) ((app (l1) (l2)))))) ,
+  (can = (paren_good_prefix_flag ((len1 + (i + 1 ) )) ((app (l1) (l2)))))
+.
+
+Definition p119_match_parens_entail_wit_4_5_split_goal_2 := 
+forall (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z)) (can: Z) (count: Z) (i: Z) (PreH1 : ((count - 1 ) >= 0)) (PreH2 : ((Znth i (app (l2) ((cons (0) ((@nil Z))))) 0) = 41)) (PreH3 : ((Znth i (app (l2) ((cons (0) ((@nil Z))))) 0) <> 40)) (PreH4 : (0 <= (len1 + 1 ))) (PreH5 : (i < len2)) (PreH6 : (0 <= len1)) (PreH7 : (len1 < INT_MAX)) (PreH8 : (0 <= len2)) (PreH9 : (len2 < INT_MAX)) (PreH10 : ((len1 + len2 ) < INT_MAX)) (PreH11 : ((Zlength (l1)) = len1)) (PreH12 : ((Zlength (l2)) = len2)) (PreH13 : (problem_119_pre l1 l2 )) (PreH14 : (ascii_range l1 )) (PreH15 : (ascii_range l2 )) (PreH16 : (0 <= i)) (PreH17 : (i <= len2)) (PreH18 : ((-(len1 + i )) <= count)) (PreH19 : (count <= (len1 + i ))) (PreH20 : (count = (paren_level_upto ((len1 + i )) ((app (l1) (l2)))))) (PreH21 : (can = (paren_good_prefix_flag ((len1 + i )) ((app (l1) (l2)))))) ,
+  ((count - 1 ) = (paren_level_upto ((len1 + (i + 1 ) )) ((app (l1) (l2)))))
+.
+
+Definition p119_match_parens_entail_wit_4_6 := 
+(
+forall (s2_pre: Z) (s1_pre: Z) (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z)) (can: Z) (count: Z) (i: Z) (PreH1 : (count >= 0)) (PreH2 : ((Znth i (app (l2) ((cons (0) ((@nil Z))))) 0) <> 41)) (PreH3 : ((Znth i (app (l2) ((cons (0) ((@nil Z))))) 0) <> 40)) (PreH4 : (0 <= (len1 + 1 ))) (PreH5 : (i < len2)) (PreH6 : (0 <= len1)) (PreH7 : (len1 < INT_MAX)) (PreH8 : (0 <= len2)) (PreH9 : (len2 < INT_MAX)) (PreH10 : ((len1 + len2 ) < INT_MAX)) (PreH11 : ((Zlength (l1)) = len1)) (PreH12 : ((Zlength (l2)) = len2)) (PreH13 : (problem_119_pre l1 l2 )) (PreH14 : (ascii_range l1 )) (PreH15 : (ascii_range l2 )) (PreH16 : (0 <= i)) (PreH17 : (i <= len2)) (PreH18 : ((-(len1 + i )) <= count)) (PreH19 : (count <= (len1 + i ))) (PreH20 : (count = (paren_level_upto ((len1 + i )) ((app (l1) (l2)))))) (PreH21 : (can = (paren_good_prefix_flag ((len1 + i )) ((app (l1) (l2)))))) ,
+  (CharArray.full s2_pre (len2 + 1 ) (app (l2) ((cons (0) ((@nil Z))))) )
+  **  (CharArray.full s1_pre (len1 + 1 ) (app (l1) ((cons (0) ((@nil Z))))) )
+|--
+  “ (0 <= len1) ” 
+  &&  “ (len1 < INT_MAX) ” 
+  &&  “ (0 <= len2) ” 
+  &&  “ (len2 < INT_MAX) ” 
+  &&  “ ((len1 + len2 ) < INT_MAX) ” 
+  &&  “ ((Zlength (l1)) = len1) ” 
+  &&  “ ((Zlength (l2)) = len2) ” 
+  &&  “ (problem_119_pre l1 l2 ) ” 
+  &&  “ (ascii_range l1 ) ” 
+  &&  “ (ascii_range l2 ) ” 
+  &&  “ (0 <= (i + 1 )) ” 
+  &&  “ ((i + 1 ) <= len2) ” 
+  &&  “ ((-(len1 + (i + 1 ) )) <= count) ” 
+  &&  “ (count <= (len1 + (i + 1 ) )) ” 
+  &&  “ (count = (paren_level_upto ((len1 + (i + 1 ) )) ((app (l1) (l2))))) ” 
+  &&  “ (can = (paren_good_prefix_flag ((len1 + (i + 1 ) )) ((app (l1) (l2))))) ”
+  &&  (CharArray.full s1_pre (len1 + 1 ) (app (l1) ((cons (0) ((@nil Z))))) )
+  **  (CharArray.full s2_pre (len2 + 1 ) (app (l2) ((cons (0) ((@nil Z))))) )
+) \/
+(
+forall (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z)) (can: Z) (count: Z) (i: Z) (PreH1 : (count >= 0)) (PreH2 : ((Znth i (app (l2) ((cons (0) ((@nil Z))))) 0) <> 41)) (PreH3 : ((Znth i (app (l2) ((cons (0) ((@nil Z))))) 0) <> 40)) (PreH4 : (0 <= (len1 + 1 ))) (PreH5 : (i < len2)) (PreH6 : (0 <= len1)) (PreH7 : (len1 < INT_MAX)) (PreH8 : (0 <= len2)) (PreH9 : (len2 < INT_MAX)) (PreH10 : ((len1 + len2 ) < INT_MAX)) (PreH11 : ((Zlength (l1)) = len1)) (PreH12 : ((Zlength (l2)) = len2)) (PreH13 : (problem_119_pre l1 l2 )) (PreH14 : (ascii_range l1 )) (PreH15 : (ascii_range l2 )) (PreH16 : (0 <= i)) (PreH17 : (i <= len2)) (PreH18 : ((-(len1 + i )) <= count)) (PreH19 : (count <= (len1 + i ))) (PreH20 : (count = (paren_level_upto ((len1 + i )) ((app (l1) (l2)))))) (PreH21 : (can = (paren_good_prefix_flag ((len1 + i )) ((app (l1) (l2)))))) ,
+  TT && emp 
+|--
+  “ (can = (paren_good_prefix_flag ((len1 + (i + 1 ) )) ((app (l1) (l2))))) ” 
+  &&  “ (count = (paren_level_upto ((len1 + (i + 1 ) )) ((app (l1) (l2))))) ”
+  &&  emp
+).
+
+Definition p119_match_parens_entail_wit_4_6_split_goal_1 := 
+forall (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z)) (can: Z) (count: Z) (i: Z) (PreH1 : (count >= 0)) (PreH2 : ((Znth i (app (l2) ((cons (0) ((@nil Z))))) 0) <> 41)) (PreH3 : ((Znth i (app (l2) ((cons (0) ((@nil Z))))) 0) <> 40)) (PreH4 : (0 <= (len1 + 1 ))) (PreH5 : (i < len2)) (PreH6 : (0 <= len1)) (PreH7 : (len1 < INT_MAX)) (PreH8 : (0 <= len2)) (PreH9 : (len2 < INT_MAX)) (PreH10 : ((len1 + len2 ) < INT_MAX)) (PreH11 : ((Zlength (l1)) = len1)) (PreH12 : ((Zlength (l2)) = len2)) (PreH13 : (problem_119_pre l1 l2 )) (PreH14 : (ascii_range l1 )) (PreH15 : (ascii_range l2 )) (PreH16 : (0 <= i)) (PreH17 : (i <= len2)) (PreH18 : ((-(len1 + i )) <= count)) (PreH19 : (count <= (len1 + i ))) (PreH20 : (count = (paren_level_upto ((len1 + i )) ((app (l1) (l2)))))) (PreH21 : (can = (paren_good_prefix_flag ((len1 + i )) ((app (l1) (l2)))))) ,
+  (can = (paren_good_prefix_flag ((len1 + (i + 1 ) )) ((app (l1) (l2)))))
+.
+
+Definition p119_match_parens_entail_wit_4_6_split_goal_2 := 
+forall (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z)) (can: Z) (count: Z) (i: Z) (PreH1 : (count >= 0)) (PreH2 : ((Znth i (app (l2) ((cons (0) ((@nil Z))))) 0) <> 41)) (PreH3 : ((Znth i (app (l2) ((cons (0) ((@nil Z))))) 0) <> 40)) (PreH4 : (0 <= (len1 + 1 ))) (PreH5 : (i < len2)) (PreH6 : (0 <= len1)) (PreH7 : (len1 < INT_MAX)) (PreH8 : (0 <= len2)) (PreH9 : (len2 < INT_MAX)) (PreH10 : ((len1 + len2 ) < INT_MAX)) (PreH11 : ((Zlength (l1)) = len1)) (PreH12 : ((Zlength (l2)) = len2)) (PreH13 : (problem_119_pre l1 l2 )) (PreH14 : (ascii_range l1 )) (PreH15 : (ascii_range l2 )) (PreH16 : (0 <= i)) (PreH17 : (i <= len2)) (PreH18 : ((-(len1 + i )) <= count)) (PreH19 : (count <= (len1 + i ))) (PreH20 : (count = (paren_level_upto ((len1 + i )) ((app (l1) (l2)))))) (PreH21 : (can = (paren_good_prefix_flag ((len1 + i )) ((app (l1) (l2)))))) ,
+  (count = (paren_level_upto ((len1 + (i + 1 ) )) ((app (l1) (l2)))))
+.
+
+Definition p119_match_parens_entail_wit_5 := 
+(
+forall (s2_pre: Z) (s1_pre: Z) (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z)) (can: Z) (count: Z) (i: Z) (PreH1 : (can <> 1)) (PreH2 : (count = 0)) (PreH3 : (i >= len2)) (PreH4 : (0 <= len1)) (PreH5 : (len1 < INT_MAX)) (PreH6 : (0 <= len2)) (PreH7 : (len2 < INT_MAX)) (PreH8 : ((len1 + len2 ) < INT_MAX)) (PreH9 : ((Zlength (l1)) = len1)) (PreH10 : ((Zlength (l2)) = len2)) (PreH11 : (problem_119_pre l1 l2 )) (PreH12 : (ascii_range l1 )) (PreH13 : (ascii_range l2 )) (PreH14 : (0 <= i)) (PreH15 : (i <= len2)) (PreH16 : ((-(len1 + i )) <= count)) (PreH17 : (count <= (len1 + i ))) (PreH18 : (count = (paren_level_upto ((len1 + i )) ((app (l1) (l2)))))) (PreH19 : (can = (paren_good_prefix_flag ((len1 + i )) ((app (l1) (l2)))))) ,
+  (CharArray.full s1_pre (len1 + 1 ) (app (l1) ((cons (0) ((@nil Z))))) )
+  **  (CharArray.full s2_pre (len2 + 1 ) (app (l2) ((cons (0) ((@nil Z))))) )
 |--
   “ (0 <= len1) ” 
   &&  “ (len1 < INT_MAX) ” 
@@ -3853,29 +2052,39 @@ forall (s2_pre: Z) (s1_pre: Z) (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z
   &&  “ (i = len2) ” 
   &&  “ ((paren_level_upto ((len1 + len2 )) ((app (l1) (l2)))) = 0) ” 
   &&  “ ((paren_good_prefix_flag ((len1 + len2 )) ((app (l1) (l2)))) = 0) ”
-  &&  (CharArray.full s1_pre (len1 + 1 ) (app (l1) ((cons (0) (nil)))) )
-  **  (CharArray.full s2_pre (len2 + 1 ) (app (l2) ((cons (0) (nil)))) )
+  &&  (CharArray.full s1_pre (len1 + 1 ) (app (l1) ((cons (0) ((@nil Z))))) )
+  **  (CharArray.full s2_pre (len2 + 1 ) (app (l2) ((cons (0) ((@nil Z))))) )
+) \/
+(
+forall (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z)) (can: Z) (count: Z) (i: Z) (PreH1 : (can <> 1)) (PreH2 : (count = 0)) (PreH3 : (i >= len2)) (PreH4 : (0 <= len1)) (PreH5 : (len1 < INT_MAX)) (PreH6 : (0 <= len2)) (PreH7 : (len2 < INT_MAX)) (PreH8 : ((len1 + len2 ) < INT_MAX)) (PreH9 : ((Zlength (l1)) = len1)) (PreH10 : ((Zlength (l2)) = len2)) (PreH11 : (problem_119_pre l1 l2 )) (PreH12 : (ascii_range l1 )) (PreH13 : (ascii_range l2 )) (PreH14 : (0 <= i)) (PreH15 : (i <= len2)) (PreH16 : ((-(len1 + i )) <= count)) (PreH17 : (count <= (len1 + i ))) (PreH18 : (count = (paren_level_upto ((len1 + i )) ((app (l1) (l2)))))) (PreH19 : (can = (paren_good_prefix_flag ((len1 + i )) ((app (l1) (l2)))))) ,
+  TT && emp 
+|--
+  “ ((paren_good_prefix_flag ((len1 + len2 )) ((app (l1) (l2)))) = 0) ” 
+  &&  “ ((paren_level_upto ((len1 + len2 )) ((app (l1) (l2)))) = 0) ” 
+  &&  “ (can = 0) ”
+  &&  emp
+).
+
+Definition p119_match_parens_entail_wit_5_split_goal_1 := 
+forall (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z)) (can: Z) (count: Z) (i: Z) (PreH1 : (can <> 1)) (PreH2 : (count = 0)) (PreH3 : (i >= len2)) (PreH4 : (0 <= len1)) (PreH5 : (len1 < INT_MAX)) (PreH6 : (0 <= len2)) (PreH7 : (len2 < INT_MAX)) (PreH8 : ((len1 + len2 ) < INT_MAX)) (PreH9 : ((Zlength (l1)) = len1)) (PreH10 : ((Zlength (l2)) = len2)) (PreH11 : (problem_119_pre l1 l2 )) (PreH12 : (ascii_range l1 )) (PreH13 : (ascii_range l2 )) (PreH14 : (0 <= i)) (PreH15 : (i <= len2)) (PreH16 : ((-(len1 + i )) <= count)) (PreH17 : (count <= (len1 + i ))) (PreH18 : (count = (paren_level_upto ((len1 + i )) ((app (l1) (l2)))))) (PreH19 : (can = (paren_good_prefix_flag ((len1 + i )) ((app (l1) (l2)))))) ,
+  ((paren_good_prefix_flag ((len1 + len2 )) ((app (l1) (l2)))) = 0)
+.
+
+Definition p119_match_parens_entail_wit_5_split_goal_2 := 
+forall (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z)) (can: Z) (count: Z) (i: Z) (PreH1 : (can <> 1)) (PreH2 : (count = 0)) (PreH3 : (i >= len2)) (PreH4 : (0 <= len1)) (PreH5 : (len1 < INT_MAX)) (PreH6 : (0 <= len2)) (PreH7 : (len2 < INT_MAX)) (PreH8 : ((len1 + len2 ) < INT_MAX)) (PreH9 : ((Zlength (l1)) = len1)) (PreH10 : ((Zlength (l2)) = len2)) (PreH11 : (problem_119_pre l1 l2 )) (PreH12 : (ascii_range l1 )) (PreH13 : (ascii_range l2 )) (PreH14 : (0 <= i)) (PreH15 : (i <= len2)) (PreH16 : ((-(len1 + i )) <= count)) (PreH17 : (count <= (len1 + i ))) (PreH18 : (count = (paren_level_upto ((len1 + i )) ((app (l1) (l2)))))) (PreH19 : (can = (paren_good_prefix_flag ((len1 + i )) ((app (l1) (l2)))))) ,
+  ((paren_level_upto ((len1 + len2 )) ((app (l1) (l2)))) = 0)
+.
+
+Definition p119_match_parens_entail_wit_5_split_goal_3 := 
+forall (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z)) (can: Z) (count: Z) (i: Z) (PreH1 : (can <> 1)) (PreH2 : (count = 0)) (PreH3 : (i >= len2)) (PreH4 : (0 <= len1)) (PreH5 : (len1 < INT_MAX)) (PreH6 : (0 <= len2)) (PreH7 : (len2 < INT_MAX)) (PreH8 : ((len1 + len2 ) < INT_MAX)) (PreH9 : ((Zlength (l1)) = len1)) (PreH10 : ((Zlength (l2)) = len2)) (PreH11 : (problem_119_pre l1 l2 )) (PreH12 : (ascii_range l1 )) (PreH13 : (ascii_range l2 )) (PreH14 : (0 <= i)) (PreH15 : (i <= len2)) (PreH16 : ((-(len1 + i )) <= count)) (PreH17 : (count <= (len1 + i ))) (PreH18 : (count = (paren_level_upto ((len1 + i )) ((app (l1) (l2)))))) (PreH19 : (can = (paren_good_prefix_flag ((len1 + i )) ((app (l1) (l2)))))) ,
+  (can = 0)
 .
 
 Definition p119_match_parens_entail_wit_6 := 
-forall (s2_pre: Z) (s1_pre: Z) (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z)) (count: Z) (can: Z) (i: Z) ,
-  “ (0 <= len1) ” 
-  &&  “ (len1 < INT_MAX) ” 
-  &&  “ (0 <= len2) ” 
-  &&  “ (len2 < INT_MAX) ” 
-  &&  “ ((len1 + len2 ) < INT_MAX) ” 
-  &&  “ ((Zlength (l1)) = len1) ” 
-  &&  “ ((Zlength (l2)) = len2) ” 
-  &&  “ (problem_119_pre l1 l2 ) ” 
-  &&  “ (ascii_range l1 ) ” 
-  &&  “ (ascii_range l2 ) ” 
-  &&  “ (count = 0) ” 
-  &&  “ (can = 0) ” 
-  &&  “ (i = len2) ” 
-  &&  “ ((paren_level_upto ((len1 + len2 )) ((app (l1) (l2)))) = 0) ” 
-  &&  “ ((paren_good_prefix_flag ((len1 + len2 )) ((app (l1) (l2)))) = 0) ”
-  &&  (CharArray.full s1_pre (len1 + 1 ) (app (l1) ((cons (0) (nil)))) )
-  **  (CharArray.full s2_pre (len2 + 1 ) (app (l2) ((cons (0) (nil)))) )
+(
+forall (s2_pre: Z) (s1_pre: Z) (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z)) (count: Z) (can: Z) (i: Z) (PreH1 : (0 <= len1)) (PreH2 : (len1 < INT_MAX)) (PreH3 : (0 <= len2)) (PreH4 : (len2 < INT_MAX)) (PreH5 : ((len1 + len2 ) < INT_MAX)) (PreH6 : ((Zlength (l1)) = len1)) (PreH7 : ((Zlength (l2)) = len2)) (PreH8 : (problem_119_pre l1 l2 )) (PreH9 : (ascii_range l1 )) (PreH10 : (ascii_range l2 )) (PreH11 : (count = 0)) (PreH12 : (can = 0)) (PreH13 : (i = len2)) (PreH14 : ((paren_level_upto ((len1 + len2 )) ((app (l1) (l2)))) = 0)) (PreH15 : ((paren_good_prefix_flag ((len1 + len2 )) ((app (l1) (l2)))) = 0)) ,
+  (CharArray.full s1_pre (len1 + 1 ) (app (l1) ((cons (0) ((@nil Z))))) )
+  **  (CharArray.full s2_pre (len2 + 1 ) (app (l2) ((cons (0) ((@nil Z))))) )
 |--
   “ (0 <= len1) ” 
   &&  “ (len1 < INT_MAX) ” 
@@ -3895,36 +2104,33 @@ forall (s2_pre: Z) (s1_pre: Z) (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z
   &&  “ (0 <= 0) ” 
   &&  “ (0 = (paren_level_upto (0) ((app (l2) (l1))))) ” 
   &&  “ (1 = (paren_good_prefix_flag (0) ((app (l2) (l1))))) ”
-  &&  (CharArray.full s1_pre (len1 + 1 ) (app (l1) ((cons (0) (nil)))) )
-  **  (CharArray.full s2_pre (len2 + 1 ) (app (l2) ((cons (0) (nil)))) )
+  &&  (CharArray.full s1_pre (len1 + 1 ) (app (l1) ((cons (0) ((@nil Z))))) )
+  **  (CharArray.full s2_pre (len2 + 1 ) (app (l2) ((cons (0) ((@nil Z))))) )
+) \/
+(
+forall (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z)) (count: Z) (can: Z) (i: Z) (PreH1 : (0 <= len1)) (PreH2 : (len1 < INT_MAX)) (PreH3 : (0 <= len2)) (PreH4 : (len2 < INT_MAX)) (PreH5 : ((len1 + len2 ) < INT_MAX)) (PreH6 : ((Zlength (l1)) = len1)) (PreH7 : ((Zlength (l2)) = len2)) (PreH8 : (problem_119_pre l1 l2 )) (PreH9 : (ascii_range l1 )) (PreH10 : (ascii_range l2 )) (PreH11 : (count = 0)) (PreH12 : (can = 0)) (PreH13 : (i = len2)) (PreH14 : ((paren_level_upto ((len1 + len2 )) ((app (l1) (l2)))) = 0)) (PreH15 : ((paren_good_prefix_flag ((len1 + len2 )) ((app (l1) (l2)))) = 0)) ,
+  TT && emp 
+|--
+  “ (1 = (paren_good_prefix_flag (0) ((app (l2) (l1))))) ” 
+  &&  “ (0 = (paren_level_upto (0) ((app (l2) (l1))))) ”
+  &&  emp
+).
+
+Definition p119_match_parens_entail_wit_6_split_goal_1 := 
+forall (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z)) (count: Z) (can: Z) (i: Z) (PreH1 : (0 <= len1)) (PreH2 : (len1 < INT_MAX)) (PreH3 : (0 <= len2)) (PreH4 : (len2 < INT_MAX)) (PreH5 : ((len1 + len2 ) < INT_MAX)) (PreH6 : ((Zlength (l1)) = len1)) (PreH7 : ((Zlength (l2)) = len2)) (PreH8 : (problem_119_pre l1 l2 )) (PreH9 : (ascii_range l1 )) (PreH10 : (ascii_range l2 )) (PreH11 : (count = 0)) (PreH12 : (can = 0)) (PreH13 : (i = len2)) (PreH14 : ((paren_level_upto ((len1 + len2 )) ((app (l1) (l2)))) = 0)) (PreH15 : ((paren_good_prefix_flag ((len1 + len2 )) ((app (l1) (l2)))) = 0)) ,
+  (1 = (paren_good_prefix_flag (0) ((app (l2) (l1)))))
+.
+
+Definition p119_match_parens_entail_wit_6_split_goal_2 := 
+forall (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z)) (count: Z) (can: Z) (i: Z) (PreH1 : (0 <= len1)) (PreH2 : (len1 < INT_MAX)) (PreH3 : (0 <= len2)) (PreH4 : (len2 < INT_MAX)) (PreH5 : ((len1 + len2 ) < INT_MAX)) (PreH6 : ((Zlength (l1)) = len1)) (PreH7 : ((Zlength (l2)) = len2)) (PreH8 : (problem_119_pre l1 l2 )) (PreH9 : (ascii_range l1 )) (PreH10 : (ascii_range l2 )) (PreH11 : (count = 0)) (PreH12 : (can = 0)) (PreH13 : (i = len2)) (PreH14 : ((paren_level_upto ((len1 + len2 )) ((app (l1) (l2)))) = 0)) (PreH15 : ((paren_good_prefix_flag ((len1 + len2 )) ((app (l1) (l2)))) = 0)) ,
+  (0 = (paren_level_upto (0) ((app (l2) (l1)))))
 .
 
 Definition p119_match_parens_entail_wit_7_1 := 
-forall (s2_pre: Z) (s1_pre: Z) (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z)) (can: Z) (count: Z) (i: Z) ,
-  “ ((count + 1 ) < 0) ” 
-  &&  “ ((Znth i (app (l2) ((cons (0) (nil)))) 0) = 40) ” 
-  &&  “ (0 <= (len1 + 1 )) ” 
-  &&  “ (i < len2) ” 
-  &&  “ (0 <= len1) ” 
-  &&  “ (len1 < INT_MAX) ” 
-  &&  “ (0 <= len2) ” 
-  &&  “ (len2 < INT_MAX) ” 
-  &&  “ ((len1 + len2 ) < INT_MAX) ” 
-  &&  “ ((Zlength (l1)) = len1) ” 
-  &&  “ ((Zlength (l2)) = len2) ” 
-  &&  “ (problem_119_pre l1 l2 ) ” 
-  &&  “ (ascii_range l1 ) ” 
-  &&  “ (ascii_range l2 ) ” 
-  &&  “ ((paren_level_upto ((len1 + len2 )) ((app (l1) (l2)))) = 0) ” 
-  &&  “ ((paren_good_prefix_flag ((len1 + len2 )) ((app (l1) (l2)))) = 0) ” 
-  &&  “ (0 <= i) ” 
-  &&  “ (i <= len2) ” 
-  &&  “ ((-i) <= count) ” 
-  &&  “ (count <= i) ” 
-  &&  “ (count = (paren_level_upto (i) ((app (l2) (l1))))) ” 
-  &&  “ (can = (paren_good_prefix_flag (i) ((app (l2) (l1))))) ”
-  &&  (CharArray.full s2_pre (len2 + 1 ) (app (l2) ((cons (0) (nil)))) )
-  **  (CharArray.full s1_pre (len1 + 1 ) (app (l1) ((cons (0) (nil)))) )
+(
+forall (s2_pre: Z) (s1_pre: Z) (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z)) (can: Z) (count: Z) (i: Z) (PreH1 : ((count + 1 ) < 0)) (PreH2 : ((Znth i (app (l2) ((cons (0) ((@nil Z))))) 0) = 40)) (PreH3 : (0 <= (len1 + 1 ))) (PreH4 : (i < len2)) (PreH5 : (0 <= len1)) (PreH6 : (len1 < INT_MAX)) (PreH7 : (0 <= len2)) (PreH8 : (len2 < INT_MAX)) (PreH9 : ((len1 + len2 ) < INT_MAX)) (PreH10 : ((Zlength (l1)) = len1)) (PreH11 : ((Zlength (l2)) = len2)) (PreH12 : (problem_119_pre l1 l2 )) (PreH13 : (ascii_range l1 )) (PreH14 : (ascii_range l2 )) (PreH15 : ((paren_level_upto ((len1 + len2 )) ((app (l1) (l2)))) = 0)) (PreH16 : ((paren_good_prefix_flag ((len1 + len2 )) ((app (l1) (l2)))) = 0)) (PreH17 : (0 <= i)) (PreH18 : (i <= len2)) (PreH19 : ((-i) <= count)) (PreH20 : (count <= i)) (PreH21 : (count = (paren_level_upto (i) ((app (l2) (l1)))))) (PreH22 : (can = (paren_good_prefix_flag (i) ((app (l2) (l1)))))) ,
+  (CharArray.full s2_pre (len2 + 1 ) (app (l2) ((cons (0) ((@nil Z))))) )
+  **  (CharArray.full s1_pre (len1 + 1 ) (app (l1) ((cons (0) ((@nil Z))))) )
 |--
   “ (0 <= len1) ” 
   &&  “ (len1 < INT_MAX) ” 
@@ -3944,37 +2150,33 @@ forall (s2_pre: Z) (s1_pre: Z) (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z
   &&  “ ((count + 1 ) <= (i + 1 )) ” 
   &&  “ ((count + 1 ) = (paren_level_upto ((i + 1 )) ((app (l2) (l1))))) ” 
   &&  “ (0 = (paren_good_prefix_flag ((i + 1 )) ((app (l2) (l1))))) ”
-  &&  (CharArray.full s1_pre (len1 + 1 ) (app (l1) ((cons (0) (nil)))) )
-  **  (CharArray.full s2_pre (len2 + 1 ) (app (l2) ((cons (0) (nil)))) )
+  &&  (CharArray.full s1_pre (len1 + 1 ) (app (l1) ((cons (0) ((@nil Z))))) )
+  **  (CharArray.full s2_pre (len2 + 1 ) (app (l2) ((cons (0) ((@nil Z))))) )
+) \/
+(
+forall (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z)) (can: Z) (count: Z) (i: Z) (PreH1 : ((count + 1 ) < 0)) (PreH2 : ((Znth i (app (l2) ((cons (0) ((@nil Z))))) 0) = 40)) (PreH3 : (0 <= (len1 + 1 ))) (PreH4 : (i < len2)) (PreH5 : (0 <= len1)) (PreH6 : (len1 < INT_MAX)) (PreH7 : (0 <= len2)) (PreH8 : (len2 < INT_MAX)) (PreH9 : ((len1 + len2 ) < INT_MAX)) (PreH10 : ((Zlength (l1)) = len1)) (PreH11 : ((Zlength (l2)) = len2)) (PreH12 : (problem_119_pre l1 l2 )) (PreH13 : (ascii_range l1 )) (PreH14 : (ascii_range l2 )) (PreH15 : ((paren_level_upto ((len1 + len2 )) ((app (l1) (l2)))) = 0)) (PreH16 : ((paren_good_prefix_flag ((len1 + len2 )) ((app (l1) (l2)))) = 0)) (PreH17 : (0 <= i)) (PreH18 : (i <= len2)) (PreH19 : ((-i) <= count)) (PreH20 : (count <= i)) (PreH21 : (count = (paren_level_upto (i) ((app (l2) (l1)))))) (PreH22 : (can = (paren_good_prefix_flag (i) ((app (l2) (l1)))))) ,
+  TT && emp 
+|--
+  “ (0 = (paren_good_prefix_flag ((i + 1 )) ((app (l2) (l1))))) ” 
+  &&  “ ((count + 1 ) = (paren_level_upto ((i + 1 )) ((app (l2) (l1))))) ”
+  &&  emp
+).
+
+Definition p119_match_parens_entail_wit_7_1_split_goal_1 := 
+forall (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z)) (can: Z) (count: Z) (i: Z) (PreH1 : ((count + 1 ) < 0)) (PreH2 : ((Znth i (app (l2) ((cons (0) ((@nil Z))))) 0) = 40)) (PreH3 : (0 <= (len1 + 1 ))) (PreH4 : (i < len2)) (PreH5 : (0 <= len1)) (PreH6 : (len1 < INT_MAX)) (PreH7 : (0 <= len2)) (PreH8 : (len2 < INT_MAX)) (PreH9 : ((len1 + len2 ) < INT_MAX)) (PreH10 : ((Zlength (l1)) = len1)) (PreH11 : ((Zlength (l2)) = len2)) (PreH12 : (problem_119_pre l1 l2 )) (PreH13 : (ascii_range l1 )) (PreH14 : (ascii_range l2 )) (PreH15 : ((paren_level_upto ((len1 + len2 )) ((app (l1) (l2)))) = 0)) (PreH16 : ((paren_good_prefix_flag ((len1 + len2 )) ((app (l1) (l2)))) = 0)) (PreH17 : (0 <= i)) (PreH18 : (i <= len2)) (PreH19 : ((-i) <= count)) (PreH20 : (count <= i)) (PreH21 : (count = (paren_level_upto (i) ((app (l2) (l1)))))) (PreH22 : (can = (paren_good_prefix_flag (i) ((app (l2) (l1)))))) ,
+  (0 = (paren_good_prefix_flag ((i + 1 )) ((app (l2) (l1)))))
+.
+
+Definition p119_match_parens_entail_wit_7_1_split_goal_2 := 
+forall (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z)) (can: Z) (count: Z) (i: Z) (PreH1 : ((count + 1 ) < 0)) (PreH2 : ((Znth i (app (l2) ((cons (0) ((@nil Z))))) 0) = 40)) (PreH3 : (0 <= (len1 + 1 ))) (PreH4 : (i < len2)) (PreH5 : (0 <= len1)) (PreH6 : (len1 < INT_MAX)) (PreH7 : (0 <= len2)) (PreH8 : (len2 < INT_MAX)) (PreH9 : ((len1 + len2 ) < INT_MAX)) (PreH10 : ((Zlength (l1)) = len1)) (PreH11 : ((Zlength (l2)) = len2)) (PreH12 : (problem_119_pre l1 l2 )) (PreH13 : (ascii_range l1 )) (PreH14 : (ascii_range l2 )) (PreH15 : ((paren_level_upto ((len1 + len2 )) ((app (l1) (l2)))) = 0)) (PreH16 : ((paren_good_prefix_flag ((len1 + len2 )) ((app (l1) (l2)))) = 0)) (PreH17 : (0 <= i)) (PreH18 : (i <= len2)) (PreH19 : ((-i) <= count)) (PreH20 : (count <= i)) (PreH21 : (count = (paren_level_upto (i) ((app (l2) (l1)))))) (PreH22 : (can = (paren_good_prefix_flag (i) ((app (l2) (l1)))))) ,
+  ((count + 1 ) = (paren_level_upto ((i + 1 )) ((app (l2) (l1)))))
 .
 
 Definition p119_match_parens_entail_wit_7_2 := 
-forall (s2_pre: Z) (s1_pre: Z) (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z)) (can: Z) (count: Z) (i: Z) ,
-  “ ((count - 1 ) < 0) ” 
-  &&  “ ((Znth i (app (l2) ((cons (0) (nil)))) 0) = 41) ” 
-  &&  “ ((Znth i (app (l2) ((cons (0) (nil)))) 0) <> 40) ” 
-  &&  “ (0 <= (len1 + 1 )) ” 
-  &&  “ (i < len2) ” 
-  &&  “ (0 <= len1) ” 
-  &&  “ (len1 < INT_MAX) ” 
-  &&  “ (0 <= len2) ” 
-  &&  “ (len2 < INT_MAX) ” 
-  &&  “ ((len1 + len2 ) < INT_MAX) ” 
-  &&  “ ((Zlength (l1)) = len1) ” 
-  &&  “ ((Zlength (l2)) = len2) ” 
-  &&  “ (problem_119_pre l1 l2 ) ” 
-  &&  “ (ascii_range l1 ) ” 
-  &&  “ (ascii_range l2 ) ” 
-  &&  “ ((paren_level_upto ((len1 + len2 )) ((app (l1) (l2)))) = 0) ” 
-  &&  “ ((paren_good_prefix_flag ((len1 + len2 )) ((app (l1) (l2)))) = 0) ” 
-  &&  “ (0 <= i) ” 
-  &&  “ (i <= len2) ” 
-  &&  “ ((-i) <= count) ” 
-  &&  “ (count <= i) ” 
-  &&  “ (count = (paren_level_upto (i) ((app (l2) (l1))))) ” 
-  &&  “ (can = (paren_good_prefix_flag (i) ((app (l2) (l1))))) ”
-  &&  (CharArray.full s2_pre (len2 + 1 ) (app (l2) ((cons (0) (nil)))) )
-  **  (CharArray.full s1_pre (len1 + 1 ) (app (l1) ((cons (0) (nil)))) )
+(
+forall (s2_pre: Z) (s1_pre: Z) (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z)) (can: Z) (count: Z) (i: Z) (PreH1 : ((count - 1 ) < 0)) (PreH2 : ((Znth i (app (l2) ((cons (0) ((@nil Z))))) 0) = 41)) (PreH3 : ((Znth i (app (l2) ((cons (0) ((@nil Z))))) 0) <> 40)) (PreH4 : (0 <= (len1 + 1 ))) (PreH5 : (i < len2)) (PreH6 : (0 <= len1)) (PreH7 : (len1 < INT_MAX)) (PreH8 : (0 <= len2)) (PreH9 : (len2 < INT_MAX)) (PreH10 : ((len1 + len2 ) < INT_MAX)) (PreH11 : ((Zlength (l1)) = len1)) (PreH12 : ((Zlength (l2)) = len2)) (PreH13 : (problem_119_pre l1 l2 )) (PreH14 : (ascii_range l1 )) (PreH15 : (ascii_range l2 )) (PreH16 : ((paren_level_upto ((len1 + len2 )) ((app (l1) (l2)))) = 0)) (PreH17 : ((paren_good_prefix_flag ((len1 + len2 )) ((app (l1) (l2)))) = 0)) (PreH18 : (0 <= i)) (PreH19 : (i <= len2)) (PreH20 : ((-i) <= count)) (PreH21 : (count <= i)) (PreH22 : (count = (paren_level_upto (i) ((app (l2) (l1)))))) (PreH23 : (can = (paren_good_prefix_flag (i) ((app (l2) (l1)))))) ,
+  (CharArray.full s2_pre (len2 + 1 ) (app (l2) ((cons (0) ((@nil Z))))) )
+  **  (CharArray.full s1_pre (len1 + 1 ) (app (l1) ((cons (0) ((@nil Z))))) )
 |--
   “ (0 <= len1) ” 
   &&  “ (len1 < INT_MAX) ” 
@@ -3994,37 +2196,33 @@ forall (s2_pre: Z) (s1_pre: Z) (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z
   &&  “ ((count - 1 ) <= (i + 1 )) ” 
   &&  “ ((count - 1 ) = (paren_level_upto ((i + 1 )) ((app (l2) (l1))))) ” 
   &&  “ (0 = (paren_good_prefix_flag ((i + 1 )) ((app (l2) (l1))))) ”
-  &&  (CharArray.full s1_pre (len1 + 1 ) (app (l1) ((cons (0) (nil)))) )
-  **  (CharArray.full s2_pre (len2 + 1 ) (app (l2) ((cons (0) (nil)))) )
+  &&  (CharArray.full s1_pre (len1 + 1 ) (app (l1) ((cons (0) ((@nil Z))))) )
+  **  (CharArray.full s2_pre (len2 + 1 ) (app (l2) ((cons (0) ((@nil Z))))) )
+) \/
+(
+forall (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z)) (can: Z) (count: Z) (i: Z) (PreH1 : ((count - 1 ) < 0)) (PreH2 : ((Znth i (app (l2) ((cons (0) ((@nil Z))))) 0) = 41)) (PreH3 : ((Znth i (app (l2) ((cons (0) ((@nil Z))))) 0) <> 40)) (PreH4 : (0 <= (len1 + 1 ))) (PreH5 : (i < len2)) (PreH6 : (0 <= len1)) (PreH7 : (len1 < INT_MAX)) (PreH8 : (0 <= len2)) (PreH9 : (len2 < INT_MAX)) (PreH10 : ((len1 + len2 ) < INT_MAX)) (PreH11 : ((Zlength (l1)) = len1)) (PreH12 : ((Zlength (l2)) = len2)) (PreH13 : (problem_119_pre l1 l2 )) (PreH14 : (ascii_range l1 )) (PreH15 : (ascii_range l2 )) (PreH16 : ((paren_level_upto ((len1 + len2 )) ((app (l1) (l2)))) = 0)) (PreH17 : ((paren_good_prefix_flag ((len1 + len2 )) ((app (l1) (l2)))) = 0)) (PreH18 : (0 <= i)) (PreH19 : (i <= len2)) (PreH20 : ((-i) <= count)) (PreH21 : (count <= i)) (PreH22 : (count = (paren_level_upto (i) ((app (l2) (l1)))))) (PreH23 : (can = (paren_good_prefix_flag (i) ((app (l2) (l1)))))) ,
+  TT && emp 
+|--
+  “ (0 = (paren_good_prefix_flag ((i + 1 )) ((app (l2) (l1))))) ” 
+  &&  “ ((count - 1 ) = (paren_level_upto ((i + 1 )) ((app (l2) (l1))))) ”
+  &&  emp
+).
+
+Definition p119_match_parens_entail_wit_7_2_split_goal_1 := 
+forall (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z)) (can: Z) (count: Z) (i: Z) (PreH1 : ((count - 1 ) < 0)) (PreH2 : ((Znth i (app (l2) ((cons (0) ((@nil Z))))) 0) = 41)) (PreH3 : ((Znth i (app (l2) ((cons (0) ((@nil Z))))) 0) <> 40)) (PreH4 : (0 <= (len1 + 1 ))) (PreH5 : (i < len2)) (PreH6 : (0 <= len1)) (PreH7 : (len1 < INT_MAX)) (PreH8 : (0 <= len2)) (PreH9 : (len2 < INT_MAX)) (PreH10 : ((len1 + len2 ) < INT_MAX)) (PreH11 : ((Zlength (l1)) = len1)) (PreH12 : ((Zlength (l2)) = len2)) (PreH13 : (problem_119_pre l1 l2 )) (PreH14 : (ascii_range l1 )) (PreH15 : (ascii_range l2 )) (PreH16 : ((paren_level_upto ((len1 + len2 )) ((app (l1) (l2)))) = 0)) (PreH17 : ((paren_good_prefix_flag ((len1 + len2 )) ((app (l1) (l2)))) = 0)) (PreH18 : (0 <= i)) (PreH19 : (i <= len2)) (PreH20 : ((-i) <= count)) (PreH21 : (count <= i)) (PreH22 : (count = (paren_level_upto (i) ((app (l2) (l1)))))) (PreH23 : (can = (paren_good_prefix_flag (i) ((app (l2) (l1)))))) ,
+  (0 = (paren_good_prefix_flag ((i + 1 )) ((app (l2) (l1)))))
+.
+
+Definition p119_match_parens_entail_wit_7_2_split_goal_2 := 
+forall (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z)) (can: Z) (count: Z) (i: Z) (PreH1 : ((count - 1 ) < 0)) (PreH2 : ((Znth i (app (l2) ((cons (0) ((@nil Z))))) 0) = 41)) (PreH3 : ((Znth i (app (l2) ((cons (0) ((@nil Z))))) 0) <> 40)) (PreH4 : (0 <= (len1 + 1 ))) (PreH5 : (i < len2)) (PreH6 : (0 <= len1)) (PreH7 : (len1 < INT_MAX)) (PreH8 : (0 <= len2)) (PreH9 : (len2 < INT_MAX)) (PreH10 : ((len1 + len2 ) < INT_MAX)) (PreH11 : ((Zlength (l1)) = len1)) (PreH12 : ((Zlength (l2)) = len2)) (PreH13 : (problem_119_pre l1 l2 )) (PreH14 : (ascii_range l1 )) (PreH15 : (ascii_range l2 )) (PreH16 : ((paren_level_upto ((len1 + len2 )) ((app (l1) (l2)))) = 0)) (PreH17 : ((paren_good_prefix_flag ((len1 + len2 )) ((app (l1) (l2)))) = 0)) (PreH18 : (0 <= i)) (PreH19 : (i <= len2)) (PreH20 : ((-i) <= count)) (PreH21 : (count <= i)) (PreH22 : (count = (paren_level_upto (i) ((app (l2) (l1)))))) (PreH23 : (can = (paren_good_prefix_flag (i) ((app (l2) (l1)))))) ,
+  ((count - 1 ) = (paren_level_upto ((i + 1 )) ((app (l2) (l1)))))
 .
 
 Definition p119_match_parens_entail_wit_7_3 := 
-forall (s2_pre: Z) (s1_pre: Z) (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z)) (can: Z) (count: Z) (i: Z) ,
-  “ (count < 0) ” 
-  &&  “ ((Znth i (app (l2) ((cons (0) (nil)))) 0) <> 41) ” 
-  &&  “ ((Znth i (app (l2) ((cons (0) (nil)))) 0) <> 40) ” 
-  &&  “ (0 <= (len1 + 1 )) ” 
-  &&  “ (i < len2) ” 
-  &&  “ (0 <= len1) ” 
-  &&  “ (len1 < INT_MAX) ” 
-  &&  “ (0 <= len2) ” 
-  &&  “ (len2 < INT_MAX) ” 
-  &&  “ ((len1 + len2 ) < INT_MAX) ” 
-  &&  “ ((Zlength (l1)) = len1) ” 
-  &&  “ ((Zlength (l2)) = len2) ” 
-  &&  “ (problem_119_pre l1 l2 ) ” 
-  &&  “ (ascii_range l1 ) ” 
-  &&  “ (ascii_range l2 ) ” 
-  &&  “ ((paren_level_upto ((len1 + len2 )) ((app (l1) (l2)))) = 0) ” 
-  &&  “ ((paren_good_prefix_flag ((len1 + len2 )) ((app (l1) (l2)))) = 0) ” 
-  &&  “ (0 <= i) ” 
-  &&  “ (i <= len2) ” 
-  &&  “ ((-i) <= count) ” 
-  &&  “ (count <= i) ” 
-  &&  “ (count = (paren_level_upto (i) ((app (l2) (l1))))) ” 
-  &&  “ (can = (paren_good_prefix_flag (i) ((app (l2) (l1))))) ”
-  &&  (CharArray.full s2_pre (len2 + 1 ) (app (l2) ((cons (0) (nil)))) )
-  **  (CharArray.full s1_pre (len1 + 1 ) (app (l1) ((cons (0) (nil)))) )
+(
+forall (s2_pre: Z) (s1_pre: Z) (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z)) (can: Z) (count: Z) (i: Z) (PreH1 : (count < 0)) (PreH2 : ((Znth i (app (l2) ((cons (0) ((@nil Z))))) 0) <> 41)) (PreH3 : ((Znth i (app (l2) ((cons (0) ((@nil Z))))) 0) <> 40)) (PreH4 : (0 <= (len1 + 1 ))) (PreH5 : (i < len2)) (PreH6 : (0 <= len1)) (PreH7 : (len1 < INT_MAX)) (PreH8 : (0 <= len2)) (PreH9 : (len2 < INT_MAX)) (PreH10 : ((len1 + len2 ) < INT_MAX)) (PreH11 : ((Zlength (l1)) = len1)) (PreH12 : ((Zlength (l2)) = len2)) (PreH13 : (problem_119_pre l1 l2 )) (PreH14 : (ascii_range l1 )) (PreH15 : (ascii_range l2 )) (PreH16 : ((paren_level_upto ((len1 + len2 )) ((app (l1) (l2)))) = 0)) (PreH17 : ((paren_good_prefix_flag ((len1 + len2 )) ((app (l1) (l2)))) = 0)) (PreH18 : (0 <= i)) (PreH19 : (i <= len2)) (PreH20 : ((-i) <= count)) (PreH21 : (count <= i)) (PreH22 : (count = (paren_level_upto (i) ((app (l2) (l1)))))) (PreH23 : (can = (paren_good_prefix_flag (i) ((app (l2) (l1)))))) ,
+  (CharArray.full s2_pre (len2 + 1 ) (app (l2) ((cons (0) ((@nil Z))))) )
+  **  (CharArray.full s1_pre (len1 + 1 ) (app (l1) ((cons (0) ((@nil Z))))) )
 |--
   “ (0 <= len1) ” 
   &&  “ (len1 < INT_MAX) ” 
@@ -4044,136 +2242,33 @@ forall (s2_pre: Z) (s1_pre: Z) (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z
   &&  “ (count <= (i + 1 )) ” 
   &&  “ (count = (paren_level_upto ((i + 1 )) ((app (l2) (l1))))) ” 
   &&  “ (0 = (paren_good_prefix_flag ((i + 1 )) ((app (l2) (l1))))) ”
-  &&  (CharArray.full s1_pre (len1 + 1 ) (app (l1) ((cons (0) (nil)))) )
-  **  (CharArray.full s2_pre (len2 + 1 ) (app (l2) ((cons (0) (nil)))) )
+  &&  (CharArray.full s1_pre (len1 + 1 ) (app (l1) ((cons (0) ((@nil Z))))) )
+  **  (CharArray.full s2_pre (len2 + 1 ) (app (l2) ((cons (0) ((@nil Z))))) )
+) \/
+(
+forall (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z)) (can: Z) (count: Z) (i: Z) (PreH1 : (count < 0)) (PreH2 : ((Znth i (app (l2) ((cons (0) ((@nil Z))))) 0) <> 41)) (PreH3 : ((Znth i (app (l2) ((cons (0) ((@nil Z))))) 0) <> 40)) (PreH4 : (0 <= (len1 + 1 ))) (PreH5 : (i < len2)) (PreH6 : (0 <= len1)) (PreH7 : (len1 < INT_MAX)) (PreH8 : (0 <= len2)) (PreH9 : (len2 < INT_MAX)) (PreH10 : ((len1 + len2 ) < INT_MAX)) (PreH11 : ((Zlength (l1)) = len1)) (PreH12 : ((Zlength (l2)) = len2)) (PreH13 : (problem_119_pre l1 l2 )) (PreH14 : (ascii_range l1 )) (PreH15 : (ascii_range l2 )) (PreH16 : ((paren_level_upto ((len1 + len2 )) ((app (l1) (l2)))) = 0)) (PreH17 : ((paren_good_prefix_flag ((len1 + len2 )) ((app (l1) (l2)))) = 0)) (PreH18 : (0 <= i)) (PreH19 : (i <= len2)) (PreH20 : ((-i) <= count)) (PreH21 : (count <= i)) (PreH22 : (count = (paren_level_upto (i) ((app (l2) (l1)))))) (PreH23 : (can = (paren_good_prefix_flag (i) ((app (l2) (l1)))))) ,
+  TT && emp 
+|--
+  “ (0 = (paren_good_prefix_flag ((i + 1 )) ((app (l2) (l1))))) ” 
+  &&  “ (count = (paren_level_upto ((i + 1 )) ((app (l2) (l1))))) ”
+  &&  emp
+).
+
+Definition p119_match_parens_entail_wit_7_3_split_goal_1 := 
+forall (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z)) (can: Z) (count: Z) (i: Z) (PreH1 : (count < 0)) (PreH2 : ((Znth i (app (l2) ((cons (0) ((@nil Z))))) 0) <> 41)) (PreH3 : ((Znth i (app (l2) ((cons (0) ((@nil Z))))) 0) <> 40)) (PreH4 : (0 <= (len1 + 1 ))) (PreH5 : (i < len2)) (PreH6 : (0 <= len1)) (PreH7 : (len1 < INT_MAX)) (PreH8 : (0 <= len2)) (PreH9 : (len2 < INT_MAX)) (PreH10 : ((len1 + len2 ) < INT_MAX)) (PreH11 : ((Zlength (l1)) = len1)) (PreH12 : ((Zlength (l2)) = len2)) (PreH13 : (problem_119_pre l1 l2 )) (PreH14 : (ascii_range l1 )) (PreH15 : (ascii_range l2 )) (PreH16 : ((paren_level_upto ((len1 + len2 )) ((app (l1) (l2)))) = 0)) (PreH17 : ((paren_good_prefix_flag ((len1 + len2 )) ((app (l1) (l2)))) = 0)) (PreH18 : (0 <= i)) (PreH19 : (i <= len2)) (PreH20 : ((-i) <= count)) (PreH21 : (count <= i)) (PreH22 : (count = (paren_level_upto (i) ((app (l2) (l1)))))) (PreH23 : (can = (paren_good_prefix_flag (i) ((app (l2) (l1)))))) ,
+  (0 = (paren_good_prefix_flag ((i + 1 )) ((app (l2) (l1)))))
+.
+
+Definition p119_match_parens_entail_wit_7_3_split_goal_2 := 
+forall (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z)) (can: Z) (count: Z) (i: Z) (PreH1 : (count < 0)) (PreH2 : ((Znth i (app (l2) ((cons (0) ((@nil Z))))) 0) <> 41)) (PreH3 : ((Znth i (app (l2) ((cons (0) ((@nil Z))))) 0) <> 40)) (PreH4 : (0 <= (len1 + 1 ))) (PreH5 : (i < len2)) (PreH6 : (0 <= len1)) (PreH7 : (len1 < INT_MAX)) (PreH8 : (0 <= len2)) (PreH9 : (len2 < INT_MAX)) (PreH10 : ((len1 + len2 ) < INT_MAX)) (PreH11 : ((Zlength (l1)) = len1)) (PreH12 : ((Zlength (l2)) = len2)) (PreH13 : (problem_119_pre l1 l2 )) (PreH14 : (ascii_range l1 )) (PreH15 : (ascii_range l2 )) (PreH16 : ((paren_level_upto ((len1 + len2 )) ((app (l1) (l2)))) = 0)) (PreH17 : ((paren_good_prefix_flag ((len1 + len2 )) ((app (l1) (l2)))) = 0)) (PreH18 : (0 <= i)) (PreH19 : (i <= len2)) (PreH20 : ((-i) <= count)) (PreH21 : (count <= i)) (PreH22 : (count = (paren_level_upto (i) ((app (l2) (l1)))))) (PreH23 : (can = (paren_good_prefix_flag (i) ((app (l2) (l1)))))) ,
+  (count = (paren_level_upto ((i + 1 )) ((app (l2) (l1)))))
 .
 
 Definition p119_match_parens_entail_wit_7_4 := 
-forall (s2_pre: Z) (s1_pre: Z) (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z)) (can: Z) (count: Z) (i: Z) ,
-  “ (count >= 0) ” 
-  &&  “ ((Znth i (app (l2) ((cons (0) (nil)))) 0) <> 41) ” 
-  &&  “ ((Znth i (app (l2) ((cons (0) (nil)))) 0) <> 40) ” 
-  &&  “ (0 <= (len1 + 1 )) ” 
-  &&  “ (i < len2) ” 
-  &&  “ (0 <= len1) ” 
-  &&  “ (len1 < INT_MAX) ” 
-  &&  “ (0 <= len2) ” 
-  &&  “ (len2 < INT_MAX) ” 
-  &&  “ ((len1 + len2 ) < INT_MAX) ” 
-  &&  “ ((Zlength (l1)) = len1) ” 
-  &&  “ ((Zlength (l2)) = len2) ” 
-  &&  “ (problem_119_pre l1 l2 ) ” 
-  &&  “ (ascii_range l1 ) ” 
-  &&  “ (ascii_range l2 ) ” 
-  &&  “ ((paren_level_upto ((len1 + len2 )) ((app (l1) (l2)))) = 0) ” 
-  &&  “ ((paren_good_prefix_flag ((len1 + len2 )) ((app (l1) (l2)))) = 0) ” 
-  &&  “ (0 <= i) ” 
-  &&  “ (i <= len2) ” 
-  &&  “ ((-i) <= count) ” 
-  &&  “ (count <= i) ” 
-  &&  “ (count = (paren_level_upto (i) ((app (l2) (l1))))) ” 
-  &&  “ (can = (paren_good_prefix_flag (i) ((app (l2) (l1))))) ”
-  &&  (CharArray.full s2_pre (len2 + 1 ) (app (l2) ((cons (0) (nil)))) )
-  **  (CharArray.full s1_pre (len1 + 1 ) (app (l1) ((cons (0) (nil)))) )
-|--
-  “ (0 <= len1) ” 
-  &&  “ (len1 < INT_MAX) ” 
-  &&  “ (0 <= len2) ” 
-  &&  “ (len2 < INT_MAX) ” 
-  &&  “ ((len1 + len2 ) < INT_MAX) ” 
-  &&  “ ((Zlength (l1)) = len1) ” 
-  &&  “ ((Zlength (l2)) = len2) ” 
-  &&  “ (problem_119_pre l1 l2 ) ” 
-  &&  “ (ascii_range l1 ) ” 
-  &&  “ (ascii_range l2 ) ” 
-  &&  “ ((paren_level_upto ((len1 + len2 )) ((app (l1) (l2)))) = 0) ” 
-  &&  “ ((paren_good_prefix_flag ((len1 + len2 )) ((app (l1) (l2)))) = 0) ” 
-  &&  “ (0 <= (i + 1 )) ” 
-  &&  “ ((i + 1 ) <= len2) ” 
-  &&  “ ((-(i + 1 )) <= count) ” 
-  &&  “ (count <= (i + 1 )) ” 
-  &&  “ (count = (paren_level_upto ((i + 1 )) ((app (l2) (l1))))) ” 
-  &&  “ (can = (paren_good_prefix_flag ((i + 1 )) ((app (l2) (l1))))) ”
-  &&  (CharArray.full s1_pre (len1 + 1 ) (app (l1) ((cons (0) (nil)))) )
-  **  (CharArray.full s2_pre (len2 + 1 ) (app (l2) ((cons (0) (nil)))) )
-.
-
-Definition p119_match_parens_entail_wit_7_5 := 
-forall (s2_pre: Z) (s1_pre: Z) (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z)) (can: Z) (count: Z) (i: Z) ,
-  “ ((count - 1 ) >= 0) ” 
-  &&  “ ((Znth i (app (l2) ((cons (0) (nil)))) 0) = 41) ” 
-  &&  “ ((Znth i (app (l2) ((cons (0) (nil)))) 0) <> 40) ” 
-  &&  “ (0 <= (len1 + 1 )) ” 
-  &&  “ (i < len2) ” 
-  &&  “ (0 <= len1) ” 
-  &&  “ (len1 < INT_MAX) ” 
-  &&  “ (0 <= len2) ” 
-  &&  “ (len2 < INT_MAX) ” 
-  &&  “ ((len1 + len2 ) < INT_MAX) ” 
-  &&  “ ((Zlength (l1)) = len1) ” 
-  &&  “ ((Zlength (l2)) = len2) ” 
-  &&  “ (problem_119_pre l1 l2 ) ” 
-  &&  “ (ascii_range l1 ) ” 
-  &&  “ (ascii_range l2 ) ” 
-  &&  “ ((paren_level_upto ((len1 + len2 )) ((app (l1) (l2)))) = 0) ” 
-  &&  “ ((paren_good_prefix_flag ((len1 + len2 )) ((app (l1) (l2)))) = 0) ” 
-  &&  “ (0 <= i) ” 
-  &&  “ (i <= len2) ” 
-  &&  “ ((-i) <= count) ” 
-  &&  “ (count <= i) ” 
-  &&  “ (count = (paren_level_upto (i) ((app (l2) (l1))))) ” 
-  &&  “ (can = (paren_good_prefix_flag (i) ((app (l2) (l1))))) ”
-  &&  (CharArray.full s2_pre (len2 + 1 ) (app (l2) ((cons (0) (nil)))) )
-  **  (CharArray.full s1_pre (len1 + 1 ) (app (l1) ((cons (0) (nil)))) )
-|--
-  “ (0 <= len1) ” 
-  &&  “ (len1 < INT_MAX) ” 
-  &&  “ (0 <= len2) ” 
-  &&  “ (len2 < INT_MAX) ” 
-  &&  “ ((len1 + len2 ) < INT_MAX) ” 
-  &&  “ ((Zlength (l1)) = len1) ” 
-  &&  “ ((Zlength (l2)) = len2) ” 
-  &&  “ (problem_119_pre l1 l2 ) ” 
-  &&  “ (ascii_range l1 ) ” 
-  &&  “ (ascii_range l2 ) ” 
-  &&  “ ((paren_level_upto ((len1 + len2 )) ((app (l1) (l2)))) = 0) ” 
-  &&  “ ((paren_good_prefix_flag ((len1 + len2 )) ((app (l1) (l2)))) = 0) ” 
-  &&  “ (0 <= (i + 1 )) ” 
-  &&  “ ((i + 1 ) <= len2) ” 
-  &&  “ ((-(i + 1 )) <= (count - 1 )) ” 
-  &&  “ ((count - 1 ) <= (i + 1 )) ” 
-  &&  “ ((count - 1 ) = (paren_level_upto ((i + 1 )) ((app (l2) (l1))))) ” 
-  &&  “ (can = (paren_good_prefix_flag ((i + 1 )) ((app (l2) (l1))))) ”
-  &&  (CharArray.full s1_pre (len1 + 1 ) (app (l1) ((cons (0) (nil)))) )
-  **  (CharArray.full s2_pre (len2 + 1 ) (app (l2) ((cons (0) (nil)))) )
-.
-
-Definition p119_match_parens_entail_wit_7_6 := 
-forall (s2_pre: Z) (s1_pre: Z) (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z)) (can: Z) (count: Z) (i: Z) ,
-  “ ((count + 1 ) >= 0) ” 
-  &&  “ ((Znth i (app (l2) ((cons (0) (nil)))) 0) = 40) ” 
-  &&  “ (0 <= (len1 + 1 )) ” 
-  &&  “ (i < len2) ” 
-  &&  “ (0 <= len1) ” 
-  &&  “ (len1 < INT_MAX) ” 
-  &&  “ (0 <= len2) ” 
-  &&  “ (len2 < INT_MAX) ” 
-  &&  “ ((len1 + len2 ) < INT_MAX) ” 
-  &&  “ ((Zlength (l1)) = len1) ” 
-  &&  “ ((Zlength (l2)) = len2) ” 
-  &&  “ (problem_119_pre l1 l2 ) ” 
-  &&  “ (ascii_range l1 ) ” 
-  &&  “ (ascii_range l2 ) ” 
-  &&  “ ((paren_level_upto ((len1 + len2 )) ((app (l1) (l2)))) = 0) ” 
-  &&  “ ((paren_good_prefix_flag ((len1 + len2 )) ((app (l1) (l2)))) = 0) ” 
-  &&  “ (0 <= i) ” 
-  &&  “ (i <= len2) ” 
-  &&  “ ((-i) <= count) ” 
-  &&  “ (count <= i) ” 
-  &&  “ (count = (paren_level_upto (i) ((app (l2) (l1))))) ” 
-  &&  “ (can = (paren_good_prefix_flag (i) ((app (l2) (l1))))) ”
-  &&  (CharArray.full s2_pre (len2 + 1 ) (app (l2) ((cons (0) (nil)))) )
-  **  (CharArray.full s1_pre (len1 + 1 ) (app (l1) ((cons (0) (nil)))) )
+(
+forall (s2_pre: Z) (s1_pre: Z) (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z)) (can: Z) (count: Z) (i: Z) (PreH1 : ((count + 1 ) >= 0)) (PreH2 : ((Znth i (app (l2) ((cons (0) ((@nil Z))))) 0) = 40)) (PreH3 : (0 <= (len1 + 1 ))) (PreH4 : (i < len2)) (PreH5 : (0 <= len1)) (PreH6 : (len1 < INT_MAX)) (PreH7 : (0 <= len2)) (PreH8 : (len2 < INT_MAX)) (PreH9 : ((len1 + len2 ) < INT_MAX)) (PreH10 : ((Zlength (l1)) = len1)) (PreH11 : ((Zlength (l2)) = len2)) (PreH12 : (problem_119_pre l1 l2 )) (PreH13 : (ascii_range l1 )) (PreH14 : (ascii_range l2 )) (PreH15 : ((paren_level_upto ((len1 + len2 )) ((app (l1) (l2)))) = 0)) (PreH16 : ((paren_good_prefix_flag ((len1 + len2 )) ((app (l1) (l2)))) = 0)) (PreH17 : (0 <= i)) (PreH18 : (i <= len2)) (PreH19 : ((-i) <= count)) (PreH20 : (count <= i)) (PreH21 : (count = (paren_level_upto (i) ((app (l2) (l1)))))) (PreH22 : (can = (paren_good_prefix_flag (i) ((app (l2) (l1)))))) ,
+  (CharArray.full s2_pre (len2 + 1 ) (app (l2) ((cons (0) ((@nil Z))))) )
+  **  (CharArray.full s1_pre (len1 + 1 ) (app (l1) ((cons (0) ((@nil Z))))) )
 |--
   “ (0 <= len1) ” 
   &&  “ (len1 < INT_MAX) ” 
@@ -4193,14 +2288,35 @@ forall (s2_pre: Z) (s1_pre: Z) (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z
   &&  “ ((count + 1 ) <= (i + 1 )) ” 
   &&  “ ((count + 1 ) = (paren_level_upto ((i + 1 )) ((app (l2) (l1))))) ” 
   &&  “ (can = (paren_good_prefix_flag ((i + 1 )) ((app (l2) (l1))))) ”
-  &&  (CharArray.full s1_pre (len1 + 1 ) (app (l1) ((cons (0) (nil)))) )
-  **  (CharArray.full s2_pre (len2 + 1 ) (app (l2) ((cons (0) (nil)))) )
+  &&  (CharArray.full s1_pre (len1 + 1 ) (app (l1) ((cons (0) ((@nil Z))))) )
+  **  (CharArray.full s2_pre (len2 + 1 ) (app (l2) ((cons (0) ((@nil Z))))) )
+) \/
+(
+forall (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z)) (can: Z) (count: Z) (i: Z) (PreH1 : ((count + 1 ) >= 0)) (PreH2 : ((Znth i (app (l2) ((cons (0) ((@nil Z))))) 0) = 40)) (PreH3 : (0 <= (len1 + 1 ))) (PreH4 : (i < len2)) (PreH5 : (0 <= len1)) (PreH6 : (len1 < INT_MAX)) (PreH7 : (0 <= len2)) (PreH8 : (len2 < INT_MAX)) (PreH9 : ((len1 + len2 ) < INT_MAX)) (PreH10 : ((Zlength (l1)) = len1)) (PreH11 : ((Zlength (l2)) = len2)) (PreH12 : (problem_119_pre l1 l2 )) (PreH13 : (ascii_range l1 )) (PreH14 : (ascii_range l2 )) (PreH15 : ((paren_level_upto ((len1 + len2 )) ((app (l1) (l2)))) = 0)) (PreH16 : ((paren_good_prefix_flag ((len1 + len2 )) ((app (l1) (l2)))) = 0)) (PreH17 : (0 <= i)) (PreH18 : (i <= len2)) (PreH19 : ((-i) <= count)) (PreH20 : (count <= i)) (PreH21 : (count = (paren_level_upto (i) ((app (l2) (l1)))))) (PreH22 : (can = (paren_good_prefix_flag (i) ((app (l2) (l1)))))) ,
+  TT && emp 
+|--
+  “ (can = (paren_good_prefix_flag ((i + 1 )) ((app (l2) (l1))))) ” 
+  &&  “ ((count + 1 ) = (paren_level_upto ((i + 1 )) ((app (l2) (l1))))) ”
+  &&  emp
+).
+
+Definition p119_match_parens_entail_wit_7_4_split_goal_1 := 
+forall (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z)) (can: Z) (count: Z) (i: Z) (PreH1 : ((count + 1 ) >= 0)) (PreH2 : ((Znth i (app (l2) ((cons (0) ((@nil Z))))) 0) = 40)) (PreH3 : (0 <= (len1 + 1 ))) (PreH4 : (i < len2)) (PreH5 : (0 <= len1)) (PreH6 : (len1 < INT_MAX)) (PreH7 : (0 <= len2)) (PreH8 : (len2 < INT_MAX)) (PreH9 : ((len1 + len2 ) < INT_MAX)) (PreH10 : ((Zlength (l1)) = len1)) (PreH11 : ((Zlength (l2)) = len2)) (PreH12 : (problem_119_pre l1 l2 )) (PreH13 : (ascii_range l1 )) (PreH14 : (ascii_range l2 )) (PreH15 : ((paren_level_upto ((len1 + len2 )) ((app (l1) (l2)))) = 0)) (PreH16 : ((paren_good_prefix_flag ((len1 + len2 )) ((app (l1) (l2)))) = 0)) (PreH17 : (0 <= i)) (PreH18 : (i <= len2)) (PreH19 : ((-i) <= count)) (PreH20 : (count <= i)) (PreH21 : (count = (paren_level_upto (i) ((app (l2) (l1)))))) (PreH22 : (can = (paren_good_prefix_flag (i) ((app (l2) (l1)))))) ,
+  (can = (paren_good_prefix_flag ((i + 1 )) ((app (l2) (l1)))))
 .
 
-Definition p119_match_parens_entail_wit_8 := 
-forall (s2_pre: Z) (s1_pre: Z) (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z)) (can: Z) (count: Z) (i: Z) ,
-  “ (i >= len2) ” 
-  &&  “ (0 <= len1) ” 
+Definition p119_match_parens_entail_wit_7_4_split_goal_2 := 
+forall (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z)) (can: Z) (count: Z) (i: Z) (PreH1 : ((count + 1 ) >= 0)) (PreH2 : ((Znth i (app (l2) ((cons (0) ((@nil Z))))) 0) = 40)) (PreH3 : (0 <= (len1 + 1 ))) (PreH4 : (i < len2)) (PreH5 : (0 <= len1)) (PreH6 : (len1 < INT_MAX)) (PreH7 : (0 <= len2)) (PreH8 : (len2 < INT_MAX)) (PreH9 : ((len1 + len2 ) < INT_MAX)) (PreH10 : ((Zlength (l1)) = len1)) (PreH11 : ((Zlength (l2)) = len2)) (PreH12 : (problem_119_pre l1 l2 )) (PreH13 : (ascii_range l1 )) (PreH14 : (ascii_range l2 )) (PreH15 : ((paren_level_upto ((len1 + len2 )) ((app (l1) (l2)))) = 0)) (PreH16 : ((paren_good_prefix_flag ((len1 + len2 )) ((app (l1) (l2)))) = 0)) (PreH17 : (0 <= i)) (PreH18 : (i <= len2)) (PreH19 : ((-i) <= count)) (PreH20 : (count <= i)) (PreH21 : (count = (paren_level_upto (i) ((app (l2) (l1)))))) (PreH22 : (can = (paren_good_prefix_flag (i) ((app (l2) (l1)))))) ,
+  ((count + 1 ) = (paren_level_upto ((i + 1 )) ((app (l2) (l1)))))
+.
+
+Definition p119_match_parens_entail_wit_7_5 := 
+(
+forall (s2_pre: Z) (s1_pre: Z) (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z)) (can: Z) (count: Z) (i: Z) (PreH1 : ((count - 1 ) >= 0)) (PreH2 : ((Znth i (app (l2) ((cons (0) ((@nil Z))))) 0) = 41)) (PreH3 : ((Znth i (app (l2) ((cons (0) ((@nil Z))))) 0) <> 40)) (PreH4 : (0 <= (len1 + 1 ))) (PreH5 : (i < len2)) (PreH6 : (0 <= len1)) (PreH7 : (len1 < INT_MAX)) (PreH8 : (0 <= len2)) (PreH9 : (len2 < INT_MAX)) (PreH10 : ((len1 + len2 ) < INT_MAX)) (PreH11 : ((Zlength (l1)) = len1)) (PreH12 : ((Zlength (l2)) = len2)) (PreH13 : (problem_119_pre l1 l2 )) (PreH14 : (ascii_range l1 )) (PreH15 : (ascii_range l2 )) (PreH16 : ((paren_level_upto ((len1 + len2 )) ((app (l1) (l2)))) = 0)) (PreH17 : ((paren_good_prefix_flag ((len1 + len2 )) ((app (l1) (l2)))) = 0)) (PreH18 : (0 <= i)) (PreH19 : (i <= len2)) (PreH20 : ((-i) <= count)) (PreH21 : (count <= i)) (PreH22 : (count = (paren_level_upto (i) ((app (l2) (l1)))))) (PreH23 : (can = (paren_good_prefix_flag (i) ((app (l2) (l1)))))) ,
+  (CharArray.full s2_pre (len2 + 1 ) (app (l2) ((cons (0) ((@nil Z))))) )
+  **  (CharArray.full s1_pre (len1 + 1 ) (app (l1) ((cons (0) ((@nil Z))))) )
+|--
+  “ (0 <= len1) ” 
   &&  “ (len1 < INT_MAX) ” 
   &&  “ (0 <= len2) ” 
   &&  “ (len2 < INT_MAX) ” 
@@ -4212,14 +2328,85 @@ forall (s2_pre: Z) (s1_pre: Z) (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z
   &&  “ (ascii_range l2 ) ” 
   &&  “ ((paren_level_upto ((len1 + len2 )) ((app (l1) (l2)))) = 0) ” 
   &&  “ ((paren_good_prefix_flag ((len1 + len2 )) ((app (l1) (l2)))) = 0) ” 
-  &&  “ (0 <= i) ” 
-  &&  “ (i <= len2) ” 
-  &&  “ ((-i) <= count) ” 
-  &&  “ (count <= i) ” 
-  &&  “ (count = (paren_level_upto (i) ((app (l2) (l1))))) ” 
-  &&  “ (can = (paren_good_prefix_flag (i) ((app (l2) (l1))))) ”
-  &&  (CharArray.full s1_pre (len1 + 1 ) (app (l1) ((cons (0) (nil)))) )
-  **  (CharArray.full s2_pre (len2 + 1 ) (app (l2) ((cons (0) (nil)))) )
+  &&  “ (0 <= (i + 1 )) ” 
+  &&  “ ((i + 1 ) <= len2) ” 
+  &&  “ ((-(i + 1 )) <= (count - 1 )) ” 
+  &&  “ ((count - 1 ) <= (i + 1 )) ” 
+  &&  “ ((count - 1 ) = (paren_level_upto ((i + 1 )) ((app (l2) (l1))))) ” 
+  &&  “ (can = (paren_good_prefix_flag ((i + 1 )) ((app (l2) (l1))))) ”
+  &&  (CharArray.full s1_pre (len1 + 1 ) (app (l1) ((cons (0) ((@nil Z))))) )
+  **  (CharArray.full s2_pre (len2 + 1 ) (app (l2) ((cons (0) ((@nil Z))))) )
+) \/
+(
+forall (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z)) (can: Z) (count: Z) (i: Z) (PreH1 : ((count - 1 ) >= 0)) (PreH2 : ((Znth i (app (l2) ((cons (0) ((@nil Z))))) 0) = 41)) (PreH3 : ((Znth i (app (l2) ((cons (0) ((@nil Z))))) 0) <> 40)) (PreH4 : (0 <= (len1 + 1 ))) (PreH5 : (i < len2)) (PreH6 : (0 <= len1)) (PreH7 : (len1 < INT_MAX)) (PreH8 : (0 <= len2)) (PreH9 : (len2 < INT_MAX)) (PreH10 : ((len1 + len2 ) < INT_MAX)) (PreH11 : ((Zlength (l1)) = len1)) (PreH12 : ((Zlength (l2)) = len2)) (PreH13 : (problem_119_pre l1 l2 )) (PreH14 : (ascii_range l1 )) (PreH15 : (ascii_range l2 )) (PreH16 : ((paren_level_upto ((len1 + len2 )) ((app (l1) (l2)))) = 0)) (PreH17 : ((paren_good_prefix_flag ((len1 + len2 )) ((app (l1) (l2)))) = 0)) (PreH18 : (0 <= i)) (PreH19 : (i <= len2)) (PreH20 : ((-i) <= count)) (PreH21 : (count <= i)) (PreH22 : (count = (paren_level_upto (i) ((app (l2) (l1)))))) (PreH23 : (can = (paren_good_prefix_flag (i) ((app (l2) (l1)))))) ,
+  TT && emp 
+|--
+  “ (can = (paren_good_prefix_flag ((i + 1 )) ((app (l2) (l1))))) ” 
+  &&  “ ((count - 1 ) = (paren_level_upto ((i + 1 )) ((app (l2) (l1))))) ”
+  &&  emp
+).
+
+Definition p119_match_parens_entail_wit_7_5_split_goal_1 := 
+forall (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z)) (can: Z) (count: Z) (i: Z) (PreH1 : ((count - 1 ) >= 0)) (PreH2 : ((Znth i (app (l2) ((cons (0) ((@nil Z))))) 0) = 41)) (PreH3 : ((Znth i (app (l2) ((cons (0) ((@nil Z))))) 0) <> 40)) (PreH4 : (0 <= (len1 + 1 ))) (PreH5 : (i < len2)) (PreH6 : (0 <= len1)) (PreH7 : (len1 < INT_MAX)) (PreH8 : (0 <= len2)) (PreH9 : (len2 < INT_MAX)) (PreH10 : ((len1 + len2 ) < INT_MAX)) (PreH11 : ((Zlength (l1)) = len1)) (PreH12 : ((Zlength (l2)) = len2)) (PreH13 : (problem_119_pre l1 l2 )) (PreH14 : (ascii_range l1 )) (PreH15 : (ascii_range l2 )) (PreH16 : ((paren_level_upto ((len1 + len2 )) ((app (l1) (l2)))) = 0)) (PreH17 : ((paren_good_prefix_flag ((len1 + len2 )) ((app (l1) (l2)))) = 0)) (PreH18 : (0 <= i)) (PreH19 : (i <= len2)) (PreH20 : ((-i) <= count)) (PreH21 : (count <= i)) (PreH22 : (count = (paren_level_upto (i) ((app (l2) (l1)))))) (PreH23 : (can = (paren_good_prefix_flag (i) ((app (l2) (l1)))))) ,
+  (can = (paren_good_prefix_flag ((i + 1 )) ((app (l2) (l1)))))
+.
+
+Definition p119_match_parens_entail_wit_7_5_split_goal_2 := 
+forall (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z)) (can: Z) (count: Z) (i: Z) (PreH1 : ((count - 1 ) >= 0)) (PreH2 : ((Znth i (app (l2) ((cons (0) ((@nil Z))))) 0) = 41)) (PreH3 : ((Znth i (app (l2) ((cons (0) ((@nil Z))))) 0) <> 40)) (PreH4 : (0 <= (len1 + 1 ))) (PreH5 : (i < len2)) (PreH6 : (0 <= len1)) (PreH7 : (len1 < INT_MAX)) (PreH8 : (0 <= len2)) (PreH9 : (len2 < INT_MAX)) (PreH10 : ((len1 + len2 ) < INT_MAX)) (PreH11 : ((Zlength (l1)) = len1)) (PreH12 : ((Zlength (l2)) = len2)) (PreH13 : (problem_119_pre l1 l2 )) (PreH14 : (ascii_range l1 )) (PreH15 : (ascii_range l2 )) (PreH16 : ((paren_level_upto ((len1 + len2 )) ((app (l1) (l2)))) = 0)) (PreH17 : ((paren_good_prefix_flag ((len1 + len2 )) ((app (l1) (l2)))) = 0)) (PreH18 : (0 <= i)) (PreH19 : (i <= len2)) (PreH20 : ((-i) <= count)) (PreH21 : (count <= i)) (PreH22 : (count = (paren_level_upto (i) ((app (l2) (l1)))))) (PreH23 : (can = (paren_good_prefix_flag (i) ((app (l2) (l1)))))) ,
+  ((count - 1 ) = (paren_level_upto ((i + 1 )) ((app (l2) (l1)))))
+.
+
+Definition p119_match_parens_entail_wit_7_6 := 
+(
+forall (s2_pre: Z) (s1_pre: Z) (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z)) (can: Z) (count: Z) (i: Z) (PreH1 : (count >= 0)) (PreH2 : ((Znth i (app (l2) ((cons (0) ((@nil Z))))) 0) <> 41)) (PreH3 : ((Znth i (app (l2) ((cons (0) ((@nil Z))))) 0) <> 40)) (PreH4 : (0 <= (len1 + 1 ))) (PreH5 : (i < len2)) (PreH6 : (0 <= len1)) (PreH7 : (len1 < INT_MAX)) (PreH8 : (0 <= len2)) (PreH9 : (len2 < INT_MAX)) (PreH10 : ((len1 + len2 ) < INT_MAX)) (PreH11 : ((Zlength (l1)) = len1)) (PreH12 : ((Zlength (l2)) = len2)) (PreH13 : (problem_119_pre l1 l2 )) (PreH14 : (ascii_range l1 )) (PreH15 : (ascii_range l2 )) (PreH16 : ((paren_level_upto ((len1 + len2 )) ((app (l1) (l2)))) = 0)) (PreH17 : ((paren_good_prefix_flag ((len1 + len2 )) ((app (l1) (l2)))) = 0)) (PreH18 : (0 <= i)) (PreH19 : (i <= len2)) (PreH20 : ((-i) <= count)) (PreH21 : (count <= i)) (PreH22 : (count = (paren_level_upto (i) ((app (l2) (l1)))))) (PreH23 : (can = (paren_good_prefix_flag (i) ((app (l2) (l1)))))) ,
+  (CharArray.full s2_pre (len2 + 1 ) (app (l2) ((cons (0) ((@nil Z))))) )
+  **  (CharArray.full s1_pre (len1 + 1 ) (app (l1) ((cons (0) ((@nil Z))))) )
+|--
+  “ (0 <= len1) ” 
+  &&  “ (len1 < INT_MAX) ” 
+  &&  “ (0 <= len2) ” 
+  &&  “ (len2 < INT_MAX) ” 
+  &&  “ ((len1 + len2 ) < INT_MAX) ” 
+  &&  “ ((Zlength (l1)) = len1) ” 
+  &&  “ ((Zlength (l2)) = len2) ” 
+  &&  “ (problem_119_pre l1 l2 ) ” 
+  &&  “ (ascii_range l1 ) ” 
+  &&  “ (ascii_range l2 ) ” 
+  &&  “ ((paren_level_upto ((len1 + len2 )) ((app (l1) (l2)))) = 0) ” 
+  &&  “ ((paren_good_prefix_flag ((len1 + len2 )) ((app (l1) (l2)))) = 0) ” 
+  &&  “ (0 <= (i + 1 )) ” 
+  &&  “ ((i + 1 ) <= len2) ” 
+  &&  “ ((-(i + 1 )) <= count) ” 
+  &&  “ (count <= (i + 1 )) ” 
+  &&  “ (count = (paren_level_upto ((i + 1 )) ((app (l2) (l1))))) ” 
+  &&  “ (can = (paren_good_prefix_flag ((i + 1 )) ((app (l2) (l1))))) ”
+  &&  (CharArray.full s1_pre (len1 + 1 ) (app (l1) ((cons (0) ((@nil Z))))) )
+  **  (CharArray.full s2_pre (len2 + 1 ) (app (l2) ((cons (0) ((@nil Z))))) )
+) \/
+(
+forall (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z)) (can: Z) (count: Z) (i: Z) (PreH1 : (count >= 0)) (PreH2 : ((Znth i (app (l2) ((cons (0) ((@nil Z))))) 0) <> 41)) (PreH3 : ((Znth i (app (l2) ((cons (0) ((@nil Z))))) 0) <> 40)) (PreH4 : (0 <= (len1 + 1 ))) (PreH5 : (i < len2)) (PreH6 : (0 <= len1)) (PreH7 : (len1 < INT_MAX)) (PreH8 : (0 <= len2)) (PreH9 : (len2 < INT_MAX)) (PreH10 : ((len1 + len2 ) < INT_MAX)) (PreH11 : ((Zlength (l1)) = len1)) (PreH12 : ((Zlength (l2)) = len2)) (PreH13 : (problem_119_pre l1 l2 )) (PreH14 : (ascii_range l1 )) (PreH15 : (ascii_range l2 )) (PreH16 : ((paren_level_upto ((len1 + len2 )) ((app (l1) (l2)))) = 0)) (PreH17 : ((paren_good_prefix_flag ((len1 + len2 )) ((app (l1) (l2)))) = 0)) (PreH18 : (0 <= i)) (PreH19 : (i <= len2)) (PreH20 : ((-i) <= count)) (PreH21 : (count <= i)) (PreH22 : (count = (paren_level_upto (i) ((app (l2) (l1)))))) (PreH23 : (can = (paren_good_prefix_flag (i) ((app (l2) (l1)))))) ,
+  TT && emp 
+|--
+  “ (can = (paren_good_prefix_flag ((i + 1 )) ((app (l2) (l1))))) ” 
+  &&  “ (count = (paren_level_upto ((i + 1 )) ((app (l2) (l1))))) ”
+  &&  emp
+).
+
+Definition p119_match_parens_entail_wit_7_6_split_goal_1 := 
+forall (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z)) (can: Z) (count: Z) (i: Z) (PreH1 : (count >= 0)) (PreH2 : ((Znth i (app (l2) ((cons (0) ((@nil Z))))) 0) <> 41)) (PreH3 : ((Znth i (app (l2) ((cons (0) ((@nil Z))))) 0) <> 40)) (PreH4 : (0 <= (len1 + 1 ))) (PreH5 : (i < len2)) (PreH6 : (0 <= len1)) (PreH7 : (len1 < INT_MAX)) (PreH8 : (0 <= len2)) (PreH9 : (len2 < INT_MAX)) (PreH10 : ((len1 + len2 ) < INT_MAX)) (PreH11 : ((Zlength (l1)) = len1)) (PreH12 : ((Zlength (l2)) = len2)) (PreH13 : (problem_119_pre l1 l2 )) (PreH14 : (ascii_range l1 )) (PreH15 : (ascii_range l2 )) (PreH16 : ((paren_level_upto ((len1 + len2 )) ((app (l1) (l2)))) = 0)) (PreH17 : ((paren_good_prefix_flag ((len1 + len2 )) ((app (l1) (l2)))) = 0)) (PreH18 : (0 <= i)) (PreH19 : (i <= len2)) (PreH20 : ((-i) <= count)) (PreH21 : (count <= i)) (PreH22 : (count = (paren_level_upto (i) ((app (l2) (l1)))))) (PreH23 : (can = (paren_good_prefix_flag (i) ((app (l2) (l1)))))) ,
+  (can = (paren_good_prefix_flag ((i + 1 )) ((app (l2) (l1)))))
+.
+
+Definition p119_match_parens_entail_wit_7_6_split_goal_2 := 
+forall (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z)) (can: Z) (count: Z) (i: Z) (PreH1 : (count >= 0)) (PreH2 : ((Znth i (app (l2) ((cons (0) ((@nil Z))))) 0) <> 41)) (PreH3 : ((Znth i (app (l2) ((cons (0) ((@nil Z))))) 0) <> 40)) (PreH4 : (0 <= (len1 + 1 ))) (PreH5 : (i < len2)) (PreH6 : (0 <= len1)) (PreH7 : (len1 < INT_MAX)) (PreH8 : (0 <= len2)) (PreH9 : (len2 < INT_MAX)) (PreH10 : ((len1 + len2 ) < INT_MAX)) (PreH11 : ((Zlength (l1)) = len1)) (PreH12 : ((Zlength (l2)) = len2)) (PreH13 : (problem_119_pre l1 l2 )) (PreH14 : (ascii_range l1 )) (PreH15 : (ascii_range l2 )) (PreH16 : ((paren_level_upto ((len1 + len2 )) ((app (l1) (l2)))) = 0)) (PreH17 : ((paren_good_prefix_flag ((len1 + len2 )) ((app (l1) (l2)))) = 0)) (PreH18 : (0 <= i)) (PreH19 : (i <= len2)) (PreH20 : ((-i) <= count)) (PreH21 : (count <= i)) (PreH22 : (count = (paren_level_upto (i) ((app (l2) (l1)))))) (PreH23 : (can = (paren_good_prefix_flag (i) ((app (l2) (l1)))))) ,
+  (count = (paren_level_upto ((i + 1 )) ((app (l2) (l1)))))
+.
+
+Definition p119_match_parens_entail_wit_8 := 
+(
+forall (s2_pre: Z) (s1_pre: Z) (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z)) (can: Z) (count: Z) (i: Z) (PreH1 : (i >= len2)) (PreH2 : (0 <= len1)) (PreH3 : (len1 < INT_MAX)) (PreH4 : (0 <= len2)) (PreH5 : (len2 < INT_MAX)) (PreH6 : ((len1 + len2 ) < INT_MAX)) (PreH7 : ((Zlength (l1)) = len1)) (PreH8 : ((Zlength (l2)) = len2)) (PreH9 : (problem_119_pre l1 l2 )) (PreH10 : (ascii_range l1 )) (PreH11 : (ascii_range l2 )) (PreH12 : ((paren_level_upto ((len1 + len2 )) ((app (l1) (l2)))) = 0)) (PreH13 : ((paren_good_prefix_flag ((len1 + len2 )) ((app (l1) (l2)))) = 0)) (PreH14 : (0 <= i)) (PreH15 : (i <= len2)) (PreH16 : ((-i) <= count)) (PreH17 : (count <= i)) (PreH18 : (count = (paren_level_upto (i) ((app (l2) (l1)))))) (PreH19 : (can = (paren_good_prefix_flag (i) ((app (l2) (l1)))))) ,
+  (CharArray.full s1_pre (len1 + 1 ) (app (l1) ((cons (0) ((@nil Z))))) )
+  **  (CharArray.full s2_pre (len2 + 1 ) (app (l2) ((cons (0) ((@nil Z))))) )
 |--
   “ (0 <= len1) ” 
   &&  “ (len1 < INT_MAX) ” 
@@ -4239,36 +2426,33 @@ forall (s2_pre: Z) (s1_pre: Z) (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z
   &&  “ (count <= (len2 + 0 )) ” 
   &&  “ (count = (paren_level_upto ((len2 + 0 )) ((app (l2) (l1))))) ” 
   &&  “ (can = (paren_good_prefix_flag ((len2 + 0 )) ((app (l2) (l1))))) ”
-  &&  (CharArray.full s1_pre (len1 + 1 ) (app (l1) ((cons (0) (nil)))) )
-  **  (CharArray.full s2_pre (len2 + 1 ) (app (l2) ((cons (0) (nil)))) )
+  &&  (CharArray.full s1_pre (len1 + 1 ) (app (l1) ((cons (0) ((@nil Z))))) )
+  **  (CharArray.full s2_pre (len2 + 1 ) (app (l2) ((cons (0) ((@nil Z))))) )
+) \/
+(
+forall (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z)) (can: Z) (count: Z) (i: Z) (PreH1 : (i >= len2)) (PreH2 : (0 <= len1)) (PreH3 : (len1 < INT_MAX)) (PreH4 : (0 <= len2)) (PreH5 : (len2 < INT_MAX)) (PreH6 : ((len1 + len2 ) < INT_MAX)) (PreH7 : ((Zlength (l1)) = len1)) (PreH8 : ((Zlength (l2)) = len2)) (PreH9 : (problem_119_pre l1 l2 )) (PreH10 : (ascii_range l1 )) (PreH11 : (ascii_range l2 )) (PreH12 : ((paren_level_upto ((len1 + len2 )) ((app (l1) (l2)))) = 0)) (PreH13 : ((paren_good_prefix_flag ((len1 + len2 )) ((app (l1) (l2)))) = 0)) (PreH14 : (0 <= i)) (PreH15 : (i <= len2)) (PreH16 : ((-i) <= count)) (PreH17 : (count <= i)) (PreH18 : (count = (paren_level_upto (i) ((app (l2) (l1)))))) (PreH19 : (can = (paren_good_prefix_flag (i) ((app (l2) (l1)))))) ,
+  TT && emp 
+|--
+  “ (can = (paren_good_prefix_flag ((len2 + 0 )) ((app (l2) (l1))))) ” 
+  &&  “ (count = (paren_level_upto ((len2 + 0 )) ((app (l2) (l1))))) ”
+  &&  emp
+).
+
+Definition p119_match_parens_entail_wit_8_split_goal_1 := 
+forall (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z)) (can: Z) (count: Z) (i: Z) (PreH1 : (i >= len2)) (PreH2 : (0 <= len1)) (PreH3 : (len1 < INT_MAX)) (PreH4 : (0 <= len2)) (PreH5 : (len2 < INT_MAX)) (PreH6 : ((len1 + len2 ) < INT_MAX)) (PreH7 : ((Zlength (l1)) = len1)) (PreH8 : ((Zlength (l2)) = len2)) (PreH9 : (problem_119_pre l1 l2 )) (PreH10 : (ascii_range l1 )) (PreH11 : (ascii_range l2 )) (PreH12 : ((paren_level_upto ((len1 + len2 )) ((app (l1) (l2)))) = 0)) (PreH13 : ((paren_good_prefix_flag ((len1 + len2 )) ((app (l1) (l2)))) = 0)) (PreH14 : (0 <= i)) (PreH15 : (i <= len2)) (PreH16 : ((-i) <= count)) (PreH17 : (count <= i)) (PreH18 : (count = (paren_level_upto (i) ((app (l2) (l1)))))) (PreH19 : (can = (paren_good_prefix_flag (i) ((app (l2) (l1)))))) ,
+  (can = (paren_good_prefix_flag ((len2 + 0 )) ((app (l2) (l1)))))
+.
+
+Definition p119_match_parens_entail_wit_8_split_goal_2 := 
+forall (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z)) (can: Z) (count: Z) (i: Z) (PreH1 : (i >= len2)) (PreH2 : (0 <= len1)) (PreH3 : (len1 < INT_MAX)) (PreH4 : (0 <= len2)) (PreH5 : (len2 < INT_MAX)) (PreH6 : ((len1 + len2 ) < INT_MAX)) (PreH7 : ((Zlength (l1)) = len1)) (PreH8 : ((Zlength (l2)) = len2)) (PreH9 : (problem_119_pre l1 l2 )) (PreH10 : (ascii_range l1 )) (PreH11 : (ascii_range l2 )) (PreH12 : ((paren_level_upto ((len1 + len2 )) ((app (l1) (l2)))) = 0)) (PreH13 : ((paren_good_prefix_flag ((len1 + len2 )) ((app (l1) (l2)))) = 0)) (PreH14 : (0 <= i)) (PreH15 : (i <= len2)) (PreH16 : ((-i) <= count)) (PreH17 : (count <= i)) (PreH18 : (count = (paren_level_upto (i) ((app (l2) (l1)))))) (PreH19 : (can = (paren_good_prefix_flag (i) ((app (l2) (l1)))))) ,
+  (count = (paren_level_upto ((len2 + 0 )) ((app (l2) (l1)))))
 .
 
 Definition p119_match_parens_entail_wit_9_1 := 
-forall (s2_pre: Z) (s1_pre: Z) (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z)) (can: Z) (count: Z) (i: Z) ,
-  “ ((count + 1 ) < 0) ” 
-  &&  “ ((Znth i (app (l1) ((cons (0) (nil)))) 0) = 40) ” 
-  &&  “ (0 <= (len2 + 1 )) ” 
-  &&  “ (i < len1) ” 
-  &&  “ (0 <= len1) ” 
-  &&  “ (len1 < INT_MAX) ” 
-  &&  “ (0 <= len2) ” 
-  &&  “ (len2 < INT_MAX) ” 
-  &&  “ ((len1 + len2 ) < INT_MAX) ” 
-  &&  “ ((Zlength (l1)) = len1) ” 
-  &&  “ ((Zlength (l2)) = len2) ” 
-  &&  “ (problem_119_pre l1 l2 ) ” 
-  &&  “ (ascii_range l1 ) ” 
-  &&  “ (ascii_range l2 ) ” 
-  &&  “ ((paren_level_upto ((len1 + len2 )) ((app (l1) (l2)))) = 0) ” 
-  &&  “ ((paren_good_prefix_flag ((len1 + len2 )) ((app (l1) (l2)))) = 0) ” 
-  &&  “ (0 <= i) ” 
-  &&  “ (i <= len1) ” 
-  &&  “ ((-(len2 + i )) <= count) ” 
-  &&  “ (count <= (len2 + i )) ” 
-  &&  “ (count = (paren_level_upto ((len2 + i )) ((app (l2) (l1))))) ” 
-  &&  “ (can = (paren_good_prefix_flag ((len2 + i )) ((app (l2) (l1))))) ”
-  &&  (CharArray.full s1_pre (len1 + 1 ) (app (l1) ((cons (0) (nil)))) )
-  **  (CharArray.full s2_pre (len2 + 1 ) (app (l2) ((cons (0) (nil)))) )
+(
+forall (s2_pre: Z) (s1_pre: Z) (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z)) (can: Z) (count: Z) (i: Z) (PreH1 : ((count + 1 ) < 0)) (PreH2 : ((Znth i (app (l1) ((cons (0) ((@nil Z))))) 0) = 40)) (PreH3 : (0 <= (len2 + 1 ))) (PreH4 : (i < len1)) (PreH5 : (0 <= len1)) (PreH6 : (len1 < INT_MAX)) (PreH7 : (0 <= len2)) (PreH8 : (len2 < INT_MAX)) (PreH9 : ((len1 + len2 ) < INT_MAX)) (PreH10 : ((Zlength (l1)) = len1)) (PreH11 : ((Zlength (l2)) = len2)) (PreH12 : (problem_119_pre l1 l2 )) (PreH13 : (ascii_range l1 )) (PreH14 : (ascii_range l2 )) (PreH15 : ((paren_level_upto ((len1 + len2 )) ((app (l1) (l2)))) = 0)) (PreH16 : ((paren_good_prefix_flag ((len1 + len2 )) ((app (l1) (l2)))) = 0)) (PreH17 : (0 <= i)) (PreH18 : (i <= len1)) (PreH19 : ((-(len2 + i )) <= count)) (PreH20 : (count <= (len2 + i ))) (PreH21 : (count = (paren_level_upto ((len2 + i )) ((app (l2) (l1)))))) (PreH22 : (can = (paren_good_prefix_flag ((len2 + i )) ((app (l2) (l1)))))) ,
+  (CharArray.full s1_pre (len1 + 1 ) (app (l1) ((cons (0) ((@nil Z))))) )
+  **  (CharArray.full s2_pre (len2 + 1 ) (app (l2) ((cons (0) ((@nil Z))))) )
 |--
   “ (0 <= len1) ” 
   &&  “ (len1 < INT_MAX) ” 
@@ -4288,37 +2472,33 @@ forall (s2_pre: Z) (s1_pre: Z) (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z
   &&  “ ((count + 1 ) <= (len2 + (i + 1 ) )) ” 
   &&  “ ((count + 1 ) = (paren_level_upto ((len2 + (i + 1 ) )) ((app (l2) (l1))))) ” 
   &&  “ (0 = (paren_good_prefix_flag ((len2 + (i + 1 ) )) ((app (l2) (l1))))) ”
-  &&  (CharArray.full s1_pre (len1 + 1 ) (app (l1) ((cons (0) (nil)))) )
-  **  (CharArray.full s2_pre (len2 + 1 ) (app (l2) ((cons (0) (nil)))) )
+  &&  (CharArray.full s1_pre (len1 + 1 ) (app (l1) ((cons (0) ((@nil Z))))) )
+  **  (CharArray.full s2_pre (len2 + 1 ) (app (l2) ((cons (0) ((@nil Z))))) )
+) \/
+(
+forall (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z)) (can: Z) (count: Z) (i: Z) (PreH1 : ((count + 1 ) < 0)) (PreH2 : ((Znth i (app (l1) ((cons (0) ((@nil Z))))) 0) = 40)) (PreH3 : (0 <= (len2 + 1 ))) (PreH4 : (i < len1)) (PreH5 : (0 <= len1)) (PreH6 : (len1 < INT_MAX)) (PreH7 : (0 <= len2)) (PreH8 : (len2 < INT_MAX)) (PreH9 : ((len1 + len2 ) < INT_MAX)) (PreH10 : ((Zlength (l1)) = len1)) (PreH11 : ((Zlength (l2)) = len2)) (PreH12 : (problem_119_pre l1 l2 )) (PreH13 : (ascii_range l1 )) (PreH14 : (ascii_range l2 )) (PreH15 : ((paren_level_upto ((len1 + len2 )) ((app (l1) (l2)))) = 0)) (PreH16 : ((paren_good_prefix_flag ((len1 + len2 )) ((app (l1) (l2)))) = 0)) (PreH17 : (0 <= i)) (PreH18 : (i <= len1)) (PreH19 : ((-(len2 + i )) <= count)) (PreH20 : (count <= (len2 + i ))) (PreH21 : (count = (paren_level_upto ((len2 + i )) ((app (l2) (l1)))))) (PreH22 : (can = (paren_good_prefix_flag ((len2 + i )) ((app (l2) (l1)))))) ,
+  TT && emp 
+|--
+  “ (0 = (paren_good_prefix_flag ((len2 + (i + 1 ) )) ((app (l2) (l1))))) ” 
+  &&  “ ((count + 1 ) = (paren_level_upto ((len2 + (i + 1 ) )) ((app (l2) (l1))))) ”
+  &&  emp
+).
+
+Definition p119_match_parens_entail_wit_9_1_split_goal_1 := 
+forall (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z)) (can: Z) (count: Z) (i: Z) (PreH1 : ((count + 1 ) < 0)) (PreH2 : ((Znth i (app (l1) ((cons (0) ((@nil Z))))) 0) = 40)) (PreH3 : (0 <= (len2 + 1 ))) (PreH4 : (i < len1)) (PreH5 : (0 <= len1)) (PreH6 : (len1 < INT_MAX)) (PreH7 : (0 <= len2)) (PreH8 : (len2 < INT_MAX)) (PreH9 : ((len1 + len2 ) < INT_MAX)) (PreH10 : ((Zlength (l1)) = len1)) (PreH11 : ((Zlength (l2)) = len2)) (PreH12 : (problem_119_pre l1 l2 )) (PreH13 : (ascii_range l1 )) (PreH14 : (ascii_range l2 )) (PreH15 : ((paren_level_upto ((len1 + len2 )) ((app (l1) (l2)))) = 0)) (PreH16 : ((paren_good_prefix_flag ((len1 + len2 )) ((app (l1) (l2)))) = 0)) (PreH17 : (0 <= i)) (PreH18 : (i <= len1)) (PreH19 : ((-(len2 + i )) <= count)) (PreH20 : (count <= (len2 + i ))) (PreH21 : (count = (paren_level_upto ((len2 + i )) ((app (l2) (l1)))))) (PreH22 : (can = (paren_good_prefix_flag ((len2 + i )) ((app (l2) (l1)))))) ,
+  (0 = (paren_good_prefix_flag ((len2 + (i + 1 ) )) ((app (l2) (l1)))))
+.
+
+Definition p119_match_parens_entail_wit_9_1_split_goal_2 := 
+forall (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z)) (can: Z) (count: Z) (i: Z) (PreH1 : ((count + 1 ) < 0)) (PreH2 : ((Znth i (app (l1) ((cons (0) ((@nil Z))))) 0) = 40)) (PreH3 : (0 <= (len2 + 1 ))) (PreH4 : (i < len1)) (PreH5 : (0 <= len1)) (PreH6 : (len1 < INT_MAX)) (PreH7 : (0 <= len2)) (PreH8 : (len2 < INT_MAX)) (PreH9 : ((len1 + len2 ) < INT_MAX)) (PreH10 : ((Zlength (l1)) = len1)) (PreH11 : ((Zlength (l2)) = len2)) (PreH12 : (problem_119_pre l1 l2 )) (PreH13 : (ascii_range l1 )) (PreH14 : (ascii_range l2 )) (PreH15 : ((paren_level_upto ((len1 + len2 )) ((app (l1) (l2)))) = 0)) (PreH16 : ((paren_good_prefix_flag ((len1 + len2 )) ((app (l1) (l2)))) = 0)) (PreH17 : (0 <= i)) (PreH18 : (i <= len1)) (PreH19 : ((-(len2 + i )) <= count)) (PreH20 : (count <= (len2 + i ))) (PreH21 : (count = (paren_level_upto ((len2 + i )) ((app (l2) (l1)))))) (PreH22 : (can = (paren_good_prefix_flag ((len2 + i )) ((app (l2) (l1)))))) ,
+  ((count + 1 ) = (paren_level_upto ((len2 + (i + 1 ) )) ((app (l2) (l1)))))
 .
 
 Definition p119_match_parens_entail_wit_9_2 := 
-forall (s2_pre: Z) (s1_pre: Z) (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z)) (can: Z) (count: Z) (i: Z) ,
-  “ ((count - 1 ) < 0) ” 
-  &&  “ ((Znth i (app (l1) ((cons (0) (nil)))) 0) = 41) ” 
-  &&  “ ((Znth i (app (l1) ((cons (0) (nil)))) 0) <> 40) ” 
-  &&  “ (0 <= (len2 + 1 )) ” 
-  &&  “ (i < len1) ” 
-  &&  “ (0 <= len1) ” 
-  &&  “ (len1 < INT_MAX) ” 
-  &&  “ (0 <= len2) ” 
-  &&  “ (len2 < INT_MAX) ” 
-  &&  “ ((len1 + len2 ) < INT_MAX) ” 
-  &&  “ ((Zlength (l1)) = len1) ” 
-  &&  “ ((Zlength (l2)) = len2) ” 
-  &&  “ (problem_119_pre l1 l2 ) ” 
-  &&  “ (ascii_range l1 ) ” 
-  &&  “ (ascii_range l2 ) ” 
-  &&  “ ((paren_level_upto ((len1 + len2 )) ((app (l1) (l2)))) = 0) ” 
-  &&  “ ((paren_good_prefix_flag ((len1 + len2 )) ((app (l1) (l2)))) = 0) ” 
-  &&  “ (0 <= i) ” 
-  &&  “ (i <= len1) ” 
-  &&  “ ((-(len2 + i )) <= count) ” 
-  &&  “ (count <= (len2 + i )) ” 
-  &&  “ (count = (paren_level_upto ((len2 + i )) ((app (l2) (l1))))) ” 
-  &&  “ (can = (paren_good_prefix_flag ((len2 + i )) ((app (l2) (l1))))) ”
-  &&  (CharArray.full s1_pre (len1 + 1 ) (app (l1) ((cons (0) (nil)))) )
-  **  (CharArray.full s2_pre (len2 + 1 ) (app (l2) ((cons (0) (nil)))) )
+(
+forall (s2_pre: Z) (s1_pre: Z) (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z)) (can: Z) (count: Z) (i: Z) (PreH1 : ((count - 1 ) < 0)) (PreH2 : ((Znth i (app (l1) ((cons (0) ((@nil Z))))) 0) = 41)) (PreH3 : ((Znth i (app (l1) ((cons (0) ((@nil Z))))) 0) <> 40)) (PreH4 : (0 <= (len2 + 1 ))) (PreH5 : (i < len1)) (PreH6 : (0 <= len1)) (PreH7 : (len1 < INT_MAX)) (PreH8 : (0 <= len2)) (PreH9 : (len2 < INT_MAX)) (PreH10 : ((len1 + len2 ) < INT_MAX)) (PreH11 : ((Zlength (l1)) = len1)) (PreH12 : ((Zlength (l2)) = len2)) (PreH13 : (problem_119_pre l1 l2 )) (PreH14 : (ascii_range l1 )) (PreH15 : (ascii_range l2 )) (PreH16 : ((paren_level_upto ((len1 + len2 )) ((app (l1) (l2)))) = 0)) (PreH17 : ((paren_good_prefix_flag ((len1 + len2 )) ((app (l1) (l2)))) = 0)) (PreH18 : (0 <= i)) (PreH19 : (i <= len1)) (PreH20 : ((-(len2 + i )) <= count)) (PreH21 : (count <= (len2 + i ))) (PreH22 : (count = (paren_level_upto ((len2 + i )) ((app (l2) (l1)))))) (PreH23 : (can = (paren_good_prefix_flag ((len2 + i )) ((app (l2) (l1)))))) ,
+  (CharArray.full s1_pre (len1 + 1 ) (app (l1) ((cons (0) ((@nil Z))))) )
+  **  (CharArray.full s2_pre (len2 + 1 ) (app (l2) ((cons (0) ((@nil Z))))) )
 |--
   “ (0 <= len1) ” 
   &&  “ (len1 < INT_MAX) ” 
@@ -4338,37 +2518,33 @@ forall (s2_pre: Z) (s1_pre: Z) (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z
   &&  “ ((count - 1 ) <= (len2 + (i + 1 ) )) ” 
   &&  “ ((count - 1 ) = (paren_level_upto ((len2 + (i + 1 ) )) ((app (l2) (l1))))) ” 
   &&  “ (0 = (paren_good_prefix_flag ((len2 + (i + 1 ) )) ((app (l2) (l1))))) ”
-  &&  (CharArray.full s1_pre (len1 + 1 ) (app (l1) ((cons (0) (nil)))) )
-  **  (CharArray.full s2_pre (len2 + 1 ) (app (l2) ((cons (0) (nil)))) )
+  &&  (CharArray.full s1_pre (len1 + 1 ) (app (l1) ((cons (0) ((@nil Z))))) )
+  **  (CharArray.full s2_pre (len2 + 1 ) (app (l2) ((cons (0) ((@nil Z))))) )
+) \/
+(
+forall (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z)) (can: Z) (count: Z) (i: Z) (PreH1 : ((count - 1 ) < 0)) (PreH2 : ((Znth i (app (l1) ((cons (0) ((@nil Z))))) 0) = 41)) (PreH3 : ((Znth i (app (l1) ((cons (0) ((@nil Z))))) 0) <> 40)) (PreH4 : (0 <= (len2 + 1 ))) (PreH5 : (i < len1)) (PreH6 : (0 <= len1)) (PreH7 : (len1 < INT_MAX)) (PreH8 : (0 <= len2)) (PreH9 : (len2 < INT_MAX)) (PreH10 : ((len1 + len2 ) < INT_MAX)) (PreH11 : ((Zlength (l1)) = len1)) (PreH12 : ((Zlength (l2)) = len2)) (PreH13 : (problem_119_pre l1 l2 )) (PreH14 : (ascii_range l1 )) (PreH15 : (ascii_range l2 )) (PreH16 : ((paren_level_upto ((len1 + len2 )) ((app (l1) (l2)))) = 0)) (PreH17 : ((paren_good_prefix_flag ((len1 + len2 )) ((app (l1) (l2)))) = 0)) (PreH18 : (0 <= i)) (PreH19 : (i <= len1)) (PreH20 : ((-(len2 + i )) <= count)) (PreH21 : (count <= (len2 + i ))) (PreH22 : (count = (paren_level_upto ((len2 + i )) ((app (l2) (l1)))))) (PreH23 : (can = (paren_good_prefix_flag ((len2 + i )) ((app (l2) (l1)))))) ,
+  TT && emp 
+|--
+  “ (0 = (paren_good_prefix_flag ((len2 + (i + 1 ) )) ((app (l2) (l1))))) ” 
+  &&  “ ((count - 1 ) = (paren_level_upto ((len2 + (i + 1 ) )) ((app (l2) (l1))))) ”
+  &&  emp
+).
+
+Definition p119_match_parens_entail_wit_9_2_split_goal_1 := 
+forall (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z)) (can: Z) (count: Z) (i: Z) (PreH1 : ((count - 1 ) < 0)) (PreH2 : ((Znth i (app (l1) ((cons (0) ((@nil Z))))) 0) = 41)) (PreH3 : ((Znth i (app (l1) ((cons (0) ((@nil Z))))) 0) <> 40)) (PreH4 : (0 <= (len2 + 1 ))) (PreH5 : (i < len1)) (PreH6 : (0 <= len1)) (PreH7 : (len1 < INT_MAX)) (PreH8 : (0 <= len2)) (PreH9 : (len2 < INT_MAX)) (PreH10 : ((len1 + len2 ) < INT_MAX)) (PreH11 : ((Zlength (l1)) = len1)) (PreH12 : ((Zlength (l2)) = len2)) (PreH13 : (problem_119_pre l1 l2 )) (PreH14 : (ascii_range l1 )) (PreH15 : (ascii_range l2 )) (PreH16 : ((paren_level_upto ((len1 + len2 )) ((app (l1) (l2)))) = 0)) (PreH17 : ((paren_good_prefix_flag ((len1 + len2 )) ((app (l1) (l2)))) = 0)) (PreH18 : (0 <= i)) (PreH19 : (i <= len1)) (PreH20 : ((-(len2 + i )) <= count)) (PreH21 : (count <= (len2 + i ))) (PreH22 : (count = (paren_level_upto ((len2 + i )) ((app (l2) (l1)))))) (PreH23 : (can = (paren_good_prefix_flag ((len2 + i )) ((app (l2) (l1)))))) ,
+  (0 = (paren_good_prefix_flag ((len2 + (i + 1 ) )) ((app (l2) (l1)))))
+.
+
+Definition p119_match_parens_entail_wit_9_2_split_goal_2 := 
+forall (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z)) (can: Z) (count: Z) (i: Z) (PreH1 : ((count - 1 ) < 0)) (PreH2 : ((Znth i (app (l1) ((cons (0) ((@nil Z))))) 0) = 41)) (PreH3 : ((Znth i (app (l1) ((cons (0) ((@nil Z))))) 0) <> 40)) (PreH4 : (0 <= (len2 + 1 ))) (PreH5 : (i < len1)) (PreH6 : (0 <= len1)) (PreH7 : (len1 < INT_MAX)) (PreH8 : (0 <= len2)) (PreH9 : (len2 < INT_MAX)) (PreH10 : ((len1 + len2 ) < INT_MAX)) (PreH11 : ((Zlength (l1)) = len1)) (PreH12 : ((Zlength (l2)) = len2)) (PreH13 : (problem_119_pre l1 l2 )) (PreH14 : (ascii_range l1 )) (PreH15 : (ascii_range l2 )) (PreH16 : ((paren_level_upto ((len1 + len2 )) ((app (l1) (l2)))) = 0)) (PreH17 : ((paren_good_prefix_flag ((len1 + len2 )) ((app (l1) (l2)))) = 0)) (PreH18 : (0 <= i)) (PreH19 : (i <= len1)) (PreH20 : ((-(len2 + i )) <= count)) (PreH21 : (count <= (len2 + i ))) (PreH22 : (count = (paren_level_upto ((len2 + i )) ((app (l2) (l1)))))) (PreH23 : (can = (paren_good_prefix_flag ((len2 + i )) ((app (l2) (l1)))))) ,
+  ((count - 1 ) = (paren_level_upto ((len2 + (i + 1 ) )) ((app (l2) (l1)))))
 .
 
 Definition p119_match_parens_entail_wit_9_3 := 
-forall (s2_pre: Z) (s1_pre: Z) (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z)) (can: Z) (count: Z) (i: Z) ,
-  “ (count < 0) ” 
-  &&  “ ((Znth i (app (l1) ((cons (0) (nil)))) 0) <> 41) ” 
-  &&  “ ((Znth i (app (l1) ((cons (0) (nil)))) 0) <> 40) ” 
-  &&  “ (0 <= (len2 + 1 )) ” 
-  &&  “ (i < len1) ” 
-  &&  “ (0 <= len1) ” 
-  &&  “ (len1 < INT_MAX) ” 
-  &&  “ (0 <= len2) ” 
-  &&  “ (len2 < INT_MAX) ” 
-  &&  “ ((len1 + len2 ) < INT_MAX) ” 
-  &&  “ ((Zlength (l1)) = len1) ” 
-  &&  “ ((Zlength (l2)) = len2) ” 
-  &&  “ (problem_119_pre l1 l2 ) ” 
-  &&  “ (ascii_range l1 ) ” 
-  &&  “ (ascii_range l2 ) ” 
-  &&  “ ((paren_level_upto ((len1 + len2 )) ((app (l1) (l2)))) = 0) ” 
-  &&  “ ((paren_good_prefix_flag ((len1 + len2 )) ((app (l1) (l2)))) = 0) ” 
-  &&  “ (0 <= i) ” 
-  &&  “ (i <= len1) ” 
-  &&  “ ((-(len2 + i )) <= count) ” 
-  &&  “ (count <= (len2 + i )) ” 
-  &&  “ (count = (paren_level_upto ((len2 + i )) ((app (l2) (l1))))) ” 
-  &&  “ (can = (paren_good_prefix_flag ((len2 + i )) ((app (l2) (l1))))) ”
-  &&  (CharArray.full s1_pre (len1 + 1 ) (app (l1) ((cons (0) (nil)))) )
-  **  (CharArray.full s2_pre (len2 + 1 ) (app (l2) ((cons (0) (nil)))) )
+(
+forall (s2_pre: Z) (s1_pre: Z) (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z)) (can: Z) (count: Z) (i: Z) (PreH1 : (count < 0)) (PreH2 : ((Znth i (app (l1) ((cons (0) ((@nil Z))))) 0) <> 41)) (PreH3 : ((Znth i (app (l1) ((cons (0) ((@nil Z))))) 0) <> 40)) (PreH4 : (0 <= (len2 + 1 ))) (PreH5 : (i < len1)) (PreH6 : (0 <= len1)) (PreH7 : (len1 < INT_MAX)) (PreH8 : (0 <= len2)) (PreH9 : (len2 < INT_MAX)) (PreH10 : ((len1 + len2 ) < INT_MAX)) (PreH11 : ((Zlength (l1)) = len1)) (PreH12 : ((Zlength (l2)) = len2)) (PreH13 : (problem_119_pre l1 l2 )) (PreH14 : (ascii_range l1 )) (PreH15 : (ascii_range l2 )) (PreH16 : ((paren_level_upto ((len1 + len2 )) ((app (l1) (l2)))) = 0)) (PreH17 : ((paren_good_prefix_flag ((len1 + len2 )) ((app (l1) (l2)))) = 0)) (PreH18 : (0 <= i)) (PreH19 : (i <= len1)) (PreH20 : ((-(len2 + i )) <= count)) (PreH21 : (count <= (len2 + i ))) (PreH22 : (count = (paren_level_upto ((len2 + i )) ((app (l2) (l1)))))) (PreH23 : (can = (paren_good_prefix_flag ((len2 + i )) ((app (l2) (l1)))))) ,
+  (CharArray.full s1_pre (len1 + 1 ) (app (l1) ((cons (0) ((@nil Z))))) )
+  **  (CharArray.full s2_pre (len2 + 1 ) (app (l2) ((cons (0) ((@nil Z))))) )
 |--
   “ (0 <= len1) ” 
   &&  “ (len1 < INT_MAX) ” 
@@ -4388,136 +2564,33 @@ forall (s2_pre: Z) (s1_pre: Z) (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z
   &&  “ (count <= (len2 + (i + 1 ) )) ” 
   &&  “ (count = (paren_level_upto ((len2 + (i + 1 ) )) ((app (l2) (l1))))) ” 
   &&  “ (0 = (paren_good_prefix_flag ((len2 + (i + 1 ) )) ((app (l2) (l1))))) ”
-  &&  (CharArray.full s1_pre (len1 + 1 ) (app (l1) ((cons (0) (nil)))) )
-  **  (CharArray.full s2_pre (len2 + 1 ) (app (l2) ((cons (0) (nil)))) )
+  &&  (CharArray.full s1_pre (len1 + 1 ) (app (l1) ((cons (0) ((@nil Z))))) )
+  **  (CharArray.full s2_pre (len2 + 1 ) (app (l2) ((cons (0) ((@nil Z))))) )
+) \/
+(
+forall (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z)) (can: Z) (count: Z) (i: Z) (PreH1 : (count < 0)) (PreH2 : ((Znth i (app (l1) ((cons (0) ((@nil Z))))) 0) <> 41)) (PreH3 : ((Znth i (app (l1) ((cons (0) ((@nil Z))))) 0) <> 40)) (PreH4 : (0 <= (len2 + 1 ))) (PreH5 : (i < len1)) (PreH6 : (0 <= len1)) (PreH7 : (len1 < INT_MAX)) (PreH8 : (0 <= len2)) (PreH9 : (len2 < INT_MAX)) (PreH10 : ((len1 + len2 ) < INT_MAX)) (PreH11 : ((Zlength (l1)) = len1)) (PreH12 : ((Zlength (l2)) = len2)) (PreH13 : (problem_119_pre l1 l2 )) (PreH14 : (ascii_range l1 )) (PreH15 : (ascii_range l2 )) (PreH16 : ((paren_level_upto ((len1 + len2 )) ((app (l1) (l2)))) = 0)) (PreH17 : ((paren_good_prefix_flag ((len1 + len2 )) ((app (l1) (l2)))) = 0)) (PreH18 : (0 <= i)) (PreH19 : (i <= len1)) (PreH20 : ((-(len2 + i )) <= count)) (PreH21 : (count <= (len2 + i ))) (PreH22 : (count = (paren_level_upto ((len2 + i )) ((app (l2) (l1)))))) (PreH23 : (can = (paren_good_prefix_flag ((len2 + i )) ((app (l2) (l1)))))) ,
+  TT && emp 
+|--
+  “ (0 = (paren_good_prefix_flag ((len2 + (i + 1 ) )) ((app (l2) (l1))))) ” 
+  &&  “ (count = (paren_level_upto ((len2 + (i + 1 ) )) ((app (l2) (l1))))) ”
+  &&  emp
+).
+
+Definition p119_match_parens_entail_wit_9_3_split_goal_1 := 
+forall (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z)) (can: Z) (count: Z) (i: Z) (PreH1 : (count < 0)) (PreH2 : ((Znth i (app (l1) ((cons (0) ((@nil Z))))) 0) <> 41)) (PreH3 : ((Znth i (app (l1) ((cons (0) ((@nil Z))))) 0) <> 40)) (PreH4 : (0 <= (len2 + 1 ))) (PreH5 : (i < len1)) (PreH6 : (0 <= len1)) (PreH7 : (len1 < INT_MAX)) (PreH8 : (0 <= len2)) (PreH9 : (len2 < INT_MAX)) (PreH10 : ((len1 + len2 ) < INT_MAX)) (PreH11 : ((Zlength (l1)) = len1)) (PreH12 : ((Zlength (l2)) = len2)) (PreH13 : (problem_119_pre l1 l2 )) (PreH14 : (ascii_range l1 )) (PreH15 : (ascii_range l2 )) (PreH16 : ((paren_level_upto ((len1 + len2 )) ((app (l1) (l2)))) = 0)) (PreH17 : ((paren_good_prefix_flag ((len1 + len2 )) ((app (l1) (l2)))) = 0)) (PreH18 : (0 <= i)) (PreH19 : (i <= len1)) (PreH20 : ((-(len2 + i )) <= count)) (PreH21 : (count <= (len2 + i ))) (PreH22 : (count = (paren_level_upto ((len2 + i )) ((app (l2) (l1)))))) (PreH23 : (can = (paren_good_prefix_flag ((len2 + i )) ((app (l2) (l1)))))) ,
+  (0 = (paren_good_prefix_flag ((len2 + (i + 1 ) )) ((app (l2) (l1)))))
+.
+
+Definition p119_match_parens_entail_wit_9_3_split_goal_2 := 
+forall (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z)) (can: Z) (count: Z) (i: Z) (PreH1 : (count < 0)) (PreH2 : ((Znth i (app (l1) ((cons (0) ((@nil Z))))) 0) <> 41)) (PreH3 : ((Znth i (app (l1) ((cons (0) ((@nil Z))))) 0) <> 40)) (PreH4 : (0 <= (len2 + 1 ))) (PreH5 : (i < len1)) (PreH6 : (0 <= len1)) (PreH7 : (len1 < INT_MAX)) (PreH8 : (0 <= len2)) (PreH9 : (len2 < INT_MAX)) (PreH10 : ((len1 + len2 ) < INT_MAX)) (PreH11 : ((Zlength (l1)) = len1)) (PreH12 : ((Zlength (l2)) = len2)) (PreH13 : (problem_119_pre l1 l2 )) (PreH14 : (ascii_range l1 )) (PreH15 : (ascii_range l2 )) (PreH16 : ((paren_level_upto ((len1 + len2 )) ((app (l1) (l2)))) = 0)) (PreH17 : ((paren_good_prefix_flag ((len1 + len2 )) ((app (l1) (l2)))) = 0)) (PreH18 : (0 <= i)) (PreH19 : (i <= len1)) (PreH20 : ((-(len2 + i )) <= count)) (PreH21 : (count <= (len2 + i ))) (PreH22 : (count = (paren_level_upto ((len2 + i )) ((app (l2) (l1)))))) (PreH23 : (can = (paren_good_prefix_flag ((len2 + i )) ((app (l2) (l1)))))) ,
+  (count = (paren_level_upto ((len2 + (i + 1 ) )) ((app (l2) (l1)))))
 .
 
 Definition p119_match_parens_entail_wit_9_4 := 
-forall (s2_pre: Z) (s1_pre: Z) (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z)) (can: Z) (count: Z) (i: Z) ,
-  “ (count >= 0) ” 
-  &&  “ ((Znth i (app (l1) ((cons (0) (nil)))) 0) <> 41) ” 
-  &&  “ ((Znth i (app (l1) ((cons (0) (nil)))) 0) <> 40) ” 
-  &&  “ (0 <= (len2 + 1 )) ” 
-  &&  “ (i < len1) ” 
-  &&  “ (0 <= len1) ” 
-  &&  “ (len1 < INT_MAX) ” 
-  &&  “ (0 <= len2) ” 
-  &&  “ (len2 < INT_MAX) ” 
-  &&  “ ((len1 + len2 ) < INT_MAX) ” 
-  &&  “ ((Zlength (l1)) = len1) ” 
-  &&  “ ((Zlength (l2)) = len2) ” 
-  &&  “ (problem_119_pre l1 l2 ) ” 
-  &&  “ (ascii_range l1 ) ” 
-  &&  “ (ascii_range l2 ) ” 
-  &&  “ ((paren_level_upto ((len1 + len2 )) ((app (l1) (l2)))) = 0) ” 
-  &&  “ ((paren_good_prefix_flag ((len1 + len2 )) ((app (l1) (l2)))) = 0) ” 
-  &&  “ (0 <= i) ” 
-  &&  “ (i <= len1) ” 
-  &&  “ ((-(len2 + i )) <= count) ” 
-  &&  “ (count <= (len2 + i )) ” 
-  &&  “ (count = (paren_level_upto ((len2 + i )) ((app (l2) (l1))))) ” 
-  &&  “ (can = (paren_good_prefix_flag ((len2 + i )) ((app (l2) (l1))))) ”
-  &&  (CharArray.full s1_pre (len1 + 1 ) (app (l1) ((cons (0) (nil)))) )
-  **  (CharArray.full s2_pre (len2 + 1 ) (app (l2) ((cons (0) (nil)))) )
-|--
-  “ (0 <= len1) ” 
-  &&  “ (len1 < INT_MAX) ” 
-  &&  “ (0 <= len2) ” 
-  &&  “ (len2 < INT_MAX) ” 
-  &&  “ ((len1 + len2 ) < INT_MAX) ” 
-  &&  “ ((Zlength (l1)) = len1) ” 
-  &&  “ ((Zlength (l2)) = len2) ” 
-  &&  “ (problem_119_pre l1 l2 ) ” 
-  &&  “ (ascii_range l1 ) ” 
-  &&  “ (ascii_range l2 ) ” 
-  &&  “ ((paren_level_upto ((len1 + len2 )) ((app (l1) (l2)))) = 0) ” 
-  &&  “ ((paren_good_prefix_flag ((len1 + len2 )) ((app (l1) (l2)))) = 0) ” 
-  &&  “ (0 <= (i + 1 )) ” 
-  &&  “ ((i + 1 ) <= len1) ” 
-  &&  “ ((-(len2 + (i + 1 ) )) <= count) ” 
-  &&  “ (count <= (len2 + (i + 1 ) )) ” 
-  &&  “ (count = (paren_level_upto ((len2 + (i + 1 ) )) ((app (l2) (l1))))) ” 
-  &&  “ (can = (paren_good_prefix_flag ((len2 + (i + 1 ) )) ((app (l2) (l1))))) ”
-  &&  (CharArray.full s1_pre (len1 + 1 ) (app (l1) ((cons (0) (nil)))) )
-  **  (CharArray.full s2_pre (len2 + 1 ) (app (l2) ((cons (0) (nil)))) )
-.
-
-Definition p119_match_parens_entail_wit_9_5 := 
-forall (s2_pre: Z) (s1_pre: Z) (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z)) (can: Z) (count: Z) (i: Z) ,
-  “ ((count - 1 ) >= 0) ” 
-  &&  “ ((Znth i (app (l1) ((cons (0) (nil)))) 0) = 41) ” 
-  &&  “ ((Znth i (app (l1) ((cons (0) (nil)))) 0) <> 40) ” 
-  &&  “ (0 <= (len2 + 1 )) ” 
-  &&  “ (i < len1) ” 
-  &&  “ (0 <= len1) ” 
-  &&  “ (len1 < INT_MAX) ” 
-  &&  “ (0 <= len2) ” 
-  &&  “ (len2 < INT_MAX) ” 
-  &&  “ ((len1 + len2 ) < INT_MAX) ” 
-  &&  “ ((Zlength (l1)) = len1) ” 
-  &&  “ ((Zlength (l2)) = len2) ” 
-  &&  “ (problem_119_pre l1 l2 ) ” 
-  &&  “ (ascii_range l1 ) ” 
-  &&  “ (ascii_range l2 ) ” 
-  &&  “ ((paren_level_upto ((len1 + len2 )) ((app (l1) (l2)))) = 0) ” 
-  &&  “ ((paren_good_prefix_flag ((len1 + len2 )) ((app (l1) (l2)))) = 0) ” 
-  &&  “ (0 <= i) ” 
-  &&  “ (i <= len1) ” 
-  &&  “ ((-(len2 + i )) <= count) ” 
-  &&  “ (count <= (len2 + i )) ” 
-  &&  “ (count = (paren_level_upto ((len2 + i )) ((app (l2) (l1))))) ” 
-  &&  “ (can = (paren_good_prefix_flag ((len2 + i )) ((app (l2) (l1))))) ”
-  &&  (CharArray.full s1_pre (len1 + 1 ) (app (l1) ((cons (0) (nil)))) )
-  **  (CharArray.full s2_pre (len2 + 1 ) (app (l2) ((cons (0) (nil)))) )
-|--
-  “ (0 <= len1) ” 
-  &&  “ (len1 < INT_MAX) ” 
-  &&  “ (0 <= len2) ” 
-  &&  “ (len2 < INT_MAX) ” 
-  &&  “ ((len1 + len2 ) < INT_MAX) ” 
-  &&  “ ((Zlength (l1)) = len1) ” 
-  &&  “ ((Zlength (l2)) = len2) ” 
-  &&  “ (problem_119_pre l1 l2 ) ” 
-  &&  “ (ascii_range l1 ) ” 
-  &&  “ (ascii_range l2 ) ” 
-  &&  “ ((paren_level_upto ((len1 + len2 )) ((app (l1) (l2)))) = 0) ” 
-  &&  “ ((paren_good_prefix_flag ((len1 + len2 )) ((app (l1) (l2)))) = 0) ” 
-  &&  “ (0 <= (i + 1 )) ” 
-  &&  “ ((i + 1 ) <= len1) ” 
-  &&  “ ((-(len2 + (i + 1 ) )) <= (count - 1 )) ” 
-  &&  “ ((count - 1 ) <= (len2 + (i + 1 ) )) ” 
-  &&  “ ((count - 1 ) = (paren_level_upto ((len2 + (i + 1 ) )) ((app (l2) (l1))))) ” 
-  &&  “ (can = (paren_good_prefix_flag ((len2 + (i + 1 ) )) ((app (l2) (l1))))) ”
-  &&  (CharArray.full s1_pre (len1 + 1 ) (app (l1) ((cons (0) (nil)))) )
-  **  (CharArray.full s2_pre (len2 + 1 ) (app (l2) ((cons (0) (nil)))) )
-.
-
-Definition p119_match_parens_entail_wit_9_6 := 
-forall (s2_pre: Z) (s1_pre: Z) (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z)) (can: Z) (count: Z) (i: Z) ,
-  “ ((count + 1 ) >= 0) ” 
-  &&  “ ((Znth i (app (l1) ((cons (0) (nil)))) 0) = 40) ” 
-  &&  “ (0 <= (len2 + 1 )) ” 
-  &&  “ (i < len1) ” 
-  &&  “ (0 <= len1) ” 
-  &&  “ (len1 < INT_MAX) ” 
-  &&  “ (0 <= len2) ” 
-  &&  “ (len2 < INT_MAX) ” 
-  &&  “ ((len1 + len2 ) < INT_MAX) ” 
-  &&  “ ((Zlength (l1)) = len1) ” 
-  &&  “ ((Zlength (l2)) = len2) ” 
-  &&  “ (problem_119_pre l1 l2 ) ” 
-  &&  “ (ascii_range l1 ) ” 
-  &&  “ (ascii_range l2 ) ” 
-  &&  “ ((paren_level_upto ((len1 + len2 )) ((app (l1) (l2)))) = 0) ” 
-  &&  “ ((paren_good_prefix_flag ((len1 + len2 )) ((app (l1) (l2)))) = 0) ” 
-  &&  “ (0 <= i) ” 
-  &&  “ (i <= len1) ” 
-  &&  “ ((-(len2 + i )) <= count) ” 
-  &&  “ (count <= (len2 + i )) ” 
-  &&  “ (count = (paren_level_upto ((len2 + i )) ((app (l2) (l1))))) ” 
-  &&  “ (can = (paren_good_prefix_flag ((len2 + i )) ((app (l2) (l1))))) ”
-  &&  (CharArray.full s1_pre (len1 + 1 ) (app (l1) ((cons (0) (nil)))) )
-  **  (CharArray.full s2_pre (len2 + 1 ) (app (l2) ((cons (0) (nil)))) )
+(
+forall (s2_pre: Z) (s1_pre: Z) (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z)) (can: Z) (count: Z) (i: Z) (PreH1 : ((count + 1 ) >= 0)) (PreH2 : ((Znth i (app (l1) ((cons (0) ((@nil Z))))) 0) = 40)) (PreH3 : (0 <= (len2 + 1 ))) (PreH4 : (i < len1)) (PreH5 : (0 <= len1)) (PreH6 : (len1 < INT_MAX)) (PreH7 : (0 <= len2)) (PreH8 : (len2 < INT_MAX)) (PreH9 : ((len1 + len2 ) < INT_MAX)) (PreH10 : ((Zlength (l1)) = len1)) (PreH11 : ((Zlength (l2)) = len2)) (PreH12 : (problem_119_pre l1 l2 )) (PreH13 : (ascii_range l1 )) (PreH14 : (ascii_range l2 )) (PreH15 : ((paren_level_upto ((len1 + len2 )) ((app (l1) (l2)))) = 0)) (PreH16 : ((paren_good_prefix_flag ((len1 + len2 )) ((app (l1) (l2)))) = 0)) (PreH17 : (0 <= i)) (PreH18 : (i <= len1)) (PreH19 : ((-(len2 + i )) <= count)) (PreH20 : (count <= (len2 + i ))) (PreH21 : (count = (paren_level_upto ((len2 + i )) ((app (l2) (l1)))))) (PreH22 : (can = (paren_good_prefix_flag ((len2 + i )) ((app (l2) (l1)))))) ,
+  (CharArray.full s1_pre (len1 + 1 ) (app (l1) ((cons (0) ((@nil Z))))) )
+  **  (CharArray.full s2_pre (len2 + 1 ) (app (l2) ((cons (0) ((@nil Z))))) )
 |--
   “ (0 <= len1) ” 
   &&  “ (len1 < INT_MAX) ” 
@@ -4537,137 +2610,34 @@ forall (s2_pre: Z) (s1_pre: Z) (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z
   &&  “ ((count + 1 ) <= (len2 + (i + 1 ) )) ” 
   &&  “ ((count + 1 ) = (paren_level_upto ((len2 + (i + 1 ) )) ((app (l2) (l1))))) ” 
   &&  “ (can = (paren_good_prefix_flag ((len2 + (i + 1 ) )) ((app (l2) (l1))))) ”
-  &&  (CharArray.full s1_pre (len1 + 1 ) (app (l1) ((cons (0) (nil)))) )
-  **  (CharArray.full s2_pre (len2 + 1 ) (app (l2) ((cons (0) (nil)))) )
-.
-
-Definition p119_match_parens_return_wit_1 := 
-forall (s2_pre: Z) (s1_pre: Z) (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z)) (can: Z) (count: Z) (i: Z) ,
-  “ (can <> 1) ” 
-  &&  “ (i >= len1) ” 
-  &&  “ (0 <= len1) ” 
-  &&  “ (len1 < INT_MAX) ” 
-  &&  “ (0 <= len2) ” 
-  &&  “ (len2 < INT_MAX) ” 
-  &&  “ ((len1 + len2 ) < INT_MAX) ” 
-  &&  “ ((Zlength (l1)) = len1) ” 
-  &&  “ ((Zlength (l2)) = len2) ” 
-  &&  “ (problem_119_pre l1 l2 ) ” 
-  &&  “ (ascii_range l1 ) ” 
-  &&  “ (ascii_range l2 ) ” 
-  &&  “ ((paren_level_upto ((len1 + len2 )) ((app (l1) (l2)))) = 0) ” 
-  &&  “ ((paren_good_prefix_flag ((len1 + len2 )) ((app (l1) (l2)))) = 0) ” 
-  &&  “ (0 <= i) ” 
-  &&  “ (i <= len1) ” 
-  &&  “ ((-(len2 + i )) <= count) ” 
-  &&  “ (count <= (len2 + i )) ” 
-  &&  “ (count = (paren_level_upto ((len2 + i )) ((app (l2) (l1))))) ” 
-  &&  “ (can = (paren_good_prefix_flag ((len2 + i )) ((app (l2) (l1))))) ”
-  &&  (CharArray.full s1_pre (len1 + 1 ) (app (l1) ((cons (0) (nil)))) )
-  **  (CharArray.full s2_pre (len2 + 1 ) (app (l2) ((cons (0) (nil)))) )
+  &&  (CharArray.full s1_pre (len1 + 1 ) (app (l1) ((cons (0) ((@nil Z))))) )
+  **  (CharArray.full s2_pre (len2 + 1 ) (app (l2) ((cons (0) ((@nil Z))))) )
+) \/
+(
+forall (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z)) (can: Z) (count: Z) (i: Z) (PreH1 : ((count + 1 ) >= 0)) (PreH2 : ((Znth i (app (l1) ((cons (0) ((@nil Z))))) 0) = 40)) (PreH3 : (0 <= (len2 + 1 ))) (PreH4 : (i < len1)) (PreH5 : (0 <= len1)) (PreH6 : (len1 < INT_MAX)) (PreH7 : (0 <= len2)) (PreH8 : (len2 < INT_MAX)) (PreH9 : ((len1 + len2 ) < INT_MAX)) (PreH10 : ((Zlength (l1)) = len1)) (PreH11 : ((Zlength (l2)) = len2)) (PreH12 : (problem_119_pre l1 l2 )) (PreH13 : (ascii_range l1 )) (PreH14 : (ascii_range l2 )) (PreH15 : ((paren_level_upto ((len1 + len2 )) ((app (l1) (l2)))) = 0)) (PreH16 : ((paren_good_prefix_flag ((len1 + len2 )) ((app (l1) (l2)))) = 0)) (PreH17 : (0 <= i)) (PreH18 : (i <= len1)) (PreH19 : ((-(len2 + i )) <= count)) (PreH20 : (count <= (len2 + i ))) (PreH21 : (count = (paren_level_upto ((len2 + i )) ((app (l2) (l1)))))) (PreH22 : (can = (paren_good_prefix_flag ((len2 + i )) ((app (l2) (l1)))))) ,
+  TT && emp 
 |--
-  “ forall (k: Z) , (((0 <= k) /\ (k < len1)) -> ((Znth (k) (l1) (0)) <> 0)) ” 
-  &&  “ forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < len2)) -> ((Znth (k_2) (l2) (0)) <> 0)) ” 
-  &&  “ (problem_119_spec l1 l2 0 ) ”
-  &&  (CharArray.full s1_pre (len1 + 1 ) (app (l1) ((cons (0) (nil)))) )
-  **  (CharArray.full s2_pre (len2 + 1 ) (app (l2) ((cons (0) (nil)))) )
+  “ (can = (paren_good_prefix_flag ((len2 + (i + 1 ) )) ((app (l2) (l1))))) ” 
+  &&  “ ((count + 1 ) = (paren_level_upto ((len2 + (i + 1 ) )) ((app (l2) (l1))))) ”
+  &&  emp
+).
+
+Definition p119_match_parens_entail_wit_9_4_split_goal_1 := 
+forall (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z)) (can: Z) (count: Z) (i: Z) (PreH1 : ((count + 1 ) >= 0)) (PreH2 : ((Znth i (app (l1) ((cons (0) ((@nil Z))))) 0) = 40)) (PreH3 : (0 <= (len2 + 1 ))) (PreH4 : (i < len1)) (PreH5 : (0 <= len1)) (PreH6 : (len1 < INT_MAX)) (PreH7 : (0 <= len2)) (PreH8 : (len2 < INT_MAX)) (PreH9 : ((len1 + len2 ) < INT_MAX)) (PreH10 : ((Zlength (l1)) = len1)) (PreH11 : ((Zlength (l2)) = len2)) (PreH12 : (problem_119_pre l1 l2 )) (PreH13 : (ascii_range l1 )) (PreH14 : (ascii_range l2 )) (PreH15 : ((paren_level_upto ((len1 + len2 )) ((app (l1) (l2)))) = 0)) (PreH16 : ((paren_good_prefix_flag ((len1 + len2 )) ((app (l1) (l2)))) = 0)) (PreH17 : (0 <= i)) (PreH18 : (i <= len1)) (PreH19 : ((-(len2 + i )) <= count)) (PreH20 : (count <= (len2 + i ))) (PreH21 : (count = (paren_level_upto ((len2 + i )) ((app (l2) (l1)))))) (PreH22 : (can = (paren_good_prefix_flag ((len2 + i )) ((app (l2) (l1)))))) ,
+  (can = (paren_good_prefix_flag ((len2 + (i + 1 ) )) ((app (l2) (l1)))))
 .
 
-Definition p119_match_parens_return_wit_2 := 
-forall (s2_pre: Z) (s1_pre: Z) (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z)) (can: Z) (count: Z) (i: Z) ,
-  “ (can = 1) ” 
-  &&  “ (i >= len1) ” 
-  &&  “ (0 <= len1) ” 
-  &&  “ (len1 < INT_MAX) ” 
-  &&  “ (0 <= len2) ” 
-  &&  “ (len2 < INT_MAX) ” 
-  &&  “ ((len1 + len2 ) < INT_MAX) ” 
-  &&  “ ((Zlength (l1)) = len1) ” 
-  &&  “ ((Zlength (l2)) = len2) ” 
-  &&  “ (problem_119_pre l1 l2 ) ” 
-  &&  “ (ascii_range l1 ) ” 
-  &&  “ (ascii_range l2 ) ” 
-  &&  “ ((paren_level_upto ((len1 + len2 )) ((app (l1) (l2)))) = 0) ” 
-  &&  “ ((paren_good_prefix_flag ((len1 + len2 )) ((app (l1) (l2)))) = 0) ” 
-  &&  “ (0 <= i) ” 
-  &&  “ (i <= len1) ” 
-  &&  “ ((-(len2 + i )) <= count) ” 
-  &&  “ (count <= (len2 + i )) ” 
-  &&  “ (count = (paren_level_upto ((len2 + i )) ((app (l2) (l1))))) ” 
-  &&  “ (can = (paren_good_prefix_flag ((len2 + i )) ((app (l2) (l1))))) ”
-  &&  (CharArray.full s1_pre (len1 + 1 ) (app (l1) ((cons (0) (nil)))) )
-  **  (CharArray.full s2_pre (len2 + 1 ) (app (l2) ((cons (0) (nil)))) )
+Definition p119_match_parens_entail_wit_9_4_split_goal_2 := 
+forall (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z)) (can: Z) (count: Z) (i: Z) (PreH1 : ((count + 1 ) >= 0)) (PreH2 : ((Znth i (app (l1) ((cons (0) ((@nil Z))))) 0) = 40)) (PreH3 : (0 <= (len2 + 1 ))) (PreH4 : (i < len1)) (PreH5 : (0 <= len1)) (PreH6 : (len1 < INT_MAX)) (PreH7 : (0 <= len2)) (PreH8 : (len2 < INT_MAX)) (PreH9 : ((len1 + len2 ) < INT_MAX)) (PreH10 : ((Zlength (l1)) = len1)) (PreH11 : ((Zlength (l2)) = len2)) (PreH12 : (problem_119_pre l1 l2 )) (PreH13 : (ascii_range l1 )) (PreH14 : (ascii_range l2 )) (PreH15 : ((paren_level_upto ((len1 + len2 )) ((app (l1) (l2)))) = 0)) (PreH16 : ((paren_good_prefix_flag ((len1 + len2 )) ((app (l1) (l2)))) = 0)) (PreH17 : (0 <= i)) (PreH18 : (i <= len1)) (PreH19 : ((-(len2 + i )) <= count)) (PreH20 : (count <= (len2 + i ))) (PreH21 : (count = (paren_level_upto ((len2 + i )) ((app (l2) (l1)))))) (PreH22 : (can = (paren_good_prefix_flag ((len2 + i )) ((app (l2) (l1)))))) ,
+  ((count + 1 ) = (paren_level_upto ((len2 + (i + 1 ) )) ((app (l2) (l1)))))
+.
+
+Definition p119_match_parens_entail_wit_9_5 := 
+(
+forall (s2_pre: Z) (s1_pre: Z) (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z)) (can: Z) (count: Z) (i: Z) (PreH1 : ((count - 1 ) >= 0)) (PreH2 : ((Znth i (app (l1) ((cons (0) ((@nil Z))))) 0) = 41)) (PreH3 : ((Znth i (app (l1) ((cons (0) ((@nil Z))))) 0) <> 40)) (PreH4 : (0 <= (len2 + 1 ))) (PreH5 : (i < len1)) (PreH6 : (0 <= len1)) (PreH7 : (len1 < INT_MAX)) (PreH8 : (0 <= len2)) (PreH9 : (len2 < INT_MAX)) (PreH10 : ((len1 + len2 ) < INT_MAX)) (PreH11 : ((Zlength (l1)) = len1)) (PreH12 : ((Zlength (l2)) = len2)) (PreH13 : (problem_119_pre l1 l2 )) (PreH14 : (ascii_range l1 )) (PreH15 : (ascii_range l2 )) (PreH16 : ((paren_level_upto ((len1 + len2 )) ((app (l1) (l2)))) = 0)) (PreH17 : ((paren_good_prefix_flag ((len1 + len2 )) ((app (l1) (l2)))) = 0)) (PreH18 : (0 <= i)) (PreH19 : (i <= len1)) (PreH20 : ((-(len2 + i )) <= count)) (PreH21 : (count <= (len2 + i ))) (PreH22 : (count = (paren_level_upto ((len2 + i )) ((app (l2) (l1)))))) (PreH23 : (can = (paren_good_prefix_flag ((len2 + i )) ((app (l2) (l1)))))) ,
+  (CharArray.full s1_pre (len1 + 1 ) (app (l1) ((cons (0) ((@nil Z))))) )
+  **  (CharArray.full s2_pre (len2 + 1 ) (app (l2) ((cons (0) ((@nil Z))))) )
 |--
-  “ forall (k: Z) , (((0 <= k) /\ (k < len1)) -> ((Znth (k) (l1) (0)) <> 0)) ” 
-  &&  “ forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < len2)) -> ((Znth (k_2) (l2) (0)) <> 0)) ” 
-  &&  “ (problem_119_spec l1 l2 1 ) ”
-  &&  (CharArray.full s1_pre (len1 + 1 ) (app (l1) ((cons (0) (nil)))) )
-  **  (CharArray.full s2_pre (len2 + 1 ) (app (l2) ((cons (0) (nil)))) )
-.
-
-Definition p119_match_parens_return_wit_3 := 
-forall (s2_pre: Z) (s1_pre: Z) (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z)) (can: Z) (count: Z) (i: Z) ,
-  “ (can = 1) ” 
-  &&  “ (count = 0) ” 
-  &&  “ (i >= len2) ” 
-  &&  “ (0 <= len1) ” 
-  &&  “ (len1 < INT_MAX) ” 
-  &&  “ (0 <= len2) ” 
-  &&  “ (len2 < INT_MAX) ” 
-  &&  “ ((len1 + len2 ) < INT_MAX) ” 
-  &&  “ ((Zlength (l1)) = len1) ” 
-  &&  “ ((Zlength (l2)) = len2) ” 
-  &&  “ (problem_119_pre l1 l2 ) ” 
-  &&  “ (ascii_range l1 ) ” 
-  &&  “ (ascii_range l2 ) ” 
-  &&  “ (0 <= i) ” 
-  &&  “ (i <= len2) ” 
-  &&  “ ((-(len1 + i )) <= count) ” 
-  &&  “ (count <= (len1 + i )) ” 
-  &&  “ (count = (paren_level_upto ((len1 + i )) ((app (l1) (l2))))) ” 
-  &&  “ (can = (paren_good_prefix_flag ((len1 + i )) ((app (l1) (l2))))) ”
-  &&  (CharArray.full s1_pre (len1 + 1 ) (app (l1) ((cons (0) (nil)))) )
-  **  (CharArray.full s2_pre (len2 + 1 ) (app (l2) ((cons (0) (nil)))) )
-|--
-  “ forall (k: Z) , (((0 <= k) /\ (k < len1)) -> ((Znth (k) (l1) (0)) <> 0)) ” 
-  &&  “ forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < len2)) -> ((Znth (k_2) (l2) (0)) <> 0)) ” 
-  &&  “ (problem_119_spec l1 l2 1 ) ”
-  &&  (CharArray.full s1_pre (len1 + 1 ) (app (l1) ((cons (0) (nil)))) )
-  **  (CharArray.full s2_pre (len2 + 1 ) (app (l2) ((cons (0) (nil)))) )
-.
-
-Definition p119_match_parens_return_wit_4 := 
-forall (s2_pre: Z) (s1_pre: Z) (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z)) (can: Z) (count: Z) (i: Z) ,
-  “ (count <> 0) ” 
-  &&  “ (i >= len2) ” 
-  &&  “ (0 <= len1) ” 
-  &&  “ (len1 < INT_MAX) ” 
-  &&  “ (0 <= len2) ” 
-  &&  “ (len2 < INT_MAX) ” 
-  &&  “ ((len1 + len2 ) < INT_MAX) ” 
-  &&  “ ((Zlength (l1)) = len1) ” 
-  &&  “ ((Zlength (l2)) = len2) ” 
-  &&  “ (problem_119_pre l1 l2 ) ” 
-  &&  “ (ascii_range l1 ) ” 
-  &&  “ (ascii_range l2 ) ” 
-  &&  “ (0 <= i) ” 
-  &&  “ (i <= len2) ” 
-  &&  “ ((-(len1 + i )) <= count) ” 
-  &&  “ (count <= (len1 + i )) ” 
-  &&  “ (count = (paren_level_upto ((len1 + i )) ((app (l1) (l2))))) ” 
-  &&  “ (can = (paren_good_prefix_flag ((len1 + i )) ((app (l1) (l2))))) ”
-  &&  (CharArray.full s1_pre (len1 + 1 ) (app (l1) ((cons (0) (nil)))) )
-  **  (CharArray.full s2_pre (len2 + 1 ) (app (l2) ((cons (0) (nil)))) )
-|--
-  “ forall (k: Z) , (((0 <= k) /\ (k < len1)) -> ((Znth (k) (l1) (0)) <> 0)) ” 
-  &&  “ forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < len2)) -> ((Znth (k_2) (l2) (0)) <> 0)) ” 
-  &&  “ (problem_119_spec l1 l2 0 ) ”
-  &&  (CharArray.full s1_pre (len1 + 1 ) (app (l1) ((cons (0) (nil)))) )
-  **  (CharArray.full s2_pre (len2 + 1 ) (app (l2) ((cons (0) (nil)))) )
-.
-
-Definition p119_match_parens_partial_solve_wit_1_pure := 
-forall (s2_pre: Z) (s1_pre: Z) (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z)) ,
   “ (0 <= len1) ” 
   &&  “ (len1 < INT_MAX) ” 
   &&  “ (0 <= len2) ” 
@@ -4678,39 +2648,279 @@ forall (s2_pre: Z) (s1_pre: Z) (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z
   &&  “ (problem_119_pre l1 l2 ) ” 
   &&  “ (ascii_range l1 ) ” 
   &&  “ (ascii_range l2 ) ” 
-  &&  “ forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < len1)) -> ((Znth (k_2) (l1) (0)) <> 0)) ” 
-  &&  “ forall (k_3: Z) , (((0 <= k_3) /\ (k_3 < len2)) -> ((Znth (k_3) (l2) (0)) <> 0)) ”
-  &&  ((( &( "n1" ) )) # Int  |->_)
+  &&  “ ((paren_level_upto ((len1 + len2 )) ((app (l1) (l2)))) = 0) ” 
+  &&  “ ((paren_good_prefix_flag ((len1 + len2 )) ((app (l1) (l2)))) = 0) ” 
+  &&  “ (0 <= (i + 1 )) ” 
+  &&  “ ((i + 1 ) <= len1) ” 
+  &&  “ ((-(len2 + (i + 1 ) )) <= (count - 1 )) ” 
+  &&  “ ((count - 1 ) <= (len2 + (i + 1 ) )) ” 
+  &&  “ ((count - 1 ) = (paren_level_upto ((len2 + (i + 1 ) )) ((app (l2) (l1))))) ” 
+  &&  “ (can = (paren_good_prefix_flag ((len2 + (i + 1 ) )) ((app (l2) (l1))))) ”
+  &&  (CharArray.full s1_pre (len1 + 1 ) (app (l1) ((cons (0) ((@nil Z))))) )
+  **  (CharArray.full s2_pre (len2 + 1 ) (app (l2) ((cons (0) ((@nil Z))))) )
+) \/
+(
+forall (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z)) (can: Z) (count: Z) (i: Z) (PreH1 : ((count - 1 ) >= 0)) (PreH2 : ((Znth i (app (l1) ((cons (0) ((@nil Z))))) 0) = 41)) (PreH3 : ((Znth i (app (l1) ((cons (0) ((@nil Z))))) 0) <> 40)) (PreH4 : (0 <= (len2 + 1 ))) (PreH5 : (i < len1)) (PreH6 : (0 <= len1)) (PreH7 : (len1 < INT_MAX)) (PreH8 : (0 <= len2)) (PreH9 : (len2 < INT_MAX)) (PreH10 : ((len1 + len2 ) < INT_MAX)) (PreH11 : ((Zlength (l1)) = len1)) (PreH12 : ((Zlength (l2)) = len2)) (PreH13 : (problem_119_pre l1 l2 )) (PreH14 : (ascii_range l1 )) (PreH15 : (ascii_range l2 )) (PreH16 : ((paren_level_upto ((len1 + len2 )) ((app (l1) (l2)))) = 0)) (PreH17 : ((paren_good_prefix_flag ((len1 + len2 )) ((app (l1) (l2)))) = 0)) (PreH18 : (0 <= i)) (PreH19 : (i <= len1)) (PreH20 : ((-(len2 + i )) <= count)) (PreH21 : (count <= (len2 + i ))) (PreH22 : (count = (paren_level_upto ((len2 + i )) ((app (l2) (l1)))))) (PreH23 : (can = (paren_good_prefix_flag ((len2 + i )) ((app (l2) (l1)))))) ,
+  TT && emp 
+|--
+  “ (can = (paren_good_prefix_flag ((len2 + (i + 1 ) )) ((app (l2) (l1))))) ” 
+  &&  “ ((count - 1 ) = (paren_level_upto ((len2 + (i + 1 ) )) ((app (l2) (l1))))) ”
+  &&  emp
+).
+
+Definition p119_match_parens_entail_wit_9_5_split_goal_1 := 
+forall (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z)) (can: Z) (count: Z) (i: Z) (PreH1 : ((count - 1 ) >= 0)) (PreH2 : ((Znth i (app (l1) ((cons (0) ((@nil Z))))) 0) = 41)) (PreH3 : ((Znth i (app (l1) ((cons (0) ((@nil Z))))) 0) <> 40)) (PreH4 : (0 <= (len2 + 1 ))) (PreH5 : (i < len1)) (PreH6 : (0 <= len1)) (PreH7 : (len1 < INT_MAX)) (PreH8 : (0 <= len2)) (PreH9 : (len2 < INT_MAX)) (PreH10 : ((len1 + len2 ) < INT_MAX)) (PreH11 : ((Zlength (l1)) = len1)) (PreH12 : ((Zlength (l2)) = len2)) (PreH13 : (problem_119_pre l1 l2 )) (PreH14 : (ascii_range l1 )) (PreH15 : (ascii_range l2 )) (PreH16 : ((paren_level_upto ((len1 + len2 )) ((app (l1) (l2)))) = 0)) (PreH17 : ((paren_good_prefix_flag ((len1 + len2 )) ((app (l1) (l2)))) = 0)) (PreH18 : (0 <= i)) (PreH19 : (i <= len1)) (PreH20 : ((-(len2 + i )) <= count)) (PreH21 : (count <= (len2 + i ))) (PreH22 : (count = (paren_level_upto ((len2 + i )) ((app (l2) (l1)))))) (PreH23 : (can = (paren_good_prefix_flag ((len2 + i )) ((app (l2) (l1)))))) ,
+  (can = (paren_good_prefix_flag ((len2 + (i + 1 ) )) ((app (l2) (l1)))))
+.
+
+Definition p119_match_parens_entail_wit_9_5_split_goal_2 := 
+forall (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z)) (can: Z) (count: Z) (i: Z) (PreH1 : ((count - 1 ) >= 0)) (PreH2 : ((Znth i (app (l1) ((cons (0) ((@nil Z))))) 0) = 41)) (PreH3 : ((Znth i (app (l1) ((cons (0) ((@nil Z))))) 0) <> 40)) (PreH4 : (0 <= (len2 + 1 ))) (PreH5 : (i < len1)) (PreH6 : (0 <= len1)) (PreH7 : (len1 < INT_MAX)) (PreH8 : (0 <= len2)) (PreH9 : (len2 < INT_MAX)) (PreH10 : ((len1 + len2 ) < INT_MAX)) (PreH11 : ((Zlength (l1)) = len1)) (PreH12 : ((Zlength (l2)) = len2)) (PreH13 : (problem_119_pre l1 l2 )) (PreH14 : (ascii_range l1 )) (PreH15 : (ascii_range l2 )) (PreH16 : ((paren_level_upto ((len1 + len2 )) ((app (l1) (l2)))) = 0)) (PreH17 : ((paren_good_prefix_flag ((len1 + len2 )) ((app (l1) (l2)))) = 0)) (PreH18 : (0 <= i)) (PreH19 : (i <= len1)) (PreH20 : ((-(len2 + i )) <= count)) (PreH21 : (count <= (len2 + i ))) (PreH22 : (count = (paren_level_upto ((len2 + i )) ((app (l2) (l1)))))) (PreH23 : (can = (paren_good_prefix_flag ((len2 + i )) ((app (l2) (l1)))))) ,
+  ((count - 1 ) = (paren_level_upto ((len2 + (i + 1 ) )) ((app (l2) (l1)))))
+.
+
+Definition p119_match_parens_entail_wit_9_6 := 
+(
+forall (s2_pre: Z) (s1_pre: Z) (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z)) (can: Z) (count: Z) (i: Z) (PreH1 : (count >= 0)) (PreH2 : ((Znth i (app (l1) ((cons (0) ((@nil Z))))) 0) <> 41)) (PreH3 : ((Znth i (app (l1) ((cons (0) ((@nil Z))))) 0) <> 40)) (PreH4 : (0 <= (len2 + 1 ))) (PreH5 : (i < len1)) (PreH6 : (0 <= len1)) (PreH7 : (len1 < INT_MAX)) (PreH8 : (0 <= len2)) (PreH9 : (len2 < INT_MAX)) (PreH10 : ((len1 + len2 ) < INT_MAX)) (PreH11 : ((Zlength (l1)) = len1)) (PreH12 : ((Zlength (l2)) = len2)) (PreH13 : (problem_119_pre l1 l2 )) (PreH14 : (ascii_range l1 )) (PreH15 : (ascii_range l2 )) (PreH16 : ((paren_level_upto ((len1 + len2 )) ((app (l1) (l2)))) = 0)) (PreH17 : ((paren_good_prefix_flag ((len1 + len2 )) ((app (l1) (l2)))) = 0)) (PreH18 : (0 <= i)) (PreH19 : (i <= len1)) (PreH20 : ((-(len2 + i )) <= count)) (PreH21 : (count <= (len2 + i ))) (PreH22 : (count = (paren_level_upto ((len2 + i )) ((app (l2) (l1)))))) (PreH23 : (can = (paren_good_prefix_flag ((len2 + i )) ((app (l2) (l1)))))) ,
+  (CharArray.full s1_pre (len1 + 1 ) (app (l1) ((cons (0) ((@nil Z))))) )
+  **  (CharArray.full s2_pre (len2 + 1 ) (app (l2) ((cons (0) ((@nil Z))))) )
+|--
+  “ (0 <= len1) ” 
+  &&  “ (len1 < INT_MAX) ” 
+  &&  “ (0 <= len2) ” 
+  &&  “ (len2 < INT_MAX) ” 
+  &&  “ ((len1 + len2 ) < INT_MAX) ” 
+  &&  “ ((Zlength (l1)) = len1) ” 
+  &&  “ ((Zlength (l2)) = len2) ” 
+  &&  “ (problem_119_pre l1 l2 ) ” 
+  &&  “ (ascii_range l1 ) ” 
+  &&  “ (ascii_range l2 ) ” 
+  &&  “ ((paren_level_upto ((len1 + len2 )) ((app (l1) (l2)))) = 0) ” 
+  &&  “ ((paren_good_prefix_flag ((len1 + len2 )) ((app (l1) (l2)))) = 0) ” 
+  &&  “ (0 <= (i + 1 )) ” 
+  &&  “ ((i + 1 ) <= len1) ” 
+  &&  “ ((-(len2 + (i + 1 ) )) <= count) ” 
+  &&  “ (count <= (len2 + (i + 1 ) )) ” 
+  &&  “ (count = (paren_level_upto ((len2 + (i + 1 ) )) ((app (l2) (l1))))) ” 
+  &&  “ (can = (paren_good_prefix_flag ((len2 + (i + 1 ) )) ((app (l2) (l1))))) ”
+  &&  (CharArray.full s1_pre (len1 + 1 ) (app (l1) ((cons (0) ((@nil Z))))) )
+  **  (CharArray.full s2_pre (len2 + 1 ) (app (l2) ((cons (0) ((@nil Z))))) )
+) \/
+(
+forall (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z)) (can: Z) (count: Z) (i: Z) (PreH1 : (count >= 0)) (PreH2 : ((Znth i (app (l1) ((cons (0) ((@nil Z))))) 0) <> 41)) (PreH3 : ((Znth i (app (l1) ((cons (0) ((@nil Z))))) 0) <> 40)) (PreH4 : (0 <= (len2 + 1 ))) (PreH5 : (i < len1)) (PreH6 : (0 <= len1)) (PreH7 : (len1 < INT_MAX)) (PreH8 : (0 <= len2)) (PreH9 : (len2 < INT_MAX)) (PreH10 : ((len1 + len2 ) < INT_MAX)) (PreH11 : ((Zlength (l1)) = len1)) (PreH12 : ((Zlength (l2)) = len2)) (PreH13 : (problem_119_pre l1 l2 )) (PreH14 : (ascii_range l1 )) (PreH15 : (ascii_range l2 )) (PreH16 : ((paren_level_upto ((len1 + len2 )) ((app (l1) (l2)))) = 0)) (PreH17 : ((paren_good_prefix_flag ((len1 + len2 )) ((app (l1) (l2)))) = 0)) (PreH18 : (0 <= i)) (PreH19 : (i <= len1)) (PreH20 : ((-(len2 + i )) <= count)) (PreH21 : (count <= (len2 + i ))) (PreH22 : (count = (paren_level_upto ((len2 + i )) ((app (l2) (l1)))))) (PreH23 : (can = (paren_good_prefix_flag ((len2 + i )) ((app (l2) (l1)))))) ,
+  TT && emp 
+|--
+  “ (can = (paren_good_prefix_flag ((len2 + (i + 1 ) )) ((app (l2) (l1))))) ” 
+  &&  “ (count = (paren_level_upto ((len2 + (i + 1 ) )) ((app (l2) (l1))))) ”
+  &&  emp
+).
+
+Definition p119_match_parens_entail_wit_9_6_split_goal_1 := 
+forall (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z)) (can: Z) (count: Z) (i: Z) (PreH1 : (count >= 0)) (PreH2 : ((Znth i (app (l1) ((cons (0) ((@nil Z))))) 0) <> 41)) (PreH3 : ((Znth i (app (l1) ((cons (0) ((@nil Z))))) 0) <> 40)) (PreH4 : (0 <= (len2 + 1 ))) (PreH5 : (i < len1)) (PreH6 : (0 <= len1)) (PreH7 : (len1 < INT_MAX)) (PreH8 : (0 <= len2)) (PreH9 : (len2 < INT_MAX)) (PreH10 : ((len1 + len2 ) < INT_MAX)) (PreH11 : ((Zlength (l1)) = len1)) (PreH12 : ((Zlength (l2)) = len2)) (PreH13 : (problem_119_pre l1 l2 )) (PreH14 : (ascii_range l1 )) (PreH15 : (ascii_range l2 )) (PreH16 : ((paren_level_upto ((len1 + len2 )) ((app (l1) (l2)))) = 0)) (PreH17 : ((paren_good_prefix_flag ((len1 + len2 )) ((app (l1) (l2)))) = 0)) (PreH18 : (0 <= i)) (PreH19 : (i <= len1)) (PreH20 : ((-(len2 + i )) <= count)) (PreH21 : (count <= (len2 + i ))) (PreH22 : (count = (paren_level_upto ((len2 + i )) ((app (l2) (l1)))))) (PreH23 : (can = (paren_good_prefix_flag ((len2 + i )) ((app (l2) (l1)))))) ,
+  (can = (paren_good_prefix_flag ((len2 + (i + 1 ) )) ((app (l2) (l1)))))
+.
+
+Definition p119_match_parens_entail_wit_9_6_split_goal_2 := 
+forall (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z)) (can: Z) (count: Z) (i: Z) (PreH1 : (count >= 0)) (PreH2 : ((Znth i (app (l1) ((cons (0) ((@nil Z))))) 0) <> 41)) (PreH3 : ((Znth i (app (l1) ((cons (0) ((@nil Z))))) 0) <> 40)) (PreH4 : (0 <= (len2 + 1 ))) (PreH5 : (i < len1)) (PreH6 : (0 <= len1)) (PreH7 : (len1 < INT_MAX)) (PreH8 : (0 <= len2)) (PreH9 : (len2 < INT_MAX)) (PreH10 : ((len1 + len2 ) < INT_MAX)) (PreH11 : ((Zlength (l1)) = len1)) (PreH12 : ((Zlength (l2)) = len2)) (PreH13 : (problem_119_pre l1 l2 )) (PreH14 : (ascii_range l1 )) (PreH15 : (ascii_range l2 )) (PreH16 : ((paren_level_upto ((len1 + len2 )) ((app (l1) (l2)))) = 0)) (PreH17 : ((paren_good_prefix_flag ((len1 + len2 )) ((app (l1) (l2)))) = 0)) (PreH18 : (0 <= i)) (PreH19 : (i <= len1)) (PreH20 : ((-(len2 + i )) <= count)) (PreH21 : (count <= (len2 + i ))) (PreH22 : (count = (paren_level_upto ((len2 + i )) ((app (l2) (l1)))))) (PreH23 : (can = (paren_good_prefix_flag ((len2 + i )) ((app (l2) (l1)))))) ,
+  (count = (paren_level_upto ((len2 + (i + 1 ) )) ((app (l2) (l1)))))
+.
+
+Definition p119_match_parens_return_wit_1 := 
+(
+forall (s2_pre: Z) (s1_pre: Z) (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z)) (can: Z) (count: Z) (i: Z) (PreH1 : (can <> 1)) (PreH2 : (i >= len1)) (PreH3 : (0 <= len1)) (PreH4 : (len1 < INT_MAX)) (PreH5 : (0 <= len2)) (PreH6 : (len2 < INT_MAX)) (PreH7 : ((len1 + len2 ) < INT_MAX)) (PreH8 : ((Zlength (l1)) = len1)) (PreH9 : ((Zlength (l2)) = len2)) (PreH10 : (problem_119_pre l1 l2 )) (PreH11 : (ascii_range l1 )) (PreH12 : (ascii_range l2 )) (PreH13 : ((paren_level_upto ((len1 + len2 )) ((app (l1) (l2)))) = 0)) (PreH14 : ((paren_good_prefix_flag ((len1 + len2 )) ((app (l1) (l2)))) = 0)) (PreH15 : (0 <= i)) (PreH16 : (i <= len1)) (PreH17 : ((-(len2 + i )) <= count)) (PreH18 : (count <= (len2 + i ))) (PreH19 : (count = (paren_level_upto ((len2 + i )) ((app (l2) (l1)))))) (PreH20 : (can = (paren_good_prefix_flag ((len2 + i )) ((app (l2) (l1)))))) ,
+  (CharArray.full s1_pre (len1 + 1 ) (app (l1) ((cons (0) ((@nil Z))))) )
+  **  (CharArray.full s2_pre (len2 + 1 ) (app (l2) ((cons (0) ((@nil Z))))) )
+|--
+  “ forall (k: Z) , (((0 <= k) /\ (k < len1)) -> ((Znth (k) (l1) (0)) <> 0)) ” 
+  &&  “ forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < len2)) -> ((Znth (k_2) (l2) (0)) <> 0)) ” 
+  &&  “ (problem_119_spec l1 l2 0 ) ”
+  &&  (CharArray.full s1_pre (len1 + 1 ) (app (l1) ((cons (0) ((@nil Z))))) )
+  **  (CharArray.full s2_pre (len2 + 1 ) (app (l2) ((cons (0) ((@nil Z))))) )
+) \/
+(
+forall (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z)) (can: Z) (count: Z) (i: Z) (PreH1 : (can <> 1)) (PreH2 : (i >= len1)) (PreH3 : (0 <= len1)) (PreH4 : (len1 < INT_MAX)) (PreH5 : (0 <= len2)) (PreH6 : (len2 < INT_MAX)) (PreH7 : ((len1 + len2 ) < INT_MAX)) (PreH8 : ((Zlength (l1)) = len1)) (PreH9 : ((Zlength (l2)) = len2)) (PreH10 : (problem_119_pre l1 l2 )) (PreH11 : (ascii_range l1 )) (PreH12 : (ascii_range l2 )) (PreH13 : ((paren_level_upto ((len1 + len2 )) ((app (l1) (l2)))) = 0)) (PreH14 : ((paren_good_prefix_flag ((len1 + len2 )) ((app (l1) (l2)))) = 0)) (PreH15 : (0 <= i)) (PreH16 : (i <= len1)) (PreH17 : ((-(len2 + i )) <= count)) (PreH18 : (count <= (len2 + i ))) (PreH19 : (count = (paren_level_upto ((len2 + i )) ((app (l2) (l1)))))) (PreH20 : (can = (paren_good_prefix_flag ((len2 + i )) ((app (l2) (l1)))))) ,
+  TT && emp 
+|--
+  “ (problem_119_spec l1 l2 0 ) ” 
+  &&  “ forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < len2)) -> ((Znth (k_2) (l2) (0)) <> 0)) ” 
+  &&  “ forall (k: Z) , (((0 <= k) /\ (k < len1)) -> ((Znth (k) (l1) (0)) <> 0)) ”
+  &&  emp
+).
+
+Definition p119_match_parens_return_wit_1_split_goal_1 := 
+forall (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z)) (can: Z) (count: Z) (i: Z) (PreH1 : (can <> 1)) (PreH2 : (i >= len1)) (PreH3 : (0 <= len1)) (PreH4 : (len1 < INT_MAX)) (PreH5 : (0 <= len2)) (PreH6 : (len2 < INT_MAX)) (PreH7 : ((len1 + len2 ) < INT_MAX)) (PreH8 : ((Zlength (l1)) = len1)) (PreH9 : ((Zlength (l2)) = len2)) (PreH10 : (problem_119_pre l1 l2 )) (PreH11 : (ascii_range l1 )) (PreH12 : (ascii_range l2 )) (PreH13 : ((paren_level_upto ((len1 + len2 )) ((app (l1) (l2)))) = 0)) (PreH14 : ((paren_good_prefix_flag ((len1 + len2 )) ((app (l1) (l2)))) = 0)) (PreH15 : (0 <= i)) (PreH16 : (i <= len1)) (PreH17 : ((-(len2 + i )) <= count)) (PreH18 : (count <= (len2 + i ))) (PreH19 : (count = (paren_level_upto ((len2 + i )) ((app (l2) (l1)))))) (PreH20 : (can = (paren_good_prefix_flag ((len2 + i )) ((app (l2) (l1)))))) ,
+  (problem_119_spec l1 l2 0 )
+.
+
+Definition p119_match_parens_return_wit_1_split_goal_2 := 
+forall (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z)) (can: Z) (count: Z) (i: Z) (PreH1 : (can <> 1)) (PreH2 : (i >= len1)) (PreH3 : (0 <= len1)) (PreH4 : (len1 < INT_MAX)) (PreH5 : (0 <= len2)) (PreH6 : (len2 < INT_MAX)) (PreH7 : ((len1 + len2 ) < INT_MAX)) (PreH8 : ((Zlength (l1)) = len1)) (PreH9 : ((Zlength (l2)) = len2)) (PreH10 : (problem_119_pre l1 l2 )) (PreH11 : (ascii_range l1 )) (PreH12 : (ascii_range l2 )) (PreH13 : ((paren_level_upto ((len1 + len2 )) ((app (l1) (l2)))) = 0)) (PreH14 : ((paren_good_prefix_flag ((len1 + len2 )) ((app (l1) (l2)))) = 0)) (PreH15 : (0 <= i)) (PreH16 : (i <= len1)) (PreH17 : ((-(len2 + i )) <= count)) (PreH18 : (count <= (len2 + i ))) (PreH19 : (count = (paren_level_upto ((len2 + i )) ((app (l2) (l1)))))) (PreH20 : (can = (paren_good_prefix_flag ((len2 + i )) ((app (l2) (l1)))))) ,
+  forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < len2)) -> ((Znth (k_2) (l2) (0)) <> 0))
+.
+
+Definition p119_match_parens_return_wit_1_split_goal_3 := 
+forall (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z)) (can: Z) (count: Z) (i: Z) (PreH1 : (can <> 1)) (PreH2 : (i >= len1)) (PreH3 : (0 <= len1)) (PreH4 : (len1 < INT_MAX)) (PreH5 : (0 <= len2)) (PreH6 : (len2 < INT_MAX)) (PreH7 : ((len1 + len2 ) < INT_MAX)) (PreH8 : ((Zlength (l1)) = len1)) (PreH9 : ((Zlength (l2)) = len2)) (PreH10 : (problem_119_pre l1 l2 )) (PreH11 : (ascii_range l1 )) (PreH12 : (ascii_range l2 )) (PreH13 : ((paren_level_upto ((len1 + len2 )) ((app (l1) (l2)))) = 0)) (PreH14 : ((paren_good_prefix_flag ((len1 + len2 )) ((app (l1) (l2)))) = 0)) (PreH15 : (0 <= i)) (PreH16 : (i <= len1)) (PreH17 : ((-(len2 + i )) <= count)) (PreH18 : (count <= (len2 + i ))) (PreH19 : (count = (paren_level_upto ((len2 + i )) ((app (l2) (l1)))))) (PreH20 : (can = (paren_good_prefix_flag ((len2 + i )) ((app (l2) (l1)))))) ,
+  forall (k: Z) , (((0 <= k) /\ (k < len1)) -> ((Znth (k) (l1) (0)) <> 0))
+.
+
+Definition p119_match_parens_return_wit_2 := 
+(
+forall (s2_pre: Z) (s1_pre: Z) (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z)) (can: Z) (count: Z) (i: Z) (PreH1 : (can = 1)) (PreH2 : (i >= len1)) (PreH3 : (0 <= len1)) (PreH4 : (len1 < INT_MAX)) (PreH5 : (0 <= len2)) (PreH6 : (len2 < INT_MAX)) (PreH7 : ((len1 + len2 ) < INT_MAX)) (PreH8 : ((Zlength (l1)) = len1)) (PreH9 : ((Zlength (l2)) = len2)) (PreH10 : (problem_119_pre l1 l2 )) (PreH11 : (ascii_range l1 )) (PreH12 : (ascii_range l2 )) (PreH13 : ((paren_level_upto ((len1 + len2 )) ((app (l1) (l2)))) = 0)) (PreH14 : ((paren_good_prefix_flag ((len1 + len2 )) ((app (l1) (l2)))) = 0)) (PreH15 : (0 <= i)) (PreH16 : (i <= len1)) (PreH17 : ((-(len2 + i )) <= count)) (PreH18 : (count <= (len2 + i ))) (PreH19 : (count = (paren_level_upto ((len2 + i )) ((app (l2) (l1)))))) (PreH20 : (can = (paren_good_prefix_flag ((len2 + i )) ((app (l2) (l1)))))) ,
+  (CharArray.full s1_pre (len1 + 1 ) (app (l1) ((cons (0) ((@nil Z))))) )
+  **  (CharArray.full s2_pre (len2 + 1 ) (app (l2) ((cons (0) ((@nil Z))))) )
+|--
+  “ forall (k: Z) , (((0 <= k) /\ (k < len1)) -> ((Znth (k) (l1) (0)) <> 0)) ” 
+  &&  “ forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < len2)) -> ((Znth (k_2) (l2) (0)) <> 0)) ” 
+  &&  “ (problem_119_spec l1 l2 1 ) ”
+  &&  (CharArray.full s1_pre (len1 + 1 ) (app (l1) ((cons (0) ((@nil Z))))) )
+  **  (CharArray.full s2_pre (len2 + 1 ) (app (l2) ((cons (0) ((@nil Z))))) )
+) \/
+(
+forall (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z)) (can: Z) (count: Z) (i: Z) (PreH1 : (can = 1)) (PreH2 : (i >= len1)) (PreH3 : (0 <= len1)) (PreH4 : (len1 < INT_MAX)) (PreH5 : (0 <= len2)) (PreH6 : (len2 < INT_MAX)) (PreH7 : ((len1 + len2 ) < INT_MAX)) (PreH8 : ((Zlength (l1)) = len1)) (PreH9 : ((Zlength (l2)) = len2)) (PreH10 : (problem_119_pre l1 l2 )) (PreH11 : (ascii_range l1 )) (PreH12 : (ascii_range l2 )) (PreH13 : ((paren_level_upto ((len1 + len2 )) ((app (l1) (l2)))) = 0)) (PreH14 : ((paren_good_prefix_flag ((len1 + len2 )) ((app (l1) (l2)))) = 0)) (PreH15 : (0 <= i)) (PreH16 : (i <= len1)) (PreH17 : ((-(len2 + i )) <= count)) (PreH18 : (count <= (len2 + i ))) (PreH19 : (count = (paren_level_upto ((len2 + i )) ((app (l2) (l1)))))) (PreH20 : (can = (paren_good_prefix_flag ((len2 + i )) ((app (l2) (l1)))))) ,
+  TT && emp 
+|--
+  “ (problem_119_spec l1 l2 1 ) ” 
+  &&  “ forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < len2)) -> ((Znth (k_2) (l2) (0)) <> 0)) ” 
+  &&  “ forall (k: Z) , (((0 <= k) /\ (k < len1)) -> ((Znth (k) (l1) (0)) <> 0)) ”
+  &&  emp
+).
+
+Definition p119_match_parens_return_wit_2_split_goal_1 := 
+forall (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z)) (can: Z) (count: Z) (i: Z) (PreH1 : (can = 1)) (PreH2 : (i >= len1)) (PreH3 : (0 <= len1)) (PreH4 : (len1 < INT_MAX)) (PreH5 : (0 <= len2)) (PreH6 : (len2 < INT_MAX)) (PreH7 : ((len1 + len2 ) < INT_MAX)) (PreH8 : ((Zlength (l1)) = len1)) (PreH9 : ((Zlength (l2)) = len2)) (PreH10 : (problem_119_pre l1 l2 )) (PreH11 : (ascii_range l1 )) (PreH12 : (ascii_range l2 )) (PreH13 : ((paren_level_upto ((len1 + len2 )) ((app (l1) (l2)))) = 0)) (PreH14 : ((paren_good_prefix_flag ((len1 + len2 )) ((app (l1) (l2)))) = 0)) (PreH15 : (0 <= i)) (PreH16 : (i <= len1)) (PreH17 : ((-(len2 + i )) <= count)) (PreH18 : (count <= (len2 + i ))) (PreH19 : (count = (paren_level_upto ((len2 + i )) ((app (l2) (l1)))))) (PreH20 : (can = (paren_good_prefix_flag ((len2 + i )) ((app (l2) (l1)))))) ,
+  (problem_119_spec l1 l2 1 )
+.
+
+Definition p119_match_parens_return_wit_2_split_goal_2 := 
+forall (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z)) (can: Z) (count: Z) (i: Z) (PreH1 : (can = 1)) (PreH2 : (i >= len1)) (PreH3 : (0 <= len1)) (PreH4 : (len1 < INT_MAX)) (PreH5 : (0 <= len2)) (PreH6 : (len2 < INT_MAX)) (PreH7 : ((len1 + len2 ) < INT_MAX)) (PreH8 : ((Zlength (l1)) = len1)) (PreH9 : ((Zlength (l2)) = len2)) (PreH10 : (problem_119_pre l1 l2 )) (PreH11 : (ascii_range l1 )) (PreH12 : (ascii_range l2 )) (PreH13 : ((paren_level_upto ((len1 + len2 )) ((app (l1) (l2)))) = 0)) (PreH14 : ((paren_good_prefix_flag ((len1 + len2 )) ((app (l1) (l2)))) = 0)) (PreH15 : (0 <= i)) (PreH16 : (i <= len1)) (PreH17 : ((-(len2 + i )) <= count)) (PreH18 : (count <= (len2 + i ))) (PreH19 : (count = (paren_level_upto ((len2 + i )) ((app (l2) (l1)))))) (PreH20 : (can = (paren_good_prefix_flag ((len2 + i )) ((app (l2) (l1)))))) ,
+  forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < len2)) -> ((Znth (k_2) (l2) (0)) <> 0))
+.
+
+Definition p119_match_parens_return_wit_2_split_goal_3 := 
+forall (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z)) (can: Z) (count: Z) (i: Z) (PreH1 : (can = 1)) (PreH2 : (i >= len1)) (PreH3 : (0 <= len1)) (PreH4 : (len1 < INT_MAX)) (PreH5 : (0 <= len2)) (PreH6 : (len2 < INT_MAX)) (PreH7 : ((len1 + len2 ) < INT_MAX)) (PreH8 : ((Zlength (l1)) = len1)) (PreH9 : ((Zlength (l2)) = len2)) (PreH10 : (problem_119_pre l1 l2 )) (PreH11 : (ascii_range l1 )) (PreH12 : (ascii_range l2 )) (PreH13 : ((paren_level_upto ((len1 + len2 )) ((app (l1) (l2)))) = 0)) (PreH14 : ((paren_good_prefix_flag ((len1 + len2 )) ((app (l1) (l2)))) = 0)) (PreH15 : (0 <= i)) (PreH16 : (i <= len1)) (PreH17 : ((-(len2 + i )) <= count)) (PreH18 : (count <= (len2 + i ))) (PreH19 : (count = (paren_level_upto ((len2 + i )) ((app (l2) (l1)))))) (PreH20 : (can = (paren_good_prefix_flag ((len2 + i )) ((app (l2) (l1)))))) ,
+  forall (k: Z) , (((0 <= k) /\ (k < len1)) -> ((Znth (k) (l1) (0)) <> 0))
+.
+
+Definition p119_match_parens_return_wit_3 := 
+(
+forall (s2_pre: Z) (s1_pre: Z) (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z)) (can: Z) (count: Z) (i: Z) (PreH1 : (can = 1)) (PreH2 : (count = 0)) (PreH3 : (i >= len2)) (PreH4 : (0 <= len1)) (PreH5 : (len1 < INT_MAX)) (PreH6 : (0 <= len2)) (PreH7 : (len2 < INT_MAX)) (PreH8 : ((len1 + len2 ) < INT_MAX)) (PreH9 : ((Zlength (l1)) = len1)) (PreH10 : ((Zlength (l2)) = len2)) (PreH11 : (problem_119_pre l1 l2 )) (PreH12 : (ascii_range l1 )) (PreH13 : (ascii_range l2 )) (PreH14 : (0 <= i)) (PreH15 : (i <= len2)) (PreH16 : ((-(len1 + i )) <= count)) (PreH17 : (count <= (len1 + i ))) (PreH18 : (count = (paren_level_upto ((len1 + i )) ((app (l1) (l2)))))) (PreH19 : (can = (paren_good_prefix_flag ((len1 + i )) ((app (l1) (l2)))))) ,
+  (CharArray.full s1_pre (len1 + 1 ) (app (l1) ((cons (0) ((@nil Z))))) )
+  **  (CharArray.full s2_pre (len2 + 1 ) (app (l2) ((cons (0) ((@nil Z))))) )
+|--
+  “ forall (k: Z) , (((0 <= k) /\ (k < len1)) -> ((Znth (k) (l1) (0)) <> 0)) ” 
+  &&  “ forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < len2)) -> ((Znth (k_2) (l2) (0)) <> 0)) ” 
+  &&  “ (problem_119_spec l1 l2 1 ) ”
+  &&  (CharArray.full s1_pre (len1 + 1 ) (app (l1) ((cons (0) ((@nil Z))))) )
+  **  (CharArray.full s2_pre (len2 + 1 ) (app (l2) ((cons (0) ((@nil Z))))) )
+) \/
+(
+forall (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z)) (can: Z) (count: Z) (i: Z) (PreH1 : (can = 1)) (PreH2 : (count = 0)) (PreH3 : (i >= len2)) (PreH4 : (0 <= len1)) (PreH5 : (len1 < INT_MAX)) (PreH6 : (0 <= len2)) (PreH7 : (len2 < INT_MAX)) (PreH8 : ((len1 + len2 ) < INT_MAX)) (PreH9 : ((Zlength (l1)) = len1)) (PreH10 : ((Zlength (l2)) = len2)) (PreH11 : (problem_119_pre l1 l2 )) (PreH12 : (ascii_range l1 )) (PreH13 : (ascii_range l2 )) (PreH14 : (0 <= i)) (PreH15 : (i <= len2)) (PreH16 : ((-(len1 + i )) <= count)) (PreH17 : (count <= (len1 + i ))) (PreH18 : (count = (paren_level_upto ((len1 + i )) ((app (l1) (l2)))))) (PreH19 : (can = (paren_good_prefix_flag ((len1 + i )) ((app (l1) (l2)))))) ,
+  TT && emp 
+|--
+  “ (problem_119_spec l1 l2 1 ) ” 
+  &&  “ forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < len2)) -> ((Znth (k_2) (l2) (0)) <> 0)) ” 
+  &&  “ forall (k: Z) , (((0 <= k) /\ (k < len1)) -> ((Znth (k) (l1) (0)) <> 0)) ”
+  &&  emp
+).
+
+Definition p119_match_parens_return_wit_3_split_goal_1 := 
+forall (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z)) (can: Z) (count: Z) (i: Z) (PreH1 : (can = 1)) (PreH2 : (count = 0)) (PreH3 : (i >= len2)) (PreH4 : (0 <= len1)) (PreH5 : (len1 < INT_MAX)) (PreH6 : (0 <= len2)) (PreH7 : (len2 < INT_MAX)) (PreH8 : ((len1 + len2 ) < INT_MAX)) (PreH9 : ((Zlength (l1)) = len1)) (PreH10 : ((Zlength (l2)) = len2)) (PreH11 : (problem_119_pre l1 l2 )) (PreH12 : (ascii_range l1 )) (PreH13 : (ascii_range l2 )) (PreH14 : (0 <= i)) (PreH15 : (i <= len2)) (PreH16 : ((-(len1 + i )) <= count)) (PreH17 : (count <= (len1 + i ))) (PreH18 : (count = (paren_level_upto ((len1 + i )) ((app (l1) (l2)))))) (PreH19 : (can = (paren_good_prefix_flag ((len1 + i )) ((app (l1) (l2)))))) ,
+  (problem_119_spec l1 l2 1 )
+.
+
+Definition p119_match_parens_return_wit_3_split_goal_2 := 
+forall (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z)) (can: Z) (count: Z) (i: Z) (PreH1 : (can = 1)) (PreH2 : (count = 0)) (PreH3 : (i >= len2)) (PreH4 : (0 <= len1)) (PreH5 : (len1 < INT_MAX)) (PreH6 : (0 <= len2)) (PreH7 : (len2 < INT_MAX)) (PreH8 : ((len1 + len2 ) < INT_MAX)) (PreH9 : ((Zlength (l1)) = len1)) (PreH10 : ((Zlength (l2)) = len2)) (PreH11 : (problem_119_pre l1 l2 )) (PreH12 : (ascii_range l1 )) (PreH13 : (ascii_range l2 )) (PreH14 : (0 <= i)) (PreH15 : (i <= len2)) (PreH16 : ((-(len1 + i )) <= count)) (PreH17 : (count <= (len1 + i ))) (PreH18 : (count = (paren_level_upto ((len1 + i )) ((app (l1) (l2)))))) (PreH19 : (can = (paren_good_prefix_flag ((len1 + i )) ((app (l1) (l2)))))) ,
+  forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < len2)) -> ((Znth (k_2) (l2) (0)) <> 0))
+.
+
+Definition p119_match_parens_return_wit_3_split_goal_3 := 
+forall (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z)) (can: Z) (count: Z) (i: Z) (PreH1 : (can = 1)) (PreH2 : (count = 0)) (PreH3 : (i >= len2)) (PreH4 : (0 <= len1)) (PreH5 : (len1 < INT_MAX)) (PreH6 : (0 <= len2)) (PreH7 : (len2 < INT_MAX)) (PreH8 : ((len1 + len2 ) < INT_MAX)) (PreH9 : ((Zlength (l1)) = len1)) (PreH10 : ((Zlength (l2)) = len2)) (PreH11 : (problem_119_pre l1 l2 )) (PreH12 : (ascii_range l1 )) (PreH13 : (ascii_range l2 )) (PreH14 : (0 <= i)) (PreH15 : (i <= len2)) (PreH16 : ((-(len1 + i )) <= count)) (PreH17 : (count <= (len1 + i ))) (PreH18 : (count = (paren_level_upto ((len1 + i )) ((app (l1) (l2)))))) (PreH19 : (can = (paren_good_prefix_flag ((len1 + i )) ((app (l1) (l2)))))) ,
+  forall (k: Z) , (((0 <= k) /\ (k < len1)) -> ((Znth (k) (l1) (0)) <> 0))
+.
+
+Definition p119_match_parens_return_wit_4 := 
+(
+forall (s2_pre: Z) (s1_pre: Z) (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z)) (can: Z) (count: Z) (i: Z) (PreH1 : (count <> 0)) (PreH2 : (i >= len2)) (PreH3 : (0 <= len1)) (PreH4 : (len1 < INT_MAX)) (PreH5 : (0 <= len2)) (PreH6 : (len2 < INT_MAX)) (PreH7 : ((len1 + len2 ) < INT_MAX)) (PreH8 : ((Zlength (l1)) = len1)) (PreH9 : ((Zlength (l2)) = len2)) (PreH10 : (problem_119_pre l1 l2 )) (PreH11 : (ascii_range l1 )) (PreH12 : (ascii_range l2 )) (PreH13 : (0 <= i)) (PreH14 : (i <= len2)) (PreH15 : ((-(len1 + i )) <= count)) (PreH16 : (count <= (len1 + i ))) (PreH17 : (count = (paren_level_upto ((len1 + i )) ((app (l1) (l2)))))) (PreH18 : (can = (paren_good_prefix_flag ((len1 + i )) ((app (l1) (l2)))))) ,
+  (CharArray.full s1_pre (len1 + 1 ) (app (l1) ((cons (0) ((@nil Z))))) )
+  **  (CharArray.full s2_pre (len2 + 1 ) (app (l2) ((cons (0) ((@nil Z))))) )
+|--
+  “ forall (k: Z) , (((0 <= k) /\ (k < len1)) -> ((Znth (k) (l1) (0)) <> 0)) ” 
+  &&  “ forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < len2)) -> ((Znth (k_2) (l2) (0)) <> 0)) ” 
+  &&  “ (problem_119_spec l1 l2 0 ) ”
+  &&  (CharArray.full s1_pre (len1 + 1 ) (app (l1) ((cons (0) ((@nil Z))))) )
+  **  (CharArray.full s2_pre (len2 + 1 ) (app (l2) ((cons (0) ((@nil Z))))) )
+) \/
+(
+forall (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z)) (can: Z) (count: Z) (i: Z) (PreH1 : (count <> 0)) (PreH2 : (i >= len2)) (PreH3 : (0 <= len1)) (PreH4 : (len1 < INT_MAX)) (PreH5 : (0 <= len2)) (PreH6 : (len2 < INT_MAX)) (PreH7 : ((len1 + len2 ) < INT_MAX)) (PreH8 : ((Zlength (l1)) = len1)) (PreH9 : ((Zlength (l2)) = len2)) (PreH10 : (problem_119_pre l1 l2 )) (PreH11 : (ascii_range l1 )) (PreH12 : (ascii_range l2 )) (PreH13 : (0 <= i)) (PreH14 : (i <= len2)) (PreH15 : ((-(len1 + i )) <= count)) (PreH16 : (count <= (len1 + i ))) (PreH17 : (count = (paren_level_upto ((len1 + i )) ((app (l1) (l2)))))) (PreH18 : (can = (paren_good_prefix_flag ((len1 + i )) ((app (l1) (l2)))))) ,
+  TT && emp 
+|--
+  “ (problem_119_spec l1 l2 0 ) ” 
+  &&  “ forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < len2)) -> ((Znth (k_2) (l2) (0)) <> 0)) ” 
+  &&  “ forall (k: Z) , (((0 <= k) /\ (k < len1)) -> ((Znth (k) (l1) (0)) <> 0)) ”
+  &&  emp
+).
+
+Definition p119_match_parens_return_wit_4_split_goal_1 := 
+forall (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z)) (can: Z) (count: Z) (i: Z) (PreH1 : (count <> 0)) (PreH2 : (i >= len2)) (PreH3 : (0 <= len1)) (PreH4 : (len1 < INT_MAX)) (PreH5 : (0 <= len2)) (PreH6 : (len2 < INT_MAX)) (PreH7 : ((len1 + len2 ) < INT_MAX)) (PreH8 : ((Zlength (l1)) = len1)) (PreH9 : ((Zlength (l2)) = len2)) (PreH10 : (problem_119_pre l1 l2 )) (PreH11 : (ascii_range l1 )) (PreH12 : (ascii_range l2 )) (PreH13 : (0 <= i)) (PreH14 : (i <= len2)) (PreH15 : ((-(len1 + i )) <= count)) (PreH16 : (count <= (len1 + i ))) (PreH17 : (count = (paren_level_upto ((len1 + i )) ((app (l1) (l2)))))) (PreH18 : (can = (paren_good_prefix_flag ((len1 + i )) ((app (l1) (l2)))))) ,
+  (problem_119_spec l1 l2 0 )
+.
+
+Definition p119_match_parens_return_wit_4_split_goal_2 := 
+forall (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z)) (can: Z) (count: Z) (i: Z) (PreH1 : (count <> 0)) (PreH2 : (i >= len2)) (PreH3 : (0 <= len1)) (PreH4 : (len1 < INT_MAX)) (PreH5 : (0 <= len2)) (PreH6 : (len2 < INT_MAX)) (PreH7 : ((len1 + len2 ) < INT_MAX)) (PreH8 : ((Zlength (l1)) = len1)) (PreH9 : ((Zlength (l2)) = len2)) (PreH10 : (problem_119_pre l1 l2 )) (PreH11 : (ascii_range l1 )) (PreH12 : (ascii_range l2 )) (PreH13 : (0 <= i)) (PreH14 : (i <= len2)) (PreH15 : ((-(len1 + i )) <= count)) (PreH16 : (count <= (len1 + i ))) (PreH17 : (count = (paren_level_upto ((len1 + i )) ((app (l1) (l2)))))) (PreH18 : (can = (paren_good_prefix_flag ((len1 + i )) ((app (l1) (l2)))))) ,
+  forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < len2)) -> ((Znth (k_2) (l2) (0)) <> 0))
+.
+
+Definition p119_match_parens_return_wit_4_split_goal_3 := 
+forall (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z)) (can: Z) (count: Z) (i: Z) (PreH1 : (count <> 0)) (PreH2 : (i >= len2)) (PreH3 : (0 <= len1)) (PreH4 : (len1 < INT_MAX)) (PreH5 : (0 <= len2)) (PreH6 : (len2 < INT_MAX)) (PreH7 : ((len1 + len2 ) < INT_MAX)) (PreH8 : ((Zlength (l1)) = len1)) (PreH9 : ((Zlength (l2)) = len2)) (PreH10 : (problem_119_pre l1 l2 )) (PreH11 : (ascii_range l1 )) (PreH12 : (ascii_range l2 )) (PreH13 : (0 <= i)) (PreH14 : (i <= len2)) (PreH15 : ((-(len1 + i )) <= count)) (PreH16 : (count <= (len1 + i ))) (PreH17 : (count = (paren_level_upto ((len1 + i )) ((app (l1) (l2)))))) (PreH18 : (can = (paren_good_prefix_flag ((len1 + i )) ((app (l1) (l2)))))) ,
+  forall (k: Z) , (((0 <= k) /\ (k < len1)) -> ((Znth (k) (l1) (0)) <> 0))
+.
+
+Definition p119_match_parens_partial_solve_wit_1_pure := 
+(
+forall (s2_pre: Z) (s1_pre: Z) (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z)) (PreH1 : (0 <= len1)) (PreH2 : (len1 < INT_MAX)) (PreH3 : (0 <= len2)) (PreH4 : (len2 < INT_MAX)) (PreH5 : ((len1 + len2 ) < INT_MAX)) (PreH6 : ((Zlength (l1)) = len1)) (PreH7 : ((Zlength (l2)) = len2)) (PreH8 : (problem_119_pre l1 l2 )) (PreH9 : (ascii_range l1 )) (PreH10 : (ascii_range l2 )) (PreH11 : forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < len1)) -> ((Znth (k_2) (l1) (0)) <> 0))) (PreH12 : forall (k_3: Z) , (((0 <= k_3) /\ (k_3 < len2)) -> ((Znth (k_3) (l2) (0)) <> 0))) ,
+  ((( &( "n1" ) )) # Int  |->_)
   **  ((( &( "can" ) )) # Int  |-> 1)
   **  ((( &( "count" ) )) # Int  |-> 0)
   **  ((( &( "i" ) )) # Int  |->_)
-  **  ((( &( "s2" ) )) # Ptr  |-> s2_pre)
   **  ((( &( "s1" ) )) # Ptr  |-> s1_pre)
-  **  (CharArray.full s1_pre (len1 + 1 ) (app (l1) ((cons (0) (nil)))) )
-  **  (CharArray.full s2_pre (len2 + 1 ) (app (l2) ((cons (0) (nil)))) )
+  **  ((( &( "s2" ) )) # Ptr  |-> s2_pre)
+  **  (CharArray.full s1_pre (len1 + 1 ) (app (l1) ((cons (0) ((@nil Z))))) )
+  **  (CharArray.full s2_pre (len2 + 1 ) (app (l2) ((cons (0) ((@nil Z))))) )
 |--
   “ (0 <= len1) ” 
   &&  “ (len1 < INT_MAX) ” 
   &&  “ ((Zlength (l1)) = len1) ” 
   &&  “ forall (k: Z) , (((0 <= k) /\ (k < len1)) -> ((Znth (k) (l1) (0)) <> 0)) ”
+) \/
+(
+forall (s2_pre: Z) (s1_pre: Z) (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z)) (PreH1 : (0 <= INT_MAX)) (PreH2 : (1 <= INT_MAX)) (PreH3 : (0 >= INT_MIN)) (PreH4 : (1 >= INT_MIN)) (PreH5 : (0 <= (len2 + 1 ))) (PreH6 : (0 <= (len1 + 1 ))) (PreH7 : (0 <= len1)) (PreH8 : (len1 < INT_MAX)) (PreH9 : (0 <= len2)) (PreH10 : (len2 < INT_MAX)) (PreH11 : ((len1 + len2 ) < INT_MAX)) (PreH12 : ((Zlength (l1)) = len1)) (PreH13 : ((Zlength (l2)) = len2)) (PreH14 : (problem_119_pre l1 l2 )) (PreH15 : (ascii_range l1 )) (PreH16 : (ascii_range l2 )) (PreH17 : forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < len1)) -> ((Znth (k_2) (l1) (0)) <> 0))) (PreH18 : forall (k_3: Z) , (((0 <= k_3) /\ (k_3 < len2)) -> ((Znth (k_3) (l2) (0)) <> 0))) ,
+  ((( &( "n1" ) )) # Int  |->_)
+  **  ((( &( "can" ) )) # Int  |-> 1)
+  **  ((( &( "count" ) )) # Int  |-> 0)
+  **  ((( &( "i" ) )) # Int  |->_)
+  **  ((( &( "s1" ) )) # Ptr  |-> s1_pre)
+  **  ((( &( "s2" ) )) # Ptr  |-> s2_pre)
+  **  (CharArray.full s1_pre (len1 + 1 ) (app (l1) ((cons (0) ((@nil Z))))) )
+  **  (CharArray.full s2_pre (len2 + 1 ) (app (l2) ((cons (0) ((@nil Z))))) )
+|--
+  “ forall (k: Z) , (((0 <= k) /\ (k < len1)) -> ((Znth (k) (l1) (0)) <> 0)) ”
+).
+
+Definition p119_match_parens_partial_solve_wit_1_pure_split_goal_1 := 
+forall (s2_pre: Z) (s1_pre: Z) (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z)) (PreH1 : (0 <= INT_MAX)) (PreH2 : (1 <= INT_MAX)) (PreH3 : (0 >= INT_MIN)) (PreH4 : (1 >= INT_MIN)) (PreH5 : (0 <= (len2 + 1 ))) (PreH6 : (0 <= (len1 + 1 ))) (PreH7 : (0 <= len1)) (PreH8 : (len1 < INT_MAX)) (PreH9 : (0 <= len2)) (PreH10 : (len2 < INT_MAX)) (PreH11 : ((len1 + len2 ) < INT_MAX)) (PreH12 : ((Zlength (l1)) = len1)) (PreH13 : ((Zlength (l2)) = len2)) (PreH14 : (problem_119_pre l1 l2 )) (PreH15 : (ascii_range l1 )) (PreH16 : (ascii_range l2 )) (PreH17 : forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < len1)) -> ((Znth (k_2) (l1) (0)) <> 0))) (PreH18 : forall (k_3: Z) , (((0 <= k_3) /\ (k_3 < len2)) -> ((Znth (k_3) (l2) (0)) <> 0))) ,
+  ((( &( "n1" ) )) # Int  |->_)
+  **  ((( &( "can" ) )) # Int  |-> 1)
+  **  ((( &( "count" ) )) # Int  |-> 0)
+  **  ((( &( "i" ) )) # Int  |->_)
+  **  ((( &( "s1" ) )) # Ptr  |-> s1_pre)
+  **  ((( &( "s2" ) )) # Ptr  |-> s2_pre)
+  **  (CharArray.full s1_pre (len1 + 1 ) (app (l1) ((cons (0) ((@nil Z))))) )
+  **  (CharArray.full s2_pre (len2 + 1 ) (app (l2) ((cons (0) ((@nil Z))))) )
+|--
+  “ forall (k: Z) , (((0 <= k) /\ (k < len1)) -> ((Znth (k) (l1) (0)) <> 0)) ”
 .
 
 Definition p119_match_parens_partial_solve_wit_1_aux := 
-forall (s2_pre: Z) (s1_pre: Z) (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z)) ,
-  “ (0 <= len1) ” 
-  &&  “ (len1 < INT_MAX) ” 
-  &&  “ (0 <= len2) ” 
-  &&  “ (len2 < INT_MAX) ” 
-  &&  “ ((len1 + len2 ) < INT_MAX) ” 
-  &&  “ ((Zlength (l1)) = len1) ” 
-  &&  “ ((Zlength (l2)) = len2) ” 
-  &&  “ (problem_119_pre l1 l2 ) ” 
-  &&  “ (ascii_range l1 ) ” 
-  &&  “ (ascii_range l2 ) ” 
-  &&  “ forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < len1)) -> ((Znth (k_2) (l1) (0)) <> 0)) ” 
-  &&  “ forall (k_3: Z) , (((0 <= k_3) /\ (k_3 < len2)) -> ((Znth (k_3) (l2) (0)) <> 0)) ”
-  &&  (CharArray.full s1_pre (len1 + 1 ) (app (l1) ((cons (0) (nil)))) )
-  **  (CharArray.full s2_pre (len2 + 1 ) (app (l2) ((cons (0) (nil)))) )
+forall (s2_pre: Z) (s1_pre: Z) (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z)) (PreH1 : (0 <= len1)) (PreH2 : (len1 < INT_MAX)) (PreH3 : (0 <= len2)) (PreH4 : (len2 < INT_MAX)) (PreH5 : ((len1 + len2 ) < INT_MAX)) (PreH6 : ((Zlength (l1)) = len1)) (PreH7 : ((Zlength (l2)) = len2)) (PreH8 : (problem_119_pre l1 l2 )) (PreH9 : (ascii_range l1 )) (PreH10 : (ascii_range l2 )) (PreH11 : forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < len1)) -> ((Znth (k_2) (l1) (0)) <> 0))) (PreH12 : forall (k_3: Z) , (((0 <= k_3) /\ (k_3 < len2)) -> ((Znth (k_3) (l2) (0)) <> 0))) ,
+  (CharArray.full s1_pre (len1 + 1 ) (app (l1) ((cons (0) ((@nil Z))))) )
+  **  (CharArray.full s2_pre (len2 + 1 ) (app (l2) ((cons (0) ((@nil Z))))) )
 |--
   “ (0 <= len1) ” 
   &&  “ (len1 < INT_MAX) ” 
@@ -4729,64 +2939,64 @@ forall (s2_pre: Z) (s1_pre: Z) (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z
   &&  “ (ascii_range l2 ) ” 
   &&  “ forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < len1)) -> ((Znth (k_2) (l1) (0)) <> 0)) ” 
   &&  “ forall (k_3: Z) , (((0 <= k_3) /\ (k_3 < len2)) -> ((Znth (k_3) (l2) (0)) <> 0)) ”
-  &&  (CharArray.full s1_pre (len1 + 1 ) (app (l1) ((cons (0) (nil)))) )
-  **  (CharArray.full s2_pre (len2 + 1 ) (app (l2) ((cons (0) (nil)))) )
+  &&  (CharArray.full s1_pre (len1 + 1 ) (app (l1) ((cons (0) ((@nil Z))))) )
+  **  (CharArray.full s2_pre (len2 + 1 ) (app (l2) ((cons (0) ((@nil Z))))) )
 .
 
 Definition p119_match_parens_partial_solve_wit_1 := p119_match_parens_partial_solve_wit_1_pure -> p119_match_parens_partial_solve_wit_1_aux.
 
 Definition p119_match_parens_partial_solve_wit_2_pure := 
-forall (s2_pre: Z) (s1_pre: Z) (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z)) (retval: Z) ,
-  “ (retval = len1) ” 
-  &&  “ forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < len1)) -> ((Znth (k_2) (l1) (0)) <> 0)) ” 
-  &&  “ (0 <= (len2 + 1 )) ” 
-  &&  “ (0 <= len1) ” 
-  &&  “ (len1 < INT_MAX) ” 
-  &&  “ (0 <= len2) ” 
-  &&  “ (len2 < INT_MAX) ” 
-  &&  “ ((len1 + len2 ) < INT_MAX) ” 
-  &&  “ ((Zlength (l1)) = len1) ” 
-  &&  “ ((Zlength (l2)) = len2) ” 
-  &&  “ (problem_119_pre l1 l2 ) ” 
-  &&  “ (ascii_range l1 ) ” 
-  &&  “ (ascii_range l2 ) ” 
-  &&  “ forall (k_3: Z) , (((0 <= k_3) /\ (k_3 < len1)) -> ((Znth (k_3) (l1) (0)) <> 0)) ” 
-  &&  “ forall (k_4: Z) , (((0 <= k_4) /\ (k_4 < len2)) -> ((Znth (k_4) (l2) (0)) <> 0)) ”
-  &&  ((( &( "n2" ) )) # Int  |->_)
-  **  (CharArray.full s1_pre (len1 + 1 ) (app (l1) ((cons (0) (nil)))) )
+(
+forall (s2_pre: Z) (s1_pre: Z) (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z)) (retval: Z) (PreH1 : (retval = len1)) (PreH2 : forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < len1)) -> ((Znth (k_2) (l1) (0)) <> 0))) (PreH3 : (0 <= (len2 + 1 ))) (PreH4 : (0 <= len1)) (PreH5 : (len1 < INT_MAX)) (PreH6 : (0 <= len2)) (PreH7 : (len2 < INT_MAX)) (PreH8 : ((len1 + len2 ) < INT_MAX)) (PreH9 : ((Zlength (l1)) = len1)) (PreH10 : ((Zlength (l2)) = len2)) (PreH11 : (problem_119_pre l1 l2 )) (PreH12 : (ascii_range l1 )) (PreH13 : (ascii_range l2 )) (PreH14 : forall (k_3: Z) , (((0 <= k_3) /\ (k_3 < len1)) -> ((Znth (k_3) (l1) (0)) <> 0))) (PreH15 : forall (k_4: Z) , (((0 <= k_4) /\ (k_4 < len2)) -> ((Znth (k_4) (l2) (0)) <> 0))) ,
+  ((( &( "n2" ) )) # Int  |->_)
+  **  (CharArray.full s1_pre (len1 + 1 ) (app (l1) ((cons (0) ((@nil Z))))) )
   **  ((( &( "n1" ) )) # Int  |-> retval)
   **  ((( &( "can" ) )) # Int  |-> 1)
   **  ((( &( "count" ) )) # Int  |-> 0)
   **  ((( &( "i" ) )) # Int  |->_)
-  **  ((( &( "s2" ) )) # Ptr  |-> s2_pre)
   **  ((( &( "s1" ) )) # Ptr  |-> s1_pre)
-  **  (CharArray.full s2_pre (len2 + 1 ) (app (l2) ((cons (0) (nil)))) )
+  **  ((( &( "s2" ) )) # Ptr  |-> s2_pre)
+  **  (CharArray.full s2_pre (len2 + 1 ) (app (l2) ((cons (0) ((@nil Z))))) )
 |--
   “ (0 <= len2) ” 
   &&  “ (len2 < INT_MAX) ” 
   &&  “ ((Zlength (l2)) = len2) ” 
   &&  “ forall (k: Z) , (((0 <= k) /\ (k < len2)) -> ((Znth (k) (l2) (0)) <> 0)) ”
+) \/
+(
+forall (s2_pre: Z) (s1_pre: Z) (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z)) (retval: Z) (PreH1 : (0 <= INT_MAX)) (PreH2 : (1 <= INT_MAX)) (PreH3 : (retval <= INT_MAX)) (PreH4 : (0 >= INT_MIN)) (PreH5 : (1 >= INT_MIN)) (PreH6 : (retval >= INT_MIN)) (PreH7 : (0 <= (len1 + 1 ))) (PreH8 : (retval = len1)) (PreH9 : forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < len1)) -> ((Znth (k_2) (l1) (0)) <> 0))) (PreH10 : (0 <= (len2 + 1 ))) (PreH11 : (0 <= len1)) (PreH12 : (len1 < INT_MAX)) (PreH13 : (0 <= len2)) (PreH14 : (len2 < INT_MAX)) (PreH15 : ((len1 + len2 ) < INT_MAX)) (PreH16 : ((Zlength (l1)) = len1)) (PreH17 : ((Zlength (l2)) = len2)) (PreH18 : (problem_119_pre l1 l2 )) (PreH19 : (ascii_range l1 )) (PreH20 : (ascii_range l2 )) (PreH21 : forall (k_3: Z) , (((0 <= k_3) /\ (k_3 < len1)) -> ((Znth (k_3) (l1) (0)) <> 0))) (PreH22 : forall (k_4: Z) , (((0 <= k_4) /\ (k_4 < len2)) -> ((Znth (k_4) (l2) (0)) <> 0))) ,
+  ((( &( "n2" ) )) # Int  |->_)
+  **  (CharArray.full s1_pre (len1 + 1 ) (app (l1) ((cons (0) ((@nil Z))))) )
+  **  ((( &( "n1" ) )) # Int  |-> retval)
+  **  ((( &( "can" ) )) # Int  |-> 1)
+  **  ((( &( "count" ) )) # Int  |-> 0)
+  **  ((( &( "i" ) )) # Int  |->_)
+  **  ((( &( "s1" ) )) # Ptr  |-> s1_pre)
+  **  ((( &( "s2" ) )) # Ptr  |-> s2_pre)
+  **  (CharArray.full s2_pre (len2 + 1 ) (app (l2) ((cons (0) ((@nil Z))))) )
+|--
+  “ forall (k: Z) , (((0 <= k) /\ (k < len2)) -> ((Znth (k) (l2) (0)) <> 0)) ”
+).
+
+Definition p119_match_parens_partial_solve_wit_2_pure_split_goal_1 := 
+forall (s2_pre: Z) (s1_pre: Z) (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z)) (retval: Z) (PreH1 : (0 <= INT_MAX)) (PreH2 : (1 <= INT_MAX)) (PreH3 : (retval <= INT_MAX)) (PreH4 : (0 >= INT_MIN)) (PreH5 : (1 >= INT_MIN)) (PreH6 : (retval >= INT_MIN)) (PreH7 : (0 <= (len1 + 1 ))) (PreH8 : (retval = len1)) (PreH9 : forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < len1)) -> ((Znth (k_2) (l1) (0)) <> 0))) (PreH10 : (0 <= (len2 + 1 ))) (PreH11 : (0 <= len1)) (PreH12 : (len1 < INT_MAX)) (PreH13 : (0 <= len2)) (PreH14 : (len2 < INT_MAX)) (PreH15 : ((len1 + len2 ) < INT_MAX)) (PreH16 : ((Zlength (l1)) = len1)) (PreH17 : ((Zlength (l2)) = len2)) (PreH18 : (problem_119_pre l1 l2 )) (PreH19 : (ascii_range l1 )) (PreH20 : (ascii_range l2 )) (PreH21 : forall (k_3: Z) , (((0 <= k_3) /\ (k_3 < len1)) -> ((Znth (k_3) (l1) (0)) <> 0))) (PreH22 : forall (k_4: Z) , (((0 <= k_4) /\ (k_4 < len2)) -> ((Znth (k_4) (l2) (0)) <> 0))) ,
+  ((( &( "n2" ) )) # Int  |->_)
+  **  (CharArray.full s1_pre (len1 + 1 ) (app (l1) ((cons (0) ((@nil Z))))) )
+  **  ((( &( "n1" ) )) # Int  |-> retval)
+  **  ((( &( "can" ) )) # Int  |-> 1)
+  **  ((( &( "count" ) )) # Int  |-> 0)
+  **  ((( &( "i" ) )) # Int  |->_)
+  **  ((( &( "s1" ) )) # Ptr  |-> s1_pre)
+  **  ((( &( "s2" ) )) # Ptr  |-> s2_pre)
+  **  (CharArray.full s2_pre (len2 + 1 ) (app (l2) ((cons (0) ((@nil Z))))) )
+|--
+  “ forall (k: Z) , (((0 <= k) /\ (k < len2)) -> ((Znth (k) (l2) (0)) <> 0)) ”
 .
 
 Definition p119_match_parens_partial_solve_wit_2_aux := 
-forall (s2_pre: Z) (s1_pre: Z) (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z)) (retval: Z) ,
-  “ (retval = len1) ” 
-  &&  “ forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < len1)) -> ((Znth (k_2) (l1) (0)) <> 0)) ” 
-  &&  “ (0 <= (len2 + 1 )) ” 
-  &&  “ (0 <= len1) ” 
-  &&  “ (len1 < INT_MAX) ” 
-  &&  “ (0 <= len2) ” 
-  &&  “ (len2 < INT_MAX) ” 
-  &&  “ ((len1 + len2 ) < INT_MAX) ” 
-  &&  “ ((Zlength (l1)) = len1) ” 
-  &&  “ ((Zlength (l2)) = len2) ” 
-  &&  “ (problem_119_pre l1 l2 ) ” 
-  &&  “ (ascii_range l1 ) ” 
-  &&  “ (ascii_range l2 ) ” 
-  &&  “ forall (k_3: Z) , (((0 <= k_3) /\ (k_3 < len1)) -> ((Znth (k_3) (l1) (0)) <> 0)) ” 
-  &&  “ forall (k_4: Z) , (((0 <= k_4) /\ (k_4 < len2)) -> ((Znth (k_4) (l2) (0)) <> 0)) ”
-  &&  (CharArray.full s1_pre (len1 + 1 ) (app (l1) ((cons (0) (nil)))) )
-  **  (CharArray.full s2_pre (len2 + 1 ) (app (l2) ((cons (0) (nil)))) )
+forall (s2_pre: Z) (s1_pre: Z) (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z)) (retval: Z) (PreH1 : (retval = len1)) (PreH2 : forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < len1)) -> ((Znth (k_2) (l1) (0)) <> 0))) (PreH3 : (0 <= (len2 + 1 ))) (PreH4 : (0 <= len1)) (PreH5 : (len1 < INT_MAX)) (PreH6 : (0 <= len2)) (PreH7 : (len2 < INT_MAX)) (PreH8 : ((len1 + len2 ) < INT_MAX)) (PreH9 : ((Zlength (l1)) = len1)) (PreH10 : ((Zlength (l2)) = len2)) (PreH11 : (problem_119_pre l1 l2 )) (PreH12 : (ascii_range l1 )) (PreH13 : (ascii_range l2 )) (PreH14 : forall (k_3: Z) , (((0 <= k_3) /\ (k_3 < len1)) -> ((Znth (k_3) (l1) (0)) <> 0))) (PreH15 : forall (k_4: Z) , (((0 <= k_4) /\ (k_4 < len2)) -> ((Znth (k_4) (l2) (0)) <> 0))) ,
+  (CharArray.full s1_pre (len1 + 1 ) (app (l1) ((cons (0) ((@nil Z))))) )
+  **  (CharArray.full s2_pre (len2 + 1 ) (app (l2) ((cons (0) ((@nil Z))))) )
 |--
   “ (0 <= len2) ” 
   &&  “ (len2 < INT_MAX) ” 
@@ -4808,33 +3018,16 @@ forall (s2_pre: Z) (s1_pre: Z) (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z
   &&  “ (ascii_range l2 ) ” 
   &&  “ forall (k_3: Z) , (((0 <= k_3) /\ (k_3 < len1)) -> ((Znth (k_3) (l1) (0)) <> 0)) ” 
   &&  “ forall (k_4: Z) , (((0 <= k_4) /\ (k_4 < len2)) -> ((Znth (k_4) (l2) (0)) <> 0)) ”
-  &&  (CharArray.full s2_pre (len2 + 1 ) (app (l2) ((cons (0) (nil)))) )
-  **  (CharArray.full s1_pre (len1 + 1 ) (app (l1) ((cons (0) (nil)))) )
+  &&  (CharArray.full s2_pre (len2 + 1 ) (app (l2) ((cons (0) ((@nil Z))))) )
+  **  (CharArray.full s1_pre (len1 + 1 ) (app (l1) ((cons (0) ((@nil Z))))) )
 .
 
 Definition p119_match_parens_partial_solve_wit_2 := p119_match_parens_partial_solve_wit_2_pure -> p119_match_parens_partial_solve_wit_2_aux.
 
 Definition p119_match_parens_partial_solve_wit_3 := 
-forall (s2_pre: Z) (s1_pre: Z) (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z)) (can: Z) (count: Z) (i: Z) ,
-  “ (i < len1) ” 
-  &&  “ (0 <= len1) ” 
-  &&  “ (len1 < INT_MAX) ” 
-  &&  “ (0 <= len2) ” 
-  &&  “ (len2 < INT_MAX) ” 
-  &&  “ ((len1 + len2 ) < INT_MAX) ” 
-  &&  “ ((Zlength (l1)) = len1) ” 
-  &&  “ ((Zlength (l2)) = len2) ” 
-  &&  “ (problem_119_pre l1 l2 ) ” 
-  &&  “ (ascii_range l1 ) ” 
-  &&  “ (ascii_range l2 ) ” 
-  &&  “ (0 <= i) ” 
-  &&  “ (i <= len1) ” 
-  &&  “ ((-i) <= count) ” 
-  &&  “ (count <= i) ” 
-  &&  “ (count = (paren_level_upto (i) ((app (l1) (l2))))) ” 
-  &&  “ (can = (paren_good_prefix_flag (i) ((app (l1) (l2))))) ”
-  &&  (CharArray.full s1_pre (len1 + 1 ) (app (l1) ((cons (0) (nil)))) )
-  **  (CharArray.full s2_pre (len2 + 1 ) (app (l2) ((cons (0) (nil)))) )
+forall (s2_pre: Z) (s1_pre: Z) (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z)) (can: Z) (count: Z) (i: Z) (PreH1 : (i < len1)) (PreH2 : (0 <= len1)) (PreH3 : (len1 < INT_MAX)) (PreH4 : (0 <= len2)) (PreH5 : (len2 < INT_MAX)) (PreH6 : ((len1 + len2 ) < INT_MAX)) (PreH7 : ((Zlength (l1)) = len1)) (PreH8 : ((Zlength (l2)) = len2)) (PreH9 : (problem_119_pre l1 l2 )) (PreH10 : (ascii_range l1 )) (PreH11 : (ascii_range l2 )) (PreH12 : (0 <= i)) (PreH13 : (i <= len1)) (PreH14 : ((-i) <= count)) (PreH15 : (count <= i)) (PreH16 : (count = (paren_level_upto (i) ((app (l1) (l2)))))) (PreH17 : (can = (paren_good_prefix_flag (i) ((app (l1) (l2)))))) ,
+  (CharArray.full s1_pre (len1 + 1 ) (app (l1) ((cons (0) ((@nil Z))))) )
+  **  (CharArray.full s2_pre (len2 + 1 ) (app (l2) ((cons (0) ((@nil Z))))) )
 |--
   “ (0 <= (len2 + 1 )) ” 
   &&  “ (i < len1) ” 
@@ -4854,36 +3047,17 @@ forall (s2_pre: Z) (s1_pre: Z) (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z
   &&  “ (count <= i) ” 
   &&  “ (count = (paren_level_upto (i) ((app (l1) (l2))))) ” 
   &&  “ (can = (paren_good_prefix_flag (i) ((app (l1) (l2))))) ”
-  &&  (((s1_pre + (i * sizeof(CHAR) ) )) # Char  |-> (Znth i (app (l1) ((cons (0) (nil)))) 0))
-  **  (CharArray.missing_i s1_pre i 0 (len1 + 1 ) (app (l1) ((cons (0) (nil)))) )
-  **  (CharArray.full s2_pre (len2 + 1 ) (app (l2) ((cons (0) (nil)))) )
+  &&  (((s1_pre + (i * sizeof(CHAR)))) # Char  |-> (Znth i (app (l1) ((cons (0) ((@nil Z))))) 0))
+  **  (CharArray.missing_i s1_pre i 0 (len1 + 1 ) (app (l1) ((cons (0) ((@nil Z))))) )
+  **  (CharArray.full s2_pre (len2 + 1 ) (app (l2) ((cons (0) ((@nil Z))))) )
 .
 
 Definition p119_match_parens_partial_solve_wit_4 := 
-forall (s2_pre: Z) (s1_pre: Z) (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z)) (can: Z) (count: Z) (i: Z) ,
-  “ ((Znth i (app (l1) ((cons (0) (nil)))) 0) <> 40) ” 
-  &&  “ (0 <= (len2 + 1 )) ” 
-  &&  “ (i < len1) ” 
-  &&  “ (0 <= len1) ” 
-  &&  “ (len1 < INT_MAX) ” 
-  &&  “ (0 <= len2) ” 
-  &&  “ (len2 < INT_MAX) ” 
-  &&  “ ((len1 + len2 ) < INT_MAX) ” 
-  &&  “ ((Zlength (l1)) = len1) ” 
-  &&  “ ((Zlength (l2)) = len2) ” 
-  &&  “ (problem_119_pre l1 l2 ) ” 
-  &&  “ (ascii_range l1 ) ” 
-  &&  “ (ascii_range l2 ) ” 
-  &&  “ (0 <= i) ” 
-  &&  “ (i <= len1) ” 
-  &&  “ ((-i) <= count) ” 
-  &&  “ (count <= i) ” 
-  &&  “ (count = (paren_level_upto (i) ((app (l1) (l2))))) ” 
-  &&  “ (can = (paren_good_prefix_flag (i) ((app (l1) (l2))))) ”
-  &&  (CharArray.full s1_pre (len1 + 1 ) (app (l1) ((cons (0) (nil)))) )
-  **  (CharArray.full s2_pre (len2 + 1 ) (app (l2) ((cons (0) (nil)))) )
+forall (s2_pre: Z) (s1_pre: Z) (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z)) (can: Z) (count: Z) (i: Z) (PreH1 : ((Znth i (app (l1) ((cons (0) ((@nil Z))))) 0) <> 40)) (PreH2 : (0 <= (len2 + 1 ))) (PreH3 : (i < len1)) (PreH4 : (0 <= len1)) (PreH5 : (len1 < INT_MAX)) (PreH6 : (0 <= len2)) (PreH7 : (len2 < INT_MAX)) (PreH8 : ((len1 + len2 ) < INT_MAX)) (PreH9 : ((Zlength (l1)) = len1)) (PreH10 : ((Zlength (l2)) = len2)) (PreH11 : (problem_119_pre l1 l2 )) (PreH12 : (ascii_range l1 )) (PreH13 : (ascii_range l2 )) (PreH14 : (0 <= i)) (PreH15 : (i <= len1)) (PreH16 : ((-i) <= count)) (PreH17 : (count <= i)) (PreH18 : (count = (paren_level_upto (i) ((app (l1) (l2)))))) (PreH19 : (can = (paren_good_prefix_flag (i) ((app (l1) (l2)))))) ,
+  (CharArray.full s1_pre (len1 + 1 ) (app (l1) ((cons (0) ((@nil Z))))) )
+  **  (CharArray.full s2_pre (len2 + 1 ) (app (l2) ((cons (0) ((@nil Z))))) )
 |--
-  “ ((Znth i (app (l1) ((cons (0) (nil)))) 0) <> 40) ” 
+  “ ((Znth i (app (l1) ((cons (0) ((@nil Z))))) 0) <> 40) ” 
   &&  “ (0 <= (len2 + 1 )) ” 
   &&  “ (i < len1) ” 
   &&  “ (0 <= len1) ” 
@@ -4902,32 +3076,15 @@ forall (s2_pre: Z) (s1_pre: Z) (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z
   &&  “ (count <= i) ” 
   &&  “ (count = (paren_level_upto (i) ((app (l1) (l2))))) ” 
   &&  “ (can = (paren_good_prefix_flag (i) ((app (l1) (l2))))) ”
-  &&  (((s1_pre + (i * sizeof(CHAR) ) )) # Char  |-> (Znth i (app (l1) ((cons (0) (nil)))) 0))
-  **  (CharArray.missing_i s1_pre i 0 (len1 + 1 ) (app (l1) ((cons (0) (nil)))) )
-  **  (CharArray.full s2_pre (len2 + 1 ) (app (l2) ((cons (0) (nil)))) )
+  &&  (((s1_pre + (i * sizeof(CHAR)))) # Char  |-> (Znth i (app (l1) ((cons (0) ((@nil Z))))) 0))
+  **  (CharArray.missing_i s1_pre i 0 (len1 + 1 ) (app (l1) ((cons (0) ((@nil Z))))) )
+  **  (CharArray.full s2_pre (len2 + 1 ) (app (l2) ((cons (0) ((@nil Z))))) )
 .
 
 Definition p119_match_parens_partial_solve_wit_5 := 
-forall (s2_pre: Z) (s1_pre: Z) (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z)) (can: Z) (count: Z) (i: Z) ,
-  “ (i < len2) ” 
-  &&  “ (0 <= len1) ” 
-  &&  “ (len1 < INT_MAX) ” 
-  &&  “ (0 <= len2) ” 
-  &&  “ (len2 < INT_MAX) ” 
-  &&  “ ((len1 + len2 ) < INT_MAX) ” 
-  &&  “ ((Zlength (l1)) = len1) ” 
-  &&  “ ((Zlength (l2)) = len2) ” 
-  &&  “ (problem_119_pre l1 l2 ) ” 
-  &&  “ (ascii_range l1 ) ” 
-  &&  “ (ascii_range l2 ) ” 
-  &&  “ (0 <= i) ” 
-  &&  “ (i <= len2) ” 
-  &&  “ ((-(len1 + i )) <= count) ” 
-  &&  “ (count <= (len1 + i )) ” 
-  &&  “ (count = (paren_level_upto ((len1 + i )) ((app (l1) (l2))))) ” 
-  &&  “ (can = (paren_good_prefix_flag ((len1 + i )) ((app (l1) (l2))))) ”
-  &&  (CharArray.full s1_pre (len1 + 1 ) (app (l1) ((cons (0) (nil)))) )
-  **  (CharArray.full s2_pre (len2 + 1 ) (app (l2) ((cons (0) (nil)))) )
+forall (s2_pre: Z) (s1_pre: Z) (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z)) (can: Z) (count: Z) (i: Z) (PreH1 : (i < len2)) (PreH2 : (0 <= len1)) (PreH3 : (len1 < INT_MAX)) (PreH4 : (0 <= len2)) (PreH5 : (len2 < INT_MAX)) (PreH6 : ((len1 + len2 ) < INT_MAX)) (PreH7 : ((Zlength (l1)) = len1)) (PreH8 : ((Zlength (l2)) = len2)) (PreH9 : (problem_119_pre l1 l2 )) (PreH10 : (ascii_range l1 )) (PreH11 : (ascii_range l2 )) (PreH12 : (0 <= i)) (PreH13 : (i <= len2)) (PreH14 : ((-(len1 + i )) <= count)) (PreH15 : (count <= (len1 + i ))) (PreH16 : (count = (paren_level_upto ((len1 + i )) ((app (l1) (l2)))))) (PreH17 : (can = (paren_good_prefix_flag ((len1 + i )) ((app (l1) (l2)))))) ,
+  (CharArray.full s1_pre (len1 + 1 ) (app (l1) ((cons (0) ((@nil Z))))) )
+  **  (CharArray.full s2_pre (len2 + 1 ) (app (l2) ((cons (0) ((@nil Z))))) )
 |--
   “ (0 <= (len1 + 1 )) ” 
   &&  “ (i < len2) ” 
@@ -4947,36 +3104,17 @@ forall (s2_pre: Z) (s1_pre: Z) (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z
   &&  “ (count <= (len1 + i )) ” 
   &&  “ (count = (paren_level_upto ((len1 + i )) ((app (l1) (l2))))) ” 
   &&  “ (can = (paren_good_prefix_flag ((len1 + i )) ((app (l1) (l2))))) ”
-  &&  (((s2_pre + (i * sizeof(CHAR) ) )) # Char  |-> (Znth i (app (l2) ((cons (0) (nil)))) 0))
-  **  (CharArray.missing_i s2_pre i 0 (len2 + 1 ) (app (l2) ((cons (0) (nil)))) )
-  **  (CharArray.full s1_pre (len1 + 1 ) (app (l1) ((cons (0) (nil)))) )
+  &&  (((s2_pre + (i * sizeof(CHAR)))) # Char  |-> (Znth i (app (l2) ((cons (0) ((@nil Z))))) 0))
+  **  (CharArray.missing_i s2_pre i 0 (len2 + 1 ) (app (l2) ((cons (0) ((@nil Z))))) )
+  **  (CharArray.full s1_pre (len1 + 1 ) (app (l1) ((cons (0) ((@nil Z))))) )
 .
 
 Definition p119_match_parens_partial_solve_wit_6 := 
-forall (s2_pre: Z) (s1_pre: Z) (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z)) (can: Z) (count: Z) (i: Z) ,
-  “ ((Znth i (app (l2) ((cons (0) (nil)))) 0) <> 40) ” 
-  &&  “ (0 <= (len1 + 1 )) ” 
-  &&  “ (i < len2) ” 
-  &&  “ (0 <= len1) ” 
-  &&  “ (len1 < INT_MAX) ” 
-  &&  “ (0 <= len2) ” 
-  &&  “ (len2 < INT_MAX) ” 
-  &&  “ ((len1 + len2 ) < INT_MAX) ” 
-  &&  “ ((Zlength (l1)) = len1) ” 
-  &&  “ ((Zlength (l2)) = len2) ” 
-  &&  “ (problem_119_pre l1 l2 ) ” 
-  &&  “ (ascii_range l1 ) ” 
-  &&  “ (ascii_range l2 ) ” 
-  &&  “ (0 <= i) ” 
-  &&  “ (i <= len2) ” 
-  &&  “ ((-(len1 + i )) <= count) ” 
-  &&  “ (count <= (len1 + i )) ” 
-  &&  “ (count = (paren_level_upto ((len1 + i )) ((app (l1) (l2))))) ” 
-  &&  “ (can = (paren_good_prefix_flag ((len1 + i )) ((app (l1) (l2))))) ”
-  &&  (CharArray.full s2_pre (len2 + 1 ) (app (l2) ((cons (0) (nil)))) )
-  **  (CharArray.full s1_pre (len1 + 1 ) (app (l1) ((cons (0) (nil)))) )
+forall (s2_pre: Z) (s1_pre: Z) (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z)) (can: Z) (count: Z) (i: Z) (PreH1 : ((Znth i (app (l2) ((cons (0) ((@nil Z))))) 0) <> 40)) (PreH2 : (0 <= (len1 + 1 ))) (PreH3 : (i < len2)) (PreH4 : (0 <= len1)) (PreH5 : (len1 < INT_MAX)) (PreH6 : (0 <= len2)) (PreH7 : (len2 < INT_MAX)) (PreH8 : ((len1 + len2 ) < INT_MAX)) (PreH9 : ((Zlength (l1)) = len1)) (PreH10 : ((Zlength (l2)) = len2)) (PreH11 : (problem_119_pre l1 l2 )) (PreH12 : (ascii_range l1 )) (PreH13 : (ascii_range l2 )) (PreH14 : (0 <= i)) (PreH15 : (i <= len2)) (PreH16 : ((-(len1 + i )) <= count)) (PreH17 : (count <= (len1 + i ))) (PreH18 : (count = (paren_level_upto ((len1 + i )) ((app (l1) (l2)))))) (PreH19 : (can = (paren_good_prefix_flag ((len1 + i )) ((app (l1) (l2)))))) ,
+  (CharArray.full s2_pre (len2 + 1 ) (app (l2) ((cons (0) ((@nil Z))))) )
+  **  (CharArray.full s1_pre (len1 + 1 ) (app (l1) ((cons (0) ((@nil Z))))) )
 |--
-  “ ((Znth i (app (l2) ((cons (0) (nil)))) 0) <> 40) ” 
+  “ ((Znth i (app (l2) ((cons (0) ((@nil Z))))) 0) <> 40) ” 
   &&  “ (0 <= (len1 + 1 )) ” 
   &&  “ (i < len2) ” 
   &&  “ (0 <= len1) ” 
@@ -4995,34 +3133,15 @@ forall (s2_pre: Z) (s1_pre: Z) (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z
   &&  “ (count <= (len1 + i )) ” 
   &&  “ (count = (paren_level_upto ((len1 + i )) ((app (l1) (l2))))) ” 
   &&  “ (can = (paren_good_prefix_flag ((len1 + i )) ((app (l1) (l2))))) ”
-  &&  (((s2_pre + (i * sizeof(CHAR) ) )) # Char  |-> (Znth i (app (l2) ((cons (0) (nil)))) 0))
-  **  (CharArray.missing_i s2_pre i 0 (len2 + 1 ) (app (l2) ((cons (0) (nil)))) )
-  **  (CharArray.full s1_pre (len1 + 1 ) (app (l1) ((cons (0) (nil)))) )
+  &&  (((s2_pre + (i * sizeof(CHAR)))) # Char  |-> (Znth i (app (l2) ((cons (0) ((@nil Z))))) 0))
+  **  (CharArray.missing_i s2_pre i 0 (len2 + 1 ) (app (l2) ((cons (0) ((@nil Z))))) )
+  **  (CharArray.full s1_pre (len1 + 1 ) (app (l1) ((cons (0) ((@nil Z))))) )
 .
 
 Definition p119_match_parens_partial_solve_wit_7 := 
-forall (s2_pre: Z) (s1_pre: Z) (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z)) (can: Z) (count: Z) (i: Z) ,
-  “ (i < len2) ” 
-  &&  “ (0 <= len1) ” 
-  &&  “ (len1 < INT_MAX) ” 
-  &&  “ (0 <= len2) ” 
-  &&  “ (len2 < INT_MAX) ” 
-  &&  “ ((len1 + len2 ) < INT_MAX) ” 
-  &&  “ ((Zlength (l1)) = len1) ” 
-  &&  “ ((Zlength (l2)) = len2) ” 
-  &&  “ (problem_119_pre l1 l2 ) ” 
-  &&  “ (ascii_range l1 ) ” 
-  &&  “ (ascii_range l2 ) ” 
-  &&  “ ((paren_level_upto ((len1 + len2 )) ((app (l1) (l2)))) = 0) ” 
-  &&  “ ((paren_good_prefix_flag ((len1 + len2 )) ((app (l1) (l2)))) = 0) ” 
-  &&  “ (0 <= i) ” 
-  &&  “ (i <= len2) ” 
-  &&  “ ((-i) <= count) ” 
-  &&  “ (count <= i) ” 
-  &&  “ (count = (paren_level_upto (i) ((app (l2) (l1))))) ” 
-  &&  “ (can = (paren_good_prefix_flag (i) ((app (l2) (l1))))) ”
-  &&  (CharArray.full s1_pre (len1 + 1 ) (app (l1) ((cons (0) (nil)))) )
-  **  (CharArray.full s2_pre (len2 + 1 ) (app (l2) ((cons (0) (nil)))) )
+forall (s2_pre: Z) (s1_pre: Z) (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z)) (can: Z) (count: Z) (i: Z) (PreH1 : (i < len2)) (PreH2 : (0 <= len1)) (PreH3 : (len1 < INT_MAX)) (PreH4 : (0 <= len2)) (PreH5 : (len2 < INT_MAX)) (PreH6 : ((len1 + len2 ) < INT_MAX)) (PreH7 : ((Zlength (l1)) = len1)) (PreH8 : ((Zlength (l2)) = len2)) (PreH9 : (problem_119_pre l1 l2 )) (PreH10 : (ascii_range l1 )) (PreH11 : (ascii_range l2 )) (PreH12 : ((paren_level_upto ((len1 + len2 )) ((app (l1) (l2)))) = 0)) (PreH13 : ((paren_good_prefix_flag ((len1 + len2 )) ((app (l1) (l2)))) = 0)) (PreH14 : (0 <= i)) (PreH15 : (i <= len2)) (PreH16 : ((-i) <= count)) (PreH17 : (count <= i)) (PreH18 : (count = (paren_level_upto (i) ((app (l2) (l1)))))) (PreH19 : (can = (paren_good_prefix_flag (i) ((app (l2) (l1)))))) ,
+  (CharArray.full s1_pre (len1 + 1 ) (app (l1) ((cons (0) ((@nil Z))))) )
+  **  (CharArray.full s2_pre (len2 + 1 ) (app (l2) ((cons (0) ((@nil Z))))) )
 |--
   “ (0 <= (len1 + 1 )) ” 
   &&  “ (i < len2) ” 
@@ -5044,38 +3163,17 @@ forall (s2_pre: Z) (s1_pre: Z) (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z
   &&  “ (count <= i) ” 
   &&  “ (count = (paren_level_upto (i) ((app (l2) (l1))))) ” 
   &&  “ (can = (paren_good_prefix_flag (i) ((app (l2) (l1))))) ”
-  &&  (((s2_pre + (i * sizeof(CHAR) ) )) # Char  |-> (Znth i (app (l2) ((cons (0) (nil)))) 0))
-  **  (CharArray.missing_i s2_pre i 0 (len2 + 1 ) (app (l2) ((cons (0) (nil)))) )
-  **  (CharArray.full s1_pre (len1 + 1 ) (app (l1) ((cons (0) (nil)))) )
+  &&  (((s2_pre + (i * sizeof(CHAR)))) # Char  |-> (Znth i (app (l2) ((cons (0) ((@nil Z))))) 0))
+  **  (CharArray.missing_i s2_pre i 0 (len2 + 1 ) (app (l2) ((cons (0) ((@nil Z))))) )
+  **  (CharArray.full s1_pre (len1 + 1 ) (app (l1) ((cons (0) ((@nil Z))))) )
 .
 
 Definition p119_match_parens_partial_solve_wit_8 := 
-forall (s2_pre: Z) (s1_pre: Z) (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z)) (can: Z) (count: Z) (i: Z) ,
-  “ ((Znth i (app (l2) ((cons (0) (nil)))) 0) <> 40) ” 
-  &&  “ (0 <= (len1 + 1 )) ” 
-  &&  “ (i < len2) ” 
-  &&  “ (0 <= len1) ” 
-  &&  “ (len1 < INT_MAX) ” 
-  &&  “ (0 <= len2) ” 
-  &&  “ (len2 < INT_MAX) ” 
-  &&  “ ((len1 + len2 ) < INT_MAX) ” 
-  &&  “ ((Zlength (l1)) = len1) ” 
-  &&  “ ((Zlength (l2)) = len2) ” 
-  &&  “ (problem_119_pre l1 l2 ) ” 
-  &&  “ (ascii_range l1 ) ” 
-  &&  “ (ascii_range l2 ) ” 
-  &&  “ ((paren_level_upto ((len1 + len2 )) ((app (l1) (l2)))) = 0) ” 
-  &&  “ ((paren_good_prefix_flag ((len1 + len2 )) ((app (l1) (l2)))) = 0) ” 
-  &&  “ (0 <= i) ” 
-  &&  “ (i <= len2) ” 
-  &&  “ ((-i) <= count) ” 
-  &&  “ (count <= i) ” 
-  &&  “ (count = (paren_level_upto (i) ((app (l2) (l1))))) ” 
-  &&  “ (can = (paren_good_prefix_flag (i) ((app (l2) (l1))))) ”
-  &&  (CharArray.full s2_pre (len2 + 1 ) (app (l2) ((cons (0) (nil)))) )
-  **  (CharArray.full s1_pre (len1 + 1 ) (app (l1) ((cons (0) (nil)))) )
+forall (s2_pre: Z) (s1_pre: Z) (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z)) (can: Z) (count: Z) (i: Z) (PreH1 : ((Znth i (app (l2) ((cons (0) ((@nil Z))))) 0) <> 40)) (PreH2 : (0 <= (len1 + 1 ))) (PreH3 : (i < len2)) (PreH4 : (0 <= len1)) (PreH5 : (len1 < INT_MAX)) (PreH6 : (0 <= len2)) (PreH7 : (len2 < INT_MAX)) (PreH8 : ((len1 + len2 ) < INT_MAX)) (PreH9 : ((Zlength (l1)) = len1)) (PreH10 : ((Zlength (l2)) = len2)) (PreH11 : (problem_119_pre l1 l2 )) (PreH12 : (ascii_range l1 )) (PreH13 : (ascii_range l2 )) (PreH14 : ((paren_level_upto ((len1 + len2 )) ((app (l1) (l2)))) = 0)) (PreH15 : ((paren_good_prefix_flag ((len1 + len2 )) ((app (l1) (l2)))) = 0)) (PreH16 : (0 <= i)) (PreH17 : (i <= len2)) (PreH18 : ((-i) <= count)) (PreH19 : (count <= i)) (PreH20 : (count = (paren_level_upto (i) ((app (l2) (l1)))))) (PreH21 : (can = (paren_good_prefix_flag (i) ((app (l2) (l1)))))) ,
+  (CharArray.full s2_pre (len2 + 1 ) (app (l2) ((cons (0) ((@nil Z))))) )
+  **  (CharArray.full s1_pre (len1 + 1 ) (app (l1) ((cons (0) ((@nil Z))))) )
 |--
-  “ ((Znth i (app (l2) ((cons (0) (nil)))) 0) <> 40) ” 
+  “ ((Znth i (app (l2) ((cons (0) ((@nil Z))))) 0) <> 40) ” 
   &&  “ (0 <= (len1 + 1 )) ” 
   &&  “ (i < len2) ” 
   &&  “ (0 <= len1) ” 
@@ -5096,34 +3194,15 @@ forall (s2_pre: Z) (s1_pre: Z) (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z
   &&  “ (count <= i) ” 
   &&  “ (count = (paren_level_upto (i) ((app (l2) (l1))))) ” 
   &&  “ (can = (paren_good_prefix_flag (i) ((app (l2) (l1))))) ”
-  &&  (((s2_pre + (i * sizeof(CHAR) ) )) # Char  |-> (Znth i (app (l2) ((cons (0) (nil)))) 0))
-  **  (CharArray.missing_i s2_pre i 0 (len2 + 1 ) (app (l2) ((cons (0) (nil)))) )
-  **  (CharArray.full s1_pre (len1 + 1 ) (app (l1) ((cons (0) (nil)))) )
+  &&  (((s2_pre + (i * sizeof(CHAR)))) # Char  |-> (Znth i (app (l2) ((cons (0) ((@nil Z))))) 0))
+  **  (CharArray.missing_i s2_pre i 0 (len2 + 1 ) (app (l2) ((cons (0) ((@nil Z))))) )
+  **  (CharArray.full s1_pre (len1 + 1 ) (app (l1) ((cons (0) ((@nil Z))))) )
 .
 
 Definition p119_match_parens_partial_solve_wit_9 := 
-forall (s2_pre: Z) (s1_pre: Z) (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z)) (can: Z) (count: Z) (i: Z) ,
-  “ (i < len1) ” 
-  &&  “ (0 <= len1) ” 
-  &&  “ (len1 < INT_MAX) ” 
-  &&  “ (0 <= len2) ” 
-  &&  “ (len2 < INT_MAX) ” 
-  &&  “ ((len1 + len2 ) < INT_MAX) ” 
-  &&  “ ((Zlength (l1)) = len1) ” 
-  &&  “ ((Zlength (l2)) = len2) ” 
-  &&  “ (problem_119_pre l1 l2 ) ” 
-  &&  “ (ascii_range l1 ) ” 
-  &&  “ (ascii_range l2 ) ” 
-  &&  “ ((paren_level_upto ((len1 + len2 )) ((app (l1) (l2)))) = 0) ” 
-  &&  “ ((paren_good_prefix_flag ((len1 + len2 )) ((app (l1) (l2)))) = 0) ” 
-  &&  “ (0 <= i) ” 
-  &&  “ (i <= len1) ” 
-  &&  “ ((-(len2 + i )) <= count) ” 
-  &&  “ (count <= (len2 + i )) ” 
-  &&  “ (count = (paren_level_upto ((len2 + i )) ((app (l2) (l1))))) ” 
-  &&  “ (can = (paren_good_prefix_flag ((len2 + i )) ((app (l2) (l1))))) ”
-  &&  (CharArray.full s1_pre (len1 + 1 ) (app (l1) ((cons (0) (nil)))) )
-  **  (CharArray.full s2_pre (len2 + 1 ) (app (l2) ((cons (0) (nil)))) )
+forall (s2_pre: Z) (s1_pre: Z) (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z)) (can: Z) (count: Z) (i: Z) (PreH1 : (i < len1)) (PreH2 : (0 <= len1)) (PreH3 : (len1 < INT_MAX)) (PreH4 : (0 <= len2)) (PreH5 : (len2 < INT_MAX)) (PreH6 : ((len1 + len2 ) < INT_MAX)) (PreH7 : ((Zlength (l1)) = len1)) (PreH8 : ((Zlength (l2)) = len2)) (PreH9 : (problem_119_pre l1 l2 )) (PreH10 : (ascii_range l1 )) (PreH11 : (ascii_range l2 )) (PreH12 : ((paren_level_upto ((len1 + len2 )) ((app (l1) (l2)))) = 0)) (PreH13 : ((paren_good_prefix_flag ((len1 + len2 )) ((app (l1) (l2)))) = 0)) (PreH14 : (0 <= i)) (PreH15 : (i <= len1)) (PreH16 : ((-(len2 + i )) <= count)) (PreH17 : (count <= (len2 + i ))) (PreH18 : (count = (paren_level_upto ((len2 + i )) ((app (l2) (l1)))))) (PreH19 : (can = (paren_good_prefix_flag ((len2 + i )) ((app (l2) (l1)))))) ,
+  (CharArray.full s1_pre (len1 + 1 ) (app (l1) ((cons (0) ((@nil Z))))) )
+  **  (CharArray.full s2_pre (len2 + 1 ) (app (l2) ((cons (0) ((@nil Z))))) )
 |--
   “ (0 <= (len2 + 1 )) ” 
   &&  “ (i < len1) ” 
@@ -5145,38 +3224,17 @@ forall (s2_pre: Z) (s1_pre: Z) (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z
   &&  “ (count <= (len2 + i )) ” 
   &&  “ (count = (paren_level_upto ((len2 + i )) ((app (l2) (l1))))) ” 
   &&  “ (can = (paren_good_prefix_flag ((len2 + i )) ((app (l2) (l1))))) ”
-  &&  (((s1_pre + (i * sizeof(CHAR) ) )) # Char  |-> (Znth i (app (l1) ((cons (0) (nil)))) 0))
-  **  (CharArray.missing_i s1_pre i 0 (len1 + 1 ) (app (l1) ((cons (0) (nil)))) )
-  **  (CharArray.full s2_pre (len2 + 1 ) (app (l2) ((cons (0) (nil)))) )
+  &&  (((s1_pre + (i * sizeof(CHAR)))) # Char  |-> (Znth i (app (l1) ((cons (0) ((@nil Z))))) 0))
+  **  (CharArray.missing_i s1_pre i 0 (len1 + 1 ) (app (l1) ((cons (0) ((@nil Z))))) )
+  **  (CharArray.full s2_pre (len2 + 1 ) (app (l2) ((cons (0) ((@nil Z))))) )
 .
 
 Definition p119_match_parens_partial_solve_wit_10 := 
-forall (s2_pre: Z) (s1_pre: Z) (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z)) (can: Z) (count: Z) (i: Z) ,
-  “ ((Znth i (app (l1) ((cons (0) (nil)))) 0) <> 40) ” 
-  &&  “ (0 <= (len2 + 1 )) ” 
-  &&  “ (i < len1) ” 
-  &&  “ (0 <= len1) ” 
-  &&  “ (len1 < INT_MAX) ” 
-  &&  “ (0 <= len2) ” 
-  &&  “ (len2 < INT_MAX) ” 
-  &&  “ ((len1 + len2 ) < INT_MAX) ” 
-  &&  “ ((Zlength (l1)) = len1) ” 
-  &&  “ ((Zlength (l2)) = len2) ” 
-  &&  “ (problem_119_pre l1 l2 ) ” 
-  &&  “ (ascii_range l1 ) ” 
-  &&  “ (ascii_range l2 ) ” 
-  &&  “ ((paren_level_upto ((len1 + len2 )) ((app (l1) (l2)))) = 0) ” 
-  &&  “ ((paren_good_prefix_flag ((len1 + len2 )) ((app (l1) (l2)))) = 0) ” 
-  &&  “ (0 <= i) ” 
-  &&  “ (i <= len1) ” 
-  &&  “ ((-(len2 + i )) <= count) ” 
-  &&  “ (count <= (len2 + i )) ” 
-  &&  “ (count = (paren_level_upto ((len2 + i )) ((app (l2) (l1))))) ” 
-  &&  “ (can = (paren_good_prefix_flag ((len2 + i )) ((app (l2) (l1))))) ”
-  &&  (CharArray.full s1_pre (len1 + 1 ) (app (l1) ((cons (0) (nil)))) )
-  **  (CharArray.full s2_pre (len2 + 1 ) (app (l2) ((cons (0) (nil)))) )
+forall (s2_pre: Z) (s1_pre: Z) (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z)) (can: Z) (count: Z) (i: Z) (PreH1 : ((Znth i (app (l1) ((cons (0) ((@nil Z))))) 0) <> 40)) (PreH2 : (0 <= (len2 + 1 ))) (PreH3 : (i < len1)) (PreH4 : (0 <= len1)) (PreH5 : (len1 < INT_MAX)) (PreH6 : (0 <= len2)) (PreH7 : (len2 < INT_MAX)) (PreH8 : ((len1 + len2 ) < INT_MAX)) (PreH9 : ((Zlength (l1)) = len1)) (PreH10 : ((Zlength (l2)) = len2)) (PreH11 : (problem_119_pre l1 l2 )) (PreH12 : (ascii_range l1 )) (PreH13 : (ascii_range l2 )) (PreH14 : ((paren_level_upto ((len1 + len2 )) ((app (l1) (l2)))) = 0)) (PreH15 : ((paren_good_prefix_flag ((len1 + len2 )) ((app (l1) (l2)))) = 0)) (PreH16 : (0 <= i)) (PreH17 : (i <= len1)) (PreH18 : ((-(len2 + i )) <= count)) (PreH19 : (count <= (len2 + i ))) (PreH20 : (count = (paren_level_upto ((len2 + i )) ((app (l2) (l1)))))) (PreH21 : (can = (paren_good_prefix_flag ((len2 + i )) ((app (l2) (l1)))))) ,
+  (CharArray.full s1_pre (len1 + 1 ) (app (l1) ((cons (0) ((@nil Z))))) )
+  **  (CharArray.full s2_pre (len2 + 1 ) (app (l2) ((cons (0) ((@nil Z))))) )
 |--
-  “ ((Znth i (app (l1) ((cons (0) (nil)))) 0) <> 40) ” 
+  “ ((Znth i (app (l1) ((cons (0) ((@nil Z))))) 0) <> 40) ” 
   &&  “ (0 <= (len2 + 1 )) ” 
   &&  “ (i < len1) ” 
   &&  “ (0 <= len1) ” 
@@ -5197,9 +3255,9 @@ forall (s2_pre: Z) (s1_pre: Z) (len2: Z) (len1: Z) (l2: (@list Z)) (l1: (@list Z
   &&  “ (count <= (len2 + i )) ” 
   &&  “ (count = (paren_level_upto ((len2 + i )) ((app (l2) (l1))))) ” 
   &&  “ (can = (paren_good_prefix_flag ((len2 + i )) ((app (l2) (l1))))) ”
-  &&  (((s1_pre + (i * sizeof(CHAR) ) )) # Char  |-> (Znth i (app (l1) ((cons (0) (nil)))) 0))
-  **  (CharArray.missing_i s1_pre i 0 (len1 + 1 ) (app (l1) ((cons (0) (nil)))) )
-  **  (CharArray.full s2_pre (len2 + 1 ) (app (l2) ((cons (0) (nil)))) )
+  &&  (((s1_pre + (i * sizeof(CHAR)))) # Char  |-> (Znth i (app (l1) ((cons (0) ((@nil Z))))) 0))
+  **  (CharArray.missing_i s1_pre i 0 (len1 + 1 ) (app (l1) ((cons (0) ((@nil Z))))) )
+  **  (CharArray.full s2_pre (len2 + 1 ) (app (l2) ((cons (0) ((@nil Z))))) )
 .
 
 Module Type VC_Correct.

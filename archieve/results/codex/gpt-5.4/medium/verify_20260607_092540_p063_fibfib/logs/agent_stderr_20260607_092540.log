@@ -1,0 +1,13 @@
+2026-06-07T01:38:31.122015Z ERROR codex_core::tools::router: error=apply_patch verification failed: Failed to find expected lines in /home/yangfp/CAV/C/CAV/output/verify_20260607_092540_p063_fibfib/coq/generated/p063_fibfib_proof_manual.v:
+  - sep_apply store_int_undef_store_int.
+    cancel.
+  - split_pures.
+    + dump_pre_spatial. exact H.
+    + dump_pre_spatial. exact H0.
+    + dump_pre_spatial. exact H1.
+    + dump_pre_spatial. exact H2.
+    + dump_pre_spatial. lia.
+    + dump_pre_spatial. lia.
+    + dump_pre_spatial. lia.
+    + dump_pre_spatial. lia.
+    + dump_pre_spatial.

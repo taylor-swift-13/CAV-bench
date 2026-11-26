@@ -1,0 +1,10 @@
+Updated the active QCP mirror for `p002_truncate_number` and verified it end to end.
+
+Final checks passed:
+- Symexec reached end of function.
+- Coq sequence passed: dep, goal, proof_auto, proof_manual, goal_check.
+- Manual VC count is 0; `p002_truncate_number_proof_manual.v` is empty.
+- No `Admitted.`, `Axiom`, forbidden lemma usage, or manual helper declarations.
+- Wrote `logs/issues.md` and `logs/metrics.md`.
+
+Final Result: Success

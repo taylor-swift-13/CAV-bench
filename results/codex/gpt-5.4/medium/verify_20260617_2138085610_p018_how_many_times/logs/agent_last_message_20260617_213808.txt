@@ -1,0 +1,11 @@
+当前没完成到 `run_audit.sh = 0`。
+
+我已经把 case 从 annotation 卡死推进到只剩 manual VC：
+- `symexec` 现在通过，`goal.v` / `proof_auto.v` / `proof_manual.v` 已生成。
+- 通过 `/tmp/coqwrap/coqc` 和 `/tmp/coqshadow/` 绕过了当前仓库里另一个 CAV workspace 的 `string_bridge` load-path 冲突，以及 staged bare spec 缺 `ascii_range` 定义的问题。
+- 现在 audit 只失败在 `p018_how_many_times_goal_check.v`，因为 `p018_how_many_times_proof_manual.v` 还缺 manual witness proofs。
+
+我已把当前状态写到 [issues.md](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260617_2138085610_p018_how_many_times/logs/issues.md) 和 [metrics.md](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260617_2138085610_p018_how_many_times/logs/metrics.md)。
+
+当前最关键的未完成项是这些 manual lemmas：
+`proof_of_p018_how_many_times_entail_wit_1` 到 `entail_wit_6`，以及 `return_wit_1` 到 `return_wit_5`。我确认 `entail_wit_1` 已经能用手工脚本关掉，但还没把整组 proofs 全部补完，因此不能写 `Final Result: Success`。

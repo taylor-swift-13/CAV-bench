@@ -1,0 +1,6 @@
+From SimpleC.EE.CAV.verify_20260713_02301923537_p020_find_closest_elements Require Import p020_find_closest_elements_goal p020_find_closest_elements_proof_auto p020_find_closest_elements_proof_manual.
+
+Module VC_Correctness : VC_Correct.
+  Include p020_find_closest_elements_proof_auto.
+  Include p020_find_closest_elements_proof_manual.
+End VC_Correctness.

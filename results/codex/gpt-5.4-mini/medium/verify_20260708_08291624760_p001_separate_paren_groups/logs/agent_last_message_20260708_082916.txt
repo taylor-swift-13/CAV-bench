@@ -1,0 +1,12 @@
+I did not get this case to a final accepted state.
+
+What I completed:
+- Rebuilt the generated dependency, goal, and auto files cleanly.
+- Reduced the manual proof work to the first witness.
+- Confirmed the remaining blocker is inside `p001_separate_paren_groups_proof_manual.v` at witness 1, around the `strncpy_undef_seg_empty_to_full_nil` step.
+
+Current blocker:
+- The proof shape is still not closing in this workspace.
+- The failure is a real proof/tactic mismatch, not a missing generated artifact.
+
+If you want, I can continue from the current proof state and finish the remaining manual lemma sequence.

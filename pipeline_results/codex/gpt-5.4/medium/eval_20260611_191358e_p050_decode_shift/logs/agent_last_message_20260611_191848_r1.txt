@@ -1,0 +1,8 @@
+已按约束完成评测，只读取了指定的 repo-level eval skill、两份 QCP 规格质量文档和目标 C 文件，没有读取禁用路径。
+
+结果已写入：
+- [issues.md](../output/eval_20260611_191358e_p050_decode_shift/logs/issues.md)
+- [metrics.md](../output/eval_20260611_191358e_p050_decode_shift/logs/metrics.md)
+- [final_result.md](../output/eval_20260611_191358e_p050_decode_shift/logs/final_result.md)
+
+最终判定是 `Spec verdict: Correct`，`Judge verdict: Pass`，`Final Result: Success`。核心依据是 [p050_decode_shift.c](../mid/humaneval/p050_decode_shift.c:24) 的 contract 在合法小写字符串输入域内精确给出了逐字符回退 5 位的数学效果，没有依赖缺失谓词，也没有把语义退化成仅范围/资源约束。

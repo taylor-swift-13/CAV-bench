@@ -1,0 +1,12 @@
+2026-06-28T04:24:52.867576Z ERROR codex_core::tools::router: error=apply_patch verification failed: Failed to find expected lines in /home/yangfp/CAV/DLC/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260628_11512421614_p074_total_match/p074_total_match_proof_manual.v:
+    assert (0 <= retval).
+2026-06-28T04:34:26.248628Z ERROR codex_core::tools::router: error=apply_patch verification failed: Failed to find expected lines in /home/yangfp/CAV/DLC/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260628_11512421614_p074_total_match/p074_total_match_proof_manual.v:
+    rewrite Hsum.
+    destruct Htot as [_ Htot].
+    eapply Z.le_trans.
+    + apply Hprefix_le.
+    + exact Htot.
+  - rewrite PreH1.
+    unfold string_length in *.
+    lia.
+  - destruct PreH8 as [Hlen [_ [_ _]]].

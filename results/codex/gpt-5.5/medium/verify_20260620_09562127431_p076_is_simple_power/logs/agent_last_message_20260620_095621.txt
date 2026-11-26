@@ -1,0 +1,14 @@
+Final Result: Success
+
+Implemented and verified the case in the active QCP mirror.
+
+Changed:
+- Added the checked loop invariant in `QCP_examples/CAV/verify_20260620_09562127431_p076_is_simple_power/verify_20260620_09562127431_p076_is_simple_power.c`
+- Completed all six manual witness proofs in `SeparationLogic/examples/CAV/verify_20260620_09562127431_p076_is_simple_power/p076_is_simple_power_proof_manual.v`
+- Wrote `logs/issues.md` and `logs/metrics.md`
+
+Verified:
+- Formal symexec passed.
+- `coqc` passed for deps, goal, proof_auto, proof_manual, and goal_check in order.
+- No `Admitted` or extra `Axiom` in the official manual or staged spec.
+- Coq byproducts were removed. A live sandbox mount under `logs/.tmp` remained busy during cleanup retry; it was not proof scratch or a Coq artifact.

@@ -1,0 +1,11 @@
+Implemented the proof for `p138_is_equal_to_sum_even` in [`p138_is_equal_to_sum_even_proof_manual.v`](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260614_13000019834_p138_is_equal_to_sum_even/p138_is_equal_to_sum_even_proof_manual.v). The manual witness proofs are now helper-free and compile cleanly; the parity bridge is handled with `Z.mod_divide` and `Z.rem_divide`.
+
+Validation passed end to end:
+- `symexec` regenerated [`p138_is_equal_to_sum_even_goal.v`](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260614_13000019834_p138_is_equal_to_sum_even/p138_is_equal_to_sum_even_goal.v)
+- dependency-ordered `coqc` passed for deps, goal, `proof_auto`, `proof_manual`, and `goal_check`
+- `run_audit.sh` returned `0`
+
+Run logs are in:
+- [`issues.md`](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260614_13000019834_p138_is_equal_to_sum_even/logs/issues.md)
+- [`metrics.md`](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260614_13000019834_p138_is_equal_to_sum_even/logs/metrics.md)
+

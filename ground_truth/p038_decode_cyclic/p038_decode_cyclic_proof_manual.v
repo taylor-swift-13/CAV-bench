@@ -31,6 +31,9 @@ Local Open Scope list_scope.
 
 (* Proof helpers moved from p038_decode_cyclic.v so public contract files expose definitions only. *)
 
+Require Import gt_qcp210_compat.
+Ltac pre_process ::= gt_pre_process.
+
 Lemma string_of_list_length : forall l,
   String.length (string_of_list l) = List.length l.
 Proof.
@@ -411,7 +414,7 @@ Proof.
   assert (i = len) by lia.
   subst i.
   Exists out_l_2.
-  rewrite (CharArray.undef_seg_empty out (len + 1)).
+  try rewrite (CharArray.undef_seg_empty out (len + 1)).
   replace (Zlength out_l_2 + 1) with (len + 1) by lia.
   entailer!.
   - apply problem_38_spec_intro with (len := len); try lia.
@@ -435,4 +438,10 @@ Proof.
         pose proof (decode_source_index_range len k ltac:(lia) ltac:(lia));
         lia
     end.
+Qed.
+
+Lemma proof_of_p038_decode_cyclic_partial_solve_wit_1_pure : p038_decode_cyclic_partial_solve_wit_1_pure.
+Proof.
+  pre_process.
+  all: try solve [(entailer!; intros; lia) | entailer! | lia | nia | tauto].
 Qed.

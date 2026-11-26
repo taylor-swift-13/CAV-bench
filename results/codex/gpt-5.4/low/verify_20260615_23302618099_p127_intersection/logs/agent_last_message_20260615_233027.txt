@@ -1,0 +1,5 @@
+`p127_intersection` does not close under the current contract. I fixed the annotation enough for symexec to run, but the case hits a real `contract_program_mismatch_blocker`: the loop guard `i * i <= l` can overflow signed `int` for allowed inputs.
+
+Concrete counterexample under the current precondition: both intervals `[-1000000000, 1000000000]`. Then `l = 2000000000`, and the loop can reach `i = 46341`, where `46341 * 46341 = 2147488281 > INT_MAX`. QCP exposes this as `p127_intersection_safety_wit_21`; that safety VC cannot be discharged by annotation or Rocq proof because it reflects an actual C UB risk. The fix has to be either a contract change narrowing inputs or a code change such as `i <= l / i` / wider arithmetic.
+
+I recorded the blocker and audit status in [issues.md](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260615_23302618099_p127_intersection/logs/issues.md) and [metrics.md](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260615_23302618099_p127_intersection/logs/metrics.md). Final Result: Fail.

@@ -1,0 +1,5 @@
+# symexec
+Start to symbolic execution on program : /home/yangfp/CAV/DLC/CAV-bench/annotated/verify_20260706_222609v_p041_car_race_collision.c
+Symbolic Execution into function p041_car_race_collision
+End of symbolic execution of function p041_car_race_collision
+Successfully finished symbolic execution

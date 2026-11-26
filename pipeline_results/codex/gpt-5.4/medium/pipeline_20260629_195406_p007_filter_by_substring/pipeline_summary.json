@@ -1,0 +1,10 @@
+{
+  "status": "contract_gate_failed",
+  "name": "p007_filter_by_substring",
+  "workspaces": [
+    "/home/yangfp/CAV/DLC/CAV/pipeline_results/codex/gpt-5.4/medium/contract_20260629_195406c_p007_filter_by_substring"
+  ],
+  "generated_input": "/home/yangfp/CAV/DLC/CAV/mid/humaneval/p007_filter_by_substring.c",
+  "generated_input_dir": "/home/yangfp/CAV/DLC/CAV/mid/humaneval",
+  "generated_input_cleanup": "deleted /home/yangfp/CAV/DLC/CAV/mid/humaneval/p007_filter_by_substring.c, /home/yangfp/CAV/DLC/CAV/mid/humaneval/p007_filter_by_substring.v, /home/yangfp/CAV/DLC/CAV/mid/humaneval/p007_filter_by_substring.vo, /home/yangfp/CAV/DLC/CAV/mid/humaneval/p007_filter_by_substring.glob, /home/yangfp/CAV/DLC/CAV/mid/humaneval/p007_filter_by_substring.vok, /home/yangfp/CAV/DLC/CAV/mid/humaneval/p007_filter_by_substring.vos, /home/yangfp/CAV/DLC/CAV/mid/humaneval/.p007_filter_by_substring.aux"
+}

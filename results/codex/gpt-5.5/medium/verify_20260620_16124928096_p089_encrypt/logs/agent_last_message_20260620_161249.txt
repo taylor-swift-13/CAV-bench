@@ -1,0 +1,14 @@
+Final Result: Success
+
+Implemented and verified `p089_encrypt` in the active QCP mirror.
+
+Changed:
+- Added verified loop invariant and Coq import/scope annotations in `verify_20260620_16124928096_p089_encrypt.c`.
+- Proved all six manual witnesses in `p089_encrypt_proof_manual.v`.
+- Wrote `logs/issues.md` and `logs/metrics.md`.
+
+Final checks passed:
+- symexec completed.
+- `coqc` passed in dependency order through `p089_encrypt_goal_check.v`.
+- Formal manual has no unfinished proof marker or extra assumption declaration.
+- Case `.tmp` and `.aux` artifacts were cleaned. `logs/.tmp` is runtime-managed and remained busy on the final delete attempt; no case artifacts were written there.

@@ -1,0 +1,1 @@
+API Error: Request rejected (429) · You have exceeded the weekly usage quota. It will reset at 2026-07-20 00:00:00 +0800 CST. We recommend upgrading your plan for more quota, or waiting for the reset. Request id: 021784312688890f1149078756151b3b9bef96b02590752cd22a1

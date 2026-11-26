@@ -1,0 +1,5 @@
+未对 case 源或 Coq 文件做改动。阻塞发生在首轮 `symexec` 之前的解析阶段：固定命令在 `QCP_examples/CAV/verify_20260713_0425502733_p019_sort_numbers/verify_20260713_0425502733_p019_sort_numbers.c:1:9` 报 `unexpected PT_LESS, expecting PT_STRINGLIT`，对应文件开头的 `#include <stdbool.h>` 这类 angle-bracket include。
+
+这个问题在当前约束下不可由允许的 annotation/proof 编辑修复，因为该 case 的 runner audit 同时要求保留这些 `#include <...>` 的可执行 token 流；把它们改成 `#include "..."` 才可能满足 parser，但又会违反源完整性审计。也就是说，当前 staged case 与固定 QCP parser/命令组合不兼容，尚未进入 contract、annotation、VC 或 proof 语义层。
+
+我已把证据和已读参考记录到 [issues.md](/home/yangfp/CAV/2.0.4/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260713_0425502733_p019_sort_numbers/logs/issues.md) 和 [metrics.md](/home/yangfp/CAV/2.0.4/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260713_0425502733_p019_sort_numbers/logs/metrics.md)。如果你要继续推进，这个 case 需要先在 runner/staging 侧统一 `symexec` 可接受的 include 形式与源完整性审计规则。

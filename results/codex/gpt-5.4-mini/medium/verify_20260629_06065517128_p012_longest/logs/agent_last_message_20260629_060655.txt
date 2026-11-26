@@ -1,0 +1,15 @@
+Blocked on the manual proof, not on symexec.
+
+Current state:
+- `symexec` completed successfully and regenerated the QCP artifacts.
+- `p012_longest_proof_manual.v` still does not compile.
+- The remaining failure is in `proof_of_longest_entail_wit_2` at the final spatial/pure split step in [the manual proof file](/home/yangfp/CAV/DLC/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260629_06065517128_p012_longest/p012_longest_proof_manual.v).
+
+What I established:
+- The annotation work is in place and the generated VC files exist.
+- The proof obstacle is local to the witness-2 entailment shape, not a contract mismatch.
+- I also added the standard strategy proof imports, but the current proof script still leaves an open bullet.
+
+I have not written the final logs yet, because the case is not ready for acceptance.
+
+If you want, I can keep going on the witness-2 proof and finish the compile chain next.

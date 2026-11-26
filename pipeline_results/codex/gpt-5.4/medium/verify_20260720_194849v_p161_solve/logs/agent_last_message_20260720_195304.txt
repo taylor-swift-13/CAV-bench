@@ -1,0 +1,5 @@
+`p161_solve` annotation work is in place and `symexec` now runs to the end. I updated [verify_20260720_194849v_p161_solve.c](/home/yangfp/CAV/main/CAV-bench/QualifiedCProgramming/QCP_examples/CAV/verify_20260720_194849v_p161_solve/verify_20260720_194849v_p161_solve.c) with loop invariants, branch assertions, and the staged spec import, and I preserved the regenerated `.v` files under [`.tmp`](/home/yangfp/CAV/main/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260720_194849v_p161_solve/.tmp).
+
+The case is not complete yet. `deps/p161_solve.v`, `p161_solve_goal.v`, and `p161_solve_proof_auto.v` compile, but [p161_solve_proof_manual.v](/home/yangfp/CAV/main/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260720_194849v_p161_solve/p161_solve_proof_manual.v) still fails during the first manual entail proof:
+`line 32: Tactic failure: Cannot find witness.`
+Because of that, `p161_solve_goal_check.v` still cannot be completed. I did not write `Final Result: Success` or `Final Result: Fail`, since this is not a contract-program mismatch and the verification is still unfinished.

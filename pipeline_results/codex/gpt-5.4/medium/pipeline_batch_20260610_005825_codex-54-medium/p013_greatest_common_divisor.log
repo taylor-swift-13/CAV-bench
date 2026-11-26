@@ -1,0 +1,41 @@
+[codex-54-medium] START p013_greatest_common_divisor dataset=humaneval
+[codex-54-medium] $ python3 scripts/run_pipeline.py raw/humaneval/p013_greatest_common_divisor.md --function-name p013_greatest_common_divisor --dataset humaneval --verify-timeout 1800 --agent codex --model gpt-5.4 --reasoning-effort medium
+[pipeline] target=/home/yangfp/CAV/C/CAV/raw/humaneval/p013_greatest_common_divisor.md name=p013_greatest_common_divisor raw=True dir=/home/yangfp/CAV/C/CAV/output/pipeline_20260610_005825_p013_greatest_common_divisor
+[pipeline] generated_input_dataset=humaneval input_c=/home/yangfp/CAV/C/CAV/mid/humaneval/p013_greatest_common_divisor.c
+[pipeline] $ /usr/bin/python3 /home/yangfp/CAV/C/CAV/scripts/run_contract.py /home/yangfp/CAV/C/CAV/raw/humaneval/p013_greatest_common_divisor.md --function-name p013_greatest_common_divisor --timestamp 20260610_005825c --workspace-name p013_greatest_common_divisor --timeout-seconds 1800 --dataset humaneval --keep-mid-output --agent codex --model gpt-5.4 --reasoning-effort medium
+[contract] workspace=/home/yangfp/CAV/C/CAV/output/contract_20260610_005825c_p013_greatest_common_divisor
+[contract] input_md=/home/yangfp/CAV/C/CAV/raw/humaneval/p013_greatest_common_divisor.md
+[contract] function_name=p013_greatest_common_divisor
+[contract] target_c=/home/yangfp/CAV/C/CAV/mid/humaneval/p013_greatest_common_divisor.c
+[contract] target_v=/home/yangfp/CAV/C/CAV/mid/humaneval/p013_greatest_common_divisor.v
+[contract] agent=codex
+[contract] model=gpt-5.4
+[contract] reasoning_effort=medium
+[contract] reasoning_effort_supported=False
+[contract] claude_effort_supported=False
+[contract] agent_exec_start attempt=1 round_timeout_seconds=1799 total_budget_seconds=1800
+[contract] wellformed=well_formed symexec_exit=1 detail=symbolic execution started; spec parses
+[contract] agent_exec_completed attempt=1 exit_code=0
+[contract] agent_exec_completed exit_code=0 attempts=1
+[contract] stdout_jsonl=/home/yangfp/CAV/C/CAV/output/contract_20260610_005825c_p013_greatest_common_divisor/logs/agent_stdout_20260610_005826.jsonl
+[contract] stderr_log=/home/yangfp/CAV/C/CAV/output/contract_20260610_005825c_p013_greatest_common_divisor/logs/agent_stderr_20260610_005826.log
+[contract] last_message=/home/yangfp/CAV/C/CAV/output/contract_20260610_005825c_p013_greatest_common_divisor/logs/agent_last_message_20260610_005826.txt
+/home/yangfp/CAV/C/CAV/output/contract_20260610_005825c_p013_greatest_common_divisor
+[pipeline] $ /usr/bin/python3 /home/yangfp/CAV/C/CAV/scripts/run_eval.py /home/yangfp/CAV/C/CAV/mid/humaneval/p013_greatest_common_divisor.c --function-name p013_greatest_common_divisor --timestamp 20260610_005825e --workspace-name p013_greatest_common_divisor --timeout-seconds 1800 --agent codex --model gpt-5.4 --reasoning-effort medium
+[eval] workspace=/home/yangfp/CAV/C/CAV/output/eval_20260610_005825e_p013_greatest_common_divisor
+[eval] function_name=p013_greatest_common_divisor agent=codex model=gpt-5.4
+[eval] reasoning_effort_supported=False
+[eval] claude_effort_supported=False
+[eval] agent_round=1 remaining=1799
+[eval] gate_not_met_no_more_compute spec:Buggy|judge:Fail|artifacts:evaluation_json_not_required
+[eval] status=Fail verdict=Buggy judge=Fail rounds=1 compute_evaluated=0
+/home/yangfp/CAV/C/CAV/output/eval_20260610_005825e_p013_greatest_common_divisor
+[pipeline] eval gate rc=1 spec=Buggy judge=Fail runner_success=False
+[pipeline] eval gate failed; stopping before verify (spec=Buggy, judge=Fail, runner_success=False)
+[pipeline] cost_summary=/home/yangfp/CAV/C/CAV/output/pipeline_20260610_005825_p013_greatest_common_divisor/cost_summary.md
+[pipeline] status=eval_gate_failed workspaces=2 summary=/home/yangfp/CAV/C/CAV/output/pipeline_20260610_005825_p013_greatest_common_divisor/pipeline_summary.json
+archived /home/yangfp/CAV/C/CAV/output/pipeline_20260610_005825_p013_greatest_common_divisor -> /home/yangfp/CAV/C/CAV/pipeline_results/codex/gpt-5.4/medium/pipeline_20260610_005825_p013_greatest_common_divisor
+archived /home/yangfp/CAV/C/CAV/output/contract_20260610_005825c_p013_greatest_common_divisor -> /home/yangfp/CAV/C/CAV/pipeline_results/codex/gpt-5.4/medium/contract_20260610_005825c_p013_greatest_common_divisor
+archived /home/yangfp/CAV/C/CAV/output/eval_20260610_005825e_p013_greatest_common_divisor -> /home/yangfp/CAV/C/CAV/pipeline_results/codex/gpt-5.4/medium/eval_20260610_005825e_p013_greatest_common_divisor
+[codex-54-medium] ARCHIVED p013_greatest_common_divisor -> /home/yangfp/CAV/C/CAV/pipeline_results/codex-54-medium
+[codex-54-medium] PIPELINE_FAILED p013_greatest_common_divisor rc=1 (artifacts archived)

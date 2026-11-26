@@ -1,0 +1,15 @@
+Completed the case in the active QCP mirror.
+
+Updated:
+- [annotated C](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260626_13452726257_p072_will_it_fly/verify_20260626_13452726257_p072_will_it_fly.c)
+- [manual proof](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260626_13452726257_p072_will_it_fly/p072_will_it_fly_proof_manual.v)
+- [issues.md](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260626_13452726257_p072_will_it_fly/logs/issues.md)
+- [metrics.md](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260626_13452726257_p072_will_it_fly/logs/metrics.md)
+
+Final checks passed:
+- symexec succeeded
+- `coqc` passed for deps, goal, proof_auto, proof_manual, and goal_check
+- official manual proof has no `Admitted`, extra `Axiom`, or forbidden helper declarations
+- active Coq `.tmp` scratch and `.aux` files were cleaned
+
+Final Result: Success

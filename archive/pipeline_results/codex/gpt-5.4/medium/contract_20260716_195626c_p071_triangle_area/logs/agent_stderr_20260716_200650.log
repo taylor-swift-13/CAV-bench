@@ -1,0 +1,37 @@
+2026-07-16T12:10:58.770160Z ERROR codex_core::tools::router: error=apply_patch verification failed: Failed to find expected lines in /home/yangfp/CAV/2.0.4/CAV-bench/mid/humaneval/p071_triangle_area.c:
+#include "verification_stdlib.h"
+
+double he_external_pow(double x, double y)
+/*@ Require emp
+    Ensure
+      ((y == 0.5 &&
+        0.0 <= x &&
+        0.0 <= __return &&
+        __return * __return == x) ||
+       (y != 0.5) ||
+       (x < 0.0)) &&
+      emp
+*/ ;
+
+float p071_triangle_area(float a, float b, float c)
+/*@ Require
+      a == a && b == b && c == c && emp
+    Ensure
+      ((((a@pre + b@pre <= c@pre) ||
+        (a@pre + c@pre <= b@pre) ||
+        (b@pre + c@pre <= a@pre)) &&
+       __return == -1.0) ||
+      (((a@pre + b@pre > c@pre) &&
+        (a@pre + c@pre > b@pre) &&
+        (b@pre + c@pre > a@pre)) &&
+       0.0 <= __return &&
+       __return * __return ==
+         (((a@pre + b@pre + c@pre) / 2.0) *
+         ((((a@pre + b@pre + c@pre) / 2.0) - a@pre) *
+          ((((a@pre + b@pre + c@pre) / 2.0) - b@pre) *
+            ((((a@pre + b@pre + c@pre) / 2.0) - c@pre))))))) &&
+      emp
+*/ 
+{
+    if (a + b <= c || a + c <= b || b + c <= a) {
+        return -1;

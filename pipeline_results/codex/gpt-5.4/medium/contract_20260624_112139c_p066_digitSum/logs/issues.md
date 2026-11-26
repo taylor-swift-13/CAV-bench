@@ -1,0 +1,4 @@
+- RTE/UB audit: added `90 * n <= INT_MAX` to exclude signed overflow in the running ASCII sum.
+- Stub preservation: kept `strlen` as an explicit stub with the required string length and middle-byte nonzero conditions.
+- Local syntax check: `cc -fno-builtin -fsyntax-only ../mid/humaneval/p066_digitSum.c -I ../mid/humaneval` passed.
+- Gate status: `check_spec_wellformed` is not available in this environment, so the runner wellformed gate could not be executed here.

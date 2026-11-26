@@ -1,0 +1,74 @@
+removed generated non-v entry: /home/yangfp/CAV/C/CAV/output/verify_20260607_091629_p072_will_it_fly/coq/generated/p072_will_it_fly_proof_auto.vo -> /home/yangfp/CAV/C/CAV/output/verify_20260607_091629_p072_will_it_fly/coq/generated/p072_will_it_fly_proof_auto.vo
+
+removed generated non-v entry: /home/yangfp/CAV/C/CAV/output/verify_20260607_091629_p072_will_it_fly/coq/generated/p072_will_it_fly_proof_auto.glob -> /home/yangfp/CAV/C/CAV/output/verify_20260607_091629_p072_will_it_fly/coq/generated/p072_will_it_fly_proof_auto.glob
+
+removed generated non-v entry: /home/yangfp/CAV/C/CAV/output/verify_20260607_091629_p072_will_it_fly/coq/generated/p072_will_it_fly_goal.glob -> /home/yangfp/CAV/C/CAV/output/verify_20260607_091629_p072_will_it_fly/coq/generated/p072_will_it_fly_goal.glob
+
+removed generated non-v entry: /home/yangfp/CAV/C/CAV/output/verify_20260607_091629_p072_will_it_fly/coq/generated/p072_will_it_fly_goal.vo -> /home/yangfp/CAV/C/CAV/output/verify_20260607_091629_p072_will_it_fly/coq/generated/p072_will_it_fly_goal.vo
+
+removed generated non-v entry: /home/yangfp/CAV/C/CAV/output/verify_20260607_091629_p072_will_it_fly/coq/generated/p072_will_it_fly_goal.vos -> /home/yangfp/CAV/C/CAV/output/verify_20260607_091629_p072_will_it_fly/coq/generated/p072_will_it_fly_goal.vos
+
+removed generated non-v entry: /home/yangfp/CAV/C/CAV/output/verify_20260607_091629_p072_will_it_fly/coq/generated/.p072_will_it_fly_proof_manual.aux -> /home/yangfp/CAV/C/CAV/output/verify_20260607_091629_p072_will_it_fly/coq/generated/.p072_will_it_fly_proof_manual.aux
+
+removed generated non-v entry: /home/yangfp/CAV/C/CAV/output/verify_20260607_091629_p072_will_it_fly/coq/generated/p072_will_it_fly_proof_manual.glob -> /home/yangfp/CAV/C/CAV/output/verify_20260607_091629_p072_will_it_fly/coq/generated/p072_will_it_fly_proof_manual.glob
+
+removed generated non-v entry: /home/yangfp/CAV/C/CAV/output/verify_20260607_091629_p072_will_it_fly/coq/generated/p072_will_it_fly_goal.vok -> /home/yangfp/CAV/C/CAV/output/verify_20260607_091629_p072_will_it_fly/coq/generated/p072_will_it_fly_goal.vok
+
+removed generated non-v entry: /home/yangfp/CAV/C/CAV/output/verify_20260607_091629_p072_will_it_fly/coq/generated/p072_will_it_fly_proof_auto.vok -> /home/yangfp/CAV/C/CAV/output/verify_20260607_091629_p072_will_it_fly/coq/generated/p072_will_it_fly_proof_auto.vok
+
+removed generated non-v entry: /home/yangfp/CAV/C/CAV/output/verify_20260607_091629_p072_will_it_fly/coq/generated/p072_will_it_fly_proof_auto.vos -> /home/yangfp/CAV/C/CAV/output/verify_20260607_091629_p072_will_it_fly/coq/generated/p072_will_it_fly_proof_auto.vos
+
+removed generated non-v entry: /home/yangfp/CAV/C/CAV/output/verify_20260607_091629_p072_will_it_fly/coq/generated/.p072_will_it_fly_proof_auto.aux -> /home/yangfp/CAV/C/CAV/output/verify_20260607_091629_p072_will_it_fly/coq/generated/.p072_will_it_fly_proof_auto.aux
+
+removed generated non-v entry: /home/yangfp/CAV/C/CAV/output/verify_20260607_091629_p072_will_it_fly/coq/generated/.p072_will_it_fly_goal.aux -> /home/yangfp/CAV/C/CAV/output/verify_20260607_091629_p072_will_it_fly/coq/generated/.p072_will_it_fly_goal.aux
+
+$ coqc /home/yangfp/CAV/C/CAV/output/verify_20260607_091629_p072_will_it_fly/coq/deps/array_shape_strategy_goal.v
+rc=0
+
+
+$ coqc /home/yangfp/CAV/C/CAV/output/verify_20260607_091629_p072_will_it_fly/coq/deps/int_array_strategy_goal.v
+rc=0
+
+
+$ coqc /home/yangfp/CAV/C/CAV/output/verify_20260607_091629_p072_will_it_fly/coq/deps/uint_array_strategy_goal.v
+rc=0
+
+
+$ coqc /home/yangfp/CAV/C/CAV/output/verify_20260607_091629_p072_will_it_fly/coq/deps/undef_uint_array_strategy_goal.v
+rc=0
+
+
+$ coqc /home/yangfp/CAV/C/CAV/output/verify_20260607_091629_p072_will_it_fly/coq/deps/array_shape_strategy_proof.v
+rc=0
+
+
+$ coqc /home/yangfp/CAV/C/CAV/output/verify_20260607_091629_p072_will_it_fly/coq/deps/int_array_strategy_proof.v
+rc=0
+
+
+$ coqc /home/yangfp/CAV/C/CAV/output/verify_20260607_091629_p072_will_it_fly/coq/deps/uint_array_strategy_proof.v
+rc=0
+
+
+$ coqc /home/yangfp/CAV/C/CAV/output/verify_20260607_091629_p072_will_it_fly/coq/deps/undef_uint_array_strategy_proof.v
+rc=0
+
+
+$ coqc /home/yangfp/CAV/C/CAV/output/verify_20260607_091629_p072_will_it_fly/original/p072_will_it_fly.v
+rc=0
+
+
+$ coqc /home/yangfp/CAV/C/CAV/output/verify_20260607_091629_p072_will_it_fly/coq/generated/p072_will_it_fly_goal.v
+rc=0
+
+
+$ coqc /home/yangfp/CAV/C/CAV/output/verify_20260607_091629_p072_will_it_fly/coq/generated/p072_will_it_fly_proof_auto.v
+rc=0
+
+
+$ coqc /home/yangfp/CAV/C/CAV/output/verify_20260607_091629_p072_will_it_fly/coq/generated/p072_will_it_fly_proof_manual.v
+rc=1
+File "/home/yangfp/CAV/C/CAV/output/verify_20260607_091629_p072_will_it_fly/coq/generated/p072_will_it_fly_proof_manual.v", line 199, characters 11-21:
+Error: Found no subterm matching "s" in the current goal.
+
+

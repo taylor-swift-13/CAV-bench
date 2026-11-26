@@ -1,0 +1,5 @@
+Implemented the contract artifacts for `p071_triangle_area` in [p071_triangle_area.c](../mid/humaneval/p071_triangle_area.c) and [p071_triangle_area.v](../mid/humaneval/p071_triangle_area.v), plus the required logs in [issues.md](../output/contract_20260716_195626c_p071_triangle_area/logs/issues.md) and [metrics.md](../output/contract_20260716_195626c_p071_triangle_area/logs/metrics.md).
+
+The C contract now distinguishes invalid triangles from valid ones and states the Heron-form area equation directly in the postcondition, while preserving the required `he_external_pow` stub. Local checks passed with `coqc ../mid/humaneval/p071_triangle_area.v` and `gcc -fsyntax-only ../mid/humaneval/p071_triangle_area.c -I QCP_examples/QCP_demos_LLM`. `clang` was not installed, so I recorded that explicitly in the logs.
+
+One caveat remains in the logs: the exact annotation doc filenames you listed do not exist verbatim in this checkout, so I used the available nearest equivalents under `.agents/skills/annotation-filling/docs/`.

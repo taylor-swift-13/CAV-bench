@@ -29,6 +29,8 @@ from pathlib import Path
 import subprocess
 from typing import Callable
 
+import agent_metrics
+
 
 # This module lives at <repo>/scripts/, so the repo root is one level up.
 # Used as the agent subprocess cwd / -C dir.
@@ -249,12 +251,84 @@ def run_kimicode_round(
         return 124, True
 
 
+def run_opencode_round(
+    *,
+    opencode_bin: str,
+    model: str,
+    reasoning_effort: str,
+    prompt: str,
+    stdout_jsonl: Path,
+    stderr_log: Path,
+    last_message_path: Path,
+    env: dict[str, str],
+    timeout_seconds: int,
+) -> tuple[int, bool]:
+    """Run one OpenCode session. Return (exit_code, timed_out)."""
+    opencode_model = model
+    opencode_provider = os.environ.get("OPENCODE_PROVIDER")
+    if opencode_model and "/" not in opencode_model and opencode_provider:
+        opencode_model = f"{opencode_provider}/{opencode_model}"
+    cmd = [opencode_bin, "run", "--format", "json", "--agent", "build"]
+    if opencode_model:
+        cmd.extend(["--model", opencode_model])
+    if reasoning_effort and reasoning_effort not in {"api", "none", "default"}:
+        cmd.extend(["--variant", reasoning_effort])
+    cmd.append(prompt)
+    try:
+        with stdout_jsonl.open("w", encoding="utf-8") as out_f, stderr_log.open("w", encoding="utf-8") as err_f:
+            proc = subprocess.run(
+                cmd,
+                text=True,
+                stdout=out_f,
+                stderr=err_f,
+                cwd=REPO_ROOT,
+                env=env,
+                timeout=timeout_seconds,
+        )
+        filter_stderr(stderr_log)
+        try:
+            agent_metrics.cleanup_opencode_heavy_artifacts(
+                logs_dir=stdout_jsonl.parent,
+                data_home=env.get("XDG_DATA_HOME"),
+                config_home=env.get("XDG_CONFIG_HOME"),
+                state_home=env.get("XDG_STATE_HOME"),
+                cache_home=env.get("XDG_CACHE_HOME"),
+            )
+        except Exception as exc:
+            with stderr_log.open("a", encoding="utf-8") as err_f:
+                err_f.write(f"\nopencode_runtime_cleanup_error={exc}\n")
+        last_message = agent_metrics.extract_opencode_last_message(stdout_jsonl)
+        try:
+            last_message_path.write_text(
+                last_message if last_message is not None else stdout_jsonl.read_text(encoding="utf-8", errors="replace"),
+                encoding="utf-8",
+            )
+        except OSError:
+            pass
+        return proc.returncode, False
+    except subprocess.TimeoutExpired:
+        stderr_log.write_text("OpenCode execution timed out.\n", encoding="utf-8")
+        try:
+            agent_metrics.cleanup_opencode_heavy_artifacts(
+                logs_dir=stdout_jsonl.parent,
+                data_home=env.get("XDG_DATA_HOME"),
+                config_home=env.get("XDG_CONFIG_HOME"),
+                state_home=env.get("XDG_STATE_HOME"),
+                cache_home=env.get("XDG_CACHE_HOME"),
+            )
+        except Exception as exc:
+            with stderr_log.open("a", encoding="utf-8") as err_f:
+                err_f.write(f"opencode_runtime_cleanup_error={exc}\n")
+        return 124, True
+
+
 def run_agent_round(
     *,
     agent: str,
     codex_bin: str,
     claude_bin: str,
     kimicode_bin: str,
+    opencode_bin: str = "opencode",
     model: str,
     reasoning_effort: str,
     prompt: str,
@@ -274,6 +348,12 @@ def run_agent_round(
     if agent == "kimicode":
         return run_kimicode_round(
             kimicode_bin=kimicode_bin, model=model, reasoning_effort=reasoning_effort,
+            prompt=prompt, stdout_jsonl=stdout_jsonl, stderr_log=stderr_log,
+            last_message_path=last_message_path, env=env, timeout_seconds=timeout_seconds,
+        )
+    if agent == "opencode":
+        return run_opencode_round(
+            opencode_bin=opencode_bin, model=model, reasoning_effort=reasoning_effort,
             prompt=prompt, stdout_jsonl=stdout_jsonl, stderr_log=stderr_log,
             last_message_path=last_message_path, env=env, timeout_seconds=timeout_seconds,
         )

@@ -1,0 +1,10 @@
+`p035_max_element` is blocked at the contract layer, not the proof layer.
+
+I normalized the C file to QCP-safe bare includes in [verify_20260713_04331720006_p035_max_element.c](/home/yangfp/CAV/2.0.4/CAV-bench/QualifiedCProgramming/QCP_examples/CAV/verify_20260713_04331720006_p035_max_element/verify_20260713_04331720006_p035_max_element.c:1), then probed the official workflow surface. The decisive evidence was:
+
+- `Require emp` fails at the first read of `l[i]` with “Cannot derive the precondition of Memory Read”.
+- `store(l, x)` and `store(l, float, x)` both fail with `fp32` vs `Z`.
+- `store_float` is undeclared.
+- In the allowed QCP docs/examples/stdlib/current headers, there is no float array/store predicate or float ghost-value annotation pattern analogous to `IntArray`/`store_int`.
+
+So within the required official QCP boundary, I could not express a correct readable-memory contract for `float *l`, which means I could not generate meaningful VCs or proceed to proof/final-check. I recorded the full audit trail and blocker in [issues.md](/home/yangfp/CAV/2.0.4/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260713_04331720006_p035_max_element/logs/issues.md:1) and [metrics.md](/home/yangfp/CAV/2.0.4/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260713_04331720006_p035_max_element/logs/metrics.md:1), both ending with `Final Result: Fail`.

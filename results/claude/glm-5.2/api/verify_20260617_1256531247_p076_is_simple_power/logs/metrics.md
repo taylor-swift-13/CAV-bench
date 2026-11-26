@@ -1,0 +1,33 @@
+# Verify Metrics
+
+- Stage: `verify`
+- Status: `Success`
+- Attempts: `1`
+- Last agent exit code: `0`
+- Start time: `2026-06-17 12:56:53 +0800`
+- End time: `2026-06-17 13:04:38 +0800`
+- Wall-clock time (seconds): `464.97`
+- Agent: `claude`
+- Model: `glm-5.2`
+- Reasoning effort: `api`
+- Input C: `/home/yangfp/CAV/C/CAV/input/humaneval/p076_is_simple_power.c`
+- Input V: `/home/yangfp/CAV/C/CAV/input/humaneval/p076_is_simple_power.v`
+- Annotated C snapshot: `/home/yangfp/CAV/C/CAV/output/verify_20260617_1256531247_p076_is_simple_power/annotated/verify_20260617_1256531247_p076_is_simple_power.c`
+- Annotated C global cleanup: `deleted /home/yangfp/CAV/C/CAV/annotated/verify_20260617_1256531247_p076_is_simple_power.c`
+- Prompt file: `/home/yangfp/CAV/C/CAV/output/verify_20260617_1256531247_p076_is_simple_power/logs/agent_prompt_20260617_125653.txt`
+- Agent stdout: `/home/yangfp/CAV/C/CAV/output/verify_20260617_1256531247_p076_is_simple_power/logs/agent_stdout_20260617_125653.jsonl`
+- Agent stdout timeline: `/home/yangfp/CAV/C/CAV/output/verify_20260617_1256531247_p076_is_simple_power/logs/agent_stdout_20260617_125653.jsonl.timeline.tsv`
+- Agent stderr: `/home/yangfp/CAV/C/CAV/output/verify_20260617_1256531247_p076_is_simple_power/logs/agent_stderr_20260617_125653.log`
+- Agent last message: `/home/yangfp/CAV/C/CAV/output/verify_20260617_1256531247_p076_is_simple_power/logs/agent_last_message_20260617_125653.txt`
+- Agent CLI input_tokens: `6584197`
+- Agent CLI output_tokens: `22633`
+- Agent CLI total_tokens: `6606830`
+- Agent CLI uncached_input_tokens: `278789`
+- Agent CLI cache_creation_input_tokens: `0`
+- Agent CLI cache_read_input_tokens: `6305408`
+- Agent CLI claude_stream_input_tokens: `0`
+- Agent CLI claude_stream_output_tokens: `0`
+- Agent CLI claude_stream_cache_read_input_tokens: `0`
+- Agent CLI claude_stream_assistant_events: `103`
+- Experience updates: none
+Final Result: Success

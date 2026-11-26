@@ -1,0 +1,7 @@
+## Issues
+
+1. `Precondition strength` fails at `(! prime(n))` in `../mid/humaneval/p059_largest_prime_factor.c`. The function name and companion predicate `LargestPrimeFactor` describe the largest prime factor relation for any `n > 1`, and for prime inputs `LargestPrimeFactor(n, n)` is satisfied. Excluding all prime `n` removes legal inputs without a mathematical or safety need.
+2. `Precondition safety` fails at the loop guard `i * i <= n` under the current precondition `n <= INT_MAX`. For allowed input `n = 2147483646`, the loop can reach `i = 46341`, where evaluating `i * i` overflows signed `int` because `46341^2 = 2147488281 > INT_MAX`. The contract does not state a strong enough safety bound to exclude this UB path.
+3. `Soundness` fails because the spec promises `Ensure LargestPrimeFactor(n@pre, __return)` on inputs that still permit the signed-overflow execution above. Once UB is allowed on a contract-admitted input, the function behavior is not soundly characterized by the postcondition.
+4. `Path coverage` fails because the contract omits the prime-input execution path by construction. The implementation returns `n` for prime inputs, and the companion spec can express that behavior, but the current contract does not cover it.
+5. `Completeness` fails because the contract does not fully characterize the target mathematical function on its natural domain `n > 1`. It covers only composite inputs and leaves out the prime case even though that case is semantically part of “largest prime factor.”

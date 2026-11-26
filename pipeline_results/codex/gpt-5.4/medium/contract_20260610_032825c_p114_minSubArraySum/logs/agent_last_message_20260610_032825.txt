@@ -1,0 +1,10 @@
+Completed the contract workflow for `p114_minSubArraySum`.
+
+The emitted artifacts are [p114_minSubArraySum.c](/home/yangfp/CAV/C/CAV/mid/humaneval/p114_minSubArraySum.c), [p114_minSubArraySum.v](/home/yangfp/CAV/C/CAV/mid/humaneval/p114_minSubArraySum.v), and [long_array_def.h](/home/yangfp/CAV/C/CAV/mid/humaneval/long_array_def.h). The workspace logs were updated in [issues.md](/home/yangfp/CAV/C/CAV/pipeline_results/codex/gpt-5.4/medium/contract_20260610_032825c_p114_minSubArraySum/logs/issues.md) and [metrics.md](/home/yangfp/CAV/C/CAV/pipeline_results/codex/gpt-5.4/medium/contract_20260610_032825c_p114_minSubArraySum/logs/metrics.md).
+
+Validation passed:
+- `check_spec_wellformed`: `well_formed` with `symexec_exit=1`
+- definition-only audit on the companion `.v`: passed
+- `coqc` on `mid/humaneval/p114_minSubArraySum.v`: passed
+
+One implementation detail was necessary for this case: because the function uses `long long *`, I added `mid/humaneval/long_array_def.h` so the bare-name include resolves under the runner gate.

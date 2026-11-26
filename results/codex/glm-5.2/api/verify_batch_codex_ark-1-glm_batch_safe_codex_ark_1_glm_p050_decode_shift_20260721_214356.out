@@ -1,0 +1,4 @@
+[codex-ark-1-glm] START p050_decode_shift ts=20260721_2143579067
+[codex-ark-1-glm] RUN_DONE p050_decode_shift rc=1 workspace=output/verify_20260721_2143579067_p050_decode_shift
+[codex-ark-1-glm] COPIED p050_decode_shift -> /home/yangfp/CAV/main/CAV-bench/results/codex/glm-5.2/api/verify_20260721_2143579067_p050_decode_shift
+[codex-ark-1-glm] DONE p050_decode_shift rc=1 workspace=output/verify_20260721_2143579067_p050_decode_shift

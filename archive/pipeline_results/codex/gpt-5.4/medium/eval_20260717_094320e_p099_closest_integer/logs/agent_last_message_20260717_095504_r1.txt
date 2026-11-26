@@ -1,0 +1,8 @@
+Wrote the required verdict files under `../output/eval_20260717_094320e_p099_closest_integer/logs/`.
+
+The contract is `Buggy` / `Fail`. The core problem is soundness: [`../mid/humaneval/p099_closest_integer.c`](../mid/humaneval/p099_closest_integer.c:7) gives `he_external_round` only a range guarantee, and [`../mid/humaneval/p099_closest_integer.c`](../mid/humaneval/p099_closest_integer.c:12) gives `he_external_strtod` only finiteness, but the function postcondition claims the full parse-and-nearest-integer semantics defined in [`../mid/humaneval/p099_closest_integer.v`](../mid/humaneval/p099_closest_integer.v:82). The admitted C precondition is also broader than the decimal grammar encoded by `p099_decimal_parts` in [`../mid/humaneval/p099_closest_integer.v`](../mid/humaneval/p099_closest_integer.v:37), so completeness and parameter coverage fail on the contract’s own input domain.
+
+Files written:
+- [`issues.md`](../output/eval_20260717_094320e_p099_closest_integer/logs/issues.md)
+- [`metrics.md`](../output/eval_20260717_094320e_p099_closest_integer/logs/metrics.md)
+- [`final_result.md`](../output/eval_20260717_094320e_p099_closest_integer/logs/final_result.md)

@@ -1,0 +1,11 @@
+Completed the QCP verification case.
+
+Updated:
+- [annotated C](/home/yangfp/CAV/C/CAV-bench/QualifiedCProgramming/QCP_examples/CAV/verify_20260630_14590028909_p127_intersection/verify_20260630_14590028909_p127_intersection.c)
+- [manual proofs](/home/yangfp/CAV/C/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260630_14590028909_p127_intersection/p127_intersection_proof_manual.v)
+- [issues log](/home/yangfp/CAV/C/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260630_14590028909_p127_intersection/logs/issues.md)
+- [metrics log](/home/yangfp/CAV/C/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260630_14590028909_p127_intersection/logs/metrics.md)
+
+Final-check passed: symexec, dep compile, goal, proof_auto, proof_manual, and goal_check all succeeded. I also removed the active Coq `.tmp` scratch and Coq build byproducts after the successful check.
+
+Final Result: Success

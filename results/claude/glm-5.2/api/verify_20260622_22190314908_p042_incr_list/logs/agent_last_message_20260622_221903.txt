@@ -1,0 +1,27 @@
+The verification is complete. Here's a summary of what was accomplished:
+
+## Summary
+
+**Case**: `p042_incr_list` — increments each element of an input int array by 1, returns result in a newly allocated `IntArray` struct.
+
+### Work Done
+
+1. **Annotation**: Added a loop invariant (`Inv Assert`) before the `for` loop, following the `array_copy1` pattern from `QCP_examples/QCP_demos_LLM/array_cases.c`. The invariant tracks:
+   - Written portion: `IntArray::seg(data, 0, i, map_incr(sublist(0, i, input_l)))`
+   - Unwritten portion: `IntArray::undef_seg(data, i, l_size@pre)`
+   - Input array: `IntArray::full(l, l_size@pre, input_l)`
+   - Struct fields: `data_at(&(out->data), data) * data_at(&(out->size), l_size@pre)`
+
+2. **Symexec**: Generated 4 manual proof obligations (safety_wit_3, entail_wit_1, entail_wit_2, return_wit_1).
+
+3. **Proof**: All 4 obligations discharged with real proofs:
+   - **safety_wit_3**: Applied `list_incr_int_range` to prove no overflow
+   - **entail_wit_1**: Converted `undef_full` to `undef_seg` + empty `seg`
+   - **entail_wit_2**: Key algebraic identity via `sublist_split`, `sublist_single`, `map_app`
+   - **return_wit_1**: `seg_to_full` conversion + `problem_42_spec` proof via helper lemmas
+
+4. **Helper lemmas**: `Zlength_map_incr`, `map_incr_Znth`, `map_incr_app`, `problem_42_spec_map_incr`
+
+5. **Final check**: All 5 files compile (deps → goal → proof_auto → proof_manual → goal_check). No Admitted/Axiom in proof_manual.v.
+
+Final Result: Success

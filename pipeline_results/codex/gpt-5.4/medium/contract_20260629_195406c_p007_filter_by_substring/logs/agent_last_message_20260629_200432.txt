@@ -1,0 +1,11 @@
+Updated [p007_filter_by_substring.c](/home/yangfp/CAV/DLC/CAV/mid/humaneval/p007_filter_by_substring.c:1), [p007_filter_by_substring.v](/home/yangfp/CAV/DLC/CAV/mid/humaneval/p007_filter_by_substring.v:1), [issues.md](/home/yangfp/CAV/DLC/CAV/pipeline_results/codex/gpt-5.4/medium/contract_20260629_195406c_p007_filter_by_substring/logs/issues.md:1), and [metrics.md](/home/yangfp/CAV/DLC/CAV/pipeline_results/codex/gpt-5.4/medium/contract_20260629_195406c_p007_filter_by_substring/logs/metrics.md:1).
+
+The C contract now avoids the previous `__return.field` parser failure by using a verify-friendly signature `char **p007_filter_by_substring(..., int *out_size)`, keeps bare QCP headers, deep-copies matched strings, and adds explicit string length / nonzero side conditions on the helper string contracts. The companion `.v` is still definition-only and now includes `strstr_result` plus the row/filter mathematical predicates.
+
+Local checks:
+- Definition-only scan on `../mid/humaneval/p007_filter_by_substring.v` passed.
+- `coqc $(tr '\n' ' ' < _CoqProject) ../mid/humaneval/p007_filter_by_substring.v` passed.
+- `gcc -fsyntax-only -I../mid/humaneval -IQCP_examples/QCP_demos_LLM ../mid/humaneval/p007_filter_by_substring.c` passed with only the expected builtin `strlen` warning.
+- The official wellformed gate is still blocked here because this environment does not provide `check_spec_wellformed`, `symexec`, or related QCP parser executables in `PATH` or in the active `qcp-8.20` switch.
+
+So the contract has been repaired and locally validated as far as this shell allows, but this run is not a full success yet under the repo contract skill because `check_spec_wellformed == well_formed` could not be executed locally.

@@ -1,0 +1,10 @@
+Proof stage is not complete.
+
+I ran symexec once successfully on `2026-06-26`, and it generated the case files. I started filling [p010_make_palindrome_proof_manual.v](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/proof_20260626_02422232589_p010_make_palindrome/p010_make_palindrome_proof_manual.v), but the manual proof is still not compiling end-to-end.
+
+Two concrete blockers remain in this checkout:
+
+- The repo has a load-path collision for bare `Require Import string_bridge.` when using the exact final-check `coqc` commands from your prompt, because another case in `examples/CAV/.../deps/` also exposes `string_bridge`.
+- Several generated proof obligations need more nontrivial separation-logic proof work than I finished in this pass.
+
+I did not edit the staged C, contracts, invariants, assertions, generated goal/auto/check files, or deps. Only the manual proof file was touched. I also did not finish `logs/issues.md` / `logs/metrics.md` because the proof stage did not reach a valid final-check pass.

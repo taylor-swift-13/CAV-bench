@@ -1,0 +1,7 @@
+Final Result: Success
+
+Completed the case in the active QCP mirror. I added the loop invariant in [verify_20260630_16103119180_p130_tri.c](/home/yangfp/CAV/C/CAV-bench/QualifiedCProgramming/QCP_examples/CAV/verify_20260630_16103119180_p130_tri/verify_20260630_16103119180_p130_tri.c) and filled [p130_tri_proof_manual.v](/home/yangfp/CAV/C/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260630_16103119180_p130_tri/p130_tri_proof_manual.v) with the 8 required witness proofs.
+
+Final ordered QCP check passed: symexec, deps `p130_tri.v`, goal, proof_auto, proof_manual, and goal_check. Manual proof scan found no `Admitted`, `Axiom`, forbidden top-level definitions, or aborts.
+
+Wrote [issues.md](/home/yangfp/CAV/C/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260630_16103119180_p130_tri/logs/issues.md) and [metrics.md](/home/yangfp/CAV/C/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260630_16103119180_p130_tri/logs/metrics.md). Cleanup removed active Coq `.tmp` and Coq byproducts; `logs/.tmp` still contains environment-owned mount/cache entries that reported busy when deleted, and this is recorded in metrics.

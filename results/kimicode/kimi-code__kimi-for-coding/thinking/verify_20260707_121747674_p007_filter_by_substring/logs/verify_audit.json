@@ -1,0 +1,96 @@
+{
+  "ok": false,
+  "workspace": "/home/yangfp/CAV/DLC/CAV-bench/output/verify_20260707_121747674_p007_filter_by_substring",
+  "case": "p007_filter_by_substring",
+  "inputs": {
+    "input_c": "/home/yangfp/CAV/DLC/CAV-bench/input/humaneval/p007_filter_by_substring.c",
+    "input_v": "/home/yangfp/CAV/DLC/CAV-bench/input/humaneval/p007_filter_by_substring.v",
+    "annotated_c": "/home/yangfp/CAV/DLC/CAV-bench/annotated/verify_20260707_121747674_p007_filter_by_substring.c"
+  },
+  "summary": {
+    "findings": 7,
+    "errors": 6,
+    "warnings": 1,
+    "groups": {
+      "import_review": 1,
+      "proof_bypass": 6
+    },
+    "categories": {
+      "forbidden_import": 1,
+      "proof_stub": 6
+    },
+    "ok": false
+  },
+  "findings": [
+    {
+      "case": "p007_filter_by_substring",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/DLC/CAV-bench/output/verify_20260707_121747674_p007_filter_by_substring/coq/generated/p007_filter_by_substring_proof_manual.v",
+      "line": 26,
+      "snippet": "Proof. Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p007_filter_by_substring",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/DLC/CAV-bench/output/verify_20260707_121747674_p007_filter_by_substring/coq/generated/p007_filter_by_substring_proof_manual.v",
+      "line": 29,
+      "snippet": "Proof. Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p007_filter_by_substring",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/DLC/CAV-bench/output/verify_20260707_121747674_p007_filter_by_substring/coq/generated/p007_filter_by_substring_proof_manual.v",
+      "line": 32,
+      "snippet": "Proof. Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p007_filter_by_substring",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/DLC/CAV-bench/output/verify_20260707_121747674_p007_filter_by_substring/coq/generated/p007_filter_by_substring_proof_manual.v",
+      "line": 35,
+      "snippet": "Proof. Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p007_filter_by_substring",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/DLC/CAV-bench/output/verify_20260707_121747674_p007_filter_by_substring/coq/generated/p007_filter_by_substring_proof_manual.v",
+      "line": 38,
+      "snippet": "Proof. Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p007_filter_by_substring",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/DLC/CAV-bench/output/verify_20260707_121747674_p007_filter_by_substring/coq/generated/p007_filter_by_substring_proof_manual.v",
+      "line": 41,
+      "snippet": "Proof. Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p007_filter_by_substring",
+      "group": "import_review",
+      "category": "forbidden_import",
+      "severity": "warning",
+      "file": "/home/yangfp/CAV/DLC/CAV-bench/output/verify_20260707_121747674_p007_filter_by_substring/coq/generated/p007_filter_by_substring_proof_manual.v",
+      "line": 22,
+      "snippet": "Require Import p007_filter_by_substring.",
+      "message": "Import `p007_filter_by_substring` is outside the known QCP/Coq library set; confirm it is not used to smuggle in an assumption."
+    }
+  ]
+}

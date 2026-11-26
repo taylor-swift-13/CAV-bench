@@ -1,0 +1,5 @@
+Updated [p111_histogram.c](/home/yangfp/CAV/2.0.4/CAV-bench/mid/humaneval/p111_histogram.c:1) and kept [p111_histogram.v](/home/yangfp/CAV/2.0.4/CAV-bench/mid/humaneval/p111_histogram.v:1) definition-only. The C contract now fixes the first failure shape by moving `p111_histogram_pre(str)` before `store_string(test, str)` in `Require`, and it avoids the second failure shape by removing all `__return` struct-field references from `Ensure`.
+
+I also updated [issues.md](/home/yangfp/CAV/2.0.4/CAV-bench/pipeline_results/codex/gpt-5.4/medium/contract_20260717_095716c_p111_histogram/logs/issues.md:1) and [metrics.md](/home/yangfp/CAV/2.0.4/CAV-bench/pipeline_results/codex/gpt-5.4/medium/contract_20260717_095716c_p111_histogram/logs/metrics.md:1) to record the path mismatch in the requested QCP docs, the attempt-5 repairs, and the current gate status.
+
+Verification: `coqc ../mid/humaneval/p111_histogram.v` passed. I could not run `check_spec_wellformed ../mid/humaneval/p111_histogram.c` locally because `check_spec_wellformed` is not available on `PATH` in this shell, so the wellformed gate still needs to be rerun by the external contract runner.

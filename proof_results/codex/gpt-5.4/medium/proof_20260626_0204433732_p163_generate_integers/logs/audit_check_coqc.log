@@ -1,0 +1,34 @@
+[audit] source integrity passed
+[audit] bash -lc cd SeparationLogic && coqc -Q examples/CAV/proof_20260626_0204433732_p163_generate_integers/deps '' -R SeparationLogic SimpleC.SL -R unifysl Logic -R sets SetsClass -R compcert_lib compcert.lib -R auxlibs AUXLib -R examples SimpleC.EE -R StrategyLib SimpleC.StrategyLib -R Common SimpleC.Common -R fixedpoints FP -R MonadLib MonadLib -R listlib ListLib examples/CAV/proof_20260626_0204433732_p163_generate_integers/deps/p163_generate_integers.v
+[audit] bash -lc cd SeparationLogic && coqc -Q examples/CAV/proof_20260626_0204433732_p163_generate_integers/deps '' -R SeparationLogic SimpleC.SL -R unifysl Logic -R sets SetsClass -R compcert_lib compcert.lib -R auxlibs AUXLib -R examples SimpleC.EE -R StrategyLib SimpleC.StrategyLib -R Common SimpleC.Common -R fixedpoints FP -R MonadLib MonadLib -R listlib ListLib examples/CAV/proof_20260626_0204433732_p163_generate_integers/p163_generate_integers_goal.v
+[audit] bash -lc cd SeparationLogic && coqc -Q examples/CAV/proof_20260626_0204433732_p163_generate_integers/deps '' -R SeparationLogic SimpleC.SL -R unifysl Logic -R sets SetsClass -R compcert_lib compcert.lib -R auxlibs AUXLib -R examples SimpleC.EE -R StrategyLib SimpleC.StrategyLib -R Common SimpleC.Common -R fixedpoints FP -R MonadLib MonadLib -R listlib ListLib examples/CAV/proof_20260626_0204433732_p163_generate_integers/p163_generate_integers_proof_auto.v
+[audit] bash -lc cd SeparationLogic && coqc -Q examples/CAV/proof_20260626_0204433732_p163_generate_integers/deps '' -R SeparationLogic SimpleC.SL -R unifysl Logic -R sets SetsClass -R compcert_lib compcert.lib -R auxlibs AUXLib -R examples SimpleC.EE -R StrategyLib SimpleC.StrategyLib -R Common SimpleC.Common -R fixedpoints FP -R MonadLib MonadLib -R listlib ListLib examples/CAV/proof_20260626_0204433732_p163_generate_integers/p163_generate_integers_proof_manual.v
+File "./examples/CAV/proof_20260626_0204433732_p163_generate_integers/p163_generate_integers_proof_manual.v", line 147, characters 16-19:
+Error:
+In environment
+b0, a0, out, data, capacity, output_size : Z
+H : out <> 0
+H0 : data <> 0
+H1 : problem_163_pre a0 b0
+H2 : 0 < a0
+H3 : a0 < 2147483647
+H4 : 0 < b0
+H5 : b0 < 2147483647
+H7 : capacity = 10
+H13 : 2 <= 2147483647
+H12 : -2147483648 <= 2
+H11 : 2 % 2 = 0
+H10 : 2 < 10
+H9 : 2 <= Z.max a0 b0
+H8 : Z.min a0 b0 <= 2
+H14 : 0 <= output_size
+H15 : output_size <= 2 - Z.min a0 b0
+H16 : output_size < 10
+HiRange : 1 <= 2 <= 9
+Hrange : Z.min a0 b0 <= 2 <= Z.max a0 b0 + 1
+H18 : output_size = Zlength (generate_prefix_list (Z.min a0 b0) 2)
+Hb2 : (Z.min a0 b0 <=? 2)%Z = true
+H22 : ((Z.min a0 b0 <=? 2)%Z && (2 <? 2)%Z)%bool = false
+Unable to unify "false" with "((Z.min a0 b0 <=? 4)%Z && (4 <? 2)%Z)%bool".
+
+[audit] FAIL: command failed: bash -lc cd SeparationLogic && coqc -Q examples/CAV/proof_20260626_0204433732_p163_generate_integers/deps '' -R SeparationLogic SimpleC.SL -R unifysl Logic -R sets SetsClass -R compcert_lib compcert.lib -R auxlibs AUXLib -R examples SimpleC.EE -R StrategyLib SimpleC.StrategyLib -R Common SimpleC.Common -R fixedpoints FP -R MonadLib MonadLib -R listlib ListLib examples/CAV/proof_20260626_0204433732_p163_generate_integers/p163_generate_integers_proof_manual.v

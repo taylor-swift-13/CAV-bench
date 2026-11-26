@@ -1,0 +1,19 @@
+{
+  "ok": true,
+  "workspace": "/home/yangfp/CAV/C/CAV-bench/output/verify_20260710_13463220992_p154_cycpattern_check",
+  "case": "p154_cycpattern_check",
+  "inputs": {
+    "input_c": "/home/yangfp/CAV/C/CAV-bench/input/humaneval/p154_cycpattern_check.c",
+    "input_v": "/home/yangfp/CAV/C/CAV-bench/input/humaneval/p154_cycpattern_check.v",
+    "annotated_c": "/home/yangfp/CAV/C/CAV-bench/annotated/verify_20260710_13463220992_p154_cycpattern_check.c"
+  },
+  "summary": {
+    "findings": 0,
+    "errors": 0,
+    "warnings": 0,
+    "groups": {},
+    "categories": {},
+    "ok": true
+  },
+  "findings": []
+}

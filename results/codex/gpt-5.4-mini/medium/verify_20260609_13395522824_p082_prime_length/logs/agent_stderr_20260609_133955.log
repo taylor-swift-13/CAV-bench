@@ -1,0 +1,18 @@
+2026-06-09T05:40:29.718024Z ERROR codex_core::tools::router: error=exec_command failed for `/bin/bash -lc "find . -path '*/.agents/reports*' -type f | sed -n '1,120p'"`: CreateProcess { message: "Rejected(\"Failed to create unified exec process: No such file or directory (os error 2)\")" }
+2026-06-09T05:40:37.354375Z ERROR codex_core::tools::router: error=exec_command failed for `/bin/bash -lc "sed -n '1,260p' SeparationLogic/examples/CAV/verify_20260609_13395522824_p082_prime_length/deps/p082_prime_length.v"`: CreateProcess { message: "Rejected(\"Failed to create unified exec process: No such file or directory (os error 2)\")" }
+2026-06-09T05:40:37.354912Z ERROR codex_core::tools::router: error=exec_command failed for `/bin/bash -lc "sed -n '1,260p' QCP_examples/CAV/verify_20260609_13395522824_p082_prime_length/verify_20260609_13395522824_p082_prime_length.c"`: CreateProcess { message: "Rejected(\"Failed to create unified exec process: No such file or directory (os error 2)\")" }
+2026-06-09T05:40:37.380669Z ERROR codex_core::tools::router: error=exec_command failed for `/bin/bash -lc 'rg --files SeparationLogic/examples/CAV/verify_20260609_13395522824_p082_prime_length | sort'`: CreateProcess { message: "Rejected(\"Failed to create unified exec process: No such file or directory (os error 2)\")" }
+2026-06-09T05:57:11.587313Z ERROR codex_core::tools::router: error=apply_patch verification failed: Failed to find expected lines in /home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260609_13395522824_p082_prime_length/p082_prime_length_proof_manual.v:
+  split_pures.
+  entailer!.
+  unfold problem_82_spec, bool_of, prime_len.
+  cbn.
+  split.
+  - intro Hfalse.
+    contradiction.
+  - intro Hprime.
+    destruct Hprime as [Hprime_len _].
+    lia.
+Qed.
+2026-06-09T06:03:59.641115Z ERROR codex_core::tools::router: error=exec_command failed for `/bin/bash -lc "rm -f /tmp/p082_probe.v /tmp/p082_entail_probe.v /tmp/p082_nia_probe.v /tmp/p082_probe.vo /tmp/p082_entail_probe.vo /tmp/p082_nia_probe.vo && find SeparationLogic/examples/CAV/verify_20260609_13395522824_p082_prime_length -name '*.aux' -o -name '*.glob' -o -path '*/.tmp/*' -print0 | xargs -0 -r rm -rf"`: CreateProcess { message: "Rejected(\"`/bin/bash -lc \\\"rm -f /tmp/p082_probe.v /tmp/p082_entail_probe.v /tmp/p082_nia_probe.v /tmp/p082_probe.vo /tmp/p082_entail_probe.vo /tmp/p082_nia_probe.vo && find SeparationLogic/examples/CAV/verify_20260609_13395522824_p082_prime_length -name '*.aux' -o -name '*.glob' -o -path '*/.tmp/*' -print0 | xargs -0 -r rm -rf\\\"` rejected: blocked by policy\")" }
+2026-06-09T06:04:13.475377Z ERROR codex_core::tools::router: error=exec_command failed for `/bin/bash -lc 'rm -f /tmp/p082_probe.v /tmp/p082_entail_probe.v /tmp/p082_nia_probe.v /tmp/p082_probe.vo /tmp/p082_entail_probe.vo /tmp/p082_nia_probe.vo'`: CreateProcess { message: "Rejected(\"`/bin/bash -lc 'rm -f /tmp/p082_probe.v /tmp/p082_entail_probe.v /tmp/p082_nia_probe.v /tmp/p082_probe.vo /tmp/p082_entail_probe.vo /tmp/p082_nia_probe.vo'` rejected: blocked by policy\")" }

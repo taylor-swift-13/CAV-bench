@@ -1,0 +1,4 @@
+[codex-ark-6-glm] START p060_sum_to_n ts=20260722_10312023840
+[codex-ark-6-glm] RUN_DONE p060_sum_to_n rc=0 workspace=output/verify_20260722_10312023840_p060_sum_to_n
+[codex-ark-6-glm] COPIED p060_sum_to_n -> /home/yangfp/CAV/2.0.4/CAV-bench/results/codex/glm-5.2/api/verify_20260722_10312023840_p060_sum_to_n
+[codex-ark-6-glm] DONE p060_sum_to_n rc=0 workspace=output/verify_20260722_10312023840_p060_sum_to_n

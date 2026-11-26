@@ -1,0 +1,19 @@
+$ coqc /home/yangfp/CAV/C/CAV/output/verify_20260606_155626_p102_choose_num/original/p102_choose_num.v
+rc=0
+
+
+$ coqc /home/yangfp/CAV/C/CAV/output/verify_20260606_155626_p102_choose_num/coq/generated/p102_choose_num_goal.v
+rc=0
+
+
+$ coqc /home/yangfp/CAV/C/CAV/output/verify_20260606_155626_p102_choose_num/coq/generated/p102_choose_num_proof_auto.v
+rc=0
+
+
+$ coqc /home/yangfp/CAV/C/CAV/output/verify_20260606_155626_p102_choose_num/coq/generated/p102_choose_num_proof_manual.v
+rc=0
+
+
+$ coqc /home/yangfp/CAV/C/CAV/output/verify_20260606_155626_p102_choose_num/coq/generated/p102_choose_num_goal_check.v
+rc=0
+

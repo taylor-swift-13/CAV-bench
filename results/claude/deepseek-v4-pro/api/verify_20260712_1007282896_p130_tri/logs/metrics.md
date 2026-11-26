@@ -1,0 +1,33 @@
+# Verify Metrics
+
+- Stage: `verify`
+- Status: `Fail`
+- Attempts: `1`
+- Last agent exit code: `1`
+- Start time: `2026-07-12 10:07:28 +0800`
+- End time: `2026-07-12 11:11:37 +0800`
+- Wall-clock time (seconds): `3849.02`
+- Agent: `claude`
+- Model: `deepseek-v4-pro`
+- Reasoning effort: `api`
+- Input C: `/home/yangfp/CAV/C/CAV-bench/input/humaneval/p130_tri.c`
+- Input V: `/home/yangfp/CAV/C/CAV-bench/input/humaneval/p130_tri.v`
+- Annotated C snapshot: `/home/yangfp/CAV/C/CAV-bench/results/claude/deepseek-v4-pro/api/verify_20260712_1007282896_p130_tri/annotated/verify_20260712_1007282896_p130_tri.c`
+- Annotated C global cleanup: `deleted /home/yangfp/CAV/C/CAV-bench/annotated/verify_20260712_1007282896_p130_tri.c`
+- Prompt file: `/home/yangfp/CAV/C/CAV-bench/results/claude/deepseek-v4-pro/api/verify_20260712_1007282896_p130_tri/logs/agent_prompt_20260712_100728.txt`
+- Agent stdout: `/home/yangfp/CAV/C/CAV-bench/results/claude/deepseek-v4-pro/api/verify_20260712_1007282896_p130_tri/logs/agent_stdout_20260712_100728.jsonl`
+- Agent stdout timeline: `/home/yangfp/CAV/C/CAV-bench/results/claude/deepseek-v4-pro/api/verify_20260712_1007282896_p130_tri/logs/agent_stdout_20260712_100728.jsonl.timeline.tsv`
+- Agent stderr: `/home/yangfp/CAV/C/CAV-bench/results/claude/deepseek-v4-pro/api/verify_20260712_1007282896_p130_tri/logs/agent_stderr_20260712_100728.log`
+- Agent last message: `/home/yangfp/CAV/C/CAV-bench/results/claude/deepseek-v4-pro/api/verify_20260712_1007282896_p130_tri/logs/agent_last_message_20260712_100728.txt`
+- Agent CLI input_tokens: `31450617`
+- Agent CLI output_tokens: `176434`
+- Agent CLI total_tokens: `31627051`
+- Agent CLI uncached_input_tokens: `3581433`
+- Agent CLI cache_creation_input_tokens: `0`
+- Agent CLI cache_read_input_tokens: `27869184`
+- Agent CLI claude_stream_input_tokens: `0`
+- Agent CLI claude_stream_output_tokens: `0`
+- Agent CLI claude_stream_cache_read_input_tokens: `0`
+- Agent CLI claude_stream_assistant_events: `406`
+- Experience updates: none
+Final Result: Fail

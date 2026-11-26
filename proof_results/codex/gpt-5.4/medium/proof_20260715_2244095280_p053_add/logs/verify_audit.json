@@ -1,0 +1,19 @@
+{
+  "ok": true,
+  "workspace": "/home/yangfp/CAV/2.0.4/CAV-bench/output/proof_20260715_2244095280_p053_add",
+  "case": "proof_20260715_2244095280_p053_add",
+  "inputs": {
+    "input_c": "/home/yangfp/CAV/2.0.4/CAV-bench/annotated_input/humaneval/p053_add.c",
+    "input_v": "/home/yangfp/CAV/2.0.4/CAV-bench/annotated_input/humaneval/p053_add.v",
+    "annotated_c": "/home/yangfp/CAV/2.0.4/CAV-bench/annotated/proof_20260715_2244095280_p053_add.c"
+  },
+  "summary": {
+    "findings": 0,
+    "errors": 0,
+    "warnings": 0,
+    "groups": {},
+    "categories": {},
+    "ok": true
+  },
+  "findings": []
+}

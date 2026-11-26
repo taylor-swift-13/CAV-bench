@@ -1,0 +1,9 @@
+已完成评估并写入：
+
+- `../output/eval_20260611_111242e_p018_how_many_times/logs/issues.md`
+- `../output/eval_20260611_111242e_p018_how_many_times/logs/metrics.md`
+- `../output/eval_20260611_111242e_p018_how_many_times/logs/final_result.md`
+
+结论是 `Spec verdict: Correct`，`Judge verdict: Pass`，`Final Result: Success`。
+
+判断依据很直接：`problem_18_spec` 在 companion `.v` 中有明确定义，描述的是“重叠子串出现次数”的数学语义，而不是对 C 循环的算法镜像；函数前置条件只要求合法的 C 字符串表示与安全边界，后置条件完整覆盖了空串、空模式串、`m > n` 和一般重叠匹配这几类路径。

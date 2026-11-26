@@ -1,0 +1,108 @@
+2026-06-27T06:26:54.008345Z ERROR codex_core::tools::router: error=apply_patch verification failed: Failed to find expected lines in /home/yangfp/CAV/DLC/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260627_14160332297_p158_find_max/verify_20260627_14160332297_p158_find_max.c:
+            if (unique == maxu && i != best_idx) {
+                
+                max = words[best_idx];
+                /*@ Assert
+                    0 <= i && i < words_size &&
+                    0 <= best_idx && best_idx < words_size &&
+                    0 <= words_size && words_size <= 100 &&
+                    rows_well_formed_158(rows, words_size) &&
+                    problem_158_pre_z(rows) &&
+                    best_prefix_state_158(rows, i, best_idx, maxu) &&
+                    max == words[best_idx] &&
+                    store_string(max, row_payload_z_158(Znth(best_idx, rows, nil))) &&
+                    store_string(cur, row_payload_z_158(Znth(i, rows, nil)))
+                */
+                cmp = strcmp(cur, max);
+                
+                if (cmp < 0) {
+                    max = cur;
+                    best_idx = i;
+                }
+            }
+        }
+        /*@ Assert
+            0 <= i && i <= words_size &&
+            0 <= words_size && words_size <= 100 &&
+            rows_well_formed_158(rows, words_size) &&
+            problem_158_pre_z(rows) &&
+            best_prefix_state_158(rows, i, best_idx, maxu) &&
+            best_idx >= 0 && best_idx < words_size &&
+            max == words[best_idx] &&
+            CharPtrArray2::full(words, words_size, rows) *
+            IntArray::full(seen, 128, zeros(128))
+        */
+    }
+2026-06-27T06:30:52.524364Z ERROR codex_core::tools::router: error=apply_patch verification failed: Failed to find expected lines in /home/yangfp/CAV/DLC/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260627_14160332297_p158_find_max/verify_20260627_14160332297_p158_find_max.c:
+    /*@ Inv Assert
+        0 <= k && k <= 128 &&
+        0 <= words_size && words_size <= 100 &&
+        rows_well_formed_158(rows, words_size) &&
+        problem_158_pre_z(rows) &&
+        CharPtrArray2::full(words, words_size, rows) *
+        IntArray::seg(seen, 0, k, zeros(k)) *
+2026-06-27T06:31:57.204751Z ERROR codex_core::tools::router: error=apply_patch verification failed: Failed to find expected lines in /home/yangfp/CAV/DLC/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260627_14160332297_p158_find_max/verify_20260627_14160332297_p158_find_max.c:
+    /*@ Inv Assert
+        0 <= k && k <= 128 &&
+        0 <= words_size && words_size <= 100 &&
+        rows_well_formed_158(rows, words_size) &&
+        problem_158_pre_z(rows) &&
+        CharPtrArray2::full(words, words_size, rows) *
+        IntArray::seg(seen, 0, k, zeros(k)) *
+        IntArray::undef_seg(seen, k, 128)
+    */
+    for (k = 0; k < 128; k++) {
+        seen[k] = 0;
+    }
+
+    /*@ Assert
+        0 <= words_size && words_size <= 100 &&
+        rows_well_formed_158(rows, words_size) &&
+        problem_158_pre_z(rows) &&
+        CharPtrArray2::full(words, words_size, rows) &&
+        IntArray::full(seen, 128, zeros(128))
+    */
+    /*@ Inv Assert
+        0 <= idx && idx <= words_size &&
+        0 <= words_size && words_size <= 100 &&
+        rows_well_formed_158(rows, words_size) &&
+        problem_158_pre_z(rows) &&
+        CharPtrArray2::full(words, words_size, rows) *
+        IntArray::full(seen, 128, zeros(128))
+    */
+    for (; idx < words_size; idx++) {
+        
+        /*@ Inv Assert
+            0 <= idx && idx < words_size &&
+            0 <= words_size && words_size <= 100 &&
+            rows_well_formed_158(rows, words_size) &&
+            problem_158_pre_z(rows) &&
+            best_prefix_state_158(rows, idx, best_idx, maxu) &&
+            best_idx >= 0 && best_idx < words_size &&
+            max == words[best_idx] &&
+            CharPtrArray2::full(words, words_size, rows) &&
+            IntArray::full(seen, 128, zeros(128))
+        */
+        for (k = 0; k < 128; k++) {
+            seen[k] = 0;
+        }
+
+        cur = words[idx];
+        /*@ Assert
+            exists row_ptr,
+            0 <= idx && idx < words_size &&
+            0 <= words_size && words_size <= 100 &&
+            rows_well_formed_158(rows, words_size) &&
+            problem_158_pre_z(rows) &&
+            best_prefix_state_158(rows, idx, best_idx, maxu) &&
+            best_idx >= 0 && best_idx < words_size &&
+            max == words[best_idx] &&
+            cur == row_ptr &&
+            CharPtrArray2::missing_i(words, words_size, idx, row_ptr, rows) *
+            data_at(words + idx * sizeof(char *), char *, row_ptr) *
+            CharArray::full(row_ptr, Zlength(Znth(idx, rows, nil)), Znth(idx, rows, nil)) *
+            IntArray::full(seen, 128, zeros(128))
+        */
+2026-06-27T06:33:44.547344Z ERROR codex_core::tools::router: error=apply_patch verification failed: Failed to find expected lines in /home/yangfp/CAV/DLC/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260627_14160332297_p158_find_max/verify_20260627_14160332297_p158_find_max.c:
+        int seen[128] = {0};
+        cur = words[idx];

@@ -1,0 +1,4 @@
+[ark-2-deepseek] START p032_find_zero ts=20260713_11323218233
+[ark-2-deepseek] RUN_DONE p032_find_zero rc=1 workspace=output/verify_20260713_11323218233_p032_find_zero
+[ark-2-deepseek] COPIED p032_find_zero -> /home/yangfp/CAV/2.0.4/CAV-bench/results/claude/deepseek-v4-pro/api/verify_20260713_11323218233_p032_find_zero
+[ark-2-deepseek] DONE p032_find_zero rc=1 workspace=output/verify_20260713_11323218233_p032_find_zero

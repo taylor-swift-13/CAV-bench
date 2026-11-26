@@ -1,0 +1,8 @@
+Follow this skill as the complete workflow: /home/yangfp/CAV/C/CAV/skills/contract/SKILL.md
+
+Inputs:
+- Raw markdown: `/home/yangfp/CAV/C/CAV/raw/humaneval/p072_will_it_fly.md`
+- Target function: `p072_will_it_fly`
+- Workspace: `/home/yangfp/CAV/C/CAV/pipeline_results/codex/gpt-5.4/medium/contract_20260610_014649c_p072_will_it_fly`
+- Output C: `/home/yangfp/CAV/C/CAV/mid/humaneval/p072_will_it_fly.c`
+- Optional output V: `/home/yangfp/CAV/C/CAV/mid/humaneval/p072_will_it_fly.v`

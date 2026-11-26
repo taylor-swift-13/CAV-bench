@@ -1,0 +1,3 @@
+Final Result: Success
+
+The active QCP mirror passes the required sequence: symexec, dependency compile, goal, proof_auto, proof_manual, and goal_check. Logs were written to `logs/issues.md` and `logs/metrics.md`.

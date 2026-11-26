@@ -1,0 +1,27 @@
+[codex-54-high] START p064_vowels_count ts=20260614_00280225644
+[verify] workspace=/home/yangfp/CAV/C/CAV/output/verify_20260614_00280225644_p064_vowels_count
+[verify] input_c=/home/yangfp/CAV/C/CAV/input/humaneval/p064_vowels_count.c
+[verify] function_name=p064_vowels_count
+[verify] input_v=/home/yangfp/CAV/C/CAV/input/humaneval/p064_vowels_count.v
+[verify] annotated_c=/home/yangfp/CAV/C/CAV/annotated/verify_20260614_00280225644_p064_vowels_count.c
+[verify] qcp_agent_c=/home/yangfp/CAV/C/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260614_00280225644_p064_vowels_count/verify_20260614_00280225644_p064_vowels_count.c
+[verify] agent=codex
+[verify] model=gpt-5.4
+[verify] reasoning_effort=high
+[verify] reasoning_effort_supported=False
+[verify] claude_effort_supported=False
+[verify] agent_exec_start attempt=1 round_timeout_seconds=5399 total_budget_seconds=5400
+[verify] codex_reasoning_effort_mode=config value=high
+[verify] deps_spec_integrity=passed
+[verify] agent_exec_failed attempt=1 exit_code=1
+[verify] annotated_collection=collected QCP annotated C: /home/yangfp/CAV/C/CAV/annotated/verify_20260614_00280225644_p064_vowels_count.c <- /home/yangfp/CAV/C/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260614_00280225644_p064_vowels_count/verify_20260614_00280225644_p064_vowels_count.c
+[verify] log_collection count=0
+[verify] artifact_collection count=4
+[verify] verify_incomplete attempt=1 final_result=missing_metrics:/home/yangfp/CAV/C/CAV/output/verify_20260614_00280225644_p064_vowels_count/logs/metrics.md detail=audit_check_coqc_failed:/home/yangfp/CAV/C/CAV/output/verify_20260614_00280225644_p064_vowels_count/logs/audit_check_coqc.log
+[verify] cleaned_compile_artifacts count=0
+[verify] stdout_jsonl=/home/yangfp/CAV/C/CAV/output/verify_20260614_00280225644_p064_vowels_count/logs/agent_stdout_20260614_002802.jsonl
+[verify] stdout_timeline=/home/yangfp/CAV/C/CAV/output/verify_20260614_00280225644_p064_vowels_count/logs/agent_stdout_20260614_002802.jsonl.timeline.tsv
+[verify] stderr_log=/home/yangfp/CAV/C/CAV/output/verify_20260614_00280225644_p064_vowels_count/logs/agent_stderr_20260614_002802.log
+[verify] last_message=/home/yangfp/CAV/C/CAV/output/verify_20260614_00280225644_p064_vowels_count/logs/agent_last_message_20260614_002802.txt
+/home/yangfp/CAV/C/CAV/output/verify_20260614_00280225644_p064_vowels_count
+[codex-54-high] RUN_DONE p064_vowels_count rc=1 workspace=output/verify_20260614_00280225644_p064_vowels_count

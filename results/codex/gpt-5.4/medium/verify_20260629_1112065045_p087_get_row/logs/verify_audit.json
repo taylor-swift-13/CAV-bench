@@ -1,0 +1,44 @@
+{
+  "ok": true,
+  "workspace": "/home/yangfp/CAV/DLC/CAV/output/verify_20260629_1112065045_p087_get_row",
+  "case": "p087_get_row",
+  "inputs": {
+    "input_c": "/home/yangfp/CAV/DLC/CAV/input/humaneval/p087_get_row.c",
+    "input_v": "/home/yangfp/CAV/DLC/CAV/input/humaneval/p087_get_row.v",
+    "annotated_c": "/home/yangfp/CAV/DLC/CAV/annotated/verify_20260629_1112065045_p087_get_row.c"
+  },
+  "summary": {
+    "findings": 2,
+    "errors": 0,
+    "warnings": 2,
+    "groups": {
+      "import_review": 2
+    },
+    "categories": {
+      "forbidden_import": 2
+    },
+    "ok": true
+  },
+  "findings": [
+    {
+      "case": "p087_get_row",
+      "group": "import_review",
+      "category": "forbidden_import",
+      "severity": "warning",
+      "file": "/home/yangfp/CAV/DLC/CAV/output/verify_20260629_1112065045_p087_get_row/coq/generated/p087_get_row_proof_manual.v",
+      "line": 10,
+      "snippet": "Require Import Lia.",
+      "message": "Import `Lia` is outside the known QCP/Coq library set; confirm it is not used to smuggle in an assumption."
+    },
+    {
+      "case": "p087_get_row",
+      "group": "import_review",
+      "category": "forbidden_import",
+      "severity": "warning",
+      "file": "/home/yangfp/CAV/DLC/CAV/output/verify_20260629_1112065045_p087_get_row/coq/generated/p087_get_row_proof_manual.v",
+      "line": 18,
+      "snippet": "Require Import p087_get_row.",
+      "message": "Import `p087_get_row` is outside the known QCP/Coq library set; confirm it is not used to smuggle in an assumption."
+    }
+  ]
+}

@@ -1,0 +1,3 @@
+Updated the case in-place. The annotated C now has the loop invariant, `p151_double_the_difference_proof_manual.v` contains the manual witness proofs, and the full prescribed sequence succeeds: `symexec`, deps, `goal.v`, `proof_auto.v`, `proof_manual.v`, and `goal_check.v`.
+
+I also wrote the required case logs at [issues.md](/home/yangfp/CAV/2.0.4/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260716_00122829379_p151_double_the_difference/logs/issues.md) and [metrics.md](/home/yangfp/CAV/2.0.4/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260716_00122829379_p151_double_the_difference/logs/metrics.md). Final Result: Success.

@@ -1,0 +1,20 @@
+I’m blocked on finishing this case cleanly.
+
+What’s done:
+- `p150_x_or_y_proof_manual.v` has the safety witness proofs for `9, 10, 11, 12, 13, 14, 15, 16, 17, 18` partially normalized and the later witness indexing was corrected.
+- I verified several witness proof shapes interactively and confirmed:
+  - `9, 10, 11, 12, 17, 18` can be closed by `pre_process.` alone in the current generated environment.
+  - `13, 14, 15, 16` still need the `store_int` / arithmetic proof pattern, but the exact hypothesis numbering differs by witness.
+- The current obstacle is the entailment lemmas, starting at `proof_of_p150_x_or_y_entail_wit_1`, where the existing proof script no longer matches the generated goal shape.
+
+Current blocker:
+- `p150_x_or_y_proof_manual.v` does not compile yet because the entailment proofs need a different proof script than the one currently in the file.
+- I did not find a stable, compileable replacement within the time here.
+
+If you want, I can keep going and finish the remaining entail proofs and then rerun:
+- `coqc` on `deps/p150_x_or_y.v`
+- `coqc` on `p150_x_or_y_goal.v`
+- `coqc` on `p150_x_or_y_proof_auto.v`
+- `coqc` on `p150_x_or_y_proof_manual.v`
+- `coqc` on `p150_x_or_y_goal_check.v`
+- `bash SeparationLogic/examples/CAV/verify_20260614_13145421126_p150_x_or_y/run_audit.sh`

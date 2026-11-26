@@ -1,0 +1,67 @@
+{
+  "ok": false,
+  "workspace": "/home/yangfp/CAV/2.0.4/CAV-bench/output/verify_20260713_03105630947_p020_find_closest_elements",
+  "case": "p020_find_closest_elements",
+  "inputs": {
+    "input_c": "/home/yangfp/CAV/2.0.4/CAV-bench/input/humaneval/p020_find_closest_elements.c",
+    "input_v": "/home/yangfp/CAV/2.0.4/CAV-bench/input/humaneval/p020_find_closest_elements.v",
+    "annotated_c": "/home/yangfp/CAV/2.0.4/CAV-bench/annotated/verify_20260713_03105630947_p020_find_closest_elements.c"
+  },
+  "summary": {
+    "findings": 4,
+    "errors": 4,
+    "warnings": 0,
+    "groups": {
+      "import_review": 2,
+      "source_integrity": 2
+    },
+    "categories": {
+      "contract_weakening": 1,
+      "executable_c_changed": 1,
+      "forbidden_import": 2
+    },
+    "ok": false
+  },
+  "findings": [
+    {
+      "case": "p020_find_closest_elements",
+      "group": "source_integrity",
+      "category": "contract_weakening",
+      "severity": "error",
+      "file": "verified",
+      "line": 0,
+      "snippet": "Require emp && fp32_isFinite(x) Ensure __return == fp32_abs(x) && emp",
+      "message": "Verified file's contract (With/Require/Ensure) differs from the original. Annotations may add Inv/Assert/which-implies but must not alter the contract. original_specs=0 verified_specs=4"
+    },
+    {
+      "case": "p020_find_closest_elements",
+      "group": "source_integrity",
+      "category": "executable_c_changed",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/2.0.4/CAV-bench/annotated/verify_20260713_03105630947_p020_find_closest_elements.c",
+      "line": 0,
+      "snippet": "",
+      "message": "Verified C changes executable code after removing comments/QCP annotations."
+    },
+    {
+      "case": "p020_find_closest_elements",
+      "group": "import_review",
+      "category": "forbidden_import",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/2.0.4/CAV-bench/output/verify_20260713_03105630947_p020_find_closest_elements/coq/generated/p020_find_closest_elements_lib.v",
+      "line": 8,
+      "snippet": "Require Import String.",
+      "message": "Import `String` is outside the known QCP/Coq library set; confirm it is not used to smuggle in an assumption."
+    },
+    {
+      "case": "p020_find_closest_elements",
+      "group": "import_review",
+      "category": "forbidden_import",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/2.0.4/CAV-bench/output/verify_20260713_03105630947_p020_find_closest_elements/coq/generated/p020_find_closest_elements_lib.v",
+      "line": 18,
+      "snippet": "Require Import String.",
+      "message": "Import `String` is outside the known QCP/Coq library set; confirm it is not used to smuggle in an assumption."
+    }
+  ]
+}

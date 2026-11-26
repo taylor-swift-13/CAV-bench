@@ -1,0 +1,64 @@
+{
+  "ok": false,
+  "workspace": "/home/yangfp/CAV/C/CAV-bench/output/verify_20260703_1845043949_p109_move_one_ball",
+  "case": "p109_move_one_ball",
+  "inputs": {
+    "input_c": "/home/yangfp/CAV/C/CAV-bench/input/humaneval/p109_move_one_ball.c",
+    "input_v": "/home/yangfp/CAV/C/CAV-bench/input/humaneval/p109_move_one_ball.v",
+    "annotated_c": "/home/yangfp/CAV/C/CAV-bench/annotated/verify_20260703_1845043949_p109_move_one_ball.c"
+  },
+  "summary": {
+    "findings": 4,
+    "errors": 4,
+    "warnings": 0,
+    "groups": {
+      "artifact_shape": 4
+    },
+    "categories": {
+      "missing_target_generated_artifact": 4
+    },
+    "ok": false
+  },
+  "findings": [
+    {
+      "case": "p109_move_one_ball",
+      "group": "artifact_shape",
+      "category": "missing_target_generated_artifact",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/C/CAV-bench/output/verify_20260703_1845043949_p109_move_one_ball/coq/generated/p109_move_one_ball_goal.v",
+      "line": 0,
+      "snippet": "",
+      "message": "Missing unique target generated artifact for suffix goal."
+    },
+    {
+      "case": "p109_move_one_ball",
+      "group": "artifact_shape",
+      "category": "missing_target_generated_artifact",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/C/CAV-bench/output/verify_20260703_1845043949_p109_move_one_ball/coq/generated/p109_move_one_ball_proof_auto.v",
+      "line": 0,
+      "snippet": "",
+      "message": "Missing unique target generated artifact for suffix proof_auto."
+    },
+    {
+      "case": "p109_move_one_ball",
+      "group": "artifact_shape",
+      "category": "missing_target_generated_artifact",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/C/CAV-bench/output/verify_20260703_1845043949_p109_move_one_ball/coq/generated/p109_move_one_ball_proof_manual.v",
+      "line": 0,
+      "snippet": "",
+      "message": "Missing unique target generated artifact for suffix proof_manual."
+    },
+    {
+      "case": "p109_move_one_ball",
+      "group": "artifact_shape",
+      "category": "missing_target_generated_artifact",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/C/CAV-bench/output/verify_20260703_1845043949_p109_move_one_ball/coq/generated/p109_move_one_ball_goal_check.v",
+      "line": 0,
+      "snippet": "",
+      "message": "Missing unique target generated artifact for suffix goal_check."
+    }
+  ]
+}

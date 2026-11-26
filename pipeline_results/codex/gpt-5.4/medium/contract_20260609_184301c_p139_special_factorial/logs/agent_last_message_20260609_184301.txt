@@ -1,0 +1,8 @@
+Wrote the contract pair to [p139_special_factorial.c](/home/yangfp/CAV/C/CAV/mid/humaneval/p139_special_factorial.c) and [p139_special_factorial.v](/home/yangfp/CAV/C/CAV/mid/humaneval/p139_special_factorial.v). The C contract is function-only, keeps the implementation unchanged, uses the required four bare-name verification headers, and restricts the domain to `1 <= n <= 8` to exclude signed `long long` overflow while preserving the intended Brazilian factorial semantics.
+
+Updated the required logs at [issues.md](/home/yangfp/CAV/C/CAV/pipeline_results/codex/gpt-5.4/medium/contract_20260609_184301c_p139_special_factorial/logs/issues.md) and [metrics.md](/home/yangfp/CAV/C/CAV/pipeline_results/codex/gpt-5.4/medium/contract_20260609_184301c_p139_special_factorial/logs/metrics.md). Verification passed:
+- `check_spec_wellformed`: `well_formed` (`symexec_exit=1`)
+- `.v` definition-only audit: `pass`
+- `coqc mid/humaneval/p139_special_factorial.v`: `pass`
+
+Final Result: Success.

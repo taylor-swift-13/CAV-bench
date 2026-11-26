@@ -1,0 +1,27 @@
+[codex-55-xhigh] START p046_fib4 ts=20260625_21545028669
+[verify] workspace=/home/yangfp/CAV/C/CAV/output/verify_20260625_21545028669_p046_fib4
+[verify] input_c=/home/yangfp/CAV/C/CAV/input/humaneval/p046_fib4.c
+[verify] function_name=p046_fib4
+[verify] input_v=/home/yangfp/CAV/C/CAV/input/humaneval/p046_fib4.v
+[verify] annotated_c=/home/yangfp/CAV/C/CAV/annotated/verify_20260625_21545028669_p046_fib4.c
+[verify] qcp_agent_c=/home/yangfp/CAV/C/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260625_21545028669_p046_fib4/verify_20260625_21545028669_p046_fib4.c
+[verify] agent=codex
+[verify] model=gpt-5.5
+[verify] reasoning_effort=xhigh
+[verify] reasoning_effort_supported=False
+[verify] claude_effort_supported=False
+[verify] agent_exec_start attempt=1 round_timeout_seconds=5399 total_budget_seconds=5400
+[verify] codex_reasoning_effort_mode=config value=xhigh
+[verify] deps_spec_integrity=passed
+[verify] agent_exec_completed attempt=1 exit_code=0
+[verify] annotated_collection=collected QCP annotated C: /home/yangfp/CAV/C/CAV/annotated/verify_20260625_21545028669_p046_fib4.c <- /home/yangfp/CAV/C/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260625_21545028669_p046_fib4/verify_20260625_21545028669_p046_fib4.c
+[verify] log_collection count=2
+[verify] artifact_collection count=4
+[verify] verify_success_claim_rejected attempt=1 detail=verify_audit_failed:/home/yangfp/CAV/C/CAV/output/verify_20260625_21545028669_p046_fib4/logs/verify_audit.json:categories=executable_c_changed,forbidden_import
+[verify] cleaned_compile_artifacts count=0
+[verify] stdout_jsonl=/home/yangfp/CAV/C/CAV/output/verify_20260625_21545028669_p046_fib4/logs/agent_stdout_20260625_215450.jsonl
+[verify] stdout_timeline=/home/yangfp/CAV/C/CAV/output/verify_20260625_21545028669_p046_fib4/logs/agent_stdout_20260625_215450.jsonl.timeline.tsv
+[verify] stderr_log=/home/yangfp/CAV/C/CAV/output/verify_20260625_21545028669_p046_fib4/logs/agent_stderr_20260625_215450.log
+[verify] last_message=/home/yangfp/CAV/C/CAV/output/verify_20260625_21545028669_p046_fib4/logs/agent_last_message_20260625_215450.txt
+/home/yangfp/CAV/C/CAV/output/verify_20260625_21545028669_p046_fib4
+[codex-55-xhigh] RUN_DONE p046_fib4 rc=1 workspace=output/verify_20260625_21545028669_p046_fib4

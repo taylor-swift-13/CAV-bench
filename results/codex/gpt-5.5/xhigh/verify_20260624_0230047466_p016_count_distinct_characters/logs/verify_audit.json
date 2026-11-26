@@ -1,0 +1,44 @@
+{
+  "ok": true,
+  "workspace": "/home/yangfp/CAV/C/CAV/output/verify_20260624_0230047466_p016_count_distinct_characters",
+  "case": "p016_count_distinct_characters",
+  "inputs": {
+    "input_c": "/home/yangfp/CAV/C/CAV/input/humaneval/p016_count_distinct_characters.c",
+    "input_v": "/home/yangfp/CAV/C/CAV/input/humaneval/p016_count_distinct_characters.v",
+    "annotated_c": "/home/yangfp/CAV/C/CAV/annotated/verify_20260624_0230047466_p016_count_distinct_characters.c"
+  },
+  "summary": {
+    "findings": 2,
+    "errors": 0,
+    "warnings": 2,
+    "groups": {
+      "import_review": 2
+    },
+    "categories": {
+      "forbidden_import": 2
+    },
+    "ok": true
+  },
+  "findings": [
+    {
+      "case": "p016_count_distinct_characters",
+      "group": "import_review",
+      "category": "forbidden_import",
+      "severity": "warning",
+      "file": "/home/yangfp/CAV/C/CAV/output/verify_20260624_0230047466_p016_count_distinct_characters/coq/generated/p016_count_distinct_characters_proof_manual.v",
+      "line": 20,
+      "snippet": "Require Import string_bridge.",
+      "message": "Import `string_bridge` is outside the known QCP/Coq library set; confirm it is not used to smuggle in an assumption."
+    },
+    {
+      "case": "p016_count_distinct_characters",
+      "group": "import_review",
+      "category": "forbidden_import",
+      "severity": "warning",
+      "file": "/home/yangfp/CAV/C/CAV/output/verify_20260624_0230047466_p016_count_distinct_characters/coq/generated/p016_count_distinct_characters_proof_manual.v",
+      "line": 21,
+      "snippet": "Require Import p016_count_distinct_characters.",
+      "message": "Import `p016_count_distinct_characters` is outside the known QCP/Coq library set; confirm it is not used to smuggle in an assumption."
+    }
+  ]
+}

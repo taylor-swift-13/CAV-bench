@@ -1,0 +1,17 @@
+The verification is complete. Here's a summary of what was done:
+
+**Problem**: The 4 return VCs (`return_wit_1`–`return_wit_4`) required proving `out <> 0` at the return point, but this fact wasn't in the loop invariant. The `out != 0` fact originates from `malloc_int_array_struct()`'s contract (`Ensure __return != 0`) and was available before the loop but not propagated into the `Inv Assert`.
+
+**Fix**: Added `out != 0 &&` to the loop invariant in `verify_20260721_18135523847_p017_parse_music.c` (line after `0 <= sz && sz <= i &&`). This follows the same pattern as `sll_auto.c` which carries `t != 0` in its invariant.
+
+**Steps taken**:
+- Re-ran symexec (regenerated `goal.v`/`proof_auto.v`, preserved `proof_manual.v`)
+- Removed the obsolete `- entailer!.` bullet from all 4 return VC proofs in `p017_parse_music_proof_manual.v` — `entailer!` now auto-discharges `out <> 0` since it's on both sides of the entailment
+- Verified full compilation chain: deps → lib → goal → proof_auto → proof_manual → goal_check — all pass
+- Confirmed no `Admitted`/`Axiom` in `proof_manual.v` or `p017_parse_music_lib.v`, and `proof_manual.v` contains only `Ltac` definitions + witness theorem proofs
+- Cleaned up all `.tmp` and `.aux` files
+- Wrote `logs/issues.md` and `logs/metrics.md`
+
+All 17 manual VCs (1 loop entry + 12 loop steps + 4 return paths) are genuinely proven. The prior agent's annotation design, lib lemmas, and step VC proofs were already correct and unchanged.
+
+Final Result: Success

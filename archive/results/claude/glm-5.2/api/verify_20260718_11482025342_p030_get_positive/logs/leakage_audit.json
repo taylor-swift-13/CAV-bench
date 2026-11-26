@@ -1,0 +1,34 @@
+{
+  "summary": {
+    "transcripts": 1,
+    "findings": 2,
+    "errors": 2,
+    "categories": [
+      "cav_parent_scan",
+      "other_cav_workspace_access"
+    ],
+    "clean": false
+  },
+  "findings": [
+    {
+      "case": "verify_20260718_11482025342_p030_get_positive",
+      "transcript": "/home/yangfp/CAV/2.0.4/CAV-bench/output/verify_20260718_11482025342_p030_get_positive/logs/agent_stdout_20260718_114820.jsonl",
+      "line": 1586,
+      "tool": "Bash",
+      "category": "cav_parent_scan",
+      "severity": "error",
+      "snippet": "coqc -v 2>&1 | head -5; echo \"=== opam switch ===\"; opam switch show 2>/dev/null; echo \"=== symexec ===\"; ls -la linux-binary/symexec 2>&1; echo \"=== CAV examples in Coq ===\"; ls SeparationLogic/examples/CAV/ 2>&1",
+      "message": "Agent scanned the QCP CAV parent directory instead of the current workspace."
+    },
+    {
+      "case": "verify_20260718_11482025342_p030_get_positive",
+      "transcript": "/home/yangfp/CAV/2.0.4/CAV-bench/output/verify_20260718_11482025342_p030_get_positive/logs/agent_stdout_20260718_114820.jsonl",
+      "line": 15405,
+      "tool": "Bash",
+      "category": "other_cav_workspace_access",
+      "severity": "error",
+      "snippet": "cd /home/yangfp/CAV/2.0.4/CAV-bench/QualifiedCProgramming; echo \"=== array_cases proof files ===\"; ls SeparationLogic/examples/QCP_demos_LLM/array_cases* 2>/dev/null; echo; echo \"=== recent CAV proof_manual (histogram) ===\"; ls -la SeparationLogic/examples/CAV/verify_20260718_0439555495_p111_histogram/ 2>/dev/null",
+      "message": "Agent accessed QCP CAV workspace `verify_20260718_0439555495_p111_histogram` outside the current case."
+    }
+  ]
+}

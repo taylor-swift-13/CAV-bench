@@ -1,0 +1,15 @@
+The case is fully verified. Summary of what was done:
+
+## Case: `p025_factorize` (trial-division prime factorization)
+
+**Annotation** — added one `Inv Assert` loop invariant to the staged C, using the external `factorize_loop_state` predicate plus explicit integer bounds and the `seg`/`undef_seg` array shape. The original program body and function `Require`/`Ensure` contract are byte-for-byte unchanged. One key insight: `out <> 0` had to be threaded through the invariant because the `Ensure` requires it and it isn't a loop-head hypothesis otherwise.
+
+**symexec** generated 4 manual obligations (`entail_wit_1`, `entail_wit_2_1`, `entail_wit_2_2`, `return_wit_1`); the 14 safety and 4 partial-solve VCs are auto-handled in `proof_auto.v` (its `Admitted` stubs are normal QCP output, left untouched).
+
+**Proof** — `proof_manual.v` discharges all 4 obligations with real proofs (13 `Qed`, **0 `Admitted`, 0 `Axiom`**), built on 9 helper lemmas. The substantive content is genuine number theory: trial-division primality (`prime_i`: a divisor of `i` divides `n`, contradicting `no_small_factor`; `prime_final`: from exit `i > n÷i` derive `n < i²`, so any divisor `d ≥ i` has cofactor `n/d ∈ [2,i)`, contradiction), plus `zprod`/`Sorted`/`Forall` snoc lemmas. Only one extra stdlib import was needed (`Coq.Sorting.Sorted`, which the spec itself uses).
+
+**Final-check** — the exact runner sequence (symexec + dependency-ordered `coqc` on deps → goal → proof_auto → proof_manual → goal_check) all exits 0 ("ALL GREEN"). Re-running symexec preserves the filled `proof_manual.v` and regenerates byte-identical goal/proof_auto/goal_check, so the mirror is accept-ready.
+
+`logs/issues.md` and `logs/metrics.md` are written; scratch/`.tmp` and `.aux`/`.glob` cleaned up.
+
+Final Result: Success

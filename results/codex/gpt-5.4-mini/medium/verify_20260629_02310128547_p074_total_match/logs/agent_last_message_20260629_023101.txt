@@ -1,0 +1,12 @@
+Not complete.
+
+What is done:
+- `p074_total_match.c` was updated with loop invariants and assertions.
+- `p074_total_match_proof_manual.v` now compiles for the two safety witnesses `proof_of_total_match_safety_wit_6` and `proof_of_total_match_safety_wit_9`.
+- `p074_total_match_goal.v` and `p074_total_match_proof_auto.v` compile.
+
+Current blocker:
+- `p074_total_match_goal_check.v` still fails because `proof_of_total_match_entail_wit_1` is missing/incomplete in the manual proof file.
+- I started the entailment proof, but the current `split_pure_spatial`/`entailer!` route is not yet closed.
+
+If you want, I can continue from here and finish the remaining entailment/return witnesses needed for `goal_check` to compile.

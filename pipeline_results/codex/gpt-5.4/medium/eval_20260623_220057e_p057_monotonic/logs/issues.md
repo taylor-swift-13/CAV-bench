@@ -1,0 +1,1 @@
+- [Precondition strength] `../mid/humaneval/p057_monotonic.c:8` adds `l_size < INT_MAX`, which excludes the edge case `l_size == INT_MAX` even though the loop `for (i = 1; i < l_size; i++)` and all indexed reads remain defined for that size. The contract therefore narrows the semantic input domain more than the implementation's safety needs require.

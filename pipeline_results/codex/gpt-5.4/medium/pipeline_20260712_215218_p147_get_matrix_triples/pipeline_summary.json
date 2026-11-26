@@ -1,0 +1,11 @@
+{
+  "status": "eval_gate_failed",
+  "name": "p147_get_matrix_triples",
+  "workspaces": [
+    "/home/yangfp/CAV/DLC/CAV-bench/pipeline_results/codex/gpt-5.4/medium/contract_20260712_215218c_p147_get_matrix_triples",
+    "/home/yangfp/CAV/DLC/CAV-bench/pipeline_results/codex/gpt-5.4/medium/eval_20260712_215218e_p147_get_matrix_triples"
+  ],
+  "generated_input": "/home/yangfp/CAV/DLC/CAV-bench/mid/humaneval/p147_get_matrix_triples.c",
+  "generated_input_dir": "/home/yangfp/CAV/DLC/CAV-bench/mid/humaneval",
+  "generated_input_cleanup": "deleted /home/yangfp/CAV/DLC/CAV-bench/mid/humaneval/p147_get_matrix_triples.c, /home/yangfp/CAV/DLC/CAV-bench/mid/humaneval/p147_get_matrix_triples.v"
+}

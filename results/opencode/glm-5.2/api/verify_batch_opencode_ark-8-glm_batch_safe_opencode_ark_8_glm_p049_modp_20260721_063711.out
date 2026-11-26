@@ -1,0 +1,4 @@
+[opencode-ark-8-glm] START p049_modp ts=20260721_06371123312
+[opencode-ark-8-glm] RUN_DONE p049_modp rc=1 workspace=output/verify_20260721_06371123312_p049_modp
+[opencode-ark-8-glm] COPIED p049_modp -> /home/yangfp/CAV/2.0.3/CAV-bench/results/opencode/glm-5.2/api/verify_20260721_06371123312_p049_modp
+[opencode-ark-8-glm] DONE p049_modp rc=1 workspace=output/verify_20260721_06371123312_p049_modp

@@ -27,6 +27,9 @@ Local Open Scope list_scope.
 
 (* Proof helpers moved from p090_next_smallest.v so public contract files expose definitions only. *)
 
+Require Import gt_qcp210_compat.
+Ltac pre_process ::= gt_pre_process.
+
 Lemma Znth_In_range : forall (l : list Z) i d,
   0 <= i < Zlength l ->
   In (Znth i l d) l.

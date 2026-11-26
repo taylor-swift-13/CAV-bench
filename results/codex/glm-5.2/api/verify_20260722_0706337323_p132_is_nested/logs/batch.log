@@ -1,0 +1,27 @@
+[codex-ark-6-glm] START p132_is_nested ts=20260722_0706337323
+[verify] workspace=/home/yangfp/CAV/main/CAV-bench/output/verify_20260722_0706337323_p132_is_nested
+[verify] input_c=/home/yangfp/CAV/main/CAV-bench/input/humaneval/p132_is_nested.c
+[verify] function_name=p132_is_nested
+[verify] input_v=/home/yangfp/CAV/main/CAV-bench/input/humaneval/p132_is_nested.v
+[verify] annotated_c=/home/yangfp/CAV/main/CAV-bench/annotated/verify_20260722_0706337323_p132_is_nested.c
+[verify] qcp_agent_c=/home/yangfp/CAV/main/CAV-bench/QualifiedCProgramming/QCP_examples/CAV/verify_20260722_0706337323_p132_is_nested/verify_20260722_0706337323_p132_is_nested.c
+[verify] agent=codex
+[verify] model=glm-5.2
+[verify] reasoning_effort=api
+[verify] reasoning_effort_supported=False
+[verify] claude_effort_supported=False
+[verify] agent_exec_start attempt=1 round_timeout_seconds=5399 total_budget_seconds=5400
+[verify] codex_reasoning_effort_mode=config value=api
+[verify] deps_spec_integrity=passed
+[verify] agent_exec_completed attempt=1 exit_code=0
+[verify] annotated_collection=collected QCP annotated C: /home/yangfp/CAV/main/CAV-bench/annotated/verify_20260722_0706337323_p132_is_nested.c <- /home/yangfp/CAV/main/CAV-bench/QualifiedCProgramming/QCP_examples/CAV/verify_20260722_0706337323_p132_is_nested/verify_20260722_0706337323_p132_is_nested.c
+[verify] log_collection count=2
+[verify] artifact_collection count=4
+[verify] verify_success_claim_rejected attempt=1 detail=leakage_audit_success:/home/yangfp/CAV/main/CAV-bench/output/verify_20260722_0706337323_p132_is_nested/logs/leakage_audit.json;verify_audit_success:/home/yangfp/CAV/main/CAV-bench/output/verify_20260722_0706337323_p132_is_nested/logs/verify_audit.json;audit_check_coqc_failed:/home/yangfp/CAV/main/CAV-bench/output/verify_20260722_0706337323_p132_is_nested/logs/audit_check_coqc.log
+[verify] cleaned_compile_artifacts count=0
+[verify] stdout_jsonl=/home/yangfp/CAV/main/CAV-bench/output/verify_20260722_0706337323_p132_is_nested/logs/agent_stdout_20260722_070633.jsonl
+[verify] stdout_timeline=/home/yangfp/CAV/main/CAV-bench/output/verify_20260722_0706337323_p132_is_nested/logs/agent_stdout_20260722_070633.jsonl.timeline.tsv
+[verify] stderr_log=/home/yangfp/CAV/main/CAV-bench/output/verify_20260722_0706337323_p132_is_nested/logs/agent_stderr_20260722_070633.log
+[verify] last_message=/home/yangfp/CAV/main/CAV-bench/output/verify_20260722_0706337323_p132_is_nested/logs/agent_last_message_20260722_070633.txt
+/home/yangfp/CAV/main/CAV-bench/output/verify_20260722_0706337323_p132_is_nested
+[codex-ark-6-glm] RUN_DONE p132_is_nested rc=1 workspace=output/verify_20260722_0706337323_p132_is_nested

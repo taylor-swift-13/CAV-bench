@@ -1,0 +1,7 @@
+评估已完成，结果写在你指定的顶层日志目录：
+
+- [issues.md](../output/eval_20260611_183045e_p046_fib4/logs/issues.md)
+- [metrics.md](../output/eval_20260611_183045e_p046_fib4/logs/metrics.md)
+- [final_result.md](../output/eval_20260611_183045e_p046_fib4/logs/final_result.md)
+
+最终判定是 `Spec verdict: Buggy`、`Judge verdict: Fail`、`Final Result: Fail`。核心原因是 `../mid/humaneval/p046_fib4.v` 里的 `fib4_value` 通过 `fib4_steps` 重放了实现算法，属于 QCP 明确禁止的 algorithm mirror，而不是独立的数学性质规格；因此 `Postcondition strength`、`Soundness`、`Path coverage`、`Completeness` 判 `Fail`。`0 <= n0 <= 35` 则被判为安全且不过强，因为 `fib4(35)=1385860764` 仍在 32 位有符号范围内，而 `fib4(36)=2671332512` 已越界。

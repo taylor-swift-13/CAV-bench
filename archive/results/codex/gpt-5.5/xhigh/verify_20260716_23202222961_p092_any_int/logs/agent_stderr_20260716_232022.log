@@ -1,0 +1,5 @@
+2026-07-16T15:20:32.363364Z ERROR codex_models_manager::manager: failed to refresh available models: timeout waiting for child process to exit
+2026-07-16T15:23:37.366006Z ERROR codex_models_manager::manager: failed to refresh available models: timeout waiting for child process to exit
+2026-07-16T15:29:43.827344Z ERROR codex_models_manager::manager: failed to refresh available models: timeout waiting for child process to exit
+2026-07-16T15:30:01.000003Z ERROR codex_core::tools::router: error=exec_command failed for `/bin/bash -lc 'rm -f /home/yangfp/CAV/2.0.4/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/proof_20260716_20522322799_p092_any_int/deps/p092_any_int.vo'`: CreateProcess { message: "Rejected(\"`/bin/bash -lc 'rm -f /home/yangfp/CAV/2.0.4/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/proof_20260716_20522322799_p092_any_int/deps/p092_any_int.vo'` rejected: blocked by policy\")" }
+2026-07-16T15:32:48.832746Z ERROR codex_models_manager::manager: failed to refresh available models: timeout waiting for child process to exit

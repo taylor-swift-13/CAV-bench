@@ -1,0 +1,4 @@
+[opencode-ark-6-glm] START p132_is_nested ts=20260721_02011726907
+[opencode-ark-6-glm] RUN_DONE p132_is_nested rc=1 workspace=output/verify_20260721_02011726907_p132_is_nested
+[opencode-ark-6-glm] COPIED p132_is_nested -> /home/yangfp/CAV/main/CAV-bench/results/opencode/glm-5.2/api/verify_20260721_02011726907_p132_is_nested
+[opencode-ark-6-glm] DONE p132_is_nested rc=1 workspace=output/verify_20260721_02011726907_p132_is_nested

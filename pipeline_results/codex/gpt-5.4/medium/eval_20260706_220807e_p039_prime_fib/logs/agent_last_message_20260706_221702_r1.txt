@@ -1,0 +1,7 @@
+已按你指定的评测边界完成判定，并把结果写到：
+
+- `../output/eval_20260706_220807e_p039_prime_fib/logs/issues.md`
+- `../output/eval_20260706_220807e_p039_prime_fib/logs/metrics.md`
+- `../output/eval_20260706_220807e_p039_prime_fib/logs/final_result.md`
+
+结论是 `Spec verdict: Correct`、`Judge verdict: Pass`、`Final Result: Success`。核心依据是：`Require 1 <= n && n <= 10` 对这个 `int` 实现是精确的安全边界，而 `Ensure` 对合法输入域 `n = 1..10` 做了完整且精确的返回值刻画；同目录 companion `.v` 缺失，但这里没有外部 Rocq 谓词依赖，因此不构成 spec 缺失。

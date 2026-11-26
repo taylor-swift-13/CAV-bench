@@ -1,0 +1,31 @@
+# Verify Metrics
+
+- Stage: `verify`
+- Status: `Fail`
+- Attempts: `1`
+- Last agent exit code: `124`
+- Start time: `2026-06-25 23:53:43 +0800`
+- End time: `2026-06-26 01:24:02 +0800`
+- Wall-clock time (seconds): `5419.12`
+- Agent: `claude`
+- Model: `glm-5.2`
+- Reasoning effort: `api`
+- Input C: `/home/yangfp/CAV/C/CAV/input/humaneval/p124_valid_date.c`
+- Input V: `/home/yangfp/CAV/C/CAV/input/humaneval/p124_valid_date.v`
+- Annotated C snapshot: `/home/yangfp/CAV/C/CAV/output/verify_20260625_23534220446_p124_valid_date/annotated/verify_20260625_23534220446_p124_valid_date.c`
+- Annotated C global cleanup: `deleted /home/yangfp/CAV/C/CAV/annotated/verify_20260625_23534220446_p124_valid_date.c`
+- Prompt file: `/home/yangfp/CAV/C/CAV/output/verify_20260625_23534220446_p124_valid_date/logs/agent_prompt_20260625_235343.txt`
+- Agent stdout: `/home/yangfp/CAV/C/CAV/output/verify_20260625_23534220446_p124_valid_date/logs/agent_stdout_20260625_235343.jsonl`
+- Agent stdout timeline: `/home/yangfp/CAV/C/CAV/output/verify_20260625_23534220446_p124_valid_date/logs/agent_stdout_20260625_235343.jsonl.timeline.tsv`
+- Agent stderr: `/home/yangfp/CAV/C/CAV/output/verify_20260625_23534220446_p124_valid_date/logs/agent_stderr_20260625_235343.log`
+- Agent last message: `/home/yangfp/CAV/C/CAV/output/verify_20260625_23534220446_p124_valid_date/logs/agent_last_message_20260625_235343.txt`
+- Agent CLI input_tokens: `1177188`
+- Agent CLI output_tokens: `15768`
+- Agent CLI total_tokens: `1192956`
+- Agent CLI claude_stream_input_tokens: `36`
+- Agent CLI claude_stream_output_tokens: `15768`
+- Agent CLI claude_stream_cache_creation_input_tokens: `0`
+- Agent CLI claude_stream_cache_read_input_tokens: `1177152`
+- Agent CLI claude_stream_assistant_events: `369`
+- Experience updates: none
+Final Result: Fail

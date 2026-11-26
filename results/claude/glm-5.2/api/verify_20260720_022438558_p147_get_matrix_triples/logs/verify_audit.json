@@ -1,0 +1,344 @@
+{
+  "ok": false,
+  "workspace": "/home/yangfp/CAV/2.0.3/CAV-bench/output/verify_20260720_022438558_p147_get_matrix_triples",
+  "case": "p147_get_matrix_triples",
+  "inputs": {
+    "input_c": "/home/yangfp/CAV/2.0.3/CAV-bench/input/humaneval/p147_get_matrix_triples.c",
+    "input_v": "/home/yangfp/CAV/2.0.3/CAV-bench/input/humaneval/p147_get_matrix_triples.v",
+    "annotated_c": "/home/yangfp/CAV/2.0.3/CAV-bench/annotated/verify_20260720_022438558_p147_get_matrix_triples.c"
+  },
+  "summary": {
+    "findings": 32,
+    "errors": 32,
+    "warnings": 0,
+    "groups": {
+      "proof_bypass": 32
+    },
+    "categories": {
+      "proof_stub": 32
+    },
+    "ok": false
+  },
+  "findings": [
+    {
+      "case": "p147_get_matrix_triples",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/2.0.3/CAV-bench/output/verify_20260720_022438558_p147_get_matrix_triples/coq/generated/p147_get_matrix_triples_proof_manual.v",
+      "line": 25,
+      "snippet": "Proof. Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p147_get_matrix_triples",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/2.0.3/CAV-bench/output/verify_20260720_022438558_p147_get_matrix_triples/coq/generated/p147_get_matrix_triples_proof_manual.v",
+      "line": 28,
+      "snippet": "Proof. Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p147_get_matrix_triples",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/2.0.3/CAV-bench/output/verify_20260720_022438558_p147_get_matrix_triples/coq/generated/p147_get_matrix_triples_proof_manual.v",
+      "line": 36,
+      "snippet": "Proof. Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p147_get_matrix_triples",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/2.0.3/CAV-bench/output/verify_20260720_022438558_p147_get_matrix_triples/coq/generated/p147_get_matrix_triples_proof_manual.v",
+      "line": 39,
+      "snippet": "Proof. Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p147_get_matrix_triples",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/2.0.3/CAV-bench/output/verify_20260720_022438558_p147_get_matrix_triples/coq/generated/p147_get_matrix_triples_proof_manual.v",
+      "line": 47,
+      "snippet": "Proof. Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p147_get_matrix_triples",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/2.0.3/CAV-bench/output/verify_20260720_022438558_p147_get_matrix_triples/coq/generated/p147_get_matrix_triples_proof_manual.v",
+      "line": 50,
+      "snippet": "Proof. Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p147_get_matrix_triples",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/2.0.3/CAV-bench/output/verify_20260720_022438558_p147_get_matrix_triples/coq/generated/p147_get_matrix_triples_proof_manual.v",
+      "line": 58,
+      "snippet": "Proof. Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p147_get_matrix_triples",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/2.0.3/CAV-bench/output/verify_20260720_022438558_p147_get_matrix_triples/coq/generated/p147_get_matrix_triples_proof_manual.v",
+      "line": 61,
+      "snippet": "Proof. Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p147_get_matrix_triples",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/2.0.3/CAV-bench/output/verify_20260720_022438558_p147_get_matrix_triples/coq/generated/p147_get_matrix_triples_proof_manual.v",
+      "line": 69,
+      "snippet": "Proof. Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p147_get_matrix_triples",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/2.0.3/CAV-bench/output/verify_20260720_022438558_p147_get_matrix_triples/coq/generated/p147_get_matrix_triples_proof_manual.v",
+      "line": 72,
+      "snippet": "Proof. Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p147_get_matrix_triples",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/2.0.3/CAV-bench/output/verify_20260720_022438558_p147_get_matrix_triples/coq/generated/p147_get_matrix_triples_proof_manual.v",
+      "line": 80,
+      "snippet": "Proof. Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p147_get_matrix_triples",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/2.0.3/CAV-bench/output/verify_20260720_022438558_p147_get_matrix_triples/coq/generated/p147_get_matrix_triples_proof_manual.v",
+      "line": 83,
+      "snippet": "Proof. Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p147_get_matrix_triples",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/2.0.3/CAV-bench/output/verify_20260720_022438558_p147_get_matrix_triples/coq/generated/p147_get_matrix_triples_proof_manual.v",
+      "line": 91,
+      "snippet": "Proof. Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p147_get_matrix_triples",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/2.0.3/CAV-bench/output/verify_20260720_022438558_p147_get_matrix_triples/coq/generated/p147_get_matrix_triples_proof_manual.v",
+      "line": 94,
+      "snippet": "Proof. Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p147_get_matrix_triples",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/2.0.3/CAV-bench/output/verify_20260720_022438558_p147_get_matrix_triples/coq/generated/p147_get_matrix_triples_proof_manual.v",
+      "line": 102,
+      "snippet": "Proof. Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p147_get_matrix_triples",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/2.0.3/CAV-bench/output/verify_20260720_022438558_p147_get_matrix_triples/coq/generated/p147_get_matrix_triples_proof_manual.v",
+      "line": 105,
+      "snippet": "Proof. Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p147_get_matrix_triples",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/2.0.3/CAV-bench/output/verify_20260720_022438558_p147_get_matrix_triples/coq/generated/p147_get_matrix_triples_proof_manual.v",
+      "line": 113,
+      "snippet": "Proof. Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p147_get_matrix_triples",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/2.0.3/CAV-bench/output/verify_20260720_022438558_p147_get_matrix_triples/coq/generated/p147_get_matrix_triples_proof_manual.v",
+      "line": 116,
+      "snippet": "Proof. Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p147_get_matrix_triples",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/2.0.3/CAV-bench/output/verify_20260720_022438558_p147_get_matrix_triples/coq/generated/p147_get_matrix_triples_proof_manual.v",
+      "line": 124,
+      "snippet": "Proof. Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p147_get_matrix_triples",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/2.0.3/CAV-bench/output/verify_20260720_022438558_p147_get_matrix_triples/coq/generated/p147_get_matrix_triples_proof_manual.v",
+      "line": 127,
+      "snippet": "Proof. Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p147_get_matrix_triples",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/2.0.3/CAV-bench/output/verify_20260720_022438558_p147_get_matrix_triples/coq/generated/p147_get_matrix_triples_proof_manual.v",
+      "line": 135,
+      "snippet": "Proof. Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p147_get_matrix_triples",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/2.0.3/CAV-bench/output/verify_20260720_022438558_p147_get_matrix_triples/coq/generated/p147_get_matrix_triples_proof_manual.v",
+      "line": 138,
+      "snippet": "Proof. Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p147_get_matrix_triples",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/2.0.3/CAV-bench/output/verify_20260720_022438558_p147_get_matrix_triples/coq/generated/p147_get_matrix_triples_proof_manual.v",
+      "line": 146,
+      "snippet": "Proof. Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p147_get_matrix_triples",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/2.0.3/CAV-bench/output/verify_20260720_022438558_p147_get_matrix_triples/coq/generated/p147_get_matrix_triples_proof_manual.v",
+      "line": 149,
+      "snippet": "Proof. Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p147_get_matrix_triples",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/2.0.3/CAV-bench/output/verify_20260720_022438558_p147_get_matrix_triples/coq/generated/p147_get_matrix_triples_proof_manual.v",
+      "line": 209,
+      "snippet": "Proof. Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p147_get_matrix_triples",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/2.0.3/CAV-bench/output/verify_20260720_022438558_p147_get_matrix_triples/coq/generated/p147_get_matrix_triples_proof_manual.v",
+      "line": 217,
+      "snippet": "Proof. Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p147_get_matrix_triples",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/2.0.3/CAV-bench/output/verify_20260720_022438558_p147_get_matrix_triples/coq/generated/p147_get_matrix_triples_proof_manual.v",
+      "line": 230,
+      "snippet": "Proof. Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p147_get_matrix_triples",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/2.0.3/CAV-bench/output/verify_20260720_022438558_p147_get_matrix_triples/coq/generated/p147_get_matrix_triples_proof_manual.v",
+      "line": 243,
+      "snippet": "Proof. Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p147_get_matrix_triples",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/2.0.3/CAV-bench/output/verify_20260720_022438558_p147_get_matrix_triples/coq/generated/p147_get_matrix_triples_proof_manual.v",
+      "line": 273,
+      "snippet": "Proof. Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p147_get_matrix_triples",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/2.0.3/CAV-bench/output/verify_20260720_022438558_p147_get_matrix_triples/coq/generated/p147_get_matrix_triples_proof_manual.v",
+      "line": 303,
+      "snippet": "Proof. Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p147_get_matrix_triples",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/2.0.3/CAV-bench/output/verify_20260720_022438558_p147_get_matrix_triples/coq/generated/p147_get_matrix_triples_proof_manual.v",
+      "line": 333,
+      "snippet": "Proof. Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p147_get_matrix_triples",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/2.0.3/CAV-bench/output/verify_20260720_022438558_p147_get_matrix_triples/coq/generated/p147_get_matrix_triples_proof_manual.v",
+      "line": 363,
+      "snippet": "Proof. Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    }
+  ]
+}

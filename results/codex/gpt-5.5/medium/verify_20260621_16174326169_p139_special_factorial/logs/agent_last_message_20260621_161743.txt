@@ -1,0 +1,10 @@
+Final Result: Success
+
+Updated the active QCP case:
+- Added the checked loop invariant/assertion to `verify_20260621_16174326169_p139_special_factorial.c`.
+- Regenerated QCP goal/auto/manual/check files via symexec.
+- Replaced all five manual `Admitted` witnesses with real proofs.
+- Ran the dependency-ordered final `coqc` sequence successfully.
+- Wrote `logs/issues.md` and `logs/metrics.md`.
+
+Cleanup removed case `.tmp` and Coq compile products. The only noted residue is environment-owned busy mount entries under `logs/.tmp`, recorded in the logs.

@@ -1,0 +1,5 @@
+当前 case 没法进入 annotation/proof 阶段。`symexec` 在 [verify_20260713_06372213778_p047_median.c](/home/yangfp/CAV/2.0.4/CAV-bench/QualifiedCProgramming/QCP_examples/CAV/verify_20260713_06372213778_p047_median/verify_20260713_06372213778_p047_median.c:1) 第 1 行就报解析错误：`#include <stdbool.h>` 的 angle-bracket include 被当前 QCP parser 拒绝，错误是 `unexpected PT_LESS, expecting PT_STRINGLIT`。
+
+这个本来可以靠改 include 形式继续，但 [run_audit.sh](/home/yangfp/CAV/2.0.4/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260713_06372213778_p047_median/run_audit.sh:1) 又明确要求 executable token 流保持原样，并且 `expected_contracts = []`，所以既不能改这些系统头，也不能补函数 contract。也就是说，当前 runner 约束和 QCP parser 能力直接冲突，无法靠 annotation 或 proof 修复。
+
+我已把证据和状态写到 [issues.md](/home/yangfp/CAV/2.0.4/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260713_06372213778_p047_median/logs/issues.md:1) 和 [metrics.md](/home/yangfp/CAV/2.0.4/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260713_06372213778_p047_median/logs/metrics.md:1)。在当前限制下，这个镜像不满足 runner acceptance。

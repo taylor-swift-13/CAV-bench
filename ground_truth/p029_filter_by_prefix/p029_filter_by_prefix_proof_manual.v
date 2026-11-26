@@ -33,6 +33,7 @@ Local Open Scope list_scope.
 
 
 
+
 Lemma String_length_string_of_list_z_29 : forall l,
   String.length (string_of_list_z_29 l) = List.length l.
 Proof.
@@ -475,7 +476,7 @@ Proof.
     unfold StorePtrAsElement.storeA in Hmerge.
     change (CharPtrArray2.ElemArray.full row_ptr (Zlength (Znth i rows nil)) (Znth i rows nil))
       with (CharArray.full row_ptr (Zlength (Znth i rows nil)) (Znth i rows nil)) in Hmerge.
-    sep_apply Hmerge; try lia.
+    try (change Arch32.ptr_size_Z with ptr_size_Z in *); sep_apply Hmerge; try lia.
     rewrite replace_Znth_Znth by lia.
     unfold store_string.
     entailer!.
@@ -514,7 +515,7 @@ Proof.
     unfold StorePtrAsElement.storeA in Hmerge.
     change (CharPtrArray2.ElemArray.full row_ptr (Zlength (Znth i rows nil)) (Znth i rows nil))
       with (CharArray.full row_ptr (Zlength (Znth i rows nil)) (Znth i rows nil)) in Hmerge.
-    sep_apply Hmerge; try lia.
+    try (change Arch32.ptr_size_Z with ptr_size_Z in *); sep_apply Hmerge; try lia.
     rewrite replace_Znth_Znth by lia.
     entailer!.
     eapply filter_prefix_prefix_29_step_skip; eauto.
@@ -548,4 +549,28 @@ Lemma proof_of_filter_by_prefix_partial_solve_wit_4_pure : filter_by_prefix_part
 Proof.
   right.
   apply proof_of_filter_by_prefix_partial_solve_wit_4_pure_split_goal_1.
+Qed.
+
+Lemma proof_of_filter_by_prefix_entail_wit_3 : filter_by_prefix_entail_wit_3.
+Proof.
+  pre_process.
+  repeat eapply derivable1s_exp_r.
+  entailer!.
+  all: try solve [eauto | lia | nia].
+Qed.
+
+Lemma proof_of_filter_by_prefix_entail_wit_8_1 : filter_by_prefix_entail_wit_8_1.
+Proof.
+  pre_process.
+  repeat eapply derivable1s_exp_r.
+  entailer!.
+  all: try solve [eauto | lia | nia].
+Qed.
+
+Lemma proof_of_filter_by_prefix_entail_wit_8_2 : filter_by_prefix_entail_wit_8_2.
+Proof.
+  pre_process.
+  repeat eapply derivable1s_exp_r.
+  entailer!.
+  all: try solve [eauto | lia | nia].
 Qed.

@@ -1,0 +1,13 @@
+2026-07-09T03:07:54.088273Z ERROR codex_core::tools::router: error=Full-history forked agents inherit the parent agent type, model, and reasoning effort; omit agent_type, model, and reasoning_effort, or spawn without a full-history fork.
+2026-07-09T03:25:30.417875Z ERROR codex_models_manager::manager: failed to refresh available models: timeout waiting for child process to exit
+2026-07-09T03:28:34.581591Z ERROR codex_core::tools::router: error=apply_patch verification failed: Failed to find expected lines in /home/yangfp/CAV/C/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260709_1104212149_p103_rounded_avg/p103_rounded_avg_proof_manual.v:
+    + dump_pre_spatial.
+      apply Z.quot_pos.
+      lia.
+    + dump_pre_spatial.
+      unfold binary_count_state, base_count_state, base_digits_pos.
+2026-07-09T03:59:58.987977Z ERROR codex_core::tools::router: error=write_stdin failed: stdin is closed for this session; rerun exec_command with tty=true to keep stdin open
+
+thread 'codex-main' (3121523) panicked at /rustc/59807616e1fa2540724bfbac14d7976d7e4a3860/library/std/src/io/stdio.rs:1165:9:
+failed printing to stdout: Broken pipe (os error 32)
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace

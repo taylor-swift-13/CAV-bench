@@ -19,11 +19,10 @@ Import naive_C_Rules.
 Require Import p024_largest_divisor.
 Local Open Scope sac.
 
-Lemma proof_of_largest_divisor_safety_wit_2 : largest_divisor_safety_wit_2.
+
+Lemma gt_legacy_proof_of_largest_divisor_safety_wit_2 : largest_divisor_safety_wit_2.
 Proof.
-	unfold largest_divisor_safety_wit_2.
-	left; intros.
-	apply _derivable1_andp_intros; apply dump_spatial_left; nia.
+  pre_process.
 Qed.
 
 Lemma proof_of_largest_divisor_entail_wit_2 : largest_divisor_entail_wit_2.
@@ -214,4 +213,10 @@ Proof.
 			replace j with (Z.to_nat (Z.of_nat j)) by apply Nat2Z.id.
 			apply (proj1 (Z2Nat.inj_le (Z.of_nat j) (n_pre ÷ i) (Nat2Z.is_nonneg j) Hq_nonneg)).
 			exact Hzj_le_q.
+Qed.
+
+Lemma proof_of_largest_divisor_entail_wit_1 : largest_divisor_entail_wit_1.
+Proof.
+  pre_process.
+  all: try solve [(entailer!; intros; lia) | entailer! | lia | nia | tauto].
 Qed.

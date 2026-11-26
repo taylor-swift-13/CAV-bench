@@ -1,0 +1,14 @@
+Completed the QCP mirror verification for `p104_unique_digits`.
+
+Updated:
+- Active annotated C with predicate-first loop invariants.
+- Active `p104_unique_digits_proof_manual.v` with real proofs for all 12 manual obligations.
+- `logs/issues.md` and `logs/metrics.md`, both ending in `Final Result: Success`.
+
+Final checks passed:
+- Official symexec succeeded.
+- Ordered `coqc` sequence passed: deps, goal, proof_auto, proof_manual, goal_check.
+- Manual proof scan found no `Admitted`, `Axiom`, or forbidden helper definitions.
+- Case `.tmp`, `.aux`, `.vo`, `.glob`, `.vok`, `.vos` byproducts were cleaned. Only sandbox-owned busy mount entries remain under `logs/.tmp`; they are not proof artifacts.
+
+Final Result: Success

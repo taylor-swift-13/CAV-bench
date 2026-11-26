@@ -1,0 +1,11 @@
+已完成 contract 产物。
+
+`../mid/humaneval/p065_circular_shift.c:14` 现在包含完整函数 contract，使用 companion predicate `CircularShiftString` 描述“十进制数字右移；若 `shift` 大于位数则反转”的数学语义，并显式保留返回字符串的 `Zlength` 与中间非零约束。实现里把内部临时 `buf` 改成了局部 `char buf[64]`，语义不变，但避免了把辅助堆缓冲泄漏到后续验证阶段。`../mid/humaneval/p065_circular_shift.v:35` 定义了 `CircularShiftString` 及其依赖的十进制字符语义，满足 definition-only 要求。
+
+日志已更新到 `../output/contract_20260624_105404c_p065_circular_shift/logs/issues.md` 和 `../output/contract_20260624_105404c_p065_circular_shift/logs/metrics.md`。
+
+验证结果：
+- `coqc ../mid/humaneval/p065_circular_shift.v`：通过
+- `check_spec_wellformed`：当前环境里没有这个命令，无法完成这一步 gate
+
+如果你有这台环境里正确的 `check_spec_wellformed` 调用入口，我可以继续把最后这一步补完。

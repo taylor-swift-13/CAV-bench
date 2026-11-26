@@ -1,0 +1,5 @@
+2026-07-14T12:50:04.433782Z ERROR codex_models_manager::manager: failed to refresh available models: timeout waiting for child process to exit
+2026-07-14T13:03:11.258658Z ERROR codex_core::tools::router: error=apply_patch verification failed: Failed to find expected lines in /home/yangfp/CAV/2.0.4/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260714_20405520674_p022_filter_integers/p022_filter_integers_proof_manual.v:
+  { rewrite Zlength_correct in PreH5. lia. }
+  assert (Hvals: (n < length values)%nat).
+  { rewrite Zlength_correct in PreH6. lia. }

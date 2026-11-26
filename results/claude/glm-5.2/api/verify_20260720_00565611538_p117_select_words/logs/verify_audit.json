@@ -1,0 +1,804 @@
+{
+  "ok": false,
+  "workspace": "/home/yangfp/CAV/2.0.3/CAV-bench/output/verify_20260720_00565611538_p117_select_words",
+  "case": "p117_select_words",
+  "inputs": {
+    "input_c": "/home/yangfp/CAV/2.0.3/CAV-bench/input/humaneval/p117_select_words.c",
+    "input_v": "/home/yangfp/CAV/2.0.3/CAV-bench/input/humaneval/p117_select_words.v",
+    "annotated_c": "/home/yangfp/CAV/2.0.3/CAV-bench/annotated/verify_20260720_00565611538_p117_select_words.c"
+  },
+  "summary": {
+    "findings": 78,
+    "errors": 78,
+    "warnings": 0,
+    "groups": {
+      "proof_bypass": 78
+    },
+    "categories": {
+      "proof_stub": 78
+    },
+    "ok": false
+  },
+  "findings": [
+    {
+      "case": "p117_select_words",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/2.0.3/CAV-bench/output/verify_20260720_00565611538_p117_select_words/coq/generated/p117_select_words_proof_manual.v",
+      "line": 371,
+      "snippet": "Proof. Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p117_select_words",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/2.0.3/CAV-bench/output/verify_20260720_00565611538_p117_select_words/coq/generated/p117_select_words_proof_manual.v",
+      "line": 374,
+      "snippet": "Proof. Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p117_select_words",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/2.0.3/CAV-bench/output/verify_20260720_00565611538_p117_select_words/coq/generated/p117_select_words_proof_manual.v",
+      "line": 377,
+      "snippet": "Proof. Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p117_select_words",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/2.0.3/CAV-bench/output/verify_20260720_00565611538_p117_select_words/coq/generated/p117_select_words_proof_manual.v",
+      "line": 396,
+      "snippet": "Proof. Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p117_select_words",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/2.0.3/CAV-bench/output/verify_20260720_00565611538_p117_select_words/coq/generated/p117_select_words_proof_manual.v",
+      "line": 399,
+      "snippet": "Proof. Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p117_select_words",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/2.0.3/CAV-bench/output/verify_20260720_00565611538_p117_select_words/coq/generated/p117_select_words_proof_manual.v",
+      "line": 402,
+      "snippet": "Proof. Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p117_select_words",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/2.0.3/CAV-bench/output/verify_20260720_00565611538_p117_select_words/coq/generated/p117_select_words_proof_manual.v",
+      "line": 405,
+      "snippet": "Proof. Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p117_select_words",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/2.0.3/CAV-bench/output/verify_20260720_00565611538_p117_select_words/coq/generated/p117_select_words_proof_manual.v",
+      "line": 408,
+      "snippet": "Proof. Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p117_select_words",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/2.0.3/CAV-bench/output/verify_20260720_00565611538_p117_select_words/coq/generated/p117_select_words_proof_manual.v",
+      "line": 411,
+      "snippet": "Proof. Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p117_select_words",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/2.0.3/CAV-bench/output/verify_20260720_00565611538_p117_select_words/coq/generated/p117_select_words_proof_manual.v",
+      "line": 414,
+      "snippet": "Proof. Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p117_select_words",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/2.0.3/CAV-bench/output/verify_20260720_00565611538_p117_select_words/coq/generated/p117_select_words_proof_manual.v",
+      "line": 417,
+      "snippet": "Proof. Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p117_select_words",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/2.0.3/CAV-bench/output/verify_20260720_00565611538_p117_select_words/coq/generated/p117_select_words_proof_manual.v",
+      "line": 420,
+      "snippet": "Proof. Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p117_select_words",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/2.0.3/CAV-bench/output/verify_20260720_00565611538_p117_select_words/coq/generated/p117_select_words_proof_manual.v",
+      "line": 423,
+      "snippet": "Proof. Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p117_select_words",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/2.0.3/CAV-bench/output/verify_20260720_00565611538_p117_select_words/coq/generated/p117_select_words_proof_manual.v",
+      "line": 426,
+      "snippet": "Proof. Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p117_select_words",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/2.0.3/CAV-bench/output/verify_20260720_00565611538_p117_select_words/coq/generated/p117_select_words_proof_manual.v",
+      "line": 429,
+      "snippet": "Proof. Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p117_select_words",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/2.0.3/CAV-bench/output/verify_20260720_00565611538_p117_select_words/coq/generated/p117_select_words_proof_manual.v",
+      "line": 432,
+      "snippet": "Proof. Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p117_select_words",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/2.0.3/CAV-bench/output/verify_20260720_00565611538_p117_select_words/coq/generated/p117_select_words_proof_manual.v",
+      "line": 435,
+      "snippet": "Proof. Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p117_select_words",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/2.0.3/CAV-bench/output/verify_20260720_00565611538_p117_select_words/coq/generated/p117_select_words_proof_manual.v",
+      "line": 438,
+      "snippet": "Proof. Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p117_select_words",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/2.0.3/CAV-bench/output/verify_20260720_00565611538_p117_select_words/coq/generated/p117_select_words_proof_manual.v",
+      "line": 441,
+      "snippet": "Proof. Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p117_select_words",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/2.0.3/CAV-bench/output/verify_20260720_00565611538_p117_select_words/coq/generated/p117_select_words_proof_manual.v",
+      "line": 444,
+      "snippet": "Proof. Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p117_select_words",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/2.0.3/CAV-bench/output/verify_20260720_00565611538_p117_select_words/coq/generated/p117_select_words_proof_manual.v",
+      "line": 447,
+      "snippet": "Proof. Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p117_select_words",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/2.0.3/CAV-bench/output/verify_20260720_00565611538_p117_select_words/coq/generated/p117_select_words_proof_manual.v",
+      "line": 450,
+      "snippet": "Proof. Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p117_select_words",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/2.0.3/CAV-bench/output/verify_20260720_00565611538_p117_select_words/coq/generated/p117_select_words_proof_manual.v",
+      "line": 453,
+      "snippet": "Proof. Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p117_select_words",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/2.0.3/CAV-bench/output/verify_20260720_00565611538_p117_select_words/coq/generated/p117_select_words_proof_manual.v",
+      "line": 456,
+      "snippet": "Proof. Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p117_select_words",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/2.0.3/CAV-bench/output/verify_20260720_00565611538_p117_select_words/coq/generated/p117_select_words_proof_manual.v",
+      "line": 459,
+      "snippet": "Proof. Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p117_select_words",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/2.0.3/CAV-bench/output/verify_20260720_00565611538_p117_select_words/coq/generated/p117_select_words_proof_manual.v",
+      "line": 462,
+      "snippet": "Proof. Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p117_select_words",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/2.0.3/CAV-bench/output/verify_20260720_00565611538_p117_select_words/coq/generated/p117_select_words_proof_manual.v",
+      "line": 465,
+      "snippet": "Proof. Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p117_select_words",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/2.0.3/CAV-bench/output/verify_20260720_00565611538_p117_select_words/coq/generated/p117_select_words_proof_manual.v",
+      "line": 468,
+      "snippet": "Proof. Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p117_select_words",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/2.0.3/CAV-bench/output/verify_20260720_00565611538_p117_select_words/coq/generated/p117_select_words_proof_manual.v",
+      "line": 471,
+      "snippet": "Proof. Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p117_select_words",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/2.0.3/CAV-bench/output/verify_20260720_00565611538_p117_select_words/coq/generated/p117_select_words_proof_manual.v",
+      "line": 474,
+      "snippet": "Proof. Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p117_select_words",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/2.0.3/CAV-bench/output/verify_20260720_00565611538_p117_select_words/coq/generated/p117_select_words_proof_manual.v",
+      "line": 477,
+      "snippet": "Proof. Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p117_select_words",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/2.0.3/CAV-bench/output/verify_20260720_00565611538_p117_select_words/coq/generated/p117_select_words_proof_manual.v",
+      "line": 480,
+      "snippet": "Proof. Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p117_select_words",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/2.0.3/CAV-bench/output/verify_20260720_00565611538_p117_select_words/coq/generated/p117_select_words_proof_manual.v",
+      "line": 483,
+      "snippet": "Proof. Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p117_select_words",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/2.0.3/CAV-bench/output/verify_20260720_00565611538_p117_select_words/coq/generated/p117_select_words_proof_manual.v",
+      "line": 486,
+      "snippet": "Proof. Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p117_select_words",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/2.0.3/CAV-bench/output/verify_20260720_00565611538_p117_select_words/coq/generated/p117_select_words_proof_manual.v",
+      "line": 489,
+      "snippet": "Proof. Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p117_select_words",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/2.0.3/CAV-bench/output/verify_20260720_00565611538_p117_select_words/coq/generated/p117_select_words_proof_manual.v",
+      "line": 492,
+      "snippet": "Proof. Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p117_select_words",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/2.0.3/CAV-bench/output/verify_20260720_00565611538_p117_select_words/coq/generated/p117_select_words_proof_manual.v",
+      "line": 495,
+      "snippet": "Proof. Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p117_select_words",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/2.0.3/CAV-bench/output/verify_20260720_00565611538_p117_select_words/coq/generated/p117_select_words_proof_manual.v",
+      "line": 498,
+      "snippet": "Proof. Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p117_select_words",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/2.0.3/CAV-bench/output/verify_20260720_00565611538_p117_select_words/coq/generated/p117_select_words_proof_manual.v",
+      "line": 501,
+      "snippet": "Proof. Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p117_select_words",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/2.0.3/CAV-bench/output/verify_20260720_00565611538_p117_select_words/coq/generated/p117_select_words_proof_manual.v",
+      "line": 504,
+      "snippet": "Proof. Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p117_select_words",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/2.0.3/CAV-bench/output/verify_20260720_00565611538_p117_select_words/coq/generated/p117_select_words_proof_manual.v",
+      "line": 507,
+      "snippet": "Proof. Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p117_select_words",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/2.0.3/CAV-bench/output/verify_20260720_00565611538_p117_select_words/coq/generated/p117_select_words_proof_manual.v",
+      "line": 510,
+      "snippet": "Proof. Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p117_select_words",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/2.0.3/CAV-bench/output/verify_20260720_00565611538_p117_select_words/coq/generated/p117_select_words_proof_manual.v",
+      "line": 513,
+      "snippet": "Proof. Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p117_select_words",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/2.0.3/CAV-bench/output/verify_20260720_00565611538_p117_select_words/coq/generated/p117_select_words_proof_manual.v",
+      "line": 516,
+      "snippet": "Proof. Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p117_select_words",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/2.0.3/CAV-bench/output/verify_20260720_00565611538_p117_select_words/coq/generated/p117_select_words_proof_manual.v",
+      "line": 519,
+      "snippet": "Proof. Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p117_select_words",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/2.0.3/CAV-bench/output/verify_20260720_00565611538_p117_select_words/coq/generated/p117_select_words_proof_manual.v",
+      "line": 522,
+      "snippet": "Proof. Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p117_select_words",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/2.0.3/CAV-bench/output/verify_20260720_00565611538_p117_select_words/coq/generated/p117_select_words_proof_manual.v",
+      "line": 525,
+      "snippet": "Proof. Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p117_select_words",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/2.0.3/CAV-bench/output/verify_20260720_00565611538_p117_select_words/coq/generated/p117_select_words_proof_manual.v",
+      "line": 528,
+      "snippet": "Proof. Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p117_select_words",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/2.0.3/CAV-bench/output/verify_20260720_00565611538_p117_select_words/coq/generated/p117_select_words_proof_manual.v",
+      "line": 531,
+      "snippet": "Proof. Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p117_select_words",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/2.0.3/CAV-bench/output/verify_20260720_00565611538_p117_select_words/coq/generated/p117_select_words_proof_manual.v",
+      "line": 534,
+      "snippet": "Proof. Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p117_select_words",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/2.0.3/CAV-bench/output/verify_20260720_00565611538_p117_select_words/coq/generated/p117_select_words_proof_manual.v",
+      "line": 537,
+      "snippet": "Proof. Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p117_select_words",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/2.0.3/CAV-bench/output/verify_20260720_00565611538_p117_select_words/coq/generated/p117_select_words_proof_manual.v",
+      "line": 540,
+      "snippet": "Proof. Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p117_select_words",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/2.0.3/CAV-bench/output/verify_20260720_00565611538_p117_select_words/coq/generated/p117_select_words_proof_manual.v",
+      "line": 543,
+      "snippet": "Proof. Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p117_select_words",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/2.0.3/CAV-bench/output/verify_20260720_00565611538_p117_select_words/coq/generated/p117_select_words_proof_manual.v",
+      "line": 546,
+      "snippet": "Proof. Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p117_select_words",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/2.0.3/CAV-bench/output/verify_20260720_00565611538_p117_select_words/coq/generated/p117_select_words_proof_manual.v",
+      "line": 549,
+      "snippet": "Proof. Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p117_select_words",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/2.0.3/CAV-bench/output/verify_20260720_00565611538_p117_select_words/coq/generated/p117_select_words_proof_manual.v",
+      "line": 552,
+      "snippet": "Proof. Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p117_select_words",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/2.0.3/CAV-bench/output/verify_20260720_00565611538_p117_select_words/coq/generated/p117_select_words_proof_manual.v",
+      "line": 555,
+      "snippet": "Proof. Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p117_select_words",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/2.0.3/CAV-bench/output/verify_20260720_00565611538_p117_select_words/coq/generated/p117_select_words_proof_manual.v",
+      "line": 558,
+      "snippet": "Proof. Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p117_select_words",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/2.0.3/CAV-bench/output/verify_20260720_00565611538_p117_select_words/coq/generated/p117_select_words_proof_manual.v",
+      "line": 561,
+      "snippet": "Proof. Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p117_select_words",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/2.0.3/CAV-bench/output/verify_20260720_00565611538_p117_select_words/coq/generated/p117_select_words_proof_manual.v",
+      "line": 564,
+      "snippet": "Proof. Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p117_select_words",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/2.0.3/CAV-bench/output/verify_20260720_00565611538_p117_select_words/coq/generated/p117_select_words_proof_manual.v",
+      "line": 567,
+      "snippet": "Proof. Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p117_select_words",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/2.0.3/CAV-bench/output/verify_20260720_00565611538_p117_select_words/coq/generated/p117_select_words_proof_manual.v",
+      "line": 570,
+      "snippet": "Proof. Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p117_select_words",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/2.0.3/CAV-bench/output/verify_20260720_00565611538_p117_select_words/coq/generated/p117_select_words_proof_manual.v",
+      "line": 573,
+      "snippet": "Proof. Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p117_select_words",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/2.0.3/CAV-bench/output/verify_20260720_00565611538_p117_select_words/coq/generated/p117_select_words_proof_manual.v",
+      "line": 576,
+      "snippet": "Proof. Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p117_select_words",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/2.0.3/CAV-bench/output/verify_20260720_00565611538_p117_select_words/coq/generated/p117_select_words_proof_manual.v",
+      "line": 579,
+      "snippet": "Proof. Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p117_select_words",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/2.0.3/CAV-bench/output/verify_20260720_00565611538_p117_select_words/coq/generated/p117_select_words_proof_manual.v",
+      "line": 582,
+      "snippet": "Proof. Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p117_select_words",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/2.0.3/CAV-bench/output/verify_20260720_00565611538_p117_select_words/coq/generated/p117_select_words_proof_manual.v",
+      "line": 585,
+      "snippet": "Proof. Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p117_select_words",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/2.0.3/CAV-bench/output/verify_20260720_00565611538_p117_select_words/coq/generated/p117_select_words_proof_manual.v",
+      "line": 588,
+      "snippet": "Proof. Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p117_select_words",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/2.0.3/CAV-bench/output/verify_20260720_00565611538_p117_select_words/coq/generated/p117_select_words_proof_manual.v",
+      "line": 591,
+      "snippet": "Proof. Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p117_select_words",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/2.0.3/CAV-bench/output/verify_20260720_00565611538_p117_select_words/coq/generated/p117_select_words_proof_manual.v",
+      "line": 594,
+      "snippet": "Proof. Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p117_select_words",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/2.0.3/CAV-bench/output/verify_20260720_00565611538_p117_select_words/coq/generated/p117_select_words_proof_manual.v",
+      "line": 597,
+      "snippet": "Proof. Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p117_select_words",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/2.0.3/CAV-bench/output/verify_20260720_00565611538_p117_select_words/coq/generated/p117_select_words_proof_manual.v",
+      "line": 600,
+      "snippet": "Proof. Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p117_select_words",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/2.0.3/CAV-bench/output/verify_20260720_00565611538_p117_select_words/coq/generated/p117_select_words_proof_manual.v",
+      "line": 603,
+      "snippet": "Proof. Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p117_select_words",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/2.0.3/CAV-bench/output/verify_20260720_00565611538_p117_select_words/coq/generated/p117_select_words_proof_manual.v",
+      "line": 606,
+      "snippet": "Proof. Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p117_select_words",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/2.0.3/CAV-bench/output/verify_20260720_00565611538_p117_select_words/coq/generated/p117_select_words_proof_manual.v",
+      "line": 609,
+      "snippet": "Proof. Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p117_select_words",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/2.0.3/CAV-bench/output/verify_20260720_00565611538_p117_select_words/coq/generated/p117_select_words_proof_manual.v",
+      "line": 612,
+      "snippet": "Proof. Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p117_select_words",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/2.0.3/CAV-bench/output/verify_20260720_00565611538_p117_select_words/coq/generated/p117_select_words_proof_manual.v",
+      "line": 615,
+      "snippet": "Proof. Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p117_select_words",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/2.0.3/CAV-bench/output/verify_20260720_00565611538_p117_select_words/coq/generated/p117_select_words_proof_manual.v",
+      "line": 618,
+      "snippet": "Proof. Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    }
+  ]
+}

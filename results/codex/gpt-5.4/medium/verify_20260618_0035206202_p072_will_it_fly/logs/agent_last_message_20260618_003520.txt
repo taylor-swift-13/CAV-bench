@@ -1,0 +1,5 @@
+Updated the case to a passing state. The C file now has a loop invariant plus supporting assertions for the palindrome prefix and prefix-sum facts, and [p072_will_it_fly_proof_manual.v](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260618_0035206202_p072_will_it_fly/p072_will_it_fly_proof_manual.v) contains the missing manual witness proofs for the remaining safety/entail/return obligations.
+
+Verification is clean end-to-end: `symexec` succeeds, `deps -> goal -> proof_auto -> proof_manual -> goal_check` compiles, and `bash SeparationLogic/examples/CAV/verify_20260618_0035206202_p072_will_it_fly/run_audit.sh` returns `0`. I also wrote [issues.md](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260618_0035206202_p072_will_it_fly/logs/issues.md) and [metrics.md](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260618_0035206202_p072_will_it_fly/logs/metrics.md), and cleaned the case-local temp/compile byproducts outside `logs`.
+
+Final Result: Success

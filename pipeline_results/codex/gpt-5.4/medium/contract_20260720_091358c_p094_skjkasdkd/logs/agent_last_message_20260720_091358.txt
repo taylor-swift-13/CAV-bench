@@ -1,0 +1,3 @@
+实现已经写到 [p094_skjkasdkd.c](/home/yangfp/CAV/main/CAV-bench/mid/humaneval/p094_skjkasdkd.c) 和 [p094_skjkasdkd.v](/home/yangfp/CAV/main/CAV-bench/mid/humaneval/p094_skjkasdkd.v)。C 侧合同把语义写成“返回列表中最大素数的十进制数位和”，并保持数组资源不变；`.v` 里提供了 definition-only 的 `is_prime`、`LargestPrimeValue` 和 `digit_sum`，避免用算法镜像承载规格。
+
+验证方面，`coqc ../mid/humaneval/p094_skjkasdkd.v` 通过，`gcc -fsyntax-only ../mid/humaneval/p094_skjkasdkd.c` 通过。官方 `check_spec_wellformed` 没有作为可执行命令出现在当前环境的 `PATH` 里，所以我没法把这轮标成完整 success；这个状态已经记录到 [issues.md](/home/yangfp/CAV/main/CAV-bench/pipeline_results/codex/gpt-5.4/medium/contract_20260720_091358c_p094_skjkasdkd/logs/issues.md) 和 [metrics.md](/home/yangfp/CAV/main/CAV-bench/pipeline_results/codex/gpt-5.4/medium/contract_20260720_091358c_p094_skjkasdkd/logs/metrics.md) 了。

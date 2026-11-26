@@ -1,0 +1,12 @@
+Implemented the case verification in the active QCP mirror.
+
+Updated [p138_is_equal_to_sum_even_proof_manual.v](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260625_11394020423_p138_is_equal_to_sum_even/p138_is_equal_to_sum_even_proof_manual.v:23) by replacing all three manual `Admitted` return witnesses with real proofs. The C executable and function contract are preserved.
+
+Verified:
+- `symexec` reaches the end of `p138_is_equal_to_sum_even`
+- `coqc` passes in order for deps, goal, proof_auto, proof_manual, and goal_check
+- `proof_manual.v` has no `Admitted` or `Axiom`
+- case-local `.tmp` scratch and `.aux` files were cleaned
+- wrote [issues.md](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260625_11394020423_p138_is_equal_to_sum_even/logs/issues.md) and [metrics.md](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260625_11394020423_p138_is_equal_to_sum_even/logs/metrics.md)
+
+Final Result: Success

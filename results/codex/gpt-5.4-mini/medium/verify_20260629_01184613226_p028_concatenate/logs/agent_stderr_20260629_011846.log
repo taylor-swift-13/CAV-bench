@@ -1,0 +1,26 @@
+2026-06-28T17:28:01.999041Z ERROR codex_core::tools::router: error=apply_patch verification failed: Failed to find expected lines in /home/yangfp/CAV/DLC/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260629_01184613226_p028_concatenate/verify_20260629_01184613226_p028_concatenate.c:
+          problem_28_pre_z(rows) &&
+          total == total &&
+          out == out &&
+          k == k &&
+          CharArray::undef_full(out, total) &&
+          CharPtrArray2::full(strings, strings_size, rows)
+2026-06-28T17:34:16.848773Z ERROR codex_core::tools::router: error=apply_patch verification failed: Failed to find expected lines in /home/yangfp/CAV/DLC/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260629_01184613226_p028_concatenate/verify_20260629_01184613226_p028_concatenate.c:
+        /*@ Assert
+              0 <= i && i < strings_size &&
+              strings == strings@pre &&
+              strings_size == strings_size@pre &&
+              cur == cur &&
+              len == row_len_z_28(Znth(i, rows, nil)) &&
+              0 <= len && len < INT_MAX &&
+              rows_well_formed_28(rows, strings_size) &&
+              problem_28_pre_z(rows) &&
+              all_ascii(row_payload_z_28(Znth(i, rows, nil))) &&
+              Zlength(row_payload_z_28(Znth(i, rows, nil))) == len &&
+              store_string(cur, row_payload_z_28(Znth(i, rows, nil))) &&
+              0 <= k && 0 <= len && k + len <= total &&
+              CharArray::undef_full(out + k, len) &&
+              CharArray::full(cur, len, row_payload_z_28(Znth(i, rows, nil))) &&
+              CharArray::undef_seg(out, k, total) &&
+              CharPtrArray2::full(strings, strings_size, rows)
+        */

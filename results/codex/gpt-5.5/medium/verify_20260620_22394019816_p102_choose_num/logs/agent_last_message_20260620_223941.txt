@@ -1,0 +1,17 @@
+Final Result: Success
+
+Completed the QCP case in the active mirror. The five manual return witnesses in `p102_choose_num_proof_manual.v` are now real Rocq proofs, with no added helpers, axioms, definitions, or admits.
+
+Final-check sequence passed:
+
+- `symexec` reached end of `p102_choose_num`
+- `coqc deps/p102_choose_num.v`
+- `coqc p102_choose_num_goal.v`
+- `coqc p102_choose_num_proof_auto.v`
+- `coqc p102_choose_num_proof_manual.v`
+- `coqc p102_choose_num_goal_check.v`
+
+Wrote the required logs:
+
+- `logs/issues.md`
+- `logs/metrics.md`

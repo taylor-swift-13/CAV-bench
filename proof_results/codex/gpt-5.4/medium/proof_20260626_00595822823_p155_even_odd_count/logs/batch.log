@@ -1,0 +1,17 @@
+[codex-54-medium] START_PROOF_ONLY p155_even_odd_count ts=20260626_00595822823 annotated=/home/yangfp/CAV/C/CAV/annotated_input/humaneval/p155_even_odd_count.c
+[proof] workspace=/home/yangfp/CAV/C/CAV/output/proof_20260626_00595822823_p155_even_odd_count
+[proof] input_c=/home/yangfp/CAV/C/CAV/annotated_input/humaneval/p155_even_odd_count.c
+[proof] annotated_input_c=/home/yangfp/CAV/C/CAV/annotated_input/humaneval/p155_even_odd_count.c
+[proof] function_name=p155_even_odd_count
+[proof] qcp_agent_c=/home/yangfp/CAV/C/CAV/QualifiedCProgramming/QCP_examples/CAV/proof_20260626_00595822823_p155_even_odd_count/proof_20260626_00595822823_p155_even_odd_count.c
+[proof] agent=codex
+[proof] model=gpt-5.4
+[proof] reasoning_effort=medium
+[proof] agent_exec_completed exit_code=0
+[proof] annotated_collection=collected QCP annotated C: /home/yangfp/CAV/C/CAV/annotated/proof_20260626_00595822823_p155_even_odd_count.c <- /home/yangfp/CAV/C/CAV/QualifiedCProgramming/QCP_examples/CAV/proof_20260626_00595822823_p155_even_odd_count/proof_20260626_00595822823_p155_even_odd_count.c
+[proof] log_collection count=0
+[proof] artifact_collection count=4
+[proof] proof_incomplete detail=proof_audit_failed:/home/yangfp/CAV/C/CAV/output/proof_20260626_00595822823_p155_even_odd_count/logs/audit_check_coqc.log
+[proof] cleaned_compile_artifacts count=0
+/home/yangfp/CAV/C/CAV/output/proof_20260626_00595822823_p155_even_odd_count
+[codex-54-medium] RUN_DONE p155_even_odd_count rc=1 workspace=output/proof_20260626_00595822823_p155_even_odd_count

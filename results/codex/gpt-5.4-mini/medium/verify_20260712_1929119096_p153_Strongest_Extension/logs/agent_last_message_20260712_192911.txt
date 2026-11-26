@@ -1,0 +1,12 @@
+Symexec is still blocked on the second `memcpy` precondition in [`verify_20260712_1929119096_p153_Strongest_Extension.c`](/home/yangfp/CAV/DLC/CAV-bench/QualifiedCProgramming/QCP_examples/CAV/verify_20260712_1929119096_p153_Strongest_Extension/verify_20260712_1929119096_p153_Strongest_Extension.c#L554), so the mirror is not ready for Coq compilation or final-check.
+
+I wrote the audit logs to:
+- [`issues.md`](/home/yangfp/CAV/DLC/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260712_1929119096_p153_Strongest_Extension/logs/issues.md)
+- [`metrics.md`](/home/yangfp/CAV/DLC/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260712_1929119096_p153_Strongest_Extension/logs/metrics.md)
+
+Current status:
+- Symexec: failing
+- Coqc: not run
+- Final-check: not run
+
+The remaining work is to realign the `Strongest_Extension` tail annotation with the proven `memcpy` precondition shape.

@@ -1,0 +1,5 @@
+[p041_car_race_collision_proof_manual.v](/home/yangfp/CAV/DLC/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260710_01023922919_p041_car_race_collision/p041_car_race_collision_proof_manual.v:24) is now fully proved. I did not change the staged C file; symexec succeeded as-is, and the remaining manual work was the arithmetic/spec bridge for the return witness plus the trivial safety witness cleanup.
+
+The exact runner compile boundary passed sequentially: `deps -> goal -> proof_auto -> proof_manual -> goal_check`. I also checked that `proof_manual.v` has no `Admitted`/extra `Axiom`, found no forbidden lemma hits, removed the case `.aux` files, and wrote [issues.md](/home/yangfp/CAV/DLC/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260710_01023922919_p041_car_race_collision/logs/issues.md:1) and [metrics.md](/home/yangfp/CAV/DLC/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260710_01023922919_p041_car_race_collision/logs/metrics.md:1).
+
+Final Result: Success

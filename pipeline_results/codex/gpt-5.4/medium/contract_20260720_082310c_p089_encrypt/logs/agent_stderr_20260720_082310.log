@@ -1,0 +1,8 @@
+2026-07-20T00:23:13.875106Z ERROR codex_models_manager::cache: failed to load models cache: missing field `supports_reasoning_summaries` at line 86 column 5
+2026-07-20T00:25:03.412567Z ERROR codex_models_manager::manager: failed to renew cache TTL: missing field `supports_reasoning_summaries` at line 86 column 5
+2026-07-20T00:25:09.917386Z ERROR codex_models_manager::manager: failed to renew cache TTL: missing field `supports_reasoning_summaries` at line 86 column 5
+2026-07-20T00:25:21.964925Z ERROR codex_models_manager::manager: failed to renew cache TTL: missing field `supports_reasoning_summaries` at line 86 column 5
+2026-07-20T00:25:36.749853Z ERROR codex_core::tools::router: error=exec_command failed for `/bin/bash -lc 'rm -f ../mid/humaneval/p089_encrypt.vo ../mid/humaneval/p089_encrypt.glob ../mid/humaneval/p089_encrypt.vok ../mid/humaneval/p089_encrypt.vos ../mid/humaneval/.p089_encrypt.aux'`: CreateProcess { message: "Rejected(\"`/bin/bash -lc 'rm -f ../mid/humaneval/p089_encrypt.vo ../mid/humaneval/p089_encrypt.glob ../mid/humaneval/p089_encrypt.vok ../mid/humaneval/p089_encrypt.vos ../mid/humaneval/.p089_encrypt.aux'` rejected: rm -f style commands are not permitted. Use a safer approach\")" }
+2026-07-20T00:25:36.786454Z ERROR codex_models_manager::manager: failed to renew cache TTL: missing field `supports_reasoning_summaries` at line 86 column 5
+2026-07-20T00:25:51.942676Z ERROR codex_models_manager::manager: failed to renew cache TTL: missing field `supports_reasoning_summaries` at line 86 column 5
+2026-07-20T00:25:59.955904Z ERROR codex_models_manager::manager: failed to renew cache TTL: missing field `supports_reasoning_summaries` at line 86 column 5

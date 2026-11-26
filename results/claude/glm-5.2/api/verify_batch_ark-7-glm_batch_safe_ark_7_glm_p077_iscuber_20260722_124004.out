@@ -1,0 +1,4 @@
+[ark-7-glm] START p077_iscuber ts=20260722_12400426794
+[ark-7-glm] RUN_DONE p077_iscuber rc=1 workspace=output/verify_20260722_12400426794_p077_iscuber
+[ark-7-glm] COPIED p077_iscuber -> /home/yangfp/CAV/2.0.4/CAV-bench/results/claude/glm-5.2/api/verify_20260722_12400426794_p077_iscuber
+[ark-7-glm] DONE p077_iscuber rc=1 workspace=output/verify_20260722_12400426794_p077_iscuber

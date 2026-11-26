@@ -1,0 +1,10 @@
+Final Result: Success
+
+Completed the case in the active QCP mirror. Symexec reaches the end, and the ordered Coq checks passed for:
+
+- `p011_string_xor_goal.v`
+- `p011_string_xor_proof_auto.v`
+- `p011_string_xor_proof_manual.v`
+- `p011_string_xor_goal_check.v`
+
+I also wrote `logs/issues.md` and `logs/metrics.md`. Manual proof audit is clean: no `Admitted`, no extra `Axiom`, and no forbidden top-level definitions in `p011_string_xor_proof_manual.v`. Normal scratch/build artifacts were cleaned; only busy sandbox mount points under `logs/.tmp` could not be removed from inside this session.

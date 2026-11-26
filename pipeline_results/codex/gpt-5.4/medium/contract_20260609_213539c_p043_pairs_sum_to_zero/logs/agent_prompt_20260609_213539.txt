@@ -1,0 +1,8 @@
+Follow this skill as the complete workflow: /home/yangfp/CAV/C/CAV/skills/contract/SKILL.md
+
+Inputs:
+- Raw markdown: `/home/yangfp/CAV/C/CAV/raw/humaneval/p043_pairs_sum_to_zero.md`
+- Target function: `p043_pairs_sum_to_zero`
+- Workspace: `/home/yangfp/CAV/C/CAV/pipeline_results/codex/gpt-5.4/medium/contract_20260609_213539c_p043_pairs_sum_to_zero`
+- Output C: `/home/yangfp/CAV/C/CAV/mid/humaneval/p043_pairs_sum_to_zero.c`
+- Optional output V: `/home/yangfp/CAV/C/CAV/mid/humaneval/p043_pairs_sum_to_zero.v`

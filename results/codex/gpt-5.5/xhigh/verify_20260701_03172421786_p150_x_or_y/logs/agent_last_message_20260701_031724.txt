@@ -1,0 +1,14 @@
+Implemented the verification in the active QCP mirror.
+
+Updated:
+- [verify_20260701_03172421786_p150_x_or_y.c](/home/yangfp/CAV/C/CAV-bench/QualifiedCProgramming/QCP_examples/CAV/verify_20260701_03172421786_p150_x_or_y/verify_20260701_03172421786_p150_x_or_y.c)
+- [p150_x_or_y_proof_manual.v](/home/yangfp/CAV/C/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260701_03172421786_p150_x_or_y/p150_x_or_y_proof_manual.v)
+- [issues.md](/home/yangfp/CAV/C/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260701_03172421786_p150_x_or_y/logs/issues.md)
+- [metrics.md](/home/yangfp/CAV/C/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260701_03172421786_p150_x_or_y/logs/metrics.md)
+
+Verified:
+- Formal symexec succeeded.
+- Ordered `coqc` sequence succeeded for deps, goal, proof_auto, proof_manual, and goal_check.
+- `p150_x_or_y_proof_manual.v` has no `Admitted.` or `Axiom`, and only the expected witness lemmas.
+
+Final Result: Success

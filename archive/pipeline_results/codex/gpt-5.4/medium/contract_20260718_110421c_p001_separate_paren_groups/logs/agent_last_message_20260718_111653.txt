@@ -1,0 +1,8 @@
+Updated [p001_separate_paren_groups.c](../mid/humaneval/p001_separate_paren_groups.c) so the contract no longer repeats the three earlier wellformed failures: the `Extern Coq` declarations are now one-per-comment, headers stay QCP-compatible bare includes, and the postcondition no longer places `__return.data` directly inside `CharPtrArray2::full`. The companion [p001_separate_paren_groups.v](../mid/humaneval/p001_separate_paren_groups.v) was left definition-only, and I updated the workspace logs in [issues.md](../output/contract_20260718_110421c_p001_separate_paren_groups/logs/issues.md) and [metrics.md](../output/contract_20260718_110421c_p001_separate_paren_groups/logs/metrics.md).
+
+What I could verify locally:
+- `cc -fsyntax-only ../mid/humaneval/p001_separate_paren_groups.c -IQCP_examples/QCP_demos_LLM` passed.
+- `coqc ../mid/humaneval/p001_separate_paren_groups.v` passed.
+
+What I could not verify:
+- `check_spec_wellformed` is still not available in this shell (`command -v check_spec_wellformed` failed), so I cannot truthfully claim the QCP wellformed gate passed in this environment.

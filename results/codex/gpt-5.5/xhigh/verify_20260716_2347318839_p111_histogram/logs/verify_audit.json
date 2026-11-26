@@ -1,0 +1,354 @@
+{
+  "ok": false,
+  "workspace": "/home/yangfp/CAV/2.0.4/CAV-bench/output/verify_20260716_2347318839_p111_histogram",
+  "case": "p111_histogram",
+  "inputs": {
+    "input_c": "/home/yangfp/CAV/2.0.4/CAV-bench/input/humaneval/p111_histogram.c",
+    "input_v": "/home/yangfp/CAV/2.0.4/CAV-bench/input/humaneval/p111_histogram.v",
+    "annotated_c": "/home/yangfp/CAV/2.0.4/CAV-bench/annotated/verify_20260716_2347318839_p111_histogram.c"
+  },
+  "summary": {
+    "findings": 33,
+    "errors": 33,
+    "warnings": 0,
+    "groups": {
+      "proof_bypass": 33
+    },
+    "categories": {
+      "proof_stub": 33
+    },
+    "ok": false
+  },
+  "findings": [
+    {
+      "case": "p111_histogram",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/2.0.4/CAV-bench/output/verify_20260716_2347318839_p111_histogram/coq/generated/p111_histogram_proof_manual.v",
+      "line": 1246,
+      "snippet": "Proof. Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p111_histogram",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/2.0.4/CAV-bench/output/verify_20260716_2347318839_p111_histogram/coq/generated/p111_histogram_proof_manual.v",
+      "line": 1249,
+      "snippet": "Proof. Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p111_histogram",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/2.0.4/CAV-bench/output/verify_20260716_2347318839_p111_histogram/coq/generated/p111_histogram_proof_manual.v",
+      "line": 1263,
+      "snippet": "Proof. Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p111_histogram",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/2.0.4/CAV-bench/output/verify_20260716_2347318839_p111_histogram/coq/generated/p111_histogram_proof_manual.v",
+      "line": 1266,
+      "snippet": "Proof. Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p111_histogram",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/2.0.4/CAV-bench/output/verify_20260716_2347318839_p111_histogram/coq/generated/p111_histogram_proof_manual.v",
+      "line": 1284,
+      "snippet": "Proof. Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p111_histogram",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/2.0.4/CAV-bench/output/verify_20260716_2347318839_p111_histogram/coq/generated/p111_histogram_proof_manual.v",
+      "line": 1287,
+      "snippet": "Proof. Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p111_histogram",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/2.0.4/CAV-bench/output/verify_20260716_2347318839_p111_histogram/coq/generated/p111_histogram_proof_manual.v",
+      "line": 1308,
+      "snippet": "Proof. Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p111_histogram",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/2.0.4/CAV-bench/output/verify_20260716_2347318839_p111_histogram/coq/generated/p111_histogram_proof_manual.v",
+      "line": 1311,
+      "snippet": "Proof. Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p111_histogram",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/2.0.4/CAV-bench/output/verify_20260716_2347318839_p111_histogram/coq/generated/p111_histogram_proof_manual.v",
+      "line": 1314,
+      "snippet": "Proof. Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p111_histogram",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/2.0.4/CAV-bench/output/verify_20260716_2347318839_p111_histogram/coq/generated/p111_histogram_proof_manual.v",
+      "line": 1317,
+      "snippet": "Proof. Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p111_histogram",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/2.0.4/CAV-bench/output/verify_20260716_2347318839_p111_histogram/coq/generated/p111_histogram_proof_manual.v",
+      "line": 1369,
+      "snippet": "Proof. Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p111_histogram",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/2.0.4/CAV-bench/output/verify_20260716_2347318839_p111_histogram/coq/generated/p111_histogram_proof_manual.v",
+      "line": 1372,
+      "snippet": "Proof. Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p111_histogram",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/2.0.4/CAV-bench/output/verify_20260716_2347318839_p111_histogram/coq/generated/p111_histogram_proof_manual.v",
+      "line": 1375,
+      "snippet": "Proof. Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p111_histogram",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/2.0.4/CAV-bench/output/verify_20260716_2347318839_p111_histogram/coq/generated/p111_histogram_proof_manual.v",
+      "line": 1446,
+      "snippet": "Proof. Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p111_histogram",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/2.0.4/CAV-bench/output/verify_20260716_2347318839_p111_histogram/coq/generated/p111_histogram_proof_manual.v",
+      "line": 1449,
+      "snippet": "Proof. Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p111_histogram",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/2.0.4/CAV-bench/output/verify_20260716_2347318839_p111_histogram/coq/generated/p111_histogram_proof_manual.v",
+      "line": 1452,
+      "snippet": "Proof. Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p111_histogram",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/2.0.4/CAV-bench/output/verify_20260716_2347318839_p111_histogram/coq/generated/p111_histogram_proof_manual.v",
+      "line": 1473,
+      "snippet": "Proof. Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p111_histogram",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/2.0.4/CAV-bench/output/verify_20260716_2347318839_p111_histogram/coq/generated/p111_histogram_proof_manual.v",
+      "line": 1476,
+      "snippet": "Proof. Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p111_histogram",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/2.0.4/CAV-bench/output/verify_20260716_2347318839_p111_histogram/coq/generated/p111_histogram_proof_manual.v",
+      "line": 1479,
+      "snippet": "Proof. Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p111_histogram",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/2.0.4/CAV-bench/output/verify_20260716_2347318839_p111_histogram/coq/generated/p111_histogram_proof_manual.v",
+      "line": 1500,
+      "snippet": "Proof. Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p111_histogram",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/2.0.4/CAV-bench/output/verify_20260716_2347318839_p111_histogram/coq/generated/p111_histogram_proof_manual.v",
+      "line": 1503,
+      "snippet": "Proof. Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p111_histogram",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/2.0.4/CAV-bench/output/verify_20260716_2347318839_p111_histogram/coq/generated/p111_histogram_proof_manual.v",
+      "line": 1506,
+      "snippet": "Proof. Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p111_histogram",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/2.0.4/CAV-bench/output/verify_20260716_2347318839_p111_histogram/coq/generated/p111_histogram_proof_manual.v",
+      "line": 1509,
+      "snippet": "Proof. Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p111_histogram",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/2.0.4/CAV-bench/output/verify_20260716_2347318839_p111_histogram/coq/generated/p111_histogram_proof_manual.v",
+      "line": 1538,
+      "snippet": "Proof. Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p111_histogram",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/2.0.4/CAV-bench/output/verify_20260716_2347318839_p111_histogram/coq/generated/p111_histogram_proof_manual.v",
+      "line": 1541,
+      "snippet": "Proof. Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p111_histogram",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/2.0.4/CAV-bench/output/verify_20260716_2347318839_p111_histogram/coq/generated/p111_histogram_proof_manual.v",
+      "line": 1544,
+      "snippet": "Proof. Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p111_histogram",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/2.0.4/CAV-bench/output/verify_20260716_2347318839_p111_histogram/coq/generated/p111_histogram_proof_manual.v",
+      "line": 1547,
+      "snippet": "Proof. Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p111_histogram",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/2.0.4/CAV-bench/output/verify_20260716_2347318839_p111_histogram/coq/generated/p111_histogram_proof_manual.v",
+      "line": 1550,
+      "snippet": "Proof. Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p111_histogram",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/2.0.4/CAV-bench/output/verify_20260716_2347318839_p111_histogram/coq/generated/p111_histogram_proof_manual.v",
+      "line": 1609,
+      "snippet": "Proof. Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p111_histogram",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/2.0.4/CAV-bench/output/verify_20260716_2347318839_p111_histogram/coq/generated/p111_histogram_proof_manual.v",
+      "line": 1633,
+      "snippet": "Proof. Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p111_histogram",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/2.0.4/CAV-bench/output/verify_20260716_2347318839_p111_histogram/coq/generated/p111_histogram_proof_manual.v",
+      "line": 1656,
+      "snippet": "Proof. Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p111_histogram",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/2.0.4/CAV-bench/output/verify_20260716_2347318839_p111_histogram/coq/generated/p111_histogram_proof_manual.v",
+      "line": 1659,
+      "snippet": "Proof. Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p111_histogram",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/2.0.4/CAV-bench/output/verify_20260716_2347318839_p111_histogram/coq/generated/p111_histogram_proof_manual.v",
+      "line": 1662,
+      "snippet": "Proof. Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    }
+  ]
+}

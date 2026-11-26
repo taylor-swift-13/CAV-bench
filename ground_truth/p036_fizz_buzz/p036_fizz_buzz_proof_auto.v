@@ -21,88 +21,89 @@ Require Import p036_fizz_buzz.
 Local Open Scope sac.
 
 Lemma proof_of_fizz_buzz_safety_wit_1 : fizz_buzz_safety_wit_1.
-Proof. Admitted.
+Proof. Admitted. 
 
 Lemma proof_of_fizz_buzz_safety_wit_2 : fizz_buzz_safety_wit_2.
-Proof. Admitted.
+Proof. Admitted. 
 
 Lemma proof_of_fizz_buzz_safety_wit_3 : fizz_buzz_safety_wit_3.
-Proof. Admitted.
+Proof. Admitted. 
 
 Lemma proof_of_fizz_buzz_safety_wit_4 : fizz_buzz_safety_wit_4.
-Proof. Admitted.
+Proof. Admitted. 
 
 Lemma proof_of_fizz_buzz_safety_wit_5 : fizz_buzz_safety_wit_5.
-Proof. Admitted.
+Proof. Admitted. 
 
 Lemma proof_of_fizz_buzz_safety_wit_6 : fizz_buzz_safety_wit_6.
-Proof. Admitted.
+Proof. Admitted. 
 
 Lemma proof_of_fizz_buzz_safety_wit_7 : fizz_buzz_safety_wit_7.
-Proof. Admitted.
+Proof. Admitted. 
 
 Lemma proof_of_fizz_buzz_safety_wit_8 : fizz_buzz_safety_wit_8.
-Proof. Admitted.
+Proof. Admitted. 
 
 Lemma proof_of_fizz_buzz_safety_wit_9 : fizz_buzz_safety_wit_9.
-Proof. Admitted.
+Proof. Admitted. 
 
 Lemma proof_of_fizz_buzz_safety_wit_11 : fizz_buzz_safety_wit_11.
-Proof. Admitted.
+Proof. Admitted. 
 
 Lemma proof_of_fizz_buzz_safety_wit_12 : fizz_buzz_safety_wit_12.
-Proof. Admitted.
+Proof. Admitted. 
 
 Lemma proof_of_fizz_buzz_safety_wit_13 : fizz_buzz_safety_wit_13.
-Proof. Admitted.
+Proof. Admitted. 
 
 Lemma proof_of_fizz_buzz_safety_wit_14 : fizz_buzz_safety_wit_14.
-Proof. Admitted.
+Proof. Admitted. 
 
 Lemma proof_of_fizz_buzz_safety_wit_15 : fizz_buzz_safety_wit_15.
-Proof. Admitted.
+Proof. Admitted. 
 
 Lemma proof_of_fizz_buzz_safety_wit_16 : fizz_buzz_safety_wit_16.
-Proof. Admitted.
+Proof. Admitted. 
 
 Lemma proof_of_fizz_buzz_safety_wit_17 : fizz_buzz_safety_wit_17.
-Proof. Admitted.
+Proof. Admitted. 
 
 Lemma proof_of_fizz_buzz_safety_wit_18 : fizz_buzz_safety_wit_18.
-Proof. Admitted.
+Proof. Admitted. 
 
 Lemma proof_of_fizz_buzz_safety_wit_19 : fizz_buzz_safety_wit_19.
-Proof. Admitted.
+Proof. Admitted. 
 
 Lemma proof_of_fizz_buzz_safety_wit_20 : fizz_buzz_safety_wit_20.
-Proof. Admitted.
+Proof. Admitted. 
 
 Lemma proof_of_fizz_buzz_safety_wit_21 : fizz_buzz_safety_wit_21.
-Proof. Admitted.
+Proof. Admitted. 
 
 Lemma proof_of_fizz_buzz_safety_wit_22 : fizz_buzz_safety_wit_22.
-Proof. Admitted.
+Proof. Admitted. 
 
 Lemma proof_of_fizz_buzz_safety_wit_24 : fizz_buzz_safety_wit_24.
-Proof. Admitted.
+Proof. Admitted. 
 
 Lemma proof_of_fizz_buzz_safety_wit_25 : fizz_buzz_safety_wit_25.
-Proof. Admitted.
+Proof. Admitted. 
 
 Lemma proof_of_fizz_buzz_safety_wit_26 : fizz_buzz_safety_wit_26.
-Proof. Admitted.
+Proof. Admitted. 
 
 Lemma proof_of_fizz_buzz_safety_wit_27 : fizz_buzz_safety_wit_27.
-Proof. Admitted.
+Proof. Admitted. 
 
 Lemma proof_of_fizz_buzz_safety_wit_28 : fizz_buzz_safety_wit_28.
-Proof. Admitted.
+Proof. Admitted. 
 
 Lemma proof_of_fizz_buzz_safety_wit_29 : fizz_buzz_safety_wit_29.
-Proof. Admitted.
+Proof. Admitted. 
 
 Lemma proof_of_fizz_buzz_safety_wit_30 : fizz_buzz_safety_wit_30.
-Proof. Admitted.
+Proof. Admitted. 
 
 Lemma proof_of_fizz_buzz_safety_wit_31 : fizz_buzz_safety_wit_31.
-Proof. Admitted.
+Proof. Admitted. 
+

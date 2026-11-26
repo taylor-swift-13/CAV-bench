@@ -1,0 +1,22 @@
+当前 case 没完成 runner-acceptance。
+
+已完成的部分：
+- 修了 active C 的 annotation，`symexec` 现在能跑到文件尾。
+- 补了缺失的 active mirror `string.strategies`。
+- 开始搭 `p012_longest_proof_manual.v`，并补了 `spec/12.v` 的 contract stub。
+
+当前阻塞不在 C annotation，而在 runner staging / Coq 边界：
+- exact `coqc` 依赖链缺少可直接解析的 `spec/12.v` 与 `SimpleC.StdLib.string_lib` load-path 支撑。
+- 我在本地继续对齐 stub spec 时，`deps/p012_longest.v` 仍然还没编译过，因此还没能进入稳定的 `goal/proof_manual/goal_check` 完整闭环。
+- 所以不能写 `Final Result: Success`，也不能把它归类成 `contract_program_mismatch_blocker`。
+
+本轮实际改动在：
+- [verify_20260626_15464913889_p012_longest.c](/home/yangfp/CAV/DLC/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260626_15464913889_p012_longest/verify_20260626_15464913889_p012_longest.c)
+- [string.strategies](/home/yangfp/CAV/DLC/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260626_15464913889_p012_longest/string.strategies)
+- [p012_longest_proof_manual.v](/home/yangfp/CAV/DLC/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260626_15464913889_p012_longest/p012_longest_proof_manual.v)
+- [spec/12.v](/home/yangfp/CAV/DLC/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260626_15464913889_p012_longest/spec/12.v)
+
+如果继续下一轮，优先级应是：
+1. 先把 `deps/p012_longest.v` 在 runner 使用的那组 load-path 下编译通。
+2. 再据此修 `proof_manual.v` 的剩余 witness proof。
+3. 最后跑完整 `goal -> proof_auto -> proof_manual -> goal_check`。

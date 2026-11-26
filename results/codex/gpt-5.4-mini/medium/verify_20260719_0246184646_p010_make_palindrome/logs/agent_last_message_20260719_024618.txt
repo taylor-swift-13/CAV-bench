@@ -1,0 +1,15 @@
+Blocked on `proof_of_is_pal_suffix_entail_wit_3`.
+
+What is done:
+- `p010_make_palindrome_proof_manual.v` now contains a valid proof of `proof_of_is_pal_suffix_entail_wit_2`.
+- That lemma compiles.
+- The generated scratch probe confirmed the remaining missing obligation is `is_pal_suffix_entail_wit_3`, which `goal_check` expects.
+
+Current blocker:
+- I have not yet found a non-axiomatic Coq proof for `wit_3`.
+- `goal_check` still fails because `proof_of_is_pal_suffix_entail_wit_3` is missing.
+
+I also left temporary probe files under:
+- `SeparationLogic/examples/CAV/verify_20260719_0246184646_p010_make_palindrome/logs/.tmp/`
+
+If you want, I can keep going on `wit_3` from the current scratch state, but I’m not claiming completion yet.

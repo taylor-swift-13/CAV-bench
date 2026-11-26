@@ -1,0 +1,5 @@
+Completed the proof stage for [`p146_specialFilter_proof_manual.v`](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/proof_20260626_06415827717_p146_specialFilter/p146_specialFilter_proof_manual.v). I ran symexec exactly once, proved the generated manual obligations, and then completed the compile/audit sequence: `deps`, `goal`, `proof_auto`, `proof_manual`, `goal_check`, and `run_audit.sh` all passed. No `Admitted` or extra `Axiom` remain in the case proof/manual path.
+
+I also wrote the required persistent logs to [`logs/issues.md`](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/proof_20260626_06415827717_p146_specialFilter/logs/issues.md) and [`logs/metrics.md`](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/proof_20260626_06415827717_p146_specialFilter/logs/metrics.md). Case-local `.aux` files were removed. The only residual temporary path is `logs/.tmp`, which is a tool-runner sandbox mount artifact that stayed busy/read-only during this session; it is documented in `issues.md`.
+
+Final Result: Success

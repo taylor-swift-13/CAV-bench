@@ -34,6 +34,12 @@ Constraints:
     * grid{i}{j} -> 0 | 1
     * 1 <= capacity <= 10
 
+## Stub Function Specifications
+
+Contract stage must preserve every helper/external function called by the reference implementation as an explicit stub with a function contract. Implement logical meaning with definition-only Coq in the companion `.v`. Do not use `Axiom`, `Parameter`, `Hypothesis`, `Admitted`, or proof-only assumptions for stub semantics.
+
+No helper or external functions are called by this reference implementation, so no additional stub contracts are required.
+
 ## Reference Implementation
 
 ```c

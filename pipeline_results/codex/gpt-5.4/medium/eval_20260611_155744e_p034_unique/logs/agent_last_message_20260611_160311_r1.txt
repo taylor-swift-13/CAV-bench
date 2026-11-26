@@ -1,0 +1,9 @@
+已按你限定的读取范围完成 eval，并把结果写到：
+
+- `../output/eval_20260611_155744e_p034_unique/logs/issues.md`
+- `../output/eval_20260611_155744e_p034_unique/logs/metrics.md`
+- `../output/eval_20260611_155744e_p034_unique/logs/final_result.md`
+
+结论是 `Spec verdict: Correct`、`Judge verdict: Pass`、`Final Result: Success`。
+
+判断依据是：`p034_unique_spec` 在 companion `.v` 中有明确数学定义，直接刻画了升序、去重、以及与输入元素集合完全等价的语义；没有依赖算法镜像式谓词，函数 contract 对目标行为的表达是完整的。

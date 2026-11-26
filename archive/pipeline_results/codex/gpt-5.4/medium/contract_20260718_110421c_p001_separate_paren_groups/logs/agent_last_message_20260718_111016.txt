@@ -1,0 +1,8 @@
+Updated [p001_separate_paren_groups.c](../mid/humaneval/p001_separate_paren_groups.c) to remove the QCP parser blocker without changing function semantics: the three system headers are now quoted includes, the required QCP headers remain bare includes, and the contract stays function-level only. The companion [p001_separate_paren_groups.v](../mid/humaneval/p001_separate_paren_groups.v) was left in definition-only form.
+
+Validation in this environment:
+- `cc -fsyntax-only ../mid/humaneval/p001_separate_paren_groups.c -IQCP_examples/QCP_demos_LLM` passed.
+- `coqc ../mid/humaneval/p001_separate_paren_groups.v` passed.
+- `check_spec_wellformed ../mid/humaneval/p001_separate_paren_groups.c` could not be run here because `check_spec_wellformed` is not installed in this shell.
+
+I also updated [issues.md](../output/contract_20260718_110421c_p001_separate_paren_groups/logs/issues.md) and [metrics.md](../output/contract_20260718_110421c_p001_separate_paren_groups/logs/metrics.md) with the retry repair and validation status.

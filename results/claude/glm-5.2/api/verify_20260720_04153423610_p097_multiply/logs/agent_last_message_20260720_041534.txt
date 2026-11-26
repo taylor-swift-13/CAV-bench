@@ -1,0 +1,23 @@
+The case is complete. Summary:
+
+## Final Result: Success
+
+**Case:** `p097_multiply` — returns the product of the unit digits of `abs(a)` and `abs(b)`.
+
+**What was done:**
+- The staged annotation was already complete and correct (no edits needed); symexec ran cleanly and generated all four target `.v` files.
+- `proof_auto.v` was left untouched (QCP-generated).
+- Replaced the 4 `Admitted.` holes in `p097_multiply_proof_manual.v` with real proofs:
+
+| Obligation | Proof |
+|---|---|
+| `abs_return_wit_1` (`x≥0 ⇒ x = Zabs x`) | `pre_process.` (matches `simple_arith/abs` demo) |
+| `abs_return_wit_2` (`x<0 ⇒ -x = Zabs x`) | `pre_process.` |
+| `multiply_safety_wit_1` (product in int range) | `Z.abs_nonneg` + `Z.rem_bound_pos_pos` → product in `[0,81]` ⊂ `[INT_MIN,INT_MAX]`; `entailer!` closes |
+| `multiply_return_wit_1` (`problem_97_spec`) | bridge program `%` (`Z.rem`) to spec `mod` (`Z.modulo`) via `Z.rem_mod_nonneg` (valid since `Z.abs ≥ 0`), then `reflexivity` |
+
+**Key facts established from the codebase:** `Zabs` is notation for `Z.abs`; `%`/`÷` are `Z.rem`/`Z.quot`; `INT_MIN`/`INT_MAX` unfold transparently to `±2147483648`/`2147483647`.
+
+**Final-check sequence** (dependency-ordered, all exit 0): `deps/p097_multiply.v` → `p097_multiply_goal.v` → `p097_multiply_proof_auto.v` → `p097_multiply_proof_manual.v` → `p097_multiply_goal_check.v`.
+
+**Boundaries respected:** only `proof_manual.v` edited; original C, function contract, and `deps/` spec unchanged; no symexec rerun; no `Admitted.`/`Axiom`/helper declarations left; build artifacts cleaned; `logs/issues.md` and `logs/metrics.md` written.

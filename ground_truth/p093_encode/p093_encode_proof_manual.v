@@ -30,6 +30,9 @@ Local Open Scope list_scope.
 
 (* Proof helpers moved from p093_encode.v so public contract files expose definitions only. *)
 
+Require Import gt_qcp210_compat.
+Ltac pre_process ::= gt_pre_process.
+
 Lemma problem_93_pre_char : forall s k,
   problem_93_pre s ->
   ascii_range s ->
@@ -149,28 +152,38 @@ Lemma proof_of_p093_encode_entail_wit_2_1 : p093_encode_entail_wit_2_1.
 Proof. unfold p093_encode_entail_wit_2_1; intros; solve_encode_step. Qed. 
 
 Lemma proof_of_p093_encode_entail_wit_2_2 : p093_encode_entail_wit_2_2.
-Proof. unfold p093_encode_entail_wit_2_2; intros; solve_encode_step. Qed. 
+Proof.
+  pre_process.
+Qed. 
 
 Lemma proof_of_p093_encode_entail_wit_2_3 : p093_encode_entail_wit_2_3.
 Proof. unfold p093_encode_entail_wit_2_3; intros; solve_encode_step. Qed. 
 
 Lemma proof_of_p093_encode_entail_wit_2_4 : p093_encode_entail_wit_2_4.
-Proof. unfold p093_encode_entail_wit_2_4; intros; solve_encode_step. Qed. 
+Proof.
+  pre_process.
+Qed. 
 
 Lemma proof_of_p093_encode_entail_wit_2_5 : p093_encode_entail_wit_2_5.
-Proof. unfold p093_encode_entail_wit_2_5; intros; solve_encode_step. Qed. 
+Proof.
+  pre_process.
+Qed. 
 
 Lemma proof_of_p093_encode_entail_wit_2_6 : p093_encode_entail_wit_2_6.
 Proof. unfold p093_encode_entail_wit_2_6; intros; solve_encode_step. Qed. 
 
 Lemma proof_of_p093_encode_entail_wit_2_7 : p093_encode_entail_wit_2_7.
-Proof. unfold p093_encode_entail_wit_2_7; intros; solve_encode_step. Qed. 
+Proof.
+  pre_process.
+Qed. 
 
 Lemma proof_of_p093_encode_entail_wit_2_8 : p093_encode_entail_wit_2_8.
 Proof. unfold p093_encode_entail_wit_2_8; intros; solve_encode_step. Qed. 
 
 Lemma proof_of_p093_encode_entail_wit_2_9 : p093_encode_entail_wit_2_9.
-Proof. unfold p093_encode_entail_wit_2_9; intros; solve_encode_step. Qed. 
+Proof.
+  pre_process.
+Qed. 
 
 Lemma proof_of_p093_encode_entail_wit_2_10 : p093_encode_entail_wit_2_10.
 Proof. unfold p093_encode_entail_wit_2_10; intros; solve_encode_step. Qed. 
@@ -179,16 +192,22 @@ Lemma proof_of_p093_encode_entail_wit_2_11 : p093_encode_entail_wit_2_11.
 Proof. unfold p093_encode_entail_wit_2_11; intros; solve_encode_step. Qed. 
 
 Lemma proof_of_p093_encode_entail_wit_2_12 : p093_encode_entail_wit_2_12.
-Proof. unfold p093_encode_entail_wit_2_12; intros; solve_encode_step. Qed. 
+Proof.
+  pre_process.
+Qed. 
 
 Lemma proof_of_p093_encode_entail_wit_2_13 : p093_encode_entail_wit_2_13.
 Proof. unfold p093_encode_entail_wit_2_13; intros; solve_encode_step. Qed. 
 
 Lemma proof_of_p093_encode_entail_wit_2_14 : p093_encode_entail_wit_2_14.
-Proof. unfold p093_encode_entail_wit_2_14; intros; solve_encode_step. Qed. 
+Proof.
+  pre_process.
+Qed. 
 
 Lemma proof_of_p093_encode_entail_wit_2_15 : p093_encode_entail_wit_2_15.
-Proof. unfold p093_encode_entail_wit_2_15; intros; solve_encode_step. Qed. 
+Proof.
+  pre_process.
+Qed. 
 
 Lemma proof_of_p093_encode_return_wit_1 : p093_encode_return_wit_1.
 Proof.
@@ -217,3 +236,61 @@ Proof.
     apply encode_char_nonzero.
     eapply problem_93_pre_char; eauto; lia.
 Qed. 
+
+Lemma proof_of_p093_encode_entail_wit_2_16 : p093_encode_entail_wit_2_16.
+Proof.
+  solve_encode_step.
+Qed.
+
+Lemma proof_of_p093_encode_entail_wit_2_17 : p093_encode_entail_wit_2_17.
+Proof.
+  repeat split; pre_process.
+  all: try solve [entailer!; eauto; try lia; try nia].
+Qed.
+
+Lemma proof_of_p093_encode_entail_wit_2_18 : p093_encode_entail_wit_2_18.
+Proof.
+  solve_encode_step.
+Qed.
+
+Lemma proof_of_p093_encode_entail_wit_2_19 : p093_encode_entail_wit_2_19.
+Proof.
+  repeat split; pre_process.
+  all: try solve [entailer!; eauto; try lia; try nia].
+Qed.
+
+Lemma proof_of_p093_encode_entail_wit_2_20 : p093_encode_entail_wit_2_20.
+Proof.
+  solve_encode_step.
+Qed.
+
+Lemma proof_of_p093_encode_entail_wit_2_21 : p093_encode_entail_wit_2_21.
+Proof.
+  solve_encode_step.
+Qed.
+
+Lemma proof_of_p093_encode_entail_wit_2_22 : p093_encode_entail_wit_2_22.
+Proof.
+  solve_encode_step.
+Qed.
+
+Lemma proof_of_p093_encode_entail_wit_2_23 : p093_encode_entail_wit_2_23.
+Proof.
+  solve_encode_step.
+Qed.
+
+Lemma proof_of_p093_encode_entail_wit_2_24 : p093_encode_entail_wit_2_24.
+Proof.
+  solve_encode_step.
+Qed.
+
+Lemma proof_of_p093_encode_entail_wit_2_25 : p093_encode_entail_wit_2_25.
+Proof.
+  solve_encode_step.
+Qed.
+
+Lemma proof_of_p093_encode_partial_solve_wit_1_pure : p093_encode_partial_solve_wit_1_pure.
+Proof.
+  pre_process.
+  all: try solve [(entailer!; intros; lia) | entailer! | lia | nia | tauto].
+Qed.

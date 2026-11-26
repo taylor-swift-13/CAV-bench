@@ -25,336 +25,164 @@ From SimpleC.EE.QCP_demos_LLM Require Import char_array_strategy_proof.
 (*----- Function p018_how_many_times -----*)
 
 Definition p018_how_many_times_safety_wit_1 := 
-forall (substring_pre: Z) (str_pre: Z) (m: Z) (sub: (@list Z)) (n: Z) (l: (@list Z)) ,
-  “ (0 <= n) ” 
-  &&  “ (n < INT_MAX) ” 
-  &&  “ (0 <= m) ” 
-  &&  “ (m < INT_MAX) ” 
-  &&  “ ((Zlength (l)) = n) ” 
-  &&  “ ((Zlength (sub)) = m) ” 
-  &&  “ (problem_18_pre l sub ) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ (ascii_range sub ) ” 
-  &&  “ forall (k: Z) , (((0 <= k) /\ (k < n)) -> ((Znth (k) (l) (0)) <> 0)) ” 
-  &&  “ forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < m)) -> ((Znth (k_2) (sub) (0)) <> 0)) ”
-  &&  ((( &( "out" ) )) # Int  |->_)
-  **  ((( &( "substring" ) )) # Ptr  |-> substring_pre)
+forall (substring_pre: Z) (str_pre: Z) (m: Z) (sub: (@list Z)) (n: Z) (l: (@list Z)) (PreH1 : (0 <= n)) (PreH2 : (n < INT_MAX)) (PreH3 : (0 <= m)) (PreH4 : (m < INT_MAX)) (PreH5 : ((Zlength (l)) = n)) (PreH6 : ((Zlength (sub)) = m)) (PreH7 : (problem_18_pre l sub )) (PreH8 : (ascii_range l )) (PreH9 : (ascii_range sub )) (PreH10 : forall (k: Z) , (((0 <= k) /\ (k < n)) -> ((Znth (k) (l) (0)) <> 0))) (PreH11 : forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < m)) -> ((Znth (k_2) (sub) (0)) <> 0))) ,
+  ((( &( "out" ) )) # Int  |->_)
   **  ((( &( "str" ) )) # Ptr  |-> str_pre)
-  **  (CharArray.full str_pre (n + 1 ) (app (l) ((cons (0) (nil)))) )
-  **  (CharArray.full substring_pre (m + 1 ) (app (sub) ((cons (0) (nil)))) )
+  **  ((( &( "substring" ) )) # Ptr  |-> substring_pre)
+  **  (CharArray.full str_pre (n + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
+  **  (CharArray.full substring_pre (m + 1 ) (app (sub) ((cons (0) ((@nil Z))))) )
 |--
   “ (0 <= INT_MAX) ” 
   &&  “ ((INT_MIN) <= 0) ”
 .
 
 Definition p018_how_many_times_safety_wit_2 := 
-forall (substring_pre: Z) (str_pre: Z) (m: Z) (sub: (@list Z)) (n: Z) (l: (@list Z)) ,
-  “ (0 <= n) ” 
-  &&  “ (n < INT_MAX) ” 
-  &&  “ (0 <= m) ” 
-  &&  “ (m < INT_MAX) ” 
-  &&  “ ((Zlength (l)) = n) ” 
-  &&  “ ((Zlength (sub)) = m) ” 
-  &&  “ (problem_18_pre l sub ) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ (ascii_range sub ) ” 
-  &&  “ forall (k: Z) , (((0 <= k) /\ (k < n)) -> ((Znth (k) (l) (0)) <> 0)) ” 
-  &&  “ forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < m)) -> ((Znth (k_2) (sub) (0)) <> 0)) ”
-  &&  ((( &( "i" ) )) # Int  |->_)
+forall (substring_pre: Z) (str_pre: Z) (m: Z) (sub: (@list Z)) (n: Z) (l: (@list Z)) (PreH1 : (0 <= n)) (PreH2 : (n < INT_MAX)) (PreH3 : (0 <= m)) (PreH4 : (m < INT_MAX)) (PreH5 : ((Zlength (l)) = n)) (PreH6 : ((Zlength (sub)) = m)) (PreH7 : (problem_18_pre l sub )) (PreH8 : (ascii_range l )) (PreH9 : (ascii_range sub )) (PreH10 : forall (k: Z) , (((0 <= k) /\ (k < n)) -> ((Znth (k) (l) (0)) <> 0))) (PreH11 : forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < m)) -> ((Znth (k_2) (sub) (0)) <> 0))) ,
+  ((( &( "i" ) )) # Int  |->_)
   **  ((( &( "out" ) )) # Int  |-> 0)
-  **  ((( &( "substring" ) )) # Ptr  |-> substring_pre)
   **  ((( &( "str" ) )) # Ptr  |-> str_pre)
-  **  (CharArray.full str_pre (n + 1 ) (app (l) ((cons (0) (nil)))) )
-  **  (CharArray.full substring_pre (m + 1 ) (app (sub) ((cons (0) (nil)))) )
+  **  ((( &( "substring" ) )) # Ptr  |-> substring_pre)
+  **  (CharArray.full str_pre (n + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
+  **  (CharArray.full substring_pre (m + 1 ) (app (sub) ((cons (0) ((@nil Z))))) )
 |--
   “ (0 <= INT_MAX) ” 
   &&  “ ((INT_MIN) <= 0) ”
 .
 
 Definition p018_how_many_times_safety_wit_3 := 
-forall (substring_pre: Z) (str_pre: Z) (m: Z) (sub: (@list Z)) (n: Z) (l: (@list Z)) ,
-  “ (0 <= n) ” 
-  &&  “ (n < INT_MAX) ” 
-  &&  “ (0 <= m) ” 
-  &&  “ (m < INT_MAX) ” 
-  &&  “ ((Zlength (l)) = n) ” 
-  &&  “ ((Zlength (sub)) = m) ” 
-  &&  “ (problem_18_pre l sub ) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ (ascii_range sub ) ” 
-  &&  “ forall (k: Z) , (((0 <= k) /\ (k < n)) -> ((Znth (k) (l) (0)) <> 0)) ” 
-  &&  “ forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < m)) -> ((Znth (k_2) (sub) (0)) <> 0)) ”
-  &&  ((( &( "j" ) )) # Int  |->_)
+forall (substring_pre: Z) (str_pre: Z) (m: Z) (sub: (@list Z)) (n: Z) (l: (@list Z)) (PreH1 : (0 <= n)) (PreH2 : (n < INT_MAX)) (PreH3 : (0 <= m)) (PreH4 : (m < INT_MAX)) (PreH5 : ((Zlength (l)) = n)) (PreH6 : ((Zlength (sub)) = m)) (PreH7 : (problem_18_pre l sub )) (PreH8 : (ascii_range l )) (PreH9 : (ascii_range sub )) (PreH10 : forall (k: Z) , (((0 <= k) /\ (k < n)) -> ((Znth (k) (l) (0)) <> 0))) (PreH11 : forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < m)) -> ((Znth (k_2) (sub) (0)) <> 0))) ,
+  ((( &( "j" ) )) # Int  |->_)
   **  ((( &( "i" ) )) # Int  |-> 0)
   **  ((( &( "out" ) )) # Int  |-> 0)
-  **  ((( &( "substring" ) )) # Ptr  |-> substring_pre)
   **  ((( &( "str" ) )) # Ptr  |-> str_pre)
-  **  (CharArray.full str_pre (n + 1 ) (app (l) ((cons (0) (nil)))) )
-  **  (CharArray.full substring_pre (m + 1 ) (app (sub) ((cons (0) (nil)))) )
+  **  ((( &( "substring" ) )) # Ptr  |-> substring_pre)
+  **  (CharArray.full str_pre (n + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
+  **  (CharArray.full substring_pre (m + 1 ) (app (sub) ((cons (0) ((@nil Z))))) )
 |--
   “ (0 <= INT_MAX) ” 
   &&  “ ((INT_MIN) <= 0) ”
 .
 
 Definition p018_how_many_times_safety_wit_4 := 
-forall (substring_pre: Z) (str_pre: Z) (m: Z) (sub: (@list Z)) (n: Z) (l: (@list Z)) ,
-  “ (0 <= n) ” 
-  &&  “ (n < INT_MAX) ” 
-  &&  “ (0 <= m) ” 
-  &&  “ (m < INT_MAX) ” 
-  &&  “ ((Zlength (l)) = n) ” 
-  &&  “ ((Zlength (sub)) = m) ” 
-  &&  “ (problem_18_pre l sub ) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ (ascii_range sub ) ” 
-  &&  “ forall (k: Z) , (((0 <= k) /\ (k < n)) -> ((Znth (k) (l) (0)) <> 0)) ” 
-  &&  “ forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < m)) -> ((Znth (k_2) (sub) (0)) <> 0)) ”
-  &&  ((( &( "ok" ) )) # Int  |->_)
+forall (substring_pre: Z) (str_pre: Z) (m: Z) (sub: (@list Z)) (n: Z) (l: (@list Z)) (PreH1 : (0 <= n)) (PreH2 : (n < INT_MAX)) (PreH3 : (0 <= m)) (PreH4 : (m < INT_MAX)) (PreH5 : ((Zlength (l)) = n)) (PreH6 : ((Zlength (sub)) = m)) (PreH7 : (problem_18_pre l sub )) (PreH8 : (ascii_range l )) (PreH9 : (ascii_range sub )) (PreH10 : forall (k: Z) , (((0 <= k) /\ (k < n)) -> ((Znth (k) (l) (0)) <> 0))) (PreH11 : forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < m)) -> ((Znth (k_2) (sub) (0)) <> 0))) ,
+  ((( &( "ok" ) )) # Int  |->_)
   **  ((( &( "j" ) )) # Int  |-> 0)
   **  ((( &( "i" ) )) # Int  |-> 0)
   **  ((( &( "out" ) )) # Int  |-> 0)
-  **  ((( &( "substring" ) )) # Ptr  |-> substring_pre)
   **  ((( &( "str" ) )) # Ptr  |-> str_pre)
-  **  (CharArray.full str_pre (n + 1 ) (app (l) ((cons (0) (nil)))) )
-  **  (CharArray.full substring_pre (m + 1 ) (app (sub) ((cons (0) (nil)))) )
+  **  ((( &( "substring" ) )) # Ptr  |-> substring_pre)
+  **  (CharArray.full str_pre (n + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
+  **  (CharArray.full substring_pre (m + 1 ) (app (sub) ((cons (0) ((@nil Z))))) )
 |--
   “ (0 <= INT_MAX) ” 
   &&  “ ((INT_MIN) <= 0) ”
 .
 
 Definition p018_how_many_times_safety_wit_5 := 
-forall (substring_pre: Z) (str_pre: Z) (m: Z) (sub: (@list Z)) (n: Z) (l: (@list Z)) (retval: Z) (retval_2: Z) ,
-  “ (retval_2 = m) ” 
-  &&  “ forall (k: Z) , (((0 <= k) /\ (k < m)) -> ((Znth (k) (sub) (0)) <> 0)) ” 
-  &&  “ (0 <= (n + 1 )) ” 
-  &&  “ (retval = n) ” 
-  &&  “ forall (k: Z) , (((0 <= k) /\ (k < n)) -> ((Znth (k) (l) (0)) <> 0)) ” 
-  &&  “ (0 <= (m + 1 )) ” 
-  &&  “ (0 <= n) ” 
-  &&  “ (n < INT_MAX) ” 
-  &&  “ (0 <= m) ” 
-  &&  “ (m < INT_MAX) ” 
-  &&  “ ((Zlength (l)) = n) ” 
-  &&  “ ((Zlength (sub)) = m) ” 
-  &&  “ (problem_18_pre l sub ) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ (ascii_range sub ) ” 
-  &&  “ forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < n)) -> ((Znth (k_2) (l) (0)) <> 0)) ” 
-  &&  “ forall (k_3: Z) , (((0 <= k_3) /\ (k_3 < m)) -> ((Znth (k_3) (sub) (0)) <> 0)) ”
-  &&  (CharArray.full substring_pre (m + 1 ) (app (sub) ((cons (0) (nil)))) )
+forall (substring_pre: Z) (str_pre: Z) (m: Z) (sub: (@list Z)) (n: Z) (l: (@list Z)) (retval: Z) (retval_2: Z) (PreH1 : (retval_2 = m)) (PreH2 : forall (k: Z) , (((0 <= k) /\ (k < m)) -> ((Znth (k) (sub) (0)) <> 0))) (PreH3 : (0 <= (n + 1 ))) (PreH4 : (retval = n)) (PreH5 : forall (k: Z) , (((0 <= k) /\ (k < n)) -> ((Znth (k) (l) (0)) <> 0))) (PreH6 : (0 <= (m + 1 ))) (PreH7 : (0 <= n)) (PreH8 : (n < INT_MAX)) (PreH9 : (0 <= m)) (PreH10 : (m < INT_MAX)) (PreH11 : ((Zlength (l)) = n)) (PreH12 : ((Zlength (sub)) = m)) (PreH13 : (problem_18_pre l sub )) (PreH14 : (ascii_range l )) (PreH15 : (ascii_range sub )) (PreH16 : forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < n)) -> ((Znth (k_2) (l) (0)) <> 0))) (PreH17 : forall (k_3: Z) , (((0 <= k_3) /\ (k_3 < m)) -> ((Znth (k_3) (sub) (0)) <> 0))) ,
+  (CharArray.full substring_pre (m + 1 ) (app (sub) ((cons (0) ((@nil Z))))) )
   **  ((( &( "m0" ) )) # Int  |-> retval_2)
-  **  (CharArray.full str_pre (n + 1 ) (app (l) ((cons (0) (nil)))) )
+  **  (CharArray.full str_pre (n + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
   **  ((( &( "n0" ) )) # Int  |-> retval)
   **  ((( &( "ok" ) )) # Int  |-> 0)
   **  ((( &( "j" ) )) # Int  |-> 0)
   **  ((( &( "i" ) )) # Int  |-> 0)
   **  ((( &( "out" ) )) # Int  |-> 0)
-  **  ((( &( "substring" ) )) # Ptr  |-> substring_pre)
   **  ((( &( "str" ) )) # Ptr  |-> str_pre)
+  **  ((( &( "substring" ) )) # Ptr  |-> substring_pre)
 |--
   “ (0 <= INT_MAX) ” 
   &&  “ ((INT_MIN) <= 0) ”
 .
 
 Definition p018_how_many_times_safety_wit_6 := 
-forall (substring_pre: Z) (str_pre: Z) (m: Z) (sub: (@list Z)) (n: Z) (l: (@list Z)) (retval: Z) (retval_2: Z) ,
-  “ (retval = 0) ” 
-  &&  “ (retval_2 = m) ” 
-  &&  “ forall (k: Z) , (((0 <= k) /\ (k < m)) -> ((Znth (k) (sub) (0)) <> 0)) ” 
-  &&  “ (0 <= (n + 1 )) ” 
-  &&  “ (retval = n) ” 
-  &&  “ forall (k: Z) , (((0 <= k) /\ (k < n)) -> ((Znth (k) (l) (0)) <> 0)) ” 
-  &&  “ (0 <= (m + 1 )) ” 
-  &&  “ (0 <= n) ” 
-  &&  “ (n < INT_MAX) ” 
-  &&  “ (0 <= m) ” 
-  &&  “ (m < INT_MAX) ” 
-  &&  “ ((Zlength (l)) = n) ” 
-  &&  “ ((Zlength (sub)) = m) ” 
-  &&  “ (problem_18_pre l sub ) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ (ascii_range sub ) ” 
-  &&  “ forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < n)) -> ((Znth (k_2) (l) (0)) <> 0)) ” 
-  &&  “ forall (k_3: Z) , (((0 <= k_3) /\ (k_3 < m)) -> ((Znth (k_3) (sub) (0)) <> 0)) ”
-  &&  (CharArray.full substring_pre (m + 1 ) (app (sub) ((cons (0) (nil)))) )
+forall (substring_pre: Z) (str_pre: Z) (m: Z) (sub: (@list Z)) (n: Z) (l: (@list Z)) (retval: Z) (retval_2: Z) (PreH1 : (retval = 0)) (PreH2 : (retval_2 = m)) (PreH3 : forall (k: Z) , (((0 <= k) /\ (k < m)) -> ((Znth (k) (sub) (0)) <> 0))) (PreH4 : (0 <= (n + 1 ))) (PreH5 : (retval = n)) (PreH6 : forall (k: Z) , (((0 <= k) /\ (k < n)) -> ((Znth (k) (l) (0)) <> 0))) (PreH7 : (0 <= (m + 1 ))) (PreH8 : (0 <= n)) (PreH9 : (n < INT_MAX)) (PreH10 : (0 <= m)) (PreH11 : (m < INT_MAX)) (PreH12 : ((Zlength (l)) = n)) (PreH13 : ((Zlength (sub)) = m)) (PreH14 : (problem_18_pre l sub )) (PreH15 : (ascii_range l )) (PreH16 : (ascii_range sub )) (PreH17 : forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < n)) -> ((Znth (k_2) (l) (0)) <> 0))) (PreH18 : forall (k_3: Z) , (((0 <= k_3) /\ (k_3 < m)) -> ((Znth (k_3) (sub) (0)) <> 0))) ,
+  (CharArray.full substring_pre (m + 1 ) (app (sub) ((cons (0) ((@nil Z))))) )
   **  ((( &( "m0" ) )) # Int  |-> retval_2)
-  **  (CharArray.full str_pre (n + 1 ) (app (l) ((cons (0) (nil)))) )
+  **  (CharArray.full str_pre (n + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
   **  ((( &( "n0" ) )) # Int  |-> retval)
   **  ((( &( "ok" ) )) # Int  |-> 0)
   **  ((( &( "j" ) )) # Int  |-> 0)
   **  ((( &( "i" ) )) # Int  |-> 0)
   **  ((( &( "out" ) )) # Int  |-> 0)
-  **  ((( &( "substring" ) )) # Ptr  |-> substring_pre)
   **  ((( &( "str" ) )) # Ptr  |-> str_pre)
+  **  ((( &( "substring" ) )) # Ptr  |-> substring_pre)
 |--
   “ (0 <= INT_MAX) ” 
   &&  “ ((INT_MIN) <= 0) ”
 .
 
 Definition p018_how_many_times_safety_wit_7 := 
-forall (substring_pre: Z) (str_pre: Z) (m: Z) (sub: (@list Z)) (n: Z) (l: (@list Z)) (retval: Z) (retval_2: Z) ,
-  “ (retval <> 0) ” 
-  &&  “ (retval_2 = m) ” 
-  &&  “ forall (k: Z) , (((0 <= k) /\ (k < m)) -> ((Znth (k) (sub) (0)) <> 0)) ” 
-  &&  “ (0 <= (n + 1 )) ” 
-  &&  “ (retval = n) ” 
-  &&  “ forall (k: Z) , (((0 <= k) /\ (k < n)) -> ((Znth (k) (l) (0)) <> 0)) ” 
-  &&  “ (0 <= (m + 1 )) ” 
-  &&  “ (0 <= n) ” 
-  &&  “ (n < INT_MAX) ” 
-  &&  “ (0 <= m) ” 
-  &&  “ (m < INT_MAX) ” 
-  &&  “ ((Zlength (l)) = n) ” 
-  &&  “ ((Zlength (sub)) = m) ” 
-  &&  “ (problem_18_pre l sub ) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ (ascii_range sub ) ” 
-  &&  “ forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < n)) -> ((Znth (k_2) (l) (0)) <> 0)) ” 
-  &&  “ forall (k_3: Z) , (((0 <= k_3) /\ (k_3 < m)) -> ((Znth (k_3) (sub) (0)) <> 0)) ”
-  &&  (CharArray.full substring_pre (m + 1 ) (app (sub) ((cons (0) (nil)))) )
+forall (substring_pre: Z) (str_pre: Z) (m: Z) (sub: (@list Z)) (n: Z) (l: (@list Z)) (retval: Z) (retval_2: Z) (PreH1 : (retval <> 0)) (PreH2 : (retval_2 = m)) (PreH3 : forall (k: Z) , (((0 <= k) /\ (k < m)) -> ((Znth (k) (sub) (0)) <> 0))) (PreH4 : (0 <= (n + 1 ))) (PreH5 : (retval = n)) (PreH6 : forall (k: Z) , (((0 <= k) /\ (k < n)) -> ((Znth (k) (l) (0)) <> 0))) (PreH7 : (0 <= (m + 1 ))) (PreH8 : (0 <= n)) (PreH9 : (n < INT_MAX)) (PreH10 : (0 <= m)) (PreH11 : (m < INT_MAX)) (PreH12 : ((Zlength (l)) = n)) (PreH13 : ((Zlength (sub)) = m)) (PreH14 : (problem_18_pre l sub )) (PreH15 : (ascii_range l )) (PreH16 : (ascii_range sub )) (PreH17 : forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < n)) -> ((Znth (k_2) (l) (0)) <> 0))) (PreH18 : forall (k_3: Z) , (((0 <= k_3) /\ (k_3 < m)) -> ((Znth (k_3) (sub) (0)) <> 0))) ,
+  (CharArray.full substring_pre (m + 1 ) (app (sub) ((cons (0) ((@nil Z))))) )
   **  ((( &( "m0" ) )) # Int  |-> retval_2)
-  **  (CharArray.full str_pre (n + 1 ) (app (l) ((cons (0) (nil)))) )
+  **  (CharArray.full str_pre (n + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
   **  ((( &( "n0" ) )) # Int  |-> retval)
   **  ((( &( "ok" ) )) # Int  |-> 0)
   **  ((( &( "j" ) )) # Int  |-> 0)
   **  ((( &( "i" ) )) # Int  |-> 0)
   **  ((( &( "out" ) )) # Int  |-> 0)
-  **  ((( &( "substring" ) )) # Ptr  |-> substring_pre)
   **  ((( &( "str" ) )) # Ptr  |-> str_pre)
+  **  ((( &( "substring" ) )) # Ptr  |-> substring_pre)
 |--
   “ (0 <= INT_MAX) ” 
   &&  “ ((INT_MIN) <= 0) ”
 .
 
 Definition p018_how_many_times_safety_wit_8 := 
-forall (substring_pre: Z) (str_pre: Z) (m: Z) (sub: (@list Z)) (n: Z) (l: (@list Z)) (retval: Z) (retval_2: Z) ,
-  “ (retval_2 = 0) ” 
-  &&  “ (retval <> 0) ” 
-  &&  “ (retval_2 = m) ” 
-  &&  “ forall (k: Z) , (((0 <= k) /\ (k < m)) -> ((Znth (k) (sub) (0)) <> 0)) ” 
-  &&  “ (0 <= (n + 1 )) ” 
-  &&  “ (retval = n) ” 
-  &&  “ forall (k: Z) , (((0 <= k) /\ (k < n)) -> ((Znth (k) (l) (0)) <> 0)) ” 
-  &&  “ (0 <= (m + 1 )) ” 
-  &&  “ (0 <= n) ” 
-  &&  “ (n < INT_MAX) ” 
-  &&  “ (0 <= m) ” 
-  &&  “ (m < INT_MAX) ” 
-  &&  “ ((Zlength (l)) = n) ” 
-  &&  “ ((Zlength (sub)) = m) ” 
-  &&  “ (problem_18_pre l sub ) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ (ascii_range sub ) ” 
-  &&  “ forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < n)) -> ((Znth (k_2) (l) (0)) <> 0)) ” 
-  &&  “ forall (k_3: Z) , (((0 <= k_3) /\ (k_3 < m)) -> ((Znth (k_3) (sub) (0)) <> 0)) ”
-  &&  (CharArray.full substring_pre (m + 1 ) (app (sub) ((cons (0) (nil)))) )
+forall (substring_pre: Z) (str_pre: Z) (m: Z) (sub: (@list Z)) (n: Z) (l: (@list Z)) (retval: Z) (retval_2: Z) (PreH1 : (retval_2 = 0)) (PreH2 : (retval <> 0)) (PreH3 : (retval_2 = m)) (PreH4 : forall (k: Z) , (((0 <= k) /\ (k < m)) -> ((Znth (k) (sub) (0)) <> 0))) (PreH5 : (0 <= (n + 1 ))) (PreH6 : (retval = n)) (PreH7 : forall (k: Z) , (((0 <= k) /\ (k < n)) -> ((Znth (k) (l) (0)) <> 0))) (PreH8 : (0 <= (m + 1 ))) (PreH9 : (0 <= n)) (PreH10 : (n < INT_MAX)) (PreH11 : (0 <= m)) (PreH12 : (m < INT_MAX)) (PreH13 : ((Zlength (l)) = n)) (PreH14 : ((Zlength (sub)) = m)) (PreH15 : (problem_18_pre l sub )) (PreH16 : (ascii_range l )) (PreH17 : (ascii_range sub )) (PreH18 : forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < n)) -> ((Znth (k_2) (l) (0)) <> 0))) (PreH19 : forall (k_3: Z) , (((0 <= k_3) /\ (k_3 < m)) -> ((Znth (k_3) (sub) (0)) <> 0))) ,
+  (CharArray.full substring_pre (m + 1 ) (app (sub) ((cons (0) ((@nil Z))))) )
   **  ((( &( "m0" ) )) # Int  |-> retval_2)
-  **  (CharArray.full str_pre (n + 1 ) (app (l) ((cons (0) (nil)))) )
+  **  (CharArray.full str_pre (n + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
   **  ((( &( "n0" ) )) # Int  |-> retval)
   **  ((( &( "ok" ) )) # Int  |-> 0)
   **  ((( &( "j" ) )) # Int  |-> 0)
   **  ((( &( "i" ) )) # Int  |-> 0)
   **  ((( &( "out" ) )) # Int  |-> 0)
-  **  ((( &( "substring" ) )) # Ptr  |-> substring_pre)
   **  ((( &( "str" ) )) # Ptr  |-> str_pre)
+  **  ((( &( "substring" ) )) # Ptr  |-> substring_pre)
 |--
   “ (0 <= INT_MAX) ” 
   &&  “ ((INT_MIN) <= 0) ”
 .
 
 Definition p018_how_many_times_safety_wit_9 := 
-forall (substring_pre: Z) (str_pre: Z) (m: Z) (sub: (@list Z)) (n: Z) (l: (@list Z)) (retval: Z) (retval_2: Z) ,
-  “ (retval_2 > retval) ” 
-  &&  “ (retval_2 <> 0) ” 
-  &&  “ (retval <> 0) ” 
-  &&  “ (retval_2 = m) ” 
-  &&  “ forall (k: Z) , (((0 <= k) /\ (k < m)) -> ((Znth (k) (sub) (0)) <> 0)) ” 
-  &&  “ (0 <= (n + 1 )) ” 
-  &&  “ (retval = n) ” 
-  &&  “ forall (k: Z) , (((0 <= k) /\ (k < n)) -> ((Znth (k) (l) (0)) <> 0)) ” 
-  &&  “ (0 <= (m + 1 )) ” 
-  &&  “ (0 <= n) ” 
-  &&  “ (n < INT_MAX) ” 
-  &&  “ (0 <= m) ” 
-  &&  “ (m < INT_MAX) ” 
-  &&  “ ((Zlength (l)) = n) ” 
-  &&  “ ((Zlength (sub)) = m) ” 
-  &&  “ (problem_18_pre l sub ) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ (ascii_range sub ) ” 
-  &&  “ forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < n)) -> ((Znth (k_2) (l) (0)) <> 0)) ” 
-  &&  “ forall (k_3: Z) , (((0 <= k_3) /\ (k_3 < m)) -> ((Znth (k_3) (sub) (0)) <> 0)) ”
-  &&  (CharArray.full substring_pre (m + 1 ) (app (sub) ((cons (0) (nil)))) )
+forall (substring_pre: Z) (str_pre: Z) (m: Z) (sub: (@list Z)) (n: Z) (l: (@list Z)) (retval: Z) (retval_2: Z) (PreH1 : (retval_2 > retval)) (PreH2 : (retval_2 <> 0)) (PreH3 : (retval <> 0)) (PreH4 : (retval_2 = m)) (PreH5 : forall (k: Z) , (((0 <= k) /\ (k < m)) -> ((Znth (k) (sub) (0)) <> 0))) (PreH6 : (0 <= (n + 1 ))) (PreH7 : (retval = n)) (PreH8 : forall (k: Z) , (((0 <= k) /\ (k < n)) -> ((Znth (k) (l) (0)) <> 0))) (PreH9 : (0 <= (m + 1 ))) (PreH10 : (0 <= n)) (PreH11 : (n < INT_MAX)) (PreH12 : (0 <= m)) (PreH13 : (m < INT_MAX)) (PreH14 : ((Zlength (l)) = n)) (PreH15 : ((Zlength (sub)) = m)) (PreH16 : (problem_18_pre l sub )) (PreH17 : (ascii_range l )) (PreH18 : (ascii_range sub )) (PreH19 : forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < n)) -> ((Znth (k_2) (l) (0)) <> 0))) (PreH20 : forall (k_3: Z) , (((0 <= k_3) /\ (k_3 < m)) -> ((Znth (k_3) (sub) (0)) <> 0))) ,
+  (CharArray.full substring_pre (m + 1 ) (app (sub) ((cons (0) ((@nil Z))))) )
   **  ((( &( "m0" ) )) # Int  |-> retval_2)
-  **  (CharArray.full str_pre (n + 1 ) (app (l) ((cons (0) (nil)))) )
+  **  (CharArray.full str_pre (n + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
   **  ((( &( "n0" ) )) # Int  |-> retval)
   **  ((( &( "ok" ) )) # Int  |-> 0)
   **  ((( &( "j" ) )) # Int  |-> 0)
   **  ((( &( "i" ) )) # Int  |-> 0)
   **  ((( &( "out" ) )) # Int  |-> 0)
-  **  ((( &( "substring" ) )) # Ptr  |-> substring_pre)
   **  ((( &( "str" ) )) # Ptr  |-> str_pre)
+  **  ((( &( "substring" ) )) # Ptr  |-> substring_pre)
 |--
   “ (0 <= INT_MAX) ” 
   &&  “ ((INT_MIN) <= 0) ”
 .
 
 Definition p018_how_many_times_safety_wit_10 := 
-forall (substring_pre: Z) (str_pre: Z) (m: Z) (sub: (@list Z)) (n: Z) (l: (@list Z)) (retval: Z) (retval_2: Z) ,
-  “ (retval_2 <= retval) ” 
-  &&  “ (retval_2 <> 0) ” 
-  &&  “ (retval <> 0) ” 
-  &&  “ (retval_2 = m) ” 
-  &&  “ forall (k: Z) , (((0 <= k) /\ (k < m)) -> ((Znth (k) (sub) (0)) <> 0)) ” 
-  &&  “ (0 <= (n + 1 )) ” 
-  &&  “ (retval = n) ” 
-  &&  “ forall (k: Z) , (((0 <= k) /\ (k < n)) -> ((Znth (k) (l) (0)) <> 0)) ” 
-  &&  “ (0 <= (m + 1 )) ” 
-  &&  “ (0 <= n) ” 
-  &&  “ (n < INT_MAX) ” 
-  &&  “ (0 <= m) ” 
-  &&  “ (m < INT_MAX) ” 
-  &&  “ ((Zlength (l)) = n) ” 
-  &&  “ ((Zlength (sub)) = m) ” 
-  &&  “ (problem_18_pre l sub ) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ (ascii_range sub ) ” 
-  &&  “ forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < n)) -> ((Znth (k_2) (l) (0)) <> 0)) ” 
-  &&  “ forall (k_3: Z) , (((0 <= k_3) /\ (k_3 < m)) -> ((Znth (k_3) (sub) (0)) <> 0)) ”
-  &&  (CharArray.full substring_pre (m + 1 ) (app (sub) ((cons (0) (nil)))) )
+forall (substring_pre: Z) (str_pre: Z) (m: Z) (sub: (@list Z)) (n: Z) (l: (@list Z)) (retval: Z) (retval_2: Z) (PreH1 : (retval_2 <= retval)) (PreH2 : (retval_2 <> 0)) (PreH3 : (retval <> 0)) (PreH4 : (retval_2 = m)) (PreH5 : forall (k: Z) , (((0 <= k) /\ (k < m)) -> ((Znth (k) (sub) (0)) <> 0))) (PreH6 : (0 <= (n + 1 ))) (PreH7 : (retval = n)) (PreH8 : forall (k: Z) , (((0 <= k) /\ (k < n)) -> ((Znth (k) (l) (0)) <> 0))) (PreH9 : (0 <= (m + 1 ))) (PreH10 : (0 <= n)) (PreH11 : (n < INT_MAX)) (PreH12 : (0 <= m)) (PreH13 : (m < INT_MAX)) (PreH14 : ((Zlength (l)) = n)) (PreH15 : ((Zlength (sub)) = m)) (PreH16 : (problem_18_pre l sub )) (PreH17 : (ascii_range l )) (PreH18 : (ascii_range sub )) (PreH19 : forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < n)) -> ((Znth (k_2) (l) (0)) <> 0))) (PreH20 : forall (k_3: Z) , (((0 <= k_3) /\ (k_3 < m)) -> ((Znth (k_3) (sub) (0)) <> 0))) ,
+  (CharArray.full substring_pre (m + 1 ) (app (sub) ((cons (0) ((@nil Z))))) )
   **  ((( &( "m0" ) )) # Int  |-> retval_2)
-  **  (CharArray.full str_pre (n + 1 ) (app (l) ((cons (0) (nil)))) )
+  **  (CharArray.full str_pre (n + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
   **  ((( &( "n0" ) )) # Int  |-> retval)
   **  ((( &( "ok" ) )) # Int  |-> 0)
   **  ((( &( "j" ) )) # Int  |-> 0)
   **  ((( &( "i" ) )) # Int  |-> 0)
   **  ((( &( "out" ) )) # Int  |-> 0)
-  **  ((( &( "substring" ) )) # Ptr  |-> substring_pre)
   **  ((( &( "str" ) )) # Ptr  |-> str_pre)
+  **  ((( &( "substring" ) )) # Ptr  |-> substring_pre)
 |--
   “ (0 <= INT_MAX) ” 
   &&  “ ((INT_MIN) <= 0) ”
 .
 
 Definition p018_how_many_times_safety_wit_11 := 
-forall (substring_pre: Z) (str_pre: Z) (m: Z) (sub: (@list Z)) (n: Z) (l: (@list Z)) (out: Z) (i: Z) (ok: Z) (j: Z) ,
-  “ (0 <= n) ” 
-  &&  “ (n < INT_MAX) ” 
-  &&  “ (0 <= m) ” 
-  &&  “ (m < INT_MAX) ” 
-  &&  “ ((Zlength (l)) = n) ” 
-  &&  “ ((Zlength (sub)) = m) ” 
-  &&  “ (problem_18_pre l sub ) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ (ascii_range sub ) ” 
-  &&  “ forall (k: Z) , (((0 <= k) /\ (k < n)) -> ((Znth (k) (l) (0)) <> 0)) ” 
-  &&  “ forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < m)) -> ((Znth (k_2) (sub) (0)) <> 0)) ” 
-  &&  “ (0 < m) ” 
-  &&  “ (m <= n) ” 
-  &&  “ (0 <= i) ” 
-  &&  “ (i <= ((n - m ) + 1 )) ” 
-  &&  “ (out = (count_matches_upto (i) (l) (sub))) ”
-  &&  ((( &( "str" ) )) # Ptr  |-> str_pre)
+forall (substring_pre: Z) (str_pre: Z) (m: Z) (sub: (@list Z)) (n: Z) (l: (@list Z)) (out: Z) (i: Z) (ok: Z) (j: Z) (PreH1 : (0 <= n)) (PreH2 : (n < INT_MAX)) (PreH3 : (0 <= m)) (PreH4 : (m < INT_MAX)) (PreH5 : ((Zlength (l)) = n)) (PreH6 : ((Zlength (sub)) = m)) (PreH7 : (problem_18_pre l sub )) (PreH8 : (ascii_range l )) (PreH9 : (ascii_range sub )) (PreH10 : forall (k: Z) , (((0 <= k) /\ (k < n)) -> ((Znth (k) (l) (0)) <> 0))) (PreH11 : forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < m)) -> ((Znth (k_2) (sub) (0)) <> 0))) (PreH12 : (0 < m)) (PreH13 : (m <= n)) (PreH14 : (0 <= i)) (PreH15 : (i <= ((n - m ) + 1 ))) (PreH16 : (out = (count_matches_upto (i) (l) (sub)))) ,
+  ((( &( "str" ) )) # Ptr  |-> str_pre)
   **  ((( &( "substring" ) )) # Ptr  |-> substring_pre)
   **  ((( &( "n0" ) )) # Int  |-> n)
   **  ((( &( "m0" ) )) # Int  |-> m)
@@ -362,33 +190,16 @@ forall (substring_pre: Z) (str_pre: Z) (m: Z) (sub: (@list Z)) (n: Z) (l: (@list
   **  ((( &( "ok" ) )) # Int  |-> ok)
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "out" ) )) # Int  |-> out)
-  **  (CharArray.full str_pre (n + 1 ) (app (l) ((cons (0) (nil)))) )
-  **  (CharArray.full substring_pre (m + 1 ) (app (sub) ((cons (0) (nil)))) )
+  **  (CharArray.full str_pre (n + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
+  **  (CharArray.full substring_pre (m + 1 ) (app (sub) ((cons (0) ((@nil Z))))) )
 |--
   “ ((n - m ) <= INT_MAX) ” 
   &&  “ ((INT_MIN) <= (n - m )) ”
 .
 
 Definition p018_how_many_times_safety_wit_12 := 
-forall (substring_pre: Z) (str_pre: Z) (m: Z) (sub: (@list Z)) (n: Z) (l: (@list Z)) (out: Z) (i: Z) (ok: Z) (j: Z) ,
-  “ (i <= (n - m )) ” 
-  &&  “ (0 <= n) ” 
-  &&  “ (n < INT_MAX) ” 
-  &&  “ (0 <= m) ” 
-  &&  “ (m < INT_MAX) ” 
-  &&  “ ((Zlength (l)) = n) ” 
-  &&  “ ((Zlength (sub)) = m) ” 
-  &&  “ (problem_18_pre l sub ) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ (ascii_range sub ) ” 
-  &&  “ forall (k: Z) , (((0 <= k) /\ (k < n)) -> ((Znth (k) (l) (0)) <> 0)) ” 
-  &&  “ forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < m)) -> ((Znth (k_2) (sub) (0)) <> 0)) ” 
-  &&  “ (0 < m) ” 
-  &&  “ (m <= n) ” 
-  &&  “ (0 <= i) ” 
-  &&  “ (i <= ((n - m ) + 1 )) ” 
-  &&  “ (out = (count_matches_upto (i) (l) (sub))) ”
-  &&  ((( &( "str" ) )) # Ptr  |-> str_pre)
+forall (substring_pre: Z) (str_pre: Z) (m: Z) (sub: (@list Z)) (n: Z) (l: (@list Z)) (out: Z) (i: Z) (ok: Z) (j: Z) (PreH1 : (i <= (n - m ))) (PreH2 : (0 <= n)) (PreH3 : (n < INT_MAX)) (PreH4 : (0 <= m)) (PreH5 : (m < INT_MAX)) (PreH6 : ((Zlength (l)) = n)) (PreH7 : ((Zlength (sub)) = m)) (PreH8 : (problem_18_pre l sub )) (PreH9 : (ascii_range l )) (PreH10 : (ascii_range sub )) (PreH11 : forall (k: Z) , (((0 <= k) /\ (k < n)) -> ((Znth (k) (l) (0)) <> 0))) (PreH12 : forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < m)) -> ((Znth (k_2) (sub) (0)) <> 0))) (PreH13 : (0 < m)) (PreH14 : (m <= n)) (PreH15 : (0 <= i)) (PreH16 : (i <= ((n - m ) + 1 ))) (PreH17 : (out = (count_matches_upto (i) (l) (sub)))) ,
+  ((( &( "str" ) )) # Ptr  |-> str_pre)
   **  ((( &( "substring" ) )) # Ptr  |-> substring_pre)
   **  ((( &( "n0" ) )) # Int  |-> n)
   **  ((( &( "m0" ) )) # Int  |-> m)
@@ -396,33 +207,16 @@ forall (substring_pre: Z) (str_pre: Z) (m: Z) (sub: (@list Z)) (n: Z) (l: (@list
   **  ((( &( "ok" ) )) # Int  |-> ok)
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "out" ) )) # Int  |-> out)
-  **  (CharArray.full str_pre (n + 1 ) (app (l) ((cons (0) (nil)))) )
-  **  (CharArray.full substring_pre (m + 1 ) (app (sub) ((cons (0) (nil)))) )
+  **  (CharArray.full str_pre (n + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
+  **  (CharArray.full substring_pre (m + 1 ) (app (sub) ((cons (0) ((@nil Z))))) )
 |--
   “ (1 <= INT_MAX) ” 
   &&  “ ((INT_MIN) <= 1) ”
 .
 
 Definition p018_how_many_times_safety_wit_13 := 
-forall (substring_pre: Z) (str_pre: Z) (m: Z) (sub: (@list Z)) (n: Z) (l: (@list Z)) (out: Z) (i: Z) (j: Z) ,
-  “ (i <= (n - m )) ” 
-  &&  “ (0 <= n) ” 
-  &&  “ (n < INT_MAX) ” 
-  &&  “ (0 <= m) ” 
-  &&  “ (m < INT_MAX) ” 
-  &&  “ ((Zlength (l)) = n) ” 
-  &&  “ ((Zlength (sub)) = m) ” 
-  &&  “ (problem_18_pre l sub ) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ (ascii_range sub ) ” 
-  &&  “ forall (k: Z) , (((0 <= k) /\ (k < n)) -> ((Znth (k) (l) (0)) <> 0)) ” 
-  &&  “ forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < m)) -> ((Znth (k_2) (sub) (0)) <> 0)) ” 
-  &&  “ (0 < m) ” 
-  &&  “ (m <= n) ” 
-  &&  “ (0 <= i) ” 
-  &&  “ (i <= ((n - m ) + 1 )) ” 
-  &&  “ (out = (count_matches_upto (i) (l) (sub))) ”
-  &&  ((( &( "str" ) )) # Ptr  |-> str_pre)
+forall (substring_pre: Z) (str_pre: Z) (m: Z) (sub: (@list Z)) (n: Z) (l: (@list Z)) (out: Z) (i: Z) (j: Z) (PreH1 : (i <= (n - m ))) (PreH2 : (0 <= n)) (PreH3 : (n < INT_MAX)) (PreH4 : (0 <= m)) (PreH5 : (m < INT_MAX)) (PreH6 : ((Zlength (l)) = n)) (PreH7 : ((Zlength (sub)) = m)) (PreH8 : (problem_18_pre l sub )) (PreH9 : (ascii_range l )) (PreH10 : (ascii_range sub )) (PreH11 : forall (k: Z) , (((0 <= k) /\ (k < n)) -> ((Znth (k) (l) (0)) <> 0))) (PreH12 : forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < m)) -> ((Znth (k_2) (sub) (0)) <> 0))) (PreH13 : (0 < m)) (PreH14 : (m <= n)) (PreH15 : (0 <= i)) (PreH16 : (i <= ((n - m ) + 1 ))) (PreH17 : (out = (count_matches_upto (i) (l) (sub)))) ,
+  ((( &( "str" ) )) # Ptr  |-> str_pre)
   **  ((( &( "substring" ) )) # Ptr  |-> substring_pre)
   **  ((( &( "n0" ) )) # Int  |-> n)
   **  ((( &( "m0" ) )) # Int  |-> m)
@@ -430,37 +224,16 @@ forall (substring_pre: Z) (str_pre: Z) (m: Z) (sub: (@list Z)) (n: Z) (l: (@list
   **  ((( &( "ok" ) )) # Int  |-> 1)
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "out" ) )) # Int  |-> out)
-  **  (CharArray.full str_pre (n + 1 ) (app (l) ((cons (0) (nil)))) )
-  **  (CharArray.full substring_pre (m + 1 ) (app (sub) ((cons (0) (nil)))) )
+  **  (CharArray.full str_pre (n + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
+  **  (CharArray.full substring_pre (m + 1 ) (app (sub) ((cons (0) ((@nil Z))))) )
 |--
   “ (0 <= INT_MAX) ” 
   &&  “ ((INT_MIN) <= 0) ”
 .
 
 Definition p018_how_many_times_safety_wit_14 := 
-forall (substring_pre: Z) (str_pre: Z) (m: Z) (sub: (@list Z)) (n: Z) (l: (@list Z)) (out: Z) (ok: Z) (j: Z) (i: Z) ,
-  “ (j < m) ” 
-  &&  “ (0 <= n) ” 
-  &&  “ (n < INT_MAX) ” 
-  &&  “ (0 <= m) ” 
-  &&  “ (m < INT_MAX) ” 
-  &&  “ ((Zlength (l)) = n) ” 
-  &&  “ ((Zlength (sub)) = m) ” 
-  &&  “ (problem_18_pre l sub ) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ (ascii_range sub ) ” 
-  &&  “ forall (k: Z) , (((0 <= k) /\ (k < n)) -> ((Znth (k) (l) (0)) <> 0)) ” 
-  &&  “ forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < m)) -> ((Znth (k_2) (sub) (0)) <> 0)) ” 
-  &&  “ (0 < m) ” 
-  &&  “ (m <= n) ” 
-  &&  “ (0 <= i) ” 
-  &&  “ (i <= (n - m )) ” 
-  &&  “ (0 <= j) ” 
-  &&  “ (j <= m) ” 
-  &&  “ (ok = 1) ” 
-  &&  “ (out = (count_matches_upto (i) (l) (sub))) ” 
-  &&  “ (match_progress i j ok l sub ) ”
-  &&  ((( &( "str" ) )) # Ptr  |-> str_pre)
+forall (substring_pre: Z) (str_pre: Z) (m: Z) (sub: (@list Z)) (n: Z) (l: (@list Z)) (out: Z) (ok: Z) (j: Z) (i: Z) (PreH1 : (j < m)) (PreH2 : (0 <= n)) (PreH3 : (n < INT_MAX)) (PreH4 : (0 <= m)) (PreH5 : (m < INT_MAX)) (PreH6 : ((Zlength (l)) = n)) (PreH7 : ((Zlength (sub)) = m)) (PreH8 : (problem_18_pre l sub )) (PreH9 : (ascii_range l )) (PreH10 : (ascii_range sub )) (PreH11 : forall (k: Z) , (((0 <= k) /\ (k < n)) -> ((Znth (k) (l) (0)) <> 0))) (PreH12 : forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < m)) -> ((Znth (k_2) (sub) (0)) <> 0))) (PreH13 : (0 < m)) (PreH14 : (m <= n)) (PreH15 : (0 <= i)) (PreH16 : (i <= (n - m ))) (PreH17 : (0 <= j)) (PreH18 : (j <= m)) (PreH19 : (ok = 1)) (PreH20 : (out = (count_matches_upto (i) (l) (sub)))) (PreH21 : (match_progress i j ok l sub )) ,
+  ((( &( "str" ) )) # Ptr  |-> str_pre)
   **  ((( &( "substring" ) )) # Ptr  |-> substring_pre)
   **  ((( &( "n0" ) )) # Int  |-> n)
   **  ((( &( "m0" ) )) # Int  |-> m)
@@ -468,37 +241,16 @@ forall (substring_pre: Z) (str_pre: Z) (m: Z) (sub: (@list Z)) (n: Z) (l: (@list
   **  ((( &( "j" ) )) # Int  |-> j)
   **  ((( &( "ok" ) )) # Int  |-> ok)
   **  ((( &( "out" ) )) # Int  |-> out)
-  **  (CharArray.full str_pre (n + 1 ) (app (l) ((cons (0) (nil)))) )
-  **  (CharArray.full substring_pre (m + 1 ) (app (sub) ((cons (0) (nil)))) )
+  **  (CharArray.full str_pre (n + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
+  **  (CharArray.full substring_pre (m + 1 ) (app (sub) ((cons (0) ((@nil Z))))) )
 |--
   “ ((i + j ) <= INT_MAX) ” 
   &&  “ ((INT_MIN) <= (i + j )) ”
 .
 
 Definition p018_how_many_times_safety_wit_15 := 
-forall (substring_pre: Z) (str_pre: Z) (m: Z) (sub: (@list Z)) (n: Z) (l: (@list Z)) (out: Z) (ok: Z) (j: Z) (i: Z) ,
-  “ (j < m) ” 
-  &&  “ (0 <= n) ” 
-  &&  “ (n < INT_MAX) ” 
-  &&  “ (0 <= m) ” 
-  &&  “ (m < INT_MAX) ” 
-  &&  “ ((Zlength (l)) = n) ” 
-  &&  “ ((Zlength (sub)) = m) ” 
-  &&  “ (problem_18_pre l sub ) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ (ascii_range sub ) ” 
-  &&  “ forall (k: Z) , (((0 <= k) /\ (k < n)) -> ((Znth (k) (l) (0)) <> 0)) ” 
-  &&  “ forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < m)) -> ((Znth (k_2) (sub) (0)) <> 0)) ” 
-  &&  “ (0 < m) ” 
-  &&  “ (m <= n) ” 
-  &&  “ (0 <= i) ” 
-  &&  “ (i <= (n - m )) ” 
-  &&  “ (0 <= j) ” 
-  &&  “ (j <= m) ” 
-  &&  “ (ok = 0) ” 
-  &&  “ (out = (count_matches_upto (i) (l) (sub))) ” 
-  &&  “ (match_progress i j ok l sub ) ”
-  &&  ((( &( "str" ) )) # Ptr  |-> str_pre)
+forall (substring_pre: Z) (str_pre: Z) (m: Z) (sub: (@list Z)) (n: Z) (l: (@list Z)) (out: Z) (ok: Z) (j: Z) (i: Z) (PreH1 : (j < m)) (PreH2 : (0 <= n)) (PreH3 : (n < INT_MAX)) (PreH4 : (0 <= m)) (PreH5 : (m < INT_MAX)) (PreH6 : ((Zlength (l)) = n)) (PreH7 : ((Zlength (sub)) = m)) (PreH8 : (problem_18_pre l sub )) (PreH9 : (ascii_range l )) (PreH10 : (ascii_range sub )) (PreH11 : forall (k: Z) , (((0 <= k) /\ (k < n)) -> ((Znth (k) (l) (0)) <> 0))) (PreH12 : forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < m)) -> ((Znth (k_2) (sub) (0)) <> 0))) (PreH13 : (0 < m)) (PreH14 : (m <= n)) (PreH15 : (0 <= i)) (PreH16 : (i <= (n - m ))) (PreH17 : (0 <= j)) (PreH18 : (j <= m)) (PreH19 : (ok = 0)) (PreH20 : (out = (count_matches_upto (i) (l) (sub)))) (PreH21 : (match_progress i j ok l sub )) ,
+  ((( &( "str" ) )) # Ptr  |-> str_pre)
   **  ((( &( "substring" ) )) # Ptr  |-> substring_pre)
   **  ((( &( "n0" ) )) # Int  |-> n)
   **  ((( &( "m0" ) )) # Int  |-> m)
@@ -506,41 +258,17 @@ forall (substring_pre: Z) (str_pre: Z) (m: Z) (sub: (@list Z)) (n: Z) (l: (@list
   **  ((( &( "j" ) )) # Int  |-> j)
   **  ((( &( "ok" ) )) # Int  |-> ok)
   **  ((( &( "out" ) )) # Int  |-> out)
-  **  (CharArray.full str_pre (n + 1 ) (app (l) ((cons (0) (nil)))) )
-  **  (CharArray.full substring_pre (m + 1 ) (app (sub) ((cons (0) (nil)))) )
+  **  (CharArray.full str_pre (n + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
+  **  (CharArray.full substring_pre (m + 1 ) (app (sub) ((cons (0) ((@nil Z))))) )
 |--
   “ ((i + j ) <= INT_MAX) ” 
   &&  “ ((INT_MIN) <= (i + j )) ”
 .
 
 Definition p018_how_many_times_safety_wit_16 := 
-forall (substring_pre: Z) (str_pre: Z) (m: Z) (sub: (@list Z)) (n: Z) (l: (@list Z)) (out: Z) (ok: Z) (j: Z) (i: Z) ,
-  “ ((Znth (i + j ) (app (l) ((cons (0) (nil)))) 0) <> (Znth j (app (sub) ((cons (0) (nil)))) 0)) ” 
-  &&  “ (0 <= (n + 1 )) ” 
-  &&  “ (0 <= (m + 1 )) ” 
-  &&  “ (j < m) ” 
-  &&  “ (0 <= n) ” 
-  &&  “ (n < INT_MAX) ” 
-  &&  “ (0 <= m) ” 
-  &&  “ (m < INT_MAX) ” 
-  &&  “ ((Zlength (l)) = n) ” 
-  &&  “ ((Zlength (sub)) = m) ” 
-  &&  “ (problem_18_pre l sub ) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ (ascii_range sub ) ” 
-  &&  “ forall (k: Z) , (((0 <= k) /\ (k < n)) -> ((Znth (k) (l) (0)) <> 0)) ” 
-  &&  “ forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < m)) -> ((Znth (k_2) (sub) (0)) <> 0)) ” 
-  &&  “ (0 < m) ” 
-  &&  “ (m <= n) ” 
-  &&  “ (0 <= i) ” 
-  &&  “ (i <= (n - m )) ” 
-  &&  “ (0 <= j) ” 
-  &&  “ (j <= m) ” 
-  &&  “ (ok = 1) ” 
-  &&  “ (out = (count_matches_upto (i) (l) (sub))) ” 
-  &&  “ (match_progress i j ok l sub ) ”
-  &&  (CharArray.full substring_pre (m + 1 ) (app (sub) ((cons (0) (nil)))) )
-  **  (CharArray.full str_pre (n + 1 ) (app (l) ((cons (0) (nil)))) )
+forall (substring_pre: Z) (str_pre: Z) (m: Z) (sub: (@list Z)) (n: Z) (l: (@list Z)) (out: Z) (ok: Z) (j: Z) (i: Z) (PreH1 : ((Znth (i + j ) (app (l) ((cons (0) ((@nil Z))))) 0) <> (Znth j (app (sub) ((cons (0) ((@nil Z))))) 0))) (PreH2 : (0 <= (n + 1 ))) (PreH3 : (0 <= (m + 1 ))) (PreH4 : (j < m)) (PreH5 : (0 <= n)) (PreH6 : (n < INT_MAX)) (PreH7 : (0 <= m)) (PreH8 : (m < INT_MAX)) (PreH9 : ((Zlength (l)) = n)) (PreH10 : ((Zlength (sub)) = m)) (PreH11 : (problem_18_pre l sub )) (PreH12 : (ascii_range l )) (PreH13 : (ascii_range sub )) (PreH14 : forall (k: Z) , (((0 <= k) /\ (k < n)) -> ((Znth (k) (l) (0)) <> 0))) (PreH15 : forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < m)) -> ((Znth (k_2) (sub) (0)) <> 0))) (PreH16 : (0 < m)) (PreH17 : (m <= n)) (PreH18 : (0 <= i)) (PreH19 : (i <= (n - m ))) (PreH20 : (0 <= j)) (PreH21 : (j <= m)) (PreH22 : (ok = 0)) (PreH23 : (out = (count_matches_upto (i) (l) (sub)))) (PreH24 : (match_progress i j ok l sub )) ,
+  (CharArray.full substring_pre (m + 1 ) (app (sub) ((cons (0) ((@nil Z))))) )
+  **  (CharArray.full str_pre (n + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
   **  ((( &( "str" ) )) # Ptr  |-> str_pre)
   **  ((( &( "substring" ) )) # Ptr  |-> substring_pre)
   **  ((( &( "n0" ) )) # Int  |-> n)
@@ -555,33 +283,9 @@ forall (substring_pre: Z) (str_pre: Z) (m: Z) (sub: (@list Z)) (n: Z) (l: (@list
 .
 
 Definition p018_how_many_times_safety_wit_17 := 
-forall (substring_pre: Z) (str_pre: Z) (m: Z) (sub: (@list Z)) (n: Z) (l: (@list Z)) (out: Z) (ok: Z) (j: Z) (i: Z) ,
-  “ ((Znth (i + j ) (app (l) ((cons (0) (nil)))) 0) <> (Znth j (app (sub) ((cons (0) (nil)))) 0)) ” 
-  &&  “ (0 <= (n + 1 )) ” 
-  &&  “ (0 <= (m + 1 )) ” 
-  &&  “ (j < m) ” 
-  &&  “ (0 <= n) ” 
-  &&  “ (n < INT_MAX) ” 
-  &&  “ (0 <= m) ” 
-  &&  “ (m < INT_MAX) ” 
-  &&  “ ((Zlength (l)) = n) ” 
-  &&  “ ((Zlength (sub)) = m) ” 
-  &&  “ (problem_18_pre l sub ) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ (ascii_range sub ) ” 
-  &&  “ forall (k: Z) , (((0 <= k) /\ (k < n)) -> ((Znth (k) (l) (0)) <> 0)) ” 
-  &&  “ forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < m)) -> ((Znth (k_2) (sub) (0)) <> 0)) ” 
-  &&  “ (0 < m) ” 
-  &&  “ (m <= n) ” 
-  &&  “ (0 <= i) ” 
-  &&  “ (i <= (n - m )) ” 
-  &&  “ (0 <= j) ” 
-  &&  “ (j <= m) ” 
-  &&  “ (ok = 0) ” 
-  &&  “ (out = (count_matches_upto (i) (l) (sub))) ” 
-  &&  “ (match_progress i j ok l sub ) ”
-  &&  (CharArray.full substring_pre (m + 1 ) (app (sub) ((cons (0) (nil)))) )
-  **  (CharArray.full str_pre (n + 1 ) (app (l) ((cons (0) (nil)))) )
+forall (substring_pre: Z) (str_pre: Z) (m: Z) (sub: (@list Z)) (n: Z) (l: (@list Z)) (out: Z) (ok: Z) (j: Z) (i: Z) (PreH1 : ((Znth (i + j ) (app (l) ((cons (0) ((@nil Z))))) 0) <> (Znth j (app (sub) ((cons (0) ((@nil Z))))) 0))) (PreH2 : (0 <= (n + 1 ))) (PreH3 : (0 <= (m + 1 ))) (PreH4 : (j < m)) (PreH5 : (0 <= n)) (PreH6 : (n < INT_MAX)) (PreH7 : (0 <= m)) (PreH8 : (m < INT_MAX)) (PreH9 : ((Zlength (l)) = n)) (PreH10 : ((Zlength (sub)) = m)) (PreH11 : (problem_18_pre l sub )) (PreH12 : (ascii_range l )) (PreH13 : (ascii_range sub )) (PreH14 : forall (k: Z) , (((0 <= k) /\ (k < n)) -> ((Znth (k) (l) (0)) <> 0))) (PreH15 : forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < m)) -> ((Znth (k_2) (sub) (0)) <> 0))) (PreH16 : (0 < m)) (PreH17 : (m <= n)) (PreH18 : (0 <= i)) (PreH19 : (i <= (n - m ))) (PreH20 : (0 <= j)) (PreH21 : (j <= m)) (PreH22 : (ok = 1)) (PreH23 : (out = (count_matches_upto (i) (l) (sub)))) (PreH24 : (match_progress i j ok l sub )) ,
+  (CharArray.full substring_pre (m + 1 ) (app (sub) ((cons (0) ((@nil Z))))) )
+  **  (CharArray.full str_pre (n + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
   **  ((( &( "str" ) )) # Ptr  |-> str_pre)
   **  ((( &( "substring" ) )) # Ptr  |-> substring_pre)
   **  ((( &( "n0" ) )) # Int  |-> n)
@@ -596,40 +300,16 @@ forall (substring_pre: Z) (str_pre: Z) (m: Z) (sub: (@list Z)) (n: Z) (l: (@list
 .
 
 Definition p018_how_many_times_safety_wit_18 := 
-forall (substring_pre: Z) (str_pre: Z) (m: Z) (sub: (@list Z)) (n: Z) (l: (@list Z)) (out: Z) (ok: Z) (j: Z) (i: Z) ,
-  “ ((Znth (i + j ) (app (l) ((cons (0) (nil)))) 0) = (Znth j (app (sub) ((cons (0) (nil)))) 0)) ” 
-  &&  “ (0 <= (n + 1 )) ” 
-  &&  “ (0 <= (m + 1 )) ” 
-  &&  “ (j < m) ” 
-  &&  “ (0 <= n) ” 
-  &&  “ (n < INT_MAX) ” 
-  &&  “ (0 <= m) ” 
-  &&  “ (m < INT_MAX) ” 
-  &&  “ ((Zlength (l)) = n) ” 
-  &&  “ ((Zlength (sub)) = m) ” 
-  &&  “ (problem_18_pre l sub ) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ (ascii_range sub ) ” 
-  &&  “ forall (k: Z) , (((0 <= k) /\ (k < n)) -> ((Znth (k) (l) (0)) <> 0)) ” 
-  &&  “ forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < m)) -> ((Znth (k_2) (sub) (0)) <> 0)) ” 
-  &&  “ (0 < m) ” 
-  &&  “ (m <= n) ” 
-  &&  “ (0 <= i) ” 
-  &&  “ (i <= (n - m )) ” 
-  &&  “ (0 <= j) ” 
-  &&  “ (j <= m) ” 
-  &&  “ (ok = 1) ” 
-  &&  “ (out = (count_matches_upto (i) (l) (sub))) ” 
-  &&  “ (match_progress i j ok l sub ) ”
-  &&  (CharArray.full substring_pre (m + 1 ) (app (sub) ((cons (0) (nil)))) )
-  **  (CharArray.full str_pre (n + 1 ) (app (l) ((cons (0) (nil)))) )
+forall (substring_pre: Z) (str_pre: Z) (m: Z) (sub: (@list Z)) (n: Z) (l: (@list Z)) (out: Z) (ok: Z) (j: Z) (i: Z) (PreH1 : ((Znth (i + j ) (app (l) ((cons (0) ((@nil Z))))) 0) <> (Znth j (app (sub) ((cons (0) ((@nil Z))))) 0))) (PreH2 : (0 <= (n + 1 ))) (PreH3 : (0 <= (m + 1 ))) (PreH4 : (j < m)) (PreH5 : (0 <= n)) (PreH6 : (n < INT_MAX)) (PreH7 : (0 <= m)) (PreH8 : (m < INT_MAX)) (PreH9 : ((Zlength (l)) = n)) (PreH10 : ((Zlength (sub)) = m)) (PreH11 : (problem_18_pre l sub )) (PreH12 : (ascii_range l )) (PreH13 : (ascii_range sub )) (PreH14 : forall (k: Z) , (((0 <= k) /\ (k < n)) -> ((Znth (k) (l) (0)) <> 0))) (PreH15 : forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < m)) -> ((Znth (k_2) (sub) (0)) <> 0))) (PreH16 : (0 < m)) (PreH17 : (m <= n)) (PreH18 : (0 <= i)) (PreH19 : (i <= (n - m ))) (PreH20 : (0 <= j)) (PreH21 : (j <= m)) (PreH22 : (ok = 0)) (PreH23 : (out = (count_matches_upto (i) (l) (sub)))) (PreH24 : (match_progress i j ok l sub )) ,
+  (CharArray.full substring_pre (m + 1 ) (app (sub) ((cons (0) ((@nil Z))))) )
+  **  (CharArray.full str_pre (n + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
   **  ((( &( "str" ) )) # Ptr  |-> str_pre)
   **  ((( &( "substring" ) )) # Ptr  |-> substring_pre)
   **  ((( &( "n0" ) )) # Int  |-> n)
   **  ((( &( "m0" ) )) # Int  |-> m)
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "j" ) )) # Int  |-> j)
-  **  ((( &( "ok" ) )) # Int  |-> ok)
+  **  ((( &( "ok" ) )) # Int  |-> 0)
   **  ((( &( "out" ) )) # Int  |-> out)
 |--
   “ ((j + 1 ) <= INT_MAX) ” 
@@ -637,40 +317,16 @@ forall (substring_pre: Z) (str_pre: Z) (m: Z) (sub: (@list Z)) (n: Z) (l: (@list
 .
 
 Definition p018_how_many_times_safety_wit_19 := 
-forall (substring_pre: Z) (str_pre: Z) (m: Z) (sub: (@list Z)) (n: Z) (l: (@list Z)) (out: Z) (ok: Z) (j: Z) (i: Z) ,
-  “ ((Znth (i + j ) (app (l) ((cons (0) (nil)))) 0) = (Znth j (app (sub) ((cons (0) (nil)))) 0)) ” 
-  &&  “ (0 <= (n + 1 )) ” 
-  &&  “ (0 <= (m + 1 )) ” 
-  &&  “ (j < m) ” 
-  &&  “ (0 <= n) ” 
-  &&  “ (n < INT_MAX) ” 
-  &&  “ (0 <= m) ” 
-  &&  “ (m < INT_MAX) ” 
-  &&  “ ((Zlength (l)) = n) ” 
-  &&  “ ((Zlength (sub)) = m) ” 
-  &&  “ (problem_18_pre l sub ) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ (ascii_range sub ) ” 
-  &&  “ forall (k: Z) , (((0 <= k) /\ (k < n)) -> ((Znth (k) (l) (0)) <> 0)) ” 
-  &&  “ forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < m)) -> ((Znth (k_2) (sub) (0)) <> 0)) ” 
-  &&  “ (0 < m) ” 
-  &&  “ (m <= n) ” 
-  &&  “ (0 <= i) ” 
-  &&  “ (i <= (n - m )) ” 
-  &&  “ (0 <= j) ” 
-  &&  “ (j <= m) ” 
-  &&  “ (ok = 0) ” 
-  &&  “ (out = (count_matches_upto (i) (l) (sub))) ” 
-  &&  “ (match_progress i j ok l sub ) ”
-  &&  (CharArray.full substring_pre (m + 1 ) (app (sub) ((cons (0) (nil)))) )
-  **  (CharArray.full str_pre (n + 1 ) (app (l) ((cons (0) (nil)))) )
+forall (substring_pre: Z) (str_pre: Z) (m: Z) (sub: (@list Z)) (n: Z) (l: (@list Z)) (out: Z) (ok: Z) (j: Z) (i: Z) (PreH1 : ((Znth (i + j ) (app (l) ((cons (0) ((@nil Z))))) 0) <> (Znth j (app (sub) ((cons (0) ((@nil Z))))) 0))) (PreH2 : (0 <= (n + 1 ))) (PreH3 : (0 <= (m + 1 ))) (PreH4 : (j < m)) (PreH5 : (0 <= n)) (PreH6 : (n < INT_MAX)) (PreH7 : (0 <= m)) (PreH8 : (m < INT_MAX)) (PreH9 : ((Zlength (l)) = n)) (PreH10 : ((Zlength (sub)) = m)) (PreH11 : (problem_18_pre l sub )) (PreH12 : (ascii_range l )) (PreH13 : (ascii_range sub )) (PreH14 : forall (k: Z) , (((0 <= k) /\ (k < n)) -> ((Znth (k) (l) (0)) <> 0))) (PreH15 : forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < m)) -> ((Znth (k_2) (sub) (0)) <> 0))) (PreH16 : (0 < m)) (PreH17 : (m <= n)) (PreH18 : (0 <= i)) (PreH19 : (i <= (n - m ))) (PreH20 : (0 <= j)) (PreH21 : (j <= m)) (PreH22 : (ok = 1)) (PreH23 : (out = (count_matches_upto (i) (l) (sub)))) (PreH24 : (match_progress i j ok l sub )) ,
+  (CharArray.full substring_pre (m + 1 ) (app (sub) ((cons (0) ((@nil Z))))) )
+  **  (CharArray.full str_pre (n + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
   **  ((( &( "str" ) )) # Ptr  |-> str_pre)
   **  ((( &( "substring" ) )) # Ptr  |-> substring_pre)
   **  ((( &( "n0" ) )) # Int  |-> n)
   **  ((( &( "m0" ) )) # Int  |-> m)
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "j" ) )) # Int  |-> j)
-  **  ((( &( "ok" ) )) # Int  |-> ok)
+  **  ((( &( "ok" ) )) # Int  |-> 0)
   **  ((( &( "out" ) )) # Int  |-> out)
 |--
   “ ((j + 1 ) <= INT_MAX) ” 
@@ -678,40 +334,16 @@ forall (substring_pre: Z) (str_pre: Z) (m: Z) (sub: (@list Z)) (n: Z) (l: (@list
 .
 
 Definition p018_how_many_times_safety_wit_20 := 
-forall (substring_pre: Z) (str_pre: Z) (m: Z) (sub: (@list Z)) (n: Z) (l: (@list Z)) (out: Z) (ok: Z) (j: Z) (i: Z) ,
-  “ ((Znth (i + j ) (app (l) ((cons (0) (nil)))) 0) <> (Znth j (app (sub) ((cons (0) (nil)))) 0)) ” 
-  &&  “ (0 <= (n + 1 )) ” 
-  &&  “ (0 <= (m + 1 )) ” 
-  &&  “ (j < m) ” 
-  &&  “ (0 <= n) ” 
-  &&  “ (n < INT_MAX) ” 
-  &&  “ (0 <= m) ” 
-  &&  “ (m < INT_MAX) ” 
-  &&  “ ((Zlength (l)) = n) ” 
-  &&  “ ((Zlength (sub)) = m) ” 
-  &&  “ (problem_18_pre l sub ) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ (ascii_range sub ) ” 
-  &&  “ forall (k: Z) , (((0 <= k) /\ (k < n)) -> ((Znth (k) (l) (0)) <> 0)) ” 
-  &&  “ forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < m)) -> ((Znth (k_2) (sub) (0)) <> 0)) ” 
-  &&  “ (0 < m) ” 
-  &&  “ (m <= n) ” 
-  &&  “ (0 <= i) ” 
-  &&  “ (i <= (n - m )) ” 
-  &&  “ (0 <= j) ” 
-  &&  “ (j <= m) ” 
-  &&  “ (ok = 0) ” 
-  &&  “ (out = (count_matches_upto (i) (l) (sub))) ” 
-  &&  “ (match_progress i j ok l sub ) ”
-  &&  (CharArray.full substring_pre (m + 1 ) (app (sub) ((cons (0) (nil)))) )
-  **  (CharArray.full str_pre (n + 1 ) (app (l) ((cons (0) (nil)))) )
+forall (substring_pre: Z) (str_pre: Z) (m: Z) (sub: (@list Z)) (n: Z) (l: (@list Z)) (out: Z) (ok: Z) (j: Z) (i: Z) (PreH1 : ((Znth (i + j ) (app (l) ((cons (0) ((@nil Z))))) 0) = (Znth j (app (sub) ((cons (0) ((@nil Z))))) 0))) (PreH2 : (0 <= (n + 1 ))) (PreH3 : (0 <= (m + 1 ))) (PreH4 : (j < m)) (PreH5 : (0 <= n)) (PreH6 : (n < INT_MAX)) (PreH7 : (0 <= m)) (PreH8 : (m < INT_MAX)) (PreH9 : ((Zlength (l)) = n)) (PreH10 : ((Zlength (sub)) = m)) (PreH11 : (problem_18_pre l sub )) (PreH12 : (ascii_range l )) (PreH13 : (ascii_range sub )) (PreH14 : forall (k: Z) , (((0 <= k) /\ (k < n)) -> ((Znth (k) (l) (0)) <> 0))) (PreH15 : forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < m)) -> ((Znth (k_2) (sub) (0)) <> 0))) (PreH16 : (0 < m)) (PreH17 : (m <= n)) (PreH18 : (0 <= i)) (PreH19 : (i <= (n - m ))) (PreH20 : (0 <= j)) (PreH21 : (j <= m)) (PreH22 : (ok = 0)) (PreH23 : (out = (count_matches_upto (i) (l) (sub)))) (PreH24 : (match_progress i j ok l sub )) ,
+  (CharArray.full substring_pre (m + 1 ) (app (sub) ((cons (0) ((@nil Z))))) )
+  **  (CharArray.full str_pre (n + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
   **  ((( &( "str" ) )) # Ptr  |-> str_pre)
   **  ((( &( "substring" ) )) # Ptr  |-> substring_pre)
   **  ((( &( "n0" ) )) # Int  |-> n)
   **  ((( &( "m0" ) )) # Int  |-> m)
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "j" ) )) # Int  |-> j)
-  **  ((( &( "ok" ) )) # Int  |-> 0)
+  **  ((( &( "ok" ) )) # Int  |-> ok)
   **  ((( &( "out" ) )) # Int  |-> out)
 |--
   “ ((j + 1 ) <= INT_MAX) ” 
@@ -719,40 +351,16 @@ forall (substring_pre: Z) (str_pre: Z) (m: Z) (sub: (@list Z)) (n: Z) (l: (@list
 .
 
 Definition p018_how_many_times_safety_wit_21 := 
-forall (substring_pre: Z) (str_pre: Z) (m: Z) (sub: (@list Z)) (n: Z) (l: (@list Z)) (out: Z) (ok: Z) (j: Z) (i: Z) ,
-  “ ((Znth (i + j ) (app (l) ((cons (0) (nil)))) 0) <> (Znth j (app (sub) ((cons (0) (nil)))) 0)) ” 
-  &&  “ (0 <= (n + 1 )) ” 
-  &&  “ (0 <= (m + 1 )) ” 
-  &&  “ (j < m) ” 
-  &&  “ (0 <= n) ” 
-  &&  “ (n < INT_MAX) ” 
-  &&  “ (0 <= m) ” 
-  &&  “ (m < INT_MAX) ” 
-  &&  “ ((Zlength (l)) = n) ” 
-  &&  “ ((Zlength (sub)) = m) ” 
-  &&  “ (problem_18_pre l sub ) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ (ascii_range sub ) ” 
-  &&  “ forall (k: Z) , (((0 <= k) /\ (k < n)) -> ((Znth (k) (l) (0)) <> 0)) ” 
-  &&  “ forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < m)) -> ((Znth (k_2) (sub) (0)) <> 0)) ” 
-  &&  “ (0 < m) ” 
-  &&  “ (m <= n) ” 
-  &&  “ (0 <= i) ” 
-  &&  “ (i <= (n - m )) ” 
-  &&  “ (0 <= j) ” 
-  &&  “ (j <= m) ” 
-  &&  “ (ok = 1) ” 
-  &&  “ (out = (count_matches_upto (i) (l) (sub))) ” 
-  &&  “ (match_progress i j ok l sub ) ”
-  &&  (CharArray.full substring_pre (m + 1 ) (app (sub) ((cons (0) (nil)))) )
-  **  (CharArray.full str_pre (n + 1 ) (app (l) ((cons (0) (nil)))) )
+forall (substring_pre: Z) (str_pre: Z) (m: Z) (sub: (@list Z)) (n: Z) (l: (@list Z)) (out: Z) (ok: Z) (j: Z) (i: Z) (PreH1 : ((Znth (i + j ) (app (l) ((cons (0) ((@nil Z))))) 0) = (Znth j (app (sub) ((cons (0) ((@nil Z))))) 0))) (PreH2 : (0 <= (n + 1 ))) (PreH3 : (0 <= (m + 1 ))) (PreH4 : (j < m)) (PreH5 : (0 <= n)) (PreH6 : (n < INT_MAX)) (PreH7 : (0 <= m)) (PreH8 : (m < INT_MAX)) (PreH9 : ((Zlength (l)) = n)) (PreH10 : ((Zlength (sub)) = m)) (PreH11 : (problem_18_pre l sub )) (PreH12 : (ascii_range l )) (PreH13 : (ascii_range sub )) (PreH14 : forall (k: Z) , (((0 <= k) /\ (k < n)) -> ((Znth (k) (l) (0)) <> 0))) (PreH15 : forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < m)) -> ((Znth (k_2) (sub) (0)) <> 0))) (PreH16 : (0 < m)) (PreH17 : (m <= n)) (PreH18 : (0 <= i)) (PreH19 : (i <= (n - m ))) (PreH20 : (0 <= j)) (PreH21 : (j <= m)) (PreH22 : (ok = 1)) (PreH23 : (out = (count_matches_upto (i) (l) (sub)))) (PreH24 : (match_progress i j ok l sub )) ,
+  (CharArray.full substring_pre (m + 1 ) (app (sub) ((cons (0) ((@nil Z))))) )
+  **  (CharArray.full str_pre (n + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
   **  ((( &( "str" ) )) # Ptr  |-> str_pre)
   **  ((( &( "substring" ) )) # Ptr  |-> substring_pre)
   **  ((( &( "n0" ) )) # Int  |-> n)
   **  ((( &( "m0" ) )) # Int  |-> m)
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "j" ) )) # Int  |-> j)
-  **  ((( &( "ok" ) )) # Int  |-> 0)
+  **  ((( &( "ok" ) )) # Int  |-> ok)
   **  ((( &( "out" ) )) # Int  |-> out)
 |--
   “ ((j + 1 ) <= INT_MAX) ” 
@@ -760,29 +368,8 @@ forall (substring_pre: Z) (str_pre: Z) (m: Z) (sub: (@list Z)) (n: Z) (l: (@list
 .
 
 Definition p018_how_many_times_safety_wit_22 := 
-forall (substring_pre: Z) (str_pre: Z) (m: Z) (sub: (@list Z)) (n: Z) (l: (@list Z)) (out: Z) (ok: Z) (j: Z) (i: Z) ,
-  “ (j >= m) ” 
-  &&  “ (0 <= n) ” 
-  &&  “ (n < INT_MAX) ” 
-  &&  “ (0 <= m) ” 
-  &&  “ (m < INT_MAX) ” 
-  &&  “ ((Zlength (l)) = n) ” 
-  &&  “ ((Zlength (sub)) = m) ” 
-  &&  “ (problem_18_pre l sub ) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ (ascii_range sub ) ” 
-  &&  “ forall (k: Z) , (((0 <= k) /\ (k < n)) -> ((Znth (k) (l) (0)) <> 0)) ” 
-  &&  “ forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < m)) -> ((Znth (k_2) (sub) (0)) <> 0)) ” 
-  &&  “ (0 < m) ” 
-  &&  “ (m <= n) ” 
-  &&  “ (0 <= i) ” 
-  &&  “ (i <= (n - m )) ” 
-  &&  “ (0 <= j) ” 
-  &&  “ (j <= m) ” 
-  &&  “ (ok = 0) ” 
-  &&  “ (out = (count_matches_upto (i) (l) (sub))) ” 
-  &&  “ (match_progress i j ok l sub ) ”
-  &&  ((( &( "str" ) )) # Ptr  |-> str_pre)
+forall (substring_pre: Z) (str_pre: Z) (m: Z) (sub: (@list Z)) (n: Z) (l: (@list Z)) (out: Z) (ok: Z) (j: Z) (i: Z) (PreH1 : (j >= m)) (PreH2 : (0 <= n)) (PreH3 : (n < INT_MAX)) (PreH4 : (0 <= m)) (PreH5 : (m < INT_MAX)) (PreH6 : ((Zlength (l)) = n)) (PreH7 : ((Zlength (sub)) = m)) (PreH8 : (problem_18_pre l sub )) (PreH9 : (ascii_range l )) (PreH10 : (ascii_range sub )) (PreH11 : forall (k: Z) , (((0 <= k) /\ (k < n)) -> ((Znth (k) (l) (0)) <> 0))) (PreH12 : forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < m)) -> ((Znth (k_2) (sub) (0)) <> 0))) (PreH13 : (0 < m)) (PreH14 : (m <= n)) (PreH15 : (0 <= i)) (PreH16 : (i <= (n - m ))) (PreH17 : (0 <= j)) (PreH18 : (j <= m)) (PreH19 : (ok = 0)) (PreH20 : (out = (count_matches_upto (i) (l) (sub)))) (PreH21 : (match_progress i j ok l sub )) ,
+  ((( &( "str" ) )) # Ptr  |-> str_pre)
   **  ((( &( "substring" ) )) # Ptr  |-> substring_pre)
   **  ((( &( "n0" ) )) # Int  |-> n)
   **  ((( &( "m0" ) )) # Int  |-> m)
@@ -790,37 +377,16 @@ forall (substring_pre: Z) (str_pre: Z) (m: Z) (sub: (@list Z)) (n: Z) (l: (@list
   **  ((( &( "j" ) )) # Int  |-> j)
   **  ((( &( "ok" ) )) # Int  |-> ok)
   **  ((( &( "out" ) )) # Int  |-> out)
-  **  (CharArray.full str_pre (n + 1 ) (app (l) ((cons (0) (nil)))) )
-  **  (CharArray.full substring_pre (m + 1 ) (app (sub) ((cons (0) (nil)))) )
+  **  (CharArray.full str_pre (n + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
+  **  (CharArray.full substring_pre (m + 1 ) (app (sub) ((cons (0) ((@nil Z))))) )
 |--
   “ (1 <= INT_MAX) ” 
   &&  “ ((INT_MIN) <= 1) ”
 .
 
 Definition p018_how_many_times_safety_wit_23 := 
-forall (substring_pre: Z) (str_pre: Z) (m: Z) (sub: (@list Z)) (n: Z) (l: (@list Z)) (out: Z) (ok: Z) (j: Z) (i: Z) ,
-  “ (j >= m) ” 
-  &&  “ (0 <= n) ” 
-  &&  “ (n < INT_MAX) ” 
-  &&  “ (0 <= m) ” 
-  &&  “ (m < INT_MAX) ” 
-  &&  “ ((Zlength (l)) = n) ” 
-  &&  “ ((Zlength (sub)) = m) ” 
-  &&  “ (problem_18_pre l sub ) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ (ascii_range sub ) ” 
-  &&  “ forall (k: Z) , (((0 <= k) /\ (k < n)) -> ((Znth (k) (l) (0)) <> 0)) ” 
-  &&  “ forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < m)) -> ((Znth (k_2) (sub) (0)) <> 0)) ” 
-  &&  “ (0 < m) ” 
-  &&  “ (m <= n) ” 
-  &&  “ (0 <= i) ” 
-  &&  “ (i <= (n - m )) ” 
-  &&  “ (0 <= j) ” 
-  &&  “ (j <= m) ” 
-  &&  “ (ok = 1) ” 
-  &&  “ (out = (count_matches_upto (i) (l) (sub))) ” 
-  &&  “ (match_progress i j ok l sub ) ”
-  &&  ((( &( "str" ) )) # Ptr  |-> str_pre)
+forall (substring_pre: Z) (str_pre: Z) (m: Z) (sub: (@list Z)) (n: Z) (l: (@list Z)) (out: Z) (ok: Z) (j: Z) (i: Z) (PreH1 : (j >= m)) (PreH2 : (0 <= n)) (PreH3 : (n < INT_MAX)) (PreH4 : (0 <= m)) (PreH5 : (m < INT_MAX)) (PreH6 : ((Zlength (l)) = n)) (PreH7 : ((Zlength (sub)) = m)) (PreH8 : (problem_18_pre l sub )) (PreH9 : (ascii_range l )) (PreH10 : (ascii_range sub )) (PreH11 : forall (k: Z) , (((0 <= k) /\ (k < n)) -> ((Znth (k) (l) (0)) <> 0))) (PreH12 : forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < m)) -> ((Znth (k_2) (sub) (0)) <> 0))) (PreH13 : (0 < m)) (PreH14 : (m <= n)) (PreH15 : (0 <= i)) (PreH16 : (i <= (n - m ))) (PreH17 : (0 <= j)) (PreH18 : (j <= m)) (PreH19 : (ok = 1)) (PreH20 : (out = (count_matches_upto (i) (l) (sub)))) (PreH21 : (match_progress i j ok l sub )) ,
+  ((( &( "str" ) )) # Ptr  |-> str_pre)
   **  ((( &( "substring" ) )) # Ptr  |-> substring_pre)
   **  ((( &( "n0" ) )) # Int  |-> n)
   **  ((( &( "m0" ) )) # Int  |-> m)
@@ -828,38 +394,16 @@ forall (substring_pre: Z) (str_pre: Z) (m: Z) (sub: (@list Z)) (n: Z) (l: (@list
   **  ((( &( "j" ) )) # Int  |-> j)
   **  ((( &( "ok" ) )) # Int  |-> ok)
   **  ((( &( "out" ) )) # Int  |-> out)
-  **  (CharArray.full str_pre (n + 1 ) (app (l) ((cons (0) (nil)))) )
-  **  (CharArray.full substring_pre (m + 1 ) (app (sub) ((cons (0) (nil)))) )
+  **  (CharArray.full str_pre (n + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
+  **  (CharArray.full substring_pre (m + 1 ) (app (sub) ((cons (0) ((@nil Z))))) )
 |--
   “ (1 <= INT_MAX) ” 
   &&  “ ((INT_MIN) <= 1) ”
 .
 
 Definition p018_how_many_times_safety_wit_24 := 
-forall (substring_pre: Z) (str_pre: Z) (m: Z) (sub: (@list Z)) (n: Z) (l: (@list Z)) (out: Z) (ok: Z) (j: Z) (i: Z) ,
-  “ (ok = 1) ” 
-  &&  “ (j >= m) ” 
-  &&  “ (0 <= n) ” 
-  &&  “ (n < INT_MAX) ” 
-  &&  “ (0 <= m) ” 
-  &&  “ (m < INT_MAX) ” 
-  &&  “ ((Zlength (l)) = n) ” 
-  &&  “ ((Zlength (sub)) = m) ” 
-  &&  “ (problem_18_pre l sub ) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ (ascii_range sub ) ” 
-  &&  “ forall (k: Z) , (((0 <= k) /\ (k < n)) -> ((Znth (k) (l) (0)) <> 0)) ” 
-  &&  “ forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < m)) -> ((Znth (k_2) (sub) (0)) <> 0)) ” 
-  &&  “ (0 < m) ” 
-  &&  “ (m <= n) ” 
-  &&  “ (0 <= i) ” 
-  &&  “ (i <= (n - m )) ” 
-  &&  “ (0 <= j) ” 
-  &&  “ (j <= m) ” 
-  &&  “ (ok = 0) ” 
-  &&  “ (out = (count_matches_upto (i) (l) (sub))) ” 
-  &&  “ (match_progress i j ok l sub ) ”
-  &&  ((( &( "str" ) )) # Ptr  |-> str_pre)
+forall (substring_pre: Z) (str_pre: Z) (m: Z) (sub: (@list Z)) (n: Z) (l: (@list Z)) (out: Z) (ok: Z) (j: Z) (i: Z) (PreH1 : (ok = 1)) (PreH2 : (j >= m)) (PreH3 : (0 <= n)) (PreH4 : (n < INT_MAX)) (PreH5 : (0 <= m)) (PreH6 : (m < INT_MAX)) (PreH7 : ((Zlength (l)) = n)) (PreH8 : ((Zlength (sub)) = m)) (PreH9 : (problem_18_pre l sub )) (PreH10 : (ascii_range l )) (PreH11 : (ascii_range sub )) (PreH12 : forall (k: Z) , (((0 <= k) /\ (k < n)) -> ((Znth (k) (l) (0)) <> 0))) (PreH13 : forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < m)) -> ((Znth (k_2) (sub) (0)) <> 0))) (PreH14 : (0 < m)) (PreH15 : (m <= n)) (PreH16 : (0 <= i)) (PreH17 : (i <= (n - m ))) (PreH18 : (0 <= j)) (PreH19 : (j <= m)) (PreH20 : (ok = 0)) (PreH21 : (out = (count_matches_upto (i) (l) (sub)))) (PreH22 : (match_progress i j ok l sub )) ,
+  ((( &( "str" ) )) # Ptr  |-> str_pre)
   **  ((( &( "substring" ) )) # Ptr  |-> substring_pre)
   **  ((( &( "n0" ) )) # Int  |-> n)
   **  ((( &( "m0" ) )) # Int  |-> m)
@@ -867,37 +411,15 @@ forall (substring_pre: Z) (str_pre: Z) (m: Z) (sub: (@list Z)) (n: Z) (l: (@list
   **  ((( &( "j" ) )) # Int  |-> j)
   **  ((( &( "ok" ) )) # Int  |-> ok)
   **  ((( &( "out" ) )) # Int  |-> out)
-  **  (CharArray.full str_pre (n + 1 ) (app (l) ((cons (0) (nil)))) )
-  **  (CharArray.full substring_pre (m + 1 ) (app (sub) ((cons (0) (nil)))) )
+  **  (CharArray.full str_pre (n + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
+  **  (CharArray.full substring_pre (m + 1 ) (app (sub) ((cons (0) ((@nil Z))))) )
 |--
   “ False ”
 .
 
 Definition p018_how_many_times_safety_wit_25 := 
-forall (substring_pre: Z) (str_pre: Z) (m: Z) (sub: (@list Z)) (n: Z) (l: (@list Z)) (out: Z) (ok: Z) (j: Z) (i: Z) ,
-  “ (ok <> 1) ” 
-  &&  “ (j >= m) ” 
-  &&  “ (0 <= n) ” 
-  &&  “ (n < INT_MAX) ” 
-  &&  “ (0 <= m) ” 
-  &&  “ (m < INT_MAX) ” 
-  &&  “ ((Zlength (l)) = n) ” 
-  &&  “ ((Zlength (sub)) = m) ” 
-  &&  “ (problem_18_pre l sub ) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ (ascii_range sub ) ” 
-  &&  “ forall (k: Z) , (((0 <= k) /\ (k < n)) -> ((Znth (k) (l) (0)) <> 0)) ” 
-  &&  “ forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < m)) -> ((Znth (k_2) (sub) (0)) <> 0)) ” 
-  &&  “ (0 < m) ” 
-  &&  “ (m <= n) ” 
-  &&  “ (0 <= i) ” 
-  &&  “ (i <= (n - m )) ” 
-  &&  “ (0 <= j) ” 
-  &&  “ (j <= m) ” 
-  &&  “ (ok = 1) ” 
-  &&  “ (out = (count_matches_upto (i) (l) (sub))) ” 
-  &&  “ (match_progress i j ok l sub ) ”
-  &&  ((( &( "str" ) )) # Ptr  |-> str_pre)
+forall (substring_pre: Z) (str_pre: Z) (m: Z) (sub: (@list Z)) (n: Z) (l: (@list Z)) (out: Z) (ok: Z) (j: Z) (i: Z) (PreH1 : (ok <> 1)) (PreH2 : (j >= m)) (PreH3 : (0 <= n)) (PreH4 : (n < INT_MAX)) (PreH5 : (0 <= m)) (PreH6 : (m < INT_MAX)) (PreH7 : ((Zlength (l)) = n)) (PreH8 : ((Zlength (sub)) = m)) (PreH9 : (problem_18_pre l sub )) (PreH10 : (ascii_range l )) (PreH11 : (ascii_range sub )) (PreH12 : forall (k: Z) , (((0 <= k) /\ (k < n)) -> ((Znth (k) (l) (0)) <> 0))) (PreH13 : forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < m)) -> ((Znth (k_2) (sub) (0)) <> 0))) (PreH14 : (0 < m)) (PreH15 : (m <= n)) (PreH16 : (0 <= i)) (PreH17 : (i <= (n - m ))) (PreH18 : (0 <= j)) (PreH19 : (j <= m)) (PreH20 : (ok = 1)) (PreH21 : (out = (count_matches_upto (i) (l) (sub)))) (PreH22 : (match_progress i j ok l sub )) ,
+  ((( &( "str" ) )) # Ptr  |-> str_pre)
   **  ((( &( "substring" ) )) # Ptr  |-> substring_pre)
   **  ((( &( "n0" ) )) # Int  |-> n)
   **  ((( &( "m0" ) )) # Int  |-> m)
@@ -905,37 +427,16 @@ forall (substring_pre: Z) (str_pre: Z) (m: Z) (sub: (@list Z)) (n: Z) (l: (@list
   **  ((( &( "j" ) )) # Int  |-> j)
   **  ((( &( "ok" ) )) # Int  |-> ok)
   **  ((( &( "out" ) )) # Int  |-> out)
-  **  (CharArray.full str_pre (n + 1 ) (app (l) ((cons (0) (nil)))) )
-  **  (CharArray.full substring_pre (m + 1 ) (app (sub) ((cons (0) (nil)))) )
+  **  (CharArray.full str_pre (n + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
+  **  (CharArray.full substring_pre (m + 1 ) (app (sub) ((cons (0) ((@nil Z))))) )
 |--
   “ False ”
 .
 
 Definition p018_how_many_times_safety_wit_26 := 
-forall (substring_pre: Z) (str_pre: Z) (m: Z) (sub: (@list Z)) (n: Z) (l: (@list Z)) (out: Z) (ok: Z) (j: Z) (i: Z) ,
-  “ (ok = 1) ” 
-  &&  “ (j >= m) ” 
-  &&  “ (0 <= n) ” 
-  &&  “ (n < INT_MAX) ” 
-  &&  “ (0 <= m) ” 
-  &&  “ (m < INT_MAX) ” 
-  &&  “ ((Zlength (l)) = n) ” 
-  &&  “ ((Zlength (sub)) = m) ” 
-  &&  “ (problem_18_pre l sub ) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ (ascii_range sub ) ” 
-  &&  “ forall (k: Z) , (((0 <= k) /\ (k < n)) -> ((Znth (k) (l) (0)) <> 0)) ” 
-  &&  “ forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < m)) -> ((Znth (k_2) (sub) (0)) <> 0)) ” 
-  &&  “ (0 < m) ” 
-  &&  “ (m <= n) ” 
-  &&  “ (0 <= i) ” 
-  &&  “ (i <= (n - m )) ” 
-  &&  “ (0 <= j) ” 
-  &&  “ (j <= m) ” 
-  &&  “ (ok = 1) ” 
-  &&  “ (out = (count_matches_upto (i) (l) (sub))) ” 
-  &&  “ (match_progress i j ok l sub ) ”
-  &&  ((( &( "str" ) )) # Ptr  |-> str_pre)
+(
+forall (substring_pre: Z) (str_pre: Z) (m: Z) (sub: (@list Z)) (n: Z) (l: (@list Z)) (out: Z) (ok: Z) (j: Z) (i: Z) (PreH1 : (ok = 1)) (PreH2 : (j >= m)) (PreH3 : (0 <= n)) (PreH4 : (n < INT_MAX)) (PreH5 : (0 <= m)) (PreH6 : (m < INT_MAX)) (PreH7 : ((Zlength (l)) = n)) (PreH8 : ((Zlength (sub)) = m)) (PreH9 : (problem_18_pre l sub )) (PreH10 : (ascii_range l )) (PreH11 : (ascii_range sub )) (PreH12 : forall (k: Z) , (((0 <= k) /\ (k < n)) -> ((Znth (k) (l) (0)) <> 0))) (PreH13 : forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < m)) -> ((Znth (k_2) (sub) (0)) <> 0))) (PreH14 : (0 < m)) (PreH15 : (m <= n)) (PreH16 : (0 <= i)) (PreH17 : (i <= (n - m ))) (PreH18 : (0 <= j)) (PreH19 : (j <= m)) (PreH20 : (ok = 1)) (PreH21 : (out = (count_matches_upto (i) (l) (sub)))) (PreH22 : (match_progress i j ok l sub )) ,
+  ((( &( "str" ) )) # Ptr  |-> str_pre)
   **  ((( &( "substring" ) )) # Ptr  |-> substring_pre)
   **  ((( &( "n0" ) )) # Int  |-> n)
   **  ((( &( "m0" ) )) # Int  |-> m)
@@ -943,38 +444,15 @@ forall (substring_pre: Z) (str_pre: Z) (m: Z) (sub: (@list Z)) (n: Z) (l: (@list
   **  ((( &( "j" ) )) # Int  |-> j)
   **  ((( &( "ok" ) )) # Int  |-> ok)
   **  ((( &( "out" ) )) # Int  |-> out)
-  **  (CharArray.full str_pre (n + 1 ) (app (l) ((cons (0) (nil)))) )
-  **  (CharArray.full substring_pre (m + 1 ) (app (sub) ((cons (0) (nil)))) )
+  **  (CharArray.full str_pre (n + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
+  **  (CharArray.full substring_pre (m + 1 ) (app (sub) ((cons (0) ((@nil Z))))) )
 |--
   “ ((out + 1 ) <= INT_MAX) ” 
   &&  “ ((INT_MIN) <= (out + 1 )) ”
-.
-
-Definition p018_how_many_times_safety_wit_27 := 
-forall (substring_pre: Z) (str_pre: Z) (m: Z) (sub: (@list Z)) (n: Z) (l: (@list Z)) (out: Z) (ok: Z) (j: Z) (i: Z) ,
-  “ (ok = 1) ” 
-  &&  “ (j >= m) ” 
-  &&  “ (0 <= n) ” 
-  &&  “ (n < INT_MAX) ” 
-  &&  “ (0 <= m) ” 
-  &&  “ (m < INT_MAX) ” 
-  &&  “ ((Zlength (l)) = n) ” 
-  &&  “ ((Zlength (sub)) = m) ” 
-  &&  “ (problem_18_pre l sub ) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ (ascii_range sub ) ” 
-  &&  “ forall (k: Z) , (((0 <= k) /\ (k < n)) -> ((Znth (k) (l) (0)) <> 0)) ” 
-  &&  “ forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < m)) -> ((Znth (k_2) (sub) (0)) <> 0)) ” 
-  &&  “ (0 < m) ” 
-  &&  “ (m <= n) ” 
-  &&  “ (0 <= i) ” 
-  &&  “ (i <= (n - m )) ” 
-  &&  “ (0 <= j) ” 
-  &&  “ (j <= m) ” 
-  &&  “ (ok = 1) ” 
-  &&  “ (out = (count_matches_upto (i) (l) (sub))) ” 
-  &&  “ (match_progress i j ok l sub ) ”
-  &&  ((( &( "str" ) )) # Ptr  |-> str_pre)
+) \/
+(
+forall (substring_pre: Z) (str_pre: Z) (m: Z) (sub: (@list Z)) (n: Z) (l: (@list Z)) (out: Z) (ok: Z) (j: Z) (i: Z) (PreH1 : (ok = 1)) (PreH2 : (j >= m)) (PreH3 : (0 <= n)) (PreH4 : (n < INT_MAX)) (PreH5 : (0 <= m)) (PreH6 : (m < INT_MAX)) (PreH7 : ((Zlength (l)) = n)) (PreH8 : ((Zlength (sub)) = m)) (PreH9 : (problem_18_pre l sub )) (PreH10 : (ascii_range l )) (PreH11 : (ascii_range sub )) (PreH12 : forall (k: Z) , (((0 <= k) /\ (k < n)) -> ((Znth (k) (l) (0)) <> 0))) (PreH13 : forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < m)) -> ((Znth (k_2) (sub) (0)) <> 0))) (PreH14 : (0 < m)) (PreH15 : (m <= n)) (PreH16 : (0 <= i)) (PreH17 : (i <= (n - m ))) (PreH18 : (0 <= j)) (PreH19 : (j <= m)) (PreH20 : (ok = 1)) (PreH21 : (out = (count_matches_upto (i) (l) (sub)))) (PreH22 : (match_progress i j ok l sub )) ,
+  ((( &( "str" ) )) # Ptr  |-> str_pre)
   **  ((( &( "substring" ) )) # Ptr  |-> substring_pre)
   **  ((( &( "n0" ) )) # Int  |-> n)
   **  ((( &( "m0" ) )) # Int  |-> m)
@@ -982,77 +460,65 @@ forall (substring_pre: Z) (str_pre: Z) (m: Z) (sub: (@list Z)) (n: Z) (l: (@list
   **  ((( &( "j" ) )) # Int  |-> j)
   **  ((( &( "ok" ) )) # Int  |-> ok)
   **  ((( &( "out" ) )) # Int  |-> out)
-  **  (CharArray.full str_pre (n + 1 ) (app (l) ((cons (0) (nil)))) )
-  **  (CharArray.full substring_pre (m + 1 ) (app (sub) ((cons (0) (nil)))) )
+  **  (CharArray.full str_pre (n + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
+  **  (CharArray.full substring_pre (m + 1 ) (app (sub) ((cons (0) ((@nil Z))))) )
+|--
+  “ ((out + 1 ) <= INT_MAX) ” 
+  &&  “ ((INT_MIN) <= (out + 1 )) ”
+).
+
+Definition p018_how_many_times_safety_wit_26_split_goal_1 := 
+forall (substring_pre: Z) (str_pre: Z) (m: Z) (sub: (@list Z)) (n: Z) (l: (@list Z)) (out: Z) (ok: Z) (j: Z) (i: Z) (PreH1 : (ok = 1)) (PreH2 : (j >= m)) (PreH3 : (0 <= n)) (PreH4 : (n < INT_MAX)) (PreH5 : (0 <= m)) (PreH6 : (m < INT_MAX)) (PreH7 : ((Zlength (l)) = n)) (PreH8 : ((Zlength (sub)) = m)) (PreH9 : (problem_18_pre l sub )) (PreH10 : (ascii_range l )) (PreH11 : (ascii_range sub )) (PreH12 : forall (k: Z) , (((0 <= k) /\ (k < n)) -> ((Znth (k) (l) (0)) <> 0))) (PreH13 : forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < m)) -> ((Znth (k_2) (sub) (0)) <> 0))) (PreH14 : (0 < m)) (PreH15 : (m <= n)) (PreH16 : (0 <= i)) (PreH17 : (i <= (n - m ))) (PreH18 : (0 <= j)) (PreH19 : (j <= m)) (PreH20 : (ok = 1)) (PreH21 : (out = (count_matches_upto (i) (l) (sub)))) (PreH22 : (match_progress i j ok l sub )) ,
+  ((( &( "str" ) )) # Ptr  |-> str_pre)
+  **  ((( &( "substring" ) )) # Ptr  |-> substring_pre)
+  **  ((( &( "n0" ) )) # Int  |-> n)
+  **  ((( &( "m0" ) )) # Int  |-> m)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "j" ) )) # Int  |-> j)
+  **  ((( &( "ok" ) )) # Int  |-> ok)
+  **  ((( &( "out" ) )) # Int  |-> out)
+  **  (CharArray.full str_pre (n + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
+  **  (CharArray.full substring_pre (m + 1 ) (app (sub) ((cons (0) ((@nil Z))))) )
+|--
+  “ ((out + 1 ) <= INT_MAX) ”
+.
+
+Definition p018_how_many_times_safety_wit_26_split_goal_2 := 
+forall (substring_pre: Z) (str_pre: Z) (m: Z) (sub: (@list Z)) (n: Z) (l: (@list Z)) (out: Z) (ok: Z) (j: Z) (i: Z) (PreH1 : (ok = 1)) (PreH2 : (j >= m)) (PreH3 : (0 <= n)) (PreH4 : (n < INT_MAX)) (PreH5 : (0 <= m)) (PreH6 : (m < INT_MAX)) (PreH7 : ((Zlength (l)) = n)) (PreH8 : ((Zlength (sub)) = m)) (PreH9 : (problem_18_pre l sub )) (PreH10 : (ascii_range l )) (PreH11 : (ascii_range sub )) (PreH12 : forall (k: Z) , (((0 <= k) /\ (k < n)) -> ((Znth (k) (l) (0)) <> 0))) (PreH13 : forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < m)) -> ((Znth (k_2) (sub) (0)) <> 0))) (PreH14 : (0 < m)) (PreH15 : (m <= n)) (PreH16 : (0 <= i)) (PreH17 : (i <= (n - m ))) (PreH18 : (0 <= j)) (PreH19 : (j <= m)) (PreH20 : (ok = 1)) (PreH21 : (out = (count_matches_upto (i) (l) (sub)))) (PreH22 : (match_progress i j ok l sub )) ,
+  ((( &( "str" ) )) # Ptr  |-> str_pre)
+  **  ((( &( "substring" ) )) # Ptr  |-> substring_pre)
+  **  ((( &( "n0" ) )) # Int  |-> n)
+  **  ((( &( "m0" ) )) # Int  |-> m)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "j" ) )) # Int  |-> j)
+  **  ((( &( "ok" ) )) # Int  |-> ok)
+  **  ((( &( "out" ) )) # Int  |-> out)
+  **  (CharArray.full str_pre (n + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
+  **  (CharArray.full substring_pre (m + 1 ) (app (sub) ((cons (0) ((@nil Z))))) )
+|--
+  “ ((INT_MIN) <= (out + 1 )) ”
+.
+
+Definition p018_how_many_times_safety_wit_27 := 
+forall (substring_pre: Z) (str_pre: Z) (m: Z) (sub: (@list Z)) (n: Z) (l: (@list Z)) (out: Z) (ok: Z) (j: Z) (i: Z) (PreH1 : (ok = 1)) (PreH2 : (j >= m)) (PreH3 : (0 <= n)) (PreH4 : (n < INT_MAX)) (PreH5 : (0 <= m)) (PreH6 : (m < INT_MAX)) (PreH7 : ((Zlength (l)) = n)) (PreH8 : ((Zlength (sub)) = m)) (PreH9 : (problem_18_pre l sub )) (PreH10 : (ascii_range l )) (PreH11 : (ascii_range sub )) (PreH12 : forall (k: Z) , (((0 <= k) /\ (k < n)) -> ((Znth (k) (l) (0)) <> 0))) (PreH13 : forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < m)) -> ((Znth (k_2) (sub) (0)) <> 0))) (PreH14 : (0 < m)) (PreH15 : (m <= n)) (PreH16 : (0 <= i)) (PreH17 : (i <= (n - m ))) (PreH18 : (0 <= j)) (PreH19 : (j <= m)) (PreH20 : (ok = 1)) (PreH21 : (out = (count_matches_upto (i) (l) (sub)))) (PreH22 : (match_progress i j ok l sub )) ,
+  ((( &( "str" ) )) # Ptr  |-> str_pre)
+  **  ((( &( "substring" ) )) # Ptr  |-> substring_pre)
+  **  ((( &( "n0" ) )) # Int  |-> n)
+  **  ((( &( "m0" ) )) # Int  |-> m)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "j" ) )) # Int  |-> j)
+  **  ((( &( "ok" ) )) # Int  |-> ok)
+  **  ((( &( "out" ) )) # Int  |-> out)
+  **  (CharArray.full str_pre (n + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
+  **  (CharArray.full substring_pre (m + 1 ) (app (sub) ((cons (0) ((@nil Z))))) )
 |--
   “ (1 <= INT_MAX) ” 
   &&  “ ((INT_MIN) <= 1) ”
 .
 
 Definition p018_how_many_times_safety_wit_28 := 
-forall (substring_pre: Z) (str_pre: Z) (m: Z) (sub: (@list Z)) (n: Z) (l: (@list Z)) (out: Z) (ok: Z) (j: Z) (i: Z) ,
-  “ (ok <> 1) ” 
-  &&  “ (j >= m) ” 
-  &&  “ (0 <= n) ” 
-  &&  “ (n < INT_MAX) ” 
-  &&  “ (0 <= m) ” 
-  &&  “ (m < INT_MAX) ” 
-  &&  “ ((Zlength (l)) = n) ” 
-  &&  “ ((Zlength (sub)) = m) ” 
-  &&  “ (problem_18_pre l sub ) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ (ascii_range sub ) ” 
-  &&  “ forall (k: Z) , (((0 <= k) /\ (k < n)) -> ((Znth (k) (l) (0)) <> 0)) ” 
-  &&  “ forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < m)) -> ((Znth (k_2) (sub) (0)) <> 0)) ” 
-  &&  “ (0 < m) ” 
-  &&  “ (m <= n) ” 
-  &&  “ (0 <= i) ” 
-  &&  “ (i <= (n - m )) ” 
-  &&  “ (0 <= j) ” 
-  &&  “ (j <= m) ” 
-  &&  “ (ok = 0) ” 
-  &&  “ (out = (count_matches_upto (i) (l) (sub))) ” 
-  &&  “ (match_progress i j ok l sub ) ”
-  &&  ((( &( "str" ) )) # Ptr  |-> str_pre)
-  **  ((( &( "substring" ) )) # Ptr  |-> substring_pre)
-  **  ((( &( "n0" ) )) # Int  |-> n)
-  **  ((( &( "m0" ) )) # Int  |-> m)
-  **  ((( &( "i" ) )) # Int  |-> i)
-  **  ((( &( "j" ) )) # Int  |-> j)
-  **  ((( &( "ok" ) )) # Int  |-> ok)
-  **  ((( &( "out" ) )) # Int  |-> out)
-  **  (CharArray.full str_pre (n + 1 ) (app (l) ((cons (0) (nil)))) )
-  **  (CharArray.full substring_pre (m + 1 ) (app (sub) ((cons (0) (nil)))) )
-|--
-  “ ((i + 1 ) <= INT_MAX) ” 
-  &&  “ ((INT_MIN) <= (i + 1 )) ”
-.
-
-Definition p018_how_many_times_safety_wit_29 := 
-forall (substring_pre: Z) (str_pre: Z) (m: Z) (sub: (@list Z)) (n: Z) (l: (@list Z)) (out: Z) (ok: Z) (j: Z) (i: Z) ,
-  “ (ok = 1) ” 
-  &&  “ (j >= m) ” 
-  &&  “ (0 <= n) ” 
-  &&  “ (n < INT_MAX) ” 
-  &&  “ (0 <= m) ” 
-  &&  “ (m < INT_MAX) ” 
-  &&  “ ((Zlength (l)) = n) ” 
-  &&  “ ((Zlength (sub)) = m) ” 
-  &&  “ (problem_18_pre l sub ) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ (ascii_range sub ) ” 
-  &&  “ forall (k: Z) , (((0 <= k) /\ (k < n)) -> ((Znth (k) (l) (0)) <> 0)) ” 
-  &&  “ forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < m)) -> ((Znth (k_2) (sub) (0)) <> 0)) ” 
-  &&  “ (0 < m) ” 
-  &&  “ (m <= n) ” 
-  &&  “ (0 <= i) ” 
-  &&  “ (i <= (n - m )) ” 
-  &&  “ (0 <= j) ” 
-  &&  “ (j <= m) ” 
-  &&  “ (ok = 1) ” 
-  &&  “ (out = (count_matches_upto (i) (l) (sub))) ” 
-  &&  “ (match_progress i j ok l sub ) ”
-  &&  ((( &( "str" ) )) # Ptr  |-> str_pre)
+forall (substring_pre: Z) (str_pre: Z) (m: Z) (sub: (@list Z)) (n: Z) (l: (@list Z)) (out: Z) (ok: Z) (j: Z) (i: Z) (PreH1 : (ok = 1)) (PreH2 : (j >= m)) (PreH3 : (0 <= n)) (PreH4 : (n < INT_MAX)) (PreH5 : (0 <= m)) (PreH6 : (m < INT_MAX)) (PreH7 : ((Zlength (l)) = n)) (PreH8 : ((Zlength (sub)) = m)) (PreH9 : (problem_18_pre l sub )) (PreH10 : (ascii_range l )) (PreH11 : (ascii_range sub )) (PreH12 : forall (k: Z) , (((0 <= k) /\ (k < n)) -> ((Znth (k) (l) (0)) <> 0))) (PreH13 : forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < m)) -> ((Znth (k_2) (sub) (0)) <> 0))) (PreH14 : (0 < m)) (PreH15 : (m <= n)) (PreH16 : (0 <= i)) (PreH17 : (i <= (n - m ))) (PreH18 : (0 <= j)) (PreH19 : (j <= m)) (PreH20 : (ok = 1)) (PreH21 : (out = (count_matches_upto (i) (l) (sub)))) (PreH22 : (match_progress i j ok l sub )) ,
+  ((( &( "str" ) )) # Ptr  |-> str_pre)
   **  ((( &( "substring" ) )) # Ptr  |-> substring_pre)
   **  ((( &( "n0" ) )) # Int  |-> n)
   **  ((( &( "m0" ) )) # Int  |-> m)
@@ -1060,38 +526,36 @@ forall (substring_pre: Z) (str_pre: Z) (m: Z) (sub: (@list Z)) (n: Z) (l: (@list
   **  ((( &( "j" ) )) # Int  |-> j)
   **  ((( &( "ok" ) )) # Int  |-> ok)
   **  ((( &( "out" ) )) # Int  |-> (out + 1 ))
-  **  (CharArray.full str_pre (n + 1 ) (app (l) ((cons (0) (nil)))) )
-  **  (CharArray.full substring_pre (m + 1 ) (app (sub) ((cons (0) (nil)))) )
+  **  (CharArray.full str_pre (n + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
+  **  (CharArray.full substring_pre (m + 1 ) (app (sub) ((cons (0) ((@nil Z))))) )
+|--
+  “ ((i + 1 ) <= INT_MAX) ” 
+  &&  “ ((INT_MIN) <= (i + 1 )) ”
+.
+
+Definition p018_how_many_times_safety_wit_29 := 
+forall (substring_pre: Z) (str_pre: Z) (m: Z) (sub: (@list Z)) (n: Z) (l: (@list Z)) (out: Z) (ok: Z) (j: Z) (i: Z) (PreH1 : (ok <> 1)) (PreH2 : (j >= m)) (PreH3 : (0 <= n)) (PreH4 : (n < INT_MAX)) (PreH5 : (0 <= m)) (PreH6 : (m < INT_MAX)) (PreH7 : ((Zlength (l)) = n)) (PreH8 : ((Zlength (sub)) = m)) (PreH9 : (problem_18_pre l sub )) (PreH10 : (ascii_range l )) (PreH11 : (ascii_range sub )) (PreH12 : forall (k: Z) , (((0 <= k) /\ (k < n)) -> ((Znth (k) (l) (0)) <> 0))) (PreH13 : forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < m)) -> ((Znth (k_2) (sub) (0)) <> 0))) (PreH14 : (0 < m)) (PreH15 : (m <= n)) (PreH16 : (0 <= i)) (PreH17 : (i <= (n - m ))) (PreH18 : (0 <= j)) (PreH19 : (j <= m)) (PreH20 : (ok = 0)) (PreH21 : (out = (count_matches_upto (i) (l) (sub)))) (PreH22 : (match_progress i j ok l sub )) ,
+  ((( &( "str" ) )) # Ptr  |-> str_pre)
+  **  ((( &( "substring" ) )) # Ptr  |-> substring_pre)
+  **  ((( &( "n0" ) )) # Int  |-> n)
+  **  ((( &( "m0" ) )) # Int  |-> m)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "j" ) )) # Int  |-> j)
+  **  ((( &( "ok" ) )) # Int  |-> ok)
+  **  ((( &( "out" ) )) # Int  |-> out)
+  **  (CharArray.full str_pre (n + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
+  **  (CharArray.full substring_pre (m + 1 ) (app (sub) ((cons (0) ((@nil Z))))) )
 |--
   “ ((i + 1 ) <= INT_MAX) ” 
   &&  “ ((INT_MIN) <= (i + 1 )) ”
 .
 
 Definition p018_how_many_times_entail_wit_1 := 
-forall (substring_pre: Z) (str_pre: Z) (m: Z) (sub: (@list Z)) (n: Z) (l: (@list Z)) (retval: Z) (retval_2: Z) ,
-  “ (retval_2 <= retval) ” 
-  &&  “ (retval_2 <> 0) ” 
-  &&  “ (retval <> 0) ” 
-  &&  “ (retval_2 = m) ” 
-  &&  “ forall (k_3: Z) , (((0 <= k_3) /\ (k_3 < m)) -> ((Znth (k_3) (sub) (0)) <> 0)) ” 
-  &&  “ (0 <= (n + 1 )) ” 
-  &&  “ (retval = n) ” 
-  &&  “ forall (k_3: Z) , (((0 <= k_3) /\ (k_3 < n)) -> ((Znth (k_3) (l) (0)) <> 0)) ” 
-  &&  “ (0 <= (m + 1 )) ” 
-  &&  “ (0 <= n) ” 
-  &&  “ (n < INT_MAX) ” 
-  &&  “ (0 <= m) ” 
-  &&  “ (m < INT_MAX) ” 
-  &&  “ ((Zlength (l)) = n) ” 
-  &&  “ ((Zlength (sub)) = m) ” 
-  &&  “ (problem_18_pre l sub ) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ (ascii_range sub ) ” 
-  &&  “ forall (k_4: Z) , (((0 <= k_4) /\ (k_4 < n)) -> ((Znth (k_4) (l) (0)) <> 0)) ” 
-  &&  “ forall (k_5: Z) , (((0 <= k_5) /\ (k_5 < m)) -> ((Znth (k_5) (sub) (0)) <> 0)) ”
-  &&  (CharArray.full substring_pre (m + 1 ) (app (sub) ((cons (0) (nil)))) )
+(
+forall (substring_pre: Z) (str_pre: Z) (m: Z) (sub: (@list Z)) (n: Z) (l: (@list Z)) (retval: Z) (retval_2: Z) (PreH1 : (retval_2 <= retval)) (PreH2 : (retval_2 <> 0)) (PreH3 : (retval <> 0)) (PreH4 : (retval_2 = m)) (PreH5 : forall (k_3: Z) , (((0 <= k_3) /\ (k_3 < m)) -> ((Znth (k_3) (sub) (0)) <> 0))) (PreH6 : (0 <= (n + 1 ))) (PreH7 : (retval = n)) (PreH8 : forall (k_3: Z) , (((0 <= k_3) /\ (k_3 < n)) -> ((Znth (k_3) (l) (0)) <> 0))) (PreH9 : (0 <= (m + 1 ))) (PreH10 : (0 <= n)) (PreH11 : (n < INT_MAX)) (PreH12 : (0 <= m)) (PreH13 : (m < INT_MAX)) (PreH14 : ((Zlength (l)) = n)) (PreH15 : ((Zlength (sub)) = m)) (PreH16 : (problem_18_pre l sub )) (PreH17 : (ascii_range l )) (PreH18 : (ascii_range sub )) (PreH19 : forall (k_4: Z) , (((0 <= k_4) /\ (k_4 < n)) -> ((Znth (k_4) (l) (0)) <> 0))) (PreH20 : forall (k_5: Z) , (((0 <= k_5) /\ (k_5 < m)) -> ((Znth (k_5) (sub) (0)) <> 0))) ,
+  (CharArray.full substring_pre (m + 1 ) (app (sub) ((cons (0) ((@nil Z))))) )
   **  ((( &( "m0" ) )) # Int  |-> retval_2)
-  **  (CharArray.full str_pre (n + 1 ) (app (l) ((cons (0) (nil)))) )
+  **  (CharArray.full str_pre (n + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
   **  ((( &( "n0" ) )) # Int  |-> retval)
 |--
   “ (0 <= n) ” 
@@ -1112,33 +576,41 @@ forall (substring_pre: Z) (str_pre: Z) (m: Z) (sub: (@list Z)) (n: Z) (l: (@list
   &&  “ (0 = (count_matches_upto (0) (l) (sub))) ”
   &&  ((( &( "n0" ) )) # Int  |-> n)
   **  ((( &( "m0" ) )) # Int  |-> m)
-  **  (CharArray.full str_pre (n + 1 ) (app (l) ((cons (0) (nil)))) )
-  **  (CharArray.full substring_pre (m + 1 ) (app (sub) ((cons (0) (nil)))) )
+  **  (CharArray.full str_pre (n + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
+  **  (CharArray.full substring_pre (m + 1 ) (app (sub) ((cons (0) ((@nil Z))))) )
+) \/
+(
+forall (m: Z) (sub: (@list Z)) (n: Z) (l: (@list Z)) (retval: Z) (retval_2: Z) (PreH1 : (retval_2 <= retval)) (PreH2 : (retval_2 <> 0)) (PreH3 : (retval <> 0)) (PreH4 : (retval_2 = m)) (PreH5 : forall (k_3: Z) , (((0 <= k_3) /\ (k_3 < m)) -> ((Znth (k_3) (sub) (0)) <> 0))) (PreH6 : (0 <= (n + 1 ))) (PreH7 : (retval = n)) (PreH8 : forall (k_3: Z) , (((0 <= k_3) /\ (k_3 < n)) -> ((Znth (k_3) (l) (0)) <> 0))) (PreH9 : (0 <= (m + 1 ))) (PreH10 : (0 <= n)) (PreH11 : (n < INT_MAX)) (PreH12 : (0 <= m)) (PreH13 : (m < INT_MAX)) (PreH14 : ((Zlength (l)) = n)) (PreH15 : ((Zlength (sub)) = m)) (PreH16 : (problem_18_pre l sub )) (PreH17 : (ascii_range l )) (PreH18 : (ascii_range sub )) (PreH19 : forall (k_4: Z) , (((0 <= k_4) /\ (k_4 < n)) -> ((Znth (k_4) (l) (0)) <> 0))) (PreH20 : forall (k_5: Z) , (((0 <= k_5) /\ (k_5 < m)) -> ((Znth (k_5) (sub) (0)) <> 0))) ,
+  TT && emp 
+|--
+  “ (0 = (count_matches_upto (0) (l) (sub))) ” 
+  &&  “ forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < m)) -> ((Znth (k_2) (sub) (0)) <> 0)) ” 
+  &&  “ forall (k: Z) , (((0 <= k) /\ (k < n)) -> ((Znth (k) (l) (0)) <> 0)) ”
+  &&  emp
+).
+
+Definition p018_how_many_times_entail_wit_1_split_goal_1 := 
+forall (m: Z) (sub: (@list Z)) (n: Z) (l: (@list Z)) (retval: Z) (retval_2: Z) (PreH1 : (retval_2 <= retval)) (PreH2 : (retval_2 <> 0)) (PreH3 : (retval <> 0)) (PreH4 : (retval_2 = m)) (PreH5 : forall (k_3: Z) , (((0 <= k_3) /\ (k_3 < m)) -> ((Znth (k_3) (sub) (0)) <> 0))) (PreH6 : (0 <= (n + 1 ))) (PreH7 : (retval = n)) (PreH8 : forall (k_3: Z) , (((0 <= k_3) /\ (k_3 < n)) -> ((Znth (k_3) (l) (0)) <> 0))) (PreH9 : (0 <= (m + 1 ))) (PreH10 : (0 <= n)) (PreH11 : (n < INT_MAX)) (PreH12 : (0 <= m)) (PreH13 : (m < INT_MAX)) (PreH14 : ((Zlength (l)) = n)) (PreH15 : ((Zlength (sub)) = m)) (PreH16 : (problem_18_pre l sub )) (PreH17 : (ascii_range l )) (PreH18 : (ascii_range sub )) (PreH19 : forall (k_4: Z) , (((0 <= k_4) /\ (k_4 < n)) -> ((Znth (k_4) (l) (0)) <> 0))) (PreH20 : forall (k_5: Z) , (((0 <= k_5) /\ (k_5 < m)) -> ((Znth (k_5) (sub) (0)) <> 0))) ,
+  (0 = (count_matches_upto (0) (l) (sub)))
+.
+
+Definition p018_how_many_times_entail_wit_1_split_goal_2 := 
+forall (m: Z) (sub: (@list Z)) (n: Z) (l: (@list Z)) (retval: Z) (retval_2: Z) (PreH1 : (retval_2 <= retval)) (PreH2 : (retval_2 <> 0)) (PreH3 : (retval <> 0)) (PreH4 : (retval_2 = m)) (PreH5 : forall (k_3: Z) , (((0 <= k_3) /\ (k_3 < m)) -> ((Znth (k_3) (sub) (0)) <> 0))) (PreH6 : (0 <= (n + 1 ))) (PreH7 : (retval = n)) (PreH8 : forall (k_3: Z) , (((0 <= k_3) /\ (k_3 < n)) -> ((Znth (k_3) (l) (0)) <> 0))) (PreH9 : (0 <= (m + 1 ))) (PreH10 : (0 <= n)) (PreH11 : (n < INT_MAX)) (PreH12 : (0 <= m)) (PreH13 : (m < INT_MAX)) (PreH14 : ((Zlength (l)) = n)) (PreH15 : ((Zlength (sub)) = m)) (PreH16 : (problem_18_pre l sub )) (PreH17 : (ascii_range l )) (PreH18 : (ascii_range sub )) (PreH19 : forall (k_4: Z) , (((0 <= k_4) /\ (k_4 < n)) -> ((Znth (k_4) (l) (0)) <> 0))) (PreH20 : forall (k_5: Z) , (((0 <= k_5) /\ (k_5 < m)) -> ((Znth (k_5) (sub) (0)) <> 0))) ,
+  forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < m)) -> ((Znth (k_2) (sub) (0)) <> 0))
+.
+
+Definition p018_how_many_times_entail_wit_1_split_goal_3 := 
+forall (m: Z) (sub: (@list Z)) (n: Z) (l: (@list Z)) (retval: Z) (retval_2: Z) (PreH1 : (retval_2 <= retval)) (PreH2 : (retval_2 <> 0)) (PreH3 : (retval <> 0)) (PreH4 : (retval_2 = m)) (PreH5 : forall (k_3: Z) , (((0 <= k_3) /\ (k_3 < m)) -> ((Znth (k_3) (sub) (0)) <> 0))) (PreH6 : (0 <= (n + 1 ))) (PreH7 : (retval = n)) (PreH8 : forall (k_3: Z) , (((0 <= k_3) /\ (k_3 < n)) -> ((Znth (k_3) (l) (0)) <> 0))) (PreH9 : (0 <= (m + 1 ))) (PreH10 : (0 <= n)) (PreH11 : (n < INT_MAX)) (PreH12 : (0 <= m)) (PreH13 : (m < INT_MAX)) (PreH14 : ((Zlength (l)) = n)) (PreH15 : ((Zlength (sub)) = m)) (PreH16 : (problem_18_pre l sub )) (PreH17 : (ascii_range l )) (PreH18 : (ascii_range sub )) (PreH19 : forall (k_4: Z) , (((0 <= k_4) /\ (k_4 < n)) -> ((Znth (k_4) (l) (0)) <> 0))) (PreH20 : forall (k_5: Z) , (((0 <= k_5) /\ (k_5 < m)) -> ((Znth (k_5) (sub) (0)) <> 0))) ,
+  forall (k: Z) , (((0 <= k) /\ (k < n)) -> ((Znth (k) (l) (0)) <> 0))
 .
 
 Definition p018_how_many_times_entail_wit_2 := 
-forall (substring_pre: Z) (str_pre: Z) (m: Z) (sub: (@list Z)) (n: Z) (l: (@list Z)) (out: Z) (i: Z) ,
-  “ (i <= (n - m )) ” 
-  &&  “ (0 <= n) ” 
-  &&  “ (n < INT_MAX) ” 
-  &&  “ (0 <= m) ” 
-  &&  “ (m < INT_MAX) ” 
-  &&  “ ((Zlength (l)) = n) ” 
-  &&  “ ((Zlength (sub)) = m) ” 
-  &&  “ (problem_18_pre l sub ) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ (ascii_range sub ) ” 
-  &&  “ forall (k_3: Z) , (((0 <= k_3) /\ (k_3 < n)) -> ((Znth (k_3) (l) (0)) <> 0)) ” 
-  &&  “ forall (k_4: Z) , (((0 <= k_4) /\ (k_4 < m)) -> ((Znth (k_4) (sub) (0)) <> 0)) ” 
-  &&  “ (0 < m) ” 
-  &&  “ (m <= n) ” 
-  &&  “ (0 <= i) ” 
-  &&  “ (i <= ((n - m ) + 1 )) ” 
-  &&  “ (out = (count_matches_upto (i) (l) (sub))) ”
-  &&  (CharArray.full str_pre (n + 1 ) (app (l) ((cons (0) (nil)))) )
-  **  (CharArray.full substring_pre (m + 1 ) (app (sub) ((cons (0) (nil)))) )
+(
+forall (substring_pre: Z) (str_pre: Z) (m: Z) (sub: (@list Z)) (n: Z) (l: (@list Z)) (out: Z) (i: Z) (PreH1 : (i <= (n - m ))) (PreH2 : (0 <= n)) (PreH3 : (n < INT_MAX)) (PreH4 : (0 <= m)) (PreH5 : (m < INT_MAX)) (PreH6 : ((Zlength (l)) = n)) (PreH7 : ((Zlength (sub)) = m)) (PreH8 : (problem_18_pre l sub )) (PreH9 : (ascii_range l )) (PreH10 : (ascii_range sub )) (PreH11 : forall (k_3: Z) , (((0 <= k_3) /\ (k_3 < n)) -> ((Znth (k_3) (l) (0)) <> 0))) (PreH12 : forall (k_4: Z) , (((0 <= k_4) /\ (k_4 < m)) -> ((Znth (k_4) (sub) (0)) <> 0))) (PreH13 : (0 < m)) (PreH14 : (m <= n)) (PreH15 : (0 <= i)) (PreH16 : (i <= ((n - m ) + 1 ))) (PreH17 : (out = (count_matches_upto (i) (l) (sub)))) ,
+  (CharArray.full str_pre (n + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
+  **  (CharArray.full substring_pre (m + 1 ) (app (sub) ((cons (0) ((@nil Z))))) )
 |--
-  (“ (0 <= n) ” 
+  “ (0 <= n) ” 
   &&  “ (n < INT_MAX) ” 
   &&  “ (0 <= m) ” 
   &&  “ (m < INT_MAX) ” 
@@ -1158,86 +630,41 @@ forall (substring_pre: Z) (str_pre: Z) (m: Z) (sub: (@list Z)) (n: Z) (l: (@list
   &&  “ (1 = 1) ” 
   &&  “ (out = (count_matches_upto (i) (l) (sub))) ” 
   &&  “ (match_progress i 0 1 l sub ) ”
-  &&  (CharArray.full str_pre (n + 1 ) (app (l) ((cons (0) (nil)))) )
-  **  (CharArray.full substring_pre (m + 1 ) (app (sub) ((cons (0) (nil)))) ))
-  ||
-  (“ (0 <= n) ” 
-  &&  “ (n < INT_MAX) ” 
-  &&  “ (0 <= m) ” 
-  &&  “ (m < INT_MAX) ” 
-  &&  “ ((Zlength (l)) = n) ” 
-  &&  “ ((Zlength (sub)) = m) ” 
-  &&  “ (problem_18_pre l sub ) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ (ascii_range sub ) ” 
-  &&  “ forall (k: Z) , (((0 <= k) /\ (k < n)) -> ((Znth (k) (l) (0)) <> 0)) ” 
+  &&  (CharArray.full str_pre (n + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
+  **  (CharArray.full substring_pre (m + 1 ) (app (sub) ((cons (0) ((@nil Z))))) )
+) \/
+(
+forall (m: Z) (sub: (@list Z)) (n: Z) (l: (@list Z)) (out: Z) (i: Z) (PreH1 : (i <= (n - m ))) (PreH2 : (0 <= n)) (PreH3 : (n < INT_MAX)) (PreH4 : (0 <= m)) (PreH5 : (m < INT_MAX)) (PreH6 : ((Zlength (l)) = n)) (PreH7 : ((Zlength (sub)) = m)) (PreH8 : (problem_18_pre l sub )) (PreH9 : (ascii_range l )) (PreH10 : (ascii_range sub )) (PreH11 : forall (k_3: Z) , (((0 <= k_3) /\ (k_3 < n)) -> ((Znth (k_3) (l) (0)) <> 0))) (PreH12 : forall (k_4: Z) , (((0 <= k_4) /\ (k_4 < m)) -> ((Znth (k_4) (sub) (0)) <> 0))) (PreH13 : (0 < m)) (PreH14 : (m <= n)) (PreH15 : (0 <= i)) (PreH16 : (i <= ((n - m ) + 1 ))) (PreH17 : (out = (count_matches_upto (i) (l) (sub)))) ,
+  TT && emp 
+|--
+  “ (match_progress i 0 1 l sub ) ” 
   &&  “ forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < m)) -> ((Znth (k_2) (sub) (0)) <> 0)) ” 
-  &&  “ (0 < m) ” 
-  &&  “ (m <= n) ” 
-  &&  “ (0 <= i) ” 
-  &&  “ (i <= (n - m )) ” 
-  &&  “ (0 <= 0) ” 
-  &&  “ (0 <= m) ” 
-  &&  “ (1 = 0) ” 
-  &&  “ (out = (count_matches_upto (i) (l) (sub))) ” 
-  &&  “ (match_progress i 0 1 l sub ) ”
-  &&  (CharArray.full str_pre (n + 1 ) (app (l) ((cons (0) (nil)))) )
-  **  (CharArray.full substring_pre (m + 1 ) (app (sub) ((cons (0) (nil)))) ))
+  &&  “ forall (k: Z) , (((0 <= k) /\ (k < n)) -> ((Znth (k) (l) (0)) <> 0)) ”
+  &&  emp
+).
+
+Definition p018_how_many_times_entail_wit_2_split_goal_1 := 
+forall (m: Z) (sub: (@list Z)) (n: Z) (l: (@list Z)) (out: Z) (i: Z) (PreH1 : (i <= (n - m ))) (PreH2 : (0 <= n)) (PreH3 : (n < INT_MAX)) (PreH4 : (0 <= m)) (PreH5 : (m < INT_MAX)) (PreH6 : ((Zlength (l)) = n)) (PreH7 : ((Zlength (sub)) = m)) (PreH8 : (problem_18_pre l sub )) (PreH9 : (ascii_range l )) (PreH10 : (ascii_range sub )) (PreH11 : forall (k_3: Z) , (((0 <= k_3) /\ (k_3 < n)) -> ((Znth (k_3) (l) (0)) <> 0))) (PreH12 : forall (k_4: Z) , (((0 <= k_4) /\ (k_4 < m)) -> ((Znth (k_4) (sub) (0)) <> 0))) (PreH13 : (0 < m)) (PreH14 : (m <= n)) (PreH15 : (0 <= i)) (PreH16 : (i <= ((n - m ) + 1 ))) (PreH17 : (out = (count_matches_upto (i) (l) (sub)))) ,
+  (match_progress i 0 1 l sub )
+.
+
+Definition p018_how_many_times_entail_wit_2_split_goal_2 := 
+forall (m: Z) (sub: (@list Z)) (n: Z) (l: (@list Z)) (out: Z) (i: Z) (PreH1 : (i <= (n - m ))) (PreH2 : (0 <= n)) (PreH3 : (n < INT_MAX)) (PreH4 : (0 <= m)) (PreH5 : (m < INT_MAX)) (PreH6 : ((Zlength (l)) = n)) (PreH7 : ((Zlength (sub)) = m)) (PreH8 : (problem_18_pre l sub )) (PreH9 : (ascii_range l )) (PreH10 : (ascii_range sub )) (PreH11 : forall (k_3: Z) , (((0 <= k_3) /\ (k_3 < n)) -> ((Znth (k_3) (l) (0)) <> 0))) (PreH12 : forall (k_4: Z) , (((0 <= k_4) /\ (k_4 < m)) -> ((Znth (k_4) (sub) (0)) <> 0))) (PreH13 : (0 < m)) (PreH14 : (m <= n)) (PreH15 : (0 <= i)) (PreH16 : (i <= ((n - m ) + 1 ))) (PreH17 : (out = (count_matches_upto (i) (l) (sub)))) ,
+  forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < m)) -> ((Znth (k_2) (sub) (0)) <> 0))
+.
+
+Definition p018_how_many_times_entail_wit_2_split_goal_3 := 
+forall (m: Z) (sub: (@list Z)) (n: Z) (l: (@list Z)) (out: Z) (i: Z) (PreH1 : (i <= (n - m ))) (PreH2 : (0 <= n)) (PreH3 : (n < INT_MAX)) (PreH4 : (0 <= m)) (PreH5 : (m < INT_MAX)) (PreH6 : ((Zlength (l)) = n)) (PreH7 : ((Zlength (sub)) = m)) (PreH8 : (problem_18_pre l sub )) (PreH9 : (ascii_range l )) (PreH10 : (ascii_range sub )) (PreH11 : forall (k_3: Z) , (((0 <= k_3) /\ (k_3 < n)) -> ((Znth (k_3) (l) (0)) <> 0))) (PreH12 : forall (k_4: Z) , (((0 <= k_4) /\ (k_4 < m)) -> ((Znth (k_4) (sub) (0)) <> 0))) (PreH13 : (0 < m)) (PreH14 : (m <= n)) (PreH15 : (0 <= i)) (PreH16 : (i <= ((n - m ) + 1 ))) (PreH17 : (out = (count_matches_upto (i) (l) (sub)))) ,
+  forall (k: Z) , (((0 <= k) /\ (k < n)) -> ((Znth (k) (l) (0)) <> 0))
 .
 
 Definition p018_how_many_times_entail_wit_3_1 := 
-forall (substring_pre: Z) (str_pre: Z) (m: Z) (sub: (@list Z)) (n: Z) (l: (@list Z)) (out: Z) (ok: Z) (j: Z) (i: Z) ,
-  “ ((Znth (i + j ) (app (l) ((cons (0) (nil)))) 0) <> (Znth j (app (sub) ((cons (0) (nil)))) 0)) ” 
-  &&  “ (0 <= (n + 1 )) ” 
-  &&  “ (0 <= (m + 1 )) ” 
-  &&  “ (j < m) ” 
-  &&  “ (0 <= n) ” 
-  &&  “ (n < INT_MAX) ” 
-  &&  “ (0 <= m) ” 
-  &&  “ (m < INT_MAX) ” 
-  &&  “ ((Zlength (l)) = n) ” 
-  &&  “ ((Zlength (sub)) = m) ” 
-  &&  “ (problem_18_pre l sub ) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ (ascii_range sub ) ” 
-  &&  “ forall (k: Z) , (((0 <= k) /\ (k < n)) -> ((Znth (k) (l) (0)) <> 0)) ” 
-  &&  “ forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < m)) -> ((Znth (k_2) (sub) (0)) <> 0)) ” 
-  &&  “ (0 < m) ” 
-  &&  “ (m <= n) ” 
-  &&  “ (0 <= i) ” 
-  &&  “ (i <= (n - m )) ” 
-  &&  “ (0 <= j) ” 
-  &&  “ (j <= m) ” 
-  &&  “ (ok = 1) ” 
-  &&  “ (out = (count_matches_upto (i) (l) (sub))) ” 
-  &&  “ (match_progress i j ok l sub ) ”
-  &&  (CharArray.full substring_pre (m + 1 ) (app (sub) ((cons (0) (nil)))) )
-  **  (CharArray.full str_pre (n + 1 ) (app (l) ((cons (0) (nil)))) )
+(
+forall (substring_pre: Z) (str_pre: Z) (m: Z) (sub: (@list Z)) (n: Z) (l: (@list Z)) (out: Z) (ok: Z) (j: Z) (i: Z) (PreH1 : ((Znth (i + j ) (app (l) ((cons (0) ((@nil Z))))) 0) <> (Znth j (app (sub) ((cons (0) ((@nil Z))))) 0))) (PreH2 : (0 <= (n + 1 ))) (PreH3 : (0 <= (m + 1 ))) (PreH4 : (j < m)) (PreH5 : (0 <= n)) (PreH6 : (n < INT_MAX)) (PreH7 : (0 <= m)) (PreH8 : (m < INT_MAX)) (PreH9 : ((Zlength (l)) = n)) (PreH10 : ((Zlength (sub)) = m)) (PreH11 : (problem_18_pre l sub )) (PreH12 : (ascii_range l )) (PreH13 : (ascii_range sub )) (PreH14 : forall (k: Z) , (((0 <= k) /\ (k < n)) -> ((Znth (k) (l) (0)) <> 0))) (PreH15 : forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < m)) -> ((Znth (k_2) (sub) (0)) <> 0))) (PreH16 : (0 < m)) (PreH17 : (m <= n)) (PreH18 : (0 <= i)) (PreH19 : (i <= (n - m ))) (PreH20 : (0 <= j)) (PreH21 : (j <= m)) (PreH22 : (ok = 0)) (PreH23 : (out = (count_matches_upto (i) (l) (sub)))) (PreH24 : (match_progress i j ok l sub )) ,
+  (CharArray.full substring_pre (m + 1 ) (app (sub) ((cons (0) ((@nil Z))))) )
+  **  (CharArray.full str_pre (n + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
 |--
-  (“ (0 <= n) ” 
-  &&  “ (n < INT_MAX) ” 
-  &&  “ (0 <= m) ” 
-  &&  “ (m < INT_MAX) ” 
-  &&  “ ((Zlength (l)) = n) ” 
-  &&  “ ((Zlength (sub)) = m) ” 
-  &&  “ (problem_18_pre l sub ) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ (ascii_range sub ) ” 
-  &&  “ forall (k: Z) , (((0 <= k) /\ (k < n)) -> ((Znth (k) (l) (0)) <> 0)) ” 
-  &&  “ forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < m)) -> ((Znth (k_2) (sub) (0)) <> 0)) ” 
-  &&  “ (0 < m) ” 
-  &&  “ (m <= n) ” 
-  &&  “ (0 <= i) ” 
-  &&  “ (i <= (n - m )) ” 
-  &&  “ (0 <= (j + 1 )) ” 
-  &&  “ ((j + 1 ) <= m) ” 
-  &&  “ (0 = 1) ” 
-  &&  “ (out = (count_matches_upto (i) (l) (sub))) ” 
-  &&  “ (match_progress i (j + 1 ) 0 l sub ) ”
-  &&  (CharArray.full str_pre (n + 1 ) (app (l) ((cons (0) (nil)))) )
-  **  (CharArray.full substring_pre (m + 1 ) (app (sub) ((cons (0) (nil)))) ))
-  ||
-  (“ (0 <= n) ” 
+  “ (0 <= n) ” 
   &&  “ (n < INT_MAX) ” 
   &&  “ (0 <= m) ” 
   &&  “ (m < INT_MAX) ” 
@@ -1257,63 +684,29 @@ forall (substring_pre: Z) (str_pre: Z) (m: Z) (sub: (@list Z)) (n: Z) (l: (@list
   &&  “ (0 = 0) ” 
   &&  “ (out = (count_matches_upto (i) (l) (sub))) ” 
   &&  “ (match_progress i (j + 1 ) 0 l sub ) ”
-  &&  (CharArray.full str_pre (n + 1 ) (app (l) ((cons (0) (nil)))) )
-  **  (CharArray.full substring_pre (m + 1 ) (app (sub) ((cons (0) (nil)))) ))
+  &&  (CharArray.full str_pre (n + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
+  **  (CharArray.full substring_pre (m + 1 ) (app (sub) ((cons (0) ((@nil Z))))) )
+) \/
+(
+forall (m: Z) (sub: (@list Z)) (n: Z) (l: (@list Z)) (out: Z) (ok: Z) (j: Z) (i: Z) (PreH1 : ((Znth (i + j ) (app (l) ((cons (0) ((@nil Z))))) 0) <> (Znth j (app (sub) ((cons (0) ((@nil Z))))) 0))) (PreH2 : (0 <= (n + 1 ))) (PreH3 : (0 <= (m + 1 ))) (PreH4 : (j < m)) (PreH5 : (0 <= n)) (PreH6 : (n < INT_MAX)) (PreH7 : (0 <= m)) (PreH8 : (m < INT_MAX)) (PreH9 : ((Zlength (l)) = n)) (PreH10 : ((Zlength (sub)) = m)) (PreH11 : (problem_18_pre l sub )) (PreH12 : (ascii_range l )) (PreH13 : (ascii_range sub )) (PreH14 : forall (k: Z) , (((0 <= k) /\ (k < n)) -> ((Znth (k) (l) (0)) <> 0))) (PreH15 : forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < m)) -> ((Znth (k_2) (sub) (0)) <> 0))) (PreH16 : (0 < m)) (PreH17 : (m <= n)) (PreH18 : (0 <= i)) (PreH19 : (i <= (n - m ))) (PreH20 : (0 <= j)) (PreH21 : (j <= m)) (PreH22 : (ok = 0)) (PreH23 : (out = (count_matches_upto (i) (l) (sub)))) (PreH24 : (match_progress i j ok l sub )) ,
+  TT && emp 
+|--
+  “ (match_progress i (j + 1 ) 0 l sub ) ”
+  &&  emp
+).
+
+Definition p018_how_many_times_entail_wit_3_1_split_goal_1 := 
+forall (m: Z) (sub: (@list Z)) (n: Z) (l: (@list Z)) (out: Z) (ok: Z) (j: Z) (i: Z) (PreH1 : ((Znth (i + j ) (app (l) ((cons (0) ((@nil Z))))) 0) <> (Znth j (app (sub) ((cons (0) ((@nil Z))))) 0))) (PreH2 : (0 <= (n + 1 ))) (PreH3 : (0 <= (m + 1 ))) (PreH4 : (j < m)) (PreH5 : (0 <= n)) (PreH6 : (n < INT_MAX)) (PreH7 : (0 <= m)) (PreH8 : (m < INT_MAX)) (PreH9 : ((Zlength (l)) = n)) (PreH10 : ((Zlength (sub)) = m)) (PreH11 : (problem_18_pre l sub )) (PreH12 : (ascii_range l )) (PreH13 : (ascii_range sub )) (PreH14 : forall (k: Z) , (((0 <= k) /\ (k < n)) -> ((Znth (k) (l) (0)) <> 0))) (PreH15 : forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < m)) -> ((Znth (k_2) (sub) (0)) <> 0))) (PreH16 : (0 < m)) (PreH17 : (m <= n)) (PreH18 : (0 <= i)) (PreH19 : (i <= (n - m ))) (PreH20 : (0 <= j)) (PreH21 : (j <= m)) (PreH22 : (ok = 0)) (PreH23 : (out = (count_matches_upto (i) (l) (sub)))) (PreH24 : (match_progress i j ok l sub )) ,
+  (match_progress i (j + 1 ) 0 l sub )
 .
 
 Definition p018_how_many_times_entail_wit_3_2 := 
-forall (substring_pre: Z) (str_pre: Z) (m: Z) (sub: (@list Z)) (n: Z) (l: (@list Z)) (out: Z) (ok: Z) (j: Z) (i: Z) ,
-  “ ((Znth (i + j ) (app (l) ((cons (0) (nil)))) 0) <> (Znth j (app (sub) ((cons (0) (nil)))) 0)) ” 
-  &&  “ (0 <= (n + 1 )) ” 
-  &&  “ (0 <= (m + 1 )) ” 
-  &&  “ (j < m) ” 
-  &&  “ (0 <= n) ” 
-  &&  “ (n < INT_MAX) ” 
-  &&  “ (0 <= m) ” 
-  &&  “ (m < INT_MAX) ” 
-  &&  “ ((Zlength (l)) = n) ” 
-  &&  “ ((Zlength (sub)) = m) ” 
-  &&  “ (problem_18_pre l sub ) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ (ascii_range sub ) ” 
-  &&  “ forall (k: Z) , (((0 <= k) /\ (k < n)) -> ((Znth (k) (l) (0)) <> 0)) ” 
-  &&  “ forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < m)) -> ((Znth (k_2) (sub) (0)) <> 0)) ” 
-  &&  “ (0 < m) ” 
-  &&  “ (m <= n) ” 
-  &&  “ (0 <= i) ” 
-  &&  “ (i <= (n - m )) ” 
-  &&  “ (0 <= j) ” 
-  &&  “ (j <= m) ” 
-  &&  “ (ok = 0) ” 
-  &&  “ (out = (count_matches_upto (i) (l) (sub))) ” 
-  &&  “ (match_progress i j ok l sub ) ”
-  &&  (CharArray.full substring_pre (m + 1 ) (app (sub) ((cons (0) (nil)))) )
-  **  (CharArray.full str_pre (n + 1 ) (app (l) ((cons (0) (nil)))) )
+(
+forall (substring_pre: Z) (str_pre: Z) (m: Z) (sub: (@list Z)) (n: Z) (l: (@list Z)) (out: Z) (ok: Z) (j: Z) (i: Z) (PreH1 : ((Znth (i + j ) (app (l) ((cons (0) ((@nil Z))))) 0) <> (Znth j (app (sub) ((cons (0) ((@nil Z))))) 0))) (PreH2 : (0 <= (n + 1 ))) (PreH3 : (0 <= (m + 1 ))) (PreH4 : (j < m)) (PreH5 : (0 <= n)) (PreH6 : (n < INT_MAX)) (PreH7 : (0 <= m)) (PreH8 : (m < INT_MAX)) (PreH9 : ((Zlength (l)) = n)) (PreH10 : ((Zlength (sub)) = m)) (PreH11 : (problem_18_pre l sub )) (PreH12 : (ascii_range l )) (PreH13 : (ascii_range sub )) (PreH14 : forall (k: Z) , (((0 <= k) /\ (k < n)) -> ((Znth (k) (l) (0)) <> 0))) (PreH15 : forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < m)) -> ((Znth (k_2) (sub) (0)) <> 0))) (PreH16 : (0 < m)) (PreH17 : (m <= n)) (PreH18 : (0 <= i)) (PreH19 : (i <= (n - m ))) (PreH20 : (0 <= j)) (PreH21 : (j <= m)) (PreH22 : (ok = 1)) (PreH23 : (out = (count_matches_upto (i) (l) (sub)))) (PreH24 : (match_progress i j ok l sub )) ,
+  (CharArray.full substring_pre (m + 1 ) (app (sub) ((cons (0) ((@nil Z))))) )
+  **  (CharArray.full str_pre (n + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
 |--
-  (“ (0 <= n) ” 
-  &&  “ (n < INT_MAX) ” 
-  &&  “ (0 <= m) ” 
-  &&  “ (m < INT_MAX) ” 
-  &&  “ ((Zlength (l)) = n) ” 
-  &&  “ ((Zlength (sub)) = m) ” 
-  &&  “ (problem_18_pre l sub ) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ (ascii_range sub ) ” 
-  &&  “ forall (k: Z) , (((0 <= k) /\ (k < n)) -> ((Znth (k) (l) (0)) <> 0)) ” 
-  &&  “ forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < m)) -> ((Znth (k_2) (sub) (0)) <> 0)) ” 
-  &&  “ (0 < m) ” 
-  &&  “ (m <= n) ” 
-  &&  “ (0 <= i) ” 
-  &&  “ (i <= (n - m )) ” 
-  &&  “ (0 <= (j + 1 )) ” 
-  &&  “ ((j + 1 ) <= m) ” 
-  &&  “ (0 = 1) ” 
-  &&  “ (out = (count_matches_upto (i) (l) (sub))) ” 
-  &&  “ (match_progress i (j + 1 ) 0 l sub ) ”
-  &&  (CharArray.full str_pre (n + 1 ) (app (l) ((cons (0) (nil)))) )
-  **  (CharArray.full substring_pre (m + 1 ) (app (sub) ((cons (0) (nil)))) ))
-  ||
-  (“ (0 <= n) ” 
+  “ (0 <= n) ” 
   &&  “ (n < INT_MAX) ” 
   &&  “ (0 <= m) ” 
   &&  “ (m < INT_MAX) ” 
@@ -1333,63 +726,29 @@ forall (substring_pre: Z) (str_pre: Z) (m: Z) (sub: (@list Z)) (n: Z) (l: (@list
   &&  “ (0 = 0) ” 
   &&  “ (out = (count_matches_upto (i) (l) (sub))) ” 
   &&  “ (match_progress i (j + 1 ) 0 l sub ) ”
-  &&  (CharArray.full str_pre (n + 1 ) (app (l) ((cons (0) (nil)))) )
-  **  (CharArray.full substring_pre (m + 1 ) (app (sub) ((cons (0) (nil)))) ))
+  &&  (CharArray.full str_pre (n + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
+  **  (CharArray.full substring_pre (m + 1 ) (app (sub) ((cons (0) ((@nil Z))))) )
+) \/
+(
+forall (m: Z) (sub: (@list Z)) (n: Z) (l: (@list Z)) (out: Z) (ok: Z) (j: Z) (i: Z) (PreH1 : ((Znth (i + j ) (app (l) ((cons (0) ((@nil Z))))) 0) <> (Znth j (app (sub) ((cons (0) ((@nil Z))))) 0))) (PreH2 : (0 <= (n + 1 ))) (PreH3 : (0 <= (m + 1 ))) (PreH4 : (j < m)) (PreH5 : (0 <= n)) (PreH6 : (n < INT_MAX)) (PreH7 : (0 <= m)) (PreH8 : (m < INT_MAX)) (PreH9 : ((Zlength (l)) = n)) (PreH10 : ((Zlength (sub)) = m)) (PreH11 : (problem_18_pre l sub )) (PreH12 : (ascii_range l )) (PreH13 : (ascii_range sub )) (PreH14 : forall (k: Z) , (((0 <= k) /\ (k < n)) -> ((Znth (k) (l) (0)) <> 0))) (PreH15 : forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < m)) -> ((Znth (k_2) (sub) (0)) <> 0))) (PreH16 : (0 < m)) (PreH17 : (m <= n)) (PreH18 : (0 <= i)) (PreH19 : (i <= (n - m ))) (PreH20 : (0 <= j)) (PreH21 : (j <= m)) (PreH22 : (ok = 1)) (PreH23 : (out = (count_matches_upto (i) (l) (sub)))) (PreH24 : (match_progress i j ok l sub )) ,
+  TT && emp 
+|--
+  “ (match_progress i (j + 1 ) 0 l sub ) ”
+  &&  emp
+).
+
+Definition p018_how_many_times_entail_wit_3_2_split_goal_1 := 
+forall (m: Z) (sub: (@list Z)) (n: Z) (l: (@list Z)) (out: Z) (ok: Z) (j: Z) (i: Z) (PreH1 : ((Znth (i + j ) (app (l) ((cons (0) ((@nil Z))))) 0) <> (Znth j (app (sub) ((cons (0) ((@nil Z))))) 0))) (PreH2 : (0 <= (n + 1 ))) (PreH3 : (0 <= (m + 1 ))) (PreH4 : (j < m)) (PreH5 : (0 <= n)) (PreH6 : (n < INT_MAX)) (PreH7 : (0 <= m)) (PreH8 : (m < INT_MAX)) (PreH9 : ((Zlength (l)) = n)) (PreH10 : ((Zlength (sub)) = m)) (PreH11 : (problem_18_pre l sub )) (PreH12 : (ascii_range l )) (PreH13 : (ascii_range sub )) (PreH14 : forall (k: Z) , (((0 <= k) /\ (k < n)) -> ((Znth (k) (l) (0)) <> 0))) (PreH15 : forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < m)) -> ((Znth (k_2) (sub) (0)) <> 0))) (PreH16 : (0 < m)) (PreH17 : (m <= n)) (PreH18 : (0 <= i)) (PreH19 : (i <= (n - m ))) (PreH20 : (0 <= j)) (PreH21 : (j <= m)) (PreH22 : (ok = 1)) (PreH23 : (out = (count_matches_upto (i) (l) (sub)))) (PreH24 : (match_progress i j ok l sub )) ,
+  (match_progress i (j + 1 ) 0 l sub )
 .
 
 Definition p018_how_many_times_entail_wit_3_3 := 
-forall (substring_pre: Z) (str_pre: Z) (m: Z) (sub: (@list Z)) (n: Z) (l: (@list Z)) (out: Z) (ok: Z) (j: Z) (i: Z) ,
-  “ ((Znth (i + j ) (app (l) ((cons (0) (nil)))) 0) = (Znth j (app (sub) ((cons (0) (nil)))) 0)) ” 
-  &&  “ (0 <= (n + 1 )) ” 
-  &&  “ (0 <= (m + 1 )) ” 
-  &&  “ (j < m) ” 
-  &&  “ (0 <= n) ” 
-  &&  “ (n < INT_MAX) ” 
-  &&  “ (0 <= m) ” 
-  &&  “ (m < INT_MAX) ” 
-  &&  “ ((Zlength (l)) = n) ” 
-  &&  “ ((Zlength (sub)) = m) ” 
-  &&  “ (problem_18_pre l sub ) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ (ascii_range sub ) ” 
-  &&  “ forall (k: Z) , (((0 <= k) /\ (k < n)) -> ((Znth (k) (l) (0)) <> 0)) ” 
-  &&  “ forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < m)) -> ((Znth (k_2) (sub) (0)) <> 0)) ” 
-  &&  “ (0 < m) ” 
-  &&  “ (m <= n) ” 
-  &&  “ (0 <= i) ” 
-  &&  “ (i <= (n - m )) ” 
-  &&  “ (0 <= j) ” 
-  &&  “ (j <= m) ” 
-  &&  “ (ok = 0) ” 
-  &&  “ (out = (count_matches_upto (i) (l) (sub))) ” 
-  &&  “ (match_progress i j ok l sub ) ”
-  &&  (CharArray.full substring_pre (m + 1 ) (app (sub) ((cons (0) (nil)))) )
-  **  (CharArray.full str_pre (n + 1 ) (app (l) ((cons (0) (nil)))) )
+(
+forall (substring_pre: Z) (str_pre: Z) (m: Z) (sub: (@list Z)) (n: Z) (l: (@list Z)) (out: Z) (ok: Z) (j: Z) (i: Z) (PreH1 : ((Znth (i + j ) (app (l) ((cons (0) ((@nil Z))))) 0) = (Znth j (app (sub) ((cons (0) ((@nil Z))))) 0))) (PreH2 : (0 <= (n + 1 ))) (PreH3 : (0 <= (m + 1 ))) (PreH4 : (j < m)) (PreH5 : (0 <= n)) (PreH6 : (n < INT_MAX)) (PreH7 : (0 <= m)) (PreH8 : (m < INT_MAX)) (PreH9 : ((Zlength (l)) = n)) (PreH10 : ((Zlength (sub)) = m)) (PreH11 : (problem_18_pre l sub )) (PreH12 : (ascii_range l )) (PreH13 : (ascii_range sub )) (PreH14 : forall (k: Z) , (((0 <= k) /\ (k < n)) -> ((Znth (k) (l) (0)) <> 0))) (PreH15 : forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < m)) -> ((Znth (k_2) (sub) (0)) <> 0))) (PreH16 : (0 < m)) (PreH17 : (m <= n)) (PreH18 : (0 <= i)) (PreH19 : (i <= (n - m ))) (PreH20 : (0 <= j)) (PreH21 : (j <= m)) (PreH22 : (ok = 0)) (PreH23 : (out = (count_matches_upto (i) (l) (sub)))) (PreH24 : (match_progress i j ok l sub )) ,
+  (CharArray.full substring_pre (m + 1 ) (app (sub) ((cons (0) ((@nil Z))))) )
+  **  (CharArray.full str_pre (n + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
 |--
-  (“ (0 <= n) ” 
-  &&  “ (n < INT_MAX) ” 
-  &&  “ (0 <= m) ” 
-  &&  “ (m < INT_MAX) ” 
-  &&  “ ((Zlength (l)) = n) ” 
-  &&  “ ((Zlength (sub)) = m) ” 
-  &&  “ (problem_18_pre l sub ) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ (ascii_range sub ) ” 
-  &&  “ forall (k: Z) , (((0 <= k) /\ (k < n)) -> ((Znth (k) (l) (0)) <> 0)) ” 
-  &&  “ forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < m)) -> ((Znth (k_2) (sub) (0)) <> 0)) ” 
-  &&  “ (0 < m) ” 
-  &&  “ (m <= n) ” 
-  &&  “ (0 <= i) ” 
-  &&  “ (i <= (n - m )) ” 
-  &&  “ (0 <= (j + 1 )) ” 
-  &&  “ ((j + 1 ) <= m) ” 
-  &&  “ (ok = 1) ” 
-  &&  “ (out = (count_matches_upto (i) (l) (sub))) ” 
-  &&  “ (match_progress i (j + 1 ) ok l sub ) ”
-  &&  (CharArray.full str_pre (n + 1 ) (app (l) ((cons (0) (nil)))) )
-  **  (CharArray.full substring_pre (m + 1 ) (app (sub) ((cons (0) (nil)))) ))
-  ||
-  (“ (0 <= n) ” 
+  “ (0 <= n) ” 
   &&  “ (n < INT_MAX) ” 
   &&  “ (0 <= m) ” 
   &&  “ (m < INT_MAX) ” 
@@ -1409,40 +768,29 @@ forall (substring_pre: Z) (str_pre: Z) (m: Z) (sub: (@list Z)) (n: Z) (l: (@list
   &&  “ (ok = 0) ” 
   &&  “ (out = (count_matches_upto (i) (l) (sub))) ” 
   &&  “ (match_progress i (j + 1 ) ok l sub ) ”
-  &&  (CharArray.full str_pre (n + 1 ) (app (l) ((cons (0) (nil)))) )
-  **  (CharArray.full substring_pre (m + 1 ) (app (sub) ((cons (0) (nil)))) ))
+  &&  (CharArray.full str_pre (n + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
+  **  (CharArray.full substring_pre (m + 1 ) (app (sub) ((cons (0) ((@nil Z))))) )
+) \/
+(
+forall (m: Z) (sub: (@list Z)) (n: Z) (l: (@list Z)) (out: Z) (ok: Z) (j: Z) (i: Z) (PreH1 : ((Znth (i + j ) (app (l) ((cons (0) ((@nil Z))))) 0) = (Znth j (app (sub) ((cons (0) ((@nil Z))))) 0))) (PreH2 : (0 <= (n + 1 ))) (PreH3 : (0 <= (m + 1 ))) (PreH4 : (j < m)) (PreH5 : (0 <= n)) (PreH6 : (n < INT_MAX)) (PreH7 : (0 <= m)) (PreH8 : (m < INT_MAX)) (PreH9 : ((Zlength (l)) = n)) (PreH10 : ((Zlength (sub)) = m)) (PreH11 : (problem_18_pre l sub )) (PreH12 : (ascii_range l )) (PreH13 : (ascii_range sub )) (PreH14 : forall (k: Z) , (((0 <= k) /\ (k < n)) -> ((Znth (k) (l) (0)) <> 0))) (PreH15 : forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < m)) -> ((Znth (k_2) (sub) (0)) <> 0))) (PreH16 : (0 < m)) (PreH17 : (m <= n)) (PreH18 : (0 <= i)) (PreH19 : (i <= (n - m ))) (PreH20 : (0 <= j)) (PreH21 : (j <= m)) (PreH22 : (ok = 0)) (PreH23 : (out = (count_matches_upto (i) (l) (sub)))) (PreH24 : (match_progress i j ok l sub )) ,
+  TT && emp 
+|--
+  “ (match_progress i (j + 1 ) 0 l sub ) ”
+  &&  emp
+).
+
+Definition p018_how_many_times_entail_wit_3_3_split_goal_1 := 
+forall (m: Z) (sub: (@list Z)) (n: Z) (l: (@list Z)) (out: Z) (ok: Z) (j: Z) (i: Z) (PreH1 : ((Znth (i + j ) (app (l) ((cons (0) ((@nil Z))))) 0) = (Znth j (app (sub) ((cons (0) ((@nil Z))))) 0))) (PreH2 : (0 <= (n + 1 ))) (PreH3 : (0 <= (m + 1 ))) (PreH4 : (j < m)) (PreH5 : (0 <= n)) (PreH6 : (n < INT_MAX)) (PreH7 : (0 <= m)) (PreH8 : (m < INT_MAX)) (PreH9 : ((Zlength (l)) = n)) (PreH10 : ((Zlength (sub)) = m)) (PreH11 : (problem_18_pre l sub )) (PreH12 : (ascii_range l )) (PreH13 : (ascii_range sub )) (PreH14 : forall (k: Z) , (((0 <= k) /\ (k < n)) -> ((Znth (k) (l) (0)) <> 0))) (PreH15 : forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < m)) -> ((Znth (k_2) (sub) (0)) <> 0))) (PreH16 : (0 < m)) (PreH17 : (m <= n)) (PreH18 : (0 <= i)) (PreH19 : (i <= (n - m ))) (PreH20 : (0 <= j)) (PreH21 : (j <= m)) (PreH22 : (ok = 0)) (PreH23 : (out = (count_matches_upto (i) (l) (sub)))) (PreH24 : (match_progress i j ok l sub )) ,
+  (match_progress i (j + 1 ) 0 l sub )
 .
 
 Definition p018_how_many_times_entail_wit_3_4 := 
-forall (substring_pre: Z) (str_pre: Z) (m: Z) (sub: (@list Z)) (n: Z) (l: (@list Z)) (out: Z) (ok: Z) (j: Z) (i: Z) ,
-  “ ((Znth (i + j ) (app (l) ((cons (0) (nil)))) 0) = (Znth j (app (sub) ((cons (0) (nil)))) 0)) ” 
-  &&  “ (0 <= (n + 1 )) ” 
-  &&  “ (0 <= (m + 1 )) ” 
-  &&  “ (j < m) ” 
-  &&  “ (0 <= n) ” 
-  &&  “ (n < INT_MAX) ” 
-  &&  “ (0 <= m) ” 
-  &&  “ (m < INT_MAX) ” 
-  &&  “ ((Zlength (l)) = n) ” 
-  &&  “ ((Zlength (sub)) = m) ” 
-  &&  “ (problem_18_pre l sub ) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ (ascii_range sub ) ” 
-  &&  “ forall (k: Z) , (((0 <= k) /\ (k < n)) -> ((Znth (k) (l) (0)) <> 0)) ” 
-  &&  “ forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < m)) -> ((Znth (k_2) (sub) (0)) <> 0)) ” 
-  &&  “ (0 < m) ” 
-  &&  “ (m <= n) ” 
-  &&  “ (0 <= i) ” 
-  &&  “ (i <= (n - m )) ” 
-  &&  “ (0 <= j) ” 
-  &&  “ (j <= m) ” 
-  &&  “ (ok = 1) ” 
-  &&  “ (out = (count_matches_upto (i) (l) (sub))) ” 
-  &&  “ (match_progress i j ok l sub ) ”
-  &&  (CharArray.full substring_pre (m + 1 ) (app (sub) ((cons (0) (nil)))) )
-  **  (CharArray.full str_pre (n + 1 ) (app (l) ((cons (0) (nil)))) )
+(
+forall (substring_pre: Z) (str_pre: Z) (m: Z) (sub: (@list Z)) (n: Z) (l: (@list Z)) (out: Z) (ok: Z) (j: Z) (i: Z) (PreH1 : ((Znth (i + j ) (app (l) ((cons (0) ((@nil Z))))) 0) = (Znth j (app (sub) ((cons (0) ((@nil Z))))) 0))) (PreH2 : (0 <= (n + 1 ))) (PreH3 : (0 <= (m + 1 ))) (PreH4 : (j < m)) (PreH5 : (0 <= n)) (PreH6 : (n < INT_MAX)) (PreH7 : (0 <= m)) (PreH8 : (m < INT_MAX)) (PreH9 : ((Zlength (l)) = n)) (PreH10 : ((Zlength (sub)) = m)) (PreH11 : (problem_18_pre l sub )) (PreH12 : (ascii_range l )) (PreH13 : (ascii_range sub )) (PreH14 : forall (k: Z) , (((0 <= k) /\ (k < n)) -> ((Znth (k) (l) (0)) <> 0))) (PreH15 : forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < m)) -> ((Znth (k_2) (sub) (0)) <> 0))) (PreH16 : (0 < m)) (PreH17 : (m <= n)) (PreH18 : (0 <= i)) (PreH19 : (i <= (n - m ))) (PreH20 : (0 <= j)) (PreH21 : (j <= m)) (PreH22 : (ok = 1)) (PreH23 : (out = (count_matches_upto (i) (l) (sub)))) (PreH24 : (match_progress i j ok l sub )) ,
+  (CharArray.full substring_pre (m + 1 ) (app (sub) ((cons (0) ((@nil Z))))) )
+  **  (CharArray.full str_pre (n + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
 |--
-  (“ (0 <= n) ” 
+  “ (0 <= n) ” 
   &&  “ (n < INT_MAX) ” 
   &&  “ (0 <= m) ” 
   &&  “ (m < INT_MAX) ” 
@@ -1462,59 +810,27 @@ forall (substring_pre: Z) (str_pre: Z) (m: Z) (sub: (@list Z)) (n: Z) (l: (@list
   &&  “ (ok = 1) ” 
   &&  “ (out = (count_matches_upto (i) (l) (sub))) ” 
   &&  “ (match_progress i (j + 1 ) ok l sub ) ”
-  &&  (CharArray.full str_pre (n + 1 ) (app (l) ((cons (0) (nil)))) )
-  **  (CharArray.full substring_pre (m + 1 ) (app (sub) ((cons (0) (nil)))) ))
-  ||
-  (“ (0 <= n) ” 
-  &&  “ (n < INT_MAX) ” 
-  &&  “ (0 <= m) ” 
-  &&  “ (m < INT_MAX) ” 
-  &&  “ ((Zlength (l)) = n) ” 
-  &&  “ ((Zlength (sub)) = m) ” 
-  &&  “ (problem_18_pre l sub ) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ (ascii_range sub ) ” 
-  &&  “ forall (k: Z) , (((0 <= k) /\ (k < n)) -> ((Znth (k) (l) (0)) <> 0)) ” 
-  &&  “ forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < m)) -> ((Znth (k_2) (sub) (0)) <> 0)) ” 
-  &&  “ (0 < m) ” 
-  &&  “ (m <= n) ” 
-  &&  “ (0 <= i) ” 
-  &&  “ (i <= (n - m )) ” 
-  &&  “ (0 <= (j + 1 )) ” 
-  &&  “ ((j + 1 ) <= m) ” 
-  &&  “ (ok = 0) ” 
-  &&  “ (out = (count_matches_upto (i) (l) (sub))) ” 
-  &&  “ (match_progress i (j + 1 ) ok l sub ) ”
-  &&  (CharArray.full str_pre (n + 1 ) (app (l) ((cons (0) (nil)))) )
-  **  (CharArray.full substring_pre (m + 1 ) (app (sub) ((cons (0) (nil)))) ))
+  &&  (CharArray.full str_pre (n + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
+  **  (CharArray.full substring_pre (m + 1 ) (app (sub) ((cons (0) ((@nil Z))))) )
+) \/
+(
+forall (m: Z) (sub: (@list Z)) (n: Z) (l: (@list Z)) (out: Z) (ok: Z) (j: Z) (i: Z) (PreH1 : ((Znth (i + j ) (app (l) ((cons (0) ((@nil Z))))) 0) = (Znth j (app (sub) ((cons (0) ((@nil Z))))) 0))) (PreH2 : (0 <= (n + 1 ))) (PreH3 : (0 <= (m + 1 ))) (PreH4 : (j < m)) (PreH5 : (0 <= n)) (PreH6 : (n < INT_MAX)) (PreH7 : (0 <= m)) (PreH8 : (m < INT_MAX)) (PreH9 : ((Zlength (l)) = n)) (PreH10 : ((Zlength (sub)) = m)) (PreH11 : (problem_18_pre l sub )) (PreH12 : (ascii_range l )) (PreH13 : (ascii_range sub )) (PreH14 : forall (k: Z) , (((0 <= k) /\ (k < n)) -> ((Znth (k) (l) (0)) <> 0))) (PreH15 : forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < m)) -> ((Znth (k_2) (sub) (0)) <> 0))) (PreH16 : (0 < m)) (PreH17 : (m <= n)) (PreH18 : (0 <= i)) (PreH19 : (i <= (n - m ))) (PreH20 : (0 <= j)) (PreH21 : (j <= m)) (PreH22 : (ok = 1)) (PreH23 : (out = (count_matches_upto (i) (l) (sub)))) (PreH24 : (match_progress i j ok l sub )) ,
+  TT && emp 
+|--
+  “ (match_progress i (j + 1 ) 1 l sub ) ”
+  &&  emp
+).
+
+Definition p018_how_many_times_entail_wit_3_4_split_goal_1 := 
+forall (m: Z) (sub: (@list Z)) (n: Z) (l: (@list Z)) (out: Z) (ok: Z) (j: Z) (i: Z) (PreH1 : ((Znth (i + j ) (app (l) ((cons (0) ((@nil Z))))) 0) = (Znth j (app (sub) ((cons (0) ((@nil Z))))) 0))) (PreH2 : (0 <= (n + 1 ))) (PreH3 : (0 <= (m + 1 ))) (PreH4 : (j < m)) (PreH5 : (0 <= n)) (PreH6 : (n < INT_MAX)) (PreH7 : (0 <= m)) (PreH8 : (m < INT_MAX)) (PreH9 : ((Zlength (l)) = n)) (PreH10 : ((Zlength (sub)) = m)) (PreH11 : (problem_18_pre l sub )) (PreH12 : (ascii_range l )) (PreH13 : (ascii_range sub )) (PreH14 : forall (k: Z) , (((0 <= k) /\ (k < n)) -> ((Znth (k) (l) (0)) <> 0))) (PreH15 : forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < m)) -> ((Znth (k_2) (sub) (0)) <> 0))) (PreH16 : (0 < m)) (PreH17 : (m <= n)) (PreH18 : (0 <= i)) (PreH19 : (i <= (n - m ))) (PreH20 : (0 <= j)) (PreH21 : (j <= m)) (PreH22 : (ok = 1)) (PreH23 : (out = (count_matches_upto (i) (l) (sub)))) (PreH24 : (match_progress i j ok l sub )) ,
+  (match_progress i (j + 1 ) 1 l sub )
 .
 
 Definition p018_how_many_times_entail_wit_4_1 := 
-forall (substring_pre: Z) (str_pre: Z) (m: Z) (sub: (@list Z)) (n: Z) (l: (@list Z)) (out: Z) (ok: Z) (j: Z) (i: Z) ,
-  “ (ok = 1) ” 
-  &&  “ (j >= m) ” 
-  &&  “ (0 <= n) ” 
-  &&  “ (n < INT_MAX) ” 
-  &&  “ (0 <= m) ” 
-  &&  “ (m < INT_MAX) ” 
-  &&  “ ((Zlength (l)) = n) ” 
-  &&  “ ((Zlength (sub)) = m) ” 
-  &&  “ (problem_18_pre l sub ) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ (ascii_range sub ) ” 
-  &&  “ forall (k_3: Z) , (((0 <= k_3) /\ (k_3 < n)) -> ((Znth (k_3) (l) (0)) <> 0)) ” 
-  &&  “ forall (k_4: Z) , (((0 <= k_4) /\ (k_4 < m)) -> ((Znth (k_4) (sub) (0)) <> 0)) ” 
-  &&  “ (0 < m) ” 
-  &&  “ (m <= n) ” 
-  &&  “ (0 <= i) ” 
-  &&  “ (i <= (n - m )) ” 
-  &&  “ (0 <= j) ” 
-  &&  “ (j <= m) ” 
-  &&  “ (ok = 1) ” 
-  &&  “ (out = (count_matches_upto (i) (l) (sub))) ” 
-  &&  “ (match_progress i j ok l sub ) ”
-  &&  (CharArray.full str_pre (n + 1 ) (app (l) ((cons (0) (nil)))) )
-  **  (CharArray.full substring_pre (m + 1 ) (app (sub) ((cons (0) (nil)))) )
+(
+forall (substring_pre: Z) (str_pre: Z) (m: Z) (sub: (@list Z)) (n: Z) (l: (@list Z)) (out: Z) (ok: Z) (j: Z) (i: Z) (PreH1 : (ok = 1)) (PreH2 : (j >= m)) (PreH3 : (0 <= n)) (PreH4 : (n < INT_MAX)) (PreH5 : (0 <= m)) (PreH6 : (m < INT_MAX)) (PreH7 : ((Zlength (l)) = n)) (PreH8 : ((Zlength (sub)) = m)) (PreH9 : (problem_18_pre l sub )) (PreH10 : (ascii_range l )) (PreH11 : (ascii_range sub )) (PreH12 : forall (k_3: Z) , (((0 <= k_3) /\ (k_3 < n)) -> ((Znth (k_3) (l) (0)) <> 0))) (PreH13 : forall (k_4: Z) , (((0 <= k_4) /\ (k_4 < m)) -> ((Znth (k_4) (sub) (0)) <> 0))) (PreH14 : (0 < m)) (PreH15 : (m <= n)) (PreH16 : (0 <= i)) (PreH17 : (i <= (n - m ))) (PreH18 : (0 <= j)) (PreH19 : (j <= m)) (PreH20 : (ok = 1)) (PreH21 : (out = (count_matches_upto (i) (l) (sub)))) (PreH22 : (match_progress i j ok l sub )) ,
+  (CharArray.full str_pre (n + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
+  **  (CharArray.full substring_pre (m + 1 ) (app (sub) ((cons (0) ((@nil Z))))) )
 |--
   “ (0 <= n) ” 
   &&  “ (n < INT_MAX) ” 
@@ -1532,36 +848,39 @@ forall (substring_pre: Z) (str_pre: Z) (m: Z) (sub: (@list Z)) (n: Z) (l: (@list
   &&  “ (0 <= (i + 1 )) ” 
   &&  “ ((i + 1 ) <= ((n - m ) + 1 )) ” 
   &&  “ ((out + 1 ) = (count_matches_upto ((i + 1 )) (l) (sub))) ”
-  &&  (CharArray.full str_pre (n + 1 ) (app (l) ((cons (0) (nil)))) )
-  **  (CharArray.full substring_pre (m + 1 ) (app (sub) ((cons (0) (nil)))) )
+  &&  (CharArray.full str_pre (n + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
+  **  (CharArray.full substring_pre (m + 1 ) (app (sub) ((cons (0) ((@nil Z))))) )
+) \/
+(
+forall (m: Z) (sub: (@list Z)) (n: Z) (l: (@list Z)) (out: Z) (ok: Z) (j: Z) (i: Z) (PreH1 : (ok = 1)) (PreH2 : (j >= m)) (PreH3 : (0 <= n)) (PreH4 : (n < INT_MAX)) (PreH5 : (0 <= m)) (PreH6 : (m < INT_MAX)) (PreH7 : ((Zlength (l)) = n)) (PreH8 : ((Zlength (sub)) = m)) (PreH9 : (problem_18_pre l sub )) (PreH10 : (ascii_range l )) (PreH11 : (ascii_range sub )) (PreH12 : forall (k_3: Z) , (((0 <= k_3) /\ (k_3 < n)) -> ((Znth (k_3) (l) (0)) <> 0))) (PreH13 : forall (k_4: Z) , (((0 <= k_4) /\ (k_4 < m)) -> ((Znth (k_4) (sub) (0)) <> 0))) (PreH14 : (0 < m)) (PreH15 : (m <= n)) (PreH16 : (0 <= i)) (PreH17 : (i <= (n - m ))) (PreH18 : (0 <= j)) (PreH19 : (j <= m)) (PreH20 : (ok = 1)) (PreH21 : (out = (count_matches_upto (i) (l) (sub)))) (PreH22 : (match_progress i j ok l sub )) ,
+  TT && emp 
+|--
+  “ ((out + 1 ) = (count_matches_upto ((i + 1 )) (l) (sub))) ” 
+  &&  “ forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < m)) -> ((Znth (k_2) (sub) (0)) <> 0)) ” 
+  &&  “ forall (k: Z) , (((0 <= k) /\ (k < n)) -> ((Znth (k) (l) (0)) <> 0)) ”
+  &&  emp
+).
+
+Definition p018_how_many_times_entail_wit_4_1_split_goal_1 := 
+forall (m: Z) (sub: (@list Z)) (n: Z) (l: (@list Z)) (out: Z) (ok: Z) (j: Z) (i: Z) (PreH1 : (ok = 1)) (PreH2 : (j >= m)) (PreH3 : (0 <= n)) (PreH4 : (n < INT_MAX)) (PreH5 : (0 <= m)) (PreH6 : (m < INT_MAX)) (PreH7 : ((Zlength (l)) = n)) (PreH8 : ((Zlength (sub)) = m)) (PreH9 : (problem_18_pre l sub )) (PreH10 : (ascii_range l )) (PreH11 : (ascii_range sub )) (PreH12 : forall (k_3: Z) , (((0 <= k_3) /\ (k_3 < n)) -> ((Znth (k_3) (l) (0)) <> 0))) (PreH13 : forall (k_4: Z) , (((0 <= k_4) /\ (k_4 < m)) -> ((Znth (k_4) (sub) (0)) <> 0))) (PreH14 : (0 < m)) (PreH15 : (m <= n)) (PreH16 : (0 <= i)) (PreH17 : (i <= (n - m ))) (PreH18 : (0 <= j)) (PreH19 : (j <= m)) (PreH20 : (ok = 1)) (PreH21 : (out = (count_matches_upto (i) (l) (sub)))) (PreH22 : (match_progress i j ok l sub )) ,
+  ((out + 1 ) = (count_matches_upto ((i + 1 )) (l) (sub)))
+.
+
+Definition p018_how_many_times_entail_wit_4_1_split_goal_2 := 
+forall (m: Z) (sub: (@list Z)) (n: Z) (l: (@list Z)) (out: Z) (ok: Z) (j: Z) (i: Z) (PreH1 : (ok = 1)) (PreH2 : (j >= m)) (PreH3 : (0 <= n)) (PreH4 : (n < INT_MAX)) (PreH5 : (0 <= m)) (PreH6 : (m < INT_MAX)) (PreH7 : ((Zlength (l)) = n)) (PreH8 : ((Zlength (sub)) = m)) (PreH9 : (problem_18_pre l sub )) (PreH10 : (ascii_range l )) (PreH11 : (ascii_range sub )) (PreH12 : forall (k_3: Z) , (((0 <= k_3) /\ (k_3 < n)) -> ((Znth (k_3) (l) (0)) <> 0))) (PreH13 : forall (k_4: Z) , (((0 <= k_4) /\ (k_4 < m)) -> ((Znth (k_4) (sub) (0)) <> 0))) (PreH14 : (0 < m)) (PreH15 : (m <= n)) (PreH16 : (0 <= i)) (PreH17 : (i <= (n - m ))) (PreH18 : (0 <= j)) (PreH19 : (j <= m)) (PreH20 : (ok = 1)) (PreH21 : (out = (count_matches_upto (i) (l) (sub)))) (PreH22 : (match_progress i j ok l sub )) ,
+  forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < m)) -> ((Znth (k_2) (sub) (0)) <> 0))
+.
+
+Definition p018_how_many_times_entail_wit_4_1_split_goal_3 := 
+forall (m: Z) (sub: (@list Z)) (n: Z) (l: (@list Z)) (out: Z) (ok: Z) (j: Z) (i: Z) (PreH1 : (ok = 1)) (PreH2 : (j >= m)) (PreH3 : (0 <= n)) (PreH4 : (n < INT_MAX)) (PreH5 : (0 <= m)) (PreH6 : (m < INT_MAX)) (PreH7 : ((Zlength (l)) = n)) (PreH8 : ((Zlength (sub)) = m)) (PreH9 : (problem_18_pre l sub )) (PreH10 : (ascii_range l )) (PreH11 : (ascii_range sub )) (PreH12 : forall (k_3: Z) , (((0 <= k_3) /\ (k_3 < n)) -> ((Znth (k_3) (l) (0)) <> 0))) (PreH13 : forall (k_4: Z) , (((0 <= k_4) /\ (k_4 < m)) -> ((Znth (k_4) (sub) (0)) <> 0))) (PreH14 : (0 < m)) (PreH15 : (m <= n)) (PreH16 : (0 <= i)) (PreH17 : (i <= (n - m ))) (PreH18 : (0 <= j)) (PreH19 : (j <= m)) (PreH20 : (ok = 1)) (PreH21 : (out = (count_matches_upto (i) (l) (sub)))) (PreH22 : (match_progress i j ok l sub )) ,
+  forall (k: Z) , (((0 <= k) /\ (k < n)) -> ((Znth (k) (l) (0)) <> 0))
 .
 
 Definition p018_how_many_times_entail_wit_4_2 := 
-forall (substring_pre: Z) (str_pre: Z) (m: Z) (sub: (@list Z)) (n: Z) (l: (@list Z)) (out: Z) (ok: Z) (j: Z) (i: Z) ,
-  “ (ok <> 1) ” 
-  &&  “ (j >= m) ” 
-  &&  “ (0 <= n) ” 
-  &&  “ (n < INT_MAX) ” 
-  &&  “ (0 <= m) ” 
-  &&  “ (m < INT_MAX) ” 
-  &&  “ ((Zlength (l)) = n) ” 
-  &&  “ ((Zlength (sub)) = m) ” 
-  &&  “ (problem_18_pre l sub ) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ (ascii_range sub ) ” 
-  &&  “ forall (k_3: Z) , (((0 <= k_3) /\ (k_3 < n)) -> ((Znth (k_3) (l) (0)) <> 0)) ” 
-  &&  “ forall (k_4: Z) , (((0 <= k_4) /\ (k_4 < m)) -> ((Znth (k_4) (sub) (0)) <> 0)) ” 
-  &&  “ (0 < m) ” 
-  &&  “ (m <= n) ” 
-  &&  “ (0 <= i) ” 
-  &&  “ (i <= (n - m )) ” 
-  &&  “ (0 <= j) ” 
-  &&  “ (j <= m) ” 
-  &&  “ (ok = 0) ” 
-  &&  “ (out = (count_matches_upto (i) (l) (sub))) ” 
-  &&  “ (match_progress i j ok l sub ) ”
-  &&  (CharArray.full str_pre (n + 1 ) (app (l) ((cons (0) (nil)))) )
-  **  (CharArray.full substring_pre (m + 1 ) (app (sub) ((cons (0) (nil)))) )
+(
+forall (substring_pre: Z) (str_pre: Z) (m: Z) (sub: (@list Z)) (n: Z) (l: (@list Z)) (out: Z) (ok: Z) (j: Z) (i: Z) (PreH1 : (ok <> 1)) (PreH2 : (j >= m)) (PreH3 : (0 <= n)) (PreH4 : (n < INT_MAX)) (PreH5 : (0 <= m)) (PreH6 : (m < INT_MAX)) (PreH7 : ((Zlength (l)) = n)) (PreH8 : ((Zlength (sub)) = m)) (PreH9 : (problem_18_pre l sub )) (PreH10 : (ascii_range l )) (PreH11 : (ascii_range sub )) (PreH12 : forall (k_3: Z) , (((0 <= k_3) /\ (k_3 < n)) -> ((Znth (k_3) (l) (0)) <> 0))) (PreH13 : forall (k_4: Z) , (((0 <= k_4) /\ (k_4 < m)) -> ((Znth (k_4) (sub) (0)) <> 0))) (PreH14 : (0 < m)) (PreH15 : (m <= n)) (PreH16 : (0 <= i)) (PreH17 : (i <= (n - m ))) (PreH18 : (0 <= j)) (PreH19 : (j <= m)) (PreH20 : (ok = 0)) (PreH21 : (out = (count_matches_upto (i) (l) (sub)))) (PreH22 : (match_progress i j ok l sub )) ,
+  (CharArray.full str_pre (n + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
+  **  (CharArray.full substring_pre (m + 1 ) (app (sub) ((cons (0) ((@nil Z))))) )
 |--
   “ (0 <= n) ” 
   &&  “ (n < INT_MAX) ” 
@@ -1579,176 +898,234 @@ forall (substring_pre: Z) (str_pre: Z) (m: Z) (sub: (@list Z)) (n: Z) (l: (@list
   &&  “ (0 <= (i + 1 )) ” 
   &&  “ ((i + 1 ) <= ((n - m ) + 1 )) ” 
   &&  “ (out = (count_matches_upto ((i + 1 )) (l) (sub))) ”
-  &&  (CharArray.full str_pre (n + 1 ) (app (l) ((cons (0) (nil)))) )
-  **  (CharArray.full substring_pre (m + 1 ) (app (sub) ((cons (0) (nil)))) )
+  &&  (CharArray.full str_pre (n + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
+  **  (CharArray.full substring_pre (m + 1 ) (app (sub) ((cons (0) ((@nil Z))))) )
+) \/
+(
+forall (m: Z) (sub: (@list Z)) (n: Z) (l: (@list Z)) (out: Z) (ok: Z) (j: Z) (i: Z) (PreH1 : (ok <> 1)) (PreH2 : (j >= m)) (PreH3 : (0 <= n)) (PreH4 : (n < INT_MAX)) (PreH5 : (0 <= m)) (PreH6 : (m < INT_MAX)) (PreH7 : ((Zlength (l)) = n)) (PreH8 : ((Zlength (sub)) = m)) (PreH9 : (problem_18_pre l sub )) (PreH10 : (ascii_range l )) (PreH11 : (ascii_range sub )) (PreH12 : forall (k_3: Z) , (((0 <= k_3) /\ (k_3 < n)) -> ((Znth (k_3) (l) (0)) <> 0))) (PreH13 : forall (k_4: Z) , (((0 <= k_4) /\ (k_4 < m)) -> ((Znth (k_4) (sub) (0)) <> 0))) (PreH14 : (0 < m)) (PreH15 : (m <= n)) (PreH16 : (0 <= i)) (PreH17 : (i <= (n - m ))) (PreH18 : (0 <= j)) (PreH19 : (j <= m)) (PreH20 : (ok = 0)) (PreH21 : (out = (count_matches_upto (i) (l) (sub)))) (PreH22 : (match_progress i j ok l sub )) ,
+  TT && emp 
+|--
+  “ (out = (count_matches_upto ((i + 1 )) (l) (sub))) ” 
+  &&  “ forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < m)) -> ((Znth (k_2) (sub) (0)) <> 0)) ” 
+  &&  “ forall (k: Z) , (((0 <= k) /\ (k < n)) -> ((Znth (k) (l) (0)) <> 0)) ”
+  &&  emp
+).
+
+Definition p018_how_many_times_entail_wit_4_2_split_goal_1 := 
+forall (m: Z) (sub: (@list Z)) (n: Z) (l: (@list Z)) (out: Z) (ok: Z) (j: Z) (i: Z) (PreH1 : (ok <> 1)) (PreH2 : (j >= m)) (PreH3 : (0 <= n)) (PreH4 : (n < INT_MAX)) (PreH5 : (0 <= m)) (PreH6 : (m < INT_MAX)) (PreH7 : ((Zlength (l)) = n)) (PreH8 : ((Zlength (sub)) = m)) (PreH9 : (problem_18_pre l sub )) (PreH10 : (ascii_range l )) (PreH11 : (ascii_range sub )) (PreH12 : forall (k_3: Z) , (((0 <= k_3) /\ (k_3 < n)) -> ((Znth (k_3) (l) (0)) <> 0))) (PreH13 : forall (k_4: Z) , (((0 <= k_4) /\ (k_4 < m)) -> ((Znth (k_4) (sub) (0)) <> 0))) (PreH14 : (0 < m)) (PreH15 : (m <= n)) (PreH16 : (0 <= i)) (PreH17 : (i <= (n - m ))) (PreH18 : (0 <= j)) (PreH19 : (j <= m)) (PreH20 : (ok = 0)) (PreH21 : (out = (count_matches_upto (i) (l) (sub)))) (PreH22 : (match_progress i j ok l sub )) ,
+  (out = (count_matches_upto ((i + 1 )) (l) (sub)))
+.
+
+Definition p018_how_many_times_entail_wit_4_2_split_goal_2 := 
+forall (m: Z) (sub: (@list Z)) (n: Z) (l: (@list Z)) (out: Z) (ok: Z) (j: Z) (i: Z) (PreH1 : (ok <> 1)) (PreH2 : (j >= m)) (PreH3 : (0 <= n)) (PreH4 : (n < INT_MAX)) (PreH5 : (0 <= m)) (PreH6 : (m < INT_MAX)) (PreH7 : ((Zlength (l)) = n)) (PreH8 : ((Zlength (sub)) = m)) (PreH9 : (problem_18_pre l sub )) (PreH10 : (ascii_range l )) (PreH11 : (ascii_range sub )) (PreH12 : forall (k_3: Z) , (((0 <= k_3) /\ (k_3 < n)) -> ((Znth (k_3) (l) (0)) <> 0))) (PreH13 : forall (k_4: Z) , (((0 <= k_4) /\ (k_4 < m)) -> ((Znth (k_4) (sub) (0)) <> 0))) (PreH14 : (0 < m)) (PreH15 : (m <= n)) (PreH16 : (0 <= i)) (PreH17 : (i <= (n - m ))) (PreH18 : (0 <= j)) (PreH19 : (j <= m)) (PreH20 : (ok = 0)) (PreH21 : (out = (count_matches_upto (i) (l) (sub)))) (PreH22 : (match_progress i j ok l sub )) ,
+  forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < m)) -> ((Znth (k_2) (sub) (0)) <> 0))
+.
+
+Definition p018_how_many_times_entail_wit_4_2_split_goal_3 := 
+forall (m: Z) (sub: (@list Z)) (n: Z) (l: (@list Z)) (out: Z) (ok: Z) (j: Z) (i: Z) (PreH1 : (ok <> 1)) (PreH2 : (j >= m)) (PreH3 : (0 <= n)) (PreH4 : (n < INT_MAX)) (PreH5 : (0 <= m)) (PreH6 : (m < INT_MAX)) (PreH7 : ((Zlength (l)) = n)) (PreH8 : ((Zlength (sub)) = m)) (PreH9 : (problem_18_pre l sub )) (PreH10 : (ascii_range l )) (PreH11 : (ascii_range sub )) (PreH12 : forall (k_3: Z) , (((0 <= k_3) /\ (k_3 < n)) -> ((Znth (k_3) (l) (0)) <> 0))) (PreH13 : forall (k_4: Z) , (((0 <= k_4) /\ (k_4 < m)) -> ((Znth (k_4) (sub) (0)) <> 0))) (PreH14 : (0 < m)) (PreH15 : (m <= n)) (PreH16 : (0 <= i)) (PreH17 : (i <= (n - m ))) (PreH18 : (0 <= j)) (PreH19 : (j <= m)) (PreH20 : (ok = 0)) (PreH21 : (out = (count_matches_upto (i) (l) (sub)))) (PreH22 : (match_progress i j ok l sub )) ,
+  forall (k: Z) , (((0 <= k) /\ (k < n)) -> ((Znth (k) (l) (0)) <> 0))
 .
 
 Definition p018_how_many_times_return_wit_1 := 
-forall (substring_pre: Z) (str_pre: Z) (m: Z) (sub: (@list Z)) (n: Z) (l: (@list Z)) (out: Z) (i: Z) ,
-  “ (i > (n - m )) ” 
-  &&  “ (0 <= n) ” 
-  &&  “ (n < INT_MAX) ” 
-  &&  “ (0 <= m) ” 
-  &&  “ (m < INT_MAX) ” 
-  &&  “ ((Zlength (l)) = n) ” 
-  &&  “ ((Zlength (sub)) = m) ” 
-  &&  “ (problem_18_pre l sub ) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ (ascii_range sub ) ” 
-  &&  “ forall (k_3: Z) , (((0 <= k_3) /\ (k_3 < n)) -> ((Znth (k_3) (l) (0)) <> 0)) ” 
-  &&  “ forall (k_4: Z) , (((0 <= k_4) /\ (k_4 < m)) -> ((Znth (k_4) (sub) (0)) <> 0)) ” 
-  &&  “ (0 < m) ” 
-  &&  “ (m <= n) ” 
-  &&  “ (0 <= i) ” 
-  &&  “ (i <= ((n - m ) + 1 )) ” 
-  &&  “ (out = (count_matches_upto (i) (l) (sub))) ”
-  &&  (CharArray.full str_pre (n + 1 ) (app (l) ((cons (0) (nil)))) )
-  **  (CharArray.full substring_pre (m + 1 ) (app (sub) ((cons (0) (nil)))) )
+(
+forall (substring_pre: Z) (str_pre: Z) (m: Z) (sub: (@list Z)) (n: Z) (l: (@list Z)) (out: Z) (i: Z) (PreH1 : (i > (n - m ))) (PreH2 : (0 <= n)) (PreH3 : (n < INT_MAX)) (PreH4 : (0 <= m)) (PreH5 : (m < INT_MAX)) (PreH6 : ((Zlength (l)) = n)) (PreH7 : ((Zlength (sub)) = m)) (PreH8 : (problem_18_pre l sub )) (PreH9 : (ascii_range l )) (PreH10 : (ascii_range sub )) (PreH11 : forall (k_3: Z) , (((0 <= k_3) /\ (k_3 < n)) -> ((Znth (k_3) (l) (0)) <> 0))) (PreH12 : forall (k_4: Z) , (((0 <= k_4) /\ (k_4 < m)) -> ((Znth (k_4) (sub) (0)) <> 0))) (PreH13 : (0 < m)) (PreH14 : (m <= n)) (PreH15 : (0 <= i)) (PreH16 : (i <= ((n - m ) + 1 ))) (PreH17 : (out = (count_matches_upto (i) (l) (sub)))) ,
+  (CharArray.full str_pre (n + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
+  **  (CharArray.full substring_pre (m + 1 ) (app (sub) ((cons (0) ((@nil Z))))) )
 |--
   “ forall (k: Z) , (((0 <= k) /\ (k < n)) -> ((Znth (k) (l) (0)) <> 0)) ” 
   &&  “ forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < m)) -> ((Znth (k_2) (sub) (0)) <> 0)) ” 
   &&  “ (problem_18_spec l sub out ) ”
-  &&  (CharArray.full str_pre (n + 1 ) (app (l) ((cons (0) (nil)))) )
-  **  (CharArray.full substring_pre (m + 1 ) (app (sub) ((cons (0) (nil)))) )
+  &&  (CharArray.full str_pre (n + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
+  **  (CharArray.full substring_pre (m + 1 ) (app (sub) ((cons (0) ((@nil Z))))) )
+) \/
+(
+forall (m: Z) (sub: (@list Z)) (n: Z) (l: (@list Z)) (out: Z) (i: Z) (PreH1 : (i > (n - m ))) (PreH2 : (0 <= n)) (PreH3 : (n < INT_MAX)) (PreH4 : (0 <= m)) (PreH5 : (m < INT_MAX)) (PreH6 : ((Zlength (l)) = n)) (PreH7 : ((Zlength (sub)) = m)) (PreH8 : (problem_18_pre l sub )) (PreH9 : (ascii_range l )) (PreH10 : (ascii_range sub )) (PreH11 : forall (k_3: Z) , (((0 <= k_3) /\ (k_3 < n)) -> ((Znth (k_3) (l) (0)) <> 0))) (PreH12 : forall (k_4: Z) , (((0 <= k_4) /\ (k_4 < m)) -> ((Znth (k_4) (sub) (0)) <> 0))) (PreH13 : (0 < m)) (PreH14 : (m <= n)) (PreH15 : (0 <= i)) (PreH16 : (i <= ((n - m ) + 1 ))) (PreH17 : (out = (count_matches_upto (i) (l) (sub)))) ,
+  TT && emp 
+|--
+  “ (problem_18_spec l sub out ) ” 
+  &&  “ forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < m)) -> ((Znth (k_2) (sub) (0)) <> 0)) ” 
+  &&  “ forall (k: Z) , (((0 <= k) /\ (k < n)) -> ((Znth (k) (l) (0)) <> 0)) ”
+  &&  emp
+).
+
+Definition p018_how_many_times_return_wit_1_split_goal_1 := 
+forall (m: Z) (sub: (@list Z)) (n: Z) (l: (@list Z)) (out: Z) (i: Z) (PreH1 : (i > (n - m ))) (PreH2 : (0 <= n)) (PreH3 : (n < INT_MAX)) (PreH4 : (0 <= m)) (PreH5 : (m < INT_MAX)) (PreH6 : ((Zlength (l)) = n)) (PreH7 : ((Zlength (sub)) = m)) (PreH8 : (problem_18_pre l sub )) (PreH9 : (ascii_range l )) (PreH10 : (ascii_range sub )) (PreH11 : forall (k_3: Z) , (((0 <= k_3) /\ (k_3 < n)) -> ((Znth (k_3) (l) (0)) <> 0))) (PreH12 : forall (k_4: Z) , (((0 <= k_4) /\ (k_4 < m)) -> ((Znth (k_4) (sub) (0)) <> 0))) (PreH13 : (0 < m)) (PreH14 : (m <= n)) (PreH15 : (0 <= i)) (PreH16 : (i <= ((n - m ) + 1 ))) (PreH17 : (out = (count_matches_upto (i) (l) (sub)))) ,
+  (problem_18_spec l sub out )
+.
+
+Definition p018_how_many_times_return_wit_1_split_goal_2 := 
+forall (m: Z) (sub: (@list Z)) (n: Z) (l: (@list Z)) (out: Z) (i: Z) (PreH1 : (i > (n - m ))) (PreH2 : (0 <= n)) (PreH3 : (n < INT_MAX)) (PreH4 : (0 <= m)) (PreH5 : (m < INT_MAX)) (PreH6 : ((Zlength (l)) = n)) (PreH7 : ((Zlength (sub)) = m)) (PreH8 : (problem_18_pre l sub )) (PreH9 : (ascii_range l )) (PreH10 : (ascii_range sub )) (PreH11 : forall (k_3: Z) , (((0 <= k_3) /\ (k_3 < n)) -> ((Znth (k_3) (l) (0)) <> 0))) (PreH12 : forall (k_4: Z) , (((0 <= k_4) /\ (k_4 < m)) -> ((Znth (k_4) (sub) (0)) <> 0))) (PreH13 : (0 < m)) (PreH14 : (m <= n)) (PreH15 : (0 <= i)) (PreH16 : (i <= ((n - m ) + 1 ))) (PreH17 : (out = (count_matches_upto (i) (l) (sub)))) ,
+  forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < m)) -> ((Znth (k_2) (sub) (0)) <> 0))
+.
+
+Definition p018_how_many_times_return_wit_1_split_goal_3 := 
+forall (m: Z) (sub: (@list Z)) (n: Z) (l: (@list Z)) (out: Z) (i: Z) (PreH1 : (i > (n - m ))) (PreH2 : (0 <= n)) (PreH3 : (n < INT_MAX)) (PreH4 : (0 <= m)) (PreH5 : (m < INT_MAX)) (PreH6 : ((Zlength (l)) = n)) (PreH7 : ((Zlength (sub)) = m)) (PreH8 : (problem_18_pre l sub )) (PreH9 : (ascii_range l )) (PreH10 : (ascii_range sub )) (PreH11 : forall (k_3: Z) , (((0 <= k_3) /\ (k_3 < n)) -> ((Znth (k_3) (l) (0)) <> 0))) (PreH12 : forall (k_4: Z) , (((0 <= k_4) /\ (k_4 < m)) -> ((Znth (k_4) (sub) (0)) <> 0))) (PreH13 : (0 < m)) (PreH14 : (m <= n)) (PreH15 : (0 <= i)) (PreH16 : (i <= ((n - m ) + 1 ))) (PreH17 : (out = (count_matches_upto (i) (l) (sub)))) ,
+  forall (k: Z) , (((0 <= k) /\ (k < n)) -> ((Znth (k) (l) (0)) <> 0))
 .
 
 Definition p018_how_many_times_return_wit_2 := 
-forall (substring_pre: Z) (str_pre: Z) (m: Z) (sub: (@list Z)) (n: Z) (l: (@list Z)) (retval: Z) (retval_2: Z) ,
-  “ (retval_2 > retval) ” 
-  &&  “ (retval_2 <> 0) ” 
-  &&  “ (retval <> 0) ” 
-  &&  “ (retval_2 = m) ” 
-  &&  “ forall (k_3: Z) , (((0 <= k_3) /\ (k_3 < m)) -> ((Znth (k_3) (sub) (0)) <> 0)) ” 
-  &&  “ (0 <= (n + 1 )) ” 
-  &&  “ (retval = n) ” 
-  &&  “ forall (k_3: Z) , (((0 <= k_3) /\ (k_3 < n)) -> ((Znth (k_3) (l) (0)) <> 0)) ” 
-  &&  “ (0 <= (m + 1 )) ” 
-  &&  “ (0 <= n) ” 
-  &&  “ (n < INT_MAX) ” 
-  &&  “ (0 <= m) ” 
-  &&  “ (m < INT_MAX) ” 
-  &&  “ ((Zlength (l)) = n) ” 
-  &&  “ ((Zlength (sub)) = m) ” 
-  &&  “ (problem_18_pre l sub ) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ (ascii_range sub ) ” 
-  &&  “ forall (k_4: Z) , (((0 <= k_4) /\ (k_4 < n)) -> ((Znth (k_4) (l) (0)) <> 0)) ” 
-  &&  “ forall (k_5: Z) , (((0 <= k_5) /\ (k_5 < m)) -> ((Znth (k_5) (sub) (0)) <> 0)) ”
-  &&  (CharArray.full substring_pre (m + 1 ) (app (sub) ((cons (0) (nil)))) )
-  **  (CharArray.full str_pre (n + 1 ) (app (l) ((cons (0) (nil)))) )
+(
+forall (substring_pre: Z) (str_pre: Z) (m: Z) (sub: (@list Z)) (n: Z) (l: (@list Z)) (retval: Z) (retval_2: Z) (PreH1 : (retval_2 > retval)) (PreH2 : (retval_2 <> 0)) (PreH3 : (retval <> 0)) (PreH4 : (retval_2 = m)) (PreH5 : forall (k_3: Z) , (((0 <= k_3) /\ (k_3 < m)) -> ((Znth (k_3) (sub) (0)) <> 0))) (PreH6 : (0 <= (n + 1 ))) (PreH7 : (retval = n)) (PreH8 : forall (k_3: Z) , (((0 <= k_3) /\ (k_3 < n)) -> ((Znth (k_3) (l) (0)) <> 0))) (PreH9 : (0 <= (m + 1 ))) (PreH10 : (0 <= n)) (PreH11 : (n < INT_MAX)) (PreH12 : (0 <= m)) (PreH13 : (m < INT_MAX)) (PreH14 : ((Zlength (l)) = n)) (PreH15 : ((Zlength (sub)) = m)) (PreH16 : (problem_18_pre l sub )) (PreH17 : (ascii_range l )) (PreH18 : (ascii_range sub )) (PreH19 : forall (k_4: Z) , (((0 <= k_4) /\ (k_4 < n)) -> ((Znth (k_4) (l) (0)) <> 0))) (PreH20 : forall (k_5: Z) , (((0 <= k_5) /\ (k_5 < m)) -> ((Znth (k_5) (sub) (0)) <> 0))) ,
+  (CharArray.full substring_pre (m + 1 ) (app (sub) ((cons (0) ((@nil Z))))) )
+  **  (CharArray.full str_pre (n + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
 |--
   “ forall (k: Z) , (((0 <= k) /\ (k < n)) -> ((Znth (k) (l) (0)) <> 0)) ” 
   &&  “ forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < m)) -> ((Znth (k_2) (sub) (0)) <> 0)) ” 
   &&  “ (problem_18_spec l sub 0 ) ”
-  &&  (CharArray.full str_pre (n + 1 ) (app (l) ((cons (0) (nil)))) )
-  **  (CharArray.full substring_pre (m + 1 ) (app (sub) ((cons (0) (nil)))) )
+  &&  (CharArray.full str_pre (n + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
+  **  (CharArray.full substring_pre (m + 1 ) (app (sub) ((cons (0) ((@nil Z))))) )
+) \/
+(
+forall (m: Z) (sub: (@list Z)) (n: Z) (l: (@list Z)) (retval: Z) (retval_2: Z) (PreH1 : (retval_2 > retval)) (PreH2 : (retval_2 <> 0)) (PreH3 : (retval <> 0)) (PreH4 : (retval_2 = m)) (PreH5 : forall (k_3: Z) , (((0 <= k_3) /\ (k_3 < m)) -> ((Znth (k_3) (sub) (0)) <> 0))) (PreH6 : (0 <= (n + 1 ))) (PreH7 : (retval = n)) (PreH8 : forall (k_3: Z) , (((0 <= k_3) /\ (k_3 < n)) -> ((Znth (k_3) (l) (0)) <> 0))) (PreH9 : (0 <= (m + 1 ))) (PreH10 : (0 <= n)) (PreH11 : (n < INT_MAX)) (PreH12 : (0 <= m)) (PreH13 : (m < INT_MAX)) (PreH14 : ((Zlength (l)) = n)) (PreH15 : ((Zlength (sub)) = m)) (PreH16 : (problem_18_pre l sub )) (PreH17 : (ascii_range l )) (PreH18 : (ascii_range sub )) (PreH19 : forall (k_4: Z) , (((0 <= k_4) /\ (k_4 < n)) -> ((Znth (k_4) (l) (0)) <> 0))) (PreH20 : forall (k_5: Z) , (((0 <= k_5) /\ (k_5 < m)) -> ((Znth (k_5) (sub) (0)) <> 0))) ,
+  TT && emp 
+|--
+  “ (problem_18_spec l sub 0 ) ” 
+  &&  “ forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < m)) -> ((Znth (k_2) (sub) (0)) <> 0)) ” 
+  &&  “ forall (k: Z) , (((0 <= k) /\ (k < n)) -> ((Znth (k) (l) (0)) <> 0)) ”
+  &&  emp
+).
+
+Definition p018_how_many_times_return_wit_2_split_goal_1 := 
+forall (m: Z) (sub: (@list Z)) (n: Z) (l: (@list Z)) (retval: Z) (retval_2: Z) (PreH1 : (retval_2 > retval)) (PreH2 : (retval_2 <> 0)) (PreH3 : (retval <> 0)) (PreH4 : (retval_2 = m)) (PreH5 : forall (k_3: Z) , (((0 <= k_3) /\ (k_3 < m)) -> ((Znth (k_3) (sub) (0)) <> 0))) (PreH6 : (0 <= (n + 1 ))) (PreH7 : (retval = n)) (PreH8 : forall (k_3: Z) , (((0 <= k_3) /\ (k_3 < n)) -> ((Znth (k_3) (l) (0)) <> 0))) (PreH9 : (0 <= (m + 1 ))) (PreH10 : (0 <= n)) (PreH11 : (n < INT_MAX)) (PreH12 : (0 <= m)) (PreH13 : (m < INT_MAX)) (PreH14 : ((Zlength (l)) = n)) (PreH15 : ((Zlength (sub)) = m)) (PreH16 : (problem_18_pre l sub )) (PreH17 : (ascii_range l )) (PreH18 : (ascii_range sub )) (PreH19 : forall (k_4: Z) , (((0 <= k_4) /\ (k_4 < n)) -> ((Znth (k_4) (l) (0)) <> 0))) (PreH20 : forall (k_5: Z) , (((0 <= k_5) /\ (k_5 < m)) -> ((Znth (k_5) (sub) (0)) <> 0))) ,
+  (problem_18_spec l sub 0 )
+.
+
+Definition p018_how_many_times_return_wit_2_split_goal_2 := 
+forall (m: Z) (sub: (@list Z)) (n: Z) (l: (@list Z)) (retval: Z) (retval_2: Z) (PreH1 : (retval_2 > retval)) (PreH2 : (retval_2 <> 0)) (PreH3 : (retval <> 0)) (PreH4 : (retval_2 = m)) (PreH5 : forall (k_3: Z) , (((0 <= k_3) /\ (k_3 < m)) -> ((Znth (k_3) (sub) (0)) <> 0))) (PreH6 : (0 <= (n + 1 ))) (PreH7 : (retval = n)) (PreH8 : forall (k_3: Z) , (((0 <= k_3) /\ (k_3 < n)) -> ((Znth (k_3) (l) (0)) <> 0))) (PreH9 : (0 <= (m + 1 ))) (PreH10 : (0 <= n)) (PreH11 : (n < INT_MAX)) (PreH12 : (0 <= m)) (PreH13 : (m < INT_MAX)) (PreH14 : ((Zlength (l)) = n)) (PreH15 : ((Zlength (sub)) = m)) (PreH16 : (problem_18_pre l sub )) (PreH17 : (ascii_range l )) (PreH18 : (ascii_range sub )) (PreH19 : forall (k_4: Z) , (((0 <= k_4) /\ (k_4 < n)) -> ((Znth (k_4) (l) (0)) <> 0))) (PreH20 : forall (k_5: Z) , (((0 <= k_5) /\ (k_5 < m)) -> ((Znth (k_5) (sub) (0)) <> 0))) ,
+  forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < m)) -> ((Znth (k_2) (sub) (0)) <> 0))
+.
+
+Definition p018_how_many_times_return_wit_2_split_goal_3 := 
+forall (m: Z) (sub: (@list Z)) (n: Z) (l: (@list Z)) (retval: Z) (retval_2: Z) (PreH1 : (retval_2 > retval)) (PreH2 : (retval_2 <> 0)) (PreH3 : (retval <> 0)) (PreH4 : (retval_2 = m)) (PreH5 : forall (k_3: Z) , (((0 <= k_3) /\ (k_3 < m)) -> ((Znth (k_3) (sub) (0)) <> 0))) (PreH6 : (0 <= (n + 1 ))) (PreH7 : (retval = n)) (PreH8 : forall (k_3: Z) , (((0 <= k_3) /\ (k_3 < n)) -> ((Znth (k_3) (l) (0)) <> 0))) (PreH9 : (0 <= (m + 1 ))) (PreH10 : (0 <= n)) (PreH11 : (n < INT_MAX)) (PreH12 : (0 <= m)) (PreH13 : (m < INT_MAX)) (PreH14 : ((Zlength (l)) = n)) (PreH15 : ((Zlength (sub)) = m)) (PreH16 : (problem_18_pre l sub )) (PreH17 : (ascii_range l )) (PreH18 : (ascii_range sub )) (PreH19 : forall (k_4: Z) , (((0 <= k_4) /\ (k_4 < n)) -> ((Znth (k_4) (l) (0)) <> 0))) (PreH20 : forall (k_5: Z) , (((0 <= k_5) /\ (k_5 < m)) -> ((Znth (k_5) (sub) (0)) <> 0))) ,
+  forall (k: Z) , (((0 <= k) /\ (k < n)) -> ((Znth (k) (l) (0)) <> 0))
 .
 
 Definition p018_how_many_times_return_wit_3 := 
-forall (substring_pre: Z) (str_pre: Z) (m: Z) (sub: (@list Z)) (n: Z) (l: (@list Z)) (retval: Z) (retval_2: Z) ,
-  “ (retval_2 = 0) ” 
-  &&  “ (retval <> 0) ” 
-  &&  “ (retval_2 = m) ” 
-  &&  “ forall (k_3: Z) , (((0 <= k_3) /\ (k_3 < m)) -> ((Znth (k_3) (sub) (0)) <> 0)) ” 
-  &&  “ (0 <= (n + 1 )) ” 
-  &&  “ (retval = n) ” 
-  &&  “ forall (k_3: Z) , (((0 <= k_3) /\ (k_3 < n)) -> ((Znth (k_3) (l) (0)) <> 0)) ” 
-  &&  “ (0 <= (m + 1 )) ” 
-  &&  “ (0 <= n) ” 
-  &&  “ (n < INT_MAX) ” 
-  &&  “ (0 <= m) ” 
-  &&  “ (m < INT_MAX) ” 
-  &&  “ ((Zlength (l)) = n) ” 
-  &&  “ ((Zlength (sub)) = m) ” 
-  &&  “ (problem_18_pre l sub ) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ (ascii_range sub ) ” 
-  &&  “ forall (k_4: Z) , (((0 <= k_4) /\ (k_4 < n)) -> ((Znth (k_4) (l) (0)) <> 0)) ” 
-  &&  “ forall (k_5: Z) , (((0 <= k_5) /\ (k_5 < m)) -> ((Znth (k_5) (sub) (0)) <> 0)) ”
-  &&  (CharArray.full substring_pre (m + 1 ) (app (sub) ((cons (0) (nil)))) )
-  **  (CharArray.full str_pre (n + 1 ) (app (l) ((cons (0) (nil)))) )
+(
+forall (substring_pre: Z) (str_pre: Z) (m: Z) (sub: (@list Z)) (n: Z) (l: (@list Z)) (retval: Z) (retval_2: Z) (PreH1 : (retval_2 = 0)) (PreH2 : (retval <> 0)) (PreH3 : (retval_2 = m)) (PreH4 : forall (k_3: Z) , (((0 <= k_3) /\ (k_3 < m)) -> ((Znth (k_3) (sub) (0)) <> 0))) (PreH5 : (0 <= (n + 1 ))) (PreH6 : (retval = n)) (PreH7 : forall (k_3: Z) , (((0 <= k_3) /\ (k_3 < n)) -> ((Znth (k_3) (l) (0)) <> 0))) (PreH8 : (0 <= (m + 1 ))) (PreH9 : (0 <= n)) (PreH10 : (n < INT_MAX)) (PreH11 : (0 <= m)) (PreH12 : (m < INT_MAX)) (PreH13 : ((Zlength (l)) = n)) (PreH14 : ((Zlength (sub)) = m)) (PreH15 : (problem_18_pre l sub )) (PreH16 : (ascii_range l )) (PreH17 : (ascii_range sub )) (PreH18 : forall (k_4: Z) , (((0 <= k_4) /\ (k_4 < n)) -> ((Znth (k_4) (l) (0)) <> 0))) (PreH19 : forall (k_5: Z) , (((0 <= k_5) /\ (k_5 < m)) -> ((Znth (k_5) (sub) (0)) <> 0))) ,
+  (CharArray.full substring_pre (m + 1 ) (app (sub) ((cons (0) ((@nil Z))))) )
+  **  (CharArray.full str_pre (n + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
 |--
   “ forall (k: Z) , (((0 <= k) /\ (k < n)) -> ((Znth (k) (l) (0)) <> 0)) ” 
   &&  “ forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < m)) -> ((Znth (k_2) (sub) (0)) <> 0)) ” 
   &&  “ (problem_18_spec l sub 0 ) ”
-  &&  (CharArray.full str_pre (n + 1 ) (app (l) ((cons (0) (nil)))) )
-  **  (CharArray.full substring_pre (m + 1 ) (app (sub) ((cons (0) (nil)))) )
+  &&  (CharArray.full str_pre (n + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
+  **  (CharArray.full substring_pre (m + 1 ) (app (sub) ((cons (0) ((@nil Z))))) )
+) \/
+(
+forall (m: Z) (sub: (@list Z)) (n: Z) (l: (@list Z)) (retval: Z) (retval_2: Z) (PreH1 : (retval_2 = 0)) (PreH2 : (retval <> 0)) (PreH3 : (retval_2 = m)) (PreH4 : forall (k_3: Z) , (((0 <= k_3) /\ (k_3 < m)) -> ((Znth (k_3) (sub) (0)) <> 0))) (PreH5 : (0 <= (n + 1 ))) (PreH6 : (retval = n)) (PreH7 : forall (k_3: Z) , (((0 <= k_3) /\ (k_3 < n)) -> ((Znth (k_3) (l) (0)) <> 0))) (PreH8 : (0 <= (m + 1 ))) (PreH9 : (0 <= n)) (PreH10 : (n < INT_MAX)) (PreH11 : (0 <= m)) (PreH12 : (m < INT_MAX)) (PreH13 : ((Zlength (l)) = n)) (PreH14 : ((Zlength (sub)) = m)) (PreH15 : (problem_18_pre l sub )) (PreH16 : (ascii_range l )) (PreH17 : (ascii_range sub )) (PreH18 : forall (k_4: Z) , (((0 <= k_4) /\ (k_4 < n)) -> ((Znth (k_4) (l) (0)) <> 0))) (PreH19 : forall (k_5: Z) , (((0 <= k_5) /\ (k_5 < m)) -> ((Znth (k_5) (sub) (0)) <> 0))) ,
+  TT && emp 
+|--
+  “ (problem_18_spec l sub 0 ) ” 
+  &&  “ forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < m)) -> ((Znth (k_2) (sub) (0)) <> 0)) ” 
+  &&  “ forall (k: Z) , (((0 <= k) /\ (k < n)) -> ((Znth (k) (l) (0)) <> 0)) ”
+  &&  emp
+).
+
+Definition p018_how_many_times_return_wit_3_split_goal_1 := 
+forall (m: Z) (sub: (@list Z)) (n: Z) (l: (@list Z)) (retval: Z) (retval_2: Z) (PreH1 : (retval_2 = 0)) (PreH2 : (retval <> 0)) (PreH3 : (retval_2 = m)) (PreH4 : forall (k_3: Z) , (((0 <= k_3) /\ (k_3 < m)) -> ((Znth (k_3) (sub) (0)) <> 0))) (PreH5 : (0 <= (n + 1 ))) (PreH6 : (retval = n)) (PreH7 : forall (k_3: Z) , (((0 <= k_3) /\ (k_3 < n)) -> ((Znth (k_3) (l) (0)) <> 0))) (PreH8 : (0 <= (m + 1 ))) (PreH9 : (0 <= n)) (PreH10 : (n < INT_MAX)) (PreH11 : (0 <= m)) (PreH12 : (m < INT_MAX)) (PreH13 : ((Zlength (l)) = n)) (PreH14 : ((Zlength (sub)) = m)) (PreH15 : (problem_18_pre l sub )) (PreH16 : (ascii_range l )) (PreH17 : (ascii_range sub )) (PreH18 : forall (k_4: Z) , (((0 <= k_4) /\ (k_4 < n)) -> ((Znth (k_4) (l) (0)) <> 0))) (PreH19 : forall (k_5: Z) , (((0 <= k_5) /\ (k_5 < m)) -> ((Znth (k_5) (sub) (0)) <> 0))) ,
+  (problem_18_spec l sub 0 )
+.
+
+Definition p018_how_many_times_return_wit_3_split_goal_2 := 
+forall (m: Z) (sub: (@list Z)) (n: Z) (l: (@list Z)) (retval: Z) (retval_2: Z) (PreH1 : (retval_2 = 0)) (PreH2 : (retval <> 0)) (PreH3 : (retval_2 = m)) (PreH4 : forall (k_3: Z) , (((0 <= k_3) /\ (k_3 < m)) -> ((Znth (k_3) (sub) (0)) <> 0))) (PreH5 : (0 <= (n + 1 ))) (PreH6 : (retval = n)) (PreH7 : forall (k_3: Z) , (((0 <= k_3) /\ (k_3 < n)) -> ((Znth (k_3) (l) (0)) <> 0))) (PreH8 : (0 <= (m + 1 ))) (PreH9 : (0 <= n)) (PreH10 : (n < INT_MAX)) (PreH11 : (0 <= m)) (PreH12 : (m < INT_MAX)) (PreH13 : ((Zlength (l)) = n)) (PreH14 : ((Zlength (sub)) = m)) (PreH15 : (problem_18_pre l sub )) (PreH16 : (ascii_range l )) (PreH17 : (ascii_range sub )) (PreH18 : forall (k_4: Z) , (((0 <= k_4) /\ (k_4 < n)) -> ((Znth (k_4) (l) (0)) <> 0))) (PreH19 : forall (k_5: Z) , (((0 <= k_5) /\ (k_5 < m)) -> ((Znth (k_5) (sub) (0)) <> 0))) ,
+  forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < m)) -> ((Znth (k_2) (sub) (0)) <> 0))
+.
+
+Definition p018_how_many_times_return_wit_3_split_goal_3 := 
+forall (m: Z) (sub: (@list Z)) (n: Z) (l: (@list Z)) (retval: Z) (retval_2: Z) (PreH1 : (retval_2 = 0)) (PreH2 : (retval <> 0)) (PreH3 : (retval_2 = m)) (PreH4 : forall (k_3: Z) , (((0 <= k_3) /\ (k_3 < m)) -> ((Znth (k_3) (sub) (0)) <> 0))) (PreH5 : (0 <= (n + 1 ))) (PreH6 : (retval = n)) (PreH7 : forall (k_3: Z) , (((0 <= k_3) /\ (k_3 < n)) -> ((Znth (k_3) (l) (0)) <> 0))) (PreH8 : (0 <= (m + 1 ))) (PreH9 : (0 <= n)) (PreH10 : (n < INT_MAX)) (PreH11 : (0 <= m)) (PreH12 : (m < INT_MAX)) (PreH13 : ((Zlength (l)) = n)) (PreH14 : ((Zlength (sub)) = m)) (PreH15 : (problem_18_pre l sub )) (PreH16 : (ascii_range l )) (PreH17 : (ascii_range sub )) (PreH18 : forall (k_4: Z) , (((0 <= k_4) /\ (k_4 < n)) -> ((Znth (k_4) (l) (0)) <> 0))) (PreH19 : forall (k_5: Z) , (((0 <= k_5) /\ (k_5 < m)) -> ((Znth (k_5) (sub) (0)) <> 0))) ,
+  forall (k: Z) , (((0 <= k) /\ (k < n)) -> ((Znth (k) (l) (0)) <> 0))
 .
 
 Definition p018_how_many_times_return_wit_4 := 
-forall (substring_pre: Z) (str_pre: Z) (m: Z) (sub: (@list Z)) (n: Z) (l: (@list Z)) (retval: Z) (retval_2: Z) ,
-  “ (retval = 0) ” 
-  &&  “ (retval_2 = m) ” 
-  &&  “ forall (k_3: Z) , (((0 <= k_3) /\ (k_3 < m)) -> ((Znth (k_3) (sub) (0)) <> 0)) ” 
-  &&  “ (0 <= (n + 1 )) ” 
-  &&  “ (retval = n) ” 
-  &&  “ forall (k_3: Z) , (((0 <= k_3) /\ (k_3 < n)) -> ((Znth (k_3) (l) (0)) <> 0)) ” 
-  &&  “ (0 <= (m + 1 )) ” 
-  &&  “ (0 <= n) ” 
-  &&  “ (n < INT_MAX) ” 
-  &&  “ (0 <= m) ” 
-  &&  “ (m < INT_MAX) ” 
-  &&  “ ((Zlength (l)) = n) ” 
-  &&  “ ((Zlength (sub)) = m) ” 
-  &&  “ (problem_18_pre l sub ) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ (ascii_range sub ) ” 
-  &&  “ forall (k_4: Z) , (((0 <= k_4) /\ (k_4 < n)) -> ((Znth (k_4) (l) (0)) <> 0)) ” 
-  &&  “ forall (k_5: Z) , (((0 <= k_5) /\ (k_5 < m)) -> ((Znth (k_5) (sub) (0)) <> 0)) ”
-  &&  (CharArray.full substring_pre (m + 1 ) (app (sub) ((cons (0) (nil)))) )
-  **  (CharArray.full str_pre (n + 1 ) (app (l) ((cons (0) (nil)))) )
+(
+forall (substring_pre: Z) (str_pre: Z) (m: Z) (sub: (@list Z)) (n: Z) (l: (@list Z)) (retval: Z) (retval_2: Z) (PreH1 : (retval = 0)) (PreH2 : (retval_2 = m)) (PreH3 : forall (k_3: Z) , (((0 <= k_3) /\ (k_3 < m)) -> ((Znth (k_3) (sub) (0)) <> 0))) (PreH4 : (0 <= (n + 1 ))) (PreH5 : (retval = n)) (PreH6 : forall (k_3: Z) , (((0 <= k_3) /\ (k_3 < n)) -> ((Znth (k_3) (l) (0)) <> 0))) (PreH7 : (0 <= (m + 1 ))) (PreH8 : (0 <= n)) (PreH9 : (n < INT_MAX)) (PreH10 : (0 <= m)) (PreH11 : (m < INT_MAX)) (PreH12 : ((Zlength (l)) = n)) (PreH13 : ((Zlength (sub)) = m)) (PreH14 : (problem_18_pre l sub )) (PreH15 : (ascii_range l )) (PreH16 : (ascii_range sub )) (PreH17 : forall (k_4: Z) , (((0 <= k_4) /\ (k_4 < n)) -> ((Znth (k_4) (l) (0)) <> 0))) (PreH18 : forall (k_5: Z) , (((0 <= k_5) /\ (k_5 < m)) -> ((Znth (k_5) (sub) (0)) <> 0))) ,
+  (CharArray.full substring_pre (m + 1 ) (app (sub) ((cons (0) ((@nil Z))))) )
+  **  (CharArray.full str_pre (n + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
 |--
   “ forall (k: Z) , (((0 <= k) /\ (k < n)) -> ((Znth (k) (l) (0)) <> 0)) ” 
   &&  “ forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < m)) -> ((Znth (k_2) (sub) (0)) <> 0)) ” 
   &&  “ (problem_18_spec l sub 0 ) ”
-  &&  (CharArray.full str_pre (n + 1 ) (app (l) ((cons (0) (nil)))) )
-  **  (CharArray.full substring_pre (m + 1 ) (app (sub) ((cons (0) (nil)))) )
+  &&  (CharArray.full str_pre (n + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
+  **  (CharArray.full substring_pre (m + 1 ) (app (sub) ((cons (0) ((@nil Z))))) )
+) \/
+(
+forall (m: Z) (sub: (@list Z)) (n: Z) (l: (@list Z)) (retval: Z) (retval_2: Z) (PreH1 : (retval = 0)) (PreH2 : (retval_2 = m)) (PreH3 : forall (k_3: Z) , (((0 <= k_3) /\ (k_3 < m)) -> ((Znth (k_3) (sub) (0)) <> 0))) (PreH4 : (0 <= (n + 1 ))) (PreH5 : (retval = n)) (PreH6 : forall (k_3: Z) , (((0 <= k_3) /\ (k_3 < n)) -> ((Znth (k_3) (l) (0)) <> 0))) (PreH7 : (0 <= (m + 1 ))) (PreH8 : (0 <= n)) (PreH9 : (n < INT_MAX)) (PreH10 : (0 <= m)) (PreH11 : (m < INT_MAX)) (PreH12 : ((Zlength (l)) = n)) (PreH13 : ((Zlength (sub)) = m)) (PreH14 : (problem_18_pre l sub )) (PreH15 : (ascii_range l )) (PreH16 : (ascii_range sub )) (PreH17 : forall (k_4: Z) , (((0 <= k_4) /\ (k_4 < n)) -> ((Znth (k_4) (l) (0)) <> 0))) (PreH18 : forall (k_5: Z) , (((0 <= k_5) /\ (k_5 < m)) -> ((Znth (k_5) (sub) (0)) <> 0))) ,
+  TT && emp 
+|--
+  “ (problem_18_spec l sub 0 ) ” 
+  &&  “ forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < m)) -> ((Znth (k_2) (sub) (0)) <> 0)) ” 
+  &&  “ forall (k: Z) , (((0 <= k) /\ (k < n)) -> ((Znth (k) (l) (0)) <> 0)) ”
+  &&  emp
+).
+
+Definition p018_how_many_times_return_wit_4_split_goal_1 := 
+forall (m: Z) (sub: (@list Z)) (n: Z) (l: (@list Z)) (retval: Z) (retval_2: Z) (PreH1 : (retval = 0)) (PreH2 : (retval_2 = m)) (PreH3 : forall (k_3: Z) , (((0 <= k_3) /\ (k_3 < m)) -> ((Znth (k_3) (sub) (0)) <> 0))) (PreH4 : (0 <= (n + 1 ))) (PreH5 : (retval = n)) (PreH6 : forall (k_3: Z) , (((0 <= k_3) /\ (k_3 < n)) -> ((Znth (k_3) (l) (0)) <> 0))) (PreH7 : (0 <= (m + 1 ))) (PreH8 : (0 <= n)) (PreH9 : (n < INT_MAX)) (PreH10 : (0 <= m)) (PreH11 : (m < INT_MAX)) (PreH12 : ((Zlength (l)) = n)) (PreH13 : ((Zlength (sub)) = m)) (PreH14 : (problem_18_pre l sub )) (PreH15 : (ascii_range l )) (PreH16 : (ascii_range sub )) (PreH17 : forall (k_4: Z) , (((0 <= k_4) /\ (k_4 < n)) -> ((Znth (k_4) (l) (0)) <> 0))) (PreH18 : forall (k_5: Z) , (((0 <= k_5) /\ (k_5 < m)) -> ((Znth (k_5) (sub) (0)) <> 0))) ,
+  (problem_18_spec l sub 0 )
+.
+
+Definition p018_how_many_times_return_wit_4_split_goal_2 := 
+forall (m: Z) (sub: (@list Z)) (n: Z) (l: (@list Z)) (retval: Z) (retval_2: Z) (PreH1 : (retval = 0)) (PreH2 : (retval_2 = m)) (PreH3 : forall (k_3: Z) , (((0 <= k_3) /\ (k_3 < m)) -> ((Znth (k_3) (sub) (0)) <> 0))) (PreH4 : (0 <= (n + 1 ))) (PreH5 : (retval = n)) (PreH6 : forall (k_3: Z) , (((0 <= k_3) /\ (k_3 < n)) -> ((Znth (k_3) (l) (0)) <> 0))) (PreH7 : (0 <= (m + 1 ))) (PreH8 : (0 <= n)) (PreH9 : (n < INT_MAX)) (PreH10 : (0 <= m)) (PreH11 : (m < INT_MAX)) (PreH12 : ((Zlength (l)) = n)) (PreH13 : ((Zlength (sub)) = m)) (PreH14 : (problem_18_pre l sub )) (PreH15 : (ascii_range l )) (PreH16 : (ascii_range sub )) (PreH17 : forall (k_4: Z) , (((0 <= k_4) /\ (k_4 < n)) -> ((Znth (k_4) (l) (0)) <> 0))) (PreH18 : forall (k_5: Z) , (((0 <= k_5) /\ (k_5 < m)) -> ((Znth (k_5) (sub) (0)) <> 0))) ,
+  forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < m)) -> ((Znth (k_2) (sub) (0)) <> 0))
+.
+
+Definition p018_how_many_times_return_wit_4_split_goal_3 := 
+forall (m: Z) (sub: (@list Z)) (n: Z) (l: (@list Z)) (retval: Z) (retval_2: Z) (PreH1 : (retval = 0)) (PreH2 : (retval_2 = m)) (PreH3 : forall (k_3: Z) , (((0 <= k_3) /\ (k_3 < m)) -> ((Znth (k_3) (sub) (0)) <> 0))) (PreH4 : (0 <= (n + 1 ))) (PreH5 : (retval = n)) (PreH6 : forall (k_3: Z) , (((0 <= k_3) /\ (k_3 < n)) -> ((Znth (k_3) (l) (0)) <> 0))) (PreH7 : (0 <= (m + 1 ))) (PreH8 : (0 <= n)) (PreH9 : (n < INT_MAX)) (PreH10 : (0 <= m)) (PreH11 : (m < INT_MAX)) (PreH12 : ((Zlength (l)) = n)) (PreH13 : ((Zlength (sub)) = m)) (PreH14 : (problem_18_pre l sub )) (PreH15 : (ascii_range l )) (PreH16 : (ascii_range sub )) (PreH17 : forall (k_4: Z) , (((0 <= k_4) /\ (k_4 < n)) -> ((Znth (k_4) (l) (0)) <> 0))) (PreH18 : forall (k_5: Z) , (((0 <= k_5) /\ (k_5 < m)) -> ((Znth (k_5) (sub) (0)) <> 0))) ,
+  forall (k: Z) , (((0 <= k) /\ (k < n)) -> ((Znth (k) (l) (0)) <> 0))
 .
 
 Definition p018_how_many_times_partial_solve_wit_1_pure := 
-forall (substring_pre: Z) (str_pre: Z) (m: Z) (sub: (@list Z)) (n: Z) (l: (@list Z)) ,
-  “ (0 <= n) ” 
-  &&  “ (n < INT_MAX) ” 
-  &&  “ (0 <= m) ” 
-  &&  “ (m < INT_MAX) ” 
-  &&  “ ((Zlength (l)) = n) ” 
-  &&  “ ((Zlength (sub)) = m) ” 
-  &&  “ (problem_18_pre l sub ) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ (ascii_range sub ) ” 
-  &&  “ forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < n)) -> ((Znth (k_2) (l) (0)) <> 0)) ” 
-  &&  “ forall (k_3: Z) , (((0 <= k_3) /\ (k_3 < m)) -> ((Znth (k_3) (sub) (0)) <> 0)) ”
-  &&  ((( &( "n0" ) )) # Int  |->_)
+(
+forall (substring_pre: Z) (str_pre: Z) (m: Z) (sub: (@list Z)) (n: Z) (l: (@list Z)) (PreH1 : (0 <= n)) (PreH2 : (n < INT_MAX)) (PreH3 : (0 <= m)) (PreH4 : (m < INT_MAX)) (PreH5 : ((Zlength (l)) = n)) (PreH6 : ((Zlength (sub)) = m)) (PreH7 : (problem_18_pre l sub )) (PreH8 : (ascii_range l )) (PreH9 : (ascii_range sub )) (PreH10 : forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < n)) -> ((Znth (k_2) (l) (0)) <> 0))) (PreH11 : forall (k_3: Z) , (((0 <= k_3) /\ (k_3 < m)) -> ((Znth (k_3) (sub) (0)) <> 0))) ,
+  ((( &( "n0" ) )) # Int  |->_)
   **  ((( &( "ok" ) )) # Int  |-> 0)
   **  ((( &( "j" ) )) # Int  |-> 0)
   **  ((( &( "i" ) )) # Int  |-> 0)
   **  ((( &( "out" ) )) # Int  |-> 0)
-  **  ((( &( "substring" ) )) # Ptr  |-> substring_pre)
   **  ((( &( "str" ) )) # Ptr  |-> str_pre)
-  **  (CharArray.full str_pre (n + 1 ) (app (l) ((cons (0) (nil)))) )
-  **  (CharArray.full substring_pre (m + 1 ) (app (sub) ((cons (0) (nil)))) )
+  **  ((( &( "substring" ) )) # Ptr  |-> substring_pre)
+  **  (CharArray.full str_pre (n + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
+  **  (CharArray.full substring_pre (m + 1 ) (app (sub) ((cons (0) ((@nil Z))))) )
 |--
   “ (0 <= n) ” 
   &&  “ (n < INT_MAX) ” 
   &&  “ ((Zlength (l)) = n) ” 
   &&  “ forall (k: Z) , (((0 <= k) /\ (k < n)) -> ((Znth (k) (l) (0)) <> 0)) ”
+) \/
+(
+forall (substring_pre: Z) (str_pre: Z) (m: Z) (sub: (@list Z)) (n: Z) (l: (@list Z)) (PreH1 : (0 <= INT_MAX)) (PreH2 : (0 >= INT_MIN)) (PreH3 : (0 <= (m + 1 ))) (PreH4 : (0 <= (n + 1 ))) (PreH5 : (0 <= n)) (PreH6 : (n < INT_MAX)) (PreH7 : (0 <= m)) (PreH8 : (m < INT_MAX)) (PreH9 : ((Zlength (l)) = n)) (PreH10 : ((Zlength (sub)) = m)) (PreH11 : (problem_18_pre l sub )) (PreH12 : (ascii_range l )) (PreH13 : (ascii_range sub )) (PreH14 : forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < n)) -> ((Znth (k_2) (l) (0)) <> 0))) (PreH15 : forall (k_3: Z) , (((0 <= k_3) /\ (k_3 < m)) -> ((Znth (k_3) (sub) (0)) <> 0))) ,
+  ((( &( "n0" ) )) # Int  |->_)
+  **  ((( &( "ok" ) )) # Int  |-> 0)
+  **  ((( &( "j" ) )) # Int  |-> 0)
+  **  ((( &( "i" ) )) # Int  |-> 0)
+  **  ((( &( "out" ) )) # Int  |-> 0)
+  **  ((( &( "str" ) )) # Ptr  |-> str_pre)
+  **  ((( &( "substring" ) )) # Ptr  |-> substring_pre)
+  **  (CharArray.full str_pre (n + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
+  **  (CharArray.full substring_pre (m + 1 ) (app (sub) ((cons (0) ((@nil Z))))) )
+|--
+  “ forall (k: Z) , (((0 <= k) /\ (k < n)) -> ((Znth (k) (l) (0)) <> 0)) ”
+).
+
+Definition p018_how_many_times_partial_solve_wit_1_pure_split_goal_1 := 
+forall (substring_pre: Z) (str_pre: Z) (m: Z) (sub: (@list Z)) (n: Z) (l: (@list Z)) (PreH1 : (0 <= INT_MAX)) (PreH2 : (0 >= INT_MIN)) (PreH3 : (0 <= (m + 1 ))) (PreH4 : (0 <= (n + 1 ))) (PreH5 : (0 <= n)) (PreH6 : (n < INT_MAX)) (PreH7 : (0 <= m)) (PreH8 : (m < INT_MAX)) (PreH9 : ((Zlength (l)) = n)) (PreH10 : ((Zlength (sub)) = m)) (PreH11 : (problem_18_pre l sub )) (PreH12 : (ascii_range l )) (PreH13 : (ascii_range sub )) (PreH14 : forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < n)) -> ((Znth (k_2) (l) (0)) <> 0))) (PreH15 : forall (k_3: Z) , (((0 <= k_3) /\ (k_3 < m)) -> ((Znth (k_3) (sub) (0)) <> 0))) ,
+  ((( &( "n0" ) )) # Int  |->_)
+  **  ((( &( "ok" ) )) # Int  |-> 0)
+  **  ((( &( "j" ) )) # Int  |-> 0)
+  **  ((( &( "i" ) )) # Int  |-> 0)
+  **  ((( &( "out" ) )) # Int  |-> 0)
+  **  ((( &( "str" ) )) # Ptr  |-> str_pre)
+  **  ((( &( "substring" ) )) # Ptr  |-> substring_pre)
+  **  (CharArray.full str_pre (n + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
+  **  (CharArray.full substring_pre (m + 1 ) (app (sub) ((cons (0) ((@nil Z))))) )
+|--
+  “ forall (k: Z) , (((0 <= k) /\ (k < n)) -> ((Znth (k) (l) (0)) <> 0)) ”
 .
 
 Definition p018_how_many_times_partial_solve_wit_1_aux := 
-forall (substring_pre: Z) (str_pre: Z) (m: Z) (sub: (@list Z)) (n: Z) (l: (@list Z)) ,
-  “ (0 <= n) ” 
-  &&  “ (n < INT_MAX) ” 
-  &&  “ (0 <= m) ” 
-  &&  “ (m < INT_MAX) ” 
-  &&  “ ((Zlength (l)) = n) ” 
-  &&  “ ((Zlength (sub)) = m) ” 
-  &&  “ (problem_18_pre l sub ) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ (ascii_range sub ) ” 
-  &&  “ forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < n)) -> ((Znth (k_2) (l) (0)) <> 0)) ” 
-  &&  “ forall (k_3: Z) , (((0 <= k_3) /\ (k_3 < m)) -> ((Znth (k_3) (sub) (0)) <> 0)) ”
-  &&  (CharArray.full str_pre (n + 1 ) (app (l) ((cons (0) (nil)))) )
-  **  (CharArray.full substring_pre (m + 1 ) (app (sub) ((cons (0) (nil)))) )
+forall (substring_pre: Z) (str_pre: Z) (m: Z) (sub: (@list Z)) (n: Z) (l: (@list Z)) (PreH1 : (0 <= n)) (PreH2 : (n < INT_MAX)) (PreH3 : (0 <= m)) (PreH4 : (m < INT_MAX)) (PreH5 : ((Zlength (l)) = n)) (PreH6 : ((Zlength (sub)) = m)) (PreH7 : (problem_18_pre l sub )) (PreH8 : (ascii_range l )) (PreH9 : (ascii_range sub )) (PreH10 : forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < n)) -> ((Znth (k_2) (l) (0)) <> 0))) (PreH11 : forall (k_3: Z) , (((0 <= k_3) /\ (k_3 < m)) -> ((Znth (k_3) (sub) (0)) <> 0))) ,
+  (CharArray.full str_pre (n + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
+  **  (CharArray.full substring_pre (m + 1 ) (app (sub) ((cons (0) ((@nil Z))))) )
 |--
   “ (0 <= n) ” 
   &&  “ (n < INT_MAX) ” 
@@ -1766,63 +1143,67 @@ forall (substring_pre: Z) (str_pre: Z) (m: Z) (sub: (@list Z)) (n: Z) (l: (@list
   &&  “ (ascii_range sub ) ” 
   &&  “ forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < n)) -> ((Znth (k_2) (l) (0)) <> 0)) ” 
   &&  “ forall (k_3: Z) , (((0 <= k_3) /\ (k_3 < m)) -> ((Znth (k_3) (sub) (0)) <> 0)) ”
-  &&  (CharArray.full str_pre (n + 1 ) (app (l) ((cons (0) (nil)))) )
-  **  (CharArray.full substring_pre (m + 1 ) (app (sub) ((cons (0) (nil)))) )
+  &&  (CharArray.full str_pre (n + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
+  **  (CharArray.full substring_pre (m + 1 ) (app (sub) ((cons (0) ((@nil Z))))) )
 .
 
 Definition p018_how_many_times_partial_solve_wit_1 := p018_how_many_times_partial_solve_wit_1_pure -> p018_how_many_times_partial_solve_wit_1_aux.
 
 Definition p018_how_many_times_partial_solve_wit_2_pure := 
-forall (substring_pre: Z) (str_pre: Z) (m: Z) (sub: (@list Z)) (n: Z) (l: (@list Z)) (retval: Z) ,
-  “ (retval = n) ” 
-  &&  “ forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < n)) -> ((Znth (k_2) (l) (0)) <> 0)) ” 
-  &&  “ (0 <= (m + 1 )) ” 
-  &&  “ (0 <= n) ” 
-  &&  “ (n < INT_MAX) ” 
-  &&  “ (0 <= m) ” 
-  &&  “ (m < INT_MAX) ” 
-  &&  “ ((Zlength (l)) = n) ” 
-  &&  “ ((Zlength (sub)) = m) ” 
-  &&  “ (problem_18_pre l sub ) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ (ascii_range sub ) ” 
-  &&  “ forall (k_3: Z) , (((0 <= k_3) /\ (k_3 < n)) -> ((Znth (k_3) (l) (0)) <> 0)) ” 
-  &&  “ forall (k_4: Z) , (((0 <= k_4) /\ (k_4 < m)) -> ((Znth (k_4) (sub) (0)) <> 0)) ”
-  &&  ((( &( "m0" ) )) # Int  |->_)
-  **  (CharArray.full str_pre (n + 1 ) (app (l) ((cons (0) (nil)))) )
+(
+forall (substring_pre: Z) (str_pre: Z) (m: Z) (sub: (@list Z)) (n: Z) (l: (@list Z)) (retval: Z) (PreH1 : (retval = n)) (PreH2 : forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < n)) -> ((Znth (k_2) (l) (0)) <> 0))) (PreH3 : (0 <= (m + 1 ))) (PreH4 : (0 <= n)) (PreH5 : (n < INT_MAX)) (PreH6 : (0 <= m)) (PreH7 : (m < INT_MAX)) (PreH8 : ((Zlength (l)) = n)) (PreH9 : ((Zlength (sub)) = m)) (PreH10 : (problem_18_pre l sub )) (PreH11 : (ascii_range l )) (PreH12 : (ascii_range sub )) (PreH13 : forall (k_3: Z) , (((0 <= k_3) /\ (k_3 < n)) -> ((Znth (k_3) (l) (0)) <> 0))) (PreH14 : forall (k_4: Z) , (((0 <= k_4) /\ (k_4 < m)) -> ((Znth (k_4) (sub) (0)) <> 0))) ,
+  ((( &( "m0" ) )) # Int  |->_)
+  **  (CharArray.full str_pre (n + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
   **  ((( &( "n0" ) )) # Int  |-> retval)
   **  ((( &( "ok" ) )) # Int  |-> 0)
   **  ((( &( "j" ) )) # Int  |-> 0)
   **  ((( &( "i" ) )) # Int  |-> 0)
   **  ((( &( "out" ) )) # Int  |-> 0)
-  **  ((( &( "substring" ) )) # Ptr  |-> substring_pre)
   **  ((( &( "str" ) )) # Ptr  |-> str_pre)
-  **  (CharArray.full substring_pre (m + 1 ) (app (sub) ((cons (0) (nil)))) )
+  **  ((( &( "substring" ) )) # Ptr  |-> substring_pre)
+  **  (CharArray.full substring_pre (m + 1 ) (app (sub) ((cons (0) ((@nil Z))))) )
 |--
   “ (0 <= m) ” 
   &&  “ (m < INT_MAX) ” 
   &&  “ ((Zlength (sub)) = m) ” 
   &&  “ forall (k: Z) , (((0 <= k) /\ (k < m)) -> ((Znth (k) (sub) (0)) <> 0)) ”
+) \/
+(
+forall (substring_pre: Z) (str_pre: Z) (m: Z) (sub: (@list Z)) (n: Z) (l: (@list Z)) (retval: Z) (PreH1 : (0 <= INT_MAX)) (PreH2 : (retval <= INT_MAX)) (PreH3 : (0 >= INT_MIN)) (PreH4 : (retval >= INT_MIN)) (PreH5 : (0 <= (n + 1 ))) (PreH6 : (retval = n)) (PreH7 : forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < n)) -> ((Znth (k_2) (l) (0)) <> 0))) (PreH8 : (0 <= (m + 1 ))) (PreH9 : (0 <= n)) (PreH10 : (n < INT_MAX)) (PreH11 : (0 <= m)) (PreH12 : (m < INT_MAX)) (PreH13 : ((Zlength (l)) = n)) (PreH14 : ((Zlength (sub)) = m)) (PreH15 : (problem_18_pre l sub )) (PreH16 : (ascii_range l )) (PreH17 : (ascii_range sub )) (PreH18 : forall (k_3: Z) , (((0 <= k_3) /\ (k_3 < n)) -> ((Znth (k_3) (l) (0)) <> 0))) (PreH19 : forall (k_4: Z) , (((0 <= k_4) /\ (k_4 < m)) -> ((Znth (k_4) (sub) (0)) <> 0))) ,
+  ((( &( "m0" ) )) # Int  |->_)
+  **  (CharArray.full str_pre (n + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
+  **  ((( &( "n0" ) )) # Int  |-> retval)
+  **  ((( &( "ok" ) )) # Int  |-> 0)
+  **  ((( &( "j" ) )) # Int  |-> 0)
+  **  ((( &( "i" ) )) # Int  |-> 0)
+  **  ((( &( "out" ) )) # Int  |-> 0)
+  **  ((( &( "str" ) )) # Ptr  |-> str_pre)
+  **  ((( &( "substring" ) )) # Ptr  |-> substring_pre)
+  **  (CharArray.full substring_pre (m + 1 ) (app (sub) ((cons (0) ((@nil Z))))) )
+|--
+  “ forall (k: Z) , (((0 <= k) /\ (k < m)) -> ((Znth (k) (sub) (0)) <> 0)) ”
+).
+
+Definition p018_how_many_times_partial_solve_wit_2_pure_split_goal_1 := 
+forall (substring_pre: Z) (str_pre: Z) (m: Z) (sub: (@list Z)) (n: Z) (l: (@list Z)) (retval: Z) (PreH1 : (0 <= INT_MAX)) (PreH2 : (retval <= INT_MAX)) (PreH3 : (0 >= INT_MIN)) (PreH4 : (retval >= INT_MIN)) (PreH5 : (0 <= (n + 1 ))) (PreH6 : (retval = n)) (PreH7 : forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < n)) -> ((Znth (k_2) (l) (0)) <> 0))) (PreH8 : (0 <= (m + 1 ))) (PreH9 : (0 <= n)) (PreH10 : (n < INT_MAX)) (PreH11 : (0 <= m)) (PreH12 : (m < INT_MAX)) (PreH13 : ((Zlength (l)) = n)) (PreH14 : ((Zlength (sub)) = m)) (PreH15 : (problem_18_pre l sub )) (PreH16 : (ascii_range l )) (PreH17 : (ascii_range sub )) (PreH18 : forall (k_3: Z) , (((0 <= k_3) /\ (k_3 < n)) -> ((Znth (k_3) (l) (0)) <> 0))) (PreH19 : forall (k_4: Z) , (((0 <= k_4) /\ (k_4 < m)) -> ((Znth (k_4) (sub) (0)) <> 0))) ,
+  ((( &( "m0" ) )) # Int  |->_)
+  **  (CharArray.full str_pre (n + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
+  **  ((( &( "n0" ) )) # Int  |-> retval)
+  **  ((( &( "ok" ) )) # Int  |-> 0)
+  **  ((( &( "j" ) )) # Int  |-> 0)
+  **  ((( &( "i" ) )) # Int  |-> 0)
+  **  ((( &( "out" ) )) # Int  |-> 0)
+  **  ((( &( "str" ) )) # Ptr  |-> str_pre)
+  **  ((( &( "substring" ) )) # Ptr  |-> substring_pre)
+  **  (CharArray.full substring_pre (m + 1 ) (app (sub) ((cons (0) ((@nil Z))))) )
+|--
+  “ forall (k: Z) , (((0 <= k) /\ (k < m)) -> ((Znth (k) (sub) (0)) <> 0)) ”
 .
 
 Definition p018_how_many_times_partial_solve_wit_2_aux := 
-forall (substring_pre: Z) (str_pre: Z) (m: Z) (sub: (@list Z)) (n: Z) (l: (@list Z)) (retval: Z) ,
-  “ (retval = n) ” 
-  &&  “ forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < n)) -> ((Znth (k_2) (l) (0)) <> 0)) ” 
-  &&  “ (0 <= (m + 1 )) ” 
-  &&  “ (0 <= n) ” 
-  &&  “ (n < INT_MAX) ” 
-  &&  “ (0 <= m) ” 
-  &&  “ (m < INT_MAX) ” 
-  &&  “ ((Zlength (l)) = n) ” 
-  &&  “ ((Zlength (sub)) = m) ” 
-  &&  “ (problem_18_pre l sub ) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ (ascii_range sub ) ” 
-  &&  “ forall (k_3: Z) , (((0 <= k_3) /\ (k_3 < n)) -> ((Znth (k_3) (l) (0)) <> 0)) ” 
-  &&  “ forall (k_4: Z) , (((0 <= k_4) /\ (k_4 < m)) -> ((Znth (k_4) (sub) (0)) <> 0)) ”
-  &&  (CharArray.full str_pre (n + 1 ) (app (l) ((cons (0) (nil)))) )
-  **  (CharArray.full substring_pre (m + 1 ) (app (sub) ((cons (0) (nil)))) )
+forall (substring_pre: Z) (str_pre: Z) (m: Z) (sub: (@list Z)) (n: Z) (l: (@list Z)) (retval: Z) (PreH1 : (retval = n)) (PreH2 : forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < n)) -> ((Znth (k_2) (l) (0)) <> 0))) (PreH3 : (0 <= (m + 1 ))) (PreH4 : (0 <= n)) (PreH5 : (n < INT_MAX)) (PreH6 : (0 <= m)) (PreH7 : (m < INT_MAX)) (PreH8 : ((Zlength (l)) = n)) (PreH9 : ((Zlength (sub)) = m)) (PreH10 : (problem_18_pre l sub )) (PreH11 : (ascii_range l )) (PreH12 : (ascii_range sub )) (PreH13 : forall (k_3: Z) , (((0 <= k_3) /\ (k_3 < n)) -> ((Znth (k_3) (l) (0)) <> 0))) (PreH14 : forall (k_4: Z) , (((0 <= k_4) /\ (k_4 < m)) -> ((Znth (k_4) (sub) (0)) <> 0))) ,
+  (CharArray.full str_pre (n + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
+  **  (CharArray.full substring_pre (m + 1 ) (app (sub) ((cons (0) ((@nil Z))))) )
 |--
   “ (0 <= m) ” 
   &&  “ (m < INT_MAX) ” 
@@ -1843,37 +1224,16 @@ forall (substring_pre: Z) (str_pre: Z) (m: Z) (sub: (@list Z)) (n: Z) (l: (@list
   &&  “ (ascii_range sub ) ” 
   &&  “ forall (k_3: Z) , (((0 <= k_3) /\ (k_3 < n)) -> ((Znth (k_3) (l) (0)) <> 0)) ” 
   &&  “ forall (k_4: Z) , (((0 <= k_4) /\ (k_4 < m)) -> ((Znth (k_4) (sub) (0)) <> 0)) ”
-  &&  (CharArray.full substring_pre (m + 1 ) (app (sub) ((cons (0) (nil)))) )
-  **  (CharArray.full str_pre (n + 1 ) (app (l) ((cons (0) (nil)))) )
+  &&  (CharArray.full substring_pre (m + 1 ) (app (sub) ((cons (0) ((@nil Z))))) )
+  **  (CharArray.full str_pre (n + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
 .
 
 Definition p018_how_many_times_partial_solve_wit_2 := p018_how_many_times_partial_solve_wit_2_pure -> p018_how_many_times_partial_solve_wit_2_aux.
 
 Definition p018_how_many_times_partial_solve_wit_3 := 
-forall (substring_pre: Z) (str_pre: Z) (m: Z) (sub: (@list Z)) (n: Z) (l: (@list Z)) (out: Z) (ok: Z) (j: Z) (i: Z) ,
-  “ (j < m) ” 
-  &&  “ (0 <= n) ” 
-  &&  “ (n < INT_MAX) ” 
-  &&  “ (0 <= m) ” 
-  &&  “ (m < INT_MAX) ” 
-  &&  “ ((Zlength (l)) = n) ” 
-  &&  “ ((Zlength (sub)) = m) ” 
-  &&  “ (problem_18_pre l sub ) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ (ascii_range sub ) ” 
-  &&  “ forall (k: Z) , (((0 <= k) /\ (k < n)) -> ((Znth (k) (l) (0)) <> 0)) ” 
-  &&  “ forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < m)) -> ((Znth (k_2) (sub) (0)) <> 0)) ” 
-  &&  “ (0 < m) ” 
-  &&  “ (m <= n) ” 
-  &&  “ (0 <= i) ” 
-  &&  “ (i <= (n - m )) ” 
-  &&  “ (0 <= j) ” 
-  &&  “ (j <= m) ” 
-  &&  “ (ok = 0) ” 
-  &&  “ (out = (count_matches_upto (i) (l) (sub))) ” 
-  &&  “ (match_progress i j ok l sub ) ”
-  &&  (CharArray.full str_pre (n + 1 ) (app (l) ((cons (0) (nil)))) )
-  **  (CharArray.full substring_pre (m + 1 ) (app (sub) ((cons (0) (nil)))) )
+forall (substring_pre: Z) (str_pre: Z) (m: Z) (sub: (@list Z)) (n: Z) (l: (@list Z)) (out: Z) (ok: Z) (j: Z) (i: Z) (PreH1 : (j < m)) (PreH2 : (0 <= n)) (PreH3 : (n < INT_MAX)) (PreH4 : (0 <= m)) (PreH5 : (m < INT_MAX)) (PreH6 : ((Zlength (l)) = n)) (PreH7 : ((Zlength (sub)) = m)) (PreH8 : (problem_18_pre l sub )) (PreH9 : (ascii_range l )) (PreH10 : (ascii_range sub )) (PreH11 : forall (k: Z) , (((0 <= k) /\ (k < n)) -> ((Znth (k) (l) (0)) <> 0))) (PreH12 : forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < m)) -> ((Znth (k_2) (sub) (0)) <> 0))) (PreH13 : (0 < m)) (PreH14 : (m <= n)) (PreH15 : (0 <= i)) (PreH16 : (i <= (n - m ))) (PreH17 : (0 <= j)) (PreH18 : (j <= m)) (PreH19 : (ok = 0)) (PreH20 : (out = (count_matches_upto (i) (l) (sub)))) (PreH21 : (match_progress i j ok l sub )) ,
+  (CharArray.full str_pre (n + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
+  **  (CharArray.full substring_pre (m + 1 ) (app (sub) ((cons (0) ((@nil Z))))) )
 |--
   “ (0 <= (m + 1 )) ” 
   &&  “ (j < m) ” 
@@ -1897,36 +1257,15 @@ forall (substring_pre: Z) (str_pre: Z) (m: Z) (sub: (@list Z)) (n: Z) (l: (@list
   &&  “ (ok = 0) ” 
   &&  “ (out = (count_matches_upto (i) (l) (sub))) ” 
   &&  “ (match_progress i j ok l sub ) ”
-  &&  (((str_pre + ((i + j ) * sizeof(CHAR) ) )) # Char  |-> (Znth (i + j ) (app (l) ((cons (0) (nil)))) 0))
-  **  (CharArray.missing_i str_pre (i + j ) 0 (n + 1 ) (app (l) ((cons (0) (nil)))) )
-  **  (CharArray.full substring_pre (m + 1 ) (app (sub) ((cons (0) (nil)))) )
+  &&  (((str_pre + ((i + j ) * sizeof(CHAR)))) # Char  |-> (Znth (i + j ) (app (l) ((cons (0) ((@nil Z))))) 0))
+  **  (CharArray.missing_i str_pre (i + j ) 0 (n + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
+  **  (CharArray.full substring_pre (m + 1 ) (app (sub) ((cons (0) ((@nil Z))))) )
 .
 
 Definition p018_how_many_times_partial_solve_wit_4 := 
-forall (substring_pre: Z) (str_pre: Z) (m: Z) (sub: (@list Z)) (n: Z) (l: (@list Z)) (out: Z) (ok: Z) (j: Z) (i: Z) ,
-  “ (j < m) ” 
-  &&  “ (0 <= n) ” 
-  &&  “ (n < INT_MAX) ” 
-  &&  “ (0 <= m) ” 
-  &&  “ (m < INT_MAX) ” 
-  &&  “ ((Zlength (l)) = n) ” 
-  &&  “ ((Zlength (sub)) = m) ” 
-  &&  “ (problem_18_pre l sub ) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ (ascii_range sub ) ” 
-  &&  “ forall (k: Z) , (((0 <= k) /\ (k < n)) -> ((Znth (k) (l) (0)) <> 0)) ” 
-  &&  “ forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < m)) -> ((Znth (k_2) (sub) (0)) <> 0)) ” 
-  &&  “ (0 < m) ” 
-  &&  “ (m <= n) ” 
-  &&  “ (0 <= i) ” 
-  &&  “ (i <= (n - m )) ” 
-  &&  “ (0 <= j) ” 
-  &&  “ (j <= m) ” 
-  &&  “ (ok = 1) ” 
-  &&  “ (out = (count_matches_upto (i) (l) (sub))) ” 
-  &&  “ (match_progress i j ok l sub ) ”
-  &&  (CharArray.full str_pre (n + 1 ) (app (l) ((cons (0) (nil)))) )
-  **  (CharArray.full substring_pre (m + 1 ) (app (sub) ((cons (0) (nil)))) )
+forall (substring_pre: Z) (str_pre: Z) (m: Z) (sub: (@list Z)) (n: Z) (l: (@list Z)) (out: Z) (ok: Z) (j: Z) (i: Z) (PreH1 : (j < m)) (PreH2 : (0 <= n)) (PreH3 : (n < INT_MAX)) (PreH4 : (0 <= m)) (PreH5 : (m < INT_MAX)) (PreH6 : ((Zlength (l)) = n)) (PreH7 : ((Zlength (sub)) = m)) (PreH8 : (problem_18_pre l sub )) (PreH9 : (ascii_range l )) (PreH10 : (ascii_range sub )) (PreH11 : forall (k: Z) , (((0 <= k) /\ (k < n)) -> ((Znth (k) (l) (0)) <> 0))) (PreH12 : forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < m)) -> ((Znth (k_2) (sub) (0)) <> 0))) (PreH13 : (0 < m)) (PreH14 : (m <= n)) (PreH15 : (0 <= i)) (PreH16 : (i <= (n - m ))) (PreH17 : (0 <= j)) (PreH18 : (j <= m)) (PreH19 : (ok = 1)) (PreH20 : (out = (count_matches_upto (i) (l) (sub)))) (PreH21 : (match_progress i j ok l sub )) ,
+  (CharArray.full str_pre (n + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
+  **  (CharArray.full substring_pre (m + 1 ) (app (sub) ((cons (0) ((@nil Z))))) )
 |--
   “ (0 <= (m + 1 )) ” 
   &&  “ (j < m) ” 
@@ -1950,37 +1289,15 @@ forall (substring_pre: Z) (str_pre: Z) (m: Z) (sub: (@list Z)) (n: Z) (l: (@list
   &&  “ (ok = 1) ” 
   &&  “ (out = (count_matches_upto (i) (l) (sub))) ” 
   &&  “ (match_progress i j ok l sub ) ”
-  &&  (((str_pre + ((i + j ) * sizeof(CHAR) ) )) # Char  |-> (Znth (i + j ) (app (l) ((cons (0) (nil)))) 0))
-  **  (CharArray.missing_i str_pre (i + j ) 0 (n + 1 ) (app (l) ((cons (0) (nil)))) )
-  **  (CharArray.full substring_pre (m + 1 ) (app (sub) ((cons (0) (nil)))) )
+  &&  (((str_pre + ((i + j ) * sizeof(CHAR)))) # Char  |-> (Znth (i + j ) (app (l) ((cons (0) ((@nil Z))))) 0))
+  **  (CharArray.missing_i str_pre (i + j ) 0 (n + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
+  **  (CharArray.full substring_pre (m + 1 ) (app (sub) ((cons (0) ((@nil Z))))) )
 .
 
 Definition p018_how_many_times_partial_solve_wit_5 := 
-forall (substring_pre: Z) (str_pre: Z) (m: Z) (sub: (@list Z)) (n: Z) (l: (@list Z)) (out: Z) (ok: Z) (j: Z) (i: Z) ,
-  “ (0 <= (m + 1 )) ” 
-  &&  “ (j < m) ” 
-  &&  “ (0 <= n) ” 
-  &&  “ (n < INT_MAX) ” 
-  &&  “ (0 <= m) ” 
-  &&  “ (m < INT_MAX) ” 
-  &&  “ ((Zlength (l)) = n) ” 
-  &&  “ ((Zlength (sub)) = m) ” 
-  &&  “ (problem_18_pre l sub ) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ (ascii_range sub ) ” 
-  &&  “ forall (k: Z) , (((0 <= k) /\ (k < n)) -> ((Znth (k) (l) (0)) <> 0)) ” 
-  &&  “ forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < m)) -> ((Znth (k_2) (sub) (0)) <> 0)) ” 
-  &&  “ (0 < m) ” 
-  &&  “ (m <= n) ” 
-  &&  “ (0 <= i) ” 
-  &&  “ (i <= (n - m )) ” 
-  &&  “ (0 <= j) ” 
-  &&  “ (j <= m) ” 
-  &&  “ (ok = 0) ” 
-  &&  “ (out = (count_matches_upto (i) (l) (sub))) ” 
-  &&  “ (match_progress i j ok l sub ) ”
-  &&  (CharArray.full str_pre (n + 1 ) (app (l) ((cons (0) (nil)))) )
-  **  (CharArray.full substring_pre (m + 1 ) (app (sub) ((cons (0) (nil)))) )
+forall (substring_pre: Z) (str_pre: Z) (m: Z) (sub: (@list Z)) (n: Z) (l: (@list Z)) (out: Z) (ok: Z) (j: Z) (i: Z) (PreH1 : (0 <= (m + 1 ))) (PreH2 : (j < m)) (PreH3 : (0 <= n)) (PreH4 : (n < INT_MAX)) (PreH5 : (0 <= m)) (PreH6 : (m < INT_MAX)) (PreH7 : ((Zlength (l)) = n)) (PreH8 : ((Zlength (sub)) = m)) (PreH9 : (problem_18_pre l sub )) (PreH10 : (ascii_range l )) (PreH11 : (ascii_range sub )) (PreH12 : forall (k: Z) , (((0 <= k) /\ (k < n)) -> ((Znth (k) (l) (0)) <> 0))) (PreH13 : forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < m)) -> ((Znth (k_2) (sub) (0)) <> 0))) (PreH14 : (0 < m)) (PreH15 : (m <= n)) (PreH16 : (0 <= i)) (PreH17 : (i <= (n - m ))) (PreH18 : (0 <= j)) (PreH19 : (j <= m)) (PreH20 : (ok = 0)) (PreH21 : (out = (count_matches_upto (i) (l) (sub)))) (PreH22 : (match_progress i j ok l sub )) ,
+  (CharArray.full str_pre (n + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
+  **  (CharArray.full substring_pre (m + 1 ) (app (sub) ((cons (0) ((@nil Z))))) )
 |--
   “ (0 <= (n + 1 )) ” 
   &&  “ (0 <= (m + 1 )) ” 
@@ -2005,37 +1322,15 @@ forall (substring_pre: Z) (str_pre: Z) (m: Z) (sub: (@list Z)) (n: Z) (l: (@list
   &&  “ (ok = 0) ” 
   &&  “ (out = (count_matches_upto (i) (l) (sub))) ” 
   &&  “ (match_progress i j ok l sub ) ”
-  &&  (((substring_pre + (j * sizeof(CHAR) ) )) # Char  |-> (Znth j (app (sub) ((cons (0) (nil)))) 0))
-  **  (CharArray.missing_i substring_pre j 0 (m + 1 ) (app (sub) ((cons (0) (nil)))) )
-  **  (CharArray.full str_pre (n + 1 ) (app (l) ((cons (0) (nil)))) )
+  &&  (((substring_pre + (j * sizeof(CHAR)))) # Char  |-> (Znth j (app (sub) ((cons (0) ((@nil Z))))) 0))
+  **  (CharArray.missing_i substring_pre j 0 (m + 1 ) (app (sub) ((cons (0) ((@nil Z))))) )
+  **  (CharArray.full str_pre (n + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
 .
 
 Definition p018_how_many_times_partial_solve_wit_6 := 
-forall (substring_pre: Z) (str_pre: Z) (m: Z) (sub: (@list Z)) (n: Z) (l: (@list Z)) (out: Z) (ok: Z) (j: Z) (i: Z) ,
-  “ (0 <= (m + 1 )) ” 
-  &&  “ (j < m) ” 
-  &&  “ (0 <= n) ” 
-  &&  “ (n < INT_MAX) ” 
-  &&  “ (0 <= m) ” 
-  &&  “ (m < INT_MAX) ” 
-  &&  “ ((Zlength (l)) = n) ” 
-  &&  “ ((Zlength (sub)) = m) ” 
-  &&  “ (problem_18_pre l sub ) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ (ascii_range sub ) ” 
-  &&  “ forall (k: Z) , (((0 <= k) /\ (k < n)) -> ((Znth (k) (l) (0)) <> 0)) ” 
-  &&  “ forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < m)) -> ((Znth (k_2) (sub) (0)) <> 0)) ” 
-  &&  “ (0 < m) ” 
-  &&  “ (m <= n) ” 
-  &&  “ (0 <= i) ” 
-  &&  “ (i <= (n - m )) ” 
-  &&  “ (0 <= j) ” 
-  &&  “ (j <= m) ” 
-  &&  “ (ok = 1) ” 
-  &&  “ (out = (count_matches_upto (i) (l) (sub))) ” 
-  &&  “ (match_progress i j ok l sub ) ”
-  &&  (CharArray.full str_pre (n + 1 ) (app (l) ((cons (0) (nil)))) )
-  **  (CharArray.full substring_pre (m + 1 ) (app (sub) ((cons (0) (nil)))) )
+forall (substring_pre: Z) (str_pre: Z) (m: Z) (sub: (@list Z)) (n: Z) (l: (@list Z)) (out: Z) (ok: Z) (j: Z) (i: Z) (PreH1 : (0 <= (m + 1 ))) (PreH2 : (j < m)) (PreH3 : (0 <= n)) (PreH4 : (n < INT_MAX)) (PreH5 : (0 <= m)) (PreH6 : (m < INT_MAX)) (PreH7 : ((Zlength (l)) = n)) (PreH8 : ((Zlength (sub)) = m)) (PreH9 : (problem_18_pre l sub )) (PreH10 : (ascii_range l )) (PreH11 : (ascii_range sub )) (PreH12 : forall (k: Z) , (((0 <= k) /\ (k < n)) -> ((Znth (k) (l) (0)) <> 0))) (PreH13 : forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < m)) -> ((Znth (k_2) (sub) (0)) <> 0))) (PreH14 : (0 < m)) (PreH15 : (m <= n)) (PreH16 : (0 <= i)) (PreH17 : (i <= (n - m ))) (PreH18 : (0 <= j)) (PreH19 : (j <= m)) (PreH20 : (ok = 1)) (PreH21 : (out = (count_matches_upto (i) (l) (sub)))) (PreH22 : (match_progress i j ok l sub )) ,
+  (CharArray.full str_pre (n + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
+  **  (CharArray.full substring_pre (m + 1 ) (app (sub) ((cons (0) ((@nil Z))))) )
 |--
   “ (0 <= (n + 1 )) ” 
   &&  “ (0 <= (m + 1 )) ” 
@@ -2060,9 +1355,9 @@ forall (substring_pre: Z) (str_pre: Z) (m: Z) (sub: (@list Z)) (n: Z) (l: (@list
   &&  “ (ok = 1) ” 
   &&  “ (out = (count_matches_upto (i) (l) (sub))) ” 
   &&  “ (match_progress i j ok l sub ) ”
-  &&  (((substring_pre + (j * sizeof(CHAR) ) )) # Char  |-> (Znth j (app (sub) ((cons (0) (nil)))) 0))
-  **  (CharArray.missing_i substring_pre j 0 (m + 1 ) (app (sub) ((cons (0) (nil)))) )
-  **  (CharArray.full str_pre (n + 1 ) (app (l) ((cons (0) (nil)))) )
+  &&  (((substring_pre + (j * sizeof(CHAR)))) # Char  |-> (Znth j (app (sub) ((cons (0) ((@nil Z))))) 0))
+  **  (CharArray.missing_i substring_pre j 0 (m + 1 ) (app (sub) ((cons (0) ((@nil Z))))) )
+  **  (CharArray.full str_pre (n + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
 .
 
 Module Type VC_Correct.

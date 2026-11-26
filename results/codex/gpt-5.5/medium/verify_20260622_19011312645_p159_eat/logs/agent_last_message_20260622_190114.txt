@@ -1,0 +1,14 @@
+Final Result: Success
+
+Completed the QCP mirror case for `p159_eat`.
+
+Changed:
+- `SeparationLogic/examples/CAV/verify_20260622_19011312645_p159_eat/p159_eat_proof_manual.v`
+- `SeparationLogic/examples/CAV/verify_20260622_19011312645_p159_eat/logs/issues.md`
+- `SeparationLogic/examples/CAV/verify_20260622_19011312645_p159_eat/logs/metrics.md`
+
+Verified:
+- `symexec` passed.
+- `coqc` passed in required order: dep, goal, proof_auto, proof_manual, goal_check.
+- Formal manual has no `Admitted` or `Axiom`.
+- Case-owned `.tmp` scratch and `.aux` files were cleaned.

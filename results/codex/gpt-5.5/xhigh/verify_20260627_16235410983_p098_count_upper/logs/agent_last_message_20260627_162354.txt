@@ -1,0 +1,15 @@
+Implemented and verified the case in the active QCP mirror.
+
+Updated:
+- [verify_20260627_16235410983_p098_count_upper.c](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260627_16235410983_p098_count_upper/verify_20260627_16235410983_p098_count_upper.c)
+- [p098_count_upper_proof_manual.v](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260627_16235410983_p098_count_upper/p098_count_upper_proof_manual.v)
+- [issues.md](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260627_16235410983_p098_count_upper/logs/issues.md)
+- [metrics.md](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260627_16235410983_p098_count_upper/logs/metrics.md)
+
+Verified:
+- Formal symexec succeeded.
+- Full ordered `coqc` sequence succeeded through `p098_count_upper_goal_check.v`.
+- Manual proof has no `Admitted`, no `Axiom`, and only the nine expected witness lemmas.
+- Active case `.tmp` scratch and `.aux` files were cleaned.
+
+Final Result: Success

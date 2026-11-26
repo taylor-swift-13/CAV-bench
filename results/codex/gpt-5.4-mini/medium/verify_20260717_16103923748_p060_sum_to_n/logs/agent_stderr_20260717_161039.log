@@ -1,0 +1,31 @@
+2026-07-17T08:10:44.872847Z ERROR codex_models_manager::manager: failed to refresh available models: timeout waiting for child process to exit
+2026-07-17T08:13:49.874615Z ERROR codex_models_manager::manager: failed to refresh available models: timeout waiting for child process to exit
+2026-07-17T08:19:59.116091Z ERROR codex_models_manager::manager: failed to refresh available models: timeout waiting for child process to exit
+2026-07-17T08:23:04.122083Z ERROR codex_models_manager::manager: failed to refresh available models: timeout waiting for child process to exit
+2026-07-17T08:26:09.127979Z ERROR codex_models_manager::manager: failed to refresh available models: timeout waiting for child process to exit
+2026-07-17T08:29:14.132141Z ERROR codex_models_manager::manager: failed to refresh available models: timeout waiting for child process to exit
+2026-07-17T08:35:23.416002Z ERROR codex_models_manager::manager: failed to refresh available models: timeout waiting for child process to exit
+2026-07-17T08:38:28.421199Z ERROR codex_models_manager::manager: failed to refresh available models: timeout waiting for child process to exit
+2026-07-17T08:44:36.390918Z ERROR codex_models_manager::manager: failed to refresh available models: timeout waiting for child process to exit
+2026-07-17T08:47:41.394923Z ERROR codex_models_manager::manager: failed to refresh available models: timeout waiting for child process to exit
+2026-07-17T08:50:46.400221Z ERROR codex_models_manager::manager: failed to refresh available models: timeout waiting for child process to exit
+2026-07-17T08:59:58.162756Z ERROR codex_models_manager::manager: failed to refresh available models: timeout waiting for child process to exit
+2026-07-17T12:16:20.402118Z ERROR codex_models_manager::manager: failed to refresh available models: timeout waiting for child process to exit
+2026-07-17T12:20:49.310555Z ERROR codex_core::tools::router: error=exec_command failed for `/bin/bash -lc "coqtop -quiet <<'EOF'
+Require Import Coq.ZArith.ZArith.
+Require Import Coq.micromega.Lia.
+Open Scope Z_scope.
+Goal forall q:Z, q * 2 = 2 * (q * 2 ÷ 2) -> q = 2 * q ÷ 2.
+intros q H.
+lia.
+Qed.
+EOF"`: CreateProcess { message: "Rejected(\"Failed to create unified exec process: Text file busy (os error 26)\")" }
+2026-07-17T12:21:02.719964Z ERROR codex_core::tools::router: error=exec_command failed for `/bin/bash -lc "coqtop -quiet <<'EOF'
+Require Import Coq.ZArith.ZArith.
+Require Import Coq.micromega.Lia.
+Open Scope Z_scope.
+Goal forall q:Z, q * 2 = 2 * (q * 2 ÷ 2) -> q = 2 * q ÷ 2.
+intros q H.
+lia.
+Qed.
+EOF"`: CreateProcess { message: "Rejected(\"Failed to create unified exec process: Text file busy (os error 26)\")" }

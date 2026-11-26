@@ -1,0 +1,11 @@
+{
+  "status": "eval_gate_failed",
+  "name": "p073_smallest_change",
+  "workspaces": [
+    "/home/yangfp/CAV/C/CAV/pipeline_results/codex/gpt-5.4/medium/contract_20260628_053945c_p073_smallest_change",
+    "/home/yangfp/CAV/C/CAV/pipeline_results/codex/gpt-5.4/medium/eval_20260628_053945e_p073_smallest_change"
+  ],
+  "generated_input": "/home/yangfp/CAV/C/CAV/mid/humaneval/p073_smallest_change.c",
+  "generated_input_dir": "/home/yangfp/CAV/C/CAV/mid/humaneval",
+  "generated_input_cleanup": "deleted /home/yangfp/CAV/C/CAV/mid/humaneval/p073_smallest_change.c, /home/yangfp/CAV/C/CAV/mid/humaneval/p073_smallest_change.v"
+}

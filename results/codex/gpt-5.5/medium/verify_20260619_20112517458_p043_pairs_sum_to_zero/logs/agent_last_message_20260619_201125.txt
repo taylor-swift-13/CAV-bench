@@ -1,0 +1,10 @@
+Final Result: Success
+
+Implemented and verified the case in the active QCP mirror. Added loop annotations to the C file, proved the required manual witnesses in `p043_pairs_sum_to_zero_proof_manual.v`, and wrote `logs/issues.md` plus `logs/metrics.md`.
+
+Final checks passed:
+- symexec completed to end of `p043_pairs_sum_to_zero`
+- `coqc` passed in dependency order: deps, goal, proof_auto, proof_manual, goal_check
+- no `Admitted.` or `Axiom` in the hand-written manual proof or deps spec
+
+Cleanup note: case `.tmp` backups and `.aux` files were removed. `logs/.tmp/.agents` and `.codex` are still present as active sandbox mount points and require superuser unmount outside this session.

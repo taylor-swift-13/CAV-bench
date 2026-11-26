@@ -1,0 +1,8 @@
+# symexec
+Start to symbolic execution on program : /home/yangfp/CAV/2.0.4/CAV-bench/annotated/verify_20260715_233203v_p053_add.c
+Symbolic Execution into function p053_add
+End of symbolic execution of function p053_add
+Successfully finished symbolic execution
+
+# audit
+Skipping pre-audit coqc replay; verify_audit_check owns the single authoritative compile pass for this deterministic fast path.

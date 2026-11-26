@@ -1,0 +1,19 @@
+Blocked on symexec, not on VC proof.
+
+Current status:
+- I updated the annotation in [verify_20260614_14221714522_p152_compare.c](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260614_14221714522_p152_compare/verify_20260614_14221714522_p152_compare.c).
+- `linux-binary/symexec` still fails before VC generation, currently on the loop assertion around the `data` buffer, with:
+  - `cannot find the program variable data(...) in assertion`
+  - latest failing location is the `for` loop body around lines 108-111 in [verify_20260614_14221714522_p152_compare.c](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260614_14221714522_p152_compare/verify_20260614_14221714522_p152_compare.c).
+
+What I tried:
+- direct prefix invariant with `IntArray::seg`
+- `compare_prefix` vs explicit pointwise prefix facts
+- `data == data@pre`, `has_permission(&data)`, `store(&(out -> data), data)`, and `out -> data`-based variants
+- extra bounds facts for `game[i]` / `guess[i]`
+
+What is still unresolved:
+- QCP is not accepting the local pointer alias/resource shape for `data` inside the loop invariant.
+- Because symexec does not complete, no `p152_compare_goal.v` / `p152_compare_proof_manual.v` are ready for compile/audit.
+
+If you want, I can keep iterating on the annotation shape until symexec succeeds, but I do not have a successful final audit yet.

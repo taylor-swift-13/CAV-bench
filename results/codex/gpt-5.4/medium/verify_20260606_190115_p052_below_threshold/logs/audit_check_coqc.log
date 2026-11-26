@@ -1,0 +1,19 @@
+$ coqc /home/yangfp/CAV/C/CAV/output/verify_20260606_190115_p052_below_threshold/original/p052_below_threshold.v
+rc=0
+
+
+$ coqc /home/yangfp/CAV/C/CAV/output/verify_20260606_190115_p052_below_threshold/coq/generated/p052_below_threshold_goal.v
+rc=0
+
+
+$ coqc /home/yangfp/CAV/C/CAV/output/verify_20260606_190115_p052_below_threshold/coq/generated/p052_below_threshold_proof_auto.v
+rc=0
+
+
+$ coqc /home/yangfp/CAV/C/CAV/output/verify_20260606_190115_p052_below_threshold/coq/generated/p052_below_threshold_proof_manual.v
+rc=0
+
+
+$ coqc /home/yangfp/CAV/C/CAV/output/verify_20260606_190115_p052_below_threshold/coq/generated/p052_below_threshold_goal_check.v
+rc=0
+

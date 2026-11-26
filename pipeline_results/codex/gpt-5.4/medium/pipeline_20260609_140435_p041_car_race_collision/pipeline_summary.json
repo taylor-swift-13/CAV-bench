@@ -1,0 +1,12 @@
+{
+  "status": "success",
+  "name": "p041_car_race_collision",
+  "workspaces": [
+    "/home/yangfp/CAV/C/CAV/pipeline_results/codex/gpt-5.4/medium/contract_20260609_140435c_p041_car_race_collision",
+    "/home/yangfp/CAV/C/CAV/pipeline_results/codex/gpt-5.4/medium/eval_20260609_140435e_p041_car_race_collision",
+    "/home/yangfp/CAV/C/CAV/pipeline_results/codex/gpt-5.4/medium/verify_20260609_140435v_p041_car_race_collision"
+  ],
+  "generated_input": "/home/yangfp/CAV/C/CAV/mid/humaneval/p041_car_race_collision.c",
+  "generated_input_dir": "/home/yangfp/CAV/C/CAV/mid/humaneval",
+  "generated_input_cleanup": "deleted /home/yangfp/CAV/C/CAV/mid/humaneval/p041_car_race_collision.c"
+}

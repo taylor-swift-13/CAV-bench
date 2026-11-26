@@ -1,0 +1,20 @@
+Everything is verified and complete. The `logs/.tmp/*.output` files are harness background-task stdout (not my probes — those were in the Coq-dir `.tmp/`, now cleaned). My `CASE/.tmp/` is empty and no `.vo`/`.glob`/`.v` leaked into logs.
+
+## Summary
+
+The case `verify_20260720_0350465096_p060_sum_to_n` is complete.
+
+**What the case was.** `int sum_to_n(int n) { return n*(n+1)/2; }` with contract `Require: problem_60_pre_z(n) && 1<=n<=46340` / `Ensure: problem_60_spec_z(n@pre, __return)`. The spec lives in `deps/p060_sum_to_n.v` and states `2 * output = n*(n+1)` over `nat` (via `Z.to_nat`), while the program computes in `Z`.
+
+**What I did.**
+- Ran symexec once (annotation already complete — leaf function, no loops/arrays). It generated the goal/proof files and left two manual obligations in `proof_manual.v` (`Abort.`/`Admitted.`).
+- Filled `p060_sum_to_n_proof_manual.v` with real proofs:
+  - `proof_of_sum_to_n_return_wit_1_split_goal_1`: evenness of `n*(n+1)` via `remember (n÷2) as q` + `Z.quot_rem'` + `Z.rem_mul`, exact division via `Z.quot_rem'`, then nat→Z transport via `Nat2Z.inj`/`Z2Nat.id`.
+  - `proof_of_sum_to_n_return_wit_1`: `pre_process; entailer!; apply …split_goal_1; assumption`.
+- Did **not** edit `proof_auto.v`, `goal.v`, `goal_check.v`, the annotated C, the contract, or `deps/`. No symexec rerun (proof-only edit).
+
+**Verification.** Clean dependency-ordered `coqc` pass — deps → goal → proof_auto → proof_manual → goal_check — all exit 0. `proof_manual.v` has 2 `Qed.` and no `Admitted`/`Abort`/`Axiom`. The `Admitted` safety witnesses in `proof_auto.v` are the normal QCP convention (confirmed against `QCP_demos_LLM/sum_proof_auto.v`).
+
+**Logs.** `issues.md` and `metrics.md` written in the active logs directory.
+
+Final Result: Success

@@ -1,0 +1,9 @@
+Completed the case end to end.
+
+Updated the annotated C and proved all 11 manual witnesses in `p016_count_distinct_characters_proof_manual.v`. Final `symexec` passed, then the dependency-ordered `coqc` sequence passed for deps, goal, proof_auto, proof_manual, and goal_check.
+
+Wrote:
+- [issues.md](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260624_0230047466_p016_count_distinct_characters/logs/issues.md)
+- [metrics.md](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260624_0230047466_p016_count_distinct_characters/logs/metrics.md)
+
+Final Result: Success

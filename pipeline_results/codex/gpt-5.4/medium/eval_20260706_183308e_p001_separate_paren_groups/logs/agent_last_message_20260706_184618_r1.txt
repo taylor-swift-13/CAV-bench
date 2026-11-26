@@ -1,0 +1,10 @@
+The eval artifacts are written under `../output/eval_20260706_183308e_p001_separate_paren_groups/logs`.
+
+Verdict is `Spec verdict: Buggy`, `Judge verdict: Fail`, `Final Result: Fail`. The contract is semantically strong in most respects, but `Precondition strength` fails at `../mid/humaneval/p001_separate_paren_groups.c:42`: `string_length(input) + 1 < INT_MAX` excludes some companion-spec-valid inputs that the implementation can still handle safely, so the input domain is stronger than necessary.
+
+Written files:
+- `../output/eval_20260706_183308e_p001_separate_paren_groups/logs/issues.md`
+- `../output/eval_20260706_183308e_p001_separate_paren_groups/logs/metrics.md`
+- `../output/eval_20260706_183308e_p001_separate_paren_groups/logs/final_result.md`
+
+I did not run compile or contract-runner checks, consistent with the eval-only stage boundary you specified.

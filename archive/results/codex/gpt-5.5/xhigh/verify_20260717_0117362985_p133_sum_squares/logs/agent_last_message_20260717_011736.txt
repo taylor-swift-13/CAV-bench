@@ -1,0 +1,14 @@
+Implemented and verified the active QCP case.
+
+Changed:
+- Added the loop invariant in the active annotated C.
+- Completed all manual witness proofs in `p133_sum_squares_proof_manual.v`.
+- Removed generated diagnostic split-goal `Abort` stubs from the manual proof file.
+- Wrote `logs/issues.md` and `logs/metrics.md`.
+
+Verified:
+- Final symexec passed.
+- Ordered Coq sequence passed: deps, goal, proof_auto, proof_manual, goal_check.
+- Manual proof audit passed: no `Admitted.`, `Abort.`, `_split_goal_`, forbidden lemma, or extra helper declaration.
+
+Final Result: Success

@@ -1,0 +1,12 @@
+{
+  "status": "audit_check_failed",
+  "name": "p038_decode_cyclic",
+  "workspaces": [
+    "/home/yangfp/CAV/C/CAV/pipeline_results/codex/gpt-5.4/medium/contract_20260611_163912c_p038_decode_cyclic",
+    "/home/yangfp/CAV/C/CAV/pipeline_results/codex/gpt-5.4/medium/eval_20260611_163912e_p038_decode_cyclic",
+    "/home/yangfp/CAV/C/CAV/pipeline_results/codex/gpt-5.4/medium/verify_20260611_163912v_p038_decode_cyclic"
+  ],
+  "generated_input": "/home/yangfp/CAV/C/CAV/mid/humaneval/p038_decode_cyclic.c",
+  "generated_input_dir": "/home/yangfp/CAV/C/CAV/mid/humaneval",
+  "generated_input_cleanup": "deleted /home/yangfp/CAV/C/CAV/mid/humaneval/p038_decode_cyclic.c, /home/yangfp/CAV/C/CAV/mid/humaneval/p038_decode_cyclic.v"
+}

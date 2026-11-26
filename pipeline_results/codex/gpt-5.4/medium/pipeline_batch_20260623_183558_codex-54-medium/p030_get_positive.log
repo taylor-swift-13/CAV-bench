@@ -1,0 +1,75 @@
+[codex-54-medium] START p030_get_positive dataset=humaneval
+[codex-54-medium] $ python3 scripts/run_pipeline.py raw/humaneval/p030_get_positive.md --function-name p030_get_positive --dataset humaneval --agent codex --model gpt-5.4 --reasoning-effort medium
+[pipeline] target=/home/yangfp/CAV/C/CAV/raw/humaneval/p030_get_positive.md name=p030_get_positive raw=True dir=/home/yangfp/CAV/C/CAV/output/pipeline_20260623_183558_p030_get_positive
+[pipeline] generated_input_dataset=humaneval input_c=/home/yangfp/CAV/C/CAV/mid/humaneval/p030_get_positive.c
+[pipeline] $ /usr/bin/python3 /home/yangfp/CAV/C/CAV/scripts/run_contract.py /home/yangfp/CAV/C/CAV/raw/humaneval/p030_get_positive.md --function-name p030_get_positive --timestamp 20260623_183558c --workspace-name p030_get_positive --timeout-seconds 1800 --dataset humaneval --keep-mid-output --agent codex --model gpt-5.4 --reasoning-effort medium
+[contract] workspace=/home/yangfp/CAV/C/CAV/output/contract_20260623_183558c_p030_get_positive
+[contract] input_md=/home/yangfp/CAV/C/CAV/raw/humaneval/p030_get_positive.md
+[contract] function_name=p030_get_positive
+[contract] target_c=/home/yangfp/CAV/C/CAV/mid/humaneval/p030_get_positive.c
+[contract] target_v=/home/yangfp/CAV/C/CAV/mid/humaneval/p030_get_positive.v
+[contract] agent=codex
+[contract] model=gpt-5.4
+[contract] reasoning_effort=medium
+[contract] reasoning_effort_supported=False
+[contract] claude_effort_supported=False
+[contract] agent_exec_start attempt=1 round_timeout_seconds=1799 total_budget_seconds=1800
+[contract] wellformed=ill_formed symexec_exit=1 detail=symexec did not start: [1;31mfatal error: [0mbison: syntax error, unexpected PT_LESS, expecting PT_STRINGLIT in /tmp/wf_0x28kfwx/p030_get_positive.c:5:10 Start to symbolic execution on program : /tmp/wf_0x28kfwx/p030_get_positive.c Start to parse strategies file int_array File Path: /home/yangfp/CAV/C/CAV/QualifiedCProg
+[contract] contract_incomplete_retrying attempt=1 detail=symexec did not start: [1;31mfatal error: [0mbison: syntax error, unexpected PT_LESS, expecting PT_STRINGLIT in /tmp/wf_0x28kfwx/p030_get_positive.c:5:10 Start to symbolic execution on program : /tmp/wf_0x28kfwx/p030_get_positive.c Start to parse strategies file int_array File Path: /home/yangfp/CAV/C/CAV/QualifiedCProg
+[contract] agent_exec_start attempt=2 round_timeout_seconds=1260 total_budget_seconds=1800
+[contract] wellformed=ill_formed symexec_exit=1 detail=symexec did not start: [1;31mfatal error: [0mCannot take the address of an rvalue in /tmp/wf_3pm6qpx_/p030_get_positive.c:33:1 Start to symbolic execution on program : /tmp/wf_3pm6qpx_/p030_get_positive.c Start to parse strategies file int_array File Path: /home/yangfp/CAV/C/CAV/QualifiedCProgramming/QCP_examples/QCP_de
+[contract] contract_incomplete_retrying attempt=2 detail=symexec did not start: [1;31mfatal error: [0mCannot take the address of an rvalue in /tmp/wf_3pm6qpx_/p030_get_positive.c:33:1 Start to symbolic execution on program : /tmp/wf_3pm6qpx_/p030_get_positive.c Start to parse strategies file int_array File Path: /home/yangfp/CAV/C/CAV/QualifiedCProgramming/QCP_examples/QCP_de
+[contract] agent_exec_start attempt=3 round_timeout_seconds=795 total_budget_seconds=1800
+[contract] wellformed=well_formed symexec_exit=1 detail=symbolic execution started; spec parses
+[contract] agent_exec_completed attempt=3 exit_code=0
+[contract] agent_exec_completed exit_code=0 attempts=3
+[contract] stdout_jsonl=/home/yangfp/CAV/C/CAV/output/contract_20260623_183558c_p030_get_positive/logs/agent_stdout_20260623_185243.jsonl
+[contract] stderr_log=/home/yangfp/CAV/C/CAV/output/contract_20260623_183558c_p030_get_positive/logs/agent_stderr_20260623_185243.log
+[contract] last_message=/home/yangfp/CAV/C/CAV/output/contract_20260623_183558c_p030_get_positive/logs/agent_last_message_20260623_185243.txt
+/home/yangfp/CAV/C/CAV/output/contract_20260623_183558c_p030_get_positive
+[pipeline] $ /usr/bin/python3 /home/yangfp/CAV/C/CAV/scripts/run_eval.py /home/yangfp/CAV/C/CAV/mid/humaneval/p030_get_positive.c --function-name p030_get_positive --timestamp 20260623_183558e --workspace-name p030_get_positive --timeout-seconds 1800 --agent codex --model gpt-5.4 --reasoning-effort medium
+[eval] workspace=/home/yangfp/CAV/C/CAV/output/eval_20260623_183558e_p030_get_positive
+[eval] function_name=p030_get_positive agent=codex model=gpt-5.4
+[eval] reasoning_effort_supported=False
+[eval] claude_effort_supported=False
+[eval] agent_round=1 remaining=1799
+[eval] gate_pass spec:Correct|judge:Pass|evaluation_json_not_required
+[eval] status=Success verdict=Correct judge=Pass rounds=1 compute_evaluated=0
+/home/yangfp/CAV/C/CAV/output/eval_20260623_183558e_p030_get_positive
+[pipeline] eval gate rc=0 spec=Correct judge=Pass runner_success=True
+[pipeline] $ /usr/bin/python3 /home/yangfp/CAV/C/CAV/scripts/run_verify.py /home/yangfp/CAV/C/CAV/mid/humaneval/p030_get_positive.c --function-name p030_get_positive --timestamp 20260623_183558v --workspace-name p030_get_positive --timeout-seconds 7200 --agent codex --model gpt-5.4 --reasoning-effort medium
+[verify] workspace=/home/yangfp/CAV/C/CAV/output/verify_20260623_183558v_p030_get_positive
+[verify] input_c=/home/yangfp/CAV/C/CAV/mid/humaneval/p030_get_positive.c
+[verify] function_name=p030_get_positive
+[verify] input_v=<not provided>
+[verify] annotated_c=/home/yangfp/CAV/C/CAV/annotated/verify_20260623_183558v_p030_get_positive.c
+[verify] qcp_agent_c=/home/yangfp/CAV/C/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260623_183558v_p030_get_positive/verify_20260623_183558v_p030_get_positive.c
+[verify] agent=codex
+[verify] model=gpt-5.4
+[verify] reasoning_effort=medium
+[verify] reasoning_effort_supported=False
+[verify] claude_effort_supported=False
+[verify] trivial_fast_path_skipped detail=has_control_flow:\bfor\b
+[verify] agent_exec_start attempt=1 round_timeout_seconds=7199 total_budget_seconds=7200
+[verify] codex_reasoning_effort_mode=config value=medium
+[verify] deps_spec_integrity=passed
+[verify] agent_exec_completed attempt=1 exit_code=0
+[verify] annotated_collection=collected QCP annotated C: /home/yangfp/CAV/C/CAV/annotated/verify_20260623_183558v_p030_get_positive.c <- /home/yangfp/CAV/C/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260623_183558v_p030_get_positive/verify_20260623_183558v_p030_get_positive.c
+[verify] log_collection count=0
+[verify] artifact_collection count=4
+[verify] verify_incomplete attempt=1 final_result=missing_metrics:/home/yangfp/CAV/C/CAV/output/verify_20260623_183558v_p030_get_positive/logs/metrics.md detail=verify_audit_failed:/home/yangfp/CAV/C/CAV/output/verify_20260623_183558v_p030_get_positive/logs/verify_audit.json:categories=contract_weakening,proof_stub
+[verify] cleaned_compile_artifacts count=0
+[verify] stdout_jsonl=/home/yangfp/CAV/C/CAV/output/verify_20260623_183558v_p030_get_positive/logs/agent_stdout_20260623_190327.jsonl
+[verify] stdout_timeline=/home/yangfp/CAV/C/CAV/output/verify_20260623_183558v_p030_get_positive/logs/agent_stdout_20260623_190327.jsonl.timeline.tsv
+[verify] stderr_log=/home/yangfp/CAV/C/CAV/output/verify_20260623_183558v_p030_get_positive/logs/agent_stderr_20260623_190327.log
+[verify] last_message=/home/yangfp/CAV/C/CAV/output/verify_20260623_183558v_p030_get_positive/logs/agent_last_message_20260623_190327.txt
+/home/yangfp/CAV/C/CAV/output/verify_20260623_183558v_p030_get_positive
+[pipeline] verify audit_check=failed exit=1
+[pipeline] cost_summary=/home/yangfp/CAV/C/CAV/output/pipeline_20260623_183558_p030_get_positive/cost_summary.md
+[pipeline] status=audit_check_failed workspaces=3 summary=/home/yangfp/CAV/C/CAV/output/pipeline_20260623_183558_p030_get_positive/pipeline_summary.json
+archived /home/yangfp/CAV/C/CAV/output/pipeline_20260623_183558_p030_get_positive -> /home/yangfp/CAV/C/CAV/pipeline_results/codex/gpt-5.4/medium/pipeline_20260623_183558_p030_get_positive
+archived /home/yangfp/CAV/C/CAV/output/contract_20260623_183558c_p030_get_positive -> /home/yangfp/CAV/C/CAV/pipeline_results/codex/gpt-5.4/medium/contract_20260623_183558c_p030_get_positive
+archived /home/yangfp/CAV/C/CAV/output/eval_20260623_183558e_p030_get_positive -> /home/yangfp/CAV/C/CAV/pipeline_results/codex/gpt-5.4/medium/eval_20260623_183558e_p030_get_positive
+archived /home/yangfp/CAV/C/CAV/output/verify_20260623_183558v_p030_get_positive -> /home/yangfp/CAV/C/CAV/pipeline_results/codex/gpt-5.4/medium/verify_20260623_183558v_p030_get_positive
+[codex-54-medium] ARCHIVED p030_get_positive -> /home/yangfp/CAV/C/CAV/pipeline_results/codex/gpt-5.4/medium
+[codex-54-medium] PIPELINE_FAILED p030_get_positive rc=1 (artifacts archived)

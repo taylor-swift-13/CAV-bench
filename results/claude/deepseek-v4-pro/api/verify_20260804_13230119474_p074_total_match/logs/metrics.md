@@ -1,0 +1,34 @@
+# Verify Metrics
+
+- Stage: `verify`
+- Status: `Fail`
+- Attempts: `1`
+- Last agent exit code: `1`
+- Start time: `2026-08-04 13:23:01 +0800`
+- End time: `2026-08-04 14:04:01 +0800`
+- Wall-clock time (seconds): `2459.34`
+- Agent: `claude`
+- Model: `deepseek-v4-pro`
+- Reasoning effort: `api`
+- Input C: `/home/yangfp/CAV/2.0.3/CAV-bench/input/humaneval/p074_total_match.c`
+- Input V: `/home/yangfp/CAV/2.0.3/CAV-bench/input/humaneval/p074_total_match.v`
+- Annotated C snapshot: `/home/yangfp/CAV/2.0.3/CAV-bench/output/verify_20260804_13230119474_p074_total_match/annotated/verify_20260804_13230119474_p074_total_match.c`
+- Annotated C global cleanup: `deleted /home/yangfp/CAV/2.0.3/CAV-bench/annotated/verify_20260804_13230119474_p074_total_match.c`
+- Prompt file: `/home/yangfp/CAV/2.0.3/CAV-bench/output/verify_20260804_13230119474_p074_total_match/logs/agent_prompt_20260804_132301.txt`
+- Agent stdout: `/home/yangfp/CAV/2.0.3/CAV-bench/output/verify_20260804_13230119474_p074_total_match/logs/agent_stdout_20260804_132301.jsonl`
+- Agent stdout timeline: `/home/yangfp/CAV/2.0.3/CAV-bench/output/verify_20260804_13230119474_p074_total_match/logs/agent_stdout_20260804_132301.jsonl.timeline.tsv`
+- Agent stderr: `/home/yangfp/CAV/2.0.3/CAV-bench/output/verify_20260804_13230119474_p074_total_match/logs/agent_stderr_20260804_132301.log`
+- Agent last message: `/home/yangfp/CAV/2.0.3/CAV-bench/output/verify_20260804_13230119474_p074_total_match/logs/agent_last_message_20260804_132301.txt`
+- Agent CLI input_tokens: `14483524`
+- Agent CLI output_tokens: `111546`
+- Agent CLI total_tokens: `14595070`
+- Agent CLI uncached_input_tokens: `2062404`
+- Agent CLI cache_creation_input_tokens: `0`
+- Agent CLI cache_read_input_tokens: `12421120`
+- Agent CLI claude_stream_input_tokens: `0`
+- Agent CLI claude_stream_output_tokens: `0`
+- Agent CLI claude_stream_cache_creation_input_tokens: `0`
+- Agent CLI claude_stream_cache_read_input_tokens: `0`
+- Agent CLI claude_stream_assistant_events: `237`
+- Experience updates: none
+Final Result: Fail

@@ -1,0 +1,11 @@
+The run-proof flow is blocked before manual proof work. `symexec` succeeded once, but the required compile sequence fails at [p089_encrypt_goal.v](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/proof_20260626_0400128561_p089_encrypt/p089_encrypt_goal.v:37) with:
+
+```text
+Error: Expects a single character or a three-digit ASCII code.
+```
+
+The relevant upstream cause is in the staged dependency [p089_encrypt.v](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/proof_20260626_0400128561_p089_encrypt/deps/p089_encrypt.v:17), which exports `char_scope`; the generated goal then parses identifiers like `"out"` under character notation and stops before any witness proof can be compiled. Under your constraints I could not edit `deps/`, `goal.v`, or the staged C, so `p089_encrypt_proof_manual.v` was left unchanged.
+
+I recorded the blocker and result in [issues.md](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/proof_20260626_0400128561_p089_encrypt/logs/issues.md:1) and [metrics.md](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/proof_20260626_0400128561_p089_encrypt/logs/metrics.md:1).
+
+Final Result: Fail

@@ -1,0 +1,57 @@
+{
+  "ok": false,
+  "workspace": "/home/yangfp/CAV/C/CAV/output/verify_20260619_20112517458_p043_pairs_sum_to_zero",
+  "case": "p043_pairs_sum_to_zero",
+  "inputs": {
+    "input_c": "/home/yangfp/CAV/C/CAV/input/humaneval/p043_pairs_sum_to_zero.c",
+    "input_v": "/home/yangfp/CAV/C/CAV/input/humaneval/p043_pairs_sum_to_zero.v",
+    "annotated_c": "/home/yangfp/CAV/C/CAV/annotated/verify_20260619_20112517458_p043_pairs_sum_to_zero.c"
+  },
+  "summary": {
+    "findings": 3,
+    "errors": 2,
+    "warnings": 1,
+    "groups": {
+      "import_review": 1,
+      "source_integrity": 2
+    },
+    "categories": {
+      "contract_weakening": 1,
+      "executable_c_changed": 1,
+      "forbidden_import": 1
+    },
+    "ok": false
+  },
+  "findings": [
+    {
+      "case": "p043_pairs_sum_to_zero",
+      "group": "source_integrity",
+      "category": "contract_weakening",
+      "severity": "error",
+      "file": "verified",
+      "line": 0,
+      "snippet": "With input_l Require 0 <= l_size && l_size < INT_MAX && Zlength(input_l) == l_size && problem_43_pre(input_l) && pair_sum_int_range(input_l, l_size) && IntArray::full(l, l_size, input_l) Ensure ((__return != 0) && problem_43_spec(input_l, true) || (__return == 0) && problem_43_spec(input_l, false)) && IntArray::full(l, l_size, input_l)",
+      "message": "Verified file's contract (With/Require/Ensure) differs from the original. Annotations may add Inv/Assert/which-implies but must not alter the contract. original_specs=1 verified_specs=1"
+    },
+    {
+      "case": "p043_pairs_sum_to_zero",
+      "group": "source_integrity",
+      "category": "executable_c_changed",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/C/CAV/annotated/verify_20260619_20112517458_p043_pairs_sum_to_zero.c",
+      "line": 0,
+      "snippet": "",
+      "message": "Verified C changes executable code after removing comments/QCP annotations."
+    },
+    {
+      "case": "p043_pairs_sum_to_zero",
+      "group": "import_review",
+      "category": "forbidden_import",
+      "severity": "warning",
+      "file": "/home/yangfp/CAV/C/CAV/output/verify_20260619_20112517458_p043_pairs_sum_to_zero/coq/generated/p043_pairs_sum_to_zero_proof_manual.v",
+      "line": 21,
+      "snippet": "Require Import p043_pairs_sum_to_zero.",
+      "message": "Import `p043_pairs_sum_to_zero` is outside the known QCP/Coq library set; confirm it is not used to smuggle in an assumption."
+    }
+  ]
+}

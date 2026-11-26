@@ -1,0 +1,11 @@
+{
+  "status": "eval_gate_failed",
+  "name": "p072_will_it_fly",
+  "workspaces": [
+    "/home/yangfp/CAV/C/CAV/pipeline_results/codex/gpt-5.4/medium/contract_20260610_014649c_p072_will_it_fly",
+    "/home/yangfp/CAV/C/CAV/pipeline_results/codex/gpt-5.4/medium/eval_20260610_014649e_p072_will_it_fly"
+  ],
+  "generated_input": "/home/yangfp/CAV/C/CAV/mid/humaneval/p072_will_it_fly.c",
+  "generated_input_dir": "/home/yangfp/CAV/C/CAV/mid/humaneval",
+  "generated_input_cleanup": "deleted /home/yangfp/CAV/C/CAV/mid/humaneval/p072_will_it_fly.c, /home/yangfp/CAV/C/CAV/mid/humaneval/p072_will_it_fly.v"
+}

@@ -1,0 +1,28 @@
+[codex-ark-6-glm] START p104_unique_digits ts=20260722_03484031899
+[verify] workspace=/home/yangfp/CAV/main/CAV-bench/output/verify_20260722_03484031899_p104_unique_digits
+[verify] input_c=/home/yangfp/CAV/main/CAV-bench/input/humaneval/p104_unique_digits.c
+[verify] function_name=p104_unique_digits
+[verify] input_v=/home/yangfp/CAV/main/CAV-bench/input/humaneval/p104_unique_digits.v
+[verify] annotated_c=/home/yangfp/CAV/main/CAV-bench/annotated/verify_20260722_03484031899_p104_unique_digits.c
+[verify] qcp_agent_c=/home/yangfp/CAV/main/CAV-bench/QualifiedCProgramming/QCP_examples/CAV/verify_20260722_03484031899_p104_unique_digits/verify_20260722_03484031899_p104_unique_digits.c
+[verify] agent=codex
+[verify] model=glm-5.2
+[verify] reasoning_effort=api
+[verify] reasoning_effort_supported=False
+[verify] claude_effort_supported=False
+[verify] agent_exec_start attempt=1 round_timeout_seconds=5399 total_budget_seconds=5400
+[verify] codex_reasoning_effort_mode=config value=api
+[verify] agent_exec_timeout attempt=1 detail=external agent run exceeded remaining timeout budget of 5399 seconds
+[verify] deps_spec_integrity=passed
+[verify] agent_exec_failed attempt=1 exit_code=124
+[verify] annotated_collection=collected QCP annotated C: /home/yangfp/CAV/main/CAV-bench/annotated/verify_20260722_03484031899_p104_unique_digits.c <- /home/yangfp/CAV/main/CAV-bench/QualifiedCProgramming/QCP_examples/CAV/verify_20260722_03484031899_p104_unique_digits/verify_20260722_03484031899_p104_unique_digits.c
+[verify] log_collection count=0
+[verify] artifact_collection count=4
+[verify] agent_exec_budget_exhausted_after_attempt
+[verify] cleaned_compile_artifacts count=0
+[verify] stdout_jsonl=/home/yangfp/CAV/main/CAV-bench/output/verify_20260722_03484031899_p104_unique_digits/logs/agent_stdout_20260722_034840.jsonl
+[verify] stdout_timeline=/home/yangfp/CAV/main/CAV-bench/output/verify_20260722_03484031899_p104_unique_digits/logs/agent_stdout_20260722_034840.jsonl.timeline.tsv
+[verify] stderr_log=/home/yangfp/CAV/main/CAV-bench/output/verify_20260722_03484031899_p104_unique_digits/logs/agent_stderr_20260722_034840.log
+[verify] last_message=/home/yangfp/CAV/main/CAV-bench/output/verify_20260722_03484031899_p104_unique_digits/logs/agent_last_message_20260722_034840.txt
+/home/yangfp/CAV/main/CAV-bench/output/verify_20260722_03484031899_p104_unique_digits
+[codex-ark-6-glm] RUN_DONE p104_unique_digits rc=124 workspace=output/verify_20260722_03484031899_p104_unique_digits

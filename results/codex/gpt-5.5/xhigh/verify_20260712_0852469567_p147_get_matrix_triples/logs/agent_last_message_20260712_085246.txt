@@ -1,0 +1,12 @@
+Final Result: Fail
+
+The case is blocked before annotation/proof work: the required dependency compile command fails on the read-only staged spec file:
+
+`deps/p147_get_matrix_triples.v`: `Lexer: Unterminated comment` at EOF.
+
+Because the prompt forbids editing `deps/`, no annotation or proof change can make the required final-check sequence pass. I recorded this in:
+
+- [issues.md](/home/yangfp/CAV/DLC/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260712_0852469567_p147_get_matrix_triples/logs/issues.md:1)
+- [metrics.md](/home/yangfp/CAV/DLC/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260712_0852469567_p147_get_matrix_triples/logs/metrics.md:1)
+
+No C or proof files were modified.

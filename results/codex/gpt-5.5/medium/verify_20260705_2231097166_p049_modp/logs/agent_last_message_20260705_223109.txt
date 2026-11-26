@@ -1,0 +1,14 @@
+Final Result: Success
+
+Completed the case in the active QCP mirror.
+
+Changed:
+- Updated C annotation import from `coins_49` to `p049_modp`.
+- Filled all manual proofs in `p049_modp_proof_manual.v`.
+- Wrote `logs/issues.md` and `logs/metrics.md`.
+
+Verified:
+- Symexec passed.
+- Dependency-ordered `coqc` passed for `deps/p049_modp.v`, goal, proof_auto, proof_manual, and goal_check.
+- Manual proof scan found no `Admitted`, `Abort`, extra `Axiom`, or forbidden lemma usage.
+- Removed case `.tmp`, `.aux`, and Coq build artifacts. Only busy sandbox mount dirs under `logs/.tmp` could not be removed.

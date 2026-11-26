@@ -1,0 +1,27 @@
+[codex-55-medium] START p073_smallest_change ts=20260620_09365121328
+[verify] workspace=/home/yangfp/CAV/C/CAV/output/verify_20260620_09365121328_p073_smallest_change
+[verify] input_c=/home/yangfp/CAV/C/CAV/input/humaneval/p073_smallest_change.c
+[verify] function_name=p073_smallest_change
+[verify] input_v=/home/yangfp/CAV/C/CAV/input/humaneval/p073_smallest_change.v
+[verify] annotated_c=/home/yangfp/CAV/C/CAV/annotated/verify_20260620_09365121328_p073_smallest_change.c
+[verify] qcp_agent_c=/home/yangfp/CAV/C/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260620_09365121328_p073_smallest_change/verify_20260620_09365121328_p073_smallest_change.c
+[verify] agent=codex
+[verify] model=gpt-5.5
+[verify] reasoning_effort=medium
+[verify] reasoning_effort_supported=False
+[verify] claude_effort_supported=False
+[verify] agent_exec_start attempt=1 round_timeout_seconds=5399 total_budget_seconds=5400
+[verify] codex_reasoning_effort_mode=config value=medium
+[verify] deps_spec_integrity=passed
+[verify] agent_exec_completed attempt=1 exit_code=0
+[verify] annotated_collection=collected QCP annotated C: /home/yangfp/CAV/C/CAV/annotated/verify_20260620_09365121328_p073_smallest_change.c <- /home/yangfp/CAV/C/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260620_09365121328_p073_smallest_change/verify_20260620_09365121328_p073_smallest_change.c
+[verify] log_collection count=2
+[verify] artifact_collection count=4
+[verify] verify_completed=verify_audit_success:/home/yangfp/CAV/C/CAV/output/verify_20260620_09365121328_p073_smallest_change/logs/verify_audit.json;audit_check_success:/home/yangfp/CAV/C/CAV/output/verify_20260620_09365121328_p073_smallest_change/logs/audit_check_coqc.log
+[verify] cleaned_compile_artifacts count=0
+[verify] stdout_jsonl=/home/yangfp/CAV/C/CAV/output/verify_20260620_09365121328_p073_smallest_change/logs/agent_stdout_20260620_093652.jsonl
+[verify] stdout_timeline=/home/yangfp/CAV/C/CAV/output/verify_20260620_09365121328_p073_smallest_change/logs/agent_stdout_20260620_093652.jsonl.timeline.tsv
+[verify] stderr_log=/home/yangfp/CAV/C/CAV/output/verify_20260620_09365121328_p073_smallest_change/logs/agent_stderr_20260620_093652.log
+[verify] last_message=/home/yangfp/CAV/C/CAV/output/verify_20260620_09365121328_p073_smallest_change/logs/agent_last_message_20260620_093652.txt
+/home/yangfp/CAV/C/CAV/output/verify_20260620_09365121328_p073_smallest_change
+[codex-55-medium] RUN_DONE p073_smallest_change rc=0 workspace=output/verify_20260620_09365121328_p073_smallest_change

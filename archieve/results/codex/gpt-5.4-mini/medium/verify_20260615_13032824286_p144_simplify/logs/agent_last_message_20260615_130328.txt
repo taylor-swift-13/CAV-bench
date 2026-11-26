@@ -1,0 +1,16 @@
+Blocked on manual VC alignment for `p144_simplify_proof_manual.v`.
+
+What is done:
+- Annotation/symexec completed and regenerated successfully.
+- `p144_simplify_proof_manual.v` has working proofs for earlier witnesses, but the later right-side witnesses still have an inconsistent hypothesis-slot mapping between the current generated VC and the manual proof I was writing.
+- The current failing point is around witnesses `9` and `18`, where the manual proof’s `fraction_values_safe` hypothesis index does not line up consistently with the compiled goal context.
+
+What I verified:
+- `symexec` completes successfully on the current annotated C file.
+- `coqc` for `string_bridge.v`, `p144_simplify.v`, `p144_simplify_goal.v`, and `p144_simplify_proof_manual.v` reached later-stage witness proofs.
+- `goal_check` now advances to later missing witnesses instead of failing immediately, which confirms the earlier proofs are integrating.
+
+Current blocker:
+- The proof contexts for the later witnesses are not stabilizing under the current generated VC, so I can’t finish a sound, non-`Admitted` manual file in this turn without risking a bad proof.
+
+If you want, I can continue by isolating the remaining witness proofs one-by-one in scratch and reconciling the exact hypothesis numbering before touching the manual file again.

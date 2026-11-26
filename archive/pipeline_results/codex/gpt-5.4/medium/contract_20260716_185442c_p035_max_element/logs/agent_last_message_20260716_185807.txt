@@ -1,0 +1,3 @@
+已按这次 retry 的要求把 contract 收回到纯函数级 `Require/Ensure`，去掉了导致 wellformed gate 报错的 `fp32` 量化比较。现在的中间产物在 [p035_max_element.c](/home/yangfp/CAV/2.0.4/CAV-bench/mid/humaneval/p035_max_element.c:1) 中只保留了 bare include、数组资源、空输入哨兵行为，以及“非空时返回哨兵或某个输入元素”的类型安全后置条件；没有 `Inv`、`Assert`、`which implies` 或 `where`。 companion `.v` 仍不存在。
+
+日志也同步更新了，在 [issues.md](/home/yangfp/CAV/2.0.4/CAV-bench/pipeline_results/codex/gpt-5.4/medium/contract_20260716_185442c_p035_max_element/logs/issues.md:1) 和 [metrics.md](/home/yangfp/CAV/2.0.4/CAV-bench/pipeline_results/codex/gpt-5.4/medium/contract_20260716_185442c_p035_max_element/logs/metrics.md:1) 里记录了两点：一是原实现本身因为 `-10000` 哨兵并不等于题意上的“最大元素”；二是本地环境里没有 `check_spec_wellformed`、`qcp` 或 `symexec` 可执行入口，所以我不能在这里复跑同一 wellformed gate，只能完成静态修复并把限制如实写入日志。

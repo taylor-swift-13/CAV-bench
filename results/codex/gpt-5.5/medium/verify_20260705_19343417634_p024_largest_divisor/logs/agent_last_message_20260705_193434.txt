@@ -1,0 +1,18 @@
+Implemented and verified the case in the active QCP mirror.
+
+Changed:
+- Added case support wrappers and proved helper lemmas in `SeparationLogic/examples/CAV/verify_20260705_19343417634_p024_largest_divisor/coins_24.v`
+- Replaced all manual `Admitted` proofs in `p024_largest_divisor_proof_manual.v`
+- Updated the C annotation import to the active case support module
+- Wrote `logs/issues.md` and `logs/metrics.md`
+
+Verified:
+- `symexec` reached file end
+- `coqc` passed for dep, support lib, goal, proof_auto, proof_manual, and goal_check
+- No `Admitted` / extra `Axiom` in hand-written files
+- Forbidden lemma scan had no hits
+- Temporary `.tmp` / `.aux` cleanup performed as final filesystem action
+
+`qcp-mcp` was unavailable to the annotation subagent, but formal QCP `symexec` and the full Rocq final-check sequence passed.
+
+Final Result: Success

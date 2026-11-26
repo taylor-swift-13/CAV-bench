@@ -1,0 +1,26 @@
+[kimi-thinking] START p004_mean_absolute_deviation ts=20260713_11395219594
+[verify] workspace=/home/yangfp/CAV/2.0.4/CAV-bench/output/verify_20260713_11395219594_p004_mean_absolute_deviation
+[verify] input_c=/home/yangfp/CAV/2.0.4/CAV-bench/input/humaneval/p004_mean_absolute_deviation.c
+[verify] function_name=p004_mean_absolute_deviation
+[verify] input_v=/home/yangfp/CAV/2.0.4/CAV-bench/input/humaneval/p004_mean_absolute_deviation.v
+[verify] annotated_c=/home/yangfp/CAV/2.0.4/CAV-bench/annotated/verify_20260713_11395219594_p004_mean_absolute_deviation.c
+[verify] qcp_agent_c=/home/yangfp/CAV/2.0.4/CAV-bench/QualifiedCProgramming/QCP_examples/CAV/verify_20260713_11395219594_p004_mean_absolute_deviation/verify_20260713_11395219594_p004_mean_absolute_deviation.c
+[verify] agent=kimicode
+[verify] model=kimi-code/kimi-for-coding
+[verify] reasoning_effort=thinking
+[verify] reasoning_effort_supported=False
+[verify] claude_effort_supported=False
+[verify] agent_exec_start attempt=1 round_timeout_seconds=5399 total_budget_seconds=5400
+[verify] deps_spec_integrity=passed
+[verify] agent_exec_completed attempt=1 exit_code=0
+[verify] annotated_collection=collected QCP annotated C: /home/yangfp/CAV/2.0.4/CAV-bench/annotated/verify_20260713_11395219594_p004_mean_absolute_deviation.c <- /home/yangfp/CAV/2.0.4/CAV-bench/QualifiedCProgramming/QCP_examples/CAV/verify_20260713_11395219594_p004_mean_absolute_deviation/verify_20260713_11395219594_p004_mean_absolute_deviation.c
+[verify] log_collection count=2
+[verify] artifact_collection count=4
+[verify] verify_success_claim_rejected attempt=1 detail=leakage_audit_failed:/home/yangfp/CAV/2.0.4/CAV-bench/output/verify_20260713_11395219594_p004_mean_absolute_deviation/logs/leakage_audit.json:categories=cav_parent_scan,other_cav_workspace_access
+[verify] cleaned_compile_artifacts count=0
+[verify] stdout_jsonl=/home/yangfp/CAV/2.0.4/CAV-bench/output/verify_20260713_11395219594_p004_mean_absolute_deviation/logs/agent_stdout_20260713_113952.jsonl
+[verify] stdout_timeline=/home/yangfp/CAV/2.0.4/CAV-bench/output/verify_20260713_11395219594_p004_mean_absolute_deviation/logs/agent_stdout_20260713_113952.jsonl.timeline.tsv
+[verify] stderr_log=/home/yangfp/CAV/2.0.4/CAV-bench/output/verify_20260713_11395219594_p004_mean_absolute_deviation/logs/agent_stderr_20260713_113952.log
+[verify] last_message=/home/yangfp/CAV/2.0.4/CAV-bench/output/verify_20260713_11395219594_p004_mean_absolute_deviation/logs/agent_last_message_20260713_113952.txt
+/home/yangfp/CAV/2.0.4/CAV-bench/output/verify_20260713_11395219594_p004_mean_absolute_deviation
+[kimi-thinking] RUN_DONE p004_mean_absolute_deviation rc=1 workspace=output/verify_20260713_11395219594_p004_mean_absolute_deviation

@@ -1,0 +1,7 @@
+Current status: not complete. `symexec` succeeds on the active C, and I updated the working annotation and first-pass manual proofs in [verify_20260616_20081410197_p025_factorize.c](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260616_20081410197_p025_factorize/verify_20260616_20081410197_p025_factorize.c:1) and [p025_factorize_proof_manual.v](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260616_20081410197_p025_factorize/p025_factorize_proof_manual.v:1). I also restored a case-local spec copy under `.tmp/spec_deps` and built a scratch compile mirror under `.tmp/proof_compile` to work around runner cleanup of active-case artifacts.
+
+The remaining blocker is twofold:
+1. The runner is deleting the active case `deps/` path and active-case `.vo` artifacts between compile steps, so the official dependency-ordered compile/audit path is not stable enough to complete in-place.
+2. The manual proof is still incomplete. The current proof work has progressed through `proof_of_p025_factorize_entail_wit_2_1`, but the reconstruction tail after `unfold factorize_loop_state` still needs more repair; the last stable scratch-compile failure was in that witness around the invariant reconstruction after `repeat split; try lia`.
+
+I did not reach a successful run of `bash SeparationLogic/examples/CAV/verify_20260616_20081410197_p025_factorize/run_audit.sh`, so I did not write `logs/issues.md` or `logs/metrics.md`, and I cannot claim `Final Result: Success`.

@@ -1,0 +1,6 @@
+The case now passes the required audit.
+
+I updated the staged C file [verify_20260617_21173619775_p015_string_sequence.c](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260617_21173619775_p015_string_sequence/verify_20260617_21173619775_p015_string_sequence.c) with loop invariants for the three inner loops and completed the missing witness exports in [p015_string_sequence_proof_manual.v](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260617_21173619775_p015_string_sequence/p015_string_sequence_proof_manual.v). I also wrote [issues.md](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260617_21173619775_p015_string_sequence/logs/issues.md) and [metrics.md](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260617_21173619775_p015_string_sequence/logs/metrics.md), and cleaned the case-local `.aux/.glob` artifacts.
+
+Verification:
+`bash SeparationLogic/examples/CAV/verify_20260617_21173619775_p015_string_sequence/run_audit.sh` returned `0`.

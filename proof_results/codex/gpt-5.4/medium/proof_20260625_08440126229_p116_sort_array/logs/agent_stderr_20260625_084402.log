@@ -1,0 +1,3 @@
+2026-06-25T00:46:17.653831Z ERROR codex_core::tools::router: error=write_stdin failed: Unknown process id 44672
+2026-06-25T00:50:08.882235Z ERROR codex_models_manager::manager: failed to refresh available models: timeout waiting for child process to exit
+2026-06-25T00:53:13.916728Z ERROR codex_models_manager::manager: failed to refresh available models: timeout waiting for child process to exit

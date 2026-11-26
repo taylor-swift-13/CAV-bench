@@ -27,6 +27,9 @@ Local Open Scope list_scope.
 
 (* Proof helpers moved from p033_sort_third.v so public contract files expose definitions only. *)
 
+Require Import gt_qcp210_compat.
+Ltac pre_process ::= gt_pre_process.
+
 Lemma third_count_0 :
   third_count 0 = 0.
 Proof.
@@ -670,4 +673,10 @@ Proof.
     + assumption.
   - rewrite sort_third_output_prefix_Zlength by lia.
     lia.
+Qed.
+
+Lemma proof_of_p033_sort_third_entail_wit_4 : p033_sort_third_entail_wit_4.
+Proof.
+  pre_process.
+  let rec finish fuel := first [ solve [entailer!; eauto] | lazymatch fuel with S ?next => multimatch goal with witness : ?T |- _ |-- @exp ?T ?P => Exists witness; finish next end end ] in timeout 12 (finish constr:(6%nat)).
 Qed.

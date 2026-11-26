@@ -1,0 +1,11 @@
+Blocked by the staged QCP environment, not by the proof.
+
+I added the active C annotation in [verify_20260713_11211926252_p060_sum_to_n.c](/home/yangfp/CAV/2.0.4/CAV-bench/QualifiedCProgramming/QCP_examples/CAV/verify_20260713_11211926252_p060_sum_to_n/verify_20260713_11211926252_p060_sum_to_n.c:9), preserving the function body. Coq 8.20.1 is present, and the staged dependency `deps/p060_sum_to_n.v` compiles.
+
+The required exact command fails because `linux-binary/symexec` is missing:
+
+```text
+/bin/bash: line 1: linux-binary/symexec: No such file or directory
+```
+
+I wrote the blocker details to [issues.md](/home/yangfp/CAV/2.0.4/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260713_11211926252_p060_sum_to_n/logs/issues.md:1) and [metrics.md](/home/yangfp/CAV/2.0.4/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260713_11211926252_p060_sum_to_n/logs/metrics.md:1). I did not mark `Final Result: Success`, and this is not a `contract_program_mismatch_blocker`.

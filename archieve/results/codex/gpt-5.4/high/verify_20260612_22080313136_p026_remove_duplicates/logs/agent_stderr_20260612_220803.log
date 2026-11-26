@@ -1,0 +1,25 @@
+2026-06-12T14:26:52.938763Z ERROR codex_core::tools::router: error=apply_patch verification failed: Failed to find expected lines in /home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260612_22080313136_p026_remove_duplicates/p026_remove_duplicates_proof_manual.v:
+Proof.
+  pre_process.
+  left.
+  repeat (split_pure_spatial || split_pures).
+  - cancel (IntArray.seg a_pre 0 n_pre l).
+  - dump_pre_spatial.
+    discriminate.
+  - dump_pre_spatial.
+    unfold list_contains.
+    apply Znth_In.
+    lia.
+  - dump_pre_spatial. exact H3.
+Qed.
+2026-06-12T14:37:04.846838Z ERROR codex_core::tools::router: error=apply_patch verification failed: Failed to find expected lines in /home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260612_22080313136_p026_remove_duplicates/p026_remove_duplicates_proof_manual.v:
+      2: {
+        replace (i - 0) with i in H by lia.
+        exact H.
+      }
+      apply in_or_app.
+      right.
+      simpl.
+      auto.
+    + split; [exact H3 | exact H7].
+Qed.

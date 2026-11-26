@@ -1,0 +1,12 @@
+已按 retry 2 修复 contract。
+
+`../mid/humaneval/p071_triangle_area.c` 现在只保留函数级 `Require` / `Ensure`，去掉了会触发 wellformed gate 失败的 `Import Coq` / `Extern Coq` / `R` 类型声明。`he_external_pow` 和 `p071_triangle_area` 的语义都直接内联到 C contract 里，因此不再需要 companion `.v`，我已删除 `../mid/humaneval/p071_triangle_area.v`。
+
+我也更新了 `../output/contract_20260716_173231c_p071_triangle_area/logs/issues.md` 和 `../output/contract_20260716_173231c_p071_triangle_area/logs/metrics.md`，记录了这次失败根因、修复方式，以及题面“round to 2 decimal points”和给定实现实际未做 rounding 的不一致。
+
+本地自检已确认：
+- 目标 C 中没有 verify-stage `Inv` / `Assert` / `which implies` / `where`
+- 只保留裸 include `#include "verification_stdlib.h"`
+- 日志里的本次正式记录不再含绝对路径
+
+官方 gate 我这边仍无法直接重跑，因为当前环境里 `check_spec_wellformed` / `symexec` / `qcp` / `symexec_with_strategy` 都不在 `PATH`。

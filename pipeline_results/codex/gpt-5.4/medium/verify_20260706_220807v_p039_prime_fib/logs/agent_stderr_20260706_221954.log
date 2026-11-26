@@ -1,0 +1,11 @@
+2026-07-06T14:33:09.008355Z ERROR codex_core::tools::router: error=apply_patch verification failed: Failed to find expected lines in /home/yangfp/CAV/DLC/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260706_220807v_p039_prime_fib/p039_prime_fib_lib.v:
+Proof.
+  intros k Hk.
+  assert (k = 43 \/ 2 <= k <= 42) by lia.
+  destruct H as [-> | Hsmall].
+  - vm_compute. lia.
+  - destruct Hsmall as [Hlo Hhi].
+    replace k with (Z.of_nat (Z.to_nat k)) by (rewrite Z2Nat.id; lia).
+    vm_compute.
+Abort.
+Qed.

@@ -32,6 +32,9 @@ Local Open Scope list_scope.
 
 (* Proof helpers moved from p145_order_by_points.v so public contract files expose definitions only. *)
 
+Require Import gt_qcp210_compat.
+Ltac pre_process ::= gt_pre_process.
+
 Lemma signed_digit_tail_state_bounds : forall x t sum,
   signed_digit_tail_state x t sum ->
   0 <= t < 100000000 /\ -100 <= sum.
@@ -930,7 +933,7 @@ Proof.
   entailer!.
 Qed.
 
-Lemma proof_of_signed_digit_score_entail_wit_5_1 : signed_digit_score_entail_wit_5_1.
+Lemma proof_of_signed_digit_score_entail_wit_5_2 : signed_digit_score_entail_wit_5_2.
 Proof.
   pre_process.
   unfold Zabs in *.
@@ -952,7 +955,7 @@ Proof.
   apply signed_digit_tail_state_zero; lia.
 Qed.
 
-Lemma proof_of_signed_digit_score_entail_wit_5_2 : signed_digit_score_entail_wit_5_2.
+Lemma proof_of_signed_digit_score_entail_wit_5_3 : signed_digit_score_entail_wit_5_3.
 Proof.
   pre_process.
   unfold Zabs in *.
@@ -974,7 +977,7 @@ Proof.
   apply signed_digit_tail_state_zero; lia.
 Qed.
 
-Lemma proof_of_signed_digit_score_entail_wit_5_3 : signed_digit_score_entail_wit_5_3.
+Lemma proof_of_signed_digit_score_entail_wit_5_1 : signed_digit_score_entail_wit_5_1.
 Proof.
   pre_process.
   match goal with

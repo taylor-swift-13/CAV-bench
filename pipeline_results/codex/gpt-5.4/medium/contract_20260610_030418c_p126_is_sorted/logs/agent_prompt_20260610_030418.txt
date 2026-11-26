@@ -1,0 +1,8 @@
+Follow this skill as the complete workflow: /home/yangfp/CAV/C/CAV/skills/contract/SKILL.md
+
+Inputs:
+- Raw markdown: `/home/yangfp/CAV/C/CAV/raw/humaneval/p126_is_sorted.md`
+- Target function: `p126_is_sorted`
+- Workspace: `/home/yangfp/CAV/C/CAV/pipeline_results/codex/gpt-5.4/medium/contract_20260610_030418c_p126_is_sorted`
+- Output C: `/home/yangfp/CAV/C/CAV/mid/humaneval/p126_is_sorted.c`
+- Optional output V: `/home/yangfp/CAV/C/CAV/mid/humaneval/p126_is_sorted.v`

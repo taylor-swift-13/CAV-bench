@@ -1,0 +1,5 @@
+[codex-54-xhigh] START p152_compare ts=20260710_13194112385
+[codex-54-xhigh] RUN_DONE p152_compare rc=124 workspace=output/verify_20260710_13194112385_p152_compare
+[codex-54-xhigh] COPIED p152_compare -> /home/yangfp/CAV/C/CAV-bench/results/codex/gpt-5.4/xhigh/verify_20260710_13194112385_p152_compare
+rm: cannot remove '/home/yangfp/CAV/C/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260710_13194112385_p152_compare/logs/.tmp/codex-bwrap-synthetic-mount-targets-1000/063cebc15e007869': Directory not empty
+[codex-54-xhigh] DONE p152_compare rc=124 workspace=output/verify_20260710_13194112385_p152_compare

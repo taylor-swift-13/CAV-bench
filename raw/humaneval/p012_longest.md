@@ -13,23 +13,19 @@ strings of the same length. Return None in case the input vector is empty.
 
 ## Stub Function Specifications
 
-Contract stage must preserve these helper/external functions as explicit stubs, give each one a function contract, and implement any logical meaning with definition-only Coq in the companion `.v`. Do not use `Axiom`, `Parameter`, `Hypothesis`, `Admitted`, or proof-only assumptions for stub semantics.
+Contract stage must preserve every helper/external function called by the reference implementation as an explicit stub with a function contract. Implement logical meaning with definition-only Coq in the companion `.v`. Do not use `Axiom`, `Parameter`, `Hypothesis`, `Admitted`, or proof-only assumptions for stub semantics.
 
 ### `strlen`
 
-Coq model: represent strings as a list `l : list Z` of nonzero byte values followed by a zero terminator in memory.
+Coq model: strings are represented by `str : list Z`; memory stores `str` followed by one zero terminator via `store_string`.
 
 Contract shape:
 
 ```c
 int strlen(char *s)
-/*@ With l n
-    Require 0 <= n && n < INT_MAX &&
-            Zlength(l) == n &&
-            (forall (k: Z), (0 <= k && k < n) => Znth(k, l, 0) != 0) &&
-            CharArray::full(s, n + 1, app(l, cons(0, nil)))
-    Ensure __return == n &&
-           CharArray::full(s, n + 1, app(l, cons(0, nil)))
+/*@ With str
+    Require valid_string(str) && string_length(str) < INT_MAX && store_string(s, str)
+    Ensure __return == string_length(str) && store_string(s, str)
 */;
 ```
 

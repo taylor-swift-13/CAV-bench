@@ -1,0 +1,15 @@
+Completed the case in the active QCP mirror.
+
+Updated:
+- [annotated C](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260626_08221719964_p066_digitSum/verify_20260626_08221719964_p066_digitSum.c:57)
+- [manual proof](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260626_08221719964_p066_digitSum/p066_digitSum_proof_manual.v:24)
+- [issues.md](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260626_08221719964_p066_digitSum/logs/issues.md:1)
+- [metrics.md](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260626_08221719964_p066_digitSum/logs/metrics.md:1)
+
+Verified:
+- symexec completed successfully.
+- `coqc` passed for `string_bridge.v`, `p066_digitSum.v`, `p066_digitSum_goal.v`, `p066_digitSum_proof_auto.v`, `p066_digitSum_proof_manual.v`, and `p066_digitSum_goal_check.v`.
+- Active manual proof has no `Admitted`, no new `Axiom`, and only the six witness lemmas.
+- Case scratch and Coq byproducts were cleaned; runner-owned busy `logs/.tmp` mount was left untouched.
+
+Final Result: Success

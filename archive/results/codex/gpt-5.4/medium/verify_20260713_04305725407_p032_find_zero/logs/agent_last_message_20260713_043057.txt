@@ -1,0 +1,5 @@
+当前 case 没进入 annotation 或 proof 阶段，卡在固定 `symexec` 的解析前置条件上。按 runner 指定命令运行后，`symexec` 在 [verify_20260713_04305725407_p032_find_zero.c](/home/yangfp/CAV/2.0.4/CAV-bench/QualifiedCProgramming/QCP_examples/CAV/verify_20260713_04305725407_p032_find_zero/verify_20260713_04305725407_p032_find_zero.c:1) 第 1 行报错：`unexpected PT_LESS, expecting PT_STRINGLIT`。也就是说，当前保留的 `#include <...>` 形式不被这套 QCP 解析器接受。
+
+这个 blocker 不能在不破坏 runner 审计的前提下修复，因为 [run_audit.sh](/home/yangfp/CAV/2.0.4/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260713_04305725407_p032_find_zero/run_audit.sh:1) 明确要求 executable token stream 保持和当前源文件一致；而让 parser 接受的直接修法就是把 angle-bracket include 改成 string-literal include，这会触发审计失败。证据和结论已写入 [issues.md](/home/yangfp/CAV/2.0.4/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260713_04305725407_p032_find_zero/logs/issues.md:1) 和 [metrics.md](/home/yangfp/CAV/2.0.4/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260713_04305725407_p032_find_zero/logs/metrics.md:1)。
+
+Final Result: Fail

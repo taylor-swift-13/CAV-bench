@@ -1,0 +1,7 @@
+$ coqc /home/yangfp/CAV/C/CAV/mid/humaneval/p027_filp_case.v
+rc=0
+
+# stdout
+
+# stderr
+

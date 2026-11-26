@@ -1,0 +1,17 @@
+[codex-54-medium] START_PROOF_ONLY p007_filter_by_substring ts=20260629_2017005260 annotated=/home/yangfp/CAV/DLC/CAV/annotated_input/humaneval/p007_filter_by_substring.c
+[proof] workspace=/home/yangfp/CAV/DLC/CAV/output/proof_20260629_2017005260_p007_filter_by_substring
+[proof] input_c=/home/yangfp/CAV/DLC/CAV/annotated_input/humaneval/p007_filter_by_substring.c
+[proof] annotated_input_c=/home/yangfp/CAV/DLC/CAV/annotated_input/humaneval/p007_filter_by_substring.c
+[proof] function_name=p007_filter_by_substring
+[proof] qcp_agent_c=/home/yangfp/CAV/DLC/CAV/QualifiedCProgramming/QCP_examples/CAV/proof_20260629_2017005260_p007_filter_by_substring/proof_20260629_2017005260_p007_filter_by_substring.c
+[proof] agent=codex
+[proof] model=gpt-5.4
+[proof] reasoning_effort=medium
+[proof] agent_exec_completed exit_code=0
+[proof] annotated_collection=collected QCP annotated C: /home/yangfp/CAV/DLC/CAV/annotated/proof_20260629_2017005260_p007_filter_by_substring.c <- /home/yangfp/CAV/DLC/CAV/QualifiedCProgramming/QCP_examples/CAV/proof_20260629_2017005260_p007_filter_by_substring/proof_20260629_2017005260_p007_filter_by_substring.c
+[proof] log_collection count=2
+[proof] artifact_collection count=4
+[proof] proof_incomplete detail=proof_audit_failed:/home/yangfp/CAV/DLC/CAV/output/proof_20260629_2017005260_p007_filter_by_substring/logs/audit_check_coqc.log
+[proof] cleaned_compile_artifacts count=0
+/home/yangfp/CAV/DLC/CAV/output/proof_20260629_2017005260_p007_filter_by_substring
+[codex-54-medium] RUN_DONE p007_filter_by_substring rc=1 workspace=output/proof_20260629_2017005260_p007_filter_by_substring

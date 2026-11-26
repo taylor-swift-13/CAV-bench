@@ -1,0 +1,15 @@
+Blocked on the manual proof, not on the audit.
+
+What’s done:
+- Regenerated the case after restoring the stronger loop invariant with `sp_inv`.
+- `run_audit.sh` now returns `0`.
+- The generated `goal.v` / `goal_check.v` are in sync with the current C annotation.
+
+What remains:
+- `p076_is_simple_power_proof_manual.v` is still not finished.
+- The remaining proof obligations are the `entail_wit_1` / `entail_wit_2` / `return_wit_*` leaves around `emp |-- ...` and `sp_inv`.
+- I did not confirm a `contract_program_mismatch_blocker`. The blocker is proof-automation / proof-shape, not a proven semantic contradiction.
+
+If you want, I can keep going and either:
+1. finish the manual proof using a more aggressive entailment tactic path, or
+2. isolate the exact leaf that needs a stronger annotation and return to annotation repair.

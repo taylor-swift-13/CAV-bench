@@ -1,0 +1,12 @@
+Current status is not runner-ready.
+
+I completed the annotation/symexec phase in the active QCP mirror:
+- [`verify_20260618_21275013577_p145_order_by_points.c`](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260618_21275013577_p145_order_by_points/verify_20260618_21275013577_p145_order_by_points.c) now has loop invariants for `signed_digit_score`, the copy loop, and the bubble-sort loops.
+- `symexec` now succeeds and regenerates:
+  [`p145_order_by_points_goal.v`](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260618_21275013577_p145_order_by_points/p145_order_by_points_goal.v),
+  [`p145_order_by_points_proof_auto.v`](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260618_21275013577_p145_order_by_points/p145_order_by_points_proof_auto.v),
+  [`p145_order_by_points_proof_manual.v`](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260618_21275013577_p145_order_by_points/p145_order_by_points_proof_manual.v),
+  [`p145_order_by_points_goal_check.v`](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260618_21275013577_p145_order_by_points/p145_order_by_points_goal_check.v).
+- I also strengthened the loop invariants with `order_by_points_int_range(input_l)` so the regenerated manual VCs keep the element-range fact needed for `signed_digit_score(nums[i])`.
+
+What is still blocked is the manual proof phase. `goal`, `proof_auto`, and `proof_manual` compile only while `proof_manual.v` still contains unresolved `Admitted`; after starting to replace them with real proofs, compilation is still failing in the first `signed_digit_score` safety witnesses. So I did not write `logs/issues.md`, `logs/metrics.md`, or any `Final Result:` line, because the case is not yet in an acceptable final state.

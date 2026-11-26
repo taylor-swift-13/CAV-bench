@@ -1,0 +1,44 @@
+{
+  "ok": true,
+  "workspace": "/home/yangfp/CAV/C/CAV/output/verify_20260626_05531312196_p064_vowels_count",
+  "case": "p064_vowels_count",
+  "inputs": {
+    "input_c": "/home/yangfp/CAV/C/CAV/input/humaneval/p064_vowels_count.c",
+    "input_v": "/home/yangfp/CAV/C/CAV/input/humaneval/p064_vowels_count.v",
+    "annotated_c": "/home/yangfp/CAV/C/CAV/annotated/verify_20260626_05531312196_p064_vowels_count.c"
+  },
+  "summary": {
+    "findings": 2,
+    "errors": 0,
+    "warnings": 2,
+    "groups": {
+      "import_review": 2
+    },
+    "categories": {
+      "forbidden_import": 2
+    },
+    "ok": true
+  },
+  "findings": [
+    {
+      "case": "p064_vowels_count",
+      "group": "import_review",
+      "category": "forbidden_import",
+      "severity": "warning",
+      "file": "/home/yangfp/CAV/C/CAV/output/verify_20260626_05531312196_p064_vowels_count/coq/generated/p064_vowels_count_proof_manual.v",
+      "line": 20,
+      "snippet": "Require Import string_bridge.",
+      "message": "Import `string_bridge` is outside the known QCP/Coq library set; confirm it is not used to smuggle in an assumption."
+    },
+    {
+      "case": "p064_vowels_count",
+      "group": "import_review",
+      "category": "forbidden_import",
+      "severity": "warning",
+      "file": "/home/yangfp/CAV/C/CAV/output/verify_20260626_05531312196_p064_vowels_count/coq/generated/p064_vowels_count_proof_manual.v",
+      "line": 21,
+      "snippet": "Require Import p064_vowels_count.",
+      "message": "Import `p064_vowels_count` is outside the known QCP/Coq library set; confirm it is not used to smuggle in an assumption."
+    }
+  ]
+}

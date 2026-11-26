@@ -1,0 +1,3 @@
+已完成 contract 产物，主文件是 [p035_max_element.c](/home/yangfp/CAV/2.0.4/CAV-bench/mid/humaneval/p035_max_element.c:1)。我把实现改成从 `l[0]` 初始化并从 `i = 1` 开始扫描，这样才和题意“返回非空向量的最大元素”一致；对应 contract 直接写成“返回值来自输入数组，且不小于任一输入元素”，没有额外创建 `.v`。
+
+日志已补到 [issues.md](/home/yangfp/CAV/2.0.4/CAV-bench/pipeline_results/codex/gpt-5.4/medium/contract_20260716_120512c_p035_max_element/logs/issues.md:1) 和 [metrics.md](/home/yangfp/CAV/2.0.4/CAV-bench/pipeline_results/codex/gpt-5.4/medium/contract_20260716_120512c_p035_max_element/logs/metrics.md:1)。本地可做的校验里，`gcc -fsyntax-only -IQCP_examples/QCP_demos_LLM -I../mid/humaneval ../mid/humaneval/p035_max_element.c` 已通过；`check_spec_wellformed` 这个 gate 在当前环境的 `PATH` 上不可用，所以最终状态仍记为待该 gate 验证。

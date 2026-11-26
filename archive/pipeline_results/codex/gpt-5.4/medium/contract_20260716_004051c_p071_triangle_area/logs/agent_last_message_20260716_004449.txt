@@ -1,0 +1,8 @@
+Updated the contract to remove the retry blocker in [p071_triangle_area.c](../mid/humaneval/p071_triangle_area.c): the invalid-triangle branch and postcondition now use floating-point `-1.0` instead of the integer literal `-1`, which is the direct fix for the reported `fp32` vs `Z` unification failure. I also synced the workspace copy at [p071_triangle_area.c](../output/contract_20260716_004051c_p071_triangle_area/input/p071_triangle_area.c) and refreshed [issues.md](../output/contract_20260716_004051c_p071_triangle_area/logs/issues.md) and [metrics.md](../output/contract_20260716_004051c_p071_triangle_area/logs/metrics.md) to reflect the retry and the exact docs/examples read.
+
+Verification I could run from this shell:
+- `coqc ../mid/humaneval/p071_triangle_area.v`: passed
+- mid C contains no verify-stage `Inv`/`Assert`/`which implies`/`where` annotations
+- companion `.v` contains no `Axiom`/`Parameter`/`Hypothesis`/`Admitted`/`Abort`
+
+The exact `check_spec_wellformed` wrapper is not installed on this shell `PATH`, so I could not rerun that wrapper directly. The specific type mismatch it reported has been removed in the source.

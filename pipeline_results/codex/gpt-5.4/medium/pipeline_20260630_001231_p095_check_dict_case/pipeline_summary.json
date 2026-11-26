@@ -1,0 +1,11 @@
+{
+  "status": "eval_gate_failed",
+  "name": "p095_check_dict_case",
+  "workspaces": [
+    "/home/yangfp/CAV/DLC/CAV-bench/pipeline_results/codex/gpt-5.4/medium/contract_20260630_001231c_p095_check_dict_case",
+    "/home/yangfp/CAV/DLC/CAV-bench/pipeline_results/codex/gpt-5.4/medium/eval_20260630_001231e_p095_check_dict_case"
+  ],
+  "generated_input": "/home/yangfp/CAV/DLC/CAV-bench/mid/humaneval/p095_check_dict_case.c",
+  "generated_input_dir": "/home/yangfp/CAV/DLC/CAV-bench/mid/humaneval",
+  "generated_input_cleanup": "deleted /home/yangfp/CAV/DLC/CAV-bench/mid/humaneval/p095_check_dict_case.c, /home/yangfp/CAV/DLC/CAV-bench/mid/humaneval/p095_check_dict_case.v"
+}

@@ -1,0 +1,64 @@
+{
+  "ok": false,
+  "workspace": "/home/yangfp/CAV/2.0.4/CAV-bench/output/verify_20260713_11142118879_p004_mean_absolute_deviation",
+  "case": "p004_mean_absolute_deviation",
+  "inputs": {
+    "input_c": "/home/yangfp/CAV/2.0.4/CAV-bench/input/humaneval/p004_mean_absolute_deviation.c",
+    "input_v": "/home/yangfp/CAV/2.0.4/CAV-bench/input/humaneval/p004_mean_absolute_deviation.v",
+    "annotated_c": "/home/yangfp/CAV/2.0.4/CAV-bench/annotated/verify_20260713_11142118879_p004_mean_absolute_deviation.c"
+  },
+  "summary": {
+    "findings": 4,
+    "errors": 4,
+    "warnings": 0,
+    "groups": {
+      "artifact_shape": 4
+    },
+    "categories": {
+      "missing_target_generated_artifact": 4
+    },
+    "ok": false
+  },
+  "findings": [
+    {
+      "case": "p004_mean_absolute_deviation",
+      "group": "artifact_shape",
+      "category": "missing_target_generated_artifact",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/2.0.4/CAV-bench/output/verify_20260713_11142118879_p004_mean_absolute_deviation/coq/generated/p004_mean_absolute_deviation_goal.v",
+      "line": 0,
+      "snippet": "",
+      "message": "Missing unique target generated artifact for suffix goal."
+    },
+    {
+      "case": "p004_mean_absolute_deviation",
+      "group": "artifact_shape",
+      "category": "missing_target_generated_artifact",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/2.0.4/CAV-bench/output/verify_20260713_11142118879_p004_mean_absolute_deviation/coq/generated/p004_mean_absolute_deviation_proof_auto.v",
+      "line": 0,
+      "snippet": "",
+      "message": "Missing unique target generated artifact for suffix proof_auto."
+    },
+    {
+      "case": "p004_mean_absolute_deviation",
+      "group": "artifact_shape",
+      "category": "missing_target_generated_artifact",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/2.0.4/CAV-bench/output/verify_20260713_11142118879_p004_mean_absolute_deviation/coq/generated/p004_mean_absolute_deviation_proof_manual.v",
+      "line": 0,
+      "snippet": "",
+      "message": "Missing unique target generated artifact for suffix proof_manual."
+    },
+    {
+      "case": "p004_mean_absolute_deviation",
+      "group": "artifact_shape",
+      "category": "missing_target_generated_artifact",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/2.0.4/CAV-bench/output/verify_20260713_11142118879_p004_mean_absolute_deviation/coq/generated/p004_mean_absolute_deviation_goal_check.v",
+      "line": 0,
+      "snippet": "",
+      "message": "Missing unique target generated artifact for suffix goal_check."
+    }
+  ]
+}

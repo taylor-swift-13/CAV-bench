@@ -1,0 +1,12 @@
+Final Result: Fail
+
+Canonical symexec cannot parse the preserved original C file:
+
+`fatal error: bison: syntax error, unexpected PT_LESS, expecting PT_STRINGLIT ... c:1:9`
+
+I restored the active C file to the original executable token stream, removed stale generated `.v` files from failed attempts, and wrote the required logs:
+
+- `SeparationLogic/examples/CAV/verify_20260713_04305925483_p057_monotonic/logs/issues.md`
+- `SeparationLogic/examples/CAV/verify_20260713_04305925483_p057_monotonic/logs/metrics.md`
+
+The blocker is documented there: the runner audit requires exact original executable tokens and no function contract, but QCP rejects the original angle-bracket include before annotation/proof work can begin.

@@ -1,0 +1,12 @@
+{
+  "status": "success",
+  "name": "p026_remove_duplicates",
+  "workspaces": [
+    "/home/yangfp/CAV/C/CAV/pipeline_results/codex/gpt-5.4/medium/contract_20260611_150552c_p026_remove_duplicates",
+    "/home/yangfp/CAV/C/CAV/pipeline_results/codex/gpt-5.4/medium/eval_20260611_150552e_p026_remove_duplicates",
+    "/home/yangfp/CAV/C/CAV/pipeline_results/codex/gpt-5.4/medium/verify_20260611_150552v_p026_remove_duplicates"
+  ],
+  "generated_input": "/home/yangfp/CAV/C/CAV/mid/humaneval/p026_remove_duplicates.c",
+  "generated_input_dir": "/home/yangfp/CAV/C/CAV/mid/humaneval",
+  "generated_input_cleanup": "deleted /home/yangfp/CAV/C/CAV/mid/humaneval/p026_remove_duplicates.c, /home/yangfp/CAV/C/CAV/mid/humaneval/p026_remove_duplicates.v"
+}

@@ -1,0 +1,12 @@
+Proof stage is not complete.
+
+I ran the required single `symexec` successfully and generated:
+
+- `SeparationLogic/examples/CAV/proof_20260626_0444521313_p093_encode/p093_encode_goal.v`
+- `.../p093_encode_proof_auto.v`
+- `.../p093_encode_proof_manual.v`
+- `.../p093_encode_goal_check.v`
+
+I then started replacing the `Admitted` proofs in [p093_encode_proof_manual.v](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/proof_20260626_0444521313_p093_encode/p093_encode_proof_manual.v), but the manual proof is still failing during Coq compilation. The current failing point is in the first branch proof (`proof_of_p093_encode_entail_wit_2_1`), where the `is_vowel` boolean normalization over symbolic `Znth` terms still needs to be completed cleanly.
+
+I also found the repo has a loadpath contamination issue during final-check style compilation: bare `string_bridge` can clash with another compiled workspace under `SeparationLogic/examples/CAV/...`, so I had to narrow `-R` mappings just to continue debugging locally. I did not write `logs/issues.md` or `logs/metrics.md`, and I did not reach final-check success.

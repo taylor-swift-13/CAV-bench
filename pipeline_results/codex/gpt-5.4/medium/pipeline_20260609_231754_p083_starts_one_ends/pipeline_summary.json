@@ -1,0 +1,12 @@
+{
+  "status": "success",
+  "name": "p083_starts_one_ends",
+  "workspaces": [
+    "/home/yangfp/CAV/C/CAV/pipeline_results/codex/gpt-5.4/medium/contract_20260609_231754c_p083_starts_one_ends",
+    "/home/yangfp/CAV/C/CAV/pipeline_results/codex/gpt-5.4/medium/eval_20260609_231754e_p083_starts_one_ends",
+    "/home/yangfp/CAV/C/CAV/pipeline_results/codex/gpt-5.4/medium/verify_20260609_231754v_p083_starts_one_ends"
+  ],
+  "generated_input": "/home/yangfp/CAV/C/CAV/mid/humaneval/p083_starts_one_ends.c",
+  "generated_input_dir": "/home/yangfp/CAV/C/CAV/mid/humaneval",
+  "generated_input_cleanup": "deleted /home/yangfp/CAV/C/CAV/mid/humaneval/p083_starts_one_ends.c, /home/yangfp/CAV/C/CAV/mid/humaneval/p083_starts_one_ends.v"
+}

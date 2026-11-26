@@ -1,0 +1,4 @@
+[codex-54-xhigh] START p139_special_factorial ts=20260710_05245117147
+[codex-54-xhigh] RUN_DONE p139_special_factorial rc=0 workspace=output/verify_20260710_05245117147_p139_special_factorial
+[codex-54-xhigh] COPIED p139_special_factorial -> /home/yangfp/CAV/C/CAV-bench/results/codex/gpt-5.4/xhigh/verify_20260710_05245117147_p139_special_factorial
+[codex-54-xhigh] DONE p139_special_factorial rc=0 workspace=output/verify_20260710_05245117147_p139_special_factorial

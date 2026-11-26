@@ -1,0 +1,11 @@
+{
+  "status": "eval_gate_failed",
+  "name": "p000_has_close_elements",
+  "workspaces": [
+    "/home/yangfp/CAV/2.0.4/CAV-bench/pipeline_results/codex/gpt-5.4/medium/contract_20260718_103730c_p000_has_close_elements",
+    "/home/yangfp/CAV/2.0.4/CAV-bench/pipeline_results/codex/gpt-5.4/medium/eval_20260718_103730e_p000_has_close_elements"
+  ],
+  "generated_input": "/home/yangfp/CAV/2.0.4/CAV-bench/mid/humaneval/p000_has_close_elements.c",
+  "generated_input_dir": "/home/yangfp/CAV/2.0.4/CAV-bench/mid/humaneval",
+  "generated_input_cleanup": "deleted /home/yangfp/CAV/2.0.4/CAV-bench/mid/humaneval/p000_has_close_elements.c"
+}

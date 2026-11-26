@@ -1,0 +1,9 @@
+Final Result: Success
+
+Updated the active annotated C with loop invariants for count initialization, input scanning, and output construction. Symexec now reaches the end successfully with the exact prompt command, and `p111_histogram_proof_manual.v` is empty with no manual obligations.
+
+Wrote:
+- `logs/issues.md`
+- `logs/metrics.md`
+
+Note: local raw `coqc` checking was blocked by pre-existing/shared workspace artifacts outside the active case, so I did not modify those unrelated files.

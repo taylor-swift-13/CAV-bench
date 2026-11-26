@@ -1,0 +1,9 @@
+[audit] source integrity passed
+[audit] bash -lc cd SeparationLogic && coqc -Q examples/CAV/proof_20260625_16413721876_p134_check_if_last_char_is_a_letter/deps '' -R SeparationLogic SimpleC.SL -R unifysl Logic -R sets SetsClass -R compcert_lib compcert.lib -R auxlibs AUXLib -R examples SimpleC.EE -R StrategyLib SimpleC.StrategyLib -R Common SimpleC.Common -R fixedpoints FP -R MonadLib MonadLib -R listlib ListLib examples/CAV/proof_20260625_16413721876_p134_check_if_last_char_is_a_letter/deps/p134_check_if_last_char_is_a_letter.v
+Warning:
+Cannot open examples/CAV/proof_20260625_16413721876_p134_check_if_last_char_is_a_letter/deps
+[cannot-open-path,filesystem,default]
+Error:
+Can't find file
+./examples/CAV/proof_20260625_16413721876_p134_check_if_last_char_is_a_letter/deps/p134_check_if_last_char_is_a_letter.v
+[audit] FAIL: command failed: bash -lc cd SeparationLogic && coqc -Q examples/CAV/proof_20260625_16413721876_p134_check_if_last_char_is_a_letter/deps '' -R SeparationLogic SimpleC.SL -R unifysl Logic -R sets SetsClass -R compcert_lib compcert.lib -R auxlibs AUXLib -R examples SimpleC.EE -R StrategyLib SimpleC.StrategyLib -R Common SimpleC.Common -R fixedpoints FP -R MonadLib MonadLib -R listlib ListLib examples/CAV/proof_20260625_16413721876_p134_check_if_last_char_is_a_letter/deps/p134_check_if_last_char_is_a_letter.v

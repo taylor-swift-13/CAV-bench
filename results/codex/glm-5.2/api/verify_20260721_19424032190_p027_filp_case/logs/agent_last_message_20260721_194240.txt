@@ -1,0 +1,16 @@
+All verification checks pass. Here's a summary of what was accomplished:
+
+**Verification of `p027_filp_case.c` (character case flip) - Complete**
+
+- **Annotation**: Loop invariant with predicate-first style (`prefix_l == map(flip_char, sublist(0, i, l))`) was added by the prior model; symexec generated 7 manual VCs.
+
+- **Helper lib** (`p027_filp_case_lib.v`): Created with 9 helper lemmas including `problem_27_spec_flip` (the main spec proof that `map flip_char l` satisfies the output specification), `signed_last_nbits_eq_8`, `flip_char_nonzero`, `Znth_map`, and string/list conversion lemmas. No `Admitted` or `Axiom`.
+
+- **Manual proofs** (`p027_filp_case_proof_manual.v`): All 7 VCs proven with real proof work:
+  - `entail_wit_1` (loop init), `entail_wit_2_1`–`2_5` (loop step cases covering all character ranges), `return_wit_1` (return specification). No `Admitted`, no forbidden top-level definitions.
+
+- **Compilation**: Full dependency-ordered sequence passes: `deps → goal → proof_auto → lib → proof_manual → goal_check`.
+
+- **Cleanup**: `.tmp/` directory and all `.aux` files deleted. Only `issues.md` and `metrics.md` written to logs.
+
+Final Result: Success

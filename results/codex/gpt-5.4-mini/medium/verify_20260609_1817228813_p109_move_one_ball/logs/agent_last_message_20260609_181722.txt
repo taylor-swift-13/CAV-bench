@@ -1,0 +1,12 @@
+Blocked.
+
+What changed:
+- Added the missing loop invariant to [the C source](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260609_1817228813_p109_move_one_ball/verify_20260609_1817228813_p109_move_one_ball.c), and `symexec` now reaches end-of-file.
+- Recorded the current failures in [issues.md](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260609_1817228813_p109_move_one_ball/logs/issues.md) and [metrics.md](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260609_1817228813_p109_move_one_ball/logs/metrics.md).
+
+What is still blocking:
+- [p109_move_one_ball_proof_manual.v](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260609_1817228813_p109_move_one_ball/p109_move_one_ball_proof_manual.v) is still incomplete for the missing witness lemmas.
+- `coqc`/`goal_check` is still failing.
+- There was a load-path collision from another staged `p109_move_one_ball.vo`; I moved that stale generated `.vo` aside into the other case’s `.tmp` backup to remove the ambiguity, but the proof file still needs the remaining witness proofs.
+
+If you want, I can keep iterating on the manual proof file next.

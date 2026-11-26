@@ -1,0 +1,9 @@
+已按你限定的输入范围完成 eval，并把结果写到指定目录：
+
+- `../output/eval_20260611_180959e_p044_change_base/logs/issues.md`
+- `../output/eval_20260611_180959e_p044_change_base/logs/metrics.md`
+- `../output/eval_20260611_180959e_p044_change_base/logs/final_result.md`
+
+判定结果是 `Spec verdict: Correct`，`Judge verdict: Pass`，`Final Result: Success`。
+
+核心依据是：`p044_change_base_spec` 在 companion `.v` 中有明确定义，且属于数学性质定义而非算法镜像；`Ensure` 同时约束了数值语义、digit 范围、`x = 0` 的特例、`x > 0` 时无前导零，以及返回的 NUL 结尾字符数组，足以完整刻画题目合法输入域内的标准进制表示。

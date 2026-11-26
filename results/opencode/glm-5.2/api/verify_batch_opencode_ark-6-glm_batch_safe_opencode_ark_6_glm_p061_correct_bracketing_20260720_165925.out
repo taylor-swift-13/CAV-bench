@@ -1,0 +1,4 @@
+[opencode-ark-6-glm] START p061_correct_bracketing ts=20260720_16592518127
+[opencode-ark-6-glm] RUN_DONE p061_correct_bracketing rc=0 workspace=output/verify_20260720_16592518127_p061_correct_bracketing
+[opencode-ark-6-glm] COPIED p061_correct_bracketing -> /home/yangfp/CAV/main/CAV-bench/results/opencode/glm-5.2/api/verify_20260720_16592518127_p061_correct_bracketing
+[opencode-ark-6-glm] DONE p061_correct_bracketing rc=0 workspace=output/verify_20260720_16592518127_p061_correct_bracketing

@@ -1,0 +1,5 @@
+无法完成这个 case。当前 runner-staged mirror 本身已损坏，不是 annotation/proof 可修问题。
+
+`[verify_20260713_0714492913_p162_string_to_md5.c](/home/yangfp/CAV/2.0.4/CAV-bench/QualifiedCProgramming/QCP_examples/CAV/verify_20260713_0714492913_p162_string_to_md5/verify_20260713_0714492913_p162_string_to_md5.c)` 只有 18 行，内容在 `strlen` 声明处结束，不包含目标函数 `p162_string_to_md5`。`[p162_string_to_md5.v](/home/yangfp/CAV/2.0.4/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260713_0714492913_p162_string_to_md5/deps/p162_string_to_md5.v)` 也只剩 4 行。按你给定的 symexec 命令执行后，解析在第 1 行 `#include <...>` 直接失败，因此连生成 `goal/proof_auto/proof_manual/goal_check` 都做不到。
+
+我已把审计结果写到 `[issues.md](/home/yangfp/CAV/2.0.4/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260713_0714492913_p162_string_to_md5/logs/issues.md)` 和 `[metrics.md](/home/yangfp/CAV/2.0.4/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260713_0714492913_p162_string_to_md5/logs/metrics.md)`。这不属于 `contract_program_mismatch_blocker`，所以我没有伪造 `Final Result: Fail`。需要先由 runner 重新 stage 正确的 active C 和 deps。

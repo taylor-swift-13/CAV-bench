@@ -1,0 +1,11 @@
+`p009_rolling_max.c` was left unchanged and `symexec` was run exactly once.
+
+Current state:
+- `p009_rolling_max_goal.v`, `p009_rolling_max_proof_auto.v`, and baseline loadpath-compiles are in place.
+- `p009_rolling_max_proof_manual.v` has real proofs for `entail_wit_1`, `entail_wit_2_1`, and `entail_wit_2_2` in progress and compiling past those points.
+- The remaining blocker is `proof_of_p009_rolling_max_return_wit_1`; `coqc` currently fails in [p009_rolling_max_proof_manual.v](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/proof_20260622_21421828494_p009_rolling_max/p009_rolling_max_proof_manual.v) while finishing the `problem_9_spec` proof for the returned rolling-max list.
+
+The last concrete failure is:
+- `coqc` on `p009_rolling_max_proof_manual.v` still fails in the return witness proof, so I did not run the final-check compile/audit sequence and did not write `Final Result: Success`.
+
+I did not mark this as `contract_program_mismatch_blocker`; it is an unfinished proof, not a confirmed contract/program mismatch.

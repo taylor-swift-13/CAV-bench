@@ -1,0 +1,51 @@
+2026-06-18T10:29:01.078372Z ERROR codex_core::tools::router: error=exec_command failed for `/bin/bash -lc 'rm -f SeparationLogic/examples/CAV/verify_20260618_18165819336_p109_move_one_ball/p109_move_one_ball_goal.v SeparationLogic/examples/CAV/verify_20260618_18165819336_p109_move_one_ball/p109_move_one_ball_proof_auto.v SeparationLogic/examples/CAV/verify_20260618_18165819336_p109_move_one_ball/p109_move_one_ball_proof_manual.v SeparationLogic/examples/CAV/verify_20260618_18165819336_p109_move_one_ball/p109_move_one_ball_goal_check.v'`: CreateProcess { message: "Rejected(\"`/bin/bash -lc 'rm -f SeparationLogic/examples/CAV/verify_20260618_18165819336_p109_move_one_ball/p109_move_one_ball_goal.v SeparationLogic/examples/CAV/verify_20260618_18165819336_p109_move_one_ball/p109_move_one_ball_proof_auto.v SeparationLogic/examples/CAV/verify_20260618_18165819336_p109_move_one_ball/p109_move_one_ball_proof_manual.v SeparationLogic/examples/CAV/verify_20260618_18165819336_p109_move_one_ball/p109_move_one_ball_goal_check.v'` rejected: blocked by policy\")" }
+2026-06-18T10:30:25.285009Z ERROR codex_core::tools::router: error=apply_patch verification failed: Failed to find expected lines in /home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260618_18165819336_p109_move_one_ball/p109_move_one_ball_proof_manual.v:
+Lemma proof_of_p109_move_one_ball_safety_wit_5 : p109_move_one_ball_safety_wit_5.
+Proof.
+  pre_process.
+Abort.
+
+Lemma proof_of_p109_move_one_ball_safety_wit_12 : p109_move_one_ball_safety_wit_12.
+Proof.
+  pre_process.
+Abort.
+
+Lemma proof_of_p109_move_one_ball_entail_wit_1 : p109_move_one_ball_entail_wit_1.
+Proof.
+  pre_process.
+Abort.
+
+Lemma proof_of_p109_move_one_ball_entail_wit_2 : p109_move_one_ball_entail_wit_2.
+Proof.
+  pre_process.
+Abort.
+
+Lemma proof_of_p109_move_one_ball_entail_wit_3_1 : p109_move_one_ball_entail_wit_3_1.
+Proof.
+  pre_process.
+Abort.
+
+Lemma proof_of_p109_move_one_ball_entail_wit_3_2 : p109_move_one_ball_entail_wit_3_2.
+Proof.
+  pre_process.
+Abort.
+
+Lemma proof_of_p109_move_one_ball_entail_wit_4_1 : p109_move_one_ball_entail_wit_4_1.
+Proof.
+  pre_process.
+Abort.
+
+Lemma proof_of_p109_move_one_ball_entail_wit_4_2 : p109_move_one_ball_entail_wit_4_2.
+Proof.
+  pre_process.
+Abort.
+
+Lemma proof_of_p109_move_one_ball_entail_wit_5 : p109_move_one_ball_entail_wit_5.
+Proof.
+  pre_process.
+Abort.
+
+Lemma proof_of_p109_move_one_ball_entail_wit_6 : p109_move_one_ball_entail_wit_6.
+Proof.
+  pre_process.
+Abort.

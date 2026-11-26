@@ -1,0 +1,6 @@
+未完成。
+
+我已经把 case 推进到 `symexec` 成功，当前生成了目标文件，并把失败从 annotation 阶段推进到了 manual proof 阶段。实际修改在 [verify_20260616_11535724669_p069_search.c](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260616_11535724669_p069_search/verify_20260616_11535724669_p069_search.c:71)，补上了外层/内层循环 invariant 和分支 `Assert`，`run_audit.sh` 现在不再卡在 “Lack of assertions in some paths for the loop”。
+
+当前阻塞在 [p069_search_proof_manual.v](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260616_11535724669_p069_search/p069_search_proof_manual.v:1) 的手工 VC 证明。我已经确认缺失的 manual obligations 是：
+`proof_of_p069_search_safety_wit_14`、全部 `entail_wit_1..7_4`、`return_wit_1`、以及 `partial_solve_wit_13_pure` / `14_pure`。其中第一条 `safety_wit_14` 的 proof state 已经定位出来，问题是需要从 `search_inner_state_69` 展开出 `cnts_l[j] + 1 <= INT_MAX` 的计数上界。目前 audit 仍失败，所以我没有写 `issues.md` / `metrics.md` 的最终成功结果。

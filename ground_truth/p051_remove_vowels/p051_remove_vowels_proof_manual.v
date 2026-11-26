@@ -29,6 +29,9 @@ Local Open Scope list_scope.
 
 (* Proof helpers moved from p051_remove_vowels.v so public contract files expose definitions only. *)
 
+Require Import gt_qcp210_compat.
+Ltac pre_process ::= gt_pre_process.
+
 Lemma remove_vowels_prefix_0 : forall s,
   remove_vowels_prefix 0 s = [].
 Proof.
@@ -300,4 +303,10 @@ Proof.
   eapply problem_51_spec_intro; eauto.
   rewrite H1.
   assumption.
+Qed.
+
+Lemma proof_of_p051_remove_vowels_partial_solve_wit_1_pure : p051_remove_vowels_partial_solve_wit_1_pure.
+Proof.
+  pre_process.
+  all: try solve [(entailer!; intros; lia) | entailer! | lia | nia | tauto].
 Qed.

@@ -1,0 +1,4 @@
+[codex-54-xhigh] START p123_get_odd_collatz ts=20260710_00534523719
+[codex-54-xhigh] RUN_DONE p123_get_odd_collatz rc=0 workspace=output/verify_20260710_00534523719_p123_get_odd_collatz
+[codex-54-xhigh] COPIED p123_get_odd_collatz -> /home/yangfp/CAV/C/CAV-bench/results/codex/gpt-5.4/xhigh/verify_20260710_00534523719_p123_get_odd_collatz
+[codex-54-xhigh] DONE p123_get_odd_collatz rc=0 workspace=output/verify_20260710_00534523719_p123_get_odd_collatz

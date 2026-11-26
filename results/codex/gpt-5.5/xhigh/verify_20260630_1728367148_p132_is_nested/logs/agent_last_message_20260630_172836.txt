@@ -1,0 +1,19 @@
+Implemented and verified the case in the active QCP mirror.
+
+Changed:
+- [verify_20260630_1728367148_p132_is_nested.c](/home/yangfp/CAV/C/CAV-bench/QualifiedCProgramming/QCP_examples/CAV/verify_20260630_1728367148_p132_is_nested/verify_20260630_1728367148_p132_is_nested.c:55): added the loop invariant connecting `state` to `subseq_state_prefix(i, l)`.
+- [p132_is_nested_proof_manual.v](/home/yangfp/CAV/C/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260630_1728367148_p132_is_nested/p132_is_nested_proof_manual.v:24): proved all 12 manual witness lemmas.
+- Wrote [issues.md](/home/yangfp/CAV/C/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260630_1728367148_p132_is_nested/logs/issues.md:1) and [metrics.md](/home/yangfp/CAV/C/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260630_1728367148_p132_is_nested/logs/metrics.md:1).
+
+Final checks passed:
+- `symexec`
+- `coqc` for `deps/string_bridge.v`
+- `coqc` for `deps/p132_is_nested.v`
+- `coqc` for `p132_is_nested_goal.v`
+- `coqc` for `p132_is_nested_proof_auto.v`
+- `coqc` for `p132_is_nested_proof_manual.v`
+- `coqc` for `p132_is_nested_goal_check.v`
+
+Cleanup completed for this case’s `.tmp` scratch and `.aux` files. Manual proof audit is clean: no proof holes, no extra assumptions, and no helper declarations in `proof_manual.v`.
+
+Final Result: Success

@@ -1,0 +1,18 @@
+Final Result: Success
+
+Implemented and verified `p128_prod_signs` in the active QCP mirror.
+
+Changed:
+- Added the checked loop invariant to `verify_20260621_1212067348_p128_prod_signs.c`.
+- Strengthened it with `arr_size != 0` after vc-checking found the nonempty branch fact was missing.
+- Replaced `p128_prod_signs_proof_manual.v` with proved witness proofs for all 12 manual obligations.
+- Wrote `logs/issues.md` and `logs/metrics.md`.
+
+Verified:
+- Final symexec passed.
+- Ordered `coqc` sequence passed: deps, goal, proof_auto, proof_manual, goal_check.
+- `proof_manual.v` has no `Admitted`, no extra `Axiom`, and only the 12 witness lemmas.
+
+Cleanup:
+- Removed active Coq `.tmp` and `.aux` files.
+- `logs/.tmp` still has busy sandbox mount entries; further removal attempts were blocked by the sandbox.

@@ -1,0 +1,4 @@
+[ark-2-deepseek] START p097_multiply ts=20260713_1221024912
+[ark-2-deepseek] RUN_DONE p097_multiply rc=1 workspace=output/verify_20260713_1221024912_p097_multiply
+[ark-2-deepseek] COPIED p097_multiply -> /home/yangfp/CAV/2.0.4/CAV-bench/results/claude/deepseek-v4-pro/api/verify_20260713_1221024912_p097_multiply
+[ark-2-deepseek] DONE p097_multiply rc=1 workspace=output/verify_20260713_1221024912_p097_multiply

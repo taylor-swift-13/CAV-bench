@@ -646,22 +646,22 @@ Ltac solve_fruit_return :=
       reflexivity
   end.
 
-Lemma proof_of_p067_fruit_distribution_safety_wit_12 : p067_fruit_distribution_safety_wit_12.
+Lemma gt_legacy_proof_of_p067_fruit_distribution_safety_wit_12 : p067_fruit_distribution_safety_wit_12.
 Proof. unfold p067_fruit_distribution_safety_wit_12; intros; solve_digit_safety. Qed. 
 
-Lemma proof_of_p067_fruit_distribution_safety_wit_14 : p067_fruit_distribution_safety_wit_14.
+Lemma gt_legacy_proof_of_p067_fruit_distribution_safety_wit_14 : p067_fruit_distribution_safety_wit_14.
 Proof. unfold p067_fruit_distribution_safety_wit_14; intros; solve_digit_safety. Qed. 
 
 Lemma proof_of_p067_fruit_distribution_safety_wit_74 : p067_fruit_distribution_safety_wit_74.
 Proof. unfold p067_fruit_distribution_safety_wit_74; intros; solve_output_safety. Qed. 
 
-Lemma proof_of_p067_fruit_distribution_safety_wit_75 : p067_fruit_distribution_safety_wit_75.
+Lemma gt_legacy_proof_of_p067_fruit_distribution_safety_wit_75 : p067_fruit_distribution_safety_wit_75.
 Proof. unfold p067_fruit_distribution_safety_wit_75; intros; solve_output_safety. Qed. 
 
-Lemma proof_of_p067_fruit_distribution_safety_wit_76 : p067_fruit_distribution_safety_wit_76.
+Lemma gt_legacy_proof_of_p067_fruit_distribution_safety_wit_76 : p067_fruit_distribution_safety_wit_76.
 Proof. unfold p067_fruit_distribution_safety_wit_76; intros; solve_output_safety. Qed. 
 
-Lemma proof_of_p067_fruit_distribution_safety_wit_77 : p067_fruit_distribution_safety_wit_77.
+Lemma gt_legacy_proof_of_p067_fruit_distribution_safety_wit_77 : p067_fruit_distribution_safety_wit_77.
 Proof. unfold p067_fruit_distribution_safety_wit_77; intros; solve_output_safety. Qed. 
 
 Lemma proof_of_p067_fruit_distribution_entail_wit_1 : p067_fruit_distribution_entail_wit_1.
@@ -727,3 +727,34 @@ Proof. unfold p067_fruit_distribution_return_wit_7; intros; solve_fruit_return. 
 
 Lemma proof_of_p067_fruit_distribution_return_wit_8 : p067_fruit_distribution_return_wit_8.
 Proof. unfold p067_fruit_distribution_return_wit_8; intros; solve_fruit_return. Qed. 
+
+Lemma proof_of_p067_fruit_distribution_safety_wit_17 : p067_fruit_distribution_safety_wit_17.
+Proof.
+  unfold p067_fruit_distribution_safety_wit_17; intros; solve_digit_safety.
+Qed.
+
+Lemma proof_of_p067_fruit_distribution_safety_wit_19 : p067_fruit_distribution_safety_wit_19.
+Proof.
+  unfold p067_fruit_distribution_safety_wit_19; intros; solve_digit_safety.
+Qed.
+
+Lemma proof_of_p067_fruit_distribution_safety_wit_71 : p067_fruit_distribution_safety_wit_71.
+Proof.
+  unfold p067_fruit_distribution_safety_wit_71; intros; solve_output_safety.
+Qed.
+
+Lemma proof_of_p067_fruit_distribution_safety_wit_72 : p067_fruit_distribution_safety_wit_72.
+Proof.
+  unfold p067_fruit_distribution_safety_wit_72; intros; solve_output_safety.
+Qed.
+
+Lemma proof_of_p067_fruit_distribution_safety_wit_73 : p067_fruit_distribution_safety_wit_73.
+Proof.
+  unfold p067_fruit_distribution_safety_wit_73; intros; solve_output_safety.
+Qed.
+
+Lemma proof_of_p067_fruit_distribution_partial_solve_wit_1_pure : p067_fruit_distribution_partial_solve_wit_1_pure.
+Proof.
+  pre_process.
+  all: try solve [(entailer!; intros; lia) | entailer! | lia | nia | tauto].
+Qed.

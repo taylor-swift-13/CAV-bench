@@ -1,0 +1,21 @@
+2026-07-12T22:54:49.195167Z ERROR codex_models_manager::manager: failed to refresh available models: timeout waiting for child process to exit
+2026-07-12T23:05:52.789081Z ERROR codex_core::tools::router: error=apply_patch verification failed: Failed to find expected lines in /home/yangfp/CAV/2.0.4/CAV-bench/QualifiedCProgramming/QCP_examples/CAV/verify_20260713_0635074445_p020_find_closest_elements/float_array_def.h:
+/*@ Extern Coq (FloatArray::full : Z -> Z -> list fp32 -> Assertion)
+               (FloatArray::missing_i : Z -> Z -> Z -> Z -> list fp32 -> Assertion)
+               (FloatArray::seg: Z -> Z -> Z -> list fp32 -> Assertion)
+               (FloatArray::seg_shape: Z -> Z -> Z -> Assertion)
+               (FloatArray::full_shape: Z -> Z -> Z -> Assertion)
+               (FloatArray::missing_i_shape : Z -> Z -> Z -> Z -> Assertion)
+               (FloatArray::undef_full : Z -> Z -> Assertion)
+               (FloatArray::undef_seg: Z -> Z -> Z -> Assertion)
+               (FloatArray::undef_missing_i: Z -> Z -> Z -> Z -> Assertion)
+               (Znth: {A} -> Z -> list A -> A -> A)
+               (replace_Znth: {A} -> Z -> A -> list A -> list A)
+*/
+2026-07-12T23:06:47.049538Z ERROR codex_core::tools::router: error=apply_patch verification failed: Failed to find expected lines in /home/yangfp/CAV/2.0.4/CAV-bench/QualifiedCProgramming/QCP_examples/CAV/verify_20260713_0635074445_p020_find_closest_elements/float_array.strategies:
+left : FloatArray::seg(?p, ?x, ?y, ?l) at 0
+right : store(?p + (?i * sizeof(FLOAT)), FLOAT, ?v) at 1
+2026-07-12T23:28:49.261776Z ERROR codex_core::tools::router: error=apply_patch verification failed: Failed to find expected lines in /home/yangfp/CAV/2.0.4/CAV-bench/QualifiedCProgramming/QCP_examples/CAV/verify_20260713_0635074445_p020_find_closest_elements/float_array.strategies:
+         right_add(l == nil{fp32});
+2026-07-12T23:28:58.349345Z ERROR codex_core::tools::router: error=apply_patch verification failed: Failed to find expected lines in /home/yangfp/CAV/2.0.4/CAV-bench/QualifiedCProgramming/QCP_examples/CAV/verify_20260713_0635074445_p020_find_closest_elements/float_array.strategies:
+         right_add(l == nil{fp32});

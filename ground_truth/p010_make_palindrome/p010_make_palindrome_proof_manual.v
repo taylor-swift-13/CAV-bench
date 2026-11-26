@@ -28,6 +28,9 @@ Local Open Scope list_scope.
 
 (* Proof helpers moved from p010_make_palindrome.v so public contract files expose definitions only. *)
 
+Require Import gt_qcp210_compat.
+Ltac pre_process ::= gt_pre_process.
+
 Lemma pal_suffix_empty_10 : forall input,
   Zlength input = 0 ->
   pal_suffix 0 input.
@@ -475,7 +478,7 @@ Proof.
 Qed.
 
 
-Lemma proof_of_is_pal_suffix_entail_wit_2 : is_pal_suffix_entail_wit_2.
+Lemma gt_legacy_proof_of_is_pal_suffix_entail_wit_2 : is_pal_suffix_entail_wit_2.
 Proof.
   pre_process.
   entailer!.
@@ -503,7 +506,7 @@ Qed.
 Lemma proof_of_is_pal_suffix_return_wit_1 : is_pal_suffix_return_wit_1.
 Proof.
   pre_process.
-  Left.
+  try Left.
   entailer!.
   unfold pal_suffix, pal_suffix.
   split.
@@ -523,7 +526,7 @@ Qed.
 Lemma proof_of_is_pal_suffix_return_wit_2 : is_pal_suffix_return_wit_2.
 Proof.
   pre_process.
-  Right.
+  try Right.
   entailer!.
   unfold pal_suffix, pal_suffix.
   intros [_ Hpal].
@@ -542,7 +545,7 @@ Qed.
 Lemma proof_of_is_pal_suffix_return_wit_3 : is_pal_suffix_return_wit_3.
 Proof.
   pre_process.
-  Left.
+  try Left.
   entailer!.
   unfold pal_suffix, pal_suffix.
   split.
@@ -551,31 +554,31 @@ Proof.
     lia.
 Qed. 
 
-Lemma proof_of_p010_make_palindrome_safety_wit_14 : p010_make_palindrome_safety_wit_14.
+Lemma gt_legacy_proof_of_p010_make_palindrome_safety_wit_14 : p010_make_palindrome_safety_wit_14.
 Proof.
   pre_process.
   entailer!.
   all: change (Z.quot 2147483647 2) with 1073741823 in *; lia.
 Qed. 
 
-Lemma proof_of_p010_make_palindrome_safety_wit_16 : p010_make_palindrome_safety_wit_16.
+Lemma gt_legacy_proof_of_p010_make_palindrome_safety_wit_16 : p010_make_palindrome_safety_wit_16.
 Proof.
   pre_process.
   entailer!.
   all: change (Z.quot 2147483647 2) with 1073741823 in *; lia.
 Qed. 
 
-Lemma proof_of_p010_make_palindrome_safety_wit_18 : p010_make_palindrome_safety_wit_18.
+Lemma gt_legacy_proof_of_p010_make_palindrome_safety_wit_18 : p010_make_palindrome_safety_wit_18.
 Proof.
   pre_process.
   entailer!.
   all: change (Z.quot 2147483647 2) with 1073741823 in *; lia.
 Qed. 
 
-Lemma proof_of_p010_make_palindrome_entail_wit_2_2 : p010_make_palindrome_entail_wit_2_2.
+Lemma gt_legacy_proof_of_p010_make_palindrome_entail_wit_2_2 : p010_make_palindrome_entail_wit_2_2.
 Proof.
   pre_process.
-  Right.
+  try Right.
   entailer!.
   intros t Ht Hpal.
   destruct (Z_lt_ge_dec t i) as [Hlt | Hge].
@@ -612,9 +615,7 @@ Proof.
   2: lia.
   rewrite (CharArray.full_empty retval 0).
   entailer!.
-  - rewrite (CharArray.undef_seg_empty retval 0).
-    entailer!.
-  - apply first_pal_suffix_empty_10.
+  apply first_pal_suffix_empty_10.
     lia.
 Qed. 
 
@@ -626,8 +627,6 @@ Proof.
   2: lia.
   rewrite (CharArray.full_empty retval 0).
   entailer!.
-  - rewrite (CharArray.undef_seg_empty retval 0).
-    entailer!.
   - change (Z.quot 2147483647 2) with 1073741823 in *; lia.
   - unfold first_pal_suffix.
     split.
@@ -764,7 +763,7 @@ Proof.
   Exists (make_pal_output best l).
   entailer!.
   - rewrite <- Hout_eq.
-    rewrite (CharArray.undef_seg_empty out (len + best + 1)).
+    try rewrite (CharArray.undef_seg_empty out (len + best + 1)).
     entailer!.
   - apply problem_10_spec_make_pal_output_10; assumption.
   - intros p Hp.
@@ -804,3 +803,23 @@ Proof.
   change (Z.quot 2147483647 2) with 1073741823 in *.
   lia.
 Qed. 
+
+Lemma proof_of_is_pal_suffix_entail_wit_1 : is_pal_suffix_entail_wit_1.
+Proof.
+  pre_process.
+  all: try solve [(entailer!; intros; lia) | entailer! | lia | nia | tauto].
+Qed.
+
+Lemma proof_of_p010_make_palindrome_entail_wit_1 : p010_make_palindrome_entail_wit_1.
+Proof.
+  pre_process.
+  subst.
+  entailer!.
+  all: intros; try lia; try nia; try assumption.
+Qed.
+
+Lemma proof_of_p010_make_palindrome_entail_wit_2_1 : p010_make_palindrome_entail_wit_2_1.
+Proof.
+  pre_process.
+  all: try solve [(entailer!; intros; lia) | entailer! | lia | nia | tauto].
+Qed.

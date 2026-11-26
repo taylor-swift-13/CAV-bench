@@ -1,0 +1,8 @@
+2026-06-09T09:46:44.233675Z ERROR codex_core::tools::router: error=apply_patch verification failed: Failed to find expected lines in /home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260609_172902v_p156_int_to_mini_romank/p156_int_to_mini_romank_proof_manual.v:
+  Exists [five_pre].
+  entailer!.
+  - simpl. lia.
+  - unfold roman_digit, roman_digit_list.
+    assert (digit_pre = 5) by lia.
+    subst digit_pre.
+    reflexivity.

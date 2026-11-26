@@ -1,0 +1,5 @@
+Updated [p100_make_a_pile_proof_manual.v](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/proof_20260625_0030431392_p100_make_a_pile/p100_make_a_pile_proof_manual.v) with real proofs for the 5 generated manual obligations. I ran symexec exactly once, then completed the final-check compile sequence successfully: `deps -> goal -> proof_auto -> proof_manual -> goal_check`.
+
+Wrote [issues.md](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/proof_20260625_0030431392_p100_make_a_pile/logs/issues.md) and [metrics.md](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/proof_20260625_0030431392_p100_make_a_pile/logs/metrics.md). `.aux` files were removed; `proof_manual.v` has no `Admitted.` or extra `Axiom`. The only residual temp paths are busy Codex runtime mount stubs under `logs/.tmp`, recorded in `issues.md`.
+
+Final Result: Success

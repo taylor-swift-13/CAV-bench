@@ -1,0 +1,7 @@
+2026-06-26T14:20:26.178856Z ERROR codex_core::tools::router: error=apply_patch verification failed: Failed to find expected lines in /home/yangfp/CAV/DLC/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260626_22020629138_p014_all_prefixes/verify_20260626_22020629138_p014_all_prefixes.c:
+                out->size == n &&
+                out->data == data &&
+                data_at(&cur, cur_v) *
+                prefix_rows_state_14(str_l, i, built_rows) &&
+                CharArray::full(str, n + 1, c_string(str_l)) *
+2026-06-26T14:21:17.520648Z ERROR codex_core::tools::router: error=Full-history forked agents inherit the parent agent type, model, and reasoning effort; omit agent_type, model, and reasoning_effort, or spawn without a full-history fork.

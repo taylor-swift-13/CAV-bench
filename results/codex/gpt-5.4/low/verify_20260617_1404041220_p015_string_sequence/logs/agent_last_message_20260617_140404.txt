@@ -1,0 +1,10 @@
+I got `symexec` passing and kept the executable C unchanged, but the case is not finished.
+
+The current blocker is `goal_check.v`: `proof_of_p015_string_sequence_safety_wit_41` is still missing. I strengthened the loop annotations in [verify_20260617_1404041220_p015_string_sequence.c](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260617_1404041220_p015_string_sequence/verify_20260617_1404041220_p015_string_sequence.c), regenerated the `.v` files, and left [p015_string_sequence_proof_manual.v](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260617_1404041220_p015_string_sequence/p015_string_sequence_proof_manual.v) empty because the remaining gap is now only that one witness. I also wrote the current state to [issues.md](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260617_1404041220_p015_string_sequence/logs/issues.md) and [metrics.md](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260617_1404041220_p015_string_sequence/logs/metrics.md).
+
+Verification status:
+`symexec`: pass
+`run_audit.sh`: fail
+Current failing item: `proof_of_p015_string_sequence_safety_wit_41` in `goal_check.v`
+
+I did not write `Final Result: Success` or `Final Result: Fail` because audit is still nonzero and this is not a confirmed `contract_program_mismatch_blocker`.

@@ -1,0 +1,16 @@
+I couldn’t complete this case to a passing audit.
+
+Current state:
+- Symexec succeeds on `p116_sort_array.c`.
+- The audit now fails in `p116_sort_array_proof_manual.v`, currently at `proof_of_p116_sort_array_entail_wit_1`.
+- The remaining blocker is proof scripting, not annotation or load-path contamination. The last concrete error is:
+  - `Unable to unify ...` at line 47 in `p116_sort_array_proof_manual.v`
+
+What I changed:
+- Restored and kept the annotated C source in the active case.
+- Cleaned stale compiled artifacts from the sibling `verify_20260609_19144631245_p116_sort_array` case multiple times to remove `p116_sort_array` load-path collisions.
+- Reworked `proof_manual.v` to remove the incorrect top-level `exact` references.
+- Proved or partially proved the early lemmas with `pre_process` / arithmetic-style scripts.
+- Narrowed `p116_sort_array_safety_wit_14` down to the modulo-bound arithmetic shape using `Z.rem_bound_pos` / `Z.rem_nonneg`.
+
+The current blocking proof is the manual entailment for witness 1. I didn’t write `issues.md` or `metrics.md` because the required audit did not return 0.

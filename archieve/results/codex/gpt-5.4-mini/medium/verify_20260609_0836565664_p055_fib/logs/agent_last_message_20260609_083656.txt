@@ -1,0 +1,14 @@
+Final Result: Fail
+
+The case is blocked on a generated VC mismatch, not on a missing proof tactic.
+
+- The generated return witness `p055_fib_return_wit_1` quantifies `n_pre` universally but does not relate it to the program state; see [p055_fib_goal.v](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260609_0836565664_p055_fib/p055_fib_goal.v#L168) through [p055_fib_goal.v](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260609_0836565664_p055_fib/p055_fib_goal.v#L180).
+- Its postcondition is `problem_55_spec n_pre b`, but the antecedent only constrains `n`, `i`, `a`, `b`, and `c`; there is no hypothesis connecting `n_pre` to the program input or final state.
+- The live proof state confirms this: after `pre_process`, the goal is still `problem_55_spec n_pre b` with `n_pre` unconstrained.
+- The current manual proof file therefore cannot be completed as generated; see [p055_fib_proof_manual.v](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260609_0836565664_p055_fib/p055_fib_proof_manual.v#L60).
+
+I did refresh annotation/symexec and strengthened the loop invariant in [verify_20260609_0836565664_p055_fib.c](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260609_0836565664_p055_fib/verify_20260609_0836565664_p055_fib.c#L31), but the return witness remains unprovable from the emitted VC set.
+
+Next step:
+1. Repair the contract/VC generation so the return witness carries the correct link between `n_pre` and the program input, or
+2. Confirm a contract/program mismatch and revise the case spec accordingly.

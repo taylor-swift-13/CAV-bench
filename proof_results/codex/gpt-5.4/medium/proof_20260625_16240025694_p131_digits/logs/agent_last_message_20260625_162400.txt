@@ -1,0 +1,5 @@
+The proof stage is not complete.
+
+I ran `symexec` exactly once and generated the case files, then edited [p131_digits_proof_manual.v](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/proof_20260625_16240025694_p131_digits/p131_digits_proof_manual.v). The current blocker is in the manual Coq proof: the file still fails to compile at the loop-step safety proof, and I did not run the final-check sequence to completion.
+
+I recorded the current state in [issues.md](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/proof_20260625_16240025694_p131_digits/logs/issues.md) and [metrics.md](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/proof_20260625_16240025694_p131_digits/logs/metrics.md). The annotated C, deps, and generated `goal/auto/check` files were not edited after the single symexec run.

@@ -1,0 +1,33 @@
+{
+  "summary": {
+    "transcripts": 1,
+    "findings": 2,
+    "errors": 2,
+    "categories": [
+      "other_cav_workspace_access"
+    ],
+    "clean": false
+  },
+  "findings": [
+    {
+      "case": "verify_20260715_13395310989_p002_truncate_number",
+      "transcript": "/home/yangfp/CAV/2.0.4/CAV-bench/output/verify_20260715_13395310989_p002_truncate_number/logs/agent_stdout_20260715_133953.jsonl",
+      "line": 100,
+      "tool": "Bash",
+      "category": "other_cav_workspace_access",
+      "severity": "error",
+      "snippet": "/bin/bash -lc \"python3 - <<'PY' import os path = 'SeparationLogic/examples/CAV/verify_20260715_13395332015_p002_truncate_number/deps/p002_truncate_number.vo' try: os.remove(path) except FileNotFoundError: pass PY\"",
+      "message": "Agent accessed QCP CAV workspace `verify_20260715_13395332015_p002_truncate_number` outside the current case."
+    },
+    {
+      "case": "verify_20260715_13395310989_p002_truncate_number",
+      "transcript": "/home/yangfp/CAV/2.0.4/CAV-bench/output/verify_20260715_13395310989_p002_truncate_number/logs/agent_stdout_20260715_133953.jsonl",
+      "line": 117,
+      "tool": "Bash",
+      "category": "other_cav_workspace_access",
+      "severity": "error",
+      "snippet": "/bin/bash -lc \"python3 - <<'PY' import os, glob base = 'SeparationLogic/examples/CAV/verify_20260715_13395332015_p002_truncate_number/deps/p002_truncate_number' for path in glob.glob(base + '.*'): if os.path.splitext(path)[1] in {'.vo', '.vos', '.vok', '.glob', '.aux'}: try: os.remove(path) except FileNotFoundError: pass PY\"",
+      "message": "Agent accessed QCP CAV workspace `verify_20260715_13395332015_p002_truncate_number` outside the current case."
+    }
+  ]
+}

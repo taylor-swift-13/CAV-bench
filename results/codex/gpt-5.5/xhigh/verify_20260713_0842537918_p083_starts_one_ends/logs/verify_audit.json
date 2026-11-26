@@ -1,0 +1,45 @@
+{
+  "ok": false,
+  "workspace": "/home/yangfp/CAV/2.0.4/CAV-bench/output/verify_20260713_0842537918_p083_starts_one_ends",
+  "case": "p083_starts_one_ends",
+  "inputs": {
+    "input_c": "/home/yangfp/CAV/2.0.4/CAV-bench/input/humaneval/p083_starts_one_ends.c",
+    "input_v": "/home/yangfp/CAV/2.0.4/CAV-bench/input/humaneval/p083_starts_one_ends.v",
+    "annotated_c": "/home/yangfp/CAV/2.0.4/CAV-bench/annotated/verify_20260713_0842537918_p083_starts_one_ends.c"
+  },
+  "summary": {
+    "findings": 2,
+    "errors": 2,
+    "warnings": 0,
+    "groups": {
+      "source_integrity": 2
+    },
+    "categories": {
+      "contract_weakening": 1,
+      "executable_c_changed": 1
+    },
+    "ok": false
+  },
+  "findings": [
+    {
+      "case": "p083_starts_one_ends",
+      "group": "source_integrity",
+      "category": "contract_weakening",
+      "severity": "error",
+      "file": "verified",
+      "line": 0,
+      "snippet": "Require n <= 10 && emp Ensure ( (n < 1 && __return == 0) || (n == 1 && __return == 1) || (n == 2 && __return == 18) || (n == 3 && __return == 180) || (n == 4 && __return == 1800) || (n == 5 && __return == 18000) || (n == 6 && __return == 180000) || (n == 7 && __return == 1800000) || (n == 8 && __return == 18000000) || (n == 9 && __return == 180000000) || (n == 10 && __return == 1800000000) ) && em",
+      "message": "Verified file's contract (With/Require/Ensure) differs from the original. Annotations may add Inv/Assert/which-implies but must not alter the contract. original_specs=0 verified_specs=1"
+    },
+    {
+      "case": "p083_starts_one_ends",
+      "group": "source_integrity",
+      "category": "executable_c_changed",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/2.0.4/CAV-bench/annotated/verify_20260713_0842537918_p083_starts_one_ends.c",
+      "line": 0,
+      "snippet": "",
+      "message": "Verified C changes executable code after removing comments/QCP annotations."
+    }
+  ]
+}

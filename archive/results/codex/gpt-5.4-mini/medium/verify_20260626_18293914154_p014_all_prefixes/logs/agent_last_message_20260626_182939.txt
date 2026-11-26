@@ -1,0 +1,21 @@
+Completed.
+
+Changed files:
+- [QCP_examples/CAV/verify_20260626_18293914154_p014_all_prefixes/verify_20260626_18293914154_p014_all_prefixes.c](/home/yangfp/CAV/DLC/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260626_18293914154_p014_all_prefixes/verify_20260626_18293914154_p014_all_prefixes.c)
+- [QCP_examples/CAV/verify_20260626_18293914154_p014_all_prefixes/string.strategies](/home/yangfp/CAV/DLC/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260626_18293914154_p014_all_prefixes/string.strategies)
+- [SeparationLogic/examples/CAV/verify_20260626_18293914154_p014_all_prefixes/p014_all_prefixes_proof_manual.v](/home/yangfp/CAV/DLC/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260626_18293914154_p014_all_prefixes/p014_all_prefixes_proof_manual.v)
+- [SeparationLogic/examples/CAV/verify_20260626_18293914154_p014_all_prefixes/logs/issues.md](/home/yangfp/CAV/DLC/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260626_18293914154_p014_all_prefixes/logs/issues.md)
+- [SeparationLogic/examples/CAV/verify_20260626_18293914154_p014_all_prefixes/logs/metrics.md](/home/yangfp/CAV/DLC/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260626_18293914154_p014_all_prefixes/logs/metrics.md)
+
+Validation:
+- `linux-binary/symexec` succeeded after adding the missing `string.strategies` file and restoring the prefix-tracking annotations.
+- `coqc` succeeded for:
+  - `deps/p014_all_prefixes.v`
+  - `p014_all_prefixes_goal.v`
+  - `p014_all_prefixes_proof_auto.v`
+  - `p014_all_prefixes_proof_manual.v`
+  - `p014_all_prefixes_goal_check.v`
+- Hand-written proof file has no `Admitted` or extra `Axiom`.
+- Coq `.aux` files were removed from the case mirror.
+
+Final Result: Success

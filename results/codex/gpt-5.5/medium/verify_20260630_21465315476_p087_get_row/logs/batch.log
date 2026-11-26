@@ -1,0 +1,28 @@
+[codex-55-medium] START p087_get_row ts=20260630_21465315476
+[verify] workspace=/home/yangfp/CAV/DLC/CAV-bench/output/verify_20260630_21465315476_p087_get_row
+[verify] input_c=/home/yangfp/CAV/DLC/CAV-bench/input/humaneval/p087_get_row.c
+[verify] function_name=p087_get_row
+[verify] input_v=/home/yangfp/CAV/DLC/CAV-bench/input/humaneval/p087_get_row.v
+[verify] annotated_c=/home/yangfp/CAV/DLC/CAV-bench/annotated/verify_20260630_21465315476_p087_get_row.c
+[verify] qcp_agent_c=/home/yangfp/CAV/DLC/CAV-bench/QualifiedCProgramming/QCP_examples/CAV/verify_20260630_21465315476_p087_get_row/verify_20260630_21465315476_p087_get_row.c
+[verify] agent=codex
+[verify] model=gpt-5.5
+[verify] reasoning_effort=medium
+[verify] reasoning_effort_supported=False
+[verify] claude_effort_supported=False
+[verify] agent_exec_start attempt=1 round_timeout_seconds=5399 total_budget_seconds=5400
+[verify] codex_reasoning_effort_mode=config value=medium
+[verify] agent_exec_timeout attempt=1 detail=external agent run exceeded remaining timeout budget of 5399 seconds
+[verify] deps_spec_integrity=passed
+[verify] agent_exec_failed attempt=1 exit_code=124
+[verify] annotated_collection=collected QCP annotated C: /home/yangfp/CAV/DLC/CAV-bench/annotated/verify_20260630_21465315476_p087_get_row.c <- /home/yangfp/CAV/DLC/CAV-bench/QualifiedCProgramming/QCP_examples/CAV/verify_20260630_21465315476_p087_get_row/verify_20260630_21465315476_p087_get_row.c
+[verify] log_collection count=0
+[verify] artifact_collection count=4
+[verify] agent_exec_budget_exhausted_after_attempt
+[verify] cleaned_compile_artifacts count=0
+[verify] stdout_jsonl=/home/yangfp/CAV/DLC/CAV-bench/output/verify_20260630_21465315476_p087_get_row/logs/agent_stdout_20260630_214653.jsonl
+[verify] stdout_timeline=/home/yangfp/CAV/DLC/CAV-bench/output/verify_20260630_21465315476_p087_get_row/logs/agent_stdout_20260630_214653.jsonl.timeline.tsv
+[verify] stderr_log=/home/yangfp/CAV/DLC/CAV-bench/output/verify_20260630_21465315476_p087_get_row/logs/agent_stderr_20260630_214653.log
+[verify] last_message=/home/yangfp/CAV/DLC/CAV-bench/output/verify_20260630_21465315476_p087_get_row/logs/agent_last_message_20260630_214653.txt
+/home/yangfp/CAV/DLC/CAV-bench/output/verify_20260630_21465315476_p087_get_row
+[codex-55-medium] RUN_DONE p087_get_row rc=124 workspace=output/verify_20260630_21465315476_p087_get_row

@@ -1,0 +1,7 @@
+Created the contract files at [p111_histogram.c](/home/yangfp/CAV/2.0.4/CAV-bench/mid/humaneval/p111_histogram.c:1) and [p111_histogram.v](/home/yangfp/CAV/2.0.4/CAV-bench/mid/humaneval/p111_histogram.v:1), plus updated [issues.md](/home/yangfp/CAV/2.0.4/CAV-bench/pipeline_results/codex/gpt-5.4/medium/contract_20260720_210341c_p111_histogram/logs/issues.md:1) and [metrics.md](/home/yangfp/CAV/2.0.4/CAV-bench/pipeline_results/codex/gpt-5.4/medium/contract_20260720_210341c_p111_histogram/logs/metrics.md:1).
+
+One material rewrite was necessary: the original struct-by-value return shape is not accepted by the local QCP parser for postconditions over returned fields, so the contract C file now uses a verification-friendly equivalent interface:
+`int p111_histogram(char *test, char *keys, int *values)`.
+The mathematical effect is preserved: the function returns the result size, and `keys[0..size)` / `values[0..size)` contain exactly the max-frequency letter/count pairs.
+
+Verification status: `coqc ../mid/humaneval/p111_histogram.v` passed. The local QCP front-end accepted the C file far enough to enter symbolic execution, then stopped on missing loop assertions, which the contract-stage rules explicitly say not to add here. I did not find a standalone `check_spec_wellformed` wrapper on `PATH` in this repo snapshot.

@@ -1,0 +1,5 @@
+Final Result: Success
+
+Updated the annotation in [verify_20260710_1206502935_p146_specialFilter.c](/home/yangfp/CAV/C/CAV-bench/QualifiedCProgramming/QCP_examples/CAV/verify_20260710_1206502935_p146_specialFilter/verify_20260710_1206502935_p146_specialFilter.c) and completed the manual VC proofs in [p146_specialFilter_proof_manual.v](/home/yangfp/CAV/C/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260710_1206502935_p146_specialFilter/p146_specialFilter_proof_manual.v). `symexec` succeeded, and the full dependency-ordered `coqc` sequence passed through `p146_specialFilter_goal_check.v`.
+
+`proof_manual.v` now contains only the 8 witness lemmas, with no `Admitted` or `Axiom`. I also wrote [issues.md](/home/yangfp/CAV/C/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260710_1206502935_p146_specialFilter/logs/issues.md) and [metrics.md](/home/yangfp/CAV/C/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260710_1206502935_p146_specialFilter/logs/metrics.md). Case-local `.aux` files and the case `.tmp` backups were cleaned; `issues.md` notes the remaining harness-managed `logs/.tmp` mount directories.

@@ -1,0 +1,33 @@
+# Verify Metrics
+
+- Stage: `verify`
+- Status: `Fail`
+- Attempts: `1`
+- Last agent exit code: `1`
+- Start time: `2026-07-24 19:37:54 +0800`
+- End time: `2026-07-24 20:48:19 +0800`
+- Wall-clock time (seconds): `4225.49`
+- Agent: `claude`
+- Model: `deepseek-v4-pro`
+- Reasoning effort: `api`
+- Input C: `/home/yangfp/CAV/2.0.3/CAV-bench/input/humaneval/p007_filter_by_substring.c`
+- Input V: `/home/yangfp/CAV/2.0.3/CAV-bench/input/humaneval/p007_filter_by_substring.v`
+- Annotated C snapshot: `/home/yangfp/CAV/2.0.3/CAV-bench/output/verify_20260724_19375427371_p007_filter_by_substring/annotated/verify_20260724_19375427371_p007_filter_by_substring.c`
+- Annotated C global cleanup: `deleted /home/yangfp/CAV/2.0.3/CAV-bench/annotated/verify_20260724_19375427371_p007_filter_by_substring.c`
+- Prompt file: `/home/yangfp/CAV/2.0.3/CAV-bench/output/verify_20260724_19375427371_p007_filter_by_substring/logs/agent_prompt_20260724_193754.txt`
+- Agent stdout: `/home/yangfp/CAV/2.0.3/CAV-bench/output/verify_20260724_19375427371_p007_filter_by_substring/logs/agent_stdout_20260724_193754.jsonl`
+- Agent stdout timeline: `/home/yangfp/CAV/2.0.3/CAV-bench/output/verify_20260724_19375427371_p007_filter_by_substring/logs/agent_stdout_20260724_193754.jsonl.timeline.tsv`
+- Agent stderr: `/home/yangfp/CAV/2.0.3/CAV-bench/output/verify_20260724_19375427371_p007_filter_by_substring/logs/agent_stderr_20260724_193754.log`
+- Agent last message: `/home/yangfp/CAV/2.0.3/CAV-bench/output/verify_20260724_19375427371_p007_filter_by_substring/logs/agent_last_message_20260724_193754.txt`
+- Agent CLI input_tokens: `26170878`
+- Agent CLI output_tokens: `159773`
+- Agent CLI total_tokens: `26330651`
+- Agent CLI uncached_input_tokens: `3962366`
+- Agent CLI cache_creation_input_tokens: `0`
+- Agent CLI cache_read_input_tokens: `22208512`
+- Agent CLI claude_stream_input_tokens: `0`
+- Agent CLI claude_stream_output_tokens: `0`
+- Agent CLI claude_stream_cache_read_input_tokens: `0`
+- Agent CLI claude_stream_assistant_events: `372`
+- Experience updates: none
+Final Result: Fail

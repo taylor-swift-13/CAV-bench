@@ -1,0 +1,9 @@
+未完成。
+
+`symexec` 已跑通到文件尾，当前 C 注解在 [verify_20260712_14183519149_p153_Strongest_Extension.c](/home/yangfp/CAV/DLC/CAV-bench/QualifiedCProgramming/QCP_examples/CAV/verify_20260712_14183519149_p153_Strongest_Extension/verify_20260712_14183519149_p153_Strongest_Extension.c) 上已更新，且 `deps -> goal -> proof_auto -> proof_manual` 中前 4 步基本可推进。当前阻塞在 `goal_check.v`，原因不是 contract/program mismatch，而是 `p153_Strongest_Extension_proof_manual.v` 仍缺一批 manual theorem，`proof_auto.v` 没有生成这些字段。
+
+关键现状：
+- `symexec` 成功，生成了目标 `.v` 文件。
+- 裸 `deps` import 问题已通过把 C 中 `Import Coq` 改成完整逻辑路径修正。
+- `goal_check.v` 仍因缺少 manual theorem 无法通过，起点错误是缺 `proof_of_extension_strength_safety_wit_8`，后续还会缺更多同类 theorem。
+- 我没有把这个 case 做到 runner 可验收状态，因此不能写 `Final Result: Success`。

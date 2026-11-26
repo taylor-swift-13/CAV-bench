@@ -1,0 +1,8 @@
+评判已完成，结论是 `Correct / Pass / Success`。
+
+已写入：
+- `../output/eval_20260610_221711e_p009_rolling_max/logs/issues.md`
+- `../output/eval_20260610_221711e_p009_rolling_max/logs/metrics.md`
+- `../output/eval_20260610_221711e_p009_rolling_max/logs/final_result.md`
+
+核心依据是：`Ensure` 对每个前缀位置同时约束了“输出值来自该前缀某元素”以及“输出值不小于该前缀所有元素”，这已经完整刻画 rolling maximum 的数学效果；也没有使用缺失或算法镜像式的外部功能语义谓词。

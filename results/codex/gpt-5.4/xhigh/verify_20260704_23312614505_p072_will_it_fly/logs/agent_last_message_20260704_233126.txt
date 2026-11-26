@@ -1,0 +1,5 @@
+Updated [verify_20260704_23312614505_p072_will_it_fly.c](/home/yangfp/CAV/C/CAV-bench/QualifiedCProgramming/QCP_examples/CAV/verify_20260704_23312614505_p072_will_it_fly/verify_20260704_23312614505_p072_will_it_fly.c) with a predicate-first loop invariant for the checked prefix sum and mirrored prefix, then regenerated the Coq artifacts with symexec. I filled all six manual obligations in [p072_will_it_fly_proof_manual.v](/home/yangfp/CAV/C/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260704_23312614505_p072_will_it_fly/p072_will_it_fly_proof_manual.v).
+
+The full final-check compile sequence passed in order: `deps -> goal -> proof_auto -> proof_manual -> goal_check`. I also removed the case `.aux` files and wrote the required logs at [issues.md](/home/yangfp/CAV/C/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260704_23312614505_p072_will_it_fly/logs/issues.md) and [metrics.md](/home/yangfp/CAV/C/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260704_23312614505_p072_will_it_fly/logs/metrics.md).
+
+Final Result: Success

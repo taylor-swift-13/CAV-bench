@@ -1,0 +1,8 @@
+Symexec now succeeds on the annotated C file, and `p030_get_positive_proof_manual.v` contains a proven `proof_of_get_positive_entail_wit_1`.
+
+Current blocker is the remaining manual VC work in `proof_manual.v`:
+- `proof_of_get_positive_entail_wit_2_1`
+- `proof_of_get_positive_entail_wit_2_2`
+- `proof_of_get_positive_return_wit_1`
+
+I stopped at the point where `get_positive_entail_wit_2_1` reduces to a prefix/filter append proof plus a length proof. The current mirror is not yet ready for `goal_check.v` acceptance.

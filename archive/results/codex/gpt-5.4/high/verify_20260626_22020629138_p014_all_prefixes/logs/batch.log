@@ -1,0 +1,27 @@
+[codex-54-high] START p014_all_prefixes ts=20260626_22020629138
+[verify] workspace=/home/yangfp/CAV/DLC/CAV/output/verify_20260626_22020629138_p014_all_prefixes
+[verify] input_c=/home/yangfp/CAV/DLC/CAV/input/humaneval/p014_all_prefixes.c
+[verify] function_name=p014_all_prefixes
+[verify] input_v=/home/yangfp/CAV/DLC/CAV/input/humaneval/p014_all_prefixes.v
+[verify] annotated_c=/home/yangfp/CAV/DLC/CAV/annotated/verify_20260626_22020629138_p014_all_prefixes.c
+[verify] qcp_agent_c=/home/yangfp/CAV/DLC/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260626_22020629138_p014_all_prefixes/verify_20260626_22020629138_p014_all_prefixes.c
+[verify] agent=codex
+[verify] model=gpt-5.4
+[verify] reasoning_effort=high
+[verify] reasoning_effort_supported=False
+[verify] claude_effort_supported=False
+[verify] agent_exec_start attempt=1 round_timeout_seconds=5399 total_budget_seconds=5400
+[verify] codex_reasoning_effort_mode=config value=high
+[verify] deps_spec_integrity=passed
+[verify] agent_exec_completed attempt=1 exit_code=0
+[verify] annotated_collection=collected QCP annotated C: /home/yangfp/CAV/DLC/CAV/annotated/verify_20260626_22020629138_p014_all_prefixes.c <- /home/yangfp/CAV/DLC/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260626_22020629138_p014_all_prefixes/verify_20260626_22020629138_p014_all_prefixes.c
+[verify] log_collection count=0
+[verify] artifact_collection count=4
+[verify] verify_incomplete attempt=1 final_result=missing_metrics:/home/yangfp/CAV/DLC/CAV/output/verify_20260626_22020629138_p014_all_prefixes/logs/metrics.md detail=verify_audit_failed:/home/yangfp/CAV/DLC/CAV/output/verify_20260626_22020629138_p014_all_prefixes/logs/verify_audit.json:categories=contract_weakening,executable_c_changed
+[verify] cleaned_compile_artifacts count=0
+[verify] stdout_jsonl=/home/yangfp/CAV/DLC/CAV/output/verify_20260626_22020629138_p014_all_prefixes/logs/agent_stdout_20260626_220206.jsonl
+[verify] stdout_timeline=/home/yangfp/CAV/DLC/CAV/output/verify_20260626_22020629138_p014_all_prefixes/logs/agent_stdout_20260626_220206.jsonl.timeline.tsv
+[verify] stderr_log=/home/yangfp/CAV/DLC/CAV/output/verify_20260626_22020629138_p014_all_prefixes/logs/agent_stderr_20260626_220206.log
+[verify] last_message=/home/yangfp/CAV/DLC/CAV/output/verify_20260626_22020629138_p014_all_prefixes/logs/agent_last_message_20260626_220206.txt
+/home/yangfp/CAV/DLC/CAV/output/verify_20260626_22020629138_p014_all_prefixes
+[codex-54-high] RUN_DONE p014_all_prefixes rc=1 workspace=output/verify_20260626_22020629138_p014_all_prefixes

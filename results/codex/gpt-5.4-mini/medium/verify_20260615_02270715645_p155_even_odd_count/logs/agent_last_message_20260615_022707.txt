@@ -1,0 +1,12 @@
+Progressed the case, but it is not finished yet.
+
+What changed:
+- Added the loop invariant for the digit-counting loop in [verify_20260615_02270715645_p155_even_odd_count.c](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260615_02270715645_p155_even_odd_count/verify_20260615_02270715645_p155_even_odd_count.c)
+- Started filling [p155_even_odd_count_proof_manual.v](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260615_02270715645_p155_even_odd_count/p155_even_odd_count_proof_manual.v)
+
+Current state:
+- `run_audit.sh` now gets through `symexec` and the dependency / goal / auto-proof compilation.
+- It still fails in `p155_even_odd_count_proof_manual.v`, currently at `proof_of_p155_even_odd_count_entail_wit_1_1` with an incomplete proof.
+- The remaining hard part is proving the `digit_count_state` subgoal and the follow-on witness lemmas that depend on it.
+
+So this case is blocked on manual proof completion, not on annotation syntax or symexec generation.

@@ -1,0 +1,18 @@
+The verification is complete and the QCP mirror is ready for runner acceptance.
+
+## Summary
+
+I verified `p015_string_sequence(int n)` — a function that builds the space-delimited decimal string `"0 1 2 … n"` into a freshly-malloc'd char buffer — against its given contract, without modifying the contract or the executable body.
+
+**Annotations added** (verification-only): loop invariants for all 4 loops (outer `for i`, digit-count `while`, zeroing `for j`, fill `while`) plus one in-body `Assert`, expressed with the case's mathematical predicates `base_count_state` / `base_fill_full_state` / `sequence_prefix`. Key design points that unblocked symbolic execution:
+- Every in-scope local (`t/digits/j/fill`) is bound in each invariant so QCP keeps its store.
+- Explicit index-bound facts (`k < cap`, `k+digits ≤ cap`, `cap < INT_MAX`) are carried so the array-write strategy sees them directly.
+- The fill-loop overwrite's `fill ≥ 1` (needing predicate unfolding) is materialized via an `Assert` whose VC is discharged in Coq.
+
+**Proofs**: `proof_manual.v` discharges all 12 obligations (`safety_wit_19/34`, `entail_wit_1..9`, `return_wit_1`) with real `Qed` proofs, supported by 23 fully-proved helper lemmas about `base_digits`/`base_digits_pos` (content & length recursion, digit-range/nonzero), `sequence_prefix` (step, length monotonicity, all-nonzero), `repeat_Z`, `replace_Znth`, and `signed_last_nbits`. No `Admitted`, `Axiom`, or placeholders. `proof_auto.v` was left as-is (tool-generated).
+
+**Final-check** (dependency-ordered, from `QualifiedCProgramming`): symexec succeeds and preserves the hand-written proof_manual; `coqc` passes for all deps → goal → proof_auto → proof_manual → goal_check.
+
+Logs written to the QCP logs directory: `issues.md`, `metrics.md`.
+
+Final Result: Success

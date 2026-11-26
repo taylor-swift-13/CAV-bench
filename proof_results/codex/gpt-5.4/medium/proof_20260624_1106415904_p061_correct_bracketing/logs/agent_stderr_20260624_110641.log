@@ -1,0 +1,14 @@
+2026-06-24T03:09:31.244245Z ERROR codex_core::tools::router: error=exec_command failed for `/bin/bash -lc 'mkdir -p .tmp/isocheck/examples/CAV && rm -f .tmp/isocheck/examples/CAV/proof_20260624_1106415904_p061_correct_bracketing .tmp/isocheck/examples/QCP_demos_LLM && ln -s /home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/proof_20260624_1106415904_p061_correct_bracketing .tmp/isocheck/examples/CAV/proof_20260624_1106415904_p061_correct_bracketing && ln -s /home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/QCP_demos_LLM .tmp/isocheck/examples/QCP_demos_LLM'`: CreateProcess { message: "Rejected(\"`/bin/bash -lc 'mkdir -p .tmp/isocheck/examples/CAV && rm -f .tmp/isocheck/examples/CAV/proof_20260624_1106415904_p061_correct_bracketing .tmp/isocheck/examples/QCP_demos_LLM && ln -s /home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/proof_20260624_1106415904_p061_correct_bracketing .tmp/isocheck/examples/CAV/proof_20260624_1106415904_p061_correct_bracketing && ln -s /home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/QCP_demos_LLM .tmp/isocheck/examples/QCP_demos_LLM'` rejected: blocked by policy\")" }
+2026-06-24T03:09:40.756196Z ERROR codex_core::tools::router: error=exec_command failed for `/bin/bash -lc 'rm -f .tmp/isocheck/examples/CAV/proof_20260624_1106415904_p061_correct_bracketing'`: CreateProcess { message: "Rejected(\"`/bin/bash -lc 'rm -f .tmp/isocheck/examples/CAV/proof_20260624_1106415904_p061_correct_bracketing'` rejected: blocked by policy\")" }
+2026-06-24T03:09:40.756443Z ERROR codex_core::tools::router: error=exec_command failed for `/bin/bash -lc 'rm -f .tmp/isocheck/examples/QCP_demos_LLM'`: CreateProcess { message: "Rejected(\"`/bin/bash -lc 'rm -f .tmp/isocheck/examples/QCP_demos_LLM'` rejected: blocked by policy\")" }
+2026-06-24T03:09:50.310008Z ERROR codex_models_manager::manager: failed to refresh available models: timeout waiting for child process to exit
+2026-06-24T03:12:55.347408Z ERROR codex_models_manager::manager: failed to refresh available models: timeout waiting for child process to exit
+2026-06-24T03:35:10.175595Z ERROR codex_core::tools::router: error=apply_patch verification failed: Failed to find expected lines in /home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/proof_20260624_1106415904_p061_correct_bracketing/p061_correct_bracketing_proof_manual.v:
+    + dump_pre_spatial.
+      unfold problem_61_spec, bool_of, paren_balanced.
+      simpl.
+      split.
+      * discriminate.
+      * intro Hbal.
+        destruct Hbal as [Hbal _].
+        lia.

@@ -1,0 +1,21 @@
+Verification of `p016_count_distinct_characters` is complete. Summary of what was done:
+
+**Annotation (verification annotations only — original program + both contracts untouched):**
+- Added an **outer loop** `Inv Assert` carrying the semantic invariant `count == count_distinct_lower_upto(i, l)` (plus ranges, memory, `Zlength(l)==len`).
+- Added an **inner loop** `Inv Assert` carrying `lower_seen_state(j, i, l, c, seen)`.
+- Both use the case's own declared external predicates (predicate-first), not an algorithm mirror.
+
+**Proof (`proof_manual.v` — all 13 obligations genuinely discharged):**
+- The core is a list/set-theory development connecting the C flag `seen` to membership in `collect_lower [] (sublist 0 i l)`:
+  - `collect_lower_In`, `collect_lower_snoc`, `mem_zb_true_iff_In`, `In_add_unique`, `In_sublist0_iff`, `sublist0_snoc` → `mem_lower_sublist_iff`.
+  - `count_step_fresh` / `count_step_dup`: prove `count_distinct_lower_upto(i+1,l) = count_distinct_lower_upto(i,l) + (1 or 0)`.
+  - `lower_upper/low/high` (the `if c>=65&&c<=90` branch), `lower_seen_state_eq/neq`, `lss_fresh_bound/dup_bound` for the inner-loop state; `count_distinct_lower_upto_full` for the return.
+- Helper lemmas live in `proof_manual.v`, matching the accepted `QCP_demos_LLM/sortArray2_proof_manual.v` pattern (deps are read-only, so there is no writable lib).
+
+**Final-check (exact QCP sequence, from a clean rebuild):**
+- symexec OK → `coqc` deps → goal → proof_auto → proof_manual → **goal_check.v** all compile.
+- Zero `Admitted`, zero added `Axiom`; `goal_check.v` (the `VC_Correct` module check) compiles, confirming every VC is closed.
+
+Logs written to `logs/issues.md` and `logs/metrics.md`; temporary scratch (`.tmp/`) cleaned up.
+
+Final Result: Success

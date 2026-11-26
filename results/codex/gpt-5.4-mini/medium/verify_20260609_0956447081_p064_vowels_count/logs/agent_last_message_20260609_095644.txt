@@ -1,0 +1,16 @@
+Blocked before completion.
+
+What is done:
+- `symexec` succeeded after fixing the C annotation and the spec helper.
+- `p064_vowels_count_goal.v` and `p064_vowels_count_proof_auto.v` compile.
+- `deps/p064_vowels_count.v` now compiles with the helper lemma `count_regular_vowels_list_firstn_succ` and `count_regular_vowels_upto_succ`.
+
+What is still failing:
+- `p064_vowels_count_proof_manual.v` still does not compile.
+- The remaining failure is in the return-witness branch around line 377, where the proof is trying to derive the zero-length case from `Zlength`/`len` facts and the current proof script is too brittle.
+
+Current blocker:
+- This is not a confirmed contract/program mismatch.
+- It is a proof-script instability in the final manual witness branch.
+
+If you want, I can keep grinding on the last return proof and finish the compile/audit sequence.

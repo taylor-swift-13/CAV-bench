@@ -1,0 +1,12 @@
+未完成。
+
+当前进展是：
+`QCP_examples/CAV/verify_20260628_0524483807_p028_concatenate/verify_20260628_0524483807_p028_concatenate.c` 的 annotation 已补到 `symexec` 成功跑到文件尾，并生成了
+[goal](/home/yangfp/CAV/DLC/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260628_0524483807_p028_concatenate/p028_concatenate_goal.v),
+[proof_auto](/home/yangfp/CAV/DLC/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260628_0524483807_p028_concatenate/p028_concatenate_proof_auto.v),
+[proof_manual](/home/yangfp/CAV/DLC/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260628_0524483807_p028_concatenate/p028_concatenate_proof_manual.v),
+[goal_check](/home/yangfp/CAV/DLC/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260628_0524483807_p028_concatenate/p028_concatenate_goal_check.v)。
+
+我还确认了一个环境问题：按 runner 给的正式 `coqc` 命令，在当前仓库会被另一份旧 workspace 的 `deps/p028_concatenate.vo` 冲突住。为继续诊断，我在当前 case 的 `.tmp/coqroot` 里做了过滤 load-path 验证；在那里 `deps/goal/proof_auto/proof_manual` 能编过，但 `goal_check.v` 失败，说明真实剩余工作是 manual witness 缺失，不是 annotation 或 generated file 过期。
+
+当前未解决的点是 `proof_manual.v` 还没有补完需要的 witness。`goal_check.v` 首个报错是缺少 `proof_of_concatenate_safety_wit_8`，后面大概率还会继续缺 `entail_wit_*` / `return_wit_1` / `partial_solve_wit_2_pure` 一组手工证明。我已经开始往 [p028_concatenate_proof_manual.v](/home/yangfp/CAV/DLC/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260628_0524483807_p028_concatenate/p028_concatenate_proof_manual.v) 填第一条 witness，但还没把它编通，所以这个 case 现在还不能写 `Final Result: Success`。

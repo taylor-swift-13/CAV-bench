@@ -1,0 +1,9 @@
+Completed the case in the active QCP mirror.
+
+Changed `p097_multiply_proof_manual.v` to remove generated `Admitted.`/`Abort.` stubs and prove all 4 manual obligations. Ran symexec and the full dependency-ordered Coq sequence successfully: dep, goal, proof_auto, proof_manual, goal_check.
+
+Wrote:
+- `logs/issues.md`
+- `logs/metrics.md`
+
+Final Result: Success

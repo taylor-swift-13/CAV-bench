@@ -1,0 +1,13 @@
+I’m blocked by a path mismatch in this workspace.
+
+What I verified:
+- Read `../skills/contract/SKILL.md` exactly as requested.
+- `./.agents` exists, but the required doc files do not:
+  - `.agents/skills/annotation-checking/docs/spec-quality-checklist.md`
+  - `.agents/skills/annotation-filling/docs/...`
+- The task inputs/targets resolve as expected otherwise:
+  - `../raw/humaneval/p007_filter_by_substring.md` exists
+  - `../mid/humaneval/` exists but `p007_filter_by_substring.c` and `.v` are not there yet
+  - `../output/contract_20260713_134754c_p007_filter_by_substring/` exists
+
+I have not edited anything yet, because your instructions require reading those QCP docs before editing. If you want me to continue, send the correct relative paths for those doc files in this workspace, or confirm an alternate allowed location for the same docs.

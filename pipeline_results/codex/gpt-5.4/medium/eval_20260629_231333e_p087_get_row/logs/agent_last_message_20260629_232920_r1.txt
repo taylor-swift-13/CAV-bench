@@ -1,0 +1,8 @@
+Judged `../mid/humaneval/p087_get_row.c` under the requested eval skill and QCP spec-quality rules.
+
+Wrote:
+- `../output/eval_20260629_231333e_p087_get_row/logs/issues.md`
+- `../output/eval_20260629_231333e_p087_get_row/logs/metrics.md`
+- `../output/eval_20260629_231333e_p087_get_row/logs/final_result.md`
+
+Final verdict: `Spec verdict: Correct`, `Judge verdict: Pass`, `Final Result: Success`.

@@ -1,0 +1,15 @@
+Final Result: Success
+
+Completed the case in the active QCP mirror.
+
+Changed:
+- Added checked loop invariants in `verify_20260619_22450315420_p050_decode_shift.c`
+- Added 12 real witness proofs in `p050_decode_shift_proof_manual.v`
+- Wrote `logs/issues.md` and `logs/metrics.md`
+
+Verified:
+- Formal symexec succeeded through both `encode_shift` and `p050_decode_shift`
+- Dependency-ordered `coqc` sequence passed through `p050_decode_shift_goal_check.v`
+- Manual proof audit found no `Admitted`, no `Axiom`, and no helper definitions in `p050_decode_shift_proof_manual.v`
+
+Cleanup was run for scratch files and `.aux` files.

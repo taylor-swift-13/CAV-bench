@@ -1,0 +1,23 @@
+Blocked at `symexec`.
+
+What I changed:
+- Updated the staged C annotation in [`QCP_examples/CAV/verify_20260609_02190114183_p018_how_many_times/verify_20260609_02190114183_p018_how_many_times.c`](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260609_02190114183_p018_how_many_times/verify_20260609_02190114183_p018_how_many_times.c)
+- Wrote failure notes to [`SeparationLogic/examples/CAV/verify_20260609_02190114183_p018_how_many_times/logs/issues.md`](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260609_02190114183_p018_how_many_times/logs/issues.md)
+- Wrote run metrics to [`SeparationLogic/examples/CAV/verify_20260609_02190114183_p018_how_many_times/logs/metrics.md`](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260609_02190114183_p018_how_many_times/logs/metrics.md)
+
+Result:
+- `run_audit.sh` never got past `linux-binary/symexec`
+- Failure modes observed:
+  - `Cannot derive the precondition of function strlen for spec (null)`
+  - `Prefill Evaluation failed: Find error in Precondition for function call in (null) branch`
+  - direct `Segmentation fault (core dumped)`
+
+Current state:
+- The generated files in `SeparationLogic/examples/CAV/verify_20260609_02190114183_p018_how_many_times/` are still empty because `symexec` crashes before writing content.
+- No `coqc` step was reached.
+
+I also preserved the previous generated `.v` files under `.tmp/SeparationLogic/examples/CAV/verify_20260609_02190114183_p018_how_many_times/` before rerunning `symexec`.
+
+If you want, I can next:
+1. Reduce the case to a smaller `strlen` reproduction to isolate the `symexec` crash.
+2. Compare this case against the known repeated-`strlen` pattern in `kmp_rel.c` and keep iterating on the call-site annotation syntax.

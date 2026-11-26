@@ -1,0 +1,54 @@
+{
+  "ok": true,
+  "workspace": "/home/yangfp/CAV/C/CAV-bench/output/verify_20260705_05143119884_p091_is_bored",
+  "case": "p091_is_bored",
+  "inputs": {
+    "input_c": "/home/yangfp/CAV/C/CAV-bench/input/humaneval/p091_is_bored.c",
+    "input_v": "/home/yangfp/CAV/C/CAV-bench/input/humaneval/p091_is_bored.v",
+    "annotated_c": "/home/yangfp/CAV/C/CAV-bench/annotated/verify_20260705_05143119884_p091_is_bored.c"
+  },
+  "summary": {
+    "findings": 3,
+    "errors": 0,
+    "warnings": 3,
+    "groups": {
+      "import_review": 3
+    },
+    "categories": {
+      "forbidden_import": 3
+    },
+    "ok": true
+  },
+  "findings": [
+    {
+      "case": "p091_is_bored",
+      "group": "import_review",
+      "category": "forbidden_import",
+      "severity": "warning",
+      "file": "/home/yangfp/CAV/C/CAV-bench/output/verify_20260705_05143119884_p091_is_bored/coq/generated/p091_is_bored_proof_manual.v",
+      "line": 10,
+      "snippet": "Require Import Lia.",
+      "message": "Import `Lia` is outside the known QCP/Coq library set; confirm it is not used to smuggle in an assumption."
+    },
+    {
+      "case": "p091_is_bored",
+      "group": "import_review",
+      "category": "forbidden_import",
+      "severity": "warning",
+      "file": "/home/yangfp/CAV/C/CAV-bench/output/verify_20260705_05143119884_p091_is_bored/coq/generated/p091_is_bored_proof_manual.v",
+      "line": 21,
+      "snippet": "Require Import string_bridge.",
+      "message": "Import `string_bridge` is outside the known QCP/Coq library set; confirm it is not used to smuggle in an assumption."
+    },
+    {
+      "case": "p091_is_bored",
+      "group": "import_review",
+      "category": "forbidden_import",
+      "severity": "warning",
+      "file": "/home/yangfp/CAV/C/CAV-bench/output/verify_20260705_05143119884_p091_is_bored/coq/generated/p091_is_bored_proof_manual.v",
+      "line": 22,
+      "snippet": "Require Import p091_is_bored.",
+      "message": "Import `p091_is_bored` is outside the known QCP/Coq library set; confirm it is not used to smuggle in an assumption."
+    }
+  ]
+}

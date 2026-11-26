@@ -1,0 +1,18 @@
+The verification is complete. Here's a summary:
+
+**Case**: `p060_sum_to_n` — a function computing `n*(n+1)/2` (sum of 1 to n), with spec `2*output = n*(n+1)` in natural numbers.
+
+**What was done**:
+- Ran `symexec` to generate the Coq goal/proof files (no annotation changes needed — the contract was already correct)
+- Proved both manual VC obligations in `p060_sum_to_n_proof_manual.v`:
+  - `proof_of_sum_to_n_return_wit_1_split_goal_1` — pure proposition: `2 * Z.to_nat(n*(n+1)÷2) = Z.to_nat(n) * (Z.to_nat(n)+1)` in nat
+  - `proof_of_sum_to_n_return_wit_1` — SL entailment, reduced to the same pure goal via `pre_process; entailer!`
+- Full dependency-ordered compilation chain passes: deps → goal → proof_auto → proof_manual → goal_check (all exit 0)
+
+**Key challenge**: The `sac` scope defines `÷` as `Z.quot` (Euclidean quotient), not `Z.div` (truncated division). First attempt using `Z.div`-based lemmas (`Z.div_pos`, `Z_div_exact_full_2`) failed on `apply`. Switched to `Z.quot_pos` and `Z.quot_mul`.
+
+**Proof strategy**: Evenness of `n*(n+1)` (product of consecutive integers) via `Z.Even_or_Odd`, exact division via `Z.quot_mul`, then nat↔Z conversion via `Nat2Z.inj` / `Z2Nat.id` / `lia`.
+
+**Files written**:
+- `SeparationLogic/examples/CAV/verify_20260722_10312023840_p060_sum_to_n/p060_sum_to_n_proof_manual.v` — two genuine `Qed.` proofs, no `Admitted`/`Axiom`
+- `logs/issues.md` and `logs/metrics.md` — with `Final Result: Success`

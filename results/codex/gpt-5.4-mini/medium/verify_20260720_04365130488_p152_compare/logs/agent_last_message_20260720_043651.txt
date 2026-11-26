@@ -1,0 +1,7 @@
+Blocked on `symexec` before any Coq generation.
+
+- The loop annotation for `p152_compare` still fails size inference / memory-read preconditions at the `for (i=0;i<n;i++)` body.
+- I wrote the run notes to [issues.md](/home/yangfp/CAV/main/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260720_04365130488_p152_compare/logs/issues.md) and [metrics.md](/home/yangfp/CAV/main/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260720_04365130488_p152_compare/logs/metrics.md).
+- The annotated C currently has several attempted loop-shape variants, but no successful `p152_compare_goal.v` / `*_proof_manual.v` generation yet.
+
+If you want, I can keep iterating on the loop invariant and try a different shape next.

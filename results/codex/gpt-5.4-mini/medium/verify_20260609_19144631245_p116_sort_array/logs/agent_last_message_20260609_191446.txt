@@ -1,0 +1,13 @@
+Final Result: Fail
+
+The case is blocked by an unprovable VC, not by tactics.
+
+I reduced the remaining branch in [p116_sort_array_proof_manual.v](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260609_19144631245_p116_sort_array/p116_sort_array_proof_manual.v) to the semantic obligation
+
+```coq
+forall m : model, (&( "m") # Int |-> 0) m -> is_unit m
+```
+
+which is not valid in the current separation-logic model. That means the generated witness goal is asking the proof to drop a live stack cell into `emp`, so this needs contract/user review rather than more proof search.
+
+I did not complete the required audit sequence because the proof obligation itself is blocked.

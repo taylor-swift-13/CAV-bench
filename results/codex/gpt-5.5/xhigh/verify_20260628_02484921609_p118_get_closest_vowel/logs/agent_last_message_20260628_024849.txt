@@ -1,0 +1,14 @@
+Completed the case in the active QCP mirror.
+
+Changed:
+- Added verification annotations in `verify_20260628_02484921609_p118_get_closest_vowel.c`
+- Regenerated QCP target `.v` files via symexec
+- Proved all manual witnesses in `p118_get_closest_vowel_proof_manual.v`
+- Wrote `logs/issues.md` and `logs/metrics.md`
+
+Validated:
+- Final symexec succeeded
+- `string_bridge.v`, `p118_get_closest_vowel.v`, `goal.v`, `proof_auto.v`, `proof_manual.v`, and `goal_check.v` all compiled in order
+- `proof_manual.v` has no `Admitted`, `admit`, or extra `Axiom`
+
+Final Result: Success

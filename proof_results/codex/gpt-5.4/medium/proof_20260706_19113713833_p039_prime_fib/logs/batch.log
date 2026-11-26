@@ -1,0 +1,17 @@
+[codex-54-medium] START_PROOF_ONLY p039_prime_fib ts=20260706_19113713833 annotated=/home/yangfp/CAV/DLC/CAV-bench/annotated_input/humaneval/p039_prime_fib.c
+[proof] workspace=/home/yangfp/CAV/DLC/CAV-bench/output/proof_20260706_19113713833_p039_prime_fib
+[proof] input_c=/home/yangfp/CAV/DLC/CAV-bench/annotated_input/humaneval/p039_prime_fib.c
+[proof] annotated_input_c=/home/yangfp/CAV/DLC/CAV-bench/annotated_input/humaneval/p039_prime_fib.c
+[proof] function_name=p039_prime_fib
+[proof] qcp_agent_c=/home/yangfp/CAV/DLC/CAV-bench/QualifiedCProgramming/QCP_examples/CAV/proof_20260706_19113713833_p039_prime_fib/proof_20260706_19113713833_p039_prime_fib.c
+[proof] agent=codex
+[proof] model=gpt-5.4
+[proof] reasoning_effort=medium
+[proof] agent_exec_completed exit_code=0
+[proof] annotated_collection=collected QCP annotated C: /home/yangfp/CAV/DLC/CAV-bench/annotated/proof_20260706_19113713833_p039_prime_fib.c <- /home/yangfp/CAV/DLC/CAV-bench/QualifiedCProgramming/QCP_examples/CAV/proof_20260706_19113713833_p039_prime_fib/proof_20260706_19113713833_p039_prime_fib.c
+[proof] log_collection count=2
+[proof] artifact_collection count=4
+[proof] proof_incomplete detail=verify_audit_failed:/home/yangfp/CAV/DLC/CAV-bench/output/proof_20260706_19113713833_p039_prime_fib/logs/verify_audit.json:categories=forbidden_import,proof_stub
+[proof] cleaned_compile_artifacts count=0
+/home/yangfp/CAV/DLC/CAV-bench/output/proof_20260706_19113713833_p039_prime_fib
+[codex-54-medium] RUN_DONE p039_prime_fib rc=1 workspace=output/proof_20260706_19113713833_p039_prime_fib

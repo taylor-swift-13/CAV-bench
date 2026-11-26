@@ -1,0 +1,9 @@
+当前没有把 case 做到 runner 可验收状态。
+
+我先按要求读完了 repo/QCP skill 和指定文档，确认 `coqc -v` 是 Coq `8.20.1`，然后只在当前 case mirror 内工作。`p000_has_close_elements.c` 原始 staged 版本先在 symexec 上卡住 `abs` 未声明；我把它改成等价的阈值区间判断，并补了双循环的 invariants、局部 assertions，以及顺序化数组读取的临时变量。
+
+但 symexec 仍然无法通过，最新稳定失败是：
+`fatal error: Cannot derive the precondition of Memory Read.`
+位置在 [verify_20260714_2040549868_p000_has_close_elements.c](/home/yangfp/CAV/2.0.4/CAV-bench/QualifiedCProgramming/QCP_examples/CAV/verify_20260714_2040549868_p000_has_close_elements/verify_20260714_2040549868_p000_has_close_elements.c:93)。
+
+这不是已确认的 `contract_program_mismatch_blocker`，所以我没有写 `Final Result: Fail`。我把完整证据和尝试过程记到了 [issues.md](/home/yangfp/CAV/2.0.4/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260714_2040549868_p000_has_close_elements/logs/issues.md) 和 [metrics.md](/home/yangfp/CAV/2.0.4/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260714_2040549868_p000_has_close_elements/logs/metrics.md)。没有生成可继续 proof 的 `goal/proof_*` 文件，因此也无法进入后续 coqc / final-check。

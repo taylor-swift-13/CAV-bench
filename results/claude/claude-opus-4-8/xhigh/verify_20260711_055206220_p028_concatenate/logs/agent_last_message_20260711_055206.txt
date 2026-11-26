@@ -1,0 +1,21 @@
+The case is fully verified. Summary of what was accomplished:
+
+## Result
+
+**`p028_concatenate`** (concatenate a vector of C strings into one malloc'd string) is fully verified end-to-end:
+
+- **symexec** succeeds (annotations accepted, no fatal errors)
+- **coqc** in dependency order — `deps → goal → proof_auto → proof_manual → goal_check` — all compile
+- **proof_manual.v**: 15 manual obligations, all discharged with real proofs (0 `Admitted`, 0 extra `Axiom`, 0 forbidden lemmas). The 33 `Abort`s are only the QCP-generated `*_split_goal_*` scaffolding.
+- Original executable body and the function contract (Require/Ensure) are **preserved** — only verification annotations were added.
+
+## Key challenges solved
+
+1. **`strlen`/`memcpy` need `store_string`** but `CharPtrArray2` yields `CharArray::full(row_ptr, Zlength rows[i], rows[i])`. The conversion requires `rows_well_formed_28`-derived facts, so `which implies` fails fatally (`Partial Solve Failed`) — I used full `Assert`s that become normal manual entail witnesses.
+2. **Open-before-read ordering**: the open `Assert` must precede `cur = strings[i]` (otherwise the post-rule re-closes the array and produces an unprovable `row_ptr = row_ptr_2`). Mirroring the `2DCharPtrArray` reference gives a clean RHS `EX row_ptr`.
+3. **Incremental output buffer**: split `undef_seg` for `memcpy`, then re-merge + close `CharPtrArray2` and grow the output segment; needed a custom `CharArray_full_concat` helper because `full_merge_to_full`'s `m-n` form won't unify.
+4. **Functional correctness**: proved `problem_28_spec_z rows (concat_rows_payload_28 rows)` via a `string_of_list_z_28` monoid homomorphism plus `concat_prefix` step/monotonicity lemmas.
+
+Deliverables (annotated C, four target `.v` files, `logs/issues.md`, `logs/metrics.md`) are in the QCP mirror and ready for runner acceptance. Temporary probe files were cleaned up.
+
+Final Result: Success

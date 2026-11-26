@@ -1,0 +1,6 @@
+2026-06-17T16:46:29.914464Z ERROR codex_core::tools::router: error=apply_patch verification failed: Failed to find expected lines in /home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260618_00351527898_p070_strange_sort_list/p070_strange_sort_list_proof_manual.v:
+    rewrite (sublist_split 0 (i + 1) i input_l) by lia.
+    rewrite (sublist_single 0 i input_l) by lia.
+    cancel (IntArray.seg sorted 0 (i + 1) (sublist 0 i input_l ++ [Znth i input_l 0])).
+2026-06-17T16:46:46.977328Z ERROR codex_core::tools::router: error=apply_patch verification failed: Failed to find expected lines in /home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260618_00351527898_p070_strange_sort_list/p070_strange_sort_list_proof_manual.v:
+    cancel (IntArray.seg data 0 (k + 1) (strange_output_prefix lst_size_pre k sorted_l_2 ++ [Znth (k ÷ 2) sorted_l_2 0])).

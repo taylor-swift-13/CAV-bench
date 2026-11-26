@@ -1,0 +1,96 @@
+acquired QCP mirror lock: /home/yangfp/CAV/main/CAV-bench/QualifiedCProgramming/SeparationLogic/_cav_locks/verify_20260720_19303613645_p080_is_happy
+
+staged annotated C: /home/yangfp/CAV/main/CAV-bench/QualifiedCProgramming/QCP_examples/CAV/verify_20260720_19303613645_p080_is_happy/verify_20260720_19303613645_p080_is_happy.c <- /home/yangfp/CAV/main/CAV-bench/annotated/verify_20260720_19303613645_p080_is_happy.c
+
+staged input header: /home/yangfp/CAV/main/CAV-bench/QualifiedCProgramming/QCP_examples/CAV/verify_20260720_19303613645_p080_is_happy/char_array_def.h <- /home/yangfp/CAV/main/CAV-bench/input/humaneval/char_array_def.h
+
+staged input header: /home/yangfp/CAV/main/CAV-bench/QualifiedCProgramming/QCP_examples/CAV/verify_20260720_19303613645_p080_is_happy/int_array_def.h <- /home/yangfp/CAV/main/CAV-bench/input/humaneval/int_array_def.h
+
+staged input header: /home/yangfp/CAV/main/CAV-bench/QualifiedCProgramming/QCP_examples/CAV/verify_20260720_19303613645_p080_is_happy/long_array_def.h <- /home/yangfp/CAV/main/CAV-bench/input/humaneval/long_array_def.h
+
+staged input header: /home/yangfp/CAV/main/CAV-bench/QualifiedCProgramming/QCP_examples/CAV/verify_20260720_19303613645_p080_is_happy/verification_list.h <- /home/yangfp/CAV/main/CAV-bench/input/humaneval/verification_list.h
+
+staged input header: /home/yangfp/CAV/main/CAV-bench/QualifiedCProgramming/QCP_examples/CAV/verify_20260720_19303613645_p080_is_happy/verification_stdlib.h <- /home/yangfp/CAV/main/CAV-bench/input/humaneval/verification_stdlib.h
+
+staged read-only bare spec dep: /home/yangfp/CAV/main/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260720_19303613645_p080_is_happy/deps/string_bridge.v <- /home/yangfp/CAV/main/CAV-bench/input/humaneval/string_bridge.v
+
+staged read-only bare spec dep: /home/yangfp/CAV/main/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260720_19303613645_p080_is_happy/deps/p080_is_happy.v <- /home/yangfp/CAV/main/CAV-bench/input/humaneval/p080_is_happy.v
+
+staged proof_manual: /home/yangfp/CAV/main/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260720_19303613645_p080_is_happy/p080_is_happy_proof_manual.v <- /home/yangfp/CAV/main/CAV-bench/output/verify_20260720_19303613645_p080_is_happy/coq/generated/p080_is_happy_proof_manual.v
+
+$ /home/yangfp/CAV/main/CAV-bench/QualifiedCProgramming/linux-binary/symexec --goal-file=SeparationLogic/examples/CAV/verify_20260720_19303613645_p080_is_happy/p080_is_happy_goal.v --proof-auto-file=SeparationLogic/examples/CAV/verify_20260720_19303613645_p080_is_happy/p080_is_happy_proof_auto.v --proof-manual-file=SeparationLogic/examples/CAV/verify_20260720_19303613645_p080_is_happy/p080_is_happy_proof_manual.v --coq-logic-path=SimpleC.EE.CAV.verify_20260720_19303613645_p080_is_happy -slp QCP_examples/QCP_demos_LLM/ SimpleC.EE.QCP_demos_LLM --input-file=QCP_examples/CAV/verify_20260720_19303613645_p080_is_happy/verify_20260720_19303613645_p080_is_happy.c --no-exec-info
+rc=0
+Start to symbolic execution on program : QCP_examples/CAV/verify_20260720_19303613645_p080_is_happy/verify_20260720_19303613645_p080_is_happy.c
+Start to parse strategies file char_array
+File Path: /home/yangfp/CAV/main/CAV-bench/QualifiedCProgramming/QCP_examples/QCP_demos_LLM/char_array.strategies
+Finish parsing strategies file char_array
+Start to parse function declaration of function strlen
+Symbolic Execution into function p080_is_happy
+End of symbolic execution of function p080_is_happy
+Warning: manual proof file not updated. file open failed or file already exists.
+Successfully finished symbolic execution
+
+
+[artifact_audit] generated_freshness_passed
+
+$ coqc /home/yangfp/CAV/main/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260720_19303613645_p080_is_happy/deps/string_bridge.v
+rc=0
+Warning:
+/home/yangfp/CAV/main/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260720_19303613645_p080_is_happy/deps
+was previously bound to
+SimpleC.EE.CAV.verify_20260720_19303613645_p080_is_happy.deps; it is remapped
+to <> [overriding-logical-loadpath,filesystem,default]
+
+
+$ coqc /home/yangfp/CAV/main/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260720_19303613645_p080_is_happy/deps/p080_is_happy.v
+rc=0
+Warning:
+/home/yangfp/CAV/main/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260720_19303613645_p080_is_happy/deps
+was previously bound to
+SimpleC.EE.CAV.verify_20260720_19303613645_p080_is_happy.deps; it is remapped
+to <> [overriding-logical-loadpath,filesystem,default]
+
+
+$ coqc /home/yangfp/CAV/main/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260720_19303613645_p080_is_happy/p080_is_happy_goal.v
+rc=0
+Warning:
+/home/yangfp/CAV/main/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260720_19303613645_p080_is_happy/deps
+was previously bound to
+SimpleC.EE.CAV.verify_20260720_19303613645_p080_is_happy.deps; it is remapped
+to <> [overriding-logical-loadpath,filesystem,default]
+
+
+$ coqc /home/yangfp/CAV/main/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260720_19303613645_p080_is_happy/p080_is_happy_proof_auto.v
+rc=0
+Warning:
+/home/yangfp/CAV/main/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260720_19303613645_p080_is_happy/deps
+was previously bound to
+SimpleC.EE.CAV.verify_20260720_19303613645_p080_is_happy.deps; it is remapped
+to <> [overriding-logical-loadpath,filesystem,default]
+
+
+$ coqc /home/yangfp/CAV/main/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260720_19303613645_p080_is_happy/p080_is_happy_proof_manual.v
+rc=0
+Warning:
+/home/yangfp/CAV/main/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260720_19303613645_p080_is_happy/deps
+was previously bound to
+SimpleC.EE.CAV.verify_20260720_19303613645_p080_is_happy.deps; it is remapped
+to <> [overriding-logical-loadpath,filesystem,default]
+
+
+$ coqc /home/yangfp/CAV/main/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260720_19303613645_p080_is_happy/p080_is_happy_goal_check.v
+rc=0
+Warning:
+/home/yangfp/CAV/main/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260720_19303613645_p080_is_happy/deps
+was previously bound to
+SimpleC.EE.CAV.verify_20260720_19303613645_p080_is_happy.deps; it is remapped
+to <> [overriding-logical-loadpath,filesystem,default]
+
+
+collected final QCP artifact: /home/yangfp/CAV/main/CAV-bench/output/verify_20260720_19303613645_p080_is_happy/coq/generated/p080_is_happy_goal.v <- /home/yangfp/CAV/main/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260720_19303613645_p080_is_happy/p080_is_happy_goal.v
+
+collected final QCP artifact: /home/yangfp/CAV/main/CAV-bench/output/verify_20260720_19303613645_p080_is_happy/coq/generated/p080_is_happy_proof_auto.v <- /home/yangfp/CAV/main/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260720_19303613645_p080_is_happy/p080_is_happy_proof_auto.v
+
+collected final QCP artifact: /home/yangfp/CAV/main/CAV-bench/output/verify_20260720_19303613645_p080_is_happy/coq/generated/p080_is_happy_proof_manual.v <- /home/yangfp/CAV/main/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260720_19303613645_p080_is_happy/p080_is_happy_proof_manual.v
+
+collected final QCP artifact: /home/yangfp/CAV/main/CAV-bench/output/verify_20260720_19303613645_p080_is_happy/coq/generated/p080_is_happy_goal_check.v <- /home/yangfp/CAV/main/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260720_19303613645_p080_is_happy/p080_is_happy_goal_check.v

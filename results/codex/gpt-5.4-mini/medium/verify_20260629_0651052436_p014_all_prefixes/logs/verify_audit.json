@@ -1,0 +1,19 @@
+{
+  "ok": true,
+  "workspace": "/home/yangfp/CAV/DLC/CAV/output/verify_20260629_0651052436_p014_all_prefixes",
+  "case": "p014_all_prefixes",
+  "inputs": {
+    "input_c": "/home/yangfp/CAV/DLC/CAV/input/humaneval/p014_all_prefixes.c",
+    "input_v": "/home/yangfp/CAV/DLC/CAV/input/humaneval/p014_all_prefixes.v",
+    "annotated_c": "/home/yangfp/CAV/DLC/CAV/annotated/verify_20260629_0651052436_p014_all_prefixes.c"
+  },
+  "summary": {
+    "findings": 0,
+    "errors": 0,
+    "warnings": 0,
+    "groups": {},
+    "categories": {},
+    "ok": true
+  },
+  "findings": []
+}

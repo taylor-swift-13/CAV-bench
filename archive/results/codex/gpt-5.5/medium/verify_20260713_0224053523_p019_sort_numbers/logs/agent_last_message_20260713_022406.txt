@@ -1,0 +1,10 @@
+Final Result: Success
+
+Symexec completed and generated the target Coq files. The dependency-ordered Coq sequence passed through `deps`, `goal`, `proof_auto`, `proof_manual`, and `goal_check`.
+
+`p019_sort_numbers_proof_manual.v` is empty, so there were no manual VC obligations. I wrote the required logs:
+
+- `SeparationLogic/examples/CAV/verify_20260713_0224053523_p019_sort_numbers/logs/issues.md`
+- `SeparationLogic/examples/CAV/verify_20260713_0224053523_p019_sort_numbers/logs/metrics.md`
+
+Compiler side artifacts were cleaned from the active case tree.

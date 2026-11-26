@@ -1,0 +1,8 @@
+`p012_longest` 的 annotation 已修到 `symexec` 成功，生成文件现在都在 [verify_20260629_164548v_p012_longest.c](/home/yangfp/CAV/DLC/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260629_164548v_p012_longest/verify_20260629_164548v_p012_longest.c:1) 和 [p012_longest_goal.v](/home/yangfp/CAV/DLC/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260629_164548v_p012_longest/p012_longest_goal.v:1) 下刷新出来了。当前卡点已经转到 manual VC：`goal_check` 失败，首个缺失字段是 `proof_of_p012_longest_entail_wit_3_1`，也就是 [p012_longest_proof_manual.v](/home/yangfp/CAV/DLC/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260629_164548v_p012_longest/p012_longest_proof_manual.v:1) 还没补这些 witness proof。
+
+我把 `proof_manual.v` 恢复成了可编译的空文件，避免留下一个更坏的中间态。当前状态是：
+`symexec`: 通过  
+`deps/goal/proof_auto/proof_manual`: 编译通过  
+`goal_check`: 失败，缺 manual proofs
+
+还没有达到你要求的 `Final Result: Success`，也不是 `contract_program_mismatch_blocker`。如果继续下一轮，工作应直接从这些 manual witnesses 开始：`entail_wit_3_1/3_2`, `entail_wit_4_*`, `entail_wit_5_*`, `return_wit_1/2`。

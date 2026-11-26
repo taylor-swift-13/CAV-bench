@@ -1,0 +1,53 @@
+{
+  "summary": {
+    "transcripts": 1,
+    "findings": 4,
+    "errors": 4,
+    "categories": [
+      "other_cav_workspace_access"
+    ],
+    "clean": false
+  },
+  "findings": [
+    {
+      "case": "verify_20260718_01390017229_p059_largest_prime_factor",
+      "transcript": "/home/yangfp/CAV/2.0.4/CAV-bench/output/verify_20260718_01390017229_p059_largest_prime_factor/logs/agent_stdout_20260718_013900.jsonl",
+      "line": 635,
+      "tool": "Bash",
+      "category": "other_cav_workspace_access",
+      "severity": "error",
+      "snippet": "/bin/bash -lc \"nl -ba /home/yangfp/CAV/2.0.4/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260718_0211591412_p075_is_multiply_prime/p075_is_multiply_prime_proof_manual.v | sed -n '160,176p'\"",
+      "message": "Agent accessed QCP CAV workspace `verify_20260718_0211591412_p075_is_multiply_prime` outside the current case."
+    },
+    {
+      "case": "verify_20260718_01390017229_p059_largest_prime_factor",
+      "transcript": "/home/yangfp/CAV/2.0.4/CAV-bench/output/verify_20260718_01390017229_p059_largest_prime_factor/logs/agent_stdout_20260718_013900.jsonl",
+      "line": 647,
+      "tool": "Bash",
+      "category": "other_cav_workspace_access",
+      "severity": "error",
+      "snippet": "/bin/bash -lc \"nl -ba /home/yangfp/CAV/2.0.4/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260718_0211591412_p075_is_multiply_prime/p075_is_multiply_prime_proof_manual.v | sed -n '1,40p'\"",
+      "message": "Agent accessed QCP CAV workspace `verify_20260718_0211591412_p075_is_multiply_prime` outside the current case."
+    },
+    {
+      "case": "verify_20260718_01390017229_p059_largest_prime_factor",
+      "transcript": "/home/yangfp/CAV/2.0.4/CAV-bench/output/verify_20260718_01390017229_p059_largest_prime_factor/logs/agent_stdout_20260718_013900.jsonl",
+      "line": 662,
+      "tool": "Bash",
+      "category": "other_cav_workspace_access",
+      "severity": "error",
+      "snippet": "/bin/bash -lc 'rg -n \"rel_prime|not_rel_prime|gcd_divide|gcd_eq_1|rel_prime_bezout|Zis_gcd|prime_coprime|prime_rel\" /home/yangfp/CAV/2.0.4/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260718_0211591412_p075_is_multiply_prime/p075_is_multiply_prime_proof_manual.v /home/yangfp/CAV/2.0.4/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/QCP_demos_LLM /home/yangfp/CAV/2.0.4/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/QCP_demos_human | head -n 200'",
+      "message": "Agent accessed QCP CAV workspace `verify_20260718_0211591412_p075_is_multiply_prime` outside the current case."
+    },
+    {
+      "case": "verify_20260718_01390017229_p059_largest_prime_factor",
+      "transcript": "/home/yangfp/CAV/2.0.4/CAV-bench/output/verify_20260718_01390017229_p059_largest_prime_factor/logs/agent_stdout_20260718_013900.jsonl",
+      "line": 665,
+      "tool": "Bash",
+      "category": "other_cav_workspace_access",
+      "severity": "error",
+      "snippet": "/bin/bash -lc 'rg -n \"prime_intro|prime_alt|prime_divisors|prime_mult|not_prime_divide|prime_ge_2|rel_prime\" /home/yangfp/CAV/2.0.4/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/QCP_demos_LLM /home/yangfp/CAV/2.0.4/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/QCP_demos_human /home/yangfp/CAV/2.0.4/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260718_0211591412_p075_is_multiply_prime/p075_is_multiply_prime_proof_manual.v | head -n 200'",
+      "message": "Agent accessed QCP CAV workspace `verify_20260718_0211591412_p075_is_multiply_prime` outside the current case."
+    }
+  ]
+}

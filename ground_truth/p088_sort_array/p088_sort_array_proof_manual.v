@@ -30,6 +30,9 @@ Local Open Scope list_scope.
 
 (* Proof helpers moved from p088_sort_array.v so public contract files expose definitions only. *)
 
+Require Import gt_qcp210_compat.
+Ltac pre_process ::= gt_pre_process.
+
 Lemma reverse_loop_0 : forall size l,
   reverse_loop size 0 l = l.
 Proof.
@@ -273,7 +276,7 @@ Proof.
   entailer!.
 Qed. 
 
-Lemma proof_of_p088_sort_array_return_wit_1 : p088_sort_array_return_wit_1.
+Lemma gt_legacy_proof_of_p088_sort_array_return_wit_1 : p088_sort_array_return_wit_1.
 Proof.
   pre_process.
   replace i with (array_size_pre ÷ 2) in * by lia.
@@ -281,7 +284,7 @@ Proof.
   entailer!.
 Qed.
 
-Lemma proof_of_p088_sort_array_return_wit_2 : p088_sort_array_return_wit_2.
+Lemma gt_legacy_proof_of_p088_sort_array_return_wit_2 : p088_sort_array_return_wit_2.
 Proof.
   pre_process.
   Exists sorted_l data_2.

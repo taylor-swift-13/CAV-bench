@@ -1,0 +1,5 @@
+2026-07-04T17:05:19.058940Z ERROR codex_models_manager::manager: failed to refresh available models: timeout waiting for child process to exit
+2026-07-04T17:09:31.689132Z ERROR codex_core::tools::router: error=Full-history forked agents inherit the parent agent type, model, and reasoning effort; omit agent_type, model, and reasoning_effort, or spawn without a full-history fork.
+2026-07-04T17:09:46.055736Z ERROR codex_core::tools::router: error=collab spawn failed: no thread with id: 019f2e17-6956-7ad2-9d21-038fb0300888
+2026-07-04T17:11:26.882590Z ERROR codex_core::tools::router: error=collab spawn failed: no thread with id: 019f2e17-6956-7ad2-9d21-038fb0300888
+2026-07-04T17:20:29.409979Z ERROR codex_core::tools::router: error=exec_command failed for `/bin/bash -lc 'rm -rf SeparationLogic/examples/CAV/verify_20260705_0105136413_p079_decimal_to_binary/.tmp/loadpath_test'`: CreateProcess { message: "Rejected(\"`/bin/bash -lc 'rm -rf SeparationLogic/examples/CAV/verify_20260705_0105136413_p079_decimal_to_binary/.tmp/loadpath_test'` rejected: blocked by policy\")" }

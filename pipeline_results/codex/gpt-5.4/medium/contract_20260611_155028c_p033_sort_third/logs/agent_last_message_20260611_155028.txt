@@ -1,0 +1,7 @@
+Implemented the contract-stage artifacts for `p033_sort_third` in `../mid/humaneval/p033_sort_third.c` and `../mid/humaneval/p033_sort_third.v`.
+
+The C file now has only function-level `Require`/`Ensure` contracts, explicit stub contracts for `malloc_int_array_struct`, `malloc_int_array`, `free_int_array`, and `sort_int_array`, and a high-level contract for `p033_sort_third` using the mathematical predicate `p033_sort_third_spec`. The companion `.v` is definition-only and defines `sort_int_array_spec` as “sorted permutation of the selected prefix” and `p033_sort_third_spec` as “non-multiples-of-3 unchanged, multiples-of-3 form an increasing permutation of the original extracted subsequence”.
+
+I also made the reference implementation contract-coherent by changing the temporary `third` buffer to size `third_size`, sorting exactly `third_size` elements, and freeing exactly that extent. That preserves the problem semantics and matches the required stub shape. The audit and gate status are recorded in `../output/contract_20260611_155028c_p033_sort_third/logs/issues.md` and `../output/contract_20260611_155028c_p033_sort_third/logs/metrics.md`.
+
+Verification status: `coqc ../mid/humaneval/p033_sort_third.v` passed. I could not run `check_spec_wellformed` because that binary is not available in the current shell (`type -a check_spec_wellformed` reports not found).

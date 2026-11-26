@@ -1,0 +1,5 @@
+`run_audit.sh` is still failing at the `symexec` stage, before any Coq proof work starts.
+
+I read the required repo/QCP skill docs, inspected the case files, and patched [verify_20260616_12200826835_p116_sort_array.c](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260616_12200826835_p116_sort_array/verify_20260616_12200826835_p116_sort_array.c) to add loop invariants for all four loops, using the official array-copy style (`seg`/`undef_seg`) for the copy/count loops and the case predicates for the sorting loops. The audit script confirms the contract and executable C remain unchanged.
+
+The current blocker is still annotation-level: `symexec` stops in the first copy loop on `data[i] = arr[i];` with `Cannot derive the precondition of Memory Read` at the current shifted line around 126. No `goal.v`/`proof_manual.v` work is reachable yet, so I did not write `issues.md` / `metrics.md` or claim success.

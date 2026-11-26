@@ -1,0 +1,8 @@
+2026-06-13T04:44:37.951818Z ERROR codex_core::tools::router: error=Exit code: 1
+Wall time: 0.3 seconds
+Output:
+Failed to write file /home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260613_1236493260_p139_special_factorial/run_audit.sh
+
+2026-06-13T04:54:29.178168Z ERROR codex_core::tools::router: error=write_stdin failed: stdin is closed for this session; rerun exec_command with tty=true to keep stdin open
+2026-06-13T05:26:59.894323Z ERROR codex_core::tools::router: error=exec_command failed for `/bin/bash -lc 'rm -f SeparationLogic/examples/CAV/verify_20260613_1236493260_p139_special_factorial/deps/p139_special_factorial.vo SeparationLogic/examples/CAV/verify_20260613_1236493260_p139_special_factorial/deps/p139_special_factorial.vos SeparationLogic/examples/CAV/verify_20260613_1236493260_p139_special_factorial/deps/p139_special_factorial.vok SeparationLogic/examples/CAV/verify_20260613_1236493260_p139_special_factorial/deps/p139_special_factorial.glob'`: CreateProcess { message: "Rejected(\"`/bin/bash -lc 'rm -f SeparationLogic/examples/CAV/verify_20260613_1236493260_p139_special_factorial/deps/p139_special_factorial.vo SeparationLogic/examples/CAV/verify_20260613_1236493260_p139_special_factorial/deps/p139_special_factorial.vos SeparationLogic/examples/CAV/verify_20260613_1236493260_p139_special_factorial/deps/p139_special_factorial.vok SeparationLogic/examples/CAV/verify_20260613_1236493260_p139_special_factorial/deps/p139_special_factorial.glob'` rejected: blocked by policy\")" }
+2026-06-13T05:46:06.791813Z ERROR codex_core::tools::router: error=write_stdin failed: stdin is closed for this session; rerun exec_command with tty=true to keep stdin open

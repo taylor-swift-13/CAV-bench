@@ -1,0 +1,226 @@
+2026-07-12T08:06:27.750512Z ERROR codex_core::tools::router: error=apply_patch verification failed: Failed to find expected lines in /home/yangfp/CAV/DLC/CAV-bench/QualifiedCProgramming/QCP_examples/CAV/verify_20260712_15560428647_p117_select_words/verify_20260712_15560428647_p117_select_words.c:
+            } else {
+                start = i;
+                numc = 0;
+            }
+            addc = is_consonant_char(ch);
+            if (addc != 0) {
+                numc++;
+            }
+2026-07-12T08:06:37.905296Z ERROR codex_core::tools::router: error=apply_patch verification failed: Failed to find expected lines in /home/yangfp/CAV/DLC/CAV-bench/QualifiedCProgramming/QCP_examples/CAV/verify_20260712_15560428647_p117_select_words/verify_20260712_15560428647_p117_select_words.c:
+            } else {
+                start = i;
+                numc = 0;
+            }
+            addc = is_consonant_char(ch);
+            if (addc != 0) {
+                numc++;
+            }
+2026-07-12T08:07:36.050913Z ERROR codex_core::tools::router: error=apply_patch verification failed: Failed to find expected lines in /home/yangfp/CAV/DLC/CAV-bench/QualifiedCProgramming/QCP_examples/CAV/verify_20260712_15560428647_p117_select_words/verify_20260712_15560428647_p117_select_words.c:
+            } else {
+                start = i;
+                numc = 0;
+            }
+            addc = is_consonant_char(ch);
+            /*@ Assert
+                addc == is_consonant_char(ch) &&
+                ch == s[i] &&
+                0 <= i && i < n &&
+                s == s@pre &&
+                need == need@pre &&
+                store_string(s@pre, str_l)
+            */
+            if (addc != 0) {
+                numc++;
+            }
+2026-07-12T08:10:51.602368Z ERROR codex_core::tools::router: error=apply_patch verification failed: Failed to find expected lines in /home/yangfp/CAV/DLC/CAV-bench/QualifiedCProgramming/QCP_examples/CAV/verify_20260712_15560428647_p117_select_words/verify_20260712_15560428647_p117_select_words.c:
+    out->data = malloc_char_ptr_array(n + 1);
+    char **data = out->data;
+    int len = 0;
+    char *w = 0;
+
+2026-07-12T08:11:29.759200Z ERROR codex_core::tools::router: error=apply_patch verification failed: Failed to find expected lines in /home/yangfp/CAV/DLC/CAV-bench/QualifiedCProgramming/QCP_examples/CAV/verify_20260712_15560428647_p117_select_words/verify_20260712_15560428647_p117_select_words.c:
+                        0 <= i && i <= n &&
+                        0 <= k && k <= i - start &&
+                        0 <= out_size && out_size <= n + 1 &&
+                        s == s@pre &&
+                        need == need@pre &&
+2026-07-12T08:12:35.925587Z ERROR codex_core::tools::router: error=apply_patch verification failed: Failed to find expected lines in /home/yangfp/CAV/DLC/CAV-bench/QualifiedCProgramming/QCP_examples/CAV/verify_20260712_15560428647_p117_select_words/verify_20260712_15560428647_p117_select_words.c:
+                    /*@ Inv Assert
+                        exists output_rows output_ptrs,
+                        0 <= n && n < INT_MAX &&
+                        n == string_length(str_l) &&
+                        0 <= i && i <= n &&
+                        0 <= k && k <= i - start &&
+                        0 <= out_size && out_size <= n + 1 &&
+2026-07-12T08:12:49.587731Z ERROR codex_core::tools::router: error=apply_patch verification failed: Failed to find expected lines in /home/yangfp/CAV/DLC/CAV-bench/QualifiedCProgramming/QCP_examples/CAV/verify_20260712_15560428647_p117_select_words/verify_20260712_15560428647_p117_select_words.c:
+                    */
+                    char *w = malloc_char_array(i - start + 1);
+                    /*@ Inv Assert
+                        exists output_rows output_ptrs,
+2026-07-12T08:15:26.825133Z ERROR codex_core::tools::router: error=apply_patch verification failed: Failed to find expected lines in /home/yangfp/CAV/DLC/CAV-bench/QualifiedCProgramming/QCP_examples/CAV/verify_20260712_15560428647_p117_select_words/verify_20260712_15560428647_p117_select_words.c:
+{
+    int start = -1;
+    int out_size = 0;
+    int numc = 0;
+    int n = (int)strlen(s) /*@ where str = str_l */;
+    StrArray *out = malloc_str_array_struct();
+    out->size = 0;
+    out->data = malloc_char_ptr_array(n + 1);
+    char **data = out->data;
+
+    /*@ Assert
+        0 <= n && n < INT_MAX &&
+        n == string_length(str_l) &&
+        valid_string(str_l) &&
+        all_ascii(str_l) &&
+        valid_select_words_input_117(str_l) &&
+        string_length(str_l) + 2 < INT_MAX &&
+        problem_117_pre_z(str_l) &&
+        store_string(s, str_l)
+    */
+    /*@ Inv Assert
+        exists output_rows output_ptrs,
+        0 <= n && n < INT_MAX &&
+        n == string_length(str_l) &&
+        0 <= i && i <= n &&
+        0 <= out_size && out_size <= n + 1 &&
+        s == s@pre &&
+        need == need@pre &&
+        out != 0 &&
+        data != 0 &&
+        out->data == data &&
+        out->size == out_size &&
+        valid_string(str_l) &&
+        all_ascii(str_l) &&
+        valid_select_words_input_117(str_l) &&
+        string_length(str_l) + 2 < INT_MAX &&
+        problem_117_pre_z(str_l) &&
+        store_string(s@pre, str_l) &&
+        Zlength(output_rows) == out_size &&
+        Zlength(output_ptrs) == out_size &&
+        select_scan_state_117(str_l, i, start, numc, need, output_rows) &&
+        data_at(&(out -> data), data) *
+        data_at(&(out -> size), out_size) *
+        store_string(s@pre, str_l) *
+        PtrArray::seg(data, 0, out_size, output_ptrs) *
+        PtrArray::undef_seg(data, out_size, n + 1) *
+        select_words_rows_heap_117(output_ptrs, output_rows)
+    */
+    for (int i = 0; i < n; i++) {
+        if (s[i] == 32) {
+            if (start >= 0) {
+                if (numc == need) {
+                    /*@ Assert
+                        0 <= i && i < n &&
+                        0 <= start && start < i &&
+                        n == string_length(str_l) &&
+                        s == s@pre &&
+                        need == need@pre &&
+                        store_string(s@pre, str_l)
+                    */
+                    char *w = malloc_char_array(i - start + 1);
+                    /*@ Assert
+                        w == w@pre &&
+                        CharArray::undef_full(w, i - start + 1) &&
+                        0 < i - start + 1 &&
+                        0 <= i && i < n &&
+                        0 <= start && start < i &&
+                        n == string_length(str_l) &&
+                        s == s@pre &&
+                        need == need@pre &&
+                        store_string(s@pre, str_l)
+                    */
+                    /*@ Inv Assert
+                        exists output_rows output_ptrs,
+                        0 <= n && n < INT_MAX &&
+                        n == string_length(str_l) &&
+                        0 <= i && i <= n &&
+                        w == w@pre &&
+                        0 <= k && k <= i - start &&
+                        0 <= out_size && out_size <= n + 1 &&
+                        s == s@pre &&
+                        need == need@pre &&
+                        out != 0 &&
+                        data != 0 &&
+                        out->data == data &&
+                        out->size == out_size &&
+                        valid_string(str_l) &&
+                        all_ascii(str_l) &&
+                        valid_select_words_input_117(str_l) &&
+                        string_length(str_l) + 2 < INT_MAX &&
+                        problem_117_pre_z(str_l) &&
+                        store_string(s@pre, str_l) &&
+                        0 <= start && start < i &&
+                        0 < i - start &&
+                        Zlength(output_rows) == out_size &&
+                        Zlength(output_ptrs) == out_size &&
+                        select_scan_state_117(str_l, i, start, numc, need, output_rows) &&
+                        data_at(&(out -> data), data) *
+                        data_at(&(out -> size), out_size) *
+                        store_string(s@pre, str_l) *
+                        PtrArray::seg(data, 0, out_size, output_ptrs) *
+                        PtrArray::undef_seg(data, out_size, n + 1) *
+                        select_words_rows_heap_117(output_ptrs, output_rows) *
+                        CharArray::seg(w, 0, k, sublist(0, k, word_payload_117(str_l, start, i))) *
+                        CharArray::undef_seg(w, k, i - start + 1)
+                    */
+                    for (int k = 0; k < i - start; k++) {
+                        w[k] = s[start + k];
+                    }
+                    /*@ Assert
+                        0 <= i && i < n &&
+                        0 <= start && start < i &&
+                        w != 0 &&
+                        CharArray::seg(w, 0, i - start, sublist(0, i - start, word_payload_117(str_l, start, i))) *
+                        CharArray::undef_seg(w, i - start, i - start + 1)
+                    */
+                    w[i - start] = '\0';
+
+                    data[out_size] = w;
+                    out_size++;
+                    out->size = out_size;
+                    start = -1;
+                    numc = 0;
+
+                } else {
+                    start = -1;
+                    numc = 0;
+
+                }
+            } else {
+                start = -1;
+                numc = 0;
+
+            }
+        } else {
+            if (start < 0) {
+                start = i;
+                numc = 0;
+            }
+            if (is_consonant_char(s[i]) != 0) {
+                numc++;
+            }
+        }
+    }
+    if (start >= 0) {
+        if (numc == need) {
+            char *w = malloc_char_array(n - start + 1);
+
+            for (int k = 0; k < n - start; k++) {
+                w[k] = s[start + k];
+            }
+            w[n - start] = '\0';
+            data[out_size] = w;
+            out_size++;
+            out->size = out_size;
+            start = -1;
+            numc = 0;
+        } else {
+            start = -1;
+            numc = 0;
+        }
+    }
+
+    return out;
+}

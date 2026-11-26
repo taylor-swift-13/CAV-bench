@@ -30,6 +30,9 @@ Local Open Scope list_scope.
 
 (* Proof helpers moved from p017_parse_music.v so public contract files expose definitions only. *)
 
+Require Import gt_qcp210_compat.
+Ltac pre_process ::= gt_pre_process.
+
 Lemma music_prefix_full_final : forall input len,
   len = Zlength input ->
   music_final_output
@@ -294,7 +297,7 @@ Proof.
     try (rewrite (sublist_nil l 0 0) by lia); simpl; reflexivity.
 Qed.
 
-Lemma proof_of_p017_parse_music_entail_wit_2_1 : p017_parse_music_entail_wit_2_1.
+Lemma proof_of_p017_parse_music_entail_wit_2_4 : p017_parse_music_entail_wit_2_4.
 Proof.
   pre_process; try subst orig.
   assert (Hnext:
@@ -310,7 +313,7 @@ Proof.
   entailer!.
 Qed.
 
-Lemma proof_of_p017_parse_music_entail_wit_2_2 : p017_parse_music_entail_wit_2_2.
+Lemma proof_of_p017_parse_music_entail_wit_2_3 : p017_parse_music_entail_wit_2_3.
 Proof.
   pre_process; try subst orig.
   assert (Hnext:
@@ -328,7 +331,7 @@ Proof.
   all: try rewrite Zlength_app; try rewrite Zlength_cons; try rewrite Zlength_nil; lia.
 Qed.
 
-Lemma proof_of_p017_parse_music_entail_wit_2_3 : p017_parse_music_entail_wit_2_3.
+Lemma proof_of_p017_parse_music_entail_wit_2_2 : p017_parse_music_entail_wit_2_2.
 Proof.
   pre_process; try subst orig.
   assert (Hnext:
@@ -346,7 +349,7 @@ Proof.
   all: try rewrite Zlength_app; try rewrite Zlength_cons; try rewrite Zlength_nil; lia.
 Qed.
 
-Lemma proof_of_p017_parse_music_entail_wit_2_4 : p017_parse_music_entail_wit_2_4.
+Lemma proof_of_p017_parse_music_entail_wit_2_1 : p017_parse_music_entail_wit_2_1.
 Proof.
   pre_process; try subst orig.
   assert (Hnext:
@@ -432,7 +435,7 @@ Proof.
   entailer!.
 Qed.
 
-Lemma proof_of_p017_parse_music_entail_wit_2_9 : p017_parse_music_entail_wit_2_9.
+Lemma proof_of_p017_parse_music_entail_wit_2_12 : p017_parse_music_entail_wit_2_12.
 Proof.
   pre_process; try subst orig.
   assert (Hnext:
@@ -449,7 +452,7 @@ Proof.
   entailer!.
 Qed.
 
-Lemma proof_of_p017_parse_music_entail_wit_2_10 : p017_parse_music_entail_wit_2_10.
+Lemma proof_of_p017_parse_music_entail_wit_2_9 : p017_parse_music_entail_wit_2_9.
 Proof.
   pre_process; try subst orig.
   assert (Hnext:
@@ -483,7 +486,7 @@ Proof.
   entailer!.
 Qed.
 
-Lemma proof_of_p017_parse_music_entail_wit_2_12 : p017_parse_music_entail_wit_2_12.
+Lemma proof_of_p017_parse_music_entail_wit_2_10 : p017_parse_music_entail_wit_2_10.
 Proof.
   pre_process; try subst orig.
   assert (Hnext:
@@ -608,4 +611,10 @@ Proof.
         rewrite <- H; rewrite music_prefix_full_final by lia; reflexivity
     end
   ].
+Qed.
+
+Lemma proof_of_p017_parse_music_partial_solve_wit_2_pure : p017_parse_music_partial_solve_wit_2_pure.
+Proof.
+  pre_process.
+  all: try solve [(entailer!; intros; lia) | entailer! | lia | nia | tauto].
 Qed.

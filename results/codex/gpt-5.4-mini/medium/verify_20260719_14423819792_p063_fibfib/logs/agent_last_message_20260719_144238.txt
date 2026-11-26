@@ -1,0 +1,17 @@
+`p063_fibfib_safety_wit_14` is blocked by a contract/program mismatch, so I stopped with `Final Result: Fail`.
+
+Evidence:
+- The generated theorem body in [p063_fibfib_goal.v](/home/yangfp/CAV/main/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260719_14423819792_p063_fibfib/p063_fibfib_goal.v#L243) does not expose the bound needed to prove `i + 1 <= INT_MAX`.
+- `Print p063_fibfib_safety_wit_14.` in Coq shows the actual antecedent only contains:
+  - `i <= n_pre`
+  - `3 <= n_pre`
+  - `3 <= i`
+  - `i <= n_pre + 1`
+  - the fibfib equalities
+  - `fibfib_step_int_range n_pre`
+  - the `store_int` facts
+- Those assumptions are insufficient to derive the overflow postcondition; for example `n_pre = i = 2147483647` satisfies the visible antecedent but falsifies the conclusion.
+
+I recorded the blocker in:
+- [issues.md](/home/yangfp/CAV/main/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260719_14423819792_p063_fibfib/logs/issues.md)
+- [metrics.md](/home/yangfp/CAV/main/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260719_14423819792_p063_fibfib/logs/metrics.md)

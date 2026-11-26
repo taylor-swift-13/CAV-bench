@@ -1,0 +1,31 @@
+# Verify Metrics
+
+- Stage: `verify`
+- Status: `Success`
+- Attempts: `1`
+- Last agent exit code: `0`
+- Start time: `2026-07-21 01:45:34 +0800`
+- End time: `2026-07-21 01:52:57 +0800`
+- Wall-clock time (seconds): `443.22`
+- Agent: `opencode`
+- Model: `glm-5.2`
+- Reasoning effort: `api`
+- Input C: `/home/yangfp/CAV/2.0.3/CAV-bench/input/humaneval/p041_car_race_collision.c`
+- Input V: `/home/yangfp/CAV/2.0.3/CAV-bench/input/humaneval/p041_car_race_collision.v`
+- Annotated C snapshot: `/home/yangfp/CAV/2.0.3/CAV-bench/output/verify_20260721_01453427546_p041_car_race_collision/annotated/verify_20260721_01453427546_p041_car_race_collision.c`
+- Annotated C global cleanup: `deleted /home/yangfp/CAV/2.0.3/CAV-bench/annotated/verify_20260721_01453427546_p041_car_race_collision.c`
+- Prompt file: `/home/yangfp/CAV/2.0.3/CAV-bench/output/verify_20260721_01453427546_p041_car_race_collision/logs/agent_prompt_20260721_014534.txt`
+- Agent stdout: `/home/yangfp/CAV/2.0.3/CAV-bench/output/verify_20260721_01453427546_p041_car_race_collision/logs/agent_stdout_20260721_014534.jsonl`
+- Agent stdout timeline: `/home/yangfp/CAV/2.0.3/CAV-bench/output/verify_20260721_01453427546_p041_car_race_collision/logs/agent_stdout_20260721_014534.jsonl.timeline.tsv`
+- Agent stderr: `/home/yangfp/CAV/2.0.3/CAV-bench/output/verify_20260721_01453427546_p041_car_race_collision/logs/agent_stderr_20260721_014534.log`
+- Agent last message: `/home/yangfp/CAV/2.0.3/CAV-bench/output/verify_20260721_01453427546_p041_car_race_collision/logs/agent_last_message_20260721_014534.txt`
+- Agent CLI input_tokens: `2432325`
+- Agent CLI output_tokens: `27629`
+- Agent CLI total_tokens: `2459954`
+- Agent CLI reasoning_output_tokens: `0`
+- Agent CLI uncached_input_tokens: `87045`
+- Agent CLI cached_input_tokens: `2345280`
+- Agent CLI cache_creation_input_tokens: `0`
+- Agent CLI opencode_usage_events: `38`
+- Experience updates: none
+Final Result: Success

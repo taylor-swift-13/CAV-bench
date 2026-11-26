@@ -1,0 +1,14 @@
+当前没有完成 runner 可验收状态。
+
+我已读完你指定的 repo/QCP skill 与 docs，并把工作缩到一个单点 blocker：`[verify_20260626_21223314630_p007_filter_by_substring.c](/home/yangfp/CAV/DLC/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260626_21223314630_p007_filter_by_substring/verify_20260626_21223314630_p007_filter_by_substring.c)` 里 `hit = strstr(cur, substring);` 的 caller precondition prefill。`symexec` 现在能展开 `CharPtrArray2` 读 `strings[i]`，但始终在 `strstr` 调用前失败，报 `Cannot derive the precondition of function strstr` 或 `Prefill Evaluation failed`。我已经试过这几类修法，仍未打通：
+- 把 loop invariant 展开到 `CharPtrArray2::missing_i + data_at(strings+i) + CharArray::full(...)`
+- 显式补 `rows_well_formed_7` 的逐行事实和长度事实
+- 在调用前分别尝试 `store_string(...)` 形态、`CharArray::full(..., c_string(...))` 形态
+- 尝试 `Given` / `where`
+- 在本地 [string.h](/home/yangfp/CAV/DLC/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260626_21223314630_p007_filter_by_substring/string.h) 里补了两个等价 caller-friendly `strstr` 规格，但 prefill 仍卡在同一点
+
+当前我保留了这些探索性修改，主要在：
+- [verify_20260626_21223314630_p007_filter_by_substring.c](/home/yangfp/CAV/DLC/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260626_21223314630_p007_filter_by_substring/verify_20260626_21223314630_p007_filter_by_substring.c)
+- [string.h](/home/yangfp/CAV/DLC/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260626_21223314630_p007_filter_by_substring/string.h)
+
+没有进入可用的 `goal/proof_manual/goal_check` 阶段，也没有执行后续 `coqc` / final-check，因此这次不能写 `Final Result: Success`，也不能诚实地写 `Final Result: Fail`，因为我没有确认到 `contract_program_mismatch_blocker`。当前更像是 QCP 在这个 `strstr` caller 形态上的 prefill/instantiation 限制。

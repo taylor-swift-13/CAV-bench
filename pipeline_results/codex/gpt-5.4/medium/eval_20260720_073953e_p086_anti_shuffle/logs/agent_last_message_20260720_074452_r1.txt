@@ -1,0 +1,7 @@
+Wrote the eval outputs under [logs](../output/eval_20260720_073953e_p086_anti_shuffle/logs):
+
+- [issues.md](/home/yangfp/CAV/main/CAV-bench/pipeline_results/codex/gpt-5.4/medium/eval_20260720_073953e_p086_anti_shuffle/logs/issues.md)
+- [metrics.md](/home/yangfp/CAV/main/CAV-bench/pipeline_results/codex/gpt-5.4/medium/eval_20260720_073953e_p086_anti_shuffle/logs/metrics.md)
+- [final_result.md](/home/yangfp/CAV/main/CAV-bench/pipeline_results/codex/gpt-5.4/medium/eval_20260720_073953e_p086_anti_shuffle/logs/final_result.md)
+
+Verdict is `Spec verdict: Correct`, `Judge verdict: Pass`, `Final Result: Success`. The key basis is that `anti_shuffle_spec` fully captures the intended semantics on the legal input domain: it preserves spaces exactly and sorts each maximal non-space word fragment, using predicate-first mathematical definitions rather than an algorithm mirror.

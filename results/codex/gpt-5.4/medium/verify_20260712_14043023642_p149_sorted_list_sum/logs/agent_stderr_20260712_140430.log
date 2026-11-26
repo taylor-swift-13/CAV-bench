@@ -1,0 +1,47 @@
+2026-07-12T06:11:05.445438Z ERROR codex_core::tools::router: error=exec_command failed for `/bin/bash -lc 'rm -f SeparationLogic/examples/CAV/verify_20260712_13380218016_p149_sorted_list_sum/deps/p149_sorted_list_sum.vo SeparationLogic/examples/CAV/verify_20260712_13380218016_p149_sorted_list_sum/deps/p149_sorted_list_sum.glob'`: CreateProcess { message: "Rejected(\"`/bin/bash -lc 'rm -f SeparationLogic/examples/CAV/verify_20260712_13380218016_p149_sorted_list_sum/deps/p149_sorted_list_sum.vo SeparationLogic/examples/CAV/verify_20260712_13380218016_p149_sorted_list_sum/deps/p149_sorted_list_sum.glob'` rejected: blocked by policy\")" }
+2026-07-12T06:11:41.918529Z ERROR codex_core::tools::router: error=exec_command failed for `/bin/bash -lc "cd SeparationLogic/examples/CAV/verify_20260712_14043023642_p149_sorted_list_sum && rm -f deps/p149_sorted_list_sum.vo deps/p149_sorted_list_sum.glob && coqc -Q deps '' -R ../../../SeparationLogic SimpleC.SL -R ../../../unifysl Logic -R ../../../sets SetsClass -R ../../../compcert_lib compcert.lib -R ../../../auxlibs AUXLib -R ../../../examples/QCP_demos_LLM SimpleC.EE.QCP_demos_LLM -R ../../../stdlib SimpleC.StdLib -R ../../../StrategyLib SimpleC.StrategyLib -R ../../../Common SimpleC.Common -R ../../../fixedpoints FP -R ../../../MonadLib MonadLib -R ../../../listlib ListLib deps/p149_sorted_list_sum.v"`: CreateProcess { message: "Rejected(\"`/bin/bash -lc \\\"cd SeparationLogic/examples/CAV/verify_20260712_14043023642_p149_sorted_list_sum && rm -f deps/p149_sorted_list_sum.vo deps/p149_sorted_list_sum.glob && coqc -Q deps '' -R ../../../SeparationLogic SimpleC.SL -R ../../../unifysl Logic -R ../../../sets SetsClass -R ../../../compcert_lib compcert.lib -R ../../../auxlibs AUXLib -R ../../../examples/QCP_demos_LLM SimpleC.EE.QCP_demos_LLM -R ../../../stdlib SimpleC.StdLib -R ../../../StrategyLib SimpleC.StrategyLib -R ../../../Common SimpleC.Common -R ../../../fixedpoints FP -R ../../../MonadLib MonadLib -R ../../../listlib ListLib deps/p149_sorted_list_sum.v\\\"` rejected: blocked by policy\")" }
+2026-07-12T06:11:45.880916Z ERROR codex_core::tools::router: error=exec_command failed for `/bin/bash -lc 'rm -f SeparationLogic/examples/CAV/verify_20260712_14043023642_p149_sorted_list_sum/deps/p149_sorted_list_sum.vo SeparationLogic/examples/CAV/verify_20260712_14043023642_p149_sorted_list_sum/deps/p149_sorted_list_sum.glob'`: CreateProcess { message: "Rejected(\"`/bin/bash -lc 'rm -f SeparationLogic/examples/CAV/verify_20260712_14043023642_p149_sorted_list_sum/deps/p149_sorted_list_sum.vo SeparationLogic/examples/CAV/verify_20260712_14043023642_p149_sorted_list_sum/deps/p149_sorted_list_sum.glob'` rejected: blocked by policy\")" }
+2026-07-12T06:16:53.854193Z ERROR codex_core::tools::router: error=apply_patch verification failed: Failed to find expected lines in /home/yangfp/CAV/DLC/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260712_14043023642_p149_sorted_list_sum/p149_sorted_list_sum_proof_manual.v:
+Import naive_C_Rules.
+Require Import SimpleC.StdLib.string_lib.
+Require Import p149_sorted_list_sum.
+Local Open Scope sac.
+
+Lemma proof_of_sorted_list_sum_entail_wit_1 : sorted_list_sum_entail_wit_1.
+Proof.
+  pre_process.
+
+Lemma proof_of_sorted_list_sum_entail_wit_2 : sorted_list_sum_entail_wit_2.
+Proof.
+  pre_process.
+Qed.
+
+Lemma proof_of_sorted_list_sum_entail_wit_3 : sorted_list_sum_entail_wit_3.
+Proof.
+  pre_process.
+Qed.
+
+Lemma proof_of_sorted_list_sum_entail_wit_4 : sorted_list_sum_entail_wit_4.
+Proof.
+  pre_process.
+Qed.
+
+Lemma proof_of_sorted_list_sum_entail_wit_5_1 : sorted_list_sum_entail_wit_5_1.
+Proof.
+  pre_process.
+Qed.
+
+Lemma proof_of_sorted_list_sum_entail_wit_5_2 : sorted_list_sum_entail_wit_5_2.
+Proof.
+  pre_process.
+Qed.
+
+Lemma proof_of_sorted_list_sum_return_wit_1 : sorted_list_sum_return_wit_1.
+Proof.
+  pre_process.
+Qed.
+
+Lemma proof_of_sorted_list_sum_partial_solve_wit_5_pure : sorted_list_sum_partial_solve_wit_5_pure.
+Proof.
+  pre_process.
+Qed.

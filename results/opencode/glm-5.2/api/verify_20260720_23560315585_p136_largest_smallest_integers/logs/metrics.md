@@ -1,0 +1,31 @@
+# Verify Metrics
+
+- Stage: `verify`
+- Status: `Success`
+- Attempts: `1`
+- Last agent exit code: `0`
+- Start time: `2026-07-20 23:56:03 +0800`
+- End time: `2026-07-21 00:55:57 +0800`
+- Wall-clock time (seconds): `3594.78`
+- Agent: `opencode`
+- Model: `glm-5.2`
+- Reasoning effort: `api`
+- Input C: `/home/yangfp/CAV/main/CAV-bench/input/humaneval/p136_largest_smallest_integers.c`
+- Input V: `/home/yangfp/CAV/main/CAV-bench/input/humaneval/p136_largest_smallest_integers.v`
+- Annotated C snapshot: `/home/yangfp/CAV/main/CAV-bench/results/opencode/glm-5.2/api/verify_20260720_23560315585_p136_largest_smallest_integers/annotated/verify_20260720_23560315585_p136_largest_smallest_integers.c`
+- Annotated C global cleanup: `deleted /home/yangfp/CAV/main/CAV-bench/annotated/verify_20260720_23560315585_p136_largest_smallest_integers.c`
+- Prompt file: `/home/yangfp/CAV/main/CAV-bench/results/opencode/glm-5.2/api/verify_20260720_23560315585_p136_largest_smallest_integers/logs/agent_prompt_20260720_235603.txt`
+- Agent stdout: `/home/yangfp/CAV/main/CAV-bench/results/opencode/glm-5.2/api/verify_20260720_23560315585_p136_largest_smallest_integers/logs/agent_stdout_20260720_235603.jsonl`
+- Agent stdout timeline: `/home/yangfp/CAV/main/CAV-bench/results/opencode/glm-5.2/api/verify_20260720_23560315585_p136_largest_smallest_integers/logs/agent_stdout_20260720_235603.jsonl.timeline.tsv`
+- Agent stderr: `/home/yangfp/CAV/main/CAV-bench/results/opencode/glm-5.2/api/verify_20260720_23560315585_p136_largest_smallest_integers/logs/agent_stderr_20260720_235603.log`
+- Agent last message: `/home/yangfp/CAV/main/CAV-bench/results/opencode/glm-5.2/api/verify_20260720_23560315585_p136_largest_smallest_integers/logs/agent_last_message_20260720_235603.txt`
+- Agent CLI input_tokens: `36224969`
+- Agent CLI output_tokens: `232474`
+- Agent CLI total_tokens: `36457443`
+- Agent CLI reasoning_output_tokens: `0`
+- Agent CLI uncached_input_tokens: `360841`
+- Agent CLI cached_input_tokens: `35864128`
+- Agent CLI cache_creation_input_tokens: `0`
+- Agent CLI opencode_usage_events: `190`
+- Experience updates: none
+Final Result: Success

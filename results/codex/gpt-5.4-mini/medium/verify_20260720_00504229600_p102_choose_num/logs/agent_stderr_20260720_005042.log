@@ -1,0 +1,126 @@
+2026-07-19T16:58:19.637901Z ERROR codex_models_manager::manager: failed to renew cache TTL: missing field `supports_reasoning_summaries` at line 86 column 5
+2026-07-19T17:02:00.610237Z ERROR codex_core::tools::router: error=apply_patch verification failed: Failed to find expected lines in /home/yangfp/CAV/main/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260720_00504229600_p102_choose_num/p102_choose_num_proof_manual.v:
+    + intros Hnone.
+      exfalso.
+      apply Hnone.
+      exists y_pre.
+      split.
+      * match goal with
+        | Hmod : (y_pre mod 2 <> 1)%Z |- _ =>
+            assert (Hy_mod : y_pre mod 2 = 0)%Z by
+              (assert (0 <= y_pre mod 2 < 2)%Z by (apply Z.mod_pos_bound; lia); lia);
+            rewrite Zeven_mod; rewrite Hy_mod; reflexivity
+        end.
+      * split; [ lia |].
+        split; [ lia |].
+        intros z' [Hz_lt Hz_le].
+        lia.
+2026-07-19T17:02:00.634525Z ERROR codex_models_manager::manager: failed to renew cache TTL: missing field `supports_reasoning_summaries` at line 86 column 5
+2026-07-19T17:02:05.900823Z ERROR codex_models_manager::manager: failed to renew cache TTL: missing field `supports_reasoning_summaries` at line 86 column 5
+2026-07-19T17:02:30.884616Z ERROR codex_models_manager::manager: failed to renew cache TTL: missing field `supports_reasoning_summaries` at line 86 column 5
+2026-07-19T17:02:36.804903Z ERROR codex_models_manager::manager: failed to renew cache TTL: missing field `supports_reasoning_summaries` at line 86 column 5
+2026-07-19T17:02:40.702490Z ERROR codex_models_manager::manager: failed to renew cache TTL: missing field `supports_reasoning_summaries` at line 86 column 5
+2026-07-19T17:04:36.681855Z ERROR codex_models_manager::manager: failed to renew cache TTL: missing field `supports_reasoning_summaries` at line 86 column 5
+2026-07-19T17:05:18.299899Z ERROR codex_models_manager::manager: failed to renew cache TTL: missing field `supports_reasoning_summaries` at line 86 column 5
+2026-07-19T17:05:23.937336Z ERROR codex_models_manager::manager: failed to renew cache TTL: missing field `supports_reasoning_summaries` at line 86 column 5
+2026-07-19T17:05:28.219431Z ERROR codex_models_manager::manager: failed to renew cache TTL: missing field `supports_reasoning_summaries` at line 86 column 5
+2026-07-19T17:05:35.536032Z ERROR codex_models_manager::manager: failed to renew cache TTL: missing field `supports_reasoning_summaries` at line 86 column 5
+2026-07-19T17:05:41.372363Z ERROR codex_models_manager::manager: failed to renew cache TTL: missing field `supports_reasoning_summaries` at line 86 column 5
+2026-07-19T17:07:29.530595Z ERROR codex_models_manager::manager: failed to renew cache TTL: missing field `supports_reasoning_summaries` at line 86 column 5
+2026-07-19T17:07:46.096252Z ERROR codex_models_manager::manager: failed to renew cache TTL: missing field `supports_reasoning_summaries` at line 86 column 5
+2026-07-19T17:07:53.631223Z ERROR codex_models_manager::manager: failed to renew cache TTL: missing field `supports_reasoning_summaries` at line 86 column 5
+2026-07-19T17:08:08.547453Z ERROR codex_models_manager::manager: failed to renew cache TTL: missing field `supports_reasoning_summaries` at line 86 column 5
+2026-07-19T17:08:14.448450Z ERROR codex_models_manager::manager: failed to renew cache TTL: missing field `supports_reasoning_summaries` at line 86 column 5
+2026-07-19T17:08:30.074933Z ERROR codex_models_manager::manager: failed to renew cache TTL: missing field `supports_reasoning_summaries` at line 86 column 5
+2026-07-19T17:08:46.571072Z ERROR codex_models_manager::manager: failed to renew cache TTL: missing field `supports_reasoning_summaries` at line 86 column 5
+2026-07-19T17:10:26.705311Z ERROR codex_models_manager::manager: failed to renew cache TTL: missing field `supports_reasoning_summaries` at line 86 column 5
+2026-07-19T17:10:43.383386Z ERROR codex_models_manager::manager: failed to renew cache TTL: missing field `supports_reasoning_summaries` at line 86 column 5
+2026-07-19T17:10:49.040216Z ERROR codex_models_manager::manager: failed to renew cache TTL: missing field `supports_reasoning_summaries` at line 86 column 5
+2026-07-19T17:10:55.792656Z ERROR codex_models_manager::manager: failed to renew cache TTL: missing field `supports_reasoning_summaries` at line 86 column 5
+2026-07-19T17:11:16.811516Z ERROR codex_models_manager::manager: failed to renew cache TTL: missing field `supports_reasoning_summaries` at line 86 column 5
+2026-07-19T17:11:22.597574Z ERROR codex_models_manager::manager: failed to renew cache TTL: missing field `supports_reasoning_summaries` at line 86 column 5
+2026-07-19T17:11:36.426026Z ERROR codex_models_manager::manager: failed to renew cache TTL: missing field `supports_reasoning_summaries` at line 86 column 5
+2026-07-19T17:11:43.268572Z ERROR codex_models_manager::manager: failed to renew cache TTL: missing field `supports_reasoning_summaries` at line 86 column 5
+2026-07-19T17:13:29.373141Z ERROR codex_models_manager::manager: failed to renew cache TTL: missing field `supports_reasoning_summaries` at line 86 column 5
+2026-07-19T17:14:09.126814Z ERROR codex_models_manager::manager: failed to renew cache TTL: missing field `supports_reasoning_summaries` at line 86 column 5
+2026-07-19T17:14:15.917846Z ERROR codex_models_manager::manager: failed to renew cache TTL: missing field `supports_reasoning_summaries` at line 86 column 5
+2026-07-19T17:14:21.524950Z ERROR codex_models_manager::manager: failed to renew cache TTL: missing field `supports_reasoning_summaries` at line 86 column 5
+2026-07-19T17:14:51.914653Z ERROR codex_models_manager::manager: failed to renew cache TTL: missing field `supports_reasoning_summaries` at line 86 column 5
+2026-07-19T17:16:22.726698Z ERROR codex_core::tools::router: error=apply_patch verification failed: Failed to find expected lines in /home/yangfp/CAV/main/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260720_00504229600_p102_choose_num/p102_choose_num_proof_manual.v:
+      split.
+      * assert (Hy_mod : y_pre mod 2 = 0).
+        {
+          assert (Hrange : 0 <= y_pre mod 2 < 2) by (apply Z.mod_pos_bound; lia).
+          assert (HyRem : y_pre % 2 = y_pre mod 2) by (apply Z.rem_mod_nonneg; lia).
+          destruct (Z.eq_dec (y_pre % 2) 0) as [Hy_mod | Hy_mod].
+          - rewrite HyRem in Hy_mod.
+            exact Hy_mod.
+          - exfalso.
+            rewrite HyRem in Hy_mod.
+            assert (Hy1 : y_pre mod 2 = 1) by lia.
+            rewrite <- HyRem in Hy1.
+            apply H0.
+            exact Hy1.
+        }
+        rewrite Zeven_mod; rewrite Hy_mod; reflexivity.
+      * split; [ lia |].
+        split; [ lia |].
+        intros z' [Hz_lt Hz_le].
+        lia.
+2026-07-19T17:16:27.889157Z ERROR codex_models_manager::manager: failed to renew cache TTL: missing field `supports_reasoning_summaries` at line 86 column 5
+2026-07-19T17:16:47.906984Z ERROR codex_core::tools::router: error=apply_patch verification failed: Failed to find expected lines in /home/yangfp/CAV/main/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260720_00504229600_p102_choose_num/p102_choose_num_proof_manual.v:
+      exfalso.
+      apply Hnone.
+      exists y_pre.
+      split.
+      * assert (Hy_mod : y_pre mod 2 = 0).
+        {
+          assert (Hrange : 0 <= y_pre mod 2 < 2) by (apply Z.mod_pos_bound; lia).
+          assert (HyRem : y_pre % 2 = y_pre mod 2) by (apply Z.rem_mod_nonneg; lia).
+          destruct (Z.eq_dec (y_pre % 2) 0) as [Hy_mod | Hy_mod].
+          - rewrite HyRem in Hy_mod.
+            exact Hy_mod.
+          - exfalso.
+            rewrite HyRem in Hy_mod.
+            assert (Hy1 : y_pre mod 2 = 1) by lia.
+            rewrite <- HyRem in Hy1.
+            apply H0.
+            exact Hy1.
+        }
+        rewrite Zeven_mod; rewrite Hy_mod; reflexivity.
+      * split; [ lia |].
+        split; [ lia |].
+        intros z' [Hz1 Hz2].
+        lia.
+2026-07-19T17:16:47.919410Z ERROR codex_models_manager::manager: failed to renew cache TTL: missing field `supports_reasoning_summaries` at line 86 column 5
+2026-07-19T17:16:51.699412Z ERROR codex_models_manager::manager: failed to renew cache TTL: missing field `supports_reasoning_summaries` at line 86 column 5
+2026-07-19T17:17:02.207665Z ERROR codex_models_manager::manager: failed to renew cache TTL: missing field `supports_reasoning_summaries` at line 86 column 5
+2026-07-19T17:17:08.048786Z ERROR codex_models_manager::manager: failed to renew cache TTL: missing field `supports_reasoning_summaries` at line 86 column 5
+2026-07-19T17:17:12.748850Z ERROR codex_models_manager::manager: failed to renew cache TTL: missing field `supports_reasoning_summaries` at line 86 column 5
+2026-07-19T17:17:23.896272Z ERROR codex_models_manager::manager: failed to renew cache TTL: missing field `supports_reasoning_summaries` at line 86 column 5
+2026-07-19T17:17:29.569352Z ERROR codex_models_manager::manager: failed to renew cache TTL: missing field `supports_reasoning_summaries` at line 86 column 5
+2026-07-19T17:17:34.572217Z ERROR codex_models_manager::manager: failed to renew cache TTL: missing field `supports_reasoning_summaries` at line 86 column 5
+2026-07-19T17:17:45.090592Z ERROR codex_models_manager::manager: failed to renew cache TTL: missing field `supports_reasoning_summaries` at line 86 column 5
+2026-07-19T17:17:51.017630Z ERROR codex_models_manager::manager: failed to renew cache TTL: missing field `supports_reasoning_summaries` at line 86 column 5
+2026-07-19T17:19:26.450874Z ERROR codex_models_manager::manager: failed to renew cache TTL: missing field `supports_reasoning_summaries` at line 86 column 5
+2026-07-19T17:19:32.729505Z ERROR codex_models_manager::manager: failed to renew cache TTL: missing field `supports_reasoning_summaries` at line 86 column 5
+2026-07-19T17:19:36.922522Z ERROR codex_models_manager::manager: failed to renew cache TTL: missing field `supports_reasoning_summaries` at line 86 column 5
+2026-07-19T17:19:46.568815Z ERROR codex_models_manager::manager: failed to renew cache TTL: missing field `supports_reasoning_summaries` at line 86 column 5
+2026-07-19T17:19:52.622921Z ERROR codex_models_manager::manager: failed to renew cache TTL: missing field `supports_reasoning_summaries` at line 86 column 5
+2026-07-19T17:19:59.740709Z ERROR codex_models_manager::manager: failed to renew cache TTL: missing field `supports_reasoning_summaries` at line 86 column 5
+2026-07-19T17:20:16.889212Z ERROR codex_models_manager::manager: failed to renew cache TTL: missing field `supports_reasoning_summaries` at line 86 column 5
+2026-07-19T17:20:24.616564Z ERROR codex_models_manager::manager: failed to renew cache TTL: missing field `supports_reasoning_summaries` at line 86 column 5
+2026-07-19T17:20:29.912402Z ERROR codex_models_manager::manager: failed to renew cache TTL: missing field `supports_reasoning_summaries` at line 86 column 5
+2026-07-19T17:20:37.795891Z ERROR codex_core::tools::router: error=apply_patch verification failed: Failed to find expected lines in /home/yangfp/CAV/main/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260720_00504229600_p102_choose_num/p102_choose_num_proof_manual.v:
+    + intros Hexists.
+      destruct Hexists as [z [Hz1 [Hz2 HzEven]]].
+      assert (Hx : x_pre = y_pre) by lia.
+      subst x_pre.
+      assert (z = x_pre) by lia.
+      subst z.
+2026-07-19T17:20:37.808470Z ERROR codex_models_manager::manager: failed to renew cache TTL: missing field `supports_reasoning_summaries` at line 86 column 5
+2026-07-19T17:20:43.400209Z ERROR codex_models_manager::manager: failed to renew cache TTL: missing field `supports_reasoning_summaries` at line 86 column 5
+2026-07-19T17:22:28.791923Z ERROR codex_models_manager::manager: failed to renew cache TTL: missing field `supports_reasoning_summaries` at line 86 column 5
+2026-07-19T17:22:37.429414Z ERROR codex_models_manager::manager: failed to renew cache TTL: missing field `supports_reasoning_summaries` at line 86 column 5
+2026-07-19T17:22:46.163916Z ERROR codex_models_manager::manager: failed to renew cache TTL: missing field `supports_reasoning_summaries` at line 86 column 5
+2026-07-19T17:22:54.143553Z ERROR codex_models_manager::manager: failed to renew cache TTL: missing field `supports_reasoning_summaries` at line 86 column 5

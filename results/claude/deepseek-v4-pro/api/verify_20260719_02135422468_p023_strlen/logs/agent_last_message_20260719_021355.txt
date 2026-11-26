@@ -1,0 +1,10 @@
+All checks pass:
+
+- **Annotated C**: Loop invariant added with proper bounds, logical properties, memory resources, and `@pre` bridge
+- **Symexec**: Success
+- **Compilation**: deps → goal → proof_auto → proof_manual → goal_check all pass
+- **proof_manual.v**: 0 `Admitted`, both manual obligations (`entail_wit_2`, `return_wit_1`) genuinely discharged
+- **Contract preserved**: Original Require/Ensure unchanged
+- **Logs**: `issues.md` and `metrics.md` written
+
+Final Result: Success

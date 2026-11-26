@@ -1,0 +1,9 @@
+# Execution Issues
+
+## Agent Protocol Violation
+
+- Reason: `agent_exited_before_success_or_legal_fail`
+- Audit detail: `leakage_audit_success:/home/yangfp/CAV/main/CAV-bench/output/verify_20260719_04163114898_p011_string_xor/logs/leakage_audit.json;verify_audit_success:/home/yangfp/CAV/main/CAV-bench/output/verify_20260719_04163114898_p011_string_xor/logs/verify_audit.json;audit_check_coqc_failed:/home/yangfp/CAV/main/CAV-bench/output/verify_20260719_04163114898_p011_string_xor/logs/audit_check_coqc.log`
+- Final result detail: `missing_metrics:/home/yangfp/CAV/main/CAV-bench/output/verify_20260719_04163114898_p011_string_xor/logs/metrics.md`
+- Last message: `/home/yangfp/CAV/main/CAV-bench/output/verify_20260719_04163114898_p011_string_xor/logs/agent_last_message_20260719_041631.txt`
+- Expected behavior: keep proving/editing until QCP final-check succeeds, external timeout stops the run, or a contract-program mismatch blocker requires Contract/user decision.

@@ -26,6 +26,9 @@ Local Open Scope list_scope.
 
 (* Helper lemmas moved from the contract file; keep input/annotated_input proof-free. *)
 
+
+Require Import gt_qcp210_heap_compat.
+
 Lemma list_ascii_of_string_string_of_list_z_95 : forall l,
   list_ascii_of_string (string_of_list_z l) = map ascii_of_z l.
 Proof.
@@ -953,7 +956,7 @@ Proof.
     (Zlength (Znth k rows nil)) (Znth k rows nil))
     with (CharArray.full row_ptr (Zlength (Znth k rows nil)) (Znth k rows nil)) in Hmerge.
   try rewrite sizeof_ptr.
-  sep_apply Hmerge; try lia.
+  try (change Arch32.ptr_size_Z with ptr_size_Z in *); sep_apply Hmerge; try lia.
   rewrite replace_Znth_Znth by lia.
   entailer!.
 Qed.
@@ -972,7 +975,7 @@ Proof.
           (“ problem_95_spec_z rows 1 ” &&
            CharPtrArray2.full keys_pre dict_size_pre rows)).
   - entailer!.
-  - apply derivable1_orp_intros2.
+  - first [apply derivable1_refl | apply derivable1_orp_intros2].
 Qed.
 
 Lemma proof_of_check_dict_case_return_wit_2 : check_dict_case_return_wit_2.
@@ -990,13 +993,13 @@ Proof.
       (Zlength (Znth k rows nil)) (Znth k rows nil))
       with (CharArray.full row_ptr (Zlength (Znth k rows nil)) (Znth k rows nil)) in Hmerge.
     try rewrite sizeof_ptr.
-    sep_apply Hmerge; try lia.
+    try (change Arch32.ptr_size_Z with ptr_size_Z in *); sep_apply Hmerge; try lia.
     rewrite replace_Znth_Znth by lia.
     entailer!.
     apply problem_95_spec_z_mixed with (dict_size := dict_size_pre) (k := k) (i := i + 1); eauto.
     eapply mixed_case_seen_lower_intro with (dict_size := dict_size_pre); eauto; try lia.
     unfold lower_char_z; lia.
-  - apply derivable1_orp_intros1.
+  - first [apply derivable1_refl | apply derivable1_orp_intros1].
 Qed.
 
 Lemma proof_of_check_dict_case_return_wit_3 : check_dict_case_return_wit_3.
@@ -1014,13 +1017,13 @@ Proof.
       (Zlength (Znth k rows nil)) (Znth k rows nil))
       with (CharArray.full row_ptr (Zlength (Znth k rows nil)) (Znth k rows nil)) in Hmerge.
     try rewrite sizeof_ptr.
-    sep_apply Hmerge; try lia.
+    try (change Arch32.ptr_size_Z with ptr_size_Z in *); sep_apply Hmerge; try lia.
     rewrite replace_Znth_Znth by lia.
     entailer!.
     apply problem_95_spec_z_mixed with (dict_size := dict_size_pre) (k := k) (i := i + 1); eauto.
     eapply mixed_case_seen_upper_intro with (dict_size := dict_size_pre); eauto; try lia.
     unfold upper_char_z; lia.
-  - apply derivable1_orp_intros1.
+  - first [apply derivable1_refl | apply derivable1_orp_intros1].
 Qed.
 
 Lemma proof_of_check_dict_case_return_wit_4 : check_dict_case_return_wit_4.
@@ -1038,13 +1041,13 @@ Proof.
       (Zlength (Znth k rows nil)) (Znth k rows nil))
       with (CharArray.full row_ptr (Zlength (Znth k rows nil)) (Znth k rows nil)) in Hmerge.
     try rewrite sizeof_ptr.
-    sep_apply Hmerge; try lia.
+    try (change Arch32.ptr_size_Z with ptr_size_Z in *); sep_apply Hmerge; try lia.
     rewrite replace_Znth_Znth by lia.
     entailer!.
     apply problem_95_spec_z_invalid with (dict_size := dict_size_pre) (k := k) (i := i); eauto.
     eapply invalid_char_seen_intro with (dict_size := dict_size_pre); eauto; try lia.
     unfold letter_char_z, lower_char_z, upper_char_z; lia.
-  - apply derivable1_orp_intros1.
+  - first [apply derivable1_refl | apply derivable1_orp_intros1].
 Qed.
 
 Lemma proof_of_check_dict_case_return_wit_5 : check_dict_case_return_wit_5.
@@ -1062,13 +1065,13 @@ Proof.
       (Zlength (Znth k rows nil)) (Znth k rows nil))
       with (CharArray.full row_ptr (Zlength (Znth k rows nil)) (Znth k rows nil)) in Hmerge.
     try rewrite sizeof_ptr.
-    sep_apply Hmerge; try lia.
+    try (change Arch32.ptr_size_Z with ptr_size_Z in *); sep_apply Hmerge; try lia.
     rewrite replace_Znth_Znth by lia.
     entailer!.
     apply problem_95_spec_z_invalid with (dict_size := dict_size_pre) (k := k) (i := i); eauto.
     eapply invalid_char_seen_intro with (dict_size := dict_size_pre); eauto; try lia.
     unfold letter_char_z, lower_char_z, upper_char_z; lia.
-  - apply derivable1_orp_intros1.
+  - first [apply derivable1_refl | apply derivable1_orp_intros1].
 Qed.
 
 Lemma proof_of_check_dict_case_return_wit_6 : check_dict_case_return_wit_6.
@@ -1086,11 +1089,11 @@ Proof.
       (Zlength (Znth k rows nil)) (Znth k rows nil))
       with (CharArray.full row_ptr (Zlength (Znth k rows nil)) (Znth k rows nil)) in Hmerge.
     try rewrite sizeof_ptr.
-    sep_apply Hmerge; try lia.
+    try (change Arch32.ptr_size_Z with ptr_size_Z in *); sep_apply Hmerge; try lia.
     rewrite replace_Znth_Znth by lia.
     entailer!.
     apply problem_95_spec_z_invalid with (dict_size := dict_size_pre) (k := k) (i := i); eauto.
     eapply invalid_char_seen_intro with (dict_size := dict_size_pre); eauto; try lia.
     unfold letter_char_z, lower_char_z, upper_char_z; lia.
-  - apply derivable1_orp_intros1.
+  - first [apply derivable1_refl | apply derivable1_orp_intros1].
 Qed.

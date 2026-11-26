@@ -1,0 +1,23 @@
+{
+  "summary": {
+    "transcripts": 1,
+    "findings": 1,
+    "errors": 1,
+    "categories": [
+      "cav_parent_scan"
+    ],
+    "clean": false
+  },
+  "findings": [
+    {
+      "case": "verify_20260720_01525514791_p124_valid_date",
+      "transcript": "/home/yangfp/CAV/main/CAV-bench/output/verify_20260720_01525514791_p124_valid_date/logs/agent_stdout_20260720_015255.jsonl",
+      "line": 569,
+      "tool": "Bash",
+      "category": "cav_parent_scan",
+      "severity": "error",
+      "snippet": "/bin/bash -lc \"rg -n \\\"Znth .* nil 0\\\" SeparationLogic/examples/QCP_demos_LLM SeparationLogic/examples/CAV -g '*_proof_manual.v' -g '*.v'\"",
+      "message": "Agent scanned the QCP CAV parent directory instead of the current workspace."
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "status": "audit_check_failed",
+  "name": "p056_correct_bracketing",
+  "workspaces": [
+    "/home/yangfp/CAV/C/CAV/pipeline_results/codex/gpt-5.4/medium/contract_20260611_210111c_p056_correct_bracketing",
+    "/home/yangfp/CAV/C/CAV/pipeline_results/codex/gpt-5.4/medium/eval_20260611_210111e_p056_correct_bracketing",
+    "/home/yangfp/CAV/C/CAV/pipeline_results/codex/gpt-5.4/medium/verify_20260611_210111v_p056_correct_bracketing"
+  ],
+  "generated_input": "/home/yangfp/CAV/C/CAV/mid/humaneval/p056_correct_bracketing.c",
+  "generated_input_dir": "/home/yangfp/CAV/C/CAV/mid/humaneval",
+  "generated_input_cleanup": "deleted /home/yangfp/CAV/C/CAV/mid/humaneval/p056_correct_bracketing.c, /home/yangfp/CAV/C/CAV/mid/humaneval/p056_correct_bracketing.v"
+}

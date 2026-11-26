@@ -1,0 +1,8 @@
+2026-07-16T04:43:42.965169Z ERROR codex_core::tools::router: error=apply_patch verification failed: Failed to find expected lines in /home/yangfp/CAV/2.0.4/CAV-bench/QualifiedCProgramming/QCP_examples/CAV/verify_20260716_122512v_p057_monotonic/float_array_def.h:
+/*@ Extern Coq (FloatArray::full : Z -> Z -> list fp32 -> Assertion)
+               (FloatArray::seg : Z -> Z -> Z -> list fp32 -> Assertion)
+               (FloatArray::full_shape : Z -> Z -> Assertion)
+               (FloatArray::seg_shape : Z -> Z -> Z -> Assertion)
+               (FloatArray::undef_full : Z -> Z -> Assertion)
+               (FloatArray::undef_seg : Z -> Z -> Z -> Assertion)
+*/

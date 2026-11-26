@@ -1,0 +1,19 @@
+Updated [p002_truncate_number.c](../mid/humaneval/p002_truncate_number.c) to remove the failing `math.h` include and replace it with a local prototype:
+
+```c
+float floorf(float x);
+```
+
+The function body and contract stay the same, so this addresses both prior parser/header failures without changing the intended semantics. I also corrected [issues.md](../output/contract_20260716_105338c_p002_truncate_number/logs/issues.md) and [metrics.md](../output/contract_20260716_105338c_p002_truncate_number/logs/metrics.md) so they no longer claim a successful QCP gate run.
+
+Local verification I could run:
+- `cc -fsyntax-only -IQCP_examples/QCP_demos_LLM ../mid/humaneval/p002_truncate_number.c` passed.
+
+What I could not run here:
+- `check_spec_wellformed`
+- `symexec`
+
+Those commands are not on `PATH` in this session, so the result is logged as `Pending external wellformed gate` rather than `Success`.
+
+One repo detail to note: the exact annotation-filling doc filenames you listed do not exist in this checkout, so I used the corresponding files actually present in `.agents/skills/annotation-filling/docs/`:
+`annotation-guide.md`, `pure-proposition-predicates.md`, `array-string-guide.md`, and `qcp-reference-guide.md`.

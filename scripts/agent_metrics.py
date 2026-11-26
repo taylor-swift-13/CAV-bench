@@ -14,7 +14,8 @@ copies. It provides:
     the last ``turn.completed.usage`` in the JSONL stream; ``claude`` reads
     either result usage or assistant-message usage from stream JSON; ``kimicode``
     reads saved local session Wire ``StatusUpdate.token_usage`` events, falling
-    back to context ``_usage.token_count`` entries when Wire usage is missing.
+    back to context ``_usage.token_count`` entries when Wire usage is missing;
+    ``opencode`` reads usage-like JSON events from ``opencode run --format json``.
   * ``add_usage(acc, new)`` — sum usage across rounds. Solver stages
     (contract/verify) run multiple rounds; previously only the last round's
     tokens were reported. Each round is a fresh agent session, so summing the
@@ -41,6 +42,7 @@ UNIFIED_USAGE_KEYS = (
     "input_tokens",
     "output_tokens",
     "total_tokens",
+    "reasoning_output_tokens",
     "uncached_input_tokens",
     "cached_input_tokens",
     "cache_creation_input_tokens",
@@ -56,6 +58,7 @@ UNIFIED_USAGE_KEYS = (
     "kimi_context_token_count_max",
     "kimi_context_token_count_delta_sum",
     "kimi_context_usage_events",
+    "opencode_usage_events",
 )
 
 CLAUDE_INPUT_DETAIL_KEYS = ("cache_creation_input_tokens", "cache_read_input_tokens")
@@ -285,6 +288,133 @@ def parse_kimicode_context_usage(context_jsonl: Path | None) -> dict[str, int] |
     }, "kimicode")
 
 
+def _usage_from_any_dict(obj: dict) -> dict[str, int] | None:
+    """Normalize common token-usage field names from CLI JSON events."""
+    aliases = {
+        "input_tokens": ("input_tokens", "inputTokens", "prompt_tokens", "promptTokens", "input"),
+        "output_tokens": ("output_tokens", "outputTokens", "completion_tokens", "completionTokens", "output"),
+        "total_tokens": ("total_tokens", "totalTokens", "total"),
+        "cached_input_tokens": ("cached_input_tokens", "cachedInputTokens", "cache_read_input_tokens"),
+        "cache_creation_input_tokens": ("cache_creation_input_tokens", "cacheCreationInputTokens"),
+    }
+    out: dict[str, int] = {}
+    for canonical, keys in aliases.items():
+        for key in keys:
+            value = obj.get(key)
+            if isinstance(value, int):
+                out[canonical] = value
+                break
+    return out or None
+
+
+def _iter_usage_dicts(obj) -> list[dict[str, int]]:
+    found: list[dict[str, int]] = []
+    if isinstance(obj, dict):
+        for key in ("usage", "token_usage", "tokens", "cost"):
+            value = obj.get(key)
+            if isinstance(value, dict):
+                usage = _usage_from_any_dict(value)
+                if usage:
+                    found.append(usage)
+        usage = _usage_from_any_dict(obj)
+        if usage:
+            found.append(usage)
+        for value in obj.values():
+            found.extend(_iter_usage_dicts(value))
+    elif isinstance(obj, list):
+        for value in obj:
+            found.extend(_iter_usage_dicts(value))
+    return found
+
+
+def _parse_opencode_step_finish_usage(stdout_jsonl: Path) -> dict[str, int] | None:
+    """Sum OpenCode ``step-finish.part.tokens`` events.
+
+    OpenCode reports per-step token deltas, not cumulative run totals.  The
+    fields are also split into uncached input plus ``cache.read``/``cache.write``
+    input and visible output plus reasoning output.  Summing the last usage-like
+    dict undercounts long runs severely, so this path is preferred whenever the
+    structured step tokens are present.
+    """
+    uncached_input = 0
+    output = 0
+    reasoning = 0
+    cache_read = 0
+    cache_write = 0
+    events = 0
+
+    for raw in stdout_jsonl.read_text(encoding="utf-8", errors="replace").splitlines():
+        raw = raw.strip()
+        if not raw.startswith("{"):
+            continue
+        try:
+            obj = json.loads(raw)
+        except json.JSONDecodeError:
+            continue
+        if not isinstance(obj, dict):
+            continue
+        part = obj.get("part")
+        if not isinstance(part, dict) or part.get("type") != "step-finish":
+            continue
+        tokens = part.get("tokens")
+        if not isinstance(tokens, dict):
+            continue
+        events += 1
+        uncached_input += tokens.get("input", 0) if isinstance(tokens.get("input"), int) else 0
+        output += tokens.get("output", 0) if isinstance(tokens.get("output"), int) else 0
+        reasoning += tokens.get("reasoning", 0) if isinstance(tokens.get("reasoning"), int) else 0
+        cache = tokens.get("cache")
+        if isinstance(cache, dict):
+            cache_read += cache.get("read", 0) if isinstance(cache.get("read"), int) else 0
+            cache_write += cache.get("write", 0) if isinstance(cache.get("write"), int) else 0
+
+    if not events:
+        return None
+
+    input_tokens = uncached_input + cache_read + cache_write
+    return {
+        "input_tokens": input_tokens,
+        "output_tokens": output,
+        "total_tokens": input_tokens + output + reasoning,
+        "reasoning_output_tokens": reasoning,
+        "uncached_input_tokens": uncached_input,
+        "cached_input_tokens": cache_read,
+        "cache_creation_input_tokens": cache_write,
+        "opencode_usage_events": events,
+    }
+
+
+def parse_opencode_usage(stdout_jsonl: Path | None) -> dict[str, int] | None:
+    """Token accounting from ``opencode run --format json`` events."""
+    if stdout_jsonl is None or not stdout_jsonl.exists():
+        return None
+    step_usage = _parse_opencode_step_finish_usage(stdout_jsonl)
+    if step_usage:
+        return step_usage
+
+    # Fallback for older/different OpenCode JSON formats that may only expose a
+    # cumulative usage object somewhere in the event.
+    last_usage: dict[str, int] | None = None
+    events = 0
+    for raw in stdout_jsonl.read_text(encoding="utf-8", errors="replace").splitlines():
+        raw = raw.strip()
+        if not raw.startswith("{"):
+            continue
+        try:
+            obj = json.loads(raw)
+        except json.JSONDecodeError:
+            continue
+        usages = _iter_usage_dicts(obj)
+        if usages:
+            events += len(usages)
+            last_usage = usages[-1]
+    if not last_usage:
+        return None
+    out = normalize_usage_totals(last_usage, "opencode") or last_usage
+    out["opencode_usage_events"] = events
+    return out
+
+
 def find_saved_kimicode_context(logs_dir: Path) -> Path | None:
     candidates = sorted(
         logs_dir.glob("kimi_session_context_*.jsonl"),
@@ -357,6 +487,84 @@ def capture_kimicode_context_usage(
     return out
 
 
+def capture_opencode_artifacts(
+    *,
+    logs_dir: Path,
+    data_home: str | None,
+    config_home: str | None = None,
+    state_home: str | None = None,
+    cache_home: str | None = None,
+) -> Path | None:
+    """Discard OpenCode run-local storage.
+
+    The retained OpenCode artifacts are the runner-owned stdout JSONL,
+    timeline, stderr, last-message, and metrics files. OpenCode's own XDG
+    state can contain large snapshots/caches, so compatibility callers use
+    this old function name as a cleanup hook instead of copying that state.
+    """
+    cleanup_opencode_heavy_artifacts(
+        logs_dir=logs_dir,
+        data_home=data_home,
+        config_home=config_home,
+        state_home=state_home,
+        cache_home=cache_home,
+    )
+    return None
+
+
+def _is_relative_to_path(path: Path, parent: Path) -> bool:
+    try:
+        path.resolve(strict=False).relative_to(parent.resolve(strict=False))
+    except (OSError, ValueError):
+        return False
+    return True
+
+
+def _remove_runtime_path(path: Path, removed: list[Path]) -> None:
+    if not path.exists() and not path.is_symlink():
+        return
+    try:
+        if path.is_dir() and not path.is_symlink():
+            shutil.rmtree(path)
+        else:
+            path.unlink()
+    except OSError:
+        return
+    removed.append(path)
+
+
+def cleanup_opencode_heavy_artifacts(
+    *,
+    logs_dir: Path,
+    data_home: str | None,
+    config_home: str | None = None,
+    state_home: str | None = None,
+    cache_home: str | None = None,
+) -> list[Path]:
+    """Remove OpenCode's local runtime state after stdout/timeline capture."""
+    removed: list[Path] = []
+    candidates: list[Path] = [logs_dir / "opencode_artifacts", logs_dir / ".tmp"]
+    for home in (data_home, config_home, state_home, cache_home):
+        if not home:
+            continue
+        home_path = Path(home)
+        if _is_relative_to_path(home_path, logs_dir):
+            candidates.append(home_path)
+        else:
+            candidates.extend([home_path / "opencode", home_path / ".bun"])
+    seen: set[str] = set()
+    unique_candidates: list[Path] = []
+    for path in sorted(candidates, key=lambda candidate: len(candidate.parts), reverse=True):
+        key = str(path)
+        if key in seen:
+            continue
+        seen.add(key)
+        unique_candidates.append(path)
+    for path in unique_candidates:
+        _remove_runtime_path(path, removed)
+    return removed
+
+
 def extract_claude_last_message(stdout_path: Path | None) -> str | None:
     """Final assistant text from a claude ``--print`` result file.
 
@@ -390,6 +598,36 @@ def extract_claude_last_message(stdout_path: Path | None) -> str | None:
     return last
 
 
+def extract_opencode_last_message(stdout_path: Path | None) -> str | None:
+    """Best-effort final assistant text from OpenCode JSON events."""
+    if stdout_path is None or not stdout_path.exists():
+        return None
+    last: str | None = None
+    for raw in stdout_path.read_text(encoding="utf-8", errors="replace").splitlines():
+        raw = raw.strip()
+        if not raw.startswith("{"):
+            continue
+        try:
+            obj = json.loads(raw)
+        except json.JSONDecodeError:
+            continue
+        candidates: list[str] = []
+        if isinstance(obj, dict):
+            for key in ("result", "text", "content", "message"):
+                value = obj.get(key)
+                if isinstance(value, str) and value.strip():
+                    candidates.append(value)
+            message = obj.get("message")
+            if isinstance(message, dict):
+                for key in ("text", "content"):
+                    value = message.get(key)
+                    if isinstance(value, str) and value.strip():
+                        candidates.append(value)
+        if candidates:
+            last = candidates[-1]
+    return last
+
+
 def parse_usage(agent: str, stdout_path: Path | None) -> dict[str, int] | None:
     """Dispatch usage parsing by agent backend."""
     if agent == "claude":
@@ -400,6 +638,8 @@ def parse_usage(agent: str, stdout_path: Path | None) -> dict[str, int] | None:
         return parse_kimicode_wire_usage(find_saved_kimicode_wire(stdout_path.parent)) or parse_kimicode_context_usage(
             find_saved_kimicode_context(stdout_path.parent)
         )
+    if agent == "opencode":
+        return parse_opencode_usage(stdout_path)
     return parse_codex_usage(stdout_path)
 
 

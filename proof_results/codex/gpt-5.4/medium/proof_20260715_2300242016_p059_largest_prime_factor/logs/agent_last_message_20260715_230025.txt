@@ -1,0 +1,6 @@
+The proof stage is not complete. I ran symexec exactly once, generated the four Coq artifacts, compiled `deps`, `goal`, `proof_auto`, and got `proof_manual.v` compiling after replacing most of the `Admitted` obligations. The remaining unresolved work is in the last two semantic obligations:
+
+- `proof_of_largest_prime_factor_entail_wit_4_split_goal_1`
+- `proof_of_largest_prime_factor_return_wit_1_split_goal_1`
+
+Those are the number-theoretic steps: preserving the inner `while` invariant after `n := n / i`, and proving the returned `n` is the largest prime factor. I have not claimed success, and I have not run the final acceptance sequence because the manual proof is still incomplete.

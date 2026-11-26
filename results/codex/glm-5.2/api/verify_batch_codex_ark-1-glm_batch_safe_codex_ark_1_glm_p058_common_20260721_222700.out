@@ -1,0 +1,4 @@
+[codex-ark-1-glm] START p058_common ts=20260721_22270126175
+[codex-ark-1-glm] RUN_DONE p058_common rc=1 workspace=output/verify_20260721_22270126175_p058_common
+[codex-ark-1-glm] COPIED p058_common -> /home/yangfp/CAV/main/CAV-bench/results/codex/glm-5.2/api/verify_20260721_22270126175_p058_common
+[codex-ark-1-glm] DONE p058_common rc=1 workspace=output/verify_20260721_22270126175_p058_common

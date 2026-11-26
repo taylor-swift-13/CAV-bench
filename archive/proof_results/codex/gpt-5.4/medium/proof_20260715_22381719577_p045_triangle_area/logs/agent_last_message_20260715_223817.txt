@@ -1,0 +1,5 @@
+Completed the proof-stage-only run for `p045_triangle_area`. I ran symexec exactly once, proved the generated manual obligations in [p045_triangle_area_proof_manual.v](/home/yangfp/CAV/2.0.4/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/proof_20260715_22381719577_p045_triangle_area/p045_triangle_area_proof_manual.v), and left the staged C and bare spec unchanged.
+
+The final compile sequence passed in full: `deps/p045_triangle_area.v`, `p045_triangle_area_goal.v`, `p045_triangle_area_proof_auto.v`, `p045_triangle_area_proof_manual.v`, and `p045_triangle_area_goal_check.v`. I also ran the final-check style audit: no `Admitted.`/extra `Axiom`, forbidden-lemma scan passed, and the mirror is ready for runner acceptance. Logs are recorded in [issues.md](/home/yangfp/CAV/2.0.4/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/proof_20260715_22381719577_p045_triangle_area/logs/issues.md) and [metrics.md](/home/yangfp/CAV/2.0.4/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/proof_20260715_22381719577_p045_triangle_area/logs/metrics.md).
+
+Final Result: Success

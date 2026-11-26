@@ -1,0 +1,84 @@
+{
+  "ok": false,
+  "workspace": "/home/yangfp/CAV/2.0.4/CAV-bench/output/verify_20260720_08161129288_p083_starts_one_ends",
+  "case": "p083_starts_one_ends",
+  "inputs": {
+    "input_c": "/home/yangfp/CAV/2.0.4/CAV-bench/input/humaneval/p083_starts_one_ends.c",
+    "input_v": "/home/yangfp/CAV/2.0.4/CAV-bench/input/humaneval/p083_starts_one_ends.v",
+    "annotated_c": "/home/yangfp/CAV/2.0.4/CAV-bench/annotated/verify_20260720_08161129288_p083_starts_one_ends.c"
+  },
+  "summary": {
+    "findings": 6,
+    "errors": 6,
+    "warnings": 0,
+    "groups": {
+      "proof_bypass": 6
+    },
+    "categories": {
+      "proof_stub": 6
+    },
+    "ok": false
+  },
+  "findings": [
+    {
+      "case": "p083_starts_one_ends",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/2.0.4/CAV-bench/output/verify_20260720_08161129288_p083_starts_one_ends/coq/generated/p083_starts_one_ends_proof_manual.v",
+      "line": 25,
+      "snippet": "Proof. Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p083_starts_one_ends",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/2.0.4/CAV-bench/output/verify_20260720_08161129288_p083_starts_one_ends/coq/generated/p083_starts_one_ends_proof_manual.v",
+      "line": 28,
+      "snippet": "Proof. Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p083_starts_one_ends",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/2.0.4/CAV-bench/output/verify_20260720_08161129288_p083_starts_one_ends/coq/generated/p083_starts_one_ends_proof_manual.v",
+      "line": 47,
+      "snippet": "Proof. Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p083_starts_one_ends",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/2.0.4/CAV-bench/output/verify_20260720_08161129288_p083_starts_one_ends/coq/generated/p083_starts_one_ends_proof_manual.v",
+      "line": 55,
+      "snippet": "Proof. Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p083_starts_one_ends",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/2.0.4/CAV-bench/output/verify_20260720_08161129288_p083_starts_one_ends/coq/generated/p083_starts_one_ends_proof_manual.v",
+      "line": 73,
+      "snippet": "Proof. Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p083_starts_one_ends",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/2.0.4/CAV-bench/output/verify_20260720_08161129288_p083_starts_one_ends/coq/generated/p083_starts_one_ends_proof_manual.v",
+      "line": 99,
+      "snippet": "Proof. Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+# Verify Metrics
+
+- Stage: `verify`
+- Status: `Fail`
+- Attempts: `1`
+- Last agent exit code: `1`
+- Start time: `2026-06-30 12:04:43 +0800`
+- End time: `2026-06-30 12:58:49 +0800`
+- Wall-clock time (seconds): `3245.53`
+- Agent: `claude`
+- Model: `deepseek-v4-pro`
+- Reasoning effort: `api`
+- Input C: `/home/yangfp/CAV/C/CAV-bench/input/humaneval/p054_same_chars.c`
+- Input V: `/home/yangfp/CAV/C/CAV-bench/input/humaneval/p054_same_chars.v`
+- Annotated C snapshot: `/home/yangfp/CAV/C/CAV-bench/output/verify_20260630_12044326613_p054_same_chars/annotated/verify_20260630_12044326613_p054_same_chars.c`
+- Annotated C global cleanup: `deleted /home/yangfp/CAV/C/CAV-bench/annotated/verify_20260630_12044326613_p054_same_chars.c`
+- Prompt file: `/home/yangfp/CAV/C/CAV-bench/output/verify_20260630_12044326613_p054_same_chars/logs/agent_prompt_20260630_120443.txt`
+- Agent stdout: `/home/yangfp/CAV/C/CAV-bench/output/verify_20260630_12044326613_p054_same_chars/logs/agent_stdout_20260630_120443.jsonl`
+- Agent stdout timeline: `/home/yangfp/CAV/C/CAV-bench/output/verify_20260630_12044326613_p054_same_chars/logs/agent_stdout_20260630_120443.jsonl.timeline.tsv`
+- Agent stderr: `/home/yangfp/CAV/C/CAV-bench/output/verify_20260630_12044326613_p054_same_chars/logs/agent_stderr_20260630_120443.log`
+- Agent last message: `/home/yangfp/CAV/C/CAV-bench/output/verify_20260630_12044326613_p054_same_chars/logs/agent_last_message_20260630_120443.txt`
+- Agent CLI input_tokens: `22972867`
+- Agent CLI output_tokens: `114703`
+- Agent CLI total_tokens: `23087570`
+- Agent CLI uncached_input_tokens: `700867`
+- Agent CLI cache_creation_input_tokens: `0`
+- Agent CLI cache_read_input_tokens: `22272000`
+- Agent CLI claude_stream_input_tokens: `47499146`
+- Agent CLI claude_stream_output_tokens: `592`
+- Agent CLI claude_stream_cache_creation_input_tokens: `0`
+- Agent CLI claude_stream_cache_read_input_tokens: `0`
+- Agent CLI claude_stream_assistant_events: `386`
+- Experience updates: none
+Final Result: Fail

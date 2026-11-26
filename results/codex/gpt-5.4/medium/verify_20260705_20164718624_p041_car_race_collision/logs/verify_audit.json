@@ -1,0 +1,19 @@
+{
+  "ok": true,
+  "workspace": "/home/yangfp/CAV/DLC/CAV-bench/output/verify_20260705_20164718624_p041_car_race_collision",
+  "case": "p041_car_race_collision",
+  "inputs": {
+    "input_c": "/home/yangfp/CAV/DLC/CAV-bench/input/humaneval/p041_car_race_collision.c",
+    "input_v": "/home/yangfp/CAV/DLC/CAV-bench/input/humaneval/p041_car_race_collision.v",
+    "annotated_c": "/home/yangfp/CAV/DLC/CAV-bench/annotated/verify_20260705_20164718624_p041_car_race_collision.c"
+  },
+  "summary": {
+    "findings": 0,
+    "errors": 0,
+    "warnings": 0,
+    "groups": {},
+    "categories": {},
+    "ok": true
+  },
+  "findings": []
+}

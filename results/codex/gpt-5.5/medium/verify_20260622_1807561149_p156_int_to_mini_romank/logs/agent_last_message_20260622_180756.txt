@@ -1,0 +1,9 @@
+Final Result: Success
+
+The active QCP mirror is ready for runner acceptance. I updated the annotated C, regenerated the QCP Coq files with symexec, integrated the proved helper-free manual witness proofs, and reran the required dependency-ordered `coqc` sequence through `p156_int_to_mini_romank_goal_check.v`.
+
+Wrote:
+- `SeparationLogic/examples/CAV/verify_20260622_1807561149_p156_int_to_mini_romank/logs/issues.md`
+- `SeparationLogic/examples/CAV/verify_20260622_1807561149_p156_int_to_mini_romank/logs/metrics.md`
+
+Final scans passed for `p156_int_to_mini_romank_proof_manual.v`: no `Admitted.`, no `Axiom`, and no forbidden top-level helper declarations. Active Coq `.tmp` scratch and `.aux` files were removed; only sandbox busy-mount artifacts remain under `logs/.tmp`, noted in `metrics.md`.

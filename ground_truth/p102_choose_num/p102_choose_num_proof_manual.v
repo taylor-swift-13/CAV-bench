@@ -20,6 +20,9 @@ Import naive_C_Rules.
 Require Import p102_choose_num.
 Local Open Scope sac.
 
+Require Import gt_qcp210_compat.
+Ltac pre_process ::= gt_pre_process.
+
 Lemma mod2_eq1_even_false : forall z : Z,
   z mod 2 = 1 -> Z.even z = false.
 Proof.
@@ -48,9 +51,9 @@ Proof.
 	lia.
 Qed.
 
-Lemma proof_of_p102_choose_num_return_wit_1 : p102_choose_num_return_wit_1.
+Lemma proof_of_p102_choose_num_return_wit_2 : p102_choose_num_return_wit_2.
 Proof.
-	unfold p102_choose_num_return_wit_1.
+	unfold p102_choose_num_return_wit_2.
 	intros.
 	Intros.
 	entailer!.
@@ -76,9 +79,9 @@ Proof.
 		  * apply mod2_ne1_pos_even_true; [lia | assumption].
 Qed.
 
-Lemma proof_of_p102_choose_num_return_wit_2 : p102_choose_num_return_wit_2.
+Lemma proof_of_p102_choose_num_return_wit_1 : p102_choose_num_return_wit_1.
 Proof.
-	unfold p102_choose_num_return_wit_2.
+	unfold p102_choose_num_return_wit_1.
 	intros.
 	Intros.
 	entailer!.

@@ -1,0 +1,4 @@
+[codex-54-xhigh] START p130_tri ts=20260710_02565312219
+[codex-54-xhigh] RUN_DONE p130_tri rc=124 workspace=output/verify_20260710_02565312219_p130_tri
+[codex-54-xhigh] COPIED p130_tri -> /home/yangfp/CAV/C/CAV-bench/results/codex/gpt-5.4/xhigh/verify_20260710_02565312219_p130_tri
+[codex-54-xhigh] DONE p130_tri rc=124 workspace=output/verify_20260710_02565312219_p130_tri

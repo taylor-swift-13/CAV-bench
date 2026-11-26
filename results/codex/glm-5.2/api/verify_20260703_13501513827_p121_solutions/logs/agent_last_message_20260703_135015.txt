@@ -1,0 +1,14 @@
+The verification is complete. Here's a summary of what was done:
+
+**Fixes applied to `p121_solutions_proof_manual.v`:**
+- **Bug 1** (lines 140, 163): Changed `rewrite H8 in Hstep` → `rewrite <- H8 in Hstep` in both `entail_wit_2_1` and `entail_wit_2_2`. `H8 : s = sum_odd_at_even_upto i lv` and `Hstep` contains `sum_odd_at_even_upto i lv`, so the rewrite direction was backwards.
+- **Bug 2** (line 180): Added `symmetry.` before `apply sum_odd_at_even_upto_beyond` in `return_wit_1`, because the goal had `sum_odd_at_even_upto i lv = sum_odd_at_even_upto (Zlength lv) lv` but the lemma concludes the equality in the opposite direction.
+
+**Final state:**
+- All 5 QCP final-check steps compile cleanly: `deps → goal → proof_auto → proof_manual → goal_check`
+- `proof_manual.v` has 4 helper lemmas + 5 witness proofs, no `Admitted`, no extra `Axiom`, no forbidden top-level definitions
+- Annotated C preserves the original program and contract with predicate-first annotation
+- `.tmp/` directory and all `.aux` files cleaned up
+- `logs/issues.md` and `logs/metrics.md` written
+
+Final Result: Success

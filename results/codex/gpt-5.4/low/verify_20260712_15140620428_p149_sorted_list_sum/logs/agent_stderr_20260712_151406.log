@@ -1,0 +1,125 @@
+2026-07-12T07:15:59.320197Z ERROR codex_core::tools::router: error=apply_patch verification failed: Failed to find expected lines in /home/yangfp/CAV/DLC/CAV-bench/QualifiedCProgramming/QCP_examples/CAV/verify_20260712_15140620428_p149_sorted_list_sum/verify_20260712_15140620428_p149_sorted_list_sum.c:
+    char **data = out->data;
+    int output_size = 0;
+    char *cur = 0;
+    int len = 0;
+
+      data_at(&(__return -> size), output_size) *
+      CharPtrArray2::full(lst, lst_size, rows) *
+      PtrArray::seg(data, 0, output_size, output_ptrs) *
+      PtrArray::undef_seg(data, output_size, lst_size)
+*/
+{
+2026-07-12T07:23:52.052684Z ERROR codex_core::tools::router: error=apply_patch verification failed: Failed to find expected lines in /home/yangfp/CAV/DLC/CAV-bench/QualifiedCProgramming/QCP_examples/CAV/verify_20260712_15140620428_p149_sorted_list_sum/verify_20260712_15140620428_p149_sorted_list_sum.c:
+{
+    StrArray *out = malloc_str_array_struct();
+    out->size = 0;
+    out->data = malloc_char_ptr_array(lst_size);
+    char **data = out->data;
+    int output_size = 0;
+
+    /*@ Inv Assert
+          exists output_rows, exists output_ptrs,
+            0 <= i && i <= lst_size &&
+            lst == lst@pre &&
+            lst_size == lst_size@pre &&
+            data == out->data &&
+            0 <= output_size && output_size <= i &&
+            output_size == Zlength(output_rows) &&
+            output_size == Zlength(output_ptrs) &&
+            filter_even_state_149(rows, i, output_rows) &&
+            CharPtrArray2::full(lst, lst_size, rows) *
+            data_at(&(out->data), data) *
+            data_at(&(out->size), 0) *
+            PtrArray::seg(data, 0, output_size, output_ptrs) *
+            PtrArray::undef_seg(data, output_size, lst_size)
+    */
+    for (int i = 0; i < lst_size; i++) {
+        /*@ Assert
+              exists output_rows, exists output_ptrs, exists row_ptr,
+                0 <= i && i < lst_size &&
+                lst == lst@pre &&
+                lst_size == lst_size@pre &&
+                data == out->data &&
+                0 <= output_size && output_size <= i &&
+                output_size == Zlength(output_rows) &&
+                output_size == Zlength(output_ptrs) &&
+                filter_even_state_149(rows, i, output_rows) &&
+                Znth(i, rows, nil) == c_string(row_payload_z_149(Znth(i, rows, nil))) &&
+                valid_string(row_payload_z_149(Znth(i, rows, nil))) &&
+                string_length(row_payload_z_149(Znth(i, rows, nil))) < INT_MAX &&
+                CharPtrArray2::missing_i(lst, lst_size, i, row_ptr, rows) *
+                data_at(lst + (i * sizeof(char *)), char *, row_ptr) *
+                store_string(row_ptr, row_payload_z_149(Znth(i, rows, nil))) *
+                data_at(&(out->data), data) *
+                data_at(&(out->size), 0) *
+                PtrArray::seg(data, 0, output_size, output_ptrs) *
+                PtrArray::undef_seg(data, output_size, lst_size)
+        */
+
+        char *cur = lst[i];
+        /*@ Assert
+              exists output_rows, exists output_ptrs, exists row_ptr,
+                0 <= len && len <= string_length(row_payload_z_149(Znth(i, rows, nil))) &&
+                0 <= i && i < lst_size &&
+                lst == lst@pre &&
+                lst_size == lst_size@pre &&
+                data == out->data &&
+                cur == row_ptr &&
+                0 <= output_size && output_size <= i &&
+                output_size == Zlength(output_rows) &&
+                output_size == Zlength(output_ptrs) &&
+                filter_even_state_149(rows, i, output_rows) &&
+                valid_string(row_payload_z_149(Znth(i, rows, nil))) &&
+                string_length(row_payload_z_149(Znth(i, rows, nil))) < INT_MAX &&
+                (forall (k: Z), (0 <= k && k < len) => Znth(k, row_payload_z_149(Znth(i, rows, nil)), 0) != 0) &&
+                CharPtrArray2::missing_i(lst, lst_size, i, row_ptr, rows) *
+                data_at(lst + (i * sizeof(char *)), char *, row_ptr) *
+                store_string(row_ptr, row_payload_z_149(Znth(i, rows, nil))) *
+                data_at(&(out->data), data) *
+                data_at(&(out->size), 0) *
+                PtrArray::seg(data, 0, output_size, output_ptrs) *
+                PtrArray::undef_seg(data, output_size, lst_size)
+        */
+        while (cur[len] != '\0') {
+            len = len + 1;
+        }
+        if (len % 2 == 0) {
+            /*@ Assert
+                  exists output_rows, exists output_ptrs, exists row_ptr,
+                    0 <= i && i < lst_size &&
+                    0 <= output_size && output_size < lst_size &&
+                    lst == lst@pre &&
+                    lst_size == lst_size@pre &&
+                    data == out->data &&
+                    cur == row_ptr &&
+                    output_size == Zlength(output_rows) &&
+                    output_size == Zlength(output_ptrs) &&
+                    filter_even_state_149(rows, i, output_rows) &&
+                    valid_string(row_payload_z_149(Znth(i, rows, nil))) &&
+                    string_length(row_payload_z_149(Znth(i, rows, nil))) < INT_MAX &&
+                    CharPtrArray2::missing_i(lst, lst_size, i, row_ptr, rows) *
+                    data_at(lst + (i * sizeof(char *)), char *, row_ptr) *
+                    store_string(row_ptr, row_payload_z_149(Znth(i, rows, nil))) *
+                    data_at(&(out->data), data) *
+                    data_at(&(out->size), 0) *
+                    PtrArray::seg(data, 0, output_size, output_ptrs) *
+                    PtrArray::undef_seg(data, output_size, lst_size)
+            */
+
+            data[output_size] = cur;
+            output_size = output_size + 1;
+
+        } else {
+
+        }
+    }
+
+    qsort(data, output_size, sizeof(char *), cmp_word)
+      ;
+
+    out->size = output_size;
+
+    return out;
+}
+2026-07-12T07:28:04.789392Z ERROR codex_core::tools::router: error=exec_command failed for `/bin/bash -lc "rm -rf SeparationLogic/examples/CAV/verify_20260712_15140620428_p149_sorted_list_sum/logs/.tmp && find SeparationLogic/examples/CAV/verify_20260712_15140620428_p149_sorted_list_sum -type f -name '*.aux' -delete && find SeparationLogic/examples/CAV/verify_20260712_15140620428_p149_sorted_list_sum -type f \\( -name '*.aux' -o -path '*/.tmp/*' \\) | sort"`: CreateProcess { message: "Rejected(\"`/bin/bash -lc \\\"rm -rf SeparationLogic/examples/CAV/verify_20260712_15140620428_p149_sorted_list_sum/logs/.tmp && find SeparationLogic/examples/CAV/verify_20260712_15140620428_p149_sorted_list_sum -type f -name '*.aux' -delete && find SeparationLogic/examples/CAV/verify_20260712_15140620428_p149_sorted_list_sum -type f \\\\\\\\( -name '*.aux' -o -path '*/.tmp/*' \\\\\\\\) | sort\\\"` rejected: blocked by policy\")" }

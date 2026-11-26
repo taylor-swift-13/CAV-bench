@@ -1,0 +1,16 @@
+2026-06-26T11:05:15.474945Z ERROR codex_core::tools::router: error=apply_patch verification failed: Failed to find expected lines in /home/yangfp/CAV/DLC/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260626_19003918785_p087_get_row/verify_20260626_19003918785_p087_get_row.c:
+        Zlength(sizes) == rows@pre &&
+        row_sizes_match_87(matrix, sizes) &&
+        problem_87_pre_z(matrix, x) &&
+        0 <= i && i < rows@pre &&
+        -1 <= j && j < row_sizes[i] &&
+        0 <= j + 1 && j + 1 <= row_sizes[i] &&
+        Zlength(matrix) == rows@pre &&
+        Zlength(sizes) == rows@pre &&
+        row_sizes_match_87(matrix, sizes) &&
+        problem_87_pre_z(matrix, x) &&
+        scan_state_87(matrix, x, i, j, output_l) &&
+        0 <= output_size &&
+        output_size <= total_cells_prefix_87(matrix, i) + (row_sizes[i] - (j + 1)) &&
+2026-06-26T11:13:06.708118Z ERROR codex_core::tools::router: error=exec_command failed for `/bin/bash -lc 'rm -f SeparationLogic/examples/CAV/verify_20260623_dlc_p087_get_row/deps/.p087_get_row.aux SeparationLogic/examples/CAV/verify_20260623_dlc_p087_get_row/deps/p087_get_row.glob SeparationLogic/examples/CAV/verify_20260623_dlc_p087_get_row/deps/p087_get_row.vo SeparationLogic/examples/CAV/verify_20260623_dlc_p087_get_row/deps/p087_get_row.vok SeparationLogic/examples/CAV/verify_20260623_dlc_p087_get_row/deps/p087_get_row.vos'`: CreateProcess { message: "Rejected(\"`/bin/bash -lc 'rm -f SeparationLogic/examples/CAV/verify_20260623_dlc_p087_get_row/deps/.p087_get_row.aux SeparationLogic/examples/CAV/verify_20260623_dlc_p087_get_row/deps/p087_get_row.glob SeparationLogic/examples/CAV/verify_20260623_dlc_p087_get_row/deps/p087_get_row.vo SeparationLogic/examples/CAV/verify_20260623_dlc_p087_get_row/deps/p087_get_row.vok SeparationLogic/examples/CAV/verify_20260623_dlc_p087_get_row/deps/p087_get_row.vos'` rejected: blocked by policy\")" }
+2026-06-26T11:13:15.640779Z ERROR codex_core::tools::router: error=apply_patch verification failed: Failed to read /home/yangfp/CAV/DLC/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260623_dlc_p087_get_row/deps/p087_get_row.vo: invalid utf-8 sequence of 1 bytes from index 15

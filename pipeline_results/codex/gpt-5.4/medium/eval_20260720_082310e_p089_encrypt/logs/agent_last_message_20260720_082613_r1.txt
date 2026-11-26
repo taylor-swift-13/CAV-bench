@@ -1,0 +1,7 @@
+评估已完成，结果文件已写到指定目录：
+
+- [issues.md](../output/eval_20260720_082310e_p089_encrypt/logs/issues.md)
+- [metrics.md](../output/eval_20260720_082310e_p089_encrypt/logs/metrics.md)
+- [final_result.md](../output/eval_20260720_082310e_p089_encrypt/logs/final_result.md)
+
+结论是 `Spec verdict: Buggy`，`Judge verdict: Fail`。核心原因是 `p089_encrypt` 的功能语义依赖外部 `encrypt_bytes`，而 `../mid/humaneval/p089_encrypt.v` 里的 `encrypt_bytes` 是对实现逻辑的直接 Rocq 镜像，不符合 QCP 的 predicate-first / spec-quality 规则，因此 `Postcondition strength`、`Soundness`、`Completeness` 判 `Fail`。`Precondition safety`、`Parameter coverage`、`Path coverage` 判 `Pass`，`Precondition strength` 保持 `Inconclusive`。

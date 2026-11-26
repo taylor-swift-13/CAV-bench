@@ -3,7 +3,7 @@
 
 Compiles a single ``.v`` under the QualifiedCProgramming load-path so callers can
 run Coq's own reduction machinery on closed terms. coqc runs with
-``QualifiedCProgramming/SeparationLogic`` as its working directory and the base
+``QualifiedCProgramming/Rocq`` as its working directory and the base
 ``-R`` set below resolves every QCP library a generated ``.v`` may ``Require``.
 
 Primary use: ``run_eval`` discharges *computable* ``needs_judge`` clauses by
@@ -21,10 +21,11 @@ import subprocess
 
 # This module lives at <repo>/scripts/, so the repo root is one level up.
 REPO_ROOT = Path(__file__).resolve().parents[1]
-QCP_SL_DIR = REPO_ROOT / "QualifiedCProgramming" / "SeparationLogic"
+QCP_SL_DIR = Path(os.environ.get("QCP_ROOT", str(REPO_ROOT / "QualifiedCProgramming"))) / "Rocq"
 
 # Base load-path, relative to QCP_SL_DIR.
 BASE_LOAD_PATH: list[tuple[str, str]] = [
+    ("flocq/src", "Flocq"),
     ("SeparationLogic", "SimpleC.SL"),
     ("unifysl", "Logic"),
     ("sets", "SetsClass"),
@@ -37,6 +38,11 @@ BASE_LOAD_PATH: list[tuple[str, str]] = [
     ("fixedpoints", "FP"),
     ("MonadLib", "MonadLib"),
     ("listlib", "ListLib"),
+    ("MaxMinLib", "MaxMinLib"),
+    ("GraphLib", "GraphLib"),
+    ("SumLib", "SumLib"),
+    ("tracelib", "TraceLib"),
+    ("coq-record-update/src", "RecordUpdate"),
 ]
 
 
@@ -111,7 +117,7 @@ def run_coqc(
 ) -> tuple[int, str, str]:
     """Compile ``v_file`` under the QCP load-path. Return ``(rc, stdout, stderr)``.
 
-    cwd is ``QualifiedCProgramming/SeparationLogic`` so the relative BASE ``-R``
+    cwd is ``QualifiedCProgramming/Rocq`` so the relative BASE ``-R``
     paths resolve. On timeout returns ``(124, "", <message>)``.
     """
     cmd = build_command(v_file, extra_r=extra_r, extra_q=extra_q, coqc=coqc)

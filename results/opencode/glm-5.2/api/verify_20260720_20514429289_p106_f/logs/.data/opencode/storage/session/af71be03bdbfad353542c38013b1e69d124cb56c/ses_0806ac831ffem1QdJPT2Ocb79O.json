@@ -1,0 +1,34 @@
+{
+  "id": "ses_0806ac831ffem1QdJPT2Ocb79O",
+  "slug": "hidden-pixel",
+  "version": "1.1.53",
+  "projectID": "af71be03bdbfad353542c38013b1e69d124cb56c",
+  "directory": "/home/yangfp/CAV/main/CAV-bench/QualifiedCProgramming",
+  "title": "QCP CAV verification of p106_f",
+  "permission": [
+    {
+      "permission": "question",
+      "pattern": "*",
+      "action": "deny"
+    },
+    {
+      "permission": "plan_enter",
+      "pattern": "*",
+      "action": "deny"
+    },
+    {
+      "permission": "plan_exit",
+      "pattern": "*",
+      "action": "deny"
+    }
+  ],
+  "time": {
+    "created": 1784551913422,
+    "updated": 1784557269794
+  },
+  "summary": {
+    "additions": 3490,
+    "deletions": 1508,
+    "files": 23
+  }
+}

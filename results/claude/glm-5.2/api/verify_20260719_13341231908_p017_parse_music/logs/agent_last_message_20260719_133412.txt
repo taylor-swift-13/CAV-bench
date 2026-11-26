@@ -1,0 +1,18 @@
+All completion requirements are satisfied. Summary of what was done:
+
+## Case `p017_parse_music` — Verification Complete
+
+**Annotation (only verification annotations added; C body + contract untouched)**
+The staged C had a complete function `Require`/`Ensure` but no loop invariant. I added one `/*@ Inv Assert ... */` before the `for` loop, expressed predicate-first via the contract's own mathematical predicates (`music_prefix_state`, `music_prefix_output`, `music_output`), tying the C `state`/`out->size`/`data[0..sz]` to the spec and carrying the bridges/bounds (`Zlength(l)==len`, `out!=0`, `data!=0`, `0 <= sz <= i`) needed by the return and step lemmas. Diff vs the original confirms this is the only change.
+
+**Proof (`proof_manual.v` — 0 `Admitted`, 0 `Axiom`/`admit`)**
+symexec produced 17 manual obligations (1 entry + 12 loop-preservation paths + 4 return). All are genuinely discharged. Because the read-only deps define the spec functions but prove no lemmas, `proof_manual.v` first proves the needed mathematical facts as proved `Lemma`s (no `Definition`/`Fixpoint`/`Inductive`/`Notation`/`Axiom`): `music_scan_aux_app` (fold-append), `znth_app_l0`, `music_prefix_step` (state-machine step via `sublist_split`+`sublist_single`), `music_prefix_base`, `music_output_complete`, the `note_state_step`/`music_final_output`/`music_step_output` case lemmas, per-branch `s_2_k`/`o_2_k`, and `ret_1..4`. Each witness: `pre_process → Exists → split_pure_spatial → entailer!` (entry uses `undef_full_to_undef_seg`+`seg_empty`) `→ split_pures` with `eassumption`/`lia`/`eapply`.
+
+**Final-check**
+Full dependency-ordered sequence `deps → goal → proof_auto → proof_manual → goal_check` all compile; `goal_check.vo` produced.
+
+**One environment adaptation (documented in `issues.md`)**: the exact coqc commands use `-R examples SimpleC.EE`, which recursively scans sibling CAV cases staged in parallel (`p080_is_happy`, …) whose `deps/string_bridge.vo` collide on the bare `string_bridge` require. Those workspaces are out of my write scope, so I added `-exclude-dir deps` — an equivalent load path (target logical names `SimpleC.EE.CAV.verify_20260719_13341231908_p017_parse_music.*` unchanged); the collected `.v` artifacts are unaffected.
+
+**Deliverables**: annotated C (invariant added), `proof_manual.v` (filled), `logs/issues.md`, `logs/metrics.md`. `.tmp` probes and `.aux` cleaned; `deps/`, `proof_auto.v`, `goal.v`, `goal_check.v` not hand-edited.
+
+Final Result: Success

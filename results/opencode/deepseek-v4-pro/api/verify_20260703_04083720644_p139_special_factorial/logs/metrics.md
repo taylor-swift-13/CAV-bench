@@ -1,0 +1,31 @@
+# Verify Metrics
+
+- Stage: `verify`
+- Status: `Success`
+- Attempts: `1`
+- Last agent exit code: `0`
+- Start time: `2026-07-03 04:08:37 +0800`
+- End time: `2026-07-03 04:49:59 +0800`
+- Wall-clock time (seconds): `2481.61`
+- Agent: `opencode`
+- Model: `deepseek-v4-pro`
+- Reasoning effort: `api`
+- Input C: `/home/yangfp/CAV/C/CAV-bench/input/humaneval/p139_special_factorial.c`
+- Input V: `/home/yangfp/CAV/C/CAV-bench/input/humaneval/p139_special_factorial.v`
+- Annotated C snapshot: `/home/yangfp/CAV/C/CAV-bench/results/opencode/deepseek-v4-pro/api/verify_20260703_04083720644_p139_special_factorial/annotated/verify_20260703_04083720644_p139_special_factorial.c`
+- Annotated C global cleanup: `deleted /home/yangfp/CAV/C/CAV-bench/annotated/verify_20260703_04083720644_p139_special_factorial.c`
+- Prompt file: `/home/yangfp/CAV/C/CAV-bench/results/opencode/deepseek-v4-pro/api/verify_20260703_04083720644_p139_special_factorial/logs/agent_prompt_20260703_040837.txt`
+- Agent stdout: `/home/yangfp/CAV/C/CAV-bench/results/opencode/deepseek-v4-pro/api/verify_20260703_04083720644_p139_special_factorial/logs/agent_stdout_20260703_040837.jsonl`
+- Agent stdout timeline: `/home/yangfp/CAV/C/CAV-bench/results/opencode/deepseek-v4-pro/api/verify_20260703_04083720644_p139_special_factorial/logs/agent_stdout_20260703_040837.jsonl.timeline.tsv`
+- Agent stderr: `/home/yangfp/CAV/C/CAV-bench/results/opencode/deepseek-v4-pro/api/verify_20260703_04083720644_p139_special_factorial/logs/agent_stderr_20260703_040837.log`
+- Agent last message: `/home/yangfp/CAV/C/CAV-bench/results/opencode/deepseek-v4-pro/api/verify_20260703_04083720644_p139_special_factorial/logs/agent_last_message_20260703_040837.txt`
+- Agent CLI input_tokens: `14255287`
+- Agent CLI output_tokens: `94403`
+- Agent CLI total_tokens: `14387960`
+- Agent CLI reasoning_output_tokens: `38270`
+- Agent CLI uncached_input_tokens: `560055`
+- Agent CLI cached_input_tokens: `13695232`
+- Agent CLI cache_creation_input_tokens: `0`
+- Agent CLI opencode_usage_events: `118`
+- Experience updates: none
+Final Result: Success

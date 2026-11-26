@@ -1,0 +1,12 @@
+无法把这个 case 验到可接受状态，原因是 runner 当前 staged 输入本身不完整，不是 annotation 或 proof 可以修复的问题。
+
+我核对了 active case 后确认：
+- [verify_20260713_06585021863_p133_sum_squares.c](/home/yangfp/CAV/2.0.4/CAV-bench/QualifiedCProgramming/QCP_examples/CAV/verify_20260713_06585021863_p133_sum_squares/verify_20260713_06585021863_p133_sum_squares.c:1) 只有 13 行，只有系统 `#include` 和 `he_external_ceil` 声明，没有目标函数 `p133_sum_squares`。
+- [p133_sum_squares.v](/home/yangfp/CAV/2.0.4/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260713_06585021863_p133_sum_squares/deps/p133_sum_squares.v:1) 也只有 imports，没有任何 case 规格声明。
+- 按你给的 canonical symexec 命令直接失败，报错落在 C 文件第 1 行 `#include <stdbool.h>`，而且即使绕过这个解析点，当前 mirror 里也没有可验证的目标程序体。
+
+我没有伪造程序或合同，因为那会违反“保留原程序语义”的要求。证据和审计说明已写到：
+- [issues.md](/home/yangfp/CAV/2.0.4/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260713_06585021863_p133_sum_squares/logs/issues.md:1)
+- [metrics.md](/home/yangfp/CAV/2.0.4/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260713_06585021863_p133_sum_squares/logs/metrics.md:1)
+
+需要先由 runner 重新 stage 一个完整的 `p133_sum_squares` active C/dep case；当前 mirror 不具备继续验证的前提。

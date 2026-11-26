@@ -1,0 +1,4 @@
+[codex-ark-1-glm] START p009_rolling_max ts=20260721_17441219173
+[codex-ark-1-glm] RUN_DONE p009_rolling_max rc=124 workspace=output/verify_20260721_17441219173_p009_rolling_max
+[codex-ark-1-glm] COPIED p009_rolling_max -> /home/yangfp/CAV/main/CAV-bench/results/codex/glm-5.2/api/verify_20260721_17441219173_p009_rolling_max
+[codex-ark-1-glm] DONE p009_rolling_max rc=124 workspace=output/verify_20260721_17441219173_p009_rolling_max

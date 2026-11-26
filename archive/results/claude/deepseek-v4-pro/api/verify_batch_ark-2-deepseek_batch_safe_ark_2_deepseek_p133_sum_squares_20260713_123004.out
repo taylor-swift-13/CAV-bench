@@ -1,0 +1,4 @@
+[ark-2-deepseek] START p133_sum_squares ts=20260713_12300414602
+[ark-2-deepseek] RUN_DONE p133_sum_squares rc=1 workspace=output/verify_20260713_12300414602_p133_sum_squares
+[ark-2-deepseek] COPIED p133_sum_squares -> /home/yangfp/CAV/2.0.4/CAV-bench/results/claude/deepseek-v4-pro/api/verify_20260713_12300414602_p133_sum_squares
+[ark-2-deepseek] DONE p133_sum_squares rc=1 workspace=output/verify_20260713_12300414602_p133_sum_squares

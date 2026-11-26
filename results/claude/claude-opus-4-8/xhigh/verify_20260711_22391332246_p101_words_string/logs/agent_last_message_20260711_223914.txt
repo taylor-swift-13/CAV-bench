@@ -1,0 +1,19 @@
+All work is complete and verified. Summary of what was accomplished for `p101_words_string` (HumanEval #101 — split a C string into an array of word strings):
+
+## Outcome
+The QCP mirror is fully proven and ready for runner acceptance. The complete dependency-ordered `coqc` sequence (`deps → goal → proof_auto → proof_manual → goal_check`) compiles cleanly, and symexec re-runs successfully while preserving the hand-written `proof_manual.v`.
+
+## What I did
+- **Annotation only** — added three `Inv Assert` loop invariants (one outer scan loop, two inner char-copy loops). The original executable body and the function `Require`/`Ensure` contract were preserved unchanged.
+- **Invariant design (predicate-first):** the outer loop carries the staged spec predicate `split_scan_state_101 str_l i start rows`, the input `store_string`, the output pointer array as written-prefix `PtrArray::seg` + unwritten-suffix `PtrArray::undef_seg`, and the per-word heaps `words_rows_heap_101`. Inner loops maintain the `CharArray::full` written prefix + `undef_seg` remainder pattern.
+- **19 manual VCs proven with real proofs** (11 `entail_wit`, 2 `return_wit`, 6 `partial_solve` pure/split-goal) using only the staged deps lemmas and builtin `ArrayLib` lemmas — no `Admitted`/`Abort`/`Axiom`/`admit`, and a clean forbidden-lemma scan.
+
+## Issues resolved (logged in `logs/issues.md`)
+1. Full `Inv Assert` dropped scratch locals (`ch`/`len`/`w`) → bound them via existentials.
+2. Parameter current-vs-`@pre` return mismatch → kept current `s` in `store_string` + added `s == s@pre` bridge (QCP then substituted `s → s_pre` uniformly).
+3. `sep_apply` premise bracket → passed the length hypothesis inline.
+4. `return_wit_2` `out_size` vs `Zlength rows` syntactic mismatch → explicit rewrite.
+
+`logs/issues.md` and `logs/metrics.md` are written; temporaries cleaned.
+
+Final Result: Success

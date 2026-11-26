@@ -1,0 +1,305 @@
+acquired QCP mirror lock: /home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/_cav_locks/verify_20260615_01000824287_p005_intersperse
+
+staged annotated C: /home/yangfp/CAV/C/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260615_01000824287_p005_intersperse/verify_20260615_01000824287_p005_intersperse.c <- /home/yangfp/CAV/C/CAV/annotated/verify_20260615_01000824287_p005_intersperse.c
+
+staged input header: /home/yangfp/CAV/C/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260615_01000824287_p005_intersperse/char_array_def.h <- /home/yangfp/CAV/C/CAV/input/humaneval/char_array_def.h
+
+staged input header: /home/yangfp/CAV/C/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260615_01000824287_p005_intersperse/int_array_def.h <- /home/yangfp/CAV/C/CAV/input/humaneval/int_array_def.h
+
+staged input header: /home/yangfp/CAV/C/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260615_01000824287_p005_intersperse/long_array_def.h <- /home/yangfp/CAV/C/CAV/input/humaneval/long_array_def.h
+
+staged input header: /home/yangfp/CAV/C/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260615_01000824287_p005_intersperse/verification_list.h <- /home/yangfp/CAV/C/CAV/input/humaneval/verification_list.h
+
+staged input header: /home/yangfp/CAV/C/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260615_01000824287_p005_intersperse/verification_stdlib.h <- /home/yangfp/CAV/C/CAV/input/humaneval/verification_stdlib.h
+
+staged proof_manual: /home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260615_01000824287_p005_intersperse/p005_intersperse_proof_manual.v <- /home/yangfp/CAV/C/CAV/output/verify_20260615_01000824287_p005_intersperse/coq/generated/p005_intersperse_proof_manual.v
+
+$ /home/yangfp/CAV/C/CAV/QualifiedCProgramming/linux-binary/symexec --goal-file=SeparationLogic/examples/CAV/verify_20260615_01000824287_p005_intersperse/p005_intersperse_goal.v --proof-auto-file=SeparationLogic/examples/CAV/verify_20260615_01000824287_p005_intersperse/p005_intersperse_proof_auto.v --proof-manual-file=SeparationLogic/examples/CAV/verify_20260615_01000824287_p005_intersperse/p005_intersperse_proof_manual.v --coq-logic-path=SimpleC.EE.CAV.verify_20260615_01000824287_p005_intersperse -slp QCP_examples/QCP_demos_LLM/ SimpleC.EE.QCP_demos_LLM --input-file=QCP_examples/CAV/verify_20260615_01000824287_p005_intersperse/verify_20260615_01000824287_p005_intersperse.c --no-exec-info
+rc=1
+Start to symbolic execution on program : QCP_examples/CAV/verify_20260615_01000824287_p005_intersperse/verify_20260615_01000824287_p005_intersperse.c
+Start to parse strategies file int_array
+File Path: /home/yangfp/CAV/C/CAV/QualifiedCProgramming/QCP_examples/QCP_demos_LLM/int_array.strategies
+Finish parsing strategies file int_array
+Start to parse strategies file uint_array
+File Path: /home/yangfp/CAV/C/CAV/QualifiedCProgramming/QCP_examples/QCP_demos_LLM/uint_array.strategies
+Finish parsing strategies file uint_array
+Start to parse strategies file undef_uint_array
+File Path: /home/yangfp/CAV/C/CAV/QualifiedCProgramming/QCP_examples/QCP_demos_LLM/undef_uint_array.strategies
+Finish parsing strategies file undef_uint_array
+Start to parse strategies file array_shape
+File Path: /home/yangfp/CAV/C/CAV/QualifiedCProgramming/QCP_examples/QCP_demos_LLM/array_shape.strategies
+Finish parsing strategies file array_shape
+Symbolic Execution into function p005_intersperse
+-----------This is the assertion that Partial Solve Failed-----------
+=============================================================================================
+Try to solve entailment with scope: core 
+try to find scope:core
+Get scope :core (0x5fde2fcc27d0)
+---------------------------------------------------------------------------------------------
+Goal:
+@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@Begin@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+branch name : NULL
+next branch name : NULL
+spec name : NULL
+EX i_356_addr prefix_353 
+PROP[
+ Zlength(Z_1, prefix_353) ==  1 ;
+ numbers_size_325_pre !=  0 ;
+  0  < numbers_size_325_pre;
+ (( 2  * numbers_size_325_pre) -  1 ) < INT_MAX;
+ Zlength(Z_1, l_330_free) == numbers_size_325_pre ]
+LOCAL[
+  Temp i i_356_addr;
+  Temp k k_338_addr;
+  Temp numbers numbers_329_addr;
+  Temp numbers_size numbers_size_326_addr;
+  Temp delimeter delimeter_323_addr;
+  Temp out out_320_addr ]
+SEP[
+ store ( i_356_addr ,  1  , signed int );
+ store ( delimeter_323_addr , delimeter_322_pre , signed int );
+ store ( numbers_329_addr , numbers_328_pre , signed int* );
+ IntArray.full (numbers_328_pre, numbers_size_325_pre, l_330_free);
+ store ( k_338_addr ,  1  , signed int );
+ store ( out_320_addr , out_319_pre , signed int* );
+ IntArray.full (out_319_pre,  1 , prefix_353);
+ IntArray.undef_seg (out_319_pre,  1 , (( 2  * numbers_size_325_pre) -  1 ));
+ store ( delimeter_323_addr , delimeter_322_pre , signed int ) ]
+|--
+branch name : NULL
+next branch name : NULL
+spec name : NULL
+EX out_368_value numbers_369_value prefix_370 i_371_value 
+PROP[
+  1  <= i_371_value;
+ i_371_value <= numbers_size_325_pre;
+ Zlength(Z_1, prefix_370) == (( 2  * i_371_value) -  1 ) ]
+LOCAL[]
+SEP[
+ store ( i_356_addr , i_371_value , signed int );
+ store ( numbers_329_addr , numbers_369_value , signed int* );
+ IntArray.full (numbers_369_value, numbers_size_325_pre, l_330_free);
+ store ( out_320_addr , out_368_value , signed int* );
+ IntArray.full (out_368_value, (( 2  * i_371_value) -  1 ), prefix_370);
+ IntArray.undef_seg (out_368_value, (( 2  * i_371_value) -  1 ), (( 2  * numbers_size_325_pre) -  1 )) ]
+@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@End@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+applying rule (builtin/common.strategies, 6)
+applying rule (builtin/common.strategies, 6)
+applying rule (builtin/common.strategies, 6)
+applying rule (builtin/common.strategies, 3)
+applying rule (builtin/common.strategies, 1)
+applying rule (builtin/common.strategies, 6)
+applying rule (builtin/common.strategies, 1)
+applying rule (builtin/common.strategies, 3)
+applying rule (builtin/common.strategies, 1)
+applying rule (builtin/common.strategies, 6)
+applying rule (builtin/common.strategies, 1)
+applying rule (int_array, 4)
+applying rule (builtin/common.strategies, 1)
+applying rule (builtin/common.strategies, 3)
+applying rule (builtin/common.strategies, 1)
+applying rule (builtin/common.strategies, 6)
+applying rule (builtin/common.strategies, 1)
+applying rule (undef_uint_array, 20)
+applying rule (builtin/common.strategies, 15)
+applying rule (builtin/common.strategies, 7)
+applying rule (builtin/common.strategies, 7)
+applying rule (builtin/common.strategies, 7)
+After applying strategies:
+!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!Begin!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+branch name : NULL
+next branch name : NULL
+spec name : NULL
+EX i_356_addr prefix_353 
+PROP[
+ dup_data_at_error_prop_102;
+ should_be_equal_100(Z_1,  1 ,  1 );
+ should_be_equal_100(Z_1, numbers_328_pre, numbers_328_pre);
+ should_be_equal_100(Z_1, out_319_pre, out_319_pre);
+ should_be_equal_100(Z_1, out_319_pre, out_368_value);
+ should_be_equal_100(Z_1, numbers_328_pre, numbers_369_value);
+ should_be_equal_100(Z_1,  1 , i_371_value);
+ Zlength(Z_1, prefix_353) ==  1 ;
+ numbers_size_325_pre !=  0 ;
+  0  < numbers_size_325_pre;
+ (( 2  * numbers_size_325_pre) -  1 ) < INT_MAX;
+ Zlength(Z_1, l_330_free) == numbers_size_325_pre ]
+LOCAL[
+  Temp i i_356_addr;
+  Temp k k_338_addr;
+  Temp numbers numbers_329_addr;
+  Temp numbers_size numbers_size_326_addr;
+  Temp delimeter delimeter_323_addr;
+  Temp out out_320_addr ]
+SEP[
+ store ( delimeter_323_addr , delimeter_322_pre , signed int );
+ store ( k_338_addr ,  1  , signed int );
+ IntArray.full (out_319_pre,  1 , prefix_353);
+ store ( delimeter_323_addr , delimeter_322_pre , signed int ) ]
+|--
+branch name : NULL
+next branch name : NULL
+spec name : NULL
+EX prefix_370 
+PROP[
+  1  <=  1 ;
+  1  <= numbers_size_325_pre;
+ Zlength(Z_1, prefix_370) == (( 2  *  1 ) -  1 ) ]
+LOCAL[]
+SEP[
+ dup_data_at_error (delimeter_323_addr);
+ IntArray.full (out_319_pre, (( 2  *  1 ) -  1 ), prefix_370) ]
+!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!End!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+left_added:
+exist_mapping:
+371 ->  1 
+370 -> NULL
+369 -> numbers_328_pre
+368 -> out_319_pre
+---------------------------------------------------------------------------------------------
+Before unification:
+branch name : NULL
+next branch name : NULL
+spec name : NULL
+EX i_356_addr prefix_353 
+PROP[
+ dup_data_at_error_prop_102;
+ should_be_equal_100(Z_1,  1 ,  1 );
+ should_be_equal_100(Z_1, numbers_328_pre, numbers_328_pre);
+ should_be_equal_100(Z_1, out_319_pre, out_319_pre);
+ should_be_equal_100(Z_1, out_319_pre, out_368_value);
+ should_be_equal_100(Z_1, numbers_328_pre, numbers_369_value);
+ should_be_equal_100(Z_1,  1 , i_371_value);
+ Zlength(Z_1, prefix_353) ==  1 ;
+ numbers_size_325_pre !=  0 ;
+  0  < numbers_size_325_pre;
+ (( 2  * numbers_size_325_pre) -  1 ) < INT_MAX;
+ Zlength(Z_1, l_330_free) == numbers_size_325_pre ]
+LOCAL[
+  Temp i i_356_addr;
+  Temp k k_338_addr;
+  Temp numbers numbers_329_addr;
+  Temp numbers_size numbers_size_326_addr;
+  Temp delimeter delimeter_323_addr;
+  Temp out out_320_addr ]
+SEP[
+ store ( delimeter_323_addr , delimeter_322_pre , signed int );
+ store ( k_338_addr ,  1  , signed int );
+ IntArray.full (out_319_pre,  1 , prefix_353);
+ store ( delimeter_323_addr , delimeter_322_pre , signed int ) ]
+|--
+branch name : NULL
+next branch name : NULL
+spec name : NULL
+EX prefix_370 
+PROP[
+  1  <=  1 ;
+  1  <= numbers_size_325_pre;
+ Zlength(Z_1, prefix_370) == (( 2  *  1 ) -  1 ) ]
+LOCAL[]
+SEP[
+ dup_data_at_error (delimeter_323_addr);
+ IntArray.full (out_319_pre, (( 2  *  1 ) -  1 ), prefix_370) ]
+After unification:
+branch name : NULL
+next branch name : NULL
+spec name : NULL
+EX i_356_addr prefix_353 
+PROP[
+ dup_data_at_error_prop_102;
+ should_be_equal_100(Z_1,  1 ,  1 );
+ should_be_equal_100(Z_1, numbers_328_pre, numbers_328_pre);
+ should_be_equal_100(Z_1, out_319_pre, out_319_pre);
+ should_be_equal_100(Z_1, out_319_pre, out_368_value);
+ should_be_equal_100(Z_1, numbers_328_pre, numbers_369_value);
+ should_be_equal_100(Z_1,  1 , i_371_value);
+ Zlength(Z_1, prefix_353) ==  1 ;
+ numbers_size_325_pre !=  0 ;
+  0  < numbers_size_325_pre;
+ (( 2  * numbers_size_325_pre) -  1 ) < INT_MAX;
+ Zlength(Z_1, l_330_free) == numbers_size_325_pre ]
+LOCAL[
+  Temp i i_356_addr;
+  Temp k k_338_addr;
+  Temp numbers numbers_329_addr;
+  Temp numbers_size numbers_size_326_addr;
+  Temp delimeter delimeter_323_addr;
+  Temp out out_320_addr ]
+SEP[
+ store ( delimeter_323_addr , delimeter_322_pre , signed int );
+ store ( k_338_addr ,  1  , signed int );
+ IntArray.full (out_319_pre,  1 , prefix_353);
+ store ( delimeter_323_addr , delimeter_322_pre , signed int ) ]
+|--
+branch name : NULL
+next branch name : NULL
+spec name : NULL
+EX prefix_370 
+PROP[
+  1  <=  1 ;
+  1  <= Zlength(Z_1, l_330_free);
+ Zlength(Z_1, prefix_370) == (( 2  *  1 ) -  1 ) ]
+LOCAL[]
+SEP[
+ dup_data_at_error (delimeter_323_addr);
+ IntArray.full (out_319_pre, (( 2  *  1 ) -  1 ), prefix_370) ]
+branch name : NULL
+next branch name : NULL
+spec name : NULL
+( 1  <=  1 ) && 
+(Zlength(prefix_370) == (( 2  *  1 ) -  1 )) && 
+dup_data_at_error (delimeter_323_addr) * 
+IntArray.full (out@pre, (( 2  *  1 ) -  1 ), prefix_370)
+370 -> NULL
+---------------------------------------------------------------------------------------------
+-----------------------------------------------------------------------------
+[1;31mfatal error: [0mPartial Solve Invariant Error in QCP_examples/CAV/verify_20260615_01000824287_p005_intersperse/verify_20260615_01000824287_p005_intersperse.c:50:4
+Partial Solve Failed for Partial Invariant
+The left is 
+PROP[
+ Zlength(Z, prefix_353) == (Ez_val 1);
+ numbers_size_325_pre != (Ez_val 0);
+ (Ez_val 0) < numbers_size_325_pre;
+ (((Ez_val 2) * numbers_size_325_pre) - (Ez_val 1)) < INT_MAX;
+ Zlength(Z, l_330_free) == numbers_size_325_pre ]
+LOCAL[
+  Temp i i_356_addr;
+  Temp k k_338_addr;
+  Temp numbers numbers_329_addr;
+  Temp numbers_size numbers_size_326_addr;
+  Temp delimeter delimeter_323_addr;
+  Temp out out_320_addr ]
+SEP[
+ store(i_356_addr , (Ez_val 1) , signed int);
+ store(delimeter_323_addr , delimeter_322_pre , signed int);
+ store(numbers_329_addr , numbers_328_pre , signed int*);
+ IntArray.full(numbers_328_pre, numbers_size_325_pre, l_330_free);
+ store(k_338_addr , (Ez_val 1) , signed int);
+ store(out_320_addr , out_319_pre , signed int*);
+ IntArray.full(out_319_pre, (Ez_val 1), prefix_353);
+ IntArray.undef_seg(out_319_pre, (Ez_val 1), (((Ez_val 2) * numbers_size_325_pre) - (Ez_val 1)));
+ store(delimeter_323_addr , delimeter_322_pre , signed int) ]
+The right is 
+PROP[
+ (Ez_val 1) <= i_358_value;
+ i_358_value <= numbers_size_325_pre;
+ Zlength(Z, prefix_357) == (((Ez_val 2) * i_358_value) - (Ez_val 1)) ]
+LOCAL[
+  Temp i i_356_addr;
+  Temp numbers numbers_329_addr;
+  Temp out out_320_addr ]
+SEP[
+ store(i_356_addr , i_358_value , signed int);
+ store(numbers_329_addr , numbers_359_value , signed int*);
+ IntArray.full(numbers_359_value, numbers_size_325_pre, l_330_free);
+ store(out_320_addr , out_360_value , signed int*);
+ IntArray.full(out_360_value, (((Ez_val 2) * i_358_value) - (Ez_val 1)), prefix_357);
+ IntArray.undef_seg(out_360_value, (((Ez_val 2) * i_358_value) - (Ez_val 1)), (((Ez_val 2) * numbers_size_325_pre) - (Ez_val 1))) ]
+Here are the checked results:
+Sep cannot be fully solved
+The Sep is:
+SEP[
+ dup_data_at_error(delimeter_323_addr);
+ IntArray.full(out_319_pre, (((Ez_val 2) * (Ez_val 1)) - (Ez_val 1)), prefix_370) ]
+=============================================================================================
+

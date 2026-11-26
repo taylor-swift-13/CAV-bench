@@ -1,0 +1,21 @@
+The case is complete. Summary:
+
+## Final Result: Success
+
+**Case**: `p034_unique` — verify a C function that returns sorted unique elements of an int array.
+
+**Work done**:
+1. **Annotation** (`verify_20260622_18502922682_p034_unique.c`):
+   - Added a loop invariant to `contains` (prefix/suffix split + `list_not_contains` on the scanned prefix, plus a return-point `Assert`).
+   - Added a loop invariant to the main dedup loop using the spec predicate `unique_first_loop(input_l, i, unique_l)` (= `unique_l = seen_values (sublist 0 i input_l)`), full ownership facts, and the pure facts `out != 0`, `data != 0`, `l_size < INT_MAX` (the last is needed to discharge the `sort_int_array` precondition at loop exit).
+   - Original function contracts and executable C preserved (source-integrity audit passes).
+
+2. **Symexec**: ran cleanly, generated all four target `.v` files.
+
+3. **Manual proof** (`p034_unique_proof_manual.v`, no `Admitted`):
+   - 8 obligations discharged: `contains_entail_wit_{1,2,3}`, `contains_return_wit_{1,2}`, `p034_unique_entail_wit_{1,2_1,2_2}`, `p034_unique_return_wit_1`.
+   - Includes the functional-correctness obligation `p034_unique_return_wit_1`: derives `problem_34_spec(input_l, sorted_l)` from `unique_l = seen_values input_l`, `Permutation unique_l sorted_l`, `sorted_int_list_by 1 sorted_l` using helper lemmas `seen_values_NoDup`, `seen_values_In` (`In z (seen_values l) <-> In z l`), `sublist_extend_one`, `Permutation_NoDup`, `Permutation_in`, `Permutation_sym`.
+
+4. **Final-check**: full dependency-ordered coqc chain (deps → goal → proof_auto → proof_manual → goal_check) compiles, and `run_audit.sh` reports `[audit] SUCCESS`.
+
+`logs/issues.md` and `logs/metrics.md` written in the active QCP logs directory.

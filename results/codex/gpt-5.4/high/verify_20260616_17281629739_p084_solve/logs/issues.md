@@ -1,0 +1,25 @@
+## Issues
+
+- Symexec initially failed at [verify_20260616_17281629739_p084_solve.c](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260616_17281629739_p084_solve/verify_20260616_17281629739_p084_solve.c:64) with `Lack of assertions in some paths for the loop!`.
+- Fixed by adding predicate-first loop invariants plus two bridge `Assert` blocks for the decimal-sum loop, binary-length loop, zero-fill loop, and binary-fill loop in [verify_20260616_17281629739_p084_solve.c](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260616_17281629739_p084_solve/verify_20260616_17281629739_p084_solve.c:64).
+- Reference cases consulted:
+  - `QCP_examples/QCP_demos_LLM/chars.c`
+  - `QCP_examples/QCP_demos_LLM/majorityElement.c`
+  - `QCP_examples/QCP_demos_LLM/sum.c`
+  - `QCP_examples/LLM_bench/Engineering/string/memory.c`
+  - `QCP_examples/LLM_bench/Engineering/string/strcpy.c`
+  - `QCP_examples/LLM_bench/Engineering/string/strlen.c`
+  - `QCP_examples/LLM_bench/Algorithms/split_array_largest_sum/split_array_largest_sum.c`
+- Formal symexec then reached file end successfully and generated:
+  - `p084_solve_goal.v`
+  - `p084_solve_proof_auto.v`
+  - `p084_solve_proof_manual.v`
+  - `p084_solve_goal_check.v`
+- `p084_solve_proof_manual.v` is empty, so there are no manual witness obligations in the current generated output.
+- Required audit still fails before any case proof compilation because the runner-staged read-only deps directory is missing:
+  - expected directory: `SeparationLogic/examples/CAV/verify_20260616_17281629739_p084_solve/deps/`
+  - first missing file: `SeparationLogic/examples/CAV/verify_20260616_17281629739_p084_solve/deps/string_bridge.v`
+  - audit log evidence from [agent_audit.log](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260616_17281629739_p084_solve/logs/agent_audit.log:1):
+    - `Warning: Cannot open examples/CAV/verify_20260616_17281629739_p084_solve/deps`
+    - `Error: Can't find file ./examples/CAV/verify_20260616_17281629739_p084_solve/deps/string_bridge.v`
+- This is not a `contract_program_mismatch_blocker`. It is an external staging/workspace blocker under the read-only deps boundary, so it cannot be repaired by further annotation or proof edits without violating the case instructions.

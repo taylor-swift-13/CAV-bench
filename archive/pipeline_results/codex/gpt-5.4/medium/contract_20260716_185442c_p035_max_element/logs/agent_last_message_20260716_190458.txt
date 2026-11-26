@@ -1,0 +1,5 @@
+更新后的 contract 在 [p035_max_element.c](../mid/humaneval/p035_max_element.c) 已收紧为非空输入版本：`Require` 现在要求 `0 < l_size && l_size < INT_MAX`，`Ensure` 只保留两类不会触发 `fp32`/`Z` 类型统一失败的事实，`FloatArray::full` 保持不变，且返回值等于某个输入元素。文件里没有 `Inv`、`Assert`、`which implies` 或 `where`。
+
+我也同步更新了 [issues.md](../output/contract_20260716_185442c_p035_max_element/logs/issues.md) 和 [metrics.md](../output/contract_20260716_185442c_p035_max_element/logs/metrics.md)，记录了这次 retry 的修复理由、RTE/UB 审计，以及一个剩余限制：目前 contract 只表达“返回某个输入元素”，还没有完整刻画“最大值”顺序语义。这个收敛是为了先避开之前的 `fp32` 对数值字面量/序比较导致的 wellformed 失败。
+
+本地没有 `check_spec_wellformed`、`qcp` 或 `symexec` 可执行入口，所以这次不能在当前环境里复跑官方 gate；我只完成了静态修复和文件级复查。

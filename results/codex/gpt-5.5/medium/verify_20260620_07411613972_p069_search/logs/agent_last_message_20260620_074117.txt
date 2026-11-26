@@ -1,0 +1,17 @@
+Blocked before final acceptance.
+
+What is done:
+- Symexec succeeds after annotation repair.
+- `p069_search_goal.v` compiles.
+- `p069_search_proof_auto.v` compiles.
+- `p069_search_proof_manual.v` compiles through `proof_of_p069_search_entail_wit_4`.
+
+Current blocker:
+- `p069_search_goal_check.v` fails because `proof_of_p069_search_entail_wit_5_1` is missing.
+- The VC requires a substantial semantic theorem about `search_impl/find_max_satisfying`: appending an already-seen value whose updated count now qualifies and exceeds the previous max makes `search_prefix_69 input_l (i + 1)` equal that value.
+
+I recorded this in:
+- [issues.md](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260620_07411613972_p069_search/logs/issues.md)
+- [metrics.md](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260620_07411613972_p069_search/logs/metrics.md)
+
+I cannot mark `Final Result: Success`. I also cannot honestly mark `Final Result: Fail` under your rule, because this is not a confirmed contract/program mismatch.

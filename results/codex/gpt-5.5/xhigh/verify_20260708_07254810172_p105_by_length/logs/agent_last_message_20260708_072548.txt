@@ -1,0 +1,9 @@
+Final Result: Success
+
+Completed the QCP verification case in the active mirror. `p105_by_length_proof_manual.v` now contains real proofs for all manual witnesses, and the final dependency-ordered Coq sequence passed through `p105_by_length_goal_check.v`.
+
+Wrote:
+- `SeparationLogic/examples/CAV/verify_20260708_07254810172_p105_by_length/logs/issues.md`
+- `SeparationLogic/examples/CAV/verify_20260708_07254810172_p105_by_length/logs/metrics.md`
+
+Cleanup was performed for case `.tmp` proof artifacts and `.aux` files; sandbox-owned busy mount directories under `logs/.tmp` were noted in the logs.

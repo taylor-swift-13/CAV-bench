@@ -1,0 +1,21 @@
+Implemented contract-stage outputs for `p058_common` in `../mid/humaneval/p058_common.c` and `../mid/humaneval/p058_common.v`.
+
+The C file now has:
+- bare required verification headers
+- stub contracts for `malloc_int_array_struct`, `malloc_int_array`, and `sort_int_array`
+- a contract for `contains`
+- a contract for `p058_common` stating the returned prefix is the sorted unique intersection
+- one verification-friendly rewrite: the allocated result buffer is fully initialized before use so the later `sort_int_array` call can consume `IntArray::full(...)` without changing the function’s observable result
+
+The companion `.v` defines only mathematical specs:
+- `contains_spec`
+- `sort_int_array_spec`
+- `common_elements_spec`
+
+Verification:
+- `coqc ../mid/humaneval/p058_common.v` passed
+- `check_spec_wellformed ../mid/humaneval/p058_common.c` could not be run because `check_spec_wellformed` is not available in the current PATH
+
+Logs were updated in:
+- `../output/contract_20260611_215002c_p058_common/logs/issues.md`
+- `../output/contract_20260611_215002c_p058_common/logs/metrics.md`

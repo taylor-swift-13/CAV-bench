@@ -31,6 +31,9 @@ Local Open Scope list_scope.
 
 (* Proof helpers moved from p116_sort_array.v so public contract files expose definitions only. *)
 
+Require Import gt_qcp210_compat.
+Ltac pre_process ::= gt_pre_process.
+
 Lemma sort_array_116_int_range_at : forall input i,
   sort_array_116_int_range input ->
   0 <= i < Zlength input ->

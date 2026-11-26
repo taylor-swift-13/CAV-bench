@@ -1,0 +1,27 @@
+[opencode-ark-7-glm] START p059_largest_prime_factor ts=20260721_1656248260
+[verify] workspace=/home/yangfp/CAV/2.0.4/CAV-bench/output/verify_20260721_1656248260_p059_largest_prime_factor
+[verify] input_c=/home/yangfp/CAV/2.0.4/CAV-bench/input/humaneval/p059_largest_prime_factor.c
+[verify] function_name=p059_largest_prime_factor
+[verify] input_v=/home/yangfp/CAV/2.0.4/CAV-bench/input/humaneval/p059_largest_prime_factor.v
+[verify] annotated_c=/home/yangfp/CAV/2.0.4/CAV-bench/annotated/verify_20260721_1656248260_p059_largest_prime_factor.c
+[verify] qcp_agent_c=/home/yangfp/CAV/2.0.4/CAV-bench/QualifiedCProgramming/QCP_examples/CAV/verify_20260721_1656248260_p059_largest_prime_factor/verify_20260721_1656248260_p059_largest_prime_factor.c
+[verify] agent=opencode
+[verify] model=glm-5.2
+[verify] reasoning_effort=api
+[verify] reasoning_effort_supported=False
+[verify] claude_effort_supported=False
+[verify] agent_exec_start attempt=1 round_timeout_seconds=5399 total_budget_seconds=5400
+[verify] opencode_runtime_artifacts_removed=5
+[verify] deps_spec_integrity=passed
+[verify] agent_exec_completed attempt=1 exit_code=0
+[verify] annotated_collection=collected QCP annotated C: /home/yangfp/CAV/2.0.4/CAV-bench/annotated/verify_20260721_1656248260_p059_largest_prime_factor.c <- /home/yangfp/CAV/2.0.4/CAV-bench/QualifiedCProgramming/QCP_examples/CAV/verify_20260721_1656248260_p059_largest_prime_factor/verify_20260721_1656248260_p059_largest_prime_factor.c
+[verify] log_collection count=0
+[verify] artifact_collection count=4
+[verify] verify_incomplete attempt=1 final_result=missing_metrics:/home/yangfp/CAV/2.0.4/CAV-bench/output/verify_20260721_1656248260_p059_largest_prime_factor/logs/metrics.md detail=leakage_audit_success:/home/yangfp/CAV/2.0.4/CAV-bench/output/verify_20260721_1656248260_p059_largest_prime_factor/logs/leakage_audit.json;verify_audit_failed:/home/yangfp/CAV/2.0.4/CAV-bench/output/verify_20260721_1656248260_p059_largest_prime_factor/logs/verify_audit.json:categories=proof_stub
+[verify] cleaned_compile_artifacts count=0
+[verify] stdout_jsonl=/home/yangfp/CAV/2.0.4/CAV-bench/output/verify_20260721_1656248260_p059_largest_prime_factor/logs/agent_stdout_20260721_165624.jsonl
+[verify] stdout_timeline=/home/yangfp/CAV/2.0.4/CAV-bench/output/verify_20260721_1656248260_p059_largest_prime_factor/logs/agent_stdout_20260721_165624.jsonl.timeline.tsv
+[verify] stderr_log=/home/yangfp/CAV/2.0.4/CAV-bench/output/verify_20260721_1656248260_p059_largest_prime_factor/logs/agent_stderr_20260721_165624.log
+[verify] last_message=/home/yangfp/CAV/2.0.4/CAV-bench/output/verify_20260721_1656248260_p059_largest_prime_factor/logs/agent_last_message_20260721_165624.txt
+/home/yangfp/CAV/2.0.4/CAV-bench/output/verify_20260721_1656248260_p059_largest_prime_factor
+[opencode-ark-7-glm] RUN_DONE p059_largest_prime_factor rc=1 workspace=output/verify_20260721_1656248260_p059_largest_prime_factor

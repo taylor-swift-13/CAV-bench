@@ -1,0 +1,15 @@
+未完成。`symexec` 仍然卡在 [verify_20260714_22132225820_p081_numerical_letter_grade.c](/home/yangfp/CAV/2.0.4/CAV-bench/QualifiedCProgramming/QCP_examples/CAV/verify_20260714_22132225820_p081_numerical_letter_grade/verify_20260714_22132225820_p081_numerical_letter_grade.c:97) 的首个循环条件读取 `grades[i]`，报 `Cannot derive the precondition of Memory Read`。
+
+我已经确认过：
+- `coqc -v` 是 8.20.1。
+- 问题不在字符串字面量右值；把 `"A+"` 暂时替成 `0` 甚至拿掉写入后，错误仍在同一处。
+- 问题也不在 `for (int i = ...)` 绑定；改成先声明 `int i;` 后仍失败。
+- 我补了当前 case 本地的 `PtrArray`/`FloatArray` strategies，并加了循环 invariant/Assert，但 `FloatArray` 上的读前提仍没被 QCP 接住。
+
+当前工作区保留了这些尝试性修改，主要在：
+- [verify_20260714_22132225820_p081_numerical_letter_grade.c](/home/yangfp/CAV/2.0.4/CAV-bench/QualifiedCProgramming/QCP_examples/CAV/verify_20260714_22132225820_p081_numerical_letter_grade/verify_20260714_22132225820_p081_numerical_letter_grade.c:1)
+- [float_array_def.h](/home/yangfp/CAV/2.0.4/CAV-bench/QualifiedCProgramming/QCP_examples/CAV/verify_20260714_22132225820_p081_numerical_letter_grade/float_array_def.h:1)
+- [p081_numerical_letter_grade_float_array.strategies](/home/yangfp/CAV/2.0.4/CAV-bench/QualifiedCProgramming/QCP_examples/CAV/verify_20260714_22132225820_p081_numerical_letter_grade/p081_numerical_letter_grade_float_array.strategies:1)
+- [p081_numerical_letter_grade_ptr_array.strategies](/home/yangfp/CAV/2.0.4/CAV-bench/QualifiedCProgramming/QCP_examples/CAV/verify_20260714_22132225820_p081_numerical_letter_grade/p081_numerical_letter_grade_ptr_array.strategies:1)
+
+我没有写 `logs/issues.md` / `metrics.md`，因为 case 还没到可接受状态，而且这不是 `contract_program_mismatch_blocker`。

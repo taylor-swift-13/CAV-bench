@@ -1,0 +1,17 @@
+Everything is verified and complete. Let me summarize the final state:
+
+**Verification Complete — All checks passed.**
+
+**Summary:**
+- **Annotated C**: Unchanged (annotation was already correct — simple if-return with no loops/arrays)
+- **Symexec**: Ran successfully on first attempt, generating 7 safety witnesses + 3 return witnesses
+- **Manual proofs**: All 3 return witnesses in `proof_manual.v` discharged with real proofs:
+  1. **return_wit_1** (odd n → return 0): Proves `~(8 ≤ n ∧ n mod 2 = 0)` by bridging `Z.rem` (C `%`) to `Z.modulo` (spec `mod`) via `Z.rem_divide`/`Z.mod_divide` equivalence through `Z.divide`
+  2. **return_wit_2** (n < 8, even → return 0): Proves `~(8 ≤ n ∧ n mod 2 = 0)` by `lia` from `n < 8` contradicting `8 ≤ n`
+  3. **return_wit_3** (n ≥ 8, even → return 1): Proves `8 ≤ n ∧ n mod 2 = 0` using `lia` and `Z.rem`/`Z.modulo` bridge; backward direction by `discriminate` (1 ≠ 0)
+- **No Admitted or extra Axiom** in `proof_manual.v`
+- **Full final-check sequence**: All 5 steps (deps → goal → proof_auto → proof_manual → goal_check) compiled successfully
+- **Logs**: `issues.md` and `metrics.md` written to active QCP logs directory
+- **Cleanup**: `.tmp` directory and `.aux` files removed
+
+Final Result: Success

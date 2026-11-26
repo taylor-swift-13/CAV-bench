@@ -1,0 +1,19 @@
+{
+  "ok": true,
+  "workspace": "/home/yangfp/CAV/DLC/CAV-bench/pipeline_results/codex/gpt-5.4/medium/verify_20260706_222609v_p041_car_race_collision",
+  "case": "verify_20260706_222609v_p041_car_race_collision",
+  "inputs": {
+    "input_c": "/home/yangfp/CAV/DLC/CAV-bench/mid/humaneval/p041_car_race_collision.c",
+    "input_v": null,
+    "annotated_c": "/home/yangfp/CAV/DLC/CAV-bench/annotated/verify_20260706_222609v_p041_car_race_collision.c"
+  },
+  "summary": {
+    "findings": 0,
+    "errors": 0,
+    "warnings": 0,
+    "groups": {},
+    "categories": {},
+    "ok": true
+  },
+  "findings": []
+}

@@ -1,0 +1,19 @@
+Final Result: Success
+
+Completed the case in the active QCP mirror.
+
+Changed:
+- `QCP_examples/CAV/verify_20260620_17505016278_p091_is_bored/verify_20260620_17505016278_p091_is_bored.c`
+- `SeparationLogic/examples/CAV/verify_20260620_17505016278_p091_is_bored/p091_is_bored_proof_manual.v`
+- Generated target Coq files refreshed by symexec
+- `logs/issues.md`
+- `logs/metrics.md`
+
+Verified:
+- Final symexec passed.
+- Full dependency-ordered `coqc` sequence passed through `p091_is_bored_goal_check.v`.
+- Manual proof has no `Admitted.`, no extra `Axiom`, and only the 10 witness lemmas.
+
+Cleanup:
+- Active Coq `.tmp` contents and Coq byproducts were removed.
+- `logs/.tmp` still has busy runtime sandbox mount points that the OS would not remove; this is recorded in `metrics.md`.

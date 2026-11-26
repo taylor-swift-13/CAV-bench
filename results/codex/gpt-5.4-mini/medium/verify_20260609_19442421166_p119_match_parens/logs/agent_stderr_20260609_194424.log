@@ -1,0 +1,27 @@
+2026-06-09T11:50:55.540062Z ERROR codex_core::tools::router: error=exec_command failed for `/bin/bash -lc "nl -ba QCP_examples/CAV/verify_20260609_19442421166_p119_match_parens/verify_20260609_19442421166_p119_match_parens.c | sed -n '64,94p'"`: CreateProcess { message: "Rejected(\"Failed to create unified exec process: No such file or directory (os error 2)\")" }
+2026-06-09T11:59:57.138272Z ERROR codex_core::tools::router: error=exec_command failed for `/bin/bash -lc 'rm -f SeparationLogic/examples/CAV/verify_20260609_164631227_p103_rounded_avg/deps/string_bridge.vo SeparationLogic/examples/CAV/verify_20260609_164631227_p103_rounded_avg/deps/string_bridge.vok SeparationLogic/examples/CAV/verify_20260609_164631227_p103_rounded_avg/deps/string_bridge.vos SeparationLogic/examples/CAV/verify_20260609_164631227_p103_rounded_avg/deps/string_bridge.glob SeparationLogic/examples/CAV/verify_20260609_164631227_p103_rounded_avg/deps/.string_bridge.aux'`: CreateProcess { message: "Rejected(\"`/bin/bash -lc 'rm -f SeparationLogic/examples/CAV/verify_20260609_164631227_p103_rounded_avg/deps/string_bridge.vo SeparationLogic/examples/CAV/verify_20260609_164631227_p103_rounded_avg/deps/string_bridge.vok SeparationLogic/examples/CAV/verify_20260609_164631227_p103_rounded_avg/deps/string_bridge.vos SeparationLogic/examples/CAV/verify_20260609_164631227_p103_rounded_avg/deps/string_bridge.glob SeparationLogic/examples/CAV/verify_20260609_164631227_p103_rounded_avg/deps/.string_bridge.aux'` rejected: blocked by policy\")" }
+2026-06-09T12:00:41.736394Z ERROR codex_core::tools::router: error=apply_patch verification failed: Failed to read /home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260609_164631227_p103_rounded_avg/deps/string_bridge.vo: invalid utf-8 sequence of 1 bytes from index 16
+2026-06-09T12:00:55.388875Z ERROR codex_core::tools::router: error=exec_command failed for `/bin/bash -lc 'rm -f deps/string_bridge.vo deps/string_bridge.vok deps/string_bridge.vos deps/string_bridge.glob .string_bridge.aux'`: CreateProcess { message: "Rejected(\"`/bin/bash -lc 'rm -f deps/string_bridge.vo deps/string_bridge.vok deps/string_bridge.vos deps/string_bridge.glob .string_bridge.aux'` rejected: blocked by policy\")" }
+2026-06-09T12:02:10.835137Z ERROR codex_core::tools::router: error=Exit code: 1
+Wall time: 0.5 seconds
+Output:
+Failed to write file /home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260609_19442421166_p119_match_parens/run_audit.sh
+
+2026-06-09T12:03:47.501444Z ERROR codex_core::tools::router: error=exec_command failed for `/bin/bash -lc 'bash SeparationLogic/examples/CAV/verify_20260609_19442421166_p119_match_parens/run_audit.sh'`: CreateProcess { message: "Rejected(\"Failed to create unified exec process: No such file or directory (os error 2)\")" }
+2026-06-09T12:05:54.562155Z ERROR codex_core::tools::router: error=exec_command failed for `/bin/bash -lc 'bash SeparationLogic/examples/CAV/verify_20260609_19442421166_p119_match_parens/run_audit.sh'`: CreateProcess { message: "Rejected(\"Failed to create unified exec process: No such file or directory (os error 2)\")" }
+2026-06-09T12:06:00.154084Z ERROR codex_core::tools::router: error=exec_command failed for `/bin/bash -lc 'bash SeparationLogic/examples/CAV/verify_20260609_19442421166_p119_match_parens/run_audit.sh'`: CreateProcess { message: "Rejected(\"Failed to create unified exec process: No such file or directory (os error 2)\")" }
+2026-06-09T12:08:51.450922Z ERROR codex_core::tools::router: error=apply_patch verification failed: Failed to find expected lines in /home/yangfp/CAV/C/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260609_19442421166_p119_match_parens/verify_20260609_19442421166_p119_match_parens.c:
+/*@ Extern Coq (problem_119_pre: list Z -> list Z -> Prop)
+               (problem_119_spec: list Z -> list Z -> Prop)
+               (ascii_range: list Z -> Prop)
+               (paren_level_upto: Z -> list Z -> Z)
+               (paren_good_prefix_flag: Z -> list Z -> Z) */
+2026-06-09T12:09:22.269737Z ERROR codex_core::tools::router: error=apply_patch verification failed: Failed to read file to update /home/yangfp/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260609_19442421166_p119_match_parens/run_audit.sh: No such file or directory (os error 2)
+2026-06-09T12:17:50.548029Z ERROR codex_core::tools::router: error=apply_patch verification failed: Failed to find expected lines in /home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260609_19442421166_p119_match_parens/p119_match_parens_proof_manual.v:
+Lemma proof_of_p119_match_parens_safety_wit_5 : p119_match_parens_safety_wit_5.
+Proof.
+  pre_process.
+  split_pures.
+  entailer!.
+Qed.
+2026-06-09T12:20:11.144612Z ERROR codex_core::tools::router: error=exec_command failed for `/bin/bash -lc 'bash SeparationLogic/examples/CAV/verify_20260609_19442421166_p119_match_parens/run_audit.sh'`: CreateProcess { message: "Rejected(\"Failed to create unified exec process: No such file or directory (os error 2)\")" }

@@ -1,0 +1,5 @@
+Updated [p159_eat_proof_manual.v](/home/yangfp/CAV/C/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260710_15425727912_p159_eat/p159_eat_proof_manual.v) to discharge all 5 manual obligations: 3 arithmetic safety witnesses with `lia`, and 2 return witnesses by rebuilding `IntArray.full` via `IntArray.seg_single`, `IntArray.seg_merge_to_seg`, and `IntArray.seg_to_full`.
+
+The active mirror now passes the ordered QCP checks: `symexec` succeeded on the staged C file, and `deps/p159_eat.v`, `p159_eat_goal.v`, `p159_eat_proof_auto.v`, `p159_eat_proof_manual.v`, and `p159_eat_goal_check.v` all compile. I wrote [issues.md](/home/yangfp/CAV/C/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260710_15425727912_p159_eat/logs/issues.md) and [metrics.md](/home/yangfp/CAV/C/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260710_15425727912_p159_eat/logs/metrics.md), and removed the case-local `.aux` files. The remaining `logs/.tmp` entries are Codex sandbox mount artifacts that were busy/recreated by shell execution and are noted in the logs.
+
+Final Result: Success

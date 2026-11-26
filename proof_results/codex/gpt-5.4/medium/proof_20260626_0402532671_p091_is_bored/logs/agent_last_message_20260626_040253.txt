@@ -1,0 +1,5 @@
+Completed the proof stage for `p091_is_bored` with one symexec run only. I filled `SeparationLogic/examples/CAV/proof_20260626_0402532671_p091_is_bored/p091_is_bored_proof_manual.v`, then compiled the full final-check chain through `p091_is_bored_goal_check.v`. I also wrote `logs/issues.md` and `logs/metrics.md`.
+
+Review checks passed: no `Admitted.` or extra `Axiom` in the hand-written manual file, and the case `.aux` files were removed. The only residual temp paths were live Codex sandbox mount directories under `logs/.tmp`, which were busy during this session and not case proof artifacts.
+
+Final Result: Success

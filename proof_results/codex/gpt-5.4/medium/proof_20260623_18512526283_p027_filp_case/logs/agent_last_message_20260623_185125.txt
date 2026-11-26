@@ -1,0 +1,3 @@
+Final Result: Success
+
+`p027_filp_case_proof_manual.v` now proves all generated manual obligations, the full QCP final-check compile sequence passed, and `logs/issues.md` plus `logs/metrics.md` were written in the active case workspace.

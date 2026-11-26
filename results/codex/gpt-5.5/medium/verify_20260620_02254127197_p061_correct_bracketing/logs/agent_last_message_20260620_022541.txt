@@ -1,0 +1,9 @@
+Final Result: Success
+
+Completed the QCP case in the active mirror. The annotated C, generated Coq files, and manual proof are updated; final symexec and dependency-ordered `coqc` through `p061_correct_bracketing_goal_check.v` passed.
+
+Wrote:
+- `SeparationLogic/examples/CAV/verify_20260620_02254127197_p061_correct_bracketing/logs/issues.md`
+- `SeparationLogic/examples/CAV/verify_20260620_02254127197_p061_correct_bracketing/logs/metrics.md`
+
+Manual proof scan found no `Admitted.`, `Axiom`, or forbidden top-level definitions. `.aux` files and case scratch artifacts were removed; only live Codex sandbox mount placeholders under `logs/.tmp` remained busy during the session.

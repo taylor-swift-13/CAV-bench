@@ -1,0 +1,24 @@
+2026-06-15T04:01:27.812185Z ERROR codex_core::tools::router: error=apply_patch verification failed: Failed to find expected lines in /home/yangfp/CAV/C/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260615_11335613238_p141_file_name_check/verify_20260615_11335613238_p141_file_name_check.c:
+        0 <= n && n < INT_MAX &&
+        n == len &&
+        0 <= w && w <= 255 &&
+        0 <= c0 && c0 <= 255 &&
+        0 <= c1 && c1 <= 255 &&
+        0 <= c2 && c2 <= 255 &&
+        0 <= c3 && c3 <= 255 &&
+        alpha == 1 &&
+        suffix == 1 &&
+        0 <= i && i <= n &&
+        0 <= numdigit && numdigit <= i &&
+        0 <= numdot && numdot <= i &&
+        numdigit == digit_count_upto(i, l) &&
+        numdot == dot_count_upto(i, l) &&
+        CharArray::full(file_name, n + 1, app(l, cons(0, nil)))
+2026-06-15T04:05:44.328118Z ERROR codex_core::tools::router: error=apply_patch verification failed: Failed to find expected lines in /home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260615_11335613238_p141_file_name_check/p141_file_name_check_proof_manual.v:
+Proof.
+  pre_process.
+  entailer!.
+Qed.
+2026-06-15T04:19:01.448182Z ERROR codex_core::tools::router: error=failed to parse function arguments: invalid type: null, expected i32 at line 1 column 18
+2026-06-15T04:20:20.338836Z ERROR codex_core::tools::router: error=write_stdin failed: stdin is closed for this session; rerun exec_command with tty=true to keep stdin open
+2026-06-15T04:28:49.234724Z ERROR codex_core::tools::router: error=write_stdin failed: stdin is closed for this session; rerun exec_command with tty=true to keep stdin open

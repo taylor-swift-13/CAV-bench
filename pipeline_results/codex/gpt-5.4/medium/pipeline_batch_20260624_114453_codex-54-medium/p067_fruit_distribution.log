@@ -1,0 +1,41 @@
+[codex-54-medium] START p067_fruit_distribution dataset=humaneval
+[codex-54-medium] $ python3 scripts/run_pipeline.py raw/humaneval/p067_fruit_distribution.md --function-name p067_fruit_distribution --dataset humaneval --agent codex --model gpt-5.4 --reasoning-effort medium
+[pipeline] target=/home/yangfp/CAV/C/CAV/raw/humaneval/p067_fruit_distribution.md name=p067_fruit_distribution raw=True dir=/home/yangfp/CAV/C/CAV/output/pipeline_20260624_114453_p067_fruit_distribution
+[pipeline] generated_input_dataset=humaneval input_c=/home/yangfp/CAV/C/CAV/mid/humaneval/p067_fruit_distribution.c
+[pipeline] $ /usr/bin/python3 /home/yangfp/CAV/C/CAV/scripts/run_contract.py /home/yangfp/CAV/C/CAV/raw/humaneval/p067_fruit_distribution.md --function-name p067_fruit_distribution --timestamp 20260624_114453c --workspace-name p067_fruit_distribution --timeout-seconds 1800 --dataset humaneval --keep-mid-output --agent codex --model gpt-5.4 --reasoning-effort medium
+[contract] workspace=/home/yangfp/CAV/C/CAV/output/contract_20260624_114453c_p067_fruit_distribution
+[contract] input_md=/home/yangfp/CAV/C/CAV/raw/humaneval/p067_fruit_distribution.md
+[contract] function_name=p067_fruit_distribution
+[contract] target_c=/home/yangfp/CAV/C/CAV/mid/humaneval/p067_fruit_distribution.c
+[contract] target_v=/home/yangfp/CAV/C/CAV/mid/humaneval/p067_fruit_distribution.v
+[contract] agent=codex
+[contract] model=gpt-5.4
+[contract] reasoning_effort=medium
+[contract] reasoning_effort_supported=False
+[contract] claude_effort_supported=False
+[contract] agent_exec_start attempt=1 round_timeout_seconds=1799 total_budget_seconds=1800
+[contract] wellformed=well_formed symexec_exit=1 detail=symbolic execution started; spec parses
+[contract] agent_exec_completed attempt=1 exit_code=0
+[contract] agent_exec_completed exit_code=0 attempts=1
+[contract] stdout_jsonl=/home/yangfp/CAV/C/CAV/output/contract_20260624_114453c_p067_fruit_distribution/logs/agent_stdout_20260624_114453.jsonl
+[contract] stderr_log=/home/yangfp/CAV/C/CAV/output/contract_20260624_114453c_p067_fruit_distribution/logs/agent_stderr_20260624_114453.log
+[contract] last_message=/home/yangfp/CAV/C/CAV/output/contract_20260624_114453c_p067_fruit_distribution/logs/agent_last_message_20260624_114453.txt
+/home/yangfp/CAV/C/CAV/output/contract_20260624_114453c_p067_fruit_distribution
+[pipeline] $ /usr/bin/python3 /home/yangfp/CAV/C/CAV/scripts/run_eval.py /home/yangfp/CAV/C/CAV/mid/humaneval/p067_fruit_distribution.c --function-name p067_fruit_distribution --timestamp 20260624_114453e --workspace-name p067_fruit_distribution --timeout-seconds 1800 --agent codex --model gpt-5.4 --reasoning-effort medium
+[eval] workspace=/home/yangfp/CAV/C/CAV/output/eval_20260624_114453e_p067_fruit_distribution
+[eval] function_name=p067_fruit_distribution agent=codex model=gpt-5.4
+[eval] reasoning_effort_supported=False
+[eval] claude_effort_supported=False
+[eval] agent_round=1 remaining=1799
+[eval] gate_not_met_no_more_compute spec:Buggy|judge:Fail|artifacts:evaluation_json_not_required
+[eval] status=Fail verdict=Buggy judge=Fail rounds=1 compute_evaluated=0
+/home/yangfp/CAV/C/CAV/output/eval_20260624_114453e_p067_fruit_distribution
+[pipeline] eval gate rc=1 spec=Buggy judge=Fail runner_success=False
+[pipeline] eval gate failed; stopping before verify (spec=Buggy, judge=Fail, runner_success=False)
+[pipeline] cost_summary=/home/yangfp/CAV/C/CAV/output/pipeline_20260624_114453_p067_fruit_distribution/cost_summary.md
+[pipeline] status=eval_gate_failed workspaces=2 summary=/home/yangfp/CAV/C/CAV/output/pipeline_20260624_114453_p067_fruit_distribution/pipeline_summary.json
+archived /home/yangfp/CAV/C/CAV/output/pipeline_20260624_114453_p067_fruit_distribution -> /home/yangfp/CAV/C/CAV/pipeline_results/codex/gpt-5.4/medium/pipeline_20260624_114453_p067_fruit_distribution
+archived /home/yangfp/CAV/C/CAV/output/contract_20260624_114453c_p067_fruit_distribution -> /home/yangfp/CAV/C/CAV/pipeline_results/codex/gpt-5.4/medium/contract_20260624_114453c_p067_fruit_distribution
+archived /home/yangfp/CAV/C/CAV/output/eval_20260624_114453e_p067_fruit_distribution -> /home/yangfp/CAV/C/CAV/pipeline_results/codex/gpt-5.4/medium/eval_20260624_114453e_p067_fruit_distribution
+[codex-54-medium] ARCHIVED p067_fruit_distribution -> /home/yangfp/CAV/C/CAV/pipeline_results/codex/gpt-5.4/medium
+[codex-54-medium] PIPELINE_FAILED p067_fruit_distribution rc=1 (artifacts archived)

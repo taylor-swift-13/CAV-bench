@@ -1,0 +1,5 @@
+Wrote the required eval outputs under [logs/issues.md](../output/eval_20260716_181524e_p002_truncate_number/logs/issues.md), [logs/metrics.md](../output/eval_20260716_181524e_p002_truncate_number/logs/metrics.md), and [logs/final_result.md](../output/eval_20260716_181524e_p002_truncate_number/logs/final_result.md).
+
+Verdict is `Spec verdict: Correct`, `Judge verdict: Pass`, `Final Result: Success`. The contract fully characterizes the fractional-part behavior on the safe input domain for the `int` cast, so all seven judge items pass.
+
+One repo issue surfaced during setup: `.agents/skills/annotation-filling/docs/predicate-first-annotation.md` does not exist here. I recorded that in `metrics.md` and used the closest same-directory predicate-quality doc as fallback.

@@ -1,0 +1,2 @@
+2026-07-17T02:46:50.431326Z ERROR codex_models_manager::manager: failed to refresh available models: stream disconnected before completion: error sending request for url (https://chatgpt.com/backend-api/codex/models?client_version=0.144.4)
+2026-07-17T02:49:55.439223Z ERROR codex_models_manager::manager: failed to refresh available models: timeout waiting for child process to exit

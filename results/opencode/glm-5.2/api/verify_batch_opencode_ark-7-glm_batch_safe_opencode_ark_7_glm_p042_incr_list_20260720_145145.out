@@ -1,0 +1,4 @@
+[opencode-ark-7-glm] START p042_incr_list ts=20260720_1451458521
+[opencode-ark-7-glm] RUN_DONE p042_incr_list rc=0 workspace=output/verify_20260720_1451458521_p042_incr_list
+[opencode-ark-7-glm] COPIED p042_incr_list -> /home/yangfp/CAV/main/CAV-bench/results/opencode/glm-5.2/api/verify_20260720_1451458521_p042_incr_list
+[opencode-ark-7-glm] DONE p042_incr_list rc=0 workspace=output/verify_20260720_1451458521_p042_incr_list

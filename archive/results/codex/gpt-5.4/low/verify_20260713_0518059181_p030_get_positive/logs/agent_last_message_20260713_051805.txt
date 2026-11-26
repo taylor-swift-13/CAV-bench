@@ -1,0 +1,3 @@
+原始 staged C 已恢复，logs 写在 [issues.md](/home/yangfp/CAV/2.0.4/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260713_0518059181_p030_get_positive/logs/issues.md) 和 [metrics.md](/home/yangfp/CAV/2.0.4/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260713_0518059181_p030_get_positive/logs/metrics.md)。
+
+结论不是 proof blocker，而是当前 case 的 staged executable text 与 QCP parser / runner audit 冲突：保持原始 executable token 不变时，`symexec` 会在 `#include <...>` 开始的前端语法上失败；把语法正规化后，`symexec` 能跑到文件尾并生成空的 manual proof，但 `run_audit.sh` 会因 executable token 改动拒绝该文件。因此这个镜像目前不具备可同时满足 “原始 executable 保持不变” 和 “QCP symexec 可解析” 的条件。

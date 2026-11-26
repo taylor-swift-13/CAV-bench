@@ -1,0 +1,20 @@
+未完成。
+
+当前已经做完这些关键步骤：
+- 读完了用户要求的 repo/QCP skill 与 docs。
+- 修正了 `p033_sort_third` 的 annotation，使 `symexec` 能再次成功跑到函数尾。
+- 为避免不必要的 uninitialized-local VC，把 `j` 提前初始化为 `0`，并同步调整了前半段 annotation；这一步后 `symexec` 仍成功。
+- 按依赖顺序重新编过 `deps`、`goal`、`proof_auto`，它们当前可编。
+
+现在卡在 `SeparationLogic/examples/CAV/verify_20260617_21533114558_p033_sort_third/p033_sort_third_proof_manual.v` 的第一个 manual theorem `proof_of_p033_sort_third_entail_wit_1`。这个 theorem 的分支结构已经理清：
+- `Left` 分支对应 `0 < Zlength input_l`
+- `Right` 分支对应 `0 = ((l_size_pre + 2) ÷ 3)`
+
+但我还没有把该 theorem 的空间子目标和 19 个纯子目标整理成可通过的 Coq 脚本，所以后续 `goal_check` 和 `run_audit.sh` 还没法继续跑。
+
+当前工作树里最重要的变更是：
+- [verify_20260617_21533114558_p033_sort_third.c](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260617_21533114558_p033_sort_third/verify_20260617_21533114558_p033_sort_third.c)
+- [p033_sort_third_proof_manual.v](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260617_21533114558_p033_sort_third/p033_sort_third_proof_manual.v)
+- probes/backups 在 `SeparationLogic/examples/CAV/verify_20260617_21533114558_p033_sort_third/.tmp/`
+
+还没有生成 `logs/issues.md` / `logs/metrics.md`，也没有跑成功 `goal_check` 或 `run_audit.sh`。

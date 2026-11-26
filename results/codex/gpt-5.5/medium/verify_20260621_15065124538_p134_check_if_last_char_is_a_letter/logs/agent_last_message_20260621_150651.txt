@@ -1,0 +1,15 @@
+Implemented and verified the case in the active QCP mirror.
+
+Changed:
+- Proved all 10 manual return witnesses in `p134_check_if_last_char_is_a_letter_proof_manual.v`.
+- Wrote required runner logs:
+  - `logs/issues.md`
+  - `logs/metrics.md`
+
+Verified:
+- Symexec passed.
+- Dependency-ordered `coqc` chain passed: deps -> goal -> proof_auto -> proof_manual -> goal_check.
+- `proof_manual.v` audit passed: no `Admitted`, `Axiom`, helper definitions, or forbidden top-level declarations.
+- Removed case `.tmp` backup and Coq `.aux` files.
+
+Final Result: Success

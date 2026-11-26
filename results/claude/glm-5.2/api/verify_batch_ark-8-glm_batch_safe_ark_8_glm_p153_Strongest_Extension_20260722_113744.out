@@ -1,0 +1,4 @@
+[ark-8-glm] START p153_Strongest_Extension ts=20260722_11374421309
+[ark-8-glm] RUN_DONE p153_Strongest_Extension rc=124 workspace=output/verify_20260722_11374421309_p153_Strongest_Extension
+[ark-8-glm] COPIED p153_Strongest_Extension -> /home/yangfp/CAV/2.0.3/CAV-bench/results/claude/glm-5.2/api/verify_20260722_11374421309_p153_Strongest_Extension
+[ark-8-glm] DONE p153_Strongest_Extension rc=124 workspace=output/verify_20260722_11374421309_p153_Strongest_Extension

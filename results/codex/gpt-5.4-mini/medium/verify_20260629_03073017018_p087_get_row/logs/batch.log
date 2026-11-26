@@ -1,0 +1,27 @@
+[codex-54-mini-medium] START p087_get_row ts=20260629_03073017018
+[verify] workspace=/home/yangfp/CAV/DLC/CAV/output/verify_20260629_03073017018_p087_get_row
+[verify] input_c=/home/yangfp/CAV/DLC/CAV/input/humaneval/p087_get_row.c
+[verify] function_name=p087_get_row
+[verify] input_v=/home/yangfp/CAV/DLC/CAV/input/humaneval/p087_get_row.v
+[verify] annotated_c=/home/yangfp/CAV/DLC/CAV/annotated/verify_20260629_03073017018_p087_get_row.c
+[verify] qcp_agent_c=/home/yangfp/CAV/DLC/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260629_03073017018_p087_get_row/verify_20260629_03073017018_p087_get_row.c
+[verify] agent=codex
+[verify] model=gpt-5.4-mini
+[verify] reasoning_effort=medium
+[verify] reasoning_effort_supported=False
+[verify] claude_effort_supported=False
+[verify] agent_exec_start attempt=1 round_timeout_seconds=5399 total_budget_seconds=5400
+[verify] codex_reasoning_effort_mode=config value=medium
+[verify] deps_spec_integrity=failed count=1
+[verify] agent_exec_completed attempt=1 exit_code=0
+[verify] annotated_collection=collected QCP annotated C: /home/yangfp/CAV/DLC/CAV/annotated/verify_20260629_03073017018_p087_get_row.c <- /home/yangfp/CAV/DLC/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260629_03073017018_p087_get_row/verify_20260629_03073017018_p087_get_row.c
+[verify] log_collection count=0
+[verify] artifact_collection count=4
+[verify] verify_incomplete attempt=1 final_result=missing_metrics:/home/yangfp/CAV/DLC/CAV/output/verify_20260629_03073017018_p087_get_row/logs/metrics.md detail=verify_audit_failed:/home/yangfp/CAV/DLC/CAV/output/verify_20260629_03073017018_p087_get_row/logs/verify_audit.json:categories=executable_c_changed
+[verify] cleaned_compile_artifacts count=0
+[verify] stdout_jsonl=/home/yangfp/CAV/DLC/CAV/output/verify_20260629_03073017018_p087_get_row/logs/agent_stdout_20260629_030730.jsonl
+[verify] stdout_timeline=/home/yangfp/CAV/DLC/CAV/output/verify_20260629_03073017018_p087_get_row/logs/agent_stdout_20260629_030730.jsonl.timeline.tsv
+[verify] stderr_log=/home/yangfp/CAV/DLC/CAV/output/verify_20260629_03073017018_p087_get_row/logs/agent_stderr_20260629_030730.log
+[verify] last_message=/home/yangfp/CAV/DLC/CAV/output/verify_20260629_03073017018_p087_get_row/logs/agent_last_message_20260629_030730.txt
+/home/yangfp/CAV/DLC/CAV/output/verify_20260629_03073017018_p087_get_row
+[codex-54-mini-medium] RUN_DONE p087_get_row rc=1 workspace=output/verify_20260629_03073017018_p087_get_row

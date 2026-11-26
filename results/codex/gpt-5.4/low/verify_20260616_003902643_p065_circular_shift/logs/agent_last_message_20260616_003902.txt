@@ -1,0 +1,7 @@
+未完成。
+
+我把 active C annotation 补到了 `symexec` 成功，当前 `run_audit.sh` 能稳定走到 Coq 阶段。改动主要在 [verify_20260616_003902643_p065_circular_shift.c](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260616_003902643_p065_circular_shift/verify_20260616_003902643_p065_circular_shift.c)，包括 5 个循环的 invariants、`src` 范围断言，以及显式 `Require Import base_conversion_lib`。另外，为了绕过 runner 环境里另一个 workspace 的 `string_bridge.vo` 冲突，我在当前 case 下加了一个临时 wrapper：[coqc](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260616_003902643_p065_circular_shift/.tmp/coqc_wrapper/coqc)。
+
+当前 blocker 不是 contract/program mismatch，而是 manual proof 还没收敛。`goal_check` 先前缺 `proof_of_p065_circular_shift_safety_wit_23` 等字段；我尝试在 [p065_circular_shift_proof_manual.v](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260616_003902643_p065_circular_shift/p065_circular_shift_proof_manual.v) 里补齐时，发现 `goal.v` 里的同名公理在当前命名空间下不能直接引用，audit 仍失败在 `proof_manual.v` 编译。
+
+我没有写 `issues.md` / `metrics.md`，因为按你的规则，audit 非零时不能把那当作结束。

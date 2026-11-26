@@ -1,0 +1,50 @@
+removed generated non-v entry: /home/yangfp/CAV/C/CAV/output/verify_20260607_004022_p044_change_base/coq/generated/p044_change_base_goal.vo -> /home/yangfp/CAV/C/CAV/output/verify_20260607_004022_p044_change_base/coq/generated/p044_change_base_goal.vo
+
+removed generated non-v entry: /home/yangfp/CAV/C/CAV/output/verify_20260607_004022_p044_change_base/coq/generated/p044_change_base_proof_auto.vo -> /home/yangfp/CAV/C/CAV/output/verify_20260607_004022_p044_change_base/coq/generated/p044_change_base_proof_auto.vo
+
+removed generated non-v entry: /home/yangfp/CAV/C/CAV/output/verify_20260607_004022_p044_change_base/coq/generated/p044_change_base_proof_auto.glob -> /home/yangfp/CAV/C/CAV/output/verify_20260607_004022_p044_change_base/coq/generated/p044_change_base_proof_auto.glob
+
+removed generated non-v entry: /home/yangfp/CAV/C/CAV/output/verify_20260607_004022_p044_change_base/coq/generated/p044_change_base_goal.glob -> /home/yangfp/CAV/C/CAV/output/verify_20260607_004022_p044_change_base/coq/generated/p044_change_base_goal.glob
+
+removed generated non-v entry: /home/yangfp/CAV/C/CAV/output/verify_20260607_004022_p044_change_base/coq/generated/p044_change_base_proof_manual.glob -> /home/yangfp/CAV/C/CAV/output/verify_20260607_004022_p044_change_base/coq/generated/p044_change_base_proof_manual.glob
+
+removed generated non-v entry: /home/yangfp/CAV/C/CAV/output/verify_20260607_004022_p044_change_base/coq/generated/.p044_change_base_proof_manual.aux -> /home/yangfp/CAV/C/CAV/output/verify_20260607_004022_p044_change_base/coq/generated/.p044_change_base_proof_manual.aux
+
+removed generated non-v entry: /home/yangfp/CAV/C/CAV/output/verify_20260607_004022_p044_change_base/coq/generated/p044_change_base_goal.vos -> /home/yangfp/CAV/C/CAV/output/verify_20260607_004022_p044_change_base/coq/generated/p044_change_base_goal.vos
+
+removed generated non-v entry: /home/yangfp/CAV/C/CAV/output/verify_20260607_004022_p044_change_base/coq/generated/p044_change_base_proof_auto.vok -> /home/yangfp/CAV/C/CAV/output/verify_20260607_004022_p044_change_base/coq/generated/p044_change_base_proof_auto.vok
+
+removed generated non-v entry: /home/yangfp/CAV/C/CAV/output/verify_20260607_004022_p044_change_base/coq/generated/p044_change_base_goal.vok -> /home/yangfp/CAV/C/CAV/output/verify_20260607_004022_p044_change_base/coq/generated/p044_change_base_goal.vok
+
+removed generated non-v entry: /home/yangfp/CAV/C/CAV/output/verify_20260607_004022_p044_change_base/coq/generated/.p044_change_base_goal.aux -> /home/yangfp/CAV/C/CAV/output/verify_20260607_004022_p044_change_base/coq/generated/.p044_change_base_goal.aux
+
+removed generated non-v entry: /home/yangfp/CAV/C/CAV/output/verify_20260607_004022_p044_change_base/coq/generated/.p044_change_base_proof_auto.aux -> /home/yangfp/CAV/C/CAV/output/verify_20260607_004022_p044_change_base/coq/generated/.p044_change_base_proof_auto.aux
+
+removed generated non-v entry: /home/yangfp/CAV/C/CAV/output/verify_20260607_004022_p044_change_base/coq/generated/p044_change_base_proof_auto.vos -> /home/yangfp/CAV/C/CAV/output/verify_20260607_004022_p044_change_base/coq/generated/p044_change_base_proof_auto.vos
+
+$ coqc /home/yangfp/CAV/C/CAV/output/verify_20260607_004022_p044_change_base/coq/deps/char_array_strategy_goal.v
+rc=0
+
+
+$ coqc /home/yangfp/CAV/C/CAV/output/verify_20260607_004022_p044_change_base/coq/deps/char_array_strategy_proof.v
+rc=0
+
+
+$ coqc /home/yangfp/CAV/C/CAV/output/verify_20260607_004022_p044_change_base/original/p044_change_base.v
+rc=0
+
+
+$ coqc /home/yangfp/CAV/C/CAV/output/verify_20260607_004022_p044_change_base/coq/generated/p044_change_base_goal.v
+rc=0
+
+
+$ coqc /home/yangfp/CAV/C/CAV/output/verify_20260607_004022_p044_change_base/coq/generated/p044_change_base_proof_auto.v
+rc=0
+
+
+$ coqc /home/yangfp/CAV/C/CAV/output/verify_20260607_004022_p044_change_base/coq/generated/p044_change_base_proof_manual.v
+rc=1
+File "/home/yangfp/CAV/C/CAV/output/verify_20260607_004022_p044_change_base/coq/generated/p044_change_base_proof_manual.v", line 161, characters 54-57:
+Error: Tactic failure:  Cannot find witness.
+
+

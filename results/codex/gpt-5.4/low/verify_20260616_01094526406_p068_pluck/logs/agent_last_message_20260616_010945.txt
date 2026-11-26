@@ -1,0 +1,7 @@
+没完成。
+
+我按仓库要求先读了 repo/QCP skill 和强制文档，只在当前 QCP mirror 里工作，并反复跑了必需的 `run_audit.sh`。目前进展是把 case 从“循环没有 invariant”推进到了更具体的 symexec 阶段：一度已经越过了 `data[0]` 的读权限问题，但当前仍卡在 annotation 上，`symexec` 失败，尚未生成可进入 proof 阶段的稳定 `goal/proof_manual`。
+
+当前失败点在 `p068_pluck.c` 的循环 invariant，最新审计日志是 `SeparationLogic/examples/CAV/verify_20260616_01094526406_p068_pluck/logs/agent_audit.log`，报错为：
+`Cannot infer size of array`，位置在 `verify_20260616_01094526406_p068_pluck.c` 的循环 invariant 附近。  
+我已经修改了 [verify_20260616_01094526406_p068_pluck.c](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260616_01094526406_p068_pluck/verify_20260616_01094526406_p068_pluck.c:1)，但这些 annotation 还没有达到通过 `symexec` 的状态，因此没有继续写 `issues.md` / `metrics.md`，也不能写 `Final Result: Success` 或 `Final Result: Fail`。

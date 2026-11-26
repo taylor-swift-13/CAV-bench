@@ -1,0 +1,12 @@
+`p129_minPath` is not complete yet.
+
+I read the required repo/QCP skill files and worked inside the active mirror only. I updated [verify_20260630_003214v_p129_minPath.c](/home/yangfp/CAV/DLC/CAV-bench/QualifiedCProgramming/QCP_examples/CAV/verify_20260630_003214v_p129_minPath/verify_20260630_003214v_p129_minPath.c) to add scan-loop annotations, row-shape assertions modeled on `QCP_examples/QCP_demos_LLM/2DIntPtrArray.c`, post-scan bounds assertions for `x/y`, and the result-fill loop invariant.
+
+That was enough to move symexec past the original `grid[i][j]` failure. The current blocker is still in annotation/symexec, at the first neighbor read:
+`QCP_examples/CAV/verify_20260630_003214v_p129_minPath/verify_20260630_003214v_p129_minPath.c:141`
+on
+`if (x > 0 && grid[x - 1][y] < min) ...`
+with:
+`Cannot derive the precondition of Memory Read.`
+
+So the case is still in `annotation` phase; no valid `goal/proof_manual/goal_check` pipeline has been produced yet, and I did not write `issues.md` / `metrics.md` or claim success.

@@ -1,0 +1,17 @@
+All completion requirements are satisfied. Final state confirmed:
+
+- **`goal_check.v` compiles** (exit 0) — the ultimate QCP final-check gate passes.
+- **Full dependency-ordered sequence** (deps → goal → proof_auto → proof_manual → goal_check) compiles cleanly.
+- **`proof_manual.v`**: 13 `Qed.` (5 fully-proved number-theory helpers + 8 manual witnesses), zero `Admitted`/`Axiom`/`Abort`.
+- **`proof_auto.v`**: untouched (5 safety-wit `Admitted`, per QCP convention).
+- **C file**: original executable program and `Require`/`Ensure` contract preserved; only `Inv Assert` annotations added (for-loop using `lpf_inv`, while-loop using `lpf_while_inv`, plus bounds).
+- **logs**: `issues.md` and `metrics.md` written.
+
+What the work involved:
+- The staged C declared `lpf_inv`/`lpf_while_inv` but used them in no invariant, so I added the two `Inv Assert` blocks; symexec then succeeded.
+- The 8 manual witnesses required genuine number theory (largest-prime-factor correctness). Since the deps spec is read-only and ships no helpers, I added fully-proved helpers in `proof_manual.v` (`exists_prime_divisor`, `composite_has_small_divisor`, `small_prime_factor`, `quot_eq_div`, and the two square-bound lemmas) and discharged every witness with `Znumtheory` (`prime_dec`, `prime_mult`, `prime_div_prime`, `not_prime_divide`, `Z.divide_trans`, `Z.divide_pos_le`, `Z.mod_divide`).
+- Key subtleties handled: C `÷`/`%` are `Z.quot`/`Z.rem` (bridged to `Z.div`/`Z.modulo` for positive operands via `Zquotrem_Zdiv_eucl_pos`, `Z.quot_exact`, `Z.rem_divide`); `>=` vs `<=` representation bridged with `lia`; `entailer!` produces separate top-level goals so trailing bullets were made self-contained; `repeat split` over-splits transparent `prime`, so single `split` was used for `problem_59_spec`.
+
+No `contract_program_mismatch_blocker` — the contract is sound and fully proved.
+
+Final Result: Success

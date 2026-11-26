@@ -1,0 +1,9 @@
+Final Result: Success
+
+Completed the case in the active QCP mirror. The annotated C now has the required loop invariant including `has_permission(&next)`, symexec reaches the end, all 8 manual VC witnesses are proved in `p063_fibfib_proof_manual.v`, and the dependency-ordered Coq compile sequence passed through `p063_fibfib_goal_check.v`.
+
+Wrote:
+- `SeparationLogic/examples/CAV/verify_20260620_02540716527_p063_fibfib/logs/issues.md`
+- `SeparationLogic/examples/CAV/verify_20260620_02540716527_p063_fibfib/logs/metrics.md`
+
+Cleaned the case-local Coq `.tmp` scratch tree and Coq build byproducts. The remaining `logs/.tmp` directory was pre-existing runner/log infrastructure, not a proof scratch artifact.

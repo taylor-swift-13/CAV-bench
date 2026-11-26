@@ -1,0 +1,7 @@
+在 [verify_20260616_11591526466_p104_unique_digits.c](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260616_11591526466_p104_unique_digits/verify_20260616_11591526466_p104_unique_digits.c:123) 补了两个 loop invariant，`symexec` 已经能跑到文件尾，`goal.v`/`proof_auto.v`/`goal_check.v`/`proof_manual.v` 都生成出来了。
+
+这个 case 不能继续收敛为成功，原因是确认了 `contract_program_mismatch_blocker`。`problem_104_spec` 在 [deps/p104_unique_digits.v](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260616_11591526466_p104_unique_digits/deps/p104_unique_digits.v:186) 明确要求 `NoDup output`，但当前程序只做“过滤 + 排序”，不会去重。对输入 `[11; 11]`，前置条件成立，程序结果仍会保留两个 `11`，所以生成的 return witness 在 [p104_unique_digits_goal.v](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260616_11591526466_p104_unique_digits/p104_unique_digits_goal.v:917) 要求的 `problem_104_spec input_l output_l` 与程序语义冲突，无法靠 annotation 或 proof 修复。
+
+我已把 blocker、反例和命令结果写到 [issues.md](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260616_11591526466_p104_unique_digits/logs/issues.md:1) 和 [metrics.md](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260616_11591526466_p104_unique_digits/logs/metrics.md:1)。
+
+Final Result: Fail

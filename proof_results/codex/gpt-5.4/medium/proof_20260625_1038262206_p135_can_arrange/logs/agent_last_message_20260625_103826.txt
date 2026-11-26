@@ -1,0 +1,5 @@
+Completed the proof-only run for `p135_can_arrange`. I ran symexec exactly once, proved the four manual obligations in [p135_can_arrange_proof_manual.v](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/proof_20260625_1038262206_p135_can_arrange/p135_can_arrange_proof_manual.v), then compiled `deps -> goal -> proof_auto -> proof_manual -> goal_check` successfully. I did not edit the staged C, deps, `goal`, `proof_auto`, or `goal_check`, and I did not rerun symexec.
+
+Final-check status is clean: `goal_check.v` passes, `p135_can_arrange_proof_manual.v` has no `Admitted` or extra `Axiom`, case-local `.aux` files were removed, and the case logs were written to [issues.md](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/proof_20260625_1038262206_p135_can_arrange/logs/issues.md) and [metrics.md](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/proof_20260625_1038262206_p135_can_arrange/logs/metrics.md).
+
+Final Result: Success

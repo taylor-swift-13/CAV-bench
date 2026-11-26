@@ -1,0 +1,1 @@
+2026-07-12T22:20:04.495288Z ERROR codex_core::tools::router: error=failed to parse function arguments: unknown variant `blocked`, expected one of `pending`, `in_progress`, `completed` at line 1 column 536

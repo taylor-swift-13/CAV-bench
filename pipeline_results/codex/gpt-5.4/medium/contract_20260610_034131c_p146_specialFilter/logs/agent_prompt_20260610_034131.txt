@@ -1,0 +1,8 @@
+Follow this skill as the complete workflow: /home/yangfp/CAV/C/CAV/skills/contract/SKILL.md
+
+Inputs:
+- Raw markdown: `/home/yangfp/CAV/C/CAV/raw/humaneval/p146_specialFilter.md`
+- Target function: `p146_specialFilter`
+- Workspace: `/home/yangfp/CAV/C/CAV/pipeline_results/codex/gpt-5.4/medium/contract_20260610_034131c_p146_specialFilter`
+- Output C: `/home/yangfp/CAV/C/CAV/mid/humaneval/p146_specialFilter.c`
+- Optional output V: `/home/yangfp/CAV/C/CAV/mid/humaneval/p146_specialFilter.v`

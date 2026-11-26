@@ -1,0 +1,13 @@
+Follow this skill as the complete workflow: /home/yangfp/CAV/DLC/CAV/skills/eval/SKILL.md
+
+Inputs:
+- Implementation/spec C: `/home/yangfp/CAV/DLC/CAV/mid/humaneval/p012_longest.c`
+- Companion V: `/home/yangfp/CAV/DLC/CAV/mid/humaneval/p012_longest.v`
+- Target function: `p012_longest`
+- Workspace: `/home/yangfp/CAV/DLC/CAV/output/eval_20260629_164548e1_p012_longest`
+- Evaluation directory: `/home/yangfp/CAV/DLC/CAV/output/eval_20260629_164548e1_p012_longest/evaluation`
+
+Stage boundary:
+- Eval only judges semantic adequacy by final LLM judge and optional compute_queries/vm_compute.
+- Contract runner owns check_spec_wellformed, coqc parse/compile gate for input/<name>.v, verify-annotation scan, and forbidden-assumption scan.
+- Eval no longer generates or gates on positive/negative test cases.

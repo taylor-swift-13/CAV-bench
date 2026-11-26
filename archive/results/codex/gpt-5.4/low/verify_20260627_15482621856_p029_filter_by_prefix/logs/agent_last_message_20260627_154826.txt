@@ -1,0 +1,11 @@
+`symexec` now reaches the end for [verify_20260627_15482621856_p029_filter_by_prefix.c](/home/yangfp/CAV/DLC/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260627_15482621856_p029_filter_by_prefix/verify_20260627_15482621856_p029_filter_by_prefix.c), and `deps`, `goal`, `proof_auto`, and the empty `proof_manual` all compile. The remaining blocker is manual VC discharge: `goal_check.v` still fails because `proof_manual.v` does not yet provide the required `proof_of_filter_by_prefix_entail_wit_*` fields, and my last attempt to reconstruct those proofs from the generated goals is still not compiling.
+
+The concrete status is:
+- `symexec`: passed.
+- `coqc deps/p029_filter_by_prefix.v`: passed.
+- `coqc p029_filter_by_prefix_goal.v`: passed.
+- `coqc p029_filter_by_prefix_proof_auto.v`: passed.
+- `coqc p029_filter_by_prefix_proof_manual.v`: currently failing during manual proof development.
+- `coqc p029_filter_by_prefix_goal_check.v`: failing because manual witness proofs are missing.
+
+I have not written `logs/issues.md` or `logs/metrics.md`, and I cannot mark `Final Result: Success`.

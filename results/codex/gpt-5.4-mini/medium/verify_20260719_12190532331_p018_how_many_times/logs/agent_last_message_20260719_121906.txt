@@ -1,0 +1,12 @@
+Blocked on the remaining manual VC proofs in `p018_how_many_times_proof_manual.v`.
+
+What is done:
+- `symexec` now succeeds on the annotated C.
+- `p018_how_many_times_goal.v`, `p018_how_many_times_proof_auto.v`, and `p018_how_many_times_proof_manual.v` each compile individually with the correct case-specific and shared demo namespaces.
+- The current `proof_manual.v` already proves `proof_of_p018_how_many_times_safety_wit_29`.
+
+What is still failing:
+- `p018_how_many_times_goal_check.v` now loads the modules, but it fails on missing manual fields, starting with `proof_of_p018_how_many_times_entail_wit_1`.
+- That means the manual witness set is incomplete. The remaining obligations are the `entail_*` and `return_*` witnesses, not just `wit_29`.
+
+I did not finish those proofs in this turn.

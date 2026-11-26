@@ -1,0 +1,19 @@
+{
+  "ok": true,
+  "workspace": "/home/yangfp/CAV/DLC/CAV-bench/output/verify_20260713_03472613519_p153_Strongest_Extension",
+  "case": "p153_Strongest_Extension",
+  "inputs": {
+    "input_c": "/home/yangfp/CAV/DLC/CAV-bench/input/humaneval/p153_Strongest_Extension.c",
+    "input_v": "/home/yangfp/CAV/DLC/CAV-bench/input/humaneval/p153_Strongest_Extension.v",
+    "annotated_c": "/home/yangfp/CAV/DLC/CAV-bench/annotated/verify_20260713_03472613519_p153_Strongest_Extension.c"
+  },
+  "summary": {
+    "findings": 0,
+    "errors": 0,
+    "warnings": 0,
+    "groups": {},
+    "categories": {},
+    "ok": true
+  },
+  "findings": []
+}

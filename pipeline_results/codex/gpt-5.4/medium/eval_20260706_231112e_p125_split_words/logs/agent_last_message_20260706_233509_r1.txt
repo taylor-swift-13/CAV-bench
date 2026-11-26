@@ -1,0 +1,8 @@
+Evaluated using `../skills/eval/SKILL.md` plus the two required QCP spec-quality docs only. The verdict is `Spec verdict: Correct`, `Judge verdict: Pass`, so `Final Result: Success`.
+
+Wrote the required artifacts to:
+- `../output/eval_20260706_231112e_p125_split_words/logs/issues.md`
+- `../output/eval_20260706_231112e_p125_split_words/logs/metrics.md`
+- `../output/eval_20260706_231112e_p125_split_words/logs/final_result.md`
+
+Basis: the companion `.v` file defines both external predicates used by the contract, and the postcondition pins the returned rows to `split_words_rows(txt_chars)` across the same three visible branches as the C code.

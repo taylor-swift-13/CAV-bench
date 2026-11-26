@@ -1,0 +1,12 @@
+{
+  "status": "audit_check_failed",
+  "name": "p010_make_palindrome",
+  "workspaces": [
+    "/home/yangfp/CAV/C/CAV/pipeline_results/codex/gpt-5.4/medium/contract_20260610_224417c_p010_make_palindrome",
+    "/home/yangfp/CAV/C/CAV/pipeline_results/codex/gpt-5.4/medium/eval_20260610_224417e_p010_make_palindrome",
+    "/home/yangfp/CAV/C/CAV/pipeline_results/codex/gpt-5.4/medium/verify_20260610_224417v_p010_make_palindrome"
+  ],
+  "generated_input": "/home/yangfp/CAV/C/CAV/mid/humaneval/p010_make_palindrome.c",
+  "generated_input_dir": "/home/yangfp/CAV/C/CAV/mid/humaneval",
+  "generated_input_cleanup": "deleted /home/yangfp/CAV/C/CAV/mid/humaneval/p010_make_palindrome.c"
+}

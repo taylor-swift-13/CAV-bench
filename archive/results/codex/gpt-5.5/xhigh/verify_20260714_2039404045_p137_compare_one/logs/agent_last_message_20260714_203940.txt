@@ -1,0 +1,6 @@
+Final Result: Fail
+
+Confirmed `contract_program_mismatch_blocker`: the spec compares exact parsed real values for decimal strings, while the C program compares rounded binary64 results from `atof`. I recorded the evidence in:
+
+- `SeparationLogic/examples/CAV/verify_20260714_2039404045_p137_compare_one/logs/issues.md`
+- `SeparationLogic/examples/CAV/verify_20260714_2039404045_p137_compare_one/logs/metrics.md`

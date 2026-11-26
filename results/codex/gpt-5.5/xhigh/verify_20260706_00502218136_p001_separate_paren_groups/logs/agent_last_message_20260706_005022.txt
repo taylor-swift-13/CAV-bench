@@ -1,0 +1,5 @@
+Final Result: Success
+
+Implemented all 14 manual witness proofs in [p001_separate_paren_groups_proof_manual.v](/home/yangfp/CAV/DLC/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260706_00502218136_p001_separate_paren_groups/p001_separate_paren_groups_proof_manual.v). Final symexec passed, `proof_manual.v` has no `Admitted`, no top-level `Axiom`, and no forbidden lemma names.
+
+Validation compiled deps, goal, proof_auto, proof_manual, and goal_check successfully using a case-isolated Coq overlay because the shared mirror has unrelated stale bare `.vo` files that make the broad `-R examples SimpleC.EE` command collide. Logs were written to [issues.md](/home/yangfp/CAV/DLC/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260706_00502218136_p001_separate_paren_groups/logs/issues.md) and [metrics.md](/home/yangfp/CAV/DLC/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260706_00502218136_p001_separate_paren_groups/logs/metrics.md). Temporary case scratch and Coq artifacts were cleaned.

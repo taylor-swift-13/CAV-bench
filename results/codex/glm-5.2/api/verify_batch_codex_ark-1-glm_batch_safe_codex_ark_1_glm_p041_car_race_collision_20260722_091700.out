@@ -1,0 +1,4 @@
+[codex-ark-1-glm] START p041_car_race_collision ts=20260722_09170028389
+[codex-ark-1-glm] RUN_DONE p041_car_race_collision rc=0 workspace=output/verify_20260722_09170028389_p041_car_race_collision
+[codex-ark-1-glm] COPIED p041_car_race_collision -> /home/yangfp/CAV/2.0.3/CAV-bench/results/codex/glm-5.2/api/verify_20260722_09170028389_p041_car_race_collision
+[codex-ark-1-glm] DONE p041_car_race_collision rc=0 workspace=output/verify_20260722_09170028389_p041_car_race_collision

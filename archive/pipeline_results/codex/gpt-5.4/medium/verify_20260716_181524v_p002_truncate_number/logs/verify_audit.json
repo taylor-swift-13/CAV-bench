@@ -1,0 +1,19 @@
+{
+  "ok": true,
+  "workspace": "/home/yangfp/CAV/2.0.4/CAV-bench/pipeline_results/codex/gpt-5.4/medium/verify_20260716_181524v_p002_truncate_number",
+  "case": "verify_20260716_181524v_p002_truncate_number",
+  "inputs": {
+    "input_c": "/home/yangfp/CAV/2.0.4/CAV-bench/mid/humaneval/p002_truncate_number.c",
+    "input_v": null,
+    "annotated_c": "/home/yangfp/CAV/2.0.4/CAV-bench/annotated/verify_20260716_181524v_p002_truncate_number.c"
+  },
+  "summary": {
+    "findings": 0,
+    "errors": 0,
+    "warnings": 0,
+    "groups": {},
+    "categories": {},
+    "ok": true
+  },
+  "findings": []
+}

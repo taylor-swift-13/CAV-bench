@@ -1,0 +1,5 @@
+已完成。当前 case 的 annotation、manual proof、顺序编译和 audit 都通过了。
+
+改动在 [verify_20260617_13540615822_p005_intersperse.c](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260617_13540615822_p005_intersperse/verify_20260617_13540615822_p005_intersperse.c) 和 [p005_intersperse_proof_manual.v](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260617_13540615822_p005_intersperse/p005_intersperse_proof_manual.v)。核心修复是给 `out` 补了“已写前缀 + 未写后缀”的循环不变式/断言，去掉了无效的裸 `Require Import p005_intersperse`，并补完了 `entail_wit_*` 和 `return_wit_1` 的 manual proofs。
+
+结果已经记到 [issues.md](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260617_13540615822_p005_intersperse/logs/issues.md) 和 [metrics.md](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260617_13540615822_p005_intersperse/logs/metrics.md)。`bash SeparationLogic/examples/CAV/verify_20260617_13540615822_p005_intersperse/run_audit.sh` 返回 `0`。

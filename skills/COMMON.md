@@ -7,7 +7,7 @@
 **读**（除当前任务自身的 I/O 外，参考只能在白名单内）：
 
 - CAV stage 的规则以对应 `SKILL.md` 和 runner prompt 为准。QCP skill 文档位于 `QualifiedCProgramming/.agents/skills/`，只在缺少具体语法、tactic 或 spec-quality 细节时最小按需读取。
-- `QualifiedCProgramming/README.md`、`QualifiedCProgramming/SeparationLogic/README.md`、`QualifiedCProgramming/tutorial/`、`QualifiedCProgramming/QCP_examples/`、`QualifiedCProgramming/SeparationLogic/examples/`
+- `QualifiedCProgramming/README.md`、`QualifiedCProgramming/Rocq/README.md`、`QualifiedCProgramming/tutorial/`、`QualifiedCProgramming/QCP_examples/`、`QualifiedCProgramming/Rocq/examples/`
 - 当前任务的 `input/`（如适用）和当前 workspace；verify 阶段以当前 QCP mirror 为工作面
 
 **不要**做这些类型的探索：
@@ -28,7 +28,7 @@
 
 ## 2. 参考资料边界
 
-每个 stage agent 都可以按需读 QCP README、教程和官方例子：`QualifiedCProgramming/README.md`、`QualifiedCProgramming/SeparationLogic/README.md`、`QualifiedCProgramming/tutorial/`、`QualifiedCProgramming/QCP_examples/`、`QualifiedCProgramming/SeparationLogic/examples/`。QCP skill 文档路径是 `QualifiedCProgramming/.agents/skills/`；只有当前 stage 的具体语法、tactic 或 spec-quality 细节不足时，才最小读取相关 QCP skill 文档，不要求启动时读取。
+每个 stage agent 都可以按需读 QCP README、教程和官方例子：`QualifiedCProgramming/README.md`、`QualifiedCProgramming/Rocq/README.md`、`QualifiedCProgramming/tutorial/`、`QualifiedCProgramming/QCP_examples/`、`QualifiedCProgramming/Rocq/examples/`。QCP skill 文档路径是 `QualifiedCProgramming/.agents/skills/`；只有当前 stage 的具体语法、tactic 或 spec-quality 细节不足时，才最小读取相关 QCP skill 文档，不要求启动时读取。
 
 Agent 的 `logs/metrics.md` 只写自判摘要：stage、verdict、简短依据、`Experience updates: none`、最后一行 `Final Result: Success/Fail`。runner 会复核并覆盖最终 metrics。
 
@@ -69,3 +69,5 @@ Final Result: Fail
 整行就是这十几个字符——**不要**加 markdown 加粗 `**`、反引号、前后缀（如 `(confirmed in round N)`、`(round 2)`）、也**不要**并进其它句子。
 
 外部判据按整行精确匹配这个标记；任何装饰都会被判为"未完成"从而触发无谓的重试。
+
+The unified repository preserves historical answers and traces in `archive/` and `archieve/`. Agents must not read either directory; they are not tutorial/reference examples permitted for the current task.

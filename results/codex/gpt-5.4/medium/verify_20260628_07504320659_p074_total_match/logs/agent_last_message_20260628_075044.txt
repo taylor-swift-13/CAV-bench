@@ -1,0 +1,3 @@
+注解已补到 `symexec` 通过，当前生成了 `p074_total_match_goal.v`, `p074_total_match_proof_auto.v`, `p074_total_match_proof_manual.v`, `p074_total_match_goal_check.v`。主要改动在 [verify_20260628_07504320659_p074_total_match.c](/home/yangfp/CAV/DLC/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260628_07504320659_p074_total_match/verify_20260628_07504320659_p074_total_match.c:43)，为两段 `strlen` 累加循环补了不变量和调用前后断言。
+
+还没有完成 runner 可接受状态。当前卡在 [p074_total_match_proof_manual.v](/home/yangfp/CAV/DLC/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260628_07504320659_p074_total_match/p074_total_match_proof_manual.v:24) 的纯证明整理上，`coqc` 失败点是前缀长度分解那两条安全/entail 证明，文件目前不可编译；我也还没有写 `logs/issues.md` 和 `logs/metrics.md`，因为 case 还没过 final-check。

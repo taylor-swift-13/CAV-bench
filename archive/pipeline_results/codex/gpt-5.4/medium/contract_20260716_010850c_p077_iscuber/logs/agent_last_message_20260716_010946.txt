@@ -1,0 +1,5 @@
+Created the missing contract file at [p077_iscuber.c](/home/yangfp/CAV/2.0.4/CAV-bench/mid/humaneval/p077_iscuber.c) and updated [issues.md](/home/yangfp/CAV/2.0.4/CAV-bench/pipeline_results/codex/gpt-5.4/medium/contract_20260716_010850c_p077_iscuber/logs/issues.md) and [metrics.md](/home/yangfp/CAV/2.0.4/CAV-bench/pipeline_results/codex/gpt-5.4/medium/contract_20260716_010850c_p077_iscuber/logs/metrics.md). The contract now uses only function-level `Require`/`Ensure`, bare verification headers, no companion `.v`, and a precondition `-2146689000 <= a <= 2146689000` to rule out both `abs` overflow and `i*i*i` overflow in the original loop shape.
+
+I also rewrote repeated `abs(a)` calls to a local `abs_a` computation under that same precondition, which is semantically equivalent and avoids depending on an external `abs` declaration. Local sanity checks passed: the file exists and contains no verify-stage `Inv`/`Assert`/`which implies`/`where` annotations.
+
+I could not run the official `check_spec_wellformed` gate in this session because `check_spec_wellformed` was not available on `PATH`, so I cannot honestly claim the QCP wellformed gate passed here.

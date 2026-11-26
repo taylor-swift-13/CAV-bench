@@ -1,0 +1,84 @@
+{
+  "ok": false,
+  "workspace": "/home/yangfp/CAV/DLC/CAV-bench/output/verify_20260705_1818229212_p013_greatest_common_divisor",
+  "case": "p013_greatest_common_divisor",
+  "inputs": {
+    "input_c": "/home/yangfp/CAV/DLC/CAV-bench/input/humaneval/p013_greatest_common_divisor.c",
+    "input_v": "/home/yangfp/CAV/DLC/CAV-bench/input/humaneval/p013_greatest_common_divisor.v",
+    "annotated_c": "/home/yangfp/CAV/DLC/CAV-bench/annotated/verify_20260705_1818229212_p013_greatest_common_divisor.c"
+  },
+  "summary": {
+    "findings": 6,
+    "errors": 6,
+    "warnings": 0,
+    "groups": {
+      "proof_bypass": 6
+    },
+    "categories": {
+      "proof_stub": 6
+    },
+    "ok": false
+  },
+  "findings": [
+    {
+      "case": "p013_greatest_common_divisor",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/DLC/CAV-bench/output/verify_20260705_1818229212_p013_greatest_common_divisor/coq/generated/p013_greatest_common_divisor_proof_manual.v",
+      "line": 25,
+      "snippet": "Proof. Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p013_greatest_common_divisor",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/DLC/CAV-bench/output/verify_20260705_1818229212_p013_greatest_common_divisor/coq/generated/p013_greatest_common_divisor_proof_manual.v",
+      "line": 28,
+      "snippet": "Proof. Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p013_greatest_common_divisor",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/DLC/CAV-bench/output/verify_20260705_1818229212_p013_greatest_common_divisor/coq/generated/p013_greatest_common_divisor_proof_manual.v",
+      "line": 45,
+      "snippet": "Proof. Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p013_greatest_common_divisor",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/DLC/CAV-bench/output/verify_20260705_1818229212_p013_greatest_common_divisor/coq/generated/p013_greatest_common_divisor_proof_manual.v",
+      "line": 48,
+      "snippet": "Proof. Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p013_greatest_common_divisor",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/DLC/CAV-bench/output/verify_20260705_1818229212_p013_greatest_common_divisor/coq/generated/p013_greatest_common_divisor_proof_manual.v",
+      "line": 66,
+      "snippet": "Proof. Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p013_greatest_common_divisor",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/DLC/CAV-bench/output/verify_20260705_1818229212_p013_greatest_common_divisor/coq/generated/p013_greatest_common_divisor_proof_manual.v",
+      "line": 104,
+      "snippet": "Proof. Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    }
+  ]
+}

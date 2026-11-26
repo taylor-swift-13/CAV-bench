@@ -1,0 +1,5 @@
+Symexec completed and regenerated the target `.v` files. `p151_double_the_difference_proof_manual.v` has no manual obligations, and the full ordered Coq sequence passed: deps, goal, proof_auto, proof_manual, and goal_check.
+
+I wrote `logs/issues.md` and `logs/metrics.md`, scanned for `Admitted.`, extra `Axiom`, forbidden lemmas, and removed Coq byproducts.
+
+Final Result: Success

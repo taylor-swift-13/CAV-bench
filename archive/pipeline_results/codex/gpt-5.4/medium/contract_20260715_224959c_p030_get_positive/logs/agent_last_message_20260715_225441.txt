@@ -1,0 +1,9 @@
+I repaired the contract in [p030_get_positive.c](../mid/humaneval/p030_get_positive.c) so it stays function-contract-only and avoids the syntax that broke QCP parsing before. The key changes were switching to `With (xs : list fp32)`, replacing `xs[i]`/`ys[j]`/`idxs[j]` with `Znth(...)`, and using plain float comparisons like `fp32(0.0) < ...`. I kept the bare verification headers and the previous RTE guards.
+
+I also updated [issues.md](../output/contract_20260715_224959c_p030_get_positive/logs/issues.md) and [metrics.md](../output/contract_20260715_224959c_p030_get_positive/logs/metrics.md) to record the retry, the missing doc-path mismatch in this checkout, and the fallback docs I used from the same allowed QCP directory.
+
+Verification in this environment:
+- `gcc -fsyntax-only -I../mid/humaneval -IQCP_examples/QCP_demos_LLM ../mid/humaneval/p030_get_positive.c` passed.
+- The official `check_spec_wellformed` gate could not be run here because `check_spec_wellformed` is not installed (`command -v check_spec_wellformed` returned empty).
+
+So the contract is repaired for the known parser failure, but I could not directly certify `well_formed` from the official gate inside this environment.

@@ -1,0 +1,8 @@
+Completed the active QCP mirror.
+
+Symexec reaches the end, `proof_manual.v` has no manual obligations, and the full dependency-ordered Coq sequence passes from clean. I also cleaned generated Coq byproducts and wrote:
+
+- `logs/issues.md`
+- `logs/metrics.md`
+
+Final Result: Success

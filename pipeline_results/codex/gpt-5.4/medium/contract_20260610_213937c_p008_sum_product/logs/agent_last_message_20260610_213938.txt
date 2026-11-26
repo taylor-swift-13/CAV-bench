@@ -1,0 +1,5 @@
+Updated the contract-stage artifacts for `p008_sum_product` in [p008_sum_product.c](../mid/humaneval/p008_sum_product.c) and [p008_sum_product.v](../mid/humaneval/p008_sum_product.v). The C contract now states the mathematical result directly as a returned 2-element array containing `sum_list(l)` and `product_list(l)`, while keeping the input array unchanged and requiring prefix-safe integer bounds to rule out signed overflow. The companion `.v` is now definition-only and reduced to small list-math definitions, with no generated-demo dependency and no proof-only assumptions.
+
+I also wrote the contract-stage logs in [issues.md](../output/contract_20260610_213937c_p008_sum_product/logs/issues.md) and [metrics.md](../output/contract_20260610_213937c_p008_sum_product/logs/metrics.md).
+
+Verification: `coqc ../mid/humaneval/p008_sum_product.v` passed. I could not run `check_spec_wellformed` because that command is not available in the current `PATH`, so the overall contract gate is still incomplete.

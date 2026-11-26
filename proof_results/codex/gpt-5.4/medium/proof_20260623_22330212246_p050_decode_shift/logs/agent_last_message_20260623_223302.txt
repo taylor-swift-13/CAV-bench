@@ -1,0 +1,15 @@
+I did not complete the proof stage.
+
+What I finished:
+- Read the requested verify/QCP skills and docs.
+- Ran `symexec` exactly once from `QualifiedCProgramming`.
+- Confirmed it generated the case files successfully.
+- Isolated the repo-local `coqc` loadpath collision caused by another workspace’s `deps/string_bridge.vo`.
+- Drove an isolated Coq scratch far enough to validate the pure safety proofs and the cast/range reasoning pattern for the encode/decode loop body.
+
+What is still blocked:
+- The manual entailment/return witnesses in `p050_decode_shift_proof_manual.v` are not yet fully discharged.
+- This is not a `contract_program_mismatch_blocker`; it is an unfinished proof-engineering task.
+- Because final-check has not succeeded, I did not produce `Final Result: Success`, and I should not mark `Final Result: Fail`.
+
+If you want, I can continue from the current proof state and finish the remaining entailment witnesses.

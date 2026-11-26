@@ -1,0 +1,4 @@
+[codex-54-xhigh] START p087_get_row ts=20260710_03030023368
+[codex-54-xhigh] RUN_DONE p087_get_row rc=124 workspace=output/verify_20260710_03030023368_p087_get_row
+[codex-54-xhigh] COPIED p087_get_row -> /home/yangfp/CAV/DLC/CAV-bench/results/codex/gpt-5.4/xhigh/verify_20260710_03030023368_p087_get_row
+[codex-54-xhigh] DONE p087_get_row rc=124 workspace=output/verify_20260710_03030023368_p087_get_row

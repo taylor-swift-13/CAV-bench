@@ -1,0 +1,13 @@
+The case is complete. Here's a summary of what was done:
+
+**Annotation**: Added a loop invariant (`Inv Assert`) before the `while(1)` loop in `verify_20260721_19142712363_p023_strlen.c:33-41`. The invariant tracks the index range (`0 <= i <= n`), the `@pre` bridge for `str`, the length relation (`Zlength(l) == n`), the precondition (`problem_23_pre(l)`), the non-zero prefix property (`forall k < i, Znth(k, l, 0) != 0`), and the char array memory shape. The original function contract and program logic were preserved.
+
+**Key fix**: The initial invariant used `n == n@pre`, but `n` is a Coq spec variable (from `With l n`), not a C variable, so `@pre` was invalid. Removing it fixed the symexec parse error.
+
+**Manual proofs**: Two VCs in `p023_strlen_proof_manual.v`:
+- `entail_wit_2` (loop step): Proves `i < n` by contradiction using `app_Znth2` + `Znth0_cons` (when `i = n`, the terminator is `0`), then extends the `forall` using `app_Znth1`.
+- `return_wit_1` (loop exit): Proves `i = n` by contradiction using `app_Znth1` + `problem_23_pre` (when `i < n`, the char is non-zero), then derives `problem_23_spec` from `i = n` and `Zlength l = n`.
+
+**Compilation**: All 5 files compile in dependency order: deps → goal → proof_auto → proof_manual → goal_check. No `Admitted` or `Axiom` in `proof_manual.v` or deps. Temp files (`.tmp`, `.aux`) cleaned. Logs written to `issues.md` and `metrics.md`.
+
+Final Result: Success

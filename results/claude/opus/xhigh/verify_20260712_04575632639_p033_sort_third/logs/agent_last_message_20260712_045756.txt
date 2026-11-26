@@ -1,0 +1,22 @@
+The case is complete. Summary of what was accomplished:
+
+## p033_sort_third — Verified ✓
+
+**Annotations added** (contract + original program fully preserved — only verification annotations):
+- Loop-1 invariant (extracting every-3rd element into `third[]`)
+- Post-loop `Assert` forcing `i = third_size` before the `sort_int_array` call
+- Loop-2 invariant (building the output, threading the sort's `sorted_l`/`sorted_full_l`)
+- `undef_data_at(&j)` to carry the uninitialized local's store, and `l@pre`/`l_size@pre` bridges
+
+**Proof** (`proof_manual.v`, 0 Admitted / 0 Axiom / 0 admit, 41 `Qed`):
+- ~40 pure helper lemmas: `third_count` arithmetic (via `Z.quot_div_nonneg`/`Z.rem_mod_nonneg`), snoc/`Zlength` equations for the deps prefix predicates, `Znth`-of-output, `sublist_snoc`
+- Two nat-induction Permutation-partition lemmas → the single correctness lemma `sort_third_correct` proving `problem_33_spec` (permutation + non-third preservation + third-index sortedness)
+- All 7 witnesses discharged with real proofs
+
+**Final-check** (dependency-ordered `coqc`, run from `SeparationLogic/`):
+- symexec: clean
+- `deps → goal → proof_auto → proof_manual → goal_check`: all compile
+
+The 35 `Admitted` in `proof_auto.v` are normal QCP-generated output (untouched). `logs/issues.md` and `logs/metrics.md` written; `.tmp` scratch cleaned.
+
+Final Result: Success

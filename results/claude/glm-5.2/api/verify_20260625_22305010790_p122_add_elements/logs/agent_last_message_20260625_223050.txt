@@ -1,0 +1,3 @@
+Everything is in order. The annotated C file preserves the original program and contract, adds only a loop invariant (`Inv Assert`), and all 6 manual proof obligations in `proof_manual.v` are discharged with real proofs.
+
+Final Result: Success

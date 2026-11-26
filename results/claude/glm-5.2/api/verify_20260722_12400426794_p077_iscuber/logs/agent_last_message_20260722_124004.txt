@@ -1,0 +1,37 @@
+All completion requirements are satisfied. Here is the summary.
+
+## Case: `p077_iscuber` — verify "is `a` a perfect cube"
+
+The program scans `i = 0, 1, 2, ...` while `i*i*i <= abs(a)`, returning `1` iff `i*i*i == abs(a)`, else `0`. The contract is `problem_77_spec_z(a, r) := r <> 0 <-> (exists x, a = x*x*x)`, with `Require: -2146689000 <= a <= 2146689000`. The bound `2146689000 = 1290³` is exactly the cube root that keeps `i ∈ [0, 1290]` and `i*i*i` within `INT_MAX`, so the loop is sound and overflow-free on reachable paths.
+
+## What I did
+
+1. **Annotation** (only edit to `.c`): added one `Inv Assert` loop invariant to `iscuber`:
+   ```
+   a == a@pre && -2146689000 <= a && a <= 2146689000 &&
+   0 <= i && i <= 1290 &&
+   (forall (j: Z), (0 <= j && j < i) => (j * j * j != Zabs(a)))
+   ```
+   Original executable C and `Require`/`Ensure` untouched.
+
+2. **symexec**: succeeded after fixing two annotation-syntax issues (`<>` → `!=`, `->` → `=>`) and removing a stale 0-byte `proof_manual.v`.
+
+3. **proof_manual.v** — discharged all 5 manual obligations with real proofs (5 `Qed.`, 0 `Admitted`/`Axiom`):
+   - `abs_return_wit_1/2` — `pre_process` (matches the `simple_arith/abs` demo).
+   - `iscuber_entail_wit_2` (preservation) — `i+1 <= 1290` via `nia` (`i³ < 1290³ ⇒ i < 1290`), plus the `forall j < i+1` case split.
+   - `iscuber_return_wit_1` (exit ⇒ not a cube) — `Zabs a = (Zabs x)³`, strict cube monotonicity (inlined `v³−u³ = (v−u)(v²+vu+u²)` hint for `nia`) gives `i > y`, invariant at `j = y` yields the contradiction.
+   - `iscuber_return_wit_2` (found ⇒ is a cube) — sign case split, witnesses `i` / `−i`, `ring` for the negative case.
+
+   Key fact: `nia` handles one-variable cubic bounds but not two-variable cube monotonicity, so I inlined a factor-decomposition helper rather than adding a top-level declaration.
+
+4. **proof_auto.v / goal.v / goal_check.v** left untouched (symexec-generated; `proof_auto`'s `Admitted` safety wits are normal QCP output per the skill).
+
+## Final-check (clean rebuild from scratch, all exit 0)
+
+`deps → goal → proof_auto → proof_manual → goal_check` ✔
+
+Boundary respected: work confined to the active QCP C dir, active QCP Coq dir (non-`deps`), and `logs/issues.md`/`metrics.md`; deps read-only; probes placed in `.tmp/` and removed; `.vo`/`.glob`/`.aux` not copied anywhere. No `contract_program_mismatch_blocker` — contract and program agree.
+
+`logs/issues.md` and `logs/metrics.md` written; `metrics.md` ends with the bare marker:
+
+Final Result: Success

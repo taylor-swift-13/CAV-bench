@@ -25,70 +25,44 @@ From SimpleC.EE.QCP_demos_LLM Require Import char_array_strategy_proof.
 (*----- Function p091_is_bored -----*)
 
 Definition p091_is_bored_safety_wit_1 := 
-forall (S_pre: Z) (len: Z) (l: (@list Z)) ,
-  “ (0 <= len) ” 
-  &&  “ (len < INT_MAX) ” 
-  &&  “ ((Zlength (l)) = len) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ (problem_91_pre l ) ” 
-  &&  “ forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0)) ”
-  &&  ((( &( "isstart" ) )) # Int  |->_)
+forall (S_pre: Z) (len: Z) (l: (@list Z)) (PreH1 : (0 <= len)) (PreH2 : (len < INT_MAX)) (PreH3 : ((Zlength (l)) = len)) (PreH4 : (ascii_range l )) (PreH5 : (problem_91_pre l )) (PreH6 : forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0))) ,
+  ((( &( "isstart" ) )) # Int  |->_)
   **  ((( &( "i" ) )) # Int  |->_)
   **  ((( &( "S" ) )) # Ptr  |-> S_pre)
-  **  (CharArray.full S_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
+  **  (CharArray.full S_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
 |--
   “ (1 <= INT_MAX) ” 
   &&  “ ((INT_MIN) <= 1) ”
 .
 
 Definition p091_is_bored_safety_wit_2 := 
-forall (S_pre: Z) (len: Z) (l: (@list Z)) ,
-  “ (0 <= len) ” 
-  &&  “ (len < INT_MAX) ” 
-  &&  “ ((Zlength (l)) = len) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ (problem_91_pre l ) ” 
-  &&  “ forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0)) ”
-  &&  ((( &( "isi" ) )) # Int  |->_)
+forall (S_pre: Z) (len: Z) (l: (@list Z)) (PreH1 : (0 <= len)) (PreH2 : (len < INT_MAX)) (PreH3 : ((Zlength (l)) = len)) (PreH4 : (ascii_range l )) (PreH5 : (problem_91_pre l )) (PreH6 : forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0))) ,
+  ((( &( "isi" ) )) # Int  |->_)
   **  ((( &( "isstart" ) )) # Int  |-> 1)
   **  ((( &( "i" ) )) # Int  |->_)
   **  ((( &( "S" ) )) # Ptr  |-> S_pre)
-  **  (CharArray.full S_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
+  **  (CharArray.full S_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
 |--
   “ (0 <= INT_MAX) ” 
   &&  “ ((INT_MIN) <= 0) ”
 .
 
 Definition p091_is_bored_safety_wit_3 := 
-forall (S_pre: Z) (len: Z) (l: (@list Z)) ,
-  “ (0 <= len) ” 
-  &&  “ (len < INT_MAX) ” 
-  &&  “ ((Zlength (l)) = len) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ (problem_91_pre l ) ” 
-  &&  “ forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0)) ”
-  &&  ((( &( "sum" ) )) # Int  |->_)
+forall (S_pre: Z) (len: Z) (l: (@list Z)) (PreH1 : (0 <= len)) (PreH2 : (len < INT_MAX)) (PreH3 : ((Zlength (l)) = len)) (PreH4 : (ascii_range l )) (PreH5 : (problem_91_pre l )) (PreH6 : forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0))) ,
+  ((( &( "sum" ) )) # Int  |->_)
   **  ((( &( "isi" ) )) # Int  |-> 0)
   **  ((( &( "isstart" ) )) # Int  |-> 1)
   **  ((( &( "i" ) )) # Int  |->_)
   **  ((( &( "S" ) )) # Ptr  |-> S_pre)
-  **  (CharArray.full S_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
+  **  (CharArray.full S_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
 |--
   “ (0 <= INT_MAX) ” 
   &&  “ ((INT_MIN) <= 0) ”
 .
 
 Definition p091_is_bored_safety_wit_4 := 
-forall (S_pre: Z) (len: Z) (l: (@list Z)) (retval: Z) ,
-  “ (retval = len) ” 
-  &&  “ forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0)) ” 
-  &&  “ (0 <= len) ” 
-  &&  “ (len < INT_MAX) ” 
-  &&  “ ((Zlength (l)) = len) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ (problem_91_pre l ) ” 
-  &&  “ forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < len)) -> ((Znth (k_2) (l) (0)) <> 0)) ”
-  &&  (CharArray.full S_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
+forall (S_pre: Z) (len: Z) (l: (@list Z)) (retval: Z) (PreH1 : (retval = len)) (PreH2 : forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0))) (PreH3 : (0 <= len)) (PreH4 : (len < INT_MAX)) (PreH5 : ((Zlength (l)) = len)) (PreH6 : (ascii_range l )) (PreH7 : (problem_91_pre l )) (PreH8 : forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < len)) -> ((Znth (k_2) (l) (0)) <> 0))) ,
+  (CharArray.full S_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
   **  ((( &( "n" ) )) # Int  |-> retval)
   **  ((( &( "sum" ) )) # Int  |-> 0)
   **  ((( &( "isi" ) )) # Int  |-> 0)
@@ -101,21 +75,9 @@ forall (S_pre: Z) (len: Z) (l: (@list Z)) (retval: Z) ,
 .
 
 Definition p091_is_bored_safety_wit_5 := 
-forall (S_pre: Z) (len: Z) (l: (@list Z)) (isi: Z) (isstart: Z) (sum: Z) (i: Z) ,
-  “ (i < len) ” 
-  &&  “ ((Zlength (l)) = len) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ (problem_91_pre l ) ” 
-  &&  “ forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0)) ” 
-  &&  “ (0 <= i) ” 
-  &&  “ (i <= len) ” 
-  &&  “ (sum = (bored_sum_prefix (i) (l))) ” 
-  &&  “ (isstart = (bored_isstart_prefix (i) (l))) ” 
-  &&  “ (isi = (bored_isi_prefix (i) (l))) ” 
-  &&  “ (0 <= sum) ” 
-  &&  “ (sum <= i) ”
-  &&  (CharArray.full S_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
-  **  ((( &( "chr" ) )) # Int  |-> (Znth i (app (l) ((cons (0) (nil)))) 0))
+forall (S_pre: Z) (len: Z) (l: (@list Z)) (isi: Z) (isstart: Z) (sum: Z) (i: Z) (PreH1 : (i < len)) (PreH2 : ((Zlength (l)) = len)) (PreH3 : (ascii_range l )) (PreH4 : (problem_91_pre l )) (PreH5 : forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0))) (PreH6 : (0 <= i)) (PreH7 : (i <= len)) (PreH8 : (sum = (bored_sum_prefix (i) (l)))) (PreH9 : (isstart = (bored_isstart_prefix (i) (l)))) (PreH10 : (isi = (bored_isi_prefix (i) (l)))) (PreH11 : (0 <= sum)) (PreH12 : (sum <= i)) ,
+  (CharArray.full S_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
+  **  ((( &( "chr" ) )) # Int  |-> (Znth i (app (l) ((cons (0) ((@nil Z))))) 0))
   **  ((( &( "S" ) )) # Ptr  |-> S_pre)
   **  ((( &( "n" ) )) # Int  |-> len)
   **  ((( &( "i" ) )) # Int  |-> i)
@@ -128,22 +90,9 @@ forall (S_pre: Z) (len: Z) (l: (@list Z)) (isi: Z) (isstart: Z) (sum: Z) (i: Z) 
 .
 
 Definition p091_is_bored_safety_wit_6 := 
-forall (S_pre: Z) (len: Z) (l: (@list Z)) (isi: Z) (isstart: Z) (sum: Z) (i: Z) ,
-  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) = 32) ” 
-  &&  “ (i < len) ” 
-  &&  “ ((Zlength (l)) = len) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ (problem_91_pre l ) ” 
-  &&  “ forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0)) ” 
-  &&  “ (0 <= i) ” 
-  &&  “ (i <= len) ” 
-  &&  “ (sum = (bored_sum_prefix (i) (l))) ” 
-  &&  “ (isstart = (bored_isstart_prefix (i) (l))) ” 
-  &&  “ (isi = (bored_isi_prefix (i) (l))) ” 
-  &&  “ (0 <= sum) ” 
-  &&  “ (sum <= i) ”
-  &&  (CharArray.full S_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
-  **  ((( &( "chr" ) )) # Int  |-> (Znth i (app (l) ((cons (0) (nil)))) 0))
+forall (S_pre: Z) (len: Z) (l: (@list Z)) (isi: Z) (isstart: Z) (sum: Z) (i: Z) (PreH1 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) = 32)) (PreH2 : (i < len)) (PreH3 : ((Zlength (l)) = len)) (PreH4 : (ascii_range l )) (PreH5 : (problem_91_pre l )) (PreH6 : forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0))) (PreH7 : (0 <= i)) (PreH8 : (i <= len)) (PreH9 : (sum = (bored_sum_prefix (i) (l)))) (PreH10 : (isstart = (bored_isstart_prefix (i) (l)))) (PreH11 : (isi = (bored_isi_prefix (i) (l)))) (PreH12 : (0 <= sum)) (PreH13 : (sum <= i)) ,
+  (CharArray.full S_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
+  **  ((( &( "chr" ) )) # Int  |-> (Znth i (app (l) ((cons (0) ((@nil Z))))) 0))
   **  ((( &( "S" ) )) # Ptr  |-> S_pre)
   **  ((( &( "n" ) )) # Int  |-> len)
   **  ((( &( "i" ) )) # Int  |-> i)
@@ -156,23 +105,9 @@ forall (S_pre: Z) (len: Z) (l: (@list Z)) (isi: Z) (isstart: Z) (sum: Z) (i: Z) 
 .
 
 Definition p091_is_bored_safety_wit_7 := 
-forall (S_pre: Z) (len: Z) (l: (@list Z)) (isi: Z) (isstart: Z) (sum: Z) (i: Z) ,
-  “ (isi = 1) ” 
-  &&  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) = 32) ” 
-  &&  “ (i < len) ” 
-  &&  “ ((Zlength (l)) = len) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ (problem_91_pre l ) ” 
-  &&  “ forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0)) ” 
-  &&  “ (0 <= i) ” 
-  &&  “ (i <= len) ” 
-  &&  “ (sum = (bored_sum_prefix (i) (l))) ” 
-  &&  “ (isstart = (bored_isstart_prefix (i) (l))) ” 
-  &&  “ (isi = (bored_isi_prefix (i) (l))) ” 
-  &&  “ (0 <= sum) ” 
-  &&  “ (sum <= i) ”
-  &&  (CharArray.full S_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
-  **  ((( &( "chr" ) )) # Int  |-> (Znth i (app (l) ((cons (0) (nil)))) 0))
+forall (S_pre: Z) (len: Z) (l: (@list Z)) (isi: Z) (isstart: Z) (sum: Z) (i: Z) (PreH1 : (isi = 1)) (PreH2 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) = 32)) (PreH3 : (i < len)) (PreH4 : ((Zlength (l)) = len)) (PreH5 : (ascii_range l )) (PreH6 : (problem_91_pre l )) (PreH7 : forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0))) (PreH8 : (0 <= i)) (PreH9 : (i <= len)) (PreH10 : (sum = (bored_sum_prefix (i) (l)))) (PreH11 : (isstart = (bored_isstart_prefix (i) (l)))) (PreH12 : (isi = (bored_isi_prefix (i) (l)))) (PreH13 : (0 <= sum)) (PreH14 : (sum <= i)) ,
+  (CharArray.full S_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
+  **  ((( &( "chr" ) )) # Int  |-> (Znth i (app (l) ((cons (0) ((@nil Z))))) 0))
   **  ((( &( "S" ) )) # Ptr  |-> S_pre)
   **  ((( &( "n" ) )) # Int  |-> len)
   **  ((( &( "i" ) )) # Int  |-> i)
@@ -185,23 +120,9 @@ forall (S_pre: Z) (len: Z) (l: (@list Z)) (isi: Z) (isstart: Z) (sum: Z) (i: Z) 
 .
 
 Definition p091_is_bored_safety_wit_8 := 
-forall (S_pre: Z) (len: Z) (l: (@list Z)) (isi: Z) (isstart: Z) (sum: Z) (i: Z) ,
-  “ (isi = 1) ” 
-  &&  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) = 32) ” 
-  &&  “ (i < len) ” 
-  &&  “ ((Zlength (l)) = len) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ (problem_91_pre l ) ” 
-  &&  “ forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0)) ” 
-  &&  “ (0 <= i) ” 
-  &&  “ (i <= len) ” 
-  &&  “ (sum = (bored_sum_prefix (i) (l))) ” 
-  &&  “ (isstart = (bored_isstart_prefix (i) (l))) ” 
-  &&  “ (isi = (bored_isi_prefix (i) (l))) ” 
-  &&  “ (0 <= sum) ” 
-  &&  “ (sum <= i) ”
-  &&  (CharArray.full S_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
-  **  ((( &( "chr" ) )) # Int  |-> (Znth i (app (l) ((cons (0) (nil)))) 0))
+forall (S_pre: Z) (len: Z) (l: (@list Z)) (isi: Z) (isstart: Z) (sum: Z) (i: Z) (PreH1 : (isi = 1)) (PreH2 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) = 32)) (PreH3 : (i < len)) (PreH4 : ((Zlength (l)) = len)) (PreH5 : (ascii_range l )) (PreH6 : (problem_91_pre l )) (PreH7 : forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0))) (PreH8 : (0 <= i)) (PreH9 : (i <= len)) (PreH10 : (sum = (bored_sum_prefix (i) (l)))) (PreH11 : (isstart = (bored_isstart_prefix (i) (l)))) (PreH12 : (isi = (bored_isi_prefix (i) (l)))) (PreH13 : (0 <= sum)) (PreH14 : (sum <= i)) ,
+  (CharArray.full S_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
+  **  ((( &( "chr" ) )) # Int  |-> (Znth i (app (l) ((cons (0) ((@nil Z))))) 0))
   **  ((( &( "S" ) )) # Ptr  |-> S_pre)
   **  ((( &( "n" ) )) # Int  |-> len)
   **  ((( &( "i" ) )) # Int  |-> i)
@@ -214,23 +135,9 @@ forall (S_pre: Z) (len: Z) (l: (@list Z)) (isi: Z) (isstart: Z) (sum: Z) (i: Z) 
 .
 
 Definition p091_is_bored_safety_wit_9 := 
-forall (S_pre: Z) (len: Z) (l: (@list Z)) (isi: Z) (isstart: Z) (sum: Z) (i: Z) ,
-  “ (isi = 1) ” 
-  &&  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) = 32) ” 
-  &&  “ (i < len) ” 
-  &&  “ ((Zlength (l)) = len) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ (problem_91_pre l ) ” 
-  &&  “ forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0)) ” 
-  &&  “ (0 <= i) ” 
-  &&  “ (i <= len) ” 
-  &&  “ (sum = (bored_sum_prefix (i) (l))) ” 
-  &&  “ (isstart = (bored_isstart_prefix (i) (l))) ” 
-  &&  “ (isi = (bored_isi_prefix (i) (l))) ” 
-  &&  “ (0 <= sum) ” 
-  &&  “ (sum <= i) ”
-  &&  (CharArray.full S_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
-  **  ((( &( "chr" ) )) # Int  |-> (Znth i (app (l) ((cons (0) (nil)))) 0))
+forall (S_pre: Z) (len: Z) (l: (@list Z)) (isi: Z) (isstart: Z) (sum: Z) (i: Z) (PreH1 : (isi = 1)) (PreH2 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) = 32)) (PreH3 : (i < len)) (PreH4 : ((Zlength (l)) = len)) (PreH5 : (ascii_range l )) (PreH6 : (problem_91_pre l )) (PreH7 : forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0))) (PreH8 : (0 <= i)) (PreH9 : (i <= len)) (PreH10 : (sum = (bored_sum_prefix (i) (l)))) (PreH11 : (isstart = (bored_isstart_prefix (i) (l)))) (PreH12 : (isi = (bored_isi_prefix (i) (l)))) (PreH13 : (0 <= sum)) (PreH14 : (sum <= i)) ,
+  (CharArray.full S_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
+  **  ((( &( "chr" ) )) # Int  |-> (Znth i (app (l) ((cons (0) ((@nil Z))))) 0))
   **  ((( &( "S" ) )) # Ptr  |-> S_pre)
   **  ((( &( "n" ) )) # Int  |-> len)
   **  ((( &( "i" ) )) # Int  |-> i)
@@ -243,51 +150,24 @@ forall (S_pre: Z) (len: Z) (l: (@list Z)) (isi: Z) (isstart: Z) (sum: Z) (i: Z) 
 .
 
 Definition p091_is_bored_safety_wit_10 := 
-forall (S_pre: Z) (len: Z) (l: (@list Z)) (isi: Z) (isstart: Z) (sum: Z) (i: Z) ,
-  “ (isi <> 1) ” 
-  &&  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) = 32) ” 
-  &&  “ (i < len) ” 
-  &&  “ ((Zlength (l)) = len) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ (problem_91_pre l ) ” 
-  &&  “ forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0)) ” 
-  &&  “ (0 <= i) ” 
-  &&  “ (i <= len) ” 
-  &&  “ (sum = (bored_sum_prefix (i) (l))) ” 
-  &&  “ (isstart = (bored_isstart_prefix (i) (l))) ” 
-  &&  “ (isi = (bored_isi_prefix (i) (l))) ” 
-  &&  “ (0 <= sum) ” 
-  &&  “ (sum <= i) ”
-  &&  (CharArray.full S_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
-  **  ((( &( "chr" ) )) # Int  |-> (Znth i (app (l) ((cons (0) (nil)))) 0))
+forall (S_pre: Z) (len: Z) (l: (@list Z)) (isi: Z) (isstart: Z) (sum: Z) (i: Z) (PreH1 : (isi = 1)) (PreH2 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) = 32)) (PreH3 : (i < len)) (PreH4 : ((Zlength (l)) = len)) (PreH5 : (ascii_range l )) (PreH6 : (problem_91_pre l )) (PreH7 : forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0))) (PreH8 : (0 <= i)) (PreH9 : (i <= len)) (PreH10 : (sum = (bored_sum_prefix (i) (l)))) (PreH11 : (isstart = (bored_isstart_prefix (i) (l)))) (PreH12 : (isi = (bored_isi_prefix (i) (l)))) (PreH13 : (0 <= sum)) (PreH14 : (sum <= i)) ,
+  (CharArray.full S_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
+  **  ((( &( "chr" ) )) # Int  |-> (Znth i (app (l) ((cons (0) ((@nil Z))))) 0))
   **  ((( &( "S" ) )) # Ptr  |-> S_pre)
   **  ((( &( "n" ) )) # Int  |-> len)
   **  ((( &( "i" ) )) # Int  |-> i)
-  **  ((( &( "sum" ) )) # Int  |-> sum)
+  **  ((( &( "sum" ) )) # Int  |-> (sum + 1 ))
   **  ((( &( "isstart" ) )) # Int  |-> isstart)
-  **  ((( &( "isi" ) )) # Int  |-> isi)
+  **  ((( &( "isi" ) )) # Int  |-> 0)
 |--
   “ (73 <= INT_MAX) ” 
   &&  “ ((INT_MIN) <= 73) ”
 .
 
 Definition p091_is_bored_safety_wit_11 := 
-forall (S_pre: Z) (len: Z) (l: (@list Z)) (isi: Z) (isstart: Z) (sum: Z) (i: Z) ,
-  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) <> 32) ” 
-  &&  “ (i < len) ” 
-  &&  “ ((Zlength (l)) = len) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ (problem_91_pre l ) ” 
-  &&  “ forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0)) ” 
-  &&  “ (0 <= i) ” 
-  &&  “ (i <= len) ” 
-  &&  “ (sum = (bored_sum_prefix (i) (l))) ” 
-  &&  “ (isstart = (bored_isstart_prefix (i) (l))) ” 
-  &&  “ (isi = (bored_isi_prefix (i) (l))) ” 
-  &&  “ (0 <= sum) ” 
-  &&  “ (sum <= i) ”
-  &&  (CharArray.full S_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
-  **  ((( &( "chr" ) )) # Int  |-> (Znth i (app (l) ((cons (0) (nil)))) 0))
+forall (S_pre: Z) (len: Z) (l: (@list Z)) (isi: Z) (isstart: Z) (sum: Z) (i: Z) (PreH1 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <> 32)) (PreH2 : (i < len)) (PreH3 : ((Zlength (l)) = len)) (PreH4 : (ascii_range l )) (PreH5 : (problem_91_pre l )) (PreH6 : forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0))) (PreH7 : (0 <= i)) (PreH8 : (i <= len)) (PreH9 : (sum = (bored_sum_prefix (i) (l)))) (PreH10 : (isstart = (bored_isstart_prefix (i) (l)))) (PreH11 : (isi = (bored_isi_prefix (i) (l)))) (PreH12 : (0 <= sum)) (PreH13 : (sum <= i)) ,
+  (CharArray.full S_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
+  **  ((( &( "chr" ) )) # Int  |-> (Znth i (app (l) ((cons (0) ((@nil Z))))) 0))
   **  ((( &( "S" ) )) # Ptr  |-> S_pre)
   **  ((( &( "n" ) )) # Int  |-> len)
   **  ((( &( "i" ) )) # Int  |-> i)
@@ -300,23 +180,24 @@ forall (S_pre: Z) (len: Z) (l: (@list Z)) (isi: Z) (isstart: Z) (sum: Z) (i: Z) 
 .
 
 Definition p091_is_bored_safety_wit_12 := 
-forall (S_pre: Z) (len: Z) (l: (@list Z)) (isi: Z) (isstart: Z) (sum: Z) (i: Z) ,
-  “ (isi = 1) ” 
-  &&  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) = 32) ” 
-  &&  “ (i < len) ” 
-  &&  “ ((Zlength (l)) = len) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ (problem_91_pre l ) ” 
-  &&  “ forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0)) ” 
-  &&  “ (0 <= i) ” 
-  &&  “ (i <= len) ” 
-  &&  “ (sum = (bored_sum_prefix (i) (l))) ” 
-  &&  “ (isstart = (bored_isstart_prefix (i) (l))) ” 
-  &&  “ (isi = (bored_isi_prefix (i) (l))) ” 
-  &&  “ (0 <= sum) ” 
-  &&  “ (sum <= i) ”
-  &&  (CharArray.full S_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
-  **  ((( &( "chr" ) )) # Int  |-> (Znth i (app (l) ((cons (0) (nil)))) 0))
+forall (S_pre: Z) (len: Z) (l: (@list Z)) (isi: Z) (isstart: Z) (sum: Z) (i: Z) (PreH1 : (isi <> 1)) (PreH2 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) = 32)) (PreH3 : (i < len)) (PreH4 : ((Zlength (l)) = len)) (PreH5 : (ascii_range l )) (PreH6 : (problem_91_pre l )) (PreH7 : forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0))) (PreH8 : (0 <= i)) (PreH9 : (i <= len)) (PreH10 : (sum = (bored_sum_prefix (i) (l)))) (PreH11 : (isstart = (bored_isstart_prefix (i) (l)))) (PreH12 : (isi = (bored_isi_prefix (i) (l)))) (PreH13 : (0 <= sum)) (PreH14 : (sum <= i)) ,
+  (CharArray.full S_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
+  **  ((( &( "chr" ) )) # Int  |-> (Znth i (app (l) ((cons (0) ((@nil Z))))) 0))
+  **  ((( &( "S" ) )) # Ptr  |-> S_pre)
+  **  ((( &( "n" ) )) # Int  |-> len)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "sum" ) )) # Int  |-> sum)
+  **  ((( &( "isstart" ) )) # Int  |-> isstart)
+  **  ((( &( "isi" ) )) # Int  |-> isi)
+|--
+  “ (73 <= INT_MAX) ” 
+  &&  “ ((INT_MIN) <= 73) ”
+.
+
+Definition p091_is_bored_safety_wit_13 := 
+forall (S_pre: Z) (len: Z) (l: (@list Z)) (isi: Z) (isstart: Z) (sum: Z) (i: Z) (PreH1 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) = 73)) (PreH2 : (isi = 1)) (PreH3 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) = 32)) (PreH4 : (i < len)) (PreH5 : ((Zlength (l)) = len)) (PreH6 : (ascii_range l )) (PreH7 : (problem_91_pre l )) (PreH8 : forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0))) (PreH9 : (0 <= i)) (PreH10 : (i <= len)) (PreH11 : (sum = (bored_sum_prefix (i) (l)))) (PreH12 : (isstart = (bored_isstart_prefix (i) (l)))) (PreH13 : (isi = (bored_isi_prefix (i) (l)))) (PreH14 : (0 <= sum)) (PreH15 : (sum <= i)) ,
+  (CharArray.full S_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
+  **  ((( &( "chr" ) )) # Int  |-> (Znth i (app (l) ((cons (0) ((@nil Z))))) 0))
   **  ((( &( "S" ) )) # Ptr  |-> S_pre)
   **  ((( &( "n" ) )) # Int  |-> len)
   **  ((( &( "i" ) )) # Int  |-> i)
@@ -324,29 +205,13 @@ forall (S_pre: Z) (len: Z) (l: (@list Z)) (isi: Z) (isstart: Z) (sum: Z) (i: Z) 
   **  ((( &( "isstart" ) )) # Int  |-> isstart)
   **  ((( &( "isi" ) )) # Int  |-> 0)
 |--
-  “ (73 <= INT_MAX) ” 
-  &&  “ ((INT_MIN) <= 73) ”
+  “ False ”
 .
 
-Definition p091_is_bored_safety_wit_13 := 
-forall (S_pre: Z) (len: Z) (l: (@list Z)) (isi: Z) (isstart: Z) (sum: Z) (i: Z) ,
-  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) = 73) ” 
-  &&  “ (isi <> 1) ” 
-  &&  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) = 32) ” 
-  &&  “ (i < len) ” 
-  &&  “ ((Zlength (l)) = len) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ (problem_91_pre l ) ” 
-  &&  “ forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0)) ” 
-  &&  “ (0 <= i) ” 
-  &&  “ (i <= len) ” 
-  &&  “ (sum = (bored_sum_prefix (i) (l))) ” 
-  &&  “ (isstart = (bored_isstart_prefix (i) (l))) ” 
-  &&  “ (isi = (bored_isi_prefix (i) (l))) ” 
-  &&  “ (0 <= sum) ” 
-  &&  “ (sum <= i) ”
-  &&  (CharArray.full S_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
-  **  ((( &( "chr" ) )) # Int  |-> (Znth i (app (l) ((cons (0) (nil)))) 0))
+Definition p091_is_bored_safety_wit_14 := 
+forall (S_pre: Z) (len: Z) (l: (@list Z)) (isi: Z) (isstart: Z) (sum: Z) (i: Z) (PreH1 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) = 73)) (PreH2 : (isi <> 1)) (PreH3 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) = 32)) (PreH4 : (i < len)) (PreH5 : ((Zlength (l)) = len)) (PreH6 : (ascii_range l )) (PreH7 : (problem_91_pre l )) (PreH8 : forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0))) (PreH9 : (0 <= i)) (PreH10 : (i <= len)) (PreH11 : (sum = (bored_sum_prefix (i) (l)))) (PreH12 : (isstart = (bored_isstart_prefix (i) (l)))) (PreH13 : (isi = (bored_isi_prefix (i) (l)))) (PreH14 : (0 <= sum)) (PreH15 : (sum <= i)) ,
+  (CharArray.full S_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
+  **  ((( &( "chr" ) )) # Int  |-> (Znth i (app (l) ((cons (0) ((@nil Z))))) 0))
   **  ((( &( "S" ) )) # Ptr  |-> S_pre)
   **  ((( &( "n" ) )) # Int  |-> len)
   **  ((( &( "i" ) )) # Int  |-> i)
@@ -357,53 +222,10 @@ forall (S_pre: Z) (len: Z) (l: (@list Z)) (isi: Z) (isstart: Z) (sum: Z) (i: Z) 
   “ False ”
 .
 
-Definition p091_is_bored_safety_wit_14 := 
-forall (S_pre: Z) (len: Z) (l: (@list Z)) (isi: Z) (isstart: Z) (sum: Z) (i: Z) ,
-  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) = 73) ” 
-  &&  “ (isi = 1) ” 
-  &&  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) = 32) ” 
-  &&  “ (i < len) ” 
-  &&  “ ((Zlength (l)) = len) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ (problem_91_pre l ) ” 
-  &&  “ forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0)) ” 
-  &&  “ (0 <= i) ” 
-  &&  “ (i <= len) ” 
-  &&  “ (sum = (bored_sum_prefix (i) (l))) ” 
-  &&  “ (isstart = (bored_isstart_prefix (i) (l))) ” 
-  &&  “ (isi = (bored_isi_prefix (i) (l))) ” 
-  &&  “ (0 <= sum) ” 
-  &&  “ (sum <= i) ”
-  &&  (CharArray.full S_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
-  **  ((( &( "chr" ) )) # Int  |-> (Znth i (app (l) ((cons (0) (nil)))) 0))
-  **  ((( &( "S" ) )) # Ptr  |-> S_pre)
-  **  ((( &( "n" ) )) # Int  |-> len)
-  **  ((( &( "i" ) )) # Int  |-> i)
-  **  ((( &( "sum" ) )) # Int  |-> (sum + 1 ))
-  **  ((( &( "isstart" ) )) # Int  |-> isstart)
-  **  ((( &( "isi" ) )) # Int  |-> 0)
-|--
-  “ False ”
-.
-
 Definition p091_is_bored_safety_wit_15 := 
-forall (S_pre: Z) (len: Z) (l: (@list Z)) (isi: Z) (isstart: Z) (sum: Z) (i: Z) ,
-  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) = 73) ” 
-  &&  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) <> 32) ” 
-  &&  “ (i < len) ” 
-  &&  “ ((Zlength (l)) = len) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ (problem_91_pre l ) ” 
-  &&  “ forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0)) ” 
-  &&  “ (0 <= i) ” 
-  &&  “ (i <= len) ” 
-  &&  “ (sum = (bored_sum_prefix (i) (l))) ” 
-  &&  “ (isstart = (bored_isstart_prefix (i) (l))) ” 
-  &&  “ (isi = (bored_isi_prefix (i) (l))) ” 
-  &&  “ (0 <= sum) ” 
-  &&  “ (sum <= i) ”
-  &&  (CharArray.full S_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
-  **  ((( &( "chr" ) )) # Int  |-> (Znth i (app (l) ((cons (0) (nil)))) 0))
+forall (S_pre: Z) (len: Z) (l: (@list Z)) (isi: Z) (isstart: Z) (sum: Z) (i: Z) (PreH1 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) = 73)) (PreH2 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <> 32)) (PreH3 : (i < len)) (PreH4 : ((Zlength (l)) = len)) (PreH5 : (ascii_range l )) (PreH6 : (problem_91_pre l )) (PreH7 : forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0))) (PreH8 : (0 <= i)) (PreH9 : (i <= len)) (PreH10 : (sum = (bored_sum_prefix (i) (l)))) (PreH11 : (isstart = (bored_isstart_prefix (i) (l)))) (PreH12 : (isi = (bored_isi_prefix (i) (l)))) (PreH13 : (0 <= sum)) (PreH14 : (sum <= i)) ,
+  (CharArray.full S_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
+  **  ((( &( "chr" ) )) # Int  |-> (Znth i (app (l) ((cons (0) ((@nil Z))))) 0))
   **  ((( &( "S" ) )) # Ptr  |-> S_pre)
   **  ((( &( "n" ) )) # Int  |-> len)
   **  ((( &( "i" ) )) # Int  |-> i)
@@ -416,24 +238,9 @@ forall (S_pre: Z) (len: Z) (l: (@list Z)) (isi: Z) (isstart: Z) (sum: Z) (i: Z) 
 .
 
 Definition p091_is_bored_safety_wit_16 := 
-forall (S_pre: Z) (len: Z) (l: (@list Z)) (isi: Z) (isstart: Z) (sum: Z) (i: Z) ,
-  “ (isstart = 1) ” 
-  &&  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) = 73) ” 
-  &&  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) <> 32) ” 
-  &&  “ (i < len) ” 
-  &&  “ ((Zlength (l)) = len) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ (problem_91_pre l ) ” 
-  &&  “ forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0)) ” 
-  &&  “ (0 <= i) ” 
-  &&  “ (i <= len) ” 
-  &&  “ (sum = (bored_sum_prefix (i) (l))) ” 
-  &&  “ (isstart = (bored_isstart_prefix (i) (l))) ” 
-  &&  “ (isi = (bored_isi_prefix (i) (l))) ” 
-  &&  “ (0 <= sum) ” 
-  &&  “ (sum <= i) ”
-  &&  (CharArray.full S_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
-  **  ((( &( "chr" ) )) # Int  |-> (Znth i (app (l) ((cons (0) (nil)))) 0))
+forall (S_pre: Z) (len: Z) (l: (@list Z)) (isi: Z) (isstart: Z) (sum: Z) (i: Z) (PreH1 : (isstart = 1)) (PreH2 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) = 73)) (PreH3 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <> 32)) (PreH4 : (i < len)) (PreH5 : ((Zlength (l)) = len)) (PreH6 : (ascii_range l )) (PreH7 : (problem_91_pre l )) (PreH8 : forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0))) (PreH9 : (0 <= i)) (PreH10 : (i <= len)) (PreH11 : (sum = (bored_sum_prefix (i) (l)))) (PreH12 : (isstart = (bored_isstart_prefix (i) (l)))) (PreH13 : (isi = (bored_isi_prefix (i) (l)))) (PreH14 : (0 <= sum)) (PreH15 : (sum <= i)) ,
+  (CharArray.full S_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
+  **  ((( &( "chr" ) )) # Int  |-> (Znth i (app (l) ((cons (0) ((@nil Z))))) 0))
   **  ((( &( "S" ) )) # Ptr  |-> S_pre)
   **  ((( &( "n" ) )) # Int  |-> len)
   **  ((( &( "i" ) )) # Int  |-> i)
@@ -446,24 +253,9 @@ forall (S_pre: Z) (len: Z) (l: (@list Z)) (isi: Z) (isstart: Z) (sum: Z) (i: Z) 
 .
 
 Definition p091_is_bored_safety_wit_17 := 
-forall (S_pre: Z) (len: Z) (l: (@list Z)) (isi: Z) (isstart: Z) (sum: Z) (i: Z) ,
-  “ (isstart <> 1) ” 
-  &&  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) = 73) ” 
-  &&  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) <> 32) ” 
-  &&  “ (i < len) ” 
-  &&  “ ((Zlength (l)) = len) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ (problem_91_pre l ) ” 
-  &&  “ forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0)) ” 
-  &&  “ (0 <= i) ” 
-  &&  “ (i <= len) ” 
-  &&  “ (sum = (bored_sum_prefix (i) (l))) ” 
-  &&  “ (isstart = (bored_isstart_prefix (i) (l))) ” 
-  &&  “ (isi = (bored_isi_prefix (i) (l))) ” 
-  &&  “ (0 <= sum) ” 
-  &&  “ (sum <= i) ”
-  &&  (CharArray.full S_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
-  **  ((( &( "chr" ) )) # Int  |-> (Znth i (app (l) ((cons (0) (nil)))) 0))
+forall (S_pre: Z) (len: Z) (l: (@list Z)) (isi: Z) (isstart: Z) (sum: Z) (i: Z) (PreH1 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <> 73)) (PreH2 : (isi <> 1)) (PreH3 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) = 32)) (PreH4 : (i < len)) (PreH5 : ((Zlength (l)) = len)) (PreH6 : (ascii_range l )) (PreH7 : (problem_91_pre l )) (PreH8 : forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0))) (PreH9 : (0 <= i)) (PreH10 : (i <= len)) (PreH11 : (sum = (bored_sum_prefix (i) (l)))) (PreH12 : (isstart = (bored_isstart_prefix (i) (l)))) (PreH13 : (isi = (bored_isi_prefix (i) (l)))) (PreH14 : (0 <= sum)) (PreH15 : (sum <= i)) ,
+  (CharArray.full S_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
+  **  ((( &( "chr" ) )) # Int  |-> (Znth i (app (l) ((cons (0) ((@nil Z))))) 0))
   **  ((( &( "S" ) )) # Ptr  |-> S_pre)
   **  ((( &( "n" ) )) # Int  |-> len)
   **  ((( &( "i" ) )) # Int  |-> i)
@@ -476,24 +268,9 @@ forall (S_pre: Z) (len: Z) (l: (@list Z)) (isi: Z) (isstart: Z) (sum: Z) (i: Z) 
 .
 
 Definition p091_is_bored_safety_wit_18 := 
-forall (S_pre: Z) (len: Z) (l: (@list Z)) (isi: Z) (isstart: Z) (sum: Z) (i: Z) ,
-  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) <> 73) ” 
-  &&  “ (isi <> 1) ” 
-  &&  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) = 32) ” 
-  &&  “ (i < len) ” 
-  &&  “ ((Zlength (l)) = len) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ (problem_91_pre l ) ” 
-  &&  “ forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0)) ” 
-  &&  “ (0 <= i) ” 
-  &&  “ (i <= len) ” 
-  &&  “ (sum = (bored_sum_prefix (i) (l))) ” 
-  &&  “ (isstart = (bored_isstart_prefix (i) (l))) ” 
-  &&  “ (isi = (bored_isi_prefix (i) (l))) ” 
-  &&  “ (0 <= sum) ” 
-  &&  “ (sum <= i) ”
-  &&  (CharArray.full S_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
-  **  ((( &( "chr" ) )) # Int  |-> (Znth i (app (l) ((cons (0) (nil)))) 0))
+forall (S_pre: Z) (len: Z) (l: (@list Z)) (isi: Z) (isstart: Z) (sum: Z) (i: Z) (PreH1 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <> 73)) (PreH2 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <> 32)) (PreH3 : (i < len)) (PreH4 : ((Zlength (l)) = len)) (PreH5 : (ascii_range l )) (PreH6 : (problem_91_pre l )) (PreH7 : forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0))) (PreH8 : (0 <= i)) (PreH9 : (i <= len)) (PreH10 : (sum = (bored_sum_prefix (i) (l)))) (PreH11 : (isstart = (bored_isstart_prefix (i) (l)))) (PreH12 : (isi = (bored_isi_prefix (i) (l)))) (PreH13 : (0 <= sum)) (PreH14 : (sum <= i)) ,
+  (CharArray.full S_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
+  **  ((( &( "chr" ) )) # Int  |-> (Znth i (app (l) ((cons (0) ((@nil Z))))) 0))
   **  ((( &( "S" ) )) # Ptr  |-> S_pre)
   **  ((( &( "n" ) )) # Int  |-> len)
   **  ((( &( "i" ) )) # Int  |-> i)
@@ -506,23 +283,24 @@ forall (S_pre: Z) (len: Z) (l: (@list Z)) (isi: Z) (isstart: Z) (sum: Z) (i: Z) 
 .
 
 Definition p091_is_bored_safety_wit_19 := 
-forall (S_pre: Z) (len: Z) (l: (@list Z)) (isi: Z) (isstart: Z) (sum: Z) (i: Z) ,
-  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) <> 73) ” 
-  &&  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) <> 32) ” 
-  &&  “ (i < len) ” 
-  &&  “ ((Zlength (l)) = len) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ (problem_91_pre l ) ” 
-  &&  “ forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0)) ” 
-  &&  “ (0 <= i) ” 
-  &&  “ (i <= len) ” 
-  &&  “ (sum = (bored_sum_prefix (i) (l))) ” 
-  &&  “ (isstart = (bored_isstart_prefix (i) (l))) ” 
-  &&  “ (isi = (bored_isi_prefix (i) (l))) ” 
-  &&  “ (0 <= sum) ” 
-  &&  “ (sum <= i) ”
-  &&  (CharArray.full S_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
-  **  ((( &( "chr" ) )) # Int  |-> (Znth i (app (l) ((cons (0) (nil)))) 0))
+forall (S_pre: Z) (len: Z) (l: (@list Z)) (isi: Z) (isstart: Z) (sum: Z) (i: Z) (PreH1 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <> 73)) (PreH2 : (isi = 1)) (PreH3 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) = 32)) (PreH4 : (i < len)) (PreH5 : ((Zlength (l)) = len)) (PreH6 : (ascii_range l )) (PreH7 : (problem_91_pre l )) (PreH8 : forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0))) (PreH9 : (0 <= i)) (PreH10 : (i <= len)) (PreH11 : (sum = (bored_sum_prefix (i) (l)))) (PreH12 : (isstart = (bored_isstart_prefix (i) (l)))) (PreH13 : (isi = (bored_isi_prefix (i) (l)))) (PreH14 : (0 <= sum)) (PreH15 : (sum <= i)) ,
+  (CharArray.full S_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
+  **  ((( &( "chr" ) )) # Int  |-> (Znth i (app (l) ((cons (0) ((@nil Z))))) 0))
+  **  ((( &( "S" ) )) # Ptr  |-> S_pre)
+  **  ((( &( "n" ) )) # Int  |-> len)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "sum" ) )) # Int  |-> (sum + 1 ))
+  **  ((( &( "isstart" ) )) # Int  |-> isstart)
+  **  ((( &( "isi" ) )) # Int  |-> 0)
+|--
+  “ (0 <= INT_MAX) ” 
+  &&  “ ((INT_MIN) <= 0) ”
+.
+
+Definition p091_is_bored_safety_wit_20 := 
+forall (S_pre: Z) (len: Z) (l: (@list Z)) (isi: Z) (isstart: Z) (sum: Z) (i: Z) (PreH1 : (isstart <> 1)) (PreH2 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) = 73)) (PreH3 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <> 32)) (PreH4 : (i < len)) (PreH5 : ((Zlength (l)) = len)) (PreH6 : (ascii_range l )) (PreH7 : (problem_91_pre l )) (PreH8 : forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0))) (PreH9 : (0 <= i)) (PreH10 : (i <= len)) (PreH11 : (sum = (bored_sum_prefix (i) (l)))) (PreH12 : (isstart = (bored_isstart_prefix (i) (l)))) (PreH13 : (isi = (bored_isi_prefix (i) (l)))) (PreH14 : (0 <= sum)) (PreH15 : (sum <= i)) ,
+  (CharArray.full S_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
+  **  ((( &( "chr" ) )) # Int  |-> (Znth i (app (l) ((cons (0) ((@nil Z))))) 0))
   **  ((( &( "S" ) )) # Ptr  |-> S_pre)
   **  ((( &( "n" ) )) # Int  |-> len)
   **  ((( &( "i" ) )) # Int  |-> i)
@@ -534,84 +312,25 @@ forall (S_pre: Z) (len: Z) (l: (@list Z)) (isi: Z) (isstart: Z) (sum: Z) (i: Z) 
   &&  “ ((INT_MIN) <= 0) ”
 .
 
-Definition p091_is_bored_safety_wit_20 := 
-forall (S_pre: Z) (len: Z) (l: (@list Z)) (isi: Z) (isstart: Z) (sum: Z) (i: Z) ,
-  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) <> 73) ” 
-  &&  “ (isi = 1) ” 
-  &&  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) = 32) ” 
-  &&  “ (i < len) ” 
-  &&  “ ((Zlength (l)) = len) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ (problem_91_pre l ) ” 
-  &&  “ forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0)) ” 
-  &&  “ (0 <= i) ” 
-  &&  “ (i <= len) ” 
-  &&  “ (sum = (bored_sum_prefix (i) (l))) ” 
-  &&  “ (isstart = (bored_isstart_prefix (i) (l))) ” 
-  &&  “ (isi = (bored_isi_prefix (i) (l))) ” 
-  &&  “ (0 <= sum) ” 
-  &&  “ (sum <= i) ”
-  &&  (CharArray.full S_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
-  **  ((( &( "chr" ) )) # Int  |-> (Znth i (app (l) ((cons (0) (nil)))) 0))
-  **  ((( &( "S" ) )) # Ptr  |-> S_pre)
-  **  ((( &( "n" ) )) # Int  |-> len)
-  **  ((( &( "i" ) )) # Int  |-> i)
-  **  ((( &( "sum" ) )) # Int  |-> (sum + 1 ))
-  **  ((( &( "isstart" ) )) # Int  |-> isstart)
-  **  ((( &( "isi" ) )) # Int  |-> 0)
-|--
-  “ (0 <= INT_MAX) ” 
-  &&  “ ((INT_MIN) <= 0) ”
-.
-
 Definition p091_is_bored_safety_wit_21 := 
-forall (S_pre: Z) (len: Z) (l: (@list Z)) (isi: Z) (isstart: Z) (sum: Z) (i: Z) ,
-  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) <> 73) ” 
-  &&  “ (isi = 1) ” 
-  &&  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) = 32) ” 
-  &&  “ (i < len) ” 
-  &&  “ ((Zlength (l)) = len) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ (problem_91_pre l ) ” 
-  &&  “ forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0)) ” 
-  &&  “ (0 <= i) ” 
-  &&  “ (i <= len) ” 
-  &&  “ (sum = (bored_sum_prefix (i) (l))) ” 
-  &&  “ (isstart = (bored_isstart_prefix (i) (l))) ” 
-  &&  “ (isi = (bored_isi_prefix (i) (l))) ” 
-  &&  “ (0 <= sum) ” 
-  &&  “ (sum <= i) ”
-  &&  (CharArray.full S_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
-  **  ((( &( "chr" ) )) # Int  |-> (Znth i (app (l) ((cons (0) (nil)))) 0))
+forall (S_pre: Z) (len: Z) (l: (@list Z)) (isi: Z) (isstart: Z) (sum: Z) (i: Z) (PreH1 : (isstart = 1)) (PreH2 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) = 73)) (PreH3 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <> 32)) (PreH4 : (i < len)) (PreH5 : ((Zlength (l)) = len)) (PreH6 : (ascii_range l )) (PreH7 : (problem_91_pre l )) (PreH8 : forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0))) (PreH9 : (0 <= i)) (PreH10 : (i <= len)) (PreH11 : (sum = (bored_sum_prefix (i) (l)))) (PreH12 : (isstart = (bored_isstart_prefix (i) (l)))) (PreH13 : (isi = (bored_isi_prefix (i) (l)))) (PreH14 : (0 <= sum)) (PreH15 : (sum <= i)) ,
+  (CharArray.full S_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
+  **  ((( &( "chr" ) )) # Int  |-> (Znth i (app (l) ((cons (0) ((@nil Z))))) 0))
   **  ((( &( "S" ) )) # Ptr  |-> S_pre)
   **  ((( &( "n" ) )) # Int  |-> len)
   **  ((( &( "i" ) )) # Int  |-> i)
-  **  ((( &( "sum" ) )) # Int  |-> (sum + 1 ))
+  **  ((( &( "sum" ) )) # Int  |-> sum)
   **  ((( &( "isstart" ) )) # Int  |-> isstart)
-  **  ((( &( "isi" ) )) # Int  |-> 0)
+  **  ((( &( "isi" ) )) # Int  |-> 1)
 |--
   “ (32 <= INT_MAX) ” 
   &&  “ ((INT_MIN) <= 32) ”
 .
 
 Definition p091_is_bored_safety_wit_22 := 
-forall (S_pre: Z) (len: Z) (l: (@list Z)) (isi: Z) (isstart: Z) (sum: Z) (i: Z) ,
-  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) <> 73) ” 
-  &&  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) <> 32) ” 
-  &&  “ (i < len) ” 
-  &&  “ ((Zlength (l)) = len) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ (problem_91_pre l ) ” 
-  &&  “ forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0)) ” 
-  &&  “ (0 <= i) ” 
-  &&  “ (i <= len) ” 
-  &&  “ (sum = (bored_sum_prefix (i) (l))) ” 
-  &&  “ (isstart = (bored_isstart_prefix (i) (l))) ” 
-  &&  “ (isi = (bored_isi_prefix (i) (l))) ” 
-  &&  “ (0 <= sum) ” 
-  &&  “ (sum <= i) ”
-  &&  (CharArray.full S_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
-  **  ((( &( "chr" ) )) # Int  |-> (Znth i (app (l) ((cons (0) (nil)))) 0))
+forall (S_pre: Z) (len: Z) (l: (@list Z)) (isi: Z) (isstart: Z) (sum: Z) (i: Z) (PreH1 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <> 73)) (PreH2 : (isi <> 1)) (PreH3 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) = 32)) (PreH4 : (i < len)) (PreH5 : ((Zlength (l)) = len)) (PreH6 : (ascii_range l )) (PreH7 : (problem_91_pre l )) (PreH8 : forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0))) (PreH9 : (0 <= i)) (PreH10 : (i <= len)) (PreH11 : (sum = (bored_sum_prefix (i) (l)))) (PreH12 : (isstart = (bored_isstart_prefix (i) (l)))) (PreH13 : (isi = (bored_isi_prefix (i) (l)))) (PreH14 : (0 <= sum)) (PreH15 : (sum <= i)) ,
+  (CharArray.full S_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
+  **  ((( &( "chr" ) )) # Int  |-> (Znth i (app (l) ((cons (0) ((@nil Z))))) 0))
   **  ((( &( "S" ) )) # Ptr  |-> S_pre)
   **  ((( &( "n" ) )) # Int  |-> len)
   **  ((( &( "i" ) )) # Int  |-> i)
@@ -624,24 +343,9 @@ forall (S_pre: Z) (len: Z) (l: (@list Z)) (isi: Z) (isstart: Z) (sum: Z) (i: Z) 
 .
 
 Definition p091_is_bored_safety_wit_23 := 
-forall (S_pre: Z) (len: Z) (l: (@list Z)) (isi: Z) (isstart: Z) (sum: Z) (i: Z) ,
-  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) <> 73) ” 
-  &&  “ (isi <> 1) ” 
-  &&  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) = 32) ” 
-  &&  “ (i < len) ” 
-  &&  “ ((Zlength (l)) = len) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ (problem_91_pre l ) ” 
-  &&  “ forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0)) ” 
-  &&  “ (0 <= i) ” 
-  &&  “ (i <= len) ” 
-  &&  “ (sum = (bored_sum_prefix (i) (l))) ” 
-  &&  “ (isstart = (bored_isstart_prefix (i) (l))) ” 
-  &&  “ (isi = (bored_isi_prefix (i) (l))) ” 
-  &&  “ (0 <= sum) ” 
-  &&  “ (sum <= i) ”
-  &&  (CharArray.full S_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
-  **  ((( &( "chr" ) )) # Int  |-> (Znth i (app (l) ((cons (0) (nil)))) 0))
+forall (S_pre: Z) (len: Z) (l: (@list Z)) (isi: Z) (isstart: Z) (sum: Z) (i: Z) (PreH1 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <> 73)) (PreH2 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <> 32)) (PreH3 : (i < len)) (PreH4 : ((Zlength (l)) = len)) (PreH5 : (ascii_range l )) (PreH6 : (problem_91_pre l )) (PreH7 : forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0))) (PreH8 : (0 <= i)) (PreH9 : (i <= len)) (PreH10 : (sum = (bored_sum_prefix (i) (l)))) (PreH11 : (isstart = (bored_isstart_prefix (i) (l)))) (PreH12 : (isi = (bored_isi_prefix (i) (l)))) (PreH13 : (0 <= sum)) (PreH14 : (sum <= i)) ,
+  (CharArray.full S_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
+  **  ((( &( "chr" ) )) # Int  |-> (Znth i (app (l) ((cons (0) ((@nil Z))))) 0))
   **  ((( &( "S" ) )) # Ptr  |-> S_pre)
   **  ((( &( "n" ) )) # Int  |-> len)
   **  ((( &( "i" ) )) # Int  |-> i)
@@ -654,28 +358,13 @@ forall (S_pre: Z) (len: Z) (l: (@list Z)) (isi: Z) (isstart: Z) (sum: Z) (i: Z) 
 .
 
 Definition p091_is_bored_safety_wit_24 := 
-forall (S_pre: Z) (len: Z) (l: (@list Z)) (isi: Z) (isstart: Z) (sum: Z) (i: Z) ,
-  “ (isstart <> 1) ” 
-  &&  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) = 73) ” 
-  &&  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) <> 32) ” 
-  &&  “ (i < len) ” 
-  &&  “ ((Zlength (l)) = len) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ (problem_91_pre l ) ” 
-  &&  “ forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0)) ” 
-  &&  “ (0 <= i) ” 
-  &&  “ (i <= len) ” 
-  &&  “ (sum = (bored_sum_prefix (i) (l))) ” 
-  &&  “ (isstart = (bored_isstart_prefix (i) (l))) ” 
-  &&  “ (isi = (bored_isi_prefix (i) (l))) ” 
-  &&  “ (0 <= sum) ” 
-  &&  “ (sum <= i) ”
-  &&  (CharArray.full S_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
-  **  ((( &( "chr" ) )) # Int  |-> (Znth i (app (l) ((cons (0) (nil)))) 0))
+forall (S_pre: Z) (len: Z) (l: (@list Z)) (isi: Z) (isstart: Z) (sum: Z) (i: Z) (PreH1 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <> 73)) (PreH2 : (isi = 1)) (PreH3 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) = 32)) (PreH4 : (i < len)) (PreH5 : ((Zlength (l)) = len)) (PreH6 : (ascii_range l )) (PreH7 : (problem_91_pre l )) (PreH8 : forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0))) (PreH9 : (0 <= i)) (PreH10 : (i <= len)) (PreH11 : (sum = (bored_sum_prefix (i) (l)))) (PreH12 : (isstart = (bored_isstart_prefix (i) (l)))) (PreH13 : (isi = (bored_isi_prefix (i) (l)))) (PreH14 : (0 <= sum)) (PreH15 : (sum <= i)) ,
+  (CharArray.full S_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
+  **  ((( &( "chr" ) )) # Int  |-> (Znth i (app (l) ((cons (0) ((@nil Z))))) 0))
   **  ((( &( "S" ) )) # Ptr  |-> S_pre)
   **  ((( &( "n" ) )) # Int  |-> len)
   **  ((( &( "i" ) )) # Int  |-> i)
-  **  ((( &( "sum" ) )) # Int  |-> sum)
+  **  ((( &( "sum" ) )) # Int  |-> (sum + 1 ))
   **  ((( &( "isstart" ) )) # Int  |-> isstart)
   **  ((( &( "isi" ) )) # Int  |-> 0)
 |--
@@ -684,24 +373,24 @@ forall (S_pre: Z) (len: Z) (l: (@list Z)) (isi: Z) (isstart: Z) (sum: Z) (i: Z) 
 .
 
 Definition p091_is_bored_safety_wit_25 := 
-forall (S_pre: Z) (len: Z) (l: (@list Z)) (isi: Z) (isstart: Z) (sum: Z) (i: Z) ,
-  “ (isstart = 1) ” 
-  &&  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) = 73) ” 
-  &&  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) <> 32) ” 
-  &&  “ (i < len) ” 
-  &&  “ ((Zlength (l)) = len) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ (problem_91_pre l ) ” 
-  &&  “ forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0)) ” 
-  &&  “ (0 <= i) ” 
-  &&  “ (i <= len) ” 
-  &&  “ (sum = (bored_sum_prefix (i) (l))) ” 
-  &&  “ (isstart = (bored_isstart_prefix (i) (l))) ” 
-  &&  “ (isi = (bored_isi_prefix (i) (l))) ” 
-  &&  “ (0 <= sum) ” 
-  &&  “ (sum <= i) ”
-  &&  (CharArray.full S_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
-  **  ((( &( "chr" ) )) # Int  |-> (Znth i (app (l) ((cons (0) (nil)))) 0))
+forall (S_pre: Z) (len: Z) (l: (@list Z)) (isi: Z) (isstart: Z) (sum: Z) (i: Z) (PreH1 : (isstart <> 1)) (PreH2 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) = 73)) (PreH3 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <> 32)) (PreH4 : (i < len)) (PreH5 : ((Zlength (l)) = len)) (PreH6 : (ascii_range l )) (PreH7 : (problem_91_pre l )) (PreH8 : forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0))) (PreH9 : (0 <= i)) (PreH10 : (i <= len)) (PreH11 : (sum = (bored_sum_prefix (i) (l)))) (PreH12 : (isstart = (bored_isstart_prefix (i) (l)))) (PreH13 : (isi = (bored_isi_prefix (i) (l)))) (PreH14 : (0 <= sum)) (PreH15 : (sum <= i)) ,
+  (CharArray.full S_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
+  **  ((( &( "chr" ) )) # Int  |-> (Znth i (app (l) ((cons (0) ((@nil Z))))) 0))
+  **  ((( &( "S" ) )) # Ptr  |-> S_pre)
+  **  ((( &( "n" ) )) # Int  |-> len)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "sum" ) )) # Int  |-> sum)
+  **  ((( &( "isstart" ) )) # Int  |-> isstart)
+  **  ((( &( "isi" ) )) # Int  |-> 0)
+|--
+  “ (32 <= INT_MAX) ” 
+  &&  “ ((INT_MIN) <= 32) ”
+.
+
+Definition p091_is_bored_safety_wit_26 := 
+forall (S_pre: Z) (len: Z) (l: (@list Z)) (isi: Z) (isstart: Z) (sum: Z) (i: Z) (PreH1 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) = 32)) (PreH2 : (isstart = 1)) (PreH3 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) = 73)) (PreH4 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <> 32)) (PreH5 : (i < len)) (PreH6 : ((Zlength (l)) = len)) (PreH7 : (ascii_range l )) (PreH8 : (problem_91_pre l )) (PreH9 : forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0))) (PreH10 : (0 <= i)) (PreH11 : (i <= len)) (PreH12 : (sum = (bored_sum_prefix (i) (l)))) (PreH13 : (isstart = (bored_isstart_prefix (i) (l)))) (PreH14 : (isi = (bored_isi_prefix (i) (l)))) (PreH15 : (0 <= sum)) (PreH16 : (sum <= i)) ,
+  (CharArray.full S_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
+  **  ((( &( "chr" ) )) # Int  |-> (Znth i (app (l) ((cons (0) ((@nil Z))))) 0))
   **  ((( &( "S" ) )) # Ptr  |-> S_pre)
   **  ((( &( "n" ) )) # Int  |-> len)
   **  ((( &( "i" ) )) # Int  |-> i)
@@ -709,59 +398,13 @@ forall (S_pre: Z) (len: Z) (l: (@list Z)) (isi: Z) (isstart: Z) (sum: Z) (i: Z) 
   **  ((( &( "isstart" ) )) # Int  |-> isstart)
   **  ((( &( "isi" ) )) # Int  |-> 1)
 |--
-  “ (32 <= INT_MAX) ” 
-  &&  “ ((INT_MIN) <= 32) ”
-.
-
-Definition p091_is_bored_safety_wit_26 := 
-forall (S_pre: Z) (len: Z) (l: (@list Z)) (isi: Z) (isstart: Z) (sum: Z) (i: Z) ,
-  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) <> 32) ” 
-  &&  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) <> 73) ” 
-  &&  “ (isi = 1) ” 
-  &&  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) = 32) ” 
-  &&  “ (i < len) ” 
-  &&  “ ((Zlength (l)) = len) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ (problem_91_pre l ) ” 
-  &&  “ forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0)) ” 
-  &&  “ (0 <= i) ” 
-  &&  “ (i <= len) ” 
-  &&  “ (sum = (bored_sum_prefix (i) (l))) ” 
-  &&  “ (isstart = (bored_isstart_prefix (i) (l))) ” 
-  &&  “ (isi = (bored_isi_prefix (i) (l))) ” 
-  &&  “ (0 <= sum) ” 
-  &&  “ (sum <= i) ”
-  &&  (CharArray.full S_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
-  **  ((( &( "chr" ) )) # Int  |-> (Znth i (app (l) ((cons (0) (nil)))) 0))
-  **  ((( &( "S" ) )) # Ptr  |-> S_pre)
-  **  ((( &( "n" ) )) # Int  |-> len)
-  **  ((( &( "i" ) )) # Int  |-> i)
-  **  ((( &( "sum" ) )) # Int  |-> (sum + 1 ))
-  **  ((( &( "isstart" ) )) # Int  |-> isstart)
-  **  ((( &( "isi" ) )) # Int  |-> 0)
-|--
   “ False ”
 .
 
 Definition p091_is_bored_safety_wit_27 := 
-forall (S_pre: Z) (len: Z) (l: (@list Z)) (isi: Z) (isstart: Z) (sum: Z) (i: Z) ,
-  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) = 32) ” 
-  &&  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) <> 73) ” 
-  &&  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) <> 32) ” 
-  &&  “ (i < len) ” 
-  &&  “ ((Zlength (l)) = len) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ (problem_91_pre l ) ” 
-  &&  “ forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0)) ” 
-  &&  “ (0 <= i) ” 
-  &&  “ (i <= len) ” 
-  &&  “ (sum = (bored_sum_prefix (i) (l))) ” 
-  &&  “ (isstart = (bored_isstart_prefix (i) (l))) ” 
-  &&  “ (isi = (bored_isi_prefix (i) (l))) ” 
-  &&  “ (0 <= sum) ” 
-  &&  “ (sum <= i) ”
-  &&  (CharArray.full S_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
-  **  ((( &( "chr" ) )) # Int  |-> (Znth i (app (l) ((cons (0) (nil)))) 0))
+forall (S_pre: Z) (len: Z) (l: (@list Z)) (isi: Z) (isstart: Z) (sum: Z) (i: Z) (PreH1 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <> 32)) (PreH2 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <> 73)) (PreH3 : (isi <> 1)) (PreH4 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) = 32)) (PreH5 : (i < len)) (PreH6 : ((Zlength (l)) = len)) (PreH7 : (ascii_range l )) (PreH8 : (problem_91_pre l )) (PreH9 : forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0))) (PreH10 : (0 <= i)) (PreH11 : (i <= len)) (PreH12 : (sum = (bored_sum_prefix (i) (l)))) (PreH13 : (isstart = (bored_isstart_prefix (i) (l)))) (PreH14 : (isi = (bored_isi_prefix (i) (l)))) (PreH15 : (0 <= sum)) (PreH16 : (sum <= i)) ,
+  (CharArray.full S_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
+  **  ((( &( "chr" ) )) # Int  |-> (Znth i (app (l) ((cons (0) ((@nil Z))))) 0))
   **  ((( &( "S" ) )) # Ptr  |-> S_pre)
   **  ((( &( "n" ) )) # Int  |-> len)
   **  ((( &( "i" ) )) # Int  |-> i)
@@ -773,25 +416,9 @@ forall (S_pre: Z) (len: Z) (l: (@list Z)) (isi: Z) (isstart: Z) (sum: Z) (i: Z) 
 .
 
 Definition p091_is_bored_safety_wit_28 := 
-forall (S_pre: Z) (len: Z) (l: (@list Z)) (isi: Z) (isstart: Z) (sum: Z) (i: Z) ,
-  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) <> 32) ” 
-  &&  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) <> 73) ” 
-  &&  “ (isi <> 1) ” 
-  &&  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) = 32) ” 
-  &&  “ (i < len) ” 
-  &&  “ ((Zlength (l)) = len) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ (problem_91_pre l ) ” 
-  &&  “ forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0)) ” 
-  &&  “ (0 <= i) ” 
-  &&  “ (i <= len) ” 
-  &&  “ (sum = (bored_sum_prefix (i) (l))) ” 
-  &&  “ (isstart = (bored_isstart_prefix (i) (l))) ” 
-  &&  “ (isi = (bored_isi_prefix (i) (l))) ” 
-  &&  “ (0 <= sum) ” 
-  &&  “ (sum <= i) ”
-  &&  (CharArray.full S_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
-  **  ((( &( "chr" ) )) # Int  |-> (Znth i (app (l) ((cons (0) (nil)))) 0))
+forall (S_pre: Z) (len: Z) (l: (@list Z)) (isi: Z) (isstart: Z) (sum: Z) (i: Z) (PreH1 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) = 32)) (PreH2 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <> 73)) (PreH3 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <> 32)) (PreH4 : (i < len)) (PreH5 : ((Zlength (l)) = len)) (PreH6 : (ascii_range l )) (PreH7 : (problem_91_pre l )) (PreH8 : forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0))) (PreH9 : (0 <= i)) (PreH10 : (i <= len)) (PreH11 : (sum = (bored_sum_prefix (i) (l)))) (PreH12 : (isstart = (bored_isstart_prefix (i) (l)))) (PreH13 : (isi = (bored_isi_prefix (i) (l)))) (PreH14 : (0 <= sum)) (PreH15 : (sum <= i)) ,
+  (CharArray.full S_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
+  **  ((( &( "chr" ) )) # Int  |-> (Znth i (app (l) ((cons (0) ((@nil Z))))) 0))
   **  ((( &( "S" ) )) # Ptr  |-> S_pre)
   **  ((( &( "n" ) )) # Int  |-> len)
   **  ((( &( "i" ) )) # Int  |-> i)
@@ -803,25 +430,23 @@ forall (S_pre: Z) (len: Z) (l: (@list Z)) (isi: Z) (isstart: Z) (sum: Z) (i: Z) 
 .
 
 Definition p091_is_bored_safety_wit_29 := 
-forall (S_pre: Z) (len: Z) (l: (@list Z)) (isi: Z) (isstart: Z) (sum: Z) (i: Z) ,
-  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) = 32) ” 
-  &&  “ (isstart <> 1) ” 
-  &&  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) = 73) ” 
-  &&  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) <> 32) ” 
-  &&  “ (i < len) ” 
-  &&  “ ((Zlength (l)) = len) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ (problem_91_pre l ) ” 
-  &&  “ forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0)) ” 
-  &&  “ (0 <= i) ” 
-  &&  “ (i <= len) ” 
-  &&  “ (sum = (bored_sum_prefix (i) (l))) ” 
-  &&  “ (isstart = (bored_isstart_prefix (i) (l))) ” 
-  &&  “ (isi = (bored_isi_prefix (i) (l))) ” 
-  &&  “ (0 <= sum) ” 
-  &&  “ (sum <= i) ”
-  &&  (CharArray.full S_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
-  **  ((( &( "chr" ) )) # Int  |-> (Znth i (app (l) ((cons (0) (nil)))) 0))
+forall (S_pre: Z) (len: Z) (l: (@list Z)) (isi: Z) (isstart: Z) (sum: Z) (i: Z) (PreH1 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <> 32)) (PreH2 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <> 73)) (PreH3 : (isi = 1)) (PreH4 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) = 32)) (PreH5 : (i < len)) (PreH6 : ((Zlength (l)) = len)) (PreH7 : (ascii_range l )) (PreH8 : (problem_91_pre l )) (PreH9 : forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0))) (PreH10 : (0 <= i)) (PreH11 : (i <= len)) (PreH12 : (sum = (bored_sum_prefix (i) (l)))) (PreH13 : (isstart = (bored_isstart_prefix (i) (l)))) (PreH14 : (isi = (bored_isi_prefix (i) (l)))) (PreH15 : (0 <= sum)) (PreH16 : (sum <= i)) ,
+  (CharArray.full S_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
+  **  ((( &( "chr" ) )) # Int  |-> (Znth i (app (l) ((cons (0) ((@nil Z))))) 0))
+  **  ((( &( "S" ) )) # Ptr  |-> S_pre)
+  **  ((( &( "n" ) )) # Int  |-> len)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "sum" ) )) # Int  |-> (sum + 1 ))
+  **  ((( &( "isstart" ) )) # Int  |-> isstart)
+  **  ((( &( "isi" ) )) # Int  |-> 0)
+|--
+  “ False ”
+.
+
+Definition p091_is_bored_safety_wit_30 := 
+forall (S_pre: Z) (len: Z) (l: (@list Z)) (isi: Z) (isstart: Z) (sum: Z) (i: Z) (PreH1 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) = 32)) (PreH2 : (isstart <> 1)) (PreH3 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) = 73)) (PreH4 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <> 32)) (PreH5 : (i < len)) (PreH6 : ((Zlength (l)) = len)) (PreH7 : (ascii_range l )) (PreH8 : (problem_91_pre l )) (PreH9 : forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0))) (PreH10 : (0 <= i)) (PreH11 : (i <= len)) (PreH12 : (sum = (bored_sum_prefix (i) (l)))) (PreH13 : (isstart = (bored_isstart_prefix (i) (l)))) (PreH14 : (isi = (bored_isi_prefix (i) (l)))) (PreH15 : (0 <= sum)) (PreH16 : (sum <= i)) ,
+  (CharArray.full S_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
+  **  ((( &( "chr" ) )) # Int  |-> (Znth i (app (l) ((cons (0) ((@nil Z))))) 0))
   **  ((( &( "S" ) )) # Ptr  |-> S_pre)
   **  ((( &( "n" ) )) # Int  |-> len)
   **  ((( &( "i" ) )) # Int  |-> i)
@@ -832,56 +457,10 @@ forall (S_pre: Z) (len: Z) (l: (@list Z)) (isi: Z) (isstart: Z) (sum: Z) (i: Z) 
   “ False ”
 .
 
-Definition p091_is_bored_safety_wit_30 := 
-forall (S_pre: Z) (len: Z) (l: (@list Z)) (isi: Z) (isstart: Z) (sum: Z) (i: Z) ,
-  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) = 32) ” 
-  &&  “ (isstart = 1) ” 
-  &&  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) = 73) ” 
-  &&  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) <> 32) ” 
-  &&  “ (i < len) ” 
-  &&  “ ((Zlength (l)) = len) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ (problem_91_pre l ) ” 
-  &&  “ forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0)) ” 
-  &&  “ (0 <= i) ” 
-  &&  “ (i <= len) ” 
-  &&  “ (sum = (bored_sum_prefix (i) (l))) ” 
-  &&  “ (isstart = (bored_isstart_prefix (i) (l))) ” 
-  &&  “ (isi = (bored_isi_prefix (i) (l))) ” 
-  &&  “ (0 <= sum) ” 
-  &&  “ (sum <= i) ”
-  &&  (CharArray.full S_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
-  **  ((( &( "chr" ) )) # Int  |-> (Znth i (app (l) ((cons (0) (nil)))) 0))
-  **  ((( &( "S" ) )) # Ptr  |-> S_pre)
-  **  ((( &( "n" ) )) # Int  |-> len)
-  **  ((( &( "i" ) )) # Int  |-> i)
-  **  ((( &( "sum" ) )) # Int  |-> sum)
-  **  ((( &( "isstart" ) )) # Int  |-> isstart)
-  **  ((( &( "isi" ) )) # Int  |-> 1)
-|--
-  “ False ”
-.
-
 Definition p091_is_bored_safety_wit_31 := 
-forall (S_pre: Z) (len: Z) (l: (@list Z)) (isi: Z) (isstart: Z) (sum: Z) (i: Z) ,
-  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) <> 32) ” 
-  &&  “ (isstart = 1) ” 
-  &&  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) = 73) ” 
-  &&  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) <> 32) ” 
-  &&  “ (i < len) ” 
-  &&  “ ((Zlength (l)) = len) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ (problem_91_pre l ) ” 
-  &&  “ forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0)) ” 
-  &&  “ (0 <= i) ” 
-  &&  “ (i <= len) ” 
-  &&  “ (sum = (bored_sum_prefix (i) (l))) ” 
-  &&  “ (isstart = (bored_isstart_prefix (i) (l))) ” 
-  &&  “ (isi = (bored_isi_prefix (i) (l))) ” 
-  &&  “ (0 <= sum) ” 
-  &&  “ (sum <= i) ”
-  &&  (CharArray.full S_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
-  **  ((( &( "chr" ) )) # Int  |-> (Znth i (app (l) ((cons (0) (nil)))) 0))
+forall (S_pre: Z) (len: Z) (l: (@list Z)) (isi: Z) (isstart: Z) (sum: Z) (i: Z) (PreH1 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <> 32)) (PreH2 : (isstart = 1)) (PreH3 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) = 73)) (PreH4 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <> 32)) (PreH5 : (i < len)) (PreH6 : ((Zlength (l)) = len)) (PreH7 : (ascii_range l )) (PreH8 : (problem_91_pre l )) (PreH9 : forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0))) (PreH10 : (0 <= i)) (PreH11 : (i <= len)) (PreH12 : (sum = (bored_sum_prefix (i) (l)))) (PreH13 : (isstart = (bored_isstart_prefix (i) (l)))) (PreH14 : (isi = (bored_isi_prefix (i) (l)))) (PreH15 : (0 <= sum)) (PreH16 : (sum <= i)) ,
+  (CharArray.full S_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
+  **  ((( &( "chr" ) )) # Int  |-> (Znth i (app (l) ((cons (0) ((@nil Z))))) 0))
   **  ((( &( "S" ) )) # Ptr  |-> S_pre)
   **  ((( &( "n" ) )) # Int  |-> len)
   **  ((( &( "i" ) )) # Int  |-> i)
@@ -894,25 +473,9 @@ forall (S_pre: Z) (len: Z) (l: (@list Z)) (isi: Z) (isstart: Z) (sum: Z) (i: Z) 
 .
 
 Definition p091_is_bored_safety_wit_32 := 
-forall (S_pre: Z) (len: Z) (l: (@list Z)) (isi: Z) (isstart: Z) (sum: Z) (i: Z) ,
-  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) <> 32) ” 
-  &&  “ (isstart <> 1) ” 
-  &&  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) = 73) ” 
-  &&  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) <> 32) ” 
-  &&  “ (i < len) ” 
-  &&  “ ((Zlength (l)) = len) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ (problem_91_pre l ) ” 
-  &&  “ forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0)) ” 
-  &&  “ (0 <= i) ” 
-  &&  “ (i <= len) ” 
-  &&  “ (sum = (bored_sum_prefix (i) (l))) ” 
-  &&  “ (isstart = (bored_isstart_prefix (i) (l))) ” 
-  &&  “ (isi = (bored_isi_prefix (i) (l))) ” 
-  &&  “ (0 <= sum) ” 
-  &&  “ (sum <= i) ”
-  &&  (CharArray.full S_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
-  **  ((( &( "chr" ) )) # Int  |-> (Znth i (app (l) ((cons (0) (nil)))) 0))
+forall (S_pre: Z) (len: Z) (l: (@list Z)) (isi: Z) (isstart: Z) (sum: Z) (i: Z) (PreH1 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <> 32)) (PreH2 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <> 73)) (PreH3 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <> 32)) (PreH4 : (i < len)) (PreH5 : ((Zlength (l)) = len)) (PreH6 : (ascii_range l )) (PreH7 : (problem_91_pre l )) (PreH8 : forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0))) (PreH9 : (0 <= i)) (PreH10 : (i <= len)) (PreH11 : (sum = (bored_sum_prefix (i) (l)))) (PreH12 : (isstart = (bored_isstart_prefix (i) (l)))) (PreH13 : (isi = (bored_isi_prefix (i) (l)))) (PreH14 : (0 <= sum)) (PreH15 : (sum <= i)) ,
+  (CharArray.full S_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
+  **  ((( &( "chr" ) )) # Int  |-> (Znth i (app (l) ((cons (0) ((@nil Z))))) 0))
   **  ((( &( "S" ) )) # Ptr  |-> S_pre)
   **  ((( &( "n" ) )) # Int  |-> len)
   **  ((( &( "i" ) )) # Int  |-> i)
@@ -925,24 +488,9 @@ forall (S_pre: Z) (len: Z) (l: (@list Z)) (isi: Z) (isstart: Z) (sum: Z) (i: Z) 
 .
 
 Definition p091_is_bored_safety_wit_33 := 
-forall (S_pre: Z) (len: Z) (l: (@list Z)) (isi: Z) (isstart: Z) (sum: Z) (i: Z) ,
-  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) <> 32) ” 
-  &&  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) <> 73) ” 
-  &&  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) <> 32) ” 
-  &&  “ (i < len) ” 
-  &&  “ ((Zlength (l)) = len) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ (problem_91_pre l ) ” 
-  &&  “ forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0)) ” 
-  &&  “ (0 <= i) ” 
-  &&  “ (i <= len) ” 
-  &&  “ (sum = (bored_sum_prefix (i) (l))) ” 
-  &&  “ (isstart = (bored_isstart_prefix (i) (l))) ” 
-  &&  “ (isi = (bored_isi_prefix (i) (l))) ” 
-  &&  “ (0 <= sum) ” 
-  &&  “ (sum <= i) ”
-  &&  (CharArray.full S_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
-  **  ((( &( "chr" ) )) # Int  |-> (Znth i (app (l) ((cons (0) (nil)))) 0))
+forall (S_pre: Z) (len: Z) (l: (@list Z)) (isi: Z) (isstart: Z) (sum: Z) (i: Z) (PreH1 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <> 32)) (PreH2 : (isstart <> 1)) (PreH3 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) = 73)) (PreH4 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <> 32)) (PreH5 : (i < len)) (PreH6 : ((Zlength (l)) = len)) (PreH7 : (ascii_range l )) (PreH8 : (problem_91_pre l )) (PreH9 : forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0))) (PreH10 : (0 <= i)) (PreH11 : (i <= len)) (PreH12 : (sum = (bored_sum_prefix (i) (l)))) (PreH13 : (isstart = (bored_isstart_prefix (i) (l)))) (PreH14 : (isi = (bored_isi_prefix (i) (l)))) (PreH15 : (0 <= sum)) (PreH16 : (sum <= i)) ,
+  (CharArray.full S_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
+  **  ((( &( "chr" ) )) # Int  |-> (Znth i (app (l) ((cons (0) ((@nil Z))))) 0))
   **  ((( &( "S" ) )) # Ptr  |-> S_pre)
   **  ((( &( "n" ) )) # Int  |-> len)
   **  ((( &( "i" ) )) # Int  |-> i)
@@ -955,61 +503,29 @@ forall (S_pre: Z) (len: Z) (l: (@list Z)) (isi: Z) (isstart: Z) (sum: Z) (i: Z) 
 .
 
 Definition p091_is_bored_safety_wit_34 := 
-forall (S_pre: Z) (len: Z) (l: (@list Z)) (isi: Z) (isstart: Z) (sum: Z) (i: Z) ,
-  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) = 32) ” 
-  &&  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) <> 73) ” 
-  &&  “ (isi <> 1) ” 
-  &&  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) = 32) ” 
-  &&  “ (i < len) ” 
-  &&  “ ((Zlength (l)) = len) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ (problem_91_pre l ) ” 
-  &&  “ forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0)) ” 
-  &&  “ (0 <= i) ” 
-  &&  “ (i <= len) ” 
-  &&  “ (sum = (bored_sum_prefix (i) (l))) ” 
-  &&  “ (isstart = (bored_isstart_prefix (i) (l))) ” 
-  &&  “ (isi = (bored_isi_prefix (i) (l))) ” 
-  &&  “ (0 <= sum) ” 
-  &&  “ (sum <= i) ”
-  &&  (CharArray.full S_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
-  **  ((( &( "chr" ) )) # Int  |-> (Znth i (app (l) ((cons (0) (nil)))) 0))
+forall (S_pre: Z) (len: Z) (l: (@list Z)) (isi: Z) (isstart: Z) (sum: Z) (i: Z) (PreH1 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <> 32)) (PreH2 : (isstart = 1)) (PreH3 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) = 73)) (PreH4 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <> 32)) (PreH5 : (i < len)) (PreH6 : ((Zlength (l)) = len)) (PreH7 : (ascii_range l )) (PreH8 : (problem_91_pre l )) (PreH9 : forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0))) (PreH10 : (0 <= i)) (PreH11 : (i <= len)) (PreH12 : (sum = (bored_sum_prefix (i) (l)))) (PreH13 : (isstart = (bored_isstart_prefix (i) (l)))) (PreH14 : (isi = (bored_isi_prefix (i) (l)))) (PreH15 : (0 <= sum)) (PreH16 : (sum <= i)) ,
+  (CharArray.full S_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
+  **  ((( &( "chr" ) )) # Int  |-> (Znth i (app (l) ((cons (0) ((@nil Z))))) 0))
   **  ((( &( "S" ) )) # Ptr  |-> S_pre)
   **  ((( &( "n" ) )) # Int  |-> len)
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "sum" ) )) # Int  |-> sum)
-  **  ((( &( "isstart" ) )) # Int  |-> isstart)
-  **  ((( &( "isi" ) )) # Int  |-> 0)
+  **  ((( &( "isstart" ) )) # Int  |-> 0)
+  **  ((( &( "isi" ) )) # Int  |-> 1)
 |--
   “ (46 <= INT_MAX) ” 
   &&  “ ((INT_MIN) <= 46) ”
 .
 
 Definition p091_is_bored_safety_wit_35 := 
-forall (S_pre: Z) (len: Z) (l: (@list Z)) (isi: Z) (isstart: Z) (sum: Z) (i: Z) ,
-  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) = 32) ” 
-  &&  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) <> 73) ” 
-  &&  “ (isi = 1) ” 
-  &&  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) = 32) ” 
-  &&  “ (i < len) ” 
-  &&  “ ((Zlength (l)) = len) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ (problem_91_pre l ) ” 
-  &&  “ forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0)) ” 
-  &&  “ (0 <= i) ” 
-  &&  “ (i <= len) ” 
-  &&  “ (sum = (bored_sum_prefix (i) (l))) ” 
-  &&  “ (isstart = (bored_isstart_prefix (i) (l))) ” 
-  &&  “ (isi = (bored_isi_prefix (i) (l))) ” 
-  &&  “ (0 <= sum) ” 
-  &&  “ (sum <= i) ”
-  &&  (CharArray.full S_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
-  **  ((( &( "chr" ) )) # Int  |-> (Znth i (app (l) ((cons (0) (nil)))) 0))
+forall (S_pre: Z) (len: Z) (l: (@list Z)) (isi: Z) (isstart: Z) (sum: Z) (i: Z) (PreH1 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <> 32)) (PreH2 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <> 73)) (PreH3 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <> 32)) (PreH4 : (i < len)) (PreH5 : ((Zlength (l)) = len)) (PreH6 : (ascii_range l )) (PreH7 : (problem_91_pre l )) (PreH8 : forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0))) (PreH9 : (0 <= i)) (PreH10 : (i <= len)) (PreH11 : (sum = (bored_sum_prefix (i) (l)))) (PreH12 : (isstart = (bored_isstart_prefix (i) (l)))) (PreH13 : (isi = (bored_isi_prefix (i) (l)))) (PreH14 : (0 <= sum)) (PreH15 : (sum <= i)) ,
+  (CharArray.full S_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
+  **  ((( &( "chr" ) )) # Int  |-> (Znth i (app (l) ((cons (0) ((@nil Z))))) 0))
   **  ((( &( "S" ) )) # Ptr  |-> S_pre)
   **  ((( &( "n" ) )) # Int  |-> len)
   **  ((( &( "i" ) )) # Int  |-> i)
-  **  ((( &( "sum" ) )) # Int  |-> (sum + 1 ))
-  **  ((( &( "isstart" ) )) # Int  |-> isstart)
+  **  ((( &( "sum" ) )) # Int  |-> sum)
+  **  ((( &( "isstart" ) )) # Int  |-> 0)
   **  ((( &( "isi" ) )) # Int  |-> 0)
 |--
   “ (46 <= INT_MAX) ” 
@@ -1017,24 +533,9 @@ forall (S_pre: Z) (len: Z) (l: (@list Z)) (isi: Z) (isstart: Z) (sum: Z) (i: Z) 
 .
 
 Definition p091_is_bored_safety_wit_36 := 
-forall (S_pre: Z) (len: Z) (l: (@list Z)) (isi: Z) (isstart: Z) (sum: Z) (i: Z) ,
-  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) <> 32) ” 
-  &&  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) <> 73) ” 
-  &&  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) <> 32) ” 
-  &&  “ (i < len) ” 
-  &&  “ ((Zlength (l)) = len) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ (problem_91_pre l ) ” 
-  &&  “ forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0)) ” 
-  &&  “ (0 <= i) ” 
-  &&  “ (i <= len) ” 
-  &&  “ (sum = (bored_sum_prefix (i) (l))) ” 
-  &&  “ (isstart = (bored_isstart_prefix (i) (l))) ” 
-  &&  “ (isi = (bored_isi_prefix (i) (l))) ” 
-  &&  “ (0 <= sum) ” 
-  &&  “ (sum <= i) ”
-  &&  (CharArray.full S_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
-  **  ((( &( "chr" ) )) # Int  |-> (Znth i (app (l) ((cons (0) (nil)))) 0))
+forall (S_pre: Z) (len: Z) (l: (@list Z)) (isi: Z) (isstart: Z) (sum: Z) (i: Z) (PreH1 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <> 32)) (PreH2 : (isstart <> 1)) (PreH3 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) = 73)) (PreH4 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <> 32)) (PreH5 : (i < len)) (PreH6 : ((Zlength (l)) = len)) (PreH7 : (ascii_range l )) (PreH8 : (problem_91_pre l )) (PreH9 : forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0))) (PreH10 : (0 <= i)) (PreH11 : (i <= len)) (PreH12 : (sum = (bored_sum_prefix (i) (l)))) (PreH13 : (isstart = (bored_isstart_prefix (i) (l)))) (PreH14 : (isi = (bored_isi_prefix (i) (l)))) (PreH15 : (0 <= sum)) (PreH16 : (sum <= i)) ,
+  (CharArray.full S_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
+  **  ((( &( "chr" ) )) # Int  |-> (Znth i (app (l) ((cons (0) ((@nil Z))))) 0))
   **  ((( &( "S" ) )) # Ptr  |-> S_pre)
   **  ((( &( "n" ) )) # Int  |-> len)
   **  ((( &( "i" ) )) # Int  |-> i)
@@ -1047,30 +548,14 @@ forall (S_pre: Z) (len: Z) (l: (@list Z)) (isi: Z) (isstart: Z) (sum: Z) (i: Z) 
 .
 
 Definition p091_is_bored_safety_wit_37 := 
-forall (S_pre: Z) (len: Z) (l: (@list Z)) (isi: Z) (isstart: Z) (sum: Z) (i: Z) ,
-  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) <> 32) ” 
-  &&  “ (isstart <> 1) ” 
-  &&  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) = 73) ” 
-  &&  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) <> 32) ” 
-  &&  “ (i < len) ” 
-  &&  “ ((Zlength (l)) = len) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ (problem_91_pre l ) ” 
-  &&  “ forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0)) ” 
-  &&  “ (0 <= i) ” 
-  &&  “ (i <= len) ” 
-  &&  “ (sum = (bored_sum_prefix (i) (l))) ” 
-  &&  “ (isstart = (bored_isstart_prefix (i) (l))) ” 
-  &&  “ (isi = (bored_isi_prefix (i) (l))) ” 
-  &&  “ (0 <= sum) ” 
-  &&  “ (sum <= i) ”
-  &&  (CharArray.full S_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
-  **  ((( &( "chr" ) )) # Int  |-> (Znth i (app (l) ((cons (0) (nil)))) 0))
+forall (S_pre: Z) (len: Z) (l: (@list Z)) (isi: Z) (isstart: Z) (sum: Z) (i: Z) (PreH1 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) = 32)) (PreH2 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <> 73)) (PreH3 : (isi <> 1)) (PreH4 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) = 32)) (PreH5 : (i < len)) (PreH6 : ((Zlength (l)) = len)) (PreH7 : (ascii_range l )) (PreH8 : (problem_91_pre l )) (PreH9 : forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0))) (PreH10 : (0 <= i)) (PreH11 : (i <= len)) (PreH12 : (sum = (bored_sum_prefix (i) (l)))) (PreH13 : (isstart = (bored_isstart_prefix (i) (l)))) (PreH14 : (isi = (bored_isi_prefix (i) (l)))) (PreH15 : (0 <= sum)) (PreH16 : (sum <= i)) ,
+  (CharArray.full S_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
+  **  ((( &( "chr" ) )) # Int  |-> (Znth i (app (l) ((cons (0) ((@nil Z))))) 0))
   **  ((( &( "S" ) )) # Ptr  |-> S_pre)
   **  ((( &( "n" ) )) # Int  |-> len)
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "sum" ) )) # Int  |-> sum)
-  **  ((( &( "isstart" ) )) # Int  |-> 0)
+  **  ((( &( "isstart" ) )) # Int  |-> isstart)
   **  ((( &( "isi" ) )) # Int  |-> 0)
 |--
   “ (46 <= INT_MAX) ” 
@@ -1078,25 +563,24 @@ forall (S_pre: Z) (len: Z) (l: (@list Z)) (isi: Z) (isstart: Z) (sum: Z) (i: Z) 
 .
 
 Definition p091_is_bored_safety_wit_38 := 
-forall (S_pre: Z) (len: Z) (l: (@list Z)) (isi: Z) (isstart: Z) (sum: Z) (i: Z) ,
-  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) <> 32) ” 
-  &&  “ (isstart = 1) ” 
-  &&  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) = 73) ” 
-  &&  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) <> 32) ” 
-  &&  “ (i < len) ” 
-  &&  “ ((Zlength (l)) = len) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ (problem_91_pre l ) ” 
-  &&  “ forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0)) ” 
-  &&  “ (0 <= i) ” 
-  &&  “ (i <= len) ” 
-  &&  “ (sum = (bored_sum_prefix (i) (l))) ” 
-  &&  “ (isstart = (bored_isstart_prefix (i) (l))) ” 
-  &&  “ (isi = (bored_isi_prefix (i) (l))) ” 
-  &&  “ (0 <= sum) ” 
-  &&  “ (sum <= i) ”
-  &&  (CharArray.full S_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
-  **  ((( &( "chr" ) )) # Int  |-> (Znth i (app (l) ((cons (0) (nil)))) 0))
+forall (S_pre: Z) (len: Z) (l: (@list Z)) (isi: Z) (isstart: Z) (sum: Z) (i: Z) (PreH1 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) = 32)) (PreH2 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <> 73)) (PreH3 : (isi = 1)) (PreH4 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) = 32)) (PreH5 : (i < len)) (PreH6 : ((Zlength (l)) = len)) (PreH7 : (ascii_range l )) (PreH8 : (problem_91_pre l )) (PreH9 : forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0))) (PreH10 : (0 <= i)) (PreH11 : (i <= len)) (PreH12 : (sum = (bored_sum_prefix (i) (l)))) (PreH13 : (isstart = (bored_isstart_prefix (i) (l)))) (PreH14 : (isi = (bored_isi_prefix (i) (l)))) (PreH15 : (0 <= sum)) (PreH16 : (sum <= i)) ,
+  (CharArray.full S_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
+  **  ((( &( "chr" ) )) # Int  |-> (Znth i (app (l) ((cons (0) ((@nil Z))))) 0))
+  **  ((( &( "S" ) )) # Ptr  |-> S_pre)
+  **  ((( &( "n" ) )) # Int  |-> len)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "sum" ) )) # Int  |-> (sum + 1 ))
+  **  ((( &( "isstart" ) )) # Int  |-> isstart)
+  **  ((( &( "isi" ) )) # Int  |-> 0)
+|--
+  “ (46 <= INT_MAX) ” 
+  &&  “ ((INT_MIN) <= 46) ”
+.
+
+Definition p091_is_bored_safety_wit_39 := 
+forall (S_pre: Z) (len: Z) (l: (@list Z)) (isi: Z) (isstart: Z) (sum: Z) (i: Z) (PreH1 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) = 46)) (PreH2 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <> 32)) (PreH3 : (isstart = 1)) (PreH4 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) = 73)) (PreH5 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <> 32)) (PreH6 : (i < len)) (PreH7 : ((Zlength (l)) = len)) (PreH8 : (ascii_range l )) (PreH9 : (problem_91_pre l )) (PreH10 : forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0))) (PreH11 : (0 <= i)) (PreH12 : (i <= len)) (PreH13 : (sum = (bored_sum_prefix (i) (l)))) (PreH14 : (isstart = (bored_isstart_prefix (i) (l)))) (PreH15 : (isi = (bored_isi_prefix (i) (l)))) (PreH16 : (0 <= sum)) (PreH17 : (sum <= i)) ,
+  (CharArray.full S_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
+  **  ((( &( "chr" ) )) # Int  |-> (Znth i (app (l) ((cons (0) ((@nil Z))))) 0))
   **  ((( &( "S" ) )) # Ptr  |-> S_pre)
   **  ((( &( "n" ) )) # Int  |-> len)
   **  ((( &( "i" ) )) # Int  |-> i)
@@ -1104,31 +588,27 @@ forall (S_pre: Z) (len: Z) (l: (@list Z)) (isi: Z) (isstart: Z) (sum: Z) (i: Z) 
   **  ((( &( "isstart" ) )) # Int  |-> 0)
   **  ((( &( "isi" ) )) # Int  |-> 1)
 |--
-  “ (46 <= INT_MAX) ” 
-  &&  “ ((INT_MIN) <= 46) ”
+  “ False ”
 .
 
-Definition p091_is_bored_safety_wit_39 := 
-forall (S_pre: Z) (len: Z) (l: (@list Z)) (isi: Z) (isstart: Z) (sum: Z) (i: Z) ,
-  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) = 46) ” 
-  &&  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) = 32) ” 
-  &&  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) <> 73) ” 
-  &&  “ (isi <> 1) ” 
-  &&  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) = 32) ” 
-  &&  “ (i < len) ” 
-  &&  “ ((Zlength (l)) = len) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ (problem_91_pre l ) ” 
-  &&  “ forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0)) ” 
-  &&  “ (0 <= i) ” 
-  &&  “ (i <= len) ” 
-  &&  “ (sum = (bored_sum_prefix (i) (l))) ” 
-  &&  “ (isstart = (bored_isstart_prefix (i) (l))) ” 
-  &&  “ (isi = (bored_isi_prefix (i) (l))) ” 
-  &&  “ (0 <= sum) ” 
-  &&  “ (sum <= i) ”
-  &&  (CharArray.full S_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
-  **  ((( &( "chr" ) )) # Int  |-> (Znth i (app (l) ((cons (0) (nil)))) 0))
+Definition p091_is_bored_safety_wit_40 := 
+forall (S_pre: Z) (len: Z) (l: (@list Z)) (isi: Z) (isstart: Z) (sum: Z) (i: Z) (PreH1 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) = 46)) (PreH2 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <> 32)) (PreH3 : (isstart <> 1)) (PreH4 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) = 73)) (PreH5 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <> 32)) (PreH6 : (i < len)) (PreH7 : ((Zlength (l)) = len)) (PreH8 : (ascii_range l )) (PreH9 : (problem_91_pre l )) (PreH10 : forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0))) (PreH11 : (0 <= i)) (PreH12 : (i <= len)) (PreH13 : (sum = (bored_sum_prefix (i) (l)))) (PreH14 : (isstart = (bored_isstart_prefix (i) (l)))) (PreH15 : (isi = (bored_isi_prefix (i) (l)))) (PreH16 : (0 <= sum)) (PreH17 : (sum <= i)) ,
+  (CharArray.full S_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
+  **  ((( &( "chr" ) )) # Int  |-> (Znth i (app (l) ((cons (0) ((@nil Z))))) 0))
+  **  ((( &( "S" ) )) # Ptr  |-> S_pre)
+  **  ((( &( "n" ) )) # Int  |-> len)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "sum" ) )) # Int  |-> sum)
+  **  ((( &( "isstart" ) )) # Int  |-> 0)
+  **  ((( &( "isi" ) )) # Int  |-> 0)
+|--
+  “ False ”
+.
+
+Definition p091_is_bored_safety_wit_41 := 
+forall (S_pre: Z) (len: Z) (l: (@list Z)) (isi: Z) (isstart: Z) (sum: Z) (i: Z) (PreH1 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) = 46)) (PreH2 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) = 32)) (PreH3 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <> 73)) (PreH4 : (isi <> 1)) (PreH5 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) = 32)) (PreH6 : (i < len)) (PreH7 : ((Zlength (l)) = len)) (PreH8 : (ascii_range l )) (PreH9 : (problem_91_pre l )) (PreH10 : forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0))) (PreH11 : (0 <= i)) (PreH12 : (i <= len)) (PreH13 : (sum = (bored_sum_prefix (i) (l)))) (PreH14 : (isstart = (bored_isstart_prefix (i) (l)))) (PreH15 : (isi = (bored_isi_prefix (i) (l)))) (PreH16 : (0 <= sum)) (PreH17 : (sum <= i)) ,
+  (CharArray.full S_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
+  **  ((( &( "chr" ) )) # Int  |-> (Znth i (app (l) ((cons (0) ((@nil Z))))) 0))
   **  ((( &( "S" ) )) # Ptr  |-> S_pre)
   **  ((( &( "n" ) )) # Int  |-> len)
   **  ((( &( "i" ) )) # Int  |-> i)
@@ -1139,27 +619,10 @@ forall (S_pre: Z) (len: Z) (l: (@list Z)) (isi: Z) (isstart: Z) (sum: Z) (i: Z) 
   “ False ”
 .
 
-Definition p091_is_bored_safety_wit_40 := 
-forall (S_pre: Z) (len: Z) (l: (@list Z)) (isi: Z) (isstart: Z) (sum: Z) (i: Z) ,
-  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) = 46) ” 
-  &&  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) = 32) ” 
-  &&  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) <> 73) ” 
-  &&  “ (isi = 1) ” 
-  &&  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) = 32) ” 
-  &&  “ (i < len) ” 
-  &&  “ ((Zlength (l)) = len) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ (problem_91_pre l ) ” 
-  &&  “ forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0)) ” 
-  &&  “ (0 <= i) ” 
-  &&  “ (i <= len) ” 
-  &&  “ (sum = (bored_sum_prefix (i) (l))) ” 
-  &&  “ (isstart = (bored_isstart_prefix (i) (l))) ” 
-  &&  “ (isi = (bored_isi_prefix (i) (l))) ” 
-  &&  “ (0 <= sum) ” 
-  &&  “ (sum <= i) ”
-  &&  (CharArray.full S_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
-  **  ((( &( "chr" ) )) # Int  |-> (Znth i (app (l) ((cons (0) (nil)))) 0))
+Definition p091_is_bored_safety_wit_42 := 
+forall (S_pre: Z) (len: Z) (l: (@list Z)) (isi: Z) (isstart: Z) (sum: Z) (i: Z) (PreH1 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) = 46)) (PreH2 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) = 32)) (PreH3 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <> 73)) (PreH4 : (isi = 1)) (PreH5 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) = 32)) (PreH6 : (i < len)) (PreH7 : ((Zlength (l)) = len)) (PreH8 : (ascii_range l )) (PreH9 : (problem_91_pre l )) (PreH10 : forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0))) (PreH11 : (0 <= i)) (PreH12 : (i <= len)) (PreH13 : (sum = (bored_sum_prefix (i) (l)))) (PreH14 : (isstart = (bored_isstart_prefix (i) (l)))) (PreH15 : (isi = (bored_isi_prefix (i) (l)))) (PreH16 : (0 <= sum)) (PreH17 : (sum <= i)) ,
+  (CharArray.full S_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
+  **  ((( &( "chr" ) )) # Int  |-> (Znth i (app (l) ((cons (0) ((@nil Z))))) 0))
   **  ((( &( "S" ) )) # Ptr  |-> S_pre)
   **  ((( &( "n" ) )) # Int  |-> len)
   **  ((( &( "i" ) )) # Int  |-> i)
@@ -1170,126 +633,30 @@ forall (S_pre: Z) (len: Z) (l: (@list Z)) (isi: Z) (isstart: Z) (sum: Z) (i: Z) 
   “ False ”
 .
 
-Definition p091_is_bored_safety_wit_41 := 
-forall (S_pre: Z) (len: Z) (l: (@list Z)) (isi: Z) (isstart: Z) (sum: Z) (i: Z) ,
-  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) = 46) ” 
-  &&  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) <> 32) ” 
-  &&  “ (isstart <> 1) ” 
-  &&  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) = 73) ” 
-  &&  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) <> 32) ” 
-  &&  “ (i < len) ” 
-  &&  “ ((Zlength (l)) = len) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ (problem_91_pre l ) ” 
-  &&  “ forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0)) ” 
-  &&  “ (0 <= i) ” 
-  &&  “ (i <= len) ” 
-  &&  “ (sum = (bored_sum_prefix (i) (l))) ” 
-  &&  “ (isstart = (bored_isstart_prefix (i) (l))) ” 
-  &&  “ (isi = (bored_isi_prefix (i) (l))) ” 
-  &&  “ (0 <= sum) ” 
-  &&  “ (sum <= i) ”
-  &&  (CharArray.full S_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
-  **  ((( &( "chr" ) )) # Int  |-> (Znth i (app (l) ((cons (0) (nil)))) 0))
-  **  ((( &( "S" ) )) # Ptr  |-> S_pre)
-  **  ((( &( "n" ) )) # Int  |-> len)
-  **  ((( &( "i" ) )) # Int  |-> i)
-  **  ((( &( "sum" ) )) # Int  |-> sum)
-  **  ((( &( "isstart" ) )) # Int  |-> 0)
-  **  ((( &( "isi" ) )) # Int  |-> 0)
-|--
-  “ False ”
-.
-
-Definition p091_is_bored_safety_wit_42 := 
-forall (S_pre: Z) (len: Z) (l: (@list Z)) (isi: Z) (isstart: Z) (sum: Z) (i: Z) ,
-  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) = 46) ” 
-  &&  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) <> 32) ” 
-  &&  “ (isstart = 1) ” 
-  &&  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) = 73) ” 
-  &&  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) <> 32) ” 
-  &&  “ (i < len) ” 
-  &&  “ ((Zlength (l)) = len) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ (problem_91_pre l ) ” 
-  &&  “ forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0)) ” 
-  &&  “ (0 <= i) ” 
-  &&  “ (i <= len) ” 
-  &&  “ (sum = (bored_sum_prefix (i) (l))) ” 
-  &&  “ (isstart = (bored_isstart_prefix (i) (l))) ” 
-  &&  “ (isi = (bored_isi_prefix (i) (l))) ” 
-  &&  “ (0 <= sum) ” 
-  &&  “ (sum <= i) ”
-  &&  (CharArray.full S_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
-  **  ((( &( "chr" ) )) # Int  |-> (Znth i (app (l) ((cons (0) (nil)))) 0))
-  **  ((( &( "S" ) )) # Ptr  |-> S_pre)
-  **  ((( &( "n" ) )) # Int  |-> len)
-  **  ((( &( "i" ) )) # Int  |-> i)
-  **  ((( &( "sum" ) )) # Int  |-> sum)
-  **  ((( &( "isstart" ) )) # Int  |-> 0)
-  **  ((( &( "isi" ) )) # Int  |-> 1)
-|--
-  “ False ”
-.
-
 Definition p091_is_bored_safety_wit_43 := 
-forall (S_pre: Z) (len: Z) (l: (@list Z)) (isi: Z) (isstart: Z) (sum: Z) (i: Z) ,
-  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) <> 46) ” 
-  &&  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) <> 32) ” 
-  &&  “ (isstart = 1) ” 
-  &&  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) = 73) ” 
-  &&  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) <> 32) ” 
-  &&  “ (i < len) ” 
-  &&  “ ((Zlength (l)) = len) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ (problem_91_pre l ) ” 
-  &&  “ forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0)) ” 
-  &&  “ (0 <= i) ” 
-  &&  “ (i <= len) ” 
-  &&  “ (sum = (bored_sum_prefix (i) (l))) ” 
-  &&  “ (isstart = (bored_isstart_prefix (i) (l))) ” 
-  &&  “ (isi = (bored_isi_prefix (i) (l))) ” 
-  &&  “ (0 <= sum) ” 
-  &&  “ (sum <= i) ”
-  &&  (CharArray.full S_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
-  **  ((( &( "chr" ) )) # Int  |-> (Znth i (app (l) ((cons (0) (nil)))) 0))
+forall (S_pre: Z) (len: Z) (l: (@list Z)) (isi: Z) (isstart: Z) (sum: Z) (i: Z) (PreH1 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <> 46)) (PreH2 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) = 32)) (PreH3 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <> 73)) (PreH4 : (isi = 1)) (PreH5 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) = 32)) (PreH6 : (i < len)) (PreH7 : ((Zlength (l)) = len)) (PreH8 : (ascii_range l )) (PreH9 : (problem_91_pre l )) (PreH10 : forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0))) (PreH11 : (0 <= i)) (PreH12 : (i <= len)) (PreH13 : (sum = (bored_sum_prefix (i) (l)))) (PreH14 : (isstart = (bored_isstart_prefix (i) (l)))) (PreH15 : (isi = (bored_isi_prefix (i) (l)))) (PreH16 : (0 <= sum)) (PreH17 : (sum <= i)) ,
+  (CharArray.full S_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
+  **  ((( &( "chr" ) )) # Int  |-> (Znth i (app (l) ((cons (0) ((@nil Z))))) 0))
   **  ((( &( "S" ) )) # Ptr  |-> S_pre)
   **  ((( &( "n" ) )) # Int  |-> len)
   **  ((( &( "i" ) )) # Int  |-> i)
-  **  ((( &( "sum" ) )) # Int  |-> sum)
-  **  ((( &( "isstart" ) )) # Int  |-> 0)
-  **  ((( &( "isi" ) )) # Int  |-> 1)
+  **  ((( &( "sum" ) )) # Int  |-> (sum + 1 ))
+  **  ((( &( "isstart" ) )) # Int  |-> isstart)
+  **  ((( &( "isi" ) )) # Int  |-> 0)
 |--
   “ (63 <= INT_MAX) ” 
   &&  “ ((INT_MIN) <= 63) ”
 .
 
 Definition p091_is_bored_safety_wit_44 := 
-forall (S_pre: Z) (len: Z) (l: (@list Z)) (isi: Z) (isstart: Z) (sum: Z) (i: Z) ,
-  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) <> 46) ” 
-  &&  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) <> 32) ” 
-  &&  “ (isstart <> 1) ” 
-  &&  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) = 73) ” 
-  &&  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) <> 32) ” 
-  &&  “ (i < len) ” 
-  &&  “ ((Zlength (l)) = len) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ (problem_91_pre l ) ” 
-  &&  “ forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0)) ” 
-  &&  “ (0 <= i) ” 
-  &&  “ (i <= len) ” 
-  &&  “ (sum = (bored_sum_prefix (i) (l))) ” 
-  &&  “ (isstart = (bored_isstart_prefix (i) (l))) ” 
-  &&  “ (isi = (bored_isi_prefix (i) (l))) ” 
-  &&  “ (0 <= sum) ” 
-  &&  “ (sum <= i) ”
-  &&  (CharArray.full S_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
-  **  ((( &( "chr" ) )) # Int  |-> (Znth i (app (l) ((cons (0) (nil)))) 0))
+forall (S_pre: Z) (len: Z) (l: (@list Z)) (isi: Z) (isstart: Z) (sum: Z) (i: Z) (PreH1 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <> 46)) (PreH2 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) = 32)) (PreH3 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <> 73)) (PreH4 : (isi <> 1)) (PreH5 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) = 32)) (PreH6 : (i < len)) (PreH7 : ((Zlength (l)) = len)) (PreH8 : (ascii_range l )) (PreH9 : (problem_91_pre l )) (PreH10 : forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0))) (PreH11 : (0 <= i)) (PreH12 : (i <= len)) (PreH13 : (sum = (bored_sum_prefix (i) (l)))) (PreH14 : (isstart = (bored_isstart_prefix (i) (l)))) (PreH15 : (isi = (bored_isi_prefix (i) (l)))) (PreH16 : (0 <= sum)) (PreH17 : (sum <= i)) ,
+  (CharArray.full S_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
+  **  ((( &( "chr" ) )) # Int  |-> (Znth i (app (l) ((cons (0) ((@nil Z))))) 0))
   **  ((( &( "S" ) )) # Ptr  |-> S_pre)
   **  ((( &( "n" ) )) # Int  |-> len)
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "sum" ) )) # Int  |-> sum)
-  **  ((( &( "isstart" ) )) # Int  |-> 0)
+  **  ((( &( "isstart" ) )) # Int  |-> isstart)
   **  ((( &( "isi" ) )) # Int  |-> 0)
 |--
   “ (63 <= INT_MAX) ” 
@@ -1297,25 +664,9 @@ forall (S_pre: Z) (len: Z) (l: (@list Z)) (isi: Z) (isstart: Z) (sum: Z) (i: Z) 
 .
 
 Definition p091_is_bored_safety_wit_45 := 
-forall (S_pre: Z) (len: Z) (l: (@list Z)) (isi: Z) (isstart: Z) (sum: Z) (i: Z) ,
-  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) <> 46) ” 
-  &&  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) <> 32) ” 
-  &&  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) <> 73) ” 
-  &&  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) <> 32) ” 
-  &&  “ (i < len) ” 
-  &&  “ ((Zlength (l)) = len) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ (problem_91_pre l ) ” 
-  &&  “ forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0)) ” 
-  &&  “ (0 <= i) ” 
-  &&  “ (i <= len) ” 
-  &&  “ (sum = (bored_sum_prefix (i) (l))) ” 
-  &&  “ (isstart = (bored_isstart_prefix (i) (l))) ” 
-  &&  “ (isi = (bored_isi_prefix (i) (l))) ” 
-  &&  “ (0 <= sum) ” 
-  &&  “ (sum <= i) ”
-  &&  (CharArray.full S_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
-  **  ((( &( "chr" ) )) # Int  |-> (Znth i (app (l) ((cons (0) (nil)))) 0))
+forall (S_pre: Z) (len: Z) (l: (@list Z)) (isi: Z) (isstart: Z) (sum: Z) (i: Z) (PreH1 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <> 46)) (PreH2 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <> 32)) (PreH3 : (isstart <> 1)) (PreH4 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) = 73)) (PreH5 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <> 32)) (PreH6 : (i < len)) (PreH7 : ((Zlength (l)) = len)) (PreH8 : (ascii_range l )) (PreH9 : (problem_91_pre l )) (PreH10 : forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0))) (PreH11 : (0 <= i)) (PreH12 : (i <= len)) (PreH13 : (sum = (bored_sum_prefix (i) (l)))) (PreH14 : (isstart = (bored_isstart_prefix (i) (l)))) (PreH15 : (isi = (bored_isi_prefix (i) (l)))) (PreH16 : (0 <= sum)) (PreH17 : (sum <= i)) ,
+  (CharArray.full S_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
+  **  ((( &( "chr" ) )) # Int  |-> (Znth i (app (l) ((cons (0) ((@nil Z))))) 0))
   **  ((( &( "S" ) )) # Ptr  |-> S_pre)
   **  ((( &( "n" ) )) # Int  |-> len)
   **  ((( &( "i" ) )) # Int  |-> i)
@@ -1328,31 +679,14 @@ forall (S_pre: Z) (len: Z) (l: (@list Z)) (isi: Z) (isstart: Z) (sum: Z) (i: Z) 
 .
 
 Definition p091_is_bored_safety_wit_46 := 
-forall (S_pre: Z) (len: Z) (l: (@list Z)) (isi: Z) (isstart: Z) (sum: Z) (i: Z) ,
-  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) <> 46) ” 
-  &&  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) = 32) ” 
-  &&  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) <> 73) ” 
-  &&  “ (isi = 1) ” 
-  &&  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) = 32) ” 
-  &&  “ (i < len) ” 
-  &&  “ ((Zlength (l)) = len) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ (problem_91_pre l ) ” 
-  &&  “ forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0)) ” 
-  &&  “ (0 <= i) ” 
-  &&  “ (i <= len) ” 
-  &&  “ (sum = (bored_sum_prefix (i) (l))) ” 
-  &&  “ (isstart = (bored_isstart_prefix (i) (l))) ” 
-  &&  “ (isi = (bored_isi_prefix (i) (l))) ” 
-  &&  “ (0 <= sum) ” 
-  &&  “ (sum <= i) ”
-  &&  (CharArray.full S_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
-  **  ((( &( "chr" ) )) # Int  |-> (Znth i (app (l) ((cons (0) (nil)))) 0))
+forall (S_pre: Z) (len: Z) (l: (@list Z)) (isi: Z) (isstart: Z) (sum: Z) (i: Z) (PreH1 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <> 46)) (PreH2 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <> 32)) (PreH3 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <> 73)) (PreH4 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <> 32)) (PreH5 : (i < len)) (PreH6 : ((Zlength (l)) = len)) (PreH7 : (ascii_range l )) (PreH8 : (problem_91_pre l )) (PreH9 : forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0))) (PreH10 : (0 <= i)) (PreH11 : (i <= len)) (PreH12 : (sum = (bored_sum_prefix (i) (l)))) (PreH13 : (isstart = (bored_isstart_prefix (i) (l)))) (PreH14 : (isi = (bored_isi_prefix (i) (l)))) (PreH15 : (0 <= sum)) (PreH16 : (sum <= i)) ,
+  (CharArray.full S_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
+  **  ((( &( "chr" ) )) # Int  |-> (Znth i (app (l) ((cons (0) ((@nil Z))))) 0))
   **  ((( &( "S" ) )) # Ptr  |-> S_pre)
   **  ((( &( "n" ) )) # Int  |-> len)
   **  ((( &( "i" ) )) # Int  |-> i)
-  **  ((( &( "sum" ) )) # Int  |-> (sum + 1 ))
-  **  ((( &( "isstart" ) )) # Int  |-> isstart)
+  **  ((( &( "sum" ) )) # Int  |-> sum)
+  **  ((( &( "isstart" ) )) # Int  |-> 0)
   **  ((( &( "isi" ) )) # Int  |-> 0)
 |--
   “ (63 <= INT_MAX) ” 
@@ -1360,59 +694,9 @@ forall (S_pre: Z) (len: Z) (l: (@list Z)) (isi: Z) (isstart: Z) (sum: Z) (i: Z) 
 .
 
 Definition p091_is_bored_safety_wit_47 := 
-forall (S_pre: Z) (len: Z) (l: (@list Z)) (isi: Z) (isstart: Z) (sum: Z) (i: Z) ,
-  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) <> 46) ” 
-  &&  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) = 32) ” 
-  &&  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) <> 73) ” 
-  &&  “ (isi <> 1) ” 
-  &&  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) = 32) ” 
-  &&  “ (i < len) ” 
-  &&  “ ((Zlength (l)) = len) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ (problem_91_pre l ) ” 
-  &&  “ forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0)) ” 
-  &&  “ (0 <= i) ” 
-  &&  “ (i <= len) ” 
-  &&  “ (sum = (bored_sum_prefix (i) (l))) ” 
-  &&  “ (isstart = (bored_isstart_prefix (i) (l))) ” 
-  &&  “ (isi = (bored_isi_prefix (i) (l))) ” 
-  &&  “ (0 <= sum) ” 
-  &&  “ (sum <= i) ”
-  &&  (CharArray.full S_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
-  **  ((( &( "chr" ) )) # Int  |-> (Znth i (app (l) ((cons (0) (nil)))) 0))
-  **  ((( &( "S" ) )) # Ptr  |-> S_pre)
-  **  ((( &( "n" ) )) # Int  |-> len)
-  **  ((( &( "i" ) )) # Int  |-> i)
-  **  ((( &( "sum" ) )) # Int  |-> sum)
-  **  ((( &( "isstart" ) )) # Int  |-> isstart)
-  **  ((( &( "isi" ) )) # Int  |-> 0)
-|--
-  “ (63 <= INT_MAX) ” 
-  &&  “ ((INT_MIN) <= 63) ”
-.
-
-Definition p091_is_bored_safety_wit_48 := 
-forall (S_pre: Z) (len: Z) (l: (@list Z)) (isi: Z) (isstart: Z) (sum: Z) (i: Z) ,
-  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) = 63) ” 
-  &&  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) <> 46) ” 
-  &&  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) <> 32) ” 
-  &&  “ (isstart = 1) ” 
-  &&  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) = 73) ” 
-  &&  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) <> 32) ” 
-  &&  “ (i < len) ” 
-  &&  “ ((Zlength (l)) = len) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ (problem_91_pre l ) ” 
-  &&  “ forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0)) ” 
-  &&  “ (0 <= i) ” 
-  &&  “ (i <= len) ” 
-  &&  “ (sum = (bored_sum_prefix (i) (l))) ” 
-  &&  “ (isstart = (bored_isstart_prefix (i) (l))) ” 
-  &&  “ (isi = (bored_isi_prefix (i) (l))) ” 
-  &&  “ (0 <= sum) ” 
-  &&  “ (sum <= i) ”
-  &&  (CharArray.full S_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
-  **  ((( &( "chr" ) )) # Int  |-> (Znth i (app (l) ((cons (0) (nil)))) 0))
+forall (S_pre: Z) (len: Z) (l: (@list Z)) (isi: Z) (isstart: Z) (sum: Z) (i: Z) (PreH1 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <> 46)) (PreH2 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <> 32)) (PreH3 : (isstart = 1)) (PreH4 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) = 73)) (PreH5 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <> 32)) (PreH6 : (i < len)) (PreH7 : ((Zlength (l)) = len)) (PreH8 : (ascii_range l )) (PreH9 : (problem_91_pre l )) (PreH10 : forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0))) (PreH11 : (0 <= i)) (PreH12 : (i <= len)) (PreH13 : (sum = (bored_sum_prefix (i) (l)))) (PreH14 : (isstart = (bored_isstart_prefix (i) (l)))) (PreH15 : (isi = (bored_isi_prefix (i) (l)))) (PreH16 : (0 <= sum)) (PreH17 : (sum <= i)) ,
+  (CharArray.full S_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
+  **  ((( &( "chr" ) )) # Int  |-> (Znth i (app (l) ((cons (0) ((@nil Z))))) 0))
   **  ((( &( "S" ) )) # Ptr  |-> S_pre)
   **  ((( &( "n" ) )) # Int  |-> len)
   **  ((( &( "i" ) )) # Int  |-> i)
@@ -1420,63 +704,14 @@ forall (S_pre: Z) (len: Z) (l: (@list Z)) (isi: Z) (isstart: Z) (sum: Z) (i: Z) 
   **  ((( &( "isstart" ) )) # Int  |-> 0)
   **  ((( &( "isi" ) )) # Int  |-> 1)
 |--
-  “ False ”
+  “ (63 <= INT_MAX) ” 
+  &&  “ ((INT_MIN) <= 63) ”
 .
 
-Definition p091_is_bored_safety_wit_49 := 
-forall (S_pre: Z) (len: Z) (l: (@list Z)) (isi: Z) (isstart: Z) (sum: Z) (i: Z) ,
-  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) = 63) ” 
-  &&  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) <> 46) ” 
-  &&  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) <> 32) ” 
-  &&  “ (isstart <> 1) ” 
-  &&  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) = 73) ” 
-  &&  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) <> 32) ” 
-  &&  “ (i < len) ” 
-  &&  “ ((Zlength (l)) = len) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ (problem_91_pre l ) ” 
-  &&  “ forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0)) ” 
-  &&  “ (0 <= i) ” 
-  &&  “ (i <= len) ” 
-  &&  “ (sum = (bored_sum_prefix (i) (l))) ” 
-  &&  “ (isstart = (bored_isstart_prefix (i) (l))) ” 
-  &&  “ (isi = (bored_isi_prefix (i) (l))) ” 
-  &&  “ (0 <= sum) ” 
-  &&  “ (sum <= i) ”
-  &&  (CharArray.full S_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
-  **  ((( &( "chr" ) )) # Int  |-> (Znth i (app (l) ((cons (0) (nil)))) 0))
-  **  ((( &( "S" ) )) # Ptr  |-> S_pre)
-  **  ((( &( "n" ) )) # Int  |-> len)
-  **  ((( &( "i" ) )) # Int  |-> i)
-  **  ((( &( "sum" ) )) # Int  |-> sum)
-  **  ((( &( "isstart" ) )) # Int  |-> 0)
-  **  ((( &( "isi" ) )) # Int  |-> 0)
-|--
-  “ False ”
-.
-
-Definition p091_is_bored_safety_wit_50 := 
-forall (S_pre: Z) (len: Z) (l: (@list Z)) (isi: Z) (isstart: Z) (sum: Z) (i: Z) ,
-  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) = 63) ” 
-  &&  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) <> 46) ” 
-  &&  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) = 32) ” 
-  &&  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) <> 73) ” 
-  &&  “ (isi = 1) ” 
-  &&  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) = 32) ” 
-  &&  “ (i < len) ” 
-  &&  “ ((Zlength (l)) = len) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ (problem_91_pre l ) ” 
-  &&  “ forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0)) ” 
-  &&  “ (0 <= i) ” 
-  &&  “ (i <= len) ” 
-  &&  “ (sum = (bored_sum_prefix (i) (l))) ” 
-  &&  “ (isstart = (bored_isstart_prefix (i) (l))) ” 
-  &&  “ (isi = (bored_isi_prefix (i) (l))) ” 
-  &&  “ (0 <= sum) ” 
-  &&  “ (sum <= i) ”
-  &&  (CharArray.full S_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
-  **  ((( &( "chr" ) )) # Int  |-> (Znth i (app (l) ((cons (0) (nil)))) 0))
+Definition p091_is_bored_safety_wit_48 := 
+forall (S_pre: Z) (len: Z) (l: (@list Z)) (isi: Z) (isstart: Z) (sum: Z) (i: Z) (PreH1 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) = 63)) (PreH2 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <> 46)) (PreH3 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) = 32)) (PreH4 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <> 73)) (PreH5 : (isi = 1)) (PreH6 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) = 32)) (PreH7 : (i < len)) (PreH8 : ((Zlength (l)) = len)) (PreH9 : (ascii_range l )) (PreH10 : (problem_91_pre l )) (PreH11 : forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0))) (PreH12 : (0 <= i)) (PreH13 : (i <= len)) (PreH14 : (sum = (bored_sum_prefix (i) (l)))) (PreH15 : (isstart = (bored_isstart_prefix (i) (l)))) (PreH16 : (isi = (bored_isi_prefix (i) (l)))) (PreH17 : (0 <= sum)) (PreH18 : (sum <= i)) ,
+  (CharArray.full S_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
+  **  ((( &( "chr" ) )) # Int  |-> (Znth i (app (l) ((cons (0) ((@nil Z))))) 0))
   **  ((( &( "S" ) )) # Ptr  |-> S_pre)
   **  ((( &( "n" ) )) # Int  |-> len)
   **  ((( &( "i" ) )) # Int  |-> i)
@@ -1487,28 +722,10 @@ forall (S_pre: Z) (len: Z) (l: (@list Z)) (isi: Z) (isstart: Z) (sum: Z) (i: Z) 
   “ False ”
 .
 
-Definition p091_is_bored_safety_wit_51 := 
-forall (S_pre: Z) (len: Z) (l: (@list Z)) (isi: Z) (isstart: Z) (sum: Z) (i: Z) ,
-  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) = 63) ” 
-  &&  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) <> 46) ” 
-  &&  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) = 32) ” 
-  &&  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) <> 73) ” 
-  &&  “ (isi <> 1) ” 
-  &&  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) = 32) ” 
-  &&  “ (i < len) ” 
-  &&  “ ((Zlength (l)) = len) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ (problem_91_pre l ) ” 
-  &&  “ forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0)) ” 
-  &&  “ (0 <= i) ” 
-  &&  “ (i <= len) ” 
-  &&  “ (sum = (bored_sum_prefix (i) (l))) ” 
-  &&  “ (isstart = (bored_isstart_prefix (i) (l))) ” 
-  &&  “ (isi = (bored_isi_prefix (i) (l))) ” 
-  &&  “ (0 <= sum) ” 
-  &&  “ (sum <= i) ”
-  &&  (CharArray.full S_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
-  **  ((( &( "chr" ) )) # Int  |-> (Znth i (app (l) ((cons (0) (nil)))) 0))
+Definition p091_is_bored_safety_wit_49 := 
+forall (S_pre: Z) (len: Z) (l: (@list Z)) (isi: Z) (isstart: Z) (sum: Z) (i: Z) (PreH1 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) = 63)) (PreH2 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <> 46)) (PreH3 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) = 32)) (PreH4 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <> 73)) (PreH5 : (isi <> 1)) (PreH6 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) = 32)) (PreH7 : (i < len)) (PreH8 : ((Zlength (l)) = len)) (PreH9 : (ascii_range l )) (PreH10 : (problem_91_pre l )) (PreH11 : forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0))) (PreH12 : (0 <= i)) (PreH13 : (i <= len)) (PreH14 : (sum = (bored_sum_prefix (i) (l)))) (PreH15 : (isstart = (bored_isstart_prefix (i) (l)))) (PreH16 : (isi = (bored_isi_prefix (i) (l)))) (PreH17 : (0 <= sum)) (PreH18 : (sum <= i)) ,
+  (CharArray.full S_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
+  **  ((( &( "chr" ) )) # Int  |-> (Znth i (app (l) ((cons (0) ((@nil Z))))) 0))
   **  ((( &( "S" ) )) # Ptr  |-> S_pre)
   **  ((( &( "n" ) )) # Int  |-> len)
   **  ((( &( "i" ) )) # Int  |-> i)
@@ -1519,61 +736,10 @@ forall (S_pre: Z) (len: Z) (l: (@list Z)) (isi: Z) (isstart: Z) (sum: Z) (i: Z) 
   “ False ”
 .
 
-Definition p091_is_bored_safety_wit_52 := 
-forall (S_pre: Z) (len: Z) (l: (@list Z)) (isi: Z) (isstart: Z) (sum: Z) (i: Z) ,
-  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) <> 63) ” 
-  &&  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) <> 46) ” 
-  &&  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) <> 32) ” 
-  &&  “ (isstart = 1) ” 
-  &&  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) = 73) ” 
-  &&  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) <> 32) ” 
-  &&  “ (i < len) ” 
-  &&  “ ((Zlength (l)) = len) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ (problem_91_pre l ) ” 
-  &&  “ forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0)) ” 
-  &&  “ (0 <= i) ” 
-  &&  “ (i <= len) ” 
-  &&  “ (sum = (bored_sum_prefix (i) (l))) ” 
-  &&  “ (isstart = (bored_isstart_prefix (i) (l))) ” 
-  &&  “ (isi = (bored_isi_prefix (i) (l))) ” 
-  &&  “ (0 <= sum) ” 
-  &&  “ (sum <= i) ”
-  &&  (CharArray.full S_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
-  **  ((( &( "chr" ) )) # Int  |-> (Znth i (app (l) ((cons (0) (nil)))) 0))
-  **  ((( &( "S" ) )) # Ptr  |-> S_pre)
-  **  ((( &( "n" ) )) # Int  |-> len)
-  **  ((( &( "i" ) )) # Int  |-> i)
-  **  ((( &( "sum" ) )) # Int  |-> sum)
-  **  ((( &( "isstart" ) )) # Int  |-> 0)
-  **  ((( &( "isi" ) )) # Int  |-> 1)
-|--
-  “ (33 <= INT_MAX) ” 
-  &&  “ ((INT_MIN) <= 33) ”
-.
-
-Definition p091_is_bored_safety_wit_53 := 
-forall (S_pre: Z) (len: Z) (l: (@list Z)) (isi: Z) (isstart: Z) (sum: Z) (i: Z) ,
-  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) <> 63) ” 
-  &&  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) <> 46) ” 
-  &&  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) <> 32) ” 
-  &&  “ (isstart <> 1) ” 
-  &&  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) = 73) ” 
-  &&  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) <> 32) ” 
-  &&  “ (i < len) ” 
-  &&  “ ((Zlength (l)) = len) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ (problem_91_pre l ) ” 
-  &&  “ forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0)) ” 
-  &&  “ (0 <= i) ” 
-  &&  “ (i <= len) ” 
-  &&  “ (sum = (bored_sum_prefix (i) (l))) ” 
-  &&  “ (isstart = (bored_isstart_prefix (i) (l))) ” 
-  &&  “ (isi = (bored_isi_prefix (i) (l))) ” 
-  &&  “ (0 <= sum) ” 
-  &&  “ (sum <= i) ”
-  &&  (CharArray.full S_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
-  **  ((( &( "chr" ) )) # Int  |-> (Znth i (app (l) ((cons (0) (nil)))) 0))
+Definition p091_is_bored_safety_wit_50 := 
+forall (S_pre: Z) (len: Z) (l: (@list Z)) (isi: Z) (isstart: Z) (sum: Z) (i: Z) (PreH1 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) = 63)) (PreH2 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <> 46)) (PreH3 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <> 32)) (PreH4 : (isstart <> 1)) (PreH5 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) = 73)) (PreH6 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <> 32)) (PreH7 : (i < len)) (PreH8 : ((Zlength (l)) = len)) (PreH9 : (ascii_range l )) (PreH10 : (problem_91_pre l )) (PreH11 : forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0))) (PreH12 : (0 <= i)) (PreH13 : (i <= len)) (PreH14 : (sum = (bored_sum_prefix (i) (l)))) (PreH15 : (isstart = (bored_isstart_prefix (i) (l)))) (PreH16 : (isi = (bored_isi_prefix (i) (l)))) (PreH17 : (0 <= sum)) (PreH18 : (sum <= i)) ,
+  (CharArray.full S_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
+  **  ((( &( "chr" ) )) # Int  |-> (Znth i (app (l) ((cons (0) ((@nil Z))))) 0))
   **  ((( &( "S" ) )) # Ptr  |-> S_pre)
   **  ((( &( "n" ) )) # Int  |-> len)
   **  ((( &( "i" ) )) # Int  |-> i)
@@ -1581,31 +747,57 @@ forall (S_pre: Z) (len: Z) (l: (@list Z)) (isi: Z) (isstart: Z) (sum: Z) (i: Z) 
   **  ((( &( "isstart" ) )) # Int  |-> 0)
   **  ((( &( "isi" ) )) # Int  |-> 0)
 |--
+  “ False ”
+.
+
+Definition p091_is_bored_safety_wit_51 := 
+forall (S_pre: Z) (len: Z) (l: (@list Z)) (isi: Z) (isstart: Z) (sum: Z) (i: Z) (PreH1 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) = 63)) (PreH2 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <> 46)) (PreH3 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <> 32)) (PreH4 : (isstart = 1)) (PreH5 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) = 73)) (PreH6 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <> 32)) (PreH7 : (i < len)) (PreH8 : ((Zlength (l)) = len)) (PreH9 : (ascii_range l )) (PreH10 : (problem_91_pre l )) (PreH11 : forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0))) (PreH12 : (0 <= i)) (PreH13 : (i <= len)) (PreH14 : (sum = (bored_sum_prefix (i) (l)))) (PreH15 : (isstart = (bored_isstart_prefix (i) (l)))) (PreH16 : (isi = (bored_isi_prefix (i) (l)))) (PreH17 : (0 <= sum)) (PreH18 : (sum <= i)) ,
+  (CharArray.full S_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
+  **  ((( &( "chr" ) )) # Int  |-> (Znth i (app (l) ((cons (0) ((@nil Z))))) 0))
+  **  ((( &( "S" ) )) # Ptr  |-> S_pre)
+  **  ((( &( "n" ) )) # Int  |-> len)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "sum" ) )) # Int  |-> sum)
+  **  ((( &( "isstart" ) )) # Int  |-> 0)
+  **  ((( &( "isi" ) )) # Int  |-> 1)
+|--
+  “ False ”
+.
+
+Definition p091_is_bored_safety_wit_52 := 
+forall (S_pre: Z) (len: Z) (l: (@list Z)) (isi: Z) (isstart: Z) (sum: Z) (i: Z) (PreH1 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <> 63)) (PreH2 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <> 46)) (PreH3 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) = 32)) (PreH4 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <> 73)) (PreH5 : (isi = 1)) (PreH6 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) = 32)) (PreH7 : (i < len)) (PreH8 : ((Zlength (l)) = len)) (PreH9 : (ascii_range l )) (PreH10 : (problem_91_pre l )) (PreH11 : forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0))) (PreH12 : (0 <= i)) (PreH13 : (i <= len)) (PreH14 : (sum = (bored_sum_prefix (i) (l)))) (PreH15 : (isstart = (bored_isstart_prefix (i) (l)))) (PreH16 : (isi = (bored_isi_prefix (i) (l)))) (PreH17 : (0 <= sum)) (PreH18 : (sum <= i)) ,
+  (CharArray.full S_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
+  **  ((( &( "chr" ) )) # Int  |-> (Znth i (app (l) ((cons (0) ((@nil Z))))) 0))
+  **  ((( &( "S" ) )) # Ptr  |-> S_pre)
+  **  ((( &( "n" ) )) # Int  |-> len)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "sum" ) )) # Int  |-> (sum + 1 ))
+  **  ((( &( "isstart" ) )) # Int  |-> isstart)
+  **  ((( &( "isi" ) )) # Int  |-> 0)
+|--
+  “ (33 <= INT_MAX) ” 
+  &&  “ ((INT_MIN) <= 33) ”
+.
+
+Definition p091_is_bored_safety_wit_53 := 
+forall (S_pre: Z) (len: Z) (l: (@list Z)) (isi: Z) (isstart: Z) (sum: Z) (i: Z) (PreH1 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <> 63)) (PreH2 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <> 46)) (PreH3 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) = 32)) (PreH4 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <> 73)) (PreH5 : (isi <> 1)) (PreH6 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) = 32)) (PreH7 : (i < len)) (PreH8 : ((Zlength (l)) = len)) (PreH9 : (ascii_range l )) (PreH10 : (problem_91_pre l )) (PreH11 : forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0))) (PreH12 : (0 <= i)) (PreH13 : (i <= len)) (PreH14 : (sum = (bored_sum_prefix (i) (l)))) (PreH15 : (isstart = (bored_isstart_prefix (i) (l)))) (PreH16 : (isi = (bored_isi_prefix (i) (l)))) (PreH17 : (0 <= sum)) (PreH18 : (sum <= i)) ,
+  (CharArray.full S_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
+  **  ((( &( "chr" ) )) # Int  |-> (Znth i (app (l) ((cons (0) ((@nil Z))))) 0))
+  **  ((( &( "S" ) )) # Ptr  |-> S_pre)
+  **  ((( &( "n" ) )) # Int  |-> len)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "sum" ) )) # Int  |-> sum)
+  **  ((( &( "isstart" ) )) # Int  |-> isstart)
+  **  ((( &( "isi" ) )) # Int  |-> 0)
+|--
   “ (33 <= INT_MAX) ” 
   &&  “ ((INT_MIN) <= 33) ”
 .
 
 Definition p091_is_bored_safety_wit_54 := 
-forall (S_pre: Z) (len: Z) (l: (@list Z)) (isi: Z) (isstart: Z) (sum: Z) (i: Z) ,
-  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) <> 63) ” 
-  &&  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) <> 46) ” 
-  &&  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) <> 32) ” 
-  &&  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) <> 73) ” 
-  &&  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) <> 32) ” 
-  &&  “ (i < len) ” 
-  &&  “ ((Zlength (l)) = len) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ (problem_91_pre l ) ” 
-  &&  “ forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0)) ” 
-  &&  “ (0 <= i) ” 
-  &&  “ (i <= len) ” 
-  &&  “ (sum = (bored_sum_prefix (i) (l))) ” 
-  &&  “ (isstart = (bored_isstart_prefix (i) (l))) ” 
-  &&  “ (isi = (bored_isi_prefix (i) (l))) ” 
-  &&  “ (0 <= sum) ” 
-  &&  “ (sum <= i) ”
-  &&  (CharArray.full S_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
-  **  ((( &( "chr" ) )) # Int  |-> (Znth i (app (l) ((cons (0) (nil)))) 0))
+forall (S_pre: Z) (len: Z) (l: (@list Z)) (isi: Z) (isstart: Z) (sum: Z) (i: Z) (PreH1 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <> 63)) (PreH2 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <> 46)) (PreH3 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <> 32)) (PreH4 : (isstart <> 1)) (PreH5 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) = 73)) (PreH6 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <> 32)) (PreH7 : (i < len)) (PreH8 : ((Zlength (l)) = len)) (PreH9 : (ascii_range l )) (PreH10 : (problem_91_pre l )) (PreH11 : forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0))) (PreH12 : (0 <= i)) (PreH13 : (i <= len)) (PreH14 : (sum = (bored_sum_prefix (i) (l)))) (PreH15 : (isstart = (bored_isstart_prefix (i) (l)))) (PreH16 : (isi = (bored_isi_prefix (i) (l)))) (PreH17 : (0 <= sum)) (PreH18 : (sum <= i)) ,
+  (CharArray.full S_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
+  **  ((( &( "chr" ) )) # Int  |-> (Znth i (app (l) ((cons (0) ((@nil Z))))) 0))
   **  ((( &( "S" ) )) # Ptr  |-> S_pre)
   **  ((( &( "n" ) )) # Int  |-> len)
   **  ((( &( "i" ) )) # Int  |-> i)
@@ -1618,32 +810,14 @@ forall (S_pre: Z) (len: Z) (l: (@list Z)) (isi: Z) (isstart: Z) (sum: Z) (i: Z) 
 .
 
 Definition p091_is_bored_safety_wit_55 := 
-forall (S_pre: Z) (len: Z) (l: (@list Z)) (isi: Z) (isstart: Z) (sum: Z) (i: Z) ,
-  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) <> 63) ” 
-  &&  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) <> 46) ” 
-  &&  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) = 32) ” 
-  &&  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) <> 73) ” 
-  &&  “ (isi = 1) ” 
-  &&  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) = 32) ” 
-  &&  “ (i < len) ” 
-  &&  “ ((Zlength (l)) = len) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ (problem_91_pre l ) ” 
-  &&  “ forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0)) ” 
-  &&  “ (0 <= i) ” 
-  &&  “ (i <= len) ” 
-  &&  “ (sum = (bored_sum_prefix (i) (l))) ” 
-  &&  “ (isstart = (bored_isstart_prefix (i) (l))) ” 
-  &&  “ (isi = (bored_isi_prefix (i) (l))) ” 
-  &&  “ (0 <= sum) ” 
-  &&  “ (sum <= i) ”
-  &&  (CharArray.full S_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
-  **  ((( &( "chr" ) )) # Int  |-> (Znth i (app (l) ((cons (0) (nil)))) 0))
+forall (S_pre: Z) (len: Z) (l: (@list Z)) (isi: Z) (isstart: Z) (sum: Z) (i: Z) (PreH1 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <> 63)) (PreH2 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <> 46)) (PreH3 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <> 32)) (PreH4 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <> 73)) (PreH5 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <> 32)) (PreH6 : (i < len)) (PreH7 : ((Zlength (l)) = len)) (PreH8 : (ascii_range l )) (PreH9 : (problem_91_pre l )) (PreH10 : forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0))) (PreH11 : (0 <= i)) (PreH12 : (i <= len)) (PreH13 : (sum = (bored_sum_prefix (i) (l)))) (PreH14 : (isstart = (bored_isstart_prefix (i) (l)))) (PreH15 : (isi = (bored_isi_prefix (i) (l)))) (PreH16 : (0 <= sum)) (PreH17 : (sum <= i)) ,
+  (CharArray.full S_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
+  **  ((( &( "chr" ) )) # Int  |-> (Znth i (app (l) ((cons (0) ((@nil Z))))) 0))
   **  ((( &( "S" ) )) # Ptr  |-> S_pre)
   **  ((( &( "n" ) )) # Int  |-> len)
   **  ((( &( "i" ) )) # Int  |-> i)
-  **  ((( &( "sum" ) )) # Int  |-> (sum + 1 ))
-  **  ((( &( "isstart" ) )) # Int  |-> isstart)
+  **  ((( &( "sum" ) )) # Int  |-> sum)
+  **  ((( &( "isstart" ) )) # Int  |-> 0)
   **  ((( &( "isi" ) )) # Int  |-> 0)
 |--
   “ (33 <= INT_MAX) ” 
@@ -1651,27 +825,38 @@ forall (S_pre: Z) (len: Z) (l: (@list Z)) (isi: Z) (isstart: Z) (sum: Z) (i: Z) 
 .
 
 Definition p091_is_bored_safety_wit_56 := 
-forall (S_pre: Z) (len: Z) (l: (@list Z)) (isi: Z) (isstart: Z) (sum: Z) (i: Z) ,
-  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) <> 63) ” 
-  &&  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) <> 46) ” 
-  &&  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) = 32) ” 
-  &&  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) <> 73) ” 
-  &&  “ (isi <> 1) ” 
-  &&  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) = 32) ” 
-  &&  “ (i < len) ” 
-  &&  “ ((Zlength (l)) = len) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ (problem_91_pre l ) ” 
-  &&  “ forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0)) ” 
-  &&  “ (0 <= i) ” 
-  &&  “ (i <= len) ” 
-  &&  “ (sum = (bored_sum_prefix (i) (l))) ” 
-  &&  “ (isstart = (bored_isstart_prefix (i) (l))) ” 
-  &&  “ (isi = (bored_isi_prefix (i) (l))) ” 
-  &&  “ (0 <= sum) ” 
-  &&  “ (sum <= i) ”
-  &&  (CharArray.full S_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
-  **  ((( &( "chr" ) )) # Int  |-> (Znth i (app (l) ((cons (0) (nil)))) 0))
+forall (S_pre: Z) (len: Z) (l: (@list Z)) (isi: Z) (isstart: Z) (sum: Z) (i: Z) (PreH1 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <> 63)) (PreH2 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <> 46)) (PreH3 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <> 32)) (PreH4 : (isstart = 1)) (PreH5 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) = 73)) (PreH6 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <> 32)) (PreH7 : (i < len)) (PreH8 : ((Zlength (l)) = len)) (PreH9 : (ascii_range l )) (PreH10 : (problem_91_pre l )) (PreH11 : forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0))) (PreH12 : (0 <= i)) (PreH13 : (i <= len)) (PreH14 : (sum = (bored_sum_prefix (i) (l)))) (PreH15 : (isstart = (bored_isstart_prefix (i) (l)))) (PreH16 : (isi = (bored_isi_prefix (i) (l)))) (PreH17 : (0 <= sum)) (PreH18 : (sum <= i)) ,
+  (CharArray.full S_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
+  **  ((( &( "chr" ) )) # Int  |-> (Znth i (app (l) ((cons (0) ((@nil Z))))) 0))
+  **  ((( &( "S" ) )) # Ptr  |-> S_pre)
+  **  ((( &( "n" ) )) # Int  |-> len)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "sum" ) )) # Int  |-> sum)
+  **  ((( &( "isstart" ) )) # Int  |-> 0)
+  **  ((( &( "isi" ) )) # Int  |-> 1)
+|--
+  “ (33 <= INT_MAX) ” 
+  &&  “ ((INT_MIN) <= 33) ”
+.
+
+Definition p091_is_bored_safety_wit_57 := 
+forall (S_pre: Z) (len: Z) (l: (@list Z)) (isi: Z) (isstart: Z) (sum: Z) (i: Z) (PreH1 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) = 33)) (PreH2 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <> 63)) (PreH3 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <> 46)) (PreH4 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) = 32)) (PreH5 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <> 73)) (PreH6 : (isi = 1)) (PreH7 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) = 32)) (PreH8 : (i < len)) (PreH9 : ((Zlength (l)) = len)) (PreH10 : (ascii_range l )) (PreH11 : (problem_91_pre l )) (PreH12 : forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0))) (PreH13 : (0 <= i)) (PreH14 : (i <= len)) (PreH15 : (sum = (bored_sum_prefix (i) (l)))) (PreH16 : (isstart = (bored_isstart_prefix (i) (l)))) (PreH17 : (isi = (bored_isi_prefix (i) (l)))) (PreH18 : (0 <= sum)) (PreH19 : (sum <= i)) ,
+  (CharArray.full S_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
+  **  ((( &( "chr" ) )) # Int  |-> (Znth i (app (l) ((cons (0) ((@nil Z))))) 0))
+  **  ((( &( "S" ) )) # Ptr  |-> S_pre)
+  **  ((( &( "n" ) )) # Int  |-> len)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "sum" ) )) # Int  |-> (sum + 1 ))
+  **  ((( &( "isstart" ) )) # Int  |-> isstart)
+  **  ((( &( "isi" ) )) # Int  |-> 0)
+|--
+  “ False ”
+.
+
+Definition p091_is_bored_safety_wit_58 := 
+forall (S_pre: Z) (len: Z) (l: (@list Z)) (isi: Z) (isstart: Z) (sum: Z) (i: Z) (PreH1 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) = 33)) (PreH2 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <> 63)) (PreH3 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <> 46)) (PreH4 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) = 32)) (PreH5 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <> 73)) (PreH6 : (isi <> 1)) (PreH7 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) = 32)) (PreH8 : (i < len)) (PreH9 : ((Zlength (l)) = len)) (PreH10 : (ascii_range l )) (PreH11 : (problem_91_pre l )) (PreH12 : forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0))) (PreH13 : (0 <= i)) (PreH14 : (i <= len)) (PreH15 : (sum = (bored_sum_prefix (i) (l)))) (PreH16 : (isstart = (bored_isstart_prefix (i) (l)))) (PreH17 : (isi = (bored_isi_prefix (i) (l)))) (PreH18 : (0 <= sum)) (PreH19 : (sum <= i)) ,
+  (CharArray.full S_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
+  **  ((( &( "chr" ) )) # Int  |-> (Znth i (app (l) ((cons (0) ((@nil Z))))) 0))
   **  ((( &( "S" ) )) # Ptr  |-> S_pre)
   **  ((( &( "n" ) )) # Int  |-> len)
   **  ((( &( "i" ) )) # Int  |-> i)
@@ -1679,33 +864,27 @@ forall (S_pre: Z) (len: Z) (l: (@list Z)) (isi: Z) (isstart: Z) (sum: Z) (i: Z) 
   **  ((( &( "isstart" ) )) # Int  |-> isstart)
   **  ((( &( "isi" ) )) # Int  |-> 0)
 |--
-  “ (33 <= INT_MAX) ” 
-  &&  “ ((INT_MIN) <= 33) ”
+  “ False ”
 .
 
-Definition p091_is_bored_safety_wit_57 := 
-forall (S_pre: Z) (len: Z) (l: (@list Z)) (isi: Z) (isstart: Z) (sum: Z) (i: Z) ,
-  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) = 33) ” 
-  &&  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) <> 63) ” 
-  &&  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) <> 46) ” 
-  &&  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) <> 32) ” 
-  &&  “ (isstart = 1) ” 
-  &&  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) = 73) ” 
-  &&  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) <> 32) ” 
-  &&  “ (i < len) ” 
-  &&  “ ((Zlength (l)) = len) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ (problem_91_pre l ) ” 
-  &&  “ forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0)) ” 
-  &&  “ (0 <= i) ” 
-  &&  “ (i <= len) ” 
-  &&  “ (sum = (bored_sum_prefix (i) (l))) ” 
-  &&  “ (isstart = (bored_isstart_prefix (i) (l))) ” 
-  &&  “ (isi = (bored_isi_prefix (i) (l))) ” 
-  &&  “ (0 <= sum) ” 
-  &&  “ (sum <= i) ”
-  &&  (CharArray.full S_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
-  **  ((( &( "chr" ) )) # Int  |-> (Znth i (app (l) ((cons (0) (nil)))) 0))
+Definition p091_is_bored_safety_wit_59 := 
+forall (S_pre: Z) (len: Z) (l: (@list Z)) (isi: Z) (isstart: Z) (sum: Z) (i: Z) (PreH1 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) = 33)) (PreH2 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <> 63)) (PreH3 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <> 46)) (PreH4 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <> 32)) (PreH5 : (isstart <> 1)) (PreH6 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) = 73)) (PreH7 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <> 32)) (PreH8 : (i < len)) (PreH9 : ((Zlength (l)) = len)) (PreH10 : (ascii_range l )) (PreH11 : (problem_91_pre l )) (PreH12 : forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0))) (PreH13 : (0 <= i)) (PreH14 : (i <= len)) (PreH15 : (sum = (bored_sum_prefix (i) (l)))) (PreH16 : (isstart = (bored_isstart_prefix (i) (l)))) (PreH17 : (isi = (bored_isi_prefix (i) (l)))) (PreH18 : (0 <= sum)) (PreH19 : (sum <= i)) ,
+  (CharArray.full S_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
+  **  ((( &( "chr" ) )) # Int  |-> (Znth i (app (l) ((cons (0) ((@nil Z))))) 0))
+  **  ((( &( "S" ) )) # Ptr  |-> S_pre)
+  **  ((( &( "n" ) )) # Int  |-> len)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "sum" ) )) # Int  |-> sum)
+  **  ((( &( "isstart" ) )) # Int  |-> 0)
+  **  ((( &( "isi" ) )) # Int  |-> 0)
+|--
+  “ False ”
+.
+
+Definition p091_is_bored_safety_wit_60 := 
+forall (S_pre: Z) (len: Z) (l: (@list Z)) (isi: Z) (isstart: Z) (sum: Z) (i: Z) (PreH1 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) = 33)) (PreH2 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <> 63)) (PreH3 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <> 46)) (PreH4 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <> 32)) (PreH5 : (isstart = 1)) (PreH6 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) = 73)) (PreH7 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <> 32)) (PreH8 : (i < len)) (PreH9 : ((Zlength (l)) = len)) (PreH10 : (ascii_range l )) (PreH11 : (problem_91_pre l )) (PreH12 : forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0))) (PreH13 : (0 <= i)) (PreH14 : (i <= len)) (PreH15 : (sum = (bored_sum_prefix (i) (l)))) (PreH16 : (isstart = (bored_isstart_prefix (i) (l)))) (PreH17 : (isi = (bored_isi_prefix (i) (l)))) (PreH18 : (0 <= sum)) (PreH19 : (sum <= i)) ,
+  (CharArray.full S_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
+  **  ((( &( "chr" ) )) # Int  |-> (Znth i (app (l) ((cons (0) ((@nil Z))))) 0))
   **  ((( &( "S" ) )) # Ptr  |-> S_pre)
   **  ((( &( "n" ) )) # Int  |-> len)
   **  ((( &( "i" ) )) # Int  |-> i)
@@ -1716,127 +895,10 @@ forall (S_pre: Z) (len: Z) (l: (@list Z)) (isi: Z) (isstart: Z) (sum: Z) (i: Z) 
   “ False ”
 .
 
-Definition p091_is_bored_safety_wit_58 := 
-forall (S_pre: Z) (len: Z) (l: (@list Z)) (isi: Z) (isstart: Z) (sum: Z) (i: Z) ,
-  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) = 33) ” 
-  &&  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) <> 63) ” 
-  &&  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) <> 46) ” 
-  &&  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) <> 32) ” 
-  &&  “ (isstart <> 1) ” 
-  &&  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) = 73) ” 
-  &&  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) <> 32) ” 
-  &&  “ (i < len) ” 
-  &&  “ ((Zlength (l)) = len) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ (problem_91_pre l ) ” 
-  &&  “ forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0)) ” 
-  &&  “ (0 <= i) ” 
-  &&  “ (i <= len) ” 
-  &&  “ (sum = (bored_sum_prefix (i) (l))) ” 
-  &&  “ (isstart = (bored_isstart_prefix (i) (l))) ” 
-  &&  “ (isi = (bored_isi_prefix (i) (l))) ” 
-  &&  “ (0 <= sum) ” 
-  &&  “ (sum <= i) ”
-  &&  (CharArray.full S_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
-  **  ((( &( "chr" ) )) # Int  |-> (Znth i (app (l) ((cons (0) (nil)))) 0))
-  **  ((( &( "S" ) )) # Ptr  |-> S_pre)
-  **  ((( &( "n" ) )) # Int  |-> len)
-  **  ((( &( "i" ) )) # Int  |-> i)
-  **  ((( &( "sum" ) )) # Int  |-> sum)
-  **  ((( &( "isstart" ) )) # Int  |-> 0)
-  **  ((( &( "isi" ) )) # Int  |-> 0)
-|--
-  “ False ”
-.
-
-Definition p091_is_bored_safety_wit_59 := 
-forall (S_pre: Z) (len: Z) (l: (@list Z)) (isi: Z) (isstart: Z) (sum: Z) (i: Z) ,
-  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) = 33) ” 
-  &&  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) <> 63) ” 
-  &&  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) <> 46) ” 
-  &&  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) = 32) ” 
-  &&  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) <> 73) ” 
-  &&  “ (isi = 1) ” 
-  &&  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) = 32) ” 
-  &&  “ (i < len) ” 
-  &&  “ ((Zlength (l)) = len) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ (problem_91_pre l ) ” 
-  &&  “ forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0)) ” 
-  &&  “ (0 <= i) ” 
-  &&  “ (i <= len) ” 
-  &&  “ (sum = (bored_sum_prefix (i) (l))) ” 
-  &&  “ (isstart = (bored_isstart_prefix (i) (l))) ” 
-  &&  “ (isi = (bored_isi_prefix (i) (l))) ” 
-  &&  “ (0 <= sum) ” 
-  &&  “ (sum <= i) ”
-  &&  (CharArray.full S_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
-  **  ((( &( "chr" ) )) # Int  |-> (Znth i (app (l) ((cons (0) (nil)))) 0))
-  **  ((( &( "S" ) )) # Ptr  |-> S_pre)
-  **  ((( &( "n" ) )) # Int  |-> len)
-  **  ((( &( "i" ) )) # Int  |-> i)
-  **  ((( &( "sum" ) )) # Int  |-> (sum + 1 ))
-  **  ((( &( "isstart" ) )) # Int  |-> isstart)
-  **  ((( &( "isi" ) )) # Int  |-> 0)
-|--
-  “ False ”
-.
-
-Definition p091_is_bored_safety_wit_60 := 
-forall (S_pre: Z) (len: Z) (l: (@list Z)) (isi: Z) (isstart: Z) (sum: Z) (i: Z) ,
-  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) = 33) ” 
-  &&  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) <> 63) ” 
-  &&  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) <> 46) ” 
-  &&  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) = 32) ” 
-  &&  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) <> 73) ” 
-  &&  “ (isi <> 1) ” 
-  &&  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) = 32) ” 
-  &&  “ (i < len) ” 
-  &&  “ ((Zlength (l)) = len) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ (problem_91_pre l ) ” 
-  &&  “ forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0)) ” 
-  &&  “ (0 <= i) ” 
-  &&  “ (i <= len) ” 
-  &&  “ (sum = (bored_sum_prefix (i) (l))) ” 
-  &&  “ (isstart = (bored_isstart_prefix (i) (l))) ” 
-  &&  “ (isi = (bored_isi_prefix (i) (l))) ” 
-  &&  “ (0 <= sum) ” 
-  &&  “ (sum <= i) ”
-  &&  (CharArray.full S_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
-  **  ((( &( "chr" ) )) # Int  |-> (Znth i (app (l) ((cons (0) (nil)))) 0))
-  **  ((( &( "S" ) )) # Ptr  |-> S_pre)
-  **  ((( &( "n" ) )) # Int  |-> len)
-  **  ((( &( "i" ) )) # Int  |-> i)
-  **  ((( &( "sum" ) )) # Int  |-> sum)
-  **  ((( &( "isstart" ) )) # Int  |-> isstart)
-  **  ((( &( "isi" ) )) # Int  |-> 0)
-|--
-  “ False ”
-.
-
 Definition p091_is_bored_safety_wit_61 := 
-forall (S_pre: Z) (len: Z) (l: (@list Z)) (isi: Z) (isstart: Z) (sum: Z) (i: Z) ,
-  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) = 33) ” 
-  &&  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) <> 63) ” 
-  &&  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) <> 46) ” 
-  &&  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) <> 32) ” 
-  &&  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) <> 73) ” 
-  &&  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) <> 32) ” 
-  &&  “ (i < len) ” 
-  &&  “ ((Zlength (l)) = len) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ (problem_91_pre l ) ” 
-  &&  “ forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0)) ” 
-  &&  “ (0 <= i) ” 
-  &&  “ (i <= len) ” 
-  &&  “ (sum = (bored_sum_prefix (i) (l))) ” 
-  &&  “ (isstart = (bored_isstart_prefix (i) (l))) ” 
-  &&  “ (isi = (bored_isi_prefix (i) (l))) ” 
-  &&  “ (0 <= sum) ” 
-  &&  “ (sum <= i) ”
-  &&  (CharArray.full S_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
-  **  ((( &( "chr" ) )) # Int  |-> (Znth i (app (l) ((cons (0) (nil)))) 0))
+forall (S_pre: Z) (len: Z) (l: (@list Z)) (isi: Z) (isstart: Z) (sum: Z) (i: Z) (PreH1 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) = 63)) (PreH2 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <> 46)) (PreH3 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <> 32)) (PreH4 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <> 73)) (PreH5 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <> 32)) (PreH6 : (i < len)) (PreH7 : ((Zlength (l)) = len)) (PreH8 : (ascii_range l )) (PreH9 : (problem_91_pre l )) (PreH10 : forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0))) (PreH11 : (0 <= i)) (PreH12 : (i <= len)) (PreH13 : (sum = (bored_sum_prefix (i) (l)))) (PreH14 : (isstart = (bored_isstart_prefix (i) (l)))) (PreH15 : (isi = (bored_isi_prefix (i) (l)))) (PreH16 : (0 <= sum)) (PreH17 : (sum <= i)) ,
+  (CharArray.full S_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
+  **  ((( &( "chr" ) )) # Int  |-> (Znth i (app (l) ((cons (0) ((@nil Z))))) 0))
   **  ((( &( "S" ) )) # Ptr  |-> S_pre)
   **  ((( &( "n" ) )) # Int  |-> len)
   **  ((( &( "i" ) )) # Int  |-> i)
@@ -1849,25 +911,9 @@ forall (S_pre: Z) (len: Z) (l: (@list Z)) (isi: Z) (isstart: Z) (sum: Z) (i: Z) 
 .
 
 Definition p091_is_bored_safety_wit_62 := 
-forall (S_pre: Z) (len: Z) (l: (@list Z)) (isi: Z) (isstart: Z) (sum: Z) (i: Z) ,
-  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) = 46) ” 
-  &&  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) <> 32) ” 
-  &&  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) <> 73) ” 
-  &&  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) <> 32) ” 
-  &&  “ (i < len) ” 
-  &&  “ ((Zlength (l)) = len) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ (problem_91_pre l ) ” 
-  &&  “ forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0)) ” 
-  &&  “ (0 <= i) ” 
-  &&  “ (i <= len) ” 
-  &&  “ (sum = (bored_sum_prefix (i) (l))) ” 
-  &&  “ (isstart = (bored_isstart_prefix (i) (l))) ” 
-  &&  “ (isi = (bored_isi_prefix (i) (l))) ” 
-  &&  “ (0 <= sum) ” 
-  &&  “ (sum <= i) ”
-  &&  (CharArray.full S_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
-  **  ((( &( "chr" ) )) # Int  |-> (Znth i (app (l) ((cons (0) (nil)))) 0))
+forall (S_pre: Z) (len: Z) (l: (@list Z)) (isi: Z) (isstart: Z) (sum: Z) (i: Z) (PreH1 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) = 46)) (PreH2 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <> 32)) (PreH3 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <> 73)) (PreH4 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <> 32)) (PreH5 : (i < len)) (PreH6 : ((Zlength (l)) = len)) (PreH7 : (ascii_range l )) (PreH8 : (problem_91_pre l )) (PreH9 : forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0))) (PreH10 : (0 <= i)) (PreH11 : (i <= len)) (PreH12 : (sum = (bored_sum_prefix (i) (l)))) (PreH13 : (isstart = (bored_isstart_prefix (i) (l)))) (PreH14 : (isi = (bored_isi_prefix (i) (l)))) (PreH15 : (0 <= sum)) (PreH16 : (sum <= i)) ,
+  (CharArray.full S_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
+  **  ((( &( "chr" ) )) # Int  |-> (Znth i (app (l) ((cons (0) ((@nil Z))))) 0))
   **  ((( &( "S" ) )) # Ptr  |-> S_pre)
   **  ((( &( "n" ) )) # Int  |-> len)
   **  ((( &( "i" ) )) # Int  |-> i)
@@ -1880,26 +926,9 @@ forall (S_pre: Z) (len: Z) (l: (@list Z)) (isi: Z) (isstart: Z) (sum: Z) (i: Z) 
 .
 
 Definition p091_is_bored_safety_wit_63 := 
-forall (S_pre: Z) (len: Z) (l: (@list Z)) (isi: Z) (isstart: Z) (sum: Z) (i: Z) ,
-  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) = 63) ” 
-  &&  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) <> 46) ” 
-  &&  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) <> 32) ” 
-  &&  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) <> 73) ” 
-  &&  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) <> 32) ” 
-  &&  “ (i < len) ” 
-  &&  “ ((Zlength (l)) = len) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ (problem_91_pre l ) ” 
-  &&  “ forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0)) ” 
-  &&  “ (0 <= i) ” 
-  &&  “ (i <= len) ” 
-  &&  “ (sum = (bored_sum_prefix (i) (l))) ” 
-  &&  “ (isstart = (bored_isstart_prefix (i) (l))) ” 
-  &&  “ (isi = (bored_isi_prefix (i) (l))) ” 
-  &&  “ (0 <= sum) ” 
-  &&  “ (sum <= i) ”
-  &&  (CharArray.full S_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
-  **  ((( &( "chr" ) )) # Int  |-> (Znth i (app (l) ((cons (0) (nil)))) 0))
+forall (S_pre: Z) (len: Z) (l: (@list Z)) (isi: Z) (isstart: Z) (sum: Z) (i: Z) (PreH1 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) = 33)) (PreH2 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <> 63)) (PreH3 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <> 46)) (PreH4 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <> 32)) (PreH5 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <> 73)) (PreH6 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <> 32)) (PreH7 : (i < len)) (PreH8 : ((Zlength (l)) = len)) (PreH9 : (ascii_range l )) (PreH10 : (problem_91_pre l )) (PreH11 : forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0))) (PreH12 : (0 <= i)) (PreH13 : (i <= len)) (PreH14 : (sum = (bored_sum_prefix (i) (l)))) (PreH15 : (isstart = (bored_isstart_prefix (i) (l)))) (PreH16 : (isi = (bored_isi_prefix (i) (l)))) (PreH17 : (0 <= sum)) (PreH18 : (sum <= i)) ,
+  (CharArray.full S_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
+  **  ((( &( "chr" ) )) # Int  |-> (Znth i (app (l) ((cons (0) ((@nil Z))))) 0))
   **  ((( &( "S" ) )) # Ptr  |-> S_pre)
   **  ((( &( "n" ) )) # Int  |-> len)
   **  ((( &( "i" ) )) # Int  |-> i)
@@ -1912,27 +941,50 @@ forall (S_pre: Z) (len: Z) (l: (@list Z)) (isi: Z) (isstart: Z) (sum: Z) (i: Z) 
 .
 
 Definition p091_is_bored_safety_wit_64 := 
-forall (S_pre: Z) (len: Z) (l: (@list Z)) (isi: Z) (isstart: Z) (sum: Z) (i: Z) ,
-  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) <> 33) ” 
-  &&  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) <> 63) ” 
-  &&  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) <> 46) ” 
-  &&  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) <> 32) ” 
-  &&  “ (isstart = 1) ” 
-  &&  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) = 73) ” 
-  &&  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) <> 32) ” 
-  &&  “ (i < len) ” 
-  &&  “ ((Zlength (l)) = len) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ (problem_91_pre l ) ” 
-  &&  “ forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0)) ” 
-  &&  “ (0 <= i) ” 
-  &&  “ (i <= len) ” 
-  &&  “ (sum = (bored_sum_prefix (i) (l))) ” 
-  &&  “ (isstart = (bored_isstart_prefix (i) (l))) ” 
-  &&  “ (isi = (bored_isi_prefix (i) (l))) ” 
-  &&  “ (0 <= sum) ” 
-  &&  “ (sum <= i) ”
-  &&  (CharArray.full S_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
+forall (S_pre: Z) (len: Z) (l: (@list Z)) (isi: Z) (isstart: Z) (sum: Z) (i: Z) (PreH1 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) = 63)) (PreH2 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <> 46)) (PreH3 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <> 32)) (PreH4 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <> 73)) (PreH5 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <> 32)) (PreH6 : (i < len)) (PreH7 : ((Zlength (l)) = len)) (PreH8 : (ascii_range l )) (PreH9 : (problem_91_pre l )) (PreH10 : forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0))) (PreH11 : (0 <= i)) (PreH12 : (i <= len)) (PreH13 : (sum = (bored_sum_prefix (i) (l)))) (PreH14 : (isstart = (bored_isstart_prefix (i) (l)))) (PreH15 : (isi = (bored_isi_prefix (i) (l)))) (PreH16 : (0 <= sum)) (PreH17 : (sum <= i)) ,
+  (CharArray.full S_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
+  **  ((( &( "S" ) )) # Ptr  |-> S_pre)
+  **  ((( &( "n" ) )) # Int  |-> len)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "sum" ) )) # Int  |-> sum)
+  **  ((( &( "isstart" ) )) # Int  |-> 1)
+  **  ((( &( "isi" ) )) # Int  |-> 0)
+|--
+  “ ((i + 1 ) <= INT_MAX) ” 
+  &&  “ ((INT_MIN) <= (i + 1 )) ”
+.
+
+Definition p091_is_bored_safety_wit_65 := 
+forall (S_pre: Z) (len: Z) (l: (@list Z)) (isi: Z) (isstart: Z) (sum: Z) (i: Z) (PreH1 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) = 46)) (PreH2 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <> 32)) (PreH3 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <> 73)) (PreH4 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <> 32)) (PreH5 : (i < len)) (PreH6 : ((Zlength (l)) = len)) (PreH7 : (ascii_range l )) (PreH8 : (problem_91_pre l )) (PreH9 : forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0))) (PreH10 : (0 <= i)) (PreH11 : (i <= len)) (PreH12 : (sum = (bored_sum_prefix (i) (l)))) (PreH13 : (isstart = (bored_isstart_prefix (i) (l)))) (PreH14 : (isi = (bored_isi_prefix (i) (l)))) (PreH15 : (0 <= sum)) (PreH16 : (sum <= i)) ,
+  (CharArray.full S_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
+  **  ((( &( "S" ) )) # Ptr  |-> S_pre)
+  **  ((( &( "n" ) )) # Int  |-> len)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "sum" ) )) # Int  |-> sum)
+  **  ((( &( "isstart" ) )) # Int  |-> 1)
+  **  ((( &( "isi" ) )) # Int  |-> 0)
+|--
+  “ ((i + 1 ) <= INT_MAX) ” 
+  &&  “ ((INT_MIN) <= (i + 1 )) ”
+.
+
+Definition p091_is_bored_safety_wit_66 := 
+forall (S_pre: Z) (len: Z) (l: (@list Z)) (isi: Z) (isstart: Z) (sum: Z) (i: Z) (PreH1 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) = 33)) (PreH2 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <> 63)) (PreH3 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <> 46)) (PreH4 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <> 32)) (PreH5 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <> 73)) (PreH6 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <> 32)) (PreH7 : (i < len)) (PreH8 : ((Zlength (l)) = len)) (PreH9 : (ascii_range l )) (PreH10 : (problem_91_pre l )) (PreH11 : forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0))) (PreH12 : (0 <= i)) (PreH13 : (i <= len)) (PreH14 : (sum = (bored_sum_prefix (i) (l)))) (PreH15 : (isstart = (bored_isstart_prefix (i) (l)))) (PreH16 : (isi = (bored_isi_prefix (i) (l)))) (PreH17 : (0 <= sum)) (PreH18 : (sum <= i)) ,
+  (CharArray.full S_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
+  **  ((( &( "S" ) )) # Ptr  |-> S_pre)
+  **  ((( &( "n" ) )) # Int  |-> len)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "sum" ) )) # Int  |-> sum)
+  **  ((( &( "isstart" ) )) # Int  |-> 1)
+  **  ((( &( "isi" ) )) # Int  |-> 0)
+|--
+  “ ((i + 1 ) <= INT_MAX) ” 
+  &&  “ ((INT_MIN) <= (i + 1 )) ”
+.
+
+Definition p091_is_bored_safety_wit_67 := 
+forall (S_pre: Z) (len: Z) (l: (@list Z)) (isi: Z) (isstart: Z) (sum: Z) (i: Z) (PreH1 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <> 33)) (PreH2 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <> 63)) (PreH3 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <> 46)) (PreH4 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <> 32)) (PreH5 : (isstart = 1)) (PreH6 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) = 73)) (PreH7 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <> 32)) (PreH8 : (i < len)) (PreH9 : ((Zlength (l)) = len)) (PreH10 : (ascii_range l )) (PreH11 : (problem_91_pre l )) (PreH12 : forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0))) (PreH13 : (0 <= i)) (PreH14 : (i <= len)) (PreH15 : (sum = (bored_sum_prefix (i) (l)))) (PreH16 : (isstart = (bored_isstart_prefix (i) (l)))) (PreH17 : (isi = (bored_isi_prefix (i) (l)))) (PreH18 : (0 <= sum)) (PreH19 : (sum <= i)) ,
+  (CharArray.full S_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
   **  ((( &( "S" ) )) # Ptr  |-> S_pre)
   **  ((( &( "n" ) )) # Int  |-> len)
   **  ((( &( "i" ) )) # Int  |-> i)
@@ -1944,28 +996,9 @@ forall (S_pre: Z) (len: Z) (l: (@list Z)) (isi: Z) (isstart: Z) (sum: Z) (i: Z) 
   &&  “ ((INT_MIN) <= (i + 1 )) ”
 .
 
-Definition p091_is_bored_safety_wit_65 := 
-forall (S_pre: Z) (len: Z) (l: (@list Z)) (isi: Z) (isstart: Z) (sum: Z) (i: Z) ,
-  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) <> 33) ” 
-  &&  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) <> 63) ” 
-  &&  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) <> 46) ” 
-  &&  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) <> 32) ” 
-  &&  “ (isstart <> 1) ” 
-  &&  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) = 73) ” 
-  &&  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) <> 32) ” 
-  &&  “ (i < len) ” 
-  &&  “ ((Zlength (l)) = len) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ (problem_91_pre l ) ” 
-  &&  “ forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0)) ” 
-  &&  “ (0 <= i) ” 
-  &&  “ (i <= len) ” 
-  &&  “ (sum = (bored_sum_prefix (i) (l))) ” 
-  &&  “ (isstart = (bored_isstart_prefix (i) (l))) ” 
-  &&  “ (isi = (bored_isi_prefix (i) (l))) ” 
-  &&  “ (0 <= sum) ” 
-  &&  “ (sum <= i) ”
-  &&  (CharArray.full S_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
+Definition p091_is_bored_safety_wit_68 := 
+forall (S_pre: Z) (len: Z) (l: (@list Z)) (isi: Z) (isstart: Z) (sum: Z) (i: Z) (PreH1 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <> 33)) (PreH2 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <> 63)) (PreH3 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <> 46)) (PreH4 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <> 32)) (PreH5 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <> 73)) (PreH6 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <> 32)) (PreH7 : (i < len)) (PreH8 : ((Zlength (l)) = len)) (PreH9 : (ascii_range l )) (PreH10 : (problem_91_pre l )) (PreH11 : forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0))) (PreH12 : (0 <= i)) (PreH13 : (i <= len)) (PreH14 : (sum = (bored_sum_prefix (i) (l)))) (PreH15 : (isstart = (bored_isstart_prefix (i) (l)))) (PreH16 : (isi = (bored_isi_prefix (i) (l)))) (PreH17 : (0 <= sum)) (PreH18 : (sum <= i)) ,
+  (CharArray.full S_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
   **  ((( &( "S" ) )) # Ptr  |-> S_pre)
   **  ((( &( "n" ) )) # Int  |-> len)
   **  ((( &( "i" ) )) # Int  |-> i)
@@ -1977,27 +1010,9 @@ forall (S_pre: Z) (len: Z) (l: (@list Z)) (isi: Z) (isstart: Z) (sum: Z) (i: Z) 
   &&  “ ((INT_MIN) <= (i + 1 )) ”
 .
 
-Definition p091_is_bored_safety_wit_66 := 
-forall (S_pre: Z) (len: Z) (l: (@list Z)) (isi: Z) (isstart: Z) (sum: Z) (i: Z) ,
-  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) <> 33) ” 
-  &&  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) <> 63) ” 
-  &&  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) <> 46) ” 
-  &&  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) <> 32) ” 
-  &&  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) <> 73) ” 
-  &&  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) <> 32) ” 
-  &&  “ (i < len) ” 
-  &&  “ ((Zlength (l)) = len) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ (problem_91_pre l ) ” 
-  &&  “ forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0)) ” 
-  &&  “ (0 <= i) ” 
-  &&  “ (i <= len) ” 
-  &&  “ (sum = (bored_sum_prefix (i) (l))) ” 
-  &&  “ (isstart = (bored_isstart_prefix (i) (l))) ” 
-  &&  “ (isi = (bored_isi_prefix (i) (l))) ” 
-  &&  “ (0 <= sum) ” 
-  &&  “ (sum <= i) ”
-  &&  (CharArray.full S_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
+Definition p091_is_bored_safety_wit_69 := 
+forall (S_pre: Z) (len: Z) (l: (@list Z)) (isi: Z) (isstart: Z) (sum: Z) (i: Z) (PreH1 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <> 33)) (PreH2 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <> 63)) (PreH3 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <> 46)) (PreH4 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <> 32)) (PreH5 : (isstart <> 1)) (PreH6 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) = 73)) (PreH7 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <> 32)) (PreH8 : (i < len)) (PreH9 : ((Zlength (l)) = len)) (PreH10 : (ascii_range l )) (PreH11 : (problem_91_pre l )) (PreH12 : forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0))) (PreH13 : (0 <= i)) (PreH14 : (i <= len)) (PreH15 : (sum = (bored_sum_prefix (i) (l)))) (PreH16 : (isstart = (bored_isstart_prefix (i) (l)))) (PreH17 : (isi = (bored_isi_prefix (i) (l)))) (PreH18 : (0 <= sum)) (PreH19 : (sum <= i)) ,
+  (CharArray.full S_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
   **  ((( &( "S" ) )) # Ptr  |-> S_pre)
   **  ((( &( "n" ) )) # Int  |-> len)
   **  ((( &( "i" ) )) # Int  |-> i)
@@ -2009,28 +1024,23 @@ forall (S_pre: Z) (len: Z) (l: (@list Z)) (isi: Z) (isstart: Z) (sum: Z) (i: Z) 
   &&  “ ((INT_MIN) <= (i + 1 )) ”
 .
 
-Definition p091_is_bored_safety_wit_67 := 
-forall (S_pre: Z) (len: Z) (l: (@list Z)) (isi: Z) (isstart: Z) (sum: Z) (i: Z) ,
-  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) <> 33) ” 
-  &&  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) <> 63) ” 
-  &&  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) <> 46) ” 
-  &&  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) = 32) ” 
-  &&  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) <> 73) ” 
-  &&  “ (isi = 1) ” 
-  &&  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) = 32) ” 
-  &&  “ (i < len) ” 
-  &&  “ ((Zlength (l)) = len) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ (problem_91_pre l ) ” 
-  &&  “ forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0)) ” 
-  &&  “ (0 <= i) ” 
-  &&  “ (i <= len) ” 
-  &&  “ (sum = (bored_sum_prefix (i) (l))) ” 
-  &&  “ (isstart = (bored_isstart_prefix (i) (l))) ” 
-  &&  “ (isi = (bored_isi_prefix (i) (l))) ” 
-  &&  “ (0 <= sum) ” 
-  &&  “ (sum <= i) ”
-  &&  (CharArray.full S_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
+Definition p091_is_bored_safety_wit_70 := 
+forall (S_pre: Z) (len: Z) (l: (@list Z)) (isi: Z) (isstart: Z) (sum: Z) (i: Z) (PreH1 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <> 33)) (PreH2 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <> 63)) (PreH3 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <> 46)) (PreH4 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) = 32)) (PreH5 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <> 73)) (PreH6 : (isi <> 1)) (PreH7 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) = 32)) (PreH8 : (i < len)) (PreH9 : ((Zlength (l)) = len)) (PreH10 : (ascii_range l )) (PreH11 : (problem_91_pre l )) (PreH12 : forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0))) (PreH13 : (0 <= i)) (PreH14 : (i <= len)) (PreH15 : (sum = (bored_sum_prefix (i) (l)))) (PreH16 : (isstart = (bored_isstart_prefix (i) (l)))) (PreH17 : (isi = (bored_isi_prefix (i) (l)))) (PreH18 : (0 <= sum)) (PreH19 : (sum <= i)) ,
+  (CharArray.full S_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
+  **  ((( &( "S" ) )) # Ptr  |-> S_pre)
+  **  ((( &( "n" ) )) # Int  |-> len)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "sum" ) )) # Int  |-> sum)
+  **  ((( &( "isstart" ) )) # Int  |-> isstart)
+  **  ((( &( "isi" ) )) # Int  |-> 0)
+|--
+  “ ((i + 1 ) <= INT_MAX) ” 
+  &&  “ ((INT_MIN) <= (i + 1 )) ”
+.
+
+Definition p091_is_bored_safety_wit_71 := 
+forall (S_pre: Z) (len: Z) (l: (@list Z)) (isi: Z) (isstart: Z) (sum: Z) (i: Z) (PreH1 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <> 33)) (PreH2 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <> 63)) (PreH3 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <> 46)) (PreH4 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) = 32)) (PreH5 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <> 73)) (PreH6 : (isi = 1)) (PreH7 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) = 32)) (PreH8 : (i < len)) (PreH9 : ((Zlength (l)) = len)) (PreH10 : (ascii_range l )) (PreH11 : (problem_91_pre l )) (PreH12 : forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0))) (PreH13 : (0 <= i)) (PreH14 : (i <= len)) (PreH15 : (sum = (bored_sum_prefix (i) (l)))) (PreH16 : (isstart = (bored_isstart_prefix (i) (l)))) (PreH17 : (isi = (bored_isi_prefix (i) (l)))) (PreH18 : (0 <= sum)) (PreH19 : (sum <= i)) ,
+  (CharArray.full S_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
   **  ((( &( "S" ) )) # Ptr  |-> S_pre)
   **  ((( &( "n" ) )) # Int  |-> len)
   **  ((( &( "i" ) )) # Int  |-> i)
@@ -2042,143 +1052,10 @@ forall (S_pre: Z) (len: Z) (l: (@list Z)) (isi: Z) (isstart: Z) (sum: Z) (i: Z) 
   &&  “ ((INT_MIN) <= (i + 1 )) ”
 .
 
-Definition p091_is_bored_safety_wit_68 := 
-forall (S_pre: Z) (len: Z) (l: (@list Z)) (isi: Z) (isstart: Z) (sum: Z) (i: Z) ,
-  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) <> 33) ” 
-  &&  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) <> 63) ” 
-  &&  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) <> 46) ” 
-  &&  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) = 32) ” 
-  &&  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) <> 73) ” 
-  &&  “ (isi <> 1) ” 
-  &&  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) = 32) ” 
-  &&  “ (i < len) ” 
-  &&  “ ((Zlength (l)) = len) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ (problem_91_pre l ) ” 
-  &&  “ forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0)) ” 
-  &&  “ (0 <= i) ” 
-  &&  “ (i <= len) ” 
-  &&  “ (sum = (bored_sum_prefix (i) (l))) ” 
-  &&  “ (isstart = (bored_isstart_prefix (i) (l))) ” 
-  &&  “ (isi = (bored_isi_prefix (i) (l))) ” 
-  &&  “ (0 <= sum) ” 
-  &&  “ (sum <= i) ”
-  &&  (CharArray.full S_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
-  **  ((( &( "S" ) )) # Ptr  |-> S_pre)
-  **  ((( &( "n" ) )) # Int  |-> len)
-  **  ((( &( "i" ) )) # Int  |-> i)
-  **  ((( &( "sum" ) )) # Int  |-> sum)
-  **  ((( &( "isstart" ) )) # Int  |-> isstart)
-  **  ((( &( "isi" ) )) # Int  |-> 0)
-|--
-  “ ((i + 1 ) <= INT_MAX) ” 
-  &&  “ ((INT_MIN) <= (i + 1 )) ”
-.
-
-Definition p091_is_bored_safety_wit_69 := 
-forall (S_pre: Z) (len: Z) (l: (@list Z)) (isi: Z) (isstart: Z) (sum: Z) (i: Z) ,
-  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) = 63) ” 
-  &&  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) <> 46) ” 
-  &&  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) <> 32) ” 
-  &&  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) <> 73) ” 
-  &&  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) <> 32) ” 
-  &&  “ (i < len) ” 
-  &&  “ ((Zlength (l)) = len) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ (problem_91_pre l ) ” 
-  &&  “ forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0)) ” 
-  &&  “ (0 <= i) ” 
-  &&  “ (i <= len) ” 
-  &&  “ (sum = (bored_sum_prefix (i) (l))) ” 
-  &&  “ (isstart = (bored_isstart_prefix (i) (l))) ” 
-  &&  “ (isi = (bored_isi_prefix (i) (l))) ” 
-  &&  “ (0 <= sum) ” 
-  &&  “ (sum <= i) ”
-  &&  (CharArray.full S_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
-  **  ((( &( "S" ) )) # Ptr  |-> S_pre)
-  **  ((( &( "n" ) )) # Int  |-> len)
-  **  ((( &( "i" ) )) # Int  |-> i)
-  **  ((( &( "sum" ) )) # Int  |-> sum)
-  **  ((( &( "isstart" ) )) # Int  |-> 1)
-  **  ((( &( "isi" ) )) # Int  |-> 0)
-|--
-  “ ((i + 1 ) <= INT_MAX) ” 
-  &&  “ ((INT_MIN) <= (i + 1 )) ”
-.
-
-Definition p091_is_bored_safety_wit_70 := 
-forall (S_pre: Z) (len: Z) (l: (@list Z)) (isi: Z) (isstart: Z) (sum: Z) (i: Z) ,
-  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) = 46) ” 
-  &&  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) <> 32) ” 
-  &&  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) <> 73) ” 
-  &&  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) <> 32) ” 
-  &&  “ (i < len) ” 
-  &&  “ ((Zlength (l)) = len) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ (problem_91_pre l ) ” 
-  &&  “ forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0)) ” 
-  &&  “ (0 <= i) ” 
-  &&  “ (i <= len) ” 
-  &&  “ (sum = (bored_sum_prefix (i) (l))) ” 
-  &&  “ (isstart = (bored_isstart_prefix (i) (l))) ” 
-  &&  “ (isi = (bored_isi_prefix (i) (l))) ” 
-  &&  “ (0 <= sum) ” 
-  &&  “ (sum <= i) ”
-  &&  (CharArray.full S_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
-  **  ((( &( "S" ) )) # Ptr  |-> S_pre)
-  **  ((( &( "n" ) )) # Int  |-> len)
-  **  ((( &( "i" ) )) # Int  |-> i)
-  **  ((( &( "sum" ) )) # Int  |-> sum)
-  **  ((( &( "isstart" ) )) # Int  |-> 1)
-  **  ((( &( "isi" ) )) # Int  |-> 0)
-|--
-  “ ((i + 1 ) <= INT_MAX) ” 
-  &&  “ ((INT_MIN) <= (i + 1 )) ”
-.
-
-Definition p091_is_bored_safety_wit_71 := 
-forall (S_pre: Z) (len: Z) (l: (@list Z)) (isi: Z) (isstart: Z) (sum: Z) (i: Z) ,
-  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) = 33) ” 
-  &&  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) <> 63) ” 
-  &&  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) <> 46) ” 
-  &&  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) <> 32) ” 
-  &&  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) <> 73) ” 
-  &&  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) <> 32) ” 
-  &&  “ (i < len) ” 
-  &&  “ ((Zlength (l)) = len) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ (problem_91_pre l ) ” 
-  &&  “ forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0)) ” 
-  &&  “ (0 <= i) ” 
-  &&  “ (i <= len) ” 
-  &&  “ (sum = (bored_sum_prefix (i) (l))) ” 
-  &&  “ (isstart = (bored_isstart_prefix (i) (l))) ” 
-  &&  “ (isi = (bored_isi_prefix (i) (l))) ” 
-  &&  “ (0 <= sum) ” 
-  &&  “ (sum <= i) ”
-  &&  (CharArray.full S_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
-  **  ((( &( "S" ) )) # Ptr  |-> S_pre)
-  **  ((( &( "n" ) )) # Int  |-> len)
-  **  ((( &( "i" ) )) # Int  |-> i)
-  **  ((( &( "sum" ) )) # Int  |-> sum)
-  **  ((( &( "isstart" ) )) # Int  |-> 1)
-  **  ((( &( "isi" ) )) # Int  |-> 0)
-|--
-  “ ((i + 1 ) <= INT_MAX) ” 
-  &&  “ ((INT_MIN) <= (i + 1 )) ”
-.
-
 Definition p091_is_bored_entail_wit_1 := 
-forall (S_pre: Z) (len: Z) (l: (@list Z)) (retval: Z) ,
-  “ (retval = len) ” 
-  &&  “ forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < len)) -> ((Znth (k_2) (l) (0)) <> 0)) ” 
-  &&  “ (0 <= len) ” 
-  &&  “ (len < INT_MAX) ” 
-  &&  “ ((Zlength (l)) = len) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ (problem_91_pre l ) ” 
-  &&  “ forall (k_3: Z) , (((0 <= k_3) /\ (k_3 < len)) -> ((Znth (k_3) (l) (0)) <> 0)) ”
-  &&  (CharArray.full S_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
+(
+forall (S_pre: Z) (len: Z) (l: (@list Z)) (retval: Z) (PreH1 : (retval = len)) (PreH2 : forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < len)) -> ((Znth (k_2) (l) (0)) <> 0))) (PreH3 : (0 <= len)) (PreH4 : (len < INT_MAX)) (PreH5 : ((Zlength (l)) = len)) (PreH6 : (ascii_range l )) (PreH7 : (problem_91_pre l )) (PreH8 : forall (k_3: Z) , (((0 <= k_3) /\ (k_3 < len)) -> ((Znth (k_3) (l) (0)) <> 0))) ,
+  (CharArray.full S_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
   **  ((( &( "n" ) )) # Int  |-> retval)
 |--
   “ ((Zlength (l)) = len) ” 
@@ -2193,30 +1070,43 @@ forall (S_pre: Z) (len: Z) (l: (@list Z)) (retval: Z) ,
   &&  “ (0 <= 0) ” 
   &&  “ (0 <= 0) ”
   &&  ((( &( "n" ) )) # Int  |-> len)
-  **  (CharArray.full S_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
+  **  (CharArray.full S_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
+) \/
+(
+forall (len: Z) (l: (@list Z)) (retval: Z) (PreH1 : (retval = len)) (PreH2 : forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < len)) -> ((Znth (k_2) (l) (0)) <> 0))) (PreH3 : (0 <= len)) (PreH4 : (len < INT_MAX)) (PreH5 : ((Zlength (l)) = len)) (PreH6 : (ascii_range l )) (PreH7 : (problem_91_pre l )) (PreH8 : forall (k_3: Z) , (((0 <= k_3) /\ (k_3 < len)) -> ((Znth (k_3) (l) (0)) <> 0))) ,
+  TT && emp 
+|--
+  “ (0 = (bored_isi_prefix (0) (l))) ” 
+  &&  “ (1 = (bored_isstart_prefix (0) (l))) ” 
+  &&  “ (0 = (bored_sum_prefix (0) (l))) ” 
+  &&  “ forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0)) ”
+  &&  emp
+).
+
+Definition p091_is_bored_entail_wit_1_split_goal_1 := 
+forall (len: Z) (l: (@list Z)) (retval: Z) (PreH1 : (retval = len)) (PreH2 : forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < len)) -> ((Znth (k_2) (l) (0)) <> 0))) (PreH3 : (0 <= len)) (PreH4 : (len < INT_MAX)) (PreH5 : ((Zlength (l)) = len)) (PreH6 : (ascii_range l )) (PreH7 : (problem_91_pre l )) (PreH8 : forall (k_3: Z) , (((0 <= k_3) /\ (k_3 < len)) -> ((Znth (k_3) (l) (0)) <> 0))) ,
+  (0 = (bored_isi_prefix (0) (l)))
+.
+
+Definition p091_is_bored_entail_wit_1_split_goal_2 := 
+forall (len: Z) (l: (@list Z)) (retval: Z) (PreH1 : (retval = len)) (PreH2 : forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < len)) -> ((Znth (k_2) (l) (0)) <> 0))) (PreH3 : (0 <= len)) (PreH4 : (len < INT_MAX)) (PreH5 : ((Zlength (l)) = len)) (PreH6 : (ascii_range l )) (PreH7 : (problem_91_pre l )) (PreH8 : forall (k_3: Z) , (((0 <= k_3) /\ (k_3 < len)) -> ((Znth (k_3) (l) (0)) <> 0))) ,
+  (1 = (bored_isstart_prefix (0) (l)))
+.
+
+Definition p091_is_bored_entail_wit_1_split_goal_3 := 
+forall (len: Z) (l: (@list Z)) (retval: Z) (PreH1 : (retval = len)) (PreH2 : forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < len)) -> ((Znth (k_2) (l) (0)) <> 0))) (PreH3 : (0 <= len)) (PreH4 : (len < INT_MAX)) (PreH5 : ((Zlength (l)) = len)) (PreH6 : (ascii_range l )) (PreH7 : (problem_91_pre l )) (PreH8 : forall (k_3: Z) , (((0 <= k_3) /\ (k_3 < len)) -> ((Znth (k_3) (l) (0)) <> 0))) ,
+  (0 = (bored_sum_prefix (0) (l)))
+.
+
+Definition p091_is_bored_entail_wit_1_split_goal_4 := 
+forall (len: Z) (l: (@list Z)) (retval: Z) (PreH1 : (retval = len)) (PreH2 : forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < len)) -> ((Znth (k_2) (l) (0)) <> 0))) (PreH3 : (0 <= len)) (PreH4 : (len < INT_MAX)) (PreH5 : ((Zlength (l)) = len)) (PreH6 : (ascii_range l )) (PreH7 : (problem_91_pre l )) (PreH8 : forall (k_3: Z) , (((0 <= k_3) /\ (k_3 < len)) -> ((Znth (k_3) (l) (0)) <> 0))) ,
+  forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0))
 .
 
 Definition p091_is_bored_entail_wit_2_1 := 
-forall (S_pre: Z) (len: Z) (l: (@list Z)) (isi: Z) (isstart: Z) (sum: Z) (i: Z) ,
-  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) = 33) ” 
-  &&  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) <> 63) ” 
-  &&  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) <> 46) ” 
-  &&  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) <> 32) ” 
-  &&  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) <> 73) ” 
-  &&  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) <> 32) ” 
-  &&  “ (i < len) ” 
-  &&  “ ((Zlength (l)) = len) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ (problem_91_pre l ) ” 
-  &&  “ forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0)) ” 
-  &&  “ (0 <= i) ” 
-  &&  “ (i <= len) ” 
-  &&  “ (sum = (bored_sum_prefix (i) (l))) ” 
-  &&  “ (isstart = (bored_isstart_prefix (i) (l))) ” 
-  &&  “ (isi = (bored_isi_prefix (i) (l))) ” 
-  &&  “ (0 <= sum) ” 
-  &&  “ (sum <= i) ”
-  &&  (CharArray.full S_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
+(
+forall (S_pre: Z) (len: Z) (l: (@list Z)) (isi: Z) (isstart: Z) (sum: Z) (i: Z) (PreH1 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) = 63)) (PreH2 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <> 46)) (PreH3 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <> 32)) (PreH4 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <> 73)) (PreH5 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <> 32)) (PreH6 : (i < len)) (PreH7 : ((Zlength (l)) = len)) (PreH8 : (ascii_range l )) (PreH9 : (problem_91_pre l )) (PreH10 : forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0))) (PreH11 : (0 <= i)) (PreH12 : (i <= len)) (PreH13 : (sum = (bored_sum_prefix (i) (l)))) (PreH14 : (isstart = (bored_isstart_prefix (i) (l)))) (PreH15 : (isi = (bored_isi_prefix (i) (l)))) (PreH16 : (0 <= sum)) (PreH17 : (sum <= i)) ,
+  (CharArray.full S_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
 |--
   “ ((Zlength (l)) = len) ” 
   &&  “ (ascii_range l ) ” 
@@ -2229,28 +1119,37 @@ forall (S_pre: Z) (len: Z) (l: (@list Z)) (isi: Z) (isstart: Z) (sum: Z) (i: Z) 
   &&  “ (0 = (bored_isi_prefix ((i + 1 )) (l))) ” 
   &&  “ (0 <= sum) ” 
   &&  “ (sum <= (i + 1 )) ”
-  &&  (CharArray.full S_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
+  &&  (CharArray.full S_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
+) \/
+(
+forall (len: Z) (l: (@list Z)) (isi: Z) (isstart: Z) (sum: Z) (i: Z) (PreH1 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) = 63)) (PreH2 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <> 46)) (PreH3 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <> 32)) (PreH4 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <> 73)) (PreH5 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <> 32)) (PreH6 : (i < len)) (PreH7 : ((Zlength (l)) = len)) (PreH8 : (ascii_range l )) (PreH9 : (problem_91_pre l )) (PreH10 : forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0))) (PreH11 : (0 <= i)) (PreH12 : (i <= len)) (PreH13 : (sum = (bored_sum_prefix (i) (l)))) (PreH14 : (isstart = (bored_isstart_prefix (i) (l)))) (PreH15 : (isi = (bored_isi_prefix (i) (l)))) (PreH16 : (0 <= sum)) (PreH17 : (sum <= i)) ,
+  TT && emp 
+|--
+  “ (0 = (bored_isi_prefix ((i + 1 )) (l))) ” 
+  &&  “ (1 = (bored_isstart_prefix ((i + 1 )) (l))) ” 
+  &&  “ (sum = (bored_sum_prefix ((i + 1 )) (l))) ”
+  &&  emp
+).
+
+Definition p091_is_bored_entail_wit_2_1_split_goal_1 := 
+forall (len: Z) (l: (@list Z)) (isi: Z) (isstart: Z) (sum: Z) (i: Z) (PreH1 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) = 63)) (PreH2 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <> 46)) (PreH3 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <> 32)) (PreH4 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <> 73)) (PreH5 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <> 32)) (PreH6 : (i < len)) (PreH7 : ((Zlength (l)) = len)) (PreH8 : (ascii_range l )) (PreH9 : (problem_91_pre l )) (PreH10 : forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0))) (PreH11 : (0 <= i)) (PreH12 : (i <= len)) (PreH13 : (sum = (bored_sum_prefix (i) (l)))) (PreH14 : (isstart = (bored_isstart_prefix (i) (l)))) (PreH15 : (isi = (bored_isi_prefix (i) (l)))) (PreH16 : (0 <= sum)) (PreH17 : (sum <= i)) ,
+  (0 = (bored_isi_prefix ((i + 1 )) (l)))
+.
+
+Definition p091_is_bored_entail_wit_2_1_split_goal_2 := 
+forall (len: Z) (l: (@list Z)) (isi: Z) (isstart: Z) (sum: Z) (i: Z) (PreH1 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) = 63)) (PreH2 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <> 46)) (PreH3 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <> 32)) (PreH4 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <> 73)) (PreH5 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <> 32)) (PreH6 : (i < len)) (PreH7 : ((Zlength (l)) = len)) (PreH8 : (ascii_range l )) (PreH9 : (problem_91_pre l )) (PreH10 : forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0))) (PreH11 : (0 <= i)) (PreH12 : (i <= len)) (PreH13 : (sum = (bored_sum_prefix (i) (l)))) (PreH14 : (isstart = (bored_isstart_prefix (i) (l)))) (PreH15 : (isi = (bored_isi_prefix (i) (l)))) (PreH16 : (0 <= sum)) (PreH17 : (sum <= i)) ,
+  (1 = (bored_isstart_prefix ((i + 1 )) (l)))
+.
+
+Definition p091_is_bored_entail_wit_2_1_split_goal_3 := 
+forall (len: Z) (l: (@list Z)) (isi: Z) (isstart: Z) (sum: Z) (i: Z) (PreH1 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) = 63)) (PreH2 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <> 46)) (PreH3 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <> 32)) (PreH4 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <> 73)) (PreH5 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <> 32)) (PreH6 : (i < len)) (PreH7 : ((Zlength (l)) = len)) (PreH8 : (ascii_range l )) (PreH9 : (problem_91_pre l )) (PreH10 : forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0))) (PreH11 : (0 <= i)) (PreH12 : (i <= len)) (PreH13 : (sum = (bored_sum_prefix (i) (l)))) (PreH14 : (isstart = (bored_isstart_prefix (i) (l)))) (PreH15 : (isi = (bored_isi_prefix (i) (l)))) (PreH16 : (0 <= sum)) (PreH17 : (sum <= i)) ,
+  (sum = (bored_sum_prefix ((i + 1 )) (l)))
 .
 
 Definition p091_is_bored_entail_wit_2_2 := 
-forall (S_pre: Z) (len: Z) (l: (@list Z)) (isi: Z) (isstart: Z) (sum: Z) (i: Z) ,
-  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) = 46) ” 
-  &&  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) <> 32) ” 
-  &&  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) <> 73) ” 
-  &&  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) <> 32) ” 
-  &&  “ (i < len) ” 
-  &&  “ ((Zlength (l)) = len) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ (problem_91_pre l ) ” 
-  &&  “ forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0)) ” 
-  &&  “ (0 <= i) ” 
-  &&  “ (i <= len) ” 
-  &&  “ (sum = (bored_sum_prefix (i) (l))) ” 
-  &&  “ (isstart = (bored_isstart_prefix (i) (l))) ” 
-  &&  “ (isi = (bored_isi_prefix (i) (l))) ” 
-  &&  “ (0 <= sum) ” 
-  &&  “ (sum <= i) ”
-  &&  (CharArray.full S_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
+(
+forall (S_pre: Z) (len: Z) (l: (@list Z)) (isi: Z) (isstart: Z) (sum: Z) (i: Z) (PreH1 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) = 46)) (PreH2 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <> 32)) (PreH3 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <> 73)) (PreH4 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <> 32)) (PreH5 : (i < len)) (PreH6 : ((Zlength (l)) = len)) (PreH7 : (ascii_range l )) (PreH8 : (problem_91_pre l )) (PreH9 : forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0))) (PreH10 : (0 <= i)) (PreH11 : (i <= len)) (PreH12 : (sum = (bored_sum_prefix (i) (l)))) (PreH13 : (isstart = (bored_isstart_prefix (i) (l)))) (PreH14 : (isi = (bored_isi_prefix (i) (l)))) (PreH15 : (0 <= sum)) (PreH16 : (sum <= i)) ,
+  (CharArray.full S_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
 |--
   “ ((Zlength (l)) = len) ” 
   &&  “ (ascii_range l ) ” 
@@ -2263,29 +1162,37 @@ forall (S_pre: Z) (len: Z) (l: (@list Z)) (isi: Z) (isstart: Z) (sum: Z) (i: Z) 
   &&  “ (0 = (bored_isi_prefix ((i + 1 )) (l))) ” 
   &&  “ (0 <= sum) ” 
   &&  “ (sum <= (i + 1 )) ”
-  &&  (CharArray.full S_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
+  &&  (CharArray.full S_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
+) \/
+(
+forall (len: Z) (l: (@list Z)) (isi: Z) (isstart: Z) (sum: Z) (i: Z) (PreH1 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) = 46)) (PreH2 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <> 32)) (PreH3 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <> 73)) (PreH4 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <> 32)) (PreH5 : (i < len)) (PreH6 : ((Zlength (l)) = len)) (PreH7 : (ascii_range l )) (PreH8 : (problem_91_pre l )) (PreH9 : forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0))) (PreH10 : (0 <= i)) (PreH11 : (i <= len)) (PreH12 : (sum = (bored_sum_prefix (i) (l)))) (PreH13 : (isstart = (bored_isstart_prefix (i) (l)))) (PreH14 : (isi = (bored_isi_prefix (i) (l)))) (PreH15 : (0 <= sum)) (PreH16 : (sum <= i)) ,
+  TT && emp 
+|--
+  “ (0 = (bored_isi_prefix ((i + 1 )) (l))) ” 
+  &&  “ (1 = (bored_isstart_prefix ((i + 1 )) (l))) ” 
+  &&  “ (sum = (bored_sum_prefix ((i + 1 )) (l))) ”
+  &&  emp
+).
+
+Definition p091_is_bored_entail_wit_2_2_split_goal_1 := 
+forall (len: Z) (l: (@list Z)) (isi: Z) (isstart: Z) (sum: Z) (i: Z) (PreH1 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) = 46)) (PreH2 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <> 32)) (PreH3 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <> 73)) (PreH4 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <> 32)) (PreH5 : (i < len)) (PreH6 : ((Zlength (l)) = len)) (PreH7 : (ascii_range l )) (PreH8 : (problem_91_pre l )) (PreH9 : forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0))) (PreH10 : (0 <= i)) (PreH11 : (i <= len)) (PreH12 : (sum = (bored_sum_prefix (i) (l)))) (PreH13 : (isstart = (bored_isstart_prefix (i) (l)))) (PreH14 : (isi = (bored_isi_prefix (i) (l)))) (PreH15 : (0 <= sum)) (PreH16 : (sum <= i)) ,
+  (0 = (bored_isi_prefix ((i + 1 )) (l)))
+.
+
+Definition p091_is_bored_entail_wit_2_2_split_goal_2 := 
+forall (len: Z) (l: (@list Z)) (isi: Z) (isstart: Z) (sum: Z) (i: Z) (PreH1 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) = 46)) (PreH2 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <> 32)) (PreH3 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <> 73)) (PreH4 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <> 32)) (PreH5 : (i < len)) (PreH6 : ((Zlength (l)) = len)) (PreH7 : (ascii_range l )) (PreH8 : (problem_91_pre l )) (PreH9 : forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0))) (PreH10 : (0 <= i)) (PreH11 : (i <= len)) (PreH12 : (sum = (bored_sum_prefix (i) (l)))) (PreH13 : (isstart = (bored_isstart_prefix (i) (l)))) (PreH14 : (isi = (bored_isi_prefix (i) (l)))) (PreH15 : (0 <= sum)) (PreH16 : (sum <= i)) ,
+  (1 = (bored_isstart_prefix ((i + 1 )) (l)))
+.
+
+Definition p091_is_bored_entail_wit_2_2_split_goal_3 := 
+forall (len: Z) (l: (@list Z)) (isi: Z) (isstart: Z) (sum: Z) (i: Z) (PreH1 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) = 46)) (PreH2 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <> 32)) (PreH3 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <> 73)) (PreH4 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <> 32)) (PreH5 : (i < len)) (PreH6 : ((Zlength (l)) = len)) (PreH7 : (ascii_range l )) (PreH8 : (problem_91_pre l )) (PreH9 : forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0))) (PreH10 : (0 <= i)) (PreH11 : (i <= len)) (PreH12 : (sum = (bored_sum_prefix (i) (l)))) (PreH13 : (isstart = (bored_isstart_prefix (i) (l)))) (PreH14 : (isi = (bored_isi_prefix (i) (l)))) (PreH15 : (0 <= sum)) (PreH16 : (sum <= i)) ,
+  (sum = (bored_sum_prefix ((i + 1 )) (l)))
 .
 
 Definition p091_is_bored_entail_wit_2_3 := 
-forall (S_pre: Z) (len: Z) (l: (@list Z)) (isi: Z) (isstart: Z) (sum: Z) (i: Z) ,
-  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) = 63) ” 
-  &&  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) <> 46) ” 
-  &&  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) <> 32) ” 
-  &&  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) <> 73) ” 
-  &&  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) <> 32) ” 
-  &&  “ (i < len) ” 
-  &&  “ ((Zlength (l)) = len) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ (problem_91_pre l ) ” 
-  &&  “ forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0)) ” 
-  &&  “ (0 <= i) ” 
-  &&  “ (i <= len) ” 
-  &&  “ (sum = (bored_sum_prefix (i) (l))) ” 
-  &&  “ (isstart = (bored_isstart_prefix (i) (l))) ” 
-  &&  “ (isi = (bored_isi_prefix (i) (l))) ” 
-  &&  “ (0 <= sum) ” 
-  &&  “ (sum <= i) ”
-  &&  (CharArray.full S_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
+(
+forall (S_pre: Z) (len: Z) (l: (@list Z)) (isi: Z) (isstart: Z) (sum: Z) (i: Z) (PreH1 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) = 33)) (PreH2 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <> 63)) (PreH3 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <> 46)) (PreH4 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <> 32)) (PreH5 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <> 73)) (PreH6 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <> 32)) (PreH7 : (i < len)) (PreH8 : ((Zlength (l)) = len)) (PreH9 : (ascii_range l )) (PreH10 : (problem_91_pre l )) (PreH11 : forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0))) (PreH12 : (0 <= i)) (PreH13 : (i <= len)) (PreH14 : (sum = (bored_sum_prefix (i) (l)))) (PreH15 : (isstart = (bored_isstart_prefix (i) (l)))) (PreH16 : (isi = (bored_isi_prefix (i) (l)))) (PreH17 : (0 <= sum)) (PreH18 : (sum <= i)) ,
+  (CharArray.full S_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
 |--
   “ ((Zlength (l)) = len) ” 
   &&  “ (ascii_range l ) ” 
@@ -2298,178 +1205,37 @@ forall (S_pre: Z) (len: Z) (l: (@list Z)) (isi: Z) (isstart: Z) (sum: Z) (i: Z) 
   &&  “ (0 = (bored_isi_prefix ((i + 1 )) (l))) ” 
   &&  “ (0 <= sum) ” 
   &&  “ (sum <= (i + 1 )) ”
-  &&  (CharArray.full S_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
+  &&  (CharArray.full S_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
+) \/
+(
+forall (len: Z) (l: (@list Z)) (isi: Z) (isstart: Z) (sum: Z) (i: Z) (PreH1 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) = 33)) (PreH2 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <> 63)) (PreH3 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <> 46)) (PreH4 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <> 32)) (PreH5 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <> 73)) (PreH6 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <> 32)) (PreH7 : (i < len)) (PreH8 : ((Zlength (l)) = len)) (PreH9 : (ascii_range l )) (PreH10 : (problem_91_pre l )) (PreH11 : forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0))) (PreH12 : (0 <= i)) (PreH13 : (i <= len)) (PreH14 : (sum = (bored_sum_prefix (i) (l)))) (PreH15 : (isstart = (bored_isstart_prefix (i) (l)))) (PreH16 : (isi = (bored_isi_prefix (i) (l)))) (PreH17 : (0 <= sum)) (PreH18 : (sum <= i)) ,
+  TT && emp 
+|--
+  “ (0 = (bored_isi_prefix ((i + 1 )) (l))) ” 
+  &&  “ (1 = (bored_isstart_prefix ((i + 1 )) (l))) ” 
+  &&  “ (sum = (bored_sum_prefix ((i + 1 )) (l))) ”
+  &&  emp
+).
+
+Definition p091_is_bored_entail_wit_2_3_split_goal_1 := 
+forall (len: Z) (l: (@list Z)) (isi: Z) (isstart: Z) (sum: Z) (i: Z) (PreH1 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) = 33)) (PreH2 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <> 63)) (PreH3 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <> 46)) (PreH4 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <> 32)) (PreH5 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <> 73)) (PreH6 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <> 32)) (PreH7 : (i < len)) (PreH8 : ((Zlength (l)) = len)) (PreH9 : (ascii_range l )) (PreH10 : (problem_91_pre l )) (PreH11 : forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0))) (PreH12 : (0 <= i)) (PreH13 : (i <= len)) (PreH14 : (sum = (bored_sum_prefix (i) (l)))) (PreH15 : (isstart = (bored_isstart_prefix (i) (l)))) (PreH16 : (isi = (bored_isi_prefix (i) (l)))) (PreH17 : (0 <= sum)) (PreH18 : (sum <= i)) ,
+  (0 = (bored_isi_prefix ((i + 1 )) (l)))
+.
+
+Definition p091_is_bored_entail_wit_2_3_split_goal_2 := 
+forall (len: Z) (l: (@list Z)) (isi: Z) (isstart: Z) (sum: Z) (i: Z) (PreH1 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) = 33)) (PreH2 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <> 63)) (PreH3 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <> 46)) (PreH4 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <> 32)) (PreH5 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <> 73)) (PreH6 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <> 32)) (PreH7 : (i < len)) (PreH8 : ((Zlength (l)) = len)) (PreH9 : (ascii_range l )) (PreH10 : (problem_91_pre l )) (PreH11 : forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0))) (PreH12 : (0 <= i)) (PreH13 : (i <= len)) (PreH14 : (sum = (bored_sum_prefix (i) (l)))) (PreH15 : (isstart = (bored_isstart_prefix (i) (l)))) (PreH16 : (isi = (bored_isi_prefix (i) (l)))) (PreH17 : (0 <= sum)) (PreH18 : (sum <= i)) ,
+  (1 = (bored_isstart_prefix ((i + 1 )) (l)))
+.
+
+Definition p091_is_bored_entail_wit_2_3_split_goal_3 := 
+forall (len: Z) (l: (@list Z)) (isi: Z) (isstart: Z) (sum: Z) (i: Z) (PreH1 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) = 33)) (PreH2 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <> 63)) (PreH3 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <> 46)) (PreH4 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <> 32)) (PreH5 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <> 73)) (PreH6 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <> 32)) (PreH7 : (i < len)) (PreH8 : ((Zlength (l)) = len)) (PreH9 : (ascii_range l )) (PreH10 : (problem_91_pre l )) (PreH11 : forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0))) (PreH12 : (0 <= i)) (PreH13 : (i <= len)) (PreH14 : (sum = (bored_sum_prefix (i) (l)))) (PreH15 : (isstart = (bored_isstart_prefix (i) (l)))) (PreH16 : (isi = (bored_isi_prefix (i) (l)))) (PreH17 : (0 <= sum)) (PreH18 : (sum <= i)) ,
+  (sum = (bored_sum_prefix ((i + 1 )) (l)))
 .
 
 Definition p091_is_bored_entail_wit_2_4 := 
-forall (S_pre: Z) (len: Z) (l: (@list Z)) (isi: Z) (isstart: Z) (sum: Z) (i: Z) ,
-  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) <> 33) ” 
-  &&  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) <> 63) ” 
-  &&  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) <> 46) ” 
-  &&  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) = 32) ” 
-  &&  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) <> 73) ” 
-  &&  “ (isi <> 1) ” 
-  &&  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) = 32) ” 
-  &&  “ (i < len) ” 
-  &&  “ ((Zlength (l)) = len) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ (problem_91_pre l ) ” 
-  &&  “ forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0)) ” 
-  &&  “ (0 <= i) ” 
-  &&  “ (i <= len) ” 
-  &&  “ (sum = (bored_sum_prefix (i) (l))) ” 
-  &&  “ (isstart = (bored_isstart_prefix (i) (l))) ” 
-  &&  “ (isi = (bored_isi_prefix (i) (l))) ” 
-  &&  “ (0 <= sum) ” 
-  &&  “ (sum <= i) ”
-  &&  (CharArray.full S_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
-|--
-  “ ((Zlength (l)) = len) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ (problem_91_pre l ) ” 
-  &&  “ forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0)) ” 
-  &&  “ (0 <= (i + 1 )) ” 
-  &&  “ ((i + 1 ) <= len) ” 
-  &&  “ (sum = (bored_sum_prefix ((i + 1 )) (l))) ” 
-  &&  “ (isstart = (bored_isstart_prefix ((i + 1 )) (l))) ” 
-  &&  “ (0 = (bored_isi_prefix ((i + 1 )) (l))) ” 
-  &&  “ (0 <= sum) ” 
-  &&  “ (sum <= (i + 1 )) ”
-  &&  (CharArray.full S_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
-.
-
-Definition p091_is_bored_entail_wit_2_5 := 
-forall (S_pre: Z) (len: Z) (l: (@list Z)) (isi: Z) (isstart: Z) (sum: Z) (i: Z) ,
-  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) <> 33) ” 
-  &&  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) <> 63) ” 
-  &&  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) <> 46) ” 
-  &&  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) = 32) ” 
-  &&  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) <> 73) ” 
-  &&  “ (isi = 1) ” 
-  &&  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) = 32) ” 
-  &&  “ (i < len) ” 
-  &&  “ ((Zlength (l)) = len) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ (problem_91_pre l ) ” 
-  &&  “ forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0)) ” 
-  &&  “ (0 <= i) ” 
-  &&  “ (i <= len) ” 
-  &&  “ (sum = (bored_sum_prefix (i) (l))) ” 
-  &&  “ (isstart = (bored_isstart_prefix (i) (l))) ” 
-  &&  “ (isi = (bored_isi_prefix (i) (l))) ” 
-  &&  “ (0 <= sum) ” 
-  &&  “ (sum <= i) ”
-  &&  (CharArray.full S_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
-|--
-  “ ((Zlength (l)) = len) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ (problem_91_pre l ) ” 
-  &&  “ forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0)) ” 
-  &&  “ (0 <= (i + 1 )) ” 
-  &&  “ ((i + 1 ) <= len) ” 
-  &&  “ ((sum + 1 ) = (bored_sum_prefix ((i + 1 )) (l))) ” 
-  &&  “ (isstart = (bored_isstart_prefix ((i + 1 )) (l))) ” 
-  &&  “ (0 = (bored_isi_prefix ((i + 1 )) (l))) ” 
-  &&  “ (0 <= (sum + 1 )) ” 
-  &&  “ ((sum + 1 ) <= (i + 1 )) ”
-  &&  (CharArray.full S_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
-.
-
-Definition p091_is_bored_entail_wit_2_6 := 
-forall (S_pre: Z) (len: Z) (l: (@list Z)) (isi: Z) (isstart: Z) (sum: Z) (i: Z) ,
-  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) <> 33) ” 
-  &&  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) <> 63) ” 
-  &&  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) <> 46) ” 
-  &&  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) <> 32) ” 
-  &&  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) <> 73) ” 
-  &&  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) <> 32) ” 
-  &&  “ (i < len) ” 
-  &&  “ ((Zlength (l)) = len) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ (problem_91_pre l ) ” 
-  &&  “ forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0)) ” 
-  &&  “ (0 <= i) ” 
-  &&  “ (i <= len) ” 
-  &&  “ (sum = (bored_sum_prefix (i) (l))) ” 
-  &&  “ (isstart = (bored_isstart_prefix (i) (l))) ” 
-  &&  “ (isi = (bored_isi_prefix (i) (l))) ” 
-  &&  “ (0 <= sum) ” 
-  &&  “ (sum <= i) ”
-  &&  (CharArray.full S_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
-|--
-  “ ((Zlength (l)) = len) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ (problem_91_pre l ) ” 
-  &&  “ forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0)) ” 
-  &&  “ (0 <= (i + 1 )) ” 
-  &&  “ ((i + 1 ) <= len) ” 
-  &&  “ (sum = (bored_sum_prefix ((i + 1 )) (l))) ” 
-  &&  “ (0 = (bored_isstart_prefix ((i + 1 )) (l))) ” 
-  &&  “ (0 = (bored_isi_prefix ((i + 1 )) (l))) ” 
-  &&  “ (0 <= sum) ” 
-  &&  “ (sum <= (i + 1 )) ”
-  &&  (CharArray.full S_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
-.
-
-Definition p091_is_bored_entail_wit_2_7 := 
-forall (S_pre: Z) (len: Z) (l: (@list Z)) (isi: Z) (isstart: Z) (sum: Z) (i: Z) ,
-  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) <> 33) ” 
-  &&  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) <> 63) ” 
-  &&  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) <> 46) ” 
-  &&  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) <> 32) ” 
-  &&  “ (isstart <> 1) ” 
-  &&  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) = 73) ” 
-  &&  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) <> 32) ” 
-  &&  “ (i < len) ” 
-  &&  “ ((Zlength (l)) = len) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ (problem_91_pre l ) ” 
-  &&  “ forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0)) ” 
-  &&  “ (0 <= i) ” 
-  &&  “ (i <= len) ” 
-  &&  “ (sum = (bored_sum_prefix (i) (l))) ” 
-  &&  “ (isstart = (bored_isstart_prefix (i) (l))) ” 
-  &&  “ (isi = (bored_isi_prefix (i) (l))) ” 
-  &&  “ (0 <= sum) ” 
-  &&  “ (sum <= i) ”
-  &&  (CharArray.full S_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
-|--
-  “ ((Zlength (l)) = len) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ (problem_91_pre l ) ” 
-  &&  “ forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0)) ” 
-  &&  “ (0 <= (i + 1 )) ” 
-  &&  “ ((i + 1 ) <= len) ” 
-  &&  “ (sum = (bored_sum_prefix ((i + 1 )) (l))) ” 
-  &&  “ (0 = (bored_isstart_prefix ((i + 1 )) (l))) ” 
-  &&  “ (0 = (bored_isi_prefix ((i + 1 )) (l))) ” 
-  &&  “ (0 <= sum) ” 
-  &&  “ (sum <= (i + 1 )) ”
-  &&  (CharArray.full S_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
-.
-
-Definition p091_is_bored_entail_wit_2_8 := 
-forall (S_pre: Z) (len: Z) (l: (@list Z)) (isi: Z) (isstart: Z) (sum: Z) (i: Z) ,
-  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) <> 33) ” 
-  &&  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) <> 63) ” 
-  &&  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) <> 46) ” 
-  &&  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) <> 32) ” 
-  &&  “ (isstart = 1) ” 
-  &&  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) = 73) ” 
-  &&  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) <> 32) ” 
-  &&  “ (i < len) ” 
-  &&  “ ((Zlength (l)) = len) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ (problem_91_pre l ) ” 
-  &&  “ forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0)) ” 
-  &&  “ (0 <= i) ” 
-  &&  “ (i <= len) ” 
-  &&  “ (sum = (bored_sum_prefix (i) (l))) ” 
-  &&  “ (isstart = (bored_isstart_prefix (i) (l))) ” 
-  &&  “ (isi = (bored_isi_prefix (i) (l))) ” 
-  &&  “ (0 <= sum) ” 
-  &&  “ (sum <= i) ”
-  &&  (CharArray.full S_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
+(
+forall (S_pre: Z) (len: Z) (l: (@list Z)) (isi: Z) (isstart: Z) (sum: Z) (i: Z) (PreH1 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <> 33)) (PreH2 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <> 63)) (PreH3 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <> 46)) (PreH4 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <> 32)) (PreH5 : (isstart = 1)) (PreH6 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) = 73)) (PreH7 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <> 32)) (PreH8 : (i < len)) (PreH9 : ((Zlength (l)) = len)) (PreH10 : (ascii_range l )) (PreH11 : (problem_91_pre l )) (PreH12 : forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0))) (PreH13 : (0 <= i)) (PreH14 : (i <= len)) (PreH15 : (sum = (bored_sum_prefix (i) (l)))) (PreH16 : (isstart = (bored_isstart_prefix (i) (l)))) (PreH17 : (isi = (bored_isi_prefix (i) (l)))) (PreH18 : (0 <= sum)) (PreH19 : (sum <= i)) ,
+  (CharArray.full S_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
 |--
   “ ((Zlength (l)) = len) ” 
   &&  “ (ascii_range l ) ” 
@@ -2482,61 +1248,278 @@ forall (S_pre: Z) (len: Z) (l: (@list Z)) (isi: Z) (isstart: Z) (sum: Z) (i: Z) 
   &&  “ (1 = (bored_isi_prefix ((i + 1 )) (l))) ” 
   &&  “ (0 <= sum) ” 
   &&  “ (sum <= (i + 1 )) ”
-  &&  (CharArray.full S_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
+  &&  (CharArray.full S_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
+) \/
+(
+forall (len: Z) (l: (@list Z)) (isi: Z) (isstart: Z) (sum: Z) (i: Z) (PreH1 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <> 33)) (PreH2 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <> 63)) (PreH3 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <> 46)) (PreH4 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <> 32)) (PreH5 : (isstart = 1)) (PreH6 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) = 73)) (PreH7 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <> 32)) (PreH8 : (i < len)) (PreH9 : ((Zlength (l)) = len)) (PreH10 : (ascii_range l )) (PreH11 : (problem_91_pre l )) (PreH12 : forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0))) (PreH13 : (0 <= i)) (PreH14 : (i <= len)) (PreH15 : (sum = (bored_sum_prefix (i) (l)))) (PreH16 : (isstart = (bored_isstart_prefix (i) (l)))) (PreH17 : (isi = (bored_isi_prefix (i) (l)))) (PreH18 : (0 <= sum)) (PreH19 : (sum <= i)) ,
+  TT && emp 
+|--
+  “ (1 = (bored_isi_prefix ((i + 1 )) (l))) ” 
+  &&  “ (0 = (bored_isstart_prefix ((i + 1 )) (l))) ” 
+  &&  “ (sum = (bored_sum_prefix ((i + 1 )) (l))) ”
+  &&  emp
+).
+
+Definition p091_is_bored_entail_wit_2_4_split_goal_1 := 
+forall (len: Z) (l: (@list Z)) (isi: Z) (isstart: Z) (sum: Z) (i: Z) (PreH1 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <> 33)) (PreH2 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <> 63)) (PreH3 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <> 46)) (PreH4 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <> 32)) (PreH5 : (isstart = 1)) (PreH6 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) = 73)) (PreH7 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <> 32)) (PreH8 : (i < len)) (PreH9 : ((Zlength (l)) = len)) (PreH10 : (ascii_range l )) (PreH11 : (problem_91_pre l )) (PreH12 : forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0))) (PreH13 : (0 <= i)) (PreH14 : (i <= len)) (PreH15 : (sum = (bored_sum_prefix (i) (l)))) (PreH16 : (isstart = (bored_isstart_prefix (i) (l)))) (PreH17 : (isi = (bored_isi_prefix (i) (l)))) (PreH18 : (0 <= sum)) (PreH19 : (sum <= i)) ,
+  (1 = (bored_isi_prefix ((i + 1 )) (l)))
+.
+
+Definition p091_is_bored_entail_wit_2_4_split_goal_2 := 
+forall (len: Z) (l: (@list Z)) (isi: Z) (isstart: Z) (sum: Z) (i: Z) (PreH1 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <> 33)) (PreH2 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <> 63)) (PreH3 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <> 46)) (PreH4 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <> 32)) (PreH5 : (isstart = 1)) (PreH6 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) = 73)) (PreH7 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <> 32)) (PreH8 : (i < len)) (PreH9 : ((Zlength (l)) = len)) (PreH10 : (ascii_range l )) (PreH11 : (problem_91_pre l )) (PreH12 : forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0))) (PreH13 : (0 <= i)) (PreH14 : (i <= len)) (PreH15 : (sum = (bored_sum_prefix (i) (l)))) (PreH16 : (isstart = (bored_isstart_prefix (i) (l)))) (PreH17 : (isi = (bored_isi_prefix (i) (l)))) (PreH18 : (0 <= sum)) (PreH19 : (sum <= i)) ,
+  (0 = (bored_isstart_prefix ((i + 1 )) (l)))
+.
+
+Definition p091_is_bored_entail_wit_2_4_split_goal_3 := 
+forall (len: Z) (l: (@list Z)) (isi: Z) (isstart: Z) (sum: Z) (i: Z) (PreH1 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <> 33)) (PreH2 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <> 63)) (PreH3 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <> 46)) (PreH4 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <> 32)) (PreH5 : (isstart = 1)) (PreH6 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) = 73)) (PreH7 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <> 32)) (PreH8 : (i < len)) (PreH9 : ((Zlength (l)) = len)) (PreH10 : (ascii_range l )) (PreH11 : (problem_91_pre l )) (PreH12 : forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0))) (PreH13 : (0 <= i)) (PreH14 : (i <= len)) (PreH15 : (sum = (bored_sum_prefix (i) (l)))) (PreH16 : (isstart = (bored_isstart_prefix (i) (l)))) (PreH17 : (isi = (bored_isi_prefix (i) (l)))) (PreH18 : (0 <= sum)) (PreH19 : (sum <= i)) ,
+  (sum = (bored_sum_prefix ((i + 1 )) (l)))
+.
+
+Definition p091_is_bored_entail_wit_2_5 := 
+(
+forall (S_pre: Z) (len: Z) (l: (@list Z)) (isi: Z) (isstart: Z) (sum: Z) (i: Z) (PreH1 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <> 33)) (PreH2 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <> 63)) (PreH3 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <> 46)) (PreH4 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <> 32)) (PreH5 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <> 73)) (PreH6 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <> 32)) (PreH7 : (i < len)) (PreH8 : ((Zlength (l)) = len)) (PreH9 : (ascii_range l )) (PreH10 : (problem_91_pre l )) (PreH11 : forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0))) (PreH12 : (0 <= i)) (PreH13 : (i <= len)) (PreH14 : (sum = (bored_sum_prefix (i) (l)))) (PreH15 : (isstart = (bored_isstart_prefix (i) (l)))) (PreH16 : (isi = (bored_isi_prefix (i) (l)))) (PreH17 : (0 <= sum)) (PreH18 : (sum <= i)) ,
+  (CharArray.full S_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
+|--
+  “ ((Zlength (l)) = len) ” 
+  &&  “ (ascii_range l ) ” 
+  &&  “ (problem_91_pre l ) ” 
+  &&  “ forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0)) ” 
+  &&  “ (0 <= (i + 1 )) ” 
+  &&  “ ((i + 1 ) <= len) ” 
+  &&  “ (sum = (bored_sum_prefix ((i + 1 )) (l))) ” 
+  &&  “ (0 = (bored_isstart_prefix ((i + 1 )) (l))) ” 
+  &&  “ (0 = (bored_isi_prefix ((i + 1 )) (l))) ” 
+  &&  “ (0 <= sum) ” 
+  &&  “ (sum <= (i + 1 )) ”
+  &&  (CharArray.full S_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
+) \/
+(
+forall (len: Z) (l: (@list Z)) (isi: Z) (isstart: Z) (sum: Z) (i: Z) (PreH1 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <> 33)) (PreH2 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <> 63)) (PreH3 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <> 46)) (PreH4 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <> 32)) (PreH5 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <> 73)) (PreH6 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <> 32)) (PreH7 : (i < len)) (PreH8 : ((Zlength (l)) = len)) (PreH9 : (ascii_range l )) (PreH10 : (problem_91_pre l )) (PreH11 : forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0))) (PreH12 : (0 <= i)) (PreH13 : (i <= len)) (PreH14 : (sum = (bored_sum_prefix (i) (l)))) (PreH15 : (isstart = (bored_isstart_prefix (i) (l)))) (PreH16 : (isi = (bored_isi_prefix (i) (l)))) (PreH17 : (0 <= sum)) (PreH18 : (sum <= i)) ,
+  TT && emp 
+|--
+  “ (0 = (bored_isi_prefix ((i + 1 )) (l))) ” 
+  &&  “ (0 = (bored_isstart_prefix ((i + 1 )) (l))) ” 
+  &&  “ (sum = (bored_sum_prefix ((i + 1 )) (l))) ”
+  &&  emp
+).
+
+Definition p091_is_bored_entail_wit_2_5_split_goal_1 := 
+forall (len: Z) (l: (@list Z)) (isi: Z) (isstart: Z) (sum: Z) (i: Z) (PreH1 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <> 33)) (PreH2 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <> 63)) (PreH3 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <> 46)) (PreH4 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <> 32)) (PreH5 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <> 73)) (PreH6 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <> 32)) (PreH7 : (i < len)) (PreH8 : ((Zlength (l)) = len)) (PreH9 : (ascii_range l )) (PreH10 : (problem_91_pre l )) (PreH11 : forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0))) (PreH12 : (0 <= i)) (PreH13 : (i <= len)) (PreH14 : (sum = (bored_sum_prefix (i) (l)))) (PreH15 : (isstart = (bored_isstart_prefix (i) (l)))) (PreH16 : (isi = (bored_isi_prefix (i) (l)))) (PreH17 : (0 <= sum)) (PreH18 : (sum <= i)) ,
+  (0 = (bored_isi_prefix ((i + 1 )) (l)))
+.
+
+Definition p091_is_bored_entail_wit_2_5_split_goal_2 := 
+forall (len: Z) (l: (@list Z)) (isi: Z) (isstart: Z) (sum: Z) (i: Z) (PreH1 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <> 33)) (PreH2 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <> 63)) (PreH3 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <> 46)) (PreH4 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <> 32)) (PreH5 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <> 73)) (PreH6 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <> 32)) (PreH7 : (i < len)) (PreH8 : ((Zlength (l)) = len)) (PreH9 : (ascii_range l )) (PreH10 : (problem_91_pre l )) (PreH11 : forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0))) (PreH12 : (0 <= i)) (PreH13 : (i <= len)) (PreH14 : (sum = (bored_sum_prefix (i) (l)))) (PreH15 : (isstart = (bored_isstart_prefix (i) (l)))) (PreH16 : (isi = (bored_isi_prefix (i) (l)))) (PreH17 : (0 <= sum)) (PreH18 : (sum <= i)) ,
+  (0 = (bored_isstart_prefix ((i + 1 )) (l)))
+.
+
+Definition p091_is_bored_entail_wit_2_5_split_goal_3 := 
+forall (len: Z) (l: (@list Z)) (isi: Z) (isstart: Z) (sum: Z) (i: Z) (PreH1 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <> 33)) (PreH2 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <> 63)) (PreH3 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <> 46)) (PreH4 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <> 32)) (PreH5 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <> 73)) (PreH6 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <> 32)) (PreH7 : (i < len)) (PreH8 : ((Zlength (l)) = len)) (PreH9 : (ascii_range l )) (PreH10 : (problem_91_pre l )) (PreH11 : forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0))) (PreH12 : (0 <= i)) (PreH13 : (i <= len)) (PreH14 : (sum = (bored_sum_prefix (i) (l)))) (PreH15 : (isstart = (bored_isstart_prefix (i) (l)))) (PreH16 : (isi = (bored_isi_prefix (i) (l)))) (PreH17 : (0 <= sum)) (PreH18 : (sum <= i)) ,
+  (sum = (bored_sum_prefix ((i + 1 )) (l)))
+.
+
+Definition p091_is_bored_entail_wit_2_6 := 
+(
+forall (S_pre: Z) (len: Z) (l: (@list Z)) (isi: Z) (isstart: Z) (sum: Z) (i: Z) (PreH1 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <> 33)) (PreH2 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <> 63)) (PreH3 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <> 46)) (PreH4 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <> 32)) (PreH5 : (isstart <> 1)) (PreH6 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) = 73)) (PreH7 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <> 32)) (PreH8 : (i < len)) (PreH9 : ((Zlength (l)) = len)) (PreH10 : (ascii_range l )) (PreH11 : (problem_91_pre l )) (PreH12 : forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0))) (PreH13 : (0 <= i)) (PreH14 : (i <= len)) (PreH15 : (sum = (bored_sum_prefix (i) (l)))) (PreH16 : (isstart = (bored_isstart_prefix (i) (l)))) (PreH17 : (isi = (bored_isi_prefix (i) (l)))) (PreH18 : (0 <= sum)) (PreH19 : (sum <= i)) ,
+  (CharArray.full S_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
+|--
+  “ ((Zlength (l)) = len) ” 
+  &&  “ (ascii_range l ) ” 
+  &&  “ (problem_91_pre l ) ” 
+  &&  “ forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0)) ” 
+  &&  “ (0 <= (i + 1 )) ” 
+  &&  “ ((i + 1 ) <= len) ” 
+  &&  “ (sum = (bored_sum_prefix ((i + 1 )) (l))) ” 
+  &&  “ (0 = (bored_isstart_prefix ((i + 1 )) (l))) ” 
+  &&  “ (0 = (bored_isi_prefix ((i + 1 )) (l))) ” 
+  &&  “ (0 <= sum) ” 
+  &&  “ (sum <= (i + 1 )) ”
+  &&  (CharArray.full S_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
+) \/
+(
+forall (len: Z) (l: (@list Z)) (isi: Z) (isstart: Z) (sum: Z) (i: Z) (PreH1 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <> 33)) (PreH2 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <> 63)) (PreH3 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <> 46)) (PreH4 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <> 32)) (PreH5 : (isstart <> 1)) (PreH6 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) = 73)) (PreH7 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <> 32)) (PreH8 : (i < len)) (PreH9 : ((Zlength (l)) = len)) (PreH10 : (ascii_range l )) (PreH11 : (problem_91_pre l )) (PreH12 : forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0))) (PreH13 : (0 <= i)) (PreH14 : (i <= len)) (PreH15 : (sum = (bored_sum_prefix (i) (l)))) (PreH16 : (isstart = (bored_isstart_prefix (i) (l)))) (PreH17 : (isi = (bored_isi_prefix (i) (l)))) (PreH18 : (0 <= sum)) (PreH19 : (sum <= i)) ,
+  TT && emp 
+|--
+  “ (0 = (bored_isi_prefix ((i + 1 )) (l))) ” 
+  &&  “ (0 = (bored_isstart_prefix ((i + 1 )) (l))) ” 
+  &&  “ (sum = (bored_sum_prefix ((i + 1 )) (l))) ”
+  &&  emp
+).
+
+Definition p091_is_bored_entail_wit_2_6_split_goal_1 := 
+forall (len: Z) (l: (@list Z)) (isi: Z) (isstart: Z) (sum: Z) (i: Z) (PreH1 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <> 33)) (PreH2 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <> 63)) (PreH3 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <> 46)) (PreH4 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <> 32)) (PreH5 : (isstart <> 1)) (PreH6 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) = 73)) (PreH7 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <> 32)) (PreH8 : (i < len)) (PreH9 : ((Zlength (l)) = len)) (PreH10 : (ascii_range l )) (PreH11 : (problem_91_pre l )) (PreH12 : forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0))) (PreH13 : (0 <= i)) (PreH14 : (i <= len)) (PreH15 : (sum = (bored_sum_prefix (i) (l)))) (PreH16 : (isstart = (bored_isstart_prefix (i) (l)))) (PreH17 : (isi = (bored_isi_prefix (i) (l)))) (PreH18 : (0 <= sum)) (PreH19 : (sum <= i)) ,
+  (0 = (bored_isi_prefix ((i + 1 )) (l)))
+.
+
+Definition p091_is_bored_entail_wit_2_6_split_goal_2 := 
+forall (len: Z) (l: (@list Z)) (isi: Z) (isstart: Z) (sum: Z) (i: Z) (PreH1 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <> 33)) (PreH2 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <> 63)) (PreH3 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <> 46)) (PreH4 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <> 32)) (PreH5 : (isstart <> 1)) (PreH6 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) = 73)) (PreH7 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <> 32)) (PreH8 : (i < len)) (PreH9 : ((Zlength (l)) = len)) (PreH10 : (ascii_range l )) (PreH11 : (problem_91_pre l )) (PreH12 : forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0))) (PreH13 : (0 <= i)) (PreH14 : (i <= len)) (PreH15 : (sum = (bored_sum_prefix (i) (l)))) (PreH16 : (isstart = (bored_isstart_prefix (i) (l)))) (PreH17 : (isi = (bored_isi_prefix (i) (l)))) (PreH18 : (0 <= sum)) (PreH19 : (sum <= i)) ,
+  (0 = (bored_isstart_prefix ((i + 1 )) (l)))
+.
+
+Definition p091_is_bored_entail_wit_2_6_split_goal_3 := 
+forall (len: Z) (l: (@list Z)) (isi: Z) (isstart: Z) (sum: Z) (i: Z) (PreH1 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <> 33)) (PreH2 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <> 63)) (PreH3 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <> 46)) (PreH4 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <> 32)) (PreH5 : (isstart <> 1)) (PreH6 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) = 73)) (PreH7 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <> 32)) (PreH8 : (i < len)) (PreH9 : ((Zlength (l)) = len)) (PreH10 : (ascii_range l )) (PreH11 : (problem_91_pre l )) (PreH12 : forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0))) (PreH13 : (0 <= i)) (PreH14 : (i <= len)) (PreH15 : (sum = (bored_sum_prefix (i) (l)))) (PreH16 : (isstart = (bored_isstart_prefix (i) (l)))) (PreH17 : (isi = (bored_isi_prefix (i) (l)))) (PreH18 : (0 <= sum)) (PreH19 : (sum <= i)) ,
+  (sum = (bored_sum_prefix ((i + 1 )) (l)))
+.
+
+Definition p091_is_bored_entail_wit_2_7 := 
+(
+forall (S_pre: Z) (len: Z) (l: (@list Z)) (isi: Z) (isstart: Z) (sum: Z) (i: Z) (PreH1 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <> 33)) (PreH2 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <> 63)) (PreH3 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <> 46)) (PreH4 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) = 32)) (PreH5 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <> 73)) (PreH6 : (isi <> 1)) (PreH7 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) = 32)) (PreH8 : (i < len)) (PreH9 : ((Zlength (l)) = len)) (PreH10 : (ascii_range l )) (PreH11 : (problem_91_pre l )) (PreH12 : forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0))) (PreH13 : (0 <= i)) (PreH14 : (i <= len)) (PreH15 : (sum = (bored_sum_prefix (i) (l)))) (PreH16 : (isstart = (bored_isstart_prefix (i) (l)))) (PreH17 : (isi = (bored_isi_prefix (i) (l)))) (PreH18 : (0 <= sum)) (PreH19 : (sum <= i)) ,
+  (CharArray.full S_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
+|--
+  “ ((Zlength (l)) = len) ” 
+  &&  “ (ascii_range l ) ” 
+  &&  “ (problem_91_pre l ) ” 
+  &&  “ forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0)) ” 
+  &&  “ (0 <= (i + 1 )) ” 
+  &&  “ ((i + 1 ) <= len) ” 
+  &&  “ (sum = (bored_sum_prefix ((i + 1 )) (l))) ” 
+  &&  “ (isstart = (bored_isstart_prefix ((i + 1 )) (l))) ” 
+  &&  “ (0 = (bored_isi_prefix ((i + 1 )) (l))) ” 
+  &&  “ (0 <= sum) ” 
+  &&  “ (sum <= (i + 1 )) ”
+  &&  (CharArray.full S_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
+) \/
+(
+forall (len: Z) (l: (@list Z)) (isi: Z) (isstart: Z) (sum: Z) (i: Z) (PreH1 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <> 33)) (PreH2 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <> 63)) (PreH3 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <> 46)) (PreH4 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) = 32)) (PreH5 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <> 73)) (PreH6 : (isi <> 1)) (PreH7 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) = 32)) (PreH8 : (i < len)) (PreH9 : ((Zlength (l)) = len)) (PreH10 : (ascii_range l )) (PreH11 : (problem_91_pre l )) (PreH12 : forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0))) (PreH13 : (0 <= i)) (PreH14 : (i <= len)) (PreH15 : (sum = (bored_sum_prefix (i) (l)))) (PreH16 : (isstart = (bored_isstart_prefix (i) (l)))) (PreH17 : (isi = (bored_isi_prefix (i) (l)))) (PreH18 : (0 <= sum)) (PreH19 : (sum <= i)) ,
+  TT && emp 
+|--
+  “ (0 = (bored_isi_prefix ((i + 1 )) (l))) ” 
+  &&  “ (isstart = (bored_isstart_prefix ((i + 1 )) (l))) ” 
+  &&  “ (sum = (bored_sum_prefix ((i + 1 )) (l))) ”
+  &&  emp
+).
+
+Definition p091_is_bored_entail_wit_2_7_split_goal_1 := 
+forall (len: Z) (l: (@list Z)) (isi: Z) (isstart: Z) (sum: Z) (i: Z) (PreH1 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <> 33)) (PreH2 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <> 63)) (PreH3 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <> 46)) (PreH4 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) = 32)) (PreH5 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <> 73)) (PreH6 : (isi <> 1)) (PreH7 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) = 32)) (PreH8 : (i < len)) (PreH9 : ((Zlength (l)) = len)) (PreH10 : (ascii_range l )) (PreH11 : (problem_91_pre l )) (PreH12 : forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0))) (PreH13 : (0 <= i)) (PreH14 : (i <= len)) (PreH15 : (sum = (bored_sum_prefix (i) (l)))) (PreH16 : (isstart = (bored_isstart_prefix (i) (l)))) (PreH17 : (isi = (bored_isi_prefix (i) (l)))) (PreH18 : (0 <= sum)) (PreH19 : (sum <= i)) ,
+  (0 = (bored_isi_prefix ((i + 1 )) (l)))
+.
+
+Definition p091_is_bored_entail_wit_2_7_split_goal_2 := 
+forall (len: Z) (l: (@list Z)) (isi: Z) (isstart: Z) (sum: Z) (i: Z) (PreH1 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <> 33)) (PreH2 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <> 63)) (PreH3 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <> 46)) (PreH4 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) = 32)) (PreH5 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <> 73)) (PreH6 : (isi <> 1)) (PreH7 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) = 32)) (PreH8 : (i < len)) (PreH9 : ((Zlength (l)) = len)) (PreH10 : (ascii_range l )) (PreH11 : (problem_91_pre l )) (PreH12 : forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0))) (PreH13 : (0 <= i)) (PreH14 : (i <= len)) (PreH15 : (sum = (bored_sum_prefix (i) (l)))) (PreH16 : (isstart = (bored_isstart_prefix (i) (l)))) (PreH17 : (isi = (bored_isi_prefix (i) (l)))) (PreH18 : (0 <= sum)) (PreH19 : (sum <= i)) ,
+  (isstart = (bored_isstart_prefix ((i + 1 )) (l)))
+.
+
+Definition p091_is_bored_entail_wit_2_7_split_goal_3 := 
+forall (len: Z) (l: (@list Z)) (isi: Z) (isstart: Z) (sum: Z) (i: Z) (PreH1 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <> 33)) (PreH2 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <> 63)) (PreH3 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <> 46)) (PreH4 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) = 32)) (PreH5 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <> 73)) (PreH6 : (isi <> 1)) (PreH7 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) = 32)) (PreH8 : (i < len)) (PreH9 : ((Zlength (l)) = len)) (PreH10 : (ascii_range l )) (PreH11 : (problem_91_pre l )) (PreH12 : forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0))) (PreH13 : (0 <= i)) (PreH14 : (i <= len)) (PreH15 : (sum = (bored_sum_prefix (i) (l)))) (PreH16 : (isstart = (bored_isstart_prefix (i) (l)))) (PreH17 : (isi = (bored_isi_prefix (i) (l)))) (PreH18 : (0 <= sum)) (PreH19 : (sum <= i)) ,
+  (sum = (bored_sum_prefix ((i + 1 )) (l)))
+.
+
+Definition p091_is_bored_entail_wit_2_8 := 
+(
+forall (S_pre: Z) (len: Z) (l: (@list Z)) (isi: Z) (isstart: Z) (sum: Z) (i: Z) (PreH1 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <> 33)) (PreH2 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <> 63)) (PreH3 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <> 46)) (PreH4 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) = 32)) (PreH5 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <> 73)) (PreH6 : (isi = 1)) (PreH7 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) = 32)) (PreH8 : (i < len)) (PreH9 : ((Zlength (l)) = len)) (PreH10 : (ascii_range l )) (PreH11 : (problem_91_pre l )) (PreH12 : forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0))) (PreH13 : (0 <= i)) (PreH14 : (i <= len)) (PreH15 : (sum = (bored_sum_prefix (i) (l)))) (PreH16 : (isstart = (bored_isstart_prefix (i) (l)))) (PreH17 : (isi = (bored_isi_prefix (i) (l)))) (PreH18 : (0 <= sum)) (PreH19 : (sum <= i)) ,
+  (CharArray.full S_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
+|--
+  “ ((Zlength (l)) = len) ” 
+  &&  “ (ascii_range l ) ” 
+  &&  “ (problem_91_pre l ) ” 
+  &&  “ forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0)) ” 
+  &&  “ (0 <= (i + 1 )) ” 
+  &&  “ ((i + 1 ) <= len) ” 
+  &&  “ ((sum + 1 ) = (bored_sum_prefix ((i + 1 )) (l))) ” 
+  &&  “ (isstart = (bored_isstart_prefix ((i + 1 )) (l))) ” 
+  &&  “ (0 = (bored_isi_prefix ((i + 1 )) (l))) ” 
+  &&  “ (0 <= (sum + 1 )) ” 
+  &&  “ ((sum + 1 ) <= (i + 1 )) ”
+  &&  (CharArray.full S_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
+) \/
+(
+forall (len: Z) (l: (@list Z)) (isi: Z) (isstart: Z) (sum: Z) (i: Z) (PreH1 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <> 33)) (PreH2 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <> 63)) (PreH3 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <> 46)) (PreH4 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) = 32)) (PreH5 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <> 73)) (PreH6 : (isi = 1)) (PreH7 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) = 32)) (PreH8 : (i < len)) (PreH9 : ((Zlength (l)) = len)) (PreH10 : (ascii_range l )) (PreH11 : (problem_91_pre l )) (PreH12 : forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0))) (PreH13 : (0 <= i)) (PreH14 : (i <= len)) (PreH15 : (sum = (bored_sum_prefix (i) (l)))) (PreH16 : (isstart = (bored_isstart_prefix (i) (l)))) (PreH17 : (isi = (bored_isi_prefix (i) (l)))) (PreH18 : (0 <= sum)) (PreH19 : (sum <= i)) ,
+  TT && emp 
+|--
+  “ (0 = (bored_isi_prefix ((i + 1 )) (l))) ” 
+  &&  “ (isstart = (bored_isstart_prefix ((i + 1 )) (l))) ” 
+  &&  “ ((sum + 1 ) = (bored_sum_prefix ((i + 1 )) (l))) ”
+  &&  emp
+).
+
+Definition p091_is_bored_entail_wit_2_8_split_goal_1 := 
+forall (len: Z) (l: (@list Z)) (isi: Z) (isstart: Z) (sum: Z) (i: Z) (PreH1 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <> 33)) (PreH2 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <> 63)) (PreH3 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <> 46)) (PreH4 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) = 32)) (PreH5 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <> 73)) (PreH6 : (isi = 1)) (PreH7 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) = 32)) (PreH8 : (i < len)) (PreH9 : ((Zlength (l)) = len)) (PreH10 : (ascii_range l )) (PreH11 : (problem_91_pre l )) (PreH12 : forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0))) (PreH13 : (0 <= i)) (PreH14 : (i <= len)) (PreH15 : (sum = (bored_sum_prefix (i) (l)))) (PreH16 : (isstart = (bored_isstart_prefix (i) (l)))) (PreH17 : (isi = (bored_isi_prefix (i) (l)))) (PreH18 : (0 <= sum)) (PreH19 : (sum <= i)) ,
+  (0 = (bored_isi_prefix ((i + 1 )) (l)))
+.
+
+Definition p091_is_bored_entail_wit_2_8_split_goal_2 := 
+forall (len: Z) (l: (@list Z)) (isi: Z) (isstart: Z) (sum: Z) (i: Z) (PreH1 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <> 33)) (PreH2 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <> 63)) (PreH3 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <> 46)) (PreH4 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) = 32)) (PreH5 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <> 73)) (PreH6 : (isi = 1)) (PreH7 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) = 32)) (PreH8 : (i < len)) (PreH9 : ((Zlength (l)) = len)) (PreH10 : (ascii_range l )) (PreH11 : (problem_91_pre l )) (PreH12 : forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0))) (PreH13 : (0 <= i)) (PreH14 : (i <= len)) (PreH15 : (sum = (bored_sum_prefix (i) (l)))) (PreH16 : (isstart = (bored_isstart_prefix (i) (l)))) (PreH17 : (isi = (bored_isi_prefix (i) (l)))) (PreH18 : (0 <= sum)) (PreH19 : (sum <= i)) ,
+  (isstart = (bored_isstart_prefix ((i + 1 )) (l)))
+.
+
+Definition p091_is_bored_entail_wit_2_8_split_goal_3 := 
+forall (len: Z) (l: (@list Z)) (isi: Z) (isstart: Z) (sum: Z) (i: Z) (PreH1 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <> 33)) (PreH2 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <> 63)) (PreH3 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <> 46)) (PreH4 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) = 32)) (PreH5 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <> 73)) (PreH6 : (isi = 1)) (PreH7 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) = 32)) (PreH8 : (i < len)) (PreH9 : ((Zlength (l)) = len)) (PreH10 : (ascii_range l )) (PreH11 : (problem_91_pre l )) (PreH12 : forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0))) (PreH13 : (0 <= i)) (PreH14 : (i <= len)) (PreH15 : (sum = (bored_sum_prefix (i) (l)))) (PreH16 : (isstart = (bored_isstart_prefix (i) (l)))) (PreH17 : (isi = (bored_isi_prefix (i) (l)))) (PreH18 : (0 <= sum)) (PreH19 : (sum <= i)) ,
+  ((sum + 1 ) = (bored_sum_prefix ((i + 1 )) (l)))
 .
 
 Definition p091_is_bored_return_wit_1 := 
-forall (S_pre: Z) (len: Z) (l: (@list Z)) (isi: Z) (isstart: Z) (sum: Z) (i: Z) ,
-  “ (i >= len) ” 
-  &&  “ ((Zlength (l)) = len) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ (problem_91_pre l ) ” 
-  &&  “ forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < len)) -> ((Znth (k_2) (l) (0)) <> 0)) ” 
-  &&  “ (0 <= i) ” 
-  &&  “ (i <= len) ” 
-  &&  “ (sum = (bored_sum_prefix (i) (l))) ” 
-  &&  “ (isstart = (bored_isstart_prefix (i) (l))) ” 
-  &&  “ (isi = (bored_isi_prefix (i) (l))) ” 
-  &&  “ (0 <= sum) ” 
-  &&  “ (sum <= i) ”
-  &&  (CharArray.full S_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
+(
+forall (S_pre: Z) (len: Z) (l: (@list Z)) (isi: Z) (isstart: Z) (sum: Z) (i: Z) (PreH1 : (i >= len)) (PreH2 : ((Zlength (l)) = len)) (PreH3 : (ascii_range l )) (PreH4 : (problem_91_pre l )) (PreH5 : forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < len)) -> ((Znth (k_2) (l) (0)) <> 0))) (PreH6 : (0 <= i)) (PreH7 : (i <= len)) (PreH8 : (sum = (bored_sum_prefix (i) (l)))) (PreH9 : (isstart = (bored_isstart_prefix (i) (l)))) (PreH10 : (isi = (bored_isi_prefix (i) (l)))) (PreH11 : (0 <= sum)) (PreH12 : (sum <= i)) ,
+  (CharArray.full S_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
 |--
   “ forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0)) ” 
   &&  “ (problem_91_spec l sum ) ”
-  &&  (CharArray.full S_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
+  &&  (CharArray.full S_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
+) \/
+(
+forall (len: Z) (l: (@list Z)) (isi: Z) (isstart: Z) (sum: Z) (i: Z) (PreH1 : (i >= len)) (PreH2 : ((Zlength (l)) = len)) (PreH3 : (ascii_range l )) (PreH4 : (problem_91_pre l )) (PreH5 : forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < len)) -> ((Znth (k_2) (l) (0)) <> 0))) (PreH6 : (0 <= i)) (PreH7 : (i <= len)) (PreH8 : (sum = (bored_sum_prefix (i) (l)))) (PreH9 : (isstart = (bored_isstart_prefix (i) (l)))) (PreH10 : (isi = (bored_isi_prefix (i) (l)))) (PreH11 : (0 <= sum)) (PreH12 : (sum <= i)) ,
+  TT && emp 
+|--
+  “ (problem_91_spec l sum ) ” 
+  &&  “ forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0)) ”
+  &&  emp
+).
+
+Definition p091_is_bored_return_wit_1_split_goal_1 := 
+forall (len: Z) (l: (@list Z)) (isi: Z) (isstart: Z) (sum: Z) (i: Z) (PreH1 : (i >= len)) (PreH2 : ((Zlength (l)) = len)) (PreH3 : (ascii_range l )) (PreH4 : (problem_91_pre l )) (PreH5 : forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < len)) -> ((Znth (k_2) (l) (0)) <> 0))) (PreH6 : (0 <= i)) (PreH7 : (i <= len)) (PreH8 : (sum = (bored_sum_prefix (i) (l)))) (PreH9 : (isstart = (bored_isstart_prefix (i) (l)))) (PreH10 : (isi = (bored_isi_prefix (i) (l)))) (PreH11 : (0 <= sum)) (PreH12 : (sum <= i)) ,
+  (problem_91_spec l sum )
+.
+
+Definition p091_is_bored_return_wit_1_split_goal_2 := 
+forall (len: Z) (l: (@list Z)) (isi: Z) (isstart: Z) (sum: Z) (i: Z) (PreH1 : (i >= len)) (PreH2 : ((Zlength (l)) = len)) (PreH3 : (ascii_range l )) (PreH4 : (problem_91_pre l )) (PreH5 : forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < len)) -> ((Znth (k_2) (l) (0)) <> 0))) (PreH6 : (0 <= i)) (PreH7 : (i <= len)) (PreH8 : (sum = (bored_sum_prefix (i) (l)))) (PreH9 : (isstart = (bored_isstart_prefix (i) (l)))) (PreH10 : (isi = (bored_isi_prefix (i) (l)))) (PreH11 : (0 <= sum)) (PreH12 : (sum <= i)) ,
+  forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0))
 .
 
 Definition p091_is_bored_partial_solve_wit_1_pure := 
-forall (S_pre: Z) (len: Z) (l: (@list Z)) ,
-  “ (0 <= len) ” 
-  &&  “ (len < INT_MAX) ” 
-  &&  “ ((Zlength (l)) = len) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ (problem_91_pre l ) ” 
-  &&  “ forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < len)) -> ((Znth (k_2) (l) (0)) <> 0)) ”
-  &&  ((( &( "n" ) )) # Int  |->_)
+(
+forall (S_pre: Z) (len: Z) (l: (@list Z)) (PreH1 : (0 <= len)) (PreH2 : (len < INT_MAX)) (PreH3 : ((Zlength (l)) = len)) (PreH4 : (ascii_range l )) (PreH5 : (problem_91_pre l )) (PreH6 : forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < len)) -> ((Znth (k_2) (l) (0)) <> 0))) ,
+  ((( &( "n" ) )) # Int  |->_)
   **  ((( &( "sum" ) )) # Int  |-> 0)
   **  ((( &( "isi" ) )) # Int  |-> 0)
   **  ((( &( "isstart" ) )) # Int  |-> 1)
   **  ((( &( "i" ) )) # Int  |->_)
   **  ((( &( "S" ) )) # Ptr  |-> S_pre)
-  **  (CharArray.full S_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
+  **  (CharArray.full S_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
 |--
   “ (0 <= len) ” 
   &&  “ (len < INT_MAX) ” 
   &&  “ ((Zlength (l)) = len) ” 
   &&  “ forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0)) ”
+) \/
+(
+forall (S_pre: Z) (len: Z) (l: (@list Z)) (PreH1 : (1 <= INT_MAX)) (PreH2 : (0 <= INT_MAX)) (PreH3 : (1 >= INT_MIN)) (PreH4 : (0 >= INT_MIN)) (PreH5 : (0 <= (len + 1 ))) (PreH6 : (0 <= len)) (PreH7 : (len < INT_MAX)) (PreH8 : ((Zlength (l)) = len)) (PreH9 : (ascii_range l )) (PreH10 : (problem_91_pre l )) (PreH11 : forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < len)) -> ((Znth (k_2) (l) (0)) <> 0))) ,
+  ((( &( "n" ) )) # Int  |->_)
+  **  ((( &( "sum" ) )) # Int  |-> 0)
+  **  ((( &( "isi" ) )) # Int  |-> 0)
+  **  ((( &( "isstart" ) )) # Int  |-> 1)
+  **  ((( &( "i" ) )) # Int  |->_)
+  **  ((( &( "S" ) )) # Ptr  |-> S_pre)
+  **  (CharArray.full S_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
+|--
+  “ forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0)) ”
+).
+
+Definition p091_is_bored_partial_solve_wit_1_pure_split_goal_1 := 
+forall (S_pre: Z) (len: Z) (l: (@list Z)) (PreH1 : (1 <= INT_MAX)) (PreH2 : (0 <= INT_MAX)) (PreH3 : (1 >= INT_MIN)) (PreH4 : (0 >= INT_MIN)) (PreH5 : (0 <= (len + 1 ))) (PreH6 : (0 <= len)) (PreH7 : (len < INT_MAX)) (PreH8 : ((Zlength (l)) = len)) (PreH9 : (ascii_range l )) (PreH10 : (problem_91_pre l )) (PreH11 : forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < len)) -> ((Znth (k_2) (l) (0)) <> 0))) ,
+  ((( &( "n" ) )) # Int  |->_)
+  **  ((( &( "sum" ) )) # Int  |-> 0)
+  **  ((( &( "isi" ) )) # Int  |-> 0)
+  **  ((( &( "isstart" ) )) # Int  |-> 1)
+  **  ((( &( "i" ) )) # Int  |->_)
+  **  ((( &( "S" ) )) # Ptr  |-> S_pre)
+  **  (CharArray.full S_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
+|--
+  “ forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0)) ”
 .
 
 Definition p091_is_bored_partial_solve_wit_1_aux := 
-forall (S_pre: Z) (len: Z) (l: (@list Z)) ,
-  “ (0 <= len) ” 
-  &&  “ (len < INT_MAX) ” 
-  &&  “ ((Zlength (l)) = len) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ (problem_91_pre l ) ” 
-  &&  “ forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < len)) -> ((Znth (k_2) (l) (0)) <> 0)) ”
-  &&  (CharArray.full S_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
+forall (S_pre: Z) (len: Z) (l: (@list Z)) (PreH1 : (0 <= len)) (PreH2 : (len < INT_MAX)) (PreH3 : ((Zlength (l)) = len)) (PreH4 : (ascii_range l )) (PreH5 : (problem_91_pre l )) (PreH6 : forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < len)) -> ((Znth (k_2) (l) (0)) <> 0))) ,
+  (CharArray.full S_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
 |--
   “ (0 <= len) ” 
   &&  “ (len < INT_MAX) ” 
@@ -2548,26 +1531,14 @@ forall (S_pre: Z) (len: Z) (l: (@list Z)) ,
   &&  “ (ascii_range l ) ” 
   &&  “ (problem_91_pre l ) ” 
   &&  “ forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < len)) -> ((Znth (k_2) (l) (0)) <> 0)) ”
-  &&  (CharArray.full S_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
+  &&  (CharArray.full S_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
 .
 
 Definition p091_is_bored_partial_solve_wit_1 := p091_is_bored_partial_solve_wit_1_pure -> p091_is_bored_partial_solve_wit_1_aux.
 
 Definition p091_is_bored_partial_solve_wit_2 := 
-forall (S_pre: Z) (len: Z) (l: (@list Z)) (isi: Z) (isstart: Z) (sum: Z) (i: Z) ,
-  “ (i < len) ” 
-  &&  “ ((Zlength (l)) = len) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ (problem_91_pre l ) ” 
-  &&  “ forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0)) ” 
-  &&  “ (0 <= i) ” 
-  &&  “ (i <= len) ” 
-  &&  “ (sum = (bored_sum_prefix (i) (l))) ” 
-  &&  “ (isstart = (bored_isstart_prefix (i) (l))) ” 
-  &&  “ (isi = (bored_isi_prefix (i) (l))) ” 
-  &&  “ (0 <= sum) ” 
-  &&  “ (sum <= i) ”
-  &&  (CharArray.full S_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
+forall (S_pre: Z) (len: Z) (l: (@list Z)) (isi: Z) (isstart: Z) (sum: Z) (i: Z) (PreH1 : (i < len)) (PreH2 : ((Zlength (l)) = len)) (PreH3 : (ascii_range l )) (PreH4 : (problem_91_pre l )) (PreH5 : forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0))) (PreH6 : (0 <= i)) (PreH7 : (i <= len)) (PreH8 : (sum = (bored_sum_prefix (i) (l)))) (PreH9 : (isstart = (bored_isstart_prefix (i) (l)))) (PreH10 : (isi = (bored_isi_prefix (i) (l)))) (PreH11 : (0 <= sum)) (PreH12 : (sum <= i)) ,
+  (CharArray.full S_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
 |--
   “ (i < len) ” 
   &&  “ ((Zlength (l)) = len) ” 
@@ -2581,8 +1552,8 @@ forall (S_pre: Z) (len: Z) (l: (@list Z)) (isi: Z) (isstart: Z) (sum: Z) (i: Z) 
   &&  “ (isi = (bored_isi_prefix (i) (l))) ” 
   &&  “ (0 <= sum) ” 
   &&  “ (sum <= i) ”
-  &&  (((S_pre + (i * sizeof(CHAR) ) )) # Char  |-> (Znth i (app (l) ((cons (0) (nil)))) 0))
-  **  (CharArray.missing_i S_pre i 0 (len + 1 ) (app (l) ((cons (0) (nil)))) )
+  &&  (((S_pre + (i * sizeof(CHAR)))) # Char  |-> (Znth i (app (l) ((cons (0) ((@nil Z))))) 0))
+  **  (CharArray.missing_i S_pre i 0 (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
 .
 
 Module Type VC_Correct.

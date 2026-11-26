@@ -1,0 +1,5 @@
+现在停在一个稳定检查点：
+
+[verify_20260612_22080313136_p026_remove_duplicates.c](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260612_22080313136_p026_remove_duplicates/verify_20260612_22080313136_p026_remove_duplicates.c) 的循环 invariant 已补上，`symexec` 可以跑到文件尾。[p026_remove_duplicates_proof_manual.v](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260612_22080313136_p026_remove_duplicates/p026_remove_duplicates_proof_manual.v) 当前也能单独 `coqc` 通过；我保留了已完成的 `contains_*`、`entail_wit_1`、`entail_wit_7`、`entail_wit_8_1`、`entail_wit_8_2`。
+
+还没有完成。最新 `run_audit.sh` 仍然失败在 `goal_check`，当前第一个缺口是 `proof_of_p026_remove_duplicates_entail_wit_6_1`；我对 `6_1` 做过一轮展开，但未收敛前已回退，避免把仓库留在 `proof_manual.v` 不可编译的状态。当前状态和剩余缺口写在 [issues.md](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260612_22080313136_p026_remove_duplicates/logs/issues.md) 和 [metrics.md](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260612_22080313136_p026_remove_duplicates/logs/metrics.md)。

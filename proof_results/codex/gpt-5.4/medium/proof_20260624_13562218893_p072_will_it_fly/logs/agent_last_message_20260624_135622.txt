@@ -1,0 +1,5 @@
+Proof stage completed for [p072_will_it_fly_proof_manual.v](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/proof_20260624_13562218893_p072_will_it_fly/p072_will_it_fly_proof_manual.v). I ran `symexec` exactly once, filled the 6 remaining manual witnesses, and then ran the final-check compile sequence in order: `deps`, `goal`, `proof_auto`, `proof_manual`, `goal_check`. All passed.
+
+I also verified the hand-written proof file has no `Admitted` or extra `Axiom`, and cleaned the case `.aux` files. The runner-facing logs are in [issues.md](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/proof_20260624_13562218893_p072_will_it_fly/logs/issues.md) and [metrics.md](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/proof_20260624_13562218893_p072_will_it_fly/logs/metrics.md).
+
+Final Result: Success

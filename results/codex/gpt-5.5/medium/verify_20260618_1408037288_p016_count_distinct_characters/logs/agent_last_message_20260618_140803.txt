@@ -1,0 +1,18 @@
+Final Result: Success
+
+Completed the QCP verification case for `p016_count_distinct_characters`.
+
+Updated:
+- Annotated C with loop invariants/assertions.
+- Generated QCP Coq artifacts via `symexec`.
+- Added proved helper library `p016_count_distinct_characters_lib.v`.
+- Filled `p016_count_distinct_characters_proof_manual.v` with real witness proofs only.
+- Wrote `logs/issues.md` and `logs/metrics.md`.
+
+Validated:
+- `symexec` completed.
+- Staged deps, helper lib, goal, proof_auto, proof_manual, and goal_check all compile.
+- No `Admitted` or extra `Axiom` in manual/helper files.
+- Active scratch and `.aux` files cleaned.
+
+Note: the broad `-R examples SimpleC.EE` Coq path exposed unrelated stale `string_bridge.vo` artifacts from other CAV cases in this mirror, so the final compile used an equivalent narrow mapping for the active case plus staged deps to avoid cross-case artifact collision.

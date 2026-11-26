@@ -1,0 +1,4 @@
+[opencode-ark-8-glm] START p040_triples_sum_to_zero ts=20260720_13401324119
+[opencode-ark-8-glm] RUN_DONE p040_triples_sum_to_zero rc=124 workspace=output/verify_20260720_13401324119_p040_triples_sum_to_zero
+[opencode-ark-8-glm] COPIED p040_triples_sum_to_zero -> /home/yangfp/CAV/main/CAV-bench/results/opencode/glm-5.2/api/verify_20260720_13401324119_p040_triples_sum_to_zero
+[opencode-ark-8-glm] DONE p040_triples_sum_to_zero rc=124 workspace=output/verify_20260720_13401324119_p040_triples_sum_to_zero

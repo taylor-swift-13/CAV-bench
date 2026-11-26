@@ -1,0 +1,5 @@
+`[issues.md](/home/yangfp/CAV/2.0.4/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260713_0604375434_p004_mean_absolute_deviation/logs/issues.md)` and `[metrics.md](/home/yangfp/CAV/2.0.4/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260713_0604375434_p004_mean_absolute_deviation/logs/metrics.md)` capture the blocker.
+
+The case is a contract/program semantic mismatch: the body uses `abs(numbers[i] - avg)` on float values, which is integer `abs` after implicit conversion, not a true floating-point mean absolute deviation.
+
+Final Result: Fail

@@ -82,9 +82,13 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--verify-timeout", type=int, default=None)
     p.add_argument("--skip-eval", action="store_true", help="Skip the eval gate before verify.")
     p.add_argument("--config", default=None)
-    p.add_argument("--agent", choices=["codex", "claude", "kimicode"], default=None)
+    p.add_argument("--agent", choices=["codex", "claude", "kimicode", "opencode"], default=None)
     p.add_argument("--model", default=None)
     p.add_argument("--reasoning-effort", default=None)
+    p.add_argument("--codex-bin", default=None)
+    p.add_argument("--claude-bin", default=None)
+    p.add_argument("--kimicode-bin", default=None)
+    p.add_argument("--opencode-bin", default=None)
     p.add_argument("--dry-run", action="store_true")
     return p
 
@@ -99,6 +103,14 @@ def common_flags(args) -> list[str]:
         flags += ["--model", args.model]
     if args.reasoning_effort:
         flags += ["--reasoning-effort", args.reasoning_effort]
+    if args.codex_bin:
+        flags += ["--codex-bin", args.codex_bin]
+    if args.claude_bin:
+        flags += ["--claude-bin", args.claude_bin]
+    if args.kimicode_bin:
+        flags += ["--kimicode-bin", args.kimicode_bin]
+    if args.opencode_bin:
+        flags += ["--opencode-bin", args.opencode_bin]
     if args.dry_run:
         flags += ["--dry-run"]
     return flags

@@ -1,0 +1,5 @@
+Final Result: Success
+
+在 [verify_20260706_215907v_p031_is_prime.c](/home/yangfp/CAV/DLC/CAV-bench/QualifiedCProgramming/QCP_examples/CAV/verify_20260706_215907v_p031_is_prime/verify_20260706_215907v_p031_is_prime.c:18) 我补了 `for` 循环不变量和退出断言；在 [p031_is_prime_proof_manual.v](/home/yangfp/CAV/DLC/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260706_215907v_p031_is_prime/p031_is_prime_proof_manual.v:22) 我完成了 4 个 manual witness，核心是 `Z.quot`/`Z.rem` 的算术证明和因子对反证。
+
+我已顺序跑通 `symexec -> goal.v -> proof_auto.v -> proof_manual.v -> goal_check.v`，并清掉当前 case 的 `.aux`。日志写在 [issues.md](/home/yangfp/CAV/DLC/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260706_215907v_p031_is_prime/logs/issues.md:1) 和 [metrics.md](/home/yangfp/CAV/DLC/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260706_215907v_p031_is_prime/logs/metrics.md:1)。固定 phase-subagent / `qcp-mcp` 在当前工具上下文里不可用，所以这一轮是按同一 workflow 在本线程内完成的。

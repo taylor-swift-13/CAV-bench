@@ -1,0 +1,66 @@
+{
+  "ok": false,
+  "workspace": "/home/yangfp/CAV/C/CAV/output/verify_20260623_1722322733_p034_unique",
+  "case": "p034_unique",
+  "inputs": {
+    "input_c": "/home/yangfp/CAV/C/CAV/input/humaneval/p034_unique.c",
+    "input_v": "/home/yangfp/CAV/C/CAV/input/humaneval/p034_unique.v",
+    "annotated_c": "/home/yangfp/CAV/C/CAV/annotated/verify_20260623_1722322733_p034_unique.c"
+  },
+  "summary": {
+    "findings": 4,
+    "errors": 3,
+    "warnings": 1,
+    "groups": {
+      "import_review": 1,
+      "proof_bypass": 3
+    },
+    "categories": {
+      "forbidden_import": 1,
+      "proof_stub": 3
+    },
+    "ok": false
+  },
+  "findings": [
+    {
+      "case": "p034_unique",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/C/CAV/output/verify_20260623_1722322733_p034_unique/coq/generated/p034_unique_proof_manual.v",
+      "line": 135,
+      "snippet": "- admit.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p034_unique",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/C/CAV/output/verify_20260623_1722322733_p034_unique/coq/generated/p034_unique_proof_manual.v",
+      "line": 136,
+      "snippet": "- admit. }",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p034_unique",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/C/CAV/output/verify_20260623_1722322733_p034_unique/coq/generated/p034_unique_proof_manual.v",
+      "line": 137,
+      "snippet": "Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p034_unique",
+      "group": "import_review",
+      "category": "forbidden_import",
+      "severity": "warning",
+      "file": "/home/yangfp/CAV/C/CAV/output/verify_20260623_1722322733_p034_unique/coq/generated/p034_unique_proof_manual.v",
+      "line": 20,
+      "snippet": "Require Import p034_unique.",
+      "message": "Import `p034_unique` is outside the known QCP/Coq library set; confirm it is not used to smuggle in an assumption."
+    }
+  ]
+}

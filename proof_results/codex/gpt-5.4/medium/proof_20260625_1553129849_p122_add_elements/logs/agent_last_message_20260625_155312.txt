@@ -1,0 +1,5 @@
+Completed the proof-only run for `p122_add_elements`. The manual obligations in [p122_add_elements_proof_manual.v](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/proof_20260625_1553129849_p122_add_elements/p122_add_elements_proof_manual.v) are now fully proved, including the return witness that connects `sum_two_digit_upto_nat` to the spec’s `filter`/`fold_left` formulation.
+
+I ran `symexec` exactly once, then compiled in the required order through `deps`, `goal`, `proof_auto`, `proof_manual`, and `goal_check`; all passed. I also wrote [issues.md](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/proof_20260625_1553129849_p122_add_elements/logs/issues.md) and [metrics.md](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/proof_20260625_1553129849_p122_add_elements/logs/metrics.md). Case-local `.aux` files were removed. The shell could not remove sandbox-managed busy entries under `logs/.tmp/.agents` and `logs/.tmp/.codex`, but they are platform-owned mount artifacts rather than proof artifacts.
+
+Final Result: Success

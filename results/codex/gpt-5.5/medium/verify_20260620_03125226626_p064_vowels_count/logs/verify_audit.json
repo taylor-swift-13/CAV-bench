@@ -1,0 +1,56 @@
+{
+  "ok": false,
+  "workspace": "/home/yangfp/CAV/C/CAV/output/verify_20260620_03125226626_p064_vowels_count",
+  "case": "p064_vowels_count",
+  "inputs": {
+    "input_c": "/home/yangfp/CAV/C/CAV/input/humaneval/p064_vowels_count.c",
+    "input_v": "/home/yangfp/CAV/C/CAV/input/humaneval/p064_vowels_count.v",
+    "annotated_c": "/home/yangfp/CAV/C/CAV/annotated/verify_20260620_03125226626_p064_vowels_count.c"
+  },
+  "summary": {
+    "findings": 3,
+    "errors": 1,
+    "warnings": 2,
+    "groups": {
+      "import_review": 2,
+      "source_integrity": 1
+    },
+    "categories": {
+      "executable_c_changed": 1,
+      "forbidden_import": 2
+    },
+    "ok": false
+  },
+  "findings": [
+    {
+      "case": "p064_vowels_count",
+      "group": "source_integrity",
+      "category": "executable_c_changed",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/C/CAV/annotated/verify_20260620_03125226626_p064_vowels_count.c",
+      "line": 0,
+      "snippet": "",
+      "message": "Verified C changes executable code after removing comments/QCP annotations."
+    },
+    {
+      "case": "p064_vowels_count",
+      "group": "import_review",
+      "category": "forbidden_import",
+      "severity": "warning",
+      "file": "/home/yangfp/CAV/C/CAV/output/verify_20260620_03125226626_p064_vowels_count/coq/generated/p064_vowels_count_proof_manual.v",
+      "line": 20,
+      "snippet": "Require Import string_bridge.",
+      "message": "Import `string_bridge` is outside the known QCP/Coq library set; confirm it is not used to smuggle in an assumption."
+    },
+    {
+      "case": "p064_vowels_count",
+      "group": "import_review",
+      "category": "forbidden_import",
+      "severity": "warning",
+      "file": "/home/yangfp/CAV/C/CAV/output/verify_20260620_03125226626_p064_vowels_count/coq/generated/p064_vowels_count_proof_manual.v",
+      "line": 21,
+      "snippet": "Require Import p064_vowels_count.",
+      "message": "Import `p064_vowels_count` is outside the known QCP/Coq library set; confirm it is not used to smuggle in an assumption."
+    }
+  ]
+}

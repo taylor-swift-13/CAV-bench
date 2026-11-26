@@ -1,0 +1,12 @@
+{
+  "status": "success",
+  "name": "p102_choose_num",
+  "workspaces": [
+    "/home/yangfp/CAV/C/CAV/pipeline_results/codex/gpt-5.4/medium/contract_20260609_151320c_p102_choose_num",
+    "/home/yangfp/CAV/C/CAV/pipeline_results/codex/gpt-5.4/medium/eval_20260609_151320e_p102_choose_num",
+    "/home/yangfp/CAV/C/CAV/pipeline_results/codex/gpt-5.4/medium/verify_20260609_151320v_p102_choose_num"
+  ],
+  "generated_input": "/home/yangfp/CAV/C/CAV/mid/humaneval/p102_choose_num.c",
+  "generated_input_dir": "/home/yangfp/CAV/C/CAV/mid/humaneval",
+  "generated_input_cleanup": "deleted /home/yangfp/CAV/C/CAV/mid/humaneval/p102_choose_num.c"
+}

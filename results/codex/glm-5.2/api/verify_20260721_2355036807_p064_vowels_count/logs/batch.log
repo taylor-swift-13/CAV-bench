@@ -1,0 +1,27 @@
+[codex-ark-8-glm] START p064_vowels_count ts=20260721_2355036807
+[verify] workspace=/home/yangfp/CAV/main/CAV-bench/output/verify_20260721_2355036807_p064_vowels_count
+[verify] input_c=/home/yangfp/CAV/main/CAV-bench/input/humaneval/p064_vowels_count.c
+[verify] function_name=p064_vowels_count
+[verify] input_v=/home/yangfp/CAV/main/CAV-bench/input/humaneval/p064_vowels_count.v
+[verify] annotated_c=/home/yangfp/CAV/main/CAV-bench/annotated/verify_20260721_2355036807_p064_vowels_count.c
+[verify] qcp_agent_c=/home/yangfp/CAV/main/CAV-bench/QualifiedCProgramming/QCP_examples/CAV/verify_20260721_2355036807_p064_vowels_count/verify_20260721_2355036807_p064_vowels_count.c
+[verify] agent=codex
+[verify] model=glm-5.2
+[verify] reasoning_effort=api
+[verify] reasoning_effort_supported=False
+[verify] claude_effort_supported=False
+[verify] agent_exec_start attempt=1 round_timeout_seconds=5399 total_budget_seconds=5400
+[verify] codex_reasoning_effort_mode=config value=api
+[verify] deps_spec_integrity=passed
+[verify] agent_exec_completed attempt=1 exit_code=0
+[verify] annotated_collection=collected QCP annotated C: /home/yangfp/CAV/main/CAV-bench/annotated/verify_20260721_2355036807_p064_vowels_count.c <- /home/yangfp/CAV/main/CAV-bench/QualifiedCProgramming/QCP_examples/CAV/verify_20260721_2355036807_p064_vowels_count/verify_20260721_2355036807_p064_vowels_count.c
+[verify] log_collection count=2
+[verify] artifact_collection count=4
+[verify] verify_success_claim_rejected attempt=1 detail=leakage_audit_failed:/home/yangfp/CAV/main/CAV-bench/output/verify_20260721_2355036807_p064_vowels_count/logs/leakage_audit.json:categories=cav_parent_scan
+[verify] cleaned_compile_artifacts count=0
+[verify] stdout_jsonl=/home/yangfp/CAV/main/CAV-bench/output/verify_20260721_2355036807_p064_vowels_count/logs/agent_stdout_20260721_235503.jsonl
+[verify] stdout_timeline=/home/yangfp/CAV/main/CAV-bench/output/verify_20260721_2355036807_p064_vowels_count/logs/agent_stdout_20260721_235503.jsonl.timeline.tsv
+[verify] stderr_log=/home/yangfp/CAV/main/CAV-bench/output/verify_20260721_2355036807_p064_vowels_count/logs/agent_stderr_20260721_235503.log
+[verify] last_message=/home/yangfp/CAV/main/CAV-bench/output/verify_20260721_2355036807_p064_vowels_count/logs/agent_last_message_20260721_235503.txt
+/home/yangfp/CAV/main/CAV-bench/output/verify_20260721_2355036807_p064_vowels_count
+[codex-ark-8-glm] RUN_DONE p064_vowels_count rc=1 workspace=output/verify_20260721_2355036807_p064_vowels_count

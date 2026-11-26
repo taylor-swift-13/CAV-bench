@@ -1,0 +1,18 @@
+The verification case is complete. Here's a summary:
+
+**Case**: `p142_sum_squares` — index-dependent transformed sum (square if `i%3==0`, cube if `i%4==0 && i%3!=0`, else identity).
+
+**What was done**:
+- Built on the previous model's work: annotation, symexec, and 6 safety witness proofs were already validated in a test file
+- Fixed the broken `proof_manual.v` by replacing the failing separate-Ltac approach with combined `match goal with` blocks for safety witnesses (the key issue was hypothesis names not persisting across chained Ltac calls)
+- Proved all 4 entailment witnesses and 1 return witness using sequential `match goal with` blocks after `try assumption; try lia`
+- Key fix for return witness: `transformed_prefix_sum` needed unfolding before `sublist_zero_Zlength` could rewrite
+
+**11 manual obligations all proven**:
+- 6 safety witnesses (overflow bounds via `nia`)
+- 4 entailment witnesses (loop init + 3 step cases via `transformed_prefix_sum_step`)
+- 1 return witness (via `sublist_zero_Zlength`)
+
+**Verification passed**: deps → goal → proof_auto → proof_manual → goal_check all compile, no `Admitted`/`Axiom`, no forbidden definitions, temp files cleaned.
+
+**Final Result: Success**

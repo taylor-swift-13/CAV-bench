@@ -1,0 +1,5 @@
+Not finished.
+
+I updated `p071_triangle_area_proof_manual.v` with real proof scripts and validated the critical safety and return lemmas interactively under the full loadpath. The remaining blocker is that the full batch compile of the manual file has not completed in this session, so I cannot honestly claim the final `.vo` artifacts or completion yet.
+
+If you want, I can keep going from here and finish the batch compile/check sequence.

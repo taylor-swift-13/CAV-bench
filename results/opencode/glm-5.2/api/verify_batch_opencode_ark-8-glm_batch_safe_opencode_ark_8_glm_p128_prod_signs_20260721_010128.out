@@ -1,0 +1,4 @@
+[opencode-ark-8-glm] START p128_prod_signs ts=20260721_01012924905
+[opencode-ark-8-glm] RUN_DONE p128_prod_signs rc=0 workspace=output/verify_20260721_01012924905_p128_prod_signs
+[opencode-ark-8-glm] COPIED p128_prod_signs -> /home/yangfp/CAV/main/CAV-bench/results/opencode/glm-5.2/api/verify_20260721_01012924905_p128_prod_signs
+[opencode-ark-8-glm] DONE p128_prod_signs rc=0 workspace=output/verify_20260721_01012924905_p128_prod_signs

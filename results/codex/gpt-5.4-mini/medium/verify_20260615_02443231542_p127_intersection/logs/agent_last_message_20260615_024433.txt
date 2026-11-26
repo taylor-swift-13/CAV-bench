@@ -1,0 +1,12 @@
+Blocked on the QCP export boundary.
+
+What I got to:
+- `p127_intersection_proof_manual.v` compiles standalone.
+- `p127_intersection_goal_check.v` compiles in direct `coqc` runs only when the manual export shape is favorable, but the repository audit still fails.
+- The audit failure is now on `goal_check` visibility/export, not on symexec or the C annotation.
+
+Current blocker:
+- `run_audit.sh` still fails because `goal_check` cannot see the expected witness field export, even after multiple manual-file reshapes.
+- I verified that direct imports of `p127_intersection_proof_manual` can see the witness names, so the remaining issue is how those names are exported into the `Include ...` path used by `goal_check`.
+
+If you want me to keep going, the next step is to rework `p127_intersection_proof_manual.v` so the exported module signature matches what `goal_check` includes, without leaking the helper module labels that cause the duplicate-field collision.

@@ -1,0 +1,7 @@
+2026-06-15T17:01:52.497523Z ERROR codex_core::tools::router: error=apply_patch verification failed: Failed to find expected lines in /home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260616_00541231700_p084_solve/p084_solve_proof_manual.v:
+Lemma proof_of_p084_solve_safety_wit_16 : p084_solve_safety_wit_16.
+Proof.
+  pre_process.
+  unfold decimal_sum_state in H10.
+  lia.
+Abort.

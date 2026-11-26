@@ -29,6 +29,9 @@ Local Open Scope list_scope.
 
 (* Proof helpers moved from p025_factorize.v so public contract files expose definitions only. *)
 
+Require Import gt_qcp210_compat.
+Ltac pre_process ::= gt_pre_process.
+
 Lemma zprod_app : forall l1 l2,
   zprod (l1 ++ l2) = zprod l1 * zprod l2.
 Proof.

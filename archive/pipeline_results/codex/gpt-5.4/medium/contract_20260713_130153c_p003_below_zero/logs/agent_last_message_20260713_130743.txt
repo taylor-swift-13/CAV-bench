@@ -1,0 +1,5 @@
+Updated [p003_below_zero.c](/home/yangfp/CAV/2.0.4/CAV-bench/mid/humaneval/p003_below_zero.c:1) to use a simpler QCP-style postcondition: the result is specified as a two-branch disjunction over the prefix-sum property, while preserving the bare includes and the signed-overflow side condition in the precondition. No `.v` file was needed.
+
+I also updated [issues.md](/home/yangfp/CAV/2.0.4/CAV-bench/pipeline_results/codex/gpt-5.4/medium/contract_20260713_130153c_p003_below_zero/logs/issues.md:1) and [metrics.md](/home/yangfp/CAV/2.0.4/CAV-bench/pipeline_results/codex/gpt-5.4/medium/contract_20260713_130153c_p003_below_zero/logs/metrics.md:1) for attempt 4.
+
+I could not complete the required wellformed gate in this shell because `check_spec_wellformed` is not installed in `PATH`. The required `.agents/skills/...` docs were also absent in this checkout, so I used the requested repo-level skill plus relevant QCP examples that are present.

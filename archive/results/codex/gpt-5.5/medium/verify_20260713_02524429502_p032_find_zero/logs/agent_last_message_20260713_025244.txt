@@ -1,0 +1,10 @@
+Completed the active QCP mirror verification for `p032_find_zero`.
+
+Symexec and the full dependency-ordered Coq sequence passed:
+`deps/p032_find_zero.v`, goal, proof_auto, empty proof_manual, and goal_check.
+
+Wrote:
+- `logs/issues.md`
+- `logs/metrics.md`
+
+Final Result: Success

@@ -1,0 +1,7 @@
+Blocked in annotation/symexec, not in proof.
+
+- The current annotated C still fails before generated Coq files are produced. The last audit run stops at the loop body store `data[1] = i` in [verify_20260609_1102084630_p068_pluck.c](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260609_1102084630_p068_pluck/verify_20260609_1102084630_p068_pluck.c#L103-L111).
+- The audit log in [agent_audit.log](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260609_1102084630_p068_pluck/logs/agent_audit.log#L1) consistently reports that symexec cannot find the loop variable `i` in the assertion context at that store.
+- I tried several annotation-only variants around the store and loop invariant, but the failure persisted. The executable C was restored to the audited form; only comments/assertions changed.
+
+I did not reach a successful audit, so there is no final success state to report.

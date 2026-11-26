@@ -1,0 +1,64 @@
+{
+  "ok": false,
+  "workspace": "/home/yangfp/CAV/2.0.4/CAV-bench/output/verify_20260713_1224085488_p099_closest_integer",
+  "case": "p099_closest_integer",
+  "inputs": {
+    "input_c": "/home/yangfp/CAV/2.0.4/CAV-bench/input/humaneval/p099_closest_integer.c",
+    "input_v": "/home/yangfp/CAV/2.0.4/CAV-bench/input/humaneval/p099_closest_integer.v",
+    "annotated_c": "/home/yangfp/CAV/2.0.4/CAV-bench/annotated/verify_20260713_1224085488_p099_closest_integer.c"
+  },
+  "summary": {
+    "findings": 4,
+    "errors": 4,
+    "warnings": 0,
+    "groups": {
+      "artifact_shape": 4
+    },
+    "categories": {
+      "missing_target_generated_artifact": 4
+    },
+    "ok": false
+  },
+  "findings": [
+    {
+      "case": "p099_closest_integer",
+      "group": "artifact_shape",
+      "category": "missing_target_generated_artifact",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/2.0.4/CAV-bench/output/verify_20260713_1224085488_p099_closest_integer/coq/generated/p099_closest_integer_goal.v",
+      "line": 0,
+      "snippet": "",
+      "message": "Missing unique target generated artifact for suffix goal."
+    },
+    {
+      "case": "p099_closest_integer",
+      "group": "artifact_shape",
+      "category": "missing_target_generated_artifact",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/2.0.4/CAV-bench/output/verify_20260713_1224085488_p099_closest_integer/coq/generated/p099_closest_integer_proof_auto.v",
+      "line": 0,
+      "snippet": "",
+      "message": "Missing unique target generated artifact for suffix proof_auto."
+    },
+    {
+      "case": "p099_closest_integer",
+      "group": "artifact_shape",
+      "category": "missing_target_generated_artifact",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/2.0.4/CAV-bench/output/verify_20260713_1224085488_p099_closest_integer/coq/generated/p099_closest_integer_proof_manual.v",
+      "line": 0,
+      "snippet": "",
+      "message": "Missing unique target generated artifact for suffix proof_manual."
+    },
+    {
+      "case": "p099_closest_integer",
+      "group": "artifact_shape",
+      "category": "missing_target_generated_artifact",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/2.0.4/CAV-bench/output/verify_20260713_1224085488_p099_closest_integer/coq/generated/p099_closest_integer_goal_check.v",
+      "line": 0,
+      "snippet": "",
+      "message": "Missing unique target generated artifact for suffix goal_check."
+    }
+  ]
+}

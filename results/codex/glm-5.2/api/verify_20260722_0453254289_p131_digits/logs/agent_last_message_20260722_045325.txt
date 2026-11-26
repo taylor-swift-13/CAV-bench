@@ -1,0 +1,15 @@
+The `p131_digits` verification is complete. Here's a summary of what was accomplished:
+
+**Starting point**: The prior LLM had completed annotation, symexec, and the helper lib (`p131_digits_lib.v` with 7 proven lemmas), but was blocked on writing the 5 manual VC proofs due to uncertainty about the separation-logic tactic framework.
+
+**What I did**: Discovered the correct tactic patterns by testing proof states interactively, then wrote all 5 proofs into `p131_digits_proof_manual.v`:
+
+- **safety_wit_12** — overflow bound `prod * (n%10) <= INT_MAX`: chains `digits_state_step` (odd branch via `rem_odd_iff`) + `digits_state_lower` + transitivity with `tail_odd_prod n_pre <= INT_MAX`
+- **entail_wit_2_1** — odd-digit loop step: 9 pure subgoals, key one rewrites invariant through `digits_state_step`
+- **entail_wit_2_2** — even-digit loop step: 9 pure subgoals, derives `Z.odd (Z.rem n 10) = false` by case analysis
+- **return_wit_1** — `has≠0, n≤0`: `digits_state 0 prod 1 = prod` by `cbn` computation
+- **return_wit_2** — `has=0, n≤0`: `digits_state 0 prod 0 = 0` by `cbn` computation
+
+**Verification**: Full dependency-ordered compilation passes (exit 0 for all 6 files: deps → lib → goal → proof_auto → proof_manual → goal_check). No `Admitted` or extra `Axiom` in `proof_manual.v` or `p131_digits_lib.v`. Temp files cleaned up. Logs written.
+
+Final Result: Success

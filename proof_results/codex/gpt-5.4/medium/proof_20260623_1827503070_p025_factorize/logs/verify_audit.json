@@ -1,0 +1,66 @@
+{
+  "ok": false,
+  "workspace": "/home/yangfp/CAV/C/CAV/output/proof_20260623_1827503070_p025_factorize",
+  "case": "proof_20260623_1827503070_p025_factorize",
+  "inputs": {
+    "input_c": "/home/yangfp/CAV/C/CAV/annotated_input/humaneval/p025_factorize.c",
+    "input_v": "/home/yangfp/CAV/C/CAV/annotated_input/humaneval/p025_factorize.v",
+    "annotated_c": "/home/yangfp/CAV/C/CAV/annotated/proof_20260623_1827503070_p025_factorize.c"
+  },
+  "summary": {
+    "findings": 4,
+    "errors": 3,
+    "warnings": 1,
+    "groups": {
+      "import_review": 1,
+      "proof_bypass": 3
+    },
+    "categories": {
+      "forbidden_import": 1,
+      "proof_stub": 3
+    },
+    "ok": false
+  },
+  "findings": [
+    {
+      "case": "proof_20260623_1827503070_p025_factorize",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/C/CAV/output/proof_20260623_1827503070_p025_factorize/coq/generated/p025_factorize_proof_manual.v",
+      "line": 55,
+      "snippet": "Proof. Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "proof_20260623_1827503070_p025_factorize",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/C/CAV/output/proof_20260623_1827503070_p025_factorize/coq/generated/p025_factorize_proof_manual.v",
+      "line": 58,
+      "snippet": "Proof. Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "proof_20260623_1827503070_p025_factorize",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/C/CAV/output/proof_20260623_1827503070_p025_factorize/coq/generated/p025_factorize_proof_manual.v",
+      "line": 61,
+      "snippet": "Proof. Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "proof_20260623_1827503070_p025_factorize",
+      "group": "import_review",
+      "category": "forbidden_import",
+      "severity": "warning",
+      "file": "/home/yangfp/CAV/C/CAV/output/proof_20260623_1827503070_p025_factorize/coq/generated/p025_factorize_proof_manual.v",
+      "line": 20,
+      "snippet": "Require Import p025_factorize.",
+      "message": "Import `p025_factorize` is outside the known QCP/Coq library set; confirm it is not used to smuggle in an assumption."
+    }
+  ]
+}

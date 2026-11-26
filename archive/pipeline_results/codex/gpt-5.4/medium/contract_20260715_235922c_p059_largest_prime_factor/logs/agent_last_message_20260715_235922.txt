@@ -1,0 +1,5 @@
+Implemented the contract-only output at [p059_largest_prime_factor.c](../mid/humaneval/p059_largest_prime_factor.c) and updated the required workspace logs at [issues.md](../output/contract_20260715_235922c_p059_largest_prime_factor/logs/issues.md) and [metrics.md](../output/contract_20260715_235922c_p059_largest_prime_factor/logs/metrics.md).
+
+The contract states the result is a prime divisor of `n` and is at least as large as every prime divisor of `n`. I also rewrote the loop guard from `i * i <= n` to `i <= n / i` to remove signed-overflow risk without changing the algorithm for `n >= 2`. No companion `.v` was needed because the mathematical property is expressed directly in the C contract.
+
+Verification status: `cc -fsyntax-only -I QCP_examples/QCP_demos_LLM ../mid/humaneval/p059_largest_prime_factor.c` passed. The required `check_spec_wellformed` gate could not be run because no executable with that name or an obvious equivalent was installed or discoverable on `PATH` in this environment.

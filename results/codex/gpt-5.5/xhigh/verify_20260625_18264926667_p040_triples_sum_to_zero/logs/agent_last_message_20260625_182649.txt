@@ -1,0 +1,14 @@
+Completed the case in the active QCP mirror.
+
+Changed:
+- Added checked loop invariants to `verify_20260625_18264926667_p040_triples_sum_to_zero.c`.
+- Proved all ten manual VC lemmas in `p040_triples_sum_to_zero_proof_manual.v`.
+- Wrote `logs/issues.md` and `logs/metrics.md`.
+
+Validated:
+- Final symexec succeeded.
+- Ordered `coqc` passed for deps, goal, proof_auto, proof_manual, and goal_check.
+- `proof_manual.v` has no `Admitted`, no `Axiom`, and no helper lemmas or forbidden top-level definitions.
+- No case `common_case_formal_lib` exists; deps were not edited.
+
+Final Result: Success

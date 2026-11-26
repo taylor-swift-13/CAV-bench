@@ -1,0 +1,10 @@
+Final Result: Fail
+
+I got symexec to pass by adding loop invariants/assertions to the active annotated C. The generated Coq files compile through `goal_check` only because `p117_select_words_proof_manual.v` still contains `Admitted.` obligations.
+
+I recorded the blocker in:
+
+- `SeparationLogic/examples/CAV/verify_20260712_08524631010_p117_select_words/logs/issues.md`
+- `SeparationLogic/examples/CAV/verify_20260712_08524631010_p117_select_words/logs/metrics.md`
+
+Key point: this is not a contract/program mismatch. VC triage judged the remaining obligations proofable, but they require semantic helper facts about the staged select-word model that are not present in the read-only deps spec, and I did not add axioms or edit deps to bypass that.

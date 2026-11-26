@@ -1,0 +1,7 @@
+Final Result: Success
+
+更新了 [verify_20260706_0320463372_p024_largest_divisor.c](/home/yangfp/CAV/DLC/CAV-bench/QualifiedCProgramming/QCP_examples/CAV/verify_20260706_0320463372_p024_largest_divisor/verify_20260706_0320463372_p024_largest_divisor.c) 的 include/Coq import，新增了 case-local 规格库 [coins_24.v](/home/yangfp/CAV/DLC/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260706_0320463372_p024_largest_divisor/coins_24.v)，并在 [p024_largest_divisor_proof_manual.v](/home/yangfp/CAV/DLC/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260706_0320463372_p024_largest_divisor/p024_largest_divisor_proof_manual.v) 里完成了全部 manual obligations。
+
+已完成 `symexec`，并按顺序编过 `deps/p024_largest_divisor.v`、`coins_24.v`、`p024_largest_divisor_goal.v`、`p024_largest_divisor_proof_auto.v`、`p024_largest_divisor_proof_manual.v`、`p024_largest_divisor_goal_check.v`。`proof_manual.v` 无 `Admitted`/额外 `Axiom`，forbidden lemma 扫描无命中。日志已写到 [issues.md](/home/yangfp/CAV/DLC/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260706_0320463372_p024_largest_divisor/logs/issues.md) 和 [metrics.md](/home/yangfp/CAV/DLC/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260706_0320463372_p024_largest_divisor/logs/metrics.md)。
+
+补充说明：本轮创建的 case `.tmp` 备份和 `.aux` 已清理；`logs/.tmp` 下还残留当前执行环境占用的 runner-managed busy mount 目录，不是 case 证明产物。

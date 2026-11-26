@@ -1,0 +1,16 @@
+Completed in the active QCP mirror.
+
+Symexec now reaches the end of `p030_get_positive`, `p030_get_positive_proof_manual.v` is empty because there are no manual VC obligations, and the full dependency-ordered Coq sequence passed:
+
+- `deps/p030_get_positive.v`
+- `p030_get_positive_goal.v`
+- `p030_get_positive_proof_auto.v`
+- `p030_get_positive_proof_manual.v`
+- `p030_get_positive_goal_check.v`
+
+Wrote the required logs:
+
+- `SeparationLogic/examples/CAV/verify_20260713_02480721823_p030_get_positive/logs/issues.md`
+- `SeparationLogic/examples/CAV/verify_20260713_02480721823_p030_get_positive/logs/metrics.md`
+
+Final Result: Success

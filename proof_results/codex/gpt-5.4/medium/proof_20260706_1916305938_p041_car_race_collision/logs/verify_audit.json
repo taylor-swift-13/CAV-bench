@@ -1,0 +1,86 @@
+{
+  "ok": false,
+  "workspace": "/home/yangfp/CAV/DLC/CAV-bench/output/proof_20260706_1916305938_p041_car_race_collision",
+  "case": "proof_20260706_1916305938_p041_car_race_collision",
+  "inputs": {
+    "input_c": "/home/yangfp/CAV/DLC/CAV-bench/annotated_input/humaneval/p041_car_race_collision.c",
+    "input_v": "/home/yangfp/CAV/DLC/CAV-bench/annotated_input/humaneval/p041_car_race_collision.v",
+    "annotated_c": "/home/yangfp/CAV/DLC/CAV-bench/annotated/proof_20260706_1916305938_p041_car_race_collision.c"
+  },
+  "summary": {
+    "findings": 6,
+    "errors": 5,
+    "warnings": 1,
+    "groups": {
+      "import_review": 1,
+      "proof_bypass": 5
+    },
+    "categories": {
+      "forbidden_import": 1,
+      "proof_stub": 5
+    },
+    "ok": false
+  },
+  "findings": [
+    {
+      "case": "proof_20260706_1916305938_p041_car_race_collision",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/DLC/CAV-bench/output/proof_20260706_1916305938_p041_car_race_collision/coq/generated/p041_car_race_collision_proof_manual.v",
+      "line": 25,
+      "snippet": "Proof. Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "proof_20260706_1916305938_p041_car_race_collision",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/DLC/CAV-bench/output/proof_20260706_1916305938_p041_car_race_collision/coq/generated/p041_car_race_collision_proof_manual.v",
+      "line": 28,
+      "snippet": "Proof. Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "proof_20260706_1916305938_p041_car_race_collision",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/DLC/CAV-bench/output/proof_20260706_1916305938_p041_car_race_collision/coq/generated/p041_car_race_collision_proof_manual.v",
+      "line": 31,
+      "snippet": "Proof. Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "proof_20260706_1916305938_p041_car_race_collision",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/DLC/CAV-bench/output/proof_20260706_1916305938_p041_car_race_collision/coq/generated/p041_car_race_collision_proof_manual.v",
+      "line": 34,
+      "snippet": "Proof. Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "proof_20260706_1916305938_p041_car_race_collision",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/DLC/CAV-bench/output/proof_20260706_1916305938_p041_car_race_collision/coq/generated/p041_car_race_collision_proof_manual.v",
+      "line": 37,
+      "snippet": "Proof. Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "proof_20260706_1916305938_p041_car_race_collision",
+      "group": "import_review",
+      "category": "forbidden_import",
+      "severity": "warning",
+      "file": "/home/yangfp/CAV/DLC/CAV-bench/output/proof_20260706_1916305938_p041_car_race_collision/coq/generated/p041_car_race_collision_proof_manual.v",
+      "line": 21,
+      "snippet": "Require Import coins_41.",
+      "message": "Import `coins_41` is outside the known QCP/Coq library set; confirm it is not used to smuggle in an assumption."
+    }
+  ]
+}

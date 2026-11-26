@@ -1,0 +1,10 @@
+Completed the contract workflow for `p126_is_sorted`.
+
+I wrote [p126_is_sorted.c](/home/yangfp/CAV/C/CAV/mid/humaneval/p126_is_sorted.c) and [p126_is_sorted.v](/home/yangfp/CAV/C/CAV/mid/humaneval/p126_is_sorted.v), keeping the implementation unchanged and adding a function-only contract with the required bare-name verification headers. The companion Coq spec models the intended behavior as “sorted nondecreasing and every value appears at most twice” over a nonnegative input list.
+
+I also updated [issues.md](/home/yangfp/CAV/C/CAV/pipeline_results/codex/gpt-5.4/medium/contract_20260610_030418c_p126_is_sorted/logs/issues.md) and [metrics.md](/home/yangfp/CAV/C/CAV/pipeline_results/codex/gpt-5.4/medium/contract_20260610_030418c_p126_is_sorted/logs/metrics.md). Gates passed:
+- `check_spec_wellformed`: `well_formed` (`symexec_exit=1`)
+- `.v` definition-only audit: `pass`
+- `coqc`: `pass`
+
+Final Result: Success.

@@ -1,0 +1,7 @@
+Filled the manual proofs in [p013_greatest_common_divisor_proof_manual.v](/home/yangfp/CAV/DLC/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260709_14582528394_p013_greatest_common_divisor/p013_greatest_common_divisor_proof_manual.v). The staged C contract/implementation did not need changes.
+
+Verified the case with the official sequence in the QCP mirror: `symexec` passed, then serial `coqc` passed for deps, `goal.v`, `proof_auto.v`, `proof_manual.v`, and `goal_check.v`. I also wrote [issues.md](/home/yangfp/CAV/DLC/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260709_14582528394_p013_greatest_common_divisor/logs/issues.md) and [metrics.md](/home/yangfp/CAV/DLC/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260709_14582528394_p013_greatest_common_divisor/logs/metrics.md).
+
+Residual note: case-local proof backups and `.aux` files were removed; a runner-owned busy `logs/.tmp` mount subtree remained and is documented in the logs.
+
+Final Result: Success

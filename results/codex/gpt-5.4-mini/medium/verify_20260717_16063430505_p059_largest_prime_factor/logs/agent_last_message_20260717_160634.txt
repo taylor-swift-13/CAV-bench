@@ -1,0 +1,12 @@
+Not finished.
+
+Current state:
+- I reverted the C case away from the extra `break`, then tried a few annotation variants.
+- Symexec is now back to a consistent run after adding an early `return` on `n <= i`, and the generated VC shape changed again.
+- I updated the manual proof file toward the new VC shape, including the extra `return_wit_2` and `return_wit_3` obligations, but I have not completed a successful Coq compile pass yet.
+- The last `coqc` run was blocked by a transient `Text file busy` error on the manual proof file, so I do not yet have a clean proof verification result.
+
+I can continue from here by:
+1. Re-running the manual Coq compile once the file lock clears.
+2. Finishing the remaining proof obligations against the current VC shape.
+3. Running the goal/manual/goal_check compile chain in order.

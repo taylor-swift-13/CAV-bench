@@ -21,57 +21,33 @@ Local Open Scope sac.
 
 (*----- Function car_race_collision -----*)
 
-Definition car_race_collision_safety_wit_1 :=
-(
+Definition car_race_collision_safety_wit_1 := 
 forall (n_pre: Z) (PreH1 : (0 <= n_pre)) (PreH2 : ((n_pre * n_pre ) <= INT_MAX)) ,
   ((( &( "n" ) )) # Int  |-> n_pre)
 |--
-  “ ((n_pre * n_pre ) <= INT_MAX) ”
+  “ ((n_pre * n_pre ) <= INT_MAX) ” 
   &&  “ ((INT_MIN) <= (n_pre * n_pre )) ”
-) \/
-(
-forall (n_pre: Z) (PreH1 : (0 <= n_pre)) (PreH2 : ((n_pre * n_pre ) <= INT_MAX)) ,
-  ((( &( "n" ) )) # Int  |-> n_pre)
-|--
-  “ ((n_pre * n_pre ) <= INT_MAX) ”
-  &&  “ ((INT_MIN) <= (n_pre * n_pre )) ”
-).
-
-Definition car_race_collision_safety_wit_1_split_goal_1 :=
-forall (n_pre: Z) (PreH1 : (0 <= n_pre)) (PreH2 : ((n_pre * n_pre ) <= INT_MAX)) ,
-  ((( &( "n" ) )) # Int  |-> n_pre)
-|--
-  “ ((n_pre * n_pre ) <= INT_MAX) ”
 .
 
-Definition car_race_collision_safety_wit_1_split_goal_2 :=
-forall (n_pre: Z) (PreH1 : (0 <= n_pre)) (PreH2 : ((n_pre * n_pre ) <= INT_MAX)) ,
-  ((( &( "n" ) )) # Int  |-> n_pre)
-|--
-  “ ((INT_MIN) <= (n_pre * n_pre )) ”
-.
-
-Definition car_race_collision_return_wit_1 :=
+Definition car_race_collision_return_wit_1 := 
 (
 forall (n_pre: Z) (PreH1 : (0 <= n_pre)) (PreH2 : ((n_pre * n_pre ) <= INT_MAX)) ,
-  TT && emp
+  TT && emp 
 |--
   “ (problem_41_spec_z n_pre (n_pre * n_pre ) ) ”
   &&  emp
 ) \/
 (
 forall (n_pre: Z) (PreH1 : (0 <= n_pre)) (PreH2 : ((n_pre * n_pre ) <= INT_MAX)) ,
-  TT && emp
+  TT && emp 
 |--
   “ (problem_41_spec_z n_pre (n_pre * n_pre ) ) ”
   &&  emp
 ).
 
-Definition car_race_collision_return_wit_1_split_goal_1 :=
+Definition car_race_collision_return_wit_1_split_goal_1 := 
 forall (n_pre: Z) (PreH1 : (0 <= n_pre)) (PreH2 : ((n_pre * n_pre ) <= INT_MAX)) ,
-  TT && emp
-|--
-  “ (problem_41_spec_z n_pre (n_pre * n_pre ) ) ”
+  (problem_41_spec_z n_pre (n_pre * n_pre ) )
 .
 
 Module Type VC_Correct.

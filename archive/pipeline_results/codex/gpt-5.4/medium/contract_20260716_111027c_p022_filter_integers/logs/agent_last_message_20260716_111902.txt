@@ -1,0 +1,10 @@
+Updated [p022_filter_integers.c](../mid/humaneval/p022_filter_integers.c) to remove the failing stdlib include, keep only function-level `Require`/`Ensure`, and make the file self-contained for the contract gate with a local `size_t` typedef and `malloc` declaration. I left [p022_filter_integers.v](../mid/humaneval/p022_filter_integers.v) definition-only.
+
+I also refreshed the workspace logs at [issues.md](../output/contract_20260716_111027c_p022_filter_integers/logs/issues.md) and [metrics.md](../output/contract_20260716_111027c_p022_filter_integers/logs/metrics.md) to record the final repair and success status.
+
+Validation:
+- `gcc -fsyntax-only -I QCP_examples/QCP_demos_LLM ../mid/humaneval/p022_filter_integers.c` passed
+- `coqc ../mid/humaneval/p022_filter_integers.v` passed
+- Workspace gate logs already report passed for `logs/contract_include_gate.log` and `logs/contract_annotation_gate.log`
+
+One caveat: the exact requested files under `.agents/skills/annotation-filling/docs/` do not exist in this repo revision, so I used the current replacement docs in that same skill directory and recorded that in `metrics.md`.

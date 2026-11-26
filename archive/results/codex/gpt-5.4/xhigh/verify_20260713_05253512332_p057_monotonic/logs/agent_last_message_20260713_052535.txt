@@ -1,0 +1,8 @@
+Current case is not runner-ready. After reading the required skills/docs and only working inside the active mirror, I got `symexec` past the initial parser issues, but it still stops at the first float-array read in [verify_20260713_05253512332_p057_monotonic.c](/home/yangfp/CAV/2.0.4/CAV-bench/QualifiedCProgramming/QCP_examples/CAV/verify_20260713_05253512332_p057_monotonic/verify_20260713_05253512332_p057_monotonic.c:27): `Cannot derive the precondition of Memory Read.`
+
+The stable state is:
+- parser-fixed C file with local `bool` definitions and a shape-only float-array attempt in [verify_20260713_05253512332_p057_monotonic.c](/home/yangfp/CAV/2.0.4/CAV-bench/QualifiedCProgramming/QCP_examples/CAV/verify_20260713_05253512332_p057_monotonic/verify_20260713_05253512332_p057_monotonic.c:1)
+- experimental current-case strategy files [float_array_def.h](/home/yangfp/CAV/2.0.4/CAV-bench/QualifiedCProgramming/QCP_examples/CAV/verify_20260713_05253512332_p057_monotonic/float_array_def.h:1) and [float_array.strategies](/home/yangfp/CAV/2.0.4/CAV-bench/QualifiedCProgramming/QCP_examples/CAV/verify_20260713_05253512332_p057_monotonic/float_array.strategies:1)
+- diagnostics in [issues.md](/home/yangfp/CAV/2.0.4/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260713_05253512332_p057_monotonic/logs/issues.md:1) and [metrics.md](/home/yangfp/CAV/2.0.4/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260713_05253512332_p057_monotonic/logs/metrics.md:1)
+
+I did not run the dependency-ordered `coqc` sequence or mark `Success`/`Fail`, because no usable VC was generated and this is not a confirmed `contract_program_mismatch_blocker`.

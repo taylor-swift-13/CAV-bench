@@ -1,0 +1,23 @@
+The verification is complete. Here's a summary of what was done:
+
+**Problem:** The staged C file `p076_is_simple_power.c` declared `sp_inv` as an `Extern Coq` predicate but the `while` loop had no `Inv Assert`, so symexec couldn't discharge the loop.
+
+**Annotation fix:** Added a loop invariant before the `while`:
+```c
+/*@ Inv Assert
+    x == x@pre && n == n@pre &&
+    1 <= n && x <= INT_MAX && x * n <= INT_MAX && 1 <= p &&
+    sp_inv(x, n, count, p)
+*/
+```
+The `@pre` bridges unify current `x`/`n` with the postcondition's `x@pre`/`n@pre`; the range facts are carried into loop-body witnesses (the function precondition is only available at loop entry).
+
+**Manual VCs (6, all proved with real proofs):**
+- `safety_wit_5` — `p=p*n` overflow (`pre_process`/nia)
+- `entail_wit_1` — invariant init: `n^0=1`, vacuous universal (`Z.pow_0_r`)
+- `entail_wit_2` — preservation: `p*n = n^(count+1)` (`Z.pow_succ_r`) + universal extension
+- `return_wit_3` — `p==x` ⇒ `exists k, x=n^k` (witness `Z.to_nat count`)
+- `return_wit_1` — `p>x` ⇒ no power equals `x` (contrapositive of `Z.pow_le_mono_r`)
+- `return_wit_2` — `count>=100` ⇒ no power equals `x` (case split `n≥2`: `2^100>INT_MAX`; `n=1`: invariant `k=0`)
+
+**Final-check:** Full coqc sequence (deps → goal → proof_auto → proof_manual → goal_check) compiles; `run_audit.sh` reports SUCCESS; `proof_manual.v` has 0 `Admitted`/`Axiom`, only 6 witness lemmas, no helper definitions. Temp files (`.tmp/`, `.aux`, `.vo`/`.glob`) cleaned up. `issues.md` and `metrics.md` written with `Final Result: Success`.

@@ -1,0 +1,12 @@
+I’m blocked on `prime_fib_entail_wit_3` in [p039_prime_fib_proof_manual.v](/home/yangfp/CAV/DLC/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260708_12234512263_p039_prime_fib/p039_prime_fib_proof_manual.v).
+
+What is done:
+- `proof_of_prime_fib_entail_wit_1` and `proof_of_prime_fib_entail_wit_2` are now compiling.
+- The earlier `proof_of_prime_fib_entail_wit_2_split_goal_*` issues were fixed by using the correct `pf_state_bounds` components.
+- `proof_of_prime_fib_entail_wit_3_split_goal_1` is back to a minimal `pre_process.` proof.
+
+Current blocker:
+- `proof_of_prime_fib_entail_wit_3` still leaves open goals after `pre_process` plus the current normalization attempts.
+- The latest compile failure is inside that theorem, after `dump_pre_spatial`, where the proof state is still a conjunction under `emp` and the current `entailer!`/split attempts are not closing it cleanly.
+
+I have not written `issues.md` / `metrics.md` yet, and I have not run the full final-check sequence because the manual proof is not complete.

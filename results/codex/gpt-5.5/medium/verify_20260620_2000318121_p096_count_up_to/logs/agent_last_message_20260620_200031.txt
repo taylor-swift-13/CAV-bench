@@ -1,0 +1,12 @@
+Final Result: Success
+
+Updated the active QCP mirror for `p096_count_up_to`:
+
+- Added loop invariants to the annotated C.
+- Added proved case-local helper lemmas in `p096_count_up_to_helper.v`.
+- Completed all 13 manual witness proofs in `p096_count_up_to_proof_manual.v`.
+- Ran `symexec` to EOF.
+- Verified dependency-ordered `coqc` through `p096_count_up_to_goal_check.v`.
+- Wrote `logs/issues.md` and `logs/metrics.md`.
+
+Audit passed: no `Admitted.` or extra `Axiom` in the official manual/helper files, and active Coq `.tmp` plus `.aux` files were cleaned.

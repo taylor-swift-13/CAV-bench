@@ -1,0 +1,20 @@
+The complete final-check sequence passes end-to-end. Everything is verified:
+
+- **symexec**: succeeds; regenerated `goal`/`proof_auto`/`goal_check` are byte-identical and my `proof_manual` is preserved.
+- **coqc dependency order** (deps → goal → proof_auto → proof_manual → goal_check): all exit 0.
+- **`proof_manual.v`**: 0 `Admitted` / `admit` / extra `Axiom` — every manual obligation is genuinely discharged.
+- **Program/contract preserved**: the diff shows I added only verification annotations (loop invariants, one `Assert`, an `Extern Coq (sublist ...)` declaration); no C statement and no `Require`/`Ensure` was altered.
+- **Logs**: `issues.md` and `metrics.md` written under the QCP logs directory; scratch `.tmp` and probe files cleaned.
+
+## Summary
+
+I verified `p010_make_palindrome` (shortest palindrome beginning with a supplied string). Key work:
+
+**Annotations (predicate-first, direct proof):**
+- `is_pal_suffix` while-loop invariant carrying the matched-pairs fact `∀p∈[start,i), l[p]=l[start+n−1−p]`.
+- Main loop 1 (find first palindromic suffix) invariant with implications on `best==n` vs `best<n` connecting to `first_pal_suffix`.
+- Loop 2 (copy `str→out`) invariant `full(out,i,sublist 0 i l)`; loop 3 (append reversed prefix) invariant `full(out,n+k, l ++ rev(sublist(best−k,best,l)))`; plus a middle `Assert` establishing `first_pal_suffix best l`.
+
+**Proof (17 manual obligations + a from-scratch helper library):** The crux, `return_wit_1`, discharges `problem_10_spec l (make_pal_output best l)` — proving prefix, palindrome (via list-Z self-reverse from `pal_suffix` symmetry), and minimality (any palindrome extension shorter than `len+best` would exhibit an earlier palindromic suffix, contradicting `first_pal_suffix`). Because `string_bridge` shadows stdlib `list_ascii_of_string`, I proved all string↔list bridge lemmas myself and used `ascii_of` injectivity on the byte range (justified by the contract's `ascii_range`).
+
+Final Result: Success

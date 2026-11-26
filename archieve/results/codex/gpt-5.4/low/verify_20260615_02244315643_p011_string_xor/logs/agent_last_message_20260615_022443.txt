@@ -1,0 +1,9 @@
+进展到这一步：
+
+`strlen` 调用前置条件和循环 invariant 已补上，`symexec` 现在能跑通并生成
+[verify_20260615_02244315643_p011_string_xor.c](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260615_02244315643_p011_string_xor/verify_20260615_02244315643_p011_string_xor.c)
+对应的 generated `.v` 文件。当前卡在
+[p011_string_xor_proof_manual.v](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260615_02244315643_p011_string_xor/p011_string_xor_proof_manual.v)
+的手工 witness 证明结构上，`goal_check` 缺 `proof_of_p011_string_xor_entail_wit_*` / `return_wit_*`。
+
+我已经把 case 推进到 proof 阶段，但这轮还没把 manual VC 证明完，也还没生成最终 `issues.md` / `metrics.md`。当前最直接的下一步是继续在 `proof_manual.v` 上做 Coq 级调试，先把 `entail_wit_1_1` 的空间分支跑通，再顺着同一模式补完其余 7 个 witness。

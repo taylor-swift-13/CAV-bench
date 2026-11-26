@@ -1,0 +1,19 @@
+{
+  "ok": true,
+  "workspace": "/home/yangfp/CAV/C/CAV/output/verify_20260620_04560224950_p011_string_xor",
+  "case": "p011_string_xor",
+  "inputs": {
+    "input_c": "/home/yangfp/CAV/C/CAV/input/humaneval/p011_string_xor.c",
+    "input_v": null,
+    "annotated_c": "/home/yangfp/CAV/C/CAV/annotated/verify_20260620_04560224950_p011_string_xor.c"
+  },
+  "summary": {
+    "findings": 0,
+    "errors": 0,
+    "warnings": 0,
+    "groups": {},
+    "categories": {},
+    "ok": true
+  },
+  "findings": []
+}

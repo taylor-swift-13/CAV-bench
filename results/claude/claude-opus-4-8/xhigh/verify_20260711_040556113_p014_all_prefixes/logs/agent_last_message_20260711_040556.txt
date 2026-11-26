@@ -1,0 +1,16 @@
+The mirror is confirmed ready for runner acceptance: symexec succeeds and the full dependency-ordered compile (deps → goal → proof_auto → proof_manual → goal_check) all pass.
+
+## Summary
+
+**Case `p014_all_prefixes`** — verified the C function that builds the vector of all prefixes (shortest→longest) of an input string.
+
+**What was done (all within the QCP mirror):**
+- **Contract & program preserved exactly** — only added verification annotations: one full `Inv Assert` loop invariant plus three `which implies` blocks (source-buffer split for `memcpy`, undef row-buffer split, source-buffer merge). No `Require`/`Ensure` or C statement was changed.
+- **symexec** generates `goal`/`proof_auto`/`goal_check`; `proof_manual.v` hand-written.
+- **`proof_manual.v`**: all 8 manual witness obligations discharged with `Qed` — `entail_wit_1/2`, `return_wit_1`, `partial_solve_wit_3_pure/7_pure`, `which_implies_wit_1/2/3` — plus ~15 supporting lemmas I proved from scratch. The centerpiece is `problem_14_spec_z_prefix_rows_14`, a constructive proof that the `list Z` prefix construction satisfies the deps' Rocq `string`-level `problem_14_spec` (via `string_of_list_z_14` length/append homomorphisms + `prefix_append_self`), together with the separation-logic snoc lemma `prefix_rows_heap_14_snoc` that drives the loop back-edge. **No `Admitted`, no `admit`, no added `Axiom`** — the only `Abort`s are the QCP-generated `_split_goal_*` scaffolding.
+
+**Key hurdles resolved** (recorded in `logs/issues.md` and my memory): for-loop `Inv Assert` placement, symmetric program-variable threading in `which implies`, using the loop back-edge `entail_wit` (not `which implies`) to fold `cur` into the opaque `prefix_rows_heap_14`, the two coexisting `c_string`/`string_length` constants, `String.prefix`'s `{struct s2}` reduction, and witness-binder renumbering after symexec reruns.
+
+**Final-check**: `deps → goal → proof_auto → proof_manual → goal_check` all compile (rc=0). Logs written to `logs/issues.md` and `logs/metrics.md`. Temporary probes/backups cleaned.
+
+Final Result: Success

@@ -1,0 +1,3 @@
+Generated the contract-stage outputs at [p031_is_prime.c](/home/yangfp/CAV/C/CAV/mid/humaneval/p031_is_prime.c:1) and [p031_is_prime.v](/home/yangfp/CAV/C/CAV/mid/humaneval/p031_is_prime.v:1), and updated the required logs in [issues.md](/home/yangfp/CAV/C/CAV/pipeline_results/codex/gpt-5.4/medium/contract_20260610_004402c_p031_is_prime/logs/issues.md:1) and [metrics.md](/home/yangfp/CAV/C/CAV/pipeline_results/codex/gpt-5.4/medium/contract_20260610_004402c_p031_is_prime/logs/metrics.md:1).
+
+The contract keeps the original algorithm and adds the necessary UB guard `n <= 3037000499` so `i * i` cannot overflow `long long`. Gates passed: `check_spec_wellformed` reached symbolic execution (`well_formed`), the `.v` file is definition-only, and `coqc` compiled it successfully.

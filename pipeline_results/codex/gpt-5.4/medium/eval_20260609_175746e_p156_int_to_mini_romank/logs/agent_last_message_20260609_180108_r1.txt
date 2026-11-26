@@ -1,0 +1,9 @@
+Evaluation is complete. I wrote the required outputs under the workspace logs:
+
+- [final_result.md](/home/yangfp/CAV/C/CAV/pipeline_results/codex/gpt-5.4/medium/eval_20260609_175746e_p156_int_to_mini_romank/logs/final_result.md)
+- [issues.md](/home/yangfp/CAV/C/CAV/pipeline_results/codex/gpt-5.4/medium/eval_20260609_175746e_p156_int_to_mini_romank/logs/issues.md)
+- [metrics.md](/home/yangfp/CAV/C/CAV/pipeline_results/codex/gpt-5.4/medium/eval_20260609_175746e_p156_int_to_mini_romank/logs/metrics.md)
+
+Verdict is `Spec verdict: Correct`, `Judge verdict: Pass`, `Final Result: Success`. The contract matches the problem’s legal domain `1 <= number <= 1000` and fully constrains the lowercase Roman numeral output for that domain.
+
+One note: the checklist path referenced by the eval skill was not present in the repo/workspace, so I completed the judgment from the skill’s explicit criteria and the provided C/Coq specs.

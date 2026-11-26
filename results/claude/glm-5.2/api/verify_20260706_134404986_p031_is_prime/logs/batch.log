@@ -1,0 +1,26 @@
+[ark-2-glm] START p031_is_prime ts=20260706_134404986
+[verify] workspace=/home/yangfp/CAV/DLC/CAV-bench/output/verify_20260706_134404986_p031_is_prime
+[verify] input_c=/home/yangfp/CAV/DLC/CAV-bench/input/humaneval/p031_is_prime.c
+[verify] function_name=p031_is_prime
+[verify] input_v=/home/yangfp/CAV/DLC/CAV-bench/input/humaneval/p031_is_prime.v
+[verify] annotated_c=/home/yangfp/CAV/DLC/CAV-bench/annotated/verify_20260706_134404986_p031_is_prime.c
+[verify] qcp_agent_c=/home/yangfp/CAV/DLC/CAV-bench/QualifiedCProgramming/QCP_examples/CAV/verify_20260706_134404986_p031_is_prime/verify_20260706_134404986_p031_is_prime.c
+[verify] agent=claude
+[verify] model=glm-5.2
+[verify] reasoning_effort=api
+[verify] reasoning_effort_supported=False
+[verify] claude_effort_supported=True
+[verify] agent_exec_start attempt=1 round_timeout_seconds=5399 total_budget_seconds=5400
+[verify] deps_spec_integrity=passed
+[verify] agent_exec_completed attempt=1 exit_code=0
+[verify] annotated_collection=collected QCP annotated C: /home/yangfp/CAV/DLC/CAV-bench/annotated/verify_20260706_134404986_p031_is_prime.c <- /home/yangfp/CAV/DLC/CAV-bench/QualifiedCProgramming/QCP_examples/CAV/verify_20260706_134404986_p031_is_prime/verify_20260706_134404986_p031_is_prime.c
+[verify] log_collection count=2
+[verify] artifact_collection count=4
+[verify] verify_success_claim_rejected attempt=1 detail=verify_audit_success:/home/yangfp/CAV/DLC/CAV-bench/output/verify_20260706_134404986_p031_is_prime/logs/verify_audit.json;audit_check_coqc_failed:/home/yangfp/CAV/DLC/CAV-bench/output/verify_20260706_134404986_p031_is_prime/logs/audit_check_coqc.log
+[verify] cleaned_compile_artifacts count=0
+[verify] stdout_jsonl=/home/yangfp/CAV/DLC/CAV-bench/output/verify_20260706_134404986_p031_is_prime/logs/agent_stdout_20260706_134404.jsonl
+[verify] stdout_timeline=/home/yangfp/CAV/DLC/CAV-bench/output/verify_20260706_134404986_p031_is_prime/logs/agent_stdout_20260706_134404.jsonl.timeline.tsv
+[verify] stderr_log=/home/yangfp/CAV/DLC/CAV-bench/output/verify_20260706_134404986_p031_is_prime/logs/agent_stderr_20260706_134404.log
+[verify] last_message=/home/yangfp/CAV/DLC/CAV-bench/output/verify_20260706_134404986_p031_is_prime/logs/agent_last_message_20260706_134404.txt
+/home/yangfp/CAV/DLC/CAV-bench/output/verify_20260706_134404986_p031_is_prime
+[ark-2-glm] RUN_DONE p031_is_prime rc=1 workspace=output/verify_20260706_134404986_p031_is_prime

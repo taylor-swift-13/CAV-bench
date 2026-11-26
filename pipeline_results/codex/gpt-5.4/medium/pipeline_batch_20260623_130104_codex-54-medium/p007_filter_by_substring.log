@@ -1,0 +1,36 @@
+[codex-54-medium] START p007_filter_by_substring dataset=humaneval
+[codex-54-medium] $ python3 scripts/run_pipeline.py raw/humaneval/p007_filter_by_substring.md --function-name p007_filter_by_substring --dataset humaneval --agent codex --model gpt-5.4 --reasoning-effort medium
+[pipeline] target=/home/yangfp/CAV/C/CAV/raw/humaneval/p007_filter_by_substring.md name=p007_filter_by_substring raw=True dir=/home/yangfp/CAV/C/CAV/output/pipeline_20260623_130104_p007_filter_by_substring
+[pipeline] generated_input_dataset=humaneval input_c=/home/yangfp/CAV/C/CAV/mid/humaneval/p007_filter_by_substring.c
+[pipeline] $ /usr/bin/python3 /home/yangfp/CAV/C/CAV/scripts/run_contract.py /home/yangfp/CAV/C/CAV/raw/humaneval/p007_filter_by_substring.md --function-name p007_filter_by_substring --timestamp 20260623_130104c --workspace-name p007_filter_by_substring --timeout-seconds 1800 --dataset humaneval --keep-mid-output --agent codex --model gpt-5.4 --reasoning-effort medium
+[contract] workspace=/home/yangfp/CAV/C/CAV/output/contract_20260623_130104c_p007_filter_by_substring
+[contract] input_md=/home/yangfp/CAV/C/CAV/raw/humaneval/p007_filter_by_substring.md
+[contract] function_name=p007_filter_by_substring
+[contract] target_c=/home/yangfp/CAV/C/CAV/mid/humaneval/p007_filter_by_substring.c
+[contract] target_v=/home/yangfp/CAV/C/CAV/mid/humaneval/p007_filter_by_substring.v
+[contract] agent=codex
+[contract] model=gpt-5.4
+[contract] reasoning_effort=medium
+[contract] reasoning_effort_supported=False
+[contract] claude_effort_supported=False
+[contract] agent_exec_start attempt=1 round_timeout_seconds=1799 total_budget_seconds=1800
+[contract] wellformed=ill_formed symexec_exit=1 detail=symexec did not start: [1;31mfatal error: [0mbison: syntax error, unexpected PT_LESS, expecting PT_STRINGLIT in /tmp/wf_jhu963gq/p007_filter_by_substring.c:1:10 Start to symbolic execution on program : /tmp/wf_jhu963gq/p007_filter_by_substring.c
+[contract] contract_incomplete_retrying attempt=1 detail=symexec did not start: [1;31mfatal error: [0mbison: syntax error, unexpected PT_LESS, expecting PT_STRINGLIT in /tmp/wf_jhu963gq/p007_filter_by_substring.c:1:10 Start to symbolic execution on program : /tmp/wf_jhu963gq/p007_filter_by_substring.c
+[contract] agent_exec_start attempt=2 round_timeout_seconds=966 total_budget_seconds=1800
+[contract] wellformed=ill_formed symexec_exit=1 detail=symexec did not start: [1;31mfatal error: [0mFail to open the file /tmp/wf_lcbvg5xw/ptr_array.strategies. in /tmp/wf_lcbvg5xw/p007_filter_by_substring.c:14:48 Start to symbolic execution on program : /tmp/wf_lcbvg5xw/p007_filter_by_substring.c Start to parse strategies file int_array File Path: /home/yangfp/CAV/C/CAV/Qu
+[contract] contract_incomplete_retrying attempt=2 detail=symexec did not start: [1;31mfatal error: [0mFail to open the file /tmp/wf_lcbvg5xw/ptr_array.strategies. in /tmp/wf_lcbvg5xw/p007_filter_by_substring.c:14:48 Start to symbolic execution on program : /tmp/wf_lcbvg5xw/p007_filter_by_substring.c Start to parse strategies file int_array File Path: /home/yangfp/CAV/C/CAV/Qu
+[contract] agent_exec_start attempt=3 round_timeout_seconds=329 total_budget_seconds=1800
+[contract] agent_exec_timeout attempt=3 detail=external agent run exceeded remaining timeout budget of 329 seconds
+[contract] contract_incomplete_retrying attempt=3 detail=external agent run exceeded remaining timeout budget of 329 seconds
+[contract] agent_exec_failed exit_code=124
+[contract] stdout_jsonl=/home/yangfp/CAV/C/CAV/output/contract_20260623_130104c_p007_filter_by_substring/logs/agent_stdout_20260623_132535.jsonl
+[contract] stderr_log=/home/yangfp/CAV/C/CAV/output/contract_20260623_130104c_p007_filter_by_substring/logs/agent_stderr_20260623_132535.log
+[contract] last_message=/home/yangfp/CAV/C/CAV/output/contract_20260623_130104c_p007_filter_by_substring/logs/agent_last_message_20260623_132535.txt
+/home/yangfp/CAV/C/CAV/output/contract_20260623_130104c_p007_filter_by_substring
+[pipeline] contract gate failed rc=124; stopping before eval
+[pipeline] cost_summary=/home/yangfp/CAV/C/CAV/output/pipeline_20260623_130104_p007_filter_by_substring/cost_summary.md
+[pipeline] status=contract_gate_failed workspaces=1 summary=/home/yangfp/CAV/C/CAV/output/pipeline_20260623_130104_p007_filter_by_substring/pipeline_summary.json
+archived /home/yangfp/CAV/C/CAV/output/pipeline_20260623_130104_p007_filter_by_substring -> /home/yangfp/CAV/C/CAV/pipeline_results/codex/gpt-5.4/medium/pipeline_20260623_130104_p007_filter_by_substring
+archived /home/yangfp/CAV/C/CAV/output/contract_20260623_130104c_p007_filter_by_substring -> /home/yangfp/CAV/C/CAV/pipeline_results/codex/gpt-5.4/medium/contract_20260623_130104c_p007_filter_by_substring
+[codex-54-medium] ARCHIVED p007_filter_by_substring -> /home/yangfp/CAV/C/CAV/pipeline_results/codex/gpt-5.4/medium
+[codex-54-medium] PIPELINE_FAILED p007_filter_by_substring rc=1 (artifacts archived)

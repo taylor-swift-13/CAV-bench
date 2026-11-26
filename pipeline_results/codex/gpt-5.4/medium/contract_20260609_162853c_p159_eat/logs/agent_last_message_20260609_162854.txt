@@ -1,0 +1,18 @@
+Completed the contract workflow for `p159_eat`.
+
+Artifacts:
+- [p159_eat.c](/home/yangfp/CAV/C/CAV/mid/humaneval/p159_eat.c)
+- [p159_eat.v](/home/yangfp/CAV/C/CAV/mid/humaneval/p159_eat.v)
+
+I kept the C file at function-contract level only, used the required bare-name verification headers, and preserved the stub contracts. The only code rewrite was removing the unreachable `data == 0` branch, which is justified by the `malloc_int_array` stub’s `__return != 0` postcondition and recorded in the log.
+
+Gates passed:
+- `check_spec_wellformed`: `well_formed` with `symexec_exit=0`
+- definition-only `.v` audit: passed
+- `coqc` on `mid/humaneval/p159_eat.v`: passed
+
+Logs:
+- [issues.md](/home/yangfp/CAV/C/CAV/pipeline_results/codex/gpt-5.4/medium/contract_20260609_162853c_p159_eat/logs/issues.md)
+- [metrics.md](/home/yangfp/CAV/C/CAV/pipeline_results/codex/gpt-5.4/medium/contract_20260609_162853c_p159_eat/logs/metrics.md)
+
+Final Result: Success.

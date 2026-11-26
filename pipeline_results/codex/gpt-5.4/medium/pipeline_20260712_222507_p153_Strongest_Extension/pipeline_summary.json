@@ -1,0 +1,11 @@
+{
+  "status": "eval_gate_failed",
+  "name": "p153_Strongest_Extension",
+  "workspaces": [
+    "/home/yangfp/CAV/DLC/CAV-bench/pipeline_results/codex/gpt-5.4/medium/contract_20260712_222507c_p153_Strongest_Extension",
+    "/home/yangfp/CAV/DLC/CAV-bench/pipeline_results/codex/gpt-5.4/medium/eval_20260712_222507e_p153_Strongest_Extension"
+  ],
+  "generated_input": "/home/yangfp/CAV/DLC/CAV-bench/mid/humaneval/p153_Strongest_Extension.c",
+  "generated_input_dir": "/home/yangfp/CAV/DLC/CAV-bench/mid/humaneval",
+  "generated_input_cleanup": "deleted /home/yangfp/CAV/DLC/CAV-bench/mid/humaneval/p153_Strongest_Extension.c, /home/yangfp/CAV/DLC/CAV-bench/mid/humaneval/p153_Strongest_Extension.v"
+}

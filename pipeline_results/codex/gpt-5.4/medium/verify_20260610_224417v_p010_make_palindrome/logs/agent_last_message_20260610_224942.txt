@@ -1,0 +1,12 @@
+工作还没到完成态。
+
+我已经把活动 C 注释继续收紧到当前 `goal.v` 所需的 shape，并重新生成了与当前义务同步的 fresh [`p010_make_palindrome_proof_manual.v`](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260610_224417v_p010_make_palindrome/p010_make_palindrome_proof_manual.v:1)。`symexec` 现在成功，`is_pal_suffix` 的 4 条手工证明也已回填；旧的 `safety/6_*` 义务已经不再出现在 fresh manual 里。
+
+当前阻塞还在主函数的 manual VC，尤其是：
+- `proof_of_p010_make_palindrome_entail_wit_4_1`
+- `proof_of_p010_make_palindrome_entail_wit_4_2`
+- `proof_of_p010_make_palindrome_entail_wit_5_1`
+- `proof_of_p010_make_palindrome_entail_wit_8`
+- 后续 `entail_wit_10/11` 与 `return_wit_1`
+
+我没有运行最终 `coqc goal_check` 或 `run_audit.sh`，因为 `proof_manual.v` 还未编过。当前不是 `contract_program_mismatch_blocker`，只是 proof 还没补完。

@@ -1,0 +1,19 @@
+{
+  "ok": true,
+  "workspace": "/home/yangfp/CAV/C/CAV/output/verify_20260623_1904058780_p005_intersperse",
+  "case": "p005_intersperse",
+  "inputs": {
+    "input_c": "/home/yangfp/CAV/C/CAV/input/humaneval/p005_intersperse.c",
+    "input_v": null,
+    "annotated_c": "/home/yangfp/CAV/C/CAV/annotated/verify_20260623_1904058780_p005_intersperse.c"
+  },
+  "summary": {
+    "findings": 0,
+    "errors": 0,
+    "warnings": 0,
+    "groups": {},
+    "categories": {},
+    "ok": true
+  },
+  "findings": []
+}

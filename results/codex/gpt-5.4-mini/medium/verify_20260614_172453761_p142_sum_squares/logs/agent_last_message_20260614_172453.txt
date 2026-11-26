@@ -1,0 +1,16 @@
+Completed the case.
+
+What changed:
+- Added the missing loop invariant to [verify_20260614_172453761_p142_sum_squares.c](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260614_172453761_p142_sum_squares/verify_20260614_172453761_p142_sum_squares.c).
+- Finished the manual witness proofs in [p142_sum_squares_proof_manual.v](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260614_172453761_p142_sum_squares/p142_sum_squares_proof_manual.v).
+- Wrote the required case logs:
+  - [issues.md](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260614_172453761_p142_sum_squares/logs/issues.md)
+  - [metrics.md](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260614_172453761_p142_sum_squares/logs/metrics.md)
+
+Verification:
+- `bash SeparationLogic/examples/CAV/verify_20260614_172453761_p142_sum_squares/run_audit.sh` passed successfully.
+- `p142_sum_squares_proof_manual.v` compiles cleanly with the case `coqc` command.
+
+Cleanup:
+- I removed the generated Coq build artifacts I could delete.
+- Runner-managed `.tmp` mount directories under `logs/.tmp` remained mounted and could not be removed from the sandbox.

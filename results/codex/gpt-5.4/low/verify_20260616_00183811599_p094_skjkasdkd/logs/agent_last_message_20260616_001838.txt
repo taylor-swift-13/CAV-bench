@@ -1,0 +1,16 @@
+未完成。
+
+我已经把 case 推到这一步：
+
+- `symexec` 已通过，当前 `.c` 的三个循环都补上了 annotation。
+- `p094_skjkasdkd_proof_manual.v` 已新增并通过了其中一部分 manual proofs，至少 `proof_of_p094_skjkasdkd_safety_wit_6` 和 `proof_of_p094_skjkasdkd_entail_wit_6` 已编过。
+- 目前完整审计还没过，`goal_check` 仍在继续暴露缺失的 manual witnesses；我正在补后续的 safety/entail/return witnesses。
+
+本轮已修改：
+- [verify_20260616_00183811599_p094_skjkasdkd.c](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260616_00183811599_p094_skjkasdkd/verify_20260616_00183811599_p094_skjkasdkd.c)
+- [p094_skjkasdkd_proof_manual.v](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260616_00183811599_p094_skjkasdkd/p094_skjkasdkd_proof_manual.v)
+
+当前最近的失败点是 `proof_manual.v` 里后续 witnesses 还没补完，审计日志在：
+- [agent_audit.log](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260616_00183811599_p094_skjkasdkd/logs/agent_audit.log)
+
+我没有写 `Final Result: Success`，因为 `run_audit.sh` 还没返回 `0`。

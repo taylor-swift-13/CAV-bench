@@ -1,0 +1,4 @@
+missing QCP artifact: /home/yangfp/CAV/C/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260701_03411228180_p086_anti_shuffle/p086_anti_shuffle_goal.v
+missing QCP artifact: /home/yangfp/CAV/C/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260701_03411228180_p086_anti_shuffle/p086_anti_shuffle_proof_auto.v
+missing QCP artifact: /home/yangfp/CAV/C/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260701_03411228180_p086_anti_shuffle/p086_anti_shuffle_proof_manual.v
+collected QCP artifact: /home/yangfp/CAV/C/CAV-bench/output/verify_20260701_03411228180_p086_anti_shuffle/coq/generated/p086_anti_shuffle_goal_check.v <- /home/yangfp/CAV/C/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260701_03411228180_p086_anti_shuffle/p086_anti_shuffle_goal_check.v

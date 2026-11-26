@@ -1,0 +1,5 @@
+Implemented a first-pass contract in [p022_filter_integers.c](/home/yangfp/CAV/2.0.4/CAV-bench/mid/humaneval/p022_filter_integers.c). It now has only the target function, keeps the required bare verification headers, and states the mathematical effect as an ordered subsequence of the integer-tagged inputs via ghost `types` and `ints` lists plus output index witnesses.
+
+I also updated the task logs in [issues.md](/home/yangfp/CAV/2.0.4/CAV-bench/pipeline_results/codex/gpt-5.4/medium/contract_20260715_222138c_p022_filter_integers/logs/issues.md) and [metrics.md](/home/yangfp/CAV/2.0.4/CAV-bench/pipeline_results/codex/gpt-5.4/medium/contract_20260715_222138c_p022_filter_integers/logs/metrics.md). Two environment facts are recorded there: the exact requested annotation-filling doc filenames do not exist in this repo, and `check_spec_wellformed` is not installed here. I verified the C file with `gcc -fsyntax-only -IQCP_examples/QCP_demos_LLM ../mid/humaneval/p022_filter_integers.c`, which passed.
+
+What is still incomplete is the official runner gate and a concrete QCP memory model for the `PyValue` array. No companion `.v` file was created in this pass.

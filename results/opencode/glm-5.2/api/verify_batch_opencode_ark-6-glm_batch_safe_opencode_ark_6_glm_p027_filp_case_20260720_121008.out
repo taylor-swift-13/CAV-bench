@@ -1,0 +1,4 @@
+[opencode-ark-6-glm] START p027_filp_case ts=20260720_12100823653
+[opencode-ark-6-glm] RUN_DONE p027_filp_case rc=124 workspace=output/verify_20260720_12100823653_p027_filp_case
+[opencode-ark-6-glm] COPIED p027_filp_case -> /home/yangfp/CAV/main/CAV-bench/results/opencode/glm-5.2/api/verify_20260720_12100823653_p027_filp_case
+[opencode-ark-6-glm] DONE p027_filp_case rc=124 workspace=output/verify_20260720_12100823653_p027_filp_case

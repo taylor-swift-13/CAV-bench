@@ -1,0 +1,5 @@
+Final Result: Success
+
+- `bash SeparationLogic/examples/CAV/verify_20260609_09334918701_p063_fibfib/run_audit.sh` returned `0`.
+- Wrote the required logs: [`issues.md`](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260609_09334918701_p063_fibfib/logs/issues.md) and [`metrics.md`](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260609_09334918701_p063_fibfib/logs/metrics.md).
+- Cleaned the case-local probe and Coq build artifacts from the mirror; only the runtime mount lock under `logs/.tmp` may be recreated by the environment.

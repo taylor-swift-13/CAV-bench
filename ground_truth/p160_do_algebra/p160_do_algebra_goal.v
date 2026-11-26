@@ -171,9 +171,7 @@ forall (payload: (@list Z)) (PreH1 : (0 <= ((string_length (payload)) + 1 ))) (P
 
 Definition operator_code_return_wit_1_split_goal_1 := 
 forall (payload: (@list Z)) (PreH1 : (0 <= ((string_length (payload)) + 1 ))) (PreH2 : ((Znth 0 (c_string (payload)) 0) <> 43)) (PreH3 : ((Znth 0 (c_string (payload)) 0) <> 47)) (PreH4 : ((Znth 0 (c_string (payload)) 0) <> 42)) (PreH5 : (operator_payload_valid_160 payload )) ,
-  TT && emp 
-|--
-  “ (1 = (operator_code_payload_160 (payload))) ”
+  (1 = (operator_code_payload_160 (payload)))
 .
 
 Definition operator_code_return_wit_2 := 
@@ -194,9 +192,7 @@ forall (payload: (@list Z)) (PreH1 : (0 <= ((string_length (payload)) + 1 ))) (P
 
 Definition operator_code_return_wit_2_split_goal_1 := 
 forall (payload: (@list Z)) (PreH1 : (0 <= ((string_length (payload)) + 1 ))) (PreH2 : ((Znth 0 (c_string (payload)) 0) = 43)) (PreH3 : ((Znth 0 (c_string (payload)) 0) <> 47)) (PreH4 : ((Znth 0 (c_string (payload)) 0) <> 42)) (PreH5 : (operator_payload_valid_160 payload )) ,
-  TT && emp 
-|--
-  “ (0 = (operator_code_payload_160 (payload))) ”
+  (0 = (operator_code_payload_160 (payload)))
 .
 
 Definition operator_code_return_wit_3 := 
@@ -217,9 +213,7 @@ forall (payload: (@list Z)) (PreH1 : (0 <= ((string_length (payload)) + 1 ))) (P
 
 Definition operator_code_return_wit_3_split_goal_1 := 
 forall (payload: (@list Z)) (PreH1 : (0 <= ((string_length (payload)) + 1 ))) (PreH2 : ((Znth 0 (c_string (payload)) 0) = 47)) (PreH3 : ((Znth 0 (c_string (payload)) 0) <> 42)) (PreH4 : (operator_payload_valid_160 payload )) ,
-  TT && emp 
-|--
-  “ (3 = (operator_code_payload_160 (payload))) ”
+  (3 = (operator_code_payload_160 (payload)))
 .
 
 Definition operator_code_return_wit_4 := 
@@ -240,9 +234,7 @@ forall (payload: (@list Z)) (PreH1 : (0 <= ((string_length (payload)) + 1 ))) (P
 
 Definition operator_code_return_wit_4_split_goal_1 := 
 forall (payload: (@list Z)) (PreH1 : (0 <= ((string_length (payload)) + 1 ))) (PreH2 : ((Znth 1 (c_string (payload)) 0) <> 42)) (PreH3 : ((Znth 0 (c_string (payload)) 0) = 42)) (PreH4 : (operator_payload_valid_160 payload )) ,
-  TT && emp 
-|--
-  “ (2 = (operator_code_payload_160 (payload))) ”
+  (2 = (operator_code_payload_160 (payload)))
 .
 
 Definition operator_code_return_wit_5 := 
@@ -263,9 +255,7 @@ forall (payload: (@list Z)) (PreH1 : (0 <= ((string_length (payload)) + 1 ))) (P
 
 Definition operator_code_return_wit_5_split_goal_1 := 
 forall (payload: (@list Z)) (PreH1 : (0 <= ((string_length (payload)) + 1 ))) (PreH2 : ((Znth 1 (c_string (payload)) 0) = 42)) (PreH3 : ((Znth 0 (c_string (payload)) 0) = 42)) (PreH4 : (operator_payload_valid_160 payload )) ,
-  TT && emp 
-|--
-  “ (4 = (operator_code_payload_160 (payload))) ”
+  (4 = (operator_code_payload_160 (payload)))
 .
 
 (*----- Function int_pow -----*)
@@ -273,8 +263,8 @@ forall (payload: (@list Z)) (PreH1 : (0 <= ((string_length (payload)) + 1 ))) (P
 Definition int_pow_safety_wit_1 := 
 forall (exp_pre: Z) (base_pre: Z) (PreH1 : (0 <= exp_pre)) (PreH2 : (exp_pre < INT_MAX)) (PreH3 : (pow_prefix_safe_160 base_pre exp_pre )) ,
   ((( &( "result" ) )) # Int  |->_)
-  **  ((( &( "exp" ) )) # Int  |-> exp_pre)
   **  ((( &( "base" ) )) # Int  |-> base_pre)
+  **  ((( &( "exp" ) )) # Int  |-> exp_pre)
 |--
   “ (1 <= INT_MAX) ” 
   &&  “ ((INT_MIN) <= 1) ”
@@ -284,8 +274,8 @@ Definition int_pow_safety_wit_2 :=
 forall (exp_pre: Z) (base_pre: Z) (PreH1 : (0 <= exp_pre)) (PreH2 : (exp_pre < INT_MAX)) (PreH3 : (pow_prefix_safe_160 base_pre exp_pre )) ,
   ((( &( "i" ) )) # Int  |->_)
   **  ((( &( "result" ) )) # Int  |-> 1)
-  **  ((( &( "exp" ) )) # Int  |-> exp_pre)
   **  ((( &( "base" ) )) # Int  |-> base_pre)
+  **  ((( &( "exp" ) )) # Int  |-> exp_pre)
 |--
   “ (0 <= INT_MAX) ” 
   &&  “ ((INT_MIN) <= 0) ”
@@ -365,9 +355,7 @@ forall (exp_pre: Z) (base_pre: Z) (PreH1 : (0 <= exp_pre)) (PreH2 : (exp_pre < I
 
 Definition int_pow_entail_wit_1_split_goal_1 := 
 forall (exp_pre: Z) (base_pre: Z) (PreH1 : (0 <= exp_pre)) (PreH2 : (exp_pre < INT_MAX)) (PreH3 : (pow_prefix_safe_160 base_pre exp_pre )) ,
-  TT && emp 
-|--
-  “ (1 = (Zpow_160 (base_pre) (0))) ”
+  (1 = (Zpow_160 (base_pre) (0)))
 .
 
 Definition int_pow_entail_wit_2 := 
@@ -391,9 +379,7 @@ forall (exp_pre: Z) (base_pre: Z) (result: Z) (i: Z) (PreH1 : (i < exp_pre)) (Pr
 
 Definition int_pow_entail_wit_2_split_goal_1 := 
 forall (exp_pre: Z) (base_pre: Z) (result: Z) (i: Z) (PreH1 : (i < exp_pre)) (PreH2 : (0 <= i)) (PreH3 : (i <= exp_pre)) (PreH4 : (result = (Zpow_160 (base_pre) (i)))) (PreH5 : (pow_prefix_safe_160 base_pre exp_pre )) ,
-  TT && emp 
-|--
-  “ ((result * base_pre ) = (Zpow_160 (base_pre) ((i + 1 )))) ”
+  ((result * base_pre ) = (Zpow_160 (base_pre) ((i + 1 ))))
 .
 
 Definition int_pow_return_wit_1 := 
@@ -414,9 +400,7 @@ forall (exp_pre: Z) (base_pre: Z) (result: Z) (i: Z) (PreH1 : (i >= exp_pre)) (P
 
 Definition int_pow_return_wit_1_split_goal_1 := 
 forall (exp_pre: Z) (base_pre: Z) (result: Z) (i: Z) (PreH1 : (i >= exp_pre)) (PreH2 : (0 <= i)) (PreH3 : (i <= exp_pre)) (PreH4 : (result = (Zpow_160 (base_pre) (i)))) (PreH5 : (pow_prefix_safe_160 base_pre exp_pre )) ,
-  TT && emp 
-|--
-  “ (result = (Zpow_160 (base_pre) (exp_pre))) ”
+  (result = (Zpow_160 (base_pre) (exp_pre)))
 .
 
 (*----- Function eval_range -----*)
@@ -424,12 +408,12 @@ forall (exp_pre: Z) (base_pre: Z) (result: Z) (i: Z) (PreH1 : (i >= exp_pre)) (P
 Definition eval_range_safety_wit_1 := 
 forall (hi_pre: Z) (lo_pre: Z) (nums_size_pre: Z) (nums_pre: Z) (ops_size_pre: Z) (ops_pre: Z) (nums_l: (@list Z)) (ops_l: (@list Z)) (PreH1 : (lo_pre <> hi_pre)) (PreH2 : (ops_size_pre = (Zlength (ops_l)))) (PreH3 : (nums_size_pre = (Zlength (nums_l)))) (PreH4 : ((ops_size_pre + 1 ) = nums_size_pre)) (PreH5 : (0 <= lo_pre)) (PreH6 : (lo_pre <= hi_pre)) (PreH7 : (hi_pre < nums_size_pre)) (PreH8 : (eval_range_safe_160 ops_l nums_l lo_pre hi_pre )) ,
   ((( &( "idx" ) )) # Int  |->_)
-  **  ((( &( "hi" ) )) # Int  |-> hi_pre)
-  **  ((( &( "lo" ) )) # Int  |-> lo_pre)
-  **  ((( &( "nums_size" ) )) # Int  |-> nums_size_pre)
-  **  ((( &( "nums" ) )) # Ptr  |-> nums_pre)
-  **  ((( &( "ops_size" ) )) # Int  |-> ops_size_pre)
   **  ((( &( "ops" ) )) # Ptr  |-> ops_pre)
+  **  ((( &( "ops_size" ) )) # Int  |-> ops_size_pre)
+  **  ((( &( "nums" ) )) # Ptr  |-> nums_pre)
+  **  ((( &( "nums_size" ) )) # Int  |-> nums_size_pre)
+  **  ((( &( "lo" ) )) # Int  |-> lo_pre)
+  **  ((( &( "hi" ) )) # Int  |-> hi_pre)
   **  (IntArray.full ops_pre ops_size_pre ops_l )
   **  (IntArray.full nums_pre nums_size_pre nums_l )
 |--
@@ -439,12 +423,12 @@ forall (hi_pre: Z) (lo_pre: Z) (nums_size_pre: Z) (nums_pre: Z) (ops_size_pre: Z
 Definition eval_range_safety_wit_2 := 
 forall (hi_pre: Z) (lo_pre: Z) (nums_size_pre: Z) (nums_pre: Z) (ops_size_pre: Z) (ops_pre: Z) (nums_l: (@list Z)) (ops_l: (@list Z)) (PreH1 : (lo_pre <> hi_pre)) (PreH2 : (ops_size_pre = (Zlength (ops_l)))) (PreH3 : (nums_size_pre = (Zlength (nums_l)))) (PreH4 : ((ops_size_pre + 1 ) = nums_size_pre)) (PreH5 : (0 <= lo_pre)) (PreH6 : (lo_pre <= hi_pre)) (PreH7 : (hi_pre < nums_size_pre)) (PreH8 : (eval_range_safe_160 ops_l nums_l lo_pre hi_pre )) ,
   ((( &( "idx" ) )) # Int  |->_)
-  **  ((( &( "hi" ) )) # Int  |-> hi_pre)
-  **  ((( &( "lo" ) )) # Int  |-> lo_pre)
-  **  ((( &( "nums_size" ) )) # Int  |-> nums_size_pre)
-  **  ((( &( "nums" ) )) # Ptr  |-> nums_pre)
-  **  ((( &( "ops_size" ) )) # Int  |-> ops_size_pre)
   **  ((( &( "ops" ) )) # Ptr  |-> ops_pre)
+  **  ((( &( "ops_size" ) )) # Int  |-> ops_size_pre)
+  **  ((( &( "nums" ) )) # Ptr  |-> nums_pre)
+  **  ((( &( "nums_size" ) )) # Int  |-> nums_size_pre)
+  **  ((( &( "lo" ) )) # Int  |-> lo_pre)
+  **  ((( &( "hi" ) )) # Int  |-> hi_pre)
   **  (IntArray.full ops_pre ops_size_pre ops_l )
   **  (IntArray.full nums_pre nums_size_pre nums_l )
 |--
@@ -1737,26 +1721,12 @@ forall (hi_pre: Z) (lo_pre: Z) (nums_size_pre: Z) (nums_pre: Z) (ops_size_pre: Z
 .
 
 Definition eval_range_entail_wit_1 := 
+(
 forall (hi_pre: Z) (lo_pre: Z) (nums_size_pre: Z) (nums_pre: Z) (ops_size_pre: Z) (ops_pre: Z) (nums_l: (@list Z)) (ops_l: (@list Z)) (PreH1 : (lo_pre <> hi_pre)) (PreH2 : (ops_size_pre = (Zlength (ops_l)))) (PreH3 : (nums_size_pre = (Zlength (nums_l)))) (PreH4 : ((ops_size_pre + 1 ) = nums_size_pre)) (PreH5 : (0 <= lo_pre)) (PreH6 : (lo_pre <= hi_pre)) (PreH7 : (hi_pre < nums_size_pre)) (PreH8 : (eval_range_safe_160 ops_l nums_l lo_pre hi_pre )) ,
   (IntArray.full ops_pre ops_size_pre ops_l )
   **  (IntArray.full nums_pre nums_size_pre nums_l )
 |--
-  (“ (lo_pre <= lo_pre) ” 
-  &&  “ (lo_pre <= hi_pre) ” 
-  &&  “ ((-1) = (find_addsub_prefix_160 (ops_l) (lo_pre) (lo_pre))) ” 
-  &&  “ (lo_pre <= (-1)) ” 
-  &&  “ ((-1) < lo_pre) ” 
-  &&  “ (ops_size_pre = (Zlength (ops_l))) ” 
-  &&  “ (nums_size_pre = (Zlength (nums_l))) ” 
-  &&  “ ((ops_size_pre + 1 ) = nums_size_pre) ” 
-  &&  “ (0 <= lo_pre) ” 
-  &&  “ (lo_pre < hi_pre) ” 
-  &&  “ (hi_pre < nums_size_pre) ” 
-  &&  “ (eval_range_safe_160 ops_l nums_l lo_pre hi_pre ) ”
-  &&  (IntArray.full ops_pre ops_size_pre ops_l )
-  **  (IntArray.full nums_pre nums_size_pre nums_l ))
-  ||
-  (“ (lo_pre <= lo_pre) ” 
+  “ (lo_pre <= lo_pre) ” 
   &&  “ (lo_pre <= hi_pre) ” 
   &&  “ ((-1) = (find_addsub_prefix_160 (ops_l) (lo_pre) (lo_pre))) ” 
   &&  “ ((-1) = (-1)) ” 
@@ -1768,15 +1738,28 @@ forall (hi_pre: Z) (lo_pre: Z) (nums_size_pre: Z) (nums_pre: Z) (ops_size_pre: Z
   &&  “ (hi_pre < nums_size_pre) ” 
   &&  “ (eval_range_safe_160 ops_l nums_l lo_pre hi_pre ) ”
   &&  (IntArray.full ops_pre ops_size_pre ops_l )
-  **  (IntArray.full nums_pre nums_size_pre nums_l ))
+  **  (IntArray.full nums_pre nums_size_pre nums_l )
+) \/
+(
+forall (hi_pre: Z) (lo_pre: Z) (nums_size_pre: Z) (ops_size_pre: Z) (nums_l: (@list Z)) (ops_l: (@list Z)) (PreH1 : (lo_pre <> hi_pre)) (PreH2 : (ops_size_pre = (Zlength (ops_l)))) (PreH3 : (nums_size_pre = (Zlength (nums_l)))) (PreH4 : ((ops_size_pre + 1 ) = nums_size_pre)) (PreH5 : (0 <= lo_pre)) (PreH6 : (lo_pre <= hi_pre)) (PreH7 : (hi_pre < nums_size_pre)) (PreH8 : (eval_range_safe_160 ops_l nums_l lo_pre hi_pre )) ,
+  TT && emp 
+|--
+  “ ((-1) = (find_addsub_prefix_160 (ops_l) (lo_pre) (lo_pre))) ”
+  &&  emp
+).
+
+Definition eval_range_entail_wit_1_split_goal_1 := 
+forall (hi_pre: Z) (lo_pre: Z) (nums_size_pre: Z) (ops_size_pre: Z) (nums_l: (@list Z)) (ops_l: (@list Z)) (PreH1 : (lo_pre <> hi_pre)) (PreH2 : (ops_size_pre = (Zlength (ops_l)))) (PreH3 : (nums_size_pre = (Zlength (nums_l)))) (PreH4 : ((ops_size_pre + 1 ) = nums_size_pre)) (PreH5 : (0 <= lo_pre)) (PreH6 : (lo_pre <= hi_pre)) (PreH7 : (hi_pre < nums_size_pre)) (PreH8 : (eval_range_safe_160 ops_l nums_l lo_pre hi_pre )) ,
+  ((-1) = (find_addsub_prefix_160 (ops_l) (lo_pre) (lo_pre)))
 .
 
 Definition eval_range_entail_wit_2_1 := 
+(
 forall (hi_pre: Z) (lo_pre: Z) (nums_size_pre: Z) (nums_pre: Z) (ops_size_pre: Z) (ops_pre: Z) (nums_l: (@list Z)) (ops_l: (@list Z)) (idx: Z) (i: Z) (PreH1 : ((Znth i ops_l 0) = 0)) (PreH2 : (i < hi_pre)) (PreH3 : (lo_pre <= i)) (PreH4 : (i <= hi_pre)) (PreH5 : (idx = (find_addsub_prefix_160 (ops_l) (lo_pre) (i)))) (PreH6 : (idx = (-1))) (PreH7 : (ops_size_pre = (Zlength (ops_l)))) (PreH8 : (nums_size_pre = (Zlength (nums_l)))) (PreH9 : ((ops_size_pre + 1 ) = nums_size_pre)) (PreH10 : (0 <= lo_pre)) (PreH11 : (lo_pre < hi_pre)) (PreH12 : (hi_pre < nums_size_pre)) (PreH13 : (eval_range_safe_160 ops_l nums_l lo_pre hi_pre )) ,
   (IntArray.full ops_pre ops_size_pre ops_l )
   **  (IntArray.full nums_pre nums_size_pre nums_l )
 |--
-  (“ (lo_pre <= (i + 1 )) ” 
+  “ (lo_pre <= (i + 1 )) ” 
   &&  “ ((i + 1 ) <= hi_pre) ” 
   &&  “ (i = (find_addsub_prefix_160 (ops_l) (lo_pre) ((i + 1 )))) ” 
   &&  “ (lo_pre <= i) ” 
@@ -1789,29 +1772,28 @@ forall (hi_pre: Z) (lo_pre: Z) (nums_size_pre: Z) (nums_pre: Z) (ops_size_pre: Z
   &&  “ (hi_pre < nums_size_pre) ” 
   &&  “ (eval_range_safe_160 ops_l nums_l lo_pre hi_pre ) ”
   &&  (IntArray.full ops_pre ops_size_pre ops_l )
-  **  (IntArray.full nums_pre nums_size_pre nums_l ))
-  ||
-  (“ (lo_pre <= (i + 1 )) ” 
-  &&  “ ((i + 1 ) <= hi_pre) ” 
-  &&  “ (i = (find_addsub_prefix_160 (ops_l) (lo_pre) ((i + 1 )))) ” 
-  &&  “ (i = (-1)) ” 
-  &&  “ (ops_size_pre = (Zlength (ops_l))) ” 
-  &&  “ (nums_size_pre = (Zlength (nums_l))) ” 
-  &&  “ ((ops_size_pre + 1 ) = nums_size_pre) ” 
-  &&  “ (0 <= lo_pre) ” 
-  &&  “ (lo_pre < hi_pre) ” 
-  &&  “ (hi_pre < nums_size_pre) ” 
-  &&  “ (eval_range_safe_160 ops_l nums_l lo_pre hi_pre ) ”
-  &&  (IntArray.full ops_pre ops_size_pre ops_l )
-  **  (IntArray.full nums_pre nums_size_pre nums_l ))
+  **  (IntArray.full nums_pre nums_size_pre nums_l )
+) \/
+(
+forall (hi_pre: Z) (lo_pre: Z) (nums_size_pre: Z) (ops_size_pre: Z) (nums_l: (@list Z)) (ops_l: (@list Z)) (idx: Z) (i: Z) (PreH1 : ((Znth i ops_l 0) = 0)) (PreH2 : (i < hi_pre)) (PreH3 : (lo_pre <= i)) (PreH4 : (i <= hi_pre)) (PreH5 : (idx = (find_addsub_prefix_160 (ops_l) (lo_pre) (i)))) (PreH6 : (idx = (-1))) (PreH7 : (ops_size_pre = (Zlength (ops_l)))) (PreH8 : (nums_size_pre = (Zlength (nums_l)))) (PreH9 : ((ops_size_pre + 1 ) = nums_size_pre)) (PreH10 : (0 <= lo_pre)) (PreH11 : (lo_pre < hi_pre)) (PreH12 : (hi_pre < nums_size_pre)) (PreH13 : (eval_range_safe_160 ops_l nums_l lo_pre hi_pre )) ,
+  TT && emp 
+|--
+  “ (i = (find_addsub_prefix_160 (ops_l) (lo_pre) ((i + 1 )))) ”
+  &&  emp
+).
+
+Definition eval_range_entail_wit_2_1_split_goal_1 := 
+forall (hi_pre: Z) (lo_pre: Z) (nums_size_pre: Z) (ops_size_pre: Z) (nums_l: (@list Z)) (ops_l: (@list Z)) (idx: Z) (i: Z) (PreH1 : ((Znth i ops_l 0) = 0)) (PreH2 : (i < hi_pre)) (PreH3 : (lo_pre <= i)) (PreH4 : (i <= hi_pre)) (PreH5 : (idx = (find_addsub_prefix_160 (ops_l) (lo_pre) (i)))) (PreH6 : (idx = (-1))) (PreH7 : (ops_size_pre = (Zlength (ops_l)))) (PreH8 : (nums_size_pre = (Zlength (nums_l)))) (PreH9 : ((ops_size_pre + 1 ) = nums_size_pre)) (PreH10 : (0 <= lo_pre)) (PreH11 : (lo_pre < hi_pre)) (PreH12 : (hi_pre < nums_size_pre)) (PreH13 : (eval_range_safe_160 ops_l nums_l lo_pre hi_pre )) ,
+  (i = (find_addsub_prefix_160 (ops_l) (lo_pre) ((i + 1 ))))
 .
 
 Definition eval_range_entail_wit_2_2 := 
+(
 forall (hi_pre: Z) (lo_pre: Z) (nums_size_pre: Z) (nums_pre: Z) (ops_size_pre: Z) (ops_pre: Z) (nums_l: (@list Z)) (ops_l: (@list Z)) (idx: Z) (i: Z) (PreH1 : ((Znth i ops_l 0) = 0)) (PreH2 : (i < hi_pre)) (PreH3 : (lo_pre <= i)) (PreH4 : (i <= hi_pre)) (PreH5 : (idx = (find_addsub_prefix_160 (ops_l) (lo_pre) (i)))) (PreH6 : (lo_pre <= idx)) (PreH7 : (idx < i)) (PreH8 : (ops_size_pre = (Zlength (ops_l)))) (PreH9 : (nums_size_pre = (Zlength (nums_l)))) (PreH10 : ((ops_size_pre + 1 ) = nums_size_pre)) (PreH11 : (0 <= lo_pre)) (PreH12 : (lo_pre < hi_pre)) (PreH13 : (hi_pre < nums_size_pre)) (PreH14 : (eval_range_safe_160 ops_l nums_l lo_pre hi_pre )) ,
   (IntArray.full ops_pre ops_size_pre ops_l )
   **  (IntArray.full nums_pre nums_size_pre nums_l )
 |--
-  (“ (lo_pre <= (i + 1 )) ” 
+  “ (lo_pre <= (i + 1 )) ” 
   &&  “ ((i + 1 ) <= hi_pre) ” 
   &&  “ (i = (find_addsub_prefix_160 (ops_l) (lo_pre) ((i + 1 )))) ” 
   &&  “ (lo_pre <= i) ” 
@@ -1824,29 +1806,28 @@ forall (hi_pre: Z) (lo_pre: Z) (nums_size_pre: Z) (nums_pre: Z) (ops_size_pre: Z
   &&  “ (hi_pre < nums_size_pre) ” 
   &&  “ (eval_range_safe_160 ops_l nums_l lo_pre hi_pre ) ”
   &&  (IntArray.full ops_pre ops_size_pre ops_l )
-  **  (IntArray.full nums_pre nums_size_pre nums_l ))
-  ||
-  (“ (lo_pre <= (i + 1 )) ” 
-  &&  “ ((i + 1 ) <= hi_pre) ” 
-  &&  “ (i = (find_addsub_prefix_160 (ops_l) (lo_pre) ((i + 1 )))) ” 
-  &&  “ (i = (-1)) ” 
-  &&  “ (ops_size_pre = (Zlength (ops_l))) ” 
-  &&  “ (nums_size_pre = (Zlength (nums_l))) ” 
-  &&  “ ((ops_size_pre + 1 ) = nums_size_pre) ” 
-  &&  “ (0 <= lo_pre) ” 
-  &&  “ (lo_pre < hi_pre) ” 
-  &&  “ (hi_pre < nums_size_pre) ” 
-  &&  “ (eval_range_safe_160 ops_l nums_l lo_pre hi_pre ) ”
-  &&  (IntArray.full ops_pre ops_size_pre ops_l )
-  **  (IntArray.full nums_pre nums_size_pre nums_l ))
+  **  (IntArray.full nums_pre nums_size_pre nums_l )
+) \/
+(
+forall (hi_pre: Z) (lo_pre: Z) (nums_size_pre: Z) (ops_size_pre: Z) (nums_l: (@list Z)) (ops_l: (@list Z)) (idx: Z) (i: Z) (PreH1 : ((Znth i ops_l 0) = 0)) (PreH2 : (i < hi_pre)) (PreH3 : (lo_pre <= i)) (PreH4 : (i <= hi_pre)) (PreH5 : (idx = (find_addsub_prefix_160 (ops_l) (lo_pre) (i)))) (PreH6 : (lo_pre <= idx)) (PreH7 : (idx < i)) (PreH8 : (ops_size_pre = (Zlength (ops_l)))) (PreH9 : (nums_size_pre = (Zlength (nums_l)))) (PreH10 : ((ops_size_pre + 1 ) = nums_size_pre)) (PreH11 : (0 <= lo_pre)) (PreH12 : (lo_pre < hi_pre)) (PreH13 : (hi_pre < nums_size_pre)) (PreH14 : (eval_range_safe_160 ops_l nums_l lo_pre hi_pre )) ,
+  TT && emp 
+|--
+  “ (i = (find_addsub_prefix_160 (ops_l) (lo_pre) ((i + 1 )))) ”
+  &&  emp
+).
+
+Definition eval_range_entail_wit_2_2_split_goal_1 := 
+forall (hi_pre: Z) (lo_pre: Z) (nums_size_pre: Z) (ops_size_pre: Z) (nums_l: (@list Z)) (ops_l: (@list Z)) (idx: Z) (i: Z) (PreH1 : ((Znth i ops_l 0) = 0)) (PreH2 : (i < hi_pre)) (PreH3 : (lo_pre <= i)) (PreH4 : (i <= hi_pre)) (PreH5 : (idx = (find_addsub_prefix_160 (ops_l) (lo_pre) (i)))) (PreH6 : (lo_pre <= idx)) (PreH7 : (idx < i)) (PreH8 : (ops_size_pre = (Zlength (ops_l)))) (PreH9 : (nums_size_pre = (Zlength (nums_l)))) (PreH10 : ((ops_size_pre + 1 ) = nums_size_pre)) (PreH11 : (0 <= lo_pre)) (PreH12 : (lo_pre < hi_pre)) (PreH13 : (hi_pre < nums_size_pre)) (PreH14 : (eval_range_safe_160 ops_l nums_l lo_pre hi_pre )) ,
+  (i = (find_addsub_prefix_160 (ops_l) (lo_pre) ((i + 1 ))))
 .
 
 Definition eval_range_entail_wit_2_3 := 
+(
 forall (hi_pre: Z) (lo_pre: Z) (nums_size_pre: Z) (nums_pre: Z) (ops_size_pre: Z) (ops_pre: Z) (nums_l: (@list Z)) (ops_l: (@list Z)) (idx: Z) (i: Z) (PreH1 : ((Znth i ops_l 0) = 1)) (PreH2 : ((Znth i ops_l 0) <> 0)) (PreH3 : (i < hi_pre)) (PreH4 : (lo_pre <= i)) (PreH5 : (i <= hi_pre)) (PreH6 : (idx = (find_addsub_prefix_160 (ops_l) (lo_pre) (i)))) (PreH7 : (lo_pre <= idx)) (PreH8 : (idx < i)) (PreH9 : (ops_size_pre = (Zlength (ops_l)))) (PreH10 : (nums_size_pre = (Zlength (nums_l)))) (PreH11 : ((ops_size_pre + 1 ) = nums_size_pre)) (PreH12 : (0 <= lo_pre)) (PreH13 : (lo_pre < hi_pre)) (PreH14 : (hi_pre < nums_size_pre)) (PreH15 : (eval_range_safe_160 ops_l nums_l lo_pre hi_pre )) ,
   (IntArray.full ops_pre ops_size_pre ops_l )
   **  (IntArray.full nums_pre nums_size_pre nums_l )
 |--
-  (“ (lo_pre <= (i + 1 )) ” 
+  “ (lo_pre <= (i + 1 )) ” 
   &&  “ ((i + 1 ) <= hi_pre) ” 
   &&  “ (i = (find_addsub_prefix_160 (ops_l) (lo_pre) ((i + 1 )))) ” 
   &&  “ (lo_pre <= i) ” 
@@ -1859,29 +1840,28 @@ forall (hi_pre: Z) (lo_pre: Z) (nums_size_pre: Z) (nums_pre: Z) (ops_size_pre: Z
   &&  “ (hi_pre < nums_size_pre) ” 
   &&  “ (eval_range_safe_160 ops_l nums_l lo_pre hi_pre ) ”
   &&  (IntArray.full ops_pre ops_size_pre ops_l )
-  **  (IntArray.full nums_pre nums_size_pre nums_l ))
-  ||
-  (“ (lo_pre <= (i + 1 )) ” 
-  &&  “ ((i + 1 ) <= hi_pre) ” 
-  &&  “ (i = (find_addsub_prefix_160 (ops_l) (lo_pre) ((i + 1 )))) ” 
-  &&  “ (i = (-1)) ” 
-  &&  “ (ops_size_pre = (Zlength (ops_l))) ” 
-  &&  “ (nums_size_pre = (Zlength (nums_l))) ” 
-  &&  “ ((ops_size_pre + 1 ) = nums_size_pre) ” 
-  &&  “ (0 <= lo_pre) ” 
-  &&  “ (lo_pre < hi_pre) ” 
-  &&  “ (hi_pre < nums_size_pre) ” 
-  &&  “ (eval_range_safe_160 ops_l nums_l lo_pre hi_pre ) ”
-  &&  (IntArray.full ops_pre ops_size_pre ops_l )
-  **  (IntArray.full nums_pre nums_size_pre nums_l ))
+  **  (IntArray.full nums_pre nums_size_pre nums_l )
+) \/
+(
+forall (hi_pre: Z) (lo_pre: Z) (nums_size_pre: Z) (ops_size_pre: Z) (nums_l: (@list Z)) (ops_l: (@list Z)) (idx: Z) (i: Z) (PreH1 : ((Znth i ops_l 0) = 1)) (PreH2 : ((Znth i ops_l 0) <> 0)) (PreH3 : (i < hi_pre)) (PreH4 : (lo_pre <= i)) (PreH5 : (i <= hi_pre)) (PreH6 : (idx = (find_addsub_prefix_160 (ops_l) (lo_pre) (i)))) (PreH7 : (lo_pre <= idx)) (PreH8 : (idx < i)) (PreH9 : (ops_size_pre = (Zlength (ops_l)))) (PreH10 : (nums_size_pre = (Zlength (nums_l)))) (PreH11 : ((ops_size_pre + 1 ) = nums_size_pre)) (PreH12 : (0 <= lo_pre)) (PreH13 : (lo_pre < hi_pre)) (PreH14 : (hi_pre < nums_size_pre)) (PreH15 : (eval_range_safe_160 ops_l nums_l lo_pre hi_pre )) ,
+  TT && emp 
+|--
+  “ (i = (find_addsub_prefix_160 (ops_l) (lo_pre) ((i + 1 )))) ”
+  &&  emp
+).
+
+Definition eval_range_entail_wit_2_3_split_goal_1 := 
+forall (hi_pre: Z) (lo_pre: Z) (nums_size_pre: Z) (ops_size_pre: Z) (nums_l: (@list Z)) (ops_l: (@list Z)) (idx: Z) (i: Z) (PreH1 : ((Znth i ops_l 0) = 1)) (PreH2 : ((Znth i ops_l 0) <> 0)) (PreH3 : (i < hi_pre)) (PreH4 : (lo_pre <= i)) (PreH5 : (i <= hi_pre)) (PreH6 : (idx = (find_addsub_prefix_160 (ops_l) (lo_pre) (i)))) (PreH7 : (lo_pre <= idx)) (PreH8 : (idx < i)) (PreH9 : (ops_size_pre = (Zlength (ops_l)))) (PreH10 : (nums_size_pre = (Zlength (nums_l)))) (PreH11 : ((ops_size_pre + 1 ) = nums_size_pre)) (PreH12 : (0 <= lo_pre)) (PreH13 : (lo_pre < hi_pre)) (PreH14 : (hi_pre < nums_size_pre)) (PreH15 : (eval_range_safe_160 ops_l nums_l lo_pre hi_pre )) ,
+  (i = (find_addsub_prefix_160 (ops_l) (lo_pre) ((i + 1 ))))
 .
 
 Definition eval_range_entail_wit_2_4 := 
+(
 forall (hi_pre: Z) (lo_pre: Z) (nums_size_pre: Z) (nums_pre: Z) (ops_size_pre: Z) (ops_pre: Z) (nums_l: (@list Z)) (ops_l: (@list Z)) (idx: Z) (i: Z) (PreH1 : ((Znth i ops_l 0) = 1)) (PreH2 : ((Znth i ops_l 0) <> 0)) (PreH3 : (i < hi_pre)) (PreH4 : (lo_pre <= i)) (PreH5 : (i <= hi_pre)) (PreH6 : (idx = (find_addsub_prefix_160 (ops_l) (lo_pre) (i)))) (PreH7 : (idx = (-1))) (PreH8 : (ops_size_pre = (Zlength (ops_l)))) (PreH9 : (nums_size_pre = (Zlength (nums_l)))) (PreH10 : ((ops_size_pre + 1 ) = nums_size_pre)) (PreH11 : (0 <= lo_pre)) (PreH12 : (lo_pre < hi_pre)) (PreH13 : (hi_pre < nums_size_pre)) (PreH14 : (eval_range_safe_160 ops_l nums_l lo_pre hi_pre )) ,
   (IntArray.full ops_pre ops_size_pre ops_l )
   **  (IntArray.full nums_pre nums_size_pre nums_l )
 |--
-  (“ (lo_pre <= (i + 1 )) ” 
+  “ (lo_pre <= (i + 1 )) ” 
   &&  “ ((i + 1 ) <= hi_pre) ” 
   &&  “ (i = (find_addsub_prefix_160 (ops_l) (lo_pre) ((i + 1 )))) ” 
   &&  “ (lo_pre <= i) ” 
@@ -1894,29 +1874,28 @@ forall (hi_pre: Z) (lo_pre: Z) (nums_size_pre: Z) (nums_pre: Z) (ops_size_pre: Z
   &&  “ (hi_pre < nums_size_pre) ” 
   &&  “ (eval_range_safe_160 ops_l nums_l lo_pre hi_pre ) ”
   &&  (IntArray.full ops_pre ops_size_pre ops_l )
-  **  (IntArray.full nums_pre nums_size_pre nums_l ))
-  ||
-  (“ (lo_pre <= (i + 1 )) ” 
-  &&  “ ((i + 1 ) <= hi_pre) ” 
-  &&  “ (i = (find_addsub_prefix_160 (ops_l) (lo_pre) ((i + 1 )))) ” 
-  &&  “ (i = (-1)) ” 
-  &&  “ (ops_size_pre = (Zlength (ops_l))) ” 
-  &&  “ (nums_size_pre = (Zlength (nums_l))) ” 
-  &&  “ ((ops_size_pre + 1 ) = nums_size_pre) ” 
-  &&  “ (0 <= lo_pre) ” 
-  &&  “ (lo_pre < hi_pre) ” 
-  &&  “ (hi_pre < nums_size_pre) ” 
-  &&  “ (eval_range_safe_160 ops_l nums_l lo_pre hi_pre ) ”
-  &&  (IntArray.full ops_pre ops_size_pre ops_l )
-  **  (IntArray.full nums_pre nums_size_pre nums_l ))
+  **  (IntArray.full nums_pre nums_size_pre nums_l )
+) \/
+(
+forall (hi_pre: Z) (lo_pre: Z) (nums_size_pre: Z) (ops_size_pre: Z) (nums_l: (@list Z)) (ops_l: (@list Z)) (idx: Z) (i: Z) (PreH1 : ((Znth i ops_l 0) = 1)) (PreH2 : ((Znth i ops_l 0) <> 0)) (PreH3 : (i < hi_pre)) (PreH4 : (lo_pre <= i)) (PreH5 : (i <= hi_pre)) (PreH6 : (idx = (find_addsub_prefix_160 (ops_l) (lo_pre) (i)))) (PreH7 : (idx = (-1))) (PreH8 : (ops_size_pre = (Zlength (ops_l)))) (PreH9 : (nums_size_pre = (Zlength (nums_l)))) (PreH10 : ((ops_size_pre + 1 ) = nums_size_pre)) (PreH11 : (0 <= lo_pre)) (PreH12 : (lo_pre < hi_pre)) (PreH13 : (hi_pre < nums_size_pre)) (PreH14 : (eval_range_safe_160 ops_l nums_l lo_pre hi_pre )) ,
+  TT && emp 
+|--
+  “ (i = (find_addsub_prefix_160 (ops_l) (lo_pre) ((i + 1 )))) ”
+  &&  emp
+).
+
+Definition eval_range_entail_wit_2_4_split_goal_1 := 
+forall (hi_pre: Z) (lo_pre: Z) (nums_size_pre: Z) (ops_size_pre: Z) (nums_l: (@list Z)) (ops_l: (@list Z)) (idx: Z) (i: Z) (PreH1 : ((Znth i ops_l 0) = 1)) (PreH2 : ((Znth i ops_l 0) <> 0)) (PreH3 : (i < hi_pre)) (PreH4 : (lo_pre <= i)) (PreH5 : (i <= hi_pre)) (PreH6 : (idx = (find_addsub_prefix_160 (ops_l) (lo_pre) (i)))) (PreH7 : (idx = (-1))) (PreH8 : (ops_size_pre = (Zlength (ops_l)))) (PreH9 : (nums_size_pre = (Zlength (nums_l)))) (PreH10 : ((ops_size_pre + 1 ) = nums_size_pre)) (PreH11 : (0 <= lo_pre)) (PreH12 : (lo_pre < hi_pre)) (PreH13 : (hi_pre < nums_size_pre)) (PreH14 : (eval_range_safe_160 ops_l nums_l lo_pre hi_pre )) ,
+  (i = (find_addsub_prefix_160 (ops_l) (lo_pre) ((i + 1 ))))
 .
 
 Definition eval_range_entail_wit_2_5 := 
+(
 forall (hi_pre: Z) (lo_pre: Z) (nums_size_pre: Z) (nums_pre: Z) (ops_size_pre: Z) (ops_pre: Z) (nums_l: (@list Z)) (ops_l: (@list Z)) (idx: Z) (i: Z) (PreH1 : ((Znth i ops_l 0) <> 1)) (PreH2 : ((Znth i ops_l 0) <> 0)) (PreH3 : (i < hi_pre)) (PreH4 : (lo_pre <= i)) (PreH5 : (i <= hi_pre)) (PreH6 : (idx = (find_addsub_prefix_160 (ops_l) (lo_pre) (i)))) (PreH7 : (lo_pre <= idx)) (PreH8 : (idx < i)) (PreH9 : (ops_size_pre = (Zlength (ops_l)))) (PreH10 : (nums_size_pre = (Zlength (nums_l)))) (PreH11 : ((ops_size_pre + 1 ) = nums_size_pre)) (PreH12 : (0 <= lo_pre)) (PreH13 : (lo_pre < hi_pre)) (PreH14 : (hi_pre < nums_size_pre)) (PreH15 : (eval_range_safe_160 ops_l nums_l lo_pre hi_pre )) ,
   (IntArray.full ops_pre ops_size_pre ops_l )
   **  (IntArray.full nums_pre nums_size_pre nums_l )
 |--
-  (“ (lo_pre <= (i + 1 )) ” 
+  “ (lo_pre <= (i + 1 )) ” 
   &&  “ ((i + 1 ) <= hi_pre) ” 
   &&  “ (idx = (find_addsub_prefix_160 (ops_l) (lo_pre) ((i + 1 )))) ” 
   &&  “ (lo_pre <= idx) ” 
@@ -1929,44 +1908,28 @@ forall (hi_pre: Z) (lo_pre: Z) (nums_size_pre: Z) (nums_pre: Z) (ops_size_pre: Z
   &&  “ (hi_pre < nums_size_pre) ” 
   &&  “ (eval_range_safe_160 ops_l nums_l lo_pre hi_pre ) ”
   &&  (IntArray.full ops_pre ops_size_pre ops_l )
-  **  (IntArray.full nums_pre nums_size_pre nums_l ))
-  ||
-  (“ (lo_pre <= (i + 1 )) ” 
-  &&  “ ((i + 1 ) <= hi_pre) ” 
-  &&  “ (idx = (find_addsub_prefix_160 (ops_l) (lo_pre) ((i + 1 )))) ” 
-  &&  “ (idx = (-1)) ” 
-  &&  “ (ops_size_pre = (Zlength (ops_l))) ” 
-  &&  “ (nums_size_pre = (Zlength (nums_l))) ” 
-  &&  “ ((ops_size_pre + 1 ) = nums_size_pre) ” 
-  &&  “ (0 <= lo_pre) ” 
-  &&  “ (lo_pre < hi_pre) ” 
-  &&  “ (hi_pre < nums_size_pre) ” 
-  &&  “ (eval_range_safe_160 ops_l nums_l lo_pre hi_pre ) ”
-  &&  (IntArray.full ops_pre ops_size_pre ops_l )
-  **  (IntArray.full nums_pre nums_size_pre nums_l ))
+  **  (IntArray.full nums_pre nums_size_pre nums_l )
+) \/
+(
+forall (hi_pre: Z) (lo_pre: Z) (nums_size_pre: Z) (ops_size_pre: Z) (nums_l: (@list Z)) (ops_l: (@list Z)) (idx: Z) (i: Z) (PreH1 : ((Znth i ops_l 0) <> 1)) (PreH2 : ((Znth i ops_l 0) <> 0)) (PreH3 : (i < hi_pre)) (PreH4 : (lo_pre <= i)) (PreH5 : (i <= hi_pre)) (PreH6 : (idx = (find_addsub_prefix_160 (ops_l) (lo_pre) (i)))) (PreH7 : (lo_pre <= idx)) (PreH8 : (idx < i)) (PreH9 : (ops_size_pre = (Zlength (ops_l)))) (PreH10 : (nums_size_pre = (Zlength (nums_l)))) (PreH11 : ((ops_size_pre + 1 ) = nums_size_pre)) (PreH12 : (0 <= lo_pre)) (PreH13 : (lo_pre < hi_pre)) (PreH14 : (hi_pre < nums_size_pre)) (PreH15 : (eval_range_safe_160 ops_l nums_l lo_pre hi_pre )) ,
+  TT && emp 
+|--
+  “ (idx = (find_addsub_prefix_160 (ops_l) (lo_pre) ((i + 1 )))) ”
+  &&  emp
+).
+
+Definition eval_range_entail_wit_2_5_split_goal_1 := 
+forall (hi_pre: Z) (lo_pre: Z) (nums_size_pre: Z) (ops_size_pre: Z) (nums_l: (@list Z)) (ops_l: (@list Z)) (idx: Z) (i: Z) (PreH1 : ((Znth i ops_l 0) <> 1)) (PreH2 : ((Znth i ops_l 0) <> 0)) (PreH3 : (i < hi_pre)) (PreH4 : (lo_pre <= i)) (PreH5 : (i <= hi_pre)) (PreH6 : (idx = (find_addsub_prefix_160 (ops_l) (lo_pre) (i)))) (PreH7 : (lo_pre <= idx)) (PreH8 : (idx < i)) (PreH9 : (ops_size_pre = (Zlength (ops_l)))) (PreH10 : (nums_size_pre = (Zlength (nums_l)))) (PreH11 : ((ops_size_pre + 1 ) = nums_size_pre)) (PreH12 : (0 <= lo_pre)) (PreH13 : (lo_pre < hi_pre)) (PreH14 : (hi_pre < nums_size_pre)) (PreH15 : (eval_range_safe_160 ops_l nums_l lo_pre hi_pre )) ,
+  (idx = (find_addsub_prefix_160 (ops_l) (lo_pre) ((i + 1 ))))
 .
 
 Definition eval_range_entail_wit_2_6 := 
+(
 forall (hi_pre: Z) (lo_pre: Z) (nums_size_pre: Z) (nums_pre: Z) (ops_size_pre: Z) (ops_pre: Z) (nums_l: (@list Z)) (ops_l: (@list Z)) (idx: Z) (i: Z) (PreH1 : ((Znth i ops_l 0) <> 1)) (PreH2 : ((Znth i ops_l 0) <> 0)) (PreH3 : (i < hi_pre)) (PreH4 : (lo_pre <= i)) (PreH5 : (i <= hi_pre)) (PreH6 : (idx = (find_addsub_prefix_160 (ops_l) (lo_pre) (i)))) (PreH7 : (idx = (-1))) (PreH8 : (ops_size_pre = (Zlength (ops_l)))) (PreH9 : (nums_size_pre = (Zlength (nums_l)))) (PreH10 : ((ops_size_pre + 1 ) = nums_size_pre)) (PreH11 : (0 <= lo_pre)) (PreH12 : (lo_pre < hi_pre)) (PreH13 : (hi_pre < nums_size_pre)) (PreH14 : (eval_range_safe_160 ops_l nums_l lo_pre hi_pre )) ,
   (IntArray.full ops_pre ops_size_pre ops_l )
   **  (IntArray.full nums_pre nums_size_pre nums_l )
 |--
-  (“ (lo_pre <= (i + 1 )) ” 
-  &&  “ ((i + 1 ) <= hi_pre) ” 
-  &&  “ (idx = (find_addsub_prefix_160 (ops_l) (lo_pre) ((i + 1 )))) ” 
-  &&  “ (lo_pre <= idx) ” 
-  &&  “ (idx < (i + 1 )) ” 
-  &&  “ (ops_size_pre = (Zlength (ops_l))) ” 
-  &&  “ (nums_size_pre = (Zlength (nums_l))) ” 
-  &&  “ ((ops_size_pre + 1 ) = nums_size_pre) ” 
-  &&  “ (0 <= lo_pre) ” 
-  &&  “ (lo_pre < hi_pre) ” 
-  &&  “ (hi_pre < nums_size_pre) ” 
-  &&  “ (eval_range_safe_160 ops_l nums_l lo_pre hi_pre ) ”
-  &&  (IntArray.full ops_pre ops_size_pre ops_l )
-  **  (IntArray.full nums_pre nums_size_pre nums_l ))
-  ||
-  (“ (lo_pre <= (i + 1 )) ” 
+  “ (lo_pre <= (i + 1 )) ” 
   &&  “ ((i + 1 ) <= hi_pre) ” 
   &&  “ (idx = (find_addsub_prefix_160 (ops_l) (lo_pre) ((i + 1 )))) ” 
   &&  “ (idx = (-1)) ” 
@@ -1978,7 +1941,19 @@ forall (hi_pre: Z) (lo_pre: Z) (nums_size_pre: Z) (nums_pre: Z) (ops_size_pre: Z
   &&  “ (hi_pre < nums_size_pre) ” 
   &&  “ (eval_range_safe_160 ops_l nums_l lo_pre hi_pre ) ”
   &&  (IntArray.full ops_pre ops_size_pre ops_l )
-  **  (IntArray.full nums_pre nums_size_pre nums_l ))
+  **  (IntArray.full nums_pre nums_size_pre nums_l )
+) \/
+(
+forall (hi_pre: Z) (lo_pre: Z) (nums_size_pre: Z) (ops_size_pre: Z) (nums_l: (@list Z)) (ops_l: (@list Z)) (idx: Z) (i: Z) (PreH1 : ((Znth i ops_l 0) <> 1)) (PreH2 : ((Znth i ops_l 0) <> 0)) (PreH3 : (i < hi_pre)) (PreH4 : (lo_pre <= i)) (PreH5 : (i <= hi_pre)) (PreH6 : (idx = (find_addsub_prefix_160 (ops_l) (lo_pre) (i)))) (PreH7 : (idx = (-1))) (PreH8 : (ops_size_pre = (Zlength (ops_l)))) (PreH9 : (nums_size_pre = (Zlength (nums_l)))) (PreH10 : ((ops_size_pre + 1 ) = nums_size_pre)) (PreH11 : (0 <= lo_pre)) (PreH12 : (lo_pre < hi_pre)) (PreH13 : (hi_pre < nums_size_pre)) (PreH14 : (eval_range_safe_160 ops_l nums_l lo_pre hi_pre )) ,
+  TT && emp 
+|--
+  “ ((-1) = (find_addsub_prefix_160 (ops_l) (lo_pre) ((i + 1 )))) ”
+  &&  emp
+).
+
+Definition eval_range_entail_wit_2_6_split_goal_1 := 
+forall (hi_pre: Z) (lo_pre: Z) (nums_size_pre: Z) (ops_size_pre: Z) (nums_l: (@list Z)) (ops_l: (@list Z)) (idx: Z) (i: Z) (PreH1 : ((Znth i ops_l 0) <> 1)) (PreH2 : ((Znth i ops_l 0) <> 0)) (PreH3 : (i < hi_pre)) (PreH4 : (lo_pre <= i)) (PreH5 : (i <= hi_pre)) (PreH6 : (idx = (find_addsub_prefix_160 (ops_l) (lo_pre) (i)))) (PreH7 : (idx = (-1))) (PreH8 : (ops_size_pre = (Zlength (ops_l)))) (PreH9 : (nums_size_pre = (Zlength (nums_l)))) (PreH10 : ((ops_size_pre + 1 ) = nums_size_pre)) (PreH11 : (0 <= lo_pre)) (PreH12 : (lo_pre < hi_pre)) (PreH13 : (hi_pre < nums_size_pre)) (PreH14 : (eval_range_safe_160 ops_l nums_l lo_pre hi_pre )) ,
+  ((-1) = (find_addsub_prefix_160 (ops_l) (lo_pre) ((i + 1 ))))
 .
 
 Definition eval_range_entail_wit_3 := 
@@ -2009,17 +1984,16 @@ forall (hi_pre: Z) (lo_pre: Z) (nums_size_pre: Z) (ops_size_pre: Z) (nums_l: (@l
 
 Definition eval_range_entail_wit_3_split_goal_1 := 
 forall (hi_pre: Z) (lo_pre: Z) (nums_size_pre: Z) (ops_size_pre: Z) (nums_l: (@list Z)) (ops_l: (@list Z)) (idx: Z) (i: Z) (PreH1 : (idx = (-1))) (PreH2 : (i >= hi_pre)) (PreH3 : (lo_pre <= i)) (PreH4 : (i <= hi_pre)) (PreH5 : (idx = (find_addsub_prefix_160 (ops_l) (lo_pre) (i)))) (PreH6 : (idx = (-1))) (PreH7 : (ops_size_pre = (Zlength (ops_l)))) (PreH8 : (nums_size_pre = (Zlength (nums_l)))) (PreH9 : ((ops_size_pre + 1 ) = nums_size_pre)) (PreH10 : (0 <= lo_pre)) (PreH11 : (lo_pre < hi_pre)) (PreH12 : (hi_pre < nums_size_pre)) (PreH13 : (eval_range_safe_160 ops_l nums_l lo_pre hi_pre )) ,
-  TT && emp 
-|--
-  “ ((find_addsub_prefix_160 (ops_l) (lo_pre) (hi_pre)) = (-1)) ”
+  ((find_addsub_prefix_160 (ops_l) (lo_pre) (hi_pre)) = (-1))
 .
 
 Definition eval_range_entail_wit_4 := 
+(
 forall (hi_pre: Z) (lo_pre: Z) (nums_size_pre: Z) (nums_pre: Z) (ops_size_pre: Z) (ops_pre: Z) (nums_l: (@list Z)) (ops_l: (@list Z)) (idx: Z) (PreH1 : (idx = (-1))) (PreH2 : ((find_addsub_prefix_160 (ops_l) (lo_pre) (hi_pre)) = (-1))) (PreH3 : (ops_size_pre = (Zlength (ops_l)))) (PreH4 : (nums_size_pre = (Zlength (nums_l)))) (PreH5 : ((ops_size_pre + 1 ) = nums_size_pre)) (PreH6 : (0 <= lo_pre)) (PreH7 : (lo_pre < hi_pre)) (PreH8 : (hi_pre < nums_size_pre)) (PreH9 : (eval_range_safe_160 ops_l nums_l lo_pre hi_pre )) ,
   (IntArray.full ops_pre ops_size_pre ops_l )
   **  (IntArray.full nums_pre nums_size_pre nums_l )
 |--
-  (“ (lo_pre <= lo_pre) ” 
+  “ (lo_pre <= lo_pre) ” 
   &&  “ (lo_pre <= hi_pre) ” 
   &&  “ ((-1) = (find_muldiv_prefix_160 (ops_l) (lo_pre) (lo_pre))) ” 
   &&  “ ((-1) = (-1)) ” 
@@ -2032,46 +2006,28 @@ forall (hi_pre: Z) (lo_pre: Z) (nums_size_pre: Z) (nums_pre: Z) (ops_size_pre: Z
   &&  “ (hi_pre < nums_size_pre) ” 
   &&  “ (eval_range_safe_160 ops_l nums_l lo_pre hi_pre ) ”
   &&  (IntArray.full ops_pre ops_size_pre ops_l )
-  **  (IntArray.full nums_pre nums_size_pre nums_l ))
-  ||
-  (“ (lo_pre <= lo_pre) ” 
-  &&  “ (lo_pre <= hi_pre) ” 
-  &&  “ ((-1) = (find_muldiv_prefix_160 (ops_l) (lo_pre) (lo_pre))) ” 
-  &&  “ (lo_pre <= (-1)) ” 
-  &&  “ ((-1) < lo_pre) ” 
-  &&  “ ((find_addsub_prefix_160 (ops_l) (lo_pre) (hi_pre)) = (-1)) ” 
-  &&  “ (ops_size_pre = (Zlength (ops_l))) ” 
-  &&  “ (nums_size_pre = (Zlength (nums_l))) ” 
-  &&  “ ((ops_size_pre + 1 ) = nums_size_pre) ” 
-  &&  “ (0 <= lo_pre) ” 
-  &&  “ (lo_pre < hi_pre) ” 
-  &&  “ (hi_pre < nums_size_pre) ” 
-  &&  “ (eval_range_safe_160 ops_l nums_l lo_pre hi_pre ) ”
-  &&  (IntArray.full ops_pre ops_size_pre ops_l )
-  **  (IntArray.full nums_pre nums_size_pre nums_l ))
+  **  (IntArray.full nums_pre nums_size_pre nums_l )
+) \/
+(
+forall (hi_pre: Z) (lo_pre: Z) (nums_size_pre: Z) (ops_size_pre: Z) (nums_l: (@list Z)) (ops_l: (@list Z)) (idx: Z) (PreH1 : (idx = (-1))) (PreH2 : ((find_addsub_prefix_160 (ops_l) (lo_pre) (hi_pre)) = (-1))) (PreH3 : (ops_size_pre = (Zlength (ops_l)))) (PreH4 : (nums_size_pre = (Zlength (nums_l)))) (PreH5 : ((ops_size_pre + 1 ) = nums_size_pre)) (PreH6 : (0 <= lo_pre)) (PreH7 : (lo_pre < hi_pre)) (PreH8 : (hi_pre < nums_size_pre)) (PreH9 : (eval_range_safe_160 ops_l nums_l lo_pre hi_pre )) ,
+  TT && emp 
+|--
+  “ ((-1) = (find_muldiv_prefix_160 (ops_l) (lo_pre) (lo_pre))) ”
+  &&  emp
+).
+
+Definition eval_range_entail_wit_4_split_goal_1 := 
+forall (hi_pre: Z) (lo_pre: Z) (nums_size_pre: Z) (ops_size_pre: Z) (nums_l: (@list Z)) (ops_l: (@list Z)) (idx: Z) (PreH1 : (idx = (-1))) (PreH2 : ((find_addsub_prefix_160 (ops_l) (lo_pre) (hi_pre)) = (-1))) (PreH3 : (ops_size_pre = (Zlength (ops_l)))) (PreH4 : (nums_size_pre = (Zlength (nums_l)))) (PreH5 : ((ops_size_pre + 1 ) = nums_size_pre)) (PreH6 : (0 <= lo_pre)) (PreH7 : (lo_pre < hi_pre)) (PreH8 : (hi_pre < nums_size_pre)) (PreH9 : (eval_range_safe_160 ops_l nums_l lo_pre hi_pre )) ,
+  ((-1) = (find_muldiv_prefix_160 (ops_l) (lo_pre) (lo_pre)))
 .
 
 Definition eval_range_entail_wit_5_1 := 
+(
 forall (hi_pre: Z) (lo_pre: Z) (nums_size_pre: Z) (nums_pre: Z) (ops_size_pre: Z) (ops_pre: Z) (nums_l: (@list Z)) (ops_l: (@list Z)) (idx: Z) (i: Z) (PreH1 : ((Znth i ops_l 0) = 2)) (PreH2 : (i < hi_pre)) (PreH3 : (lo_pre <= i)) (PreH4 : (i <= hi_pre)) (PreH5 : (idx = (find_muldiv_prefix_160 (ops_l) (lo_pre) (i)))) (PreH6 : (lo_pre <= idx)) (PreH7 : (idx < i)) (PreH8 : ((find_addsub_prefix_160 (ops_l) (lo_pre) (hi_pre)) = (-1))) (PreH9 : (ops_size_pre = (Zlength (ops_l)))) (PreH10 : (nums_size_pre = (Zlength (nums_l)))) (PreH11 : ((ops_size_pre + 1 ) = nums_size_pre)) (PreH12 : (0 <= lo_pre)) (PreH13 : (lo_pre < hi_pre)) (PreH14 : (hi_pre < nums_size_pre)) (PreH15 : (eval_range_safe_160 ops_l nums_l lo_pre hi_pre )) ,
   (IntArray.full ops_pre ops_size_pre ops_l )
   **  (IntArray.full nums_pre nums_size_pre nums_l )
 |--
-  (“ (lo_pre <= (i + 1 )) ” 
-  &&  “ ((i + 1 ) <= hi_pre) ” 
-  &&  “ (i = (find_muldiv_prefix_160 (ops_l) (lo_pre) ((i + 1 )))) ” 
-  &&  “ (i = (-1)) ” 
-  &&  “ ((find_addsub_prefix_160 (ops_l) (lo_pre) (hi_pre)) = (-1)) ” 
-  &&  “ (ops_size_pre = (Zlength (ops_l))) ” 
-  &&  “ (nums_size_pre = (Zlength (nums_l))) ” 
-  &&  “ ((ops_size_pre + 1 ) = nums_size_pre) ” 
-  &&  “ (0 <= lo_pre) ” 
-  &&  “ (lo_pre < hi_pre) ” 
-  &&  “ (hi_pre < nums_size_pre) ” 
-  &&  “ (eval_range_safe_160 ops_l nums_l lo_pre hi_pre ) ”
-  &&  (IntArray.full ops_pre ops_size_pre ops_l )
-  **  (IntArray.full nums_pre nums_size_pre nums_l ))
-  ||
-  (“ (lo_pre <= (i + 1 )) ” 
+  “ (lo_pre <= (i + 1 )) ” 
   &&  “ ((i + 1 ) <= hi_pre) ” 
   &&  “ (i = (find_muldiv_prefix_160 (ops_l) (lo_pre) ((i + 1 )))) ” 
   &&  “ (lo_pre <= i) ” 
@@ -2085,30 +2041,28 @@ forall (hi_pre: Z) (lo_pre: Z) (nums_size_pre: Z) (nums_pre: Z) (ops_size_pre: Z
   &&  “ (hi_pre < nums_size_pre) ” 
   &&  “ (eval_range_safe_160 ops_l nums_l lo_pre hi_pre ) ”
   &&  (IntArray.full ops_pre ops_size_pre ops_l )
-  **  (IntArray.full nums_pre nums_size_pre nums_l ))
+  **  (IntArray.full nums_pre nums_size_pre nums_l )
+) \/
+(
+forall (hi_pre: Z) (lo_pre: Z) (nums_size_pre: Z) (ops_size_pre: Z) (nums_l: (@list Z)) (ops_l: (@list Z)) (idx: Z) (i: Z) (PreH1 : ((Znth i ops_l 0) = 2)) (PreH2 : (i < hi_pre)) (PreH3 : (lo_pre <= i)) (PreH4 : (i <= hi_pre)) (PreH5 : (idx = (find_muldiv_prefix_160 (ops_l) (lo_pre) (i)))) (PreH6 : (lo_pre <= idx)) (PreH7 : (idx < i)) (PreH8 : ((find_addsub_prefix_160 (ops_l) (lo_pre) (hi_pre)) = (-1))) (PreH9 : (ops_size_pre = (Zlength (ops_l)))) (PreH10 : (nums_size_pre = (Zlength (nums_l)))) (PreH11 : ((ops_size_pre + 1 ) = nums_size_pre)) (PreH12 : (0 <= lo_pre)) (PreH13 : (lo_pre < hi_pre)) (PreH14 : (hi_pre < nums_size_pre)) (PreH15 : (eval_range_safe_160 ops_l nums_l lo_pre hi_pre )) ,
+  TT && emp 
+|--
+  “ (i = (find_muldiv_prefix_160 (ops_l) (lo_pre) ((i + 1 )))) ”
+  &&  emp
+).
+
+Definition eval_range_entail_wit_5_1_split_goal_1 := 
+forall (hi_pre: Z) (lo_pre: Z) (nums_size_pre: Z) (ops_size_pre: Z) (nums_l: (@list Z)) (ops_l: (@list Z)) (idx: Z) (i: Z) (PreH1 : ((Znth i ops_l 0) = 2)) (PreH2 : (i < hi_pre)) (PreH3 : (lo_pre <= i)) (PreH4 : (i <= hi_pre)) (PreH5 : (idx = (find_muldiv_prefix_160 (ops_l) (lo_pre) (i)))) (PreH6 : (lo_pre <= idx)) (PreH7 : (idx < i)) (PreH8 : ((find_addsub_prefix_160 (ops_l) (lo_pre) (hi_pre)) = (-1))) (PreH9 : (ops_size_pre = (Zlength (ops_l)))) (PreH10 : (nums_size_pre = (Zlength (nums_l)))) (PreH11 : ((ops_size_pre + 1 ) = nums_size_pre)) (PreH12 : (0 <= lo_pre)) (PreH13 : (lo_pre < hi_pre)) (PreH14 : (hi_pre < nums_size_pre)) (PreH15 : (eval_range_safe_160 ops_l nums_l lo_pre hi_pre )) ,
+  (i = (find_muldiv_prefix_160 (ops_l) (lo_pre) ((i + 1 ))))
 .
 
 Definition eval_range_entail_wit_5_2 := 
+(
 forall (hi_pre: Z) (lo_pre: Z) (nums_size_pre: Z) (nums_pre: Z) (ops_size_pre: Z) (ops_pre: Z) (nums_l: (@list Z)) (ops_l: (@list Z)) (idx: Z) (i: Z) (PreH1 : ((Znth i ops_l 0) = 2)) (PreH2 : (i < hi_pre)) (PreH3 : (lo_pre <= i)) (PreH4 : (i <= hi_pre)) (PreH5 : (idx = (find_muldiv_prefix_160 (ops_l) (lo_pre) (i)))) (PreH6 : (idx = (-1))) (PreH7 : ((find_addsub_prefix_160 (ops_l) (lo_pre) (hi_pre)) = (-1))) (PreH8 : (ops_size_pre = (Zlength (ops_l)))) (PreH9 : (nums_size_pre = (Zlength (nums_l)))) (PreH10 : ((ops_size_pre + 1 ) = nums_size_pre)) (PreH11 : (0 <= lo_pre)) (PreH12 : (lo_pre < hi_pre)) (PreH13 : (hi_pre < nums_size_pre)) (PreH14 : (eval_range_safe_160 ops_l nums_l lo_pre hi_pre )) ,
   (IntArray.full ops_pre ops_size_pre ops_l )
   **  (IntArray.full nums_pre nums_size_pre nums_l )
 |--
-  (“ (lo_pre <= (i + 1 )) ” 
-  &&  “ ((i + 1 ) <= hi_pre) ” 
-  &&  “ (i = (find_muldiv_prefix_160 (ops_l) (lo_pre) ((i + 1 )))) ” 
-  &&  “ (i = (-1)) ” 
-  &&  “ ((find_addsub_prefix_160 (ops_l) (lo_pre) (hi_pre)) = (-1)) ” 
-  &&  “ (ops_size_pre = (Zlength (ops_l))) ” 
-  &&  “ (nums_size_pre = (Zlength (nums_l))) ” 
-  &&  “ ((ops_size_pre + 1 ) = nums_size_pre) ” 
-  &&  “ (0 <= lo_pre) ” 
-  &&  “ (lo_pre < hi_pre) ” 
-  &&  “ (hi_pre < nums_size_pre) ” 
-  &&  “ (eval_range_safe_160 ops_l nums_l lo_pre hi_pre ) ”
-  &&  (IntArray.full ops_pre ops_size_pre ops_l )
-  **  (IntArray.full nums_pre nums_size_pre nums_l ))
-  ||
-  (“ (lo_pre <= (i + 1 )) ” 
+  “ (lo_pre <= (i + 1 )) ” 
   &&  “ ((i + 1 ) <= hi_pre) ” 
   &&  “ (i = (find_muldiv_prefix_160 (ops_l) (lo_pre) ((i + 1 )))) ” 
   &&  “ (lo_pre <= i) ” 
@@ -2122,30 +2076,28 @@ forall (hi_pre: Z) (lo_pre: Z) (nums_size_pre: Z) (nums_pre: Z) (ops_size_pre: Z
   &&  “ (hi_pre < nums_size_pre) ” 
   &&  “ (eval_range_safe_160 ops_l nums_l lo_pre hi_pre ) ”
   &&  (IntArray.full ops_pre ops_size_pre ops_l )
-  **  (IntArray.full nums_pre nums_size_pre nums_l ))
+  **  (IntArray.full nums_pre nums_size_pre nums_l )
+) \/
+(
+forall (hi_pre: Z) (lo_pre: Z) (nums_size_pre: Z) (ops_size_pre: Z) (nums_l: (@list Z)) (ops_l: (@list Z)) (idx: Z) (i: Z) (PreH1 : ((Znth i ops_l 0) = 2)) (PreH2 : (i < hi_pre)) (PreH3 : (lo_pre <= i)) (PreH4 : (i <= hi_pre)) (PreH5 : (idx = (find_muldiv_prefix_160 (ops_l) (lo_pre) (i)))) (PreH6 : (idx = (-1))) (PreH7 : ((find_addsub_prefix_160 (ops_l) (lo_pre) (hi_pre)) = (-1))) (PreH8 : (ops_size_pre = (Zlength (ops_l)))) (PreH9 : (nums_size_pre = (Zlength (nums_l)))) (PreH10 : ((ops_size_pre + 1 ) = nums_size_pre)) (PreH11 : (0 <= lo_pre)) (PreH12 : (lo_pre < hi_pre)) (PreH13 : (hi_pre < nums_size_pre)) (PreH14 : (eval_range_safe_160 ops_l nums_l lo_pre hi_pre )) ,
+  TT && emp 
+|--
+  “ (i = (find_muldiv_prefix_160 (ops_l) (lo_pre) ((i + 1 )))) ”
+  &&  emp
+).
+
+Definition eval_range_entail_wit_5_2_split_goal_1 := 
+forall (hi_pre: Z) (lo_pre: Z) (nums_size_pre: Z) (ops_size_pre: Z) (nums_l: (@list Z)) (ops_l: (@list Z)) (idx: Z) (i: Z) (PreH1 : ((Znth i ops_l 0) = 2)) (PreH2 : (i < hi_pre)) (PreH3 : (lo_pre <= i)) (PreH4 : (i <= hi_pre)) (PreH5 : (idx = (find_muldiv_prefix_160 (ops_l) (lo_pre) (i)))) (PreH6 : (idx = (-1))) (PreH7 : ((find_addsub_prefix_160 (ops_l) (lo_pre) (hi_pre)) = (-1))) (PreH8 : (ops_size_pre = (Zlength (ops_l)))) (PreH9 : (nums_size_pre = (Zlength (nums_l)))) (PreH10 : ((ops_size_pre + 1 ) = nums_size_pre)) (PreH11 : (0 <= lo_pre)) (PreH12 : (lo_pre < hi_pre)) (PreH13 : (hi_pre < nums_size_pre)) (PreH14 : (eval_range_safe_160 ops_l nums_l lo_pre hi_pre )) ,
+  (i = (find_muldiv_prefix_160 (ops_l) (lo_pre) ((i + 1 ))))
 .
 
 Definition eval_range_entail_wit_5_3 := 
+(
 forall (hi_pre: Z) (lo_pre: Z) (nums_size_pre: Z) (nums_pre: Z) (ops_size_pre: Z) (ops_pre: Z) (nums_l: (@list Z)) (ops_l: (@list Z)) (idx: Z) (i: Z) (PreH1 : ((Znth i ops_l 0) = 3)) (PreH2 : ((Znth i ops_l 0) <> 2)) (PreH3 : (i < hi_pre)) (PreH4 : (lo_pre <= i)) (PreH5 : (i <= hi_pre)) (PreH6 : (idx = (find_muldiv_prefix_160 (ops_l) (lo_pre) (i)))) (PreH7 : (idx = (-1))) (PreH8 : ((find_addsub_prefix_160 (ops_l) (lo_pre) (hi_pre)) = (-1))) (PreH9 : (ops_size_pre = (Zlength (ops_l)))) (PreH10 : (nums_size_pre = (Zlength (nums_l)))) (PreH11 : ((ops_size_pre + 1 ) = nums_size_pre)) (PreH12 : (0 <= lo_pre)) (PreH13 : (lo_pre < hi_pre)) (PreH14 : (hi_pre < nums_size_pre)) (PreH15 : (eval_range_safe_160 ops_l nums_l lo_pre hi_pre )) ,
   (IntArray.full ops_pre ops_size_pre ops_l )
   **  (IntArray.full nums_pre nums_size_pre nums_l )
 |--
-  (“ (lo_pre <= (i + 1 )) ” 
-  &&  “ ((i + 1 ) <= hi_pre) ” 
-  &&  “ (i = (find_muldiv_prefix_160 (ops_l) (lo_pre) ((i + 1 )))) ” 
-  &&  “ (i = (-1)) ” 
-  &&  “ ((find_addsub_prefix_160 (ops_l) (lo_pre) (hi_pre)) = (-1)) ” 
-  &&  “ (ops_size_pre = (Zlength (ops_l))) ” 
-  &&  “ (nums_size_pre = (Zlength (nums_l))) ” 
-  &&  “ ((ops_size_pre + 1 ) = nums_size_pre) ” 
-  &&  “ (0 <= lo_pre) ” 
-  &&  “ (lo_pre < hi_pre) ” 
-  &&  “ (hi_pre < nums_size_pre) ” 
-  &&  “ (eval_range_safe_160 ops_l nums_l lo_pre hi_pre ) ”
-  &&  (IntArray.full ops_pre ops_size_pre ops_l )
-  **  (IntArray.full nums_pre nums_size_pre nums_l ))
-  ||
-  (“ (lo_pre <= (i + 1 )) ” 
+  “ (lo_pre <= (i + 1 )) ” 
   &&  “ ((i + 1 ) <= hi_pre) ” 
   &&  “ (i = (find_muldiv_prefix_160 (ops_l) (lo_pre) ((i + 1 )))) ” 
   &&  “ (lo_pre <= i) ” 
@@ -2159,30 +2111,28 @@ forall (hi_pre: Z) (lo_pre: Z) (nums_size_pre: Z) (nums_pre: Z) (ops_size_pre: Z
   &&  “ (hi_pre < nums_size_pre) ” 
   &&  “ (eval_range_safe_160 ops_l nums_l lo_pre hi_pre ) ”
   &&  (IntArray.full ops_pre ops_size_pre ops_l )
-  **  (IntArray.full nums_pre nums_size_pre nums_l ))
+  **  (IntArray.full nums_pre nums_size_pre nums_l )
+) \/
+(
+forall (hi_pre: Z) (lo_pre: Z) (nums_size_pre: Z) (ops_size_pre: Z) (nums_l: (@list Z)) (ops_l: (@list Z)) (idx: Z) (i: Z) (PreH1 : ((Znth i ops_l 0) = 3)) (PreH2 : ((Znth i ops_l 0) <> 2)) (PreH3 : (i < hi_pre)) (PreH4 : (lo_pre <= i)) (PreH5 : (i <= hi_pre)) (PreH6 : (idx = (find_muldiv_prefix_160 (ops_l) (lo_pre) (i)))) (PreH7 : (idx = (-1))) (PreH8 : ((find_addsub_prefix_160 (ops_l) (lo_pre) (hi_pre)) = (-1))) (PreH9 : (ops_size_pre = (Zlength (ops_l)))) (PreH10 : (nums_size_pre = (Zlength (nums_l)))) (PreH11 : ((ops_size_pre + 1 ) = nums_size_pre)) (PreH12 : (0 <= lo_pre)) (PreH13 : (lo_pre < hi_pre)) (PreH14 : (hi_pre < nums_size_pre)) (PreH15 : (eval_range_safe_160 ops_l nums_l lo_pre hi_pre )) ,
+  TT && emp 
+|--
+  “ (i = (find_muldiv_prefix_160 (ops_l) (lo_pre) ((i + 1 )))) ”
+  &&  emp
+).
+
+Definition eval_range_entail_wit_5_3_split_goal_1 := 
+forall (hi_pre: Z) (lo_pre: Z) (nums_size_pre: Z) (ops_size_pre: Z) (nums_l: (@list Z)) (ops_l: (@list Z)) (idx: Z) (i: Z) (PreH1 : ((Znth i ops_l 0) = 3)) (PreH2 : ((Znth i ops_l 0) <> 2)) (PreH3 : (i < hi_pre)) (PreH4 : (lo_pre <= i)) (PreH5 : (i <= hi_pre)) (PreH6 : (idx = (find_muldiv_prefix_160 (ops_l) (lo_pre) (i)))) (PreH7 : (idx = (-1))) (PreH8 : ((find_addsub_prefix_160 (ops_l) (lo_pre) (hi_pre)) = (-1))) (PreH9 : (ops_size_pre = (Zlength (ops_l)))) (PreH10 : (nums_size_pre = (Zlength (nums_l)))) (PreH11 : ((ops_size_pre + 1 ) = nums_size_pre)) (PreH12 : (0 <= lo_pre)) (PreH13 : (lo_pre < hi_pre)) (PreH14 : (hi_pre < nums_size_pre)) (PreH15 : (eval_range_safe_160 ops_l nums_l lo_pre hi_pre )) ,
+  (i = (find_muldiv_prefix_160 (ops_l) (lo_pre) ((i + 1 ))))
 .
 
 Definition eval_range_entail_wit_5_4 := 
+(
 forall (hi_pre: Z) (lo_pre: Z) (nums_size_pre: Z) (nums_pre: Z) (ops_size_pre: Z) (ops_pre: Z) (nums_l: (@list Z)) (ops_l: (@list Z)) (idx: Z) (i: Z) (PreH1 : ((Znth i ops_l 0) = 3)) (PreH2 : ((Znth i ops_l 0) <> 2)) (PreH3 : (i < hi_pre)) (PreH4 : (lo_pre <= i)) (PreH5 : (i <= hi_pre)) (PreH6 : (idx = (find_muldiv_prefix_160 (ops_l) (lo_pre) (i)))) (PreH7 : (lo_pre <= idx)) (PreH8 : (idx < i)) (PreH9 : ((find_addsub_prefix_160 (ops_l) (lo_pre) (hi_pre)) = (-1))) (PreH10 : (ops_size_pre = (Zlength (ops_l)))) (PreH11 : (nums_size_pre = (Zlength (nums_l)))) (PreH12 : ((ops_size_pre + 1 ) = nums_size_pre)) (PreH13 : (0 <= lo_pre)) (PreH14 : (lo_pre < hi_pre)) (PreH15 : (hi_pre < nums_size_pre)) (PreH16 : (eval_range_safe_160 ops_l nums_l lo_pre hi_pre )) ,
   (IntArray.full ops_pre ops_size_pre ops_l )
   **  (IntArray.full nums_pre nums_size_pre nums_l )
 |--
-  (“ (lo_pre <= (i + 1 )) ” 
-  &&  “ ((i + 1 ) <= hi_pre) ” 
-  &&  “ (i = (find_muldiv_prefix_160 (ops_l) (lo_pre) ((i + 1 )))) ” 
-  &&  “ (i = (-1)) ” 
-  &&  “ ((find_addsub_prefix_160 (ops_l) (lo_pre) (hi_pre)) = (-1)) ” 
-  &&  “ (ops_size_pre = (Zlength (ops_l))) ” 
-  &&  “ (nums_size_pre = (Zlength (nums_l))) ” 
-  &&  “ ((ops_size_pre + 1 ) = nums_size_pre) ” 
-  &&  “ (0 <= lo_pre) ” 
-  &&  “ (lo_pre < hi_pre) ” 
-  &&  “ (hi_pre < nums_size_pre) ” 
-  &&  “ (eval_range_safe_160 ops_l nums_l lo_pre hi_pre ) ”
-  &&  (IntArray.full ops_pre ops_size_pre ops_l )
-  **  (IntArray.full nums_pre nums_size_pre nums_l ))
-  ||
-  (“ (lo_pre <= (i + 1 )) ” 
+  “ (lo_pre <= (i + 1 )) ” 
   &&  “ ((i + 1 ) <= hi_pre) ” 
   &&  “ (i = (find_muldiv_prefix_160 (ops_l) (lo_pre) ((i + 1 )))) ” 
   &&  “ (lo_pre <= i) ” 
@@ -2196,15 +2146,28 @@ forall (hi_pre: Z) (lo_pre: Z) (nums_size_pre: Z) (nums_pre: Z) (ops_size_pre: Z
   &&  “ (hi_pre < nums_size_pre) ” 
   &&  “ (eval_range_safe_160 ops_l nums_l lo_pre hi_pre ) ”
   &&  (IntArray.full ops_pre ops_size_pre ops_l )
-  **  (IntArray.full nums_pre nums_size_pre nums_l ))
+  **  (IntArray.full nums_pre nums_size_pre nums_l )
+) \/
+(
+forall (hi_pre: Z) (lo_pre: Z) (nums_size_pre: Z) (ops_size_pre: Z) (nums_l: (@list Z)) (ops_l: (@list Z)) (idx: Z) (i: Z) (PreH1 : ((Znth i ops_l 0) = 3)) (PreH2 : ((Znth i ops_l 0) <> 2)) (PreH3 : (i < hi_pre)) (PreH4 : (lo_pre <= i)) (PreH5 : (i <= hi_pre)) (PreH6 : (idx = (find_muldiv_prefix_160 (ops_l) (lo_pre) (i)))) (PreH7 : (lo_pre <= idx)) (PreH8 : (idx < i)) (PreH9 : ((find_addsub_prefix_160 (ops_l) (lo_pre) (hi_pre)) = (-1))) (PreH10 : (ops_size_pre = (Zlength (ops_l)))) (PreH11 : (nums_size_pre = (Zlength (nums_l)))) (PreH12 : ((ops_size_pre + 1 ) = nums_size_pre)) (PreH13 : (0 <= lo_pre)) (PreH14 : (lo_pre < hi_pre)) (PreH15 : (hi_pre < nums_size_pre)) (PreH16 : (eval_range_safe_160 ops_l nums_l lo_pre hi_pre )) ,
+  TT && emp 
+|--
+  “ (i = (find_muldiv_prefix_160 (ops_l) (lo_pre) ((i + 1 )))) ”
+  &&  emp
+).
+
+Definition eval_range_entail_wit_5_4_split_goal_1 := 
+forall (hi_pre: Z) (lo_pre: Z) (nums_size_pre: Z) (ops_size_pre: Z) (nums_l: (@list Z)) (ops_l: (@list Z)) (idx: Z) (i: Z) (PreH1 : ((Znth i ops_l 0) = 3)) (PreH2 : ((Znth i ops_l 0) <> 2)) (PreH3 : (i < hi_pre)) (PreH4 : (lo_pre <= i)) (PreH5 : (i <= hi_pre)) (PreH6 : (idx = (find_muldiv_prefix_160 (ops_l) (lo_pre) (i)))) (PreH7 : (lo_pre <= idx)) (PreH8 : (idx < i)) (PreH9 : ((find_addsub_prefix_160 (ops_l) (lo_pre) (hi_pre)) = (-1))) (PreH10 : (ops_size_pre = (Zlength (ops_l)))) (PreH11 : (nums_size_pre = (Zlength (nums_l)))) (PreH12 : ((ops_size_pre + 1 ) = nums_size_pre)) (PreH13 : (0 <= lo_pre)) (PreH14 : (lo_pre < hi_pre)) (PreH15 : (hi_pre < nums_size_pre)) (PreH16 : (eval_range_safe_160 ops_l nums_l lo_pre hi_pre )) ,
+  (i = (find_muldiv_prefix_160 (ops_l) (lo_pre) ((i + 1 ))))
 .
 
 Definition eval_range_entail_wit_5_5 := 
+(
 forall (hi_pre: Z) (lo_pre: Z) (nums_size_pre: Z) (nums_pre: Z) (ops_size_pre: Z) (ops_pre: Z) (nums_l: (@list Z)) (ops_l: (@list Z)) (idx: Z) (i: Z) (PreH1 : ((Znth i ops_l 0) <> 3)) (PreH2 : ((Znth i ops_l 0) <> 2)) (PreH3 : (i < hi_pre)) (PreH4 : (lo_pre <= i)) (PreH5 : (i <= hi_pre)) (PreH6 : (idx = (find_muldiv_prefix_160 (ops_l) (lo_pre) (i)))) (PreH7 : (idx = (-1))) (PreH8 : ((find_addsub_prefix_160 (ops_l) (lo_pre) (hi_pre)) = (-1))) (PreH9 : (ops_size_pre = (Zlength (ops_l)))) (PreH10 : (nums_size_pre = (Zlength (nums_l)))) (PreH11 : ((ops_size_pre + 1 ) = nums_size_pre)) (PreH12 : (0 <= lo_pre)) (PreH13 : (lo_pre < hi_pre)) (PreH14 : (hi_pre < nums_size_pre)) (PreH15 : (eval_range_safe_160 ops_l nums_l lo_pre hi_pre )) ,
   (IntArray.full ops_pre ops_size_pre ops_l )
   **  (IntArray.full nums_pre nums_size_pre nums_l )
 |--
-  (“ (lo_pre <= (i + 1 )) ” 
+  “ (lo_pre <= (i + 1 )) ” 
   &&  “ ((i + 1 ) <= hi_pre) ” 
   &&  “ (idx = (find_muldiv_prefix_160 (ops_l) (lo_pre) ((i + 1 )))) ” 
   &&  “ (idx = (-1)) ” 
@@ -2217,46 +2180,28 @@ forall (hi_pre: Z) (lo_pre: Z) (nums_size_pre: Z) (nums_pre: Z) (ops_size_pre: Z
   &&  “ (hi_pre < nums_size_pre) ” 
   &&  “ (eval_range_safe_160 ops_l nums_l lo_pre hi_pre ) ”
   &&  (IntArray.full ops_pre ops_size_pre ops_l )
-  **  (IntArray.full nums_pre nums_size_pre nums_l ))
-  ||
-  (“ (lo_pre <= (i + 1 )) ” 
-  &&  “ ((i + 1 ) <= hi_pre) ” 
-  &&  “ (idx = (find_muldiv_prefix_160 (ops_l) (lo_pre) ((i + 1 )))) ” 
-  &&  “ (lo_pre <= idx) ” 
-  &&  “ (idx < (i + 1 )) ” 
-  &&  “ ((find_addsub_prefix_160 (ops_l) (lo_pre) (hi_pre)) = (-1)) ” 
-  &&  “ (ops_size_pre = (Zlength (ops_l))) ” 
-  &&  “ (nums_size_pre = (Zlength (nums_l))) ” 
-  &&  “ ((ops_size_pre + 1 ) = nums_size_pre) ” 
-  &&  “ (0 <= lo_pre) ” 
-  &&  “ (lo_pre < hi_pre) ” 
-  &&  “ (hi_pre < nums_size_pre) ” 
-  &&  “ (eval_range_safe_160 ops_l nums_l lo_pre hi_pre ) ”
-  &&  (IntArray.full ops_pre ops_size_pre ops_l )
-  **  (IntArray.full nums_pre nums_size_pre nums_l ))
+  **  (IntArray.full nums_pre nums_size_pre nums_l )
+) \/
+(
+forall (hi_pre: Z) (lo_pre: Z) (nums_size_pre: Z) (ops_size_pre: Z) (nums_l: (@list Z)) (ops_l: (@list Z)) (idx: Z) (i: Z) (PreH1 : ((Znth i ops_l 0) <> 3)) (PreH2 : ((Znth i ops_l 0) <> 2)) (PreH3 : (i < hi_pre)) (PreH4 : (lo_pre <= i)) (PreH5 : (i <= hi_pre)) (PreH6 : (idx = (find_muldiv_prefix_160 (ops_l) (lo_pre) (i)))) (PreH7 : (idx = (-1))) (PreH8 : ((find_addsub_prefix_160 (ops_l) (lo_pre) (hi_pre)) = (-1))) (PreH9 : (ops_size_pre = (Zlength (ops_l)))) (PreH10 : (nums_size_pre = (Zlength (nums_l)))) (PreH11 : ((ops_size_pre + 1 ) = nums_size_pre)) (PreH12 : (0 <= lo_pre)) (PreH13 : (lo_pre < hi_pre)) (PreH14 : (hi_pre < nums_size_pre)) (PreH15 : (eval_range_safe_160 ops_l nums_l lo_pre hi_pre )) ,
+  TT && emp 
+|--
+  “ ((-1) = (find_muldiv_prefix_160 (ops_l) (lo_pre) ((i + 1 )))) ”
+  &&  emp
+).
+
+Definition eval_range_entail_wit_5_5_split_goal_1 := 
+forall (hi_pre: Z) (lo_pre: Z) (nums_size_pre: Z) (ops_size_pre: Z) (nums_l: (@list Z)) (ops_l: (@list Z)) (idx: Z) (i: Z) (PreH1 : ((Znth i ops_l 0) <> 3)) (PreH2 : ((Znth i ops_l 0) <> 2)) (PreH3 : (i < hi_pre)) (PreH4 : (lo_pre <= i)) (PreH5 : (i <= hi_pre)) (PreH6 : (idx = (find_muldiv_prefix_160 (ops_l) (lo_pre) (i)))) (PreH7 : (idx = (-1))) (PreH8 : ((find_addsub_prefix_160 (ops_l) (lo_pre) (hi_pre)) = (-1))) (PreH9 : (ops_size_pre = (Zlength (ops_l)))) (PreH10 : (nums_size_pre = (Zlength (nums_l)))) (PreH11 : ((ops_size_pre + 1 ) = nums_size_pre)) (PreH12 : (0 <= lo_pre)) (PreH13 : (lo_pre < hi_pre)) (PreH14 : (hi_pre < nums_size_pre)) (PreH15 : (eval_range_safe_160 ops_l nums_l lo_pre hi_pre )) ,
+  ((-1) = (find_muldiv_prefix_160 (ops_l) (lo_pre) ((i + 1 ))))
 .
 
 Definition eval_range_entail_wit_5_6 := 
+(
 forall (hi_pre: Z) (lo_pre: Z) (nums_size_pre: Z) (nums_pre: Z) (ops_size_pre: Z) (ops_pre: Z) (nums_l: (@list Z)) (ops_l: (@list Z)) (idx: Z) (i: Z) (PreH1 : ((Znth i ops_l 0) <> 3)) (PreH2 : ((Znth i ops_l 0) <> 2)) (PreH3 : (i < hi_pre)) (PreH4 : (lo_pre <= i)) (PreH5 : (i <= hi_pre)) (PreH6 : (idx = (find_muldiv_prefix_160 (ops_l) (lo_pre) (i)))) (PreH7 : (lo_pre <= idx)) (PreH8 : (idx < i)) (PreH9 : ((find_addsub_prefix_160 (ops_l) (lo_pre) (hi_pre)) = (-1))) (PreH10 : (ops_size_pre = (Zlength (ops_l)))) (PreH11 : (nums_size_pre = (Zlength (nums_l)))) (PreH12 : ((ops_size_pre + 1 ) = nums_size_pre)) (PreH13 : (0 <= lo_pre)) (PreH14 : (lo_pre < hi_pre)) (PreH15 : (hi_pre < nums_size_pre)) (PreH16 : (eval_range_safe_160 ops_l nums_l lo_pre hi_pre )) ,
   (IntArray.full ops_pre ops_size_pre ops_l )
   **  (IntArray.full nums_pre nums_size_pre nums_l )
 |--
-  (“ (lo_pre <= (i + 1 )) ” 
-  &&  “ ((i + 1 ) <= hi_pre) ” 
-  &&  “ (idx = (find_muldiv_prefix_160 (ops_l) (lo_pre) ((i + 1 )))) ” 
-  &&  “ (idx = (-1)) ” 
-  &&  “ ((find_addsub_prefix_160 (ops_l) (lo_pre) (hi_pre)) = (-1)) ” 
-  &&  “ (ops_size_pre = (Zlength (ops_l))) ” 
-  &&  “ (nums_size_pre = (Zlength (nums_l))) ” 
-  &&  “ ((ops_size_pre + 1 ) = nums_size_pre) ” 
-  &&  “ (0 <= lo_pre) ” 
-  &&  “ (lo_pre < hi_pre) ” 
-  &&  “ (hi_pre < nums_size_pre) ” 
-  &&  “ (eval_range_safe_160 ops_l nums_l lo_pre hi_pre ) ”
-  &&  (IntArray.full ops_pre ops_size_pre ops_l )
-  **  (IntArray.full nums_pre nums_size_pre nums_l ))
-  ||
-  (“ (lo_pre <= (i + 1 )) ” 
+  “ (lo_pre <= (i + 1 )) ” 
   &&  “ ((i + 1 ) <= hi_pre) ” 
   &&  “ (idx = (find_muldiv_prefix_160 (ops_l) (lo_pre) ((i + 1 )))) ” 
   &&  “ (lo_pre <= idx) ” 
@@ -2270,7 +2215,19 @@ forall (hi_pre: Z) (lo_pre: Z) (nums_size_pre: Z) (nums_pre: Z) (ops_size_pre: Z
   &&  “ (hi_pre < nums_size_pre) ” 
   &&  “ (eval_range_safe_160 ops_l nums_l lo_pre hi_pre ) ”
   &&  (IntArray.full ops_pre ops_size_pre ops_l )
-  **  (IntArray.full nums_pre nums_size_pre nums_l ))
+  **  (IntArray.full nums_pre nums_size_pre nums_l )
+) \/
+(
+forall (hi_pre: Z) (lo_pre: Z) (nums_size_pre: Z) (ops_size_pre: Z) (nums_l: (@list Z)) (ops_l: (@list Z)) (idx: Z) (i: Z) (PreH1 : ((Znth i ops_l 0) <> 3)) (PreH2 : ((Znth i ops_l 0) <> 2)) (PreH3 : (i < hi_pre)) (PreH4 : (lo_pre <= i)) (PreH5 : (i <= hi_pre)) (PreH6 : (idx = (find_muldiv_prefix_160 (ops_l) (lo_pre) (i)))) (PreH7 : (lo_pre <= idx)) (PreH8 : (idx < i)) (PreH9 : ((find_addsub_prefix_160 (ops_l) (lo_pre) (hi_pre)) = (-1))) (PreH10 : (ops_size_pre = (Zlength (ops_l)))) (PreH11 : (nums_size_pre = (Zlength (nums_l)))) (PreH12 : ((ops_size_pre + 1 ) = nums_size_pre)) (PreH13 : (0 <= lo_pre)) (PreH14 : (lo_pre < hi_pre)) (PreH15 : (hi_pre < nums_size_pre)) (PreH16 : (eval_range_safe_160 ops_l nums_l lo_pre hi_pre )) ,
+  TT && emp 
+|--
+  “ (idx = (find_muldiv_prefix_160 (ops_l) (lo_pre) ((i + 1 )))) ”
+  &&  emp
+).
+
+Definition eval_range_entail_wit_5_6_split_goal_1 := 
+forall (hi_pre: Z) (lo_pre: Z) (nums_size_pre: Z) (ops_size_pre: Z) (nums_l: (@list Z)) (ops_l: (@list Z)) (idx: Z) (i: Z) (PreH1 : ((Znth i ops_l 0) <> 3)) (PreH2 : ((Znth i ops_l 0) <> 2)) (PreH3 : (i < hi_pre)) (PreH4 : (lo_pre <= i)) (PreH5 : (i <= hi_pre)) (PreH6 : (idx = (find_muldiv_prefix_160 (ops_l) (lo_pre) (i)))) (PreH7 : (lo_pre <= idx)) (PreH8 : (idx < i)) (PreH9 : ((find_addsub_prefix_160 (ops_l) (lo_pre) (hi_pre)) = (-1))) (PreH10 : (ops_size_pre = (Zlength (ops_l)))) (PreH11 : (nums_size_pre = (Zlength (nums_l)))) (PreH12 : ((ops_size_pre + 1 ) = nums_size_pre)) (PreH13 : (0 <= lo_pre)) (PreH14 : (lo_pre < hi_pre)) (PreH15 : (hi_pre < nums_size_pre)) (PreH16 : (eval_range_safe_160 ops_l nums_l lo_pre hi_pre )) ,
+  (idx = (find_muldiv_prefix_160 (ops_l) (lo_pre) ((i + 1 ))))
 .
 
 Definition eval_range_entail_wit_6 := 
@@ -2302,34 +2259,16 @@ forall (hi_pre: Z) (lo_pre: Z) (nums_size_pre: Z) (ops_size_pre: Z) (nums_l: (@l
 
 Definition eval_range_entail_wit_6_split_goal_1 := 
 forall (hi_pre: Z) (lo_pre: Z) (nums_size_pre: Z) (ops_size_pre: Z) (nums_l: (@list Z)) (ops_l: (@list Z)) (idx: Z) (i: Z) (PreH1 : (idx = (-1))) (PreH2 : (i >= hi_pre)) (PreH3 : (lo_pre <= i)) (PreH4 : (i <= hi_pre)) (PreH5 : (idx = (find_muldiv_prefix_160 (ops_l) (lo_pre) (i)))) (PreH6 : (idx = (-1))) (PreH7 : ((find_addsub_prefix_160 (ops_l) (lo_pre) (hi_pre)) = (-1))) (PreH8 : (ops_size_pre = (Zlength (ops_l)))) (PreH9 : (nums_size_pre = (Zlength (nums_l)))) (PreH10 : ((ops_size_pre + 1 ) = nums_size_pre)) (PreH11 : (0 <= lo_pre)) (PreH12 : (lo_pre < hi_pre)) (PreH13 : (hi_pre < nums_size_pre)) (PreH14 : (eval_range_safe_160 ops_l nums_l lo_pre hi_pre )) ,
-  TT && emp 
-|--
-  “ ((find_muldiv_prefix_160 (ops_l) (lo_pre) (hi_pre)) = (-1)) ”
+  ((find_muldiv_prefix_160 (ops_l) (lo_pre) (hi_pre)) = (-1))
 .
 
 Definition eval_range_entail_wit_7 := 
+(
 forall (hi_pre: Z) (lo_pre: Z) (nums_size_pre: Z) (nums_pre: Z) (ops_size_pre: Z) (ops_pre: Z) (nums_l: (@list Z)) (ops_l: (@list Z)) (idx: Z) (PreH1 : (idx = (-1))) (PreH2 : ((find_addsub_prefix_160 (ops_l) (lo_pre) (hi_pre)) = (-1))) (PreH3 : ((find_muldiv_prefix_160 (ops_l) (lo_pre) (hi_pre)) = (-1))) (PreH4 : (ops_size_pre = (Zlength (ops_l)))) (PreH5 : (nums_size_pre = (Zlength (nums_l)))) (PreH6 : ((ops_size_pre + 1 ) = nums_size_pre)) (PreH7 : (0 <= lo_pre)) (PreH8 : (lo_pre < hi_pre)) (PreH9 : (hi_pre < nums_size_pre)) (PreH10 : (eval_range_safe_160 ops_l nums_l lo_pre hi_pre )) ,
   (IntArray.full ops_pre ops_size_pre ops_l )
   **  (IntArray.full nums_pre nums_size_pre nums_l )
 |--
-  (“ (lo_pre <= lo_pre) ” 
-  &&  “ (lo_pre <= hi_pre) ” 
-  &&  “ ((-1) = (find_pow_left_prefix_160 (ops_l) (lo_pre) (lo_pre))) ” 
-  &&  “ (lo_pre <= (-1)) ” 
-  &&  “ ((-1) < lo_pre) ” 
-  &&  “ ((find_addsub_prefix_160 (ops_l) (lo_pre) (hi_pre)) = (-1)) ” 
-  &&  “ ((find_muldiv_prefix_160 (ops_l) (lo_pre) (hi_pre)) = (-1)) ” 
-  &&  “ (ops_size_pre = (Zlength (ops_l))) ” 
-  &&  “ (nums_size_pre = (Zlength (nums_l))) ” 
-  &&  “ ((ops_size_pre + 1 ) = nums_size_pre) ” 
-  &&  “ (0 <= lo_pre) ” 
-  &&  “ (lo_pre < hi_pre) ” 
-  &&  “ (hi_pre < nums_size_pre) ” 
-  &&  “ (eval_range_safe_160 ops_l nums_l lo_pre hi_pre ) ”
-  &&  (IntArray.full ops_pre ops_size_pre ops_l )
-  **  (IntArray.full nums_pre nums_size_pre nums_l ))
-  ||
-  (“ (lo_pre <= lo_pre) ” 
+  “ (lo_pre <= lo_pre) ” 
   &&  “ (lo_pre <= hi_pre) ” 
   &&  “ ((-1) = (find_pow_left_prefix_160 (ops_l) (lo_pre) (lo_pre))) ” 
   &&  “ ((-1) = (-1)) ” 
@@ -2343,15 +2282,28 @@ forall (hi_pre: Z) (lo_pre: Z) (nums_size_pre: Z) (nums_pre: Z) (ops_size_pre: Z
   &&  “ (hi_pre < nums_size_pre) ” 
   &&  “ (eval_range_safe_160 ops_l nums_l lo_pre hi_pre ) ”
   &&  (IntArray.full ops_pre ops_size_pre ops_l )
-  **  (IntArray.full nums_pre nums_size_pre nums_l ))
+  **  (IntArray.full nums_pre nums_size_pre nums_l )
+) \/
+(
+forall (hi_pre: Z) (lo_pre: Z) (nums_size_pre: Z) (ops_size_pre: Z) (nums_l: (@list Z)) (ops_l: (@list Z)) (idx: Z) (PreH1 : (idx = (-1))) (PreH2 : ((find_addsub_prefix_160 (ops_l) (lo_pre) (hi_pre)) = (-1))) (PreH3 : ((find_muldiv_prefix_160 (ops_l) (lo_pre) (hi_pre)) = (-1))) (PreH4 : (ops_size_pre = (Zlength (ops_l)))) (PreH5 : (nums_size_pre = (Zlength (nums_l)))) (PreH6 : ((ops_size_pre + 1 ) = nums_size_pre)) (PreH7 : (0 <= lo_pre)) (PreH8 : (lo_pre < hi_pre)) (PreH9 : (hi_pre < nums_size_pre)) (PreH10 : (eval_range_safe_160 ops_l nums_l lo_pre hi_pre )) ,
+  TT && emp 
+|--
+  “ ((-1) = (find_pow_left_prefix_160 (ops_l) (lo_pre) (lo_pre))) ”
+  &&  emp
+).
+
+Definition eval_range_entail_wit_7_split_goal_1 := 
+forall (hi_pre: Z) (lo_pre: Z) (nums_size_pre: Z) (ops_size_pre: Z) (nums_l: (@list Z)) (ops_l: (@list Z)) (idx: Z) (PreH1 : (idx = (-1))) (PreH2 : ((find_addsub_prefix_160 (ops_l) (lo_pre) (hi_pre)) = (-1))) (PreH3 : ((find_muldiv_prefix_160 (ops_l) (lo_pre) (hi_pre)) = (-1))) (PreH4 : (ops_size_pre = (Zlength (ops_l)))) (PreH5 : (nums_size_pre = (Zlength (nums_l)))) (PreH6 : ((ops_size_pre + 1 ) = nums_size_pre)) (PreH7 : (0 <= lo_pre)) (PreH8 : (lo_pre < hi_pre)) (PreH9 : (hi_pre < nums_size_pre)) (PreH10 : (eval_range_safe_160 ops_l nums_l lo_pre hi_pre )) ,
+  ((-1) = (find_pow_left_prefix_160 (ops_l) (lo_pre) (lo_pre)))
 .
 
 Definition eval_range_entail_wit_8_1 := 
+(
 forall (hi_pre: Z) (lo_pre: Z) (nums_size_pre: Z) (nums_pre: Z) (ops_size_pre: Z) (ops_pre: Z) (nums_l: (@list Z)) (ops_l: (@list Z)) (idx: Z) (i: Z) (PreH1 : ((Znth i ops_l 0) = 4)) (PreH2 : (idx = (-1))) (PreH3 : (i < hi_pre)) (PreH4 : (lo_pre <= i)) (PreH5 : (i <= hi_pre)) (PreH6 : (idx = (find_pow_left_prefix_160 (ops_l) (lo_pre) (i)))) (PreH7 : (idx = (-1))) (PreH8 : ((find_addsub_prefix_160 (ops_l) (lo_pre) (hi_pre)) = (-1))) (PreH9 : ((find_muldiv_prefix_160 (ops_l) (lo_pre) (hi_pre)) = (-1))) (PreH10 : (ops_size_pre = (Zlength (ops_l)))) (PreH11 : (nums_size_pre = (Zlength (nums_l)))) (PreH12 : ((ops_size_pre + 1 ) = nums_size_pre)) (PreH13 : (0 <= lo_pre)) (PreH14 : (lo_pre < hi_pre)) (PreH15 : (hi_pre < nums_size_pre)) (PreH16 : (eval_range_safe_160 ops_l nums_l lo_pre hi_pre )) ,
   (IntArray.full ops_pre ops_size_pre ops_l )
   **  (IntArray.full nums_pre nums_size_pre nums_l )
 |--
-  (“ (lo_pre <= (i + 1 )) ” 
+  “ (lo_pre <= (i + 1 )) ” 
   &&  “ ((i + 1 ) <= hi_pre) ” 
   &&  “ (i = (find_pow_left_prefix_160 (ops_l) (lo_pre) ((i + 1 )))) ” 
   &&  “ (lo_pre <= i) ” 
@@ -2366,31 +2318,28 @@ forall (hi_pre: Z) (lo_pre: Z) (nums_size_pre: Z) (nums_pre: Z) (ops_size_pre: Z
   &&  “ (hi_pre < nums_size_pre) ” 
   &&  “ (eval_range_safe_160 ops_l nums_l lo_pre hi_pre ) ”
   &&  (IntArray.full ops_pre ops_size_pre ops_l )
-  **  (IntArray.full nums_pre nums_size_pre nums_l ))
-  ||
-  (“ (lo_pre <= (i + 1 )) ” 
-  &&  “ ((i + 1 ) <= hi_pre) ” 
-  &&  “ (i = (find_pow_left_prefix_160 (ops_l) (lo_pre) ((i + 1 )))) ” 
-  &&  “ (i = (-1)) ” 
-  &&  “ ((find_addsub_prefix_160 (ops_l) (lo_pre) (hi_pre)) = (-1)) ” 
-  &&  “ ((find_muldiv_prefix_160 (ops_l) (lo_pre) (hi_pre)) = (-1)) ” 
-  &&  “ (ops_size_pre = (Zlength (ops_l))) ” 
-  &&  “ (nums_size_pre = (Zlength (nums_l))) ” 
-  &&  “ ((ops_size_pre + 1 ) = nums_size_pre) ” 
-  &&  “ (0 <= lo_pre) ” 
-  &&  “ (lo_pre < hi_pre) ” 
-  &&  “ (hi_pre < nums_size_pre) ” 
-  &&  “ (eval_range_safe_160 ops_l nums_l lo_pre hi_pre ) ”
-  &&  (IntArray.full ops_pre ops_size_pre ops_l )
-  **  (IntArray.full nums_pre nums_size_pre nums_l ))
+  **  (IntArray.full nums_pre nums_size_pre nums_l )
+) \/
+(
+forall (hi_pre: Z) (lo_pre: Z) (nums_size_pre: Z) (ops_size_pre: Z) (nums_l: (@list Z)) (ops_l: (@list Z)) (idx: Z) (i: Z) (PreH1 : ((Znth i ops_l 0) = 4)) (PreH2 : (idx = (-1))) (PreH3 : (i < hi_pre)) (PreH4 : (lo_pre <= i)) (PreH5 : (i <= hi_pre)) (PreH6 : (idx = (find_pow_left_prefix_160 (ops_l) (lo_pre) (i)))) (PreH7 : (idx = (-1))) (PreH8 : ((find_addsub_prefix_160 (ops_l) (lo_pre) (hi_pre)) = (-1))) (PreH9 : ((find_muldiv_prefix_160 (ops_l) (lo_pre) (hi_pre)) = (-1))) (PreH10 : (ops_size_pre = (Zlength (ops_l)))) (PreH11 : (nums_size_pre = (Zlength (nums_l)))) (PreH12 : ((ops_size_pre + 1 ) = nums_size_pre)) (PreH13 : (0 <= lo_pre)) (PreH14 : (lo_pre < hi_pre)) (PreH15 : (hi_pre < nums_size_pre)) (PreH16 : (eval_range_safe_160 ops_l nums_l lo_pre hi_pre )) ,
+  TT && emp 
+|--
+  “ (i = (find_pow_left_prefix_160 (ops_l) (lo_pre) ((i + 1 )))) ”
+  &&  emp
+).
+
+Definition eval_range_entail_wit_8_1_split_goal_1 := 
+forall (hi_pre: Z) (lo_pre: Z) (nums_size_pre: Z) (ops_size_pre: Z) (nums_l: (@list Z)) (ops_l: (@list Z)) (idx: Z) (i: Z) (PreH1 : ((Znth i ops_l 0) = 4)) (PreH2 : (idx = (-1))) (PreH3 : (i < hi_pre)) (PreH4 : (lo_pre <= i)) (PreH5 : (i <= hi_pre)) (PreH6 : (idx = (find_pow_left_prefix_160 (ops_l) (lo_pre) (i)))) (PreH7 : (idx = (-1))) (PreH8 : ((find_addsub_prefix_160 (ops_l) (lo_pre) (hi_pre)) = (-1))) (PreH9 : ((find_muldiv_prefix_160 (ops_l) (lo_pre) (hi_pre)) = (-1))) (PreH10 : (ops_size_pre = (Zlength (ops_l)))) (PreH11 : (nums_size_pre = (Zlength (nums_l)))) (PreH12 : ((ops_size_pre + 1 ) = nums_size_pre)) (PreH13 : (0 <= lo_pre)) (PreH14 : (lo_pre < hi_pre)) (PreH15 : (hi_pre < nums_size_pre)) (PreH16 : (eval_range_safe_160 ops_l nums_l lo_pre hi_pre )) ,
+  (i = (find_pow_left_prefix_160 (ops_l) (lo_pre) ((i + 1 ))))
 .
 
 Definition eval_range_entail_wit_8_2 := 
+(
 forall (hi_pre: Z) (lo_pre: Z) (nums_size_pre: Z) (nums_pre: Z) (ops_size_pre: Z) (ops_pre: Z) (nums_l: (@list Z)) (ops_l: (@list Z)) (idx: Z) (i: Z) (PreH1 : (idx <> (-1))) (PreH2 : (i < hi_pre)) (PreH3 : (lo_pre <= i)) (PreH4 : (i <= hi_pre)) (PreH5 : (idx = (find_pow_left_prefix_160 (ops_l) (lo_pre) (i)))) (PreH6 : (lo_pre <= idx)) (PreH7 : (idx < i)) (PreH8 : ((find_addsub_prefix_160 (ops_l) (lo_pre) (hi_pre)) = (-1))) (PreH9 : ((find_muldiv_prefix_160 (ops_l) (lo_pre) (hi_pre)) = (-1))) (PreH10 : (ops_size_pre = (Zlength (ops_l)))) (PreH11 : (nums_size_pre = (Zlength (nums_l)))) (PreH12 : ((ops_size_pre + 1 ) = nums_size_pre)) (PreH13 : (0 <= lo_pre)) (PreH14 : (lo_pre < hi_pre)) (PreH15 : (hi_pre < nums_size_pre)) (PreH16 : (eval_range_safe_160 ops_l nums_l lo_pre hi_pre )) ,
   (IntArray.full ops_pre ops_size_pre ops_l )
   **  (IntArray.full nums_pre nums_size_pre nums_l )
 |--
-  (“ (lo_pre <= (i + 1 )) ” 
+  “ (lo_pre <= (i + 1 )) ” 
   &&  “ ((i + 1 ) <= hi_pre) ” 
   &&  “ (idx = (find_pow_left_prefix_160 (ops_l) (lo_pre) ((i + 1 )))) ” 
   &&  “ (lo_pre <= idx) ” 
@@ -2405,48 +2354,28 @@ forall (hi_pre: Z) (lo_pre: Z) (nums_size_pre: Z) (nums_pre: Z) (ops_size_pre: Z
   &&  “ (hi_pre < nums_size_pre) ” 
   &&  “ (eval_range_safe_160 ops_l nums_l lo_pre hi_pre ) ”
   &&  (IntArray.full ops_pre ops_size_pre ops_l )
-  **  (IntArray.full nums_pre nums_size_pre nums_l ))
-  ||
-  (“ (lo_pre <= (i + 1 )) ” 
-  &&  “ ((i + 1 ) <= hi_pre) ” 
-  &&  “ (idx = (find_pow_left_prefix_160 (ops_l) (lo_pre) ((i + 1 )))) ” 
-  &&  “ (idx = (-1)) ” 
-  &&  “ ((find_addsub_prefix_160 (ops_l) (lo_pre) (hi_pre)) = (-1)) ” 
-  &&  “ ((find_muldiv_prefix_160 (ops_l) (lo_pre) (hi_pre)) = (-1)) ” 
-  &&  “ (ops_size_pre = (Zlength (ops_l))) ” 
-  &&  “ (nums_size_pre = (Zlength (nums_l))) ” 
-  &&  “ ((ops_size_pre + 1 ) = nums_size_pre) ” 
-  &&  “ (0 <= lo_pre) ” 
-  &&  “ (lo_pre < hi_pre) ” 
-  &&  “ (hi_pre < nums_size_pre) ” 
-  &&  “ (eval_range_safe_160 ops_l nums_l lo_pre hi_pre ) ”
-  &&  (IntArray.full ops_pre ops_size_pre ops_l )
-  **  (IntArray.full nums_pre nums_size_pre nums_l ))
+  **  (IntArray.full nums_pre nums_size_pre nums_l )
+) \/
+(
+forall (hi_pre: Z) (lo_pre: Z) (nums_size_pre: Z) (ops_size_pre: Z) (nums_l: (@list Z)) (ops_l: (@list Z)) (idx: Z) (i: Z) (PreH1 : (idx <> (-1))) (PreH2 : (i < hi_pre)) (PreH3 : (lo_pre <= i)) (PreH4 : (i <= hi_pre)) (PreH5 : (idx = (find_pow_left_prefix_160 (ops_l) (lo_pre) (i)))) (PreH6 : (lo_pre <= idx)) (PreH7 : (idx < i)) (PreH8 : ((find_addsub_prefix_160 (ops_l) (lo_pre) (hi_pre)) = (-1))) (PreH9 : ((find_muldiv_prefix_160 (ops_l) (lo_pre) (hi_pre)) = (-1))) (PreH10 : (ops_size_pre = (Zlength (ops_l)))) (PreH11 : (nums_size_pre = (Zlength (nums_l)))) (PreH12 : ((ops_size_pre + 1 ) = nums_size_pre)) (PreH13 : (0 <= lo_pre)) (PreH14 : (lo_pre < hi_pre)) (PreH15 : (hi_pre < nums_size_pre)) (PreH16 : (eval_range_safe_160 ops_l nums_l lo_pre hi_pre )) ,
+  TT && emp 
+|--
+  “ (idx = (find_pow_left_prefix_160 (ops_l) (lo_pre) ((i + 1 )))) ”
+  &&  emp
+).
+
+Definition eval_range_entail_wit_8_2_split_goal_1 := 
+forall (hi_pre: Z) (lo_pre: Z) (nums_size_pre: Z) (ops_size_pre: Z) (nums_l: (@list Z)) (ops_l: (@list Z)) (idx: Z) (i: Z) (PreH1 : (idx <> (-1))) (PreH2 : (i < hi_pre)) (PreH3 : (lo_pre <= i)) (PreH4 : (i <= hi_pre)) (PreH5 : (idx = (find_pow_left_prefix_160 (ops_l) (lo_pre) (i)))) (PreH6 : (lo_pre <= idx)) (PreH7 : (idx < i)) (PreH8 : ((find_addsub_prefix_160 (ops_l) (lo_pre) (hi_pre)) = (-1))) (PreH9 : ((find_muldiv_prefix_160 (ops_l) (lo_pre) (hi_pre)) = (-1))) (PreH10 : (ops_size_pre = (Zlength (ops_l)))) (PreH11 : (nums_size_pre = (Zlength (nums_l)))) (PreH12 : ((ops_size_pre + 1 ) = nums_size_pre)) (PreH13 : (0 <= lo_pre)) (PreH14 : (lo_pre < hi_pre)) (PreH15 : (hi_pre < nums_size_pre)) (PreH16 : (eval_range_safe_160 ops_l nums_l lo_pre hi_pre )) ,
+  (idx = (find_pow_left_prefix_160 (ops_l) (lo_pre) ((i + 1 ))))
 .
 
 Definition eval_range_entail_wit_8_3 := 
+(
 forall (hi_pre: Z) (lo_pre: Z) (nums_size_pre: Z) (nums_pre: Z) (ops_size_pre: Z) (ops_pre: Z) (nums_l: (@list Z)) (ops_l: (@list Z)) (idx: Z) (i: Z) (PreH1 : ((Znth i ops_l 0) <> 4)) (PreH2 : (idx = (-1))) (PreH3 : (i < hi_pre)) (PreH4 : (lo_pre <= i)) (PreH5 : (i <= hi_pre)) (PreH6 : (idx = (find_pow_left_prefix_160 (ops_l) (lo_pre) (i)))) (PreH7 : (idx = (-1))) (PreH8 : ((find_addsub_prefix_160 (ops_l) (lo_pre) (hi_pre)) = (-1))) (PreH9 : ((find_muldiv_prefix_160 (ops_l) (lo_pre) (hi_pre)) = (-1))) (PreH10 : (ops_size_pre = (Zlength (ops_l)))) (PreH11 : (nums_size_pre = (Zlength (nums_l)))) (PreH12 : ((ops_size_pre + 1 ) = nums_size_pre)) (PreH13 : (0 <= lo_pre)) (PreH14 : (lo_pre < hi_pre)) (PreH15 : (hi_pre < nums_size_pre)) (PreH16 : (eval_range_safe_160 ops_l nums_l lo_pre hi_pre )) ,
   (IntArray.full ops_pre ops_size_pre ops_l )
   **  (IntArray.full nums_pre nums_size_pre nums_l )
 |--
-  (“ (lo_pre <= (i + 1 )) ” 
-  &&  “ ((i + 1 ) <= hi_pre) ” 
-  &&  “ (idx = (find_pow_left_prefix_160 (ops_l) (lo_pre) ((i + 1 )))) ” 
-  &&  “ (lo_pre <= idx) ” 
-  &&  “ (idx < (i + 1 )) ” 
-  &&  “ ((find_addsub_prefix_160 (ops_l) (lo_pre) (hi_pre)) = (-1)) ” 
-  &&  “ ((find_muldiv_prefix_160 (ops_l) (lo_pre) (hi_pre)) = (-1)) ” 
-  &&  “ (ops_size_pre = (Zlength (ops_l))) ” 
-  &&  “ (nums_size_pre = (Zlength (nums_l))) ” 
-  &&  “ ((ops_size_pre + 1 ) = nums_size_pre) ” 
-  &&  “ (0 <= lo_pre) ” 
-  &&  “ (lo_pre < hi_pre) ” 
-  &&  “ (hi_pre < nums_size_pre) ” 
-  &&  “ (eval_range_safe_160 ops_l nums_l lo_pre hi_pre ) ”
-  &&  (IntArray.full ops_pre ops_size_pre ops_l )
-  **  (IntArray.full nums_pre nums_size_pre nums_l ))
-  ||
-  (“ (lo_pre <= (i + 1 )) ” 
+  “ (lo_pre <= (i + 1 )) ” 
   &&  “ ((i + 1 ) <= hi_pre) ” 
   &&  “ (idx = (find_pow_left_prefix_160 (ops_l) (lo_pre) ((i + 1 )))) ” 
   &&  “ (idx = (-1)) ” 
@@ -2460,7 +2389,19 @@ forall (hi_pre: Z) (lo_pre: Z) (nums_size_pre: Z) (nums_pre: Z) (ops_size_pre: Z
   &&  “ (hi_pre < nums_size_pre) ” 
   &&  “ (eval_range_safe_160 ops_l nums_l lo_pre hi_pre ) ”
   &&  (IntArray.full ops_pre ops_size_pre ops_l )
-  **  (IntArray.full nums_pre nums_size_pre nums_l ))
+  **  (IntArray.full nums_pre nums_size_pre nums_l )
+) \/
+(
+forall (hi_pre: Z) (lo_pre: Z) (nums_size_pre: Z) (ops_size_pre: Z) (nums_l: (@list Z)) (ops_l: (@list Z)) (idx: Z) (i: Z) (PreH1 : ((Znth i ops_l 0) <> 4)) (PreH2 : (idx = (-1))) (PreH3 : (i < hi_pre)) (PreH4 : (lo_pre <= i)) (PreH5 : (i <= hi_pre)) (PreH6 : (idx = (find_pow_left_prefix_160 (ops_l) (lo_pre) (i)))) (PreH7 : (idx = (-1))) (PreH8 : ((find_addsub_prefix_160 (ops_l) (lo_pre) (hi_pre)) = (-1))) (PreH9 : ((find_muldiv_prefix_160 (ops_l) (lo_pre) (hi_pre)) = (-1))) (PreH10 : (ops_size_pre = (Zlength (ops_l)))) (PreH11 : (nums_size_pre = (Zlength (nums_l)))) (PreH12 : ((ops_size_pre + 1 ) = nums_size_pre)) (PreH13 : (0 <= lo_pre)) (PreH14 : (lo_pre < hi_pre)) (PreH15 : (hi_pre < nums_size_pre)) (PreH16 : (eval_range_safe_160 ops_l nums_l lo_pre hi_pre )) ,
+  TT && emp 
+|--
+  “ ((-1) = (find_pow_left_prefix_160 (ops_l) (lo_pre) ((i + 1 )))) ”
+  &&  emp
+).
+
+Definition eval_range_entail_wit_8_3_split_goal_1 := 
+forall (hi_pre: Z) (lo_pre: Z) (nums_size_pre: Z) (ops_size_pre: Z) (nums_l: (@list Z)) (ops_l: (@list Z)) (idx: Z) (i: Z) (PreH1 : ((Znth i ops_l 0) <> 4)) (PreH2 : (idx = (-1))) (PreH3 : (i < hi_pre)) (PreH4 : (lo_pre <= i)) (PreH5 : (i <= hi_pre)) (PreH6 : (idx = (find_pow_left_prefix_160 (ops_l) (lo_pre) (i)))) (PreH7 : (idx = (-1))) (PreH8 : ((find_addsub_prefix_160 (ops_l) (lo_pre) (hi_pre)) = (-1))) (PreH9 : ((find_muldiv_prefix_160 (ops_l) (lo_pre) (hi_pre)) = (-1))) (PreH10 : (ops_size_pre = (Zlength (ops_l)))) (PreH11 : (nums_size_pre = (Zlength (nums_l)))) (PreH12 : ((ops_size_pre + 1 ) = nums_size_pre)) (PreH13 : (0 <= lo_pre)) (PreH14 : (lo_pre < hi_pre)) (PreH15 : (hi_pre < nums_size_pre)) (PreH16 : (eval_range_safe_160 ops_l nums_l lo_pre hi_pre )) ,
+  ((-1) = (find_pow_left_prefix_160 (ops_l) (lo_pre) ((i + 1 ))))
 .
 
 Definition eval_range_return_wit_1 := 
@@ -2483,9 +2424,7 @@ forall (hi_pre: Z) (lo_pre: Z) (nums_size_pre: Z) (ops_size_pre: Z) (nums_l: (@l
 
 Definition eval_range_return_wit_1_split_goal_1 := 
 forall (hi_pre: Z) (lo_pre: Z) (nums_size_pre: Z) (ops_size_pre: Z) (nums_l: (@list Z)) (ops_l: (@list Z)) (idx: Z) (i: Z) (PreH1 : (idx = (-1))) (PreH2 : (i >= hi_pre)) (PreH3 : (lo_pre <= i)) (PreH4 : (i <= hi_pre)) (PreH5 : (idx = (find_pow_left_prefix_160 (ops_l) (lo_pre) (i)))) (PreH6 : (idx = (-1))) (PreH7 : ((find_addsub_prefix_160 (ops_l) (lo_pre) (hi_pre)) = (-1))) (PreH8 : ((find_muldiv_prefix_160 (ops_l) (lo_pre) (hi_pre)) = (-1))) (PreH9 : (ops_size_pre = (Zlength (ops_l)))) (PreH10 : (nums_size_pre = (Zlength (nums_l)))) (PreH11 : ((ops_size_pre + 1 ) = nums_size_pre)) (PreH12 : (0 <= lo_pre)) (PreH13 : (lo_pre < hi_pre)) (PreH14 : (hi_pre < nums_size_pre)) (PreH15 : (eval_range_safe_160 ops_l nums_l lo_pre hi_pre )) ,
-  TT && emp 
-|--
-  “ (0 = (eval_range_160 (ops_l) (nums_l) (lo_pre) (hi_pre))) ”
+  (0 = (eval_range_160 (ops_l) (nums_l) (lo_pre) (hi_pre)))
 .
 
 Definition eval_range_return_wit_2 := 
@@ -2508,9 +2447,7 @@ forall (hi_pre: Z) (lo_pre: Z) (nums_size_pre: Z) (ops_size_pre: Z) (nums_l: (@l
 
 Definition eval_range_return_wit_2_split_goal_1 := 
 forall (hi_pre: Z) (lo_pre: Z) (nums_size_pre: Z) (ops_size_pre: Z) (nums_l: (@list Z)) (ops_l: (@list Z)) (idx: Z) (i: Z) (retval_2: Z) (retval_3: Z) (retval: Z) (PreH1 : (retval = (Zpow_160 (retval_2) (retval_3)))) (PreH2 : (retval_3 = (eval_range_160 (ops_l) (nums_l) ((idx + 1 )) (hi_pre)))) (PreH3 : (retval_2 = (eval_range_160 (ops_l) (nums_l) (lo_pre) (idx)))) (PreH4 : (idx <> (-1))) (PreH5 : (i >= hi_pre)) (PreH6 : (lo_pre <= i)) (PreH7 : (i <= hi_pre)) (PreH8 : (idx = (find_pow_left_prefix_160 (ops_l) (lo_pre) (i)))) (PreH9 : (lo_pre <= idx)) (PreH10 : (idx < i)) (PreH11 : ((find_addsub_prefix_160 (ops_l) (lo_pre) (hi_pre)) = (-1))) (PreH12 : ((find_muldiv_prefix_160 (ops_l) (lo_pre) (hi_pre)) = (-1))) (PreH13 : (ops_size_pre = (Zlength (ops_l)))) (PreH14 : (nums_size_pre = (Zlength (nums_l)))) (PreH15 : ((ops_size_pre + 1 ) = nums_size_pre)) (PreH16 : (0 <= lo_pre)) (PreH17 : (lo_pre < hi_pre)) (PreH18 : (hi_pre < nums_size_pre)) (PreH19 : (eval_range_safe_160 ops_l nums_l lo_pre hi_pre )) ,
-  TT && emp 
-|--
-  “ (retval = (eval_range_160 (ops_l) (nums_l) (lo_pre) (hi_pre))) ”
+  (retval = (eval_range_160 (ops_l) (nums_l) (lo_pre) (hi_pre)))
 .
 
 Definition eval_range_return_wit_3 := 
@@ -2533,9 +2470,7 @@ forall (hi_pre: Z) (lo_pre: Z) (nums_size_pre: Z) (ops_size_pre: Z) (nums_l: (@l
 
 Definition eval_range_return_wit_3_split_goal_1 := 
 forall (hi_pre: Z) (lo_pre: Z) (nums_size_pre: Z) (ops_size_pre: Z) (nums_l: (@list Z)) (ops_l: (@list Z)) (idx: Z) (i: Z) (retval: Z) (retval_2: Z) (PreH1 : ((Znth idx ops_l 0) <> 2)) (PreH2 : (retval_2 = (eval_range_160 (ops_l) (nums_l) ((idx + 1 )) (hi_pre)))) (PreH3 : (retval = (eval_range_160 (ops_l) (nums_l) (lo_pre) (idx)))) (PreH4 : (idx <> (-1))) (PreH5 : (i >= hi_pre)) (PreH6 : (lo_pre <= i)) (PreH7 : (i <= hi_pre)) (PreH8 : (idx = (find_muldiv_prefix_160 (ops_l) (lo_pre) (i)))) (PreH9 : (lo_pre <= idx)) (PreH10 : (idx < i)) (PreH11 : ((find_addsub_prefix_160 (ops_l) (lo_pre) (hi_pre)) = (-1))) (PreH12 : (ops_size_pre = (Zlength (ops_l)))) (PreH13 : (nums_size_pre = (Zlength (nums_l)))) (PreH14 : ((ops_size_pre + 1 ) = nums_size_pre)) (PreH15 : (0 <= lo_pre)) (PreH16 : (lo_pre < hi_pre)) (PreH17 : (hi_pre < nums_size_pre)) (PreH18 : (eval_range_safe_160 ops_l nums_l lo_pre hi_pre )) ,
-  TT && emp 
-|--
-  “ ((retval ÷ retval_2 ) = (eval_range_160 (ops_l) (nums_l) (lo_pre) (hi_pre))) ”
+  ((retval ÷ retval_2 ) = (eval_range_160 (ops_l) (nums_l) (lo_pre) (hi_pre)))
 .
 
 Definition eval_range_return_wit_4 := 
@@ -2558,9 +2493,7 @@ forall (hi_pre: Z) (lo_pre: Z) (nums_size_pre: Z) (ops_size_pre: Z) (nums_l: (@l
 
 Definition eval_range_return_wit_4_split_goal_1 := 
 forall (hi_pre: Z) (lo_pre: Z) (nums_size_pre: Z) (ops_size_pre: Z) (nums_l: (@list Z)) (ops_l: (@list Z)) (idx: Z) (i: Z) (retval: Z) (retval_2: Z) (PreH1 : ((Znth idx ops_l 0) = 2)) (PreH2 : (retval_2 = (eval_range_160 (ops_l) (nums_l) ((idx + 1 )) (hi_pre)))) (PreH3 : (retval = (eval_range_160 (ops_l) (nums_l) (lo_pre) (idx)))) (PreH4 : (idx <> (-1))) (PreH5 : (i >= hi_pre)) (PreH6 : (lo_pre <= i)) (PreH7 : (i <= hi_pre)) (PreH8 : (idx = (find_muldiv_prefix_160 (ops_l) (lo_pre) (i)))) (PreH9 : (lo_pre <= idx)) (PreH10 : (idx < i)) (PreH11 : ((find_addsub_prefix_160 (ops_l) (lo_pre) (hi_pre)) = (-1))) (PreH12 : (ops_size_pre = (Zlength (ops_l)))) (PreH13 : (nums_size_pre = (Zlength (nums_l)))) (PreH14 : ((ops_size_pre + 1 ) = nums_size_pre)) (PreH15 : (0 <= lo_pre)) (PreH16 : (lo_pre < hi_pre)) (PreH17 : (hi_pre < nums_size_pre)) (PreH18 : (eval_range_safe_160 ops_l nums_l lo_pre hi_pre )) ,
-  TT && emp 
-|--
-  “ ((retval * retval_2 ) = (eval_range_160 (ops_l) (nums_l) (lo_pre) (hi_pre))) ”
+  ((retval * retval_2 ) = (eval_range_160 (ops_l) (nums_l) (lo_pre) (hi_pre)))
 .
 
 Definition eval_range_return_wit_5 := 
@@ -2583,9 +2516,7 @@ forall (hi_pre: Z) (lo_pre: Z) (nums_size_pre: Z) (ops_size_pre: Z) (nums_l: (@l
 
 Definition eval_range_return_wit_5_split_goal_1 := 
 forall (hi_pre: Z) (lo_pre: Z) (nums_size_pre: Z) (ops_size_pre: Z) (nums_l: (@list Z)) (ops_l: (@list Z)) (idx: Z) (i: Z) (retval: Z) (retval_2: Z) (PreH1 : ((Znth idx ops_l 0) <> 0)) (PreH2 : (retval_2 = (eval_range_160 (ops_l) (nums_l) ((idx + 1 )) (hi_pre)))) (PreH3 : (retval = (eval_range_160 (ops_l) (nums_l) (lo_pre) (idx)))) (PreH4 : (idx <> (-1))) (PreH5 : (i >= hi_pre)) (PreH6 : (lo_pre <= i)) (PreH7 : (i <= hi_pre)) (PreH8 : (idx = (find_addsub_prefix_160 (ops_l) (lo_pre) (i)))) (PreH9 : (lo_pre <= idx)) (PreH10 : (idx < i)) (PreH11 : (ops_size_pre = (Zlength (ops_l)))) (PreH12 : (nums_size_pre = (Zlength (nums_l)))) (PreH13 : ((ops_size_pre + 1 ) = nums_size_pre)) (PreH14 : (0 <= lo_pre)) (PreH15 : (lo_pre < hi_pre)) (PreH16 : (hi_pre < nums_size_pre)) (PreH17 : (eval_range_safe_160 ops_l nums_l lo_pre hi_pre )) ,
-  TT && emp 
-|--
-  “ ((retval - retval_2 ) = (eval_range_160 (ops_l) (nums_l) (lo_pre) (hi_pre))) ”
+  ((retval - retval_2 ) = (eval_range_160 (ops_l) (nums_l) (lo_pre) (hi_pre)))
 .
 
 Definition eval_range_return_wit_6 := 
@@ -2608,9 +2539,7 @@ forall (hi_pre: Z) (lo_pre: Z) (nums_size_pre: Z) (ops_size_pre: Z) (nums_l: (@l
 
 Definition eval_range_return_wit_6_split_goal_1 := 
 forall (hi_pre: Z) (lo_pre: Z) (nums_size_pre: Z) (ops_size_pre: Z) (nums_l: (@list Z)) (ops_l: (@list Z)) (idx: Z) (i: Z) (retval: Z) (retval_2: Z) (PreH1 : ((Znth idx ops_l 0) = 0)) (PreH2 : (retval_2 = (eval_range_160 (ops_l) (nums_l) ((idx + 1 )) (hi_pre)))) (PreH3 : (retval = (eval_range_160 (ops_l) (nums_l) (lo_pre) (idx)))) (PreH4 : (idx <> (-1))) (PreH5 : (i >= hi_pre)) (PreH6 : (lo_pre <= i)) (PreH7 : (i <= hi_pre)) (PreH8 : (idx = (find_addsub_prefix_160 (ops_l) (lo_pre) (i)))) (PreH9 : (lo_pre <= idx)) (PreH10 : (idx < i)) (PreH11 : (ops_size_pre = (Zlength (ops_l)))) (PreH12 : (nums_size_pre = (Zlength (nums_l)))) (PreH13 : ((ops_size_pre + 1 ) = nums_size_pre)) (PreH14 : (0 <= lo_pre)) (PreH15 : (lo_pre < hi_pre)) (PreH16 : (hi_pre < nums_size_pre)) (PreH17 : (eval_range_safe_160 ops_l nums_l lo_pre hi_pre )) ,
-  TT && emp 
-|--
-  “ ((retval + retval_2 ) = (eval_range_160 (ops_l) (nums_l) (lo_pre) (hi_pre))) ”
+  ((retval + retval_2 ) = (eval_range_160 (ops_l) (nums_l) (lo_pre) (hi_pre)))
 .
 
 Definition eval_range_return_wit_7 := 
@@ -2627,15 +2556,13 @@ forall (hi_pre: Z) (lo_pre: Z) (nums_size_pre: Z) (nums_pre: Z) (ops_size_pre: Z
 forall (hi_pre: Z) (lo_pre: Z) (nums_size_pre: Z) (ops_size_pre: Z) (nums_l: (@list Z)) (ops_l: (@list Z)) (PreH1 : (lo_pre = hi_pre)) (PreH2 : (ops_size_pre = (Zlength (ops_l)))) (PreH3 : (nums_size_pre = (Zlength (nums_l)))) (PreH4 : ((ops_size_pre + 1 ) = nums_size_pre)) (PreH5 : (0 <= lo_pre)) (PreH6 : (lo_pre <= hi_pre)) (PreH7 : (hi_pre < nums_size_pre)) (PreH8 : (eval_range_safe_160 ops_l nums_l lo_pre hi_pre )) ,
   TT && emp 
 |--
-  “ ((Znth lo_pre nums_l 0) = (eval_range_160 (ops_l) (nums_l) (lo_pre) (hi_pre))) ”
+  “ ((Znth hi_pre nums_l 0) = (eval_range_160 (ops_l) (nums_l) (hi_pre) (hi_pre))) ”
   &&  emp
 ).
 
 Definition eval_range_return_wit_7_split_goal_1 := 
 forall (hi_pre: Z) (lo_pre: Z) (nums_size_pre: Z) (ops_size_pre: Z) (nums_l: (@list Z)) (ops_l: (@list Z)) (PreH1 : (lo_pre = hi_pre)) (PreH2 : (ops_size_pre = (Zlength (ops_l)))) (PreH3 : (nums_size_pre = (Zlength (nums_l)))) (PreH4 : ((ops_size_pre + 1 ) = nums_size_pre)) (PreH5 : (0 <= lo_pre)) (PreH6 : (lo_pre <= hi_pre)) (PreH7 : (hi_pre < nums_size_pre)) (PreH8 : (eval_range_safe_160 ops_l nums_l lo_pre hi_pre )) ,
-  TT && emp 
-|--
-  “ ((Znth lo_pre nums_l 0) = (eval_range_160 (ops_l) (nums_l) (lo_pre) (hi_pre))) ”
+  ((Znth hi_pre nums_l 0) = (eval_range_160 (ops_l) (nums_l) (hi_pre) (hi_pre)))
 .
 
 Definition eval_range_partial_solve_wit_1 := 
@@ -2651,7 +2578,7 @@ forall (hi_pre: Z) (lo_pre: Z) (nums_size_pre: Z) (nums_pre: Z) (ops_size_pre: Z
   &&  “ (lo_pre <= hi_pre) ” 
   &&  “ (hi_pre < nums_size_pre) ” 
   &&  “ (eval_range_safe_160 ops_l nums_l lo_pre hi_pre ) ”
-  &&  (((nums_pre + (lo_pre * sizeof(INT) ) )) # Int  |-> (Znth lo_pre nums_l 0))
+  &&  (((nums_pre + (lo_pre * sizeof(INT)))) # Int  |-> (Znth lo_pre nums_l 0))
   **  (IntArray.missing_i nums_pre lo_pre 0 nums_size_pre nums_l )
   **  (IntArray.full ops_pre ops_size_pre ops_l )
 .
@@ -2674,7 +2601,7 @@ forall (hi_pre: Z) (lo_pre: Z) (nums_size_pre: Z) (nums_pre: Z) (ops_size_pre: Z
   &&  “ (lo_pre < hi_pre) ” 
   &&  “ (hi_pre < nums_size_pre) ” 
   &&  “ (eval_range_safe_160 ops_l nums_l lo_pre hi_pre ) ”
-  &&  (((ops_pre + (i * sizeof(INT) ) )) # Int  |-> (Znth i ops_l 0))
+  &&  (((ops_pre + (i * sizeof(INT)))) # Int  |-> (Znth i ops_l 0))
   **  (IntArray.missing_i ops_pre i 0 ops_size_pre ops_l )
   **  (IntArray.full nums_pre nums_size_pre nums_l )
 .
@@ -2696,7 +2623,7 @@ forall (hi_pre: Z) (lo_pre: Z) (nums_size_pre: Z) (nums_pre: Z) (ops_size_pre: Z
   &&  “ (lo_pre < hi_pre) ” 
   &&  “ (hi_pre < nums_size_pre) ” 
   &&  “ (eval_range_safe_160 ops_l nums_l lo_pre hi_pre ) ”
-  &&  (((ops_pre + (i * sizeof(INT) ) )) # Int  |-> (Znth i ops_l 0))
+  &&  (((ops_pre + (i * sizeof(INT)))) # Int  |-> (Znth i ops_l 0))
   **  (IntArray.missing_i ops_pre i 0 ops_size_pre ops_l )
   **  (IntArray.full nums_pre nums_size_pre nums_l )
 .
@@ -2719,7 +2646,7 @@ forall (hi_pre: Z) (lo_pre: Z) (nums_size_pre: Z) (nums_pre: Z) (ops_size_pre: Z
   &&  “ (lo_pre < hi_pre) ” 
   &&  “ (hi_pre < nums_size_pre) ” 
   &&  “ (eval_range_safe_160 ops_l nums_l lo_pre hi_pre ) ”
-  &&  (((ops_pre + (i * sizeof(INT) ) )) # Int  |-> (Znth i ops_l 0))
+  &&  (((ops_pre + (i * sizeof(INT)))) # Int  |-> (Znth i ops_l 0))
   **  (IntArray.missing_i ops_pre i 0 ops_size_pre ops_l )
   **  (IntArray.full nums_pre nums_size_pre nums_l )
 .
@@ -2743,7 +2670,7 @@ forall (hi_pre: Z) (lo_pre: Z) (nums_size_pre: Z) (nums_pre: Z) (ops_size_pre: Z
   &&  “ (lo_pre < hi_pre) ” 
   &&  “ (hi_pre < nums_size_pre) ” 
   &&  “ (eval_range_safe_160 ops_l nums_l lo_pre hi_pre ) ”
-  &&  (((ops_pre + (i * sizeof(INT) ) )) # Int  |-> (Znth i ops_l 0))
+  &&  (((ops_pre + (i * sizeof(INT)))) # Int  |-> (Znth i ops_l 0))
   **  (IntArray.missing_i ops_pre i 0 ops_size_pre ops_l )
   **  (IntArray.full nums_pre nums_size_pre nums_l )
 .
@@ -2945,7 +2872,7 @@ forall (hi_pre: Z) (lo_pre: Z) (nums_size_pre: Z) (nums_pre: Z) (ops_size_pre: Z
   &&  “ (lo_pre < hi_pre) ” 
   &&  “ (hi_pre < nums_size_pre) ” 
   &&  “ (eval_range_safe_160 ops_l nums_l lo_pre hi_pre ) ”
-  &&  (((ops_pre + (idx * sizeof(INT) ) )) # Int  |-> (Znth idx ops_l 0))
+  &&  (((ops_pre + (idx * sizeof(INT)))) # Int  |-> (Znth idx ops_l 0))
   **  (IntArray.missing_i ops_pre idx 0 ops_size_pre ops_l )
   **  (IntArray.full nums_pre nums_size_pre nums_l )
 .
@@ -2968,7 +2895,7 @@ forall (hi_pre: Z) (lo_pre: Z) (nums_size_pre: Z) (nums_pre: Z) (ops_size_pre: Z
   &&  “ (lo_pre < hi_pre) ” 
   &&  “ (hi_pre < nums_size_pre) ” 
   &&  “ (eval_range_safe_160 ops_l nums_l lo_pre hi_pre ) ”
-  &&  (((ops_pre + (i * sizeof(INT) ) )) # Int  |-> (Znth i ops_l 0))
+  &&  (((ops_pre + (i * sizeof(INT)))) # Int  |-> (Znth i ops_l 0))
   **  (IntArray.missing_i ops_pre i 0 ops_size_pre ops_l )
   **  (IntArray.full nums_pre nums_size_pre nums_l )
 .
@@ -2992,7 +2919,7 @@ forall (hi_pre: Z) (lo_pre: Z) (nums_size_pre: Z) (nums_pre: Z) (ops_size_pre: Z
   &&  “ (lo_pre < hi_pre) ” 
   &&  “ (hi_pre < nums_size_pre) ” 
   &&  “ (eval_range_safe_160 ops_l nums_l lo_pre hi_pre ) ”
-  &&  (((ops_pre + (i * sizeof(INT) ) )) # Int  |-> (Znth i ops_l 0))
+  &&  (((ops_pre + (i * sizeof(INT)))) # Int  |-> (Znth i ops_l 0))
   **  (IntArray.missing_i ops_pre i 0 ops_size_pre ops_l )
   **  (IntArray.full nums_pre nums_size_pre nums_l )
 .
@@ -3017,7 +2944,7 @@ forall (hi_pre: Z) (lo_pre: Z) (nums_size_pre: Z) (nums_pre: Z) (ops_size_pre: Z
   &&  “ (lo_pre < hi_pre) ” 
   &&  “ (hi_pre < nums_size_pre) ” 
   &&  “ (eval_range_safe_160 ops_l nums_l lo_pre hi_pre ) ”
-  &&  (((ops_pre + (i * sizeof(INT) ) )) # Int  |-> (Znth i ops_l 0))
+  &&  (((ops_pre + (i * sizeof(INT)))) # Int  |-> (Znth i ops_l 0))
   **  (IntArray.missing_i ops_pre i 0 ops_size_pre ops_l )
   **  (IntArray.full nums_pre nums_size_pre nums_l )
 .
@@ -3041,7 +2968,7 @@ forall (hi_pre: Z) (lo_pre: Z) (nums_size_pre: Z) (nums_pre: Z) (ops_size_pre: Z
   &&  “ (lo_pre < hi_pre) ” 
   &&  “ (hi_pre < nums_size_pre) ” 
   &&  “ (eval_range_safe_160 ops_l nums_l lo_pre hi_pre ) ”
-  &&  (((ops_pre + (i * sizeof(INT) ) )) # Int  |-> (Znth i ops_l 0))
+  &&  (((ops_pre + (i * sizeof(INT)))) # Int  |-> (Znth i ops_l 0))
   **  (IntArray.missing_i ops_pre i 0 ops_size_pre ops_l )
   **  (IntArray.full nums_pre nums_size_pre nums_l )
 .
@@ -3246,7 +3173,7 @@ forall (hi_pre: Z) (lo_pre: Z) (nums_size_pre: Z) (nums_pre: Z) (ops_size_pre: Z
   &&  “ (lo_pre < hi_pre) ” 
   &&  “ (hi_pre < nums_size_pre) ” 
   &&  “ (eval_range_safe_160 ops_l nums_l lo_pre hi_pre ) ”
-  &&  (((ops_pre + (idx * sizeof(INT) ) )) # Int  |-> (Znth idx ops_l 0))
+  &&  (((ops_pre + (idx * sizeof(INT)))) # Int  |-> (Znth idx ops_l 0))
   **  (IntArray.missing_i ops_pre idx 0 ops_size_pre ops_l )
   **  (IntArray.full nums_pre nums_size_pre nums_l )
 .
@@ -3271,7 +3198,7 @@ forall (hi_pre: Z) (lo_pre: Z) (nums_size_pre: Z) (nums_pre: Z) (ops_size_pre: Z
   &&  “ (lo_pre < hi_pre) ” 
   &&  “ (hi_pre < nums_size_pre) ” 
   &&  “ (eval_range_safe_160 ops_l nums_l lo_pre hi_pre ) ”
-  &&  (((ops_pre + (i * sizeof(INT) ) )) # Int  |-> (Znth i ops_l 0))
+  &&  (((ops_pre + (i * sizeof(INT)))) # Int  |-> (Znth i ops_l 0))
   **  (IntArray.missing_i ops_pre i 0 ops_size_pre ops_l )
   **  (IntArray.full nums_pre nums_size_pre nums_l )
 .
@@ -3583,10 +3510,10 @@ Definition do_algebra_safety_wit_1 :=
 forall (operand_size_pre: Z) (operand_pre: Z) (operato_size_pre: Z) (operato_pre: Z) (operands: (@list Z)) (rows: (@list (@list Z))) (PreH1 : (0 < operato_size_pre)) (PreH2 : (operato_size_pre < INT_MAX)) (PreH3 : (operand_size_pre = (operato_size_pre + 1 ))) (PreH4 : (operand_size_pre < INT_MAX)) (PreH5 : (operator_rows_well_formed_160 rows operato_size_pre )) (PreH6 : (problem_160_pre_z rows operands )) (PreH7 : (do_algebra_safe_160 rows operands )) ,
   ((( &( "cur_op" ) )) # Ptr  |->_)
   **  ((( &( "ops" ) )) # Ptr  |->_)
-  **  ((( &( "operand_size" ) )) # Int  |-> operand_size_pre)
-  **  ((( &( "operand" ) )) # Ptr  |-> operand_pre)
-  **  ((( &( "operato_size" ) )) # Int  |-> operato_size_pre)
   **  ((( &( "operato" ) )) # Ptr  |-> operato_pre)
+  **  ((( &( "operato_size" ) )) # Int  |-> operato_size_pre)
+  **  ((( &( "operand" ) )) # Ptr  |-> operand_pre)
+  **  ((( &( "operand_size" ) )) # Int  |-> operand_size_pre)
   **  (CharPtrArray2.full operato_pre operato_size_pre rows )
   **  (IntArray.full operand_pre operand_size_pre operands )
 |--
@@ -3599,10 +3526,10 @@ forall (operand_size_pre: Z) (operand_pre: Z) (operato_size_pre: Z) (operato_pre
   (IntArray.undef_full retval operato_size_pre )
   **  ((( &( "cur_op" ) )) # Ptr  |-> 0)
   **  ((( &( "ops" ) )) # Ptr  |-> retval)
-  **  ((( &( "operand_size" ) )) # Int  |-> operand_size_pre)
-  **  ((( &( "operand" ) )) # Ptr  |-> operand_pre)
-  **  ((( &( "operato_size" ) )) # Int  |-> operato_size_pre)
   **  ((( &( "operato" ) )) # Ptr  |-> operato_pre)
+  **  ((( &( "operato_size" ) )) # Int  |-> operato_size_pre)
+  **  ((( &( "operand" ) )) # Ptr  |-> operand_pre)
+  **  ((( &( "operand_size" ) )) # Int  |-> operand_size_pre)
   **  (CharPtrArray2.full operato_pre operato_size_pre rows )
   **  (IntArray.full operand_pre operand_size_pre operands )
 |--
@@ -3615,10 +3542,10 @@ forall (operand_size_pre: Z) (operand_pre: Z) (operato_size_pre: Z) (operato_pre
   (IntArray.undef_full retval operato_size_pre )
   **  ((( &( "cur_op" ) )) # Ptr  |-> 0)
   **  ((( &( "ops" ) )) # Ptr  |-> retval)
-  **  ((( &( "operand_size" ) )) # Int  |-> operand_size_pre)
-  **  ((( &( "operand" ) )) # Ptr  |-> operand_pre)
-  **  ((( &( "operato_size" ) )) # Int  |-> operato_size_pre)
   **  ((( &( "operato" ) )) # Ptr  |-> operato_pre)
+  **  ((( &( "operato_size" ) )) # Int  |-> operato_size_pre)
+  **  ((( &( "operand" ) )) # Ptr  |-> operand_pre)
+  **  ((( &( "operand_size" ) )) # Int  |-> operand_size_pre)
   **  (CharPtrArray2.full operato_pre operato_size_pre rows )
   **  (IntArray.full operand_pre operand_size_pre operands )
 |--
@@ -3631,10 +3558,10 @@ forall (operand_size_pre: Z) (operand_pre: Z) (operato_size_pre: Z) (operato_pre
   **  (IntArray.undef_full retval operato_size_pre )
   **  ((( &( "cur_op" ) )) # Ptr  |-> 0)
   **  ((( &( "ops" ) )) # Ptr  |-> retval)
-  **  ((( &( "operand_size" ) )) # Int  |-> operand_size_pre)
-  **  ((( &( "operand" ) )) # Ptr  |-> operand_pre)
-  **  ((( &( "operato_size" ) )) # Int  |-> operato_size_pre)
   **  ((( &( "operato" ) )) # Ptr  |-> operato_pre)
+  **  ((( &( "operato_size" ) )) # Int  |-> operato_size_pre)
+  **  ((( &( "operand" ) )) # Ptr  |-> operand_pre)
+  **  ((( &( "operand_size" ) )) # Int  |-> operand_size_pre)
   **  (CharPtrArray2.full operato_pre operato_size_pre rows )
   **  (IntArray.full operand_pre operand_size_pre operands )
 |--
@@ -3655,7 +3582,7 @@ forall (operand_size_pre: Z) (operand_pre: Z) (operato_size_pre: Z) (operato_pre
   **  ((( &( "cur_op" ) )) # Ptr  |-> row_ptr)
   **  ((( &( "ops" ) )) # Ptr  |-> ops)
   **  (CharPtrArray2.missing_i operato_pre operato_size_pre i row_ptr rows )
-  **  (((operato_pre + (i * sizeof(PTR) ) )) # Ptr  |-> row_ptr)
+  **  (((operato_pre + (i * sizeof(PTR)))) # Ptr  |-> row_ptr)
   **  (IntArray.full operand_pre operand_size_pre operands )
 |--
   “ ((i + 1 ) <= INT_MAX) ” 
@@ -3747,9 +3674,7 @@ forall (operand_size_pre: Z) (operato_size_pre: Z) (operands: (@list Z)) (rows: 
 
 Definition do_algebra_entail_wit_1_split_goal_1 := 
 forall (operand_size_pre: Z) (operato_size_pre: Z) (operands: (@list Z)) (rows: (@list (@list Z))) (retval: Z) (PreH1 : (retval <> 0)) (PreH2 : (retval <> 0)) (PreH3 : (0 < operato_size_pre)) (PreH4 : (operato_size_pre < INT_MAX)) (PreH5 : (operand_size_pre = (operato_size_pre + 1 ))) (PreH6 : (operand_size_pre < INT_MAX)) (PreH7 : (operator_rows_well_formed_160 rows operato_size_pre )) (PreH8 : (problem_160_pre_z rows operands )) (PreH9 : (do_algebra_safe_160 rows operands )) ,
-  TT && emp 
-|--
-  “ ((@nil Z) = (sublist (0) (0) ((operator_codes_160 (rows))))) ”
+  ((@nil Z) = (sublist (0) (0) ((operator_codes_160 (rows)))))
 .
 
 Definition do_algebra_entail_wit_2 := 
@@ -3774,7 +3699,7 @@ forall (operand_size_pre: Z) (operand_pre: Z) (operato_size_pre: Z) (operato_pre
   &&  “ (problem_160_pre_z rows operands ) ” 
   &&  “ (do_algebra_safe_160 rows operands ) ”
   &&  (CharPtrArray2.missing_i operato_pre operato_size_pre i row_ptr rows )
-  **  (((operato_pre + (i * sizeof(PTR) ) )) # Ptr  |-> row_ptr)
+  **  (((operato_pre + (i * sizeof(PTR)))) # Ptr  |-> row_ptr)
   **  (CharArray.full row_ptr (Zlength ((Znth (i) (rows) ((@nil Z))))) (Znth (i) (rows) ((@nil Z))) )
   **  (IntArray.full operand_pre operand_size_pre operands )
   **  (IntArray.seg ops 0 i ops_l )
@@ -3806,7 +3731,7 @@ Definition do_algebra_entail_wit_3 :=
 (
 forall (operand_size_pre: Z) (operand_pre: Z) (operato_size_pre: Z) (operato_pre: Z) (operands: (@list Z)) (rows: (@list (@list Z))) (ops_l_2: (@list Z)) (row_ptr: Z) (i: Z) (ops: Z) (PreH1 : (0 <= i)) (PreH2 : (i < operato_size_pre)) (PreH3 : (ops <> 0)) (PreH4 : (operand_size_pre = (operato_size_pre + 1 ))) (PreH5 : (0 < operato_size_pre)) (PreH6 : (operato_size_pre < INT_MAX)) (PreH7 : (operand_size_pre < INT_MAX)) (PreH8 : (ops_l_2 = (sublist (0) (i) ((operator_codes_160 (rows)))))) (PreH9 : (operator_rows_well_formed_160 rows operato_size_pre )) (PreH10 : (operator_payload_valid_160 (row_payload_z_160 ((Znth (i) (rows) ((@nil Z))))) )) (PreH11 : (problem_160_pre_z rows operands )) (PreH12 : (do_algebra_safe_160 rows operands )) ,
   (CharPtrArray2.missing_i operato_pre operato_size_pre i row_ptr rows )
-  **  (((operato_pre + (i * sizeof(PTR) ) )) # Ptr  |-> row_ptr)
+  **  (((operato_pre + (i * sizeof(PTR)))) # Ptr  |-> row_ptr)
   **  (CharArray.full row_ptr (Zlength ((Znth (i) (rows) ((@nil Z))))) (Znth (i) (rows) ((@nil Z))) )
   **  (IntArray.full operand_pre operand_size_pre operands )
   **  (IntArray.seg ops 0 i ops_l_2 )
@@ -3826,7 +3751,7 @@ forall (operand_size_pre: Z) (operand_pre: Z) (operato_size_pre: Z) (operato_pre
   &&  “ (problem_160_pre_z rows operands ) ” 
   &&  “ (do_algebra_safe_160 rows operands ) ”
   &&  (CharPtrArray2.missing_i operato_pre operato_size_pre i row_ptr rows )
-  **  (((operato_pre + (i * sizeof(PTR) ) )) # Ptr  |-> row_ptr)
+  **  (((operato_pre + (i * sizeof(PTR)))) # Ptr  |-> row_ptr)
   **  (store_string row_ptr (row_payload_z_160 ((Znth (i) (rows) ((@nil Z))))) )
   **  (IntArray.full operand_pre operand_size_pre operands )
   **  (IntArray.seg ops 0 i ops_l )
@@ -3853,7 +3778,7 @@ forall (operand_size_pre: Z) (operand_pre: Z) (operato_size_pre: Z) (operato_pre
   **  (CharArray.full row_ptr ((string_length ((row_payload_z_160 ((Znth (i) (rows) ((@nil Z))))))) + 1 ) (c_string ((row_payload_z_160 ((Znth (i) (rows) ((@nil Z))))))) )
   **  (IntArray.undef_seg ops (i + 1 ) operato_size_pre )
   **  (CharPtrArray2.missing_i operato_pre operato_size_pre i row_ptr rows )
-  **  (((operato_pre + (i * sizeof(PTR) ) )) # Ptr  |-> row_ptr)
+  **  (((operato_pre + (i * sizeof(PTR)))) # Ptr  |-> row_ptr)
   **  (IntArray.full operand_pre operand_size_pre operands )
 |--
   EX (ops_l: (@list Z)) ,
@@ -3877,7 +3802,7 @@ forall (operand_size_pre: Z) (operand_pre: Z) (operato_size_pre: Z) (operato_pre
 forall (operand_size_pre: Z) (operato_size_pre: Z) (operato_pre: Z) (operands: (@list Z)) (rows: (@list (@list Z))) (ops_l_2: (@list Z)) (row_ptr: Z) (i: Z) (ops: Z) (retval: Z) (PreH1 : (retval = (operator_code_payload_160 ((row_payload_z_160 ((Znth (i) (rows) ((@nil Z))))))))) (PreH2 : (0 <= ((string_length ((row_payload_z_160 ((Znth (i) (rows) ((@nil Z))))))) + 1 ))) (PreH3 : (0 <= i)) (PreH4 : (i < operato_size_pre)) (PreH5 : (ops <> 0)) (PreH6 : (operand_size_pre = (operato_size_pre + 1 ))) (PreH7 : (0 < operato_size_pre)) (PreH8 : (operato_size_pre < INT_MAX)) (PreH9 : (operand_size_pre < INT_MAX)) (PreH10 : (ops_l_2 = (sublist (0) (i) ((operator_codes_160 (rows)))))) (PreH11 : (operator_rows_well_formed_160 rows operato_size_pre )) (PreH12 : (operator_payload_valid_160 (row_payload_z_160 ((Znth (i) (rows) ((@nil Z))))) )) (PreH13 : (problem_160_pre_z rows operands )) (PreH14 : (do_algebra_safe_160 rows operands )) ,
   (CharArray.full row_ptr ((string_length ((row_payload_z_160 ((Znth (i) (rows) ((@nil Z))))))) + 1 ) (c_string ((row_payload_z_160 ((Znth (i) (rows) ((@nil Z))))))) )
   **  (CharPtrArray2.missing_i operato_pre operato_size_pre i row_ptr rows )
-  **  (((operato_pre + (i * sizeof(PTR) ) )) # Ptr  |-> row_ptr)
+  **  (((operato_pre + (i * sizeof(PTR)))) # Ptr  |-> row_ptr)
 |--
   “ ((app (ops_l_2) ((cons (retval) ((@nil Z))))) = (sublist (0) ((i + 1 )) ((operator_codes_160 (rows))))) ”
   &&  (CharPtrArray2.full operato_pre operato_size_pre rows )
@@ -3887,7 +3812,7 @@ Definition do_algebra_entail_wit_4_split_goal_1 :=
 forall (operand_size_pre: Z) (operato_size_pre: Z) (operato_pre: Z) (operands: (@list Z)) (rows: (@list (@list Z))) (ops_l_2: (@list Z)) (row_ptr: Z) (i: Z) (ops: Z) (retval: Z) (PreH1 : (retval = (operator_code_payload_160 ((row_payload_z_160 ((Znth (i) (rows) ((@nil Z))))))))) (PreH2 : (0 <= ((string_length ((row_payload_z_160 ((Znth (i) (rows) ((@nil Z))))))) + 1 ))) (PreH3 : (0 <= i)) (PreH4 : (i < operato_size_pre)) (PreH5 : (ops <> 0)) (PreH6 : (operand_size_pre = (operato_size_pre + 1 ))) (PreH7 : (0 < operato_size_pre)) (PreH8 : (operato_size_pre < INT_MAX)) (PreH9 : (operand_size_pre < INT_MAX)) (PreH10 : (ops_l_2 = (sublist (0) (i) ((operator_codes_160 (rows)))))) (PreH11 : (operator_rows_well_formed_160 rows operato_size_pre )) (PreH12 : (operator_payload_valid_160 (row_payload_z_160 ((Znth (i) (rows) ((@nil Z))))) )) (PreH13 : (problem_160_pre_z rows operands )) (PreH14 : (do_algebra_safe_160 rows operands )) ,
   (CharArray.full row_ptr ((string_length ((row_payload_z_160 ((Znth (i) (rows) ((@nil Z))))))) + 1 ) (c_string ((row_payload_z_160 ((Znth (i) (rows) ((@nil Z))))))) )
   **  (CharPtrArray2.missing_i operato_pre operato_size_pre i row_ptr rows )
-  **  (((operato_pre + (i * sizeof(PTR) ) )) # Ptr  |-> row_ptr)
+  **  (((operato_pre + (i * sizeof(PTR)))) # Ptr  |-> row_ptr)
 |--
   “ ((app (ops_l_2) ((cons (retval) ((@nil Z))))) = (sublist (0) ((i + 1 )) ((operator_codes_160 (rows))))) ”
 .
@@ -3896,7 +3821,7 @@ Definition do_algebra_entail_wit_4_split_goal_spatial :=
 forall (operand_size_pre: Z) (operato_size_pre: Z) (operato_pre: Z) (operands: (@list Z)) (rows: (@list (@list Z))) (ops_l_2: (@list Z)) (row_ptr: Z) (i: Z) (ops: Z) (retval: Z) (PreH1 : (retval = (operator_code_payload_160 ((row_payload_z_160 ((Znth (i) (rows) ((@nil Z))))))))) (PreH2 : (0 <= ((string_length ((row_payload_z_160 ((Znth (i) (rows) ((@nil Z))))))) + 1 ))) (PreH3 : (0 <= i)) (PreH4 : (i < operato_size_pre)) (PreH5 : (ops <> 0)) (PreH6 : (operand_size_pre = (operato_size_pre + 1 ))) (PreH7 : (0 < operato_size_pre)) (PreH8 : (operato_size_pre < INT_MAX)) (PreH9 : (operand_size_pre < INT_MAX)) (PreH10 : (ops_l_2 = (sublist (0) (i) ((operator_codes_160 (rows)))))) (PreH11 : (operator_rows_well_formed_160 rows operato_size_pre )) (PreH12 : (operator_payload_valid_160 (row_payload_z_160 ((Znth (i) (rows) ((@nil Z))))) )) (PreH13 : (problem_160_pre_z rows operands )) (PreH14 : (do_algebra_safe_160 rows operands )) ,
   (CharArray.full row_ptr ((string_length ((row_payload_z_160 ((Znth (i) (rows) ((@nil Z))))))) + 1 ) (c_string ((row_payload_z_160 ((Znth (i) (rows) ((@nil Z))))))) )
   **  (CharPtrArray2.missing_i operato_pre operato_size_pre i row_ptr rows )
-  **  (((operato_pre + (i * sizeof(PTR) ) )) # Ptr  |-> row_ptr)
+  **  (((operato_pre + (i * sizeof(PTR)))) # Ptr  |-> row_ptr)
 |--
   (CharPtrArray2.full operato_pre operato_size_pre rows )
 .
@@ -3923,16 +3848,15 @@ forall (operand_size_pre: Z) (operand_pre: Z) (operato_size_pre: Z) (operato_pre
 ) \/
 (
 forall (operand_size_pre: Z) (operato_size_pre: Z) (operands: (@list Z)) (rows: (@list (@list Z))) (ops_l: (@list Z)) (ops: Z) (i: Z) (PreH1 : (i >= operato_size_pre)) (PreH2 : (0 <= i)) (PreH3 : (i <= operato_size_pre)) (PreH4 : (ops <> 0)) (PreH5 : (operand_size_pre = (operato_size_pre + 1 ))) (PreH6 : (0 < operato_size_pre)) (PreH7 : (operato_size_pre < INT_MAX)) (PreH8 : (operand_size_pre < INT_MAX)) (PreH9 : (ops_l = (sublist (0) (i) ((operator_codes_160 (rows)))))) (PreH10 : (operator_rows_well_formed_160 rows operato_size_pre )) (PreH11 : (problem_160_pre_z rows operands )) (PreH12 : (do_algebra_safe_160 rows operands )) ,
-  (IntArray.seg ops 0 i ops_l )
+  TT && emp 
 |--
-  (IntArray.full ops operato_size_pre (operator_codes_160 (rows)) )
+  “ (ops_l = (operator_codes_160 (rows))) ”
+  &&  emp
 ).
 
-Definition do_algebra_entail_wit_5_split_goal_spatial := 
+Definition do_algebra_entail_wit_5_split_goal_1 := 
 forall (operand_size_pre: Z) (operato_size_pre: Z) (operands: (@list Z)) (rows: (@list (@list Z))) (ops_l: (@list Z)) (ops: Z) (i: Z) (PreH1 : (i >= operato_size_pre)) (PreH2 : (0 <= i)) (PreH3 : (i <= operato_size_pre)) (PreH4 : (ops <> 0)) (PreH5 : (operand_size_pre = (operato_size_pre + 1 ))) (PreH6 : (0 < operato_size_pre)) (PreH7 : (operato_size_pre < INT_MAX)) (PreH8 : (operand_size_pre < INT_MAX)) (PreH9 : (ops_l = (sublist (0) (i) ((operator_codes_160 (rows)))))) (PreH10 : (operator_rows_well_formed_160 rows operato_size_pre )) (PreH11 : (problem_160_pre_z rows operands )) (PreH12 : (do_algebra_safe_160 rows operands )) ,
-  (IntArray.seg ops 0 i ops_l )
-|--
-  (IntArray.full ops operato_size_pre (operator_codes_160 (rows)) )
+  (ops_l = (operator_codes_160 (rows)))
 .
 
 Definition do_algebra_entail_wit_6 := 
@@ -3992,19 +3916,17 @@ forall (operand_size_pre: Z) (operato_size_pre: Z) (operands: (@list Z)) (rows: 
 
 Definition do_algebra_return_wit_1_split_goal_1 := 
 forall (operand_size_pre: Z) (operato_size_pre: Z) (operands: (@list Z)) (rows: (@list (@list Z))) (ans: Z) (PreH1 : (ans = (eval_range_160 ((operator_codes_160 (rows))) (operands) (0) ((operand_size_pre - 1 ))))) (PreH2 : (operand_size_pre = (operato_size_pre + 1 ))) (PreH3 : (0 < operato_size_pre)) (PreH4 : (operato_size_pre < INT_MAX)) (PreH5 : (operand_size_pre < INT_MAX)) (PreH6 : (operator_rows_well_formed_160 rows operato_size_pre )) (PreH7 : (problem_160_pre_z rows operands )) (PreH8 : (do_algebra_safe_160 rows operands )) ,
-  TT && emp 
-|--
-  “ (problem_160_spec_z rows operands ans ) ”
+  (problem_160_spec_z rows operands ans )
 .
 
 Definition do_algebra_partial_solve_wit_1_pure := 
 forall (operand_size_pre: Z) (operand_pre: Z) (operato_size_pre: Z) (operato_pre: Z) (operands: (@list Z)) (rows: (@list (@list Z))) (PreH1 : (0 < operato_size_pre)) (PreH2 : (operato_size_pre < INT_MAX)) (PreH3 : (operand_size_pre = (operato_size_pre + 1 ))) (PreH4 : (operand_size_pre < INT_MAX)) (PreH5 : (operator_rows_well_formed_160 rows operato_size_pre )) (PreH6 : (problem_160_pre_z rows operands )) (PreH7 : (do_algebra_safe_160 rows operands )) ,
   ((( &( "cur_op" ) )) # Ptr  |-> 0)
   **  ((( &( "ops" ) )) # Ptr  |->_)
-  **  ((( &( "operand_size" ) )) # Int  |-> operand_size_pre)
-  **  ((( &( "operand" ) )) # Ptr  |-> operand_pre)
-  **  ((( &( "operato_size" ) )) # Int  |-> operato_size_pre)
   **  ((( &( "operato" ) )) # Ptr  |-> operato_pre)
+  **  ((( &( "operato_size" ) )) # Int  |-> operato_size_pre)
+  **  ((( &( "operand" ) )) # Ptr  |-> operand_pre)
+  **  ((( &( "operand_size" ) )) # Int  |-> operand_size_pre)
   **  (CharPtrArray2.full operato_pre operato_size_pre rows )
   **  (IntArray.full operand_pre operand_size_pre operands )
 |--
@@ -4042,7 +3964,7 @@ forall (operand_size_pre: Z) (operand_pre: Z) (operato_size_pre: Z) (operato_pre
   **  ((( &( "cur_op" ) )) # Ptr  |-> row_ptr)
   **  ((( &( "ops" ) )) # Ptr  |-> ops)
   **  (CharPtrArray2.missing_i operato_pre operato_size_pre i row_ptr rows )
-  **  (((operato_pre + (i * sizeof(PTR) ) )) # Ptr  |-> row_ptr)
+  **  (((operato_pre + (i * sizeof(PTR)))) # Ptr  |-> row_ptr)
   **  (store_string row_ptr (row_payload_z_160 ((Znth (i) (rows) ((@nil Z))))) )
   **  (IntArray.full operand_pre operand_size_pre operands )
   **  (IntArray.seg ops 0 i ops_l )
@@ -4054,7 +3976,7 @@ forall (operand_size_pre: Z) (operand_pre: Z) (operato_size_pre: Z) (operato_pre
 Definition do_algebra_partial_solve_wit_2_aux := 
 forall (operand_size_pre: Z) (operand_pre: Z) (operato_size_pre: Z) (operato_pre: Z) (operands: (@list Z)) (rows: (@list (@list Z))) (ops_l: (@list Z)) (row_ptr: Z) (i: Z) (ops: Z) (PreH1 : (0 <= i)) (PreH2 : (i < operato_size_pre)) (PreH3 : (ops <> 0)) (PreH4 : (operand_size_pre = (operato_size_pre + 1 ))) (PreH5 : (0 < operato_size_pre)) (PreH6 : (operato_size_pre < INT_MAX)) (PreH7 : (operand_size_pre < INT_MAX)) (PreH8 : (ops_l = (sublist (0) (i) ((operator_codes_160 (rows)))))) (PreH9 : (operator_rows_well_formed_160 rows operato_size_pre )) (PreH10 : (operator_payload_valid_160 (row_payload_z_160 ((Znth (i) (rows) ((@nil Z))))) )) (PreH11 : (problem_160_pre_z rows operands )) (PreH12 : (do_algebra_safe_160 rows operands )) ,
   (CharPtrArray2.missing_i operato_pre operato_size_pre i row_ptr rows )
-  **  (((operato_pre + (i * sizeof(PTR) ) )) # Ptr  |-> row_ptr)
+  **  (((operato_pre + (i * sizeof(PTR)))) # Ptr  |-> row_ptr)
   **  (store_string row_ptr (row_payload_z_160 ((Znth (i) (rows) ((@nil Z))))) )
   **  (IntArray.full operand_pre operand_size_pre operands )
   **  (IntArray.seg ops 0 i ops_l )
@@ -4076,7 +3998,7 @@ forall (operand_size_pre: Z) (operand_pre: Z) (operato_size_pre: Z) (operato_pre
   &&  “ (do_algebra_safe_160 rows operands ) ”
   &&  (store_string row_ptr (row_payload_z_160 ((Znth (i) (rows) ((@nil Z))))) )
   **  (CharPtrArray2.missing_i operato_pre operato_size_pre i row_ptr rows )
-  **  (((operato_pre + (i * sizeof(PTR) ) )) # Ptr  |-> row_ptr)
+  **  (((operato_pre + (i * sizeof(PTR)))) # Ptr  |-> row_ptr)
   **  (IntArray.full operand_pre operand_size_pre operands )
   **  (IntArray.seg ops 0 i ops_l )
   **  (IntArray.undef_seg ops i operato_size_pre )
@@ -4088,7 +4010,7 @@ Definition do_algebra_partial_solve_wit_3 :=
 forall (operand_size_pre: Z) (operand_pre: Z) (operato_size_pre: Z) (operato_pre: Z) (operands: (@list Z)) (rows: (@list (@list Z))) (ops_l: (@list Z)) (row_ptr: Z) (i: Z) (ops: Z) (retval: Z) (PreH1 : (retval = (operator_code_payload_160 ((row_payload_z_160 ((Znth (i) (rows) ((@nil Z))))))))) (PreH2 : (0 <= ((string_length ((row_payload_z_160 ((Znth (i) (rows) ((@nil Z))))))) + 1 ))) (PreH3 : (0 <= i)) (PreH4 : (i < operato_size_pre)) (PreH5 : (ops <> 0)) (PreH6 : (operand_size_pre = (operato_size_pre + 1 ))) (PreH7 : (0 < operato_size_pre)) (PreH8 : (operato_size_pre < INT_MAX)) (PreH9 : (operand_size_pre < INT_MAX)) (PreH10 : (ops_l = (sublist (0) (i) ((operator_codes_160 (rows)))))) (PreH11 : (operator_rows_well_formed_160 rows operato_size_pre )) (PreH12 : (operator_payload_valid_160 (row_payload_z_160 ((Znth (i) (rows) ((@nil Z))))) )) (PreH13 : (problem_160_pre_z rows operands )) (PreH14 : (do_algebra_safe_160 rows operands )) ,
   (store_string row_ptr (row_payload_z_160 ((Znth (i) (rows) ((@nil Z))))) )
   **  (CharPtrArray2.missing_i operato_pre operato_size_pre i row_ptr rows )
-  **  (((operato_pre + (i * sizeof(PTR) ) )) # Ptr  |-> row_ptr)
+  **  (((operato_pre + (i * sizeof(PTR)))) # Ptr  |-> row_ptr)
   **  (IntArray.full operand_pre operand_size_pre operands )
   **  (IntArray.seg ops 0 i ops_l )
   **  (IntArray.undef_seg ops i operato_size_pre )
@@ -4107,11 +4029,11 @@ forall (operand_size_pre: Z) (operand_pre: Z) (operato_size_pre: Z) (operato_pre
   &&  “ (operator_payload_valid_160 (row_payload_z_160 ((Znth (i) (rows) ((@nil Z))))) ) ” 
   &&  “ (problem_160_pre_z rows operands ) ” 
   &&  “ (do_algebra_safe_160 rows operands ) ”
-  &&  (((ops + (i * sizeof(INT) ) )) # Int  |->_)
+  &&  (((ops + (i * sizeof(INT)))) # Int  |->_)
   **  (CharArray.full row_ptr ((string_length ((row_payload_z_160 ((Znth (i) (rows) ((@nil Z))))))) + 1 ) (c_string ((row_payload_z_160 ((Znth (i) (rows) ((@nil Z))))))) )
   **  (IntArray.undef_seg ops (i + 1 ) operato_size_pre )
   **  (CharPtrArray2.missing_i operato_pre operato_size_pre i row_ptr rows )
-  **  (((operato_pre + (i * sizeof(PTR) ) )) # Ptr  |-> row_ptr)
+  **  (((operato_pre + (i * sizeof(PTR)))) # Ptr  |-> row_ptr)
   **  (IntArray.full operand_pre operand_size_pre operands )
   **  (IntArray.seg ops 0 i ops_l )
 .
@@ -4130,12 +4052,14 @@ forall (operand_size_pre: Z) (operand_pre: Z) (operato_size_pre: Z) (operato_pre
   **  (IntArray.full operand_pre operand_size_pre operands )
   **  (IntArray.full ops operato_size_pre (operator_codes_160 (rows)) )
 |--
-  “ ((operato_size_pre + 1 ) = operand_size_pre) ” 
+  “ (operand_size_pre = (Zlength (operands))) ” 
+  &&  “ ((operato_size_pre + 1 ) = operand_size_pre) ” 
   &&  “ (0 <= 0) ” 
   &&  “ (0 <= (operand_size_pre - 1 )) ” 
   &&  “ ((operand_size_pre - 1 ) < operand_size_pre) ” 
   &&  “ (eval_range_safe_160 (operator_codes_160 (rows)) operands 0 (operand_size_pre - 1 ) ) ” 
-  &&  “ (operand_size_pre = (Zlength (operands))) ” 
+  &&  “ (eval_range_safe_160 (operator_codes_160 (rows)) operands 0 ((operato_size_pre + 1 ) - 1 ) ) ” 
+  &&  “ ((operato_size_pre + 1 ) = (Zlength (operands))) ” 
   &&  “ (operato_size_pre = (Zlength ((operator_codes_160 (rows))))) ”
 ) \/
 (
@@ -4152,8 +4076,10 @@ forall (operand_size_pre: Z) (operand_pre: Z) (operato_size_pre: Z) (operato_pre
   **  (IntArray.full ops operato_size_pre (operator_codes_160 (rows)) )
 |--
   “ (operato_size_pre = (Zlength ((operator_codes_160 (rows))))) ” 
-  &&  “ (operand_size_pre = (Zlength (operands))) ” 
-  &&  “ (eval_range_safe_160 (operator_codes_160 (rows)) operands 0 (operand_size_pre - 1 ) ) ”
+  &&  “ ((operato_size_pre + 1 ) = (Zlength (operands))) ” 
+  &&  “ (eval_range_safe_160 (operator_codes_160 (rows)) operands 0 ((operato_size_pre + 1 ) - 1 ) ) ” 
+  &&  “ (eval_range_safe_160 (operator_codes_160 (rows)) operands 0 ((operato_size_pre + 1 ) - 1 ) ) ” 
+  &&  “ ((operato_size_pre + 1 ) = (Zlength (operands))) ”
 ).
 
 Definition do_algebra_partial_solve_wit_4_pure_split_goal_1 := 
@@ -4185,7 +4111,7 @@ forall (operand_size_pre: Z) (operand_pre: Z) (operato_size_pre: Z) (operato_pre
   **  (IntArray.full operand_pre operand_size_pre operands )
   **  (IntArray.full ops operato_size_pre (operator_codes_160 (rows)) )
 |--
-  “ (operand_size_pre = (Zlength (operands))) ”
+  “ ((operato_size_pre + 1 ) = (Zlength (operands))) ”
 .
 
 Definition do_algebra_partial_solve_wit_4_pure_split_goal_3 := 
@@ -4201,7 +4127,39 @@ forall (operand_size_pre: Z) (operand_pre: Z) (operato_size_pre: Z) (operato_pre
   **  (IntArray.full operand_pre operand_size_pre operands )
   **  (IntArray.full ops operato_size_pre (operator_codes_160 (rows)) )
 |--
-  “ (eval_range_safe_160 (operator_codes_160 (rows)) operands 0 (operand_size_pre - 1 ) ) ”
+  “ (eval_range_safe_160 (operator_codes_160 (rows)) operands 0 ((operato_size_pre + 1 ) - 1 ) ) ”
+.
+
+Definition do_algebra_partial_solve_wit_4_pure_split_goal_4 := 
+forall (operand_size_pre: Z) (operand_pre: Z) (operato_size_pre: Z) (operato_pre: Z) (operands: (@list Z)) (rows: (@list (@list Z))) (ops: Z) (cur_op: Z) (PreH1 : (operato_size_pre <= INT_MAX)) (PreH2 : (operand_size_pre <= INT_MAX)) (PreH3 : (operato_size_pre >= INT_MIN)) (PreH4 : (operand_size_pre >= INT_MIN)) (PreH5 : (ops <> 0)) (PreH6 : (operand_size_pre = (operato_size_pre + 1 ))) (PreH7 : (0 < operato_size_pre)) (PreH8 : (operato_size_pre < INT_MAX)) (PreH9 : (operand_size_pre < INT_MAX)) (PreH10 : (operator_rows_well_formed_160 rows operato_size_pre )) (PreH11 : (problem_160_pre_z rows operands )) (PreH12 : (do_algebra_safe_160 rows operands )) ,
+  ((( &( "ans" ) )) # Int  |->_)
+  **  ((( &( "ops" ) )) # Ptr  |-> ops)
+  **  ((( &( "operand_size" ) )) # Int  |-> operand_size_pre)
+  **  ((( &( "operato_size" ) )) # Int  |-> operato_size_pre)
+  **  ((( &( "operand" ) )) # Ptr  |-> operand_pre)
+  **  ((( &( "operato" ) )) # Ptr  |-> operato_pre)
+  **  ((( &( "cur_op" ) )) # Ptr  |-> cur_op)
+  **  (CharPtrArray2.full operato_pre operato_size_pre rows )
+  **  (IntArray.full operand_pre operand_size_pre operands )
+  **  (IntArray.full ops operato_size_pre (operator_codes_160 (rows)) )
+|--
+  “ (eval_range_safe_160 (operator_codes_160 (rows)) operands 0 ((operato_size_pre + 1 ) - 1 ) ) ”
+.
+
+Definition do_algebra_partial_solve_wit_4_pure_split_goal_5 := 
+forall (operand_size_pre: Z) (operand_pre: Z) (operato_size_pre: Z) (operato_pre: Z) (operands: (@list Z)) (rows: (@list (@list Z))) (ops: Z) (cur_op: Z) (PreH1 : (operato_size_pre <= INT_MAX)) (PreH2 : (operand_size_pre <= INT_MAX)) (PreH3 : (operato_size_pre >= INT_MIN)) (PreH4 : (operand_size_pre >= INT_MIN)) (PreH5 : (ops <> 0)) (PreH6 : (operand_size_pre = (operato_size_pre + 1 ))) (PreH7 : (0 < operato_size_pre)) (PreH8 : (operato_size_pre < INT_MAX)) (PreH9 : (operand_size_pre < INT_MAX)) (PreH10 : (operator_rows_well_formed_160 rows operato_size_pre )) (PreH11 : (problem_160_pre_z rows operands )) (PreH12 : (do_algebra_safe_160 rows operands )) ,
+  ((( &( "ans" ) )) # Int  |->_)
+  **  ((( &( "ops" ) )) # Ptr  |-> ops)
+  **  ((( &( "operand_size" ) )) # Int  |-> operand_size_pre)
+  **  ((( &( "operato_size" ) )) # Int  |-> operato_size_pre)
+  **  ((( &( "operand" ) )) # Ptr  |-> operand_pre)
+  **  ((( &( "operato" ) )) # Ptr  |-> operato_pre)
+  **  ((( &( "cur_op" ) )) # Ptr  |-> cur_op)
+  **  (CharPtrArray2.full operato_pre operato_size_pre rows )
+  **  (IntArray.full operand_pre operand_size_pre operands )
+  **  (IntArray.full ops operato_size_pre (operator_codes_160 (rows)) )
+|--
+  “ ((operato_size_pre + 1 ) = (Zlength (operands))) ”
 .
 
 Definition do_algebra_partial_solve_wit_4_aux := 
@@ -4210,12 +4168,14 @@ forall (operand_size_pre: Z) (operand_pre: Z) (operato_size_pre: Z) (operato_pre
   **  (IntArray.full operand_pre operand_size_pre operands )
   **  (IntArray.full ops operato_size_pre (operator_codes_160 (rows)) )
 |--
-  “ ((operato_size_pre + 1 ) = operand_size_pre) ” 
+  “ (operand_size_pre = (Zlength (operands))) ” 
+  &&  “ ((operato_size_pre + 1 ) = operand_size_pre) ” 
   &&  “ (0 <= 0) ” 
   &&  “ (0 <= (operand_size_pre - 1 )) ” 
   &&  “ ((operand_size_pre - 1 ) < operand_size_pre) ” 
   &&  “ (eval_range_safe_160 (operator_codes_160 (rows)) operands 0 (operand_size_pre - 1 ) ) ” 
-  &&  “ (operand_size_pre = (Zlength (operands))) ” 
+  &&  “ (eval_range_safe_160 (operator_codes_160 (rows)) operands 0 ((operato_size_pre + 1 ) - 1 ) ) ” 
+  &&  “ ((operato_size_pre + 1 ) = (Zlength (operands))) ” 
   &&  “ (operato_size_pre = (Zlength ((operator_codes_160 (rows))))) ” 
   &&  “ (ops <> 0) ” 
   &&  “ (operand_size_pre = (operato_size_pre + 1 )) ” 

@@ -1,0 +1,27 @@
+[opencode-ark-2-glm] START p082_prime_length ts=20260702_16573825731
+[verify] workspace=/home/yangfp/CAV/C/CAV-bench/output/verify_20260702_16573825731_p082_prime_length
+[verify] input_c=/home/yangfp/CAV/C/CAV-bench/input/humaneval/p082_prime_length.c
+[verify] function_name=p082_prime_length
+[verify] input_v=/home/yangfp/CAV/C/CAV-bench/input/humaneval/p082_prime_length.v
+[verify] annotated_c=/home/yangfp/CAV/C/CAV-bench/annotated/verify_20260702_16573825731_p082_prime_length.c
+[verify] qcp_agent_c=/home/yangfp/CAV/C/CAV-bench/QualifiedCProgramming/QCP_examples/CAV/verify_20260702_16573825731_p082_prime_length/verify_20260702_16573825731_p082_prime_length.c
+[verify] agent=opencode
+[verify] model=glm-5.2
+[verify] reasoning_effort=api
+[verify] reasoning_effort_supported=False
+[verify] claude_effort_supported=False
+[verify] agent_exec_start attempt=1 round_timeout_seconds=5399 total_budget_seconds=5400
+[verify] opencode_runtime_artifacts_removed=5
+[verify] deps_spec_integrity=passed
+[verify] agent_exec_completed attempt=1 exit_code=0
+[verify] annotated_collection=collected QCP annotated C: /home/yangfp/CAV/C/CAV-bench/annotated/verify_20260702_16573825731_p082_prime_length.c <- /home/yangfp/CAV/C/CAV-bench/QualifiedCProgramming/QCP_examples/CAV/verify_20260702_16573825731_p082_prime_length/verify_20260702_16573825731_p082_prime_length.c
+[verify] log_collection count=0
+[verify] artifact_collection count=4
+[verify] verify_incomplete attempt=1 final_result=missing_metrics:/home/yangfp/CAV/C/CAV-bench/output/verify_20260702_16573825731_p082_prime_length/logs/metrics.md detail=verify_audit_success:/home/yangfp/CAV/C/CAV-bench/output/verify_20260702_16573825731_p082_prime_length/logs/verify_audit.json;audit_check_coqc_failed:/home/yangfp/CAV/C/CAV-bench/output/verify_20260702_16573825731_p082_prime_length/logs/audit_check_coqc.log
+[verify] cleaned_compile_artifacts count=0
+[verify] stdout_jsonl=/home/yangfp/CAV/C/CAV-bench/output/verify_20260702_16573825731_p082_prime_length/logs/agent_stdout_20260702_165738.jsonl
+[verify] stdout_timeline=/home/yangfp/CAV/C/CAV-bench/output/verify_20260702_16573825731_p082_prime_length/logs/agent_stdout_20260702_165738.jsonl.timeline.tsv
+[verify] stderr_log=/home/yangfp/CAV/C/CAV-bench/output/verify_20260702_16573825731_p082_prime_length/logs/agent_stderr_20260702_165738.log
+[verify] last_message=/home/yangfp/CAV/C/CAV-bench/output/verify_20260702_16573825731_p082_prime_length/logs/agent_last_message_20260702_165738.txt
+/home/yangfp/CAV/C/CAV-bench/output/verify_20260702_16573825731_p082_prime_length
+[opencode-ark-2-glm] RUN_DONE p082_prime_length rc=1 workspace=output/verify_20260702_16573825731_p082_prime_length

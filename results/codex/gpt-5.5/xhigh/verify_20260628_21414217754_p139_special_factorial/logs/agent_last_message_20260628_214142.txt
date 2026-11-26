@@ -1,0 +1,15 @@
+Implemented and verified the case in the active QCP mirror.
+
+Changed:
+- Added loop invariant/assertions in `verify_20260628_21414217754_p139_special_factorial.c`
+- Proved all manual VCs in `p139_special_factorial_proof_manual.v`
+- Wrote `logs/issues.md` and `logs/metrics.md`
+
+Final checks passed:
+- symexec completed
+- `coqc` passed in required order: dep, goal, proof_auto, proof_manual, goal_check
+- `proof_manual.v` has no `Admitted`, `Axiom`, helper definitions, or extra top-level definitions
+
+Only caveat: sandbox-owned mount dirs under `logs/.tmp` could not be deleted due `Device or resource busy`; no proof artifacts are stored there and this is recorded in metrics.
+
+Final Result: Success

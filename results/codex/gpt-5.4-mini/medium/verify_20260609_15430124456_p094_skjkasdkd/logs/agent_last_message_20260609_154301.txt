@@ -1,0 +1,16 @@
+Blocked.
+
+The case is still failing at the outer scan update in [verify_20260609_15430124456_p094_skjkasdkd.c](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260609_15430124456_p094_skjkasdkd/verify_20260609_15430124456_p094_skjkasdkd.c#L42) and [line 67](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260609_15430124456_p094_skjkasdkd/verify_20260609_15430124456_p094_skjkasdkd.c#L67):
+
+- `symexec` still reports `cannot find the program variable largest(337) in assertion`.
+- The current annotation is back to the subagent’s recommended shape:
+  - outer loop invariant uses `exists best` plus `largest_prime_prefix(i, lv, best)`
+  - inner loop keeps `prime_scan_state(x, j, prime)`
+- The generated files are still zero-byte:
+  - [p094_skjkasdkd_goal.v](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260609_15430124456_p094_skjkasdkd/p094_skjkasdkd_goal.v)
+  - [p094_skjkasdkd_proof_auto.v](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260609_15430124456_p094_skjkasdkd/p094_skjkasdkd_proof_auto.v)
+  - [p094_skjkasdkd_goal_check.v](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260609_15430124456_p094_skjkasdkd/p094_skjkasdkd_goal_check.v)
+
+I did not run the final audit to completion because the symexec gate is not passing yet.
+
+If you want me to keep going, the next useful move is to change strategy on the outer `largest = x;` update rather than keep perturbing the same invariant shape.

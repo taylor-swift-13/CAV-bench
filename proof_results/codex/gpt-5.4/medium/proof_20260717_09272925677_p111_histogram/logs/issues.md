@@ -1,0 +1,51 @@
+# Issues
+
+- Date: 2026-07-17
+- Stage: run-proof
+- Symexec status: succeeded once from `QualifiedCProgramming/` using the runner-provided command and paths.
+- Coq status after symexec:
+  - `deps/p111_histogram.v` compiled.
+  - `p111_histogram_goal.v` compiled.
+  - `p111_histogram_proof_auto.v` compiled.
+  - `p111_histogram_proof_manual.v` remains at the generated baseline with admitted manual obligations.
+- Manual-proof blocker:
+  - The remaining witness obligations are not just arithmetic/spatial cleanup. The unresolved core obligations are the semantic bridges for:
+    - `problem_111_scan_state_z` after the counting loop steps,
+    - `problem_111_output_prefix_z` across the output loop steps,
+    - `problem_111_spec_z` at `histogram_return_wit_1`.
+  - A first proof attempt showed that the generated main goals do not reduce to the simple split-goal shape expected from similar array examples; the proof state still requires direct entailment reasoning over the generated witnesses.
+- Relevant generated witness families:
+  - `histogram_entail_wit_4_1` to `histogram_entail_wit_4_5`
+  - `histogram_entail_wit_5`
+  - `histogram_entail_wit_6_1` to `histogram_entail_wit_6_3`
+  - `histogram_return_wit_1`
+- Relevant references read during this run:
+  - `../skills/verify/SKILL.md`
+  - `.agents/skills/verification-orchestrator/SKILL.md`
+  - `.agents/skills/annotation-filling/SKILL.md`
+  - `.agents/skills/annotation-checking/SKILL.md`
+  - `.agents/skills/vc-checking/SKILL.md`
+  - `.agents/skills/group-worker-proving/SKILL.md`
+  - `.agents/skills/final-check/SKILL.md`
+  - `.agents/skills/annotation-checking/docs/spec-quality-checklist.md`
+  - `.agents/skills/annotation-filling/docs/annotation-guide.md`
+  - `.agents/skills/annotation-filling/docs/pure-proposition-predicates.md`
+  - `.agents/skills/annotation-filling/docs/array-string-guide.md`
+  - `.agents/skills/group-worker-proving/docs/coq-tooling-policy.md`
+  - `.agents/skills/group-worker-proving/docs/refinement-proof-tactics.md`
+  - `.agents/skills/group-worker-proving/docs/pure-proposition-proof-patterns.md`
+  - `.agents/skills/group-worker-proving/docs/separation-logic-whole-proof-tactics.md`
+  - `.agents/skills/group-worker-proving/docs/reference-cases.md`
+  - `.agents/skills/final-check/docs/final-check-guide.md`
+  - `SeparationLogic/examples/LLM_bench/Algorithms/choosing_inns/choosing_inns_proof_manual.v`
+- Notes:
+  - No annotation, staged C, deps, goal, proof_auto, or goal_check files were edited.
+  - `p111_histogram_proof_manual.v` was restored to the clean symexec-generated baseline after an unsuccessful proof attempt, so the workspace is not left with partial invalid proofs.
+
+## Agent Protocol Violation
+
+- Reason: `proof_audit_failed`
+- Audit detail: `verify_audit_failed:/home/yangfp/CAV/2.0.4/CAV-bench/output/proof_20260717_09272925677_p111_histogram/logs/verify_audit.json:categories=proof_stub`
+- Final result detail: `metrics_missing_final_result`
+- Last message: `/home/yangfp/CAV/2.0.4/CAV-bench/output/proof_20260717_09272925677_p111_histogram/logs/agent_last_message_20260717_092729.txt`
+- Expected behavior: keep proving/editing until QCP final-check succeeds, external timeout stops the run, or a contract-program mismatch blocker requires Contract/user decision.

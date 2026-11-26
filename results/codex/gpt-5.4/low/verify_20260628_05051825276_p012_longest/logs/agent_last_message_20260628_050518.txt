@@ -1,0 +1,13 @@
+未完成。当前进展是：
+
+`QCP_examples/CAV/verify_20260628_05051825276_p012_longest/verify_20260628_05051825276_p012_longest.c` 的 annotation 已经修到 `symexec` 成功跑到文件尾，并生成了
+`p012_longest_goal.v`、`p012_longest_proof_auto.v`、`p012_longest_proof_manual.v`、`p012_longest_goal_check.v`。
+
+按固定顺序编译时：
+- `deps/p012_longest.v` 通过
+- `p012_longest_goal.v` 通过
+- `p012_longest_proof_auto.v` 通过
+- `p012_longest_proof_manual.v` 目前还未完成
+- `p012_longest_goal_check.v` 失败，首先缺 `proof_of_longest_safety_wit_10`
+
+阻塞点不在 contract/program mismatch，而在 manual Coq proof 还没补完，尤其返回规格 `problem_12_spec_some_z` 需要把 `longest_prefix_z_12` 桥接到 `rows_to_strings_z_12` 上的“最长且首次出现”语义。我没有把这个 case 收敛到 runner 可验收状态，因此不能写 `Final Result: Success`，也不能写 `Final Result: Fail`。

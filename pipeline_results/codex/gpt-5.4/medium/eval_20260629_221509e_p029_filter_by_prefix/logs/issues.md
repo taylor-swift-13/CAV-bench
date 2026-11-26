@@ -1,0 +1,4 @@
+# Issues
+
+- `../mid/humaneval/p029_filter_by_prefix.c:80` and `../mid/humaneval/p029_filter_by_prefix.v:106`: the target function `p029_filter_by_prefix` only ensures `filter_by_prefix_wrapper_result(__return, ptrs, rows, prefix_str)`, but `filter_by_prefix_wrapper_result` ignores `_ret` entirely. The contract therefore does not state that `__return.data` is the filtered pointer array, that `__return.size` is the number of kept strings, or that the returned struct is connected to the existential witness at all.
+- `../mid/humaneval/p029_filter_by_prefix.v:106`: because `filter_by_prefix_wrapper_result` is only `exists out_ptrs out_rows, filter_by_prefix_result ptrs rows prefix out_ptrs out_rows`, it is satisfiable on legal inputs without constraining the returned `StrArray`. This is a semantic-spec gap under the QCP spec-quality rules: the mathematical filtering relation exists, but the observable function result is not characterized.

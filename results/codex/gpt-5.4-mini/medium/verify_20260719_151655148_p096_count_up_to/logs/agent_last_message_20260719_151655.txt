@@ -1,0 +1,3 @@
+Not finished. The remaining blocker is `p096_count_up_to_entail_wit_1` in [`p096_count_up_to_proof_manual.v`](/home/yangfp/CAV/main/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260719_151655148_p096_count_up_to/p096_count_up_to_proof_manual.v): the proof shape for the spatial split around `IntArray.undef_full` still needs to be aligned with the library lemmas, so `goal_check` does not pass yet.
+
+I did not write `issues.md` / `metrics.md` because the case is not complete.

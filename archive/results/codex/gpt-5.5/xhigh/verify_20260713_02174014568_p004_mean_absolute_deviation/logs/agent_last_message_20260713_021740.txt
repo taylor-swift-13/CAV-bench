@@ -1,0 +1,15 @@
+Completed in the active QCP mirror.
+
+Changed:
+- Removed unsupported angle-bracket system includes from the active annotated C mirror; function body unchanged.
+- Generated QCP target `.v` files.
+- Wrote `logs/issues.md` and `logs/metrics.md`.
+
+Verified:
+- Symexec reaches end of `p004_mean_absolute_deviation`.
+- Manual proof file is empty; no manual obligations.
+- Dependency-ordered Coq sequence passed through `goal_check.v`.
+- No `Admitted.`, extra `Axiom`, or forbidden lemma hits.
+- Cleaned Coq build byproducts.
+
+Final Result: Success

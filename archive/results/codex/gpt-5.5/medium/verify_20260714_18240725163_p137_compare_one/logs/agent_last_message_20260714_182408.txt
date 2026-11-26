@@ -1,0 +1,7 @@
+Final Result: Fail
+
+Confirmed `contract_program_mismatch_blocker`. The C program compares binary64-rounded `atof` results, while the staged contract compares exact real values from `string_to_R`. These can disagree for decimal strings near binary64 rounding boundaries, so this cannot be repaired by annotation or proof work.
+
+Wrote:
+- `SeparationLogic/examples/CAV/verify_20260714_18240725163_p137_compare_one/logs/issues.md`
+- `SeparationLogic/examples/CAV/verify_20260714_18240725163_p137_compare_one/logs/metrics.md`

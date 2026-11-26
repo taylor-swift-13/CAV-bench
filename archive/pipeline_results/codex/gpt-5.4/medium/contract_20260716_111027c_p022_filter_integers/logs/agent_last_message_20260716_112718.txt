@@ -1,0 +1,9 @@
+Updated [p022_filter_integers.c](/home/yangfp/CAV/2.0.4/CAV-bench/mid/humaneval/p022_filter_integers.c) to remove the parser-hostile input resource cast. The contract now splits the input into a zero-length case and a positive-length case, and uses `IntArray::full(&values[0].type, 2 * values_size, flat)` only when `values_size > 0`. The companion [p022_filter_integers.v](/home/yangfp/CAV/2.0.4/CAV-bench/mid/humaneval/p022_filter_integers.v) was left definition-only.
+
+I also refreshed [issues.md](/home/yangfp/CAV/2.0.4/CAV-bench/pipeline_results/codex/gpt-5.4/medium/contract_20260716_111027c_p022_filter_integers/logs/issues.md) and [metrics.md](/home/yangfp/CAV/2.0.4/CAV-bench/pipeline_results/codex/gpt-5.4/medium/contract_20260716_111027c_p022_filter_integers/logs/metrics.md) to match the actual repair and the available gate evidence.
+
+Checks:
+- `gcc -fsyntax-only -I QCP_examples/QCP_demos_LLM ../mid/humaneval/p022_filter_integers.c` passed.
+- `coqc ../mid/humaneval/p022_filter_integers.v` passed.
+- The workspace gate logs report `Contract annotation gate passed.` and `Contract include gate passed.`
+- The exact `check_spec_wellformed` wrapper is not exposed in `PATH` in this shell, so I could not rerun that command directly here.

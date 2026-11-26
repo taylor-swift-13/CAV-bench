@@ -1,0 +1,27 @@
+[codex-54-high] START p023_strlen ts=20260612_21113631985
+[verify] workspace=/home/yangfp/CAV/C/CAV/output/verify_20260612_21113631985_p023_strlen
+[verify] input_c=/home/yangfp/CAV/C/CAV/input/humaneval/p023_strlen.c
+[verify] function_name=p023_strlen
+[verify] input_v=/home/yangfp/CAV/C/CAV/input/humaneval/p023_strlen.v
+[verify] annotated_c=/home/yangfp/CAV/C/CAV/annotated/verify_20260612_21113631985_p023_strlen.c
+[verify] qcp_agent_c=/home/yangfp/CAV/C/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260612_21113631985_p023_strlen/verify_20260612_21113631985_p023_strlen.c
+[verify] agent=codex
+[verify] model=gpt-5.4
+[verify] reasoning_effort=high
+[verify] reasoning_effort_supported=False
+[verify] claude_effort_supported=False
+[verify] agent_exec_start attempt=1 round_timeout_seconds=5399 total_budget_seconds=5400
+[verify] codex_reasoning_effort_mode=config value=high
+[verify] deps_spec_integrity=passed
+[verify] agent_exec_completed attempt=1 exit_code=0
+[verify] annotated_collection=collected QCP annotated C: /home/yangfp/CAV/C/CAV/annotated/verify_20260612_21113631985_p023_strlen.c <- /home/yangfp/CAV/C/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260612_21113631985_p023_strlen/verify_20260612_21113631985_p023_strlen.c
+[verify] log_collection count=2
+[verify] artifact_collection count=4
+[verify] verify_completed=source_integrity_success:/home/yangfp/CAV/C/CAV/output/verify_20260612_21113631985_p023_strlen/logs/source_integrity_gate.log;audit_check_success:/home/yangfp/CAV/C/CAV/output/verify_20260612_21113631985_p023_strlen/logs/audit_check_coqc.log
+[verify] cleaned_compile_artifacts count=0
+[verify] stdout_jsonl=/home/yangfp/CAV/C/CAV/output/verify_20260612_21113631985_p023_strlen/logs/agent_stdout_20260612_211136.jsonl
+[verify] stdout_timeline=/home/yangfp/CAV/C/CAV/output/verify_20260612_21113631985_p023_strlen/logs/agent_stdout_20260612_211136.jsonl.timeline.tsv
+[verify] stderr_log=/home/yangfp/CAV/C/CAV/output/verify_20260612_21113631985_p023_strlen/logs/agent_stderr_20260612_211136.log
+[verify] last_message=/home/yangfp/CAV/C/CAV/output/verify_20260612_21113631985_p023_strlen/logs/agent_last_message_20260612_211136.txt
+/home/yangfp/CAV/C/CAV/output/verify_20260612_21113631985_p023_strlen
+[codex-54-high] RUN_DONE p023_strlen rc=0 workspace=output/verify_20260612_21113631985_p023_strlen

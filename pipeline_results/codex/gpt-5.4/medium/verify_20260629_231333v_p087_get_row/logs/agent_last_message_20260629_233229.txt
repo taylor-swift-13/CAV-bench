@@ -1,0 +1,13 @@
+Not complete.
+
+`symexec` now succeeds on the updated annotation, and `goal.v`, `proof_auto.v`, and `proof_manual.v` all compile up to the current manual edits. I also strengthened the C invariants in [verify_20260629_231333v_p087_get_row.c](/home/yangfp/CAV/DLC/CAV-bench/QualifiedCProgramming/QCP_examples/CAV/verify_20260629_231333v_p087_get_row/verify_20260629_231333v_p087_get_row.c) with `2 * total_cells < INT_MAX`, which regenerated stronger VC hypotheses and let `safety_wit_12/14/15` move back into `proof_auto`.
+
+The remaining failure is in [p087_get_row_proof_manual.v](/home/yangfp/CAV/DLC/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260629_231333v_p087_get_row/p087_get_row_proof_manual.v): I proved `safety_wit_4` and `safety_wit_9`, but `goal_check.v` still cannot pass because the newly missing manual obligations are now `entail_wit_*`/`return_wit_1`, starting with `proof_of_p087_get_row_entail_wit_1`. That proof is not a pure `pre_process` close; it needs an explicit separation-logic framing/cancellation script, and my last attempt there is still incomplete.
+
+Current concrete state:
+- `proof_manual.v` contains good proofs for `proof_of_p087_get_row_safety_wit_4` and `proof_of_p087_get_row_safety_wit_9`.
+- `proof_auto.v` now provides `safety_wit_12`, `14`, and `15`.
+- `goal_check.v` does not compile yet because `proof_manual.v` is still failing on `proof_of_p087_get_row_entail_wit_1`.
+- Backups of pre-resymexec artifacts are in `SeparationLogic/examples/CAV/verify_20260629_231333v_p087_get_row/.tmp/`.
+
+If you want, I can continue from `entail_wit_1` next and finish the remaining entail/return witnesses.

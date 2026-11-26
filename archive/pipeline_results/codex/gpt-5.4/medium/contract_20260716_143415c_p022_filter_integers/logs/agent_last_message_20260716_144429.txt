@@ -1,0 +1,11 @@
+Updated [p022_filter_integers.c](/home/yangfp/CAV/2.0.4/CAV-bench/mid/humaneval/p022_filter_integers.c:1) to remove the struct-return contract shape that was still triggering the QCP `address of an rvalue` failure. The contract now uses the standard QCP pattern `int* p022_filter_integers(..., int* return_size)`, keeps the bare includes, keeps all functional semantics in the definition-only companion predicates, and tightens the precondition to `values_size <= INT_MAX / 4` to cover indexing and allocation-size overflow.
+
+I also updated [issues.md](/home/yangfp/CAV/2.0.4/CAV-bench/pipeline_results/codex/gpt-5.4/medium/contract_20260716_143415c_p022_filter_integers/logs/issues.md:1) and [metrics.md](/home/yangfp/CAV/2.0.4/CAV-bench/pipeline_results/codex/gpt-5.4/medium/contract_20260716_143415c_p022_filter_integers/logs/metrics.md:1) with the retry-3 rationale and the API normalization note.
+
+Verification I could run:
+- `coqc ../mid/humaneval/p022_filter_integers.v`: passed
+- forbidden contract-stage markers in `../mid/humaneval/p022_filter_integers.c`: none found
+- forbidden definition-only tokens in `../mid/humaneval/p022_filter_integers.v`: none found
+- existing task logs still show `contract_include_gate` and `contract_annotation_gate` passed
+
+I could not run `check_spec_wellformed` itself because `check_spec_wellformed` is not installed in the current environment, so I cannot claim the wellformed gate passed.

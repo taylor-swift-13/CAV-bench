@@ -1,0 +1,7 @@
+$ coqc /home/yangfp/CAV/2.0.4/CAV-bench/mid/humaneval/p002_truncate_number.v
+rc=0
+
+# stdout
+
+# stderr
+

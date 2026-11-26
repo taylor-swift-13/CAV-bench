@@ -1,0 +1,8 @@
+All target files compile cleanly. The `proof_manual.v` contains 41 `Qed` lemmas (9 helpers + 28 obligations + 4 helper lemmas), with zero `Admitted`. The full QCP final-check sequence (deps → goal → proof_auto → proof_manual → goal_check) passes.
+
+Summary:
+- **Annotation**: Added one loop invariant tracking `count == count_regular_vowels_upto(i, l)`; the contract was preserved.
+- **Helper lemmas**: Defined `firstn_S_split`, `count_app_single`, `count_upto_0`, `count_upto_step`, `count_upto_full`, `count_upto_bound`, `Znth_app_l`, `is_regular_vowel_neg`, plus `return_helper_y/other`.
+- **Obligations discharged**: 12 safety wits (count bound), 12 entail wits (loop step / init), 4 return wits (last-char case analysis).
+
+Final Result: Success

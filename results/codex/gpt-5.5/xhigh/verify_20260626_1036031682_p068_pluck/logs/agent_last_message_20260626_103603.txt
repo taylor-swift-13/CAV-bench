@@ -1,0 +1,10 @@
+Completed the case in the active QCP mirror.
+
+Changed:
+- [verify_20260626_1036031682_p068_pluck.c](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260626_1036031682_p068_pluck/verify_20260626_1036031682_p068_pluck.c:89): added the loop invariant.
+- [p068_pluck_proof_manual.v](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260626_1036031682_p068_pluck/p068_pluck_proof_manual.v:23): added the eight manual witness proofs.
+- [issues.md](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260626_1036031682_p068_pluck/logs/issues.md) and [metrics.md](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260626_1036031682_p068_pluck/logs/metrics.md) are written.
+
+Final checks passed: symexec, deps, goal, proof_auto, proof_manual, and goal_check all compile in order. `proof_manual.v` has no `Admitted`, no `Axiom`, and only witness lemmas. Coq build products and case scratch were cleaned; only busy sandbox mount dirs under `logs/.tmp` could not be removed.
+
+Final Result: Success

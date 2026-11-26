@@ -1,0 +1,5 @@
+未完成。当前阻塞点不是 contract/program mismatch，而是 QCP 对这个 case 形态的工具边界。
+
+我先把原始 staged C 归一化到 QCP 能解析的状态，然后用 runner 给定的 symexec 命令反复推进。结果是：QCP 支持 `float`/`fp32` 标量语义，但在 `return out;` 处无法读取按值返回的局部 `FloatArray` 结构体，报错是 `cannot read value of program variable out ... no matching data_at`。我又试了标准 C 的 compound literal 返回来绕过整结构体读取，但 parser 直接拒绝 `return (FloatArray){...};`。所以目前卡点发生在 VC 生成之前，不是 annotation 或 proof 可继续修补的问题。
+
+我把证据和已读参考写进了 [issues.md](/home/yangfp/CAV/2.0.4/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260713_0355514781_p021_rescale_to_unit/logs/issues.md) 和 [metrics.md](/home/yangfp/CAV/2.0.4/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260713_0355514781_p021_rescale_to_unit/logs/metrics.md)。当前没有生成 `goal/proof_manual/goal_check`，也没有运行 final-check；按你的规则，这种工具边界不应写 `Final Result: Fail`。

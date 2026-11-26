@@ -1,0 +1,23 @@
+# symexec
+Start to symbolic execution on program : /home/yangfp/CAV/2.0.4/CAV-bench/annotated/verify_20260720_202517v_p060_sum_to_n.c
+Start to parse strategies file int_array
+File Path: /home/yangfp/CAV/2.0.4/CAV-bench/QualifiedCProgramming/QCP_examples/QCP_demos_LLM/int_array.strategies
+Finish parsing strategies file int_array
+Start to parse strategies file uint_array
+File Path: /home/yangfp/CAV/2.0.4/CAV-bench/QualifiedCProgramming/QCP_examples/QCP_demos_LLM/uint_array.strategies
+Finish parsing strategies file uint_array
+Start to parse strategies file undef_uint_array
+File Path: /home/yangfp/CAV/2.0.4/CAV-bench/QualifiedCProgramming/QCP_examples/QCP_demos_LLM/undef_uint_array.strategies
+Finish parsing strategies file undef_uint_array
+Start to parse strategies file array_shape
+File Path: /home/yangfp/CAV/2.0.4/CAV-bench/QualifiedCProgramming/QCP_examples/QCP_demos_LLM/array_shape.strategies
+Finish parsing strategies file array_shape
+Start to parse strategies file char_array
+File Path: /home/yangfp/CAV/2.0.4/CAV-bench/QualifiedCProgramming/QCP_examples/QCP_demos_LLM/char_array.strategies
+Finish parsing strategies file char_array
+Symbolic Execution into function p060_sum_to_n
+End of symbolic execution of function p060_sum_to_n
+Successfully finished symbolic execution
+
+# audit
+Skipping pre-audit coqc replay; verify_audit_check owns the single authoritative compile pass for this deterministic fast path.

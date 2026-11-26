@@ -1,0 +1,33 @@
+{
+  "summary": {
+    "transcripts": 1,
+    "findings": 2,
+    "errors": 2,
+    "categories": [
+      "other_cav_workspace_access"
+    ],
+    "clean": false
+  },
+  "findings": [
+    {
+      "case": "verify_20260718_0904158332_p052_below_threshold",
+      "transcript": "/home/yangfp/CAV/main/CAV-bench/output/verify_20260718_0904158332_p052_below_threshold/logs/agent_stdout_20260718_090415.jsonl",
+      "line": 209,
+      "tool": "Bash",
+      "category": "other_cav_workspace_access",
+      "severity": "error",
+      "snippet": "/bin/bash -lc 'ls /home/yangfp/CAV/main/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260718_09041514121_p052_below_threshold/deps/p052_below_threshold.vo 2>/dev/null && echo \"EXISTS\" || echo \"NOT FOUND\"'",
+      "message": "Agent accessed QCP CAV workspace `verify_20260718_09041514121_p052_below_threshold` outside the current case."
+    },
+    {
+      "case": "verify_20260718_0904158332_p052_below_threshold",
+      "transcript": "/home/yangfp/CAV/main/CAV-bench/output/verify_20260718_0904158332_p052_below_threshold/logs/agent_stdout_20260718_090415.jsonl",
+      "line": 230,
+      "tool": "Bash",
+      "category": "other_cav_workspace_access",
+      "severity": "error",
+      "snippet": "/bin/bash -lc 'find /home/yangfp/CAV/main/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260718_09041514121_p052_below_threshold/deps/ -name \"*.vo\" -o -name \"*.glob\" 2>/dev/null'",
+      "message": "Agent accessed QCP CAV workspace `verify_20260718_09041514121_p052_below_threshold` outside the current case."
+    }
+  ]
+}

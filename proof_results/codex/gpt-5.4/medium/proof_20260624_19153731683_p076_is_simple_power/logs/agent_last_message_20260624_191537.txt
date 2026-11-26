@@ -1,0 +1,5 @@
+Proof stage completed for [p076_is_simple_power_proof_manual.v](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/proof_20260624_19153731683_p076_is_simple_power/p076_is_simple_power_proof_manual.v). I ran symexec exactly once, proved the six manual obligations, then ran the final-check compile sequence through `goal_check.v`.
+
+Logs are in [issues.md](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/proof_20260624_19153731683_p076_is_simple_power/logs/issues.md) and [metrics.md](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/proof_20260624_19153731683_p076_is_simple_power/logs/metrics.md). I also removed the case `.aux` files; no case `.tmp` artifacts remained.
+
+Final Result: Success

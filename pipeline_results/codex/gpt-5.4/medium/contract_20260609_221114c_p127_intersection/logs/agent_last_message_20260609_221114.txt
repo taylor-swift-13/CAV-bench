@@ -1,0 +1,5 @@
+Completed the contract workflow for `p127_intersection`.
+
+Generated [p127_intersection.c](/home/yangfp/CAV/C/CAV/mid/humaneval/p127_intersection.c) and [p127_intersection.v](/home/yangfp/CAV/C/CAV/mid/humaneval/p127_intersection.v), and copied both into the workspace input snapshot under [output/contract_20260609_221114c_p127_intersection/input](/home/yangfp/CAV/C/CAV/pipeline_results/codex/gpt-5.4/medium/contract_20260609_221114c_p127_intersection/input). The C contract stays at function-contract level only, uses bare root-header includes, and preserves the original implementation semantics.
+
+Verification gates passed: `check_spec_wellformed == well_formed` with symexec exit `1`, and `coqc` compiled the companion `.v` with exit `0`. Logs are recorded in [issues.md](/home/yangfp/CAV/C/CAV/pipeline_results/codex/gpt-5.4/medium/contract_20260609_221114c_p127_intersection/logs/issues.md) and [metrics.md](/home/yangfp/CAV/C/CAV/pipeline_results/codex/gpt-5.4/medium/contract_20260609_221114c_p127_intersection/logs/metrics.md).

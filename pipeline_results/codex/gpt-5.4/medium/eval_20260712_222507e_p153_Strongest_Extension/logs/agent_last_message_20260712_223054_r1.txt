@@ -1,0 +1,9 @@
+已按要求完成评测并写入：
+
+- `../output/eval_20260712_222507e_p153_Strongest_Extension/logs/issues.md`
+- `../output/eval_20260712_222507e_p153_Strongest_Extension/logs/metrics.md`
+- `../output/eval_20260712_222507e_p153_Strongest_Extension/logs/final_result.md`
+
+结论是 `Spec verdict: Buggy`，`Judge verdict: Fail`，`Final Result: Fail`。
+
+核心问题只有一个：`../mid/humaneval/p153_Strongest_Extension.c:48-62` 的 contract 额外要求 `all_ascii` 作用于 `class_name` 和每个 extension；但 companion 规格 `../mid/humaneval/p153_Strongest_Extension.v:11-59` 的数学定义并不依赖这个全局 ASCII 限制，当前可见输入材料里也没有显式题面约束要求只接受 ASCII，因此 `Precondition strength` 判为 `Fail`。其余 judge 项我都判为 `Pass`。

@@ -1,0 +1,17 @@
+The case is not ready for runner acceptance.
+
+I got symexec to succeed on the active mirror and regenerated the target files from the active C file. The remaining failure is in `p029_filter_by_prefix_proof_manual.v`: `goal_check` still fails because the manual witness proofs are incomplete, and my current proof script is stuck on `proof_of_filter_by_prefix_entail_wit_1` with a branch-shape mismatch in the generated VC.
+
+Current status:
+- Annotation/symexec: passing
+- `deps/p029_filter_by_prefix.v`: compiles
+- `p029_filter_by_prefix_goal.v`: compiles
+- `p029_filter_by_prefix_proof_auto.v`: compiles
+- `p029_filter_by_prefix_proof_manual.v`: does not compile
+- `p029_filter_by_prefix_goal_check.v`: fails because manual witnesses are missing
+
+Files changed:
+- [verify_20260627_21375913272_p029_filter_by_prefix.c](/home/yangfp/CAV/DLC/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260627_21375913272_p029_filter_by_prefix/verify_20260627_21375913272_p029_filter_by_prefix.c)
+- [p029_filter_by_prefix_proof_manual.v](/home/yangfp/CAV/DLC/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260627_21375913272_p029_filter_by_prefix/p029_filter_by_prefix_proof_manual.v)
+
+The immediate blocking error is in [p029_filter_by_prefix_proof_manual.v](/home/yangfp/CAV/DLC/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260627_21375913272_p029_filter_by_prefix/p029_filter_by_prefix_proof_manual.v:46) while proving `proof_of_filter_by_prefix_entail_wit_1`.

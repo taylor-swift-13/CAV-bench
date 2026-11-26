@@ -1,0 +1,9 @@
+Final Result: Success
+
+Completed the case in the active QCP mirror. Symexec succeeds, the dependency-ordered Coq sequence passes through `p091_is_bored_goal_check.v`, and all 11 manual obligations in `p091_is_bored_proof_manual.v` are proved without `Admitted` or extra axioms.
+
+Wrote the required logs:
+- `SeparationLogic/examples/CAV/verify_20260627_00364322816_p091_is_bored/logs/issues.md`
+- `SeparationLogic/examples/CAV/verify_20260627_00364322816_p091_is_bored/logs/metrics.md`
+
+Cleanup is done: `.tmp` is empty, Coq side files were removed, and logs contain only `issues.md` and `metrics.md`.

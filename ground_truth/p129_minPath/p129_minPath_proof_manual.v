@@ -24,6 +24,9 @@ Local Open Scope sac.
 Local Open Scope bool_scope.
 Local Open Scope list_scope.
 
+
+Require Import gt_qcp210_heap_compat.
+
 Lemma find_one_scan_state_step_not_one_129 :
   forall rows n i j x y,
     0 <= i < n ->
@@ -592,7 +595,7 @@ Ltac c129_basic :=
 
 
 
-Lemma proof_of_minPath_safety_wit_9 : minPath_safety_wit_9.
+Lemma gt_legacy_proof_of_minPath_safety_wit_9 : minPath_safety_wit_9.
 Proof.
   c129_basic.
 Qed.
@@ -630,8 +633,8 @@ Proof.
       (IntArray.full row_ptr (Zlength (Znth i rows __default__List_Z))
         (Znth i rows __default__List_Z)).
     entailer!.
-    rewrite sizeof_ptr.
-    cancel.
+    all: try rewrite sizeof_ptr.
+    all: try cancel.
 Qed.
 
 
@@ -674,7 +677,7 @@ Proof.
     (Znth i rows __default__List_Z)) with
     (IntArray.full row_ptr (Zlength (Znth i rows __default__List_Z))
       (Znth i rows __default__List_Z)) in Hmerge.
-  sep_apply Hmerge; try lia.
+  try (change Arch32.ptr_size_Z with ptr_size_Z in *); sep_apply Hmerge; try lia.
   rewrite replace_Znth_Znth by lia.
   entailer!.
 Qed.
@@ -733,14 +736,14 @@ Proof.
       (IntArray.full row_ptr (Zlength (Znth (x - 1) rows __default__List_Z))
         (Znth (x - 1) rows __default__List_Z)).
     entailer!.
-    rewrite sizeof_ptr.
-    cancel.
+    all: try rewrite sizeof_ptr.
+    all: try cancel.
 Qed.
 
 
 
 
-Lemma proof_of_minPath_entail_wit_10_1 : minPath_entail_wit_10_1.
+Lemma proof_of_minPath_entail_wit_10_2 : minPath_entail_wit_10_2.
 Proof.
   pre_process_default.
   set (v := Znth y (Znth (x - 1) rows nil) 0).
@@ -763,7 +766,7 @@ Proof.
     (Znth (x - 1) rows __default__List_Z)) with
     (IntArray.full row_ptr (Zlength (Znth (x - 1) rows __default__List_Z))
       (Znth (x - 1) rows __default__List_Z)) in Hmerge.
-  sep_apply Hmerge; try lia.
+  try (change Arch32.ptr_size_Z with ptr_size_Z in *); sep_apply Hmerge; try lia.
   rewrite replace_Znth_Znth by lia.
   entailer!.
 Qed.
@@ -772,7 +775,7 @@ Qed.
 
 
 
-Lemma proof_of_minPath_entail_wit_10_2 : minPath_entail_wit_10_2.
+Lemma proof_of_minPath_entail_wit_10_1 : minPath_entail_wit_10_1.
 Proof.
   pre_process_default.
   set (v := Znth y (Znth (x - 1) rows nil) 0).
@@ -801,12 +804,12 @@ Proof.
     (Znth (x - 1) rows __default__List_Z)) with
     (IntArray.full row_ptr (Zlength (Znth (x - 1) rows __default__List_Z))
       (Znth (x - 1) rows __default__List_Z)) in Hmerge.
-  sep_apply Hmerge; try lia.
+  try (change Arch32.ptr_size_Z with ptr_size_Z in *); sep_apply Hmerge; try lia.
   rewrite replace_Znth_Znth by lia.
   entailer!.
 Qed.
 
-Lemma proof_of_minPath_entail_wit_11_1 : minPath_entail_wit_11_1.
+Lemma proof_of_minPath_entail_wit_11_2 : minPath_entail_wit_11_2.
 Proof.
   pre_process_default.
   assert (Habsent : forall v, ~ dir_neighbor_value_129 rows n_pre x y 0 v).
@@ -838,11 +841,11 @@ Proof.
       (IntArray.full row_ptr (Zlength (Znth (x + 1) rows __default__List_Z))
         (Znth (x + 1) rows __default__List_Z)).
     entailer!.
-    rewrite sizeof_ptr.
-    cancel.
+    all: try rewrite sizeof_ptr.
+    all: try cancel.
 Qed.
 
-Lemma proof_of_minPath_entail_wit_11_2 : minPath_entail_wit_11_2.
+Lemma proof_of_minPath_entail_wit_11_1 : minPath_entail_wit_11_1.
 Proof.
   pre_process_default.
   pose proof PreH14 as Hfind.
@@ -862,14 +865,14 @@ Proof.
       (IntArray.full row_ptr (Zlength (Znth (x + 1) rows __default__List_Z))
         (Znth (x + 1) rows __default__List_Z)).
     entailer!.
-    rewrite sizeof_ptr.
-    cancel.
+    all: try rewrite sizeof_ptr.
+    all: try cancel.
 Qed.
 
 
 
 
-Lemma proof_of_minPath_entail_wit_12_1 : minPath_entail_wit_12_1.
+Lemma proof_of_minPath_entail_wit_12_2 : minPath_entail_wit_12_2.
 Proof.
   pre_process_default.
   set (v := Znth y (Znth (x + 1) rows nil) 0).
@@ -892,7 +895,7 @@ Proof.
     (Znth (x + 1) rows __default__List_Z)) with
     (IntArray.full row_ptr (Zlength (Znth (x + 1) rows __default__List_Z))
       (Znth (x + 1) rows __default__List_Z)) in Hmerge.
-  sep_apply Hmerge; try lia.
+  try (change Arch32.ptr_size_Z with ptr_size_Z in *); sep_apply Hmerge; try lia.
   rewrite replace_Znth_Znth by lia.
   entailer!.
 Qed.
@@ -901,7 +904,7 @@ Qed.
 
 
 
-Lemma proof_of_minPath_entail_wit_12_2 : minPath_entail_wit_12_2.
+Lemma proof_of_minPath_entail_wit_12_1 : minPath_entail_wit_12_1.
 Proof.
   pre_process_default.
   set (v := Znth y (Znth (x + 1) rows nil) 0).
@@ -930,12 +933,12 @@ Proof.
     (Znth (x + 1) rows __default__List_Z)) with
     (IntArray.full row_ptr (Zlength (Znth (x + 1) rows __default__List_Z))
       (Znth (x + 1) rows __default__List_Z)) in Hmerge.
-  sep_apply Hmerge; try lia.
+  try (change Arch32.ptr_size_Z with ptr_size_Z in *); sep_apply Hmerge; try lia.
   rewrite replace_Znth_Znth by lia.
   entailer!.
 Qed.
 
-Lemma proof_of_minPath_entail_wit_13_1 : minPath_entail_wit_13_1.
+Lemma proof_of_minPath_entail_wit_13_2 : minPath_entail_wit_13_2.
 Proof.
   pre_process_default.
   assert (Habsent : forall v, ~ dir_neighbor_value_129 rows n_pre x y 1 v).
@@ -967,11 +970,11 @@ Proof.
       (IntArray.full row_ptr (Zlength (Znth x rows __default__List_Z))
         (Znth x rows __default__List_Z)).
     entailer!.
-    rewrite sizeof_ptr.
-    cancel.
+    all: try rewrite sizeof_ptr.
+    all: try cancel.
 Qed.
 
-Lemma proof_of_minPath_entail_wit_13_2 : minPath_entail_wit_13_2.
+Lemma proof_of_minPath_entail_wit_13_1 : minPath_entail_wit_13_1.
 Proof.
   pre_process_default.
   pose proof PreH14 as Hfind.
@@ -991,14 +994,14 @@ Proof.
       (IntArray.full row_ptr (Zlength (Znth x rows __default__List_Z))
         (Znth x rows __default__List_Z)).
     entailer!.
-    rewrite sizeof_ptr.
-    cancel.
+    all: try rewrite sizeof_ptr.
+    all: try cancel.
 Qed.
 
 
 
 
-Lemma proof_of_minPath_entail_wit_14_1 : minPath_entail_wit_14_1.
+Lemma proof_of_minPath_entail_wit_14_2 : minPath_entail_wit_14_2.
 Proof.
   pre_process_default.
   set (v := Znth (y - 1) (Znth x rows nil) 0).
@@ -1021,7 +1024,7 @@ Proof.
     (Znth x rows __default__List_Z)) with
     (IntArray.full row_ptr (Zlength (Znth x rows __default__List_Z))
       (Znth x rows __default__List_Z)) in Hmerge.
-  sep_apply Hmerge; try lia.
+  try (change Arch32.ptr_size_Z with ptr_size_Z in *); sep_apply Hmerge; try lia.
   rewrite replace_Znth_Znth by lia.
   entailer!.
 Qed.
@@ -1030,7 +1033,7 @@ Qed.
 
 
 
-Lemma proof_of_minPath_entail_wit_14_2 : minPath_entail_wit_14_2.
+Lemma proof_of_minPath_entail_wit_14_1 : minPath_entail_wit_14_1.
 Proof.
   pre_process_default.
   set (v := Znth (y - 1) (Znth x rows nil) 0).
@@ -1059,12 +1062,12 @@ Proof.
     (Znth x rows __default__List_Z)) with
     (IntArray.full row_ptr (Zlength (Znth x rows __default__List_Z))
       (Znth x rows __default__List_Z)) in Hmerge.
-  sep_apply Hmerge; try lia.
+  try (change Arch32.ptr_size_Z with ptr_size_Z in *); sep_apply Hmerge; try lia.
   rewrite replace_Znth_Znth by lia.
   entailer!.
 Qed.
 
-Lemma proof_of_minPath_entail_wit_15_1 : minPath_entail_wit_15_1.
+Lemma proof_of_minPath_entail_wit_15_3 : minPath_entail_wit_15_3.
 Proof.
   pre_process_default.
   assert (Habsent1 : forall v, ~ dir_neighbor_value_129 rows n_pre x y 1 v).
@@ -1102,8 +1105,8 @@ Proof.
       (IntArray.full row_ptr (Zlength (Znth x rows __default__List_Z))
         (Znth x rows __default__List_Z)).
     entailer!.
-    rewrite sizeof_ptr.
-    cancel.
+    all: try rewrite sizeof_ptr.
+    all: try cancel.
 Qed.
 
 Lemma proof_of_minPath_entail_wit_15_2 : minPath_entail_wit_15_2.
@@ -1134,11 +1137,11 @@ Proof.
       (IntArray.full row_ptr (Zlength (Znth x rows __default__List_Z))
         (Znth x rows __default__List_Z)).
     entailer!.
-    rewrite sizeof_ptr.
-    cancel.
+    all: try rewrite sizeof_ptr.
+    all: try cancel.
 Qed.
 
-Lemma proof_of_minPath_entail_wit_15_3 : minPath_entail_wit_15_3.
+Lemma proof_of_minPath_entail_wit_15_1 : minPath_entail_wit_15_1.
 Proof.
   pre_process_default.
   pose proof PreH14 as Hfind.
@@ -1156,14 +1159,14 @@ Proof.
       (IntArray.full row_ptr (Zlength (Znth x rows __default__List_Z))
         (Znth x rows __default__List_Z)).
     entailer!.
-    rewrite sizeof_ptr.
-    cancel.
+    all: try rewrite sizeof_ptr.
+    all: try cancel.
 Qed.
 
 
 
 
-Lemma proof_of_minPath_entail_wit_16_1 : minPath_entail_wit_16_1.
+Lemma proof_of_minPath_entail_wit_16_2 : minPath_entail_wit_16_2.
 Proof.
   pre_process_default.
   set (v := Znth (y + 1) (Znth x rows nil) 0).
@@ -1186,7 +1189,7 @@ Proof.
     (Znth x rows __default__List_Z)) with
     (IntArray.full row_ptr (Zlength (Znth x rows __default__List_Z))
       (Znth x rows __default__List_Z)) in Hmerge.
-  sep_apply Hmerge; try lia.
+  try (change Arch32.ptr_size_Z with ptr_size_Z in *); sep_apply Hmerge; try lia.
   rewrite replace_Znth_Znth by lia.
   entailer!.
 Qed.
@@ -1195,7 +1198,7 @@ Qed.
 
 
 
-Lemma proof_of_minPath_entail_wit_16_2 : minPath_entail_wit_16_2.
+Lemma proof_of_minPath_entail_wit_16_1 : minPath_entail_wit_16_1.
 Proof.
   pre_process_default.
   set (v := Znth (y + 1) (Znth x rows nil) 0).
@@ -1224,7 +1227,7 @@ Proof.
     (Znth x rows __default__List_Z)) with
     (IntArray.full row_ptr (Zlength (Znth x rows __default__List_Z))
       (Znth x rows __default__List_Z)) in Hmerge.
-  sep_apply Hmerge; try lia.
+  try (change Arch32.ptr_size_Z with ptr_size_Z in *); sep_apply Hmerge; try lia.
   rewrite replace_Znth_Znth by lia.
   entailer!.
 Qed.
@@ -1232,7 +1235,7 @@ Qed.
 
 
 
-Lemma proof_of_minPath_entail_wit_17_1 : minPath_entail_wit_17_1.
+Lemma proof_of_minPath_entail_wit_17_2 : minPath_entail_wit_17_2.
 Proof.
   pre_process_default.
   assert (Habsent : forall v, ~ dir_neighbor_value_129 rows n_pre x y 3 v).
@@ -1269,7 +1272,7 @@ Qed.
 
 
 
-Lemma proof_of_minPath_entail_wit_17_2 : minPath_entail_wit_17_2.
+Lemma proof_of_minPath_entail_wit_17_1 : minPath_entail_wit_17_1.
 Proof.
   pre_process_default.
   assert (Hrow_nil :
@@ -1369,4 +1372,11 @@ Proof.
     replace (data_2 + 0 * sizeof(INT)) with data_2 by lia.
     replace (k_pre - 0) with k_pre by lia.
     entailer!.
+Qed.
+
+Lemma proof_of_minPath_entail_wit_3 : minPath_entail_wit_3.
+Proof.
+  unfold minPath_entail_wit_3; left; intros.
+  Exists row_ptr_2.
+  entailer!.
 Qed.

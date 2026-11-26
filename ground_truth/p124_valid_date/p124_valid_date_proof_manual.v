@@ -29,6 +29,9 @@ Local Open Scope list_scope.
 
 (* Proof helpers moved from p124_valid_date.v so public contract files expose definitions only. *)
 
+Require Import gt_qcp210_compat.
+Ltac pre_process ::= gt_pre_process.
+
 Lemma date_prefix_valid_0 : forall l,
   date_prefix_valid 0 l.
 Proof.
@@ -699,18 +702,18 @@ Proof.
   apply date_prefix_valid_0.
 Qed.
 
-Lemma proof_of_p124_valid_date_entail_wit_2_1 : p124_valid_date_entail_wit_2_1.
+Lemma proof_of_p124_valid_date_entail_wit_2_2 : p124_valid_date_entail_wit_2_2.
 Proof.
-  unfold p124_valid_date_entail_wit_2_1.
+  unfold p124_valid_date_entail_wit_2_2.
   intros.
   date_pre.
   entailer!.
   apply date_prefix_valid_step_sep; auto; lia.
 Qed.
 
-Lemma proof_of_p124_valid_date_entail_wit_2_2 : p124_valid_date_entail_wit_2_2.
+Lemma proof_of_p124_valid_date_entail_wit_2_1 : p124_valid_date_entail_wit_2_1.
 Proof.
-  unfold p124_valid_date_entail_wit_2_2.
+  unfold p124_valid_date_entail_wit_2_1.
   intros.
   date_pre.
   entailer!.
@@ -726,11 +729,11 @@ Proof.
   apply date_prefix_valid_step_digit; auto; unfold is_digit; lia.
 Qed.
 
-Lemma proof_of_p124_valid_date_return_wit_1 : p124_valid_date_return_wit_1.
-Proof. unfold p124_valid_date_return_wit_1; intros; solve_date_true. Qed.
-
 Lemma proof_of_p124_valid_date_return_wit_2 : p124_valid_date_return_wit_2.
 Proof. unfold p124_valid_date_return_wit_2; intros; solve_date_true. Qed.
+
+Lemma proof_of_p124_valid_date_return_wit_1 : p124_valid_date_return_wit_1.
+Proof. unfold p124_valid_date_return_wit_1; intros; solve_date_true. Qed.
 
 Lemma proof_of_p124_valid_date_return_wit_3 : p124_valid_date_return_wit_3.
 Proof. unfold p124_valid_date_return_wit_3; intros; solve_date_true. Qed.
@@ -771,9 +774,9 @@ Proof. unfold p124_valid_date_return_wit_14; intros; solve_date_false. Qed.
 Lemma proof_of_p124_valid_date_return_wit_15 : p124_valid_date_return_wit_15.
 Proof. unfold p124_valid_date_return_wit_15; intros; solve_date_false. Qed.
 
-Lemma proof_of_p124_valid_date_return_wit_16 : p124_valid_date_return_wit_16.
+Lemma proof_of_p124_valid_date_return_wit_17 : p124_valid_date_return_wit_17.
 Proof.
-  unfold p124_valid_date_return_wit_16.
+  unfold p124_valid_date_return_wit_17.
   intros.
   date_pre; entailer!.
   match goal with
@@ -785,9 +788,9 @@ Proof.
   lia.
 Qed.
 
-Lemma proof_of_p124_valid_date_return_wit_17 : p124_valid_date_return_wit_17.
+Lemma proof_of_p124_valid_date_return_wit_16 : p124_valid_date_return_wit_16.
 Proof.
-  unfold p124_valid_date_return_wit_17.
+  unfold p124_valid_date_return_wit_16.
   intros.
   date_pre; entailer!.
   match goal with
@@ -801,3 +804,9 @@ Qed.
 
 Lemma proof_of_p124_valid_date_return_wit_18 : p124_valid_date_return_wit_18.
 Proof. unfold p124_valid_date_return_wit_18; intros; solve_date_false. Qed.
+
+Lemma proof_of_p124_valid_date_partial_solve_wit_1_pure : p124_valid_date_partial_solve_wit_1_pure.
+Proof.
+  pre_process.
+  all: try solve [(entailer!; intros; lia) | entailer! | lia | nia | tauto].
+Qed.

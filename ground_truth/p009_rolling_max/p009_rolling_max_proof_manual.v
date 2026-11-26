@@ -26,6 +26,9 @@ Local Open Scope list_scope.
 
 (* Proof helpers moved from p009_rolling_max.v so public contract files expose definitions only. *)
 
+Require Import gt_qcp210_compat.
+Ltac pre_process ::= gt_pre_process.
+
 Lemma rolling_max_f_length : forall m l,
   length (rolling_max_f m l) = length l.
 Proof.
@@ -263,7 +266,7 @@ Proof.
 	entailer!.
 Qed.
 
-Lemma proof_of_p009_rolling_max_entail_wit_2_1 : p009_rolling_max_entail_wit_2_1.
+Lemma proof_of_p009_rolling_max_entail_wit_2_2 : p009_rolling_max_entail_wit_2_2.
 Proof.
 	pre_process.
 	prop_apply (IntArray.full_length numbers0 numbers_size0 lv).
@@ -290,7 +293,7 @@ Proof.
 	entailer!.
 Qed.
 
-Lemma proof_of_p009_rolling_max_entail_wit_2_2 : p009_rolling_max_entail_wit_2_2.
+Lemma proof_of_p009_rolling_max_entail_wit_2_1 : p009_rolling_max_entail_wit_2_1.
 Proof.
 	pre_process.
 	prop_apply (IntArray.full_length numbers0 numbers_size0 lv).

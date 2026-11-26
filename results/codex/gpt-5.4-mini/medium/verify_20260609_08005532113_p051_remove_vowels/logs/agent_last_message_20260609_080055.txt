@@ -1,0 +1,12 @@
+Final Result: Success
+
+I updated the case artifacts in the QCP mirror, reran the official audit script, and it returned 0.
+
+What changed:
+- Added the missing `strlen(text)` instantiation and loop invariant in [verify_20260609_08005532113_p051_remove_vowels.c](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260609_08005532113_p051_remove_vowels/verify_20260609_08005532113_p051_remove_vowels.c)
+- Regenerated and compiled the QCP Rocq artifacts under [SeparationLogic/examples/CAV/verify_20260609_08005532113_p051_remove_vowels](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260609_08005532113_p051_remove_vowels)
+- Wrote the required logs:
+  - [issues.md](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260609_08005532113_p051_remove_vowels/logs/issues.md)
+  - [metrics.md](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260609_08005532113_p051_remove_vowels/logs/metrics.md)
+
+The final audit command `bash SeparationLogic/examples/CAV/verify_20260609_08005532113_p051_remove_vowels/run_audit.sh` completed successfully.

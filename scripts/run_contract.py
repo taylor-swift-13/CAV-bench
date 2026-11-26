@@ -17,7 +17,7 @@ import coq_runner
 
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
-QCP_ROOT = REPO_ROOT / "QualifiedCProgramming"
+QCP_ROOT = Path(os.environ.get("QCP_ROOT", str(REPO_ROOT / "QualifiedCProgramming")))
 DEFAULT_SKILL = REPO_ROOT / "skills" / "contract" / "SKILL.md"
 OUTPUT_ROOT = REPO_ROOT / "output"
 MID_ROOT = REPO_ROOT / "mid"
@@ -245,7 +245,7 @@ def update_issues_on_failure(issues_md: Path, stage: str, exit_code: int, stderr
     else:
         existing = "# Contract Issues\n\n"
     block = (
-        "## External Codex Failure\n\n"
+        "## External Agent Failure\n\n"
         f"- Stage: `{stage}`\n"
         f"- Exit code: `{exit_code}`\n"
         f"- Stderr log: `{stderr_log}`\n"
@@ -519,13 +519,14 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--dataset", default=None, help="Dataset label; writes input under input/<dataset>/.")
     parser.add_argument("--timestamp", help="Explicit contract timestamp; defaults to current local time.")
     parser.add_argument("--config", default=None, help="Path to agents.json config.")
-    parser.add_argument("--agent", choices=["codex", "claude", "kimicode"], default=None)
+    parser.add_argument("--agent", choices=["codex", "claude", "kimicode", "opencode"], default=None)
     parser.add_argument("--model", default=None, help="Agent model.")
     parser.add_argument("--reasoning-effort", default=None, help="Agent reasoning effort.")
     parser.add_argument("--dry-run", action="store_true", help="Prepare workspace and prompt, but do not invoke the agent.")
     parser.add_argument("--codex-bin", default=None, help="Codex CLI binary.")
     parser.add_argument("--claude-bin", default=None, help="Claude CLI binary.")
     parser.add_argument("--kimicode-bin", default=None, help="Kimi Code CLI binary.")
+    parser.add_argument("--opencode-bin", default=None, help="OpenCode CLI binary.")
     parser.add_argument("--timeout-seconds", type=int, default=300, help="Kill the external agent run if it exceeds this wall-clock timeout.")
     parser.add_argument("--restart-context-file", default=None, help="File whose content is injected into the prompt on a re-run.")
     parser.add_argument("--keep-mid-output", action="store_true", help=argparse.SUPPRESS)
@@ -566,6 +567,7 @@ def main() -> int:
     codex_bin = args.codex_bin or cfg.bin("codex", "codex")
     claude_bin = args.claude_bin or cfg.bin("claude", "claude")
     kimicode_bin = args.kimicode_bin or cfg.bin("kimicode", "kimi")
+    opencode_bin = args.opencode_bin or cfg.bin("opencode", "opencode")
 
     workspace_stem = args.workspace_name or raw_path.stem
     workspace_timestamp = args.timestamp or timestamp_now()
@@ -768,6 +770,33 @@ def main() -> int:
                 proc_returncode = proc.returncode
                 if stdout_jsonl.exists():
                     last_message_path.write_text(stdout_jsonl.read_text(encoding="utf-8", errors="replace"), encoding="utf-8")
+            elif agent == "opencode":
+                opencode_model = model
+                opencode_provider = os.environ.get("OPENCODE_PROVIDER")
+                if opencode_model and "/" not in opencode_model and opencode_provider:
+                    opencode_model = f"{opencode_provider}/{opencode_model}"
+                cmd = [opencode_bin, "run", "--format", "json", "--agent", "build"]
+                if opencode_model:
+                    cmd.extend(["--model", opencode_model])
+                if reasoning_effort and reasoning_effort not in {"api", "none", "default"}:
+                    cmd.extend(["--variant", reasoning_effort])
+                cmd.append(prompt)
+                with stdout_jsonl.open("w", encoding="utf-8") as out_f, stderr_log.open("w", encoding="utf-8") as err_f:
+                    proc = subprocess.run(
+                        cmd,
+                        text=True,
+                        stdout=out_f,
+                        stderr=err_f,
+                        cwd=QCP_ROOT,
+                        timeout=round_timeout,
+                        env=agent_env,
+                    )
+                proc_returncode = proc.returncode
+                last_message = agent_metrics.extract_opencode_last_message(stdout_jsonl)
+                if last_message is not None:
+                    last_message_path.write_text(last_message, encoding="utf-8")
+                elif stdout_jsonl.exists():
+                    last_message_path.write_text(stdout_jsonl.read_text(encoding="utf-8", errors="replace"), encoding="utf-8")
             else:
                 cmd = [
                     codex_bin,
@@ -813,6 +842,18 @@ def main() -> int:
                 )
             except Exception as exc:
                 emit_log(f"kimicode_usage_capture_error={exc}")
+        if agent == "opencode":
+            try:
+                removed_opencode = agent_metrics.cleanup_opencode_heavy_artifacts(
+                    logs_dir=workspace_path / "logs",
+                    data_home=agent_env.get("XDG_DATA_HOME"),
+                    config_home=agent_env.get("XDG_CONFIG_HOME"),
+                    state_home=agent_env.get("XDG_STATE_HOME"),
+                    cache_home=agent_env.get("XDG_CACHE_HOME"),
+                )
+                emit_log(f"opencode_runtime_artifacts_removed={len(removed_opencode)}")
+            except Exception as exc:
+                emit_log(f"opencode_runtime_cleanup_error={exc}")
 
         snapshot_generated_inputs(workspace_path, target_c_path, target_v_path)
         usage_total = agent_metrics.add_usage(usage_total, agent_metrics.parse_usage(agent, stdout_jsonl))

@@ -1,0 +1,3 @@
+- RTE/UB audit: the final precondition requires `0 <= lst_size`, exact array ownership via `IntArray::full`, and nonnegative elements via `problem_126_pre(input_l)`. The implementation only performs bounded array reads, integer comparisons, and loop-index increments; no additional overflow or undefined-behavior exclusions were needed.
+- Gate repair: the first companion-Coq compile failed because `appears_at_most_twice` compared a `nat` under `Z_scope`. Fixed [p126_is_sorted.v](/home/yangfp/CAV/C/CAV/mid/humaneval/p126_is_sorted.v:15) by making the comparison explicitly `nat`-scoped as `(count_occ Z.eq_dec l x <= 2)%nat`.
+- Result: `check_spec_wellformed` returned `well_formed`, the `.v` file remained definition-only, and `coqc` passed after the scope fix.

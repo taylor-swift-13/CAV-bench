@@ -1,0 +1,7 @@
+[core]
+	repositoryformatversion = 0
+	filemode = true
+	bare = false
+	logallrefupdates = true
+	worktree = /home/yangfp/CAV/main/CAV-bench/QualifiedCProgramming
+	autocrlf = false

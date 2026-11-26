@@ -1,0 +1,13 @@
+Follow this skill as the complete workflow: /home/yangfp/CAV/C/CAV/skills/eval/SKILL.md
+
+Inputs:
+- Implementation/spec C: `/home/yangfp/CAV/C/CAV/mid/humaneval/p031_is_prime.c`
+- Companion V: `/home/yangfp/CAV/C/CAV/mid/humaneval/p031_is_prime.v`
+- Target function: `p031_is_prime`
+- Workspace: `/home/yangfp/CAV/C/CAV/pipeline_results/codex/gpt-5.4/medium/eval_20260610_004402e_p031_is_prime`
+- Evaluation directory: `/home/yangfp/CAV/C/CAV/pipeline_results/codex/gpt-5.4/medium/eval_20260610_004402e_p031_is_prime/evaluation`
+
+Stage boundary:
+- Eval only judges semantic adequacy by final LLM judge and optional compute_queries/vm_compute.
+- Contract runner owns check_spec_wellformed, coqc parse/compile gate for the companion .v file, verify-annotation scan, and forbidden-assumption scan.
+- Eval no longer generates or gates on positive/negative test cases.

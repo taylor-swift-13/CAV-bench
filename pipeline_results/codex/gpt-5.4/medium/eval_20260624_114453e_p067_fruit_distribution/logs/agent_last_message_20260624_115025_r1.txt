@@ -1,0 +1,5 @@
+`Spec verdict: Buggy`, `Judge verdict: Fail`, `Final Result: Fail`.
+
+I wrote `issues.md`, `metrics.md`, and `final_result.md` directly under `../output/eval_20260624_114453e_p067_fruit_distribution/logs/`. The core defect is that `FruitDistributionInput` allows `middle = []`, so adjacent digits are legal under the precondition: the spec can interpret `"56"` as `5` and `6`, while the implementation parses a single number `56`. That makes the contract unsound, under-specifies how `s` determines the result, and also leaves overflow at `cur = cur * 10 + ...` uncovered for inputs like `"21474836470"`.
+
+Per your boundary, I only used `../skills/eval/SKILL.md`, the two requested QCP docs, and the target `../mid/humaneval/p067_fruit_distribution.c` / `../mid/humaneval/p067_fruit_distribution.v`.

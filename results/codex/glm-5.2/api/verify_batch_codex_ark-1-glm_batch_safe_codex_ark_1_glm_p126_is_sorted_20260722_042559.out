@@ -1,0 +1,4 @@
+[codex-ark-1-glm] START p126_is_sorted ts=20260722_04255926729
+[codex-ark-1-glm] RUN_DONE p126_is_sorted rc=0 workspace=output/verify_20260722_04255926729_p126_is_sorted
+[codex-ark-1-glm] COPIED p126_is_sorted -> /home/yangfp/CAV/main/CAV-bench/results/codex/glm-5.2/api/verify_20260722_04255926729_p126_is_sorted
+[codex-ark-1-glm] DONE p126_is_sorted rc=0 workspace=output/verify_20260722_04255926729_p126_is_sorted

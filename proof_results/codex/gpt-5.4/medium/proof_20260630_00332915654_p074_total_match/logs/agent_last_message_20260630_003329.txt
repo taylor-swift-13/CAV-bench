@@ -1,0 +1,21 @@
+`p074_total_match_proof_manual.v` is not complete. I ran the required `symexec` exactly once and generated the case files, but the manual proof still fails to compile in [p074_total_match_proof_manual.v](/home/yangfp/CAV/DLC/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/proof_20260630_00332915654_p074_total_match/p074_total_match_proof_manual.v) on the prefix-sum arithmetic obligations (`safety_wit_6/9` and downstream entailment facts). I did not run the final-check sequence because the manual proof is not yet in a compilable state.
+
+The compile command that currently fails is the explicit-mapping variant needed in this environment:
+```bash
+coqc -Q SeparationLogic/examples/CAV/proof_20260630_00332915654_p074_total_match/deps '' \
+  -R SeparationLogic/SeparationLogic SimpleC.SL \
+  -R SeparationLogic/unifysl Logic \
+  -R SeparationLogic/sets SetsClass \
+  -R SeparationLogic/compcert_lib compcert.lib \
+  -R SeparationLogic/auxlibs AUXLib \
+  -R SeparationLogic/examples/CAV/proof_20260630_00332915654_p074_total_match SimpleC.EE.CAV.proof_20260630_00332915654_p074_total_match \
+  -R SeparationLogic/examples SimpleC.EE \
+  -R SeparationLogic/stdlib SimpleC.StdLib \
+  -R SeparationLogic/StrategyLib SimpleC.StrategyLib \
+  -R SeparationLogic/Common SimpleC.Common \
+  -R SeparationLogic/fixedpoints FP \
+  -R SeparationLogic/MonadLib MonadLib \
+  -R SeparationLogic/listlib ListLib \
+  SeparationLogic/examples/CAV/proof_20260630_00332915654_p074_total_match/p074_total_match_proof_manual.v
+```
+The current failing location is near line 43 of that file.

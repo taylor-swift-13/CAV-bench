@@ -1,0 +1,15 @@
+Completed the case in the active QCP mirror.
+
+Updated:
+- [verify_20260627_03080221561_p096_count_up_to.c](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260627_03080221561_p096_count_up_to/verify_20260627_03080221561_p096_count_up_to.c)
+- [p096_count_up_to_proof_manual.v](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260627_03080221561_p096_count_up_to/p096_count_up_to_proof_manual.v)
+- [issues.md](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260627_03080221561_p096_count_up_to/logs/issues.md)
+- [metrics.md](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260627_03080221561_p096_count_up_to/logs/metrics.md)
+
+Verified:
+- symexec reached end of `p096_count_up_to`
+- dependency-ordered `coqc` passed for dep, goal, proof_auto, proof_manual, and goal_check
+- formal manual/spec scan has no `Admitted` or extra `Axiom`
+- active case temp/build artifacts were cleaned; pre-existing runner `logs/.tmp` was left intact
+
+Final Result: Success

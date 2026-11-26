@@ -1,0 +1,5 @@
+Updated [p157_right_angle_triangle.c](/home/yangfp/CAV/2.0.4/CAV-bench/mid/humaneval/p157_right_angle_triangle.c:1) to keep only function-level `Require`/`Ensure`, preserve bare verification includes, and replace the malformed nested postcondition with the simpler QCP implication form used in official examples:
+`(__return == 1 => P) && (__return == 0 => !P1 && !P2 && !P3)`.
+I also synced the contract logs in [issues.md](/home/yangfp/CAV/2.0.4/CAV-bench/pipeline_results/codex/gpt-5.4/medium/contract_20260717_102611c_p157_right_angle_triangle/logs/issues.md:1) and [metrics.md](/home/yangfp/CAV/2.0.4/CAV-bench/pipeline_results/codex/gpt-5.4/medium/contract_20260717_102611c_p157_right_angle_triangle/logs/metrics.md:1).
+
+Verification result: `cc -fsyntax-only -IQCP_examples/QCP_demos_LLM ../mid/humaneval/p157_right_angle_triangle.c` passed. The official QCP wellformed gate is still not runnable in this shell because `check_spec_wellformed` is not installed on `PATH`, so I cannot truthfully mark the contract run fully complete from this environment.

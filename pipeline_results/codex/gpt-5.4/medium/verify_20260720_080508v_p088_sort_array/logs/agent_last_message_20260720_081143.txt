@@ -1,0 +1,17 @@
+Work is not complete.
+
+I read the required repo/QCP skill docs, confirmed `coqc` is `8.20.1`, inspected the active case, and started from annotation/symexec as required. I added a copy-loop invariant in [verify_20260720_080508v_p088_sort_array.c](/home/yangfp/CAV/main/CAV-bench/QualifiedCProgramming/QCP_examples/CAV/verify_20260720_080508v_p088_sort_array/verify_20260720_080508v_p088_sort_array.c), and symexec progressed past the missing-loop-assertion failure.
+
+The remaining blocker is still symexec at the `sort_int_array(...)` call. I tried:
+- loop invariant only
+- explicit post-loop/call-site asserts
+- branch-specific asserts for `ascending`
+- delaying `out->size` / `out->data` writes until after sorting
+- `where l = l` on the call
+- minimal call-site precondition asserts
+
+The current failure is still:
+
+`Cannot derive the precondition of function sort_int_array for spec (null)` at the `sort_int_array` call in [verify_20260720_080508v_p088_sort_array.c](/home/yangfp/CAV/main/CAV-bench/QualifiedCProgramming/QCP_examples/CAV/verify_20260720_080508v_p088_sort_array/verify_20260720_080508v_p088_sort_array.c:92).
+
+I did not reach VC generation, manual proof, or final-check, so I did not write `Final Result: Success` or `Final Result: Fail`.

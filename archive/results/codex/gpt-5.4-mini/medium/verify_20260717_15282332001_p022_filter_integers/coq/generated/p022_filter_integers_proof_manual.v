@@ -1,0 +1,6 @@
+From SimpleC.EE.CAV.verify_20260717_15282332001_p022_filter_integers
+  Require Import p022_filter_integers_proof_auto.
+
+Module p022_filter_integers_proof_manual.
+  Import p022_filter_integers_proof_auto.
+End p022_filter_integers_proof_manual.

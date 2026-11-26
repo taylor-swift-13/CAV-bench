@@ -26,6 +26,9 @@ Local Open Scope list_scope.
 
 (* Proof helpers moved from p073_smallest_change.v so public contract files expose definitions only. *)
 
+Require Import gt_qcp210_compat.
+Ltac pre_process ::= gt_pre_process.
+
 Lemma count_half_mismatches_upto_0 : forall arr,
   count_half_mismatches_upto 0 arr = 0.
 Proof.

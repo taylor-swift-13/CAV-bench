@@ -27,6 +27,9 @@ Local Open Scope list_scope.
 
 (* Proof helpers moved from p078_hex_key.v so public contract files expose definitions only. *)
 
+Require Import gt_qcp210_compat.
+Ltac pre_process ::= gt_pre_process.
+
 Lemma count_prime_hex_upto_0 : forall l,
   count_prime_hex_upto 0 l = 0.
 Proof.
@@ -233,4 +236,10 @@ Proof.
   eapply problem_78_spec_intro; eauto.
   rewrite H2.
   reflexivity.
+Qed.
+
+Lemma proof_of_p078_hex_key_partial_solve_wit_1_pure : p078_hex_key_partial_solve_wit_1_pure.
+Proof.
+  pre_process.
+  all: try solve [(entailer!; intros; lia) | entailer! | lia | nia | tauto].
 Qed.

@@ -27,6 +27,9 @@ Local Open Scope list_scope.
 
 (* Proof helpers moved from p068_pluck.v so public contract files expose definitions only. *)
 
+Require Import gt_qcp210_compat.
+Ltac pre_process ::= gt_pre_process.
+
 Lemma pluck_scan_from_app : forall l1 l2 i best,
   pluck_scan_from i (l1 ++ l2) best =
   pluck_scan_from (i + Zlength l1) l2 (pluck_scan_from i l1 best).
@@ -319,19 +322,19 @@ Qed.
 Lemma proof_of_p068_pluck_entail_wit_1 : p068_pluck_entail_wit_1.
 Proof.
   pre_process.
-  rewrite <- derivable1_orp_intros1.
-  rewrite <- derivable1_orp_intros1.
-  rewrite <- derivable1_orp_intros2.
+  try rewrite <- derivable1_orp_intros2.
+  try rewrite <- derivable1_orp_intros2.
+  try rewrite <- derivable1_orp_intros1.
   Exists (@nil Z) 0.
   asrt_simpl_pure; sepcon_assoc_change; andp_cancel; simpl_entail.
   apply pluck_prefix_result_0.
 Qed.
 
-Lemma proof_of_p068_pluck_entail_wit_2_1 : p068_pluck_entail_wit_2_1.
+Lemma proof_of_p068_pluck_entail_wit_2_2 : p068_pluck_entail_wit_2_2.
 Proof.
   pre_process.
-  rewrite <- derivable1_orp_intros1.
-  rewrite <- derivable1_orp_intros2.
+  try rewrite <- derivable1_orp_intros1.
+  try rewrite <- derivable1_orp_intros2.
   Exists (Znth i input_l 0) i (cons (Znth i input_l 0) (cons i nil)) 2.
   sep_apply (IntArray.seg_single data 1 i).
   sep_apply (IntArray.seg_single data 0 (Znth i input_l 0)).
@@ -344,11 +347,11 @@ Proof.
   apply pluck_loop_state_update_empty with (output := output_l_2); auto; lia.
 Qed.
 
-Lemma proof_of_p068_pluck_entail_wit_2_2 : p068_pluck_entail_wit_2_2.
+Lemma proof_of_p068_pluck_entail_wit_2_1 : p068_pluck_entail_wit_2_1.
 Proof.
   pre_process.
-  rewrite <- derivable1_orp_intros1.
-  rewrite <- derivable1_orp_intros2.
+  try rewrite <- derivable1_orp_intros1.
+  try rewrite <- derivable1_orp_intros2.
   Exists (Znth i input_l 0) i
          (replace_Znth 1 i (replace_Znth 0 (Znth i input_l 0) output_l_2)) 2.
   asrt_simpl_pure; sepcon_assoc_change; andp_cancel; simpl_entail.
@@ -363,9 +366,9 @@ Qed.
 Lemma proof_of_p068_pluck_entail_wit_2_3 : p068_pluck_entail_wit_2_3.
 Proof.
   pre_process.
-  rewrite <- derivable1_orp_intros1.
-  rewrite <- derivable1_orp_intros1.
-  rewrite <- derivable1_orp_intros2.
+  try rewrite <- derivable1_orp_intros2.
+  try rewrite <- derivable1_orp_intros2.
+  try rewrite <- derivable1_orp_intros1.
   Exists output_l_2 0.
   asrt_simpl_pure; sepcon_assoc_change; andp_cancel; simpl_entail.
   apply pluck_loop_state_skip_odd; auto; lia.
@@ -374,8 +377,8 @@ Qed.
 Lemma proof_of_p068_pluck_entail_wit_2_4 : p068_pluck_entail_wit_2_4.
 Proof.
   pre_process.
-  rewrite <- derivable1_orp_intros1.
-  rewrite <- derivable1_orp_intros2.
+  try rewrite <- derivable1_orp_intros1.
+  try rewrite <- derivable1_orp_intros2.
   Exists value_2 index_2 output_l_2 2.
   asrt_simpl_pure; sepcon_assoc_change; andp_cancel; simpl_entail.
   apply pluck_loop_state_skip_odd; auto; lia.
@@ -384,19 +387,19 @@ Qed.
 Lemma proof_of_p068_pluck_entail_wit_2_5 : p068_pluck_entail_wit_2_5.
 Proof.
   pre_process.
-  rewrite <- derivable1_orp_intros1.
-  rewrite <- derivable1_orp_intros2.
+  try rewrite <- derivable1_orp_intros1.
+  try rewrite <- derivable1_orp_intros2.
   Exists value_2 index_2 output_l_2 2.
   asrt_simpl_pure; sepcon_assoc_change; andp_cancel; simpl_entail.
   apply pluck_loop_state_skip_ge with
     (value := value_2) (index := index_2); auto; lia.
 Qed.
 
-Lemma proof_of_p068_pluck_return_wit_1 : p068_pluck_return_wit_1.
+Lemma proof_of_p068_pluck_return_wit_2 : p068_pluck_return_wit_2.
 Proof.
   pre_process.
   subst output_l_2 output_size_2.
-  rewrite <- derivable1_orp_intros1.
+  try rewrite <- derivable1_orp_intros1.
   Exists data_2 (@nil Z) 0.
   sep_apply IntArray.undef_full_to_undef_seg.
   rewrite IntArray.seg_empty.
@@ -404,10 +407,10 @@ Proof.
   apply pluck_loop_state_full_spec with (i := i); auto; lia.
 Qed.
 
-Lemma proof_of_p068_pluck_return_wit_2 : p068_pluck_return_wit_2.
+Lemma proof_of_p068_pluck_return_wit_1 : p068_pluck_return_wit_1.
 Proof.
   pre_process.
-  rewrite <- derivable1_orp_intros2.
+  try rewrite <- derivable1_orp_intros2.
   Exists data_2 output_l_2 2.
   sep_apply (IntArray.full_to_seg data_2 2 output_l_2).
   rewrite (IntArray.undef_seg_empty data_2 2).

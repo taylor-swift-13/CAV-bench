@@ -1,0 +1,5 @@
+当前还没完成 runner 可接受状态。
+
+我已经把 C 端注释调整到新的、明显更合理的 shape，并重新跑通了 `symexec`。新的 `goal.v` 已经把 manual burden 收敛到 11 条，主要是 `safety_wit_4/7`、`entail_wit_1..7_2`、`return_wit_1`。同时我重写了 [p106_f_proof_manual.v](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260618_17320511580_p106_f/p106_f_proof_manual.v) 的主体，前两条 safety proof 和一部分 entailment proof 骨架已经落下。
+
+卡点在 `proof_of_p106_f_entail_wit_2` 的纯证明细节：需要把 `Znth i (f_seq n0) 0` 化成 `factorial (i + 1)`，我已经把 `symexec` 生成目标收敛到这一步，但 `coqc` 还没过，当前首个失败仍在这条 lemma。现状不能写 `Final Result: Success`，因为 `proof_manual.v` 和后续 `goal_check.v` 还没编过。

@@ -1,0 +1,10 @@
+2026-06-09T06:40:11.263515Z ERROR codex_core::tools::router: error=apply_patch verification failed: Failed to find expected lines in /home/yangfp/CAV/C/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260609_14284931489_p086_anti_shuffle/verify_20260609_14284931489_p086_anti_shuffle.c:
+int strlen(char *s)
+/*@ strlen
+    Require 0 <= len && len < INT_MAX &&
+            Zlength(l) == len &&
+            (forall (k: Z), (0 <= k && k < len) => Znth(k, l, 0) != 0) &&
+            CharArray::full(s, len + 1, app(l, cons(0, nil)))
+    Ensure __return == len &&
+2026-06-09T06:40:36.070383Z ERROR codex_core::tools::router: error=exec_command failed for `/bin/bash -lc "sed -n '24,110p' QCP_examples/CAV/verify_20260609_14284931489_p086_anti_shuffle/verify_20260609_14284931489_p086_anti_shuffle.c"`: CreateProcess { message: "Rejected(\"Failed to create unified exec process: No such file or directory (os error 2)\")" }
+2026-06-09T06:44:24.793963Z ERROR codex_core::tools::router: error=failed to parse function arguments: unknown variant `blocked`, expected one of `pending`, `in_progress`, `completed` at line 1 column 194

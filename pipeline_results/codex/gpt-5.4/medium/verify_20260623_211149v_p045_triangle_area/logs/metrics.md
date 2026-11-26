@@ -1,0 +1,33 @@
+# Verify Metrics
+
+- Stage: `verify`
+- Status: `Fail`
+- Attempts: `1`
+- Last agent exit code: `1`
+- Start time: `2026-06-23 21:27:43 +0800`
+- End time: `2026-06-23 21:30:58 +0800`
+- Wall-clock time (seconds): `194.62`
+- Agent: `codex`
+- Model: `gpt-5.4`
+- Reasoning effort: `medium`
+- Input C: `/home/yangfp/CAV/C/CAV/mid/humaneval/p045_triangle_area.c`
+- Input V: `<not provided>`
+- Annotated C snapshot: `/home/yangfp/CAV/C/CAV/pipeline_results/codex/gpt-5.4/medium/verify_20260623_211149v_p045_triangle_area/annotated/verify_20260623_211149v_p045_triangle_area.c`
+- Annotated C global cleanup: `deleted /home/yangfp/CAV/C/CAV/annotated/verify_20260623_211149v_p045_triangle_area.c`
+- Prompt file: `/home/yangfp/CAV/C/CAV/pipeline_results/codex/gpt-5.4/medium/verify_20260623_211149v_p045_triangle_area/logs/agent_prompt_20260623_212743.txt`
+- Agent stdout: `/home/yangfp/CAV/C/CAV/pipeline_results/codex/gpt-5.4/medium/verify_20260623_211149v_p045_triangle_area/logs/agent_stdout_20260623_212743.jsonl`
+- Agent stdout timeline: `/home/yangfp/CAV/C/CAV/pipeline_results/codex/gpt-5.4/medium/verify_20260623_211149v_p045_triangle_area/logs/agent_stdout_20260623_212743.jsonl.timeline.tsv`
+- Agent stderr: `/home/yangfp/CAV/C/CAV/pipeline_results/codex/gpt-5.4/medium/verify_20260623_211149v_p045_triangle_area/logs/agent_stderr_20260623_212743.log`
+- Agent last message: `/home/yangfp/CAV/C/CAV/pipeline_results/codex/gpt-5.4/medium/verify_20260623_211149v_p045_triangle_area/logs/agent_last_message_20260623_212743.txt`
+- Agent CLI input_tokens: `896158`
+- Agent CLI output_tokens: `8953`
+- Agent CLI total_tokens: `905111`
+- Agent CLI cached_input_tokens: `822016`
+- Agent CLI reasoning_output_tokens: `3024`
+- Annotation↔proof cycles (symexec runs): `1`
+- Annotation phase time (estimated seconds): `0.4`
+- Proof phase time (estimated seconds): `194.6`
+  - initial annotation (run start → 1st symexec): `0.4s`
+  - cycle 1: symexec, then `194.6s` proving/edit before next
+- Experience updates: none
+Final Result: Fail

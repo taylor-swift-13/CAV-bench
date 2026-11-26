@@ -1,0 +1,13 @@
+当前 case 还没完成 runner 可验收状态。
+
+我已经完成并验证了 annotation 侧修复：
+- 回填了正式 C annotation，并两次跑通 `symexec` 到文件尾。
+- 修掉了导致 malformed witness 的两处 `@pre` bridge 缺失。
+- 刷新后的 `goal.v` 里，之前坏掉的 `entail_wit_6_1` 和 `return_wit_1` 已恢复为可证形态。
+
+卡点在 manual proof：
+- 我按 `vc-checking` / `vc-proving` 流程把问题收敛到 `p030_get_positive_entail_wit_2_1`。
+- scratch manual 已经从全 `Admitted` 推进到有实质 proof script，但还没编过这一关。
+- 当前具体失败是 pure-goal scripting，不是 annotation 回退，也不是 contract/program mismatch。
+
+我没有写 `Final Result: Success`，也没有写 `Final Result: Fail`，因为这两者目前都不真实。

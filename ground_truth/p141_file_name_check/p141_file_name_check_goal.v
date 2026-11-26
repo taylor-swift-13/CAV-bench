@@ -25,106 +25,68 @@ From SimpleC.EE.QCP_demos_LLM Require Import char_array_strategy_proof.
 (*----- Function p141_file_name_check -----*)
 
 Definition p141_file_name_check_safety_wit_1 := 
-forall (file_name_pre: Z) (len: Z) (l: (@list Z)) ,
-  “ (0 <= len) ” 
-  &&  “ (len < INT_MAX) ” 
-  &&  “ ((Zlength (l)) = len) ” 
-  &&  “ (problem_141_pre l ) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0)) ”
-  &&  ((( &( "numdigit" ) )) # Int  |->_)
+forall (file_name_pre: Z) (len: Z) (l: (@list Z)) (PreH1 : (0 <= len)) (PreH2 : (len < INT_MAX)) (PreH3 : ((Zlength (l)) = len)) (PreH4 : (problem_141_pre l )) (PreH5 : (ascii_range l )) (PreH6 : forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0))) ,
+  ((( &( "numdigit" ) )) # Int  |->_)
   **  ((( &( "file_name" ) )) # Ptr  |-> file_name_pre)
-  **  (CharArray.full file_name_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
+  **  (CharArray.full file_name_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
 |--
   “ (0 <= INT_MAX) ” 
   &&  “ ((INT_MIN) <= 0) ”
 .
 
 Definition p141_file_name_check_safety_wit_2 := 
-forall (file_name_pre: Z) (len: Z) (l: (@list Z)) ,
-  “ (0 <= len) ” 
-  &&  “ (len < INT_MAX) ” 
-  &&  “ ((Zlength (l)) = len) ” 
-  &&  “ (problem_141_pre l ) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0)) ”
-  &&  ((( &( "numdot" ) )) # Int  |->_)
+forall (file_name_pre: Z) (len: Z) (l: (@list Z)) (PreH1 : (0 <= len)) (PreH2 : (len < INT_MAX)) (PreH3 : ((Zlength (l)) = len)) (PreH4 : (problem_141_pre l )) (PreH5 : (ascii_range l )) (PreH6 : forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0))) ,
+  ((( &( "numdot" ) )) # Int  |->_)
   **  ((( &( "numdigit" ) )) # Int  |-> 0)
   **  ((( &( "file_name" ) )) # Ptr  |-> file_name_pre)
-  **  (CharArray.full file_name_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
+  **  (CharArray.full file_name_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
 |--
   “ (0 <= INT_MAX) ” 
   &&  “ ((INT_MIN) <= 0) ”
 .
 
 Definition p141_file_name_check_safety_wit_3 := 
-forall (file_name_pre: Z) (len: Z) (l: (@list Z)) ,
-  “ (0 <= len) ” 
-  &&  “ (len < INT_MAX) ” 
-  &&  “ ((Zlength (l)) = len) ” 
-  &&  “ (problem_141_pre l ) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0)) ”
-  &&  ((( &( "i" ) )) # Int  |->_)
+forall (file_name_pre: Z) (len: Z) (l: (@list Z)) (PreH1 : (0 <= len)) (PreH2 : (len < INT_MAX)) (PreH3 : ((Zlength (l)) = len)) (PreH4 : (problem_141_pre l )) (PreH5 : (ascii_range l )) (PreH6 : forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0))) ,
+  ((( &( "i" ) )) # Int  |->_)
   **  ((( &( "numdot" ) )) # Int  |-> 0)
   **  ((( &( "numdigit" ) )) # Int  |-> 0)
   **  ((( &( "file_name" ) )) # Ptr  |-> file_name_pre)
-  **  (CharArray.full file_name_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
+  **  (CharArray.full file_name_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
 |--
   “ (0 <= INT_MAX) ” 
   &&  “ ((INT_MIN) <= 0) ”
 .
 
 Definition p141_file_name_check_safety_wit_4 := 
-forall (file_name_pre: Z) (len: Z) (l: (@list Z)) ,
-  “ (0 <= len) ” 
-  &&  “ (len < INT_MAX) ” 
-  &&  “ ((Zlength (l)) = len) ” 
-  &&  “ (problem_141_pre l ) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0)) ”
-  &&  ((( &( "alpha" ) )) # Int  |->_)
+forall (file_name_pre: Z) (len: Z) (l: (@list Z)) (PreH1 : (0 <= len)) (PreH2 : (len < INT_MAX)) (PreH3 : ((Zlength (l)) = len)) (PreH4 : (problem_141_pre l )) (PreH5 : (ascii_range l )) (PreH6 : forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0))) ,
+  ((( &( "alpha" ) )) # Int  |->_)
   **  ((( &( "i" ) )) # Int  |-> 0)
   **  ((( &( "numdot" ) )) # Int  |-> 0)
   **  ((( &( "numdigit" ) )) # Int  |-> 0)
   **  ((( &( "file_name" ) )) # Ptr  |-> file_name_pre)
-  **  (CharArray.full file_name_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
+  **  (CharArray.full file_name_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
 |--
   “ (0 <= INT_MAX) ” 
   &&  “ ((INT_MIN) <= 0) ”
 .
 
 Definition p141_file_name_check_safety_wit_5 := 
-forall (file_name_pre: Z) (len: Z) (l: (@list Z)) ,
-  “ (0 <= len) ” 
-  &&  “ (len < INT_MAX) ” 
-  &&  “ ((Zlength (l)) = len) ” 
-  &&  “ (problem_141_pre l ) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0)) ”
-  &&  ((( &( "suffix" ) )) # Int  |->_)
+forall (file_name_pre: Z) (len: Z) (l: (@list Z)) (PreH1 : (0 <= len)) (PreH2 : (len < INT_MAX)) (PreH3 : ((Zlength (l)) = len)) (PreH4 : (problem_141_pre l )) (PreH5 : (ascii_range l )) (PreH6 : forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0))) ,
+  ((( &( "suffix" ) )) # Int  |->_)
   **  ((( &( "alpha" ) )) # Int  |-> 0)
   **  ((( &( "i" ) )) # Int  |-> 0)
   **  ((( &( "numdot" ) )) # Int  |-> 0)
   **  ((( &( "numdigit" ) )) # Int  |-> 0)
   **  ((( &( "file_name" ) )) # Ptr  |-> file_name_pre)
-  **  (CharArray.full file_name_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
+  **  (CharArray.full file_name_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
 |--
   “ (0 <= INT_MAX) ” 
   &&  “ ((INT_MIN) <= 0) ”
 .
 
 Definition p141_file_name_check_safety_wit_6 := 
-forall (file_name_pre: Z) (len: Z) (l: (@list Z)) (retval: Z) ,
-  “ (retval = len) ” 
-  &&  “ forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0)) ” 
-  &&  “ (0 <= len) ” 
-  &&  “ (len < INT_MAX) ” 
-  &&  “ ((Zlength (l)) = len) ” 
-  &&  “ (problem_141_pre l ) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < len)) -> ((Znth (k_2) (l) (0)) <> 0)) ”
-  &&  (CharArray.full file_name_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
+forall (file_name_pre: Z) (len: Z) (l: (@list Z)) (retval: Z) (PreH1 : (retval = len)) (PreH2 : forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0))) (PreH3 : (0 <= len)) (PreH4 : (len < INT_MAX)) (PreH5 : ((Zlength (l)) = len)) (PreH6 : (problem_141_pre l )) (PreH7 : (ascii_range l )) (PreH8 : forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < len)) -> ((Znth (k_2) (l) (0)) <> 0))) ,
+  (CharArray.full file_name_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
   **  ((( &( "n" ) )) # Int  |-> retval)
   **  ((( &( "suffix" ) )) # Int  |-> 0)
   **  ((( &( "alpha" ) )) # Int  |-> 0)
@@ -138,17 +100,8 @@ forall (file_name_pre: Z) (len: Z) (l: (@list Z)) (retval: Z) ,
 .
 
 Definition p141_file_name_check_safety_wit_7 := 
-forall (file_name_pre: Z) (len: Z) (l: (@list Z)) (retval: Z) ,
-  “ (retval < 5) ” 
-  &&  “ (retval = len) ” 
-  &&  “ forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0)) ” 
-  &&  “ (0 <= len) ” 
-  &&  “ (len < INT_MAX) ” 
-  &&  “ ((Zlength (l)) = len) ” 
-  &&  “ (problem_141_pre l ) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < len)) -> ((Znth (k_2) (l) (0)) <> 0)) ”
-  &&  (CharArray.full file_name_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
+forall (file_name_pre: Z) (len: Z) (l: (@list Z)) (retval: Z) (PreH1 : (retval < 5)) (PreH2 : (retval = len)) (PreH3 : forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0))) (PreH4 : (0 <= len)) (PreH5 : (len < INT_MAX)) (PreH6 : ((Zlength (l)) = len)) (PreH7 : (problem_141_pre l )) (PreH8 : (ascii_range l )) (PreH9 : forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < len)) -> ((Znth (k_2) (l) (0)) <> 0))) ,
+  (CharArray.full file_name_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
   **  ((( &( "n" ) )) # Int  |-> retval)
   **  ((( &( "suffix" ) )) # Int  |-> 0)
   **  ((( &( "alpha" ) )) # Int  |-> 0)
@@ -162,18 +115,9 @@ forall (file_name_pre: Z) (len: Z) (l: (@list Z)) (retval: Z) ,
 .
 
 Definition p141_file_name_check_safety_wit_8 := 
-forall (file_name_pre: Z) (len: Z) (l: (@list Z)) (retval: Z) ,
-  “ (retval >= 5) ” 
-  &&  “ (retval = len) ” 
-  &&  “ forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0)) ” 
-  &&  “ (0 <= len) ” 
-  &&  “ (len < INT_MAX) ” 
-  &&  “ ((Zlength (l)) = len) ” 
-  &&  “ (problem_141_pre l ) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < len)) -> ((Znth (k_2) (l) (0)) <> 0)) ”
-  &&  ((( &( "w" ) )) # Int  |->_)
-  **  (CharArray.full file_name_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
+forall (file_name_pre: Z) (len: Z) (l: (@list Z)) (retval: Z) (PreH1 : (retval >= 5)) (PreH2 : (retval = len)) (PreH3 : forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0))) (PreH4 : (0 <= len)) (PreH5 : (len < INT_MAX)) (PreH6 : ((Zlength (l)) = len)) (PreH7 : (problem_141_pre l )) (PreH8 : (ascii_range l )) (PreH9 : forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < len)) -> ((Znth (k_2) (l) (0)) <> 0))) ,
+  ((( &( "w" ) )) # Int  |->_)
+  **  (CharArray.full file_name_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
   **  ((( &( "n" ) )) # Int  |-> retval)
   **  ((( &( "suffix" ) )) # Int  |-> 0)
   **  ((( &( "alpha" ) )) # Int  |-> 0)
@@ -187,18 +131,9 @@ forall (file_name_pre: Z) (len: Z) (l: (@list Z)) (retval: Z) ,
 .
 
 Definition p141_file_name_check_safety_wit_9 := 
-forall (file_name_pre: Z) (len: Z) (l: (@list Z)) (retval: Z) ,
-  “ (retval >= 5) ” 
-  &&  “ (retval = len) ” 
-  &&  “ forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0)) ” 
-  &&  “ (0 <= len) ” 
-  &&  “ (len < INT_MAX) ” 
-  &&  “ ((Zlength (l)) = len) ” 
-  &&  “ (problem_141_pre l ) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < len)) -> ((Znth (k_2) (l) (0)) <> 0)) ”
-  &&  (CharArray.full file_name_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
-  **  ((( &( "w" ) )) # Int  |-> (Znth 0 (app (l) ((cons (0) (nil)))) 0))
+forall (file_name_pre: Z) (len: Z) (l: (@list Z)) (retval: Z) (PreH1 : (retval >= 5)) (PreH2 : (retval = len)) (PreH3 : forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0))) (PreH4 : (0 <= len)) (PreH5 : (len < INT_MAX)) (PreH6 : ((Zlength (l)) = len)) (PreH7 : (problem_141_pre l )) (PreH8 : (ascii_range l )) (PreH9 : forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < len)) -> ((Znth (k_2) (l) (0)) <> 0))) ,
+  (CharArray.full file_name_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
+  **  ((( &( "w" ) )) # Int  |-> (Znth 0 (app (l) ((cons (0) ((@nil Z))))) 0))
   **  ((( &( "n" ) )) # Int  |-> retval)
   **  ((( &( "suffix" ) )) # Int  |-> 0)
   **  ((( &( "alpha" ) )) # Int  |-> 0)
@@ -212,19 +147,9 @@ forall (file_name_pre: Z) (len: Z) (l: (@list Z)) (retval: Z) ,
 .
 
 Definition p141_file_name_check_safety_wit_10 := 
-forall (file_name_pre: Z) (len: Z) (l: (@list Z)) (retval: Z) ,
-  “ ((Znth 0 (app (l) ((cons (0) (nil)))) 0) >= 65) ” 
-  &&  “ (retval >= 5) ” 
-  &&  “ (retval = len) ” 
-  &&  “ forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0)) ” 
-  &&  “ (0 <= len) ” 
-  &&  “ (len < INT_MAX) ” 
-  &&  “ ((Zlength (l)) = len) ” 
-  &&  “ (problem_141_pre l ) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < len)) -> ((Znth (k_2) (l) (0)) <> 0)) ”
-  &&  (CharArray.full file_name_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
-  **  ((( &( "w" ) )) # Int  |-> (Znth 0 (app (l) ((cons (0) (nil)))) 0))
+forall (file_name_pre: Z) (len: Z) (l: (@list Z)) (retval: Z) (PreH1 : ((Znth 0 (app (l) ((cons (0) ((@nil Z))))) 0) >= 65)) (PreH2 : (retval >= 5)) (PreH3 : (retval = len)) (PreH4 : forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0))) (PreH5 : (0 <= len)) (PreH6 : (len < INT_MAX)) (PreH7 : ((Zlength (l)) = len)) (PreH8 : (problem_141_pre l )) (PreH9 : (ascii_range l )) (PreH10 : forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < len)) -> ((Znth (k_2) (l) (0)) <> 0))) ,
+  (CharArray.full file_name_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
+  **  ((( &( "w" ) )) # Int  |-> (Znth 0 (app (l) ((cons (0) ((@nil Z))))) 0))
   **  ((( &( "n" ) )) # Int  |-> retval)
   **  ((( &( "suffix" ) )) # Int  |-> 0)
   **  ((( &( "alpha" ) )) # Int  |-> 0)
@@ -238,20 +163,9 @@ forall (file_name_pre: Z) (len: Z) (l: (@list Z)) (retval: Z) ,
 .
 
 Definition p141_file_name_check_safety_wit_11 := 
-forall (file_name_pre: Z) (len: Z) (l: (@list Z)) (retval: Z) ,
-  “ ((Znth 0 (app (l) ((cons (0) (nil)))) 0) <= 90) ” 
-  &&  “ ((Znth 0 (app (l) ((cons (0) (nil)))) 0) >= 65) ” 
-  &&  “ (retval >= 5) ” 
-  &&  “ (retval = len) ” 
-  &&  “ forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0)) ” 
-  &&  “ (0 <= len) ” 
-  &&  “ (len < INT_MAX) ” 
-  &&  “ ((Zlength (l)) = len) ” 
-  &&  “ (problem_141_pre l ) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < len)) -> ((Znth (k_2) (l) (0)) <> 0)) ”
-  &&  (CharArray.full file_name_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
-  **  ((( &( "w" ) )) # Int  |-> (Znth 0 (app (l) ((cons (0) (nil)))) 0))
+forall (file_name_pre: Z) (len: Z) (l: (@list Z)) (retval: Z) (PreH1 : ((Znth 0 (app (l) ((cons (0) ((@nil Z))))) 0) <= 90)) (PreH2 : ((Znth 0 (app (l) ((cons (0) ((@nil Z))))) 0) >= 65)) (PreH3 : (retval >= 5)) (PreH4 : (retval = len)) (PreH5 : forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0))) (PreH6 : (0 <= len)) (PreH7 : (len < INT_MAX)) (PreH8 : ((Zlength (l)) = len)) (PreH9 : (problem_141_pre l )) (PreH10 : (ascii_range l )) (PreH11 : forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < len)) -> ((Znth (k_2) (l) (0)) <> 0))) ,
+  (CharArray.full file_name_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
+  **  ((( &( "w" ) )) # Int  |-> (Znth 0 (app (l) ((cons (0) ((@nil Z))))) 0))
   **  ((( &( "n" ) )) # Int  |-> retval)
   **  ((( &( "suffix" ) )) # Int  |-> 0)
   **  ((( &( "alpha" ) )) # Int  |-> 0)
@@ -265,20 +179,9 @@ forall (file_name_pre: Z) (len: Z) (l: (@list Z)) (retval: Z) ,
 .
 
 Definition p141_file_name_check_safety_wit_12 := 
-forall (file_name_pre: Z) (len: Z) (l: (@list Z)) (retval: Z) ,
-  “ ((Znth 0 (app (l) ((cons (0) (nil)))) 0) > 90) ” 
-  &&  “ ((Znth 0 (app (l) ((cons (0) (nil)))) 0) >= 65) ” 
-  &&  “ (retval >= 5) ” 
-  &&  “ (retval = len) ” 
-  &&  “ forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0)) ” 
-  &&  “ (0 <= len) ” 
-  &&  “ (len < INT_MAX) ” 
-  &&  “ ((Zlength (l)) = len) ” 
-  &&  “ (problem_141_pre l ) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < len)) -> ((Znth (k_2) (l) (0)) <> 0)) ”
-  &&  (CharArray.full file_name_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
-  **  ((( &( "w" ) )) # Int  |-> (Znth 0 (app (l) ((cons (0) (nil)))) 0))
+forall (file_name_pre: Z) (len: Z) (l: (@list Z)) (retval: Z) (PreH1 : ((Znth 0 (app (l) ((cons (0) ((@nil Z))))) 0) > 90)) (PreH2 : ((Znth 0 (app (l) ((cons (0) ((@nil Z))))) 0) >= 65)) (PreH3 : (retval >= 5)) (PreH4 : (retval = len)) (PreH5 : forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0))) (PreH6 : (0 <= len)) (PreH7 : (len < INT_MAX)) (PreH8 : ((Zlength (l)) = len)) (PreH9 : (problem_141_pre l )) (PreH10 : (ascii_range l )) (PreH11 : forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < len)) -> ((Znth (k_2) (l) (0)) <> 0))) ,
+  (CharArray.full file_name_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
+  **  ((( &( "w" ) )) # Int  |-> (Znth 0 (app (l) ((cons (0) ((@nil Z))))) 0))
   **  ((( &( "n" ) )) # Int  |-> retval)
   **  ((( &( "suffix" ) )) # Int  |-> 0)
   **  ((( &( "alpha" ) )) # Int  |-> 0)
@@ -292,21 +195,9 @@ forall (file_name_pre: Z) (len: Z) (l: (@list Z)) (retval: Z) ,
 .
 
 Definition p141_file_name_check_safety_wit_13 := 
-forall (file_name_pre: Z) (len: Z) (l: (@list Z)) (retval: Z) ,
-  “ ((Znth 0 (app (l) ((cons (0) (nil)))) 0) >= 97) ” 
-  &&  “ ((Znth 0 (app (l) ((cons (0) (nil)))) 0) > 90) ” 
-  &&  “ ((Znth 0 (app (l) ((cons (0) (nil)))) 0) >= 65) ” 
-  &&  “ (retval >= 5) ” 
-  &&  “ (retval = len) ” 
-  &&  “ forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0)) ” 
-  &&  “ (0 <= len) ” 
-  &&  “ (len < INT_MAX) ” 
-  &&  “ ((Zlength (l)) = len) ” 
-  &&  “ (problem_141_pre l ) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < len)) -> ((Znth (k_2) (l) (0)) <> 0)) ”
-  &&  (CharArray.full file_name_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
-  **  ((( &( "w" ) )) # Int  |-> (Znth 0 (app (l) ((cons (0) (nil)))) 0))
+forall (file_name_pre: Z) (len: Z) (l: (@list Z)) (retval: Z) (PreH1 : ((Znth 0 (app (l) ((cons (0) ((@nil Z))))) 0) >= 97)) (PreH2 : ((Znth 0 (app (l) ((cons (0) ((@nil Z))))) 0) > 90)) (PreH3 : ((Znth 0 (app (l) ((cons (0) ((@nil Z))))) 0) >= 65)) (PreH4 : (retval >= 5)) (PreH5 : (retval = len)) (PreH6 : forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0))) (PreH7 : (0 <= len)) (PreH8 : (len < INT_MAX)) (PreH9 : ((Zlength (l)) = len)) (PreH10 : (problem_141_pre l )) (PreH11 : (ascii_range l )) (PreH12 : forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < len)) -> ((Znth (k_2) (l) (0)) <> 0))) ,
+  (CharArray.full file_name_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
+  **  ((( &( "w" ) )) # Int  |-> (Znth 0 (app (l) ((cons (0) ((@nil Z))))) 0))
   **  ((( &( "n" ) )) # Int  |-> retval)
   **  ((( &( "suffix" ) )) # Int  |-> 0)
   **  ((( &( "alpha" ) )) # Int  |-> 0)
@@ -320,22 +211,9 @@ forall (file_name_pre: Z) (len: Z) (l: (@list Z)) (retval: Z) ,
 .
 
 Definition p141_file_name_check_safety_wit_14 := 
-forall (file_name_pre: Z) (len: Z) (l: (@list Z)) (retval: Z) ,
-  “ ((Znth 0 (app (l) ((cons (0) (nil)))) 0) <= 122) ” 
-  &&  “ ((Znth 0 (app (l) ((cons (0) (nil)))) 0) >= 97) ” 
-  &&  “ ((Znth 0 (app (l) ((cons (0) (nil)))) 0) > 90) ” 
-  &&  “ ((Znth 0 (app (l) ((cons (0) (nil)))) 0) >= 65) ” 
-  &&  “ (retval >= 5) ” 
-  &&  “ (retval = len) ” 
-  &&  “ forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0)) ” 
-  &&  “ (0 <= len) ” 
-  &&  “ (len < INT_MAX) ” 
-  &&  “ ((Zlength (l)) = len) ” 
-  &&  “ (problem_141_pre l ) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < len)) -> ((Znth (k_2) (l) (0)) <> 0)) ”
-  &&  (CharArray.full file_name_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
-  **  ((( &( "w" ) )) # Int  |-> (Znth 0 (app (l) ((cons (0) (nil)))) 0))
+forall (file_name_pre: Z) (len: Z) (l: (@list Z)) (retval: Z) (PreH1 : ((Znth 0 (app (l) ((cons (0) ((@nil Z))))) 0) <= 122)) (PreH2 : ((Znth 0 (app (l) ((cons (0) ((@nil Z))))) 0) >= 97)) (PreH3 : ((Znth 0 (app (l) ((cons (0) ((@nil Z))))) 0) > 90)) (PreH4 : ((Znth 0 (app (l) ((cons (0) ((@nil Z))))) 0) >= 65)) (PreH5 : (retval >= 5)) (PreH6 : (retval = len)) (PreH7 : forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0))) (PreH8 : (0 <= len)) (PreH9 : (len < INT_MAX)) (PreH10 : ((Zlength (l)) = len)) (PreH11 : (problem_141_pre l )) (PreH12 : (ascii_range l )) (PreH13 : forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < len)) -> ((Znth (k_2) (l) (0)) <> 0))) ,
+  (CharArray.full file_name_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
+  **  ((( &( "w" ) )) # Int  |-> (Znth 0 (app (l) ((cons (0) ((@nil Z))))) 0))
   **  ((( &( "n" ) )) # Int  |-> retval)
   **  ((( &( "suffix" ) )) # Int  |-> 0)
   **  ((( &( "alpha" ) )) # Int  |-> 0)
@@ -349,20 +227,8 @@ forall (file_name_pre: Z) (len: Z) (l: (@list Z)) (retval: Z) ,
 .
 
 Definition p141_file_name_check_safety_wit_15 := 
-forall (file_name_pre: Z) (len: Z) (l: (@list Z)) (numdigit: Z) (numdot: Z) (i: Z) (w: Z) (alpha: Z) (suffix: Z) ,
-  “ (5 <= len) ” 
-  &&  “ (len < INT_MAX) ” 
-  &&  “ ((Zlength (l)) = len) ” 
-  &&  “ (problem_141_pre l ) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0)) ” 
-  &&  “ (numdigit = 0) ” 
-  &&  “ (numdot = 0) ” 
-  &&  “ (i = 0) ” 
-  &&  “ (suffix = 0) ” 
-  &&  “ (alpha = 0) ” 
-  &&  “ ~((is_alpha (Znth (0) (l) (0)) )) ”
-  &&  ((( &( "file_name" ) )) # Ptr  |-> file_name_pre)
+forall (file_name_pre: Z) (len: Z) (l: (@list Z)) (numdigit: Z) (numdot: Z) (i: Z) (w: Z) (alpha: Z) (suffix: Z) (PreH1 : (5 <= len)) (PreH2 : (len < INT_MAX)) (PreH3 : ((Zlength (l)) = len)) (PreH4 : (problem_141_pre l )) (PreH5 : (ascii_range l )) (PreH6 : forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0))) (PreH7 : (numdigit = 0)) (PreH8 : (numdot = 0)) (PreH9 : (i = 0)) (PreH10 : (suffix = 0)) (PreH11 : (alpha = 1)) (PreH12 : (is_alpha (Znth (0) (l) (0)) )) ,
+  ((( &( "file_name" ) )) # Ptr  |-> file_name_pre)
   **  ((( &( "n" ) )) # Int  |-> len)
   **  ((( &( "numdigit" ) )) # Int  |-> numdigit)
   **  ((( &( "numdot" ) )) # Int  |-> numdot)
@@ -370,27 +236,15 @@ forall (file_name_pre: Z) (len: Z) (l: (@list Z)) (numdigit: Z) (numdot: Z) (i: 
   **  ((( &( "w" ) )) # Int  |-> w)
   **  ((( &( "alpha" ) )) # Int  |-> alpha)
   **  ((( &( "suffix" ) )) # Int  |-> suffix)
-  **  (CharArray.full file_name_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
+  **  (CharArray.full file_name_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
 |--
   “ (0 <= INT_MAX) ” 
   &&  “ ((INT_MIN) <= 0) ”
 .
 
 Definition p141_file_name_check_safety_wit_16 := 
-forall (file_name_pre: Z) (len: Z) (l: (@list Z)) (numdigit: Z) (numdot: Z) (i: Z) (w: Z) (alpha: Z) (suffix: Z) ,
-  “ (5 <= len) ” 
-  &&  “ (len < INT_MAX) ” 
-  &&  “ ((Zlength (l)) = len) ” 
-  &&  “ (problem_141_pre l ) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0)) ” 
-  &&  “ (numdigit = 0) ” 
-  &&  “ (numdot = 0) ” 
-  &&  “ (i = 0) ” 
-  &&  “ (suffix = 0) ” 
-  &&  “ (alpha = 1) ” 
-  &&  “ (is_alpha (Znth (0) (l) (0)) ) ”
-  &&  ((( &( "file_name" ) )) # Ptr  |-> file_name_pre)
+forall (file_name_pre: Z) (len: Z) (l: (@list Z)) (numdigit: Z) (numdot: Z) (i: Z) (w: Z) (alpha: Z) (suffix: Z) (PreH1 : (5 <= len)) (PreH2 : (len < INT_MAX)) (PreH3 : ((Zlength (l)) = len)) (PreH4 : (problem_141_pre l )) (PreH5 : (ascii_range l )) (PreH6 : forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0))) (PreH7 : (numdigit = 0)) (PreH8 : (numdot = 0)) (PreH9 : (i = 0)) (PreH10 : (suffix = 0)) (PreH11 : (alpha = 0)) (PreH12 : ~((is_alpha (Znth (0) (l) (0)) ))) ,
+  ((( &( "file_name" ) )) # Ptr  |-> file_name_pre)
   **  ((( &( "n" ) )) # Int  |-> len)
   **  ((( &( "numdigit" ) )) # Int  |-> numdigit)
   **  ((( &( "numdot" ) )) # Int  |-> numdot)
@@ -398,28 +252,15 @@ forall (file_name_pre: Z) (len: Z) (l: (@list Z)) (numdigit: Z) (numdot: Z) (i: 
   **  ((( &( "w" ) )) # Int  |-> w)
   **  ((( &( "alpha" ) )) # Int  |-> alpha)
   **  ((( &( "suffix" ) )) # Int  |-> suffix)
-  **  (CharArray.full file_name_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
+  **  (CharArray.full file_name_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
 |--
   “ (0 <= INT_MAX) ” 
   &&  “ ((INT_MIN) <= 0) ”
 .
 
 Definition p141_file_name_check_safety_wit_17 := 
-forall (file_name_pre: Z) (len: Z) (l: (@list Z)) (numdigit: Z) (numdot: Z) (i: Z) (w: Z) (alpha: Z) (suffix: Z) ,
-  “ (alpha <> 0) ” 
-  &&  “ (5 <= len) ” 
-  &&  “ (len < INT_MAX) ” 
-  &&  “ ((Zlength (l)) = len) ” 
-  &&  “ (problem_141_pre l ) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0)) ” 
-  &&  “ (numdigit = 0) ” 
-  &&  “ (numdot = 0) ” 
-  &&  “ (i = 0) ” 
-  &&  “ (suffix = 0) ” 
-  &&  “ (alpha = 0) ” 
-  &&  “ ~((is_alpha (Znth (0) (l) (0)) )) ”
-  &&  ((( &( "file_name" ) )) # Ptr  |-> file_name_pre)
+forall (file_name_pre: Z) (len: Z) (l: (@list Z)) (numdigit: Z) (numdot: Z) (i: Z) (w: Z) (alpha: Z) (suffix: Z) (PreH1 : (alpha = 0)) (PreH2 : (5 <= len)) (PreH3 : (len < INT_MAX)) (PreH4 : ((Zlength (l)) = len)) (PreH5 : (problem_141_pre l )) (PreH6 : (ascii_range l )) (PreH7 : forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0))) (PreH8 : (numdigit = 0)) (PreH9 : (numdot = 0)) (PreH10 : (i = 0)) (PreH11 : (suffix = 0)) (PreH12 : (alpha = 1)) (PreH13 : (is_alpha (Znth (0) (l) (0)) )) ,
+  ((( &( "file_name" ) )) # Ptr  |-> file_name_pre)
   **  ((( &( "n" ) )) # Int  |-> len)
   **  ((( &( "numdigit" ) )) # Int  |-> numdigit)
   **  ((( &( "numdot" ) )) # Int  |-> numdot)
@@ -427,27 +268,14 @@ forall (file_name_pre: Z) (len: Z) (l: (@list Z)) (numdigit: Z) (numdot: Z) (i: 
   **  ((( &( "w" ) )) # Int  |-> w)
   **  ((( &( "alpha" ) )) # Int  |-> alpha)
   **  ((( &( "suffix" ) )) # Int  |-> suffix)
-  **  (CharArray.full file_name_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
+  **  (CharArray.full file_name_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
 |--
   “ False ”
 .
 
 Definition p141_file_name_check_safety_wit_18 := 
-forall (file_name_pre: Z) (len: Z) (l: (@list Z)) (numdigit: Z) (numdot: Z) (i: Z) (w: Z) (alpha: Z) (suffix: Z) ,
-  “ (alpha = 0) ” 
-  &&  “ (5 <= len) ” 
-  &&  “ (len < INT_MAX) ” 
-  &&  “ ((Zlength (l)) = len) ” 
-  &&  “ (problem_141_pre l ) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0)) ” 
-  &&  “ (numdigit = 0) ” 
-  &&  “ (numdot = 0) ” 
-  &&  “ (i = 0) ” 
-  &&  “ (suffix = 0) ” 
-  &&  “ (alpha = 1) ” 
-  &&  “ (is_alpha (Znth (0) (l) (0)) ) ”
-  &&  ((( &( "file_name" ) )) # Ptr  |-> file_name_pre)
+forall (file_name_pre: Z) (len: Z) (l: (@list Z)) (numdigit: Z) (numdot: Z) (i: Z) (w: Z) (alpha: Z) (suffix: Z) (PreH1 : (alpha <> 0)) (PreH2 : (5 <= len)) (PreH3 : (len < INT_MAX)) (PreH4 : ((Zlength (l)) = len)) (PreH5 : (problem_141_pre l )) (PreH6 : (ascii_range l )) (PreH7 : forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0))) (PreH8 : (numdigit = 0)) (PreH9 : (numdot = 0)) (PreH10 : (i = 0)) (PreH11 : (suffix = 0)) (PreH12 : (alpha = 0)) (PreH13 : ~((is_alpha (Znth (0) (l) (0)) ))) ,
+  ((( &( "file_name" ) )) # Ptr  |-> file_name_pre)
   **  ((( &( "n" ) )) # Int  |-> len)
   **  ((( &( "numdigit" ) )) # Int  |-> numdigit)
   **  ((( &( "numdot" ) )) # Int  |-> numdot)
@@ -455,27 +283,14 @@ forall (file_name_pre: Z) (len: Z) (l: (@list Z)) (numdigit: Z) (numdot: Z) (i: 
   **  ((( &( "w" ) )) # Int  |-> w)
   **  ((( &( "alpha" ) )) # Int  |-> alpha)
   **  ((( &( "suffix" ) )) # Int  |-> suffix)
-  **  (CharArray.full file_name_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
+  **  (CharArray.full file_name_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
 |--
   “ False ”
 .
 
 Definition p141_file_name_check_safety_wit_19 := 
-forall (file_name_pre: Z) (len: Z) (l: (@list Z)) (numdigit: Z) (numdot: Z) (i: Z) (w: Z) (alpha: Z) (suffix: Z) ,
-  “ (alpha = 0) ” 
-  &&  “ (5 <= len) ” 
-  &&  “ (len < INT_MAX) ” 
-  &&  “ ((Zlength (l)) = len) ” 
-  &&  “ (problem_141_pre l ) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0)) ” 
-  &&  “ (numdigit = 0) ” 
-  &&  “ (numdot = 0) ” 
-  &&  “ (i = 0) ” 
-  &&  “ (suffix = 0) ” 
-  &&  “ (alpha = 0) ” 
-  &&  “ ~((is_alpha (Znth (0) (l) (0)) )) ”
-  &&  ((( &( "file_name" ) )) # Ptr  |-> file_name_pre)
+forall (file_name_pre: Z) (len: Z) (l: (@list Z)) (numdigit: Z) (numdot: Z) (i: Z) (w: Z) (alpha: Z) (suffix: Z) (PreH1 : (alpha = 0)) (PreH2 : (5 <= len)) (PreH3 : (len < INT_MAX)) (PreH4 : ((Zlength (l)) = len)) (PreH5 : (problem_141_pre l )) (PreH6 : (ascii_range l )) (PreH7 : forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0))) (PreH8 : (numdigit = 0)) (PreH9 : (numdot = 0)) (PreH10 : (i = 0)) (PreH11 : (suffix = 0)) (PreH12 : (alpha = 0)) (PreH13 : ~((is_alpha (Znth (0) (l) (0)) ))) ,
+  ((( &( "file_name" ) )) # Ptr  |-> file_name_pre)
   **  ((( &( "n" ) )) # Int  |-> len)
   **  ((( &( "numdigit" ) )) # Int  |-> numdigit)
   **  ((( &( "numdot" ) )) # Int  |-> numdot)
@@ -483,28 +298,15 @@ forall (file_name_pre: Z) (len: Z) (l: (@list Z)) (numdigit: Z) (numdot: Z) (i: 
   **  ((( &( "w" ) )) # Int  |-> w)
   **  ((( &( "alpha" ) )) # Int  |-> alpha)
   **  ((( &( "suffix" ) )) # Int  |-> suffix)
-  **  (CharArray.full file_name_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
+  **  (CharArray.full file_name_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
 |--
   “ (0 <= INT_MAX) ” 
   &&  “ ((INT_MIN) <= 0) ”
 .
 
 Definition p141_file_name_check_safety_wit_20 := 
-forall (file_name_pre: Z) (len: Z) (l: (@list Z)) (numdigit: Z) (numdot: Z) (i: Z) (w: Z) (alpha: Z) (suffix: Z) ,
-  “ (alpha <> 0) ” 
-  &&  “ (5 <= len) ” 
-  &&  “ (len < INT_MAX) ” 
-  &&  “ ((Zlength (l)) = len) ” 
-  &&  “ (problem_141_pre l ) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0)) ” 
-  &&  “ (numdigit = 0) ” 
-  &&  “ (numdot = 0) ” 
-  &&  “ (i = 0) ” 
-  &&  “ (suffix = 0) ” 
-  &&  “ (alpha = 1) ” 
-  &&  “ (is_alpha (Znth (0) (l) (0)) ) ”
-  &&  ((( &( "c0" ) )) # Int  |->_)
+forall (file_name_pre: Z) (len: Z) (l: (@list Z)) (numdigit: Z) (numdot: Z) (i: Z) (w: Z) (alpha: Z) (suffix: Z) (PreH1 : (alpha <> 0)) (PreH2 : (5 <= len)) (PreH3 : (len < INT_MAX)) (PreH4 : ((Zlength (l)) = len)) (PreH5 : (problem_141_pre l )) (PreH6 : (ascii_range l )) (PreH7 : forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0))) (PreH8 : (numdigit = 0)) (PreH9 : (numdot = 0)) (PreH10 : (i = 0)) (PreH11 : (suffix = 0)) (PreH12 : (alpha = 1)) (PreH13 : (is_alpha (Znth (0) (l) (0)) )) ,
+  ((( &( "c0" ) )) # Int  |->_)
   **  ((( &( "file_name" ) )) # Ptr  |-> file_name_pre)
   **  ((( &( "n" ) )) # Int  |-> len)
   **  ((( &( "numdigit" ) )) # Int  |-> numdigit)
@@ -513,28 +315,15 @@ forall (file_name_pre: Z) (len: Z) (l: (@list Z)) (numdigit: Z) (numdot: Z) (i: 
   **  ((( &( "w" ) )) # Int  |-> w)
   **  ((( &( "alpha" ) )) # Int  |-> alpha)
   **  ((( &( "suffix" ) )) # Int  |-> suffix)
-  **  (CharArray.full file_name_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
+  **  (CharArray.full file_name_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
 |--
   “ ((len - 4 ) <= INT_MAX) ” 
   &&  “ ((INT_MIN) <= (len - 4 )) ”
 .
 
 Definition p141_file_name_check_safety_wit_21 := 
-forall (file_name_pre: Z) (len: Z) (l: (@list Z)) (numdigit: Z) (numdot: Z) (i: Z) (w: Z) (alpha: Z) (suffix: Z) ,
-  “ (alpha <> 0) ” 
-  &&  “ (5 <= len) ” 
-  &&  “ (len < INT_MAX) ” 
-  &&  “ ((Zlength (l)) = len) ” 
-  &&  “ (problem_141_pre l ) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0)) ” 
-  &&  “ (numdigit = 0) ” 
-  &&  “ (numdot = 0) ” 
-  &&  “ (i = 0) ” 
-  &&  “ (suffix = 0) ” 
-  &&  “ (alpha = 1) ” 
-  &&  “ (is_alpha (Znth (0) (l) (0)) ) ”
-  &&  ((( &( "c0" ) )) # Int  |->_)
+forall (file_name_pre: Z) (len: Z) (l: (@list Z)) (numdigit: Z) (numdot: Z) (i: Z) (w: Z) (alpha: Z) (suffix: Z) (PreH1 : (alpha <> 0)) (PreH2 : (5 <= len)) (PreH3 : (len < INT_MAX)) (PreH4 : ((Zlength (l)) = len)) (PreH5 : (problem_141_pre l )) (PreH6 : (ascii_range l )) (PreH7 : forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0))) (PreH8 : (numdigit = 0)) (PreH9 : (numdot = 0)) (PreH10 : (i = 0)) (PreH11 : (suffix = 0)) (PreH12 : (alpha = 1)) (PreH13 : (is_alpha (Znth (0) (l) (0)) )) ,
+  ((( &( "c0" ) )) # Int  |->_)
   **  ((( &( "file_name" ) )) # Ptr  |-> file_name_pre)
   **  ((( &( "n" ) )) # Int  |-> len)
   **  ((( &( "numdigit" ) )) # Int  |-> numdigit)
@@ -543,30 +332,17 @@ forall (file_name_pre: Z) (len: Z) (l: (@list Z)) (numdigit: Z) (numdot: Z) (i: 
   **  ((( &( "w" ) )) # Int  |-> w)
   **  ((( &( "alpha" ) )) # Int  |-> alpha)
   **  ((( &( "suffix" ) )) # Int  |-> suffix)
-  **  (CharArray.full file_name_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
+  **  (CharArray.full file_name_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
 |--
   “ (4 <= INT_MAX) ” 
   &&  “ ((INT_MIN) <= 4) ”
 .
 
 Definition p141_file_name_check_safety_wit_22 := 
-forall (file_name_pre: Z) (len: Z) (l: (@list Z)) (numdigit: Z) (numdot: Z) (i: Z) (w: Z) (alpha: Z) (suffix: Z) ,
-  “ (alpha <> 0) ” 
-  &&  “ (5 <= len) ” 
-  &&  “ (len < INT_MAX) ” 
-  &&  “ ((Zlength (l)) = len) ” 
-  &&  “ (problem_141_pre l ) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0)) ” 
-  &&  “ (numdigit = 0) ” 
-  &&  “ (numdot = 0) ” 
-  &&  “ (i = 0) ” 
-  &&  “ (suffix = 0) ” 
-  &&  “ (alpha = 1) ” 
-  &&  “ (is_alpha (Znth (0) (l) (0)) ) ”
-  &&  ((( &( "c1" ) )) # Int  |->_)
-  **  (CharArray.full file_name_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
-  **  ((( &( "c0" ) )) # Int  |-> (Znth (len - 4 ) (app (l) ((cons (0) (nil)))) 0))
+forall (file_name_pre: Z) (len: Z) (l: (@list Z)) (numdigit: Z) (numdot: Z) (i: Z) (w: Z) (alpha: Z) (suffix: Z) (PreH1 : (alpha <> 0)) (PreH2 : (5 <= len)) (PreH3 : (len < INT_MAX)) (PreH4 : ((Zlength (l)) = len)) (PreH5 : (problem_141_pre l )) (PreH6 : (ascii_range l )) (PreH7 : forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0))) (PreH8 : (numdigit = 0)) (PreH9 : (numdot = 0)) (PreH10 : (i = 0)) (PreH11 : (suffix = 0)) (PreH12 : (alpha = 1)) (PreH13 : (is_alpha (Znth (0) (l) (0)) )) ,
+  ((( &( "c1" ) )) # Int  |->_)
+  **  (CharArray.full file_name_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
+  **  ((( &( "c0" ) )) # Int  |-> (Znth (len - 4 ) (app (l) ((cons (0) ((@nil Z))))) 0))
   **  ((( &( "file_name" ) )) # Ptr  |-> file_name_pre)
   **  ((( &( "n" ) )) # Int  |-> len)
   **  ((( &( "numdigit" ) )) # Int  |-> numdigit)
@@ -581,23 +357,10 @@ forall (file_name_pre: Z) (len: Z) (l: (@list Z)) (numdigit: Z) (numdot: Z) (i: 
 .
 
 Definition p141_file_name_check_safety_wit_23 := 
-forall (file_name_pre: Z) (len: Z) (l: (@list Z)) (numdigit: Z) (numdot: Z) (i: Z) (w: Z) (alpha: Z) (suffix: Z) ,
-  “ (alpha <> 0) ” 
-  &&  “ (5 <= len) ” 
-  &&  “ (len < INT_MAX) ” 
-  &&  “ ((Zlength (l)) = len) ” 
-  &&  “ (problem_141_pre l ) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0)) ” 
-  &&  “ (numdigit = 0) ” 
-  &&  “ (numdot = 0) ” 
-  &&  “ (i = 0) ” 
-  &&  “ (suffix = 0) ” 
-  &&  “ (alpha = 1) ” 
-  &&  “ (is_alpha (Znth (0) (l) (0)) ) ”
-  &&  ((( &( "c1" ) )) # Int  |->_)
-  **  (CharArray.full file_name_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
-  **  ((( &( "c0" ) )) # Int  |-> (Znth (len - 4 ) (app (l) ((cons (0) (nil)))) 0))
+forall (file_name_pre: Z) (len: Z) (l: (@list Z)) (numdigit: Z) (numdot: Z) (i: Z) (w: Z) (alpha: Z) (suffix: Z) (PreH1 : (alpha <> 0)) (PreH2 : (5 <= len)) (PreH3 : (len < INT_MAX)) (PreH4 : ((Zlength (l)) = len)) (PreH5 : (problem_141_pre l )) (PreH6 : (ascii_range l )) (PreH7 : forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0))) (PreH8 : (numdigit = 0)) (PreH9 : (numdot = 0)) (PreH10 : (i = 0)) (PreH11 : (suffix = 0)) (PreH12 : (alpha = 1)) (PreH13 : (is_alpha (Znth (0) (l) (0)) )) ,
+  ((( &( "c1" ) )) # Int  |->_)
+  **  (CharArray.full file_name_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
+  **  ((( &( "c0" ) )) # Int  |-> (Znth (len - 4 ) (app (l) ((cons (0) ((@nil Z))))) 0))
   **  ((( &( "file_name" ) )) # Ptr  |-> file_name_pre)
   **  ((( &( "n" ) )) # Int  |-> len)
   **  ((( &( "numdigit" ) )) # Int  |-> numdigit)
@@ -612,24 +375,11 @@ forall (file_name_pre: Z) (len: Z) (l: (@list Z)) (numdigit: Z) (numdot: Z) (i: 
 .
 
 Definition p141_file_name_check_safety_wit_24 := 
-forall (file_name_pre: Z) (len: Z) (l: (@list Z)) (numdigit: Z) (numdot: Z) (i: Z) (w: Z) (alpha: Z) (suffix: Z) ,
-  “ (alpha <> 0) ” 
-  &&  “ (5 <= len) ” 
-  &&  “ (len < INT_MAX) ” 
-  &&  “ ((Zlength (l)) = len) ” 
-  &&  “ (problem_141_pre l ) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0)) ” 
-  &&  “ (numdigit = 0) ” 
-  &&  “ (numdot = 0) ” 
-  &&  “ (i = 0) ” 
-  &&  “ (suffix = 0) ” 
-  &&  “ (alpha = 1) ” 
-  &&  “ (is_alpha (Znth (0) (l) (0)) ) ”
-  &&  ((( &( "c2" ) )) # Int  |->_)
-  **  (CharArray.full file_name_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
-  **  ((( &( "c1" ) )) # Int  |-> (Znth (len - 3 ) (app (l) ((cons (0) (nil)))) 0))
-  **  ((( &( "c0" ) )) # Int  |-> (Znth (len - 4 ) (app (l) ((cons (0) (nil)))) 0))
+forall (file_name_pre: Z) (len: Z) (l: (@list Z)) (numdigit: Z) (numdot: Z) (i: Z) (w: Z) (alpha: Z) (suffix: Z) (PreH1 : (alpha <> 0)) (PreH2 : (5 <= len)) (PreH3 : (len < INT_MAX)) (PreH4 : ((Zlength (l)) = len)) (PreH5 : (problem_141_pre l )) (PreH6 : (ascii_range l )) (PreH7 : forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0))) (PreH8 : (numdigit = 0)) (PreH9 : (numdot = 0)) (PreH10 : (i = 0)) (PreH11 : (suffix = 0)) (PreH12 : (alpha = 1)) (PreH13 : (is_alpha (Znth (0) (l) (0)) )) ,
+  ((( &( "c2" ) )) # Int  |->_)
+  **  (CharArray.full file_name_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
+  **  ((( &( "c1" ) )) # Int  |-> (Znth (len - 3 ) (app (l) ((cons (0) ((@nil Z))))) 0))
+  **  ((( &( "c0" ) )) # Int  |-> (Znth (len - 4 ) (app (l) ((cons (0) ((@nil Z))))) 0))
   **  ((( &( "file_name" ) )) # Ptr  |-> file_name_pre)
   **  ((( &( "n" ) )) # Int  |-> len)
   **  ((( &( "numdigit" ) )) # Int  |-> numdigit)
@@ -644,24 +394,11 @@ forall (file_name_pre: Z) (len: Z) (l: (@list Z)) (numdigit: Z) (numdot: Z) (i: 
 .
 
 Definition p141_file_name_check_safety_wit_25 := 
-forall (file_name_pre: Z) (len: Z) (l: (@list Z)) (numdigit: Z) (numdot: Z) (i: Z) (w: Z) (alpha: Z) (suffix: Z) ,
-  “ (alpha <> 0) ” 
-  &&  “ (5 <= len) ” 
-  &&  “ (len < INT_MAX) ” 
-  &&  “ ((Zlength (l)) = len) ” 
-  &&  “ (problem_141_pre l ) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0)) ” 
-  &&  “ (numdigit = 0) ” 
-  &&  “ (numdot = 0) ” 
-  &&  “ (i = 0) ” 
-  &&  “ (suffix = 0) ” 
-  &&  “ (alpha = 1) ” 
-  &&  “ (is_alpha (Znth (0) (l) (0)) ) ”
-  &&  ((( &( "c2" ) )) # Int  |->_)
-  **  (CharArray.full file_name_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
-  **  ((( &( "c1" ) )) # Int  |-> (Znth (len - 3 ) (app (l) ((cons (0) (nil)))) 0))
-  **  ((( &( "c0" ) )) # Int  |-> (Znth (len - 4 ) (app (l) ((cons (0) (nil)))) 0))
+forall (file_name_pre: Z) (len: Z) (l: (@list Z)) (numdigit: Z) (numdot: Z) (i: Z) (w: Z) (alpha: Z) (suffix: Z) (PreH1 : (alpha <> 0)) (PreH2 : (5 <= len)) (PreH3 : (len < INT_MAX)) (PreH4 : ((Zlength (l)) = len)) (PreH5 : (problem_141_pre l )) (PreH6 : (ascii_range l )) (PreH7 : forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0))) (PreH8 : (numdigit = 0)) (PreH9 : (numdot = 0)) (PreH10 : (i = 0)) (PreH11 : (suffix = 0)) (PreH12 : (alpha = 1)) (PreH13 : (is_alpha (Znth (0) (l) (0)) )) ,
+  ((( &( "c2" ) )) # Int  |->_)
+  **  (CharArray.full file_name_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
+  **  ((( &( "c1" ) )) # Int  |-> (Znth (len - 3 ) (app (l) ((cons (0) ((@nil Z))))) 0))
+  **  ((( &( "c0" ) )) # Int  |-> (Znth (len - 4 ) (app (l) ((cons (0) ((@nil Z))))) 0))
   **  ((( &( "file_name" ) )) # Ptr  |-> file_name_pre)
   **  ((( &( "n" ) )) # Int  |-> len)
   **  ((( &( "numdigit" ) )) # Int  |-> numdigit)
@@ -676,25 +413,12 @@ forall (file_name_pre: Z) (len: Z) (l: (@list Z)) (numdigit: Z) (numdot: Z) (i: 
 .
 
 Definition p141_file_name_check_safety_wit_26 := 
-forall (file_name_pre: Z) (len: Z) (l: (@list Z)) (numdigit: Z) (numdot: Z) (i: Z) (w: Z) (alpha: Z) (suffix: Z) ,
-  “ (alpha <> 0) ” 
-  &&  “ (5 <= len) ” 
-  &&  “ (len < INT_MAX) ” 
-  &&  “ ((Zlength (l)) = len) ” 
-  &&  “ (problem_141_pre l ) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0)) ” 
-  &&  “ (numdigit = 0) ” 
-  &&  “ (numdot = 0) ” 
-  &&  “ (i = 0) ” 
-  &&  “ (suffix = 0) ” 
-  &&  “ (alpha = 1) ” 
-  &&  “ (is_alpha (Znth (0) (l) (0)) ) ”
-  &&  ((( &( "c3" ) )) # Int  |->_)
-  **  (CharArray.full file_name_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
-  **  ((( &( "c2" ) )) # Int  |-> (Znth (len - 2 ) (app (l) ((cons (0) (nil)))) 0))
-  **  ((( &( "c1" ) )) # Int  |-> (Znth (len - 3 ) (app (l) ((cons (0) (nil)))) 0))
-  **  ((( &( "c0" ) )) # Int  |-> (Znth (len - 4 ) (app (l) ((cons (0) (nil)))) 0))
+forall (file_name_pre: Z) (len: Z) (l: (@list Z)) (numdigit: Z) (numdot: Z) (i: Z) (w: Z) (alpha: Z) (suffix: Z) (PreH1 : (alpha <> 0)) (PreH2 : (5 <= len)) (PreH3 : (len < INT_MAX)) (PreH4 : ((Zlength (l)) = len)) (PreH5 : (problem_141_pre l )) (PreH6 : (ascii_range l )) (PreH7 : forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0))) (PreH8 : (numdigit = 0)) (PreH9 : (numdot = 0)) (PreH10 : (i = 0)) (PreH11 : (suffix = 0)) (PreH12 : (alpha = 1)) (PreH13 : (is_alpha (Znth (0) (l) (0)) )) ,
+  ((( &( "c3" ) )) # Int  |->_)
+  **  (CharArray.full file_name_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
+  **  ((( &( "c2" ) )) # Int  |-> (Znth (len - 2 ) (app (l) ((cons (0) ((@nil Z))))) 0))
+  **  ((( &( "c1" ) )) # Int  |-> (Znth (len - 3 ) (app (l) ((cons (0) ((@nil Z))))) 0))
+  **  ((( &( "c0" ) )) # Int  |-> (Znth (len - 4 ) (app (l) ((cons (0) ((@nil Z))))) 0))
   **  ((( &( "file_name" ) )) # Ptr  |-> file_name_pre)
   **  ((( &( "n" ) )) # Int  |-> len)
   **  ((( &( "numdigit" ) )) # Int  |-> numdigit)
@@ -709,25 +433,12 @@ forall (file_name_pre: Z) (len: Z) (l: (@list Z)) (numdigit: Z) (numdot: Z) (i: 
 .
 
 Definition p141_file_name_check_safety_wit_27 := 
-forall (file_name_pre: Z) (len: Z) (l: (@list Z)) (numdigit: Z) (numdot: Z) (i: Z) (w: Z) (alpha: Z) (suffix: Z) ,
-  “ (alpha <> 0) ” 
-  &&  “ (5 <= len) ” 
-  &&  “ (len < INT_MAX) ” 
-  &&  “ ((Zlength (l)) = len) ” 
-  &&  “ (problem_141_pre l ) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0)) ” 
-  &&  “ (numdigit = 0) ” 
-  &&  “ (numdot = 0) ” 
-  &&  “ (i = 0) ” 
-  &&  “ (suffix = 0) ” 
-  &&  “ (alpha = 1) ” 
-  &&  “ (is_alpha (Znth (0) (l) (0)) ) ”
-  &&  ((( &( "c3" ) )) # Int  |->_)
-  **  (CharArray.full file_name_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
-  **  ((( &( "c2" ) )) # Int  |-> (Znth (len - 2 ) (app (l) ((cons (0) (nil)))) 0))
-  **  ((( &( "c1" ) )) # Int  |-> (Znth (len - 3 ) (app (l) ((cons (0) (nil)))) 0))
-  **  ((( &( "c0" ) )) # Int  |-> (Znth (len - 4 ) (app (l) ((cons (0) (nil)))) 0))
+forall (file_name_pre: Z) (len: Z) (l: (@list Z)) (numdigit: Z) (numdot: Z) (i: Z) (w: Z) (alpha: Z) (suffix: Z) (PreH1 : (alpha <> 0)) (PreH2 : (5 <= len)) (PreH3 : (len < INT_MAX)) (PreH4 : ((Zlength (l)) = len)) (PreH5 : (problem_141_pre l )) (PreH6 : (ascii_range l )) (PreH7 : forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0))) (PreH8 : (numdigit = 0)) (PreH9 : (numdot = 0)) (PreH10 : (i = 0)) (PreH11 : (suffix = 0)) (PreH12 : (alpha = 1)) (PreH13 : (is_alpha (Znth (0) (l) (0)) )) ,
+  ((( &( "c3" ) )) # Int  |->_)
+  **  (CharArray.full file_name_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
+  **  ((( &( "c2" ) )) # Int  |-> (Znth (len - 2 ) (app (l) ((cons (0) ((@nil Z))))) 0))
+  **  ((( &( "c1" ) )) # Int  |-> (Znth (len - 3 ) (app (l) ((cons (0) ((@nil Z))))) 0))
+  **  ((( &( "c0" ) )) # Int  |-> (Znth (len - 4 ) (app (l) ((cons (0) ((@nil Z))))) 0))
   **  ((( &( "file_name" ) )) # Ptr  |-> file_name_pre)
   **  ((( &( "n" ) )) # Int  |-> len)
   **  ((( &( "numdigit" ) )) # Int  |-> numdigit)
@@ -742,25 +453,12 @@ forall (file_name_pre: Z) (len: Z) (l: (@list Z)) (numdigit: Z) (numdot: Z) (i: 
 .
 
 Definition p141_file_name_check_safety_wit_28 := 
-forall (file_name_pre: Z) (len: Z) (l: (@list Z)) (numdigit: Z) (numdot: Z) (i: Z) (w: Z) (alpha: Z) (suffix: Z) ,
-  “ (alpha <> 0) ” 
-  &&  “ (5 <= len) ” 
-  &&  “ (len < INT_MAX) ” 
-  &&  “ ((Zlength (l)) = len) ” 
-  &&  “ (problem_141_pre l ) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0)) ” 
-  &&  “ (numdigit = 0) ” 
-  &&  “ (numdot = 0) ” 
-  &&  “ (i = 0) ” 
-  &&  “ (suffix = 0) ” 
-  &&  “ (alpha = 1) ” 
-  &&  “ (is_alpha (Znth (0) (l) (0)) ) ”
-  &&  (CharArray.full file_name_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
-  **  ((( &( "c3" ) )) # Int  |-> (Znth (len - 1 ) (app (l) ((cons (0) (nil)))) 0))
-  **  ((( &( "c2" ) )) # Int  |-> (Znth (len - 2 ) (app (l) ((cons (0) (nil)))) 0))
-  **  ((( &( "c1" ) )) # Int  |-> (Znth (len - 3 ) (app (l) ((cons (0) (nil)))) 0))
-  **  ((( &( "c0" ) )) # Int  |-> (Znth (len - 4 ) (app (l) ((cons (0) (nil)))) 0))
+forall (file_name_pre: Z) (len: Z) (l: (@list Z)) (numdigit: Z) (numdot: Z) (i: Z) (w: Z) (alpha: Z) (suffix: Z) (PreH1 : (alpha <> 0)) (PreH2 : (5 <= len)) (PreH3 : (len < INT_MAX)) (PreH4 : ((Zlength (l)) = len)) (PreH5 : (problem_141_pre l )) (PreH6 : (ascii_range l )) (PreH7 : forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0))) (PreH8 : (numdigit = 0)) (PreH9 : (numdot = 0)) (PreH10 : (i = 0)) (PreH11 : (suffix = 0)) (PreH12 : (alpha = 1)) (PreH13 : (is_alpha (Znth (0) (l) (0)) )) ,
+  (CharArray.full file_name_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
+  **  ((( &( "c3" ) )) # Int  |-> (Znth (len - 1 ) (app (l) ((cons (0) ((@nil Z))))) 0))
+  **  ((( &( "c2" ) )) # Int  |-> (Znth (len - 2 ) (app (l) ((cons (0) ((@nil Z))))) 0))
+  **  ((( &( "c1" ) )) # Int  |-> (Znth (len - 3 ) (app (l) ((cons (0) ((@nil Z))))) 0))
+  **  ((( &( "c0" ) )) # Int  |-> (Znth (len - 4 ) (app (l) ((cons (0) ((@nil Z))))) 0))
   **  ((( &( "file_name" ) )) # Ptr  |-> file_name_pre)
   **  ((( &( "n" ) )) # Int  |-> len)
   **  ((( &( "numdigit" ) )) # Int  |-> numdigit)
@@ -775,26 +473,12 @@ forall (file_name_pre: Z) (len: Z) (l: (@list Z)) (numdigit: Z) (numdot: Z) (i: 
 .
 
 Definition p141_file_name_check_safety_wit_29 := 
-forall (file_name_pre: Z) (len: Z) (l: (@list Z)) (numdigit: Z) (numdot: Z) (i: Z) (w: Z) (alpha: Z) (suffix: Z) ,
-  “ ((Znth (len - 4 ) (app (l) ((cons (0) (nil)))) 0) = 46) ” 
-  &&  “ (alpha <> 0) ” 
-  &&  “ (5 <= len) ” 
-  &&  “ (len < INT_MAX) ” 
-  &&  “ ((Zlength (l)) = len) ” 
-  &&  “ (problem_141_pre l ) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0)) ” 
-  &&  “ (numdigit = 0) ” 
-  &&  “ (numdot = 0) ” 
-  &&  “ (i = 0) ” 
-  &&  “ (suffix = 0) ” 
-  &&  “ (alpha = 1) ” 
-  &&  “ (is_alpha (Znth (0) (l) (0)) ) ”
-  &&  (CharArray.full file_name_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
-  **  ((( &( "c3" ) )) # Int  |-> (Znth (len - 1 ) (app (l) ((cons (0) (nil)))) 0))
-  **  ((( &( "c2" ) )) # Int  |-> (Znth (len - 2 ) (app (l) ((cons (0) (nil)))) 0))
-  **  ((( &( "c1" ) )) # Int  |-> (Znth (len - 3 ) (app (l) ((cons (0) (nil)))) 0))
-  **  ((( &( "c0" ) )) # Int  |-> (Znth (len - 4 ) (app (l) ((cons (0) (nil)))) 0))
+forall (file_name_pre: Z) (len: Z) (l: (@list Z)) (numdigit: Z) (numdot: Z) (i: Z) (w: Z) (alpha: Z) (suffix: Z) (PreH1 : ((Znth (len - 4 ) (app (l) ((cons (0) ((@nil Z))))) 0) = 46)) (PreH2 : (alpha <> 0)) (PreH3 : (5 <= len)) (PreH4 : (len < INT_MAX)) (PreH5 : ((Zlength (l)) = len)) (PreH6 : (problem_141_pre l )) (PreH7 : (ascii_range l )) (PreH8 : forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0))) (PreH9 : (numdigit = 0)) (PreH10 : (numdot = 0)) (PreH11 : (i = 0)) (PreH12 : (suffix = 0)) (PreH13 : (alpha = 1)) (PreH14 : (is_alpha (Znth (0) (l) (0)) )) ,
+  (CharArray.full file_name_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
+  **  ((( &( "c3" ) )) # Int  |-> (Znth (len - 1 ) (app (l) ((cons (0) ((@nil Z))))) 0))
+  **  ((( &( "c2" ) )) # Int  |-> (Znth (len - 2 ) (app (l) ((cons (0) ((@nil Z))))) 0))
+  **  ((( &( "c1" ) )) # Int  |-> (Znth (len - 3 ) (app (l) ((cons (0) ((@nil Z))))) 0))
+  **  ((( &( "c0" ) )) # Int  |-> (Znth (len - 4 ) (app (l) ((cons (0) ((@nil Z))))) 0))
   **  ((( &( "file_name" ) )) # Ptr  |-> file_name_pre)
   **  ((( &( "n" ) )) # Int  |-> len)
   **  ((( &( "numdigit" ) )) # Int  |-> numdigit)
@@ -809,27 +493,12 @@ forall (file_name_pre: Z) (len: Z) (l: (@list Z)) (numdigit: Z) (numdot: Z) (i: 
 .
 
 Definition p141_file_name_check_safety_wit_30 := 
-forall (file_name_pre: Z) (len: Z) (l: (@list Z)) (numdigit: Z) (numdot: Z) (i: Z) (w: Z) (alpha: Z) (suffix: Z) ,
-  “ ((Znth (len - 3 ) (app (l) ((cons (0) (nil)))) 0) = 116) ” 
-  &&  “ ((Znth (len - 4 ) (app (l) ((cons (0) (nil)))) 0) = 46) ” 
-  &&  “ (alpha <> 0) ” 
-  &&  “ (5 <= len) ” 
-  &&  “ (len < INT_MAX) ” 
-  &&  “ ((Zlength (l)) = len) ” 
-  &&  “ (problem_141_pre l ) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0)) ” 
-  &&  “ (numdigit = 0) ” 
-  &&  “ (numdot = 0) ” 
-  &&  “ (i = 0) ” 
-  &&  “ (suffix = 0) ” 
-  &&  “ (alpha = 1) ” 
-  &&  “ (is_alpha (Znth (0) (l) (0)) ) ”
-  &&  (CharArray.full file_name_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
-  **  ((( &( "c3" ) )) # Int  |-> (Znth (len - 1 ) (app (l) ((cons (0) (nil)))) 0))
-  **  ((( &( "c2" ) )) # Int  |-> (Znth (len - 2 ) (app (l) ((cons (0) (nil)))) 0))
-  **  ((( &( "c1" ) )) # Int  |-> (Znth (len - 3 ) (app (l) ((cons (0) (nil)))) 0))
-  **  ((( &( "c0" ) )) # Int  |-> (Znth (len - 4 ) (app (l) ((cons (0) (nil)))) 0))
+forall (file_name_pre: Z) (len: Z) (l: (@list Z)) (numdigit: Z) (numdot: Z) (i: Z) (w: Z) (alpha: Z) (suffix: Z) (PreH1 : ((Znth (len - 3 ) (app (l) ((cons (0) ((@nil Z))))) 0) = 116)) (PreH2 : ((Znth (len - 4 ) (app (l) ((cons (0) ((@nil Z))))) 0) = 46)) (PreH3 : (alpha <> 0)) (PreH4 : (5 <= len)) (PreH5 : (len < INT_MAX)) (PreH6 : ((Zlength (l)) = len)) (PreH7 : (problem_141_pre l )) (PreH8 : (ascii_range l )) (PreH9 : forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0))) (PreH10 : (numdigit = 0)) (PreH11 : (numdot = 0)) (PreH12 : (i = 0)) (PreH13 : (suffix = 0)) (PreH14 : (alpha = 1)) (PreH15 : (is_alpha (Znth (0) (l) (0)) )) ,
+  (CharArray.full file_name_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
+  **  ((( &( "c3" ) )) # Int  |-> (Znth (len - 1 ) (app (l) ((cons (0) ((@nil Z))))) 0))
+  **  ((( &( "c2" ) )) # Int  |-> (Znth (len - 2 ) (app (l) ((cons (0) ((@nil Z))))) 0))
+  **  ((( &( "c1" ) )) # Int  |-> (Znth (len - 3 ) (app (l) ((cons (0) ((@nil Z))))) 0))
+  **  ((( &( "c0" ) )) # Int  |-> (Znth (len - 4 ) (app (l) ((cons (0) ((@nil Z))))) 0))
   **  ((( &( "file_name" ) )) # Ptr  |-> file_name_pre)
   **  ((( &( "n" ) )) # Int  |-> len)
   **  ((( &( "numdigit" ) )) # Int  |-> numdigit)
@@ -844,28 +513,12 @@ forall (file_name_pre: Z) (len: Z) (l: (@list Z)) (numdigit: Z) (numdot: Z) (i: 
 .
 
 Definition p141_file_name_check_safety_wit_31 := 
-forall (file_name_pre: Z) (len: Z) (l: (@list Z)) (numdigit: Z) (numdot: Z) (i: Z) (w: Z) (alpha: Z) (suffix: Z) ,
-  “ ((Znth (len - 2 ) (app (l) ((cons (0) (nil)))) 0) = 120) ” 
-  &&  “ ((Znth (len - 3 ) (app (l) ((cons (0) (nil)))) 0) = 116) ” 
-  &&  “ ((Znth (len - 4 ) (app (l) ((cons (0) (nil)))) 0) = 46) ” 
-  &&  “ (alpha <> 0) ” 
-  &&  “ (5 <= len) ” 
-  &&  “ (len < INT_MAX) ” 
-  &&  “ ((Zlength (l)) = len) ” 
-  &&  “ (problem_141_pre l ) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0)) ” 
-  &&  “ (numdigit = 0) ” 
-  &&  “ (numdot = 0) ” 
-  &&  “ (i = 0) ” 
-  &&  “ (suffix = 0) ” 
-  &&  “ (alpha = 1) ” 
-  &&  “ (is_alpha (Znth (0) (l) (0)) ) ”
-  &&  (CharArray.full file_name_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
-  **  ((( &( "c3" ) )) # Int  |-> (Znth (len - 1 ) (app (l) ((cons (0) (nil)))) 0))
-  **  ((( &( "c2" ) )) # Int  |-> (Znth (len - 2 ) (app (l) ((cons (0) (nil)))) 0))
-  **  ((( &( "c1" ) )) # Int  |-> (Znth (len - 3 ) (app (l) ((cons (0) (nil)))) 0))
-  **  ((( &( "c0" ) )) # Int  |-> (Znth (len - 4 ) (app (l) ((cons (0) (nil)))) 0))
+forall (file_name_pre: Z) (len: Z) (l: (@list Z)) (numdigit: Z) (numdot: Z) (i: Z) (w: Z) (alpha: Z) (suffix: Z) (PreH1 : ((Znth (len - 2 ) (app (l) ((cons (0) ((@nil Z))))) 0) = 120)) (PreH2 : ((Znth (len - 3 ) (app (l) ((cons (0) ((@nil Z))))) 0) = 116)) (PreH3 : ((Znth (len - 4 ) (app (l) ((cons (0) ((@nil Z))))) 0) = 46)) (PreH4 : (alpha <> 0)) (PreH5 : (5 <= len)) (PreH6 : (len < INT_MAX)) (PreH7 : ((Zlength (l)) = len)) (PreH8 : (problem_141_pre l )) (PreH9 : (ascii_range l )) (PreH10 : forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0))) (PreH11 : (numdigit = 0)) (PreH12 : (numdot = 0)) (PreH13 : (i = 0)) (PreH14 : (suffix = 0)) (PreH15 : (alpha = 1)) (PreH16 : (is_alpha (Znth (0) (l) (0)) )) ,
+  (CharArray.full file_name_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
+  **  ((( &( "c3" ) )) # Int  |-> (Znth (len - 1 ) (app (l) ((cons (0) ((@nil Z))))) 0))
+  **  ((( &( "c2" ) )) # Int  |-> (Znth (len - 2 ) (app (l) ((cons (0) ((@nil Z))))) 0))
+  **  ((( &( "c1" ) )) # Int  |-> (Znth (len - 3 ) (app (l) ((cons (0) ((@nil Z))))) 0))
+  **  ((( &( "c0" ) )) # Int  |-> (Znth (len - 4 ) (app (l) ((cons (0) ((@nil Z))))) 0))
   **  ((( &( "file_name" ) )) # Ptr  |-> file_name_pre)
   **  ((( &( "n" ) )) # Int  |-> len)
   **  ((( &( "numdigit" ) )) # Int  |-> numdigit)
@@ -880,29 +533,12 @@ forall (file_name_pre: Z) (len: Z) (l: (@list Z)) (numdigit: Z) (numdot: Z) (i: 
 .
 
 Definition p141_file_name_check_safety_wit_32 := 
-forall (file_name_pre: Z) (len: Z) (l: (@list Z)) (numdigit: Z) (numdot: Z) (i: Z) (w: Z) (alpha: Z) (suffix: Z) ,
-  “ ((Znth (len - 1 ) (app (l) ((cons (0) (nil)))) 0) = 116) ” 
-  &&  “ ((Znth (len - 2 ) (app (l) ((cons (0) (nil)))) 0) = 120) ” 
-  &&  “ ((Znth (len - 3 ) (app (l) ((cons (0) (nil)))) 0) = 116) ” 
-  &&  “ ((Znth (len - 4 ) (app (l) ((cons (0) (nil)))) 0) = 46) ” 
-  &&  “ (alpha <> 0) ” 
-  &&  “ (5 <= len) ” 
-  &&  “ (len < INT_MAX) ” 
-  &&  “ ((Zlength (l)) = len) ” 
-  &&  “ (problem_141_pre l ) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0)) ” 
-  &&  “ (numdigit = 0) ” 
-  &&  “ (numdot = 0) ” 
-  &&  “ (i = 0) ” 
-  &&  “ (suffix = 0) ” 
-  &&  “ (alpha = 1) ” 
-  &&  “ (is_alpha (Znth (0) (l) (0)) ) ”
-  &&  (CharArray.full file_name_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
-  **  ((( &( "c3" ) )) # Int  |-> (Znth (len - 1 ) (app (l) ((cons (0) (nil)))) 0))
-  **  ((( &( "c2" ) )) # Int  |-> (Znth (len - 2 ) (app (l) ((cons (0) (nil)))) 0))
-  **  ((( &( "c1" ) )) # Int  |-> (Znth (len - 3 ) (app (l) ((cons (0) (nil)))) 0))
-  **  ((( &( "c0" ) )) # Int  |-> (Znth (len - 4 ) (app (l) ((cons (0) (nil)))) 0))
+forall (file_name_pre: Z) (len: Z) (l: (@list Z)) (numdigit: Z) (numdot: Z) (i: Z) (w: Z) (alpha: Z) (suffix: Z) (PreH1 : ((Znth (len - 1 ) (app (l) ((cons (0) ((@nil Z))))) 0) = 116)) (PreH2 : ((Znth (len - 2 ) (app (l) ((cons (0) ((@nil Z))))) 0) = 120)) (PreH3 : ((Znth (len - 3 ) (app (l) ((cons (0) ((@nil Z))))) 0) = 116)) (PreH4 : ((Znth (len - 4 ) (app (l) ((cons (0) ((@nil Z))))) 0) = 46)) (PreH5 : (alpha <> 0)) (PreH6 : (5 <= len)) (PreH7 : (len < INT_MAX)) (PreH8 : ((Zlength (l)) = len)) (PreH9 : (problem_141_pre l )) (PreH10 : (ascii_range l )) (PreH11 : forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0))) (PreH12 : (numdigit = 0)) (PreH13 : (numdot = 0)) (PreH14 : (i = 0)) (PreH15 : (suffix = 0)) (PreH16 : (alpha = 1)) (PreH17 : (is_alpha (Znth (0) (l) (0)) )) ,
+  (CharArray.full file_name_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
+  **  ((( &( "c3" ) )) # Int  |-> (Znth (len - 1 ) (app (l) ((cons (0) ((@nil Z))))) 0))
+  **  ((( &( "c2" ) )) # Int  |-> (Znth (len - 2 ) (app (l) ((cons (0) ((@nil Z))))) 0))
+  **  ((( &( "c1" ) )) # Int  |-> (Znth (len - 3 ) (app (l) ((cons (0) ((@nil Z))))) 0))
+  **  ((( &( "c0" ) )) # Int  |-> (Znth (len - 4 ) (app (l) ((cons (0) ((@nil Z))))) 0))
   **  ((( &( "file_name" ) )) # Ptr  |-> file_name_pre)
   **  ((( &( "n" ) )) # Int  |-> len)
   **  ((( &( "numdigit" ) )) # Int  |-> numdigit)
@@ -917,27 +553,12 @@ forall (file_name_pre: Z) (len: Z) (l: (@list Z)) (numdigit: Z) (numdot: Z) (i: 
 .
 
 Definition p141_file_name_check_safety_wit_33 := 
-forall (file_name_pre: Z) (len: Z) (l: (@list Z)) (numdigit: Z) (numdot: Z) (i: Z) (w: Z) (alpha: Z) (suffix: Z) ,
-  “ ((Znth (len - 3 ) (app (l) ((cons (0) (nil)))) 0) <> 116) ” 
-  &&  “ ((Znth (len - 4 ) (app (l) ((cons (0) (nil)))) 0) = 46) ” 
-  &&  “ (alpha <> 0) ” 
-  &&  “ (5 <= len) ” 
-  &&  “ (len < INT_MAX) ” 
-  &&  “ ((Zlength (l)) = len) ” 
-  &&  “ (problem_141_pre l ) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0)) ” 
-  &&  “ (numdigit = 0) ” 
-  &&  “ (numdot = 0) ” 
-  &&  “ (i = 0) ” 
-  &&  “ (suffix = 0) ” 
-  &&  “ (alpha = 1) ” 
-  &&  “ (is_alpha (Znth (0) (l) (0)) ) ”
-  &&  (CharArray.full file_name_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
-  **  ((( &( "c3" ) )) # Int  |-> (Znth (len - 1 ) (app (l) ((cons (0) (nil)))) 0))
-  **  ((( &( "c2" ) )) # Int  |-> (Znth (len - 2 ) (app (l) ((cons (0) (nil)))) 0))
-  **  ((( &( "c1" ) )) # Int  |-> (Znth (len - 3 ) (app (l) ((cons (0) (nil)))) 0))
-  **  ((( &( "c0" ) )) # Int  |-> (Znth (len - 4 ) (app (l) ((cons (0) (nil)))) 0))
+forall (file_name_pre: Z) (len: Z) (l: (@list Z)) (numdigit: Z) (numdot: Z) (i: Z) (w: Z) (alpha: Z) (suffix: Z) (PreH1 : ((Znth (len - 1 ) (app (l) ((cons (0) ((@nil Z))))) 0) = 116)) (PreH2 : ((Znth (len - 2 ) (app (l) ((cons (0) ((@nil Z))))) 0) = 120)) (PreH3 : ((Znth (len - 3 ) (app (l) ((cons (0) ((@nil Z))))) 0) = 116)) (PreH4 : ((Znth (len - 4 ) (app (l) ((cons (0) ((@nil Z))))) 0) = 46)) (PreH5 : (alpha <> 0)) (PreH6 : (5 <= len)) (PreH7 : (len < INT_MAX)) (PreH8 : ((Zlength (l)) = len)) (PreH9 : (problem_141_pre l )) (PreH10 : (ascii_range l )) (PreH11 : forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0))) (PreH12 : (numdigit = 0)) (PreH13 : (numdot = 0)) (PreH14 : (i = 0)) (PreH15 : (suffix = 0)) (PreH16 : (alpha = 1)) (PreH17 : (is_alpha (Znth (0) (l) (0)) )) ,
+  (CharArray.full file_name_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
+  **  ((( &( "c3" ) )) # Int  |-> (Znth (len - 1 ) (app (l) ((cons (0) ((@nil Z))))) 0))
+  **  ((( &( "c2" ) )) # Int  |-> (Znth (len - 2 ) (app (l) ((cons (0) ((@nil Z))))) 0))
+  **  ((( &( "c1" ) )) # Int  |-> (Znth (len - 3 ) (app (l) ((cons (0) ((@nil Z))))) 0))
+  **  ((( &( "c0" ) )) # Int  |-> (Znth (len - 4 ) (app (l) ((cons (0) ((@nil Z))))) 0))
   **  ((( &( "file_name" ) )) # Ptr  |-> file_name_pre)
   **  ((( &( "n" ) )) # Int  |-> len)
   **  ((( &( "numdigit" ) )) # Int  |-> numdigit)
@@ -945,35 +566,19 @@ forall (file_name_pre: Z) (len: Z) (l: (@list Z)) (numdigit: Z) (numdot: Z) (i: 
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "w" ) )) # Int  |-> w)
   **  ((( &( "alpha" ) )) # Int  |-> alpha)
-  **  ((( &( "suffix" ) )) # Int  |-> suffix)
+  **  ((( &( "suffix" ) )) # Int  |-> 1)
 |--
   “ (101 <= INT_MAX) ” 
   &&  “ ((INT_MIN) <= 101) ”
 .
 
 Definition p141_file_name_check_safety_wit_34 := 
-forall (file_name_pre: Z) (len: Z) (l: (@list Z)) (numdigit: Z) (numdot: Z) (i: Z) (w: Z) (alpha: Z) (suffix: Z) ,
-  “ ((Znth (len - 2 ) (app (l) ((cons (0) (nil)))) 0) <> 120) ” 
-  &&  “ ((Znth (len - 3 ) (app (l) ((cons (0) (nil)))) 0) = 116) ” 
-  &&  “ ((Znth (len - 4 ) (app (l) ((cons (0) (nil)))) 0) = 46) ” 
-  &&  “ (alpha <> 0) ” 
-  &&  “ (5 <= len) ” 
-  &&  “ (len < INT_MAX) ” 
-  &&  “ ((Zlength (l)) = len) ” 
-  &&  “ (problem_141_pre l ) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0)) ” 
-  &&  “ (numdigit = 0) ” 
-  &&  “ (numdot = 0) ” 
-  &&  “ (i = 0) ” 
-  &&  “ (suffix = 0) ” 
-  &&  “ (alpha = 1) ” 
-  &&  “ (is_alpha (Znth (0) (l) (0)) ) ”
-  &&  (CharArray.full file_name_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
-  **  ((( &( "c3" ) )) # Int  |-> (Znth (len - 1 ) (app (l) ((cons (0) (nil)))) 0))
-  **  ((( &( "c2" ) )) # Int  |-> (Znth (len - 2 ) (app (l) ((cons (0) (nil)))) 0))
-  **  ((( &( "c1" ) )) # Int  |-> (Znth (len - 3 ) (app (l) ((cons (0) (nil)))) 0))
-  **  ((( &( "c0" ) )) # Int  |-> (Znth (len - 4 ) (app (l) ((cons (0) (nil)))) 0))
+forall (file_name_pre: Z) (len: Z) (l: (@list Z)) (numdigit: Z) (numdot: Z) (i: Z) (w: Z) (alpha: Z) (suffix: Z) (PreH1 : ((Znth (len - 1 ) (app (l) ((cons (0) ((@nil Z))))) 0) <> 116)) (PreH2 : ((Znth (len - 2 ) (app (l) ((cons (0) ((@nil Z))))) 0) = 120)) (PreH3 : ((Znth (len - 3 ) (app (l) ((cons (0) ((@nil Z))))) 0) = 116)) (PreH4 : ((Znth (len - 4 ) (app (l) ((cons (0) ((@nil Z))))) 0) = 46)) (PreH5 : (alpha <> 0)) (PreH6 : (5 <= len)) (PreH7 : (len < INT_MAX)) (PreH8 : ((Zlength (l)) = len)) (PreH9 : (problem_141_pre l )) (PreH10 : (ascii_range l )) (PreH11 : forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0))) (PreH12 : (numdigit = 0)) (PreH13 : (numdot = 0)) (PreH14 : (i = 0)) (PreH15 : (suffix = 0)) (PreH16 : (alpha = 1)) (PreH17 : (is_alpha (Znth (0) (l) (0)) )) ,
+  (CharArray.full file_name_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
+  **  ((( &( "c3" ) )) # Int  |-> (Znth (len - 1 ) (app (l) ((cons (0) ((@nil Z))))) 0))
+  **  ((( &( "c2" ) )) # Int  |-> (Znth (len - 2 ) (app (l) ((cons (0) ((@nil Z))))) 0))
+  **  ((( &( "c1" ) )) # Int  |-> (Znth (len - 3 ) (app (l) ((cons (0) ((@nil Z))))) 0))
+  **  ((( &( "c0" ) )) # Int  |-> (Znth (len - 4 ) (app (l) ((cons (0) ((@nil Z))))) 0))
   **  ((( &( "file_name" ) )) # Ptr  |-> file_name_pre)
   **  ((( &( "n" ) )) # Int  |-> len)
   **  ((( &( "numdigit" ) )) # Int  |-> numdigit)
@@ -988,29 +593,12 @@ forall (file_name_pre: Z) (len: Z) (l: (@list Z)) (numdigit: Z) (numdot: Z) (i: 
 .
 
 Definition p141_file_name_check_safety_wit_35 := 
-forall (file_name_pre: Z) (len: Z) (l: (@list Z)) (numdigit: Z) (numdot: Z) (i: Z) (w: Z) (alpha: Z) (suffix: Z) ,
-  “ ((Znth (len - 1 ) (app (l) ((cons (0) (nil)))) 0) <> 116) ” 
-  &&  “ ((Znth (len - 2 ) (app (l) ((cons (0) (nil)))) 0) = 120) ” 
-  &&  “ ((Znth (len - 3 ) (app (l) ((cons (0) (nil)))) 0) = 116) ” 
-  &&  “ ((Znth (len - 4 ) (app (l) ((cons (0) (nil)))) 0) = 46) ” 
-  &&  “ (alpha <> 0) ” 
-  &&  “ (5 <= len) ” 
-  &&  “ (len < INT_MAX) ” 
-  &&  “ ((Zlength (l)) = len) ” 
-  &&  “ (problem_141_pre l ) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0)) ” 
-  &&  “ (numdigit = 0) ” 
-  &&  “ (numdot = 0) ” 
-  &&  “ (i = 0) ” 
-  &&  “ (suffix = 0) ” 
-  &&  “ (alpha = 1) ” 
-  &&  “ (is_alpha (Znth (0) (l) (0)) ) ”
-  &&  (CharArray.full file_name_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
-  **  ((( &( "c3" ) )) # Int  |-> (Znth (len - 1 ) (app (l) ((cons (0) (nil)))) 0))
-  **  ((( &( "c2" ) )) # Int  |-> (Znth (len - 2 ) (app (l) ((cons (0) (nil)))) 0))
-  **  ((( &( "c1" ) )) # Int  |-> (Znth (len - 3 ) (app (l) ((cons (0) (nil)))) 0))
-  **  ((( &( "c0" ) )) # Int  |-> (Znth (len - 4 ) (app (l) ((cons (0) (nil)))) 0))
+forall (file_name_pre: Z) (len: Z) (l: (@list Z)) (numdigit: Z) (numdot: Z) (i: Z) (w: Z) (alpha: Z) (suffix: Z) (PreH1 : ((Znth (len - 2 ) (app (l) ((cons (0) ((@nil Z))))) 0) <> 120)) (PreH2 : ((Znth (len - 3 ) (app (l) ((cons (0) ((@nil Z))))) 0) = 116)) (PreH3 : ((Znth (len - 4 ) (app (l) ((cons (0) ((@nil Z))))) 0) = 46)) (PreH4 : (alpha <> 0)) (PreH5 : (5 <= len)) (PreH6 : (len < INT_MAX)) (PreH7 : ((Zlength (l)) = len)) (PreH8 : (problem_141_pre l )) (PreH9 : (ascii_range l )) (PreH10 : forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0))) (PreH11 : (numdigit = 0)) (PreH12 : (numdot = 0)) (PreH13 : (i = 0)) (PreH14 : (suffix = 0)) (PreH15 : (alpha = 1)) (PreH16 : (is_alpha (Znth (0) (l) (0)) )) ,
+  (CharArray.full file_name_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
+  **  ((( &( "c3" ) )) # Int  |-> (Znth (len - 1 ) (app (l) ((cons (0) ((@nil Z))))) 0))
+  **  ((( &( "c2" ) )) # Int  |-> (Znth (len - 2 ) (app (l) ((cons (0) ((@nil Z))))) 0))
+  **  ((( &( "c1" ) )) # Int  |-> (Znth (len - 3 ) (app (l) ((cons (0) ((@nil Z))))) 0))
+  **  ((( &( "c0" ) )) # Int  |-> (Znth (len - 4 ) (app (l) ((cons (0) ((@nil Z))))) 0))
   **  ((( &( "file_name" ) )) # Ptr  |-> file_name_pre)
   **  ((( &( "n" ) )) # Int  |-> len)
   **  ((( &( "numdigit" ) )) # Int  |-> numdigit)
@@ -1025,66 +613,12 @@ forall (file_name_pre: Z) (len: Z) (l: (@list Z)) (numdigit: Z) (numdot: Z) (i: 
 .
 
 Definition p141_file_name_check_safety_wit_36 := 
-forall (file_name_pre: Z) (len: Z) (l: (@list Z)) (numdigit: Z) (numdot: Z) (i: Z) (w: Z) (alpha: Z) (suffix: Z) ,
-  “ ((Znth (len - 1 ) (app (l) ((cons (0) (nil)))) 0) = 116) ” 
-  &&  “ ((Znth (len - 2 ) (app (l) ((cons (0) (nil)))) 0) = 120) ” 
-  &&  “ ((Znth (len - 3 ) (app (l) ((cons (0) (nil)))) 0) = 116) ” 
-  &&  “ ((Znth (len - 4 ) (app (l) ((cons (0) (nil)))) 0) = 46) ” 
-  &&  “ (alpha <> 0) ” 
-  &&  “ (5 <= len) ” 
-  &&  “ (len < INT_MAX) ” 
-  &&  “ ((Zlength (l)) = len) ” 
-  &&  “ (problem_141_pre l ) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0)) ” 
-  &&  “ (numdigit = 0) ” 
-  &&  “ (numdot = 0) ” 
-  &&  “ (i = 0) ” 
-  &&  “ (suffix = 0) ” 
-  &&  “ (alpha = 1) ” 
-  &&  “ (is_alpha (Znth (0) (l) (0)) ) ”
-  &&  (CharArray.full file_name_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
-  **  ((( &( "c3" ) )) # Int  |-> (Znth (len - 1 ) (app (l) ((cons (0) (nil)))) 0))
-  **  ((( &( "c2" ) )) # Int  |-> (Znth (len - 2 ) (app (l) ((cons (0) (nil)))) 0))
-  **  ((( &( "c1" ) )) # Int  |-> (Znth (len - 3 ) (app (l) ((cons (0) (nil)))) 0))
-  **  ((( &( "c0" ) )) # Int  |-> (Znth (len - 4 ) (app (l) ((cons (0) (nil)))) 0))
-  **  ((( &( "file_name" ) )) # Ptr  |-> file_name_pre)
-  **  ((( &( "n" ) )) # Int  |-> len)
-  **  ((( &( "numdigit" ) )) # Int  |-> numdigit)
-  **  ((( &( "numdot" ) )) # Int  |-> numdot)
-  **  ((( &( "i" ) )) # Int  |-> i)
-  **  ((( &( "w" ) )) # Int  |-> w)
-  **  ((( &( "alpha" ) )) # Int  |-> alpha)
-  **  ((( &( "suffix" ) )) # Int  |-> 1)
-|--
-  “ (101 <= INT_MAX) ” 
-  &&  “ ((INT_MIN) <= 101) ”
-.
-
-Definition p141_file_name_check_safety_wit_37 := 
-forall (file_name_pre: Z) (len: Z) (l: (@list Z)) (numdigit: Z) (numdot: Z) (i: Z) (w: Z) (alpha: Z) (suffix: Z) ,
-  “ ((Znth (len - 3 ) (app (l) ((cons (0) (nil)))) 0) = 101) ” 
-  &&  “ ((Znth (len - 2 ) (app (l) ((cons (0) (nil)))) 0) <> 120) ” 
-  &&  “ ((Znth (len - 3 ) (app (l) ((cons (0) (nil)))) 0) = 116) ” 
-  &&  “ ((Znth (len - 4 ) (app (l) ((cons (0) (nil)))) 0) = 46) ” 
-  &&  “ (alpha <> 0) ” 
-  &&  “ (5 <= len) ” 
-  &&  “ (len < INT_MAX) ” 
-  &&  “ ((Zlength (l)) = len) ” 
-  &&  “ (problem_141_pre l ) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0)) ” 
-  &&  “ (numdigit = 0) ” 
-  &&  “ (numdot = 0) ” 
-  &&  “ (i = 0) ” 
-  &&  “ (suffix = 0) ” 
-  &&  “ (alpha = 1) ” 
-  &&  “ (is_alpha (Znth (0) (l) (0)) ) ”
-  &&  (CharArray.full file_name_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
-  **  ((( &( "c3" ) )) # Int  |-> (Znth (len - 1 ) (app (l) ((cons (0) (nil)))) 0))
-  **  ((( &( "c2" ) )) # Int  |-> (Znth (len - 2 ) (app (l) ((cons (0) (nil)))) 0))
-  **  ((( &( "c1" ) )) # Int  |-> (Znth (len - 3 ) (app (l) ((cons (0) (nil)))) 0))
-  **  ((( &( "c0" ) )) # Int  |-> (Znth (len - 4 ) (app (l) ((cons (0) (nil)))) 0))
+forall (file_name_pre: Z) (len: Z) (l: (@list Z)) (numdigit: Z) (numdot: Z) (i: Z) (w: Z) (alpha: Z) (suffix: Z) (PreH1 : ((Znth (len - 3 ) (app (l) ((cons (0) ((@nil Z))))) 0) <> 116)) (PreH2 : ((Znth (len - 4 ) (app (l) ((cons (0) ((@nil Z))))) 0) = 46)) (PreH3 : (alpha <> 0)) (PreH4 : (5 <= len)) (PreH5 : (len < INT_MAX)) (PreH6 : ((Zlength (l)) = len)) (PreH7 : (problem_141_pre l )) (PreH8 : (ascii_range l )) (PreH9 : forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0))) (PreH10 : (numdigit = 0)) (PreH11 : (numdot = 0)) (PreH12 : (i = 0)) (PreH13 : (suffix = 0)) (PreH14 : (alpha = 1)) (PreH15 : (is_alpha (Znth (0) (l) (0)) )) ,
+  (CharArray.full file_name_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
+  **  ((( &( "c3" ) )) # Int  |-> (Znth (len - 1 ) (app (l) ((cons (0) ((@nil Z))))) 0))
+  **  ((( &( "c2" ) )) # Int  |-> (Znth (len - 2 ) (app (l) ((cons (0) ((@nil Z))))) 0))
+  **  ((( &( "c1" ) )) # Int  |-> (Znth (len - 3 ) (app (l) ((cons (0) ((@nil Z))))) 0))
+  **  ((( &( "c0" ) )) # Int  |-> (Znth (len - 4 ) (app (l) ((cons (0) ((@nil Z))))) 0))
   **  ((( &( "file_name" ) )) # Ptr  |-> file_name_pre)
   **  ((( &( "n" ) )) # Int  |-> len)
   **  ((( &( "numdigit" ) )) # Int  |-> numdigit)
@@ -1094,34 +628,36 @@ forall (file_name_pre: Z) (len: Z) (l: (@list Z)) (numdigit: Z) (numdot: Z) (i: 
   **  ((( &( "alpha" ) )) # Int  |-> alpha)
   **  ((( &( "suffix" ) )) # Int  |-> suffix)
 |--
+  “ (101 <= INT_MAX) ” 
+  &&  “ ((INT_MIN) <= 101) ”
+.
+
+Definition p141_file_name_check_safety_wit_37 := 
+forall (file_name_pre: Z) (len: Z) (l: (@list Z)) (numdigit: Z) (numdot: Z) (i: Z) (w: Z) (alpha: Z) (suffix: Z) (PreH1 : ((Znth (len - 3 ) (app (l) ((cons (0) ((@nil Z))))) 0) = 101)) (PreH2 : ((Znth (len - 1 ) (app (l) ((cons (0) ((@nil Z))))) 0) = 116)) (PreH3 : ((Znth (len - 2 ) (app (l) ((cons (0) ((@nil Z))))) 0) = 120)) (PreH4 : ((Znth (len - 3 ) (app (l) ((cons (0) ((@nil Z))))) 0) = 116)) (PreH5 : ((Znth (len - 4 ) (app (l) ((cons (0) ((@nil Z))))) 0) = 46)) (PreH6 : (alpha <> 0)) (PreH7 : (5 <= len)) (PreH8 : (len < INT_MAX)) (PreH9 : ((Zlength (l)) = len)) (PreH10 : (problem_141_pre l )) (PreH11 : (ascii_range l )) (PreH12 : forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0))) (PreH13 : (numdigit = 0)) (PreH14 : (numdot = 0)) (PreH15 : (i = 0)) (PreH16 : (suffix = 0)) (PreH17 : (alpha = 1)) (PreH18 : (is_alpha (Znth (0) (l) (0)) )) ,
+  (CharArray.full file_name_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
+  **  ((( &( "c3" ) )) # Int  |-> (Znth (len - 1 ) (app (l) ((cons (0) ((@nil Z))))) 0))
+  **  ((( &( "c2" ) )) # Int  |-> (Znth (len - 2 ) (app (l) ((cons (0) ((@nil Z))))) 0))
+  **  ((( &( "c1" ) )) # Int  |-> (Znth (len - 3 ) (app (l) ((cons (0) ((@nil Z))))) 0))
+  **  ((( &( "c0" ) )) # Int  |-> (Znth (len - 4 ) (app (l) ((cons (0) ((@nil Z))))) 0))
+  **  ((( &( "file_name" ) )) # Ptr  |-> file_name_pre)
+  **  ((( &( "n" ) )) # Int  |-> len)
+  **  ((( &( "numdigit" ) )) # Int  |-> numdigit)
+  **  ((( &( "numdot" ) )) # Int  |-> numdot)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "w" ) )) # Int  |-> w)
+  **  ((( &( "alpha" ) )) # Int  |-> alpha)
+  **  ((( &( "suffix" ) )) # Int  |-> 1)
+|--
   “ False ”
 .
 
 Definition p141_file_name_check_safety_wit_38 := 
-forall (file_name_pre: Z) (len: Z) (l: (@list Z)) (numdigit: Z) (numdot: Z) (i: Z) (w: Z) (alpha: Z) (suffix: Z) ,
-  “ ((Znth (len - 3 ) (app (l) ((cons (0) (nil)))) 0) = 101) ” 
-  &&  “ ((Znth (len - 1 ) (app (l) ((cons (0) (nil)))) 0) <> 116) ” 
-  &&  “ ((Znth (len - 2 ) (app (l) ((cons (0) (nil)))) 0) = 120) ” 
-  &&  “ ((Znth (len - 3 ) (app (l) ((cons (0) (nil)))) 0) = 116) ” 
-  &&  “ ((Znth (len - 4 ) (app (l) ((cons (0) (nil)))) 0) = 46) ” 
-  &&  “ (alpha <> 0) ” 
-  &&  “ (5 <= len) ” 
-  &&  “ (len < INT_MAX) ” 
-  &&  “ ((Zlength (l)) = len) ” 
-  &&  “ (problem_141_pre l ) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0)) ” 
-  &&  “ (numdigit = 0) ” 
-  &&  “ (numdot = 0) ” 
-  &&  “ (i = 0) ” 
-  &&  “ (suffix = 0) ” 
-  &&  “ (alpha = 1) ” 
-  &&  “ (is_alpha (Znth (0) (l) (0)) ) ”
-  &&  (CharArray.full file_name_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
-  **  ((( &( "c3" ) )) # Int  |-> (Znth (len - 1 ) (app (l) ((cons (0) (nil)))) 0))
-  **  ((( &( "c2" ) )) # Int  |-> (Znth (len - 2 ) (app (l) ((cons (0) (nil)))) 0))
-  **  ((( &( "c1" ) )) # Int  |-> (Znth (len - 3 ) (app (l) ((cons (0) (nil)))) 0))
-  **  ((( &( "c0" ) )) # Int  |-> (Znth (len - 4 ) (app (l) ((cons (0) (nil)))) 0))
+forall (file_name_pre: Z) (len: Z) (l: (@list Z)) (numdigit: Z) (numdot: Z) (i: Z) (w: Z) (alpha: Z) (suffix: Z) (PreH1 : ((Znth (len - 3 ) (app (l) ((cons (0) ((@nil Z))))) 0) = 101)) (PreH2 : ((Znth (len - 1 ) (app (l) ((cons (0) ((@nil Z))))) 0) <> 116)) (PreH3 : ((Znth (len - 2 ) (app (l) ((cons (0) ((@nil Z))))) 0) = 120)) (PreH4 : ((Znth (len - 3 ) (app (l) ((cons (0) ((@nil Z))))) 0) = 116)) (PreH5 : ((Znth (len - 4 ) (app (l) ((cons (0) ((@nil Z))))) 0) = 46)) (PreH6 : (alpha <> 0)) (PreH7 : (5 <= len)) (PreH8 : (len < INT_MAX)) (PreH9 : ((Zlength (l)) = len)) (PreH10 : (problem_141_pre l )) (PreH11 : (ascii_range l )) (PreH12 : forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0))) (PreH13 : (numdigit = 0)) (PreH14 : (numdot = 0)) (PreH15 : (i = 0)) (PreH16 : (suffix = 0)) (PreH17 : (alpha = 1)) (PreH18 : (is_alpha (Znth (0) (l) (0)) )) ,
+  (CharArray.full file_name_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
+  **  ((( &( "c3" ) )) # Int  |-> (Znth (len - 1 ) (app (l) ((cons (0) ((@nil Z))))) 0))
+  **  ((( &( "c2" ) )) # Int  |-> (Znth (len - 2 ) (app (l) ((cons (0) ((@nil Z))))) 0))
+  **  ((( &( "c1" ) )) # Int  |-> (Znth (len - 3 ) (app (l) ((cons (0) ((@nil Z))))) 0))
+  **  ((( &( "c0" ) )) # Int  |-> (Znth (len - 4 ) (app (l) ((cons (0) ((@nil Z))))) 0))
   **  ((( &( "file_name" ) )) # Ptr  |-> file_name_pre)
   **  ((( &( "n" ) )) # Int  |-> len)
   **  ((( &( "numdigit" ) )) # Int  |-> numdigit)
@@ -1135,30 +671,12 @@ forall (file_name_pre: Z) (len: Z) (l: (@list Z)) (numdigit: Z) (numdot: Z) (i: 
 .
 
 Definition p141_file_name_check_safety_wit_39 := 
-forall (file_name_pre: Z) (len: Z) (l: (@list Z)) (numdigit: Z) (numdot: Z) (i: Z) (w: Z) (alpha: Z) (suffix: Z) ,
-  “ ((Znth (len - 3 ) (app (l) ((cons (0) (nil)))) 0) = 101) ” 
-  &&  “ ((Znth (len - 1 ) (app (l) ((cons (0) (nil)))) 0) = 116) ” 
-  &&  “ ((Znth (len - 2 ) (app (l) ((cons (0) (nil)))) 0) = 120) ” 
-  &&  “ ((Znth (len - 3 ) (app (l) ((cons (0) (nil)))) 0) = 116) ” 
-  &&  “ ((Znth (len - 4 ) (app (l) ((cons (0) (nil)))) 0) = 46) ” 
-  &&  “ (alpha <> 0) ” 
-  &&  “ (5 <= len) ” 
-  &&  “ (len < INT_MAX) ” 
-  &&  “ ((Zlength (l)) = len) ” 
-  &&  “ (problem_141_pre l ) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0)) ” 
-  &&  “ (numdigit = 0) ” 
-  &&  “ (numdot = 0) ” 
-  &&  “ (i = 0) ” 
-  &&  “ (suffix = 0) ” 
-  &&  “ (alpha = 1) ” 
-  &&  “ (is_alpha (Znth (0) (l) (0)) ) ”
-  &&  (CharArray.full file_name_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
-  **  ((( &( "c3" ) )) # Int  |-> (Znth (len - 1 ) (app (l) ((cons (0) (nil)))) 0))
-  **  ((( &( "c2" ) )) # Int  |-> (Znth (len - 2 ) (app (l) ((cons (0) (nil)))) 0))
-  **  ((( &( "c1" ) )) # Int  |-> (Znth (len - 3 ) (app (l) ((cons (0) (nil)))) 0))
-  **  ((( &( "c0" ) )) # Int  |-> (Znth (len - 4 ) (app (l) ((cons (0) (nil)))) 0))
+forall (file_name_pre: Z) (len: Z) (l: (@list Z)) (numdigit: Z) (numdot: Z) (i: Z) (w: Z) (alpha: Z) (suffix: Z) (PreH1 : ((Znth (len - 3 ) (app (l) ((cons (0) ((@nil Z))))) 0) = 101)) (PreH2 : ((Znth (len - 2 ) (app (l) ((cons (0) ((@nil Z))))) 0) <> 120)) (PreH3 : ((Znth (len - 3 ) (app (l) ((cons (0) ((@nil Z))))) 0) = 116)) (PreH4 : ((Znth (len - 4 ) (app (l) ((cons (0) ((@nil Z))))) 0) = 46)) (PreH5 : (alpha <> 0)) (PreH6 : (5 <= len)) (PreH7 : (len < INT_MAX)) (PreH8 : ((Zlength (l)) = len)) (PreH9 : (problem_141_pre l )) (PreH10 : (ascii_range l )) (PreH11 : forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0))) (PreH12 : (numdigit = 0)) (PreH13 : (numdot = 0)) (PreH14 : (i = 0)) (PreH15 : (suffix = 0)) (PreH16 : (alpha = 1)) (PreH17 : (is_alpha (Znth (0) (l) (0)) )) ,
+  (CharArray.full file_name_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
+  **  ((( &( "c3" ) )) # Int  |-> (Znth (len - 1 ) (app (l) ((cons (0) ((@nil Z))))) 0))
+  **  ((( &( "c2" ) )) # Int  |-> (Znth (len - 2 ) (app (l) ((cons (0) ((@nil Z))))) 0))
+  **  ((( &( "c1" ) )) # Int  |-> (Znth (len - 3 ) (app (l) ((cons (0) ((@nil Z))))) 0))
+  **  ((( &( "c0" ) )) # Int  |-> (Znth (len - 4 ) (app (l) ((cons (0) ((@nil Z))))) 0))
   **  ((( &( "file_name" ) )) # Ptr  |-> file_name_pre)
   **  ((( &( "n" ) )) # Int  |-> len)
   **  ((( &( "numdigit" ) )) # Int  |-> numdigit)
@@ -1166,34 +684,18 @@ forall (file_name_pre: Z) (len: Z) (l: (@list Z)) (numdigit: Z) (numdot: Z) (i: 
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "w" ) )) # Int  |-> w)
   **  ((( &( "alpha" ) )) # Int  |-> alpha)
-  **  ((( &( "suffix" ) )) # Int  |-> 1)
+  **  ((( &( "suffix" ) )) # Int  |-> suffix)
 |--
   “ False ”
 .
 
 Definition p141_file_name_check_safety_wit_40 := 
-forall (file_name_pre: Z) (len: Z) (l: (@list Z)) (numdigit: Z) (numdot: Z) (i: Z) (w: Z) (alpha: Z) (suffix: Z) ,
-  “ ((Znth (len - 3 ) (app (l) ((cons (0) (nil)))) 0) = 101) ” 
-  &&  “ ((Znth (len - 3 ) (app (l) ((cons (0) (nil)))) 0) <> 116) ” 
-  &&  “ ((Znth (len - 4 ) (app (l) ((cons (0) (nil)))) 0) = 46) ” 
-  &&  “ (alpha <> 0) ” 
-  &&  “ (5 <= len) ” 
-  &&  “ (len < INT_MAX) ” 
-  &&  “ ((Zlength (l)) = len) ” 
-  &&  “ (problem_141_pre l ) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0)) ” 
-  &&  “ (numdigit = 0) ” 
-  &&  “ (numdot = 0) ” 
-  &&  “ (i = 0) ” 
-  &&  “ (suffix = 0) ” 
-  &&  “ (alpha = 1) ” 
-  &&  “ (is_alpha (Znth (0) (l) (0)) ) ”
-  &&  (CharArray.full file_name_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
-  **  ((( &( "c3" ) )) # Int  |-> (Znth (len - 1 ) (app (l) ((cons (0) (nil)))) 0))
-  **  ((( &( "c2" ) )) # Int  |-> (Znth (len - 2 ) (app (l) ((cons (0) (nil)))) 0))
-  **  ((( &( "c1" ) )) # Int  |-> (Znth (len - 3 ) (app (l) ((cons (0) (nil)))) 0))
-  **  ((( &( "c0" ) )) # Int  |-> (Znth (len - 4 ) (app (l) ((cons (0) (nil)))) 0))
+forall (file_name_pre: Z) (len: Z) (l: (@list Z)) (numdigit: Z) (numdot: Z) (i: Z) (w: Z) (alpha: Z) (suffix: Z) (PreH1 : ((Znth (len - 3 ) (app (l) ((cons (0) ((@nil Z))))) 0) = 101)) (PreH2 : ((Znth (len - 3 ) (app (l) ((cons (0) ((@nil Z))))) 0) <> 116)) (PreH3 : ((Znth (len - 4 ) (app (l) ((cons (0) ((@nil Z))))) 0) = 46)) (PreH4 : (alpha <> 0)) (PreH5 : (5 <= len)) (PreH6 : (len < INT_MAX)) (PreH7 : ((Zlength (l)) = len)) (PreH8 : (problem_141_pre l )) (PreH9 : (ascii_range l )) (PreH10 : forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0))) (PreH11 : (numdigit = 0)) (PreH12 : (numdot = 0)) (PreH13 : (i = 0)) (PreH14 : (suffix = 0)) (PreH15 : (alpha = 1)) (PreH16 : (is_alpha (Znth (0) (l) (0)) )) ,
+  (CharArray.full file_name_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
+  **  ((( &( "c3" ) )) # Int  |-> (Znth (len - 1 ) (app (l) ((cons (0) ((@nil Z))))) 0))
+  **  ((( &( "c2" ) )) # Int  |-> (Znth (len - 2 ) (app (l) ((cons (0) ((@nil Z))))) 0))
+  **  ((( &( "c1" ) )) # Int  |-> (Znth (len - 3 ) (app (l) ((cons (0) ((@nil Z))))) 0))
+  **  ((( &( "c0" ) )) # Int  |-> (Znth (len - 4 ) (app (l) ((cons (0) ((@nil Z))))) 0))
   **  ((( &( "file_name" ) )) # Ptr  |-> file_name_pre)
   **  ((( &( "n" ) )) # Int  |-> len)
   **  ((( &( "numdigit" ) )) # Int  |-> numdigit)
@@ -1208,29 +710,12 @@ forall (file_name_pre: Z) (len: Z) (l: (@list Z)) (numdigit: Z) (numdot: Z) (i: 
 .
 
 Definition p141_file_name_check_safety_wit_41 := 
-forall (file_name_pre: Z) (len: Z) (l: (@list Z)) (numdigit: Z) (numdot: Z) (i: Z) (w: Z) (alpha: Z) (suffix: Z) ,
-  “ ((Znth (len - 2 ) (app (l) ((cons (0) (nil)))) 0) = 120) ” 
-  &&  “ ((Znth (len - 3 ) (app (l) ((cons (0) (nil)))) 0) = 101) ” 
-  &&  “ ((Znth (len - 3 ) (app (l) ((cons (0) (nil)))) 0) <> 116) ” 
-  &&  “ ((Znth (len - 4 ) (app (l) ((cons (0) (nil)))) 0) = 46) ” 
-  &&  “ (alpha <> 0) ” 
-  &&  “ (5 <= len) ” 
-  &&  “ (len < INT_MAX) ” 
-  &&  “ ((Zlength (l)) = len) ” 
-  &&  “ (problem_141_pre l ) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0)) ” 
-  &&  “ (numdigit = 0) ” 
-  &&  “ (numdot = 0) ” 
-  &&  “ (i = 0) ” 
-  &&  “ (suffix = 0) ” 
-  &&  “ (alpha = 1) ” 
-  &&  “ (is_alpha (Znth (0) (l) (0)) ) ”
-  &&  (CharArray.full file_name_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
-  **  ((( &( "c3" ) )) # Int  |-> (Znth (len - 1 ) (app (l) ((cons (0) (nil)))) 0))
-  **  ((( &( "c2" ) )) # Int  |-> (Znth (len - 2 ) (app (l) ((cons (0) (nil)))) 0))
-  **  ((( &( "c1" ) )) # Int  |-> (Znth (len - 3 ) (app (l) ((cons (0) (nil)))) 0))
-  **  ((( &( "c0" ) )) # Int  |-> (Znth (len - 4 ) (app (l) ((cons (0) (nil)))) 0))
+forall (file_name_pre: Z) (len: Z) (l: (@list Z)) (numdigit: Z) (numdot: Z) (i: Z) (w: Z) (alpha: Z) (suffix: Z) (PreH1 : ((Znth (len - 2 ) (app (l) ((cons (0) ((@nil Z))))) 0) = 120)) (PreH2 : ((Znth (len - 3 ) (app (l) ((cons (0) ((@nil Z))))) 0) = 101)) (PreH3 : ((Znth (len - 3 ) (app (l) ((cons (0) ((@nil Z))))) 0) <> 116)) (PreH4 : ((Znth (len - 4 ) (app (l) ((cons (0) ((@nil Z))))) 0) = 46)) (PreH5 : (alpha <> 0)) (PreH6 : (5 <= len)) (PreH7 : (len < INT_MAX)) (PreH8 : ((Zlength (l)) = len)) (PreH9 : (problem_141_pre l )) (PreH10 : (ascii_range l )) (PreH11 : forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0))) (PreH12 : (numdigit = 0)) (PreH13 : (numdot = 0)) (PreH14 : (i = 0)) (PreH15 : (suffix = 0)) (PreH16 : (alpha = 1)) (PreH17 : (is_alpha (Znth (0) (l) (0)) )) ,
+  (CharArray.full file_name_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
+  **  ((( &( "c3" ) )) # Int  |-> (Znth (len - 1 ) (app (l) ((cons (0) ((@nil Z))))) 0))
+  **  ((( &( "c2" ) )) # Int  |-> (Znth (len - 2 ) (app (l) ((cons (0) ((@nil Z))))) 0))
+  **  ((( &( "c1" ) )) # Int  |-> (Znth (len - 3 ) (app (l) ((cons (0) ((@nil Z))))) 0))
+  **  ((( &( "c0" ) )) # Int  |-> (Znth (len - 4 ) (app (l) ((cons (0) ((@nil Z))))) 0))
   **  ((( &( "file_name" ) )) # Ptr  |-> file_name_pre)
   **  ((( &( "n" ) )) # Int  |-> len)
   **  ((( &( "numdigit" ) )) # Int  |-> numdigit)
@@ -1245,30 +730,12 @@ forall (file_name_pre: Z) (len: Z) (l: (@list Z)) (numdigit: Z) (numdot: Z) (i: 
 .
 
 Definition p141_file_name_check_safety_wit_42 := 
-forall (file_name_pre: Z) (len: Z) (l: (@list Z)) (numdigit: Z) (numdot: Z) (i: Z) (w: Z) (alpha: Z) (suffix: Z) ,
-  “ ((Znth (len - 1 ) (app (l) ((cons (0) (nil)))) 0) = 101) ” 
-  &&  “ ((Znth (len - 2 ) (app (l) ((cons (0) (nil)))) 0) = 120) ” 
-  &&  “ ((Znth (len - 3 ) (app (l) ((cons (0) (nil)))) 0) = 101) ” 
-  &&  “ ((Znth (len - 3 ) (app (l) ((cons (0) (nil)))) 0) <> 116) ” 
-  &&  “ ((Znth (len - 4 ) (app (l) ((cons (0) (nil)))) 0) = 46) ” 
-  &&  “ (alpha <> 0) ” 
-  &&  “ (5 <= len) ” 
-  &&  “ (len < INT_MAX) ” 
-  &&  “ ((Zlength (l)) = len) ” 
-  &&  “ (problem_141_pre l ) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0)) ” 
-  &&  “ (numdigit = 0) ” 
-  &&  “ (numdot = 0) ” 
-  &&  “ (i = 0) ” 
-  &&  “ (suffix = 0) ” 
-  &&  “ (alpha = 1) ” 
-  &&  “ (is_alpha (Znth (0) (l) (0)) ) ”
-  &&  (CharArray.full file_name_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
-  **  ((( &( "c3" ) )) # Int  |-> (Znth (len - 1 ) (app (l) ((cons (0) (nil)))) 0))
-  **  ((( &( "c2" ) )) # Int  |-> (Znth (len - 2 ) (app (l) ((cons (0) (nil)))) 0))
-  **  ((( &( "c1" ) )) # Int  |-> (Znth (len - 3 ) (app (l) ((cons (0) (nil)))) 0))
-  **  ((( &( "c0" ) )) # Int  |-> (Znth (len - 4 ) (app (l) ((cons (0) (nil)))) 0))
+forall (file_name_pre: Z) (len: Z) (l: (@list Z)) (numdigit: Z) (numdot: Z) (i: Z) (w: Z) (alpha: Z) (suffix: Z) (PreH1 : ((Znth (len - 1 ) (app (l) ((cons (0) ((@nil Z))))) 0) = 101)) (PreH2 : ((Znth (len - 2 ) (app (l) ((cons (0) ((@nil Z))))) 0) = 120)) (PreH3 : ((Znth (len - 3 ) (app (l) ((cons (0) ((@nil Z))))) 0) = 101)) (PreH4 : ((Znth (len - 3 ) (app (l) ((cons (0) ((@nil Z))))) 0) <> 116)) (PreH5 : ((Znth (len - 4 ) (app (l) ((cons (0) ((@nil Z))))) 0) = 46)) (PreH6 : (alpha <> 0)) (PreH7 : (5 <= len)) (PreH8 : (len < INT_MAX)) (PreH9 : ((Zlength (l)) = len)) (PreH10 : (problem_141_pre l )) (PreH11 : (ascii_range l )) (PreH12 : forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0))) (PreH13 : (numdigit = 0)) (PreH14 : (numdot = 0)) (PreH15 : (i = 0)) (PreH16 : (suffix = 0)) (PreH17 : (alpha = 1)) (PreH18 : (is_alpha (Znth (0) (l) (0)) )) ,
+  (CharArray.full file_name_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
+  **  ((( &( "c3" ) )) # Int  |-> (Znth (len - 1 ) (app (l) ((cons (0) ((@nil Z))))) 0))
+  **  ((( &( "c2" ) )) # Int  |-> (Znth (len - 2 ) (app (l) ((cons (0) ((@nil Z))))) 0))
+  **  ((( &( "c1" ) )) # Int  |-> (Znth (len - 3 ) (app (l) ((cons (0) ((@nil Z))))) 0))
+  **  ((( &( "c0" ) )) # Int  |-> (Znth (len - 4 ) (app (l) ((cons (0) ((@nil Z))))) 0))
   **  ((( &( "file_name" ) )) # Ptr  |-> file_name_pre)
   **  ((( &( "n" ) )) # Int  |-> len)
   **  ((( &( "numdigit" ) )) # Int  |-> numdigit)
@@ -1283,30 +750,12 @@ forall (file_name_pre: Z) (len: Z) (l: (@list Z)) (numdigit: Z) (numdot: Z) (i: 
 .
 
 Definition p141_file_name_check_safety_wit_43 := 
-forall (file_name_pre: Z) (len: Z) (l: (@list Z)) (numdigit: Z) (numdot: Z) (i: Z) (w: Z) (alpha: Z) (suffix: Z) ,
-  “ ((Znth (len - 3 ) (app (l) ((cons (0) (nil)))) 0) <> 101) ” 
-  &&  “ ((Znth (len - 1 ) (app (l) ((cons (0) (nil)))) 0) = 116) ” 
-  &&  “ ((Znth (len - 2 ) (app (l) ((cons (0) (nil)))) 0) = 120) ” 
-  &&  “ ((Znth (len - 3 ) (app (l) ((cons (0) (nil)))) 0) = 116) ” 
-  &&  “ ((Znth (len - 4 ) (app (l) ((cons (0) (nil)))) 0) = 46) ” 
-  &&  “ (alpha <> 0) ” 
-  &&  “ (5 <= len) ” 
-  &&  “ (len < INT_MAX) ” 
-  &&  “ ((Zlength (l)) = len) ” 
-  &&  “ (problem_141_pre l ) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0)) ” 
-  &&  “ (numdigit = 0) ” 
-  &&  “ (numdot = 0) ” 
-  &&  “ (i = 0) ” 
-  &&  “ (suffix = 0) ” 
-  &&  “ (alpha = 1) ” 
-  &&  “ (is_alpha (Znth (0) (l) (0)) ) ”
-  &&  (CharArray.full file_name_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
-  **  ((( &( "c3" ) )) # Int  |-> (Znth (len - 1 ) (app (l) ((cons (0) (nil)))) 0))
-  **  ((( &( "c2" ) )) # Int  |-> (Znth (len - 2 ) (app (l) ((cons (0) (nil)))) 0))
-  **  ((( &( "c1" ) )) # Int  |-> (Znth (len - 3 ) (app (l) ((cons (0) (nil)))) 0))
-  **  ((( &( "c0" ) )) # Int  |-> (Znth (len - 4 ) (app (l) ((cons (0) (nil)))) 0))
+forall (file_name_pre: Z) (len: Z) (l: (@list Z)) (numdigit: Z) (numdot: Z) (i: Z) (w: Z) (alpha: Z) (suffix: Z) (PreH1 : ((Znth (len - 1 ) (app (l) ((cons (0) ((@nil Z))))) 0) = 101)) (PreH2 : ((Znth (len - 2 ) (app (l) ((cons (0) ((@nil Z))))) 0) = 120)) (PreH3 : ((Znth (len - 3 ) (app (l) ((cons (0) ((@nil Z))))) 0) = 101)) (PreH4 : ((Znth (len - 3 ) (app (l) ((cons (0) ((@nil Z))))) 0) <> 116)) (PreH5 : ((Znth (len - 4 ) (app (l) ((cons (0) ((@nil Z))))) 0) = 46)) (PreH6 : (alpha <> 0)) (PreH7 : (5 <= len)) (PreH8 : (len < INT_MAX)) (PreH9 : ((Zlength (l)) = len)) (PreH10 : (problem_141_pre l )) (PreH11 : (ascii_range l )) (PreH12 : forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0))) (PreH13 : (numdigit = 0)) (PreH14 : (numdot = 0)) (PreH15 : (i = 0)) (PreH16 : (suffix = 0)) (PreH17 : (alpha = 1)) (PreH18 : (is_alpha (Znth (0) (l) (0)) )) ,
+  (CharArray.full file_name_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
+  **  ((( &( "c3" ) )) # Int  |-> (Znth (len - 1 ) (app (l) ((cons (0) ((@nil Z))))) 0))
+  **  ((( &( "c2" ) )) # Int  |-> (Znth (len - 2 ) (app (l) ((cons (0) ((@nil Z))))) 0))
+  **  ((( &( "c1" ) )) # Int  |-> (Znth (len - 3 ) (app (l) ((cons (0) ((@nil Z))))) 0))
+  **  ((( &( "c0" ) )) # Int  |-> (Znth (len - 4 ) (app (l) ((cons (0) ((@nil Z))))) 0))
   **  ((( &( "file_name" ) )) # Ptr  |-> file_name_pre)
   **  ((( &( "n" ) )) # Int  |-> len)
   **  ((( &( "numdigit" ) )) # Int  |-> numdigit)
@@ -1321,30 +770,12 @@ forall (file_name_pre: Z) (len: Z) (l: (@list Z)) (numdigit: Z) (numdot: Z) (i: 
 .
 
 Definition p141_file_name_check_safety_wit_44 := 
-forall (file_name_pre: Z) (len: Z) (l: (@list Z)) (numdigit: Z) (numdot: Z) (i: Z) (w: Z) (alpha: Z) (suffix: Z) ,
-  “ ((Znth (len - 3 ) (app (l) ((cons (0) (nil)))) 0) <> 101) ” 
-  &&  “ ((Znth (len - 1 ) (app (l) ((cons (0) (nil)))) 0) <> 116) ” 
-  &&  “ ((Znth (len - 2 ) (app (l) ((cons (0) (nil)))) 0) = 120) ” 
-  &&  “ ((Znth (len - 3 ) (app (l) ((cons (0) (nil)))) 0) = 116) ” 
-  &&  “ ((Znth (len - 4 ) (app (l) ((cons (0) (nil)))) 0) = 46) ” 
-  &&  “ (alpha <> 0) ” 
-  &&  “ (5 <= len) ” 
-  &&  “ (len < INT_MAX) ” 
-  &&  “ ((Zlength (l)) = len) ” 
-  &&  “ (problem_141_pre l ) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0)) ” 
-  &&  “ (numdigit = 0) ” 
-  &&  “ (numdot = 0) ” 
-  &&  “ (i = 0) ” 
-  &&  “ (suffix = 0) ” 
-  &&  “ (alpha = 1) ” 
-  &&  “ (is_alpha (Znth (0) (l) (0)) ) ”
-  &&  (CharArray.full file_name_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
-  **  ((( &( "c3" ) )) # Int  |-> (Znth (len - 1 ) (app (l) ((cons (0) (nil)))) 0))
-  **  ((( &( "c2" ) )) # Int  |-> (Znth (len - 2 ) (app (l) ((cons (0) (nil)))) 0))
-  **  ((( &( "c1" ) )) # Int  |-> (Znth (len - 3 ) (app (l) ((cons (0) (nil)))) 0))
-  **  ((( &( "c0" ) )) # Int  |-> (Znth (len - 4 ) (app (l) ((cons (0) (nil)))) 0))
+forall (file_name_pre: Z) (len: Z) (l: (@list Z)) (numdigit: Z) (numdot: Z) (i: Z) (w: Z) (alpha: Z) (suffix: Z) (PreH1 : ((Znth (len - 1 ) (app (l) ((cons (0) ((@nil Z))))) 0) <> 101)) (PreH2 : ((Znth (len - 2 ) (app (l) ((cons (0) ((@nil Z))))) 0) = 120)) (PreH3 : ((Znth (len - 3 ) (app (l) ((cons (0) ((@nil Z))))) 0) = 101)) (PreH4 : ((Znth (len - 3 ) (app (l) ((cons (0) ((@nil Z))))) 0) <> 116)) (PreH5 : ((Znth (len - 4 ) (app (l) ((cons (0) ((@nil Z))))) 0) = 46)) (PreH6 : (alpha <> 0)) (PreH7 : (5 <= len)) (PreH8 : (len < INT_MAX)) (PreH9 : ((Zlength (l)) = len)) (PreH10 : (problem_141_pre l )) (PreH11 : (ascii_range l )) (PreH12 : forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0))) (PreH13 : (numdigit = 0)) (PreH14 : (numdot = 0)) (PreH15 : (i = 0)) (PreH16 : (suffix = 0)) (PreH17 : (alpha = 1)) (PreH18 : (is_alpha (Znth (0) (l) (0)) )) ,
+  (CharArray.full file_name_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
+  **  ((( &( "c3" ) )) # Int  |-> (Znth (len - 1 ) (app (l) ((cons (0) ((@nil Z))))) 0))
+  **  ((( &( "c2" ) )) # Int  |-> (Znth (len - 2 ) (app (l) ((cons (0) ((@nil Z))))) 0))
+  **  ((( &( "c1" ) )) # Int  |-> (Znth (len - 3 ) (app (l) ((cons (0) ((@nil Z))))) 0))
+  **  ((( &( "c0" ) )) # Int  |-> (Znth (len - 4 ) (app (l) ((cons (0) ((@nil Z))))) 0))
   **  ((( &( "file_name" ) )) # Ptr  |-> file_name_pre)
   **  ((( &( "n" ) )) # Int  |-> len)
   **  ((( &( "numdigit" ) )) # Int  |-> numdigit)
@@ -1359,29 +790,12 @@ forall (file_name_pre: Z) (len: Z) (l: (@list Z)) (numdigit: Z) (numdot: Z) (i: 
 .
 
 Definition p141_file_name_check_safety_wit_45 := 
-forall (file_name_pre: Z) (len: Z) (l: (@list Z)) (numdigit: Z) (numdot: Z) (i: Z) (w: Z) (alpha: Z) (suffix: Z) ,
-  “ ((Znth (len - 3 ) (app (l) ((cons (0) (nil)))) 0) <> 101) ” 
-  &&  “ ((Znth (len - 2 ) (app (l) ((cons (0) (nil)))) 0) <> 120) ” 
-  &&  “ ((Znth (len - 3 ) (app (l) ((cons (0) (nil)))) 0) = 116) ” 
-  &&  “ ((Znth (len - 4 ) (app (l) ((cons (0) (nil)))) 0) = 46) ” 
-  &&  “ (alpha <> 0) ” 
-  &&  “ (5 <= len) ” 
-  &&  “ (len < INT_MAX) ” 
-  &&  “ ((Zlength (l)) = len) ” 
-  &&  “ (problem_141_pre l ) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0)) ” 
-  &&  “ (numdigit = 0) ” 
-  &&  “ (numdot = 0) ” 
-  &&  “ (i = 0) ” 
-  &&  “ (suffix = 0) ” 
-  &&  “ (alpha = 1) ” 
-  &&  “ (is_alpha (Znth (0) (l) (0)) ) ”
-  &&  (CharArray.full file_name_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
-  **  ((( &( "c3" ) )) # Int  |-> (Znth (len - 1 ) (app (l) ((cons (0) (nil)))) 0))
-  **  ((( &( "c2" ) )) # Int  |-> (Znth (len - 2 ) (app (l) ((cons (0) (nil)))) 0))
-  **  ((( &( "c1" ) )) # Int  |-> (Znth (len - 3 ) (app (l) ((cons (0) (nil)))) 0))
-  **  ((( &( "c0" ) )) # Int  |-> (Znth (len - 4 ) (app (l) ((cons (0) (nil)))) 0))
+forall (file_name_pre: Z) (len: Z) (l: (@list Z)) (numdigit: Z) (numdot: Z) (i: Z) (w: Z) (alpha: Z) (suffix: Z) (PreH1 : ((Znth (len - 2 ) (app (l) ((cons (0) ((@nil Z))))) 0) <> 120)) (PreH2 : ((Znth (len - 3 ) (app (l) ((cons (0) ((@nil Z))))) 0) = 101)) (PreH3 : ((Znth (len - 3 ) (app (l) ((cons (0) ((@nil Z))))) 0) <> 116)) (PreH4 : ((Znth (len - 4 ) (app (l) ((cons (0) ((@nil Z))))) 0) = 46)) (PreH5 : (alpha <> 0)) (PreH6 : (5 <= len)) (PreH7 : (len < INT_MAX)) (PreH8 : ((Zlength (l)) = len)) (PreH9 : (problem_141_pre l )) (PreH10 : (ascii_range l )) (PreH11 : forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0))) (PreH12 : (numdigit = 0)) (PreH13 : (numdot = 0)) (PreH14 : (i = 0)) (PreH15 : (suffix = 0)) (PreH16 : (alpha = 1)) (PreH17 : (is_alpha (Znth (0) (l) (0)) )) ,
+  (CharArray.full file_name_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
+  **  ((( &( "c3" ) )) # Int  |-> (Znth (len - 1 ) (app (l) ((cons (0) ((@nil Z))))) 0))
+  **  ((( &( "c2" ) )) # Int  |-> (Znth (len - 2 ) (app (l) ((cons (0) ((@nil Z))))) 0))
+  **  ((( &( "c1" ) )) # Int  |-> (Znth (len - 3 ) (app (l) ((cons (0) ((@nil Z))))) 0))
+  **  ((( &( "c0" ) )) # Int  |-> (Znth (len - 4 ) (app (l) ((cons (0) ((@nil Z))))) 0))
   **  ((( &( "file_name" ) )) # Ptr  |-> file_name_pre)
   **  ((( &( "n" ) )) # Int  |-> len)
   **  ((( &( "numdigit" ) )) # Int  |-> numdigit)
@@ -1396,28 +810,12 @@ forall (file_name_pre: Z) (len: Z) (l: (@list Z)) (numdigit: Z) (numdot: Z) (i: 
 .
 
 Definition p141_file_name_check_safety_wit_46 := 
-forall (file_name_pre: Z) (len: Z) (l: (@list Z)) (numdigit: Z) (numdot: Z) (i: Z) (w: Z) (alpha: Z) (suffix: Z) ,
-  “ ((Znth (len - 3 ) (app (l) ((cons (0) (nil)))) 0) <> 101) ” 
-  &&  “ ((Znth (len - 3 ) (app (l) ((cons (0) (nil)))) 0) <> 116) ” 
-  &&  “ ((Znth (len - 4 ) (app (l) ((cons (0) (nil)))) 0) = 46) ” 
-  &&  “ (alpha <> 0) ” 
-  &&  “ (5 <= len) ” 
-  &&  “ (len < INT_MAX) ” 
-  &&  “ ((Zlength (l)) = len) ” 
-  &&  “ (problem_141_pre l ) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0)) ” 
-  &&  “ (numdigit = 0) ” 
-  &&  “ (numdot = 0) ” 
-  &&  “ (i = 0) ” 
-  &&  “ (suffix = 0) ” 
-  &&  “ (alpha = 1) ” 
-  &&  “ (is_alpha (Znth (0) (l) (0)) ) ”
-  &&  (CharArray.full file_name_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
-  **  ((( &( "c3" ) )) # Int  |-> (Znth (len - 1 ) (app (l) ((cons (0) (nil)))) 0))
-  **  ((( &( "c2" ) )) # Int  |-> (Znth (len - 2 ) (app (l) ((cons (0) (nil)))) 0))
-  **  ((( &( "c1" ) )) # Int  |-> (Znth (len - 3 ) (app (l) ((cons (0) (nil)))) 0))
-  **  ((( &( "c0" ) )) # Int  |-> (Znth (len - 4 ) (app (l) ((cons (0) (nil)))) 0))
+forall (file_name_pre: Z) (len: Z) (l: (@list Z)) (numdigit: Z) (numdot: Z) (i: Z) (w: Z) (alpha: Z) (suffix: Z) (PreH1 : ((Znth (len - 3 ) (app (l) ((cons (0) ((@nil Z))))) 0) <> 101)) (PreH2 : ((Znth (len - 1 ) (app (l) ((cons (0) ((@nil Z))))) 0) = 116)) (PreH3 : ((Znth (len - 2 ) (app (l) ((cons (0) ((@nil Z))))) 0) = 120)) (PreH4 : ((Znth (len - 3 ) (app (l) ((cons (0) ((@nil Z))))) 0) = 116)) (PreH5 : ((Znth (len - 4 ) (app (l) ((cons (0) ((@nil Z))))) 0) = 46)) (PreH6 : (alpha <> 0)) (PreH7 : (5 <= len)) (PreH8 : (len < INT_MAX)) (PreH9 : ((Zlength (l)) = len)) (PreH10 : (problem_141_pre l )) (PreH11 : (ascii_range l )) (PreH12 : forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0))) (PreH13 : (numdigit = 0)) (PreH14 : (numdot = 0)) (PreH15 : (i = 0)) (PreH16 : (suffix = 0)) (PreH17 : (alpha = 1)) (PreH18 : (is_alpha (Znth (0) (l) (0)) )) ,
+  (CharArray.full file_name_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
+  **  ((( &( "c3" ) )) # Int  |-> (Znth (len - 1 ) (app (l) ((cons (0) ((@nil Z))))) 0))
+  **  ((( &( "c2" ) )) # Int  |-> (Znth (len - 2 ) (app (l) ((cons (0) ((@nil Z))))) 0))
+  **  ((( &( "c1" ) )) # Int  |-> (Znth (len - 3 ) (app (l) ((cons (0) ((@nil Z))))) 0))
+  **  ((( &( "c0" ) )) # Int  |-> (Znth (len - 4 ) (app (l) ((cons (0) ((@nil Z))))) 0))
   **  ((( &( "file_name" ) )) # Ptr  |-> file_name_pre)
   **  ((( &( "n" ) )) # Int  |-> len)
   **  ((( &( "numdigit" ) )) # Int  |-> numdigit)
@@ -1425,36 +823,19 @@ forall (file_name_pre: Z) (len: Z) (l: (@list Z)) (numdigit: Z) (numdot: Z) (i: 
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "w" ) )) # Int  |-> w)
   **  ((( &( "alpha" ) )) # Int  |-> alpha)
-  **  ((( &( "suffix" ) )) # Int  |-> suffix)
+  **  ((( &( "suffix" ) )) # Int  |-> 1)
 |--
   “ (100 <= INT_MAX) ” 
   &&  “ ((INT_MIN) <= 100) ”
 .
 
 Definition p141_file_name_check_safety_wit_47 := 
-forall (file_name_pre: Z) (len: Z) (l: (@list Z)) (numdigit: Z) (numdot: Z) (i: Z) (w: Z) (alpha: Z) (suffix: Z) ,
-  “ ((Znth (len - 2 ) (app (l) ((cons (0) (nil)))) 0) <> 120) ” 
-  &&  “ ((Znth (len - 3 ) (app (l) ((cons (0) (nil)))) 0) = 101) ” 
-  &&  “ ((Znth (len - 3 ) (app (l) ((cons (0) (nil)))) 0) <> 116) ” 
-  &&  “ ((Znth (len - 4 ) (app (l) ((cons (0) (nil)))) 0) = 46) ” 
-  &&  “ (alpha <> 0) ” 
-  &&  “ (5 <= len) ” 
-  &&  “ (len < INT_MAX) ” 
-  &&  “ ((Zlength (l)) = len) ” 
-  &&  “ (problem_141_pre l ) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0)) ” 
-  &&  “ (numdigit = 0) ” 
-  &&  “ (numdot = 0) ” 
-  &&  “ (i = 0) ” 
-  &&  “ (suffix = 0) ” 
-  &&  “ (alpha = 1) ” 
-  &&  “ (is_alpha (Znth (0) (l) (0)) ) ”
-  &&  (CharArray.full file_name_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
-  **  ((( &( "c3" ) )) # Int  |-> (Znth (len - 1 ) (app (l) ((cons (0) (nil)))) 0))
-  **  ((( &( "c2" ) )) # Int  |-> (Znth (len - 2 ) (app (l) ((cons (0) (nil)))) 0))
-  **  ((( &( "c1" ) )) # Int  |-> (Znth (len - 3 ) (app (l) ((cons (0) (nil)))) 0))
-  **  ((( &( "c0" ) )) # Int  |-> (Znth (len - 4 ) (app (l) ((cons (0) (nil)))) 0))
+forall (file_name_pre: Z) (len: Z) (l: (@list Z)) (numdigit: Z) (numdot: Z) (i: Z) (w: Z) (alpha: Z) (suffix: Z) (PreH1 : ((Znth (len - 3 ) (app (l) ((cons (0) ((@nil Z))))) 0) <> 101)) (PreH2 : ((Znth (len - 1 ) (app (l) ((cons (0) ((@nil Z))))) 0) <> 116)) (PreH3 : ((Znth (len - 2 ) (app (l) ((cons (0) ((@nil Z))))) 0) = 120)) (PreH4 : ((Znth (len - 3 ) (app (l) ((cons (0) ((@nil Z))))) 0) = 116)) (PreH5 : ((Znth (len - 4 ) (app (l) ((cons (0) ((@nil Z))))) 0) = 46)) (PreH6 : (alpha <> 0)) (PreH7 : (5 <= len)) (PreH8 : (len < INT_MAX)) (PreH9 : ((Zlength (l)) = len)) (PreH10 : (problem_141_pre l )) (PreH11 : (ascii_range l )) (PreH12 : forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0))) (PreH13 : (numdigit = 0)) (PreH14 : (numdot = 0)) (PreH15 : (i = 0)) (PreH16 : (suffix = 0)) (PreH17 : (alpha = 1)) (PreH18 : (is_alpha (Znth (0) (l) (0)) )) ,
+  (CharArray.full file_name_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
+  **  ((( &( "c3" ) )) # Int  |-> (Znth (len - 1 ) (app (l) ((cons (0) ((@nil Z))))) 0))
+  **  ((( &( "c2" ) )) # Int  |-> (Znth (len - 2 ) (app (l) ((cons (0) ((@nil Z))))) 0))
+  **  ((( &( "c1" ) )) # Int  |-> (Znth (len - 3 ) (app (l) ((cons (0) ((@nil Z))))) 0))
+  **  ((( &( "c0" ) )) # Int  |-> (Znth (len - 4 ) (app (l) ((cons (0) ((@nil Z))))) 0))
   **  ((( &( "file_name" ) )) # Ptr  |-> file_name_pre)
   **  ((( &( "n" ) )) # Int  |-> len)
   **  ((( &( "numdigit" ) )) # Int  |-> numdigit)
@@ -1469,30 +850,12 @@ forall (file_name_pre: Z) (len: Z) (l: (@list Z)) (numdigit: Z) (numdot: Z) (i: 
 .
 
 Definition p141_file_name_check_safety_wit_48 := 
-forall (file_name_pre: Z) (len: Z) (l: (@list Z)) (numdigit: Z) (numdot: Z) (i: Z) (w: Z) (alpha: Z) (suffix: Z) ,
-  “ ((Znth (len - 1 ) (app (l) ((cons (0) (nil)))) 0) <> 101) ” 
-  &&  “ ((Znth (len - 2 ) (app (l) ((cons (0) (nil)))) 0) = 120) ” 
-  &&  “ ((Znth (len - 3 ) (app (l) ((cons (0) (nil)))) 0) = 101) ” 
-  &&  “ ((Znth (len - 3 ) (app (l) ((cons (0) (nil)))) 0) <> 116) ” 
-  &&  “ ((Znth (len - 4 ) (app (l) ((cons (0) (nil)))) 0) = 46) ” 
-  &&  “ (alpha <> 0) ” 
-  &&  “ (5 <= len) ” 
-  &&  “ (len < INT_MAX) ” 
-  &&  “ ((Zlength (l)) = len) ” 
-  &&  “ (problem_141_pre l ) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0)) ” 
-  &&  “ (numdigit = 0) ” 
-  &&  “ (numdot = 0) ” 
-  &&  “ (i = 0) ” 
-  &&  “ (suffix = 0) ” 
-  &&  “ (alpha = 1) ” 
-  &&  “ (is_alpha (Znth (0) (l) (0)) ) ”
-  &&  (CharArray.full file_name_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
-  **  ((( &( "c3" ) )) # Int  |-> (Znth (len - 1 ) (app (l) ((cons (0) (nil)))) 0))
-  **  ((( &( "c2" ) )) # Int  |-> (Znth (len - 2 ) (app (l) ((cons (0) (nil)))) 0))
-  **  ((( &( "c1" ) )) # Int  |-> (Znth (len - 3 ) (app (l) ((cons (0) (nil)))) 0))
-  **  ((( &( "c0" ) )) # Int  |-> (Znth (len - 4 ) (app (l) ((cons (0) (nil)))) 0))
+forall (file_name_pre: Z) (len: Z) (l: (@list Z)) (numdigit: Z) (numdot: Z) (i: Z) (w: Z) (alpha: Z) (suffix: Z) (PreH1 : ((Znth (len - 3 ) (app (l) ((cons (0) ((@nil Z))))) 0) <> 101)) (PreH2 : ((Znth (len - 2 ) (app (l) ((cons (0) ((@nil Z))))) 0) <> 120)) (PreH3 : ((Znth (len - 3 ) (app (l) ((cons (0) ((@nil Z))))) 0) = 116)) (PreH4 : ((Znth (len - 4 ) (app (l) ((cons (0) ((@nil Z))))) 0) = 46)) (PreH5 : (alpha <> 0)) (PreH6 : (5 <= len)) (PreH7 : (len < INT_MAX)) (PreH8 : ((Zlength (l)) = len)) (PreH9 : (problem_141_pre l )) (PreH10 : (ascii_range l )) (PreH11 : forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0))) (PreH12 : (numdigit = 0)) (PreH13 : (numdot = 0)) (PreH14 : (i = 0)) (PreH15 : (suffix = 0)) (PreH16 : (alpha = 1)) (PreH17 : (is_alpha (Znth (0) (l) (0)) )) ,
+  (CharArray.full file_name_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
+  **  ((( &( "c3" ) )) # Int  |-> (Znth (len - 1 ) (app (l) ((cons (0) ((@nil Z))))) 0))
+  **  ((( &( "c2" ) )) # Int  |-> (Znth (len - 2 ) (app (l) ((cons (0) ((@nil Z))))) 0))
+  **  ((( &( "c1" ) )) # Int  |-> (Znth (len - 3 ) (app (l) ((cons (0) ((@nil Z))))) 0))
+  **  ((( &( "c0" ) )) # Int  |-> (Znth (len - 4 ) (app (l) ((cons (0) ((@nil Z))))) 0))
   **  ((( &( "file_name" ) )) # Ptr  |-> file_name_pre)
   **  ((( &( "n" ) )) # Int  |-> len)
   **  ((( &( "numdigit" ) )) # Int  |-> numdigit)
@@ -1507,30 +870,12 @@ forall (file_name_pre: Z) (len: Z) (l: (@list Z)) (numdigit: Z) (numdot: Z) (i: 
 .
 
 Definition p141_file_name_check_safety_wit_49 := 
-forall (file_name_pre: Z) (len: Z) (l: (@list Z)) (numdigit: Z) (numdot: Z) (i: Z) (w: Z) (alpha: Z) (suffix: Z) ,
-  “ ((Znth (len - 1 ) (app (l) ((cons (0) (nil)))) 0) = 101) ” 
-  &&  “ ((Znth (len - 2 ) (app (l) ((cons (0) (nil)))) 0) = 120) ” 
-  &&  “ ((Znth (len - 3 ) (app (l) ((cons (0) (nil)))) 0) = 101) ” 
-  &&  “ ((Znth (len - 3 ) (app (l) ((cons (0) (nil)))) 0) <> 116) ” 
-  &&  “ ((Znth (len - 4 ) (app (l) ((cons (0) (nil)))) 0) = 46) ” 
-  &&  “ (alpha <> 0) ” 
-  &&  “ (5 <= len) ” 
-  &&  “ (len < INT_MAX) ” 
-  &&  “ ((Zlength (l)) = len) ” 
-  &&  “ (problem_141_pre l ) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0)) ” 
-  &&  “ (numdigit = 0) ” 
-  &&  “ (numdot = 0) ” 
-  &&  “ (i = 0) ” 
-  &&  “ (suffix = 0) ” 
-  &&  “ (alpha = 1) ” 
-  &&  “ (is_alpha (Znth (0) (l) (0)) ) ”
-  &&  (CharArray.full file_name_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
-  **  ((( &( "c3" ) )) # Int  |-> (Znth (len - 1 ) (app (l) ((cons (0) (nil)))) 0))
-  **  ((( &( "c2" ) )) # Int  |-> (Znth (len - 2 ) (app (l) ((cons (0) (nil)))) 0))
-  **  ((( &( "c1" ) )) # Int  |-> (Znth (len - 3 ) (app (l) ((cons (0) (nil)))) 0))
-  **  ((( &( "c0" ) )) # Int  |-> (Znth (len - 4 ) (app (l) ((cons (0) (nil)))) 0))
+forall (file_name_pre: Z) (len: Z) (l: (@list Z)) (numdigit: Z) (numdot: Z) (i: Z) (w: Z) (alpha: Z) (suffix: Z) (PreH1 : ((Znth (len - 3 ) (app (l) ((cons (0) ((@nil Z))))) 0) <> 101)) (PreH2 : ((Znth (len - 3 ) (app (l) ((cons (0) ((@nil Z))))) 0) <> 116)) (PreH3 : ((Znth (len - 4 ) (app (l) ((cons (0) ((@nil Z))))) 0) = 46)) (PreH4 : (alpha <> 0)) (PreH5 : (5 <= len)) (PreH6 : (len < INT_MAX)) (PreH7 : ((Zlength (l)) = len)) (PreH8 : (problem_141_pre l )) (PreH9 : (ascii_range l )) (PreH10 : forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0))) (PreH11 : (numdigit = 0)) (PreH12 : (numdot = 0)) (PreH13 : (i = 0)) (PreH14 : (suffix = 0)) (PreH15 : (alpha = 1)) (PreH16 : (is_alpha (Znth (0) (l) (0)) )) ,
+  (CharArray.full file_name_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
+  **  ((( &( "c3" ) )) # Int  |-> (Znth (len - 1 ) (app (l) ((cons (0) ((@nil Z))))) 0))
+  **  ((( &( "c2" ) )) # Int  |-> (Znth (len - 2 ) (app (l) ((cons (0) ((@nil Z))))) 0))
+  **  ((( &( "c1" ) )) # Int  |-> (Znth (len - 3 ) (app (l) ((cons (0) ((@nil Z))))) 0))
+  **  ((( &( "c0" ) )) # Int  |-> (Znth (len - 4 ) (app (l) ((cons (0) ((@nil Z))))) 0))
   **  ((( &( "file_name" ) )) # Ptr  |-> file_name_pre)
   **  ((( &( "n" ) )) # Int  |-> len)
   **  ((( &( "numdigit" ) )) # Int  |-> numdigit)
@@ -1538,38 +883,19 @@ forall (file_name_pre: Z) (len: Z) (l: (@list Z)) (numdigit: Z) (numdot: Z) (i: 
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "w" ) )) # Int  |-> w)
   **  ((( &( "alpha" ) )) # Int  |-> alpha)
-  **  ((( &( "suffix" ) )) # Int  |-> 1)
+  **  ((( &( "suffix" ) )) # Int  |-> suffix)
 |--
   “ (100 <= INT_MAX) ” 
   &&  “ ((INT_MIN) <= 100) ”
 .
 
 Definition p141_file_name_check_safety_wit_50 := 
-forall (file_name_pre: Z) (len: Z) (l: (@list Z)) (numdigit: Z) (numdot: Z) (i: Z) (w: Z) (alpha: Z) (suffix: Z) ,
-  “ ((Znth (len - 3 ) (app (l) ((cons (0) (nil)))) 0) = 100) ” 
-  &&  “ ((Znth (len - 3 ) (app (l) ((cons (0) (nil)))) 0) <> 101) ” 
-  &&  “ ((Znth (len - 1 ) (app (l) ((cons (0) (nil)))) 0) = 116) ” 
-  &&  “ ((Znth (len - 2 ) (app (l) ((cons (0) (nil)))) 0) = 120) ” 
-  &&  “ ((Znth (len - 3 ) (app (l) ((cons (0) (nil)))) 0) = 116) ” 
-  &&  “ ((Znth (len - 4 ) (app (l) ((cons (0) (nil)))) 0) = 46) ” 
-  &&  “ (alpha <> 0) ” 
-  &&  “ (5 <= len) ” 
-  &&  “ (len < INT_MAX) ” 
-  &&  “ ((Zlength (l)) = len) ” 
-  &&  “ (problem_141_pre l ) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0)) ” 
-  &&  “ (numdigit = 0) ” 
-  &&  “ (numdot = 0) ” 
-  &&  “ (i = 0) ” 
-  &&  “ (suffix = 0) ” 
-  &&  “ (alpha = 1) ” 
-  &&  “ (is_alpha (Znth (0) (l) (0)) ) ”
-  &&  (CharArray.full file_name_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
-  **  ((( &( "c3" ) )) # Int  |-> (Znth (len - 1 ) (app (l) ((cons (0) (nil)))) 0))
-  **  ((( &( "c2" ) )) # Int  |-> (Znth (len - 2 ) (app (l) ((cons (0) (nil)))) 0))
-  **  ((( &( "c1" ) )) # Int  |-> (Znth (len - 3 ) (app (l) ((cons (0) (nil)))) 0))
-  **  ((( &( "c0" ) )) # Int  |-> (Znth (len - 4 ) (app (l) ((cons (0) (nil)))) 0))
+forall (file_name_pre: Z) (len: Z) (l: (@list Z)) (numdigit: Z) (numdot: Z) (i: Z) (w: Z) (alpha: Z) (suffix: Z) (PreH1 : ((Znth (len - 3 ) (app (l) ((cons (0) ((@nil Z))))) 0) = 100)) (PreH2 : ((Znth (len - 1 ) (app (l) ((cons (0) ((@nil Z))))) 0) = 101)) (PreH3 : ((Znth (len - 2 ) (app (l) ((cons (0) ((@nil Z))))) 0) = 120)) (PreH4 : ((Znth (len - 3 ) (app (l) ((cons (0) ((@nil Z))))) 0) = 101)) (PreH5 : ((Znth (len - 3 ) (app (l) ((cons (0) ((@nil Z))))) 0) <> 116)) (PreH6 : ((Znth (len - 4 ) (app (l) ((cons (0) ((@nil Z))))) 0) = 46)) (PreH7 : (alpha <> 0)) (PreH8 : (5 <= len)) (PreH9 : (len < INT_MAX)) (PreH10 : ((Zlength (l)) = len)) (PreH11 : (problem_141_pre l )) (PreH12 : (ascii_range l )) (PreH13 : forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0))) (PreH14 : (numdigit = 0)) (PreH15 : (numdot = 0)) (PreH16 : (i = 0)) (PreH17 : (suffix = 0)) (PreH18 : (alpha = 1)) (PreH19 : (is_alpha (Znth (0) (l) (0)) )) ,
+  (CharArray.full file_name_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
+  **  ((( &( "c3" ) )) # Int  |-> (Znth (len - 1 ) (app (l) ((cons (0) ((@nil Z))))) 0))
+  **  ((( &( "c2" ) )) # Int  |-> (Znth (len - 2 ) (app (l) ((cons (0) ((@nil Z))))) 0))
+  **  ((( &( "c1" ) )) # Int  |-> (Znth (len - 3 ) (app (l) ((cons (0) ((@nil Z))))) 0))
+  **  ((( &( "c0" ) )) # Int  |-> (Znth (len - 4 ) (app (l) ((cons (0) ((@nil Z))))) 0))
   **  ((( &( "file_name" ) )) # Ptr  |-> file_name_pre)
   **  ((( &( "n" ) )) # Int  |-> len)
   **  ((( &( "numdigit" ) )) # Int  |-> numdigit)
@@ -1583,31 +909,12 @@ forall (file_name_pre: Z) (len: Z) (l: (@list Z)) (numdigit: Z) (numdot: Z) (i: 
 .
 
 Definition p141_file_name_check_safety_wit_51 := 
-forall (file_name_pre: Z) (len: Z) (l: (@list Z)) (numdigit: Z) (numdot: Z) (i: Z) (w: Z) (alpha: Z) (suffix: Z) ,
-  “ ((Znth (len - 3 ) (app (l) ((cons (0) (nil)))) 0) = 100) ” 
-  &&  “ ((Znth (len - 3 ) (app (l) ((cons (0) (nil)))) 0) <> 101) ” 
-  &&  “ ((Znth (len - 1 ) (app (l) ((cons (0) (nil)))) 0) <> 116) ” 
-  &&  “ ((Znth (len - 2 ) (app (l) ((cons (0) (nil)))) 0) = 120) ” 
-  &&  “ ((Znth (len - 3 ) (app (l) ((cons (0) (nil)))) 0) = 116) ” 
-  &&  “ ((Znth (len - 4 ) (app (l) ((cons (0) (nil)))) 0) = 46) ” 
-  &&  “ (alpha <> 0) ” 
-  &&  “ (5 <= len) ” 
-  &&  “ (len < INT_MAX) ” 
-  &&  “ ((Zlength (l)) = len) ” 
-  &&  “ (problem_141_pre l ) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0)) ” 
-  &&  “ (numdigit = 0) ” 
-  &&  “ (numdot = 0) ” 
-  &&  “ (i = 0) ” 
-  &&  “ (suffix = 0) ” 
-  &&  “ (alpha = 1) ” 
-  &&  “ (is_alpha (Znth (0) (l) (0)) ) ”
-  &&  (CharArray.full file_name_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
-  **  ((( &( "c3" ) )) # Int  |-> (Znth (len - 1 ) (app (l) ((cons (0) (nil)))) 0))
-  **  ((( &( "c2" ) )) # Int  |-> (Znth (len - 2 ) (app (l) ((cons (0) (nil)))) 0))
-  **  ((( &( "c1" ) )) # Int  |-> (Znth (len - 3 ) (app (l) ((cons (0) (nil)))) 0))
-  **  ((( &( "c0" ) )) # Int  |-> (Znth (len - 4 ) (app (l) ((cons (0) (nil)))) 0))
+forall (file_name_pre: Z) (len: Z) (l: (@list Z)) (numdigit: Z) (numdot: Z) (i: Z) (w: Z) (alpha: Z) (suffix: Z) (PreH1 : ((Znth (len - 3 ) (app (l) ((cons (0) ((@nil Z))))) 0) = 100)) (PreH2 : ((Znth (len - 1 ) (app (l) ((cons (0) ((@nil Z))))) 0) <> 101)) (PreH3 : ((Znth (len - 2 ) (app (l) ((cons (0) ((@nil Z))))) 0) = 120)) (PreH4 : ((Znth (len - 3 ) (app (l) ((cons (0) ((@nil Z))))) 0) = 101)) (PreH5 : ((Znth (len - 3 ) (app (l) ((cons (0) ((@nil Z))))) 0) <> 116)) (PreH6 : ((Znth (len - 4 ) (app (l) ((cons (0) ((@nil Z))))) 0) = 46)) (PreH7 : (alpha <> 0)) (PreH8 : (5 <= len)) (PreH9 : (len < INT_MAX)) (PreH10 : ((Zlength (l)) = len)) (PreH11 : (problem_141_pre l )) (PreH12 : (ascii_range l )) (PreH13 : forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0))) (PreH14 : (numdigit = 0)) (PreH15 : (numdot = 0)) (PreH16 : (i = 0)) (PreH17 : (suffix = 0)) (PreH18 : (alpha = 1)) (PreH19 : (is_alpha (Znth (0) (l) (0)) )) ,
+  (CharArray.full file_name_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
+  **  ((( &( "c3" ) )) # Int  |-> (Znth (len - 1 ) (app (l) ((cons (0) ((@nil Z))))) 0))
+  **  ((( &( "c2" ) )) # Int  |-> (Znth (len - 2 ) (app (l) ((cons (0) ((@nil Z))))) 0))
+  **  ((( &( "c1" ) )) # Int  |-> (Znth (len - 3 ) (app (l) ((cons (0) ((@nil Z))))) 0))
+  **  ((( &( "c0" ) )) # Int  |-> (Znth (len - 4 ) (app (l) ((cons (0) ((@nil Z))))) 0))
   **  ((( &( "file_name" ) )) # Ptr  |-> file_name_pre)
   **  ((( &( "n" ) )) # Int  |-> len)
   **  ((( &( "numdigit" ) )) # Int  |-> numdigit)
@@ -1621,30 +928,12 @@ forall (file_name_pre: Z) (len: Z) (l: (@list Z)) (numdigit: Z) (numdot: Z) (i: 
 .
 
 Definition p141_file_name_check_safety_wit_52 := 
-forall (file_name_pre: Z) (len: Z) (l: (@list Z)) (numdigit: Z) (numdot: Z) (i: Z) (w: Z) (alpha: Z) (suffix: Z) ,
-  “ ((Znth (len - 3 ) (app (l) ((cons (0) (nil)))) 0) = 100) ” 
-  &&  “ ((Znth (len - 3 ) (app (l) ((cons (0) (nil)))) 0) <> 101) ” 
-  &&  “ ((Znth (len - 2 ) (app (l) ((cons (0) (nil)))) 0) <> 120) ” 
-  &&  “ ((Znth (len - 3 ) (app (l) ((cons (0) (nil)))) 0) = 116) ” 
-  &&  “ ((Znth (len - 4 ) (app (l) ((cons (0) (nil)))) 0) = 46) ” 
-  &&  “ (alpha <> 0) ” 
-  &&  “ (5 <= len) ” 
-  &&  “ (len < INT_MAX) ” 
-  &&  “ ((Zlength (l)) = len) ” 
-  &&  “ (problem_141_pre l ) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0)) ” 
-  &&  “ (numdigit = 0) ” 
-  &&  “ (numdot = 0) ” 
-  &&  “ (i = 0) ” 
-  &&  “ (suffix = 0) ” 
-  &&  “ (alpha = 1) ” 
-  &&  “ (is_alpha (Znth (0) (l) (0)) ) ”
-  &&  (CharArray.full file_name_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
-  **  ((( &( "c3" ) )) # Int  |-> (Znth (len - 1 ) (app (l) ((cons (0) (nil)))) 0))
-  **  ((( &( "c2" ) )) # Int  |-> (Znth (len - 2 ) (app (l) ((cons (0) (nil)))) 0))
-  **  ((( &( "c1" ) )) # Int  |-> (Znth (len - 3 ) (app (l) ((cons (0) (nil)))) 0))
-  **  ((( &( "c0" ) )) # Int  |-> (Znth (len - 4 ) (app (l) ((cons (0) (nil)))) 0))
+forall (file_name_pre: Z) (len: Z) (l: (@list Z)) (numdigit: Z) (numdot: Z) (i: Z) (w: Z) (alpha: Z) (suffix: Z) (PreH1 : ((Znth (len - 3 ) (app (l) ((cons (0) ((@nil Z))))) 0) = 100)) (PreH2 : ((Znth (len - 2 ) (app (l) ((cons (0) ((@nil Z))))) 0) <> 120)) (PreH3 : ((Znth (len - 3 ) (app (l) ((cons (0) ((@nil Z))))) 0) = 101)) (PreH4 : ((Znth (len - 3 ) (app (l) ((cons (0) ((@nil Z))))) 0) <> 116)) (PreH5 : ((Znth (len - 4 ) (app (l) ((cons (0) ((@nil Z))))) 0) = 46)) (PreH6 : (alpha <> 0)) (PreH7 : (5 <= len)) (PreH8 : (len < INT_MAX)) (PreH9 : ((Zlength (l)) = len)) (PreH10 : (problem_141_pre l )) (PreH11 : (ascii_range l )) (PreH12 : forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0))) (PreH13 : (numdigit = 0)) (PreH14 : (numdot = 0)) (PreH15 : (i = 0)) (PreH16 : (suffix = 0)) (PreH17 : (alpha = 1)) (PreH18 : (is_alpha (Znth (0) (l) (0)) )) ,
+  (CharArray.full file_name_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
+  **  ((( &( "c3" ) )) # Int  |-> (Znth (len - 1 ) (app (l) ((cons (0) ((@nil Z))))) 0))
+  **  ((( &( "c2" ) )) # Int  |-> (Znth (len - 2 ) (app (l) ((cons (0) ((@nil Z))))) 0))
+  **  ((( &( "c1" ) )) # Int  |-> (Znth (len - 3 ) (app (l) ((cons (0) ((@nil Z))))) 0))
+  **  ((( &( "c0" ) )) # Int  |-> (Znth (len - 4 ) (app (l) ((cons (0) ((@nil Z))))) 0))
   **  ((( &( "file_name" ) )) # Ptr  |-> file_name_pre)
   **  ((( &( "n" ) )) # Int  |-> len)
   **  ((( &( "numdigit" ) )) # Int  |-> numdigit)
@@ -1658,30 +947,12 @@ forall (file_name_pre: Z) (len: Z) (l: (@list Z)) (numdigit: Z) (numdot: Z) (i: 
 .
 
 Definition p141_file_name_check_safety_wit_53 := 
-forall (file_name_pre: Z) (len: Z) (l: (@list Z)) (numdigit: Z) (numdot: Z) (i: Z) (w: Z) (alpha: Z) (suffix: Z) ,
-  “ ((Znth (len - 3 ) (app (l) ((cons (0) (nil)))) 0) = 100) ” 
-  &&  “ ((Znth (len - 2 ) (app (l) ((cons (0) (nil)))) 0) <> 120) ” 
-  &&  “ ((Znth (len - 3 ) (app (l) ((cons (0) (nil)))) 0) = 101) ” 
-  &&  “ ((Znth (len - 3 ) (app (l) ((cons (0) (nil)))) 0) <> 116) ” 
-  &&  “ ((Znth (len - 4 ) (app (l) ((cons (0) (nil)))) 0) = 46) ” 
-  &&  “ (alpha <> 0) ” 
-  &&  “ (5 <= len) ” 
-  &&  “ (len < INT_MAX) ” 
-  &&  “ ((Zlength (l)) = len) ” 
-  &&  “ (problem_141_pre l ) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0)) ” 
-  &&  “ (numdigit = 0) ” 
-  &&  “ (numdot = 0) ” 
-  &&  “ (i = 0) ” 
-  &&  “ (suffix = 0) ” 
-  &&  “ (alpha = 1) ” 
-  &&  “ (is_alpha (Znth (0) (l) (0)) ) ”
-  &&  (CharArray.full file_name_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
-  **  ((( &( "c3" ) )) # Int  |-> (Znth (len - 1 ) (app (l) ((cons (0) (nil)))) 0))
-  **  ((( &( "c2" ) )) # Int  |-> (Znth (len - 2 ) (app (l) ((cons (0) (nil)))) 0))
-  **  ((( &( "c1" ) )) # Int  |-> (Znth (len - 3 ) (app (l) ((cons (0) (nil)))) 0))
-  **  ((( &( "c0" ) )) # Int  |-> (Znth (len - 4 ) (app (l) ((cons (0) (nil)))) 0))
+forall (file_name_pre: Z) (len: Z) (l: (@list Z)) (numdigit: Z) (numdot: Z) (i: Z) (w: Z) (alpha: Z) (suffix: Z) (PreH1 : ((Znth (len - 3 ) (app (l) ((cons (0) ((@nil Z))))) 0) = 100)) (PreH2 : ((Znth (len - 3 ) (app (l) ((cons (0) ((@nil Z))))) 0) <> 101)) (PreH3 : ((Znth (len - 1 ) (app (l) ((cons (0) ((@nil Z))))) 0) = 116)) (PreH4 : ((Znth (len - 2 ) (app (l) ((cons (0) ((@nil Z))))) 0) = 120)) (PreH5 : ((Znth (len - 3 ) (app (l) ((cons (0) ((@nil Z))))) 0) = 116)) (PreH6 : ((Znth (len - 4 ) (app (l) ((cons (0) ((@nil Z))))) 0) = 46)) (PreH7 : (alpha <> 0)) (PreH8 : (5 <= len)) (PreH9 : (len < INT_MAX)) (PreH10 : ((Zlength (l)) = len)) (PreH11 : (problem_141_pre l )) (PreH12 : (ascii_range l )) (PreH13 : forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0))) (PreH14 : (numdigit = 0)) (PreH15 : (numdot = 0)) (PreH16 : (i = 0)) (PreH17 : (suffix = 0)) (PreH18 : (alpha = 1)) (PreH19 : (is_alpha (Znth (0) (l) (0)) )) ,
+  (CharArray.full file_name_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
+  **  ((( &( "c3" ) )) # Int  |-> (Znth (len - 1 ) (app (l) ((cons (0) ((@nil Z))))) 0))
+  **  ((( &( "c2" ) )) # Int  |-> (Znth (len - 2 ) (app (l) ((cons (0) ((@nil Z))))) 0))
+  **  ((( &( "c1" ) )) # Int  |-> (Znth (len - 3 ) (app (l) ((cons (0) ((@nil Z))))) 0))
+  **  ((( &( "c0" ) )) # Int  |-> (Znth (len - 4 ) (app (l) ((cons (0) ((@nil Z))))) 0))
   **  ((( &( "file_name" ) )) # Ptr  |-> file_name_pre)
   **  ((( &( "n" ) )) # Int  |-> len)
   **  ((( &( "numdigit" ) )) # Int  |-> numdigit)
@@ -1689,37 +960,18 @@ forall (file_name_pre: Z) (len: Z) (l: (@list Z)) (numdigit: Z) (numdot: Z) (i: 
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "w" ) )) # Int  |-> w)
   **  ((( &( "alpha" ) )) # Int  |-> alpha)
-  **  ((( &( "suffix" ) )) # Int  |-> suffix)
+  **  ((( &( "suffix" ) )) # Int  |-> 1)
 |--
   “ False ”
 .
 
 Definition p141_file_name_check_safety_wit_54 := 
-forall (file_name_pre: Z) (len: Z) (l: (@list Z)) (numdigit: Z) (numdot: Z) (i: Z) (w: Z) (alpha: Z) (suffix: Z) ,
-  “ ((Znth (len - 3 ) (app (l) ((cons (0) (nil)))) 0) = 100) ” 
-  &&  “ ((Znth (len - 1 ) (app (l) ((cons (0) (nil)))) 0) <> 101) ” 
-  &&  “ ((Znth (len - 2 ) (app (l) ((cons (0) (nil)))) 0) = 120) ” 
-  &&  “ ((Znth (len - 3 ) (app (l) ((cons (0) (nil)))) 0) = 101) ” 
-  &&  “ ((Znth (len - 3 ) (app (l) ((cons (0) (nil)))) 0) <> 116) ” 
-  &&  “ ((Znth (len - 4 ) (app (l) ((cons (0) (nil)))) 0) = 46) ” 
-  &&  “ (alpha <> 0) ” 
-  &&  “ (5 <= len) ” 
-  &&  “ (len < INT_MAX) ” 
-  &&  “ ((Zlength (l)) = len) ” 
-  &&  “ (problem_141_pre l ) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0)) ” 
-  &&  “ (numdigit = 0) ” 
-  &&  “ (numdot = 0) ” 
-  &&  “ (i = 0) ” 
-  &&  “ (suffix = 0) ” 
-  &&  “ (alpha = 1) ” 
-  &&  “ (is_alpha (Znth (0) (l) (0)) ) ”
-  &&  (CharArray.full file_name_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
-  **  ((( &( "c3" ) )) # Int  |-> (Znth (len - 1 ) (app (l) ((cons (0) (nil)))) 0))
-  **  ((( &( "c2" ) )) # Int  |-> (Znth (len - 2 ) (app (l) ((cons (0) (nil)))) 0))
-  **  ((( &( "c1" ) )) # Int  |-> (Znth (len - 3 ) (app (l) ((cons (0) (nil)))) 0))
-  **  ((( &( "c0" ) )) # Int  |-> (Znth (len - 4 ) (app (l) ((cons (0) (nil)))) 0))
+forall (file_name_pre: Z) (len: Z) (l: (@list Z)) (numdigit: Z) (numdot: Z) (i: Z) (w: Z) (alpha: Z) (suffix: Z) (PreH1 : ((Znth (len - 3 ) (app (l) ((cons (0) ((@nil Z))))) 0) = 100)) (PreH2 : ((Znth (len - 3 ) (app (l) ((cons (0) ((@nil Z))))) 0) <> 101)) (PreH3 : ((Znth (len - 1 ) (app (l) ((cons (0) ((@nil Z))))) 0) <> 116)) (PreH4 : ((Znth (len - 2 ) (app (l) ((cons (0) ((@nil Z))))) 0) = 120)) (PreH5 : ((Znth (len - 3 ) (app (l) ((cons (0) ((@nil Z))))) 0) = 116)) (PreH6 : ((Znth (len - 4 ) (app (l) ((cons (0) ((@nil Z))))) 0) = 46)) (PreH7 : (alpha <> 0)) (PreH8 : (5 <= len)) (PreH9 : (len < INT_MAX)) (PreH10 : ((Zlength (l)) = len)) (PreH11 : (problem_141_pre l )) (PreH12 : (ascii_range l )) (PreH13 : forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0))) (PreH14 : (numdigit = 0)) (PreH15 : (numdot = 0)) (PreH16 : (i = 0)) (PreH17 : (suffix = 0)) (PreH18 : (alpha = 1)) (PreH19 : (is_alpha (Znth (0) (l) (0)) )) ,
+  (CharArray.full file_name_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
+  **  ((( &( "c3" ) )) # Int  |-> (Znth (len - 1 ) (app (l) ((cons (0) ((@nil Z))))) 0))
+  **  ((( &( "c2" ) )) # Int  |-> (Znth (len - 2 ) (app (l) ((cons (0) ((@nil Z))))) 0))
+  **  ((( &( "c1" ) )) # Int  |-> (Znth (len - 3 ) (app (l) ((cons (0) ((@nil Z))))) 0))
+  **  ((( &( "c0" ) )) # Int  |-> (Znth (len - 4 ) (app (l) ((cons (0) ((@nil Z))))) 0))
   **  ((( &( "file_name" ) )) # Ptr  |-> file_name_pre)
   **  ((( &( "n" ) )) # Int  |-> len)
   **  ((( &( "numdigit" ) )) # Int  |-> numdigit)
@@ -1733,31 +985,12 @@ forall (file_name_pre: Z) (len: Z) (l: (@list Z)) (numdigit: Z) (numdot: Z) (i: 
 .
 
 Definition p141_file_name_check_safety_wit_55 := 
-forall (file_name_pre: Z) (len: Z) (l: (@list Z)) (numdigit: Z) (numdot: Z) (i: Z) (w: Z) (alpha: Z) (suffix: Z) ,
-  “ ((Znth (len - 3 ) (app (l) ((cons (0) (nil)))) 0) = 100) ” 
-  &&  “ ((Znth (len - 1 ) (app (l) ((cons (0) (nil)))) 0) = 101) ” 
-  &&  “ ((Znth (len - 2 ) (app (l) ((cons (0) (nil)))) 0) = 120) ” 
-  &&  “ ((Znth (len - 3 ) (app (l) ((cons (0) (nil)))) 0) = 101) ” 
-  &&  “ ((Znth (len - 3 ) (app (l) ((cons (0) (nil)))) 0) <> 116) ” 
-  &&  “ ((Znth (len - 4 ) (app (l) ((cons (0) (nil)))) 0) = 46) ” 
-  &&  “ (alpha <> 0) ” 
-  &&  “ (5 <= len) ” 
-  &&  “ (len < INT_MAX) ” 
-  &&  “ ((Zlength (l)) = len) ” 
-  &&  “ (problem_141_pre l ) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0)) ” 
-  &&  “ (numdigit = 0) ” 
-  &&  “ (numdot = 0) ” 
-  &&  “ (i = 0) ” 
-  &&  “ (suffix = 0) ” 
-  &&  “ (alpha = 1) ” 
-  &&  “ (is_alpha (Znth (0) (l) (0)) ) ”
-  &&  (CharArray.full file_name_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
-  **  ((( &( "c3" ) )) # Int  |-> (Znth (len - 1 ) (app (l) ((cons (0) (nil)))) 0))
-  **  ((( &( "c2" ) )) # Int  |-> (Znth (len - 2 ) (app (l) ((cons (0) (nil)))) 0))
-  **  ((( &( "c1" ) )) # Int  |-> (Znth (len - 3 ) (app (l) ((cons (0) (nil)))) 0))
-  **  ((( &( "c0" ) )) # Int  |-> (Znth (len - 4 ) (app (l) ((cons (0) (nil)))) 0))
+forall (file_name_pre: Z) (len: Z) (l: (@list Z)) (numdigit: Z) (numdot: Z) (i: Z) (w: Z) (alpha: Z) (suffix: Z) (PreH1 : ((Znth (len - 3 ) (app (l) ((cons (0) ((@nil Z))))) 0) = 100)) (PreH2 : ((Znth (len - 3 ) (app (l) ((cons (0) ((@nil Z))))) 0) <> 101)) (PreH3 : ((Znth (len - 2 ) (app (l) ((cons (0) ((@nil Z))))) 0) <> 120)) (PreH4 : ((Znth (len - 3 ) (app (l) ((cons (0) ((@nil Z))))) 0) = 116)) (PreH5 : ((Znth (len - 4 ) (app (l) ((cons (0) ((@nil Z))))) 0) = 46)) (PreH6 : (alpha <> 0)) (PreH7 : (5 <= len)) (PreH8 : (len < INT_MAX)) (PreH9 : ((Zlength (l)) = len)) (PreH10 : (problem_141_pre l )) (PreH11 : (ascii_range l )) (PreH12 : forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0))) (PreH13 : (numdigit = 0)) (PreH14 : (numdot = 0)) (PreH15 : (i = 0)) (PreH16 : (suffix = 0)) (PreH17 : (alpha = 1)) (PreH18 : (is_alpha (Znth (0) (l) (0)) )) ,
+  (CharArray.full file_name_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
+  **  ((( &( "c3" ) )) # Int  |-> (Znth (len - 1 ) (app (l) ((cons (0) ((@nil Z))))) 0))
+  **  ((( &( "c2" ) )) # Int  |-> (Znth (len - 2 ) (app (l) ((cons (0) ((@nil Z))))) 0))
+  **  ((( &( "c1" ) )) # Int  |-> (Znth (len - 3 ) (app (l) ((cons (0) ((@nil Z))))) 0))
+  **  ((( &( "c0" ) )) # Int  |-> (Znth (len - 4 ) (app (l) ((cons (0) ((@nil Z))))) 0))
   **  ((( &( "file_name" ) )) # Ptr  |-> file_name_pre)
   **  ((( &( "n" ) )) # Int  |-> len)
   **  ((( &( "numdigit" ) )) # Int  |-> numdigit)
@@ -1765,35 +998,18 @@ forall (file_name_pre: Z) (len: Z) (l: (@list Z)) (numdigit: Z) (numdot: Z) (i: 
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "w" ) )) # Int  |-> w)
   **  ((( &( "alpha" ) )) # Int  |-> alpha)
-  **  ((( &( "suffix" ) )) # Int  |-> 1)
+  **  ((( &( "suffix" ) )) # Int  |-> suffix)
 |--
   “ False ”
 .
 
 Definition p141_file_name_check_safety_wit_56 := 
-forall (file_name_pre: Z) (len: Z) (l: (@list Z)) (numdigit: Z) (numdot: Z) (i: Z) (w: Z) (alpha: Z) (suffix: Z) ,
-  “ ((Znth (len - 3 ) (app (l) ((cons (0) (nil)))) 0) = 100) ” 
-  &&  “ ((Znth (len - 3 ) (app (l) ((cons (0) (nil)))) 0) <> 101) ” 
-  &&  “ ((Znth (len - 3 ) (app (l) ((cons (0) (nil)))) 0) <> 116) ” 
-  &&  “ ((Znth (len - 4 ) (app (l) ((cons (0) (nil)))) 0) = 46) ” 
-  &&  “ (alpha <> 0) ” 
-  &&  “ (5 <= len) ” 
-  &&  “ (len < INT_MAX) ” 
-  &&  “ ((Zlength (l)) = len) ” 
-  &&  “ (problem_141_pre l ) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0)) ” 
-  &&  “ (numdigit = 0) ” 
-  &&  “ (numdot = 0) ” 
-  &&  “ (i = 0) ” 
-  &&  “ (suffix = 0) ” 
-  &&  “ (alpha = 1) ” 
-  &&  “ (is_alpha (Znth (0) (l) (0)) ) ”
-  &&  (CharArray.full file_name_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
-  **  ((( &( "c3" ) )) # Int  |-> (Znth (len - 1 ) (app (l) ((cons (0) (nil)))) 0))
-  **  ((( &( "c2" ) )) # Int  |-> (Znth (len - 2 ) (app (l) ((cons (0) (nil)))) 0))
-  **  ((( &( "c1" ) )) # Int  |-> (Znth (len - 3 ) (app (l) ((cons (0) (nil)))) 0))
-  **  ((( &( "c0" ) )) # Int  |-> (Znth (len - 4 ) (app (l) ((cons (0) (nil)))) 0))
+forall (file_name_pre: Z) (len: Z) (l: (@list Z)) (numdigit: Z) (numdot: Z) (i: Z) (w: Z) (alpha: Z) (suffix: Z) (PreH1 : ((Znth (len - 3 ) (app (l) ((cons (0) ((@nil Z))))) 0) = 100)) (PreH2 : ((Znth (len - 3 ) (app (l) ((cons (0) ((@nil Z))))) 0) <> 101)) (PreH3 : ((Znth (len - 3 ) (app (l) ((cons (0) ((@nil Z))))) 0) <> 116)) (PreH4 : ((Znth (len - 4 ) (app (l) ((cons (0) ((@nil Z))))) 0) = 46)) (PreH5 : (alpha <> 0)) (PreH6 : (5 <= len)) (PreH7 : (len < INT_MAX)) (PreH8 : ((Zlength (l)) = len)) (PreH9 : (problem_141_pre l )) (PreH10 : (ascii_range l )) (PreH11 : forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0))) (PreH12 : (numdigit = 0)) (PreH13 : (numdot = 0)) (PreH14 : (i = 0)) (PreH15 : (suffix = 0)) (PreH16 : (alpha = 1)) (PreH17 : (is_alpha (Znth (0) (l) (0)) )) ,
+  (CharArray.full file_name_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
+  **  ((( &( "c3" ) )) # Int  |-> (Znth (len - 1 ) (app (l) ((cons (0) ((@nil Z))))) 0))
+  **  ((( &( "c2" ) )) # Int  |-> (Znth (len - 2 ) (app (l) ((cons (0) ((@nil Z))))) 0))
+  **  ((( &( "c1" ) )) # Int  |-> (Znth (len - 3 ) (app (l) ((cons (0) ((@nil Z))))) 0))
+  **  ((( &( "c0" ) )) # Int  |-> (Znth (len - 4 ) (app (l) ((cons (0) ((@nil Z))))) 0))
   **  ((( &( "file_name" ) )) # Ptr  |-> file_name_pre)
   **  ((( &( "n" ) )) # Int  |-> len)
   **  ((( &( "numdigit" ) )) # Int  |-> numdigit)
@@ -1808,30 +1024,12 @@ forall (file_name_pre: Z) (len: Z) (l: (@list Z)) (numdigit: Z) (numdot: Z) (i: 
 .
 
 Definition p141_file_name_check_safety_wit_57 := 
-forall (file_name_pre: Z) (len: Z) (l: (@list Z)) (numdigit: Z) (numdot: Z) (i: Z) (w: Z) (alpha: Z) (suffix: Z) ,
-  “ ((Znth (len - 2 ) (app (l) ((cons (0) (nil)))) 0) = 108) ” 
-  &&  “ ((Znth (len - 3 ) (app (l) ((cons (0) (nil)))) 0) = 100) ” 
-  &&  “ ((Znth (len - 3 ) (app (l) ((cons (0) (nil)))) 0) <> 101) ” 
-  &&  “ ((Znth (len - 3 ) (app (l) ((cons (0) (nil)))) 0) <> 116) ” 
-  &&  “ ((Znth (len - 4 ) (app (l) ((cons (0) (nil)))) 0) = 46) ” 
-  &&  “ (alpha <> 0) ” 
-  &&  “ (5 <= len) ” 
-  &&  “ (len < INT_MAX) ” 
-  &&  “ ((Zlength (l)) = len) ” 
-  &&  “ (problem_141_pre l ) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0)) ” 
-  &&  “ (numdigit = 0) ” 
-  &&  “ (numdot = 0) ” 
-  &&  “ (i = 0) ” 
-  &&  “ (suffix = 0) ” 
-  &&  “ (alpha = 1) ” 
-  &&  “ (is_alpha (Znth (0) (l) (0)) ) ”
-  &&  (CharArray.full file_name_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
-  **  ((( &( "c3" ) )) # Int  |-> (Znth (len - 1 ) (app (l) ((cons (0) (nil)))) 0))
-  **  ((( &( "c2" ) )) # Int  |-> (Znth (len - 2 ) (app (l) ((cons (0) (nil)))) 0))
-  **  ((( &( "c1" ) )) # Int  |-> (Znth (len - 3 ) (app (l) ((cons (0) (nil)))) 0))
-  **  ((( &( "c0" ) )) # Int  |-> (Znth (len - 4 ) (app (l) ((cons (0) (nil)))) 0))
+forall (file_name_pre: Z) (len: Z) (l: (@list Z)) (numdigit: Z) (numdot: Z) (i: Z) (w: Z) (alpha: Z) (suffix: Z) (PreH1 : ((Znth (len - 2 ) (app (l) ((cons (0) ((@nil Z))))) 0) = 108)) (PreH2 : ((Znth (len - 3 ) (app (l) ((cons (0) ((@nil Z))))) 0) = 100)) (PreH3 : ((Znth (len - 3 ) (app (l) ((cons (0) ((@nil Z))))) 0) <> 101)) (PreH4 : ((Znth (len - 3 ) (app (l) ((cons (0) ((@nil Z))))) 0) <> 116)) (PreH5 : ((Znth (len - 4 ) (app (l) ((cons (0) ((@nil Z))))) 0) = 46)) (PreH6 : (alpha <> 0)) (PreH7 : (5 <= len)) (PreH8 : (len < INT_MAX)) (PreH9 : ((Zlength (l)) = len)) (PreH10 : (problem_141_pre l )) (PreH11 : (ascii_range l )) (PreH12 : forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0))) (PreH13 : (numdigit = 0)) (PreH14 : (numdot = 0)) (PreH15 : (i = 0)) (PreH16 : (suffix = 0)) (PreH17 : (alpha = 1)) (PreH18 : (is_alpha (Znth (0) (l) (0)) )) ,
+  (CharArray.full file_name_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
+  **  ((( &( "c3" ) )) # Int  |-> (Znth (len - 1 ) (app (l) ((cons (0) ((@nil Z))))) 0))
+  **  ((( &( "c2" ) )) # Int  |-> (Znth (len - 2 ) (app (l) ((cons (0) ((@nil Z))))) 0))
+  **  ((( &( "c1" ) )) # Int  |-> (Znth (len - 3 ) (app (l) ((cons (0) ((@nil Z))))) 0))
+  **  ((( &( "c0" ) )) # Int  |-> (Znth (len - 4 ) (app (l) ((cons (0) ((@nil Z))))) 0))
   **  ((( &( "file_name" ) )) # Ptr  |-> file_name_pre)
   **  ((( &( "n" ) )) # Int  |-> len)
   **  ((( &( "numdigit" ) )) # Int  |-> numdigit)
@@ -1846,31 +1044,12 @@ forall (file_name_pre: Z) (len: Z) (l: (@list Z)) (numdigit: Z) (numdot: Z) (i: 
 .
 
 Definition p141_file_name_check_safety_wit_58 := 
-forall (file_name_pre: Z) (len: Z) (l: (@list Z)) (numdigit: Z) (numdot: Z) (i: Z) (w: Z) (alpha: Z) (suffix: Z) ,
-  “ ((Znth (len - 1 ) (app (l) ((cons (0) (nil)))) 0) = 108) ” 
-  &&  “ ((Znth (len - 2 ) (app (l) ((cons (0) (nil)))) 0) = 108) ” 
-  &&  “ ((Znth (len - 3 ) (app (l) ((cons (0) (nil)))) 0) = 100) ” 
-  &&  “ ((Znth (len - 3 ) (app (l) ((cons (0) (nil)))) 0) <> 101) ” 
-  &&  “ ((Znth (len - 3 ) (app (l) ((cons (0) (nil)))) 0) <> 116) ” 
-  &&  “ ((Znth (len - 4 ) (app (l) ((cons (0) (nil)))) 0) = 46) ” 
-  &&  “ (alpha <> 0) ” 
-  &&  “ (5 <= len) ” 
-  &&  “ (len < INT_MAX) ” 
-  &&  “ ((Zlength (l)) = len) ” 
-  &&  “ (problem_141_pre l ) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0)) ” 
-  &&  “ (numdigit = 0) ” 
-  &&  “ (numdot = 0) ” 
-  &&  “ (i = 0) ” 
-  &&  “ (suffix = 0) ” 
-  &&  “ (alpha = 1) ” 
-  &&  “ (is_alpha (Znth (0) (l) (0)) ) ”
-  &&  (CharArray.full file_name_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
-  **  ((( &( "c3" ) )) # Int  |-> (Znth (len - 1 ) (app (l) ((cons (0) (nil)))) 0))
-  **  ((( &( "c2" ) )) # Int  |-> (Znth (len - 2 ) (app (l) ((cons (0) (nil)))) 0))
-  **  ((( &( "c1" ) )) # Int  |-> (Znth (len - 3 ) (app (l) ((cons (0) (nil)))) 0))
-  **  ((( &( "c0" ) )) # Int  |-> (Znth (len - 4 ) (app (l) ((cons (0) (nil)))) 0))
+forall (file_name_pre: Z) (len: Z) (l: (@list Z)) (numdigit: Z) (numdot: Z) (i: Z) (w: Z) (alpha: Z) (suffix: Z) (PreH1 : ((Znth (len - 1 ) (app (l) ((cons (0) ((@nil Z))))) 0) = 108)) (PreH2 : ((Znth (len - 2 ) (app (l) ((cons (0) ((@nil Z))))) 0) = 108)) (PreH3 : ((Znth (len - 3 ) (app (l) ((cons (0) ((@nil Z))))) 0) = 100)) (PreH4 : ((Znth (len - 3 ) (app (l) ((cons (0) ((@nil Z))))) 0) <> 101)) (PreH5 : ((Znth (len - 3 ) (app (l) ((cons (0) ((@nil Z))))) 0) <> 116)) (PreH6 : ((Znth (len - 4 ) (app (l) ((cons (0) ((@nil Z))))) 0) = 46)) (PreH7 : (alpha <> 0)) (PreH8 : (5 <= len)) (PreH9 : (len < INT_MAX)) (PreH10 : ((Zlength (l)) = len)) (PreH11 : (problem_141_pre l )) (PreH12 : (ascii_range l )) (PreH13 : forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0))) (PreH14 : (numdigit = 0)) (PreH15 : (numdot = 0)) (PreH16 : (i = 0)) (PreH17 : (suffix = 0)) (PreH18 : (alpha = 1)) (PreH19 : (is_alpha (Znth (0) (l) (0)) )) ,
+  (CharArray.full file_name_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
+  **  ((( &( "c3" ) )) # Int  |-> (Znth (len - 1 ) (app (l) ((cons (0) ((@nil Z))))) 0))
+  **  ((( &( "c2" ) )) # Int  |-> (Znth (len - 2 ) (app (l) ((cons (0) ((@nil Z))))) 0))
+  **  ((( &( "c1" ) )) # Int  |-> (Znth (len - 3 ) (app (l) ((cons (0) ((@nil Z))))) 0))
+  **  ((( &( "c0" ) )) # Int  |-> (Znth (len - 4 ) (app (l) ((cons (0) ((@nil Z))))) 0))
   **  ((( &( "file_name" ) )) # Ptr  |-> file_name_pre)
   **  ((( &( "n" ) )) # Int  |-> len)
   **  ((( &( "numdigit" ) )) # Int  |-> numdigit)
@@ -1885,21 +1064,8 @@ forall (file_name_pre: Z) (len: Z) (l: (@list Z)) (numdigit: Z) (numdot: Z) (i: 
 .
 
 Definition p141_file_name_check_safety_wit_59 := 
-forall (file_name_pre: Z) (len: Z) (l: (@list Z)) (numdigit: Z) (numdot: Z) (i: Z) (w: Z) (c0: Z) (c1: Z) (c2: Z) (c3: Z) (suffix: Z) (alpha: Z) ,
-  “ (5 <= len) ” 
-  &&  “ (len < INT_MAX) ” 
-  &&  “ ((Zlength (l)) = len) ” 
-  &&  “ (problem_141_pre l ) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0)) ” 
-  &&  “ (numdigit = 0) ” 
-  &&  “ (numdot = 0) ” 
-  &&  “ (i = 0) ” 
-  &&  “ (alpha = 1) ” 
-  &&  “ (is_alpha (Znth (0) (l) (0)) ) ” 
-  &&  “ (suffix = 0) ” 
-  &&  “ ~((suffix_ok l )) ”
-  &&  ((( &( "file_name" ) )) # Ptr  |-> file_name_pre)
+forall (file_name_pre: Z) (len: Z) (l: (@list Z)) (numdigit: Z) (numdot: Z) (i: Z) (w: Z) (c0: Z) (c1: Z) (c2: Z) (c3: Z) (suffix: Z) (alpha: Z) (PreH1 : (5 <= len)) (PreH2 : (len < INT_MAX)) (PreH3 : ((Zlength (l)) = len)) (PreH4 : (problem_141_pre l )) (PreH5 : (ascii_range l )) (PreH6 : forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0))) (PreH7 : (numdigit = 0)) (PreH8 : (numdot = 0)) (PreH9 : (i = 0)) (PreH10 : (alpha = 1)) (PreH11 : (is_alpha (Znth (0) (l) (0)) )) (PreH12 : (suffix = 1)) (PreH13 : (suffix_ok l )) ,
+  ((( &( "file_name" ) )) # Ptr  |-> file_name_pre)
   **  ((( &( "n" ) )) # Int  |-> len)
   **  ((( &( "numdigit" ) )) # Int  |-> numdigit)
   **  ((( &( "numdot" ) )) # Int  |-> numdot)
@@ -1911,28 +1077,15 @@ forall (file_name_pre: Z) (len: Z) (l: (@list Z)) (numdigit: Z) (numdot: Z) (i: 
   **  ((( &( "c3" ) )) # Int  |-> c3)
   **  ((( &( "suffix" ) )) # Int  |-> suffix)
   **  ((( &( "alpha" ) )) # Int  |-> alpha)
-  **  (CharArray.full file_name_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
+  **  (CharArray.full file_name_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
 |--
   “ (0 <= INT_MAX) ” 
   &&  “ ((INT_MIN) <= 0) ”
 .
 
 Definition p141_file_name_check_safety_wit_60 := 
-forall (file_name_pre: Z) (len: Z) (l: (@list Z)) (numdigit: Z) (numdot: Z) (i: Z) (w: Z) (c0: Z) (c1: Z) (c2: Z) (c3: Z) (suffix: Z) (alpha: Z) ,
-  “ (5 <= len) ” 
-  &&  “ (len < INT_MAX) ” 
-  &&  “ ((Zlength (l)) = len) ” 
-  &&  “ (problem_141_pre l ) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0)) ” 
-  &&  “ (numdigit = 0) ” 
-  &&  “ (numdot = 0) ” 
-  &&  “ (i = 0) ” 
-  &&  “ (alpha = 1) ” 
-  &&  “ (is_alpha (Znth (0) (l) (0)) ) ” 
-  &&  “ (suffix = 1) ” 
-  &&  “ (suffix_ok l ) ”
-  &&  ((( &( "file_name" ) )) # Ptr  |-> file_name_pre)
+forall (file_name_pre: Z) (len: Z) (l: (@list Z)) (numdigit: Z) (numdot: Z) (i: Z) (w: Z) (c0: Z) (c1: Z) (c2: Z) (c3: Z) (suffix: Z) (alpha: Z) (PreH1 : (5 <= len)) (PreH2 : (len < INT_MAX)) (PreH3 : ((Zlength (l)) = len)) (PreH4 : (problem_141_pre l )) (PreH5 : (ascii_range l )) (PreH6 : forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0))) (PreH7 : (numdigit = 0)) (PreH8 : (numdot = 0)) (PreH9 : (i = 0)) (PreH10 : (alpha = 1)) (PreH11 : (is_alpha (Znth (0) (l) (0)) )) (PreH12 : (suffix = 0)) (PreH13 : ~((suffix_ok l ))) ,
+  ((( &( "file_name" ) )) # Ptr  |-> file_name_pre)
   **  ((( &( "n" ) )) # Int  |-> len)
   **  ((( &( "numdigit" ) )) # Int  |-> numdigit)
   **  ((( &( "numdot" ) )) # Int  |-> numdot)
@@ -1944,29 +1097,15 @@ forall (file_name_pre: Z) (len: Z) (l: (@list Z)) (numdigit: Z) (numdot: Z) (i: 
   **  ((( &( "c3" ) )) # Int  |-> c3)
   **  ((( &( "suffix" ) )) # Int  |-> suffix)
   **  ((( &( "alpha" ) )) # Int  |-> alpha)
-  **  (CharArray.full file_name_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
+  **  (CharArray.full file_name_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
 |--
   “ (0 <= INT_MAX) ” 
   &&  “ ((INT_MIN) <= 0) ”
 .
 
 Definition p141_file_name_check_safety_wit_61 := 
-forall (file_name_pre: Z) (len: Z) (l: (@list Z)) (numdigit: Z) (numdot: Z) (i: Z) (w: Z) (c0: Z) (c1: Z) (c2: Z) (c3: Z) (suffix: Z) (alpha: Z) ,
-  “ (suffix <> 0) ” 
-  &&  “ (5 <= len) ” 
-  &&  “ (len < INT_MAX) ” 
-  &&  “ ((Zlength (l)) = len) ” 
-  &&  “ (problem_141_pre l ) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0)) ” 
-  &&  “ (numdigit = 0) ” 
-  &&  “ (numdot = 0) ” 
-  &&  “ (i = 0) ” 
-  &&  “ (alpha = 1) ” 
-  &&  “ (is_alpha (Znth (0) (l) (0)) ) ” 
-  &&  “ (suffix = 0) ” 
-  &&  “ ~((suffix_ok l )) ”
-  &&  ((( &( "file_name" ) )) # Ptr  |-> file_name_pre)
+forall (file_name_pre: Z) (len: Z) (l: (@list Z)) (numdigit: Z) (numdot: Z) (i: Z) (w: Z) (c0: Z) (c1: Z) (c2: Z) (c3: Z) (suffix: Z) (alpha: Z) (PreH1 : (suffix = 0)) (PreH2 : (5 <= len)) (PreH3 : (len < INT_MAX)) (PreH4 : ((Zlength (l)) = len)) (PreH5 : (problem_141_pre l )) (PreH6 : (ascii_range l )) (PreH7 : forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0))) (PreH8 : (numdigit = 0)) (PreH9 : (numdot = 0)) (PreH10 : (i = 0)) (PreH11 : (alpha = 1)) (PreH12 : (is_alpha (Znth (0) (l) (0)) )) (PreH13 : (suffix = 1)) (PreH14 : (suffix_ok l )) ,
+  ((( &( "file_name" ) )) # Ptr  |-> file_name_pre)
   **  ((( &( "n" ) )) # Int  |-> len)
   **  ((( &( "numdigit" ) )) # Int  |-> numdigit)
   **  ((( &( "numdot" ) )) # Int  |-> numdot)
@@ -1978,28 +1117,14 @@ forall (file_name_pre: Z) (len: Z) (l: (@list Z)) (numdigit: Z) (numdot: Z) (i: 
   **  ((( &( "c3" ) )) # Int  |-> c3)
   **  ((( &( "suffix" ) )) # Int  |-> suffix)
   **  ((( &( "alpha" ) )) # Int  |-> alpha)
-  **  (CharArray.full file_name_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
+  **  (CharArray.full file_name_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
 |--
   “ False ”
 .
 
 Definition p141_file_name_check_safety_wit_62 := 
-forall (file_name_pre: Z) (len: Z) (l: (@list Z)) (numdigit: Z) (numdot: Z) (i: Z) (w: Z) (c0: Z) (c1: Z) (c2: Z) (c3: Z) (suffix: Z) (alpha: Z) ,
-  “ (suffix = 0) ” 
-  &&  “ (5 <= len) ” 
-  &&  “ (len < INT_MAX) ” 
-  &&  “ ((Zlength (l)) = len) ” 
-  &&  “ (problem_141_pre l ) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0)) ” 
-  &&  “ (numdigit = 0) ” 
-  &&  “ (numdot = 0) ” 
-  &&  “ (i = 0) ” 
-  &&  “ (alpha = 1) ” 
-  &&  “ (is_alpha (Znth (0) (l) (0)) ) ” 
-  &&  “ (suffix = 1) ” 
-  &&  “ (suffix_ok l ) ”
-  &&  ((( &( "file_name" ) )) # Ptr  |-> file_name_pre)
+forall (file_name_pre: Z) (len: Z) (l: (@list Z)) (numdigit: Z) (numdot: Z) (i: Z) (w: Z) (c0: Z) (c1: Z) (c2: Z) (c3: Z) (suffix: Z) (alpha: Z) (PreH1 : (suffix <> 0)) (PreH2 : (5 <= len)) (PreH3 : (len < INT_MAX)) (PreH4 : ((Zlength (l)) = len)) (PreH5 : (problem_141_pre l )) (PreH6 : (ascii_range l )) (PreH7 : forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0))) (PreH8 : (numdigit = 0)) (PreH9 : (numdot = 0)) (PreH10 : (i = 0)) (PreH11 : (alpha = 1)) (PreH12 : (is_alpha (Znth (0) (l) (0)) )) (PreH13 : (suffix = 0)) (PreH14 : ~((suffix_ok l ))) ,
+  ((( &( "file_name" ) )) # Ptr  |-> file_name_pre)
   **  ((( &( "n" ) )) # Int  |-> len)
   **  ((( &( "numdigit" ) )) # Int  |-> numdigit)
   **  ((( &( "numdot" ) )) # Int  |-> numdot)
@@ -2011,28 +1136,14 @@ forall (file_name_pre: Z) (len: Z) (l: (@list Z)) (numdigit: Z) (numdot: Z) (i: 
   **  ((( &( "c3" ) )) # Int  |-> c3)
   **  ((( &( "suffix" ) )) # Int  |-> suffix)
   **  ((( &( "alpha" ) )) # Int  |-> alpha)
-  **  (CharArray.full file_name_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
+  **  (CharArray.full file_name_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
 |--
   “ False ”
 .
 
 Definition p141_file_name_check_safety_wit_63 := 
-forall (file_name_pre: Z) (len: Z) (l: (@list Z)) (numdigit: Z) (numdot: Z) (i: Z) (w: Z) (c0: Z) (c1: Z) (c2: Z) (c3: Z) (suffix: Z) (alpha: Z) ,
-  “ (suffix = 0) ” 
-  &&  “ (5 <= len) ” 
-  &&  “ (len < INT_MAX) ” 
-  &&  “ ((Zlength (l)) = len) ” 
-  &&  “ (problem_141_pre l ) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0)) ” 
-  &&  “ (numdigit = 0) ” 
-  &&  “ (numdot = 0) ” 
-  &&  “ (i = 0) ” 
-  &&  “ (alpha = 1) ” 
-  &&  “ (is_alpha (Znth (0) (l) (0)) ) ” 
-  &&  “ (suffix = 0) ” 
-  &&  “ ~((suffix_ok l )) ”
-  &&  ((( &( "file_name" ) )) # Ptr  |-> file_name_pre)
+forall (file_name_pre: Z) (len: Z) (l: (@list Z)) (numdigit: Z) (numdot: Z) (i: Z) (w: Z) (c0: Z) (c1: Z) (c2: Z) (c3: Z) (suffix: Z) (alpha: Z) (PreH1 : (suffix = 0)) (PreH2 : (5 <= len)) (PreH3 : (len < INT_MAX)) (PreH4 : ((Zlength (l)) = len)) (PreH5 : (problem_141_pre l )) (PreH6 : (ascii_range l )) (PreH7 : forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0))) (PreH8 : (numdigit = 0)) (PreH9 : (numdot = 0)) (PreH10 : (i = 0)) (PreH11 : (alpha = 1)) (PreH12 : (is_alpha (Znth (0) (l) (0)) )) (PreH13 : (suffix = 0)) (PreH14 : ~((suffix_ok l ))) ,
+  ((( &( "file_name" ) )) # Ptr  |-> file_name_pre)
   **  ((( &( "n" ) )) # Int  |-> len)
   **  ((( &( "numdigit" ) )) # Int  |-> numdigit)
   **  ((( &( "numdot" ) )) # Int  |-> numdot)
@@ -2044,34 +1155,15 @@ forall (file_name_pre: Z) (len: Z) (l: (@list Z)) (numdigit: Z) (numdot: Z) (i: 
   **  ((( &( "c3" ) )) # Int  |-> c3)
   **  ((( &( "suffix" ) )) # Int  |-> suffix)
   **  ((( &( "alpha" ) )) # Int  |-> alpha)
-  **  (CharArray.full file_name_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
+  **  (CharArray.full file_name_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
 |--
   “ (0 <= INT_MAX) ” 
   &&  “ ((INT_MIN) <= 0) ”
 .
 
 Definition p141_file_name_check_safety_wit_64 := 
-forall (file_name_pre: Z) (len: Z) (l: (@list Z)) (numdot: Z) (numdigit: Z) (i: Z) (c3: Z) (c2: Z) (c1: Z) (c0: Z) (w: Z) (suffix: Z) (alpha: Z) ,
-  “ (i < len) ” 
-  &&  “ (5 <= len) ” 
-  &&  “ (len < INT_MAX) ” 
-  &&  “ ((Zlength (l)) = len) ” 
-  &&  “ (problem_141_pre l ) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0)) ” 
-  &&  “ (alpha = 1) ” 
-  &&  “ (suffix = 1) ” 
-  &&  “ (is_alpha (Znth (0) (l) (0)) ) ” 
-  &&  “ (suffix_ok l ) ” 
-  &&  “ (0 <= i) ” 
-  &&  “ (i <= len) ” 
-  &&  “ (0 <= numdigit) ” 
-  &&  “ (numdigit <= i) ” 
-  &&  “ (0 <= numdot) ” 
-  &&  “ (numdot <= i) ” 
-  &&  “ (numdigit = (digit_count_upto (i) (l))) ” 
-  &&  “ (numdot = (dot_count_upto (i) (l))) ”
-  &&  (CharArray.full file_name_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
+forall (file_name_pre: Z) (len: Z) (l: (@list Z)) (numdot: Z) (numdigit: Z) (i: Z) (c3: Z) (c2: Z) (c1: Z) (c0: Z) (w: Z) (suffix: Z) (alpha: Z) (PreH1 : (i < len)) (PreH2 : (5 <= len)) (PreH3 : (len < INT_MAX)) (PreH4 : ((Zlength (l)) = len)) (PreH5 : (problem_141_pre l )) (PreH6 : (ascii_range l )) (PreH7 : forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0))) (PreH8 : (alpha = 1)) (PreH9 : (suffix = 1)) (PreH10 : (is_alpha (Znth (0) (l) (0)) )) (PreH11 : (suffix_ok l )) (PreH12 : (0 <= i)) (PreH13 : (i <= len)) (PreH14 : (0 <= numdigit)) (PreH15 : (numdigit <= i)) (PreH16 : (0 <= numdot)) (PreH17 : (numdot <= i)) (PreH18 : (numdigit = (digit_count_upto (i) (l)))) (PreH19 : (numdot = (dot_count_upto (i) (l)))) ,
+  (CharArray.full file_name_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
   **  ((( &( "file_name" ) )) # Ptr  |-> file_name_pre)
   **  ((( &( "n" ) )) # Int  |-> len)
   **  ((( &( "alpha" ) )) # Int  |-> alpha)
@@ -2090,28 +1182,8 @@ forall (file_name_pre: Z) (len: Z) (l: (@list Z)) (numdot: Z) (numdigit: Z) (i: 
 .
 
 Definition p141_file_name_check_safety_wit_65 := 
-forall (file_name_pre: Z) (len: Z) (l: (@list Z)) (numdot: Z) (numdigit: Z) (i: Z) (c3: Z) (c2: Z) (c1: Z) (c0: Z) (w: Z) (suffix: Z) (alpha: Z) ,
-  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) >= 48) ” 
-  &&  “ (i < len) ” 
-  &&  “ (5 <= len) ” 
-  &&  “ (len < INT_MAX) ” 
-  &&  “ ((Zlength (l)) = len) ” 
-  &&  “ (problem_141_pre l ) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0)) ” 
-  &&  “ (alpha = 1) ” 
-  &&  “ (suffix = 1) ” 
-  &&  “ (is_alpha (Znth (0) (l) (0)) ) ” 
-  &&  “ (suffix_ok l ) ” 
-  &&  “ (0 <= i) ” 
-  &&  “ (i <= len) ” 
-  &&  “ (0 <= numdigit) ” 
-  &&  “ (numdigit <= i) ” 
-  &&  “ (0 <= numdot) ” 
-  &&  “ (numdot <= i) ” 
-  &&  “ (numdigit = (digit_count_upto (i) (l))) ” 
-  &&  “ (numdot = (dot_count_upto (i) (l))) ”
-  &&  (CharArray.full file_name_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
+forall (file_name_pre: Z) (len: Z) (l: (@list Z)) (numdot: Z) (numdigit: Z) (i: Z) (c3: Z) (c2: Z) (c1: Z) (c0: Z) (w: Z) (suffix: Z) (alpha: Z) (PreH1 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) >= 48)) (PreH2 : (i < len)) (PreH3 : (5 <= len)) (PreH4 : (len < INT_MAX)) (PreH5 : ((Zlength (l)) = len)) (PreH6 : (problem_141_pre l )) (PreH7 : (ascii_range l )) (PreH8 : forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0))) (PreH9 : (alpha = 1)) (PreH10 : (suffix = 1)) (PreH11 : (is_alpha (Znth (0) (l) (0)) )) (PreH12 : (suffix_ok l )) (PreH13 : (0 <= i)) (PreH14 : (i <= len)) (PreH15 : (0 <= numdigit)) (PreH16 : (numdigit <= i)) (PreH17 : (0 <= numdot)) (PreH18 : (numdot <= i)) (PreH19 : (numdigit = (digit_count_upto (i) (l)))) (PreH20 : (numdot = (dot_count_upto (i) (l)))) ,
+  (CharArray.full file_name_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
   **  ((( &( "file_name" ) )) # Ptr  |-> file_name_pre)
   **  ((( &( "n" ) )) # Int  |-> len)
   **  ((( &( "alpha" ) )) # Int  |-> alpha)
@@ -2130,29 +1202,8 @@ forall (file_name_pre: Z) (len: Z) (l: (@list Z)) (numdot: Z) (numdigit: Z) (i: 
 .
 
 Definition p141_file_name_check_safety_wit_66 := 
-forall (file_name_pre: Z) (len: Z) (l: (@list Z)) (numdot: Z) (numdigit: Z) (i: Z) (c3: Z) (c2: Z) (c1: Z) (c0: Z) (w: Z) (suffix: Z) (alpha: Z) ,
-  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) <= 57) ” 
-  &&  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) >= 48) ” 
-  &&  “ (i < len) ” 
-  &&  “ (5 <= len) ” 
-  &&  “ (len < INT_MAX) ” 
-  &&  “ ((Zlength (l)) = len) ” 
-  &&  “ (problem_141_pre l ) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0)) ” 
-  &&  “ (alpha = 1) ” 
-  &&  “ (suffix = 1) ” 
-  &&  “ (is_alpha (Znth (0) (l) (0)) ) ” 
-  &&  “ (suffix_ok l ) ” 
-  &&  “ (0 <= i) ” 
-  &&  “ (i <= len) ” 
-  &&  “ (0 <= numdigit) ” 
-  &&  “ (numdigit <= i) ” 
-  &&  “ (0 <= numdot) ” 
-  &&  “ (numdot <= i) ” 
-  &&  “ (numdigit = (digit_count_upto (i) (l))) ” 
-  &&  “ (numdot = (dot_count_upto (i) (l))) ”
-  &&  (CharArray.full file_name_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
+forall (file_name_pre: Z) (len: Z) (l: (@list Z)) (numdot: Z) (numdigit: Z) (i: Z) (c3: Z) (c2: Z) (c1: Z) (c0: Z) (w: Z) (suffix: Z) (alpha: Z) (PreH1 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <= 57)) (PreH2 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) >= 48)) (PreH3 : (i < len)) (PreH4 : (5 <= len)) (PreH5 : (len < INT_MAX)) (PreH6 : ((Zlength (l)) = len)) (PreH7 : (problem_141_pre l )) (PreH8 : (ascii_range l )) (PreH9 : forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0))) (PreH10 : (alpha = 1)) (PreH11 : (suffix = 1)) (PreH12 : (is_alpha (Znth (0) (l) (0)) )) (PreH13 : (suffix_ok l )) (PreH14 : (0 <= i)) (PreH15 : (i <= len)) (PreH16 : (0 <= numdigit)) (PreH17 : (numdigit <= i)) (PreH18 : (0 <= numdot)) (PreH19 : (numdot <= i)) (PreH20 : (numdigit = (digit_count_upto (i) (l)))) (PreH21 : (numdot = (dot_count_upto (i) (l)))) ,
+  (CharArray.full file_name_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
   **  ((( &( "file_name" ) )) # Ptr  |-> file_name_pre)
   **  ((( &( "n" ) )) # Int  |-> len)
   **  ((( &( "alpha" ) )) # Int  |-> alpha)
@@ -2171,29 +1222,8 @@ forall (file_name_pre: Z) (len: Z) (l: (@list Z)) (numdot: Z) (numdigit: Z) (i: 
 .
 
 Definition p141_file_name_check_safety_wit_67 := 
-forall (file_name_pre: Z) (len: Z) (l: (@list Z)) (numdot: Z) (numdigit: Z) (i: Z) (c3: Z) (c2: Z) (c1: Z) (c0: Z) (w: Z) (suffix: Z) (alpha: Z) ,
-  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) <= 57) ” 
-  &&  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) >= 48) ” 
-  &&  “ (i < len) ” 
-  &&  “ (5 <= len) ” 
-  &&  “ (len < INT_MAX) ” 
-  &&  “ ((Zlength (l)) = len) ” 
-  &&  “ (problem_141_pre l ) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0)) ” 
-  &&  “ (alpha = 1) ” 
-  &&  “ (suffix = 1) ” 
-  &&  “ (is_alpha (Znth (0) (l) (0)) ) ” 
-  &&  “ (suffix_ok l ) ” 
-  &&  “ (0 <= i) ” 
-  &&  “ (i <= len) ” 
-  &&  “ (0 <= numdigit) ” 
-  &&  “ (numdigit <= i) ” 
-  &&  “ (0 <= numdot) ” 
-  &&  “ (numdot <= i) ” 
-  &&  “ (numdigit = (digit_count_upto (i) (l))) ” 
-  &&  “ (numdot = (dot_count_upto (i) (l))) ”
-  &&  (CharArray.full file_name_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
+forall (file_name_pre: Z) (len: Z) (l: (@list Z)) (numdot: Z) (numdigit: Z) (i: Z) (c3: Z) (c2: Z) (c1: Z) (c0: Z) (w: Z) (suffix: Z) (alpha: Z) (PreH1 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <= 57)) (PreH2 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) >= 48)) (PreH3 : (i < len)) (PreH4 : (5 <= len)) (PreH5 : (len < INT_MAX)) (PreH6 : ((Zlength (l)) = len)) (PreH7 : (problem_141_pre l )) (PreH8 : (ascii_range l )) (PreH9 : forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0))) (PreH10 : (alpha = 1)) (PreH11 : (suffix = 1)) (PreH12 : (is_alpha (Znth (0) (l) (0)) )) (PreH13 : (suffix_ok l )) (PreH14 : (0 <= i)) (PreH15 : (i <= len)) (PreH16 : (0 <= numdigit)) (PreH17 : (numdigit <= i)) (PreH18 : (0 <= numdot)) (PreH19 : (numdot <= i)) (PreH20 : (numdigit = (digit_count_upto (i) (l)))) (PreH21 : (numdot = (dot_count_upto (i) (l)))) ,
+  (CharArray.full file_name_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
   **  ((( &( "file_name" ) )) # Ptr  |-> file_name_pre)
   **  ((( &( "n" ) )) # Int  |-> len)
   **  ((( &( "alpha" ) )) # Int  |-> alpha)
@@ -2212,29 +1242,8 @@ forall (file_name_pre: Z) (len: Z) (l: (@list Z)) (numdot: Z) (numdigit: Z) (i: 
 .
 
 Definition p141_file_name_check_safety_wit_68 := 
-forall (file_name_pre: Z) (len: Z) (l: (@list Z)) (numdot: Z) (numdigit: Z) (i: Z) (c3: Z) (c2: Z) (c1: Z) (c0: Z) (w: Z) (suffix: Z) (alpha: Z) ,
-  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) > 57) ” 
-  &&  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) >= 48) ” 
-  &&  “ (i < len) ” 
-  &&  “ (5 <= len) ” 
-  &&  “ (len < INT_MAX) ” 
-  &&  “ ((Zlength (l)) = len) ” 
-  &&  “ (problem_141_pre l ) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0)) ” 
-  &&  “ (alpha = 1) ” 
-  &&  “ (suffix = 1) ” 
-  &&  “ (is_alpha (Znth (0) (l) (0)) ) ” 
-  &&  “ (suffix_ok l ) ” 
-  &&  “ (0 <= i) ” 
-  &&  “ (i <= len) ” 
-  &&  “ (0 <= numdigit) ” 
-  &&  “ (numdigit <= i) ” 
-  &&  “ (0 <= numdot) ” 
-  &&  “ (numdot <= i) ” 
-  &&  “ (numdigit = (digit_count_upto (i) (l))) ” 
-  &&  “ (numdot = (dot_count_upto (i) (l))) ”
-  &&  (CharArray.full file_name_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
+forall (file_name_pre: Z) (len: Z) (l: (@list Z)) (numdot: Z) (numdigit: Z) (i: Z) (c3: Z) (c2: Z) (c1: Z) (c0: Z) (w: Z) (suffix: Z) (alpha: Z) (PreH1 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <= 57)) (PreH2 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) >= 48)) (PreH3 : (i < len)) (PreH4 : (5 <= len)) (PreH5 : (len < INT_MAX)) (PreH6 : ((Zlength (l)) = len)) (PreH7 : (problem_141_pre l )) (PreH8 : (ascii_range l )) (PreH9 : forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0))) (PreH10 : (alpha = 1)) (PreH11 : (suffix = 1)) (PreH12 : (is_alpha (Znth (0) (l) (0)) )) (PreH13 : (suffix_ok l )) (PreH14 : (0 <= i)) (PreH15 : (i <= len)) (PreH16 : (0 <= numdigit)) (PreH17 : (numdigit <= i)) (PreH18 : (0 <= numdot)) (PreH19 : (numdot <= i)) (PreH20 : (numdigit = (digit_count_upto (i) (l)))) (PreH21 : (numdot = (dot_count_upto (i) (l)))) ,
+  (CharArray.full file_name_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
   **  ((( &( "file_name" ) )) # Ptr  |-> file_name_pre)
   **  ((( &( "n" ) )) # Int  |-> len)
   **  ((( &( "alpha" ) )) # Int  |-> alpha)
@@ -2245,7 +1254,7 @@ forall (file_name_pre: Z) (len: Z) (l: (@list Z)) (numdot: Z) (numdigit: Z) (i: 
   **  ((( &( "c2" ) )) # Int  |-> c2)
   **  ((( &( "c3" ) )) # Int  |-> c3)
   **  ((( &( "i" ) )) # Int  |-> i)
-  **  ((( &( "numdigit" ) )) # Int  |-> numdigit)
+  **  ((( &( "numdigit" ) )) # Int  |-> (numdigit + 1 ))
   **  ((( &( "numdot" ) )) # Int  |-> numdot)
 |--
   “ (46 <= INT_MAX) ” 
@@ -2253,28 +1262,8 @@ forall (file_name_pre: Z) (len: Z) (l: (@list Z)) (numdot: Z) (numdigit: Z) (i: 
 .
 
 Definition p141_file_name_check_safety_wit_69 := 
-forall (file_name_pre: Z) (len: Z) (l: (@list Z)) (numdot: Z) (numdigit: Z) (i: Z) (c3: Z) (c2: Z) (c1: Z) (c0: Z) (w: Z) (suffix: Z) (alpha: Z) ,
-  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) < 48) ” 
-  &&  “ (i < len) ” 
-  &&  “ (5 <= len) ” 
-  &&  “ (len < INT_MAX) ” 
-  &&  “ ((Zlength (l)) = len) ” 
-  &&  “ (problem_141_pre l ) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0)) ” 
-  &&  “ (alpha = 1) ” 
-  &&  “ (suffix = 1) ” 
-  &&  “ (is_alpha (Znth (0) (l) (0)) ) ” 
-  &&  “ (suffix_ok l ) ” 
-  &&  “ (0 <= i) ” 
-  &&  “ (i <= len) ” 
-  &&  “ (0 <= numdigit) ” 
-  &&  “ (numdigit <= i) ” 
-  &&  “ (0 <= numdot) ” 
-  &&  “ (numdot <= i) ” 
-  &&  “ (numdigit = (digit_count_upto (i) (l))) ” 
-  &&  “ (numdot = (dot_count_upto (i) (l))) ”
-  &&  (CharArray.full file_name_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
+forall (file_name_pre: Z) (len: Z) (l: (@list Z)) (numdot: Z) (numdigit: Z) (i: Z) (c3: Z) (c2: Z) (c1: Z) (c0: Z) (w: Z) (suffix: Z) (alpha: Z) (PreH1 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) < 48)) (PreH2 : (i < len)) (PreH3 : (5 <= len)) (PreH4 : (len < INT_MAX)) (PreH5 : ((Zlength (l)) = len)) (PreH6 : (problem_141_pre l )) (PreH7 : (ascii_range l )) (PreH8 : forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0))) (PreH9 : (alpha = 1)) (PreH10 : (suffix = 1)) (PreH11 : (is_alpha (Znth (0) (l) (0)) )) (PreH12 : (suffix_ok l )) (PreH13 : (0 <= i)) (PreH14 : (i <= len)) (PreH15 : (0 <= numdigit)) (PreH16 : (numdigit <= i)) (PreH17 : (0 <= numdot)) (PreH18 : (numdot <= i)) (PreH19 : (numdigit = (digit_count_upto (i) (l)))) (PreH20 : (numdot = (dot_count_upto (i) (l)))) ,
+  (CharArray.full file_name_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
   **  ((( &( "file_name" ) )) # Ptr  |-> file_name_pre)
   **  ((( &( "n" ) )) # Int  |-> len)
   **  ((( &( "alpha" ) )) # Int  |-> alpha)
@@ -2293,29 +1282,28 @@ forall (file_name_pre: Z) (len: Z) (l: (@list Z)) (numdot: Z) (numdigit: Z) (i: 
 .
 
 Definition p141_file_name_check_safety_wit_70 := 
-forall (file_name_pre: Z) (len: Z) (l: (@list Z)) (numdot: Z) (numdigit: Z) (i: Z) (c3: Z) (c2: Z) (c1: Z) (c0: Z) (w: Z) (suffix: Z) (alpha: Z) ,
-  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) <= 57) ” 
-  &&  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) >= 48) ” 
-  &&  “ (i < len) ” 
-  &&  “ (5 <= len) ” 
-  &&  “ (len < INT_MAX) ” 
-  &&  “ ((Zlength (l)) = len) ” 
-  &&  “ (problem_141_pre l ) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0)) ” 
-  &&  “ (alpha = 1) ” 
-  &&  “ (suffix = 1) ” 
-  &&  “ (is_alpha (Znth (0) (l) (0)) ) ” 
-  &&  “ (suffix_ok l ) ” 
-  &&  “ (0 <= i) ” 
-  &&  “ (i <= len) ” 
-  &&  “ (0 <= numdigit) ” 
-  &&  “ (numdigit <= i) ” 
-  &&  “ (0 <= numdot) ” 
-  &&  “ (numdot <= i) ” 
-  &&  “ (numdigit = (digit_count_upto (i) (l))) ” 
-  &&  “ (numdot = (dot_count_upto (i) (l))) ”
-  &&  (CharArray.full file_name_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
+forall (file_name_pre: Z) (len: Z) (l: (@list Z)) (numdot: Z) (numdigit: Z) (i: Z) (c3: Z) (c2: Z) (c1: Z) (c0: Z) (w: Z) (suffix: Z) (alpha: Z) (PreH1 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) > 57)) (PreH2 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) >= 48)) (PreH3 : (i < len)) (PreH4 : (5 <= len)) (PreH5 : (len < INT_MAX)) (PreH6 : ((Zlength (l)) = len)) (PreH7 : (problem_141_pre l )) (PreH8 : (ascii_range l )) (PreH9 : forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0))) (PreH10 : (alpha = 1)) (PreH11 : (suffix = 1)) (PreH12 : (is_alpha (Znth (0) (l) (0)) )) (PreH13 : (suffix_ok l )) (PreH14 : (0 <= i)) (PreH15 : (i <= len)) (PreH16 : (0 <= numdigit)) (PreH17 : (numdigit <= i)) (PreH18 : (0 <= numdot)) (PreH19 : (numdot <= i)) (PreH20 : (numdigit = (digit_count_upto (i) (l)))) (PreH21 : (numdot = (dot_count_upto (i) (l)))) ,
+  (CharArray.full file_name_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
+  **  ((( &( "file_name" ) )) # Ptr  |-> file_name_pre)
+  **  ((( &( "n" ) )) # Int  |-> len)
+  **  ((( &( "alpha" ) )) # Int  |-> alpha)
+  **  ((( &( "suffix" ) )) # Int  |-> suffix)
+  **  ((( &( "w" ) )) # Int  |-> w)
+  **  ((( &( "c0" ) )) # Int  |-> c0)
+  **  ((( &( "c1" ) )) # Int  |-> c1)
+  **  ((( &( "c2" ) )) # Int  |-> c2)
+  **  ((( &( "c3" ) )) # Int  |-> c3)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "numdigit" ) )) # Int  |-> numdigit)
+  **  ((( &( "numdot" ) )) # Int  |-> numdot)
+|--
+  “ (46 <= INT_MAX) ” 
+  &&  “ ((INT_MIN) <= 46) ”
+.
+
+Definition p141_file_name_check_safety_wit_71 := 
+forall (file_name_pre: Z) (len: Z) (l: (@list Z)) (numdot: Z) (numdigit: Z) (i: Z) (c3: Z) (c2: Z) (c1: Z) (c0: Z) (w: Z) (suffix: Z) (alpha: Z) (PreH1 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) = 46)) (PreH2 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <= 57)) (PreH3 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) >= 48)) (PreH4 : (i < len)) (PreH5 : (5 <= len)) (PreH6 : (len < INT_MAX)) (PreH7 : ((Zlength (l)) = len)) (PreH8 : (problem_141_pre l )) (PreH9 : (ascii_range l )) (PreH10 : forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0))) (PreH11 : (alpha = 1)) (PreH12 : (suffix = 1)) (PreH13 : (is_alpha (Znth (0) (l) (0)) )) (PreH14 : (suffix_ok l )) (PreH15 : (0 <= i)) (PreH16 : (i <= len)) (PreH17 : (0 <= numdigit)) (PreH18 : (numdigit <= i)) (PreH19 : (0 <= numdot)) (PreH20 : (numdot <= i)) (PreH21 : (numdigit = (digit_count_upto (i) (l)))) (PreH22 : (numdot = (dot_count_upto (i) (l)))) ,
+  (CharArray.full file_name_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
   **  ((( &( "file_name" ) )) # Ptr  |-> file_name_pre)
   **  ((( &( "n" ) )) # Int  |-> len)
   **  ((( &( "alpha" ) )) # Int  |-> alpha)
@@ -2329,35 +1317,12 @@ forall (file_name_pre: Z) (len: Z) (l: (@list Z)) (numdot: Z) (numdigit: Z) (i: 
   **  ((( &( "numdigit" ) )) # Int  |-> (numdigit + 1 ))
   **  ((( &( "numdot" ) )) # Int  |-> numdot)
 |--
-  “ (46 <= INT_MAX) ” 
-  &&  “ ((INT_MIN) <= 46) ”
+  “ False ”
 .
 
-Definition p141_file_name_check_safety_wit_71 := 
-forall (file_name_pre: Z) (len: Z) (l: (@list Z)) (numdot: Z) (numdigit: Z) (i: Z) (c3: Z) (c2: Z) (c1: Z) (c0: Z) (w: Z) (suffix: Z) (alpha: Z) ,
-  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) = 46) ” 
-  &&  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) > 57) ” 
-  &&  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) >= 48) ” 
-  &&  “ (i < len) ” 
-  &&  “ (5 <= len) ” 
-  &&  “ (len < INT_MAX) ” 
-  &&  “ ((Zlength (l)) = len) ” 
-  &&  “ (problem_141_pre l ) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0)) ” 
-  &&  “ (alpha = 1) ” 
-  &&  “ (suffix = 1) ” 
-  &&  “ (is_alpha (Znth (0) (l) (0)) ) ” 
-  &&  “ (suffix_ok l ) ” 
-  &&  “ (0 <= i) ” 
-  &&  “ (i <= len) ” 
-  &&  “ (0 <= numdigit) ” 
-  &&  “ (numdigit <= i) ” 
-  &&  “ (0 <= numdot) ” 
-  &&  “ (numdot <= i) ” 
-  &&  “ (numdigit = (digit_count_upto (i) (l))) ” 
-  &&  “ (numdot = (dot_count_upto (i) (l))) ”
-  &&  (CharArray.full file_name_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
+Definition p141_file_name_check_safety_wit_72 := 
+forall (file_name_pre: Z) (len: Z) (l: (@list Z)) (numdot: Z) (numdigit: Z) (i: Z) (c3: Z) (c2: Z) (c1: Z) (c0: Z) (w: Z) (suffix: Z) (alpha: Z) (PreH1 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) = 46)) (PreH2 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) > 57)) (PreH3 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) >= 48)) (PreH4 : (i < len)) (PreH5 : (5 <= len)) (PreH6 : (len < INT_MAX)) (PreH7 : ((Zlength (l)) = len)) (PreH8 : (problem_141_pre l )) (PreH9 : (ascii_range l )) (PreH10 : forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0))) (PreH11 : (alpha = 1)) (PreH12 : (suffix = 1)) (PreH13 : (is_alpha (Znth (0) (l) (0)) )) (PreH14 : (suffix_ok l )) (PreH15 : (0 <= i)) (PreH16 : (i <= len)) (PreH17 : (0 <= numdigit)) (PreH18 : (numdigit <= i)) (PreH19 : (0 <= numdot)) (PreH20 : (numdot <= i)) (PreH21 : (numdigit = (digit_count_upto (i) (l)))) (PreH22 : (numdot = (dot_count_upto (i) (l)))) ,
+  (CharArray.full file_name_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
   **  ((( &( "file_name" ) )) # Ptr  |-> file_name_pre)
   **  ((( &( "n" ) )) # Int  |-> len)
   **  ((( &( "alpha" ) )) # Int  |-> alpha)
@@ -2374,71 +1339,9 @@ forall (file_name_pre: Z) (len: Z) (l: (@list Z)) (numdot: Z) (numdigit: Z) (i: 
   “ False ”
 .
 
-Definition p141_file_name_check_safety_wit_72 := 
-forall (file_name_pre: Z) (len: Z) (l: (@list Z)) (numdot: Z) (numdigit: Z) (i: Z) (c3: Z) (c2: Z) (c1: Z) (c0: Z) (w: Z) (suffix: Z) (alpha: Z) ,
-  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) = 46) ” 
-  &&  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) <= 57) ” 
-  &&  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) >= 48) ” 
-  &&  “ (i < len) ” 
-  &&  “ (5 <= len) ” 
-  &&  “ (len < INT_MAX) ” 
-  &&  “ ((Zlength (l)) = len) ” 
-  &&  “ (problem_141_pre l ) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0)) ” 
-  &&  “ (alpha = 1) ” 
-  &&  “ (suffix = 1) ” 
-  &&  “ (is_alpha (Znth (0) (l) (0)) ) ” 
-  &&  “ (suffix_ok l ) ” 
-  &&  “ (0 <= i) ” 
-  &&  “ (i <= len) ” 
-  &&  “ (0 <= numdigit) ” 
-  &&  “ (numdigit <= i) ” 
-  &&  “ (0 <= numdot) ” 
-  &&  “ (numdot <= i) ” 
-  &&  “ (numdigit = (digit_count_upto (i) (l))) ” 
-  &&  “ (numdot = (dot_count_upto (i) (l))) ”
-  &&  (CharArray.full file_name_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
-  **  ((( &( "file_name" ) )) # Ptr  |-> file_name_pre)
-  **  ((( &( "n" ) )) # Int  |-> len)
-  **  ((( &( "alpha" ) )) # Int  |-> alpha)
-  **  ((( &( "suffix" ) )) # Int  |-> suffix)
-  **  ((( &( "w" ) )) # Int  |-> w)
-  **  ((( &( "c0" ) )) # Int  |-> c0)
-  **  ((( &( "c1" ) )) # Int  |-> c1)
-  **  ((( &( "c2" ) )) # Int  |-> c2)
-  **  ((( &( "c3" ) )) # Int  |-> c3)
-  **  ((( &( "i" ) )) # Int  |-> i)
-  **  ((( &( "numdigit" ) )) # Int  |-> (numdigit + 1 ))
-  **  ((( &( "numdot" ) )) # Int  |-> numdot)
-|--
-  “ False ”
-.
-
 Definition p141_file_name_check_safety_wit_73 := 
-forall (file_name_pre: Z) (len: Z) (l: (@list Z)) (numdot: Z) (numdigit: Z) (i: Z) (c3: Z) (c2: Z) (c1: Z) (c0: Z) (w: Z) (suffix: Z) (alpha: Z) ,
-  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) = 46) ” 
-  &&  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) < 48) ” 
-  &&  “ (i < len) ” 
-  &&  “ (5 <= len) ” 
-  &&  “ (len < INT_MAX) ” 
-  &&  “ ((Zlength (l)) = len) ” 
-  &&  “ (problem_141_pre l ) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0)) ” 
-  &&  “ (alpha = 1) ” 
-  &&  “ (suffix = 1) ” 
-  &&  “ (is_alpha (Znth (0) (l) (0)) ) ” 
-  &&  “ (suffix_ok l ) ” 
-  &&  “ (0 <= i) ” 
-  &&  “ (i <= len) ” 
-  &&  “ (0 <= numdigit) ” 
-  &&  “ (numdigit <= i) ” 
-  &&  “ (0 <= numdot) ” 
-  &&  “ (numdot <= i) ” 
-  &&  “ (numdigit = (digit_count_upto (i) (l))) ” 
-  &&  “ (numdot = (dot_count_upto (i) (l))) ”
-  &&  (CharArray.full file_name_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
+forall (file_name_pre: Z) (len: Z) (l: (@list Z)) (numdot: Z) (numdigit: Z) (i: Z) (c3: Z) (c2: Z) (c1: Z) (c0: Z) (w: Z) (suffix: Z) (alpha: Z) (PreH1 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) = 46)) (PreH2 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) < 48)) (PreH3 : (i < len)) (PreH4 : (5 <= len)) (PreH5 : (len < INT_MAX)) (PreH6 : ((Zlength (l)) = len)) (PreH7 : (problem_141_pre l )) (PreH8 : (ascii_range l )) (PreH9 : forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0))) (PreH10 : (alpha = 1)) (PreH11 : (suffix = 1)) (PreH12 : (is_alpha (Znth (0) (l) (0)) )) (PreH13 : (suffix_ok l )) (PreH14 : (0 <= i)) (PreH15 : (i <= len)) (PreH16 : (0 <= numdigit)) (PreH17 : (numdigit <= i)) (PreH18 : (0 <= numdot)) (PreH19 : (numdot <= i)) (PreH20 : (numdigit = (digit_count_upto (i) (l)))) (PreH21 : (numdot = (dot_count_upto (i) (l)))) ,
+  (CharArray.full file_name_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
   **  ((( &( "file_name" ) )) # Ptr  |-> file_name_pre)
   **  ((( &( "n" ) )) # Int  |-> len)
   **  ((( &( "alpha" ) )) # Int  |-> alpha)
@@ -2457,29 +1360,8 @@ forall (file_name_pre: Z) (len: Z) (l: (@list Z)) (numdot: Z) (numdigit: Z) (i: 
 .
 
 Definition p141_file_name_check_safety_wit_74 := 
-forall (file_name_pre: Z) (len: Z) (l: (@list Z)) (numdot: Z) (numdigit: Z) (i: Z) (c3: Z) (c2: Z) (c1: Z) (c0: Z) (w: Z) (suffix: Z) (alpha: Z) ,
-  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) = 46) ” 
-  &&  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) < 48) ” 
-  &&  “ (i < len) ” 
-  &&  “ (5 <= len) ” 
-  &&  “ (len < INT_MAX) ” 
-  &&  “ ((Zlength (l)) = len) ” 
-  &&  “ (problem_141_pre l ) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0)) ” 
-  &&  “ (alpha = 1) ” 
-  &&  “ (suffix = 1) ” 
-  &&  “ (is_alpha (Znth (0) (l) (0)) ) ” 
-  &&  “ (suffix_ok l ) ” 
-  &&  “ (0 <= i) ” 
-  &&  “ (i <= len) ” 
-  &&  “ (0 <= numdigit) ” 
-  &&  “ (numdigit <= i) ” 
-  &&  “ (0 <= numdot) ” 
-  &&  “ (numdot <= i) ” 
-  &&  “ (numdigit = (digit_count_upto (i) (l))) ” 
-  &&  “ (numdot = (dot_count_upto (i) (l))) ”
-  &&  (CharArray.full file_name_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
+forall (file_name_pre: Z) (len: Z) (l: (@list Z)) (numdot: Z) (numdigit: Z) (i: Z) (c3: Z) (c2: Z) (c1: Z) (c0: Z) (w: Z) (suffix: Z) (alpha: Z) (PreH1 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) = 46)) (PreH2 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) < 48)) (PreH3 : (i < len)) (PreH4 : (5 <= len)) (PreH5 : (len < INT_MAX)) (PreH6 : ((Zlength (l)) = len)) (PreH7 : (problem_141_pre l )) (PreH8 : (ascii_range l )) (PreH9 : forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0))) (PreH10 : (alpha = 1)) (PreH11 : (suffix = 1)) (PreH12 : (is_alpha (Znth (0) (l) (0)) )) (PreH13 : (suffix_ok l )) (PreH14 : (0 <= i)) (PreH15 : (i <= len)) (PreH16 : (0 <= numdigit)) (PreH17 : (numdigit <= i)) (PreH18 : (0 <= numdot)) (PreH19 : (numdot <= i)) (PreH20 : (numdigit = (digit_count_upto (i) (l)))) (PreH21 : (numdot = (dot_count_upto (i) (l)))) ,
+  (CharArray.full file_name_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
   **  ((( &( "file_name" ) )) # Ptr  |-> file_name_pre)
   **  ((( &( "n" ) )) # Int  |-> len)
   **  ((( &( "alpha" ) )) # Int  |-> alpha)
@@ -2498,113 +1380,8 @@ forall (file_name_pre: Z) (len: Z) (l: (@list Z)) (numdot: Z) (numdigit: Z) (i: 
 .
 
 Definition p141_file_name_check_safety_wit_75 := 
-forall (file_name_pre: Z) (len: Z) (l: (@list Z)) (numdot: Z) (numdigit: Z) (i: Z) (c3: Z) (c2: Z) (c1: Z) (c0: Z) (w: Z) (suffix: Z) (alpha: Z) ,
-  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) <> 46) ” 
-  &&  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) <= 57) ” 
-  &&  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) >= 48) ” 
-  &&  “ (i < len) ” 
-  &&  “ (5 <= len) ” 
-  &&  “ (len < INT_MAX) ” 
-  &&  “ ((Zlength (l)) = len) ” 
-  &&  “ (problem_141_pre l ) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0)) ” 
-  &&  “ (alpha = 1) ” 
-  &&  “ (suffix = 1) ” 
-  &&  “ (is_alpha (Znth (0) (l) (0)) ) ” 
-  &&  “ (suffix_ok l ) ” 
-  &&  “ (0 <= i) ” 
-  &&  “ (i <= len) ” 
-  &&  “ (0 <= numdigit) ” 
-  &&  “ (numdigit <= i) ” 
-  &&  “ (0 <= numdot) ” 
-  &&  “ (numdot <= i) ” 
-  &&  “ (numdigit = (digit_count_upto (i) (l))) ” 
-  &&  “ (numdot = (dot_count_upto (i) (l))) ”
-  &&  (CharArray.full file_name_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
-  **  ((( &( "file_name" ) )) # Ptr  |-> file_name_pre)
-  **  ((( &( "n" ) )) # Int  |-> len)
-  **  ((( &( "alpha" ) )) # Int  |-> alpha)
-  **  ((( &( "suffix" ) )) # Int  |-> suffix)
-  **  ((( &( "w" ) )) # Int  |-> w)
-  **  ((( &( "c0" ) )) # Int  |-> c0)
-  **  ((( &( "c1" ) )) # Int  |-> c1)
-  **  ((( &( "c2" ) )) # Int  |-> c2)
-  **  ((( &( "c3" ) )) # Int  |-> c3)
-  **  ((( &( "i" ) )) # Int  |-> i)
-  **  ((( &( "numdigit" ) )) # Int  |-> (numdigit + 1 ))
-  **  ((( &( "numdot" ) )) # Int  |-> numdot)
-|--
-  “ ((i + 1 ) <= INT_MAX) ” 
-  &&  “ ((INT_MIN) <= (i + 1 )) ”
-.
-
-Definition p141_file_name_check_safety_wit_76 := 
-forall (file_name_pre: Z) (len: Z) (l: (@list Z)) (numdot: Z) (numdigit: Z) (i: Z) (c3: Z) (c2: Z) (c1: Z) (c0: Z) (w: Z) (suffix: Z) (alpha: Z) ,
-  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) <> 46) ” 
-  &&  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) <= 57) ” 
-  &&  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) >= 48) ” 
-  &&  “ (i < len) ” 
-  &&  “ (5 <= len) ” 
-  &&  “ (len < INT_MAX) ” 
-  &&  “ ((Zlength (l)) = len) ” 
-  &&  “ (problem_141_pre l ) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0)) ” 
-  &&  “ (alpha = 1) ” 
-  &&  “ (suffix = 1) ” 
-  &&  “ (is_alpha (Znth (0) (l) (0)) ) ” 
-  &&  “ (suffix_ok l ) ” 
-  &&  “ (0 <= i) ” 
-  &&  “ (i <= len) ” 
-  &&  “ (0 <= numdigit) ” 
-  &&  “ (numdigit <= i) ” 
-  &&  “ (0 <= numdot) ” 
-  &&  “ (numdot <= i) ” 
-  &&  “ (numdigit = (digit_count_upto (i) (l))) ” 
-  &&  “ (numdot = (dot_count_upto (i) (l))) ”
-  &&  (CharArray.full file_name_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
-  **  ((( &( "file_name" ) )) # Ptr  |-> file_name_pre)
-  **  ((( &( "n" ) )) # Int  |-> len)
-  **  ((( &( "alpha" ) )) # Int  |-> alpha)
-  **  ((( &( "suffix" ) )) # Int  |-> suffix)
-  **  ((( &( "w" ) )) # Int  |-> w)
-  **  ((( &( "c0" ) )) # Int  |-> c0)
-  **  ((( &( "c1" ) )) # Int  |-> c1)
-  **  ((( &( "c2" ) )) # Int  |-> c2)
-  **  ((( &( "c3" ) )) # Int  |-> c3)
-  **  ((( &( "i" ) )) # Int  |-> i)
-  **  ((( &( "numdigit" ) )) # Int  |-> (numdigit + 1 ))
-  **  ((( &( "numdot" ) )) # Int  |-> numdot)
-|--
-  “ (1 <= INT_MAX) ” 
-  &&  “ ((INT_MIN) <= 1) ”
-.
-
-Definition p141_file_name_check_safety_wit_77 := 
-forall (file_name_pre: Z) (len: Z) (l: (@list Z)) (numdot: Z) (numdigit: Z) (i: Z) (c3: Z) (c2: Z) (c1: Z) (c0: Z) (w: Z) (suffix: Z) (alpha: Z) ,
-  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) <> 46) ” 
-  &&  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) < 48) ” 
-  &&  “ (i < len) ” 
-  &&  “ (5 <= len) ” 
-  &&  “ (len < INT_MAX) ” 
-  &&  “ ((Zlength (l)) = len) ” 
-  &&  “ (problem_141_pre l ) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0)) ” 
-  &&  “ (alpha = 1) ” 
-  &&  “ (suffix = 1) ” 
-  &&  “ (is_alpha (Znth (0) (l) (0)) ) ” 
-  &&  “ (suffix_ok l ) ” 
-  &&  “ (0 <= i) ” 
-  &&  “ (i <= len) ” 
-  &&  “ (0 <= numdigit) ” 
-  &&  “ (numdigit <= i) ” 
-  &&  “ (0 <= numdot) ” 
-  &&  “ (numdot <= i) ” 
-  &&  “ (numdigit = (digit_count_upto (i) (l))) ” 
-  &&  “ (numdot = (dot_count_upto (i) (l))) ”
-  &&  (CharArray.full file_name_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
+forall (file_name_pre: Z) (len: Z) (l: (@list Z)) (numdot: Z) (numdigit: Z) (i: Z) (c3: Z) (c2: Z) (c1: Z) (c0: Z) (w: Z) (suffix: Z) (alpha: Z) (PreH1 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) = 46)) (PreH2 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) < 48)) (PreH3 : (i < len)) (PreH4 : (5 <= len)) (PreH5 : (len < INT_MAX)) (PreH6 : ((Zlength (l)) = len)) (PreH7 : (problem_141_pre l )) (PreH8 : (ascii_range l )) (PreH9 : forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0))) (PreH10 : (alpha = 1)) (PreH11 : (suffix = 1)) (PreH12 : (is_alpha (Znth (0) (l) (0)) )) (PreH13 : (suffix_ok l )) (PreH14 : (0 <= i)) (PreH15 : (i <= len)) (PreH16 : (0 <= numdigit)) (PreH17 : (numdigit <= i)) (PreH18 : (0 <= numdot)) (PreH19 : (numdot <= i)) (PreH20 : (numdigit = (digit_count_upto (i) (l)))) (PreH21 : (numdot = (dot_count_upto (i) (l)))) ,
+  (CharArray.full file_name_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
   **  ((( &( "file_name" ) )) # Ptr  |-> file_name_pre)
   **  ((( &( "n" ) )) # Int  |-> len)
   **  ((( &( "alpha" ) )) # Int  |-> alpha)
@@ -2616,6 +1393,46 @@ forall (file_name_pre: Z) (len: Z) (l: (@list Z)) (numdot: Z) (numdigit: Z) (i: 
   **  ((( &( "c3" ) )) # Int  |-> c3)
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "numdigit" ) )) # Int  |-> numdigit)
+  **  ((( &( "numdot" ) )) # Int  |-> (numdot + 1 ))
+|--
+  “ ((i + 1 ) <= INT_MAX) ” 
+  &&  “ ((INT_MIN) <= (i + 1 )) ”
+.
+
+Definition p141_file_name_check_safety_wit_76 := 
+forall (file_name_pre: Z) (len: Z) (l: (@list Z)) (numdot: Z) (numdigit: Z) (i: Z) (c3: Z) (c2: Z) (c1: Z) (c0: Z) (w: Z) (suffix: Z) (alpha: Z) (PreH1 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) = 46)) (PreH2 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) < 48)) (PreH3 : (i < len)) (PreH4 : (5 <= len)) (PreH5 : (len < INT_MAX)) (PreH6 : ((Zlength (l)) = len)) (PreH7 : (problem_141_pre l )) (PreH8 : (ascii_range l )) (PreH9 : forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0))) (PreH10 : (alpha = 1)) (PreH11 : (suffix = 1)) (PreH12 : (is_alpha (Znth (0) (l) (0)) )) (PreH13 : (suffix_ok l )) (PreH14 : (0 <= i)) (PreH15 : (i <= len)) (PreH16 : (0 <= numdigit)) (PreH17 : (numdigit <= i)) (PreH18 : (0 <= numdot)) (PreH19 : (numdot <= i)) (PreH20 : (numdigit = (digit_count_upto (i) (l)))) (PreH21 : (numdot = (dot_count_upto (i) (l)))) ,
+  (CharArray.full file_name_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
+  **  ((( &( "file_name" ) )) # Ptr  |-> file_name_pre)
+  **  ((( &( "n" ) )) # Int  |-> len)
+  **  ((( &( "alpha" ) )) # Int  |-> alpha)
+  **  ((( &( "suffix" ) )) # Int  |-> suffix)
+  **  ((( &( "w" ) )) # Int  |-> w)
+  **  ((( &( "c0" ) )) # Int  |-> c0)
+  **  ((( &( "c1" ) )) # Int  |-> c1)
+  **  ((( &( "c2" ) )) # Int  |-> c2)
+  **  ((( &( "c3" ) )) # Int  |-> c3)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "numdigit" ) )) # Int  |-> numdigit)
+  **  ((( &( "numdot" ) )) # Int  |-> (numdot + 1 ))
+|--
+  “ (1 <= INT_MAX) ” 
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition p141_file_name_check_safety_wit_77 := 
+forall (file_name_pre: Z) (len: Z) (l: (@list Z)) (numdot: Z) (numdigit: Z) (i: Z) (c3: Z) (c2: Z) (c1: Z) (c0: Z) (w: Z) (suffix: Z) (alpha: Z) (PreH1 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <> 46)) (PreH2 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <= 57)) (PreH3 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) >= 48)) (PreH4 : (i < len)) (PreH5 : (5 <= len)) (PreH6 : (len < INT_MAX)) (PreH7 : ((Zlength (l)) = len)) (PreH8 : (problem_141_pre l )) (PreH9 : (ascii_range l )) (PreH10 : forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0))) (PreH11 : (alpha = 1)) (PreH12 : (suffix = 1)) (PreH13 : (is_alpha (Znth (0) (l) (0)) )) (PreH14 : (suffix_ok l )) (PreH15 : (0 <= i)) (PreH16 : (i <= len)) (PreH17 : (0 <= numdigit)) (PreH18 : (numdigit <= i)) (PreH19 : (0 <= numdot)) (PreH20 : (numdot <= i)) (PreH21 : (numdigit = (digit_count_upto (i) (l)))) (PreH22 : (numdot = (dot_count_upto (i) (l)))) ,
+  (CharArray.full file_name_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
+  **  ((( &( "file_name" ) )) # Ptr  |-> file_name_pre)
+  **  ((( &( "n" ) )) # Int  |-> len)
+  **  ((( &( "alpha" ) )) # Int  |-> alpha)
+  **  ((( &( "suffix" ) )) # Int  |-> suffix)
+  **  ((( &( "w" ) )) # Int  |-> w)
+  **  ((( &( "c0" ) )) # Int  |-> c0)
+  **  ((( &( "c1" ) )) # Int  |-> c1)
+  **  ((( &( "c2" ) )) # Int  |-> c2)
+  **  ((( &( "c3" ) )) # Int  |-> c3)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "numdigit" ) )) # Int  |-> (numdigit + 1 ))
   **  ((( &( "numdot" ) )) # Int  |-> numdot)
 |--
   “ ((i + 1 ) <= INT_MAX) ” 
@@ -2623,29 +1440,8 @@ forall (file_name_pre: Z) (len: Z) (l: (@list Z)) (numdot: Z) (numdigit: Z) (i: 
 .
 
 Definition p141_file_name_check_safety_wit_78 := 
-forall (file_name_pre: Z) (len: Z) (l: (@list Z)) (numdot: Z) (numdigit: Z) (i: Z) (c3: Z) (c2: Z) (c1: Z) (c0: Z) (w: Z) (suffix: Z) (alpha: Z) ,
-  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) <> 46) ” 
-  &&  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) < 48) ” 
-  &&  “ (i < len) ” 
-  &&  “ (5 <= len) ” 
-  &&  “ (len < INT_MAX) ” 
-  &&  “ ((Zlength (l)) = len) ” 
-  &&  “ (problem_141_pre l ) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0)) ” 
-  &&  “ (alpha = 1) ” 
-  &&  “ (suffix = 1) ” 
-  &&  “ (is_alpha (Znth (0) (l) (0)) ) ” 
-  &&  “ (suffix_ok l ) ” 
-  &&  “ (0 <= i) ” 
-  &&  “ (i <= len) ” 
-  &&  “ (0 <= numdigit) ” 
-  &&  “ (numdigit <= i) ” 
-  &&  “ (0 <= numdot) ” 
-  &&  “ (numdot <= i) ” 
-  &&  “ (numdigit = (digit_count_upto (i) (l))) ” 
-  &&  “ (numdot = (dot_count_upto (i) (l))) ”
-  &&  (CharArray.full file_name_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
+forall (file_name_pre: Z) (len: Z) (l: (@list Z)) (numdot: Z) (numdigit: Z) (i: Z) (c3: Z) (c2: Z) (c1: Z) (c0: Z) (w: Z) (suffix: Z) (alpha: Z) (PreH1 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <> 46)) (PreH2 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <= 57)) (PreH3 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) >= 48)) (PreH4 : (i < len)) (PreH5 : (5 <= len)) (PreH6 : (len < INT_MAX)) (PreH7 : ((Zlength (l)) = len)) (PreH8 : (problem_141_pre l )) (PreH9 : (ascii_range l )) (PreH10 : forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0))) (PreH11 : (alpha = 1)) (PreH12 : (suffix = 1)) (PreH13 : (is_alpha (Znth (0) (l) (0)) )) (PreH14 : (suffix_ok l )) (PreH15 : (0 <= i)) (PreH16 : (i <= len)) (PreH17 : (0 <= numdigit)) (PreH18 : (numdigit <= i)) (PreH19 : (0 <= numdot)) (PreH20 : (numdot <= i)) (PreH21 : (numdigit = (digit_count_upto (i) (l)))) (PreH22 : (numdot = (dot_count_upto (i) (l)))) ,
+  (CharArray.full file_name_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
   **  ((( &( "file_name" ) )) # Ptr  |-> file_name_pre)
   **  ((( &( "n" ) )) # Int  |-> len)
   **  ((( &( "alpha" ) )) # Int  |-> alpha)
@@ -2656,7 +1452,7 @@ forall (file_name_pre: Z) (len: Z) (l: (@list Z)) (numdot: Z) (numdigit: Z) (i: 
   **  ((( &( "c2" ) )) # Int  |-> c2)
   **  ((( &( "c3" ) )) # Int  |-> c3)
   **  ((( &( "i" ) )) # Int  |-> i)
-  **  ((( &( "numdigit" ) )) # Int  |-> numdigit)
+  **  ((( &( "numdigit" ) )) # Int  |-> (numdigit + 1 ))
   **  ((( &( "numdot" ) )) # Int  |-> numdot)
 |--
   “ (1 <= INT_MAX) ” 
@@ -2664,30 +1460,8 @@ forall (file_name_pre: Z) (len: Z) (l: (@list Z)) (numdot: Z) (numdigit: Z) (i: 
 .
 
 Definition p141_file_name_check_safety_wit_79 := 
-forall (file_name_pre: Z) (len: Z) (l: (@list Z)) (numdot: Z) (numdigit: Z) (i: Z) (c3: Z) (c2: Z) (c1: Z) (c0: Z) (w: Z) (suffix: Z) (alpha: Z) ,
-  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) <> 46) ” 
-  &&  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) > 57) ” 
-  &&  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) >= 48) ” 
-  &&  “ (i < len) ” 
-  &&  “ (5 <= len) ” 
-  &&  “ (len < INT_MAX) ” 
-  &&  “ ((Zlength (l)) = len) ” 
-  &&  “ (problem_141_pre l ) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0)) ” 
-  &&  “ (alpha = 1) ” 
-  &&  “ (suffix = 1) ” 
-  &&  “ (is_alpha (Znth (0) (l) (0)) ) ” 
-  &&  “ (suffix_ok l ) ” 
-  &&  “ (0 <= i) ” 
-  &&  “ (i <= len) ” 
-  &&  “ (0 <= numdigit) ” 
-  &&  “ (numdigit <= i) ” 
-  &&  “ (0 <= numdot) ” 
-  &&  “ (numdot <= i) ” 
-  &&  “ (numdigit = (digit_count_upto (i) (l))) ” 
-  &&  “ (numdot = (dot_count_upto (i) (l))) ”
-  &&  (CharArray.full file_name_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
+forall (file_name_pre: Z) (len: Z) (l: (@list Z)) (numdot: Z) (numdigit: Z) (i: Z) (c3: Z) (c2: Z) (c1: Z) (c0: Z) (w: Z) (suffix: Z) (alpha: Z) (PreH1 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <> 46)) (PreH2 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) < 48)) (PreH3 : (i < len)) (PreH4 : (5 <= len)) (PreH5 : (len < INT_MAX)) (PreH6 : ((Zlength (l)) = len)) (PreH7 : (problem_141_pre l )) (PreH8 : (ascii_range l )) (PreH9 : forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0))) (PreH10 : (alpha = 1)) (PreH11 : (suffix = 1)) (PreH12 : (is_alpha (Znth (0) (l) (0)) )) (PreH13 : (suffix_ok l )) (PreH14 : (0 <= i)) (PreH15 : (i <= len)) (PreH16 : (0 <= numdigit)) (PreH17 : (numdigit <= i)) (PreH18 : (0 <= numdot)) (PreH19 : (numdot <= i)) (PreH20 : (numdigit = (digit_count_upto (i) (l)))) (PreH21 : (numdot = (dot_count_upto (i) (l)))) ,
+  (CharArray.full file_name_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
   **  ((( &( "file_name" ) )) # Ptr  |-> file_name_pre)
   **  ((( &( "n" ) )) # Int  |-> len)
   **  ((( &( "alpha" ) )) # Int  |-> alpha)
@@ -2706,30 +1480,8 @@ forall (file_name_pre: Z) (len: Z) (l: (@list Z)) (numdot: Z) (numdigit: Z) (i: 
 .
 
 Definition p141_file_name_check_safety_wit_80 := 
-forall (file_name_pre: Z) (len: Z) (l: (@list Z)) (numdot: Z) (numdigit: Z) (i: Z) (c3: Z) (c2: Z) (c1: Z) (c0: Z) (w: Z) (suffix: Z) (alpha: Z) ,
-  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) <> 46) ” 
-  &&  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) > 57) ” 
-  &&  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) >= 48) ” 
-  &&  “ (i < len) ” 
-  &&  “ (5 <= len) ” 
-  &&  “ (len < INT_MAX) ” 
-  &&  “ ((Zlength (l)) = len) ” 
-  &&  “ (problem_141_pre l ) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0)) ” 
-  &&  “ (alpha = 1) ” 
-  &&  “ (suffix = 1) ” 
-  &&  “ (is_alpha (Znth (0) (l) (0)) ) ” 
-  &&  “ (suffix_ok l ) ” 
-  &&  “ (0 <= i) ” 
-  &&  “ (i <= len) ” 
-  &&  “ (0 <= numdigit) ” 
-  &&  “ (numdigit <= i) ” 
-  &&  “ (0 <= numdot) ” 
-  &&  “ (numdot <= i) ” 
-  &&  “ (numdigit = (digit_count_upto (i) (l))) ” 
-  &&  “ (numdot = (dot_count_upto (i) (l))) ”
-  &&  (CharArray.full file_name_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
+forall (file_name_pre: Z) (len: Z) (l: (@list Z)) (numdot: Z) (numdigit: Z) (i: Z) (c3: Z) (c2: Z) (c1: Z) (c0: Z) (w: Z) (suffix: Z) (alpha: Z) (PreH1 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <> 46)) (PreH2 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) < 48)) (PreH3 : (i < len)) (PreH4 : (5 <= len)) (PreH5 : (len < INT_MAX)) (PreH6 : ((Zlength (l)) = len)) (PreH7 : (problem_141_pre l )) (PreH8 : (ascii_range l )) (PreH9 : forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0))) (PreH10 : (alpha = 1)) (PreH11 : (suffix = 1)) (PreH12 : (is_alpha (Znth (0) (l) (0)) )) (PreH13 : (suffix_ok l )) (PreH14 : (0 <= i)) (PreH15 : (i <= len)) (PreH16 : (0 <= numdigit)) (PreH17 : (numdigit <= i)) (PreH18 : (0 <= numdot)) (PreH19 : (numdot <= i)) (PreH20 : (numdigit = (digit_count_upto (i) (l)))) (PreH21 : (numdot = (dot_count_upto (i) (l)))) ,
+  (CharArray.full file_name_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
   **  ((( &( "file_name" ) )) # Ptr  |-> file_name_pre)
   **  ((( &( "n" ) )) # Int  |-> len)
   **  ((( &( "alpha" ) )) # Int  |-> alpha)
@@ -2748,29 +1500,8 @@ forall (file_name_pre: Z) (len: Z) (l: (@list Z)) (numdot: Z) (numdigit: Z) (i: 
 .
 
 Definition p141_file_name_check_safety_wit_81 := 
-forall (file_name_pre: Z) (len: Z) (l: (@list Z)) (numdot: Z) (numdigit: Z) (i: Z) (c3: Z) (c2: Z) (c1: Z) (c0: Z) (w: Z) (suffix: Z) (alpha: Z) ,
-  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) = 46) ” 
-  &&  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) < 48) ” 
-  &&  “ (i < len) ” 
-  &&  “ (5 <= len) ” 
-  &&  “ (len < INT_MAX) ” 
-  &&  “ ((Zlength (l)) = len) ” 
-  &&  “ (problem_141_pre l ) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0)) ” 
-  &&  “ (alpha = 1) ” 
-  &&  “ (suffix = 1) ” 
-  &&  “ (is_alpha (Znth (0) (l) (0)) ) ” 
-  &&  “ (suffix_ok l ) ” 
-  &&  “ (0 <= i) ” 
-  &&  “ (i <= len) ” 
-  &&  “ (0 <= numdigit) ” 
-  &&  “ (numdigit <= i) ” 
-  &&  “ (0 <= numdot) ” 
-  &&  “ (numdot <= i) ” 
-  &&  “ (numdigit = (digit_count_upto (i) (l))) ” 
-  &&  “ (numdot = (dot_count_upto (i) (l))) ”
-  &&  (CharArray.full file_name_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
+forall (file_name_pre: Z) (len: Z) (l: (@list Z)) (numdot: Z) (numdigit: Z) (i: Z) (c3: Z) (c2: Z) (c1: Z) (c0: Z) (w: Z) (suffix: Z) (alpha: Z) (PreH1 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <> 46)) (PreH2 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) > 57)) (PreH3 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) >= 48)) (PreH4 : (i < len)) (PreH5 : (5 <= len)) (PreH6 : (len < INT_MAX)) (PreH7 : ((Zlength (l)) = len)) (PreH8 : (problem_141_pre l )) (PreH9 : (ascii_range l )) (PreH10 : forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0))) (PreH11 : (alpha = 1)) (PreH12 : (suffix = 1)) (PreH13 : (is_alpha (Znth (0) (l) (0)) )) (PreH14 : (suffix_ok l )) (PreH15 : (0 <= i)) (PreH16 : (i <= len)) (PreH17 : (0 <= numdigit)) (PreH18 : (numdigit <= i)) (PreH19 : (0 <= numdot)) (PreH20 : (numdot <= i)) (PreH21 : (numdigit = (digit_count_upto (i) (l)))) (PreH22 : (numdot = (dot_count_upto (i) (l)))) ,
+  (CharArray.full file_name_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
   **  ((( &( "file_name" ) )) # Ptr  |-> file_name_pre)
   **  ((( &( "n" ) )) # Int  |-> len)
   **  ((( &( "alpha" ) )) # Int  |-> alpha)
@@ -2782,36 +1513,15 @@ forall (file_name_pre: Z) (len: Z) (l: (@list Z)) (numdot: Z) (numdigit: Z) (i: 
   **  ((( &( "c3" ) )) # Int  |-> c3)
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "numdigit" ) )) # Int  |-> numdigit)
-  **  ((( &( "numdot" ) )) # Int  |-> (numdot + 1 ))
+  **  ((( &( "numdot" ) )) # Int  |-> numdot)
 |--
   “ ((i + 1 ) <= INT_MAX) ” 
   &&  “ ((INT_MIN) <= (i + 1 )) ”
 .
 
 Definition p141_file_name_check_safety_wit_82 := 
-forall (file_name_pre: Z) (len: Z) (l: (@list Z)) (numdot: Z) (numdigit: Z) (i: Z) (c3: Z) (c2: Z) (c1: Z) (c0: Z) (w: Z) (suffix: Z) (alpha: Z) ,
-  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) = 46) ” 
-  &&  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) < 48) ” 
-  &&  “ (i < len) ” 
-  &&  “ (5 <= len) ” 
-  &&  “ (len < INT_MAX) ” 
-  &&  “ ((Zlength (l)) = len) ” 
-  &&  “ (problem_141_pre l ) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0)) ” 
-  &&  “ (alpha = 1) ” 
-  &&  “ (suffix = 1) ” 
-  &&  “ (is_alpha (Znth (0) (l) (0)) ) ” 
-  &&  “ (suffix_ok l ) ” 
-  &&  “ (0 <= i) ” 
-  &&  “ (i <= len) ” 
-  &&  “ (0 <= numdigit) ” 
-  &&  “ (numdigit <= i) ” 
-  &&  “ (0 <= numdot) ” 
-  &&  “ (numdot <= i) ” 
-  &&  “ (numdigit = (digit_count_upto (i) (l))) ” 
-  &&  “ (numdot = (dot_count_upto (i) (l))) ”
-  &&  (CharArray.full file_name_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
+forall (file_name_pre: Z) (len: Z) (l: (@list Z)) (numdot: Z) (numdigit: Z) (i: Z) (c3: Z) (c2: Z) (c1: Z) (c0: Z) (w: Z) (suffix: Z) (alpha: Z) (PreH1 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <> 46)) (PreH2 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) > 57)) (PreH3 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) >= 48)) (PreH4 : (i < len)) (PreH5 : (5 <= len)) (PreH6 : (len < INT_MAX)) (PreH7 : ((Zlength (l)) = len)) (PreH8 : (problem_141_pre l )) (PreH9 : (ascii_range l )) (PreH10 : forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0))) (PreH11 : (alpha = 1)) (PreH12 : (suffix = 1)) (PreH13 : (is_alpha (Znth (0) (l) (0)) )) (PreH14 : (suffix_ok l )) (PreH15 : (0 <= i)) (PreH16 : (i <= len)) (PreH17 : (0 <= numdigit)) (PreH18 : (numdigit <= i)) (PreH19 : (0 <= numdot)) (PreH20 : (numdot <= i)) (PreH21 : (numdigit = (digit_count_upto (i) (l)))) (PreH22 : (numdot = (dot_count_upto (i) (l)))) ,
+  (CharArray.full file_name_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
   **  ((( &( "file_name" ) )) # Ptr  |-> file_name_pre)
   **  ((( &( "n" ) )) # Int  |-> len)
   **  ((( &( "alpha" ) )) # Int  |-> alpha)
@@ -2823,34 +1533,15 @@ forall (file_name_pre: Z) (len: Z) (l: (@list Z)) (numdot: Z) (numdigit: Z) (i: 
   **  ((( &( "c3" ) )) # Int  |-> c3)
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "numdigit" ) )) # Int  |-> numdigit)
-  **  ((( &( "numdot" ) )) # Int  |-> (numdot + 1 ))
+  **  ((( &( "numdot" ) )) # Int  |-> numdot)
 |--
   “ (1 <= INT_MAX) ” 
   &&  “ ((INT_MIN) <= 1) ”
 .
 
 Definition p141_file_name_check_safety_wit_83 := 
-forall (file_name_pre: Z) (len: Z) (l: (@list Z)) (numdot: Z) (numdigit: Z) (i: Z) (c3: Z) (c2: Z) (c1: Z) (c0: Z) (w: Z) (suffix: Z) (alpha: Z) ,
-  “ (i >= len) ” 
-  &&  “ (5 <= len) ” 
-  &&  “ (len < INT_MAX) ” 
-  &&  “ ((Zlength (l)) = len) ” 
-  &&  “ (problem_141_pre l ) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0)) ” 
-  &&  “ (alpha = 1) ” 
-  &&  “ (suffix = 1) ” 
-  &&  “ (is_alpha (Znth (0) (l) (0)) ) ” 
-  &&  “ (suffix_ok l ) ” 
-  &&  “ (0 <= i) ” 
-  &&  “ (i <= len) ” 
-  &&  “ (0 <= numdigit) ” 
-  &&  “ (numdigit <= i) ” 
-  &&  “ (0 <= numdot) ” 
-  &&  “ (numdot <= i) ” 
-  &&  “ (numdigit = (digit_count_upto (i) (l))) ” 
-  &&  “ (numdot = (dot_count_upto (i) (l))) ”
-  &&  ((( &( "file_name" ) )) # Ptr  |-> file_name_pre)
+forall (file_name_pre: Z) (len: Z) (l: (@list Z)) (numdot: Z) (numdigit: Z) (i: Z) (c3: Z) (c2: Z) (c1: Z) (c0: Z) (w: Z) (suffix: Z) (alpha: Z) (PreH1 : (i >= len)) (PreH2 : (5 <= len)) (PreH3 : (len < INT_MAX)) (PreH4 : ((Zlength (l)) = len)) (PreH5 : (problem_141_pre l )) (PreH6 : (ascii_range l )) (PreH7 : forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0))) (PreH8 : (alpha = 1)) (PreH9 : (suffix = 1)) (PreH10 : (is_alpha (Znth (0) (l) (0)) )) (PreH11 : (suffix_ok l )) (PreH12 : (0 <= i)) (PreH13 : (i <= len)) (PreH14 : (0 <= numdigit)) (PreH15 : (numdigit <= i)) (PreH16 : (0 <= numdot)) (PreH17 : (numdot <= i)) (PreH18 : (numdigit = (digit_count_upto (i) (l)))) (PreH19 : (numdot = (dot_count_upto (i) (l)))) ,
+  ((( &( "file_name" ) )) # Ptr  |-> file_name_pre)
   **  ((( &( "n" ) )) # Int  |-> len)
   **  ((( &( "alpha" ) )) # Int  |-> alpha)
   **  ((( &( "suffix" ) )) # Int  |-> suffix)
@@ -2862,35 +1553,15 @@ forall (file_name_pre: Z) (len: Z) (l: (@list Z)) (numdot: Z) (numdigit: Z) (i: 
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "numdigit" ) )) # Int  |-> numdigit)
   **  ((( &( "numdot" ) )) # Int  |-> numdot)
-  **  (CharArray.full file_name_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
+  **  (CharArray.full file_name_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
 |--
   “ (3 <= INT_MAX) ” 
   &&  “ ((INT_MIN) <= 3) ”
 .
 
 Definition p141_file_name_check_safety_wit_84 := 
-forall (file_name_pre: Z) (len: Z) (l: (@list Z)) (numdot: Z) (numdigit: Z) (i: Z) (c3: Z) (c2: Z) (c1: Z) (c0: Z) (w: Z) (suffix: Z) (alpha: Z) ,
-  “ (numdigit > 3) ” 
-  &&  “ (i >= len) ” 
-  &&  “ (5 <= len) ” 
-  &&  “ (len < INT_MAX) ” 
-  &&  “ ((Zlength (l)) = len) ” 
-  &&  “ (problem_141_pre l ) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0)) ” 
-  &&  “ (alpha = 1) ” 
-  &&  “ (suffix = 1) ” 
-  &&  “ (is_alpha (Znth (0) (l) (0)) ) ” 
-  &&  “ (suffix_ok l ) ” 
-  &&  “ (0 <= i) ” 
-  &&  “ (i <= len) ” 
-  &&  “ (0 <= numdigit) ” 
-  &&  “ (numdigit <= i) ” 
-  &&  “ (0 <= numdot) ” 
-  &&  “ (numdot <= i) ” 
-  &&  “ (numdigit = (digit_count_upto (i) (l))) ” 
-  &&  “ (numdot = (dot_count_upto (i) (l))) ”
-  &&  ((( &( "file_name" ) )) # Ptr  |-> file_name_pre)
+forall (file_name_pre: Z) (len: Z) (l: (@list Z)) (numdot: Z) (numdigit: Z) (i: Z) (c3: Z) (c2: Z) (c1: Z) (c0: Z) (w: Z) (suffix: Z) (alpha: Z) (PreH1 : (numdigit > 3)) (PreH2 : (i >= len)) (PreH3 : (5 <= len)) (PreH4 : (len < INT_MAX)) (PreH5 : ((Zlength (l)) = len)) (PreH6 : (problem_141_pre l )) (PreH7 : (ascii_range l )) (PreH8 : forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0))) (PreH9 : (alpha = 1)) (PreH10 : (suffix = 1)) (PreH11 : (is_alpha (Znth (0) (l) (0)) )) (PreH12 : (suffix_ok l )) (PreH13 : (0 <= i)) (PreH14 : (i <= len)) (PreH15 : (0 <= numdigit)) (PreH16 : (numdigit <= i)) (PreH17 : (0 <= numdot)) (PreH18 : (numdot <= i)) (PreH19 : (numdigit = (digit_count_upto (i) (l)))) (PreH20 : (numdot = (dot_count_upto (i) (l)))) ,
+  ((( &( "file_name" ) )) # Ptr  |-> file_name_pre)
   **  ((( &( "n" ) )) # Int  |-> len)
   **  ((( &( "alpha" ) )) # Int  |-> alpha)
   **  ((( &( "suffix" ) )) # Int  |-> suffix)
@@ -2902,35 +1573,15 @@ forall (file_name_pre: Z) (len: Z) (l: (@list Z)) (numdot: Z) (numdigit: Z) (i: 
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "numdigit" ) )) # Int  |-> numdigit)
   **  ((( &( "numdot" ) )) # Int  |-> numdot)
-  **  (CharArray.full file_name_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
+  **  (CharArray.full file_name_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
 |--
   “ (0 <= INT_MAX) ” 
   &&  “ ((INT_MIN) <= 0) ”
 .
 
 Definition p141_file_name_check_safety_wit_85 := 
-forall (file_name_pre: Z) (len: Z) (l: (@list Z)) (numdot: Z) (numdigit: Z) (i: Z) (c3: Z) (c2: Z) (c1: Z) (c0: Z) (w: Z) (suffix: Z) (alpha: Z) ,
-  “ (numdigit <= 3) ” 
-  &&  “ (i >= len) ” 
-  &&  “ (5 <= len) ” 
-  &&  “ (len < INT_MAX) ” 
-  &&  “ ((Zlength (l)) = len) ” 
-  &&  “ (problem_141_pre l ) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0)) ” 
-  &&  “ (alpha = 1) ” 
-  &&  “ (suffix = 1) ” 
-  &&  “ (is_alpha (Znth (0) (l) (0)) ) ” 
-  &&  “ (suffix_ok l ) ” 
-  &&  “ (0 <= i) ” 
-  &&  “ (i <= len) ” 
-  &&  “ (0 <= numdigit) ” 
-  &&  “ (numdigit <= i) ” 
-  &&  “ (0 <= numdot) ” 
-  &&  “ (numdot <= i) ” 
-  &&  “ (numdigit = (digit_count_upto (i) (l))) ” 
-  &&  “ (numdot = (dot_count_upto (i) (l))) ”
-  &&  ((( &( "file_name" ) )) # Ptr  |-> file_name_pre)
+forall (file_name_pre: Z) (len: Z) (l: (@list Z)) (numdot: Z) (numdigit: Z) (i: Z) (c3: Z) (c2: Z) (c1: Z) (c0: Z) (w: Z) (suffix: Z) (alpha: Z) (PreH1 : (numdigit <= 3)) (PreH2 : (i >= len)) (PreH3 : (5 <= len)) (PreH4 : (len < INT_MAX)) (PreH5 : ((Zlength (l)) = len)) (PreH6 : (problem_141_pre l )) (PreH7 : (ascii_range l )) (PreH8 : forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0))) (PreH9 : (alpha = 1)) (PreH10 : (suffix = 1)) (PreH11 : (is_alpha (Znth (0) (l) (0)) )) (PreH12 : (suffix_ok l )) (PreH13 : (0 <= i)) (PreH14 : (i <= len)) (PreH15 : (0 <= numdigit)) (PreH16 : (numdigit <= i)) (PreH17 : (0 <= numdot)) (PreH18 : (numdot <= i)) (PreH19 : (numdigit = (digit_count_upto (i) (l)))) (PreH20 : (numdot = (dot_count_upto (i) (l)))) ,
+  ((( &( "file_name" ) )) # Ptr  |-> file_name_pre)
   **  ((( &( "n" ) )) # Int  |-> len)
   **  ((( &( "alpha" ) )) # Int  |-> alpha)
   **  ((( &( "suffix" ) )) # Int  |-> suffix)
@@ -2942,36 +1593,15 @@ forall (file_name_pre: Z) (len: Z) (l: (@list Z)) (numdot: Z) (numdigit: Z) (i: 
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "numdigit" ) )) # Int  |-> numdigit)
   **  ((( &( "numdot" ) )) # Int  |-> numdot)
-  **  (CharArray.full file_name_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
+  **  (CharArray.full file_name_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
 |--
   “ (1 <= INT_MAX) ” 
   &&  “ ((INT_MIN) <= 1) ”
 .
 
 Definition p141_file_name_check_safety_wit_86 := 
-forall (file_name_pre: Z) (len: Z) (l: (@list Z)) (numdot: Z) (numdigit: Z) (i: Z) (c3: Z) (c2: Z) (c1: Z) (c0: Z) (w: Z) (suffix: Z) (alpha: Z) ,
-  “ (numdot <> 1) ” 
-  &&  “ (numdigit <= 3) ” 
-  &&  “ (i >= len) ” 
-  &&  “ (5 <= len) ” 
-  &&  “ (len < INT_MAX) ” 
-  &&  “ ((Zlength (l)) = len) ” 
-  &&  “ (problem_141_pre l ) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0)) ” 
-  &&  “ (alpha = 1) ” 
-  &&  “ (suffix = 1) ” 
-  &&  “ (is_alpha (Znth (0) (l) (0)) ) ” 
-  &&  “ (suffix_ok l ) ” 
-  &&  “ (0 <= i) ” 
-  &&  “ (i <= len) ” 
-  &&  “ (0 <= numdigit) ” 
-  &&  “ (numdigit <= i) ” 
-  &&  “ (0 <= numdot) ” 
-  &&  “ (numdot <= i) ” 
-  &&  “ (numdigit = (digit_count_upto (i) (l))) ” 
-  &&  “ (numdot = (dot_count_upto (i) (l))) ”
-  &&  ((( &( "file_name" ) )) # Ptr  |-> file_name_pre)
+forall (file_name_pre: Z) (len: Z) (l: (@list Z)) (numdot: Z) (numdigit: Z) (i: Z) (c3: Z) (c2: Z) (c1: Z) (c0: Z) (w: Z) (suffix: Z) (alpha: Z) (PreH1 : (numdot <> 1)) (PreH2 : (numdigit <= 3)) (PreH3 : (i >= len)) (PreH4 : (5 <= len)) (PreH5 : (len < INT_MAX)) (PreH6 : ((Zlength (l)) = len)) (PreH7 : (problem_141_pre l )) (PreH8 : (ascii_range l )) (PreH9 : forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0))) (PreH10 : (alpha = 1)) (PreH11 : (suffix = 1)) (PreH12 : (is_alpha (Znth (0) (l) (0)) )) (PreH13 : (suffix_ok l )) (PreH14 : (0 <= i)) (PreH15 : (i <= len)) (PreH16 : (0 <= numdigit)) (PreH17 : (numdigit <= i)) (PreH18 : (0 <= numdot)) (PreH19 : (numdot <= i)) (PreH20 : (numdigit = (digit_count_upto (i) (l)))) (PreH21 : (numdot = (dot_count_upto (i) (l)))) ,
+  ((( &( "file_name" ) )) # Ptr  |-> file_name_pre)
   **  ((( &( "n" ) )) # Int  |-> len)
   **  ((( &( "alpha" ) )) # Int  |-> alpha)
   **  ((( &( "suffix" ) )) # Int  |-> suffix)
@@ -2983,24 +1613,15 @@ forall (file_name_pre: Z) (len: Z) (l: (@list Z)) (numdot: Z) (numdigit: Z) (i: 
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "numdigit" ) )) # Int  |-> numdigit)
   **  ((( &( "numdot" ) )) # Int  |-> numdot)
-  **  (CharArray.full file_name_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
+  **  (CharArray.full file_name_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
 |--
   “ (0 <= INT_MAX) ” 
   &&  “ ((INT_MIN) <= 0) ”
 .
 
 Definition p141_file_name_check_safety_wit_87 := 
-forall (file_name_pre: Z) (len: Z) (l: (@list Z)) (numdigit: Z) (numdot: Z) (i: Z) (alpha: Z) (suffix: Z) (w: Z) (c0: Z) (c1: Z) (c2: Z) (c3: Z) ,
-  “ (5 <= len) ” 
-  &&  “ (len < INT_MAX) ” 
-  &&  “ ((Zlength (l)) = len) ” 
-  &&  “ (problem_141_pre l ) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0)) ” 
-  &&  “ (alpha = 1) ” 
-  &&  “ (suffix = 1) ” 
-  &&  “ (file_name_checks l ) ”
-  &&  ((( &( "file_name" ) )) # Ptr  |-> file_name_pre)
+forall (file_name_pre: Z) (len: Z) (l: (@list Z)) (numdigit: Z) (numdot: Z) (i: Z) (alpha: Z) (suffix: Z) (w: Z) (c0: Z) (c1: Z) (c2: Z) (c3: Z) (PreH1 : (5 <= len)) (PreH2 : (len < INT_MAX)) (PreH3 : ((Zlength (l)) = len)) (PreH4 : (problem_141_pre l )) (PreH5 : (ascii_range l )) (PreH6 : forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0))) (PreH7 : (alpha = 1)) (PreH8 : (suffix = 1)) (PreH9 : (file_name_checks l )) ,
+  ((( &( "file_name" ) )) # Ptr  |-> file_name_pre)
   **  ((( &( "n" ) )) # Int  |-> len)
   **  ((( &( "numdigit" ) )) # Int  |-> numdigit)
   **  ((( &( "numdot" ) )) # Int  |-> numdot)
@@ -3012,44 +1633,19 @@ forall (file_name_pre: Z) (len: Z) (l: (@list Z)) (numdigit: Z) (numdot: Z) (i: 
   **  ((( &( "c1" ) )) # Int  |-> c1)
   **  ((( &( "c2" ) )) # Int  |-> c2)
   **  ((( &( "c3" ) )) # Int  |-> c3)
-  **  (CharArray.full file_name_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
+  **  (CharArray.full file_name_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
 |--
   “ (1 <= INT_MAX) ” 
   &&  “ ((INT_MIN) <= 1) ”
 .
 
 Definition p141_file_name_check_entail_wit_1_1 := 
-forall (file_name_pre: Z) (len: Z) (l: (@list Z)) (retval: Z) ,
-  “ ((Znth 0 (app (l) ((cons (0) (nil)))) 0) <= 90) ” 
-  &&  “ ((Znth 0 (app (l) ((cons (0) (nil)))) 0) >= 65) ” 
-  &&  “ (retval >= 5) ” 
-  &&  “ (retval = len) ” 
-  &&  “ forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < len)) -> ((Znth (k_2) (l) (0)) <> 0)) ” 
-  &&  “ (0 <= len) ” 
-  &&  “ (len < INT_MAX) ” 
-  &&  “ ((Zlength (l)) = len) ” 
-  &&  “ (problem_141_pre l ) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ forall (k_3: Z) , (((0 <= k_3) /\ (k_3 < len)) -> ((Znth (k_3) (l) (0)) <> 0)) ”
-  &&  (CharArray.full file_name_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
+(
+forall (file_name_pre: Z) (len: Z) (l: (@list Z)) (retval: Z) (PreH1 : ((Znth 0 (app (l) ((cons (0) ((@nil Z))))) 0) <= 90)) (PreH2 : ((Znth 0 (app (l) ((cons (0) ((@nil Z))))) 0) >= 65)) (PreH3 : (retval >= 5)) (PreH4 : (retval = len)) (PreH5 : forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < len)) -> ((Znth (k_2) (l) (0)) <> 0))) (PreH6 : (0 <= len)) (PreH7 : (len < INT_MAX)) (PreH8 : ((Zlength (l)) = len)) (PreH9 : (problem_141_pre l )) (PreH10 : (ascii_range l )) (PreH11 : forall (k_3: Z) , (((0 <= k_3) /\ (k_3 < len)) -> ((Znth (k_3) (l) (0)) <> 0))) ,
+  (CharArray.full file_name_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
   **  ((( &( "n" ) )) # Int  |-> retval)
 |--
-  (“ (5 <= len) ” 
-  &&  “ (len < INT_MAX) ” 
-  &&  “ ((Zlength (l)) = len) ” 
-  &&  “ (problem_141_pre l ) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0)) ” 
-  &&  “ (0 = 0) ” 
-  &&  “ (0 = 0) ” 
-  &&  “ (0 = 0) ” 
-  &&  “ (0 = 0) ” 
-  &&  “ (1 = 0) ” 
-  &&  “ ~((is_alpha (Znth (0) (l) (0)) )) ”
-  &&  ((( &( "n" ) )) # Int  |-> len)
-  **  (CharArray.full file_name_pre (len + 1 ) (app (l) ((cons (0) (nil)))) ))
-  ||
-  (“ (5 <= len) ” 
+  “ (5 <= len) ” 
   &&  “ (len < INT_MAX) ” 
   &&  “ ((Zlength (l)) = len) ” 
   &&  “ (problem_141_pre l ) ” 
@@ -3062,43 +1658,34 @@ forall (file_name_pre: Z) (len: Z) (l: (@list Z)) (retval: Z) ,
   &&  “ (1 = 1) ” 
   &&  “ (is_alpha (Znth (0) (l) (0)) ) ”
   &&  ((( &( "n" ) )) # Int  |-> len)
-  **  (CharArray.full file_name_pre (len + 1 ) (app (l) ((cons (0) (nil)))) ))
+  **  (CharArray.full file_name_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
+) \/
+(
+forall (len: Z) (l: (@list Z)) (retval: Z) (PreH1 : ((Znth 0 (app (l) ((cons (0) ((@nil Z))))) 0) <= 90)) (PreH2 : ((Znth 0 (app (l) ((cons (0) ((@nil Z))))) 0) >= 65)) (PreH3 : (retval >= 5)) (PreH4 : (retval = len)) (PreH5 : forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < len)) -> ((Znth (k_2) (l) (0)) <> 0))) (PreH6 : (0 <= len)) (PreH7 : (len < INT_MAX)) (PreH8 : ((Zlength (l)) = len)) (PreH9 : (problem_141_pre l )) (PreH10 : (ascii_range l )) (PreH11 : forall (k_3: Z) , (((0 <= k_3) /\ (k_3 < len)) -> ((Znth (k_3) (l) (0)) <> 0))) ,
+  TT && emp 
+|--
+  “ (is_alpha (Znth (0) (l) (0)) ) ” 
+  &&  “ forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0)) ”
+  &&  emp
+).
+
+Definition p141_file_name_check_entail_wit_1_1_split_goal_1 := 
+forall (len: Z) (l: (@list Z)) (retval: Z) (PreH1 : ((Znth 0 (app (l) ((cons (0) ((@nil Z))))) 0) <= 90)) (PreH2 : ((Znth 0 (app (l) ((cons (0) ((@nil Z))))) 0) >= 65)) (PreH3 : (retval >= 5)) (PreH4 : (retval = len)) (PreH5 : forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < len)) -> ((Znth (k_2) (l) (0)) <> 0))) (PreH6 : (0 <= len)) (PreH7 : (len < INT_MAX)) (PreH8 : ((Zlength (l)) = len)) (PreH9 : (problem_141_pre l )) (PreH10 : (ascii_range l )) (PreH11 : forall (k_3: Z) , (((0 <= k_3) /\ (k_3 < len)) -> ((Znth (k_3) (l) (0)) <> 0))) ,
+  (is_alpha (Znth (0) (l) (0)) )
+.
+
+Definition p141_file_name_check_entail_wit_1_1_split_goal_2 := 
+forall (len: Z) (l: (@list Z)) (retval: Z) (PreH1 : ((Znth 0 (app (l) ((cons (0) ((@nil Z))))) 0) <= 90)) (PreH2 : ((Znth 0 (app (l) ((cons (0) ((@nil Z))))) 0) >= 65)) (PreH3 : (retval >= 5)) (PreH4 : (retval = len)) (PreH5 : forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < len)) -> ((Znth (k_2) (l) (0)) <> 0))) (PreH6 : (0 <= len)) (PreH7 : (len < INT_MAX)) (PreH8 : ((Zlength (l)) = len)) (PreH9 : (problem_141_pre l )) (PreH10 : (ascii_range l )) (PreH11 : forall (k_3: Z) , (((0 <= k_3) /\ (k_3 < len)) -> ((Znth (k_3) (l) (0)) <> 0))) ,
+  forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0))
 .
 
 Definition p141_file_name_check_entail_wit_1_2 := 
-forall (file_name_pre: Z) (len: Z) (l: (@list Z)) (retval: Z) ,
-  “ ((Znth 0 (app (l) ((cons (0) (nil)))) 0) <= 122) ” 
-  &&  “ ((Znth 0 (app (l) ((cons (0) (nil)))) 0) >= 97) ” 
-  &&  “ ((Znth 0 (app (l) ((cons (0) (nil)))) 0) > 90) ” 
-  &&  “ ((Znth 0 (app (l) ((cons (0) (nil)))) 0) >= 65) ” 
-  &&  “ (retval >= 5) ” 
-  &&  “ (retval = len) ” 
-  &&  “ forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < len)) -> ((Znth (k_2) (l) (0)) <> 0)) ” 
-  &&  “ (0 <= len) ” 
-  &&  “ (len < INT_MAX) ” 
-  &&  “ ((Zlength (l)) = len) ” 
-  &&  “ (problem_141_pre l ) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ forall (k_3: Z) , (((0 <= k_3) /\ (k_3 < len)) -> ((Znth (k_3) (l) (0)) <> 0)) ”
-  &&  (CharArray.full file_name_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
+(
+forall (file_name_pre: Z) (len: Z) (l: (@list Z)) (retval: Z) (PreH1 : ((Znth 0 (app (l) ((cons (0) ((@nil Z))))) 0) <= 122)) (PreH2 : ((Znth 0 (app (l) ((cons (0) ((@nil Z))))) 0) >= 97)) (PreH3 : ((Znth 0 (app (l) ((cons (0) ((@nil Z))))) 0) > 90)) (PreH4 : ((Znth 0 (app (l) ((cons (0) ((@nil Z))))) 0) >= 65)) (PreH5 : (retval >= 5)) (PreH6 : (retval = len)) (PreH7 : forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < len)) -> ((Znth (k_2) (l) (0)) <> 0))) (PreH8 : (0 <= len)) (PreH9 : (len < INT_MAX)) (PreH10 : ((Zlength (l)) = len)) (PreH11 : (problem_141_pre l )) (PreH12 : (ascii_range l )) (PreH13 : forall (k_3: Z) , (((0 <= k_3) /\ (k_3 < len)) -> ((Znth (k_3) (l) (0)) <> 0))) ,
+  (CharArray.full file_name_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
   **  ((( &( "n" ) )) # Int  |-> retval)
 |--
-  (“ (5 <= len) ” 
-  &&  “ (len < INT_MAX) ” 
-  &&  “ ((Zlength (l)) = len) ” 
-  &&  “ (problem_141_pre l ) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0)) ” 
-  &&  “ (0 = 0) ” 
-  &&  “ (0 = 0) ” 
-  &&  “ (0 = 0) ” 
-  &&  “ (0 = 0) ” 
-  &&  “ (1 = 0) ” 
-  &&  “ ~((is_alpha (Znth (0) (l) (0)) )) ”
-  &&  ((( &( "n" ) )) # Int  |-> len)
-  **  (CharArray.full file_name_pre (len + 1 ) (app (l) ((cons (0) (nil)))) ))
-  ||
-  (“ (5 <= len) ” 
+  “ (5 <= len) ” 
   &&  “ (len < INT_MAX) ” 
   &&  “ ((Zlength (l)) = len) ” 
   &&  “ (problem_141_pre l ) ” 
@@ -3111,28 +1698,34 @@ forall (file_name_pre: Z) (len: Z) (l: (@list Z)) (retval: Z) ,
   &&  “ (1 = 1) ” 
   &&  “ (is_alpha (Znth (0) (l) (0)) ) ”
   &&  ((( &( "n" ) )) # Int  |-> len)
-  **  (CharArray.full file_name_pre (len + 1 ) (app (l) ((cons (0) (nil)))) ))
+  **  (CharArray.full file_name_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
+) \/
+(
+forall (len: Z) (l: (@list Z)) (retval: Z) (PreH1 : ((Znth 0 (app (l) ((cons (0) ((@nil Z))))) 0) <= 122)) (PreH2 : ((Znth 0 (app (l) ((cons (0) ((@nil Z))))) 0) >= 97)) (PreH3 : ((Znth 0 (app (l) ((cons (0) ((@nil Z))))) 0) > 90)) (PreH4 : ((Znth 0 (app (l) ((cons (0) ((@nil Z))))) 0) >= 65)) (PreH5 : (retval >= 5)) (PreH6 : (retval = len)) (PreH7 : forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < len)) -> ((Znth (k_2) (l) (0)) <> 0))) (PreH8 : (0 <= len)) (PreH9 : (len < INT_MAX)) (PreH10 : ((Zlength (l)) = len)) (PreH11 : (problem_141_pre l )) (PreH12 : (ascii_range l )) (PreH13 : forall (k_3: Z) , (((0 <= k_3) /\ (k_3 < len)) -> ((Znth (k_3) (l) (0)) <> 0))) ,
+  TT && emp 
+|--
+  “ (is_alpha (Znth (0) (l) (0)) ) ” 
+  &&  “ forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0)) ”
+  &&  emp
+).
+
+Definition p141_file_name_check_entail_wit_1_2_split_goal_1 := 
+forall (len: Z) (l: (@list Z)) (retval: Z) (PreH1 : ((Znth 0 (app (l) ((cons (0) ((@nil Z))))) 0) <= 122)) (PreH2 : ((Znth 0 (app (l) ((cons (0) ((@nil Z))))) 0) >= 97)) (PreH3 : ((Znth 0 (app (l) ((cons (0) ((@nil Z))))) 0) > 90)) (PreH4 : ((Znth 0 (app (l) ((cons (0) ((@nil Z))))) 0) >= 65)) (PreH5 : (retval >= 5)) (PreH6 : (retval = len)) (PreH7 : forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < len)) -> ((Znth (k_2) (l) (0)) <> 0))) (PreH8 : (0 <= len)) (PreH9 : (len < INT_MAX)) (PreH10 : ((Zlength (l)) = len)) (PreH11 : (problem_141_pre l )) (PreH12 : (ascii_range l )) (PreH13 : forall (k_3: Z) , (((0 <= k_3) /\ (k_3 < len)) -> ((Znth (k_3) (l) (0)) <> 0))) ,
+  (is_alpha (Znth (0) (l) (0)) )
+.
+
+Definition p141_file_name_check_entail_wit_1_2_split_goal_2 := 
+forall (len: Z) (l: (@list Z)) (retval: Z) (PreH1 : ((Znth 0 (app (l) ((cons (0) ((@nil Z))))) 0) <= 122)) (PreH2 : ((Znth 0 (app (l) ((cons (0) ((@nil Z))))) 0) >= 97)) (PreH3 : ((Znth 0 (app (l) ((cons (0) ((@nil Z))))) 0) > 90)) (PreH4 : ((Znth 0 (app (l) ((cons (0) ((@nil Z))))) 0) >= 65)) (PreH5 : (retval >= 5)) (PreH6 : (retval = len)) (PreH7 : forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < len)) -> ((Znth (k_2) (l) (0)) <> 0))) (PreH8 : (0 <= len)) (PreH9 : (len < INT_MAX)) (PreH10 : ((Zlength (l)) = len)) (PreH11 : (problem_141_pre l )) (PreH12 : (ascii_range l )) (PreH13 : forall (k_3: Z) , (((0 <= k_3) /\ (k_3 < len)) -> ((Znth (k_3) (l) (0)) <> 0))) ,
+  forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0))
 .
 
 Definition p141_file_name_check_entail_wit_1_3 := 
-forall (file_name_pre: Z) (len: Z) (l: (@list Z)) (retval: Z) ,
-  “ ((Znth 0 (app (l) ((cons (0) (nil)))) 0) > 122) ” 
-  &&  “ ((Znth 0 (app (l) ((cons (0) (nil)))) 0) >= 97) ” 
-  &&  “ ((Znth 0 (app (l) ((cons (0) (nil)))) 0) > 90) ” 
-  &&  “ ((Znth 0 (app (l) ((cons (0) (nil)))) 0) >= 65) ” 
-  &&  “ (retval >= 5) ” 
-  &&  “ (retval = len) ” 
-  &&  “ forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < len)) -> ((Znth (k_2) (l) (0)) <> 0)) ” 
-  &&  “ (0 <= len) ” 
-  &&  “ (len < INT_MAX) ” 
-  &&  “ ((Zlength (l)) = len) ” 
-  &&  “ (problem_141_pre l ) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ forall (k_3: Z) , (((0 <= k_3) /\ (k_3 < len)) -> ((Znth (k_3) (l) (0)) <> 0)) ”
-  &&  (CharArray.full file_name_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
+(
+forall (file_name_pre: Z) (len: Z) (l: (@list Z)) (retval: Z) (PreH1 : ((Znth 0 (app (l) ((cons (0) ((@nil Z))))) 0) > 122)) (PreH2 : ((Znth 0 (app (l) ((cons (0) ((@nil Z))))) 0) >= 97)) (PreH3 : ((Znth 0 (app (l) ((cons (0) ((@nil Z))))) 0) > 90)) (PreH4 : ((Znth 0 (app (l) ((cons (0) ((@nil Z))))) 0) >= 65)) (PreH5 : (retval >= 5)) (PreH6 : (retval = len)) (PreH7 : forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < len)) -> ((Znth (k_2) (l) (0)) <> 0))) (PreH8 : (0 <= len)) (PreH9 : (len < INT_MAX)) (PreH10 : ((Zlength (l)) = len)) (PreH11 : (problem_141_pre l )) (PreH12 : (ascii_range l )) (PreH13 : forall (k_3: Z) , (((0 <= k_3) /\ (k_3 < len)) -> ((Znth (k_3) (l) (0)) <> 0))) ,
+  (CharArray.full file_name_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
   **  ((( &( "n" ) )) # Int  |-> retval)
 |--
-  (“ (5 <= len) ” 
+  “ (5 <= len) ” 
   &&  “ (len < INT_MAX) ” 
   &&  “ ((Zlength (l)) = len) ” 
   &&  “ (problem_141_pre l ) ” 
@@ -3145,42 +1738,34 @@ forall (file_name_pre: Z) (len: Z) (l: (@list Z)) (retval: Z) ,
   &&  “ (0 = 0) ” 
   &&  “ ~((is_alpha (Znth (0) (l) (0)) )) ”
   &&  ((( &( "n" ) )) # Int  |-> len)
-  **  (CharArray.full file_name_pre (len + 1 ) (app (l) ((cons (0) (nil)))) ))
-  ||
-  (“ (5 <= len) ” 
-  &&  “ (len < INT_MAX) ” 
-  &&  “ ((Zlength (l)) = len) ” 
-  &&  “ (problem_141_pre l ) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0)) ” 
-  &&  “ (0 = 0) ” 
-  &&  “ (0 = 0) ” 
-  &&  “ (0 = 0) ” 
-  &&  “ (0 = 0) ” 
-  &&  “ (0 = 1) ” 
-  &&  “ (is_alpha (Znth (0) (l) (0)) ) ”
-  &&  ((( &( "n" ) )) # Int  |-> len)
-  **  (CharArray.full file_name_pre (len + 1 ) (app (l) ((cons (0) (nil)))) ))
+  **  (CharArray.full file_name_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
+) \/
+(
+forall (len: Z) (l: (@list Z)) (retval: Z) (PreH1 : ((Znth 0 (app (l) ((cons (0) ((@nil Z))))) 0) > 122)) (PreH2 : ((Znth 0 (app (l) ((cons (0) ((@nil Z))))) 0) >= 97)) (PreH3 : ((Znth 0 (app (l) ((cons (0) ((@nil Z))))) 0) > 90)) (PreH4 : ((Znth 0 (app (l) ((cons (0) ((@nil Z))))) 0) >= 65)) (PreH5 : (retval >= 5)) (PreH6 : (retval = len)) (PreH7 : forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < len)) -> ((Znth (k_2) (l) (0)) <> 0))) (PreH8 : (0 <= len)) (PreH9 : (len < INT_MAX)) (PreH10 : ((Zlength (l)) = len)) (PreH11 : (problem_141_pre l )) (PreH12 : (ascii_range l )) (PreH13 : forall (k_3: Z) , (((0 <= k_3) /\ (k_3 < len)) -> ((Znth (k_3) (l) (0)) <> 0))) ,
+  TT && emp 
+|--
+  “ ~((is_alpha (Znth (0) (l) (0)) )) ” 
+  &&  “ forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0)) ”
+  &&  emp
+).
+
+Definition p141_file_name_check_entail_wit_1_3_split_goal_1 := 
+forall (len: Z) (l: (@list Z)) (retval: Z) (PreH1 : ((Znth 0 (app (l) ((cons (0) ((@nil Z))))) 0) > 122)) (PreH2 : ((Znth 0 (app (l) ((cons (0) ((@nil Z))))) 0) >= 97)) (PreH3 : ((Znth 0 (app (l) ((cons (0) ((@nil Z))))) 0) > 90)) (PreH4 : ((Znth 0 (app (l) ((cons (0) ((@nil Z))))) 0) >= 65)) (PreH5 : (retval >= 5)) (PreH6 : (retval = len)) (PreH7 : forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < len)) -> ((Znth (k_2) (l) (0)) <> 0))) (PreH8 : (0 <= len)) (PreH9 : (len < INT_MAX)) (PreH10 : ((Zlength (l)) = len)) (PreH11 : (problem_141_pre l )) (PreH12 : (ascii_range l )) (PreH13 : forall (k_3: Z) , (((0 <= k_3) /\ (k_3 < len)) -> ((Znth (k_3) (l) (0)) <> 0))) ,
+  ~((is_alpha (Znth (0) (l) (0)) ))
+.
+
+Definition p141_file_name_check_entail_wit_1_3_split_goal_2 := 
+forall (len: Z) (l: (@list Z)) (retval: Z) (PreH1 : ((Znth 0 (app (l) ((cons (0) ((@nil Z))))) 0) > 122)) (PreH2 : ((Znth 0 (app (l) ((cons (0) ((@nil Z))))) 0) >= 97)) (PreH3 : ((Znth 0 (app (l) ((cons (0) ((@nil Z))))) 0) > 90)) (PreH4 : ((Znth 0 (app (l) ((cons (0) ((@nil Z))))) 0) >= 65)) (PreH5 : (retval >= 5)) (PreH6 : (retval = len)) (PreH7 : forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < len)) -> ((Znth (k_2) (l) (0)) <> 0))) (PreH8 : (0 <= len)) (PreH9 : (len < INT_MAX)) (PreH10 : ((Zlength (l)) = len)) (PreH11 : (problem_141_pre l )) (PreH12 : (ascii_range l )) (PreH13 : forall (k_3: Z) , (((0 <= k_3) /\ (k_3 < len)) -> ((Znth (k_3) (l) (0)) <> 0))) ,
+  forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0))
 .
 
 Definition p141_file_name_check_entail_wit_1_4 := 
-forall (file_name_pre: Z) (len: Z) (l: (@list Z)) (retval: Z) ,
-  “ ((Znth 0 (app (l) ((cons (0) (nil)))) 0) < 97) ” 
-  &&  “ ((Znth 0 (app (l) ((cons (0) (nil)))) 0) > 90) ” 
-  &&  “ ((Znth 0 (app (l) ((cons (0) (nil)))) 0) >= 65) ” 
-  &&  “ (retval >= 5) ” 
-  &&  “ (retval = len) ” 
-  &&  “ forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < len)) -> ((Znth (k_2) (l) (0)) <> 0)) ” 
-  &&  “ (0 <= len) ” 
-  &&  “ (len < INT_MAX) ” 
-  &&  “ ((Zlength (l)) = len) ” 
-  &&  “ (problem_141_pre l ) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ forall (k_3: Z) , (((0 <= k_3) /\ (k_3 < len)) -> ((Znth (k_3) (l) (0)) <> 0)) ”
-  &&  (CharArray.full file_name_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
+(
+forall (file_name_pre: Z) (len: Z) (l: (@list Z)) (retval: Z) (PreH1 : ((Znth 0 (app (l) ((cons (0) ((@nil Z))))) 0) < 97)) (PreH2 : ((Znth 0 (app (l) ((cons (0) ((@nil Z))))) 0) > 90)) (PreH3 : ((Znth 0 (app (l) ((cons (0) ((@nil Z))))) 0) >= 65)) (PreH4 : (retval >= 5)) (PreH5 : (retval = len)) (PreH6 : forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < len)) -> ((Znth (k_2) (l) (0)) <> 0))) (PreH7 : (0 <= len)) (PreH8 : (len < INT_MAX)) (PreH9 : ((Zlength (l)) = len)) (PreH10 : (problem_141_pre l )) (PreH11 : (ascii_range l )) (PreH12 : forall (k_3: Z) , (((0 <= k_3) /\ (k_3 < len)) -> ((Znth (k_3) (l) (0)) <> 0))) ,
+  (CharArray.full file_name_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
   **  ((( &( "n" ) )) # Int  |-> retval)
 |--
-  (“ (5 <= len) ” 
+  “ (5 <= len) ” 
   &&  “ (len < INT_MAX) ” 
   &&  “ ((Zlength (l)) = len) ” 
   &&  “ (problem_141_pre l ) ” 
@@ -3193,40 +1778,34 @@ forall (file_name_pre: Z) (len: Z) (l: (@list Z)) (retval: Z) ,
   &&  “ (0 = 0) ” 
   &&  “ ~((is_alpha (Znth (0) (l) (0)) )) ”
   &&  ((( &( "n" ) )) # Int  |-> len)
-  **  (CharArray.full file_name_pre (len + 1 ) (app (l) ((cons (0) (nil)))) ))
-  ||
-  (“ (5 <= len) ” 
-  &&  “ (len < INT_MAX) ” 
-  &&  “ ((Zlength (l)) = len) ” 
-  &&  “ (problem_141_pre l ) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0)) ” 
-  &&  “ (0 = 0) ” 
-  &&  “ (0 = 0) ” 
-  &&  “ (0 = 0) ” 
-  &&  “ (0 = 0) ” 
-  &&  “ (0 = 1) ” 
-  &&  “ (is_alpha (Znth (0) (l) (0)) ) ”
-  &&  ((( &( "n" ) )) # Int  |-> len)
-  **  (CharArray.full file_name_pre (len + 1 ) (app (l) ((cons (0) (nil)))) ))
+  **  (CharArray.full file_name_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
+) \/
+(
+forall (len: Z) (l: (@list Z)) (retval: Z) (PreH1 : ((Znth 0 (app (l) ((cons (0) ((@nil Z))))) 0) < 97)) (PreH2 : ((Znth 0 (app (l) ((cons (0) ((@nil Z))))) 0) > 90)) (PreH3 : ((Znth 0 (app (l) ((cons (0) ((@nil Z))))) 0) >= 65)) (PreH4 : (retval >= 5)) (PreH5 : (retval = len)) (PreH6 : forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < len)) -> ((Znth (k_2) (l) (0)) <> 0))) (PreH7 : (0 <= len)) (PreH8 : (len < INT_MAX)) (PreH9 : ((Zlength (l)) = len)) (PreH10 : (problem_141_pre l )) (PreH11 : (ascii_range l )) (PreH12 : forall (k_3: Z) , (((0 <= k_3) /\ (k_3 < len)) -> ((Znth (k_3) (l) (0)) <> 0))) ,
+  TT && emp 
+|--
+  “ ~((is_alpha (Znth (0) (l) (0)) )) ” 
+  &&  “ forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0)) ”
+  &&  emp
+).
+
+Definition p141_file_name_check_entail_wit_1_4_split_goal_1 := 
+forall (len: Z) (l: (@list Z)) (retval: Z) (PreH1 : ((Znth 0 (app (l) ((cons (0) ((@nil Z))))) 0) < 97)) (PreH2 : ((Znth 0 (app (l) ((cons (0) ((@nil Z))))) 0) > 90)) (PreH3 : ((Znth 0 (app (l) ((cons (0) ((@nil Z))))) 0) >= 65)) (PreH4 : (retval >= 5)) (PreH5 : (retval = len)) (PreH6 : forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < len)) -> ((Znth (k_2) (l) (0)) <> 0))) (PreH7 : (0 <= len)) (PreH8 : (len < INT_MAX)) (PreH9 : ((Zlength (l)) = len)) (PreH10 : (problem_141_pre l )) (PreH11 : (ascii_range l )) (PreH12 : forall (k_3: Z) , (((0 <= k_3) /\ (k_3 < len)) -> ((Znth (k_3) (l) (0)) <> 0))) ,
+  ~((is_alpha (Znth (0) (l) (0)) ))
+.
+
+Definition p141_file_name_check_entail_wit_1_4_split_goal_2 := 
+forall (len: Z) (l: (@list Z)) (retval: Z) (PreH1 : ((Znth 0 (app (l) ((cons (0) ((@nil Z))))) 0) < 97)) (PreH2 : ((Znth 0 (app (l) ((cons (0) ((@nil Z))))) 0) > 90)) (PreH3 : ((Znth 0 (app (l) ((cons (0) ((@nil Z))))) 0) >= 65)) (PreH4 : (retval >= 5)) (PreH5 : (retval = len)) (PreH6 : forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < len)) -> ((Znth (k_2) (l) (0)) <> 0))) (PreH7 : (0 <= len)) (PreH8 : (len < INT_MAX)) (PreH9 : ((Zlength (l)) = len)) (PreH10 : (problem_141_pre l )) (PreH11 : (ascii_range l )) (PreH12 : forall (k_3: Z) , (((0 <= k_3) /\ (k_3 < len)) -> ((Znth (k_3) (l) (0)) <> 0))) ,
+  forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0))
 .
 
 Definition p141_file_name_check_entail_wit_1_5 := 
-forall (file_name_pre: Z) (len: Z) (l: (@list Z)) (retval: Z) ,
-  “ ((Znth 0 (app (l) ((cons (0) (nil)))) 0) < 65) ” 
-  &&  “ (retval >= 5) ” 
-  &&  “ (retval = len) ” 
-  &&  “ forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < len)) -> ((Znth (k_2) (l) (0)) <> 0)) ” 
-  &&  “ (0 <= len) ” 
-  &&  “ (len < INT_MAX) ” 
-  &&  “ ((Zlength (l)) = len) ” 
-  &&  “ (problem_141_pre l ) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ forall (k_3: Z) , (((0 <= k_3) /\ (k_3 < len)) -> ((Znth (k_3) (l) (0)) <> 0)) ”
-  &&  (CharArray.full file_name_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
+(
+forall (file_name_pre: Z) (len: Z) (l: (@list Z)) (retval: Z) (PreH1 : ((Znth 0 (app (l) ((cons (0) ((@nil Z))))) 0) < 65)) (PreH2 : (retval >= 5)) (PreH3 : (retval = len)) (PreH4 : forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < len)) -> ((Znth (k_2) (l) (0)) <> 0))) (PreH5 : (0 <= len)) (PreH6 : (len < INT_MAX)) (PreH7 : ((Zlength (l)) = len)) (PreH8 : (problem_141_pre l )) (PreH9 : (ascii_range l )) (PreH10 : forall (k_3: Z) , (((0 <= k_3) /\ (k_3 < len)) -> ((Znth (k_3) (l) (0)) <> 0))) ,
+  (CharArray.full file_name_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
   **  ((( &( "n" ) )) # Int  |-> retval)
 |--
-  (“ (5 <= len) ” 
+  “ (5 <= len) ” 
   &&  “ (len < INT_MAX) ” 
   &&  “ ((Zlength (l)) = len) ” 
   &&  “ (problem_141_pre l ) ” 
@@ -3239,63 +1818,33 @@ forall (file_name_pre: Z) (len: Z) (l: (@list Z)) (retval: Z) ,
   &&  “ (0 = 0) ” 
   &&  “ ~((is_alpha (Znth (0) (l) (0)) )) ”
   &&  ((( &( "n" ) )) # Int  |-> len)
-  **  (CharArray.full file_name_pre (len + 1 ) (app (l) ((cons (0) (nil)))) ))
-  ||
-  (“ (5 <= len) ” 
-  &&  “ (len < INT_MAX) ” 
-  &&  “ ((Zlength (l)) = len) ” 
-  &&  “ (problem_141_pre l ) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0)) ” 
-  &&  “ (0 = 0) ” 
-  &&  “ (0 = 0) ” 
-  &&  “ (0 = 0) ” 
-  &&  “ (0 = 0) ” 
-  &&  “ (0 = 1) ” 
-  &&  “ (is_alpha (Znth (0) (l) (0)) ) ”
-  &&  ((( &( "n" ) )) # Int  |-> len)
-  **  (CharArray.full file_name_pre (len + 1 ) (app (l) ((cons (0) (nil)))) ))
+  **  (CharArray.full file_name_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
+) \/
+(
+forall (len: Z) (l: (@list Z)) (retval: Z) (PreH1 : ((Znth 0 (app (l) ((cons (0) ((@nil Z))))) 0) < 65)) (PreH2 : (retval >= 5)) (PreH3 : (retval = len)) (PreH4 : forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < len)) -> ((Znth (k_2) (l) (0)) <> 0))) (PreH5 : (0 <= len)) (PreH6 : (len < INT_MAX)) (PreH7 : ((Zlength (l)) = len)) (PreH8 : (problem_141_pre l )) (PreH9 : (ascii_range l )) (PreH10 : forall (k_3: Z) , (((0 <= k_3) /\ (k_3 < len)) -> ((Znth (k_3) (l) (0)) <> 0))) ,
+  TT && emp 
+|--
+  “ ~((is_alpha (Znth (0) (l) (0)) )) ” 
+  &&  “ forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0)) ”
+  &&  emp
+).
+
+Definition p141_file_name_check_entail_wit_1_5_split_goal_1 := 
+forall (len: Z) (l: (@list Z)) (retval: Z) (PreH1 : ((Znth 0 (app (l) ((cons (0) ((@nil Z))))) 0) < 65)) (PreH2 : (retval >= 5)) (PreH3 : (retval = len)) (PreH4 : forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < len)) -> ((Znth (k_2) (l) (0)) <> 0))) (PreH5 : (0 <= len)) (PreH6 : (len < INT_MAX)) (PreH7 : ((Zlength (l)) = len)) (PreH8 : (problem_141_pre l )) (PreH9 : (ascii_range l )) (PreH10 : forall (k_3: Z) , (((0 <= k_3) /\ (k_3 < len)) -> ((Znth (k_3) (l) (0)) <> 0))) ,
+  ~((is_alpha (Znth (0) (l) (0)) ))
+.
+
+Definition p141_file_name_check_entail_wit_1_5_split_goal_2 := 
+forall (len: Z) (l: (@list Z)) (retval: Z) (PreH1 : ((Znth 0 (app (l) ((cons (0) ((@nil Z))))) 0) < 65)) (PreH2 : (retval >= 5)) (PreH3 : (retval = len)) (PreH4 : forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < len)) -> ((Znth (k_2) (l) (0)) <> 0))) (PreH5 : (0 <= len)) (PreH6 : (len < INT_MAX)) (PreH7 : ((Zlength (l)) = len)) (PreH8 : (problem_141_pre l )) (PreH9 : (ascii_range l )) (PreH10 : forall (k_3: Z) , (((0 <= k_3) /\ (k_3 < len)) -> ((Znth (k_3) (l) (0)) <> 0))) ,
+  forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0))
 .
 
 Definition p141_file_name_check_entail_wit_2_1 := 
-forall (file_name_pre: Z) (len: Z) (l: (@list Z)) (numdigit: Z) (numdot: Z) (i: Z) (alpha: Z) (suffix: Z) ,
-  “ ((Znth (len - 1 ) (app (l) ((cons (0) (nil)))) 0) = 108) ” 
-  &&  “ ((Znth (len - 2 ) (app (l) ((cons (0) (nil)))) 0) = 108) ” 
-  &&  “ ((Znth (len - 3 ) (app (l) ((cons (0) (nil)))) 0) = 100) ” 
-  &&  “ ((Znth (len - 3 ) (app (l) ((cons (0) (nil)))) 0) <> 101) ” 
-  &&  “ ((Znth (len - 3 ) (app (l) ((cons (0) (nil)))) 0) <> 116) ” 
-  &&  “ ((Znth (len - 4 ) (app (l) ((cons (0) (nil)))) 0) = 46) ” 
-  &&  “ (alpha <> 0) ” 
-  &&  “ (5 <= len) ” 
-  &&  “ (len < INT_MAX) ” 
-  &&  “ ((Zlength (l)) = len) ” 
-  &&  “ (problem_141_pre l ) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < len)) -> ((Znth (k_2) (l) (0)) <> 0)) ” 
-  &&  “ (numdigit = 0) ” 
-  &&  “ (numdot = 0) ” 
-  &&  “ (i = 0) ” 
-  &&  “ (suffix = 0) ” 
-  &&  “ (alpha = 1) ” 
-  &&  “ (is_alpha (Znth (0) (l) (0)) ) ”
-  &&  (CharArray.full file_name_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
+(
+forall (file_name_pre: Z) (len: Z) (l: (@list Z)) (numdigit: Z) (numdot: Z) (i: Z) (alpha: Z) (suffix: Z) (PreH1 : ((Znth (len - 1 ) (app (l) ((cons (0) ((@nil Z))))) 0) = 108)) (PreH2 : ((Znth (len - 2 ) (app (l) ((cons (0) ((@nil Z))))) 0) = 108)) (PreH3 : ((Znth (len - 3 ) (app (l) ((cons (0) ((@nil Z))))) 0) = 100)) (PreH4 : ((Znth (len - 3 ) (app (l) ((cons (0) ((@nil Z))))) 0) <> 101)) (PreH5 : ((Znth (len - 3 ) (app (l) ((cons (0) ((@nil Z))))) 0) <> 116)) (PreH6 : ((Znth (len - 4 ) (app (l) ((cons (0) ((@nil Z))))) 0) = 46)) (PreH7 : (alpha <> 0)) (PreH8 : (5 <= len)) (PreH9 : (len < INT_MAX)) (PreH10 : ((Zlength (l)) = len)) (PreH11 : (problem_141_pre l )) (PreH12 : (ascii_range l )) (PreH13 : forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < len)) -> ((Znth (k_2) (l) (0)) <> 0))) (PreH14 : (numdigit = 0)) (PreH15 : (numdot = 0)) (PreH16 : (i = 0)) (PreH17 : (suffix = 0)) (PreH18 : (alpha = 1)) (PreH19 : (is_alpha (Znth (0) (l) (0)) )) ,
+  (CharArray.full file_name_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
 |--
-  (“ (5 <= len) ” 
-  &&  “ (len < INT_MAX) ” 
-  &&  “ ((Zlength (l)) = len) ” 
-  &&  “ (problem_141_pre l ) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0)) ” 
-  &&  “ (numdigit = 0) ” 
-  &&  “ (numdot = 0) ” 
-  &&  “ (i = 0) ” 
-  &&  “ (alpha = 1) ” 
-  &&  “ (is_alpha (Znth (0) (l) (0)) ) ” 
-  &&  “ (1 = 0) ” 
-  &&  “ ~((suffix_ok l )) ”
-  &&  (CharArray.full file_name_pre (len + 1 ) (app (l) ((cons (0) (nil)))) ))
-  ||
-  (“ (5 <= len) ” 
+  “ (5 <= len) ” 
   &&  “ (len < INT_MAX) ” 
   &&  “ ((Zlength (l)) = len) ” 
   &&  “ (problem_141_pre l ) ” 
@@ -3308,33 +1857,33 @@ forall (file_name_pre: Z) (len: Z) (l: (@list Z)) (numdigit: Z) (numdot: Z) (i: 
   &&  “ (is_alpha (Znth (0) (l) (0)) ) ” 
   &&  “ (1 = 1) ” 
   &&  “ (suffix_ok l ) ”
-  &&  (CharArray.full file_name_pre (len + 1 ) (app (l) ((cons (0) (nil)))) ))
+  &&  (CharArray.full file_name_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
+) \/
+(
+forall (len: Z) (l: (@list Z)) (numdigit: Z) (numdot: Z) (i: Z) (alpha: Z) (suffix: Z) (PreH1 : ((Znth (len - 1 ) (app (l) ((cons (0) ((@nil Z))))) 0) = 108)) (PreH2 : ((Znth (len - 2 ) (app (l) ((cons (0) ((@nil Z))))) 0) = 108)) (PreH3 : ((Znth (len - 3 ) (app (l) ((cons (0) ((@nil Z))))) 0) = 100)) (PreH4 : ((Znth (len - 3 ) (app (l) ((cons (0) ((@nil Z))))) 0) <> 101)) (PreH5 : ((Znth (len - 3 ) (app (l) ((cons (0) ((@nil Z))))) 0) <> 116)) (PreH6 : ((Znth (len - 4 ) (app (l) ((cons (0) ((@nil Z))))) 0) = 46)) (PreH7 : (alpha <> 0)) (PreH8 : (5 <= len)) (PreH9 : (len < INT_MAX)) (PreH10 : ((Zlength (l)) = len)) (PreH11 : (problem_141_pre l )) (PreH12 : (ascii_range l )) (PreH13 : forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < len)) -> ((Znth (k_2) (l) (0)) <> 0))) (PreH14 : (numdigit = 0)) (PreH15 : (numdot = 0)) (PreH16 : (i = 0)) (PreH17 : (suffix = 0)) (PreH18 : (alpha = 1)) (PreH19 : (is_alpha (Znth (0) (l) (0)) )) ,
+  TT && emp 
+|--
+  “ (suffix_ok l ) ” 
+  &&  “ forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0)) ”
+  &&  emp
+).
+
+Definition p141_file_name_check_entail_wit_2_1_split_goal_1 := 
+forall (len: Z) (l: (@list Z)) (numdigit: Z) (numdot: Z) (i: Z) (alpha: Z) (suffix: Z) (PreH1 : ((Znth (len - 1 ) (app (l) ((cons (0) ((@nil Z))))) 0) = 108)) (PreH2 : ((Znth (len - 2 ) (app (l) ((cons (0) ((@nil Z))))) 0) = 108)) (PreH3 : ((Znth (len - 3 ) (app (l) ((cons (0) ((@nil Z))))) 0) = 100)) (PreH4 : ((Znth (len - 3 ) (app (l) ((cons (0) ((@nil Z))))) 0) <> 101)) (PreH5 : ((Znth (len - 3 ) (app (l) ((cons (0) ((@nil Z))))) 0) <> 116)) (PreH6 : ((Znth (len - 4 ) (app (l) ((cons (0) ((@nil Z))))) 0) = 46)) (PreH7 : (alpha <> 0)) (PreH8 : (5 <= len)) (PreH9 : (len < INT_MAX)) (PreH10 : ((Zlength (l)) = len)) (PreH11 : (problem_141_pre l )) (PreH12 : (ascii_range l )) (PreH13 : forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < len)) -> ((Znth (k_2) (l) (0)) <> 0))) (PreH14 : (numdigit = 0)) (PreH15 : (numdot = 0)) (PreH16 : (i = 0)) (PreH17 : (suffix = 0)) (PreH18 : (alpha = 1)) (PreH19 : (is_alpha (Znth (0) (l) (0)) )) ,
+  (suffix_ok l )
+.
+
+Definition p141_file_name_check_entail_wit_2_1_split_goal_2 := 
+forall (len: Z) (l: (@list Z)) (numdigit: Z) (numdot: Z) (i: Z) (alpha: Z) (suffix: Z) (PreH1 : ((Znth (len - 1 ) (app (l) ((cons (0) ((@nil Z))))) 0) = 108)) (PreH2 : ((Znth (len - 2 ) (app (l) ((cons (0) ((@nil Z))))) 0) = 108)) (PreH3 : ((Znth (len - 3 ) (app (l) ((cons (0) ((@nil Z))))) 0) = 100)) (PreH4 : ((Znth (len - 3 ) (app (l) ((cons (0) ((@nil Z))))) 0) <> 101)) (PreH5 : ((Znth (len - 3 ) (app (l) ((cons (0) ((@nil Z))))) 0) <> 116)) (PreH6 : ((Znth (len - 4 ) (app (l) ((cons (0) ((@nil Z))))) 0) = 46)) (PreH7 : (alpha <> 0)) (PreH8 : (5 <= len)) (PreH9 : (len < INT_MAX)) (PreH10 : ((Zlength (l)) = len)) (PreH11 : (problem_141_pre l )) (PreH12 : (ascii_range l )) (PreH13 : forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < len)) -> ((Znth (k_2) (l) (0)) <> 0))) (PreH14 : (numdigit = 0)) (PreH15 : (numdot = 0)) (PreH16 : (i = 0)) (PreH17 : (suffix = 0)) (PreH18 : (alpha = 1)) (PreH19 : (is_alpha (Znth (0) (l) (0)) )) ,
+  forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0))
 .
 
 Definition p141_file_name_check_entail_wit_2_2 := 
-forall (file_name_pre: Z) (len: Z) (l: (@list Z)) (numdigit: Z) (numdot: Z) (i: Z) (alpha: Z) (suffix: Z) ,
-  “ ((Znth (len - 1 ) (app (l) ((cons (0) (nil)))) 0) <> 108) ” 
-  &&  “ ((Znth (len - 2 ) (app (l) ((cons (0) (nil)))) 0) = 108) ” 
-  &&  “ ((Znth (len - 3 ) (app (l) ((cons (0) (nil)))) 0) = 100) ” 
-  &&  “ ((Znth (len - 3 ) (app (l) ((cons (0) (nil)))) 0) <> 101) ” 
-  &&  “ ((Znth (len - 3 ) (app (l) ((cons (0) (nil)))) 0) <> 116) ” 
-  &&  “ ((Znth (len - 4 ) (app (l) ((cons (0) (nil)))) 0) = 46) ” 
-  &&  “ (alpha <> 0) ” 
-  &&  “ (5 <= len) ” 
-  &&  “ (len < INT_MAX) ” 
-  &&  “ ((Zlength (l)) = len) ” 
-  &&  “ (problem_141_pre l ) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < len)) -> ((Znth (k_2) (l) (0)) <> 0)) ” 
-  &&  “ (numdigit = 0) ” 
-  &&  “ (numdot = 0) ” 
-  &&  “ (i = 0) ” 
-  &&  “ (suffix = 0) ” 
-  &&  “ (alpha = 1) ” 
-  &&  “ (is_alpha (Znth (0) (l) (0)) ) ”
-  &&  (CharArray.full file_name_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
+(
+forall (file_name_pre: Z) (len: Z) (l: (@list Z)) (numdigit: Z) (numdot: Z) (i: Z) (alpha: Z) (suffix: Z) (PreH1 : ((Znth (len - 1 ) (app (l) ((cons (0) ((@nil Z))))) 0) <> 108)) (PreH2 : ((Znth (len - 2 ) (app (l) ((cons (0) ((@nil Z))))) 0) = 108)) (PreH3 : ((Znth (len - 3 ) (app (l) ((cons (0) ((@nil Z))))) 0) = 100)) (PreH4 : ((Znth (len - 3 ) (app (l) ((cons (0) ((@nil Z))))) 0) <> 101)) (PreH5 : ((Znth (len - 3 ) (app (l) ((cons (0) ((@nil Z))))) 0) <> 116)) (PreH6 : ((Znth (len - 4 ) (app (l) ((cons (0) ((@nil Z))))) 0) = 46)) (PreH7 : (alpha <> 0)) (PreH8 : (5 <= len)) (PreH9 : (len < INT_MAX)) (PreH10 : ((Zlength (l)) = len)) (PreH11 : (problem_141_pre l )) (PreH12 : (ascii_range l )) (PreH13 : forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < len)) -> ((Znth (k_2) (l) (0)) <> 0))) (PreH14 : (numdigit = 0)) (PreH15 : (numdot = 0)) (PreH16 : (i = 0)) (PreH17 : (suffix = 0)) (PreH18 : (alpha = 1)) (PreH19 : (is_alpha (Znth (0) (l) (0)) )) ,
+  (CharArray.full file_name_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
 |--
-  (“ (5 <= len) ” 
+  “ (5 <= len) ” 
   &&  “ (len < INT_MAX) ” 
   &&  “ ((Zlength (l)) = len) ” 
   &&  “ (problem_141_pre l ) ” 
@@ -3347,47 +1896,33 @@ forall (file_name_pre: Z) (len: Z) (l: (@list Z)) (numdigit: Z) (numdot: Z) (i: 
   &&  “ (is_alpha (Znth (0) (l) (0)) ) ” 
   &&  “ (suffix = 0) ” 
   &&  “ ~((suffix_ok l )) ”
-  &&  (CharArray.full file_name_pre (len + 1 ) (app (l) ((cons (0) (nil)))) ))
-  ||
-  (“ (5 <= len) ” 
-  &&  “ (len < INT_MAX) ” 
-  &&  “ ((Zlength (l)) = len) ” 
-  &&  “ (problem_141_pre l ) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0)) ” 
-  &&  “ (numdigit = 0) ” 
-  &&  “ (numdot = 0) ” 
-  &&  “ (i = 0) ” 
-  &&  “ (alpha = 1) ” 
-  &&  “ (is_alpha (Znth (0) (l) (0)) ) ” 
-  &&  “ (suffix = 1) ” 
-  &&  “ (suffix_ok l ) ”
-  &&  (CharArray.full file_name_pre (len + 1 ) (app (l) ((cons (0) (nil)))) ))
+  &&  (CharArray.full file_name_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
+) \/
+(
+forall (len: Z) (l: (@list Z)) (numdigit: Z) (numdot: Z) (i: Z) (alpha: Z) (suffix: Z) (PreH1 : ((Znth (len - 1 ) (app (l) ((cons (0) ((@nil Z))))) 0) <> 108)) (PreH2 : ((Znth (len - 2 ) (app (l) ((cons (0) ((@nil Z))))) 0) = 108)) (PreH3 : ((Znth (len - 3 ) (app (l) ((cons (0) ((@nil Z))))) 0) = 100)) (PreH4 : ((Znth (len - 3 ) (app (l) ((cons (0) ((@nil Z))))) 0) <> 101)) (PreH5 : ((Znth (len - 3 ) (app (l) ((cons (0) ((@nil Z))))) 0) <> 116)) (PreH6 : ((Znth (len - 4 ) (app (l) ((cons (0) ((@nil Z))))) 0) = 46)) (PreH7 : (alpha <> 0)) (PreH8 : (5 <= len)) (PreH9 : (len < INT_MAX)) (PreH10 : ((Zlength (l)) = len)) (PreH11 : (problem_141_pre l )) (PreH12 : (ascii_range l )) (PreH13 : forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < len)) -> ((Znth (k_2) (l) (0)) <> 0))) (PreH14 : (numdigit = 0)) (PreH15 : (numdot = 0)) (PreH16 : (i = 0)) (PreH17 : (suffix = 0)) (PreH18 : (alpha = 1)) (PreH19 : (is_alpha (Znth (0) (l) (0)) )) ,
+  TT && emp 
+|--
+  “ ~((suffix_ok l )) ” 
+  &&  “ forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0)) ”
+  &&  emp
+).
+
+Definition p141_file_name_check_entail_wit_2_2_split_goal_1 := 
+forall (len: Z) (l: (@list Z)) (numdigit: Z) (numdot: Z) (i: Z) (alpha: Z) (suffix: Z) (PreH1 : ((Znth (len - 1 ) (app (l) ((cons (0) ((@nil Z))))) 0) <> 108)) (PreH2 : ((Znth (len - 2 ) (app (l) ((cons (0) ((@nil Z))))) 0) = 108)) (PreH3 : ((Znth (len - 3 ) (app (l) ((cons (0) ((@nil Z))))) 0) = 100)) (PreH4 : ((Znth (len - 3 ) (app (l) ((cons (0) ((@nil Z))))) 0) <> 101)) (PreH5 : ((Znth (len - 3 ) (app (l) ((cons (0) ((@nil Z))))) 0) <> 116)) (PreH6 : ((Znth (len - 4 ) (app (l) ((cons (0) ((@nil Z))))) 0) = 46)) (PreH7 : (alpha <> 0)) (PreH8 : (5 <= len)) (PreH9 : (len < INT_MAX)) (PreH10 : ((Zlength (l)) = len)) (PreH11 : (problem_141_pre l )) (PreH12 : (ascii_range l )) (PreH13 : forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < len)) -> ((Znth (k_2) (l) (0)) <> 0))) (PreH14 : (numdigit = 0)) (PreH15 : (numdot = 0)) (PreH16 : (i = 0)) (PreH17 : (suffix = 0)) (PreH18 : (alpha = 1)) (PreH19 : (is_alpha (Znth (0) (l) (0)) )) ,
+  ~((suffix_ok l ))
+.
+
+Definition p141_file_name_check_entail_wit_2_2_split_goal_2 := 
+forall (len: Z) (l: (@list Z)) (numdigit: Z) (numdot: Z) (i: Z) (alpha: Z) (suffix: Z) (PreH1 : ((Znth (len - 1 ) (app (l) ((cons (0) ((@nil Z))))) 0) <> 108)) (PreH2 : ((Znth (len - 2 ) (app (l) ((cons (0) ((@nil Z))))) 0) = 108)) (PreH3 : ((Znth (len - 3 ) (app (l) ((cons (0) ((@nil Z))))) 0) = 100)) (PreH4 : ((Znth (len - 3 ) (app (l) ((cons (0) ((@nil Z))))) 0) <> 101)) (PreH5 : ((Znth (len - 3 ) (app (l) ((cons (0) ((@nil Z))))) 0) <> 116)) (PreH6 : ((Znth (len - 4 ) (app (l) ((cons (0) ((@nil Z))))) 0) = 46)) (PreH7 : (alpha <> 0)) (PreH8 : (5 <= len)) (PreH9 : (len < INT_MAX)) (PreH10 : ((Zlength (l)) = len)) (PreH11 : (problem_141_pre l )) (PreH12 : (ascii_range l )) (PreH13 : forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < len)) -> ((Znth (k_2) (l) (0)) <> 0))) (PreH14 : (numdigit = 0)) (PreH15 : (numdot = 0)) (PreH16 : (i = 0)) (PreH17 : (suffix = 0)) (PreH18 : (alpha = 1)) (PreH19 : (is_alpha (Znth (0) (l) (0)) )) ,
+  forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0))
 .
 
 Definition p141_file_name_check_entail_wit_2_3 := 
-forall (file_name_pre: Z) (len: Z) (l: (@list Z)) (numdigit: Z) (numdot: Z) (i: Z) (alpha: Z) (suffix: Z) ,
-  “ ((Znth (len - 2 ) (app (l) ((cons (0) (nil)))) 0) <> 108) ” 
-  &&  “ ((Znth (len - 3 ) (app (l) ((cons (0) (nil)))) 0) = 100) ” 
-  &&  “ ((Znth (len - 3 ) (app (l) ((cons (0) (nil)))) 0) <> 101) ” 
-  &&  “ ((Znth (len - 3 ) (app (l) ((cons (0) (nil)))) 0) <> 116) ” 
-  &&  “ ((Znth (len - 4 ) (app (l) ((cons (0) (nil)))) 0) = 46) ” 
-  &&  “ (alpha <> 0) ” 
-  &&  “ (5 <= len) ” 
-  &&  “ (len < INT_MAX) ” 
-  &&  “ ((Zlength (l)) = len) ” 
-  &&  “ (problem_141_pre l ) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < len)) -> ((Znth (k_2) (l) (0)) <> 0)) ” 
-  &&  “ (numdigit = 0) ” 
-  &&  “ (numdot = 0) ” 
-  &&  “ (i = 0) ” 
-  &&  “ (suffix = 0) ” 
-  &&  “ (alpha = 1) ” 
-  &&  “ (is_alpha (Znth (0) (l) (0)) ) ”
-  &&  (CharArray.full file_name_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
+(
+forall (file_name_pre: Z) (len: Z) (l: (@list Z)) (numdigit: Z) (numdot: Z) (i: Z) (alpha: Z) (suffix: Z) (PreH1 : ((Znth (len - 2 ) (app (l) ((cons (0) ((@nil Z))))) 0) <> 108)) (PreH2 : ((Znth (len - 3 ) (app (l) ((cons (0) ((@nil Z))))) 0) = 100)) (PreH3 : ((Znth (len - 3 ) (app (l) ((cons (0) ((@nil Z))))) 0) <> 101)) (PreH4 : ((Znth (len - 3 ) (app (l) ((cons (0) ((@nil Z))))) 0) <> 116)) (PreH5 : ((Znth (len - 4 ) (app (l) ((cons (0) ((@nil Z))))) 0) = 46)) (PreH6 : (alpha <> 0)) (PreH7 : (5 <= len)) (PreH8 : (len < INT_MAX)) (PreH9 : ((Zlength (l)) = len)) (PreH10 : (problem_141_pre l )) (PreH11 : (ascii_range l )) (PreH12 : forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < len)) -> ((Znth (k_2) (l) (0)) <> 0))) (PreH13 : (numdigit = 0)) (PreH14 : (numdot = 0)) (PreH15 : (i = 0)) (PreH16 : (suffix = 0)) (PreH17 : (alpha = 1)) (PreH18 : (is_alpha (Znth (0) (l) (0)) )) ,
+  (CharArray.full file_name_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
 |--
-  (“ (5 <= len) ” 
+  “ (5 <= len) ” 
   &&  “ (len < INT_MAX) ” 
   &&  “ ((Zlength (l)) = len) ” 
   &&  “ (problem_141_pre l ) ” 
@@ -3400,63 +1935,33 @@ forall (file_name_pre: Z) (len: Z) (l: (@list Z)) (numdigit: Z) (numdot: Z) (i: 
   &&  “ (is_alpha (Znth (0) (l) (0)) ) ” 
   &&  “ (suffix = 0) ” 
   &&  “ ~((suffix_ok l )) ”
-  &&  (CharArray.full file_name_pre (len + 1 ) (app (l) ((cons (0) (nil)))) ))
-  ||
-  (“ (5 <= len) ” 
-  &&  “ (len < INT_MAX) ” 
-  &&  “ ((Zlength (l)) = len) ” 
-  &&  “ (problem_141_pre l ) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0)) ” 
-  &&  “ (numdigit = 0) ” 
-  &&  “ (numdot = 0) ” 
-  &&  “ (i = 0) ” 
-  &&  “ (alpha = 1) ” 
-  &&  “ (is_alpha (Znth (0) (l) (0)) ) ” 
-  &&  “ (suffix = 1) ” 
-  &&  “ (suffix_ok l ) ”
-  &&  (CharArray.full file_name_pre (len + 1 ) (app (l) ((cons (0) (nil)))) ))
+  &&  (CharArray.full file_name_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
+) \/
+(
+forall (len: Z) (l: (@list Z)) (numdigit: Z) (numdot: Z) (i: Z) (alpha: Z) (suffix: Z) (PreH1 : ((Znth (len - 2 ) (app (l) ((cons (0) ((@nil Z))))) 0) <> 108)) (PreH2 : ((Znth (len - 3 ) (app (l) ((cons (0) ((@nil Z))))) 0) = 100)) (PreH3 : ((Znth (len - 3 ) (app (l) ((cons (0) ((@nil Z))))) 0) <> 101)) (PreH4 : ((Znth (len - 3 ) (app (l) ((cons (0) ((@nil Z))))) 0) <> 116)) (PreH5 : ((Znth (len - 4 ) (app (l) ((cons (0) ((@nil Z))))) 0) = 46)) (PreH6 : (alpha <> 0)) (PreH7 : (5 <= len)) (PreH8 : (len < INT_MAX)) (PreH9 : ((Zlength (l)) = len)) (PreH10 : (problem_141_pre l )) (PreH11 : (ascii_range l )) (PreH12 : forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < len)) -> ((Znth (k_2) (l) (0)) <> 0))) (PreH13 : (numdigit = 0)) (PreH14 : (numdot = 0)) (PreH15 : (i = 0)) (PreH16 : (suffix = 0)) (PreH17 : (alpha = 1)) (PreH18 : (is_alpha (Znth (0) (l) (0)) )) ,
+  TT && emp 
+|--
+  “ ~((suffix_ok l )) ” 
+  &&  “ forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0)) ”
+  &&  emp
+).
+
+Definition p141_file_name_check_entail_wit_2_3_split_goal_1 := 
+forall (len: Z) (l: (@list Z)) (numdigit: Z) (numdot: Z) (i: Z) (alpha: Z) (suffix: Z) (PreH1 : ((Znth (len - 2 ) (app (l) ((cons (0) ((@nil Z))))) 0) <> 108)) (PreH2 : ((Znth (len - 3 ) (app (l) ((cons (0) ((@nil Z))))) 0) = 100)) (PreH3 : ((Znth (len - 3 ) (app (l) ((cons (0) ((@nil Z))))) 0) <> 101)) (PreH4 : ((Znth (len - 3 ) (app (l) ((cons (0) ((@nil Z))))) 0) <> 116)) (PreH5 : ((Znth (len - 4 ) (app (l) ((cons (0) ((@nil Z))))) 0) = 46)) (PreH6 : (alpha <> 0)) (PreH7 : (5 <= len)) (PreH8 : (len < INT_MAX)) (PreH9 : ((Zlength (l)) = len)) (PreH10 : (problem_141_pre l )) (PreH11 : (ascii_range l )) (PreH12 : forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < len)) -> ((Znth (k_2) (l) (0)) <> 0))) (PreH13 : (numdigit = 0)) (PreH14 : (numdot = 0)) (PreH15 : (i = 0)) (PreH16 : (suffix = 0)) (PreH17 : (alpha = 1)) (PreH18 : (is_alpha (Znth (0) (l) (0)) )) ,
+  ~((suffix_ok l ))
+.
+
+Definition p141_file_name_check_entail_wit_2_3_split_goal_2 := 
+forall (len: Z) (l: (@list Z)) (numdigit: Z) (numdot: Z) (i: Z) (alpha: Z) (suffix: Z) (PreH1 : ((Znth (len - 2 ) (app (l) ((cons (0) ((@nil Z))))) 0) <> 108)) (PreH2 : ((Znth (len - 3 ) (app (l) ((cons (0) ((@nil Z))))) 0) = 100)) (PreH3 : ((Znth (len - 3 ) (app (l) ((cons (0) ((@nil Z))))) 0) <> 101)) (PreH4 : ((Znth (len - 3 ) (app (l) ((cons (0) ((@nil Z))))) 0) <> 116)) (PreH5 : ((Znth (len - 4 ) (app (l) ((cons (0) ((@nil Z))))) 0) = 46)) (PreH6 : (alpha <> 0)) (PreH7 : (5 <= len)) (PreH8 : (len < INT_MAX)) (PreH9 : ((Zlength (l)) = len)) (PreH10 : (problem_141_pre l )) (PreH11 : (ascii_range l )) (PreH12 : forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < len)) -> ((Znth (k_2) (l) (0)) <> 0))) (PreH13 : (numdigit = 0)) (PreH14 : (numdot = 0)) (PreH15 : (i = 0)) (PreH16 : (suffix = 0)) (PreH17 : (alpha = 1)) (PreH18 : (is_alpha (Znth (0) (l) (0)) )) ,
+  forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0))
 .
 
 Definition p141_file_name_check_entail_wit_2_4 := 
-forall (file_name_pre: Z) (len: Z) (l: (@list Z)) (numdigit: Z) (numdot: Z) (i: Z) (alpha: Z) (suffix: Z) ,
-  “ ((Znth (len - 3 ) (app (l) ((cons (0) (nil)))) 0) <> 100) ” 
-  &&  “ ((Znth (len - 3 ) (app (l) ((cons (0) (nil)))) 0) <> 101) ” 
-  &&  “ ((Znth (len - 1 ) (app (l) ((cons (0) (nil)))) 0) = 116) ” 
-  &&  “ ((Znth (len - 2 ) (app (l) ((cons (0) (nil)))) 0) = 120) ” 
-  &&  “ ((Znth (len - 3 ) (app (l) ((cons (0) (nil)))) 0) = 116) ” 
-  &&  “ ((Znth (len - 4 ) (app (l) ((cons (0) (nil)))) 0) = 46) ” 
-  &&  “ (alpha <> 0) ” 
-  &&  “ (5 <= len) ” 
-  &&  “ (len < INT_MAX) ” 
-  &&  “ ((Zlength (l)) = len) ” 
-  &&  “ (problem_141_pre l ) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < len)) -> ((Znth (k_2) (l) (0)) <> 0)) ” 
-  &&  “ (numdigit = 0) ” 
-  &&  “ (numdot = 0) ” 
-  &&  “ (i = 0) ” 
-  &&  “ (suffix = 0) ” 
-  &&  “ (alpha = 1) ” 
-  &&  “ (is_alpha (Znth (0) (l) (0)) ) ”
-  &&  (CharArray.full file_name_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
+(
+forall (file_name_pre: Z) (len: Z) (l: (@list Z)) (numdigit: Z) (numdot: Z) (i: Z) (alpha: Z) (suffix: Z) (PreH1 : ((Znth (len - 3 ) (app (l) ((cons (0) ((@nil Z))))) 0) <> 100)) (PreH2 : ((Znth (len - 1 ) (app (l) ((cons (0) ((@nil Z))))) 0) = 101)) (PreH3 : ((Znth (len - 2 ) (app (l) ((cons (0) ((@nil Z))))) 0) = 120)) (PreH4 : ((Znth (len - 3 ) (app (l) ((cons (0) ((@nil Z))))) 0) = 101)) (PreH5 : ((Znth (len - 3 ) (app (l) ((cons (0) ((@nil Z))))) 0) <> 116)) (PreH6 : ((Znth (len - 4 ) (app (l) ((cons (0) ((@nil Z))))) 0) = 46)) (PreH7 : (alpha <> 0)) (PreH8 : (5 <= len)) (PreH9 : (len < INT_MAX)) (PreH10 : ((Zlength (l)) = len)) (PreH11 : (problem_141_pre l )) (PreH12 : (ascii_range l )) (PreH13 : forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < len)) -> ((Znth (k_2) (l) (0)) <> 0))) (PreH14 : (numdigit = 0)) (PreH15 : (numdot = 0)) (PreH16 : (i = 0)) (PreH17 : (suffix = 0)) (PreH18 : (alpha = 1)) (PreH19 : (is_alpha (Znth (0) (l) (0)) )) ,
+  (CharArray.full file_name_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
 |--
-  (“ (5 <= len) ” 
-  &&  “ (len < INT_MAX) ” 
-  &&  “ ((Zlength (l)) = len) ” 
-  &&  “ (problem_141_pre l ) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0)) ” 
-  &&  “ (numdigit = 0) ” 
-  &&  “ (numdot = 0) ” 
-  &&  “ (i = 0) ” 
-  &&  “ (alpha = 1) ” 
-  &&  “ (is_alpha (Znth (0) (l) (0)) ) ” 
-  &&  “ (1 = 0) ” 
-  &&  “ ~((suffix_ok l )) ”
-  &&  (CharArray.full file_name_pre (len + 1 ) (app (l) ((cons (0) (nil)))) ))
-  ||
-  (“ (5 <= len) ” 
+  “ (5 <= len) ” 
   &&  “ (len < INT_MAX) ” 
   &&  “ ((Zlength (l)) = len) ” 
   &&  “ (problem_141_pre l ) ” 
@@ -3469,33 +1974,33 @@ forall (file_name_pre: Z) (len: Z) (l: (@list Z)) (numdigit: Z) (numdot: Z) (i: 
   &&  “ (is_alpha (Znth (0) (l) (0)) ) ” 
   &&  “ (1 = 1) ” 
   &&  “ (suffix_ok l ) ”
-  &&  (CharArray.full file_name_pre (len + 1 ) (app (l) ((cons (0) (nil)))) ))
+  &&  (CharArray.full file_name_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
+) \/
+(
+forall (len: Z) (l: (@list Z)) (numdigit: Z) (numdot: Z) (i: Z) (alpha: Z) (suffix: Z) (PreH1 : ((Znth (len - 3 ) (app (l) ((cons (0) ((@nil Z))))) 0) <> 100)) (PreH2 : ((Znth (len - 1 ) (app (l) ((cons (0) ((@nil Z))))) 0) = 101)) (PreH3 : ((Znth (len - 2 ) (app (l) ((cons (0) ((@nil Z))))) 0) = 120)) (PreH4 : ((Znth (len - 3 ) (app (l) ((cons (0) ((@nil Z))))) 0) = 101)) (PreH5 : ((Znth (len - 3 ) (app (l) ((cons (0) ((@nil Z))))) 0) <> 116)) (PreH6 : ((Znth (len - 4 ) (app (l) ((cons (0) ((@nil Z))))) 0) = 46)) (PreH7 : (alpha <> 0)) (PreH8 : (5 <= len)) (PreH9 : (len < INT_MAX)) (PreH10 : ((Zlength (l)) = len)) (PreH11 : (problem_141_pre l )) (PreH12 : (ascii_range l )) (PreH13 : forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < len)) -> ((Znth (k_2) (l) (0)) <> 0))) (PreH14 : (numdigit = 0)) (PreH15 : (numdot = 0)) (PreH16 : (i = 0)) (PreH17 : (suffix = 0)) (PreH18 : (alpha = 1)) (PreH19 : (is_alpha (Znth (0) (l) (0)) )) ,
+  TT && emp 
+|--
+  “ (suffix_ok l ) ” 
+  &&  “ forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0)) ”
+  &&  emp
+).
+
+Definition p141_file_name_check_entail_wit_2_4_split_goal_1 := 
+forall (len: Z) (l: (@list Z)) (numdigit: Z) (numdot: Z) (i: Z) (alpha: Z) (suffix: Z) (PreH1 : ((Znth (len - 3 ) (app (l) ((cons (0) ((@nil Z))))) 0) <> 100)) (PreH2 : ((Znth (len - 1 ) (app (l) ((cons (0) ((@nil Z))))) 0) = 101)) (PreH3 : ((Znth (len - 2 ) (app (l) ((cons (0) ((@nil Z))))) 0) = 120)) (PreH4 : ((Znth (len - 3 ) (app (l) ((cons (0) ((@nil Z))))) 0) = 101)) (PreH5 : ((Znth (len - 3 ) (app (l) ((cons (0) ((@nil Z))))) 0) <> 116)) (PreH6 : ((Znth (len - 4 ) (app (l) ((cons (0) ((@nil Z))))) 0) = 46)) (PreH7 : (alpha <> 0)) (PreH8 : (5 <= len)) (PreH9 : (len < INT_MAX)) (PreH10 : ((Zlength (l)) = len)) (PreH11 : (problem_141_pre l )) (PreH12 : (ascii_range l )) (PreH13 : forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < len)) -> ((Znth (k_2) (l) (0)) <> 0))) (PreH14 : (numdigit = 0)) (PreH15 : (numdot = 0)) (PreH16 : (i = 0)) (PreH17 : (suffix = 0)) (PreH18 : (alpha = 1)) (PreH19 : (is_alpha (Znth (0) (l) (0)) )) ,
+  (suffix_ok l )
+.
+
+Definition p141_file_name_check_entail_wit_2_4_split_goal_2 := 
+forall (len: Z) (l: (@list Z)) (numdigit: Z) (numdot: Z) (i: Z) (alpha: Z) (suffix: Z) (PreH1 : ((Znth (len - 3 ) (app (l) ((cons (0) ((@nil Z))))) 0) <> 100)) (PreH2 : ((Znth (len - 1 ) (app (l) ((cons (0) ((@nil Z))))) 0) = 101)) (PreH3 : ((Znth (len - 2 ) (app (l) ((cons (0) ((@nil Z))))) 0) = 120)) (PreH4 : ((Znth (len - 3 ) (app (l) ((cons (0) ((@nil Z))))) 0) = 101)) (PreH5 : ((Znth (len - 3 ) (app (l) ((cons (0) ((@nil Z))))) 0) <> 116)) (PreH6 : ((Znth (len - 4 ) (app (l) ((cons (0) ((@nil Z))))) 0) = 46)) (PreH7 : (alpha <> 0)) (PreH8 : (5 <= len)) (PreH9 : (len < INT_MAX)) (PreH10 : ((Zlength (l)) = len)) (PreH11 : (problem_141_pre l )) (PreH12 : (ascii_range l )) (PreH13 : forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < len)) -> ((Znth (k_2) (l) (0)) <> 0))) (PreH14 : (numdigit = 0)) (PreH15 : (numdot = 0)) (PreH16 : (i = 0)) (PreH17 : (suffix = 0)) (PreH18 : (alpha = 1)) (PreH19 : (is_alpha (Znth (0) (l) (0)) )) ,
+  forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0))
 .
 
 Definition p141_file_name_check_entail_wit_2_5 := 
-forall (file_name_pre: Z) (len: Z) (l: (@list Z)) (numdigit: Z) (numdot: Z) (i: Z) (alpha: Z) (suffix: Z) ,
-  “ ((Znth (len - 3 ) (app (l) ((cons (0) (nil)))) 0) <> 100) ” 
-  &&  “ ((Znth (len - 3 ) (app (l) ((cons (0) (nil)))) 0) <> 101) ” 
-  &&  “ ((Znth (len - 1 ) (app (l) ((cons (0) (nil)))) 0) <> 116) ” 
-  &&  “ ((Znth (len - 2 ) (app (l) ((cons (0) (nil)))) 0) = 120) ” 
-  &&  “ ((Znth (len - 3 ) (app (l) ((cons (0) (nil)))) 0) = 116) ” 
-  &&  “ ((Znth (len - 4 ) (app (l) ((cons (0) (nil)))) 0) = 46) ” 
-  &&  “ (alpha <> 0) ” 
-  &&  “ (5 <= len) ” 
-  &&  “ (len < INT_MAX) ” 
-  &&  “ ((Zlength (l)) = len) ” 
-  &&  “ (problem_141_pre l ) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < len)) -> ((Znth (k_2) (l) (0)) <> 0)) ” 
-  &&  “ (numdigit = 0) ” 
-  &&  “ (numdot = 0) ” 
-  &&  “ (i = 0) ” 
-  &&  “ (suffix = 0) ” 
-  &&  “ (alpha = 1) ” 
-  &&  “ (is_alpha (Znth (0) (l) (0)) ) ”
-  &&  (CharArray.full file_name_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
+(
+forall (file_name_pre: Z) (len: Z) (l: (@list Z)) (numdigit: Z) (numdot: Z) (i: Z) (alpha: Z) (suffix: Z) (PreH1 : ((Znth (len - 3 ) (app (l) ((cons (0) ((@nil Z))))) 0) <> 100)) (PreH2 : ((Znth (len - 1 ) (app (l) ((cons (0) ((@nil Z))))) 0) <> 101)) (PreH3 : ((Znth (len - 2 ) (app (l) ((cons (0) ((@nil Z))))) 0) = 120)) (PreH4 : ((Znth (len - 3 ) (app (l) ((cons (0) ((@nil Z))))) 0) = 101)) (PreH5 : ((Znth (len - 3 ) (app (l) ((cons (0) ((@nil Z))))) 0) <> 116)) (PreH6 : ((Znth (len - 4 ) (app (l) ((cons (0) ((@nil Z))))) 0) = 46)) (PreH7 : (alpha <> 0)) (PreH8 : (5 <= len)) (PreH9 : (len < INT_MAX)) (PreH10 : ((Zlength (l)) = len)) (PreH11 : (problem_141_pre l )) (PreH12 : (ascii_range l )) (PreH13 : forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < len)) -> ((Znth (k_2) (l) (0)) <> 0))) (PreH14 : (numdigit = 0)) (PreH15 : (numdot = 0)) (PreH16 : (i = 0)) (PreH17 : (suffix = 0)) (PreH18 : (alpha = 1)) (PreH19 : (is_alpha (Znth (0) (l) (0)) )) ,
+  (CharArray.full file_name_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
 |--
-  (“ (5 <= len) ” 
+  “ (5 <= len) ” 
   &&  “ (len < INT_MAX) ” 
   &&  “ ((Zlength (l)) = len) ” 
   &&  “ (problem_141_pre l ) ” 
@@ -3508,47 +2013,33 @@ forall (file_name_pre: Z) (len: Z) (l: (@list Z)) (numdigit: Z) (numdot: Z) (i: 
   &&  “ (is_alpha (Znth (0) (l) (0)) ) ” 
   &&  “ (suffix = 0) ” 
   &&  “ ~((suffix_ok l )) ”
-  &&  (CharArray.full file_name_pre (len + 1 ) (app (l) ((cons (0) (nil)))) ))
-  ||
-  (“ (5 <= len) ” 
-  &&  “ (len < INT_MAX) ” 
-  &&  “ ((Zlength (l)) = len) ” 
-  &&  “ (problem_141_pre l ) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0)) ” 
-  &&  “ (numdigit = 0) ” 
-  &&  “ (numdot = 0) ” 
-  &&  “ (i = 0) ” 
-  &&  “ (alpha = 1) ” 
-  &&  “ (is_alpha (Znth (0) (l) (0)) ) ” 
-  &&  “ (suffix = 1) ” 
-  &&  “ (suffix_ok l ) ”
-  &&  (CharArray.full file_name_pre (len + 1 ) (app (l) ((cons (0) (nil)))) ))
+  &&  (CharArray.full file_name_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
+) \/
+(
+forall (len: Z) (l: (@list Z)) (numdigit: Z) (numdot: Z) (i: Z) (alpha: Z) (suffix: Z) (PreH1 : ((Znth (len - 3 ) (app (l) ((cons (0) ((@nil Z))))) 0) <> 100)) (PreH2 : ((Znth (len - 1 ) (app (l) ((cons (0) ((@nil Z))))) 0) <> 101)) (PreH3 : ((Znth (len - 2 ) (app (l) ((cons (0) ((@nil Z))))) 0) = 120)) (PreH4 : ((Znth (len - 3 ) (app (l) ((cons (0) ((@nil Z))))) 0) = 101)) (PreH5 : ((Znth (len - 3 ) (app (l) ((cons (0) ((@nil Z))))) 0) <> 116)) (PreH6 : ((Znth (len - 4 ) (app (l) ((cons (0) ((@nil Z))))) 0) = 46)) (PreH7 : (alpha <> 0)) (PreH8 : (5 <= len)) (PreH9 : (len < INT_MAX)) (PreH10 : ((Zlength (l)) = len)) (PreH11 : (problem_141_pre l )) (PreH12 : (ascii_range l )) (PreH13 : forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < len)) -> ((Znth (k_2) (l) (0)) <> 0))) (PreH14 : (numdigit = 0)) (PreH15 : (numdot = 0)) (PreH16 : (i = 0)) (PreH17 : (suffix = 0)) (PreH18 : (alpha = 1)) (PreH19 : (is_alpha (Znth (0) (l) (0)) )) ,
+  TT && emp 
+|--
+  “ ~((suffix_ok l )) ” 
+  &&  “ forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0)) ”
+  &&  emp
+).
+
+Definition p141_file_name_check_entail_wit_2_5_split_goal_1 := 
+forall (len: Z) (l: (@list Z)) (numdigit: Z) (numdot: Z) (i: Z) (alpha: Z) (suffix: Z) (PreH1 : ((Znth (len - 3 ) (app (l) ((cons (0) ((@nil Z))))) 0) <> 100)) (PreH2 : ((Znth (len - 1 ) (app (l) ((cons (0) ((@nil Z))))) 0) <> 101)) (PreH3 : ((Znth (len - 2 ) (app (l) ((cons (0) ((@nil Z))))) 0) = 120)) (PreH4 : ((Znth (len - 3 ) (app (l) ((cons (0) ((@nil Z))))) 0) = 101)) (PreH5 : ((Znth (len - 3 ) (app (l) ((cons (0) ((@nil Z))))) 0) <> 116)) (PreH6 : ((Znth (len - 4 ) (app (l) ((cons (0) ((@nil Z))))) 0) = 46)) (PreH7 : (alpha <> 0)) (PreH8 : (5 <= len)) (PreH9 : (len < INT_MAX)) (PreH10 : ((Zlength (l)) = len)) (PreH11 : (problem_141_pre l )) (PreH12 : (ascii_range l )) (PreH13 : forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < len)) -> ((Znth (k_2) (l) (0)) <> 0))) (PreH14 : (numdigit = 0)) (PreH15 : (numdot = 0)) (PreH16 : (i = 0)) (PreH17 : (suffix = 0)) (PreH18 : (alpha = 1)) (PreH19 : (is_alpha (Znth (0) (l) (0)) )) ,
+  ~((suffix_ok l ))
+.
+
+Definition p141_file_name_check_entail_wit_2_5_split_goal_2 := 
+forall (len: Z) (l: (@list Z)) (numdigit: Z) (numdot: Z) (i: Z) (alpha: Z) (suffix: Z) (PreH1 : ((Znth (len - 3 ) (app (l) ((cons (0) ((@nil Z))))) 0) <> 100)) (PreH2 : ((Znth (len - 1 ) (app (l) ((cons (0) ((@nil Z))))) 0) <> 101)) (PreH3 : ((Znth (len - 2 ) (app (l) ((cons (0) ((@nil Z))))) 0) = 120)) (PreH4 : ((Znth (len - 3 ) (app (l) ((cons (0) ((@nil Z))))) 0) = 101)) (PreH5 : ((Znth (len - 3 ) (app (l) ((cons (0) ((@nil Z))))) 0) <> 116)) (PreH6 : ((Znth (len - 4 ) (app (l) ((cons (0) ((@nil Z))))) 0) = 46)) (PreH7 : (alpha <> 0)) (PreH8 : (5 <= len)) (PreH9 : (len < INT_MAX)) (PreH10 : ((Zlength (l)) = len)) (PreH11 : (problem_141_pre l )) (PreH12 : (ascii_range l )) (PreH13 : forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < len)) -> ((Znth (k_2) (l) (0)) <> 0))) (PreH14 : (numdigit = 0)) (PreH15 : (numdot = 0)) (PreH16 : (i = 0)) (PreH17 : (suffix = 0)) (PreH18 : (alpha = 1)) (PreH19 : (is_alpha (Znth (0) (l) (0)) )) ,
+  forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0))
 .
 
 Definition p141_file_name_check_entail_wit_2_6 := 
-forall (file_name_pre: Z) (len: Z) (l: (@list Z)) (numdigit: Z) (numdot: Z) (i: Z) (alpha: Z) (suffix: Z) ,
-  “ ((Znth (len - 3 ) (app (l) ((cons (0) (nil)))) 0) <> 100) ” 
-  &&  “ ((Znth (len - 3 ) (app (l) ((cons (0) (nil)))) 0) <> 101) ” 
-  &&  “ ((Znth (len - 2 ) (app (l) ((cons (0) (nil)))) 0) <> 120) ” 
-  &&  “ ((Znth (len - 3 ) (app (l) ((cons (0) (nil)))) 0) = 116) ” 
-  &&  “ ((Znth (len - 4 ) (app (l) ((cons (0) (nil)))) 0) = 46) ” 
-  &&  “ (alpha <> 0) ” 
-  &&  “ (5 <= len) ” 
-  &&  “ (len < INT_MAX) ” 
-  &&  “ ((Zlength (l)) = len) ” 
-  &&  “ (problem_141_pre l ) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < len)) -> ((Znth (k_2) (l) (0)) <> 0)) ” 
-  &&  “ (numdigit = 0) ” 
-  &&  “ (numdot = 0) ” 
-  &&  “ (i = 0) ” 
-  &&  “ (suffix = 0) ” 
-  &&  “ (alpha = 1) ” 
-  &&  “ (is_alpha (Znth (0) (l) (0)) ) ”
-  &&  (CharArray.full file_name_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
+(
+forall (file_name_pre: Z) (len: Z) (l: (@list Z)) (numdigit: Z) (numdot: Z) (i: Z) (alpha: Z) (suffix: Z) (PreH1 : ((Znth (len - 3 ) (app (l) ((cons (0) ((@nil Z))))) 0) <> 100)) (PreH2 : ((Znth (len - 2 ) (app (l) ((cons (0) ((@nil Z))))) 0) <> 120)) (PreH3 : ((Znth (len - 3 ) (app (l) ((cons (0) ((@nil Z))))) 0) = 101)) (PreH4 : ((Znth (len - 3 ) (app (l) ((cons (0) ((@nil Z))))) 0) <> 116)) (PreH5 : ((Znth (len - 4 ) (app (l) ((cons (0) ((@nil Z))))) 0) = 46)) (PreH6 : (alpha <> 0)) (PreH7 : (5 <= len)) (PreH8 : (len < INT_MAX)) (PreH9 : ((Zlength (l)) = len)) (PreH10 : (problem_141_pre l )) (PreH11 : (ascii_range l )) (PreH12 : forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < len)) -> ((Znth (k_2) (l) (0)) <> 0))) (PreH13 : (numdigit = 0)) (PreH14 : (numdot = 0)) (PreH15 : (i = 0)) (PreH16 : (suffix = 0)) (PreH17 : (alpha = 1)) (PreH18 : (is_alpha (Znth (0) (l) (0)) )) ,
+  (CharArray.full file_name_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
 |--
-  (“ (5 <= len) ” 
+  “ (5 <= len) ” 
   &&  “ (len < INT_MAX) ” 
   &&  “ ((Zlength (l)) = len) ” 
   &&  “ (problem_141_pre l ) ” 
@@ -3561,222 +2052,33 @@ forall (file_name_pre: Z) (len: Z) (l: (@list Z)) (numdigit: Z) (numdot: Z) (i: 
   &&  “ (is_alpha (Znth (0) (l) (0)) ) ” 
   &&  “ (suffix = 0) ” 
   &&  “ ~((suffix_ok l )) ”
-  &&  (CharArray.full file_name_pre (len + 1 ) (app (l) ((cons (0) (nil)))) ))
-  ||
-  (“ (5 <= len) ” 
-  &&  “ (len < INT_MAX) ” 
-  &&  “ ((Zlength (l)) = len) ” 
-  &&  “ (problem_141_pre l ) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0)) ” 
-  &&  “ (numdigit = 0) ” 
-  &&  “ (numdot = 0) ” 
-  &&  “ (i = 0) ” 
-  &&  “ (alpha = 1) ” 
-  &&  “ (is_alpha (Znth (0) (l) (0)) ) ” 
-  &&  “ (suffix = 1) ” 
-  &&  “ (suffix_ok l ) ”
-  &&  (CharArray.full file_name_pre (len + 1 ) (app (l) ((cons (0) (nil)))) ))
+  &&  (CharArray.full file_name_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
+) \/
+(
+forall (len: Z) (l: (@list Z)) (numdigit: Z) (numdot: Z) (i: Z) (alpha: Z) (suffix: Z) (PreH1 : ((Znth (len - 3 ) (app (l) ((cons (0) ((@nil Z))))) 0) <> 100)) (PreH2 : ((Znth (len - 2 ) (app (l) ((cons (0) ((@nil Z))))) 0) <> 120)) (PreH3 : ((Znth (len - 3 ) (app (l) ((cons (0) ((@nil Z))))) 0) = 101)) (PreH4 : ((Znth (len - 3 ) (app (l) ((cons (0) ((@nil Z))))) 0) <> 116)) (PreH5 : ((Znth (len - 4 ) (app (l) ((cons (0) ((@nil Z))))) 0) = 46)) (PreH6 : (alpha <> 0)) (PreH7 : (5 <= len)) (PreH8 : (len < INT_MAX)) (PreH9 : ((Zlength (l)) = len)) (PreH10 : (problem_141_pre l )) (PreH11 : (ascii_range l )) (PreH12 : forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < len)) -> ((Znth (k_2) (l) (0)) <> 0))) (PreH13 : (numdigit = 0)) (PreH14 : (numdot = 0)) (PreH15 : (i = 0)) (PreH16 : (suffix = 0)) (PreH17 : (alpha = 1)) (PreH18 : (is_alpha (Znth (0) (l) (0)) )) ,
+  TT && emp 
+|--
+  “ ~((suffix_ok l )) ” 
+  &&  “ forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0)) ”
+  &&  emp
+).
+
+Definition p141_file_name_check_entail_wit_2_6_split_goal_1 := 
+forall (len: Z) (l: (@list Z)) (numdigit: Z) (numdot: Z) (i: Z) (alpha: Z) (suffix: Z) (PreH1 : ((Znth (len - 3 ) (app (l) ((cons (0) ((@nil Z))))) 0) <> 100)) (PreH2 : ((Znth (len - 2 ) (app (l) ((cons (0) ((@nil Z))))) 0) <> 120)) (PreH3 : ((Znth (len - 3 ) (app (l) ((cons (0) ((@nil Z))))) 0) = 101)) (PreH4 : ((Znth (len - 3 ) (app (l) ((cons (0) ((@nil Z))))) 0) <> 116)) (PreH5 : ((Znth (len - 4 ) (app (l) ((cons (0) ((@nil Z))))) 0) = 46)) (PreH6 : (alpha <> 0)) (PreH7 : (5 <= len)) (PreH8 : (len < INT_MAX)) (PreH9 : ((Zlength (l)) = len)) (PreH10 : (problem_141_pre l )) (PreH11 : (ascii_range l )) (PreH12 : forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < len)) -> ((Znth (k_2) (l) (0)) <> 0))) (PreH13 : (numdigit = 0)) (PreH14 : (numdot = 0)) (PreH15 : (i = 0)) (PreH16 : (suffix = 0)) (PreH17 : (alpha = 1)) (PreH18 : (is_alpha (Znth (0) (l) (0)) )) ,
+  ~((suffix_ok l ))
+.
+
+Definition p141_file_name_check_entail_wit_2_6_split_goal_2 := 
+forall (len: Z) (l: (@list Z)) (numdigit: Z) (numdot: Z) (i: Z) (alpha: Z) (suffix: Z) (PreH1 : ((Znth (len - 3 ) (app (l) ((cons (0) ((@nil Z))))) 0) <> 100)) (PreH2 : ((Znth (len - 2 ) (app (l) ((cons (0) ((@nil Z))))) 0) <> 120)) (PreH3 : ((Znth (len - 3 ) (app (l) ((cons (0) ((@nil Z))))) 0) = 101)) (PreH4 : ((Znth (len - 3 ) (app (l) ((cons (0) ((@nil Z))))) 0) <> 116)) (PreH5 : ((Znth (len - 4 ) (app (l) ((cons (0) ((@nil Z))))) 0) = 46)) (PreH6 : (alpha <> 0)) (PreH7 : (5 <= len)) (PreH8 : (len < INT_MAX)) (PreH9 : ((Zlength (l)) = len)) (PreH10 : (problem_141_pre l )) (PreH11 : (ascii_range l )) (PreH12 : forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < len)) -> ((Znth (k_2) (l) (0)) <> 0))) (PreH13 : (numdigit = 0)) (PreH14 : (numdot = 0)) (PreH15 : (i = 0)) (PreH16 : (suffix = 0)) (PreH17 : (alpha = 1)) (PreH18 : (is_alpha (Znth (0) (l) (0)) )) ,
+  forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0))
 .
 
 Definition p141_file_name_check_entail_wit_2_7 := 
-forall (file_name_pre: Z) (len: Z) (l: (@list Z)) (numdigit: Z) (numdot: Z) (i: Z) (alpha: Z) (suffix: Z) ,
-  “ ((Znth (len - 3 ) (app (l) ((cons (0) (nil)))) 0) <> 100) ” 
-  &&  “ ((Znth (len - 3 ) (app (l) ((cons (0) (nil)))) 0) <> 101) ” 
-  &&  “ ((Znth (len - 3 ) (app (l) ((cons (0) (nil)))) 0) <> 116) ” 
-  &&  “ ((Znth (len - 4 ) (app (l) ((cons (0) (nil)))) 0) = 46) ” 
-  &&  “ (alpha <> 0) ” 
-  &&  “ (5 <= len) ” 
-  &&  “ (len < INT_MAX) ” 
-  &&  “ ((Zlength (l)) = len) ” 
-  &&  “ (problem_141_pre l ) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < len)) -> ((Znth (k_2) (l) (0)) <> 0)) ” 
-  &&  “ (numdigit = 0) ” 
-  &&  “ (numdot = 0) ” 
-  &&  “ (i = 0) ” 
-  &&  “ (suffix = 0) ” 
-  &&  “ (alpha = 1) ” 
-  &&  “ (is_alpha (Znth (0) (l) (0)) ) ”
-  &&  (CharArray.full file_name_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
+(
+forall (file_name_pre: Z) (len: Z) (l: (@list Z)) (numdigit: Z) (numdot: Z) (i: Z) (alpha: Z) (suffix: Z) (PreH1 : ((Znth (len - 3 ) (app (l) ((cons (0) ((@nil Z))))) 0) <> 100)) (PreH2 : ((Znth (len - 3 ) (app (l) ((cons (0) ((@nil Z))))) 0) <> 101)) (PreH3 : ((Znth (len - 1 ) (app (l) ((cons (0) ((@nil Z))))) 0) = 116)) (PreH4 : ((Znth (len - 2 ) (app (l) ((cons (0) ((@nil Z))))) 0) = 120)) (PreH5 : ((Znth (len - 3 ) (app (l) ((cons (0) ((@nil Z))))) 0) = 116)) (PreH6 : ((Znth (len - 4 ) (app (l) ((cons (0) ((@nil Z))))) 0) = 46)) (PreH7 : (alpha <> 0)) (PreH8 : (5 <= len)) (PreH9 : (len < INT_MAX)) (PreH10 : ((Zlength (l)) = len)) (PreH11 : (problem_141_pre l )) (PreH12 : (ascii_range l )) (PreH13 : forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < len)) -> ((Znth (k_2) (l) (0)) <> 0))) (PreH14 : (numdigit = 0)) (PreH15 : (numdot = 0)) (PreH16 : (i = 0)) (PreH17 : (suffix = 0)) (PreH18 : (alpha = 1)) (PreH19 : (is_alpha (Znth (0) (l) (0)) )) ,
+  (CharArray.full file_name_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
 |--
-  (“ (5 <= len) ” 
-  &&  “ (len < INT_MAX) ” 
-  &&  “ ((Zlength (l)) = len) ” 
-  &&  “ (problem_141_pre l ) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0)) ” 
-  &&  “ (numdigit = 0) ” 
-  &&  “ (numdot = 0) ” 
-  &&  “ (i = 0) ” 
-  &&  “ (alpha = 1) ” 
-  &&  “ (is_alpha (Znth (0) (l) (0)) ) ” 
-  &&  “ (suffix = 0) ” 
-  &&  “ ~((suffix_ok l )) ”
-  &&  (CharArray.full file_name_pre (len + 1 ) (app (l) ((cons (0) (nil)))) ))
-  ||
-  (“ (5 <= len) ” 
-  &&  “ (len < INT_MAX) ” 
-  &&  “ ((Zlength (l)) = len) ” 
-  &&  “ (problem_141_pre l ) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0)) ” 
-  &&  “ (numdigit = 0) ” 
-  &&  “ (numdot = 0) ” 
-  &&  “ (i = 0) ” 
-  &&  “ (alpha = 1) ” 
-  &&  “ (is_alpha (Znth (0) (l) (0)) ) ” 
-  &&  “ (suffix = 1) ” 
-  &&  “ (suffix_ok l ) ”
-  &&  (CharArray.full file_name_pre (len + 1 ) (app (l) ((cons (0) (nil)))) ))
-.
-
-Definition p141_file_name_check_entail_wit_2_8 := 
-forall (file_name_pre: Z) (len: Z) (l: (@list Z)) (numdigit: Z) (numdot: Z) (i: Z) (alpha: Z) (suffix: Z) ,
-  “ ((Znth (len - 3 ) (app (l) ((cons (0) (nil)))) 0) <> 100) ” 
-  &&  “ ((Znth (len - 2 ) (app (l) ((cons (0) (nil)))) 0) <> 120) ” 
-  &&  “ ((Znth (len - 3 ) (app (l) ((cons (0) (nil)))) 0) = 101) ” 
-  &&  “ ((Znth (len - 3 ) (app (l) ((cons (0) (nil)))) 0) <> 116) ” 
-  &&  “ ((Znth (len - 4 ) (app (l) ((cons (0) (nil)))) 0) = 46) ” 
-  &&  “ (alpha <> 0) ” 
-  &&  “ (5 <= len) ” 
-  &&  “ (len < INT_MAX) ” 
-  &&  “ ((Zlength (l)) = len) ” 
-  &&  “ (problem_141_pre l ) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < len)) -> ((Znth (k_2) (l) (0)) <> 0)) ” 
-  &&  “ (numdigit = 0) ” 
-  &&  “ (numdot = 0) ” 
-  &&  “ (i = 0) ” 
-  &&  “ (suffix = 0) ” 
-  &&  “ (alpha = 1) ” 
-  &&  “ (is_alpha (Znth (0) (l) (0)) ) ”
-  &&  (CharArray.full file_name_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
-|--
-  (“ (5 <= len) ” 
-  &&  “ (len < INT_MAX) ” 
-  &&  “ ((Zlength (l)) = len) ” 
-  &&  “ (problem_141_pre l ) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0)) ” 
-  &&  “ (numdigit = 0) ” 
-  &&  “ (numdot = 0) ” 
-  &&  “ (i = 0) ” 
-  &&  “ (alpha = 1) ” 
-  &&  “ (is_alpha (Znth (0) (l) (0)) ) ” 
-  &&  “ (suffix = 0) ” 
-  &&  “ ~((suffix_ok l )) ”
-  &&  (CharArray.full file_name_pre (len + 1 ) (app (l) ((cons (0) (nil)))) ))
-  ||
-  (“ (5 <= len) ” 
-  &&  “ (len < INT_MAX) ” 
-  &&  “ ((Zlength (l)) = len) ” 
-  &&  “ (problem_141_pre l ) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0)) ” 
-  &&  “ (numdigit = 0) ” 
-  &&  “ (numdot = 0) ” 
-  &&  “ (i = 0) ” 
-  &&  “ (alpha = 1) ” 
-  &&  “ (is_alpha (Znth (0) (l) (0)) ) ” 
-  &&  “ (suffix = 1) ” 
-  &&  “ (suffix_ok l ) ”
-  &&  (CharArray.full file_name_pre (len + 1 ) (app (l) ((cons (0) (nil)))) ))
-.
-
-Definition p141_file_name_check_entail_wit_2_9 := 
-forall (file_name_pre: Z) (len: Z) (l: (@list Z)) (numdigit: Z) (numdot: Z) (i: Z) (alpha: Z) (suffix: Z) ,
-  “ ((Znth (len - 3 ) (app (l) ((cons (0) (nil)))) 0) <> 100) ” 
-  &&  “ ((Znth (len - 1 ) (app (l) ((cons (0) (nil)))) 0) <> 101) ” 
-  &&  “ ((Znth (len - 2 ) (app (l) ((cons (0) (nil)))) 0) = 120) ” 
-  &&  “ ((Znth (len - 3 ) (app (l) ((cons (0) (nil)))) 0) = 101) ” 
-  &&  “ ((Znth (len - 3 ) (app (l) ((cons (0) (nil)))) 0) <> 116) ” 
-  &&  “ ((Znth (len - 4 ) (app (l) ((cons (0) (nil)))) 0) = 46) ” 
-  &&  “ (alpha <> 0) ” 
-  &&  “ (5 <= len) ” 
-  &&  “ (len < INT_MAX) ” 
-  &&  “ ((Zlength (l)) = len) ” 
-  &&  “ (problem_141_pre l ) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < len)) -> ((Znth (k_2) (l) (0)) <> 0)) ” 
-  &&  “ (numdigit = 0) ” 
-  &&  “ (numdot = 0) ” 
-  &&  “ (i = 0) ” 
-  &&  “ (suffix = 0) ” 
-  &&  “ (alpha = 1) ” 
-  &&  “ (is_alpha (Znth (0) (l) (0)) ) ”
-  &&  (CharArray.full file_name_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
-|--
-  (“ (5 <= len) ” 
-  &&  “ (len < INT_MAX) ” 
-  &&  “ ((Zlength (l)) = len) ” 
-  &&  “ (problem_141_pre l ) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0)) ” 
-  &&  “ (numdigit = 0) ” 
-  &&  “ (numdot = 0) ” 
-  &&  “ (i = 0) ” 
-  &&  “ (alpha = 1) ” 
-  &&  “ (is_alpha (Znth (0) (l) (0)) ) ” 
-  &&  “ (suffix = 0) ” 
-  &&  “ ~((suffix_ok l )) ”
-  &&  (CharArray.full file_name_pre (len + 1 ) (app (l) ((cons (0) (nil)))) ))
-  ||
-  (“ (5 <= len) ” 
-  &&  “ (len < INT_MAX) ” 
-  &&  “ ((Zlength (l)) = len) ” 
-  &&  “ (problem_141_pre l ) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0)) ” 
-  &&  “ (numdigit = 0) ” 
-  &&  “ (numdot = 0) ” 
-  &&  “ (i = 0) ” 
-  &&  “ (alpha = 1) ” 
-  &&  “ (is_alpha (Znth (0) (l) (0)) ) ” 
-  &&  “ (suffix = 1) ” 
-  &&  “ (suffix_ok l ) ”
-  &&  (CharArray.full file_name_pre (len + 1 ) (app (l) ((cons (0) (nil)))) ))
-.
-
-Definition p141_file_name_check_entail_wit_2_10 := 
-forall (file_name_pre: Z) (len: Z) (l: (@list Z)) (numdigit: Z) (numdot: Z) (i: Z) (alpha: Z) (suffix: Z) ,
-  “ ((Znth (len - 3 ) (app (l) ((cons (0) (nil)))) 0) <> 100) ” 
-  &&  “ ((Znth (len - 1 ) (app (l) ((cons (0) (nil)))) 0) = 101) ” 
-  &&  “ ((Znth (len - 2 ) (app (l) ((cons (0) (nil)))) 0) = 120) ” 
-  &&  “ ((Znth (len - 3 ) (app (l) ((cons (0) (nil)))) 0) = 101) ” 
-  &&  “ ((Znth (len - 3 ) (app (l) ((cons (0) (nil)))) 0) <> 116) ” 
-  &&  “ ((Znth (len - 4 ) (app (l) ((cons (0) (nil)))) 0) = 46) ” 
-  &&  “ (alpha <> 0) ” 
-  &&  “ (5 <= len) ” 
-  &&  “ (len < INT_MAX) ” 
-  &&  “ ((Zlength (l)) = len) ” 
-  &&  “ (problem_141_pre l ) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < len)) -> ((Znth (k_2) (l) (0)) <> 0)) ” 
-  &&  “ (numdigit = 0) ” 
-  &&  “ (numdot = 0) ” 
-  &&  “ (i = 0) ” 
-  &&  “ (suffix = 0) ” 
-  &&  “ (alpha = 1) ” 
-  &&  “ (is_alpha (Znth (0) (l) (0)) ) ”
-  &&  (CharArray.full file_name_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
-|--
-  (“ (5 <= len) ” 
-  &&  “ (len < INT_MAX) ” 
-  &&  “ ((Zlength (l)) = len) ” 
-  &&  “ (problem_141_pre l ) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0)) ” 
-  &&  “ (numdigit = 0) ” 
-  &&  “ (numdot = 0) ” 
-  &&  “ (i = 0) ” 
-  &&  “ (alpha = 1) ” 
-  &&  “ (is_alpha (Znth (0) (l) (0)) ) ” 
-  &&  “ (1 = 0) ” 
-  &&  “ ~((suffix_ok l )) ”
-  &&  (CharArray.full file_name_pre (len + 1 ) (app (l) ((cons (0) (nil)))) ))
-  ||
-  (“ (5 <= len) ” 
+  “ (5 <= len) ” 
   &&  “ (len < INT_MAX) ” 
   &&  “ ((Zlength (l)) = len) ” 
   &&  “ (problem_141_pre l ) ” 
@@ -3789,28 +2091,33 @@ forall (file_name_pre: Z) (len: Z) (l: (@list Z)) (numdigit: Z) (numdot: Z) (i: 
   &&  “ (is_alpha (Znth (0) (l) (0)) ) ” 
   &&  “ (1 = 1) ” 
   &&  “ (suffix_ok l ) ”
-  &&  (CharArray.full file_name_pre (len + 1 ) (app (l) ((cons (0) (nil)))) ))
+  &&  (CharArray.full file_name_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
+) \/
+(
+forall (len: Z) (l: (@list Z)) (numdigit: Z) (numdot: Z) (i: Z) (alpha: Z) (suffix: Z) (PreH1 : ((Znth (len - 3 ) (app (l) ((cons (0) ((@nil Z))))) 0) <> 100)) (PreH2 : ((Znth (len - 3 ) (app (l) ((cons (0) ((@nil Z))))) 0) <> 101)) (PreH3 : ((Znth (len - 1 ) (app (l) ((cons (0) ((@nil Z))))) 0) = 116)) (PreH4 : ((Znth (len - 2 ) (app (l) ((cons (0) ((@nil Z))))) 0) = 120)) (PreH5 : ((Znth (len - 3 ) (app (l) ((cons (0) ((@nil Z))))) 0) = 116)) (PreH6 : ((Znth (len - 4 ) (app (l) ((cons (0) ((@nil Z))))) 0) = 46)) (PreH7 : (alpha <> 0)) (PreH8 : (5 <= len)) (PreH9 : (len < INT_MAX)) (PreH10 : ((Zlength (l)) = len)) (PreH11 : (problem_141_pre l )) (PreH12 : (ascii_range l )) (PreH13 : forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < len)) -> ((Znth (k_2) (l) (0)) <> 0))) (PreH14 : (numdigit = 0)) (PreH15 : (numdot = 0)) (PreH16 : (i = 0)) (PreH17 : (suffix = 0)) (PreH18 : (alpha = 1)) (PreH19 : (is_alpha (Znth (0) (l) (0)) )) ,
+  TT && emp 
+|--
+  “ (suffix_ok l ) ” 
+  &&  “ forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0)) ”
+  &&  emp
+).
+
+Definition p141_file_name_check_entail_wit_2_7_split_goal_1 := 
+forall (len: Z) (l: (@list Z)) (numdigit: Z) (numdot: Z) (i: Z) (alpha: Z) (suffix: Z) (PreH1 : ((Znth (len - 3 ) (app (l) ((cons (0) ((@nil Z))))) 0) <> 100)) (PreH2 : ((Znth (len - 3 ) (app (l) ((cons (0) ((@nil Z))))) 0) <> 101)) (PreH3 : ((Znth (len - 1 ) (app (l) ((cons (0) ((@nil Z))))) 0) = 116)) (PreH4 : ((Znth (len - 2 ) (app (l) ((cons (0) ((@nil Z))))) 0) = 120)) (PreH5 : ((Znth (len - 3 ) (app (l) ((cons (0) ((@nil Z))))) 0) = 116)) (PreH6 : ((Znth (len - 4 ) (app (l) ((cons (0) ((@nil Z))))) 0) = 46)) (PreH7 : (alpha <> 0)) (PreH8 : (5 <= len)) (PreH9 : (len < INT_MAX)) (PreH10 : ((Zlength (l)) = len)) (PreH11 : (problem_141_pre l )) (PreH12 : (ascii_range l )) (PreH13 : forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < len)) -> ((Znth (k_2) (l) (0)) <> 0))) (PreH14 : (numdigit = 0)) (PreH15 : (numdot = 0)) (PreH16 : (i = 0)) (PreH17 : (suffix = 0)) (PreH18 : (alpha = 1)) (PreH19 : (is_alpha (Znth (0) (l) (0)) )) ,
+  (suffix_ok l )
 .
 
-Definition p141_file_name_check_entail_wit_2_11 := 
-forall (file_name_pre: Z) (len: Z) (l: (@list Z)) (numdigit: Z) (numdot: Z) (i: Z) (alpha: Z) (suffix: Z) ,
-  “ ((Znth (len - 4 ) (app (l) ((cons (0) (nil)))) 0) <> 46) ” 
-  &&  “ (alpha <> 0) ” 
-  &&  “ (5 <= len) ” 
-  &&  “ (len < INT_MAX) ” 
-  &&  “ ((Zlength (l)) = len) ” 
-  &&  “ (problem_141_pre l ) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < len)) -> ((Znth (k_2) (l) (0)) <> 0)) ” 
-  &&  “ (numdigit = 0) ” 
-  &&  “ (numdot = 0) ” 
-  &&  “ (i = 0) ” 
-  &&  “ (suffix = 0) ” 
-  &&  “ (alpha = 1) ” 
-  &&  “ (is_alpha (Znth (0) (l) (0)) ) ”
-  &&  (CharArray.full file_name_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
+Definition p141_file_name_check_entail_wit_2_7_split_goal_2 := 
+forall (len: Z) (l: (@list Z)) (numdigit: Z) (numdot: Z) (i: Z) (alpha: Z) (suffix: Z) (PreH1 : ((Znth (len - 3 ) (app (l) ((cons (0) ((@nil Z))))) 0) <> 100)) (PreH2 : ((Znth (len - 3 ) (app (l) ((cons (0) ((@nil Z))))) 0) <> 101)) (PreH3 : ((Znth (len - 1 ) (app (l) ((cons (0) ((@nil Z))))) 0) = 116)) (PreH4 : ((Znth (len - 2 ) (app (l) ((cons (0) ((@nil Z))))) 0) = 120)) (PreH5 : ((Znth (len - 3 ) (app (l) ((cons (0) ((@nil Z))))) 0) = 116)) (PreH6 : ((Znth (len - 4 ) (app (l) ((cons (0) ((@nil Z))))) 0) = 46)) (PreH7 : (alpha <> 0)) (PreH8 : (5 <= len)) (PreH9 : (len < INT_MAX)) (PreH10 : ((Zlength (l)) = len)) (PreH11 : (problem_141_pre l )) (PreH12 : (ascii_range l )) (PreH13 : forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < len)) -> ((Znth (k_2) (l) (0)) <> 0))) (PreH14 : (numdigit = 0)) (PreH15 : (numdot = 0)) (PreH16 : (i = 0)) (PreH17 : (suffix = 0)) (PreH18 : (alpha = 1)) (PreH19 : (is_alpha (Znth (0) (l) (0)) )) ,
+  forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0))
+.
+
+Definition p141_file_name_check_entail_wit_2_8 := 
+(
+forall (file_name_pre: Z) (len: Z) (l: (@list Z)) (numdigit: Z) (numdot: Z) (i: Z) (alpha: Z) (suffix: Z) (PreH1 : ((Znth (len - 3 ) (app (l) ((cons (0) ((@nil Z))))) 0) <> 100)) (PreH2 : ((Znth (len - 3 ) (app (l) ((cons (0) ((@nil Z))))) 0) <> 101)) (PreH3 : ((Znth (len - 1 ) (app (l) ((cons (0) ((@nil Z))))) 0) <> 116)) (PreH4 : ((Znth (len - 2 ) (app (l) ((cons (0) ((@nil Z))))) 0) = 120)) (PreH5 : ((Znth (len - 3 ) (app (l) ((cons (0) ((@nil Z))))) 0) = 116)) (PreH6 : ((Znth (len - 4 ) (app (l) ((cons (0) ((@nil Z))))) 0) = 46)) (PreH7 : (alpha <> 0)) (PreH8 : (5 <= len)) (PreH9 : (len < INT_MAX)) (PreH10 : ((Zlength (l)) = len)) (PreH11 : (problem_141_pre l )) (PreH12 : (ascii_range l )) (PreH13 : forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < len)) -> ((Znth (k_2) (l) (0)) <> 0))) (PreH14 : (numdigit = 0)) (PreH15 : (numdot = 0)) (PreH16 : (i = 0)) (PreH17 : (suffix = 0)) (PreH18 : (alpha = 1)) (PreH19 : (is_alpha (Znth (0) (l) (0)) )) ,
+  (CharArray.full file_name_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
 |--
-  (“ (5 <= len) ” 
+  “ (5 <= len) ” 
   &&  “ (len < INT_MAX) ” 
   &&  “ ((Zlength (l)) = len) ” 
   &&  “ (problem_141_pre l ) ” 
@@ -3823,9 +2130,33 @@ forall (file_name_pre: Z) (len: Z) (l: (@list Z)) (numdigit: Z) (numdot: Z) (i: 
   &&  “ (is_alpha (Znth (0) (l) (0)) ) ” 
   &&  “ (suffix = 0) ” 
   &&  “ ~((suffix_ok l )) ”
-  &&  (CharArray.full file_name_pre (len + 1 ) (app (l) ((cons (0) (nil)))) ))
-  ||
-  (“ (5 <= len) ” 
+  &&  (CharArray.full file_name_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
+) \/
+(
+forall (len: Z) (l: (@list Z)) (numdigit: Z) (numdot: Z) (i: Z) (alpha: Z) (suffix: Z) (PreH1 : ((Znth (len - 3 ) (app (l) ((cons (0) ((@nil Z))))) 0) <> 100)) (PreH2 : ((Znth (len - 3 ) (app (l) ((cons (0) ((@nil Z))))) 0) <> 101)) (PreH3 : ((Znth (len - 1 ) (app (l) ((cons (0) ((@nil Z))))) 0) <> 116)) (PreH4 : ((Znth (len - 2 ) (app (l) ((cons (0) ((@nil Z))))) 0) = 120)) (PreH5 : ((Znth (len - 3 ) (app (l) ((cons (0) ((@nil Z))))) 0) = 116)) (PreH6 : ((Znth (len - 4 ) (app (l) ((cons (0) ((@nil Z))))) 0) = 46)) (PreH7 : (alpha <> 0)) (PreH8 : (5 <= len)) (PreH9 : (len < INT_MAX)) (PreH10 : ((Zlength (l)) = len)) (PreH11 : (problem_141_pre l )) (PreH12 : (ascii_range l )) (PreH13 : forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < len)) -> ((Znth (k_2) (l) (0)) <> 0))) (PreH14 : (numdigit = 0)) (PreH15 : (numdot = 0)) (PreH16 : (i = 0)) (PreH17 : (suffix = 0)) (PreH18 : (alpha = 1)) (PreH19 : (is_alpha (Znth (0) (l) (0)) )) ,
+  TT && emp 
+|--
+  “ ~((suffix_ok l )) ” 
+  &&  “ forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0)) ”
+  &&  emp
+).
+
+Definition p141_file_name_check_entail_wit_2_8_split_goal_1 := 
+forall (len: Z) (l: (@list Z)) (numdigit: Z) (numdot: Z) (i: Z) (alpha: Z) (suffix: Z) (PreH1 : ((Znth (len - 3 ) (app (l) ((cons (0) ((@nil Z))))) 0) <> 100)) (PreH2 : ((Znth (len - 3 ) (app (l) ((cons (0) ((@nil Z))))) 0) <> 101)) (PreH3 : ((Znth (len - 1 ) (app (l) ((cons (0) ((@nil Z))))) 0) <> 116)) (PreH4 : ((Znth (len - 2 ) (app (l) ((cons (0) ((@nil Z))))) 0) = 120)) (PreH5 : ((Znth (len - 3 ) (app (l) ((cons (0) ((@nil Z))))) 0) = 116)) (PreH6 : ((Znth (len - 4 ) (app (l) ((cons (0) ((@nil Z))))) 0) = 46)) (PreH7 : (alpha <> 0)) (PreH8 : (5 <= len)) (PreH9 : (len < INT_MAX)) (PreH10 : ((Zlength (l)) = len)) (PreH11 : (problem_141_pre l )) (PreH12 : (ascii_range l )) (PreH13 : forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < len)) -> ((Znth (k_2) (l) (0)) <> 0))) (PreH14 : (numdigit = 0)) (PreH15 : (numdot = 0)) (PreH16 : (i = 0)) (PreH17 : (suffix = 0)) (PreH18 : (alpha = 1)) (PreH19 : (is_alpha (Znth (0) (l) (0)) )) ,
+  ~((suffix_ok l ))
+.
+
+Definition p141_file_name_check_entail_wit_2_8_split_goal_2 := 
+forall (len: Z) (l: (@list Z)) (numdigit: Z) (numdot: Z) (i: Z) (alpha: Z) (suffix: Z) (PreH1 : ((Znth (len - 3 ) (app (l) ((cons (0) ((@nil Z))))) 0) <> 100)) (PreH2 : ((Znth (len - 3 ) (app (l) ((cons (0) ((@nil Z))))) 0) <> 101)) (PreH3 : ((Znth (len - 1 ) (app (l) ((cons (0) ((@nil Z))))) 0) <> 116)) (PreH4 : ((Znth (len - 2 ) (app (l) ((cons (0) ((@nil Z))))) 0) = 120)) (PreH5 : ((Znth (len - 3 ) (app (l) ((cons (0) ((@nil Z))))) 0) = 116)) (PreH6 : ((Znth (len - 4 ) (app (l) ((cons (0) ((@nil Z))))) 0) = 46)) (PreH7 : (alpha <> 0)) (PreH8 : (5 <= len)) (PreH9 : (len < INT_MAX)) (PreH10 : ((Zlength (l)) = len)) (PreH11 : (problem_141_pre l )) (PreH12 : (ascii_range l )) (PreH13 : forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < len)) -> ((Znth (k_2) (l) (0)) <> 0))) (PreH14 : (numdigit = 0)) (PreH15 : (numdot = 0)) (PreH16 : (i = 0)) (PreH17 : (suffix = 0)) (PreH18 : (alpha = 1)) (PreH19 : (is_alpha (Znth (0) (l) (0)) )) ,
+  forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0))
+.
+
+Definition p141_file_name_check_entail_wit_2_9 := 
+(
+forall (file_name_pre: Z) (len: Z) (l: (@list Z)) (numdigit: Z) (numdot: Z) (i: Z) (alpha: Z) (suffix: Z) (PreH1 : ((Znth (len - 3 ) (app (l) ((cons (0) ((@nil Z))))) 0) <> 100)) (PreH2 : ((Znth (len - 3 ) (app (l) ((cons (0) ((@nil Z))))) 0) <> 101)) (PreH3 : ((Znth (len - 2 ) (app (l) ((cons (0) ((@nil Z))))) 0) <> 120)) (PreH4 : ((Znth (len - 3 ) (app (l) ((cons (0) ((@nil Z))))) 0) = 116)) (PreH5 : ((Znth (len - 4 ) (app (l) ((cons (0) ((@nil Z))))) 0) = 46)) (PreH6 : (alpha <> 0)) (PreH7 : (5 <= len)) (PreH8 : (len < INT_MAX)) (PreH9 : ((Zlength (l)) = len)) (PreH10 : (problem_141_pre l )) (PreH11 : (ascii_range l )) (PreH12 : forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < len)) -> ((Znth (k_2) (l) (0)) <> 0))) (PreH13 : (numdigit = 0)) (PreH14 : (numdot = 0)) (PreH15 : (i = 0)) (PreH16 : (suffix = 0)) (PreH17 : (alpha = 1)) (PreH18 : (is_alpha (Znth (0) (l) (0)) )) ,
+  (CharArray.full file_name_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
+|--
+  “ (5 <= len) ” 
   &&  “ (len < INT_MAX) ” 
   &&  “ ((Zlength (l)) = len) ” 
   &&  “ (problem_141_pre l ) ” 
@@ -3836,28 +2167,111 @@ forall (file_name_pre: Z) (len: Z) (l: (@list Z)) (numdigit: Z) (numdot: Z) (i: 
   &&  “ (i = 0) ” 
   &&  “ (alpha = 1) ” 
   &&  “ (is_alpha (Znth (0) (l) (0)) ) ” 
-  &&  “ (suffix = 1) ” 
-  &&  “ (suffix_ok l ) ”
-  &&  (CharArray.full file_name_pre (len + 1 ) (app (l) ((cons (0) (nil)))) ))
+  &&  “ (suffix = 0) ” 
+  &&  “ ~((suffix_ok l )) ”
+  &&  (CharArray.full file_name_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
+) \/
+(
+forall (len: Z) (l: (@list Z)) (numdigit: Z) (numdot: Z) (i: Z) (alpha: Z) (suffix: Z) (PreH1 : ((Znth (len - 3 ) (app (l) ((cons (0) ((@nil Z))))) 0) <> 100)) (PreH2 : ((Znth (len - 3 ) (app (l) ((cons (0) ((@nil Z))))) 0) <> 101)) (PreH3 : ((Znth (len - 2 ) (app (l) ((cons (0) ((@nil Z))))) 0) <> 120)) (PreH4 : ((Znth (len - 3 ) (app (l) ((cons (0) ((@nil Z))))) 0) = 116)) (PreH5 : ((Znth (len - 4 ) (app (l) ((cons (0) ((@nil Z))))) 0) = 46)) (PreH6 : (alpha <> 0)) (PreH7 : (5 <= len)) (PreH8 : (len < INT_MAX)) (PreH9 : ((Zlength (l)) = len)) (PreH10 : (problem_141_pre l )) (PreH11 : (ascii_range l )) (PreH12 : forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < len)) -> ((Znth (k_2) (l) (0)) <> 0))) (PreH13 : (numdigit = 0)) (PreH14 : (numdot = 0)) (PreH15 : (i = 0)) (PreH16 : (suffix = 0)) (PreH17 : (alpha = 1)) (PreH18 : (is_alpha (Znth (0) (l) (0)) )) ,
+  TT && emp 
+|--
+  “ ~((suffix_ok l )) ” 
+  &&  “ forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0)) ”
+  &&  emp
+).
+
+Definition p141_file_name_check_entail_wit_2_9_split_goal_1 := 
+forall (len: Z) (l: (@list Z)) (numdigit: Z) (numdot: Z) (i: Z) (alpha: Z) (suffix: Z) (PreH1 : ((Znth (len - 3 ) (app (l) ((cons (0) ((@nil Z))))) 0) <> 100)) (PreH2 : ((Znth (len - 3 ) (app (l) ((cons (0) ((@nil Z))))) 0) <> 101)) (PreH3 : ((Znth (len - 2 ) (app (l) ((cons (0) ((@nil Z))))) 0) <> 120)) (PreH4 : ((Znth (len - 3 ) (app (l) ((cons (0) ((@nil Z))))) 0) = 116)) (PreH5 : ((Znth (len - 4 ) (app (l) ((cons (0) ((@nil Z))))) 0) = 46)) (PreH6 : (alpha <> 0)) (PreH7 : (5 <= len)) (PreH8 : (len < INT_MAX)) (PreH9 : ((Zlength (l)) = len)) (PreH10 : (problem_141_pre l )) (PreH11 : (ascii_range l )) (PreH12 : forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < len)) -> ((Znth (k_2) (l) (0)) <> 0))) (PreH13 : (numdigit = 0)) (PreH14 : (numdot = 0)) (PreH15 : (i = 0)) (PreH16 : (suffix = 0)) (PreH17 : (alpha = 1)) (PreH18 : (is_alpha (Znth (0) (l) (0)) )) ,
+  ~((suffix_ok l ))
+.
+
+Definition p141_file_name_check_entail_wit_2_9_split_goal_2 := 
+forall (len: Z) (l: (@list Z)) (numdigit: Z) (numdot: Z) (i: Z) (alpha: Z) (suffix: Z) (PreH1 : ((Znth (len - 3 ) (app (l) ((cons (0) ((@nil Z))))) 0) <> 100)) (PreH2 : ((Znth (len - 3 ) (app (l) ((cons (0) ((@nil Z))))) 0) <> 101)) (PreH3 : ((Znth (len - 2 ) (app (l) ((cons (0) ((@nil Z))))) 0) <> 120)) (PreH4 : ((Znth (len - 3 ) (app (l) ((cons (0) ((@nil Z))))) 0) = 116)) (PreH5 : ((Znth (len - 4 ) (app (l) ((cons (0) ((@nil Z))))) 0) = 46)) (PreH6 : (alpha <> 0)) (PreH7 : (5 <= len)) (PreH8 : (len < INT_MAX)) (PreH9 : ((Zlength (l)) = len)) (PreH10 : (problem_141_pre l )) (PreH11 : (ascii_range l )) (PreH12 : forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < len)) -> ((Znth (k_2) (l) (0)) <> 0))) (PreH13 : (numdigit = 0)) (PreH14 : (numdot = 0)) (PreH15 : (i = 0)) (PreH16 : (suffix = 0)) (PreH17 : (alpha = 1)) (PreH18 : (is_alpha (Znth (0) (l) (0)) )) ,
+  forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0))
+.
+
+Definition p141_file_name_check_entail_wit_2_10 := 
+(
+forall (file_name_pre: Z) (len: Z) (l: (@list Z)) (numdigit: Z) (numdot: Z) (i: Z) (alpha: Z) (suffix: Z) (PreH1 : ((Znth (len - 3 ) (app (l) ((cons (0) ((@nil Z))))) 0) <> 100)) (PreH2 : ((Znth (len - 3 ) (app (l) ((cons (0) ((@nil Z))))) 0) <> 101)) (PreH3 : ((Znth (len - 3 ) (app (l) ((cons (0) ((@nil Z))))) 0) <> 116)) (PreH4 : ((Znth (len - 4 ) (app (l) ((cons (0) ((@nil Z))))) 0) = 46)) (PreH5 : (alpha <> 0)) (PreH6 : (5 <= len)) (PreH7 : (len < INT_MAX)) (PreH8 : ((Zlength (l)) = len)) (PreH9 : (problem_141_pre l )) (PreH10 : (ascii_range l )) (PreH11 : forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < len)) -> ((Znth (k_2) (l) (0)) <> 0))) (PreH12 : (numdigit = 0)) (PreH13 : (numdot = 0)) (PreH14 : (i = 0)) (PreH15 : (suffix = 0)) (PreH16 : (alpha = 1)) (PreH17 : (is_alpha (Znth (0) (l) (0)) )) ,
+  (CharArray.full file_name_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
+|--
+  “ (5 <= len) ” 
+  &&  “ (len < INT_MAX) ” 
+  &&  “ ((Zlength (l)) = len) ” 
+  &&  “ (problem_141_pre l ) ” 
+  &&  “ (ascii_range l ) ” 
+  &&  “ forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0)) ” 
+  &&  “ (numdigit = 0) ” 
+  &&  “ (numdot = 0) ” 
+  &&  “ (i = 0) ” 
+  &&  “ (alpha = 1) ” 
+  &&  “ (is_alpha (Znth (0) (l) (0)) ) ” 
+  &&  “ (suffix = 0) ” 
+  &&  “ ~((suffix_ok l )) ”
+  &&  (CharArray.full file_name_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
+) \/
+(
+forall (len: Z) (l: (@list Z)) (numdigit: Z) (numdot: Z) (i: Z) (alpha: Z) (suffix: Z) (PreH1 : ((Znth (len - 3 ) (app (l) ((cons (0) ((@nil Z))))) 0) <> 100)) (PreH2 : ((Znth (len - 3 ) (app (l) ((cons (0) ((@nil Z))))) 0) <> 101)) (PreH3 : ((Znth (len - 3 ) (app (l) ((cons (0) ((@nil Z))))) 0) <> 116)) (PreH4 : ((Znth (len - 4 ) (app (l) ((cons (0) ((@nil Z))))) 0) = 46)) (PreH5 : (alpha <> 0)) (PreH6 : (5 <= len)) (PreH7 : (len < INT_MAX)) (PreH8 : ((Zlength (l)) = len)) (PreH9 : (problem_141_pre l )) (PreH10 : (ascii_range l )) (PreH11 : forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < len)) -> ((Znth (k_2) (l) (0)) <> 0))) (PreH12 : (numdigit = 0)) (PreH13 : (numdot = 0)) (PreH14 : (i = 0)) (PreH15 : (suffix = 0)) (PreH16 : (alpha = 1)) (PreH17 : (is_alpha (Znth (0) (l) (0)) )) ,
+  TT && emp 
+|--
+  “ ~((suffix_ok l )) ” 
+  &&  “ forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0)) ”
+  &&  emp
+).
+
+Definition p141_file_name_check_entail_wit_2_10_split_goal_1 := 
+forall (len: Z) (l: (@list Z)) (numdigit: Z) (numdot: Z) (i: Z) (alpha: Z) (suffix: Z) (PreH1 : ((Znth (len - 3 ) (app (l) ((cons (0) ((@nil Z))))) 0) <> 100)) (PreH2 : ((Znth (len - 3 ) (app (l) ((cons (0) ((@nil Z))))) 0) <> 101)) (PreH3 : ((Znth (len - 3 ) (app (l) ((cons (0) ((@nil Z))))) 0) <> 116)) (PreH4 : ((Znth (len - 4 ) (app (l) ((cons (0) ((@nil Z))))) 0) = 46)) (PreH5 : (alpha <> 0)) (PreH6 : (5 <= len)) (PreH7 : (len < INT_MAX)) (PreH8 : ((Zlength (l)) = len)) (PreH9 : (problem_141_pre l )) (PreH10 : (ascii_range l )) (PreH11 : forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < len)) -> ((Znth (k_2) (l) (0)) <> 0))) (PreH12 : (numdigit = 0)) (PreH13 : (numdot = 0)) (PreH14 : (i = 0)) (PreH15 : (suffix = 0)) (PreH16 : (alpha = 1)) (PreH17 : (is_alpha (Znth (0) (l) (0)) )) ,
+  ~((suffix_ok l ))
+.
+
+Definition p141_file_name_check_entail_wit_2_10_split_goal_2 := 
+forall (len: Z) (l: (@list Z)) (numdigit: Z) (numdot: Z) (i: Z) (alpha: Z) (suffix: Z) (PreH1 : ((Znth (len - 3 ) (app (l) ((cons (0) ((@nil Z))))) 0) <> 100)) (PreH2 : ((Znth (len - 3 ) (app (l) ((cons (0) ((@nil Z))))) 0) <> 101)) (PreH3 : ((Znth (len - 3 ) (app (l) ((cons (0) ((@nil Z))))) 0) <> 116)) (PreH4 : ((Znth (len - 4 ) (app (l) ((cons (0) ((@nil Z))))) 0) = 46)) (PreH5 : (alpha <> 0)) (PreH6 : (5 <= len)) (PreH7 : (len < INT_MAX)) (PreH8 : ((Zlength (l)) = len)) (PreH9 : (problem_141_pre l )) (PreH10 : (ascii_range l )) (PreH11 : forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < len)) -> ((Znth (k_2) (l) (0)) <> 0))) (PreH12 : (numdigit = 0)) (PreH13 : (numdot = 0)) (PreH14 : (i = 0)) (PreH15 : (suffix = 0)) (PreH16 : (alpha = 1)) (PreH17 : (is_alpha (Znth (0) (l) (0)) )) ,
+  forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0))
+.
+
+Definition p141_file_name_check_entail_wit_2_11 := 
+(
+forall (file_name_pre: Z) (len: Z) (l: (@list Z)) (numdigit: Z) (numdot: Z) (i: Z) (alpha: Z) (suffix: Z) (PreH1 : ((Znth (len - 4 ) (app (l) ((cons (0) ((@nil Z))))) 0) <> 46)) (PreH2 : (alpha <> 0)) (PreH3 : (5 <= len)) (PreH4 : (len < INT_MAX)) (PreH5 : ((Zlength (l)) = len)) (PreH6 : (problem_141_pre l )) (PreH7 : (ascii_range l )) (PreH8 : forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < len)) -> ((Znth (k_2) (l) (0)) <> 0))) (PreH9 : (numdigit = 0)) (PreH10 : (numdot = 0)) (PreH11 : (i = 0)) (PreH12 : (suffix = 0)) (PreH13 : (alpha = 1)) (PreH14 : (is_alpha (Znth (0) (l) (0)) )) ,
+  (CharArray.full file_name_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
+|--
+  “ (5 <= len) ” 
+  &&  “ (len < INT_MAX) ” 
+  &&  “ ((Zlength (l)) = len) ” 
+  &&  “ (problem_141_pre l ) ” 
+  &&  “ (ascii_range l ) ” 
+  &&  “ forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0)) ” 
+  &&  “ (numdigit = 0) ” 
+  &&  “ (numdot = 0) ” 
+  &&  “ (i = 0) ” 
+  &&  “ (alpha = 1) ” 
+  &&  “ (is_alpha (Znth (0) (l) (0)) ) ” 
+  &&  “ (suffix = 0) ” 
+  &&  “ ~((suffix_ok l )) ”
+  &&  (CharArray.full file_name_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
+) \/
+(
+forall (len: Z) (l: (@list Z)) (numdigit: Z) (numdot: Z) (i: Z) (alpha: Z) (suffix: Z) (PreH1 : ((Znth (len - 4 ) (app (l) ((cons (0) ((@nil Z))))) 0) <> 46)) (PreH2 : (alpha <> 0)) (PreH3 : (5 <= len)) (PreH4 : (len < INT_MAX)) (PreH5 : ((Zlength (l)) = len)) (PreH6 : (problem_141_pre l )) (PreH7 : (ascii_range l )) (PreH8 : forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < len)) -> ((Znth (k_2) (l) (0)) <> 0))) (PreH9 : (numdigit = 0)) (PreH10 : (numdot = 0)) (PreH11 : (i = 0)) (PreH12 : (suffix = 0)) (PreH13 : (alpha = 1)) (PreH14 : (is_alpha (Znth (0) (l) (0)) )) ,
+  TT && emp 
+|--
+  “ ~((suffix_ok l )) ” 
+  &&  “ forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0)) ”
+  &&  emp
+).
+
+Definition p141_file_name_check_entail_wit_2_11_split_goal_1 := 
+forall (len: Z) (l: (@list Z)) (numdigit: Z) (numdot: Z) (i: Z) (alpha: Z) (suffix: Z) (PreH1 : ((Znth (len - 4 ) (app (l) ((cons (0) ((@nil Z))))) 0) <> 46)) (PreH2 : (alpha <> 0)) (PreH3 : (5 <= len)) (PreH4 : (len < INT_MAX)) (PreH5 : ((Zlength (l)) = len)) (PreH6 : (problem_141_pre l )) (PreH7 : (ascii_range l )) (PreH8 : forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < len)) -> ((Znth (k_2) (l) (0)) <> 0))) (PreH9 : (numdigit = 0)) (PreH10 : (numdot = 0)) (PreH11 : (i = 0)) (PreH12 : (suffix = 0)) (PreH13 : (alpha = 1)) (PreH14 : (is_alpha (Znth (0) (l) (0)) )) ,
+  ~((suffix_ok l ))
+.
+
+Definition p141_file_name_check_entail_wit_2_11_split_goal_2 := 
+forall (len: Z) (l: (@list Z)) (numdigit: Z) (numdot: Z) (i: Z) (alpha: Z) (suffix: Z) (PreH1 : ((Znth (len - 4 ) (app (l) ((cons (0) ((@nil Z))))) 0) <> 46)) (PreH2 : (alpha <> 0)) (PreH3 : (5 <= len)) (PreH4 : (len < INT_MAX)) (PreH5 : ((Zlength (l)) = len)) (PreH6 : (problem_141_pre l )) (PreH7 : (ascii_range l )) (PreH8 : forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < len)) -> ((Znth (k_2) (l) (0)) <> 0))) (PreH9 : (numdigit = 0)) (PreH10 : (numdot = 0)) (PreH11 : (i = 0)) (PreH12 : (suffix = 0)) (PreH13 : (alpha = 1)) (PreH14 : (is_alpha (Znth (0) (l) (0)) )) ,
+  forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0))
 .
 
 Definition p141_file_name_check_entail_wit_3 := 
-forall (file_name_pre: Z) (len: Z) (l: (@list Z)) (numdigit: Z) (numdot: Z) (i: Z) (suffix: Z) (alpha: Z) ,
-  “ (suffix <> 0) ” 
-  &&  “ (5 <= len) ” 
-  &&  “ (len < INT_MAX) ” 
-  &&  “ ((Zlength (l)) = len) ” 
-  &&  “ (problem_141_pre l ) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < len)) -> ((Znth (k_2) (l) (0)) <> 0)) ” 
-  &&  “ (numdigit = 0) ” 
-  &&  “ (numdot = 0) ” 
-  &&  “ (i = 0) ” 
-  &&  “ (alpha = 1) ” 
-  &&  “ (is_alpha (Znth (0) (l) (0)) ) ” 
-  &&  “ (suffix = 1) ” 
-  &&  “ (suffix_ok l ) ”
-  &&  (CharArray.full file_name_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
+(
+forall (file_name_pre: Z) (len: Z) (l: (@list Z)) (numdigit: Z) (numdot: Z) (i: Z) (suffix: Z) (alpha: Z) (PreH1 : (suffix <> 0)) (PreH2 : (5 <= len)) (PreH3 : (len < INT_MAX)) (PreH4 : ((Zlength (l)) = len)) (PreH5 : (problem_141_pre l )) (PreH6 : (ascii_range l )) (PreH7 : forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < len)) -> ((Znth (k_2) (l) (0)) <> 0))) (PreH8 : (numdigit = 0)) (PreH9 : (numdot = 0)) (PreH10 : (i = 0)) (PreH11 : (alpha = 1)) (PreH12 : (is_alpha (Znth (0) (l) (0)) )) (PreH13 : (suffix = 1)) (PreH14 : (suffix_ok l )) ,
+  (CharArray.full file_name_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
 |--
   “ (5 <= len) ” 
   &&  “ (len < INT_MAX) ” 
@@ -3872,25 +2286,25 @@ forall (file_name_pre: Z) (len: Z) (l: (@list Z)) (numdigit: Z) (numdot: Z) (i: 
   &&  “ (suffix = 1) ” 
   &&  “ (is_alpha (Znth (0) (l) (0)) ) ” 
   &&  “ (suffix_ok l ) ”
-  &&  (CharArray.full file_name_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
+  &&  (CharArray.full file_name_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
+) \/
+(
+forall (len: Z) (l: (@list Z)) (numdigit: Z) (numdot: Z) (i: Z) (suffix: Z) (alpha: Z) (PreH1 : (suffix <> 0)) (PreH2 : (5 <= len)) (PreH3 : (len < INT_MAX)) (PreH4 : ((Zlength (l)) = len)) (PreH5 : (problem_141_pre l )) (PreH6 : (ascii_range l )) (PreH7 : forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < len)) -> ((Znth (k_2) (l) (0)) <> 0))) (PreH8 : (numdigit = 0)) (PreH9 : (numdot = 0)) (PreH10 : (i = 0)) (PreH11 : (alpha = 1)) (PreH12 : (is_alpha (Znth (0) (l) (0)) )) (PreH13 : (suffix = 1)) (PreH14 : (suffix_ok l )) ,
+  TT && emp 
+|--
+  “ forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0)) ”
+  &&  emp
+).
+
+Definition p141_file_name_check_entail_wit_3_split_goal_1 := 
+forall (len: Z) (l: (@list Z)) (numdigit: Z) (numdot: Z) (i: Z) (suffix: Z) (alpha: Z) (PreH1 : (suffix <> 0)) (PreH2 : (5 <= len)) (PreH3 : (len < INT_MAX)) (PreH4 : ((Zlength (l)) = len)) (PreH5 : (problem_141_pre l )) (PreH6 : (ascii_range l )) (PreH7 : forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < len)) -> ((Znth (k_2) (l) (0)) <> 0))) (PreH8 : (numdigit = 0)) (PreH9 : (numdot = 0)) (PreH10 : (i = 0)) (PreH11 : (alpha = 1)) (PreH12 : (is_alpha (Znth (0) (l) (0)) )) (PreH13 : (suffix = 1)) (PreH14 : (suffix_ok l )) ,
+  forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0))
 .
 
 Definition p141_file_name_check_entail_wit_4 := 
-forall (file_name_pre: Z) (len: Z) (l: (@list Z)) (numdigit: Z) (numdot: Z) (i: Z) (alpha: Z) (suffix: Z) ,
-  “ (5 <= len) ” 
-  &&  “ (len < INT_MAX) ” 
-  &&  “ ((Zlength (l)) = len) ” 
-  &&  “ (problem_141_pre l ) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < len)) -> ((Znth (k_2) (l) (0)) <> 0)) ” 
-  &&  “ (numdigit = 0) ” 
-  &&  “ (numdot = 0) ” 
-  &&  “ (i = 0) ” 
-  &&  “ (alpha = 1) ” 
-  &&  “ (suffix = 1) ” 
-  &&  “ (is_alpha (Znth (0) (l) (0)) ) ” 
-  &&  “ (suffix_ok l ) ”
-  &&  (CharArray.full file_name_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
+(
+forall (file_name_pre: Z) (len: Z) (l: (@list Z)) (numdigit: Z) (numdot: Z) (i: Z) (alpha: Z) (suffix: Z) (PreH1 : (5 <= len)) (PreH2 : (len < INT_MAX)) (PreH3 : ((Zlength (l)) = len)) (PreH4 : (problem_141_pre l )) (PreH5 : (ascii_range l )) (PreH6 : forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < len)) -> ((Znth (k_2) (l) (0)) <> 0))) (PreH7 : (numdigit = 0)) (PreH8 : (numdot = 0)) (PreH9 : (i = 0)) (PreH10 : (alpha = 1)) (PreH11 : (suffix = 1)) (PreH12 : (is_alpha (Znth (0) (l) (0)) )) (PreH13 : (suffix_ok l )) ,
+  (CharArray.full file_name_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
 |--
   “ (5 <= len) ” 
   &&  “ (len < INT_MAX) ” 
@@ -3910,33 +2324,37 @@ forall (file_name_pre: Z) (len: Z) (l: (@list Z)) (numdigit: Z) (numdot: Z) (i: 
   &&  “ (numdot <= i) ” 
   &&  “ (numdigit = (digit_count_upto (i) (l))) ” 
   &&  “ (numdot = (dot_count_upto (i) (l))) ”
-  &&  (CharArray.full file_name_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
+  &&  (CharArray.full file_name_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
+) \/
+(
+forall (len: Z) (l: (@list Z)) (numdigit: Z) (numdot: Z) (i: Z) (alpha: Z) (suffix: Z) (PreH1 : (5 <= len)) (PreH2 : (len < INT_MAX)) (PreH3 : ((Zlength (l)) = len)) (PreH4 : (problem_141_pre l )) (PreH5 : (ascii_range l )) (PreH6 : forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < len)) -> ((Znth (k_2) (l) (0)) <> 0))) (PreH7 : (numdigit = 0)) (PreH8 : (numdot = 0)) (PreH9 : (i = 0)) (PreH10 : (alpha = 1)) (PreH11 : (suffix = 1)) (PreH12 : (is_alpha (Znth (0) (l) (0)) )) (PreH13 : (suffix_ok l )) ,
+  TT && emp 
+|--
+  “ (0 = (dot_count_upto (0) (l))) ” 
+  &&  “ (0 = (digit_count_upto (0) (l))) ” 
+  &&  “ forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0)) ”
+  &&  emp
+).
+
+Definition p141_file_name_check_entail_wit_4_split_goal_1 := 
+forall (len: Z) (l: (@list Z)) (numdigit: Z) (numdot: Z) (i: Z) (alpha: Z) (suffix: Z) (PreH1 : (5 <= len)) (PreH2 : (len < INT_MAX)) (PreH3 : ((Zlength (l)) = len)) (PreH4 : (problem_141_pre l )) (PreH5 : (ascii_range l )) (PreH6 : forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < len)) -> ((Znth (k_2) (l) (0)) <> 0))) (PreH7 : (numdigit = 0)) (PreH8 : (numdot = 0)) (PreH9 : (i = 0)) (PreH10 : (alpha = 1)) (PreH11 : (suffix = 1)) (PreH12 : (is_alpha (Znth (0) (l) (0)) )) (PreH13 : (suffix_ok l )) ,
+  (0 = (dot_count_upto (0) (l)))
+.
+
+Definition p141_file_name_check_entail_wit_4_split_goal_2 := 
+forall (len: Z) (l: (@list Z)) (numdigit: Z) (numdot: Z) (i: Z) (alpha: Z) (suffix: Z) (PreH1 : (5 <= len)) (PreH2 : (len < INT_MAX)) (PreH3 : ((Zlength (l)) = len)) (PreH4 : (problem_141_pre l )) (PreH5 : (ascii_range l )) (PreH6 : forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < len)) -> ((Znth (k_2) (l) (0)) <> 0))) (PreH7 : (numdigit = 0)) (PreH8 : (numdot = 0)) (PreH9 : (i = 0)) (PreH10 : (alpha = 1)) (PreH11 : (suffix = 1)) (PreH12 : (is_alpha (Znth (0) (l) (0)) )) (PreH13 : (suffix_ok l )) ,
+  (0 = (digit_count_upto (0) (l)))
+.
+
+Definition p141_file_name_check_entail_wit_4_split_goal_3 := 
+forall (len: Z) (l: (@list Z)) (numdigit: Z) (numdot: Z) (i: Z) (alpha: Z) (suffix: Z) (PreH1 : (5 <= len)) (PreH2 : (len < INT_MAX)) (PreH3 : ((Zlength (l)) = len)) (PreH4 : (problem_141_pre l )) (PreH5 : (ascii_range l )) (PreH6 : forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < len)) -> ((Znth (k_2) (l) (0)) <> 0))) (PreH7 : (numdigit = 0)) (PreH8 : (numdot = 0)) (PreH9 : (i = 0)) (PreH10 : (alpha = 1)) (PreH11 : (suffix = 1)) (PreH12 : (is_alpha (Znth (0) (l) (0)) )) (PreH13 : (suffix_ok l )) ,
+  forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0))
 .
 
 Definition p141_file_name_check_entail_wit_5_1 := 
-forall (file_name_pre: Z) (len: Z) (l: (@list Z)) (numdot: Z) (numdigit: Z) (i: Z) (suffix: Z) (alpha: Z) ,
-  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) = 46) ” 
-  &&  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) < 48) ” 
-  &&  “ (i < len) ” 
-  &&  “ (5 <= len) ” 
-  &&  “ (len < INT_MAX) ” 
-  &&  “ ((Zlength (l)) = len) ” 
-  &&  “ (problem_141_pre l ) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0)) ” 
-  &&  “ (alpha = 1) ” 
-  &&  “ (suffix = 1) ” 
-  &&  “ (is_alpha (Znth (0) (l) (0)) ) ” 
-  &&  “ (suffix_ok l ) ” 
-  &&  “ (0 <= i) ” 
-  &&  “ (i <= len) ” 
-  &&  “ (0 <= numdigit) ” 
-  &&  “ (numdigit <= i) ” 
-  &&  “ (0 <= numdot) ” 
-  &&  “ (numdot <= i) ” 
-  &&  “ (numdigit = (digit_count_upto (i) (l))) ” 
-  &&  “ (numdot = (dot_count_upto (i) (l))) ”
-  &&  (CharArray.full file_name_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
+(
+forall (file_name_pre: Z) (len: Z) (l: (@list Z)) (numdot: Z) (numdigit: Z) (i: Z) (suffix: Z) (alpha: Z) (PreH1 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) = 46)) (PreH2 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) < 48)) (PreH3 : (i < len)) (PreH4 : (5 <= len)) (PreH5 : (len < INT_MAX)) (PreH6 : ((Zlength (l)) = len)) (PreH7 : (problem_141_pre l )) (PreH8 : (ascii_range l )) (PreH9 : forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0))) (PreH10 : (alpha = 1)) (PreH11 : (suffix = 1)) (PreH12 : (is_alpha (Znth (0) (l) (0)) )) (PreH13 : (suffix_ok l )) (PreH14 : (0 <= i)) (PreH15 : (i <= len)) (PreH16 : (0 <= numdigit)) (PreH17 : (numdigit <= i)) (PreH18 : (0 <= numdot)) (PreH19 : (numdot <= i)) (PreH20 : (numdigit = (digit_count_upto (i) (l)))) (PreH21 : (numdot = (dot_count_upto (i) (l)))) ,
+  (CharArray.full file_name_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
 |--
   “ (5 <= len) ” 
   &&  “ (len < INT_MAX) ” 
@@ -3956,127 +2374,31 @@ forall (file_name_pre: Z) (len: Z) (l: (@list Z)) (numdot: Z) (numdigit: Z) (i: 
   &&  “ ((numdot + 1 ) <= (i + 1 )) ” 
   &&  “ (numdigit = (digit_count_upto ((i + 1 )) (l))) ” 
   &&  “ ((numdot + 1 ) = (dot_count_upto ((i + 1 )) (l))) ”
-  &&  (CharArray.full file_name_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
+  &&  (CharArray.full file_name_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
+) \/
+(
+forall (len: Z) (l: (@list Z)) (numdot: Z) (numdigit: Z) (i: Z) (suffix: Z) (alpha: Z) (PreH1 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) = 46)) (PreH2 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) < 48)) (PreH3 : (i < len)) (PreH4 : (5 <= len)) (PreH5 : (len < INT_MAX)) (PreH6 : ((Zlength (l)) = len)) (PreH7 : (problem_141_pre l )) (PreH8 : (ascii_range l )) (PreH9 : forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0))) (PreH10 : (alpha = 1)) (PreH11 : (suffix = 1)) (PreH12 : (is_alpha (Znth (0) (l) (0)) )) (PreH13 : (suffix_ok l )) (PreH14 : (0 <= i)) (PreH15 : (i <= len)) (PreH16 : (0 <= numdigit)) (PreH17 : (numdigit <= i)) (PreH18 : (0 <= numdot)) (PreH19 : (numdot <= i)) (PreH20 : (numdigit = (digit_count_upto (i) (l)))) (PreH21 : (numdot = (dot_count_upto (i) (l)))) ,
+  TT && emp 
+|--
+  “ ((numdot + 1 ) = (dot_count_upto ((i + 1 )) (l))) ” 
+  &&  “ (numdigit = (digit_count_upto ((i + 1 )) (l))) ”
+  &&  emp
+).
+
+Definition p141_file_name_check_entail_wit_5_1_split_goal_1 := 
+forall (len: Z) (l: (@list Z)) (numdot: Z) (numdigit: Z) (i: Z) (suffix: Z) (alpha: Z) (PreH1 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) = 46)) (PreH2 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) < 48)) (PreH3 : (i < len)) (PreH4 : (5 <= len)) (PreH5 : (len < INT_MAX)) (PreH6 : ((Zlength (l)) = len)) (PreH7 : (problem_141_pre l )) (PreH8 : (ascii_range l )) (PreH9 : forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0))) (PreH10 : (alpha = 1)) (PreH11 : (suffix = 1)) (PreH12 : (is_alpha (Znth (0) (l) (0)) )) (PreH13 : (suffix_ok l )) (PreH14 : (0 <= i)) (PreH15 : (i <= len)) (PreH16 : (0 <= numdigit)) (PreH17 : (numdigit <= i)) (PreH18 : (0 <= numdot)) (PreH19 : (numdot <= i)) (PreH20 : (numdigit = (digit_count_upto (i) (l)))) (PreH21 : (numdot = (dot_count_upto (i) (l)))) ,
+  ((numdot + 1 ) = (dot_count_upto ((i + 1 )) (l)))
+.
+
+Definition p141_file_name_check_entail_wit_5_1_split_goal_2 := 
+forall (len: Z) (l: (@list Z)) (numdot: Z) (numdigit: Z) (i: Z) (suffix: Z) (alpha: Z) (PreH1 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) = 46)) (PreH2 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) < 48)) (PreH3 : (i < len)) (PreH4 : (5 <= len)) (PreH5 : (len < INT_MAX)) (PreH6 : ((Zlength (l)) = len)) (PreH7 : (problem_141_pre l )) (PreH8 : (ascii_range l )) (PreH9 : forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0))) (PreH10 : (alpha = 1)) (PreH11 : (suffix = 1)) (PreH12 : (is_alpha (Znth (0) (l) (0)) )) (PreH13 : (suffix_ok l )) (PreH14 : (0 <= i)) (PreH15 : (i <= len)) (PreH16 : (0 <= numdigit)) (PreH17 : (numdigit <= i)) (PreH18 : (0 <= numdot)) (PreH19 : (numdot <= i)) (PreH20 : (numdigit = (digit_count_upto (i) (l)))) (PreH21 : (numdot = (dot_count_upto (i) (l)))) ,
+  (numdigit = (digit_count_upto ((i + 1 )) (l)))
 .
 
 Definition p141_file_name_check_entail_wit_5_2 := 
-forall (file_name_pre: Z) (len: Z) (l: (@list Z)) (numdot: Z) (numdigit: Z) (i: Z) (suffix: Z) (alpha: Z) ,
-  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) <> 46) ” 
-  &&  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) > 57) ” 
-  &&  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) >= 48) ” 
-  &&  “ (i < len) ” 
-  &&  “ (5 <= len) ” 
-  &&  “ (len < INT_MAX) ” 
-  &&  “ ((Zlength (l)) = len) ” 
-  &&  “ (problem_141_pre l ) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0)) ” 
-  &&  “ (alpha = 1) ” 
-  &&  “ (suffix = 1) ” 
-  &&  “ (is_alpha (Znth (0) (l) (0)) ) ” 
-  &&  “ (suffix_ok l ) ” 
-  &&  “ (0 <= i) ” 
-  &&  “ (i <= len) ” 
-  &&  “ (0 <= numdigit) ” 
-  &&  “ (numdigit <= i) ” 
-  &&  “ (0 <= numdot) ” 
-  &&  “ (numdot <= i) ” 
-  &&  “ (numdigit = (digit_count_upto (i) (l))) ” 
-  &&  “ (numdot = (dot_count_upto (i) (l))) ”
-  &&  (CharArray.full file_name_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
-|--
-  “ (5 <= len) ” 
-  &&  “ (len < INT_MAX) ” 
-  &&  “ ((Zlength (l)) = len) ” 
-  &&  “ (problem_141_pre l ) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0)) ” 
-  &&  “ (alpha = 1) ” 
-  &&  “ (suffix = 1) ” 
-  &&  “ (is_alpha (Znth (0) (l) (0)) ) ” 
-  &&  “ (suffix_ok l ) ” 
-  &&  “ (0 <= (i + 1 )) ” 
-  &&  “ ((i + 1 ) <= len) ” 
-  &&  “ (0 <= numdigit) ” 
-  &&  “ (numdigit <= (i + 1 )) ” 
-  &&  “ (0 <= numdot) ” 
-  &&  “ (numdot <= (i + 1 )) ” 
-  &&  “ (numdigit = (digit_count_upto ((i + 1 )) (l))) ” 
-  &&  “ (numdot = (dot_count_upto ((i + 1 )) (l))) ”
-  &&  (CharArray.full file_name_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
-.
-
-Definition p141_file_name_check_entail_wit_5_3 := 
-forall (file_name_pre: Z) (len: Z) (l: (@list Z)) (numdot: Z) (numdigit: Z) (i: Z) (suffix: Z) (alpha: Z) ,
-  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) <> 46) ” 
-  &&  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) < 48) ” 
-  &&  “ (i < len) ” 
-  &&  “ (5 <= len) ” 
-  &&  “ (len < INT_MAX) ” 
-  &&  “ ((Zlength (l)) = len) ” 
-  &&  “ (problem_141_pre l ) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0)) ” 
-  &&  “ (alpha = 1) ” 
-  &&  “ (suffix = 1) ” 
-  &&  “ (is_alpha (Znth (0) (l) (0)) ) ” 
-  &&  “ (suffix_ok l ) ” 
-  &&  “ (0 <= i) ” 
-  &&  “ (i <= len) ” 
-  &&  “ (0 <= numdigit) ” 
-  &&  “ (numdigit <= i) ” 
-  &&  “ (0 <= numdot) ” 
-  &&  “ (numdot <= i) ” 
-  &&  “ (numdigit = (digit_count_upto (i) (l))) ” 
-  &&  “ (numdot = (dot_count_upto (i) (l))) ”
-  &&  (CharArray.full file_name_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
-|--
-  “ (5 <= len) ” 
-  &&  “ (len < INT_MAX) ” 
-  &&  “ ((Zlength (l)) = len) ” 
-  &&  “ (problem_141_pre l ) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0)) ” 
-  &&  “ (alpha = 1) ” 
-  &&  “ (suffix = 1) ” 
-  &&  “ (is_alpha (Znth (0) (l) (0)) ) ” 
-  &&  “ (suffix_ok l ) ” 
-  &&  “ (0 <= (i + 1 )) ” 
-  &&  “ ((i + 1 ) <= len) ” 
-  &&  “ (0 <= numdigit) ” 
-  &&  “ (numdigit <= (i + 1 )) ” 
-  &&  “ (0 <= numdot) ” 
-  &&  “ (numdot <= (i + 1 )) ” 
-  &&  “ (numdigit = (digit_count_upto ((i + 1 )) (l))) ” 
-  &&  “ (numdot = (dot_count_upto ((i + 1 )) (l))) ”
-  &&  (CharArray.full file_name_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
-.
-
-Definition p141_file_name_check_entail_wit_5_4 := 
-forall (file_name_pre: Z) (len: Z) (l: (@list Z)) (numdot: Z) (numdigit: Z) (i: Z) (suffix: Z) (alpha: Z) ,
-  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) <> 46) ” 
-  &&  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) <= 57) ” 
-  &&  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) >= 48) ” 
-  &&  “ (i < len) ” 
-  &&  “ (5 <= len) ” 
-  &&  “ (len < INT_MAX) ” 
-  &&  “ ((Zlength (l)) = len) ” 
-  &&  “ (problem_141_pre l ) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0)) ” 
-  &&  “ (alpha = 1) ” 
-  &&  “ (suffix = 1) ” 
-  &&  “ (is_alpha (Znth (0) (l) (0)) ) ” 
-  &&  “ (suffix_ok l ) ” 
-  &&  “ (0 <= i) ” 
-  &&  “ (i <= len) ” 
-  &&  “ (0 <= numdigit) ” 
-  &&  “ (numdigit <= i) ” 
-  &&  “ (0 <= numdot) ” 
-  &&  “ (numdot <= i) ” 
-  &&  “ (numdigit = (digit_count_upto (i) (l))) ” 
-  &&  “ (numdot = (dot_count_upto (i) (l))) ”
-  &&  (CharArray.full file_name_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
+(
+forall (file_name_pre: Z) (len: Z) (l: (@list Z)) (numdot: Z) (numdigit: Z) (i: Z) (suffix: Z) (alpha: Z) (PreH1 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <> 46)) (PreH2 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <= 57)) (PreH3 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) >= 48)) (PreH4 : (i < len)) (PreH5 : (5 <= len)) (PreH6 : (len < INT_MAX)) (PreH7 : ((Zlength (l)) = len)) (PreH8 : (problem_141_pre l )) (PreH9 : (ascii_range l )) (PreH10 : forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0))) (PreH11 : (alpha = 1)) (PreH12 : (suffix = 1)) (PreH13 : (is_alpha (Znth (0) (l) (0)) )) (PreH14 : (suffix_ok l )) (PreH15 : (0 <= i)) (PreH16 : (i <= len)) (PreH17 : (0 <= numdigit)) (PreH18 : (numdigit <= i)) (PreH19 : (0 <= numdot)) (PreH20 : (numdot <= i)) (PreH21 : (numdigit = (digit_count_upto (i) (l)))) (PreH22 : (numdot = (dot_count_upto (i) (l)))) ,
+  (CharArray.full file_name_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
 |--
   “ (5 <= len) ” 
   &&  “ (len < INT_MAX) ” 
@@ -4096,33 +2418,119 @@ forall (file_name_pre: Z) (len: Z) (l: (@list Z)) (numdot: Z) (numdigit: Z) (i: 
   &&  “ (numdot <= (i + 1 )) ” 
   &&  “ ((numdigit + 1 ) = (digit_count_upto ((i + 1 )) (l))) ” 
   &&  “ (numdot = (dot_count_upto ((i + 1 )) (l))) ”
-  &&  (CharArray.full file_name_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
+  &&  (CharArray.full file_name_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
+) \/
+(
+forall (len: Z) (l: (@list Z)) (numdot: Z) (numdigit: Z) (i: Z) (suffix: Z) (alpha: Z) (PreH1 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <> 46)) (PreH2 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <= 57)) (PreH3 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) >= 48)) (PreH4 : (i < len)) (PreH5 : (5 <= len)) (PreH6 : (len < INT_MAX)) (PreH7 : ((Zlength (l)) = len)) (PreH8 : (problem_141_pre l )) (PreH9 : (ascii_range l )) (PreH10 : forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0))) (PreH11 : (alpha = 1)) (PreH12 : (suffix = 1)) (PreH13 : (is_alpha (Znth (0) (l) (0)) )) (PreH14 : (suffix_ok l )) (PreH15 : (0 <= i)) (PreH16 : (i <= len)) (PreH17 : (0 <= numdigit)) (PreH18 : (numdigit <= i)) (PreH19 : (0 <= numdot)) (PreH20 : (numdot <= i)) (PreH21 : (numdigit = (digit_count_upto (i) (l)))) (PreH22 : (numdot = (dot_count_upto (i) (l)))) ,
+  TT && emp 
+|--
+  “ (numdot = (dot_count_upto ((i + 1 )) (l))) ” 
+  &&  “ ((numdigit + 1 ) = (digit_count_upto ((i + 1 )) (l))) ”
+  &&  emp
+).
+
+Definition p141_file_name_check_entail_wit_5_2_split_goal_1 := 
+forall (len: Z) (l: (@list Z)) (numdot: Z) (numdigit: Z) (i: Z) (suffix: Z) (alpha: Z) (PreH1 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <> 46)) (PreH2 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <= 57)) (PreH3 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) >= 48)) (PreH4 : (i < len)) (PreH5 : (5 <= len)) (PreH6 : (len < INT_MAX)) (PreH7 : ((Zlength (l)) = len)) (PreH8 : (problem_141_pre l )) (PreH9 : (ascii_range l )) (PreH10 : forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0))) (PreH11 : (alpha = 1)) (PreH12 : (suffix = 1)) (PreH13 : (is_alpha (Znth (0) (l) (0)) )) (PreH14 : (suffix_ok l )) (PreH15 : (0 <= i)) (PreH16 : (i <= len)) (PreH17 : (0 <= numdigit)) (PreH18 : (numdigit <= i)) (PreH19 : (0 <= numdot)) (PreH20 : (numdot <= i)) (PreH21 : (numdigit = (digit_count_upto (i) (l)))) (PreH22 : (numdot = (dot_count_upto (i) (l)))) ,
+  (numdot = (dot_count_upto ((i + 1 )) (l)))
 .
 
-Definition p141_file_name_check_entail_wit_6 := 
-forall (file_name_pre: Z) (len: Z) (l: (@list Z)) (numdot: Z) (numdigit: Z) (i: Z) (suffix: Z) (alpha: Z) ,
-  “ (numdot = 1) ” 
-  &&  “ (numdigit <= 3) ” 
-  &&  “ (i >= len) ” 
-  &&  “ (5 <= len) ” 
+Definition p141_file_name_check_entail_wit_5_2_split_goal_2 := 
+forall (len: Z) (l: (@list Z)) (numdot: Z) (numdigit: Z) (i: Z) (suffix: Z) (alpha: Z) (PreH1 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <> 46)) (PreH2 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <= 57)) (PreH3 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) >= 48)) (PreH4 : (i < len)) (PreH5 : (5 <= len)) (PreH6 : (len < INT_MAX)) (PreH7 : ((Zlength (l)) = len)) (PreH8 : (problem_141_pre l )) (PreH9 : (ascii_range l )) (PreH10 : forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0))) (PreH11 : (alpha = 1)) (PreH12 : (suffix = 1)) (PreH13 : (is_alpha (Znth (0) (l) (0)) )) (PreH14 : (suffix_ok l )) (PreH15 : (0 <= i)) (PreH16 : (i <= len)) (PreH17 : (0 <= numdigit)) (PreH18 : (numdigit <= i)) (PreH19 : (0 <= numdot)) (PreH20 : (numdot <= i)) (PreH21 : (numdigit = (digit_count_upto (i) (l)))) (PreH22 : (numdot = (dot_count_upto (i) (l)))) ,
+  ((numdigit + 1 ) = (digit_count_upto ((i + 1 )) (l)))
+.
+
+Definition p141_file_name_check_entail_wit_5_3 := 
+(
+forall (file_name_pre: Z) (len: Z) (l: (@list Z)) (numdot: Z) (numdigit: Z) (i: Z) (suffix: Z) (alpha: Z) (PreH1 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <> 46)) (PreH2 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) < 48)) (PreH3 : (i < len)) (PreH4 : (5 <= len)) (PreH5 : (len < INT_MAX)) (PreH6 : ((Zlength (l)) = len)) (PreH7 : (problem_141_pre l )) (PreH8 : (ascii_range l )) (PreH9 : forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0))) (PreH10 : (alpha = 1)) (PreH11 : (suffix = 1)) (PreH12 : (is_alpha (Znth (0) (l) (0)) )) (PreH13 : (suffix_ok l )) (PreH14 : (0 <= i)) (PreH15 : (i <= len)) (PreH16 : (0 <= numdigit)) (PreH17 : (numdigit <= i)) (PreH18 : (0 <= numdot)) (PreH19 : (numdot <= i)) (PreH20 : (numdigit = (digit_count_upto (i) (l)))) (PreH21 : (numdot = (dot_count_upto (i) (l)))) ,
+  (CharArray.full file_name_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
+|--
+  “ (5 <= len) ” 
   &&  “ (len < INT_MAX) ” 
   &&  “ ((Zlength (l)) = len) ” 
   &&  “ (problem_141_pre l ) ” 
   &&  “ (ascii_range l ) ” 
-  &&  “ forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < len)) -> ((Znth (k_2) (l) (0)) <> 0)) ” 
+  &&  “ forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0)) ” 
   &&  “ (alpha = 1) ” 
   &&  “ (suffix = 1) ” 
   &&  “ (is_alpha (Znth (0) (l) (0)) ) ” 
   &&  “ (suffix_ok l ) ” 
-  &&  “ (0 <= i) ” 
-  &&  “ (i <= len) ” 
+  &&  “ (0 <= (i + 1 )) ” 
+  &&  “ ((i + 1 ) <= len) ” 
   &&  “ (0 <= numdigit) ” 
-  &&  “ (numdigit <= i) ” 
+  &&  “ (numdigit <= (i + 1 )) ” 
   &&  “ (0 <= numdot) ” 
-  &&  “ (numdot <= i) ” 
-  &&  “ (numdigit = (digit_count_upto (i) (l))) ” 
-  &&  “ (numdot = (dot_count_upto (i) (l))) ”
-  &&  (CharArray.full file_name_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
+  &&  “ (numdot <= (i + 1 )) ” 
+  &&  “ (numdigit = (digit_count_upto ((i + 1 )) (l))) ” 
+  &&  “ (numdot = (dot_count_upto ((i + 1 )) (l))) ”
+  &&  (CharArray.full file_name_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
+) \/
+(
+forall (len: Z) (l: (@list Z)) (numdot: Z) (numdigit: Z) (i: Z) (suffix: Z) (alpha: Z) (PreH1 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <> 46)) (PreH2 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) < 48)) (PreH3 : (i < len)) (PreH4 : (5 <= len)) (PreH5 : (len < INT_MAX)) (PreH6 : ((Zlength (l)) = len)) (PreH7 : (problem_141_pre l )) (PreH8 : (ascii_range l )) (PreH9 : forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0))) (PreH10 : (alpha = 1)) (PreH11 : (suffix = 1)) (PreH12 : (is_alpha (Znth (0) (l) (0)) )) (PreH13 : (suffix_ok l )) (PreH14 : (0 <= i)) (PreH15 : (i <= len)) (PreH16 : (0 <= numdigit)) (PreH17 : (numdigit <= i)) (PreH18 : (0 <= numdot)) (PreH19 : (numdot <= i)) (PreH20 : (numdigit = (digit_count_upto (i) (l)))) (PreH21 : (numdot = (dot_count_upto (i) (l)))) ,
+  TT && emp 
+|--
+  “ (numdot = (dot_count_upto ((i + 1 )) (l))) ” 
+  &&  “ (numdigit = (digit_count_upto ((i + 1 )) (l))) ”
+  &&  emp
+).
+
+Definition p141_file_name_check_entail_wit_5_3_split_goal_1 := 
+forall (len: Z) (l: (@list Z)) (numdot: Z) (numdigit: Z) (i: Z) (suffix: Z) (alpha: Z) (PreH1 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <> 46)) (PreH2 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) < 48)) (PreH3 : (i < len)) (PreH4 : (5 <= len)) (PreH5 : (len < INT_MAX)) (PreH6 : ((Zlength (l)) = len)) (PreH7 : (problem_141_pre l )) (PreH8 : (ascii_range l )) (PreH9 : forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0))) (PreH10 : (alpha = 1)) (PreH11 : (suffix = 1)) (PreH12 : (is_alpha (Znth (0) (l) (0)) )) (PreH13 : (suffix_ok l )) (PreH14 : (0 <= i)) (PreH15 : (i <= len)) (PreH16 : (0 <= numdigit)) (PreH17 : (numdigit <= i)) (PreH18 : (0 <= numdot)) (PreH19 : (numdot <= i)) (PreH20 : (numdigit = (digit_count_upto (i) (l)))) (PreH21 : (numdot = (dot_count_upto (i) (l)))) ,
+  (numdot = (dot_count_upto ((i + 1 )) (l)))
+.
+
+Definition p141_file_name_check_entail_wit_5_3_split_goal_2 := 
+forall (len: Z) (l: (@list Z)) (numdot: Z) (numdigit: Z) (i: Z) (suffix: Z) (alpha: Z) (PreH1 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <> 46)) (PreH2 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) < 48)) (PreH3 : (i < len)) (PreH4 : (5 <= len)) (PreH5 : (len < INT_MAX)) (PreH6 : ((Zlength (l)) = len)) (PreH7 : (problem_141_pre l )) (PreH8 : (ascii_range l )) (PreH9 : forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0))) (PreH10 : (alpha = 1)) (PreH11 : (suffix = 1)) (PreH12 : (is_alpha (Znth (0) (l) (0)) )) (PreH13 : (suffix_ok l )) (PreH14 : (0 <= i)) (PreH15 : (i <= len)) (PreH16 : (0 <= numdigit)) (PreH17 : (numdigit <= i)) (PreH18 : (0 <= numdot)) (PreH19 : (numdot <= i)) (PreH20 : (numdigit = (digit_count_upto (i) (l)))) (PreH21 : (numdot = (dot_count_upto (i) (l)))) ,
+  (numdigit = (digit_count_upto ((i + 1 )) (l)))
+.
+
+Definition p141_file_name_check_entail_wit_5_4 := 
+(
+forall (file_name_pre: Z) (len: Z) (l: (@list Z)) (numdot: Z) (numdigit: Z) (i: Z) (suffix: Z) (alpha: Z) (PreH1 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <> 46)) (PreH2 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) > 57)) (PreH3 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) >= 48)) (PreH4 : (i < len)) (PreH5 : (5 <= len)) (PreH6 : (len < INT_MAX)) (PreH7 : ((Zlength (l)) = len)) (PreH8 : (problem_141_pre l )) (PreH9 : (ascii_range l )) (PreH10 : forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0))) (PreH11 : (alpha = 1)) (PreH12 : (suffix = 1)) (PreH13 : (is_alpha (Znth (0) (l) (0)) )) (PreH14 : (suffix_ok l )) (PreH15 : (0 <= i)) (PreH16 : (i <= len)) (PreH17 : (0 <= numdigit)) (PreH18 : (numdigit <= i)) (PreH19 : (0 <= numdot)) (PreH20 : (numdot <= i)) (PreH21 : (numdigit = (digit_count_upto (i) (l)))) (PreH22 : (numdot = (dot_count_upto (i) (l)))) ,
+  (CharArray.full file_name_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
+|--
+  “ (5 <= len) ” 
+  &&  “ (len < INT_MAX) ” 
+  &&  “ ((Zlength (l)) = len) ” 
+  &&  “ (problem_141_pre l ) ” 
+  &&  “ (ascii_range l ) ” 
+  &&  “ forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0)) ” 
+  &&  “ (alpha = 1) ” 
+  &&  “ (suffix = 1) ” 
+  &&  “ (is_alpha (Znth (0) (l) (0)) ) ” 
+  &&  “ (suffix_ok l ) ” 
+  &&  “ (0 <= (i + 1 )) ” 
+  &&  “ ((i + 1 ) <= len) ” 
+  &&  “ (0 <= numdigit) ” 
+  &&  “ (numdigit <= (i + 1 )) ” 
+  &&  “ (0 <= numdot) ” 
+  &&  “ (numdot <= (i + 1 )) ” 
+  &&  “ (numdigit = (digit_count_upto ((i + 1 )) (l))) ” 
+  &&  “ (numdot = (dot_count_upto ((i + 1 )) (l))) ”
+  &&  (CharArray.full file_name_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
+) \/
+(
+forall (len: Z) (l: (@list Z)) (numdot: Z) (numdigit: Z) (i: Z) (suffix: Z) (alpha: Z) (PreH1 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <> 46)) (PreH2 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) > 57)) (PreH3 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) >= 48)) (PreH4 : (i < len)) (PreH5 : (5 <= len)) (PreH6 : (len < INT_MAX)) (PreH7 : ((Zlength (l)) = len)) (PreH8 : (problem_141_pre l )) (PreH9 : (ascii_range l )) (PreH10 : forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0))) (PreH11 : (alpha = 1)) (PreH12 : (suffix = 1)) (PreH13 : (is_alpha (Znth (0) (l) (0)) )) (PreH14 : (suffix_ok l )) (PreH15 : (0 <= i)) (PreH16 : (i <= len)) (PreH17 : (0 <= numdigit)) (PreH18 : (numdigit <= i)) (PreH19 : (0 <= numdot)) (PreH20 : (numdot <= i)) (PreH21 : (numdigit = (digit_count_upto (i) (l)))) (PreH22 : (numdot = (dot_count_upto (i) (l)))) ,
+  TT && emp 
+|--
+  “ (numdot = (dot_count_upto ((i + 1 )) (l))) ” 
+  &&  “ (numdigit = (digit_count_upto ((i + 1 )) (l))) ”
+  &&  emp
+).
+
+Definition p141_file_name_check_entail_wit_5_4_split_goal_1 := 
+forall (len: Z) (l: (@list Z)) (numdot: Z) (numdigit: Z) (i: Z) (suffix: Z) (alpha: Z) (PreH1 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <> 46)) (PreH2 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) > 57)) (PreH3 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) >= 48)) (PreH4 : (i < len)) (PreH5 : (5 <= len)) (PreH6 : (len < INT_MAX)) (PreH7 : ((Zlength (l)) = len)) (PreH8 : (problem_141_pre l )) (PreH9 : (ascii_range l )) (PreH10 : forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0))) (PreH11 : (alpha = 1)) (PreH12 : (suffix = 1)) (PreH13 : (is_alpha (Znth (0) (l) (0)) )) (PreH14 : (suffix_ok l )) (PreH15 : (0 <= i)) (PreH16 : (i <= len)) (PreH17 : (0 <= numdigit)) (PreH18 : (numdigit <= i)) (PreH19 : (0 <= numdot)) (PreH20 : (numdot <= i)) (PreH21 : (numdigit = (digit_count_upto (i) (l)))) (PreH22 : (numdot = (dot_count_upto (i) (l)))) ,
+  (numdot = (dot_count_upto ((i + 1 )) (l)))
+.
+
+Definition p141_file_name_check_entail_wit_5_4_split_goal_2 := 
+forall (len: Z) (l: (@list Z)) (numdot: Z) (numdigit: Z) (i: Z) (suffix: Z) (alpha: Z) (PreH1 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <> 46)) (PreH2 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) > 57)) (PreH3 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) >= 48)) (PreH4 : (i < len)) (PreH5 : (5 <= len)) (PreH6 : (len < INT_MAX)) (PreH7 : ((Zlength (l)) = len)) (PreH8 : (problem_141_pre l )) (PreH9 : (ascii_range l )) (PreH10 : forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0))) (PreH11 : (alpha = 1)) (PreH12 : (suffix = 1)) (PreH13 : (is_alpha (Znth (0) (l) (0)) )) (PreH14 : (suffix_ok l )) (PreH15 : (0 <= i)) (PreH16 : (i <= len)) (PreH17 : (0 <= numdigit)) (PreH18 : (numdigit <= i)) (PreH19 : (0 <= numdot)) (PreH20 : (numdot <= i)) (PreH21 : (numdigit = (digit_count_upto (i) (l)))) (PreH22 : (numdot = (dot_count_upto (i) (l)))) ,
+  (numdigit = (digit_count_upto ((i + 1 )) (l)))
+.
+
+Definition p141_file_name_check_entail_wit_6 := 
+(
+forall (file_name_pre: Z) (len: Z) (l: (@list Z)) (numdot: Z) (numdigit: Z) (i: Z) (suffix: Z) (alpha: Z) (PreH1 : (numdot = 1)) (PreH2 : (numdigit <= 3)) (PreH3 : (i >= len)) (PreH4 : (5 <= len)) (PreH5 : (len < INT_MAX)) (PreH6 : ((Zlength (l)) = len)) (PreH7 : (problem_141_pre l )) (PreH8 : (ascii_range l )) (PreH9 : forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < len)) -> ((Znth (k_2) (l) (0)) <> 0))) (PreH10 : (alpha = 1)) (PreH11 : (suffix = 1)) (PreH12 : (is_alpha (Znth (0) (l) (0)) )) (PreH13 : (suffix_ok l )) (PreH14 : (0 <= i)) (PreH15 : (i <= len)) (PreH16 : (0 <= numdigit)) (PreH17 : (numdigit <= i)) (PreH18 : (0 <= numdot)) (PreH19 : (numdot <= i)) (PreH20 : (numdigit = (digit_count_upto (i) (l)))) (PreH21 : (numdot = (dot_count_upto (i) (l)))) ,
+  (CharArray.full file_name_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
 |--
   “ (5 <= len) ” 
   &&  “ (len < INT_MAX) ” 
@@ -4133,181 +2541,243 @@ forall (file_name_pre: Z) (len: Z) (l: (@list Z)) (numdot: Z) (numdigit: Z) (i: 
   &&  “ (alpha = 1) ” 
   &&  “ (suffix = 1) ” 
   &&  “ (file_name_checks l ) ”
-  &&  (CharArray.full file_name_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
+  &&  (CharArray.full file_name_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
+) \/
+(
+forall (len: Z) (l: (@list Z)) (numdot: Z) (numdigit: Z) (i: Z) (suffix: Z) (alpha: Z) (PreH1 : (numdot = 1)) (PreH2 : (numdigit <= 3)) (PreH3 : (i >= len)) (PreH4 : (5 <= len)) (PreH5 : (len < INT_MAX)) (PreH6 : ((Zlength (l)) = len)) (PreH7 : (problem_141_pre l )) (PreH8 : (ascii_range l )) (PreH9 : forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < len)) -> ((Znth (k_2) (l) (0)) <> 0))) (PreH10 : (alpha = 1)) (PreH11 : (suffix = 1)) (PreH12 : (is_alpha (Znth (0) (l) (0)) )) (PreH13 : (suffix_ok l )) (PreH14 : (0 <= i)) (PreH15 : (i <= len)) (PreH16 : (0 <= numdigit)) (PreH17 : (numdigit <= i)) (PreH18 : (0 <= numdot)) (PreH19 : (numdot <= i)) (PreH20 : (numdigit = (digit_count_upto (i) (l)))) (PreH21 : (numdot = (dot_count_upto (i) (l)))) ,
+  TT && emp 
+|--
+  “ (file_name_checks l ) ” 
+  &&  “ forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0)) ”
+  &&  emp
+).
+
+Definition p141_file_name_check_entail_wit_6_split_goal_1 := 
+forall (len: Z) (l: (@list Z)) (numdot: Z) (numdigit: Z) (i: Z) (suffix: Z) (alpha: Z) (PreH1 : (numdot = 1)) (PreH2 : (numdigit <= 3)) (PreH3 : (i >= len)) (PreH4 : (5 <= len)) (PreH5 : (len < INT_MAX)) (PreH6 : ((Zlength (l)) = len)) (PreH7 : (problem_141_pre l )) (PreH8 : (ascii_range l )) (PreH9 : forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < len)) -> ((Znth (k_2) (l) (0)) <> 0))) (PreH10 : (alpha = 1)) (PreH11 : (suffix = 1)) (PreH12 : (is_alpha (Znth (0) (l) (0)) )) (PreH13 : (suffix_ok l )) (PreH14 : (0 <= i)) (PreH15 : (i <= len)) (PreH16 : (0 <= numdigit)) (PreH17 : (numdigit <= i)) (PreH18 : (0 <= numdot)) (PreH19 : (numdot <= i)) (PreH20 : (numdigit = (digit_count_upto (i) (l)))) (PreH21 : (numdot = (dot_count_upto (i) (l)))) ,
+  (file_name_checks l )
+.
+
+Definition p141_file_name_check_entail_wit_6_split_goal_2 := 
+forall (len: Z) (l: (@list Z)) (numdot: Z) (numdigit: Z) (i: Z) (suffix: Z) (alpha: Z) (PreH1 : (numdot = 1)) (PreH2 : (numdigit <= 3)) (PreH3 : (i >= len)) (PreH4 : (5 <= len)) (PreH5 : (len < INT_MAX)) (PreH6 : ((Zlength (l)) = len)) (PreH7 : (problem_141_pre l )) (PreH8 : (ascii_range l )) (PreH9 : forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < len)) -> ((Znth (k_2) (l) (0)) <> 0))) (PreH10 : (alpha = 1)) (PreH11 : (suffix = 1)) (PreH12 : (is_alpha (Znth (0) (l) (0)) )) (PreH13 : (suffix_ok l )) (PreH14 : (0 <= i)) (PreH15 : (i <= len)) (PreH16 : (0 <= numdigit)) (PreH17 : (numdigit <= i)) (PreH18 : (0 <= numdot)) (PreH19 : (numdot <= i)) (PreH20 : (numdigit = (digit_count_upto (i) (l)))) (PreH21 : (numdot = (dot_count_upto (i) (l)))) ,
+  forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0))
 .
 
 Definition p141_file_name_check_return_wit_1 := 
-forall (file_name_pre: Z) (len: Z) (l: (@list Z)) (alpha: Z) (suffix: Z) ,
-  “ (5 <= len) ” 
-  &&  “ (len < INT_MAX) ” 
-  &&  “ ((Zlength (l)) = len) ” 
-  &&  “ (problem_141_pre l ) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < len)) -> ((Znth (k_2) (l) (0)) <> 0)) ” 
-  &&  “ (alpha = 1) ” 
-  &&  “ (suffix = 1) ” 
-  &&  “ (file_name_checks l ) ”
-  &&  (CharArray.full file_name_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
+(
+forall (file_name_pre: Z) (len: Z) (l: (@list Z)) (alpha: Z) (suffix: Z) (PreH1 : (5 <= len)) (PreH2 : (len < INT_MAX)) (PreH3 : ((Zlength (l)) = len)) (PreH4 : (problem_141_pre l )) (PreH5 : (ascii_range l )) (PreH6 : forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < len)) -> ((Znth (k_2) (l) (0)) <> 0))) (PreH7 : (alpha = 1)) (PreH8 : (suffix = 1)) (PreH9 : (file_name_checks l )) ,
+  (CharArray.full file_name_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
 |--
   “ forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0)) ” 
   &&  “ (problem_141_spec l 1 ) ”
-  &&  (CharArray.full file_name_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
+  &&  (CharArray.full file_name_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
+) \/
+(
+forall (len: Z) (l: (@list Z)) (alpha: Z) (suffix: Z) (PreH1 : (5 <= len)) (PreH2 : (len < INT_MAX)) (PreH3 : ((Zlength (l)) = len)) (PreH4 : (problem_141_pre l )) (PreH5 : (ascii_range l )) (PreH6 : forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < len)) -> ((Znth (k_2) (l) (0)) <> 0))) (PreH7 : (alpha = 1)) (PreH8 : (suffix = 1)) (PreH9 : (file_name_checks l )) ,
+  TT && emp 
+|--
+  “ (problem_141_spec l 1 ) ” 
+  &&  “ forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0)) ”
+  &&  emp
+).
+
+Definition p141_file_name_check_return_wit_1_split_goal_1 := 
+forall (len: Z) (l: (@list Z)) (alpha: Z) (suffix: Z) (PreH1 : (5 <= len)) (PreH2 : (len < INT_MAX)) (PreH3 : ((Zlength (l)) = len)) (PreH4 : (problem_141_pre l )) (PreH5 : (ascii_range l )) (PreH6 : forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < len)) -> ((Znth (k_2) (l) (0)) <> 0))) (PreH7 : (alpha = 1)) (PreH8 : (suffix = 1)) (PreH9 : (file_name_checks l )) ,
+  (problem_141_spec l 1 )
+.
+
+Definition p141_file_name_check_return_wit_1_split_goal_2 := 
+forall (len: Z) (l: (@list Z)) (alpha: Z) (suffix: Z) (PreH1 : (5 <= len)) (PreH2 : (len < INT_MAX)) (PreH3 : ((Zlength (l)) = len)) (PreH4 : (problem_141_pre l )) (PreH5 : (ascii_range l )) (PreH6 : forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < len)) -> ((Znth (k_2) (l) (0)) <> 0))) (PreH7 : (alpha = 1)) (PreH8 : (suffix = 1)) (PreH9 : (file_name_checks l )) ,
+  forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0))
 .
 
 Definition p141_file_name_check_return_wit_2 := 
-forall (file_name_pre: Z) (len: Z) (l: (@list Z)) (numdot: Z) (numdigit: Z) (i: Z) (suffix: Z) (alpha: Z) ,
-  “ (numdot <> 1) ” 
-  &&  “ (numdigit <= 3) ” 
-  &&  “ (i >= len) ” 
-  &&  “ (5 <= len) ” 
-  &&  “ (len < INT_MAX) ” 
-  &&  “ ((Zlength (l)) = len) ” 
-  &&  “ (problem_141_pre l ) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < len)) -> ((Znth (k_2) (l) (0)) <> 0)) ” 
-  &&  “ (alpha = 1) ” 
-  &&  “ (suffix = 1) ” 
-  &&  “ (is_alpha (Znth (0) (l) (0)) ) ” 
-  &&  “ (suffix_ok l ) ” 
-  &&  “ (0 <= i) ” 
-  &&  “ (i <= len) ” 
-  &&  “ (0 <= numdigit) ” 
-  &&  “ (numdigit <= i) ” 
-  &&  “ (0 <= numdot) ” 
-  &&  “ (numdot <= i) ” 
-  &&  “ (numdigit = (digit_count_upto (i) (l))) ” 
-  &&  “ (numdot = (dot_count_upto (i) (l))) ”
-  &&  (CharArray.full file_name_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
+(
+forall (file_name_pre: Z) (len: Z) (l: (@list Z)) (numdot: Z) (numdigit: Z) (i: Z) (suffix: Z) (alpha: Z) (PreH1 : (numdot <> 1)) (PreH2 : (numdigit <= 3)) (PreH3 : (i >= len)) (PreH4 : (5 <= len)) (PreH5 : (len < INT_MAX)) (PreH6 : ((Zlength (l)) = len)) (PreH7 : (problem_141_pre l )) (PreH8 : (ascii_range l )) (PreH9 : forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < len)) -> ((Znth (k_2) (l) (0)) <> 0))) (PreH10 : (alpha = 1)) (PreH11 : (suffix = 1)) (PreH12 : (is_alpha (Znth (0) (l) (0)) )) (PreH13 : (suffix_ok l )) (PreH14 : (0 <= i)) (PreH15 : (i <= len)) (PreH16 : (0 <= numdigit)) (PreH17 : (numdigit <= i)) (PreH18 : (0 <= numdot)) (PreH19 : (numdot <= i)) (PreH20 : (numdigit = (digit_count_upto (i) (l)))) (PreH21 : (numdot = (dot_count_upto (i) (l)))) ,
+  (CharArray.full file_name_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
 |--
   “ forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0)) ” 
   &&  “ (problem_141_spec l 0 ) ”
-  &&  (CharArray.full file_name_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
+  &&  (CharArray.full file_name_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
+) \/
+(
+forall (len: Z) (l: (@list Z)) (numdot: Z) (numdigit: Z) (i: Z) (suffix: Z) (alpha: Z) (PreH1 : (numdot <> 1)) (PreH2 : (numdigit <= 3)) (PreH3 : (i >= len)) (PreH4 : (5 <= len)) (PreH5 : (len < INT_MAX)) (PreH6 : ((Zlength (l)) = len)) (PreH7 : (problem_141_pre l )) (PreH8 : (ascii_range l )) (PreH9 : forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < len)) -> ((Znth (k_2) (l) (0)) <> 0))) (PreH10 : (alpha = 1)) (PreH11 : (suffix = 1)) (PreH12 : (is_alpha (Znth (0) (l) (0)) )) (PreH13 : (suffix_ok l )) (PreH14 : (0 <= i)) (PreH15 : (i <= len)) (PreH16 : (0 <= numdigit)) (PreH17 : (numdigit <= i)) (PreH18 : (0 <= numdot)) (PreH19 : (numdot <= i)) (PreH20 : (numdigit = (digit_count_upto (i) (l)))) (PreH21 : (numdot = (dot_count_upto (i) (l)))) ,
+  TT && emp 
+|--
+  “ (problem_141_spec l 0 ) ” 
+  &&  “ forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0)) ”
+  &&  emp
+).
+
+Definition p141_file_name_check_return_wit_2_split_goal_1 := 
+forall (len: Z) (l: (@list Z)) (numdot: Z) (numdigit: Z) (i: Z) (suffix: Z) (alpha: Z) (PreH1 : (numdot <> 1)) (PreH2 : (numdigit <= 3)) (PreH3 : (i >= len)) (PreH4 : (5 <= len)) (PreH5 : (len < INT_MAX)) (PreH6 : ((Zlength (l)) = len)) (PreH7 : (problem_141_pre l )) (PreH8 : (ascii_range l )) (PreH9 : forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < len)) -> ((Znth (k_2) (l) (0)) <> 0))) (PreH10 : (alpha = 1)) (PreH11 : (suffix = 1)) (PreH12 : (is_alpha (Znth (0) (l) (0)) )) (PreH13 : (suffix_ok l )) (PreH14 : (0 <= i)) (PreH15 : (i <= len)) (PreH16 : (0 <= numdigit)) (PreH17 : (numdigit <= i)) (PreH18 : (0 <= numdot)) (PreH19 : (numdot <= i)) (PreH20 : (numdigit = (digit_count_upto (i) (l)))) (PreH21 : (numdot = (dot_count_upto (i) (l)))) ,
+  (problem_141_spec l 0 )
+.
+
+Definition p141_file_name_check_return_wit_2_split_goal_2 := 
+forall (len: Z) (l: (@list Z)) (numdot: Z) (numdigit: Z) (i: Z) (suffix: Z) (alpha: Z) (PreH1 : (numdot <> 1)) (PreH2 : (numdigit <= 3)) (PreH3 : (i >= len)) (PreH4 : (5 <= len)) (PreH5 : (len < INT_MAX)) (PreH6 : ((Zlength (l)) = len)) (PreH7 : (problem_141_pre l )) (PreH8 : (ascii_range l )) (PreH9 : forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < len)) -> ((Znth (k_2) (l) (0)) <> 0))) (PreH10 : (alpha = 1)) (PreH11 : (suffix = 1)) (PreH12 : (is_alpha (Znth (0) (l) (0)) )) (PreH13 : (suffix_ok l )) (PreH14 : (0 <= i)) (PreH15 : (i <= len)) (PreH16 : (0 <= numdigit)) (PreH17 : (numdigit <= i)) (PreH18 : (0 <= numdot)) (PreH19 : (numdot <= i)) (PreH20 : (numdigit = (digit_count_upto (i) (l)))) (PreH21 : (numdot = (dot_count_upto (i) (l)))) ,
+  forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0))
 .
 
 Definition p141_file_name_check_return_wit_3 := 
-forall (file_name_pre: Z) (len: Z) (l: (@list Z)) (numdot: Z) (numdigit: Z) (i: Z) (suffix: Z) (alpha: Z) ,
-  “ (numdigit > 3) ” 
-  &&  “ (i >= len) ” 
-  &&  “ (5 <= len) ” 
-  &&  “ (len < INT_MAX) ” 
-  &&  “ ((Zlength (l)) = len) ” 
-  &&  “ (problem_141_pre l ) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < len)) -> ((Znth (k_2) (l) (0)) <> 0)) ” 
-  &&  “ (alpha = 1) ” 
-  &&  “ (suffix = 1) ” 
-  &&  “ (is_alpha (Znth (0) (l) (0)) ) ” 
-  &&  “ (suffix_ok l ) ” 
-  &&  “ (0 <= i) ” 
-  &&  “ (i <= len) ” 
-  &&  “ (0 <= numdigit) ” 
-  &&  “ (numdigit <= i) ” 
-  &&  “ (0 <= numdot) ” 
-  &&  “ (numdot <= i) ” 
-  &&  “ (numdigit = (digit_count_upto (i) (l))) ” 
-  &&  “ (numdot = (dot_count_upto (i) (l))) ”
-  &&  (CharArray.full file_name_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
+(
+forall (file_name_pre: Z) (len: Z) (l: (@list Z)) (numdot: Z) (numdigit: Z) (i: Z) (suffix: Z) (alpha: Z) (PreH1 : (numdigit > 3)) (PreH2 : (i >= len)) (PreH3 : (5 <= len)) (PreH4 : (len < INT_MAX)) (PreH5 : ((Zlength (l)) = len)) (PreH6 : (problem_141_pre l )) (PreH7 : (ascii_range l )) (PreH8 : forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < len)) -> ((Znth (k_2) (l) (0)) <> 0))) (PreH9 : (alpha = 1)) (PreH10 : (suffix = 1)) (PreH11 : (is_alpha (Znth (0) (l) (0)) )) (PreH12 : (suffix_ok l )) (PreH13 : (0 <= i)) (PreH14 : (i <= len)) (PreH15 : (0 <= numdigit)) (PreH16 : (numdigit <= i)) (PreH17 : (0 <= numdot)) (PreH18 : (numdot <= i)) (PreH19 : (numdigit = (digit_count_upto (i) (l)))) (PreH20 : (numdot = (dot_count_upto (i) (l)))) ,
+  (CharArray.full file_name_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
 |--
   “ forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0)) ” 
   &&  “ (problem_141_spec l 0 ) ”
-  &&  (CharArray.full file_name_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
+  &&  (CharArray.full file_name_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
+) \/
+(
+forall (len: Z) (l: (@list Z)) (numdot: Z) (numdigit: Z) (i: Z) (suffix: Z) (alpha: Z) (PreH1 : (numdigit > 3)) (PreH2 : (i >= len)) (PreH3 : (5 <= len)) (PreH4 : (len < INT_MAX)) (PreH5 : ((Zlength (l)) = len)) (PreH6 : (problem_141_pre l )) (PreH7 : (ascii_range l )) (PreH8 : forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < len)) -> ((Znth (k_2) (l) (0)) <> 0))) (PreH9 : (alpha = 1)) (PreH10 : (suffix = 1)) (PreH11 : (is_alpha (Znth (0) (l) (0)) )) (PreH12 : (suffix_ok l )) (PreH13 : (0 <= i)) (PreH14 : (i <= len)) (PreH15 : (0 <= numdigit)) (PreH16 : (numdigit <= i)) (PreH17 : (0 <= numdot)) (PreH18 : (numdot <= i)) (PreH19 : (numdigit = (digit_count_upto (i) (l)))) (PreH20 : (numdot = (dot_count_upto (i) (l)))) ,
+  TT && emp 
+|--
+  “ (problem_141_spec l 0 ) ” 
+  &&  “ forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0)) ”
+  &&  emp
+).
+
+Definition p141_file_name_check_return_wit_3_split_goal_1 := 
+forall (len: Z) (l: (@list Z)) (numdot: Z) (numdigit: Z) (i: Z) (suffix: Z) (alpha: Z) (PreH1 : (numdigit > 3)) (PreH2 : (i >= len)) (PreH3 : (5 <= len)) (PreH4 : (len < INT_MAX)) (PreH5 : ((Zlength (l)) = len)) (PreH6 : (problem_141_pre l )) (PreH7 : (ascii_range l )) (PreH8 : forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < len)) -> ((Znth (k_2) (l) (0)) <> 0))) (PreH9 : (alpha = 1)) (PreH10 : (suffix = 1)) (PreH11 : (is_alpha (Znth (0) (l) (0)) )) (PreH12 : (suffix_ok l )) (PreH13 : (0 <= i)) (PreH14 : (i <= len)) (PreH15 : (0 <= numdigit)) (PreH16 : (numdigit <= i)) (PreH17 : (0 <= numdot)) (PreH18 : (numdot <= i)) (PreH19 : (numdigit = (digit_count_upto (i) (l)))) (PreH20 : (numdot = (dot_count_upto (i) (l)))) ,
+  (problem_141_spec l 0 )
+.
+
+Definition p141_file_name_check_return_wit_3_split_goal_2 := 
+forall (len: Z) (l: (@list Z)) (numdot: Z) (numdigit: Z) (i: Z) (suffix: Z) (alpha: Z) (PreH1 : (numdigit > 3)) (PreH2 : (i >= len)) (PreH3 : (5 <= len)) (PreH4 : (len < INT_MAX)) (PreH5 : ((Zlength (l)) = len)) (PreH6 : (problem_141_pre l )) (PreH7 : (ascii_range l )) (PreH8 : forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < len)) -> ((Znth (k_2) (l) (0)) <> 0))) (PreH9 : (alpha = 1)) (PreH10 : (suffix = 1)) (PreH11 : (is_alpha (Znth (0) (l) (0)) )) (PreH12 : (suffix_ok l )) (PreH13 : (0 <= i)) (PreH14 : (i <= len)) (PreH15 : (0 <= numdigit)) (PreH16 : (numdigit <= i)) (PreH17 : (0 <= numdot)) (PreH18 : (numdot <= i)) (PreH19 : (numdigit = (digit_count_upto (i) (l)))) (PreH20 : (numdot = (dot_count_upto (i) (l)))) ,
+  forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0))
 .
 
 Definition p141_file_name_check_return_wit_4 := 
-forall (file_name_pre: Z) (len: Z) (l: (@list Z)) (numdigit: Z) (numdot: Z) (i: Z) (suffix: Z) (alpha: Z) ,
-  “ (suffix = 0) ” 
-  &&  “ (5 <= len) ” 
-  &&  “ (len < INT_MAX) ” 
-  &&  “ ((Zlength (l)) = len) ” 
-  &&  “ (problem_141_pre l ) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < len)) -> ((Znth (k_2) (l) (0)) <> 0)) ” 
-  &&  “ (numdigit = 0) ” 
-  &&  “ (numdot = 0) ” 
-  &&  “ (i = 0) ” 
-  &&  “ (alpha = 1) ” 
-  &&  “ (is_alpha (Znth (0) (l) (0)) ) ” 
-  &&  “ (suffix = 0) ” 
-  &&  “ ~((suffix_ok l )) ”
-  &&  (CharArray.full file_name_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
+(
+forall (file_name_pre: Z) (len: Z) (l: (@list Z)) (numdigit: Z) (numdot: Z) (i: Z) (suffix: Z) (alpha: Z) (PreH1 : (suffix = 0)) (PreH2 : (5 <= len)) (PreH3 : (len < INT_MAX)) (PreH4 : ((Zlength (l)) = len)) (PreH5 : (problem_141_pre l )) (PreH6 : (ascii_range l )) (PreH7 : forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < len)) -> ((Znth (k_2) (l) (0)) <> 0))) (PreH8 : (numdigit = 0)) (PreH9 : (numdot = 0)) (PreH10 : (i = 0)) (PreH11 : (alpha = 1)) (PreH12 : (is_alpha (Znth (0) (l) (0)) )) (PreH13 : (suffix = 0)) (PreH14 : ~((suffix_ok l ))) ,
+  (CharArray.full file_name_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
 |--
   “ forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0)) ” 
   &&  “ (problem_141_spec l 0 ) ”
-  &&  (CharArray.full file_name_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
+  &&  (CharArray.full file_name_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
+) \/
+(
+forall (len: Z) (l: (@list Z)) (numdigit: Z) (numdot: Z) (i: Z) (suffix: Z) (alpha: Z) (PreH1 : (suffix = 0)) (PreH2 : (5 <= len)) (PreH3 : (len < INT_MAX)) (PreH4 : ((Zlength (l)) = len)) (PreH5 : (problem_141_pre l )) (PreH6 : (ascii_range l )) (PreH7 : forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < len)) -> ((Znth (k_2) (l) (0)) <> 0))) (PreH8 : (numdigit = 0)) (PreH9 : (numdot = 0)) (PreH10 : (i = 0)) (PreH11 : (alpha = 1)) (PreH12 : (is_alpha (Znth (0) (l) (0)) )) (PreH13 : (suffix = 0)) (PreH14 : ~((suffix_ok l ))) ,
+  TT && emp 
+|--
+  “ (problem_141_spec l 0 ) ” 
+  &&  “ forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0)) ”
+  &&  emp
+).
+
+Definition p141_file_name_check_return_wit_4_split_goal_1 := 
+forall (len: Z) (l: (@list Z)) (numdigit: Z) (numdot: Z) (i: Z) (suffix: Z) (alpha: Z) (PreH1 : (suffix = 0)) (PreH2 : (5 <= len)) (PreH3 : (len < INT_MAX)) (PreH4 : ((Zlength (l)) = len)) (PreH5 : (problem_141_pre l )) (PreH6 : (ascii_range l )) (PreH7 : forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < len)) -> ((Znth (k_2) (l) (0)) <> 0))) (PreH8 : (numdigit = 0)) (PreH9 : (numdot = 0)) (PreH10 : (i = 0)) (PreH11 : (alpha = 1)) (PreH12 : (is_alpha (Znth (0) (l) (0)) )) (PreH13 : (suffix = 0)) (PreH14 : ~((suffix_ok l ))) ,
+  (problem_141_spec l 0 )
+.
+
+Definition p141_file_name_check_return_wit_4_split_goal_2 := 
+forall (len: Z) (l: (@list Z)) (numdigit: Z) (numdot: Z) (i: Z) (suffix: Z) (alpha: Z) (PreH1 : (suffix = 0)) (PreH2 : (5 <= len)) (PreH3 : (len < INT_MAX)) (PreH4 : ((Zlength (l)) = len)) (PreH5 : (problem_141_pre l )) (PreH6 : (ascii_range l )) (PreH7 : forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < len)) -> ((Znth (k_2) (l) (0)) <> 0))) (PreH8 : (numdigit = 0)) (PreH9 : (numdot = 0)) (PreH10 : (i = 0)) (PreH11 : (alpha = 1)) (PreH12 : (is_alpha (Znth (0) (l) (0)) )) (PreH13 : (suffix = 0)) (PreH14 : ~((suffix_ok l ))) ,
+  forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0))
 .
 
 Definition p141_file_name_check_return_wit_5 := 
-forall (file_name_pre: Z) (len: Z) (l: (@list Z)) (numdigit: Z) (numdot: Z) (i: Z) (alpha: Z) (suffix: Z) ,
-  “ (alpha = 0) ” 
-  &&  “ (5 <= len) ” 
-  &&  “ (len < INT_MAX) ” 
-  &&  “ ((Zlength (l)) = len) ” 
-  &&  “ (problem_141_pre l ) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < len)) -> ((Znth (k_2) (l) (0)) <> 0)) ” 
-  &&  “ (numdigit = 0) ” 
-  &&  “ (numdot = 0) ” 
-  &&  “ (i = 0) ” 
-  &&  “ (suffix = 0) ” 
-  &&  “ (alpha = 0) ” 
-  &&  “ ~((is_alpha (Znth (0) (l) (0)) )) ”
-  &&  (CharArray.full file_name_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
+(
+forall (file_name_pre: Z) (len: Z) (l: (@list Z)) (numdigit: Z) (numdot: Z) (i: Z) (alpha: Z) (suffix: Z) (PreH1 : (alpha = 0)) (PreH2 : (5 <= len)) (PreH3 : (len < INT_MAX)) (PreH4 : ((Zlength (l)) = len)) (PreH5 : (problem_141_pre l )) (PreH6 : (ascii_range l )) (PreH7 : forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < len)) -> ((Znth (k_2) (l) (0)) <> 0))) (PreH8 : (numdigit = 0)) (PreH9 : (numdot = 0)) (PreH10 : (i = 0)) (PreH11 : (suffix = 0)) (PreH12 : (alpha = 0)) (PreH13 : ~((is_alpha (Znth (0) (l) (0)) ))) ,
+  (CharArray.full file_name_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
 |--
   “ forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0)) ” 
   &&  “ (problem_141_spec l 0 ) ”
-  &&  (CharArray.full file_name_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
+  &&  (CharArray.full file_name_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
+) \/
+(
+forall (len: Z) (l: (@list Z)) (numdigit: Z) (numdot: Z) (i: Z) (alpha: Z) (suffix: Z) (PreH1 : (alpha = 0)) (PreH2 : (5 <= len)) (PreH3 : (len < INT_MAX)) (PreH4 : ((Zlength (l)) = len)) (PreH5 : (problem_141_pre l )) (PreH6 : (ascii_range l )) (PreH7 : forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < len)) -> ((Znth (k_2) (l) (0)) <> 0))) (PreH8 : (numdigit = 0)) (PreH9 : (numdot = 0)) (PreH10 : (i = 0)) (PreH11 : (suffix = 0)) (PreH12 : (alpha = 0)) (PreH13 : ~((is_alpha (Znth (0) (l) (0)) ))) ,
+  TT && emp 
+|--
+  “ (problem_141_spec l 0 ) ” 
+  &&  “ forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0)) ”
+  &&  emp
+).
+
+Definition p141_file_name_check_return_wit_5_split_goal_1 := 
+forall (len: Z) (l: (@list Z)) (numdigit: Z) (numdot: Z) (i: Z) (alpha: Z) (suffix: Z) (PreH1 : (alpha = 0)) (PreH2 : (5 <= len)) (PreH3 : (len < INT_MAX)) (PreH4 : ((Zlength (l)) = len)) (PreH5 : (problem_141_pre l )) (PreH6 : (ascii_range l )) (PreH7 : forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < len)) -> ((Znth (k_2) (l) (0)) <> 0))) (PreH8 : (numdigit = 0)) (PreH9 : (numdot = 0)) (PreH10 : (i = 0)) (PreH11 : (suffix = 0)) (PreH12 : (alpha = 0)) (PreH13 : ~((is_alpha (Znth (0) (l) (0)) ))) ,
+  (problem_141_spec l 0 )
+.
+
+Definition p141_file_name_check_return_wit_5_split_goal_2 := 
+forall (len: Z) (l: (@list Z)) (numdigit: Z) (numdot: Z) (i: Z) (alpha: Z) (suffix: Z) (PreH1 : (alpha = 0)) (PreH2 : (5 <= len)) (PreH3 : (len < INT_MAX)) (PreH4 : ((Zlength (l)) = len)) (PreH5 : (problem_141_pre l )) (PreH6 : (ascii_range l )) (PreH7 : forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < len)) -> ((Znth (k_2) (l) (0)) <> 0))) (PreH8 : (numdigit = 0)) (PreH9 : (numdot = 0)) (PreH10 : (i = 0)) (PreH11 : (suffix = 0)) (PreH12 : (alpha = 0)) (PreH13 : ~((is_alpha (Znth (0) (l) (0)) ))) ,
+  forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0))
 .
 
 Definition p141_file_name_check_return_wit_6 := 
-forall (file_name_pre: Z) (len: Z) (l: (@list Z)) (retval: Z) ,
-  “ (retval < 5) ” 
-  &&  “ (retval = len) ” 
-  &&  “ forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < len)) -> ((Znth (k_2) (l) (0)) <> 0)) ” 
-  &&  “ (0 <= len) ” 
-  &&  “ (len < INT_MAX) ” 
-  &&  “ ((Zlength (l)) = len) ” 
-  &&  “ (problem_141_pre l ) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ forall (k_3: Z) , (((0 <= k_3) /\ (k_3 < len)) -> ((Znth (k_3) (l) (0)) <> 0)) ”
-  &&  (CharArray.full file_name_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
+(
+forall (file_name_pre: Z) (len: Z) (l: (@list Z)) (retval: Z) (PreH1 : (retval < 5)) (PreH2 : (retval = len)) (PreH3 : forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < len)) -> ((Znth (k_2) (l) (0)) <> 0))) (PreH4 : (0 <= len)) (PreH5 : (len < INT_MAX)) (PreH6 : ((Zlength (l)) = len)) (PreH7 : (problem_141_pre l )) (PreH8 : (ascii_range l )) (PreH9 : forall (k_3: Z) , (((0 <= k_3) /\ (k_3 < len)) -> ((Znth (k_3) (l) (0)) <> 0))) ,
+  (CharArray.full file_name_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
 |--
   “ forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0)) ” 
   &&  “ (problem_141_spec l 0 ) ”
-  &&  (CharArray.full file_name_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
+  &&  (CharArray.full file_name_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
+) \/
+(
+forall (len: Z) (l: (@list Z)) (retval: Z) (PreH1 : (retval < 5)) (PreH2 : (retval = len)) (PreH3 : forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < len)) -> ((Znth (k_2) (l) (0)) <> 0))) (PreH4 : (0 <= len)) (PreH5 : (len < INT_MAX)) (PreH6 : ((Zlength (l)) = len)) (PreH7 : (problem_141_pre l )) (PreH8 : (ascii_range l )) (PreH9 : forall (k_3: Z) , (((0 <= k_3) /\ (k_3 < len)) -> ((Znth (k_3) (l) (0)) <> 0))) ,
+  TT && emp 
+|--
+  “ (problem_141_spec l 0 ) ” 
+  &&  “ forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0)) ”
+  &&  emp
+).
+
+Definition p141_file_name_check_return_wit_6_split_goal_1 := 
+forall (len: Z) (l: (@list Z)) (retval: Z) (PreH1 : (retval < 5)) (PreH2 : (retval = len)) (PreH3 : forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < len)) -> ((Znth (k_2) (l) (0)) <> 0))) (PreH4 : (0 <= len)) (PreH5 : (len < INT_MAX)) (PreH6 : ((Zlength (l)) = len)) (PreH7 : (problem_141_pre l )) (PreH8 : (ascii_range l )) (PreH9 : forall (k_3: Z) , (((0 <= k_3) /\ (k_3 < len)) -> ((Znth (k_3) (l) (0)) <> 0))) ,
+  (problem_141_spec l 0 )
+.
+
+Definition p141_file_name_check_return_wit_6_split_goal_2 := 
+forall (len: Z) (l: (@list Z)) (retval: Z) (PreH1 : (retval < 5)) (PreH2 : (retval = len)) (PreH3 : forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < len)) -> ((Znth (k_2) (l) (0)) <> 0))) (PreH4 : (0 <= len)) (PreH5 : (len < INT_MAX)) (PreH6 : ((Zlength (l)) = len)) (PreH7 : (problem_141_pre l )) (PreH8 : (ascii_range l )) (PreH9 : forall (k_3: Z) , (((0 <= k_3) /\ (k_3 < len)) -> ((Znth (k_3) (l) (0)) <> 0))) ,
+  forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0))
 .
 
 Definition p141_file_name_check_partial_solve_wit_1_pure := 
-forall (file_name_pre: Z) (len: Z) (l: (@list Z)) ,
-  “ (0 <= len) ” 
-  &&  “ (len < INT_MAX) ” 
-  &&  “ ((Zlength (l)) = len) ” 
-  &&  “ (problem_141_pre l ) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < len)) -> ((Znth (k_2) (l) (0)) <> 0)) ”
-  &&  ((( &( "n" ) )) # Int  |->_)
+(
+forall (file_name_pre: Z) (len: Z) (l: (@list Z)) (PreH1 : (0 <= len)) (PreH2 : (len < INT_MAX)) (PreH3 : ((Zlength (l)) = len)) (PreH4 : (problem_141_pre l )) (PreH5 : (ascii_range l )) (PreH6 : forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < len)) -> ((Znth (k_2) (l) (0)) <> 0))) ,
+  ((( &( "n" ) )) # Int  |->_)
   **  ((( &( "suffix" ) )) # Int  |-> 0)
   **  ((( &( "alpha" ) )) # Int  |-> 0)
   **  ((( &( "i" ) )) # Int  |-> 0)
   **  ((( &( "numdot" ) )) # Int  |-> 0)
   **  ((( &( "numdigit" ) )) # Int  |-> 0)
   **  ((( &( "file_name" ) )) # Ptr  |-> file_name_pre)
-  **  (CharArray.full file_name_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
+  **  (CharArray.full file_name_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
 |--
   “ (0 <= len) ” 
   &&  “ (len < INT_MAX) ” 
   &&  “ ((Zlength (l)) = len) ” 
   &&  “ forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0)) ”
+) \/
+(
+forall (file_name_pre: Z) (len: Z) (l: (@list Z)) (PreH1 : (0 <= INT_MAX)) (PreH2 : (0 >= INT_MIN)) (PreH3 : (0 <= (len + 1 ))) (PreH4 : (0 <= len)) (PreH5 : (len < INT_MAX)) (PreH6 : ((Zlength (l)) = len)) (PreH7 : (problem_141_pre l )) (PreH8 : (ascii_range l )) (PreH9 : forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < len)) -> ((Znth (k_2) (l) (0)) <> 0))) ,
+  ((( &( "n" ) )) # Int  |->_)
+  **  ((( &( "suffix" ) )) # Int  |-> 0)
+  **  ((( &( "alpha" ) )) # Int  |-> 0)
+  **  ((( &( "i" ) )) # Int  |-> 0)
+  **  ((( &( "numdot" ) )) # Int  |-> 0)
+  **  ((( &( "numdigit" ) )) # Int  |-> 0)
+  **  ((( &( "file_name" ) )) # Ptr  |-> file_name_pre)
+  **  (CharArray.full file_name_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
+|--
+  “ forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0)) ”
+).
+
+Definition p141_file_name_check_partial_solve_wit_1_pure_split_goal_1 := 
+forall (file_name_pre: Z) (len: Z) (l: (@list Z)) (PreH1 : (0 <= INT_MAX)) (PreH2 : (0 >= INT_MIN)) (PreH3 : (0 <= (len + 1 ))) (PreH4 : (0 <= len)) (PreH5 : (len < INT_MAX)) (PreH6 : ((Zlength (l)) = len)) (PreH7 : (problem_141_pre l )) (PreH8 : (ascii_range l )) (PreH9 : forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < len)) -> ((Znth (k_2) (l) (0)) <> 0))) ,
+  ((( &( "n" ) )) # Int  |->_)
+  **  ((( &( "suffix" ) )) # Int  |-> 0)
+  **  ((( &( "alpha" ) )) # Int  |-> 0)
+  **  ((( &( "i" ) )) # Int  |-> 0)
+  **  ((( &( "numdot" ) )) # Int  |-> 0)
+  **  ((( &( "numdigit" ) )) # Int  |-> 0)
+  **  ((( &( "file_name" ) )) # Ptr  |-> file_name_pre)
+  **  (CharArray.full file_name_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
+|--
+  “ forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0)) ”
 .
 
 Definition p141_file_name_check_partial_solve_wit_1_aux := 
-forall (file_name_pre: Z) (len: Z) (l: (@list Z)) ,
-  “ (0 <= len) ” 
-  &&  “ (len < INT_MAX) ” 
-  &&  “ ((Zlength (l)) = len) ” 
-  &&  “ (problem_141_pre l ) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < len)) -> ((Znth (k_2) (l) (0)) <> 0)) ”
-  &&  (CharArray.full file_name_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
+forall (file_name_pre: Z) (len: Z) (l: (@list Z)) (PreH1 : (0 <= len)) (PreH2 : (len < INT_MAX)) (PreH3 : ((Zlength (l)) = len)) (PreH4 : (problem_141_pre l )) (PreH5 : (ascii_range l )) (PreH6 : forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < len)) -> ((Znth (k_2) (l) (0)) <> 0))) ,
+  (CharArray.full file_name_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
 |--
   “ (0 <= len) ” 
   &&  “ (len < INT_MAX) ” 
@@ -4319,23 +2789,14 @@ forall (file_name_pre: Z) (len: Z) (l: (@list Z)) ,
   &&  “ (problem_141_pre l ) ” 
   &&  “ (ascii_range l ) ” 
   &&  “ forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < len)) -> ((Znth (k_2) (l) (0)) <> 0)) ”
-  &&  (CharArray.full file_name_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
+  &&  (CharArray.full file_name_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
 .
 
 Definition p141_file_name_check_partial_solve_wit_1 := p141_file_name_check_partial_solve_wit_1_pure -> p141_file_name_check_partial_solve_wit_1_aux.
 
 Definition p141_file_name_check_partial_solve_wit_2 := 
-forall (file_name_pre: Z) (len: Z) (l: (@list Z)) (retval: Z) ,
-  “ (retval >= 5) ” 
-  &&  “ (retval = len) ” 
-  &&  “ forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0)) ” 
-  &&  “ (0 <= len) ” 
-  &&  “ (len < INT_MAX) ” 
-  &&  “ ((Zlength (l)) = len) ” 
-  &&  “ (problem_141_pre l ) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < len)) -> ((Znth (k_2) (l) (0)) <> 0)) ”
-  &&  (CharArray.full file_name_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
+forall (file_name_pre: Z) (len: Z) (l: (@list Z)) (retval: Z) (PreH1 : (retval >= 5)) (PreH2 : (retval = len)) (PreH3 : forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0))) (PreH4 : (0 <= len)) (PreH5 : (len < INT_MAX)) (PreH6 : ((Zlength (l)) = len)) (PreH7 : (problem_141_pre l )) (PreH8 : (ascii_range l )) (PreH9 : forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < len)) -> ((Znth (k_2) (l) (0)) <> 0))) ,
+  (CharArray.full file_name_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
 |--
   “ (retval >= 5) ” 
   &&  “ (retval = len) ” 
@@ -4346,26 +2807,13 @@ forall (file_name_pre: Z) (len: Z) (l: (@list Z)) (retval: Z) ,
   &&  “ (problem_141_pre l ) ” 
   &&  “ (ascii_range l ) ” 
   &&  “ forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < len)) -> ((Znth (k_2) (l) (0)) <> 0)) ”
-  &&  (((file_name_pre + (0 * sizeof(CHAR) ) )) # Char  |-> (Znth 0 (app (l) ((cons (0) (nil)))) 0))
-  **  (CharArray.missing_i file_name_pre 0 0 (len + 1 ) (app (l) ((cons (0) (nil)))) )
+  &&  (((file_name_pre + (0 * sizeof(CHAR)))) # Char  |-> (Znth 0 (app (l) ((cons (0) ((@nil Z))))) 0))
+  **  (CharArray.missing_i file_name_pre 0 0 (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
 .
 
 Definition p141_file_name_check_partial_solve_wit_3 := 
-forall (file_name_pre: Z) (len: Z) (l: (@list Z)) (numdigit: Z) (numdot: Z) (i: Z) (alpha: Z) (suffix: Z) ,
-  “ (alpha <> 0) ” 
-  &&  “ (5 <= len) ” 
-  &&  “ (len < INT_MAX) ” 
-  &&  “ ((Zlength (l)) = len) ” 
-  &&  “ (problem_141_pre l ) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0)) ” 
-  &&  “ (numdigit = 0) ” 
-  &&  “ (numdot = 0) ” 
-  &&  “ (i = 0) ” 
-  &&  “ (suffix = 0) ” 
-  &&  “ (alpha = 1) ” 
-  &&  “ (is_alpha (Znth (0) (l) (0)) ) ”
-  &&  (CharArray.full file_name_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
+forall (file_name_pre: Z) (len: Z) (l: (@list Z)) (numdigit: Z) (numdot: Z) (i: Z) (alpha: Z) (suffix: Z) (PreH1 : (alpha <> 0)) (PreH2 : (5 <= len)) (PreH3 : (len < INT_MAX)) (PreH4 : ((Zlength (l)) = len)) (PreH5 : (problem_141_pre l )) (PreH6 : (ascii_range l )) (PreH7 : forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0))) (PreH8 : (numdigit = 0)) (PreH9 : (numdot = 0)) (PreH10 : (i = 0)) (PreH11 : (suffix = 0)) (PreH12 : (alpha = 1)) (PreH13 : (is_alpha (Znth (0) (l) (0)) )) ,
+  (CharArray.full file_name_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
 |--
   “ (alpha <> 0) ” 
   &&  “ (5 <= len) ” 
@@ -4380,26 +2828,13 @@ forall (file_name_pre: Z) (len: Z) (l: (@list Z)) (numdigit: Z) (numdot: Z) (i: 
   &&  “ (suffix = 0) ” 
   &&  “ (alpha = 1) ” 
   &&  “ (is_alpha (Znth (0) (l) (0)) ) ”
-  &&  (((file_name_pre + ((len - 4 ) * sizeof(CHAR) ) )) # Char  |-> (Znth (len - 4 ) (app (l) ((cons (0) (nil)))) 0))
-  **  (CharArray.missing_i file_name_pre (len - 4 ) 0 (len + 1 ) (app (l) ((cons (0) (nil)))) )
+  &&  (((file_name_pre + ((len - 4 ) * sizeof(CHAR)))) # Char  |-> (Znth (len - 4 ) (app (l) ((cons (0) ((@nil Z))))) 0))
+  **  (CharArray.missing_i file_name_pre (len - 4 ) 0 (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
 .
 
 Definition p141_file_name_check_partial_solve_wit_4 := 
-forall (file_name_pre: Z) (len: Z) (l: (@list Z)) (numdigit: Z) (numdot: Z) (i: Z) (alpha: Z) (suffix: Z) ,
-  “ (alpha <> 0) ” 
-  &&  “ (5 <= len) ” 
-  &&  “ (len < INT_MAX) ” 
-  &&  “ ((Zlength (l)) = len) ” 
-  &&  “ (problem_141_pre l ) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0)) ” 
-  &&  “ (numdigit = 0) ” 
-  &&  “ (numdot = 0) ” 
-  &&  “ (i = 0) ” 
-  &&  “ (suffix = 0) ” 
-  &&  “ (alpha = 1) ” 
-  &&  “ (is_alpha (Znth (0) (l) (0)) ) ”
-  &&  (CharArray.full file_name_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
+forall (file_name_pre: Z) (len: Z) (l: (@list Z)) (numdigit: Z) (numdot: Z) (i: Z) (alpha: Z) (suffix: Z) (PreH1 : (alpha <> 0)) (PreH2 : (5 <= len)) (PreH3 : (len < INT_MAX)) (PreH4 : ((Zlength (l)) = len)) (PreH5 : (problem_141_pre l )) (PreH6 : (ascii_range l )) (PreH7 : forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0))) (PreH8 : (numdigit = 0)) (PreH9 : (numdot = 0)) (PreH10 : (i = 0)) (PreH11 : (suffix = 0)) (PreH12 : (alpha = 1)) (PreH13 : (is_alpha (Znth (0) (l) (0)) )) ,
+  (CharArray.full file_name_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
 |--
   “ (alpha <> 0) ” 
   &&  “ (5 <= len) ” 
@@ -4414,26 +2849,13 @@ forall (file_name_pre: Z) (len: Z) (l: (@list Z)) (numdigit: Z) (numdot: Z) (i: 
   &&  “ (suffix = 0) ” 
   &&  “ (alpha = 1) ” 
   &&  “ (is_alpha (Znth (0) (l) (0)) ) ”
-  &&  (((file_name_pre + ((len - 3 ) * sizeof(CHAR) ) )) # Char  |-> (Znth (len - 3 ) (app (l) ((cons (0) (nil)))) 0))
-  **  (CharArray.missing_i file_name_pre (len - 3 ) 0 (len + 1 ) (app (l) ((cons (0) (nil)))) )
+  &&  (((file_name_pre + ((len - 3 ) * sizeof(CHAR)))) # Char  |-> (Znth (len - 3 ) (app (l) ((cons (0) ((@nil Z))))) 0))
+  **  (CharArray.missing_i file_name_pre (len - 3 ) 0 (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
 .
 
 Definition p141_file_name_check_partial_solve_wit_5 := 
-forall (file_name_pre: Z) (len: Z) (l: (@list Z)) (numdigit: Z) (numdot: Z) (i: Z) (alpha: Z) (suffix: Z) ,
-  “ (alpha <> 0) ” 
-  &&  “ (5 <= len) ” 
-  &&  “ (len < INT_MAX) ” 
-  &&  “ ((Zlength (l)) = len) ” 
-  &&  “ (problem_141_pre l ) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0)) ” 
-  &&  “ (numdigit = 0) ” 
-  &&  “ (numdot = 0) ” 
-  &&  “ (i = 0) ” 
-  &&  “ (suffix = 0) ” 
-  &&  “ (alpha = 1) ” 
-  &&  “ (is_alpha (Znth (0) (l) (0)) ) ”
-  &&  (CharArray.full file_name_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
+forall (file_name_pre: Z) (len: Z) (l: (@list Z)) (numdigit: Z) (numdot: Z) (i: Z) (alpha: Z) (suffix: Z) (PreH1 : (alpha <> 0)) (PreH2 : (5 <= len)) (PreH3 : (len < INT_MAX)) (PreH4 : ((Zlength (l)) = len)) (PreH5 : (problem_141_pre l )) (PreH6 : (ascii_range l )) (PreH7 : forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0))) (PreH8 : (numdigit = 0)) (PreH9 : (numdot = 0)) (PreH10 : (i = 0)) (PreH11 : (suffix = 0)) (PreH12 : (alpha = 1)) (PreH13 : (is_alpha (Znth (0) (l) (0)) )) ,
+  (CharArray.full file_name_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
 |--
   “ (alpha <> 0) ” 
   &&  “ (5 <= len) ” 
@@ -4448,26 +2870,13 @@ forall (file_name_pre: Z) (len: Z) (l: (@list Z)) (numdigit: Z) (numdot: Z) (i: 
   &&  “ (suffix = 0) ” 
   &&  “ (alpha = 1) ” 
   &&  “ (is_alpha (Znth (0) (l) (0)) ) ”
-  &&  (((file_name_pre + ((len - 2 ) * sizeof(CHAR) ) )) # Char  |-> (Znth (len - 2 ) (app (l) ((cons (0) (nil)))) 0))
-  **  (CharArray.missing_i file_name_pre (len - 2 ) 0 (len + 1 ) (app (l) ((cons (0) (nil)))) )
+  &&  (((file_name_pre + ((len - 2 ) * sizeof(CHAR)))) # Char  |-> (Znth (len - 2 ) (app (l) ((cons (0) ((@nil Z))))) 0))
+  **  (CharArray.missing_i file_name_pre (len - 2 ) 0 (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
 .
 
 Definition p141_file_name_check_partial_solve_wit_6 := 
-forall (file_name_pre: Z) (len: Z) (l: (@list Z)) (numdigit: Z) (numdot: Z) (i: Z) (alpha: Z) (suffix: Z) ,
-  “ (alpha <> 0) ” 
-  &&  “ (5 <= len) ” 
-  &&  “ (len < INT_MAX) ” 
-  &&  “ ((Zlength (l)) = len) ” 
-  &&  “ (problem_141_pre l ) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0)) ” 
-  &&  “ (numdigit = 0) ” 
-  &&  “ (numdot = 0) ” 
-  &&  “ (i = 0) ” 
-  &&  “ (suffix = 0) ” 
-  &&  “ (alpha = 1) ” 
-  &&  “ (is_alpha (Znth (0) (l) (0)) ) ”
-  &&  (CharArray.full file_name_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
+forall (file_name_pre: Z) (len: Z) (l: (@list Z)) (numdigit: Z) (numdot: Z) (i: Z) (alpha: Z) (suffix: Z) (PreH1 : (alpha <> 0)) (PreH2 : (5 <= len)) (PreH3 : (len < INT_MAX)) (PreH4 : ((Zlength (l)) = len)) (PreH5 : (problem_141_pre l )) (PreH6 : (ascii_range l )) (PreH7 : forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0))) (PreH8 : (numdigit = 0)) (PreH9 : (numdot = 0)) (PreH10 : (i = 0)) (PreH11 : (suffix = 0)) (PreH12 : (alpha = 1)) (PreH13 : (is_alpha (Znth (0) (l) (0)) )) ,
+  (CharArray.full file_name_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
 |--
   “ (alpha <> 0) ” 
   &&  “ (5 <= len) ” 
@@ -4482,32 +2891,13 @@ forall (file_name_pre: Z) (len: Z) (l: (@list Z)) (numdigit: Z) (numdot: Z) (i: 
   &&  “ (suffix = 0) ” 
   &&  “ (alpha = 1) ” 
   &&  “ (is_alpha (Znth (0) (l) (0)) ) ”
-  &&  (((file_name_pre + ((len - 1 ) * sizeof(CHAR) ) )) # Char  |-> (Znth (len - 1 ) (app (l) ((cons (0) (nil)))) 0))
-  **  (CharArray.missing_i file_name_pre (len - 1 ) 0 (len + 1 ) (app (l) ((cons (0) (nil)))) )
+  &&  (((file_name_pre + ((len - 1 ) * sizeof(CHAR)))) # Char  |-> (Znth (len - 1 ) (app (l) ((cons (0) ((@nil Z))))) 0))
+  **  (CharArray.missing_i file_name_pre (len - 1 ) 0 (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
 .
 
 Definition p141_file_name_check_partial_solve_wit_7 := 
-forall (file_name_pre: Z) (len: Z) (l: (@list Z)) (numdot: Z) (numdigit: Z) (i: Z) (suffix: Z) (alpha: Z) ,
-  “ (i < len) ” 
-  &&  “ (5 <= len) ” 
-  &&  “ (len < INT_MAX) ” 
-  &&  “ ((Zlength (l)) = len) ” 
-  &&  “ (problem_141_pre l ) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0)) ” 
-  &&  “ (alpha = 1) ” 
-  &&  “ (suffix = 1) ” 
-  &&  “ (is_alpha (Znth (0) (l) (0)) ) ” 
-  &&  “ (suffix_ok l ) ” 
-  &&  “ (0 <= i) ” 
-  &&  “ (i <= len) ” 
-  &&  “ (0 <= numdigit) ” 
-  &&  “ (numdigit <= i) ” 
-  &&  “ (0 <= numdot) ” 
-  &&  “ (numdot <= i) ” 
-  &&  “ (numdigit = (digit_count_upto (i) (l))) ” 
-  &&  “ (numdot = (dot_count_upto (i) (l))) ”
-  &&  (CharArray.full file_name_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
+forall (file_name_pre: Z) (len: Z) (l: (@list Z)) (numdot: Z) (numdigit: Z) (i: Z) (suffix: Z) (alpha: Z) (PreH1 : (i < len)) (PreH2 : (5 <= len)) (PreH3 : (len < INT_MAX)) (PreH4 : ((Zlength (l)) = len)) (PreH5 : (problem_141_pre l )) (PreH6 : (ascii_range l )) (PreH7 : forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0))) (PreH8 : (alpha = 1)) (PreH9 : (suffix = 1)) (PreH10 : (is_alpha (Znth (0) (l) (0)) )) (PreH11 : (suffix_ok l )) (PreH12 : (0 <= i)) (PreH13 : (i <= len)) (PreH14 : (0 <= numdigit)) (PreH15 : (numdigit <= i)) (PreH16 : (0 <= numdot)) (PreH17 : (numdot <= i)) (PreH18 : (numdigit = (digit_count_upto (i) (l)))) (PreH19 : (numdot = (dot_count_upto (i) (l)))) ,
+  (CharArray.full file_name_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
 |--
   “ (i < len) ” 
   &&  “ (5 <= len) ” 
@@ -4528,35 +2918,15 @@ forall (file_name_pre: Z) (len: Z) (l: (@list Z)) (numdot: Z) (numdigit: Z) (i: 
   &&  “ (numdot <= i) ” 
   &&  “ (numdigit = (digit_count_upto (i) (l))) ” 
   &&  “ (numdot = (dot_count_upto (i) (l))) ”
-  &&  (((file_name_pre + (i * sizeof(CHAR) ) )) # Char  |-> (Znth i (app (l) ((cons (0) (nil)))) 0))
-  **  (CharArray.missing_i file_name_pre i 0 (len + 1 ) (app (l) ((cons (0) (nil)))) )
+  &&  (((file_name_pre + (i * sizeof(CHAR)))) # Char  |-> (Znth i (app (l) ((cons (0) ((@nil Z))))) 0))
+  **  (CharArray.missing_i file_name_pre i 0 (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
 .
 
 Definition p141_file_name_check_partial_solve_wit_8 := 
-forall (file_name_pre: Z) (len: Z) (l: (@list Z)) (numdot: Z) (numdigit: Z) (i: Z) (suffix: Z) (alpha: Z) ,
-  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) >= 48) ” 
-  &&  “ (i < len) ” 
-  &&  “ (5 <= len) ” 
-  &&  “ (len < INT_MAX) ” 
-  &&  “ ((Zlength (l)) = len) ” 
-  &&  “ (problem_141_pre l ) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0)) ” 
-  &&  “ (alpha = 1) ” 
-  &&  “ (suffix = 1) ” 
-  &&  “ (is_alpha (Znth (0) (l) (0)) ) ” 
-  &&  “ (suffix_ok l ) ” 
-  &&  “ (0 <= i) ” 
-  &&  “ (i <= len) ” 
-  &&  “ (0 <= numdigit) ” 
-  &&  “ (numdigit <= i) ” 
-  &&  “ (0 <= numdot) ” 
-  &&  “ (numdot <= i) ” 
-  &&  “ (numdigit = (digit_count_upto (i) (l))) ” 
-  &&  “ (numdot = (dot_count_upto (i) (l))) ”
-  &&  (CharArray.full file_name_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
+forall (file_name_pre: Z) (len: Z) (l: (@list Z)) (numdot: Z) (numdigit: Z) (i: Z) (suffix: Z) (alpha: Z) (PreH1 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) >= 48)) (PreH2 : (i < len)) (PreH3 : (5 <= len)) (PreH4 : (len < INT_MAX)) (PreH5 : ((Zlength (l)) = len)) (PreH6 : (problem_141_pre l )) (PreH7 : (ascii_range l )) (PreH8 : forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0))) (PreH9 : (alpha = 1)) (PreH10 : (suffix = 1)) (PreH11 : (is_alpha (Znth (0) (l) (0)) )) (PreH12 : (suffix_ok l )) (PreH13 : (0 <= i)) (PreH14 : (i <= len)) (PreH15 : (0 <= numdigit)) (PreH16 : (numdigit <= i)) (PreH17 : (0 <= numdot)) (PreH18 : (numdot <= i)) (PreH19 : (numdigit = (digit_count_upto (i) (l)))) (PreH20 : (numdot = (dot_count_upto (i) (l)))) ,
+  (CharArray.full file_name_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
 |--
-  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) >= 48) ” 
+  “ ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) >= 48) ” 
   &&  “ (i < len) ” 
   &&  “ (5 <= len) ” 
   &&  “ (len < INT_MAX) ” 
@@ -4576,37 +2946,16 @@ forall (file_name_pre: Z) (len: Z) (l: (@list Z)) (numdot: Z) (numdigit: Z) (i: 
   &&  “ (numdot <= i) ” 
   &&  “ (numdigit = (digit_count_upto (i) (l))) ” 
   &&  “ (numdot = (dot_count_upto (i) (l))) ”
-  &&  (((file_name_pre + (i * sizeof(CHAR) ) )) # Char  |-> (Znth i (app (l) ((cons (0) (nil)))) 0))
-  **  (CharArray.missing_i file_name_pre i 0 (len + 1 ) (app (l) ((cons (0) (nil)))) )
+  &&  (((file_name_pre + (i * sizeof(CHAR)))) # Char  |-> (Znth i (app (l) ((cons (0) ((@nil Z))))) 0))
+  **  (CharArray.missing_i file_name_pre i 0 (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
 .
 
 Definition p141_file_name_check_partial_solve_wit_9 := 
-forall (file_name_pre: Z) (len: Z) (l: (@list Z)) (numdot: Z) (numdigit: Z) (i: Z) (suffix: Z) (alpha: Z) ,
-  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) > 57) ” 
-  &&  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) >= 48) ” 
-  &&  “ (i < len) ” 
-  &&  “ (5 <= len) ” 
-  &&  “ (len < INT_MAX) ” 
-  &&  “ ((Zlength (l)) = len) ” 
-  &&  “ (problem_141_pre l ) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0)) ” 
-  &&  “ (alpha = 1) ” 
-  &&  “ (suffix = 1) ” 
-  &&  “ (is_alpha (Znth (0) (l) (0)) ) ” 
-  &&  “ (suffix_ok l ) ” 
-  &&  “ (0 <= i) ” 
-  &&  “ (i <= len) ” 
-  &&  “ (0 <= numdigit) ” 
-  &&  “ (numdigit <= i) ” 
-  &&  “ (0 <= numdot) ” 
-  &&  “ (numdot <= i) ” 
-  &&  “ (numdigit = (digit_count_upto (i) (l))) ” 
-  &&  “ (numdot = (dot_count_upto (i) (l))) ”
-  &&  (CharArray.full file_name_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
+forall (file_name_pre: Z) (len: Z) (l: (@list Z)) (numdot: Z) (numdigit: Z) (i: Z) (suffix: Z) (alpha: Z) (PreH1 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <= 57)) (PreH2 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) >= 48)) (PreH3 : (i < len)) (PreH4 : (5 <= len)) (PreH5 : (len < INT_MAX)) (PreH6 : ((Zlength (l)) = len)) (PreH7 : (problem_141_pre l )) (PreH8 : (ascii_range l )) (PreH9 : forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0))) (PreH10 : (alpha = 1)) (PreH11 : (suffix = 1)) (PreH12 : (is_alpha (Znth (0) (l) (0)) )) (PreH13 : (suffix_ok l )) (PreH14 : (0 <= i)) (PreH15 : (i <= len)) (PreH16 : (0 <= numdigit)) (PreH17 : (numdigit <= i)) (PreH18 : (0 <= numdot)) (PreH19 : (numdot <= i)) (PreH20 : (numdigit = (digit_count_upto (i) (l)))) (PreH21 : (numdot = (dot_count_upto (i) (l)))) ,
+  (CharArray.full file_name_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
 |--
-  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) > 57) ” 
-  &&  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) >= 48) ” 
+  “ ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <= 57) ” 
+  &&  “ ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) >= 48) ” 
   &&  “ (i < len) ” 
   &&  “ (5 <= len) ” 
   &&  “ (len < INT_MAX) ” 
@@ -4626,35 +2975,15 @@ forall (file_name_pre: Z) (len: Z) (l: (@list Z)) (numdot: Z) (numdigit: Z) (i: 
   &&  “ (numdot <= i) ” 
   &&  “ (numdigit = (digit_count_upto (i) (l))) ” 
   &&  “ (numdot = (dot_count_upto (i) (l))) ”
-  &&  (((file_name_pre + (i * sizeof(CHAR) ) )) # Char  |-> (Znth i (app (l) ((cons (0) (nil)))) 0))
-  **  (CharArray.missing_i file_name_pre i 0 (len + 1 ) (app (l) ((cons (0) (nil)))) )
+  &&  (((file_name_pre + (i * sizeof(CHAR)))) # Char  |-> (Znth i (app (l) ((cons (0) ((@nil Z))))) 0))
+  **  (CharArray.missing_i file_name_pre i 0 (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
 .
 
 Definition p141_file_name_check_partial_solve_wit_10 := 
-forall (file_name_pre: Z) (len: Z) (l: (@list Z)) (numdot: Z) (numdigit: Z) (i: Z) (suffix: Z) (alpha: Z) ,
-  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) < 48) ” 
-  &&  “ (i < len) ” 
-  &&  “ (5 <= len) ” 
-  &&  “ (len < INT_MAX) ” 
-  &&  “ ((Zlength (l)) = len) ” 
-  &&  “ (problem_141_pre l ) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0)) ” 
-  &&  “ (alpha = 1) ” 
-  &&  “ (suffix = 1) ” 
-  &&  “ (is_alpha (Znth (0) (l) (0)) ) ” 
-  &&  “ (suffix_ok l ) ” 
-  &&  “ (0 <= i) ” 
-  &&  “ (i <= len) ” 
-  &&  “ (0 <= numdigit) ” 
-  &&  “ (numdigit <= i) ” 
-  &&  “ (0 <= numdot) ” 
-  &&  “ (numdot <= i) ” 
-  &&  “ (numdigit = (digit_count_upto (i) (l))) ” 
-  &&  “ (numdot = (dot_count_upto (i) (l))) ”
-  &&  (CharArray.full file_name_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
+forall (file_name_pre: Z) (len: Z) (l: (@list Z)) (numdot: Z) (numdigit: Z) (i: Z) (suffix: Z) (alpha: Z) (PreH1 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) < 48)) (PreH2 : (i < len)) (PreH3 : (5 <= len)) (PreH4 : (len < INT_MAX)) (PreH5 : ((Zlength (l)) = len)) (PreH6 : (problem_141_pre l )) (PreH7 : (ascii_range l )) (PreH8 : forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0))) (PreH9 : (alpha = 1)) (PreH10 : (suffix = 1)) (PreH11 : (is_alpha (Znth (0) (l) (0)) )) (PreH12 : (suffix_ok l )) (PreH13 : (0 <= i)) (PreH14 : (i <= len)) (PreH15 : (0 <= numdigit)) (PreH16 : (numdigit <= i)) (PreH17 : (0 <= numdot)) (PreH18 : (numdot <= i)) (PreH19 : (numdigit = (digit_count_upto (i) (l)))) (PreH20 : (numdot = (dot_count_upto (i) (l)))) ,
+  (CharArray.full file_name_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
 |--
-  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) < 48) ” 
+  “ ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) < 48) ” 
   &&  “ (i < len) ” 
   &&  “ (5 <= len) ” 
   &&  “ (len < INT_MAX) ” 
@@ -4674,37 +3003,16 @@ forall (file_name_pre: Z) (len: Z) (l: (@list Z)) (numdot: Z) (numdigit: Z) (i: 
   &&  “ (numdot <= i) ” 
   &&  “ (numdigit = (digit_count_upto (i) (l))) ” 
   &&  “ (numdot = (dot_count_upto (i) (l))) ”
-  &&  (((file_name_pre + (i * sizeof(CHAR) ) )) # Char  |-> (Znth i (app (l) ((cons (0) (nil)))) 0))
-  **  (CharArray.missing_i file_name_pre i 0 (len + 1 ) (app (l) ((cons (0) (nil)))) )
+  &&  (((file_name_pre + (i * sizeof(CHAR)))) # Char  |-> (Znth i (app (l) ((cons (0) ((@nil Z))))) 0))
+  **  (CharArray.missing_i file_name_pre i 0 (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
 .
 
 Definition p141_file_name_check_partial_solve_wit_11 := 
-forall (file_name_pre: Z) (len: Z) (l: (@list Z)) (numdot: Z) (numdigit: Z) (i: Z) (suffix: Z) (alpha: Z) ,
-  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) <= 57) ” 
-  &&  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) >= 48) ” 
-  &&  “ (i < len) ” 
-  &&  “ (5 <= len) ” 
-  &&  “ (len < INT_MAX) ” 
-  &&  “ ((Zlength (l)) = len) ” 
-  &&  “ (problem_141_pre l ) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0)) ” 
-  &&  “ (alpha = 1) ” 
-  &&  “ (suffix = 1) ” 
-  &&  “ (is_alpha (Znth (0) (l) (0)) ) ” 
-  &&  “ (suffix_ok l ) ” 
-  &&  “ (0 <= i) ” 
-  &&  “ (i <= len) ” 
-  &&  “ (0 <= numdigit) ” 
-  &&  “ (numdigit <= i) ” 
-  &&  “ (0 <= numdot) ” 
-  &&  “ (numdot <= i) ” 
-  &&  “ (numdigit = (digit_count_upto (i) (l))) ” 
-  &&  “ (numdot = (dot_count_upto (i) (l))) ”
-  &&  (CharArray.full file_name_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
+forall (file_name_pre: Z) (len: Z) (l: (@list Z)) (numdot: Z) (numdigit: Z) (i: Z) (suffix: Z) (alpha: Z) (PreH1 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) > 57)) (PreH2 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) >= 48)) (PreH3 : (i < len)) (PreH4 : (5 <= len)) (PreH5 : (len < INT_MAX)) (PreH6 : ((Zlength (l)) = len)) (PreH7 : (problem_141_pre l )) (PreH8 : (ascii_range l )) (PreH9 : forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0))) (PreH10 : (alpha = 1)) (PreH11 : (suffix = 1)) (PreH12 : (is_alpha (Znth (0) (l) (0)) )) (PreH13 : (suffix_ok l )) (PreH14 : (0 <= i)) (PreH15 : (i <= len)) (PreH16 : (0 <= numdigit)) (PreH17 : (numdigit <= i)) (PreH18 : (0 <= numdot)) (PreH19 : (numdot <= i)) (PreH20 : (numdigit = (digit_count_upto (i) (l)))) (PreH21 : (numdot = (dot_count_upto (i) (l)))) ,
+  (CharArray.full file_name_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
 |--
-  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) <= 57) ” 
-  &&  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) >= 48) ” 
+  “ ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) > 57) ” 
+  &&  “ ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) >= 48) ” 
   &&  “ (i < len) ” 
   &&  “ (5 <= len) ” 
   &&  “ (len < INT_MAX) ” 
@@ -4724,8 +3032,8 @@ forall (file_name_pre: Z) (len: Z) (l: (@list Z)) (numdot: Z) (numdigit: Z) (i: 
   &&  “ (numdot <= i) ” 
   &&  “ (numdigit = (digit_count_upto (i) (l))) ” 
   &&  “ (numdot = (dot_count_upto (i) (l))) ”
-  &&  (((file_name_pre + (i * sizeof(CHAR) ) )) # Char  |-> (Znth i (app (l) ((cons (0) (nil)))) 0))
-  **  (CharArray.missing_i file_name_pre i 0 (len + 1 ) (app (l) ((cons (0) (nil)))) )
+  &&  (((file_name_pre + (i * sizeof(CHAR)))) # Char  |-> (Znth i (app (l) ((cons (0) ((@nil Z))))) 0))
+  **  (CharArray.missing_i file_name_pre i 0 (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
 .
 
 Module Type VC_Correct.

@@ -1,0 +1,9 @@
+Final Result: Success
+
+Implemented the loop invariant in the active annotated C, regenerated QCP Coq artifacts, proved all four manual obligations in `p042_incr_list_proof_manual.v`, and ran the required final sequence successfully: symexec, dep, goal, proof_auto, proof_manual, and goal_check.
+
+Wrote:
+- `SeparationLogic/examples/CAV/verify_20260619_19472323519_p042_incr_list/logs/issues.md`
+- `SeparationLogic/examples/CAV/verify_20260619_19472323519_p042_incr_list/logs/metrics.md`
+
+One cleanup caveat is documented there: `logs/.tmp/.agents` and `.codex` are read-only sandbox tmpfs mounts and normal `umount` requires superuser privileges. All ordinary Coq scratch and `.aux` files were removed.

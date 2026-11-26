@@ -1,0 +1,17 @@
+Blocked on symexec in the fill loop of [`verify_20260719_0546399279_p015_string_sequence.c`](/home/yangfp/CAV/main/CAV-bench/QualifiedCProgramming/QCP_examples/CAV/verify_20260719_0546399279_p015_string_sequence/verify_20260719_0546399279_p015_string_sequence.c).
+
+Current state:
+- I added loop invariants and multiple bridge asserts for the outer loop, zero-fill loop, and digit-fill loop.
+- Symexec now advances into the digit-writing loop, but it still fails in the fill loop around the `out[k + fill] = 48 + digit;` / `t = t / 10;` region.
+- The latest failure is still an `Assign Exec fail` in that loop, now at line 147 in the current source.
+
+What I changed:
+- Built prefix-based invariants around `sequence_prefix(i)`.
+- Kept the zero-fill stage explicit with `repeat_Z(0, digits)`.
+- Iterated on the digit-fill stage to make `t`, `fill`, and `digit` visible to QCP.
+
+What remains:
+- The fill-loop write/update bridge still needs a cleaner invariant or a different loop structure.
+- I did not reach symexec completion, so there are no generated `.v` files to compile yet.
+
+If you want, I can keep working on the fill loop next and simplify that section further rather than trying to patch the current invariant shape.

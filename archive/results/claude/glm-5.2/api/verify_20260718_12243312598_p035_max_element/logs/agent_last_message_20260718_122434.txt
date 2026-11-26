@@ -1,0 +1,24 @@
+The case is complete. Summary:
+
+## Final Result: Success
+
+**Case:** `p035_max_element` — verify `max_element(int* l, int l_size)` returns the array's maximum element.
+
+**What I did:**
+1. **Read** the repo-level CAV verify skill, the 6 QCP official skills, and the relevant QCP docs (annotation guide, spec-quality checklist, pure-proposition predicates, array-string guide, separation-logic/refinement proof tactics). Consulted same-pattern examples (`sum.c`, `majorityElement.c`, their proofs) and the `firstn`/`Znth`/`sublist` lemma sources.
+
+2. **Annotation:** Added a loop `Inv Assert` using the deps predicate `problem_35_prefix(xs, i, current)` (current is a max of the first `i` elements), plus `@pre` bridges, bounds, and `IntArray::full`. The original C body and the `Require`/`Ensure` contract were left untouched.
+
+3. **Symexec:** Ran once; it succeeded and generated the 4 target `.v` files.
+
+4. **Manual proof (`proof_manual.v`):** Discharged all 4 real obligations with genuine proofs (no `Admitted`/`Axiom`/helper declarations):
+   - `entail_wit_1` (init, i=1)
+   - `entail_wit_2_1` (preserve, `current < l[i]`)
+   - `entail_wit_2_2` (preserve, `current >= l[i]`)
+   - `return_wit_1` (exit, `i = l_size`)
+   
+   The key step was an inline `firstn (Z.to_nat (i+1)) xs = firstn (Z.to_nat i) xs ++ [Znth i xs 0]` decomposition (via `list_split_nth` + `firstn_app` + `firstn_all2` + `firstn_cons`/`firstn_O`), and the exit case used `firstn_all` after `Nat2Z.id`. The `_split_goal_*` lemmas were left as QCP diagnostics (`Abort.`).
+
+5. **Final-check:** Clean dependency-ordered compile `deps → goal → proof_auto → proof_manual → goal_check` — all exit 0; `goal_check.vo` produced; `VC_Correctness : VC_Correct` typechecks.
+
+6. **Logs:** Wrote `logs/issues.md` and `logs/metrics.md`; `metrics.md` ends with `Final Result: Success`. All work stayed inside the active case workspace; no `.vo/.glob/.aux` copied, no edits to `deps/`, `goal.v`, `proof_auto.v`, `goal_check.v`, or the original contract/body.

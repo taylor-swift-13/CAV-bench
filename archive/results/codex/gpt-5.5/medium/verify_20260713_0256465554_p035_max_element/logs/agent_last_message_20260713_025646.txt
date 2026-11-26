@@ -1,0 +1,9 @@
+Final Result: Success
+
+Completed in the active QCP mirror. Canonical symexec reaches the end, `p035_max_element_proof_manual.v` is empty with no manual obligations, and the dependency-ordered Coq sequence passed through `goal_check.v`.
+
+Wrote:
+- `SeparationLogic/examples/CAV/verify_20260713_0256465554_p035_max_element/logs/issues.md`
+- `SeparationLogic/examples/CAV/verify_20260713_0256465554_p035_max_element/logs/metrics.md`
+
+Also cleaned generated `.vo/.glob/.aux/.vos/.vok` side products from the active case directory.

@@ -1,0 +1,40 @@
+acquired QCP mirror lock: /home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/_cav_locks/verify_20260617_1502194960_p152_compare
+
+staged annotated C: /home/yangfp/CAV/C/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260617_1502194960_p152_compare/verify_20260617_1502194960_p152_compare.c <- /home/yangfp/CAV/C/CAV/annotated/verify_20260617_1502194960_p152_compare.c
+
+staged input header: /home/yangfp/CAV/C/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260617_1502194960_p152_compare/char_array_def.h <- /home/yangfp/CAV/C/CAV/input/humaneval/char_array_def.h
+
+staged input header: /home/yangfp/CAV/C/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260617_1502194960_p152_compare/int_array_def.h <- /home/yangfp/CAV/C/CAV/input/humaneval/int_array_def.h
+
+staged input header: /home/yangfp/CAV/C/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260617_1502194960_p152_compare/long_array_def.h <- /home/yangfp/CAV/C/CAV/input/humaneval/long_array_def.h
+
+staged input header: /home/yangfp/CAV/C/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260617_1502194960_p152_compare/verification_list.h <- /home/yangfp/CAV/C/CAV/input/humaneval/verification_list.h
+
+staged input header: /home/yangfp/CAV/C/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260617_1502194960_p152_compare/verification_stdlib.h <- /home/yangfp/CAV/C/CAV/input/humaneval/verification_stdlib.h
+
+staged read-only bare spec dep: /home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260617_1502194960_p152_compare/deps/p152_compare.v <- /home/yangfp/CAV/C/CAV/input/humaneval/p152_compare.v
+
+staged proof_manual: /home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260617_1502194960_p152_compare/p152_compare_proof_manual.v <- /home/yangfp/CAV/C/CAV/output/verify_20260617_1502194960_p152_compare/coq/generated/p152_compare_proof_manual.v
+
+$ /home/yangfp/CAV/C/CAV/QualifiedCProgramming/linux-binary/symexec --goal-file=SeparationLogic/examples/CAV/verify_20260617_1502194960_p152_compare/p152_compare_goal.v --proof-auto-file=SeparationLogic/examples/CAV/verify_20260617_1502194960_p152_compare/p152_compare_proof_auto.v --proof-manual-file=SeparationLogic/examples/CAV/verify_20260617_1502194960_p152_compare/p152_compare_proof_manual.v --coq-logic-path=SimpleC.EE.CAV.verify_20260617_1502194960_p152_compare -slp QCP_examples/QCP_demos_LLM/ SimpleC.EE.QCP_demos_LLM --input-file=QCP_examples/CAV/verify_20260617_1502194960_p152_compare/verify_20260617_1502194960_p152_compare.c --no-exec-info
+rc=1
+Start to symbolic execution on program : QCP_examples/CAV/verify_20260617_1502194960_p152_compare/verify_20260617_1502194960_p152_compare.c
+Start to parse strategies file int_array
+File Path: /home/yangfp/CAV/C/CAV/QualifiedCProgramming/QCP_examples/QCP_demos_LLM/int_array.strategies
+Finish parsing strategies file int_array
+Start to parse strategies file uint_array
+File Path: /home/yangfp/CAV/C/CAV/QualifiedCProgramming/QCP_examples/QCP_demos_LLM/uint_array.strategies
+Finish parsing strategies file uint_array
+Start to parse strategies file undef_uint_array
+File Path: /home/yangfp/CAV/C/CAV/QualifiedCProgramming/QCP_examples/QCP_demos_LLM/undef_uint_array.strategies
+Finish parsing strategies file undef_uint_array
+Start to parse strategies file array_shape
+File Path: /home/yangfp/CAV/C/CAV/QualifiedCProgramming/QCP_examples/QCP_demos_LLM/array_shape.strategies
+Finish parsing strategies file array_shape
+Start to parse function declaration of function malloc_int_array_struct
+Start to parse function declaration of function malloc_int_array
+Symbolic Execution into function abs
+End of symbolic execution of function abs
+Symbolic Execution into function p152_compare
+[1;31mfatal error: [0mCannot derive the precondition of Memory Read. in QCP_examples/CAV/verify_20260617_1502194960_p152_compare/verify_20260617_1502194960_p152_compare.c:113:8
+

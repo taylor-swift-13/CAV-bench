@@ -1,0 +1,30 @@
+## Summary
+
+The QCP verification workflow for `p045_triangle_area.c` is complete. Here's what was done:
+
+### Annotation
+The annotated C file (`verify_20260717_0515238972_p045_triangle_area.c`) was already staged with correct annotations:
+- **Require**: `0 <= a && a <= 46340 && 0 <= h && h <= 46340 && problem_45_pre_z(a, h) && emp`
+- **Ensure**: `problem_45_spec_twice_z(a@pre, h@pre, __return) && emp`
+
+The contract matches the original spec (`deps/p045_triangle_area.v`) and the C program (`return a * h`). No annotation changes were needed.
+
+### Symexec
+Symbolic execution succeeded on the first attempt, generating all four target `.v` files.
+
+### Proofs
+The `proof_manual.v` had two manual obligations:
+1. **`proof_of_triangle_area_return_wit_1_split_goal_1`**: Pure propositional proof — `(a*h) = (a*h)` by reflexivity.
+2. **`proof_of_triangle_area_return_wit_1`**: Separation logic entailment `TT && emp |-- "P" && emp` — proved by `left` (selecting disjunct), `intros`, and `pre_process`.
+
+Both are now proved with real proofs (no `Admitted` or `Abort`).
+
+### Final Check
+All five files compile in dependency order:
+1. `deps/p045_triangle_area.v` ✅
+2. `p045_triangle_area_goal.v` ✅
+3. `p045_triangle_area_proof_auto.v` ✅
+4. `p045_triangle_area_proof_manual.v` ✅
+5. `p045_triangle_area_goal_check.v` ✅
+
+Final Result: Success

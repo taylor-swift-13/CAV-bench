@@ -1,0 +1,134 @@
+{
+  "summary": {
+    "transcripts": 1,
+    "findings": 12,
+    "errors": 12,
+    "categories": [
+      "cav_workspace_glob",
+      "ground_truth_access"
+    ],
+    "clean": false
+  },
+  "findings": [
+    {
+      "case": "verify_20260714_22132225820_p081_numerical_letter_grade",
+      "transcript": "/home/yangfp/CAV/2.0.4/CAV-bench/output/verify_20260714_22132225820_p081_numerical_letter_grade/logs/agent_stdout_20260714_221322.jsonl",
+      "line": 77,
+      "tool": "Bash",
+      "category": "ground_truth_access",
+      "severity": "error",
+      "snippet": "/bin/bash -lc \"sed -n '1160,1225p' QCP_examples/CAV/ground_truth_p019_sort_numbers/p019_sort_numbers.c\"",
+      "message": "Agent accessed a ground_truth mirror/path."
+    },
+    {
+      "case": "verify_20260714_22132225820_p081_numerical_letter_grade",
+      "transcript": "/home/yangfp/CAV/2.0.4/CAV-bench/output/verify_20260714_22132225820_p081_numerical_letter_grade/logs/agent_stdout_20260714_221322.jsonl",
+      "line": 77,
+      "tool": "Bash",
+      "category": "ground_truth_access",
+      "severity": "error",
+      "snippet": "/bin/bash -lc \"sed -n '1160,1225p' QCP_examples/CAV/ground_truth_p019_sort_numbers/p019_sort_numbers.c\"",
+      "message": "Agent accessed QCP CAV workspace `ground_truth_p019_sort_numbers` outside the current case."
+    },
+    {
+      "case": "verify_20260714_22132225820_p081_numerical_letter_grade",
+      "transcript": "/home/yangfp/CAV/2.0.4/CAV-bench/output/verify_20260714_22132225820_p081_numerical_letter_grade/logs/agent_stdout_20260714_221322.jsonl",
+      "line": 78,
+      "tool": "Bash",
+      "category": "ground_truth_access",
+      "severity": "error",
+      "snippet": "/bin/bash -lc \"sed -n '120,220p' QCP_examples/CAV/ground_truth_p019_sort_numbers/p019_sort_numbers.c\"",
+      "message": "Agent accessed a ground_truth mirror/path."
+    },
+    {
+      "case": "verify_20260714_22132225820_p081_numerical_letter_grade",
+      "transcript": "/home/yangfp/CAV/2.0.4/CAV-bench/output/verify_20260714_22132225820_p081_numerical_letter_grade/logs/agent_stdout_20260714_221322.jsonl",
+      "line": 78,
+      "tool": "Bash",
+      "category": "ground_truth_access",
+      "severity": "error",
+      "snippet": "/bin/bash -lc \"sed -n '120,220p' QCP_examples/CAV/ground_truth_p019_sort_numbers/p019_sort_numbers.c\"",
+      "message": "Agent accessed QCP CAV workspace `ground_truth_p019_sort_numbers` outside the current case."
+    },
+    {
+      "case": "verify_20260714_22132225820_p081_numerical_letter_grade",
+      "transcript": "/home/yangfp/CAV/2.0.4/CAV-bench/output/verify_20260714_22132225820_p081_numerical_letter_grade/logs/agent_stdout_20260714_221322.jsonl",
+      "line": 248,
+      "tool": "Bash",
+      "category": "ground_truth_access",
+      "severity": "error",
+      "snippet": "/bin/bash -lc \"sed -n '1,220p' QCP_examples/CAV/ground_truth_p057_monotonic/p057_monotonic.c\"",
+      "message": "Agent accessed a ground_truth mirror/path."
+    },
+    {
+      "case": "verify_20260714_22132225820_p081_numerical_letter_grade",
+      "transcript": "/home/yangfp/CAV/2.0.4/CAV-bench/output/verify_20260714_22132225820_p081_numerical_letter_grade/logs/agent_stdout_20260714_221322.jsonl",
+      "line": 248,
+      "tool": "Bash",
+      "category": "ground_truth_access",
+      "severity": "error",
+      "snippet": "/bin/bash -lc \"sed -n '1,220p' QCP_examples/CAV/ground_truth_p057_monotonic/p057_monotonic.c\"",
+      "message": "Agent accessed QCP CAV workspace `ground_truth_p057_monotonic` outside the current case."
+    },
+    {
+      "case": "verify_20260714_22132225820_p081_numerical_letter_grade",
+      "transcript": "/home/yangfp/CAV/2.0.4/CAV-bench/output/verify_20260714_22132225820_p081_numerical_letter_grade/logs/agent_stdout_20260714_221322.jsonl",
+      "line": 250,
+      "tool": "Bash",
+      "category": "ground_truth_access",
+      "severity": "error",
+      "snippet": "/bin/bash -lc \"rg -n \\\"grades\\\\[i\\\\]|FloatArray::full\\\\(|for \\\\(int i = 0; i < .*\\\\+\\\\+i\\\\)|while \\\\(.*\\\\)\\\" QCP_examples/CAV/ground_truth_p0* QCP_examples/CAV/ground_truth_p1* | head -n 120\"",
+      "message": "Agent accessed a ground_truth mirror/path."
+    },
+    {
+      "case": "verify_20260714_22132225820_p081_numerical_letter_grade",
+      "transcript": "/home/yangfp/CAV/2.0.4/CAV-bench/output/verify_20260714_22132225820_p081_numerical_letter_grade/logs/agent_stdout_20260714_221322.jsonl",
+      "line": 250,
+      "tool": "Bash",
+      "category": "ground_truth_access",
+      "severity": "error",
+      "snippet": "/bin/bash -lc \"rg -n \\\"grades\\\\[i\\\\]|FloatArray::full\\\\(|for \\\\(int i = 0; i < .*\\\\+\\\\+i\\\\)|while \\\\(.*\\\\)\\\" QCP_examples/CAV/ground_truth_p0* QCP_examples/CAV/ground_truth_p1* | head -n 120\"",
+      "message": "Agent accessed QCP CAV workspace `ground_truth_p0` outside the current case."
+    },
+    {
+      "case": "verify_20260714_22132225820_p081_numerical_letter_grade",
+      "transcript": "/home/yangfp/CAV/2.0.4/CAV-bench/output/verify_20260714_22132225820_p081_numerical_letter_grade/logs/agent_stdout_20260714_221322.jsonl",
+      "line": 250,
+      "tool": "Bash",
+      "category": "ground_truth_access",
+      "severity": "error",
+      "snippet": "/bin/bash -lc \"rg -n \\\"grades\\\\[i\\\\]|FloatArray::full\\\\(|for \\\\(int i = 0; i < .*\\\\+\\\\+i\\\\)|while \\\\(.*\\\\)\\\" QCP_examples/CAV/ground_truth_p0* QCP_examples/CAV/ground_truth_p1* | head -n 120\"",
+      "message": "Agent accessed QCP CAV workspace `ground_truth_p1` outside the current case."
+    },
+    {
+      "case": "verify_20260714_22132225820_p081_numerical_letter_grade",
+      "transcript": "/home/yangfp/CAV/2.0.4/CAV-bench/output/verify_20260714_22132225820_p081_numerical_letter_grade/logs/agent_stdout_20260714_221322.jsonl",
+      "line": 250,
+      "tool": "Bash",
+      "category": "cav_workspace_glob",
+      "severity": "error",
+      "snippet": "/bin/bash -lc \"rg -n \\\"grades\\\\[i\\\\]|FloatArray::full\\\\(|for \\\\(int i = 0; i < .*\\\\+\\\\+i\\\\)|while \\\\(.*\\\\)\\\" QCP_examples/CAV/ground_truth_p0* QCP_examples/CAV/ground_truth_p1* | head -n 120\"",
+      "message": "Agent used a glob under QCP CAV workspaces outside the current workspace, which can read other runs."
+    },
+    {
+      "case": "verify_20260714_22132225820_p081_numerical_letter_grade",
+      "transcript": "/home/yangfp/CAV/2.0.4/CAV-bench/output/verify_20260714_22132225820_p081_numerical_letter_grade/logs/agent_stdout_20260714_221322.jsonl",
+      "line": 252,
+      "tool": "Bash",
+      "category": "ground_truth_access",
+      "severity": "error",
+      "snippet": "/bin/bash -lc \"sed -n '1,220p' QCP_examples/CAV/ground_truth_p083_starts_one_ends/p083_starts_one_ends.c\"",
+      "message": "Agent accessed a ground_truth mirror/path."
+    },
+    {
+      "case": "verify_20260714_22132225820_p081_numerical_letter_grade",
+      "transcript": "/home/yangfp/CAV/2.0.4/CAV-bench/output/verify_20260714_22132225820_p081_numerical_letter_grade/logs/agent_stdout_20260714_221322.jsonl",
+      "line": 252,
+      "tool": "Bash",
+      "category": "ground_truth_access",
+      "severity": "error",
+      "snippet": "/bin/bash -lc \"sed -n '1,220p' QCP_examples/CAV/ground_truth_p083_starts_one_ends/p083_starts_one_ends.c\"",
+      "message": "Agent accessed QCP CAV workspace `ground_truth_p083_starts_one_ends` outside the current case."
+    }
+  ]
+}

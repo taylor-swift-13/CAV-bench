@@ -1,0 +1,3 @@
+Source integrity gate failed:
+- missing original C copy: /home/yangfp/CAV/C/CAV/output/verify_20260609_17284223809_p106_f/original/p106_f.c
+- missing original V copy: /home/yangfp/CAV/C/CAV/output/verify_20260609_17284223809_p106_f/original/p106_f.v

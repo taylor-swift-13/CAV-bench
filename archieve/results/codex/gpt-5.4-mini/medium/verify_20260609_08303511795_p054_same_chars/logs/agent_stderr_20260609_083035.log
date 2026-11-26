@@ -1,0 +1,8 @@
+2026-06-09T00:35:02.280801Z ERROR codex_core::tools::router: error=exec_command failed for `/bin/bash -lc 'rm -f /home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260609_08005532113_p051_remove_vowels/deps/string_bridge.vo'`: CreateProcess { message: "Rejected(\"`/bin/bash -lc 'rm -f /home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260609_08005532113_p051_remove_vowels/deps/string_bridge.vo'` rejected: blocked by policy\")" }
+2026-06-09T00:35:07.912581Z ERROR codex_core::tools::router: error=apply_patch verification failed: Failed to read /home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260609_08005532113_p051_remove_vowels/deps/string_bridge.vo: invalid utf-8 sequence of 1 bytes from index 16
+2026-06-09T00:48:10.778674Z ERROR codex_core::tools::router: error=apply_patch verification failed: Failed to find expected lines in /home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260609_08303511795_p054_same_chars/p054_same_chars_proof_manual.v:
+  split_pures; try lia.
+  unfold same_chars_prefix.
+  intros k [Hk0 Hk1].
+  exfalso; lia.
+Qed.

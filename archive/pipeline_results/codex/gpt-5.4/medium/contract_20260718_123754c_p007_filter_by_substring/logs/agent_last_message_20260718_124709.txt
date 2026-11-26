@@ -1,0 +1,9 @@
+Updated [p007_filter_by_substring.c](</home/yangfp/CAV/2.0.4/CAV-bench/mid/humaneval/p007_filter_by_substring.c:1>) and [p007_filter_by_substring.v](</home/yangfp/CAV/2.0.4/CAV-bench/mid/humaneval/p007_filter_by_substring.v:1>) for retry 3. The C contract keeps bare includes, stays function-contract-only, names the returned struct type, and rewrites the postcondition to avoid direct `__return.field` projections. The companion `.v` remains definition-only and now defines substring matching over the C-string body before the trailing `0`.
+
+Local checks passed:
+- `gcc -fsyntax-only -I QCP_examples/QCP_demos_LLM ../mid/humaneval/p007_filter_by_substring.c`
+- `coqc ../mid/humaneval/p007_filter_by_substring.v`
+
+I also updated [issues.md](</home/yangfp/CAV/2.0.4/CAV-bench/pipeline_results/codex/gpt-5.4/medium/contract_20260718_123754c_p007_filter_by_substring/logs/issues.md:1>) and [metrics.md](</home/yangfp/CAV/2.0.4/CAV-bench/pipeline_results/codex/gpt-5.4/medium/contract_20260718_123754c_p007_filter_by_substring/logs/metrics.md:1>) with the retry details and the missing-doc substitution note.
+
+I could not truthfully claim the official wellformed gate passed: `check_spec_wellformed` is not installed in this environment and was not found in the usual local/OPAM bin directories. So this is improved and locally checked, but still blocked on running the real QCP wellformed gate in an environment that provides that binary.

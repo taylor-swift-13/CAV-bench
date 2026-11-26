@@ -1,0 +1,11 @@
+Final Result: Success
+
+Completed the QCP verification case in the active mirror. Added the loop invariant, regenerated symexec targets, proved all four manual witnesses, and ran the dependency-ordered final compile sequence successfully.
+
+Updated:
+- `QCP_examples/CAV/verify_20260621_15145213640_p135_can_arrange/verify_20260621_15145213640_p135_can_arrange.c`
+- `SeparationLogic/examples/CAV/verify_20260621_15145213640_p135_can_arrange/p135_can_arrange_proof_manual.v`
+- `SeparationLogic/examples/CAV/verify_20260621_15145213640_p135_can_arrange/logs/issues.md`
+- `SeparationLogic/examples/CAV/verify_20260621_15145213640_p135_can_arrange/logs/metrics.md`
+
+Final audit: no `Admitted`, no extra `Axiom`, no Coq compile artifacts remain. The only residual `.tmp` entries are busy tool-owned sandbox mount infrastructure documented in the logs.

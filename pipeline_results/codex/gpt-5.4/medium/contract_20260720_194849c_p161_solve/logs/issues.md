@@ -1,0 +1,4 @@
+- RTE/UB audit: kept the input as a NUL-terminated character array with `0 <= n` and strengthened the precondition to `n + 1 < INT_MAX` so the `malloc_char_array(n + 1)` call stays within its required range.
+- Gate status: `coqc $(tr '\n' ' ' < _CoqProject) ../mid/humaneval/p161_solve.v` passed.
+- Gate status: definition-only audit on `../mid/humaneval/p161_solve.v` found no forbidden `Axiom`/`Parameter`/`Admitted`-style constructs.
+- Gate blocked by environment: `check_spec_wellformed ../mid/humaneval/p161_solve.c` could not be run on July 20, 2026 because `check_spec_wellformed` is not installed or not on the available PATH in this workspace.

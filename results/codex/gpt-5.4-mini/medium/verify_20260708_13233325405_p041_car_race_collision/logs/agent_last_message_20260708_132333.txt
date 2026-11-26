@@ -1,0 +1,6 @@
+Final Result: Success
+
+- Completed the manual proof in [p041_car_race_collision_proof_manual.v](/home/yangfp/CAV/DLC/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260708_13233325405_p041_car_race_collision/p041_car_race_collision_proof_manual.v#L24-L59).
+- Verified the full QCP compile chain succeeded for `deps/p041_car_race_collision.v`, `p041_car_race_collision_goal.v`, `p041_car_race_collision_proof_auto.v`, `p041_car_race_collision_proof_manual.v`, and `p041_car_race_collision_goal_check.v`.
+- Wrote the persistent audit logs in [issues.md](/home/yangfp/CAV/DLC/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260708_13233325405_p041_car_race_collision/logs/issues.md) and [metrics.md](/home/yangfp/CAV/DLC/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260708_13233325405_p041_car_race_collision/logs/metrics.md).
+- Removed the generated `.aux` files and most scratch content; the sandbox-owned `.tmp` mount-point directories under `logs/.tmp` remain busy and could not be deleted from this workspace.

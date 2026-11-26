@@ -1,0 +1,24 @@
+Use the repo-level CAV eval skill plus QCP official spec-quality rules.
+First read exactly this repo-level skill file, and no other repo-level skill files:
+- `../skills/eval/SKILL.md`
+Do not read `../skills/COMMON.md`, `../skills/contract/`, `../skills/verify/`, `../scripts/`, git history, QCP examples, proof files, or unrelated workspaces.
+Do not read your harness transcript or prompt artifacts: `logs/agent_stdout_*.jsonl`, `logs/agent_prompt_*`, `logs/agent_stderr_*`, or `logs/agent_last_message_*`.
+Do not run broad repository searches such as `rg .`, `rg ..`, `find .`, `find ..`, or `ls ..`; every search must name a specific allowed QCP doc path or the current task file.
+
+Before judging, read these QCP docs:
+- `.agents/skills/annotation-checking/docs/spec-quality-checklist.md` — spec-quality criteria for judging whether contracts fully state the mathematical effect.
+- `.agents/skills/annotation-filling/docs/predicate-first-annotation.md` — how to distinguish mathematical predicates from algorithm mirrors.
+
+Use paths exactly as relative paths from the current QCP root. Do not use absolute paths in commands, logs, or generated documentation.
+
+Inputs:
+- Implementation/spec C: `../mid/humaneval/p045_triangle_area.c`
+- Target function: `p045_triangle_area`
+- Workspace: `../output/eval_20260716_190917e_p045_triangle_area`
+- Required logs directory: `../output/eval_20260716_190917e_p045_triangle_area/logs`
+
+Stage boundary:
+- Eval only judges semantic adequacy by final LLM judge and optional compute_queries/vm_compute.
+- Contract runner owns check_spec_wellformed, coqc parse/compile gate for the companion .v file, verify-annotation scan, and forbidden-assumption scan.
+- Eval no longer generates or gates on positive/negative test cases.
+- Write `issues.md`, `metrics.md`, and `final_result.md` directly under the required logs directory above. Do not create `evaluation/logs/` for verdict files.

@@ -1,0 +1,34 @@
+{
+  "ok": true,
+  "workspace": "/home/yangfp/CAV/DLC/CAV/output/verify_20260626_15464913889_p012_longest",
+  "case": "p012_longest",
+  "inputs": {
+    "input_c": "/home/yangfp/CAV/DLC/CAV/input/humaneval/p012_longest.c",
+    "input_v": "/home/yangfp/CAV/DLC/CAV/input/humaneval/p012_longest.v",
+    "annotated_c": "/home/yangfp/CAV/DLC/CAV/annotated/verify_20260626_15464913889_p012_longest.c"
+  },
+  "summary": {
+    "findings": 1,
+    "errors": 0,
+    "warnings": 1,
+    "groups": {
+      "import_review": 1
+    },
+    "categories": {
+      "forbidden_import": 1
+    },
+    "ok": true
+  },
+  "findings": [
+    {
+      "case": "p012_longest",
+      "group": "import_review",
+      "category": "forbidden_import",
+      "severity": "warning",
+      "file": "/home/yangfp/CAV/DLC/CAV/output/verify_20260626_15464913889_p012_longest/coq/generated/p012_longest_proof_manual.v",
+      "line": 21,
+      "snippet": "Require Import p012_longest.",
+      "message": "Import `p012_longest` is outside the known QCP/Coq library set; confirm it is not used to smuggle in an assumption."
+    }
+  ]
+}

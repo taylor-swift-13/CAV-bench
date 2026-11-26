@@ -1,0 +1,1838 @@
+Require Import Coq.ZArith.ZArith.
+Require Import Coq.Bool.Bool.
+Require Import Coq.Strings.String.
+Require Import Coq.Strings.Ascii.
+Require Import Coq.Lists.List.
+Require Import Coq.Classes.RelationClasses.
+Require Import Coq.Classes.Morphisms.
+Require Import Coq.micromega.Psatz.
+Require Import Coq.Sorting.Permutation.
+From AUXLib Require Import int_auto Axioms Feq Idents ListLib VMap.
+Require Import SetsClass.SetsClass. Import SetsNotation.
+From SimpleC.SL Require Import Mem SeparationLogic.
+Require Import Logic.LogicGenerator.demo932.Interface.
+Local Open Scope Z_scope.
+Local Open Scope sets.
+Local Open Scope string_scope.
+Local Open Scope list.
+Import naive_C_Rules.
+Require Import string_bridge.
+Require Import p079_decimal_to_binary.
+Local Open Scope sac.
+From SimpleC.EE.QCP_demos_LLM Require Import char_array_strategy_goal.
+From SimpleC.EE.QCP_demos_LLM Require Import char_array_strategy_proof.
+
+(*----- Function p079_decimal_to_binary -----*)
+
+Definition p079_decimal_to_binary_safety_wit_1 := 
+forall (decimal_pre: Z) ,
+  “ (0 <= decimal_pre) ” 
+  &&  “ ((decimal_pre + 5 ) < INT_MAX) ” 
+  &&  “ (problem_79_pre decimal_pre ) ”
+  &&  ((( &( "decimal" ) )) # Int  |-> decimal_pre)
+|--
+  “ (0 <= INT_MAX) ” 
+  &&  “ ((INT_MIN) <= 0) ”
+.
+
+Definition p079_decimal_to_binary_safety_wit_2 := 
+forall (decimal_pre: Z) ,
+  “ (decimal_pre = 0) ” 
+  &&  “ (0 <= decimal_pre) ” 
+  &&  “ ((decimal_pre + 5 ) < INT_MAX) ” 
+  &&  “ (problem_79_pre decimal_pre ) ”
+  &&  ((( &( "out_zero" ) )) # Ptr  |->_)
+  **  ((( &( "decimal" ) )) # Int  |-> decimal_pre)
+|--
+  “ (6 <= INT_MAX) ” 
+  &&  “ ((INT_MIN) <= 6) ”
+.
+
+Definition p079_decimal_to_binary_safety_wit_3 := 
+forall (decimal_pre: Z) (retval: Z) ,
+  “ (retval <> 0) ” 
+  &&  “ (decimal_pre = 0) ” 
+  &&  “ (0 <= decimal_pre) ” 
+  &&  “ ((decimal_pre + 5 ) < INT_MAX) ” 
+  &&  “ (problem_79_pre decimal_pre ) ”
+  &&  (CharArray.undef_full retval 6 )
+  **  ((( &( "out_zero" ) )) # Ptr  |-> retval)
+  **  ((( &( "decimal" ) )) # Int  |-> decimal_pre)
+|--
+  “ (0 <= INT_MAX) ” 
+  &&  “ ((INT_MIN) <= 0) ”
+.
+
+Definition p079_decimal_to_binary_safety_wit_4 := 
+forall (decimal_pre: Z) (retval: Z) ,
+  “ (retval <> 0) ” 
+  &&  “ (decimal_pre = 0) ” 
+  &&  “ (0 <= decimal_pre) ” 
+  &&  “ ((decimal_pre + 5 ) < INT_MAX) ” 
+  &&  “ (problem_79_pre decimal_pre ) ”
+  &&  (CharArray.undef_full retval 6 )
+  **  ((( &( "out_zero" ) )) # Ptr  |-> retval)
+  **  ((( &( "decimal" ) )) # Int  |-> decimal_pre)
+|--
+  “ (100 <= INT_MAX) ” 
+  &&  “ ((INT_MIN) <= 100) ”
+.
+
+Definition p079_decimal_to_binary_safety_wit_5 := 
+forall (decimal_pre: Z) (retval: Z) ,
+  “ (retval <> 0) ” 
+  &&  “ (decimal_pre = 0) ” 
+  &&  “ (0 <= decimal_pre) ” 
+  &&  “ ((decimal_pre + 5 ) < INT_MAX) ” 
+  &&  “ (problem_79_pre decimal_pre ) ”
+  &&  (CharArray.undef_seg retval (0 + 1 ) 6 )
+  **  (((retval + (0 * sizeof(CHAR) ) )) # Char  |-> 100)
+  **  ((( &( "out_zero" ) )) # Ptr  |-> retval)
+  **  ((( &( "decimal" ) )) # Int  |-> decimal_pre)
+|--
+  “ (1 <= INT_MAX) ” 
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition p079_decimal_to_binary_safety_wit_6 := 
+forall (decimal_pre: Z) (retval: Z) ,
+  “ (retval <> 0) ” 
+  &&  “ (decimal_pre = 0) ” 
+  &&  “ (0 <= decimal_pre) ” 
+  &&  “ ((decimal_pre + 5 ) < INT_MAX) ” 
+  &&  “ (problem_79_pre decimal_pre ) ”
+  &&  (CharArray.undef_seg retval (0 + 1 ) 6 )
+  **  (((retval + (0 * sizeof(CHAR) ) )) # Char  |-> 100)
+  **  ((( &( "out_zero" ) )) # Ptr  |-> retval)
+  **  ((( &( "decimal" ) )) # Int  |-> decimal_pre)
+|--
+  “ (98 <= INT_MAX) ” 
+  &&  “ ((INT_MIN) <= 98) ”
+.
+
+Definition p079_decimal_to_binary_safety_wit_7 := 
+forall (decimal_pre: Z) (retval: Z) ,
+  “ (retval <> 0) ” 
+  &&  “ (decimal_pre = 0) ” 
+  &&  “ (0 <= decimal_pre) ” 
+  &&  “ ((decimal_pre + 5 ) < INT_MAX) ” 
+  &&  “ (problem_79_pre decimal_pre ) ”
+  &&  (CharArray.undef_seg retval (1 + 1 ) 6 )
+  **  (((retval + (1 * sizeof(CHAR) ) )) # Char  |-> 98)
+  **  (((retval + (0 * sizeof(CHAR) ) )) # Char  |-> 100)
+  **  ((( &( "out_zero" ) )) # Ptr  |-> retval)
+  **  ((( &( "decimal" ) )) # Int  |-> decimal_pre)
+|--
+  “ (2 <= INT_MAX) ” 
+  &&  “ ((INT_MIN) <= 2) ”
+.
+
+Definition p079_decimal_to_binary_safety_wit_8 := 
+forall (decimal_pre: Z) (retval: Z) ,
+  “ (retval <> 0) ” 
+  &&  “ (decimal_pre = 0) ” 
+  &&  “ (0 <= decimal_pre) ” 
+  &&  “ ((decimal_pre + 5 ) < INT_MAX) ” 
+  &&  “ (problem_79_pre decimal_pre ) ”
+  &&  (CharArray.undef_seg retval (1 + 1 ) 6 )
+  **  (((retval + (1 * sizeof(CHAR) ) )) # Char  |-> 98)
+  **  (((retval + (0 * sizeof(CHAR) ) )) # Char  |-> 100)
+  **  ((( &( "out_zero" ) )) # Ptr  |-> retval)
+  **  ((( &( "decimal" ) )) # Int  |-> decimal_pre)
+|--
+  “ (48 <= INT_MAX) ” 
+  &&  “ ((INT_MIN) <= 48) ”
+.
+
+Definition p079_decimal_to_binary_safety_wit_9 := 
+forall (decimal_pre: Z) (retval: Z) ,
+  “ (retval <> 0) ” 
+  &&  “ (decimal_pre = 0) ” 
+  &&  “ (0 <= decimal_pre) ” 
+  &&  “ ((decimal_pre + 5 ) < INT_MAX) ” 
+  &&  “ (problem_79_pre decimal_pre ) ”
+  &&  (CharArray.undef_seg retval (2 + 1 ) 6 )
+  **  (((retval + (2 * sizeof(CHAR) ) )) # Char  |-> 48)
+  **  (((retval + (1 * sizeof(CHAR) ) )) # Char  |-> 98)
+  **  (((retval + (0 * sizeof(CHAR) ) )) # Char  |-> 100)
+  **  ((( &( "out_zero" ) )) # Ptr  |-> retval)
+  **  ((( &( "decimal" ) )) # Int  |-> decimal_pre)
+|--
+  “ (3 <= INT_MAX) ” 
+  &&  “ ((INT_MIN) <= 3) ”
+.
+
+Definition p079_decimal_to_binary_safety_wit_10 := 
+forall (decimal_pre: Z) (retval: Z) ,
+  “ (retval <> 0) ” 
+  &&  “ (decimal_pre = 0) ” 
+  &&  “ (0 <= decimal_pre) ” 
+  &&  “ ((decimal_pre + 5 ) < INT_MAX) ” 
+  &&  “ (problem_79_pre decimal_pre ) ”
+  &&  (CharArray.undef_seg retval (2 + 1 ) 6 )
+  **  (((retval + (2 * sizeof(CHAR) ) )) # Char  |-> 48)
+  **  (((retval + (1 * sizeof(CHAR) ) )) # Char  |-> 98)
+  **  (((retval + (0 * sizeof(CHAR) ) )) # Char  |-> 100)
+  **  ((( &( "out_zero" ) )) # Ptr  |-> retval)
+  **  ((( &( "decimal" ) )) # Int  |-> decimal_pre)
+|--
+  “ (100 <= INT_MAX) ” 
+  &&  “ ((INT_MIN) <= 100) ”
+.
+
+Definition p079_decimal_to_binary_safety_wit_11 := 
+forall (decimal_pre: Z) (retval: Z) ,
+  “ (retval <> 0) ” 
+  &&  “ (decimal_pre = 0) ” 
+  &&  “ (0 <= decimal_pre) ” 
+  &&  “ ((decimal_pre + 5 ) < INT_MAX) ” 
+  &&  “ (problem_79_pre decimal_pre ) ”
+  &&  (CharArray.undef_seg retval (3 + 1 ) 6 )
+  **  (((retval + (3 * sizeof(CHAR) ) )) # Char  |-> 100)
+  **  (((retval + (2 * sizeof(CHAR) ) )) # Char  |-> 48)
+  **  (((retval + (1 * sizeof(CHAR) ) )) # Char  |-> 98)
+  **  (((retval + (0 * sizeof(CHAR) ) )) # Char  |-> 100)
+  **  ((( &( "out_zero" ) )) # Ptr  |-> retval)
+  **  ((( &( "decimal" ) )) # Int  |-> decimal_pre)
+|--
+  “ (4 <= INT_MAX) ” 
+  &&  “ ((INT_MIN) <= 4) ”
+.
+
+Definition p079_decimal_to_binary_safety_wit_12 := 
+forall (decimal_pre: Z) (retval: Z) ,
+  “ (retval <> 0) ” 
+  &&  “ (decimal_pre = 0) ” 
+  &&  “ (0 <= decimal_pre) ” 
+  &&  “ ((decimal_pre + 5 ) < INT_MAX) ” 
+  &&  “ (problem_79_pre decimal_pre ) ”
+  &&  (CharArray.undef_seg retval (3 + 1 ) 6 )
+  **  (((retval + (3 * sizeof(CHAR) ) )) # Char  |-> 100)
+  **  (((retval + (2 * sizeof(CHAR) ) )) # Char  |-> 48)
+  **  (((retval + (1 * sizeof(CHAR) ) )) # Char  |-> 98)
+  **  (((retval + (0 * sizeof(CHAR) ) )) # Char  |-> 100)
+  **  ((( &( "out_zero" ) )) # Ptr  |-> retval)
+  **  ((( &( "decimal" ) )) # Int  |-> decimal_pre)
+|--
+  “ (98 <= INT_MAX) ” 
+  &&  “ ((INT_MIN) <= 98) ”
+.
+
+Definition p079_decimal_to_binary_safety_wit_13 := 
+forall (decimal_pre: Z) (retval: Z) ,
+  “ (retval <> 0) ” 
+  &&  “ (decimal_pre = 0) ” 
+  &&  “ (0 <= decimal_pre) ” 
+  &&  “ ((decimal_pre + 5 ) < INT_MAX) ” 
+  &&  “ (problem_79_pre decimal_pre ) ”
+  &&  (CharArray.undef_seg retval (4 + 1 ) 6 )
+  **  (((retval + (4 * sizeof(CHAR) ) )) # Char  |-> 98)
+  **  (((retval + (3 * sizeof(CHAR) ) )) # Char  |-> 100)
+  **  (((retval + (2 * sizeof(CHAR) ) )) # Char  |-> 48)
+  **  (((retval + (1 * sizeof(CHAR) ) )) # Char  |-> 98)
+  **  (((retval + (0 * sizeof(CHAR) ) )) # Char  |-> 100)
+  **  ((( &( "out_zero" ) )) # Ptr  |-> retval)
+  **  ((( &( "decimal" ) )) # Int  |-> decimal_pre)
+|--
+  “ (5 <= INT_MAX) ” 
+  &&  “ ((INT_MIN) <= 5) ”
+.
+
+Definition p079_decimal_to_binary_safety_wit_14 := 
+forall (decimal_pre: Z) (retval: Z) ,
+  “ (retval <> 0) ” 
+  &&  “ (decimal_pre = 0) ” 
+  &&  “ (0 <= decimal_pre) ” 
+  &&  “ ((decimal_pre + 5 ) < INT_MAX) ” 
+  &&  “ (problem_79_pre decimal_pre ) ”
+  &&  (CharArray.undef_seg retval (4 + 1 ) 6 )
+  **  (((retval + (4 * sizeof(CHAR) ) )) # Char  |-> 98)
+  **  (((retval + (3 * sizeof(CHAR) ) )) # Char  |-> 100)
+  **  (((retval + (2 * sizeof(CHAR) ) )) # Char  |-> 48)
+  **  (((retval + (1 * sizeof(CHAR) ) )) # Char  |-> 98)
+  **  (((retval + (0 * sizeof(CHAR) ) )) # Char  |-> 100)
+  **  ((( &( "out_zero" ) )) # Ptr  |-> retval)
+  **  ((( &( "decimal" ) )) # Int  |-> decimal_pre)
+|--
+  “ (0 <= INT_MAX) ” 
+  &&  “ ((INT_MIN) <= 0) ”
+.
+
+Definition p079_decimal_to_binary_safety_wit_15 := 
+forall (decimal_pre: Z) ,
+  “ (decimal_pre <> 0) ” 
+  &&  “ (0 <= decimal_pre) ” 
+  &&  “ ((decimal_pre + 5 ) < INT_MAX) ” 
+  &&  “ (problem_79_pre decimal_pre ) ”
+  &&  ((( &( "bits" ) )) # Int  |->_)
+  **  ((( &( "x" ) )) # Int  |-> decimal_pre)
+  **  ((( &( "orig" ) )) # Int  |-> decimal_pre)
+  **  ((( &( "decimal" ) )) # Int  |-> decimal_pre)
+|--
+  “ (0 <= INT_MAX) ” 
+  &&  “ ((INT_MIN) <= 0) ”
+.
+
+Definition p079_decimal_to_binary_safety_wit_16 := 
+forall (decimal_pre: Z) ,
+  “ (decimal_pre <> 0) ” 
+  &&  “ (0 <= decimal_pre) ” 
+  &&  “ ((decimal_pre + 5 ) < INT_MAX) ” 
+  &&  “ (problem_79_pre decimal_pre ) ”
+  &&  ((( &( "total" ) )) # Int  |->_)
+  **  ((( &( "bits" ) )) # Int  |-> 0)
+  **  ((( &( "x" ) )) # Int  |-> decimal_pre)
+  **  ((( &( "orig" ) )) # Int  |-> decimal_pre)
+  **  ((( &( "decimal" ) )) # Int  |-> decimal_pre)
+|--
+  “ (0 <= INT_MAX) ” 
+  &&  “ ((INT_MIN) <= 0) ”
+.
+
+Definition p079_decimal_to_binary_safety_wit_17 := 
+forall (decimal_pre: Z) ,
+  “ (decimal_pre <> 0) ” 
+  &&  “ (0 <= decimal_pre) ” 
+  &&  “ ((decimal_pre + 5 ) < INT_MAX) ” 
+  &&  “ (problem_79_pre decimal_pre ) ”
+  &&  ((( &( "i" ) )) # Int  |->_)
+  **  ((( &( "total" ) )) # Int  |-> 0)
+  **  ((( &( "bits" ) )) # Int  |-> 0)
+  **  ((( &( "x" ) )) # Int  |-> decimal_pre)
+  **  ((( &( "orig" ) )) # Int  |-> decimal_pre)
+  **  ((( &( "decimal" ) )) # Int  |-> decimal_pre)
+|--
+  “ (0 <= INT_MAX) ” 
+  &&  “ ((INT_MIN) <= 0) ”
+.
+
+Definition p079_decimal_to_binary_safety_wit_18 := 
+forall (decimal_pre: Z) ,
+  “ (decimal_pre <> 0) ” 
+  &&  “ (0 <= decimal_pre) ” 
+  &&  “ ((decimal_pre + 5 ) < INT_MAX) ” 
+  &&  “ (problem_79_pre decimal_pre ) ”
+  &&  ((( &( "out" ) )) # Ptr  |->_)
+  **  ((( &( "num" ) )) # Int  |-> decimal_pre)
+  **  ((( &( "i" ) )) # Int  |-> 0)
+  **  ((( &( "total" ) )) # Int  |-> 0)
+  **  ((( &( "bits" ) )) # Int  |-> 0)
+  **  ((( &( "x" ) )) # Int  |-> decimal_pre)
+  **  ((( &( "orig" ) )) # Int  |-> decimal_pre)
+  **  ((( &( "decimal" ) )) # Int  |-> decimal_pre)
+|--
+  “ (0 <= INT_MAX) ” 
+  &&  “ ((INT_MIN) <= 0) ”
+.
+
+Definition p079_decimal_to_binary_safety_wit_19 := 
+forall (decimal_pre: Z) (bits: Z) (out: Z) (num: Z) (i: Z) (total: Z) (orig: Z) (ox: Z) ,
+  “ (orig = decimal_pre) ” 
+  &&  “ (total = 0) ” 
+  &&  “ (i = 0) ” 
+  &&  “ (num = decimal_pre) ” 
+  &&  “ (out = 0) ” 
+  &&  “ (0 <= ox) ” 
+  &&  “ (0 <= bits) ” 
+  &&  “ (binary_count_state decimal_pre ox bits ) ”
+  &&  ((( &( "decimal" ) )) # Int  |-> decimal_pre)
+  **  ((( &( "x" ) )) # Int  |-> ox)
+  **  ((( &( "orig" ) )) # Int  |-> orig)
+  **  ((( &( "total" ) )) # Int  |-> total)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "num" ) )) # Int  |-> num)
+  **  ((( &( "out" ) )) # Ptr  |-> out)
+  **  ((( &( "bits" ) )) # Int  |-> bits)
+|--
+  “ (0 <= INT_MAX) ” 
+  &&  “ ((INT_MIN) <= 0) ”
+.
+
+Definition p079_decimal_to_binary_safety_wit_20 := 
+forall (decimal_pre: Z) (bits: Z) (out: Z) (num: Z) (i: Z) (total: Z) (orig: Z) (ox: Z) ,
+  “ (ox > 0) ” 
+  &&  “ (orig = decimal_pre) ” 
+  &&  “ (total = 0) ” 
+  &&  “ (i = 0) ” 
+  &&  “ (num = decimal_pre) ” 
+  &&  “ (out = 0) ” 
+  &&  “ (0 <= ox) ” 
+  &&  “ (0 <= bits) ” 
+  &&  “ (binary_count_state decimal_pre ox bits ) ”
+  &&  ((( &( "decimal" ) )) # Int  |-> decimal_pre)
+  **  ((( &( "x" ) )) # Int  |-> ox)
+  **  ((( &( "orig" ) )) # Int  |-> orig)
+  **  ((( &( "total" ) )) # Int  |-> total)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "num" ) )) # Int  |-> num)
+  **  ((( &( "out" ) )) # Ptr  |-> out)
+  **  ((( &( "bits" ) )) # Int  |-> bits)
+|--
+  “ ((bits + 1 ) <= INT_MAX) ” 
+  &&  “ ((INT_MIN) <= (bits + 1 )) ”
+.
+
+Definition p079_decimal_to_binary_safety_wit_21 := 
+forall (decimal_pre: Z) (bits: Z) (out: Z) (num: Z) (i: Z) (total: Z) (orig: Z) (ox: Z) ,
+  “ (ox > 0) ” 
+  &&  “ (orig = decimal_pre) ” 
+  &&  “ (total = 0) ” 
+  &&  “ (i = 0) ” 
+  &&  “ (num = decimal_pre) ” 
+  &&  “ (out = 0) ” 
+  &&  “ (0 <= ox) ” 
+  &&  “ (0 <= bits) ” 
+  &&  “ (binary_count_state decimal_pre ox bits ) ”
+  &&  ((( &( "decimal" ) )) # Int  |-> decimal_pre)
+  **  ((( &( "x" ) )) # Int  |-> ox)
+  **  ((( &( "orig" ) )) # Int  |-> orig)
+  **  ((( &( "total" ) )) # Int  |-> total)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "num" ) )) # Int  |-> num)
+  **  ((( &( "out" ) )) # Ptr  |-> out)
+  **  ((( &( "bits" ) )) # Int  |-> bits)
+|--
+  “ (1 <= INT_MAX) ” 
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition p079_decimal_to_binary_safety_wit_22 := 
+forall (decimal_pre: Z) (bits: Z) (out: Z) (num: Z) (i: Z) (total: Z) (orig: Z) (ox: Z) ,
+  “ (ox > 0) ” 
+  &&  “ (orig = decimal_pre) ” 
+  &&  “ (total = 0) ” 
+  &&  “ (i = 0) ” 
+  &&  “ (num = decimal_pre) ” 
+  &&  “ (out = 0) ” 
+  &&  “ (0 <= ox) ” 
+  &&  “ (0 <= bits) ” 
+  &&  “ (binary_count_state decimal_pre ox bits ) ”
+  &&  ((( &( "decimal" ) )) # Int  |-> decimal_pre)
+  **  ((( &( "x" ) )) # Int  |-> ox)
+  **  ((( &( "orig" ) )) # Int  |-> orig)
+  **  ((( &( "total" ) )) # Int  |-> total)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "num" ) )) # Int  |-> num)
+  **  ((( &( "out" ) )) # Ptr  |-> out)
+  **  ((( &( "bits" ) )) # Int  |-> (bits + 1 ))
+|--
+  “ ((ox <> (INT_MIN)) \/ (2 <> (-1))) ” 
+  &&  “ (2 <> 0) ”
+.
+
+Definition p079_decimal_to_binary_safety_wit_23 := 
+forall (decimal_pre: Z) (bits: Z) (out: Z) (num: Z) (i: Z) (total: Z) (orig: Z) (ox: Z) ,
+  “ (ox > 0) ” 
+  &&  “ (orig = decimal_pre) ” 
+  &&  “ (total = 0) ” 
+  &&  “ (i = 0) ” 
+  &&  “ (num = decimal_pre) ” 
+  &&  “ (out = 0) ” 
+  &&  “ (0 <= ox) ” 
+  &&  “ (0 <= bits) ” 
+  &&  “ (binary_count_state decimal_pre ox bits ) ”
+  &&  ((( &( "decimal" ) )) # Int  |-> decimal_pre)
+  **  ((( &( "x" ) )) # Int  |-> ox)
+  **  ((( &( "orig" ) )) # Int  |-> orig)
+  **  ((( &( "total" ) )) # Int  |-> total)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "num" ) )) # Int  |-> num)
+  **  ((( &( "out" ) )) # Ptr  |-> out)
+  **  ((( &( "bits" ) )) # Int  |-> (bits + 1 ))
+|--
+  “ (2 <= INT_MAX) ” 
+  &&  “ ((INT_MIN) <= 2) ”
+.
+
+Definition p079_decimal_to_binary_safety_wit_24 := 
+forall (decimal_pre: Z) (bits: Z) (out: Z) (num: Z) (i: Z) (total: Z) (orig: Z) (ox: Z) ,
+  “ (ox <= 0) ” 
+  &&  “ (orig = decimal_pre) ” 
+  &&  “ (total = 0) ” 
+  &&  “ (i = 0) ” 
+  &&  “ (num = decimal_pre) ” 
+  &&  “ (out = 0) ” 
+  &&  “ (0 <= ox) ” 
+  &&  “ (0 <= bits) ” 
+  &&  “ (binary_count_state decimal_pre ox bits ) ”
+  &&  ((( &( "decimal" ) )) # Int  |-> decimal_pre)
+  **  ((( &( "x" ) )) # Int  |-> ox)
+  **  ((( &( "orig" ) )) # Int  |-> orig)
+  **  ((( &( "total" ) )) # Int  |-> bits)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "num" ) )) # Int  |-> num)
+  **  ((( &( "out" ) )) # Ptr  |-> out)
+  **  ((( &( "bits" ) )) # Int  |-> bits)
+|--
+  “ ((bits + 5 ) <= INT_MAX) ” 
+  &&  “ ((INT_MIN) <= (bits + 5 )) ”
+.
+
+Definition p079_decimal_to_binary_safety_wit_25 := 
+forall (decimal_pre: Z) (bits: Z) (out: Z) (num: Z) (i: Z) (total: Z) (orig: Z) (ox: Z) ,
+  “ (ox <= 0) ” 
+  &&  “ (orig = decimal_pre) ” 
+  &&  “ (total = 0) ” 
+  &&  “ (i = 0) ” 
+  &&  “ (num = decimal_pre) ” 
+  &&  “ (out = 0) ” 
+  &&  “ (0 <= ox) ” 
+  &&  “ (0 <= bits) ” 
+  &&  “ (binary_count_state decimal_pre ox bits ) ”
+  &&  ((( &( "decimal" ) )) # Int  |-> decimal_pre)
+  **  ((( &( "x" ) )) # Int  |-> ox)
+  **  ((( &( "orig" ) )) # Int  |-> orig)
+  **  ((( &( "total" ) )) # Int  |-> bits)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "num" ) )) # Int  |-> num)
+  **  ((( &( "out" ) )) # Ptr  |-> out)
+  **  ((( &( "bits" ) )) # Int  |-> bits)
+|--
+  “ (5 <= INT_MAX) ” 
+  &&  “ ((INT_MIN) <= 5) ”
+.
+
+Definition p079_decimal_to_binary_safety_wit_26 := 
+forall (decimal_pre: Z) (bits: Z) (out: Z) (num: Z) (i: Z) (total: Z) (orig: Z) (ox: Z) (retval: Z) ,
+  “ (retval <> 0) ” 
+  &&  “ (ox <= 0) ” 
+  &&  “ (orig = decimal_pre) ” 
+  &&  “ (total = 0) ” 
+  &&  “ (i = 0) ” 
+  &&  “ (num = decimal_pre) ” 
+  &&  “ (out = 0) ” 
+  &&  “ (0 <= ox) ” 
+  &&  “ (0 <= bits) ” 
+  &&  “ (binary_count_state decimal_pre ox bits ) ”
+  &&  (CharArray.undef_full retval (bits + 5 ) )
+  **  ((( &( "decimal" ) )) # Int  |-> decimal_pre)
+  **  ((( &( "x" ) )) # Int  |-> ox)
+  **  ((( &( "orig" ) )) # Int  |-> orig)
+  **  ((( &( "total" ) )) # Int  |-> bits)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "num" ) )) # Int  |-> num)
+  **  ((( &( "out" ) )) # Ptr  |-> retval)
+  **  ((( &( "bits" ) )) # Int  |-> bits)
+|--
+  “ (0 <= INT_MAX) ” 
+  &&  “ ((INT_MIN) <= 0) ”
+.
+
+Definition p079_decimal_to_binary_safety_wit_27 := 
+forall (decimal_pre: Z) (bits: Z) (out: Z) (num: Z) (i: Z) (total: Z) (orig: Z) (ox: Z) (retval: Z) ,
+  “ (retval <> 0) ” 
+  &&  “ (ox <= 0) ” 
+  &&  “ (orig = decimal_pre) ” 
+  &&  “ (total = 0) ” 
+  &&  “ (i = 0) ” 
+  &&  “ (num = decimal_pre) ” 
+  &&  “ (out = 0) ” 
+  &&  “ (0 <= ox) ” 
+  &&  “ (0 <= bits) ” 
+  &&  “ (binary_count_state decimal_pre ox bits ) ”
+  &&  (CharArray.undef_full retval (bits + 5 ) )
+  **  ((( &( "decimal" ) )) # Int  |-> decimal_pre)
+  **  ((( &( "x" ) )) # Int  |-> ox)
+  **  ((( &( "orig" ) )) # Int  |-> orig)
+  **  ((( &( "total" ) )) # Int  |-> bits)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "num" ) )) # Int  |-> num)
+  **  ((( &( "out" ) )) # Ptr  |-> retval)
+  **  ((( &( "bits" ) )) # Int  |-> bits)
+|--
+  “ (100 <= INT_MAX) ” 
+  &&  “ ((INT_MIN) <= 100) ”
+.
+
+Definition p079_decimal_to_binary_safety_wit_28 := 
+forall (decimal_pre: Z) (bits: Z) (out: Z) (num: Z) (i: Z) (total: Z) (orig: Z) (ox: Z) (retval: Z) ,
+  “ (retval <> 0) ” 
+  &&  “ (ox <= 0) ” 
+  &&  “ (orig = decimal_pre) ” 
+  &&  “ (total = 0) ” 
+  &&  “ (i = 0) ” 
+  &&  “ (num = decimal_pre) ” 
+  &&  “ (out = 0) ” 
+  &&  “ (0 <= ox) ” 
+  &&  “ (0 <= bits) ” 
+  &&  “ (binary_count_state decimal_pre ox bits ) ”
+  &&  (CharArray.undef_seg retval (0 + 1 ) (bits + 5 ) )
+  **  (((retval + (0 * sizeof(CHAR) ) )) # Char  |-> 100)
+  **  ((( &( "decimal" ) )) # Int  |-> decimal_pre)
+  **  ((( &( "x" ) )) # Int  |-> ox)
+  **  ((( &( "orig" ) )) # Int  |-> orig)
+  **  ((( &( "total" ) )) # Int  |-> bits)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "num" ) )) # Int  |-> num)
+  **  ((( &( "out" ) )) # Ptr  |-> retval)
+  **  ((( &( "bits" ) )) # Int  |-> bits)
+|--
+  “ (1 <= INT_MAX) ” 
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition p079_decimal_to_binary_safety_wit_29 := 
+forall (decimal_pre: Z) (bits: Z) (out: Z) (num: Z) (i: Z) (total: Z) (orig: Z) (ox: Z) (retval: Z) ,
+  “ (retval <> 0) ” 
+  &&  “ (ox <= 0) ” 
+  &&  “ (orig = decimal_pre) ” 
+  &&  “ (total = 0) ” 
+  &&  “ (i = 0) ” 
+  &&  “ (num = decimal_pre) ” 
+  &&  “ (out = 0) ” 
+  &&  “ (0 <= ox) ” 
+  &&  “ (0 <= bits) ” 
+  &&  “ (binary_count_state decimal_pre ox bits ) ”
+  &&  (CharArray.undef_seg retval (0 + 1 ) (bits + 5 ) )
+  **  (((retval + (0 * sizeof(CHAR) ) )) # Char  |-> 100)
+  **  ((( &( "decimal" ) )) # Int  |-> decimal_pre)
+  **  ((( &( "x" ) )) # Int  |-> ox)
+  **  ((( &( "orig" ) )) # Int  |-> orig)
+  **  ((( &( "total" ) )) # Int  |-> bits)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "num" ) )) # Int  |-> num)
+  **  ((( &( "out" ) )) # Ptr  |-> retval)
+  **  ((( &( "bits" ) )) # Int  |-> bits)
+|--
+  “ (98 <= INT_MAX) ” 
+  &&  “ ((INT_MIN) <= 98) ”
+.
+
+Definition p079_decimal_to_binary_safety_wit_30 := 
+forall (decimal_pre: Z) (bits: Z) (out: Z) (num: Z) (i: Z) (total: Z) (orig: Z) (ox: Z) (retval: Z) ,
+  “ (retval <> 0) ” 
+  &&  “ (ox <= 0) ” 
+  &&  “ (orig = decimal_pre) ” 
+  &&  “ (total = 0) ” 
+  &&  “ (i = 0) ” 
+  &&  “ (num = decimal_pre) ” 
+  &&  “ (out = 0) ” 
+  &&  “ (0 <= ox) ” 
+  &&  “ (0 <= bits) ” 
+  &&  “ (binary_count_state decimal_pre ox bits ) ”
+  &&  (CharArray.undef_seg retval (1 + 1 ) (bits + 5 ) )
+  **  (((retval + (1 * sizeof(CHAR) ) )) # Char  |-> 98)
+  **  (((retval + (0 * sizeof(CHAR) ) )) # Char  |-> 100)
+  **  ((( &( "decimal" ) )) # Int  |-> decimal_pre)
+  **  ((( &( "x" ) )) # Int  |-> ox)
+  **  ((( &( "orig" ) )) # Int  |-> orig)
+  **  ((( &( "total" ) )) # Int  |-> bits)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "num" ) )) # Int  |-> num)
+  **  ((( &( "out" ) )) # Ptr  |-> retval)
+  **  ((( &( "bits" ) )) # Int  |-> bits)
+|--
+  “ (0 <= INT_MAX) ” 
+  &&  “ ((INT_MIN) <= 0) ”
+.
+
+Definition p079_decimal_to_binary_safety_wit_31 := 
+forall (decimal_pre: Z) (out: Z) (i0: Z) (bits: Z) (total: Z) ,
+  “ (i0 < total) ” 
+  &&  “ (total = bits) ” 
+  &&  “ (0 <= total) ” 
+  &&  “ (0 <= i0) ” 
+  &&  “ (i0 <= total) ”
+  &&  ((( &( "decimal" ) )) # Int  |-> decimal_pre)
+  **  ((( &( "total" ) )) # Int  |-> total)
+  **  ((( &( "bits" ) )) # Int  |-> bits)
+  **  ((( &( "i" ) )) # Int  |-> i0)
+  **  ((( &( "out" ) )) # Ptr  |-> out)
+  **  (CharArray.full out (total + 5 ) (app ((cons (100) ((cons (98) (nil))))) ((app ((repeat_Z (0) (i0))) ((app ((cons (0) ((repeat_Z (0) ((total - i0 )))))) ((cons (100) ((cons (98) ((cons (0) (nil)))))))))))) )
+|--
+  “ ((i0 + 2 ) <= INT_MAX) ” 
+  &&  “ ((INT_MIN) <= (i0 + 2 )) ”
+.
+
+Definition p079_decimal_to_binary_safety_wit_32 := 
+forall (decimal_pre: Z) (out: Z) (i0: Z) (bits: Z) (total: Z) ,
+  “ (i0 < total) ” 
+  &&  “ (total = bits) ” 
+  &&  “ (0 <= total) ” 
+  &&  “ (0 <= i0) ” 
+  &&  “ (i0 <= total) ”
+  &&  ((( &( "decimal" ) )) # Int  |-> decimal_pre)
+  **  ((( &( "total" ) )) # Int  |-> total)
+  **  ((( &( "bits" ) )) # Int  |-> bits)
+  **  ((( &( "i" ) )) # Int  |-> i0)
+  **  ((( &( "out" ) )) # Ptr  |-> out)
+  **  (CharArray.full out (total + 5 ) (app ((cons (100) ((cons (98) (nil))))) ((app ((repeat_Z (0) (i0))) ((app ((cons (0) ((repeat_Z (0) ((total - i0 )))))) ((cons (100) ((cons (98) ((cons (0) (nil)))))))))))) )
+|--
+  “ (2 <= INT_MAX) ” 
+  &&  “ ((INT_MIN) <= 2) ”
+.
+
+Definition p079_decimal_to_binary_safety_wit_33 := 
+forall (decimal_pre: Z) (out: Z) (i0: Z) (bits: Z) (total: Z) ,
+  “ (i0 < total) ” 
+  &&  “ (total = bits) ” 
+  &&  “ (0 <= total) ” 
+  &&  “ (0 <= i0) ” 
+  &&  “ (i0 <= total) ”
+  &&  ((( &( "decimal" ) )) # Int  |-> decimal_pre)
+  **  ((( &( "total" ) )) # Int  |-> total)
+  **  ((( &( "bits" ) )) # Int  |-> bits)
+  **  ((( &( "i" ) )) # Int  |-> i0)
+  **  ((( &( "out" ) )) # Ptr  |-> out)
+  **  (CharArray.full out (total + 5 ) (app ((cons (100) ((cons (98) (nil))))) ((app ((repeat_Z (0) (i0))) ((app ((cons (0) ((repeat_Z (0) ((total - i0 )))))) ((cons (100) ((cons (98) ((cons (0) (nil)))))))))))) )
+|--
+  “ (0 <= INT_MAX) ” 
+  &&  “ ((INT_MIN) <= 0) ”
+.
+
+Definition p079_decimal_to_binary_safety_wit_34 := 
+forall (decimal_pre: Z) (out: Z) (i0: Z) (bits: Z) (total: Z) ,
+  “ (0 <= (total + 5 )) ” 
+  &&  “ (i0 < total) ” 
+  &&  “ (total = bits) ” 
+  &&  “ (0 <= total) ” 
+  &&  “ (0 <= i0) ” 
+  &&  “ (i0 <= total) ”
+  &&  (CharArray.full out (total + 5 ) (replace_Znth ((i0 + 2 )) (0) ((app ((cons (100) ((cons (98) (nil))))) ((app ((repeat_Z (0) (i0))) ((app ((cons (0) ((repeat_Z (0) ((total - i0 )))))) ((cons (100) ((cons (98) ((cons (0) (nil)))))))))))))) )
+  **  ((( &( "decimal" ) )) # Int  |-> decimal_pre)
+  **  ((( &( "total" ) )) # Int  |-> total)
+  **  ((( &( "bits" ) )) # Int  |-> bits)
+  **  ((( &( "i" ) )) # Int  |-> i0)
+  **  ((( &( "out" ) )) # Ptr  |-> out)
+|--
+  “ ((i0 + 1 ) <= INT_MAX) ” 
+  &&  “ ((INT_MIN) <= (i0 + 1 )) ”
+.
+
+Definition p079_decimal_to_binary_safety_wit_35 := 
+forall (decimal_pre: Z) (out: Z) (i0: Z) (bits: Z) (total: Z) ,
+  “ (0 <= (total + 5 )) ” 
+  &&  “ (i0 < total) ” 
+  &&  “ (total = bits) ” 
+  &&  “ (0 <= total) ” 
+  &&  “ (0 <= i0) ” 
+  &&  “ (i0 <= total) ”
+  &&  (CharArray.full out (total + 5 ) (replace_Znth ((i0 + 2 )) (0) ((app ((cons (100) ((cons (98) (nil))))) ((app ((repeat_Z (0) (i0))) ((app ((cons (0) ((repeat_Z (0) ((total - i0 )))))) ((cons (100) ((cons (98) ((cons (0) (nil)))))))))))))) )
+  **  ((( &( "decimal" ) )) # Int  |-> decimal_pre)
+  **  ((( &( "total" ) )) # Int  |-> total)
+  **  ((( &( "bits" ) )) # Int  |-> bits)
+  **  ((( &( "i" ) )) # Int  |-> i0)
+  **  ((( &( "out" ) )) # Ptr  |-> out)
+|--
+  “ (1 <= INT_MAX) ” 
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition p079_decimal_to_binary_safety_wit_36 := 
+forall (decimal_pre: Z) (out: Z) (i0: Z) (bits: Z) (total: Z) ,
+  “ (i0 >= total) ” 
+  &&  “ (total = bits) ” 
+  &&  “ (0 <= total) ” 
+  &&  “ (0 <= i0) ” 
+  &&  “ (i0 <= total) ”
+  &&  ((( &( "decimal" ) )) # Int  |-> decimal_pre)
+  **  ((( &( "total" ) )) # Int  |-> total)
+  **  ((( &( "bits" ) )) # Int  |-> bits)
+  **  ((( &( "i" ) )) # Int  |-> i0)
+  **  ((( &( "out" ) )) # Ptr  |-> out)
+  **  (CharArray.full out (total + 5 ) (app ((cons (100) ((cons (98) (nil))))) ((app ((repeat_Z (0) (i0))) ((app ((cons (0) ((repeat_Z (0) ((total - i0 )))))) ((cons (100) ((cons (98) ((cons (0) (nil)))))))))))) )
+|--
+  “ ((total + 4 ) <= INT_MAX) ” 
+  &&  “ ((INT_MIN) <= (total + 4 )) ”
+.
+
+Definition p079_decimal_to_binary_safety_wit_37 := 
+forall (decimal_pre: Z) (out: Z) (i0: Z) (bits: Z) (total: Z) ,
+  “ (i0 >= total) ” 
+  &&  “ (total = bits) ” 
+  &&  “ (0 <= total) ” 
+  &&  “ (0 <= i0) ” 
+  &&  “ (i0 <= total) ”
+  &&  ((( &( "decimal" ) )) # Int  |-> decimal_pre)
+  **  ((( &( "total" ) )) # Int  |-> total)
+  **  ((( &( "bits" ) )) # Int  |-> bits)
+  **  ((( &( "i" ) )) # Int  |-> i0)
+  **  ((( &( "out" ) )) # Ptr  |-> out)
+  **  (CharArray.full out (total + 5 ) (app ((cons (100) ((cons (98) (nil))))) ((app ((repeat_Z (0) (i0))) ((app ((cons (0) ((repeat_Z (0) ((total - i0 )))))) ((cons (100) ((cons (98) ((cons (0) (nil)))))))))))) )
+|--
+  “ (4 <= INT_MAX) ” 
+  &&  “ ((INT_MIN) <= 4) ”
+.
+
+Definition p079_decimal_to_binary_safety_wit_38 := 
+forall (decimal_pre: Z) (out: Z) (i0: Z) (bits: Z) (total: Z) ,
+  “ (i0 >= total) ” 
+  &&  “ (total = bits) ” 
+  &&  “ (0 <= total) ” 
+  &&  “ (0 <= i0) ” 
+  &&  “ (i0 <= total) ”
+  &&  ((( &( "decimal" ) )) # Int  |-> decimal_pre)
+  **  ((( &( "total" ) )) # Int  |-> total)
+  **  ((( &( "bits" ) )) # Int  |-> bits)
+  **  ((( &( "i" ) )) # Int  |-> i0)
+  **  ((( &( "out" ) )) # Ptr  |-> out)
+  **  (CharArray.full out (total + 5 ) (app ((cons (100) ((cons (98) (nil))))) ((app ((repeat_Z (0) (i0))) ((app ((cons (0) ((repeat_Z (0) ((total - i0 )))))) ((cons (100) ((cons (98) ((cons (0) (nil)))))))))))) )
+|--
+  “ (0 <= INT_MAX) ” 
+  &&  “ ((INT_MIN) <= 0) ”
+.
+
+Definition p079_decimal_to_binary_safety_wit_39 := 
+forall (decimal_pre: Z) (out: Z) (i0: Z) (bits: Z) (total: Z) ,
+  “ (0 <= (total + 5 )) ” 
+  &&  “ (i0 >= total) ” 
+  &&  “ (total = bits) ” 
+  &&  “ (0 <= total) ” 
+  &&  “ (0 <= i0) ” 
+  &&  “ (i0 <= total) ”
+  &&  (CharArray.full out (total + 5 ) (replace_Znth ((total + 4 )) (0) ((app ((cons (100) ((cons (98) (nil))))) ((app ((repeat_Z (0) (i0))) ((app ((cons (0) ((repeat_Z (0) ((total - i0 )))))) ((cons (100) ((cons (98) ((cons (0) (nil)))))))))))))) )
+  **  ((( &( "decimal" ) )) # Int  |-> decimal_pre)
+  **  ((( &( "total" ) )) # Int  |-> total)
+  **  ((( &( "bits" ) )) # Int  |-> bits)
+  **  ((( &( "i" ) )) # Int  |-> i0)
+  **  ((( &( "out" ) )) # Ptr  |-> out)
+|--
+  “ ((total + 3 ) <= INT_MAX) ” 
+  &&  “ ((INT_MIN) <= (total + 3 )) ”
+.
+
+Definition p079_decimal_to_binary_safety_wit_40 := 
+forall (decimal_pre: Z) (out: Z) (i0: Z) (bits: Z) (total: Z) ,
+  “ (0 <= (total + 5 )) ” 
+  &&  “ (i0 >= total) ” 
+  &&  “ (total = bits) ” 
+  &&  “ (0 <= total) ” 
+  &&  “ (0 <= i0) ” 
+  &&  “ (i0 <= total) ”
+  &&  (CharArray.full out (total + 5 ) (replace_Znth ((total + 4 )) (0) ((app ((cons (100) ((cons (98) (nil))))) ((app ((repeat_Z (0) (i0))) ((app ((cons (0) ((repeat_Z (0) ((total - i0 )))))) ((cons (100) ((cons (98) ((cons (0) (nil)))))))))))))) )
+  **  ((( &( "decimal" ) )) # Int  |-> decimal_pre)
+  **  ((( &( "total" ) )) # Int  |-> total)
+  **  ((( &( "bits" ) )) # Int  |-> bits)
+  **  ((( &( "i" ) )) # Int  |-> i0)
+  **  ((( &( "out" ) )) # Ptr  |-> out)
+|--
+  “ (3 <= INT_MAX) ” 
+  &&  “ ((INT_MIN) <= 3) ”
+.
+
+Definition p079_decimal_to_binary_safety_wit_41 := 
+forall (decimal_pre: Z) (out: Z) (i0: Z) (bits: Z) (total: Z) ,
+  “ (0 <= (total + 5 )) ” 
+  &&  “ (i0 >= total) ” 
+  &&  “ (total = bits) ” 
+  &&  “ (0 <= total) ” 
+  &&  “ (0 <= i0) ” 
+  &&  “ (i0 <= total) ”
+  &&  (CharArray.full out (total + 5 ) (replace_Znth ((total + 4 )) (0) ((app ((cons (100) ((cons (98) (nil))))) ((app ((repeat_Z (0) (i0))) ((app ((cons (0) ((repeat_Z (0) ((total - i0 )))))) ((cons (100) ((cons (98) ((cons (0) (nil)))))))))))))) )
+  **  ((( &( "decimal" ) )) # Int  |-> decimal_pre)
+  **  ((( &( "total" ) )) # Int  |-> total)
+  **  ((( &( "bits" ) )) # Int  |-> bits)
+  **  ((( &( "i" ) )) # Int  |-> i0)
+  **  ((( &( "out" ) )) # Ptr  |-> out)
+|--
+  “ (98 <= INT_MAX) ” 
+  &&  “ ((INT_MIN) <= 98) ”
+.
+
+Definition p079_decimal_to_binary_safety_wit_42 := 
+forall (decimal_pre: Z) (out: Z) (i0: Z) (bits: Z) (total: Z) ,
+  “ (0 <= (total + 5 )) ” 
+  &&  “ (i0 >= total) ” 
+  &&  “ (total = bits) ” 
+  &&  “ (0 <= total) ” 
+  &&  “ (0 <= i0) ” 
+  &&  “ (i0 <= total) ”
+  &&  (CharArray.full out (total + 5 ) (replace_Znth ((total + 3 )) (98) ((replace_Znth ((total + 4 )) (0) ((app ((cons (100) ((cons (98) (nil))))) ((app ((repeat_Z (0) (i0))) ((app ((cons (0) ((repeat_Z (0) ((total - i0 )))))) ((cons (100) ((cons (98) ((cons (0) (nil)))))))))))))))) )
+  **  ((( &( "decimal" ) )) # Int  |-> decimal_pre)
+  **  ((( &( "total" ) )) # Int  |-> total)
+  **  ((( &( "bits" ) )) # Int  |-> bits)
+  **  ((( &( "i" ) )) # Int  |-> i0)
+  **  ((( &( "out" ) )) # Ptr  |-> out)
+|--
+  “ ((total + 2 ) <= INT_MAX) ” 
+  &&  “ ((INT_MIN) <= (total + 2 )) ”
+.
+
+Definition p079_decimal_to_binary_safety_wit_43 := 
+forall (decimal_pre: Z) (out: Z) (i0: Z) (bits: Z) (total: Z) ,
+  “ (0 <= (total + 5 )) ” 
+  &&  “ (i0 >= total) ” 
+  &&  “ (total = bits) ” 
+  &&  “ (0 <= total) ” 
+  &&  “ (0 <= i0) ” 
+  &&  “ (i0 <= total) ”
+  &&  (CharArray.full out (total + 5 ) (replace_Znth ((total + 3 )) (98) ((replace_Znth ((total + 4 )) (0) ((app ((cons (100) ((cons (98) (nil))))) ((app ((repeat_Z (0) (i0))) ((app ((cons (0) ((repeat_Z (0) ((total - i0 )))))) ((cons (100) ((cons (98) ((cons (0) (nil)))))))))))))))) )
+  **  ((( &( "decimal" ) )) # Int  |-> decimal_pre)
+  **  ((( &( "total" ) )) # Int  |-> total)
+  **  ((( &( "bits" ) )) # Int  |-> bits)
+  **  ((( &( "i" ) )) # Int  |-> i0)
+  **  ((( &( "out" ) )) # Ptr  |-> out)
+|--
+  “ (2 <= INT_MAX) ” 
+  &&  “ ((INT_MIN) <= 2) ”
+.
+
+Definition p079_decimal_to_binary_safety_wit_44 := 
+forall (decimal_pre: Z) (out: Z) (i0: Z) (bits: Z) (total: Z) ,
+  “ (0 <= (total + 5 )) ” 
+  &&  “ (i0 >= total) ” 
+  &&  “ (total = bits) ” 
+  &&  “ (0 <= total) ” 
+  &&  “ (0 <= i0) ” 
+  &&  “ (i0 <= total) ”
+  &&  (CharArray.full out (total + 5 ) (replace_Znth ((total + 3 )) (98) ((replace_Znth ((total + 4 )) (0) ((app ((cons (100) ((cons (98) (nil))))) ((app ((repeat_Z (0) (i0))) ((app ((cons (0) ((repeat_Z (0) ((total - i0 )))))) ((cons (100) ((cons (98) ((cons (0) (nil)))))))))))))))) )
+  **  ((( &( "decimal" ) )) # Int  |-> decimal_pre)
+  **  ((( &( "total" ) )) # Int  |-> total)
+  **  ((( &( "bits" ) )) # Int  |-> bits)
+  **  ((( &( "i" ) )) # Int  |-> i0)
+  **  ((( &( "out" ) )) # Ptr  |-> out)
+|--
+  “ (100 <= INT_MAX) ” 
+  &&  “ ((INT_MIN) <= 100) ”
+.
+
+Definition p079_decimal_to_binary_safety_wit_45 := 
+forall (decimal_pre: Z) (out: Z) (i0: Z) (bits: Z) (total: Z) ,
+  “ (0 <= (total + 5 )) ” 
+  &&  “ (i0 >= total) ” 
+  &&  “ (total = bits) ” 
+  &&  “ (0 <= total) ” 
+  &&  “ (0 <= i0) ” 
+  &&  “ (i0 <= total) ”
+  &&  (CharArray.full out (total + 5 ) (replace_Znth ((total + 2 )) (100) ((replace_Znth ((total + 3 )) (98) ((replace_Znth ((total + 4 )) (0) ((app ((cons (100) ((cons (98) (nil))))) ((app ((repeat_Z (0) (i0))) ((app ((cons (0) ((repeat_Z (0) ((total - i0 )))))) ((cons (100) ((cons (98) ((cons (0) (nil)))))))))))))))))) )
+  **  ((( &( "decimal" ) )) # Int  |-> decimal_pre)
+  **  ((( &( "total" ) )) # Int  |-> total)
+  **  ((( &( "bits" ) )) # Int  |-> bits)
+  **  ((( &( "i" ) )) # Int  |-> i0)
+  **  ((( &( "out" ) )) # Ptr  |-> out)
+|--
+  “ ((total + 5 ) <= INT_MAX) ” 
+  &&  “ ((INT_MIN) <= (total + 5 )) ”
+.
+
+Definition p079_decimal_to_binary_safety_wit_46 := 
+forall (decimal_pre: Z) (out: Z) (i0: Z) (bits: Z) (total: Z) ,
+  “ (0 <= (total + 5 )) ” 
+  &&  “ (i0 >= total) ” 
+  &&  “ (total = bits) ” 
+  &&  “ (0 <= total) ” 
+  &&  “ (0 <= i0) ” 
+  &&  “ (i0 <= total) ”
+  &&  (CharArray.full out (total + 5 ) (replace_Znth ((total + 2 )) (100) ((replace_Znth ((total + 3 )) (98) ((replace_Znth ((total + 4 )) (0) ((app ((cons (100) ((cons (98) (nil))))) ((app ((repeat_Z (0) (i0))) ((app ((cons (0) ((repeat_Z (0) ((total - i0 )))))) ((cons (100) ((cons (98) ((cons (0) (nil)))))))))))))))))) )
+  **  ((( &( "decimal" ) )) # Int  |-> decimal_pre)
+  **  ((( &( "total" ) )) # Int  |-> total)
+  **  ((( &( "bits" ) )) # Int  |-> bits)
+  **  ((( &( "i" ) )) # Int  |-> i0)
+  **  ((( &( "out" ) )) # Ptr  |-> out)
+|--
+  “ (5 <= INT_MAX) ” 
+  &&  “ ((INT_MIN) <= 5) ”
+.
+
+Definition p079_decimal_to_binary_safety_wit_47 := 
+forall (decimal_pre: Z) (out: Z) (ol: (@list Z)) (total: Z) (i: Z) (b0: Z) (n0: Z) (x: Z) (orig: Z) ,
+  “ (orig = decimal_pre) ” 
+  &&  “ (x = 0) ” 
+  &&  “ (i = (total + 5 )) ” 
+  &&  “ (0 <= n0) ” 
+  &&  “ (0 <= b0) ” 
+  &&  “ (b0 <= total) ” 
+  &&  “ (decimal_binary_full_state decimal_pre n0 b0 ol ) ”
+  &&  ((( &( "decimal" ) )) # Int  |-> decimal_pre)
+  **  ((( &( "orig" ) )) # Int  |-> orig)
+  **  ((( &( "x" ) )) # Int  |-> x)
+  **  ((( &( "num" ) )) # Int  |-> n0)
+  **  ((( &( "bits" ) )) # Int  |-> b0)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "total" ) )) # Int  |-> total)
+  **  ((( &( "out" ) )) # Ptr  |-> out)
+  **  (CharArray.full out (total + 5 ) ol )
+|--
+  “ (0 <= INT_MAX) ” 
+  &&  “ ((INT_MIN) <= 0) ”
+.
+
+Definition p079_decimal_to_binary_safety_wit_48 := 
+forall (decimal_pre: Z) (out: Z) (ol: (@list Z)) (total: Z) (i: Z) (b0: Z) (n0: Z) (x: Z) (orig: Z) ,
+  “ (n0 > 0) ” 
+  &&  “ (orig = decimal_pre) ” 
+  &&  “ (x = 0) ” 
+  &&  “ (i = (total + 5 )) ” 
+  &&  “ (0 <= n0) ” 
+  &&  “ (0 <= b0) ” 
+  &&  “ (b0 <= total) ” 
+  &&  “ (decimal_binary_full_state decimal_pre n0 b0 ol ) ”
+  &&  ((( &( "decimal" ) )) # Int  |-> decimal_pre)
+  **  ((( &( "orig" ) )) # Int  |-> orig)
+  **  ((( &( "x" ) )) # Int  |-> x)
+  **  ((( &( "num" ) )) # Int  |-> n0)
+  **  ((( &( "bits" ) )) # Int  |-> b0)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "total" ) )) # Int  |-> total)
+  **  ((( &( "out" ) )) # Ptr  |-> out)
+  **  (CharArray.full out (total + 5 ) ol )
+|--
+  “ ((b0 - 1 ) <= INT_MAX) ” 
+  &&  “ ((INT_MIN) <= (b0 - 1 )) ”
+.
+
+Definition p079_decimal_to_binary_safety_wit_49 := 
+forall (decimal_pre: Z) (out: Z) (ol: (@list Z)) (total: Z) (i: Z) (b0: Z) (n0: Z) (x: Z) (orig: Z) ,
+  “ (n0 > 0) ” 
+  &&  “ (orig = decimal_pre) ” 
+  &&  “ (x = 0) ” 
+  &&  “ (i = (total + 5 )) ” 
+  &&  “ (0 <= n0) ” 
+  &&  “ (0 <= b0) ” 
+  &&  “ (b0 <= total) ” 
+  &&  “ (decimal_binary_full_state decimal_pre n0 b0 ol ) ”
+  &&  ((( &( "decimal" ) )) # Int  |-> decimal_pre)
+  **  ((( &( "orig" ) )) # Int  |-> orig)
+  **  ((( &( "x" ) )) # Int  |-> x)
+  **  ((( &( "num" ) )) # Int  |-> n0)
+  **  ((( &( "bits" ) )) # Int  |-> b0)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "total" ) )) # Int  |-> total)
+  **  ((( &( "out" ) )) # Ptr  |-> out)
+  **  (CharArray.full out (total + 5 ) ol )
+|--
+  “ (1 <= INT_MAX) ” 
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition p079_decimal_to_binary_safety_wit_50 := 
+forall (decimal_pre: Z) (out: Z) (ol: (@list Z)) (total: Z) (i: Z) (b0: Z) (n0: Z) (x: Z) (orig: Z) ,
+  “ (n0 > 0) ” 
+  &&  “ (orig = decimal_pre) ” 
+  &&  “ (x = 0) ” 
+  &&  “ (i = (total + 5 )) ” 
+  &&  “ (0 <= n0) ” 
+  &&  “ (0 <= b0) ” 
+  &&  “ (b0 <= total) ” 
+  &&  “ (decimal_binary_full_state decimal_pre n0 b0 ol ) ”
+  &&  ((( &( "decimal" ) )) # Int  |-> decimal_pre)
+  **  ((( &( "orig" ) )) # Int  |-> orig)
+  **  ((( &( "x" ) )) # Int  |-> x)
+  **  ((( &( "num" ) )) # Int  |-> n0)
+  **  ((( &( "bits" ) )) # Int  |-> (b0 - 1 ))
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "total" ) )) # Int  |-> total)
+  **  ((( &( "out" ) )) # Ptr  |-> out)
+  **  (CharArray.full out (total + 5 ) ol )
+|--
+  “ (((b0 - 1 ) + 2 ) <= INT_MAX) ” 
+  &&  “ ((INT_MIN) <= ((b0 - 1 ) + 2 )) ”
+.
+
+Definition p079_decimal_to_binary_safety_wit_51 := 
+forall (decimal_pre: Z) (out: Z) (ol: (@list Z)) (total: Z) (i: Z) (b0: Z) (n0: Z) (x: Z) (orig: Z) ,
+  “ (n0 > 0) ” 
+  &&  “ (orig = decimal_pre) ” 
+  &&  “ (x = 0) ” 
+  &&  “ (i = (total + 5 )) ” 
+  &&  “ (0 <= n0) ” 
+  &&  “ (0 <= b0) ” 
+  &&  “ (b0 <= total) ” 
+  &&  “ (decimal_binary_full_state decimal_pre n0 b0 ol ) ”
+  &&  ((( &( "decimal" ) )) # Int  |-> decimal_pre)
+  **  ((( &( "orig" ) )) # Int  |-> orig)
+  **  ((( &( "x" ) )) # Int  |-> x)
+  **  ((( &( "num" ) )) # Int  |-> n0)
+  **  ((( &( "bits" ) )) # Int  |-> (b0 - 1 ))
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "total" ) )) # Int  |-> total)
+  **  ((( &( "out" ) )) # Ptr  |-> out)
+  **  (CharArray.full out (total + 5 ) ol )
+|--
+  “ (2 <= INT_MAX) ” 
+  &&  “ ((INT_MIN) <= 2) ”
+.
+
+Definition p079_decimal_to_binary_safety_wit_52 := 
+forall (decimal_pre: Z) (out: Z) (ol: (@list Z)) (total: Z) (i: Z) (b0: Z) (n0: Z) (x: Z) (orig: Z) ,
+  “ (n0 > 0) ” 
+  &&  “ (orig = decimal_pre) ” 
+  &&  “ (x = 0) ” 
+  &&  “ (i = (total + 5 )) ” 
+  &&  “ (0 <= n0) ” 
+  &&  “ (0 <= b0) ” 
+  &&  “ (b0 <= total) ” 
+  &&  “ (decimal_binary_full_state decimal_pre n0 b0 ol ) ”
+  &&  ((( &( "decimal" ) )) # Int  |-> decimal_pre)
+  **  ((( &( "orig" ) )) # Int  |-> orig)
+  **  ((( &( "x" ) )) # Int  |-> x)
+  **  ((( &( "num" ) )) # Int  |-> n0)
+  **  ((( &( "bits" ) )) # Int  |-> (b0 - 1 ))
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "total" ) )) # Int  |-> total)
+  **  ((( &( "out" ) )) # Ptr  |-> out)
+  **  (CharArray.full out (total + 5 ) ol )
+|--
+  “ ((48 + (n0 % ( 2 ) ) ) <= INT_MAX) ” 
+  &&  “ ((INT_MIN) <= (48 + (n0 % ( 2 ) ) )) ”
+.
+
+Definition p079_decimal_to_binary_safety_wit_53 := 
+forall (decimal_pre: Z) (out: Z) (ol: (@list Z)) (total: Z) (i: Z) (b0: Z) (n0: Z) (x: Z) (orig: Z) ,
+  “ (n0 > 0) ” 
+  &&  “ (orig = decimal_pre) ” 
+  &&  “ (x = 0) ” 
+  &&  “ (i = (total + 5 )) ” 
+  &&  “ (0 <= n0) ” 
+  &&  “ (0 <= b0) ” 
+  &&  “ (b0 <= total) ” 
+  &&  “ (decimal_binary_full_state decimal_pre n0 b0 ol ) ”
+  &&  ((( &( "decimal" ) )) # Int  |-> decimal_pre)
+  **  ((( &( "orig" ) )) # Int  |-> orig)
+  **  ((( &( "x" ) )) # Int  |-> x)
+  **  ((( &( "num" ) )) # Int  |-> n0)
+  **  ((( &( "bits" ) )) # Int  |-> (b0 - 1 ))
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "total" ) )) # Int  |-> total)
+  **  ((( &( "out" ) )) # Ptr  |-> out)
+  **  (CharArray.full out (total + 5 ) ol )
+|--
+  “ ((n0 <> (INT_MIN)) \/ (2 <> (-1))) ” 
+  &&  “ (2 <> 0) ”
+.
+
+Definition p079_decimal_to_binary_safety_wit_54 := 
+forall (decimal_pre: Z) (out: Z) (ol: (@list Z)) (total: Z) (i: Z) (b0: Z) (n0: Z) (x: Z) (orig: Z) ,
+  “ (n0 > 0) ” 
+  &&  “ (orig = decimal_pre) ” 
+  &&  “ (x = 0) ” 
+  &&  “ (i = (total + 5 )) ” 
+  &&  “ (0 <= n0) ” 
+  &&  “ (0 <= b0) ” 
+  &&  “ (b0 <= total) ” 
+  &&  “ (decimal_binary_full_state decimal_pre n0 b0 ol ) ”
+  &&  ((( &( "decimal" ) )) # Int  |-> decimal_pre)
+  **  ((( &( "orig" ) )) # Int  |-> orig)
+  **  ((( &( "x" ) )) # Int  |-> x)
+  **  ((( &( "num" ) )) # Int  |-> n0)
+  **  ((( &( "bits" ) )) # Int  |-> (b0 - 1 ))
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "total" ) )) # Int  |-> total)
+  **  ((( &( "out" ) )) # Ptr  |-> out)
+  **  (CharArray.full out (total + 5 ) ol )
+|--
+  “ (48 <= INT_MAX) ” 
+  &&  “ ((INT_MIN) <= 48) ”
+.
+
+Definition p079_decimal_to_binary_safety_wit_55 := 
+forall (decimal_pre: Z) (out: Z) (ol: (@list Z)) (total: Z) (i: Z) (b0: Z) (n0: Z) (x: Z) (orig: Z) ,
+  “ (n0 > 0) ” 
+  &&  “ (orig = decimal_pre) ” 
+  &&  “ (x = 0) ” 
+  &&  “ (i = (total + 5 )) ” 
+  &&  “ (0 <= n0) ” 
+  &&  “ (0 <= b0) ” 
+  &&  “ (b0 <= total) ” 
+  &&  “ (decimal_binary_full_state decimal_pre n0 b0 ol ) ”
+  &&  ((( &( "decimal" ) )) # Int  |-> decimal_pre)
+  **  ((( &( "orig" ) )) # Int  |-> orig)
+  **  ((( &( "x" ) )) # Int  |-> x)
+  **  ((( &( "num" ) )) # Int  |-> n0)
+  **  ((( &( "bits" ) )) # Int  |-> (b0 - 1 ))
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "total" ) )) # Int  |-> total)
+  **  ((( &( "out" ) )) # Ptr  |-> out)
+  **  (CharArray.full out (total + 5 ) ol )
+|--
+  “ (2 <= INT_MAX) ” 
+  &&  “ ((INT_MIN) <= 2) ”
+.
+
+Definition p079_decimal_to_binary_safety_wit_56 := 
+forall (decimal_pre: Z) (out: Z) (ol: (@list Z)) (total: Z) (i: Z) (b0: Z) (n0: Z) (x: Z) (orig: Z) ,
+  “ (0 <= (total + 5 )) ” 
+  &&  “ (n0 > 0) ” 
+  &&  “ (orig = decimal_pre) ” 
+  &&  “ (x = 0) ” 
+  &&  “ (i = (total + 5 )) ” 
+  &&  “ (0 <= n0) ” 
+  &&  “ (0 <= b0) ” 
+  &&  “ (b0 <= total) ” 
+  &&  “ (decimal_binary_full_state decimal_pre n0 b0 ol ) ”
+  &&  (CharArray.full out (total + 5 ) (replace_Znth (((b0 - 1 ) + 2 )) ((signed_last_nbits ((48 + (n0 % ( 2 ) ) )) (8))) (ol)) )
+  **  ((( &( "decimal" ) )) # Int  |-> decimal_pre)
+  **  ((( &( "orig" ) )) # Int  |-> orig)
+  **  ((( &( "x" ) )) # Int  |-> x)
+  **  ((( &( "num" ) )) # Int  |-> n0)
+  **  ((( &( "bits" ) )) # Int  |-> (b0 - 1 ))
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "total" ) )) # Int  |-> total)
+  **  ((( &( "out" ) )) # Ptr  |-> out)
+|--
+  “ ((n0 <> (INT_MIN)) \/ (2 <> (-1))) ” 
+  &&  “ (2 <> 0) ”
+.
+
+Definition p079_decimal_to_binary_safety_wit_57 := 
+forall (decimal_pre: Z) (out: Z) (ol: (@list Z)) (total: Z) (i: Z) (b0: Z) (n0: Z) (x: Z) (orig: Z) ,
+  “ (0 <= (total + 5 )) ” 
+  &&  “ (n0 > 0) ” 
+  &&  “ (orig = decimal_pre) ” 
+  &&  “ (x = 0) ” 
+  &&  “ (i = (total + 5 )) ” 
+  &&  “ (0 <= n0) ” 
+  &&  “ (0 <= b0) ” 
+  &&  “ (b0 <= total) ” 
+  &&  “ (decimal_binary_full_state decimal_pre n0 b0 ol ) ”
+  &&  (CharArray.full out (total + 5 ) (replace_Znth (((b0 - 1 ) + 2 )) ((signed_last_nbits ((48 + (n0 % ( 2 ) ) )) (8))) (ol)) )
+  **  ((( &( "decimal" ) )) # Int  |-> decimal_pre)
+  **  ((( &( "orig" ) )) # Int  |-> orig)
+  **  ((( &( "x" ) )) # Int  |-> x)
+  **  ((( &( "num" ) )) # Int  |-> n0)
+  **  ((( &( "bits" ) )) # Int  |-> (b0 - 1 ))
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "total" ) )) # Int  |-> total)
+  **  ((( &( "out" ) )) # Ptr  |-> out)
+|--
+  “ (2 <= INT_MAX) ” 
+  &&  “ ((INT_MIN) <= 2) ”
+.
+
+Definition p079_decimal_to_binary_entail_wit_1 := 
+forall (decimal_pre: Z) ,
+  “ (decimal_pre <> 0) ” 
+  &&  “ (0 <= decimal_pre) ” 
+  &&  “ ((decimal_pre + 5 ) < INT_MAX) ” 
+  &&  “ (problem_79_pre decimal_pre ) ”
+  &&  emp
+|--
+  “ (decimal_pre = decimal_pre) ” 
+  &&  “ (0 = 0) ” 
+  &&  “ (0 = 0) ” 
+  &&  “ (decimal_pre = decimal_pre) ” 
+  &&  “ (0 = 0) ” 
+  &&  “ (0 <= decimal_pre) ” 
+  &&  “ (0 <= 0) ” 
+  &&  “ (binary_count_state decimal_pre decimal_pre 0 ) ”
+  &&  emp
+.
+
+Definition p079_decimal_to_binary_entail_wit_2 := 
+forall (decimal_pre: Z) (bits: Z) (out: Z) (num: Z) (i: Z) (total: Z) (orig: Z) (ox: Z) ,
+  “ (ox > 0) ” 
+  &&  “ (orig = decimal_pre) ” 
+  &&  “ (total = 0) ” 
+  &&  “ (i = 0) ” 
+  &&  “ (num = decimal_pre) ” 
+  &&  “ (out = 0) ” 
+  &&  “ (0 <= ox) ” 
+  &&  “ (0 <= bits) ” 
+  &&  “ (binary_count_state decimal_pre ox bits ) ”
+  &&  emp
+|--
+  “ (orig = decimal_pre) ” 
+  &&  “ (total = 0) ” 
+  &&  “ (i = 0) ” 
+  &&  “ (num = decimal_pre) ” 
+  &&  “ (out = 0) ” 
+  &&  “ (0 <= (ox ÷ 2 )) ” 
+  &&  “ (0 <= (bits + 1 )) ” 
+  &&  “ (binary_count_state decimal_pre (ox ÷ 2 ) (bits + 1 ) ) ”
+  &&  emp
+.
+
+Definition p079_decimal_to_binary_entail_wit_3 := 
+forall (decimal_pre: Z) (bits: Z) (out: Z) (num: Z) (i: Z) (total: Z) (orig: Z) (ox: Z) (retval: Z) ,
+  “ (retval <> 0) ” 
+  &&  “ (ox <= 0) ” 
+  &&  “ (orig = decimal_pre) ” 
+  &&  “ (total = 0) ” 
+  &&  “ (i = 0) ” 
+  &&  “ (num = decimal_pre) ” 
+  &&  “ (out = 0) ” 
+  &&  “ (0 <= ox) ” 
+  &&  “ (0 <= bits) ” 
+  &&  “ (binary_count_state decimal_pre ox bits ) ”
+  &&  (CharArray.undef_seg retval (1 + 1 ) (bits + 5 ) )
+  **  (((retval + (1 * sizeof(CHAR) ) )) # Char  |-> 98)
+  **  (((retval + (0 * sizeof(CHAR) ) )) # Char  |-> 100)
+  **  ((( &( "x" ) )) # Int  |-> ox)
+  **  ((( &( "orig" ) )) # Int  |-> orig)
+  **  ((( &( "num" ) )) # Int  |-> num)
+|--
+  “ (bits = bits) ” 
+  &&  “ (0 <= bits) ” 
+  &&  “ (0 <= 0) ” 
+  &&  “ (0 <= bits) ”
+  &&  (CharArray.full retval (bits + 5 ) (app ((cons (100) ((cons (98) (nil))))) ((app ((repeat_Z (0) (0))) ((app ((cons (0) ((repeat_Z (0) ((bits - 0 )))))) ((cons (100) ((cons (98) ((cons (0) (nil)))))))))))) )
+.
+
+Definition p079_decimal_to_binary_entail_wit_4 := 
+forall (out: Z) (i0: Z) (bits: Z) (total: Z) ,
+  “ (0 <= (total + 5 )) ” 
+  &&  “ (i0 < total) ” 
+  &&  “ (total = bits) ” 
+  &&  “ (0 <= total) ” 
+  &&  “ (0 <= i0) ” 
+  &&  “ (i0 <= total) ”
+  &&  (CharArray.full out (total + 5 ) (replace_Znth ((i0 + 2 )) (0) ((app ((cons (100) ((cons (98) (nil))))) ((app ((repeat_Z (0) (i0))) ((app ((cons (0) ((repeat_Z (0) ((total - i0 )))))) ((cons (100) ((cons (98) ((cons (0) (nil)))))))))))))) )
+|--
+  “ (total = bits) ” 
+  &&  “ (0 <= total) ” 
+  &&  “ (0 <= (i0 + 1 )) ” 
+  &&  “ ((i0 + 1 ) <= total) ”
+  &&  (CharArray.full out (total + 5 ) (app ((cons (100) ((cons (98) (nil))))) ((app ((repeat_Z (0) ((i0 + 1 )))) ((app ((cons (0) ((repeat_Z (0) ((total - (i0 + 1 ) )))))) ((cons (100) ((cons (98) ((cons (0) (nil)))))))))))) )
+.
+
+Definition p079_decimal_to_binary_entail_wit_5 := 
+forall (decimal_pre: Z) (out: Z) (i0: Z) (bits: Z) (total: Z) ,
+  “ (0 <= (total + 5 )) ” 
+  &&  “ (i0 >= total) ” 
+  &&  “ (total = bits) ” 
+  &&  “ (0 <= total) ” 
+  &&  “ (0 <= i0) ” 
+  &&  “ (i0 <= total) ”
+  &&  (CharArray.full out (total + 5 ) (replace_Znth ((total + 2 )) (100) ((replace_Znth ((total + 3 )) (98) ((replace_Znth ((total + 4 )) (0) ((app ((cons (100) ((cons (98) (nil))))) ((app ((repeat_Z (0) (i0))) ((app ((cons (0) ((repeat_Z (0) ((total - i0 )))))) ((cons (100) ((cons (98) ((cons (0) (nil)))))))))))))))))) )
+|--
+  EX (ol: (@list Z))  (n0: Z)  (x: Z)  (orig: Z) ,
+  “ (orig = decimal_pre) ” 
+  &&  “ (x = 0) ” 
+  &&  “ ((total + 5 ) = (total + 5 )) ” 
+  &&  “ (0 <= n0) ” 
+  &&  “ (0 <= bits) ” 
+  &&  “ (bits <= total) ” 
+  &&  “ (decimal_binary_full_state decimal_pre n0 bits ol ) ”
+  &&  ((( &( "orig" ) )) # Int  |-> orig)
+  **  ((( &( "x" ) )) # Int  |-> x)
+  **  ((( &( "num" ) )) # Int  |-> n0)
+  **  (CharArray.full out (total + 5 ) ol )
+.
+
+Definition p079_decimal_to_binary_entail_wit_6 := 
+forall (decimal_pre: Z) (out: Z) (ol_2: (@list Z)) (total: Z) (i: Z) (b0: Z) (n0: Z) (x: Z) (orig: Z) ,
+  “ (0 <= (total + 5 )) ” 
+  &&  “ (n0 > 0) ” 
+  &&  “ (orig = decimal_pre) ” 
+  &&  “ (x = 0) ” 
+  &&  “ (i = (total + 5 )) ” 
+  &&  “ (0 <= n0) ” 
+  &&  “ (0 <= b0) ” 
+  &&  “ (b0 <= total) ” 
+  &&  “ (decimal_binary_full_state decimal_pre n0 b0 ol_2 ) ”
+  &&  (CharArray.full out (total + 5 ) (replace_Znth (((b0 - 1 ) + 2 )) ((signed_last_nbits ((48 + (n0 % ( 2 ) ) )) (8))) (ol_2)) )
+|--
+  EX (ol: (@list Z)) ,
+  “ (orig = decimal_pre) ” 
+  &&  “ (x = 0) ” 
+  &&  “ (i = (total + 5 )) ” 
+  &&  “ (0 <= (n0 ÷ 2 )) ” 
+  &&  “ (0 <= (b0 - 1 )) ” 
+  &&  “ ((b0 - 1 ) <= total) ” 
+  &&  “ (decimal_binary_full_state decimal_pre (n0 ÷ 2 ) (b0 - 1 ) ol ) ”
+  &&  (CharArray.full out (total + 5 ) ol )
+.
+
+Definition p079_decimal_to_binary_return_wit_1 := 
+forall (decimal_pre: Z) (out: Z) (ol: (@list Z)) (total: Z) (i: Z) (b0: Z) (n0: Z) (x: Z) (orig: Z) ,
+  “ (n0 <= 0) ” 
+  &&  “ (orig = decimal_pre) ” 
+  &&  “ (x = 0) ” 
+  &&  “ (i = (total + 5 )) ” 
+  &&  “ (0 <= n0) ” 
+  &&  “ (0 <= b0) ” 
+  &&  “ (b0 <= total) ” 
+  &&  “ (decimal_binary_full_state decimal_pre n0 b0 ol ) ”
+  &&  (CharArray.full out (total + 5 ) ol )
+|--
+  EX (out_l: (@list Z))  (len: Z) ,
+  “ forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (out_l) (0)) <> 0)) ” 
+  &&  “ (1 <= len) ” 
+  &&  “ (len < INT_MAX) ” 
+  &&  “ ((Zlength (out_l)) = len) ” 
+  &&  “ (problem_79_spec decimal_pre out_l ) ”
+  &&  (CharArray.full out (len + 1 ) (app (out_l) ((cons (0) (nil)))) )
+.
+
+Definition p079_decimal_to_binary_return_wit_2 := 
+forall (decimal_pre: Z) (retval: Z) ,
+  “ (retval <> 0) ” 
+  &&  “ (decimal_pre = 0) ” 
+  &&  “ (0 <= decimal_pre) ” 
+  &&  “ ((decimal_pre + 5 ) < INT_MAX) ” 
+  &&  “ (problem_79_pre decimal_pre ) ”
+  &&  (CharArray.undef_seg retval (5 + 1 ) 6 )
+  **  (((retval + (5 * sizeof(CHAR) ) )) # Char  |-> 0)
+  **  (((retval + (4 * sizeof(CHAR) ) )) # Char  |-> 98)
+  **  (((retval + (3 * sizeof(CHAR) ) )) # Char  |-> 100)
+  **  (((retval + (2 * sizeof(CHAR) ) )) # Char  |-> 48)
+  **  (((retval + (1 * sizeof(CHAR) ) )) # Char  |-> 98)
+  **  (((retval + (0 * sizeof(CHAR) ) )) # Char  |-> 100)
+|--
+  EX (out_l: (@list Z))  (len: Z) ,
+  “ forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (out_l) (0)) <> 0)) ” 
+  &&  “ (1 <= len) ” 
+  &&  “ (len < INT_MAX) ” 
+  &&  “ ((Zlength (out_l)) = len) ” 
+  &&  “ (problem_79_spec decimal_pre out_l ) ”
+  &&  (CharArray.full retval (len + 1 ) (app (out_l) ((cons (0) (nil)))) )
+.
+
+Definition p079_decimal_to_binary_partial_solve_wit_1_pure := 
+forall (decimal_pre: Z) ,
+  “ (decimal_pre = 0) ” 
+  &&  “ (0 <= decimal_pre) ” 
+  &&  “ ((decimal_pre + 5 ) < INT_MAX) ” 
+  &&  “ (problem_79_pre decimal_pre ) ”
+  &&  ((( &( "out_zero" ) )) # Ptr  |->_)
+  **  ((( &( "decimal" ) )) # Int  |-> decimal_pre)
+|--
+  “ (6 > 0) ”
+.
+
+Definition p079_decimal_to_binary_partial_solve_wit_1_aux := 
+forall (decimal_pre: Z) ,
+  “ (decimal_pre = 0) ” 
+  &&  “ (0 <= decimal_pre) ” 
+  &&  “ ((decimal_pre + 5 ) < INT_MAX) ” 
+  &&  “ (problem_79_pre decimal_pre ) ”
+  &&  emp
+|--
+  “ (6 > 0) ” 
+  &&  “ (decimal_pre = 0) ” 
+  &&  “ (0 <= decimal_pre) ” 
+  &&  “ ((decimal_pre + 5 ) < INT_MAX) ” 
+  &&  “ (problem_79_pre decimal_pre ) ”
+  &&  emp
+.
+
+Definition p079_decimal_to_binary_partial_solve_wit_1 := p079_decimal_to_binary_partial_solve_wit_1_pure -> p079_decimal_to_binary_partial_solve_wit_1_aux.
+
+Definition p079_decimal_to_binary_partial_solve_wit_2 := 
+forall (decimal_pre: Z) (retval: Z) ,
+  “ (retval <> 0) ” 
+  &&  “ (decimal_pre = 0) ” 
+  &&  “ (0 <= decimal_pre) ” 
+  &&  “ ((decimal_pre + 5 ) < INT_MAX) ” 
+  &&  “ (problem_79_pre decimal_pre ) ”
+  &&  (CharArray.undef_full retval 6 )
+|--
+  “ (retval <> 0) ” 
+  &&  “ (decimal_pre = 0) ” 
+  &&  “ (0 <= decimal_pre) ” 
+  &&  “ ((decimal_pre + 5 ) < INT_MAX) ” 
+  &&  “ (problem_79_pre decimal_pre ) ”
+  &&  (((retval + (0 * sizeof(CHAR) ) )) # Char  |->_)
+  **  (CharArray.undef_missing_i retval 0 0 6 )
+.
+
+Definition p079_decimal_to_binary_partial_solve_wit_3 := 
+forall (decimal_pre: Z) (retval: Z) ,
+  “ (retval <> 0) ” 
+  &&  “ (decimal_pre = 0) ” 
+  &&  “ (0 <= decimal_pre) ” 
+  &&  “ ((decimal_pre + 5 ) < INT_MAX) ” 
+  &&  “ (problem_79_pre decimal_pre ) ”
+  &&  (CharArray.undef_seg retval (0 + 1 ) 6 )
+  **  (((retval + (0 * sizeof(CHAR) ) )) # Char  |-> 100)
+|--
+  “ (retval <> 0) ” 
+  &&  “ (decimal_pre = 0) ” 
+  &&  “ (0 <= decimal_pre) ” 
+  &&  “ ((decimal_pre + 5 ) < INT_MAX) ” 
+  &&  “ (problem_79_pre decimal_pre ) ”
+  &&  (((retval + (1 * sizeof(CHAR) ) )) # Char  |->_)
+  **  (CharArray.undef_missing_i retval 1 (0 + 1 ) 6 )
+  **  (((retval + (0 * sizeof(CHAR) ) )) # Char  |-> 100)
+.
+
+Definition p079_decimal_to_binary_partial_solve_wit_4 := 
+forall (decimal_pre: Z) (retval: Z) ,
+  “ (retval <> 0) ” 
+  &&  “ (decimal_pre = 0) ” 
+  &&  “ (0 <= decimal_pre) ” 
+  &&  “ ((decimal_pre + 5 ) < INT_MAX) ” 
+  &&  “ (problem_79_pre decimal_pre ) ”
+  &&  (CharArray.undef_seg retval (1 + 1 ) 6 )
+  **  (((retval + (1 * sizeof(CHAR) ) )) # Char  |-> 98)
+  **  (((retval + (0 * sizeof(CHAR) ) )) # Char  |-> 100)
+|--
+  “ (retval <> 0) ” 
+  &&  “ (decimal_pre = 0) ” 
+  &&  “ (0 <= decimal_pre) ” 
+  &&  “ ((decimal_pre + 5 ) < INT_MAX) ” 
+  &&  “ (problem_79_pre decimal_pre ) ”
+  &&  (((retval + (2 * sizeof(CHAR) ) )) # Char  |->_)
+  **  (CharArray.undef_missing_i retval 2 (1 + 1 ) 6 )
+  **  (((retval + (1 * sizeof(CHAR) ) )) # Char  |-> 98)
+  **  (((retval + (0 * sizeof(CHAR) ) )) # Char  |-> 100)
+.
+
+Definition p079_decimal_to_binary_partial_solve_wit_5 := 
+forall (decimal_pre: Z) (retval: Z) ,
+  “ (retval <> 0) ” 
+  &&  “ (decimal_pre = 0) ” 
+  &&  “ (0 <= decimal_pre) ” 
+  &&  “ ((decimal_pre + 5 ) < INT_MAX) ” 
+  &&  “ (problem_79_pre decimal_pre ) ”
+  &&  (CharArray.undef_seg retval (2 + 1 ) 6 )
+  **  (((retval + (2 * sizeof(CHAR) ) )) # Char  |-> 48)
+  **  (((retval + (1 * sizeof(CHAR) ) )) # Char  |-> 98)
+  **  (((retval + (0 * sizeof(CHAR) ) )) # Char  |-> 100)
+|--
+  “ (retval <> 0) ” 
+  &&  “ (decimal_pre = 0) ” 
+  &&  “ (0 <= decimal_pre) ” 
+  &&  “ ((decimal_pre + 5 ) < INT_MAX) ” 
+  &&  “ (problem_79_pre decimal_pre ) ”
+  &&  (((retval + (3 * sizeof(CHAR) ) )) # Char  |->_)
+  **  (CharArray.undef_missing_i retval 3 (2 + 1 ) 6 )
+  **  (((retval + (2 * sizeof(CHAR) ) )) # Char  |-> 48)
+  **  (((retval + (1 * sizeof(CHAR) ) )) # Char  |-> 98)
+  **  (((retval + (0 * sizeof(CHAR) ) )) # Char  |-> 100)
+.
+
+Definition p079_decimal_to_binary_partial_solve_wit_6 := 
+forall (decimal_pre: Z) (retval: Z) ,
+  “ (retval <> 0) ” 
+  &&  “ (decimal_pre = 0) ” 
+  &&  “ (0 <= decimal_pre) ” 
+  &&  “ ((decimal_pre + 5 ) < INT_MAX) ” 
+  &&  “ (problem_79_pre decimal_pre ) ”
+  &&  (CharArray.undef_seg retval (3 + 1 ) 6 )
+  **  (((retval + (3 * sizeof(CHAR) ) )) # Char  |-> 100)
+  **  (((retval + (2 * sizeof(CHAR) ) )) # Char  |-> 48)
+  **  (((retval + (1 * sizeof(CHAR) ) )) # Char  |-> 98)
+  **  (((retval + (0 * sizeof(CHAR) ) )) # Char  |-> 100)
+|--
+  “ (retval <> 0) ” 
+  &&  “ (decimal_pre = 0) ” 
+  &&  “ (0 <= decimal_pre) ” 
+  &&  “ ((decimal_pre + 5 ) < INT_MAX) ” 
+  &&  “ (problem_79_pre decimal_pre ) ”
+  &&  (((retval + (4 * sizeof(CHAR) ) )) # Char  |->_)
+  **  (CharArray.undef_missing_i retval 4 (3 + 1 ) 6 )
+  **  (((retval + (3 * sizeof(CHAR) ) )) # Char  |-> 100)
+  **  (((retval + (2 * sizeof(CHAR) ) )) # Char  |-> 48)
+  **  (((retval + (1 * sizeof(CHAR) ) )) # Char  |-> 98)
+  **  (((retval + (0 * sizeof(CHAR) ) )) # Char  |-> 100)
+.
+
+Definition p079_decimal_to_binary_partial_solve_wit_7 := 
+forall (decimal_pre: Z) (retval: Z) ,
+  “ (retval <> 0) ” 
+  &&  “ (decimal_pre = 0) ” 
+  &&  “ (0 <= decimal_pre) ” 
+  &&  “ ((decimal_pre + 5 ) < INT_MAX) ” 
+  &&  “ (problem_79_pre decimal_pre ) ”
+  &&  (CharArray.undef_seg retval (4 + 1 ) 6 )
+  **  (((retval + (4 * sizeof(CHAR) ) )) # Char  |-> 98)
+  **  (((retval + (3 * sizeof(CHAR) ) )) # Char  |-> 100)
+  **  (((retval + (2 * sizeof(CHAR) ) )) # Char  |-> 48)
+  **  (((retval + (1 * sizeof(CHAR) ) )) # Char  |-> 98)
+  **  (((retval + (0 * sizeof(CHAR) ) )) # Char  |-> 100)
+|--
+  “ (retval <> 0) ” 
+  &&  “ (decimal_pre = 0) ” 
+  &&  “ (0 <= decimal_pre) ” 
+  &&  “ ((decimal_pre + 5 ) < INT_MAX) ” 
+  &&  “ (problem_79_pre decimal_pre ) ”
+  &&  (((retval + (5 * sizeof(CHAR) ) )) # Char  |->_)
+  **  (CharArray.undef_missing_i retval 5 (4 + 1 ) 6 )
+  **  (((retval + (4 * sizeof(CHAR) ) )) # Char  |-> 98)
+  **  (((retval + (3 * sizeof(CHAR) ) )) # Char  |-> 100)
+  **  (((retval + (2 * sizeof(CHAR) ) )) # Char  |-> 48)
+  **  (((retval + (1 * sizeof(CHAR) ) )) # Char  |-> 98)
+  **  (((retval + (0 * sizeof(CHAR) ) )) # Char  |-> 100)
+.
+
+Definition p079_decimal_to_binary_partial_solve_wit_8_pure := 
+forall (decimal_pre: Z) (bits: Z) (out: Z) (num: Z) (i: Z) (total: Z) (orig: Z) (ox: Z) ,
+  “ (ox <= 0) ” 
+  &&  “ (orig = decimal_pre) ” 
+  &&  “ (total = 0) ” 
+  &&  “ (i = 0) ” 
+  &&  “ (num = decimal_pre) ” 
+  &&  “ (out = 0) ” 
+  &&  “ (0 <= ox) ” 
+  &&  “ (0 <= bits) ” 
+  &&  “ (binary_count_state decimal_pre ox bits ) ”
+  &&  ((( &( "decimal" ) )) # Int  |-> decimal_pre)
+  **  ((( &( "x" ) )) # Int  |-> ox)
+  **  ((( &( "orig" ) )) # Int  |-> orig)
+  **  ((( &( "total" ) )) # Int  |-> bits)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "num" ) )) # Int  |-> num)
+  **  ((( &( "out" ) )) # Ptr  |-> out)
+  **  ((( &( "bits" ) )) # Int  |-> bits)
+|--
+  “ ((bits + 5 ) > 0) ”
+.
+
+Definition p079_decimal_to_binary_partial_solve_wit_8_aux := 
+forall (decimal_pre: Z) (bits: Z) (out: Z) (num: Z) (i: Z) (total: Z) (orig: Z) (ox: Z) ,
+  “ (ox <= 0) ” 
+  &&  “ (orig = decimal_pre) ” 
+  &&  “ (total = 0) ” 
+  &&  “ (i = 0) ” 
+  &&  “ (num = decimal_pre) ” 
+  &&  “ (out = 0) ” 
+  &&  “ (0 <= ox) ” 
+  &&  “ (0 <= bits) ” 
+  &&  “ (binary_count_state decimal_pre ox bits ) ”
+  &&  emp
+|--
+  “ ((bits + 5 ) > 0) ” 
+  &&  “ (ox <= 0) ” 
+  &&  “ (orig = decimal_pre) ” 
+  &&  “ (total = 0) ” 
+  &&  “ (i = 0) ” 
+  &&  “ (num = decimal_pre) ” 
+  &&  “ (out = 0) ” 
+  &&  “ (0 <= ox) ” 
+  &&  “ (0 <= bits) ” 
+  &&  “ (binary_count_state decimal_pre ox bits ) ”
+  &&  emp
+.
+
+Definition p079_decimal_to_binary_partial_solve_wit_8 := p079_decimal_to_binary_partial_solve_wit_8_pure -> p079_decimal_to_binary_partial_solve_wit_8_aux.
+
+Definition p079_decimal_to_binary_partial_solve_wit_9 := 
+forall (decimal_pre: Z) (bits: Z) (out: Z) (num: Z) (i: Z) (total: Z) (orig: Z) (ox: Z) (retval: Z) ,
+  “ (retval <> 0) ” 
+  &&  “ (ox <= 0) ” 
+  &&  “ (orig = decimal_pre) ” 
+  &&  “ (total = 0) ” 
+  &&  “ (i = 0) ” 
+  &&  “ (num = decimal_pre) ” 
+  &&  “ (out = 0) ” 
+  &&  “ (0 <= ox) ” 
+  &&  “ (0 <= bits) ” 
+  &&  “ (binary_count_state decimal_pre ox bits ) ”
+  &&  (CharArray.undef_full retval (bits + 5 ) )
+|--
+  “ (retval <> 0) ” 
+  &&  “ (ox <= 0) ” 
+  &&  “ (orig = decimal_pre) ” 
+  &&  “ (total = 0) ” 
+  &&  “ (i = 0) ” 
+  &&  “ (num = decimal_pre) ” 
+  &&  “ (out = 0) ” 
+  &&  “ (0 <= ox) ” 
+  &&  “ (0 <= bits) ” 
+  &&  “ (binary_count_state decimal_pre ox bits ) ”
+  &&  (((retval + (0 * sizeof(CHAR) ) )) # Char  |->_)
+  **  (CharArray.undef_missing_i retval 0 0 (bits + 5 ) )
+.
+
+Definition p079_decimal_to_binary_partial_solve_wit_10 := 
+forall (decimal_pre: Z) (bits: Z) (out: Z) (num: Z) (i: Z) (total: Z) (orig: Z) (ox: Z) (retval: Z) ,
+  “ (retval <> 0) ” 
+  &&  “ (ox <= 0) ” 
+  &&  “ (orig = decimal_pre) ” 
+  &&  “ (total = 0) ” 
+  &&  “ (i = 0) ” 
+  &&  “ (num = decimal_pre) ” 
+  &&  “ (out = 0) ” 
+  &&  “ (0 <= ox) ” 
+  &&  “ (0 <= bits) ” 
+  &&  “ (binary_count_state decimal_pre ox bits ) ”
+  &&  (CharArray.undef_seg retval (0 + 1 ) (bits + 5 ) )
+  **  (((retval + (0 * sizeof(CHAR) ) )) # Char  |-> 100)
+|--
+  “ (retval <> 0) ” 
+  &&  “ (ox <= 0) ” 
+  &&  “ (orig = decimal_pre) ” 
+  &&  “ (total = 0) ” 
+  &&  “ (i = 0) ” 
+  &&  “ (num = decimal_pre) ” 
+  &&  “ (out = 0) ” 
+  &&  “ (0 <= ox) ” 
+  &&  “ (0 <= bits) ” 
+  &&  “ (binary_count_state decimal_pre ox bits ) ”
+  &&  (((retval + (1 * sizeof(CHAR) ) )) # Char  |->_)
+  **  (CharArray.undef_missing_i retval 1 (0 + 1 ) (bits + 5 ) )
+  **  (((retval + (0 * sizeof(CHAR) ) )) # Char  |-> 100)
+.
+
+Definition p079_decimal_to_binary_partial_solve_wit_11 := 
+forall (out: Z) (i0: Z) (bits: Z) (total: Z) ,
+  “ (i0 < total) ” 
+  &&  “ (total = bits) ” 
+  &&  “ (0 <= total) ” 
+  &&  “ (0 <= i0) ” 
+  &&  “ (i0 <= total) ”
+  &&  (CharArray.full out (total + 5 ) (app ((cons (100) ((cons (98) (nil))))) ((app ((repeat_Z (0) (i0))) ((app ((cons (0) ((repeat_Z (0) ((total - i0 )))))) ((cons (100) ((cons (98) ((cons (0) (nil)))))))))))) )
+|--
+  “ (0 <= (total + 5 )) ” 
+  &&  “ (i0 < total) ” 
+  &&  “ (total = bits) ” 
+  &&  “ (0 <= total) ” 
+  &&  “ (0 <= i0) ” 
+  &&  “ (i0 <= total) ”
+  &&  (((out + ((i0 + 2 ) * sizeof(CHAR) ) )) # Char  |->_)
+  **  (CharArray.missing_i out (i0 + 2 ) 0 (total + 5 ) (app ((cons (100) ((cons (98) (nil))))) ((app ((repeat_Z (0) (i0))) ((app ((cons (0) ((repeat_Z (0) ((total - i0 )))))) ((cons (100) ((cons (98) ((cons (0) (nil)))))))))))) )
+.
+
+Definition p079_decimal_to_binary_partial_solve_wit_12 := 
+forall (out: Z) (i0: Z) (bits: Z) (total: Z) ,
+  “ (i0 >= total) ” 
+  &&  “ (total = bits) ” 
+  &&  “ (0 <= total) ” 
+  &&  “ (0 <= i0) ” 
+  &&  “ (i0 <= total) ”
+  &&  (CharArray.full out (total + 5 ) (app ((cons (100) ((cons (98) (nil))))) ((app ((repeat_Z (0) (i0))) ((app ((cons (0) ((repeat_Z (0) ((total - i0 )))))) ((cons (100) ((cons (98) ((cons (0) (nil)))))))))))) )
+|--
+  “ (0 <= (total + 5 )) ” 
+  &&  “ (i0 >= total) ” 
+  &&  “ (total = bits) ” 
+  &&  “ (0 <= total) ” 
+  &&  “ (0 <= i0) ” 
+  &&  “ (i0 <= total) ”
+  &&  (((out + ((total + 4 ) * sizeof(CHAR) ) )) # Char  |->_)
+  **  (CharArray.missing_i out (total + 4 ) 0 (total + 5 ) (app ((cons (100) ((cons (98) (nil))))) ((app ((repeat_Z (0) (i0))) ((app ((cons (0) ((repeat_Z (0) ((total - i0 )))))) ((cons (100) ((cons (98) ((cons (0) (nil)))))))))))) )
+.
+
+Definition p079_decimal_to_binary_partial_solve_wit_13 := 
+forall (out: Z) (i0: Z) (bits: Z) (total: Z) ,
+  “ (0 <= (total + 5 )) ” 
+  &&  “ (i0 >= total) ” 
+  &&  “ (total = bits) ” 
+  &&  “ (0 <= total) ” 
+  &&  “ (0 <= i0) ” 
+  &&  “ (i0 <= total) ”
+  &&  (CharArray.full out (total + 5 ) (replace_Znth ((total + 4 )) (0) ((app ((cons (100) ((cons (98) (nil))))) ((app ((repeat_Z (0) (i0))) ((app ((cons (0) ((repeat_Z (0) ((total - i0 )))))) ((cons (100) ((cons (98) ((cons (0) (nil)))))))))))))) )
+|--
+  “ (0 <= (total + 5 )) ” 
+  &&  “ (i0 >= total) ” 
+  &&  “ (total = bits) ” 
+  &&  “ (0 <= total) ” 
+  &&  “ (0 <= i0) ” 
+  &&  “ (i0 <= total) ”
+  &&  (((out + ((total + 3 ) * sizeof(CHAR) ) )) # Char  |->_)
+  **  (CharArray.missing_i out (total + 3 ) 0 (total + 5 ) (replace_Znth ((total + 4 )) (0) ((app ((cons (100) ((cons (98) (nil))))) ((app ((repeat_Z (0) (i0))) ((app ((cons (0) ((repeat_Z (0) ((total - i0 )))))) ((cons (100) ((cons (98) ((cons (0) (nil)))))))))))))) )
+.
+
+Definition p079_decimal_to_binary_partial_solve_wit_14 := 
+forall (out: Z) (i0: Z) (bits: Z) (total: Z) ,
+  “ (0 <= (total + 5 )) ” 
+  &&  “ (i0 >= total) ” 
+  &&  “ (total = bits) ” 
+  &&  “ (0 <= total) ” 
+  &&  “ (0 <= i0) ” 
+  &&  “ (i0 <= total) ”
+  &&  (CharArray.full out (total + 5 ) (replace_Znth ((total + 3 )) (98) ((replace_Znth ((total + 4 )) (0) ((app ((cons (100) ((cons (98) (nil))))) ((app ((repeat_Z (0) (i0))) ((app ((cons (0) ((repeat_Z (0) ((total - i0 )))))) ((cons (100) ((cons (98) ((cons (0) (nil)))))))))))))))) )
+|--
+  “ (0 <= (total + 5 )) ” 
+  &&  “ (i0 >= total) ” 
+  &&  “ (total = bits) ” 
+  &&  “ (0 <= total) ” 
+  &&  “ (0 <= i0) ” 
+  &&  “ (i0 <= total) ”
+  &&  (((out + ((total + 2 ) * sizeof(CHAR) ) )) # Char  |->_)
+  **  (CharArray.missing_i out (total + 2 ) 0 (total + 5 ) (replace_Znth ((total + 3 )) (98) ((replace_Znth ((total + 4 )) (0) ((app ((cons (100) ((cons (98) (nil))))) ((app ((repeat_Z (0) (i0))) ((app ((cons (0) ((repeat_Z (0) ((total - i0 )))))) ((cons (100) ((cons (98) ((cons (0) (nil)))))))))))))))) )
+.
+
+Definition p079_decimal_to_binary_partial_solve_wit_15 := 
+forall (decimal_pre: Z) (out: Z) (ol: (@list Z)) (total: Z) (i: Z) (b0: Z) (n0: Z) (x: Z) (orig: Z) ,
+  “ (n0 > 0) ” 
+  &&  “ (orig = decimal_pre) ” 
+  &&  “ (x = 0) ” 
+  &&  “ (i = (total + 5 )) ” 
+  &&  “ (0 <= n0) ” 
+  &&  “ (0 <= b0) ” 
+  &&  “ (b0 <= total) ” 
+  &&  “ (decimal_binary_full_state decimal_pre n0 b0 ol ) ”
+  &&  (CharArray.full out (total + 5 ) ol )
+|--
+  “ (0 <= (total + 5 )) ” 
+  &&  “ (n0 > 0) ” 
+  &&  “ (orig = decimal_pre) ” 
+  &&  “ (x = 0) ” 
+  &&  “ (i = (total + 5 )) ” 
+  &&  “ (0 <= n0) ” 
+  &&  “ (0 <= b0) ” 
+  &&  “ (b0 <= total) ” 
+  &&  “ (decimal_binary_full_state decimal_pre n0 b0 ol ) ”
+  &&  (((out + (((b0 - 1 ) + 2 ) * sizeof(CHAR) ) )) # Char  |->_)
+  **  (CharArray.missing_i out ((b0 - 1 ) + 2 ) 0 (total + 5 ) ol )
+.
+
+Module Type VC_Correct.
+
+Include char_array_Strategy_Correct.
+
+Axiom proof_of_p079_decimal_to_binary_safety_wit_1 : p079_decimal_to_binary_safety_wit_1.
+Axiom proof_of_p079_decimal_to_binary_safety_wit_2 : p079_decimal_to_binary_safety_wit_2.
+Axiom proof_of_p079_decimal_to_binary_safety_wit_3 : p079_decimal_to_binary_safety_wit_3.
+Axiom proof_of_p079_decimal_to_binary_safety_wit_4 : p079_decimal_to_binary_safety_wit_4.
+Axiom proof_of_p079_decimal_to_binary_safety_wit_5 : p079_decimal_to_binary_safety_wit_5.
+Axiom proof_of_p079_decimal_to_binary_safety_wit_6 : p079_decimal_to_binary_safety_wit_6.
+Axiom proof_of_p079_decimal_to_binary_safety_wit_7 : p079_decimal_to_binary_safety_wit_7.
+Axiom proof_of_p079_decimal_to_binary_safety_wit_8 : p079_decimal_to_binary_safety_wit_8.
+Axiom proof_of_p079_decimal_to_binary_safety_wit_9 : p079_decimal_to_binary_safety_wit_9.
+Axiom proof_of_p079_decimal_to_binary_safety_wit_10 : p079_decimal_to_binary_safety_wit_10.
+Axiom proof_of_p079_decimal_to_binary_safety_wit_11 : p079_decimal_to_binary_safety_wit_11.
+Axiom proof_of_p079_decimal_to_binary_safety_wit_12 : p079_decimal_to_binary_safety_wit_12.
+Axiom proof_of_p079_decimal_to_binary_safety_wit_13 : p079_decimal_to_binary_safety_wit_13.
+Axiom proof_of_p079_decimal_to_binary_safety_wit_14 : p079_decimal_to_binary_safety_wit_14.
+Axiom proof_of_p079_decimal_to_binary_safety_wit_15 : p079_decimal_to_binary_safety_wit_15.
+Axiom proof_of_p079_decimal_to_binary_safety_wit_16 : p079_decimal_to_binary_safety_wit_16.
+Axiom proof_of_p079_decimal_to_binary_safety_wit_17 : p079_decimal_to_binary_safety_wit_17.
+Axiom proof_of_p079_decimal_to_binary_safety_wit_18 : p079_decimal_to_binary_safety_wit_18.
+Axiom proof_of_p079_decimal_to_binary_safety_wit_19 : p079_decimal_to_binary_safety_wit_19.
+Axiom proof_of_p079_decimal_to_binary_safety_wit_20 : p079_decimal_to_binary_safety_wit_20.
+Axiom proof_of_p079_decimal_to_binary_safety_wit_21 : p079_decimal_to_binary_safety_wit_21.
+Axiom proof_of_p079_decimal_to_binary_safety_wit_22 : p079_decimal_to_binary_safety_wit_22.
+Axiom proof_of_p079_decimal_to_binary_safety_wit_23 : p079_decimal_to_binary_safety_wit_23.
+Axiom proof_of_p079_decimal_to_binary_safety_wit_24 : p079_decimal_to_binary_safety_wit_24.
+Axiom proof_of_p079_decimal_to_binary_safety_wit_25 : p079_decimal_to_binary_safety_wit_25.
+Axiom proof_of_p079_decimal_to_binary_safety_wit_26 : p079_decimal_to_binary_safety_wit_26.
+Axiom proof_of_p079_decimal_to_binary_safety_wit_27 : p079_decimal_to_binary_safety_wit_27.
+Axiom proof_of_p079_decimal_to_binary_safety_wit_28 : p079_decimal_to_binary_safety_wit_28.
+Axiom proof_of_p079_decimal_to_binary_safety_wit_29 : p079_decimal_to_binary_safety_wit_29.
+Axiom proof_of_p079_decimal_to_binary_safety_wit_30 : p079_decimal_to_binary_safety_wit_30.
+Axiom proof_of_p079_decimal_to_binary_safety_wit_31 : p079_decimal_to_binary_safety_wit_31.
+Axiom proof_of_p079_decimal_to_binary_safety_wit_32 : p079_decimal_to_binary_safety_wit_32.
+Axiom proof_of_p079_decimal_to_binary_safety_wit_33 : p079_decimal_to_binary_safety_wit_33.
+Axiom proof_of_p079_decimal_to_binary_safety_wit_34 : p079_decimal_to_binary_safety_wit_34.
+Axiom proof_of_p079_decimal_to_binary_safety_wit_35 : p079_decimal_to_binary_safety_wit_35.
+Axiom proof_of_p079_decimal_to_binary_safety_wit_36 : p079_decimal_to_binary_safety_wit_36.
+Axiom proof_of_p079_decimal_to_binary_safety_wit_37 : p079_decimal_to_binary_safety_wit_37.
+Axiom proof_of_p079_decimal_to_binary_safety_wit_38 : p079_decimal_to_binary_safety_wit_38.
+Axiom proof_of_p079_decimal_to_binary_safety_wit_39 : p079_decimal_to_binary_safety_wit_39.
+Axiom proof_of_p079_decimal_to_binary_safety_wit_40 : p079_decimal_to_binary_safety_wit_40.
+Axiom proof_of_p079_decimal_to_binary_safety_wit_41 : p079_decimal_to_binary_safety_wit_41.
+Axiom proof_of_p079_decimal_to_binary_safety_wit_42 : p079_decimal_to_binary_safety_wit_42.
+Axiom proof_of_p079_decimal_to_binary_safety_wit_43 : p079_decimal_to_binary_safety_wit_43.
+Axiom proof_of_p079_decimal_to_binary_safety_wit_44 : p079_decimal_to_binary_safety_wit_44.
+Axiom proof_of_p079_decimal_to_binary_safety_wit_45 : p079_decimal_to_binary_safety_wit_45.
+Axiom proof_of_p079_decimal_to_binary_safety_wit_46 : p079_decimal_to_binary_safety_wit_46.
+Axiom proof_of_p079_decimal_to_binary_safety_wit_47 : p079_decimal_to_binary_safety_wit_47.
+Axiom proof_of_p079_decimal_to_binary_safety_wit_48 : p079_decimal_to_binary_safety_wit_48.
+Axiom proof_of_p079_decimal_to_binary_safety_wit_49 : p079_decimal_to_binary_safety_wit_49.
+Axiom proof_of_p079_decimal_to_binary_safety_wit_50 : p079_decimal_to_binary_safety_wit_50.
+Axiom proof_of_p079_decimal_to_binary_safety_wit_51 : p079_decimal_to_binary_safety_wit_51.
+Axiom proof_of_p079_decimal_to_binary_safety_wit_52 : p079_decimal_to_binary_safety_wit_52.
+Axiom proof_of_p079_decimal_to_binary_safety_wit_53 : p079_decimal_to_binary_safety_wit_53.
+Axiom proof_of_p079_decimal_to_binary_safety_wit_54 : p079_decimal_to_binary_safety_wit_54.
+Axiom proof_of_p079_decimal_to_binary_safety_wit_55 : p079_decimal_to_binary_safety_wit_55.
+Axiom proof_of_p079_decimal_to_binary_safety_wit_56 : p079_decimal_to_binary_safety_wit_56.
+Axiom proof_of_p079_decimal_to_binary_safety_wit_57 : p079_decimal_to_binary_safety_wit_57.
+Axiom proof_of_p079_decimal_to_binary_entail_wit_1 : p079_decimal_to_binary_entail_wit_1.
+Axiom proof_of_p079_decimal_to_binary_entail_wit_2 : p079_decimal_to_binary_entail_wit_2.
+Axiom proof_of_p079_decimal_to_binary_entail_wit_3 : p079_decimal_to_binary_entail_wit_3.
+Axiom proof_of_p079_decimal_to_binary_entail_wit_4 : p079_decimal_to_binary_entail_wit_4.
+Axiom proof_of_p079_decimal_to_binary_entail_wit_5 : p079_decimal_to_binary_entail_wit_5.
+Axiom proof_of_p079_decimal_to_binary_entail_wit_6 : p079_decimal_to_binary_entail_wit_6.
+Axiom proof_of_p079_decimal_to_binary_return_wit_1 : p079_decimal_to_binary_return_wit_1.
+Axiom proof_of_p079_decimal_to_binary_return_wit_2 : p079_decimal_to_binary_return_wit_2.
+Axiom proof_of_p079_decimal_to_binary_partial_solve_wit_1_pure : p079_decimal_to_binary_partial_solve_wit_1_pure.
+Axiom proof_of_p079_decimal_to_binary_partial_solve_wit_1 : p079_decimal_to_binary_partial_solve_wit_1.
+Axiom proof_of_p079_decimal_to_binary_partial_solve_wit_2 : p079_decimal_to_binary_partial_solve_wit_2.
+Axiom proof_of_p079_decimal_to_binary_partial_solve_wit_3 : p079_decimal_to_binary_partial_solve_wit_3.
+Axiom proof_of_p079_decimal_to_binary_partial_solve_wit_4 : p079_decimal_to_binary_partial_solve_wit_4.
+Axiom proof_of_p079_decimal_to_binary_partial_solve_wit_5 : p079_decimal_to_binary_partial_solve_wit_5.
+Axiom proof_of_p079_decimal_to_binary_partial_solve_wit_6 : p079_decimal_to_binary_partial_solve_wit_6.
+Axiom proof_of_p079_decimal_to_binary_partial_solve_wit_7 : p079_decimal_to_binary_partial_solve_wit_7.
+Axiom proof_of_p079_decimal_to_binary_partial_solve_wit_8_pure : p079_decimal_to_binary_partial_solve_wit_8_pure.
+Axiom proof_of_p079_decimal_to_binary_partial_solve_wit_8 : p079_decimal_to_binary_partial_solve_wit_8.
+Axiom proof_of_p079_decimal_to_binary_partial_solve_wit_9 : p079_decimal_to_binary_partial_solve_wit_9.
+Axiom proof_of_p079_decimal_to_binary_partial_solve_wit_10 : p079_decimal_to_binary_partial_solve_wit_10.
+Axiom proof_of_p079_decimal_to_binary_partial_solve_wit_11 : p079_decimal_to_binary_partial_solve_wit_11.
+Axiom proof_of_p079_decimal_to_binary_partial_solve_wit_12 : p079_decimal_to_binary_partial_solve_wit_12.
+Axiom proof_of_p079_decimal_to_binary_partial_solve_wit_13 : p079_decimal_to_binary_partial_solve_wit_13.
+Axiom proof_of_p079_decimal_to_binary_partial_solve_wit_14 : p079_decimal_to_binary_partial_solve_wit_14.
+Axiom proof_of_p079_decimal_to_binary_partial_solve_wit_15 : p079_decimal_to_binary_partial_solve_wit_15.
+
+End VC_Correct.

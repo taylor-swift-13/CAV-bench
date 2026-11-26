@@ -1,0 +1,46 @@
+Run proof stage only. The C file is already fully annotated; do not edit function contracts, executable C, loop invariants, assertions, or any annotation in the staged C.
+
+Read this repo-level CAV verify skill before working:
+- `../skills/verify/SKILL.md`
+
+Read every QCP official skill below before editing this case:
+- `.agents/skills/verification-orchestrator/SKILL.md`
+- `.agents/skills/annotation-filling/SKILL.md`
+- `.agents/skills/annotation-checking/SKILL.md`
+- `.agents/skills/vc-checking/SKILL.md`
+- `.agents/skills/vc-proving/SKILL.md`
+- `.agents/skills/final-check/SKILL.md`
+
+Also read the relevant QCP docs:
+- `.agents/skills/annotation-checking/docs/spec-quality-checklist.md` — spec-quality criteria and external predicate definition requirements.
+- `.agents/skills/annotation-filling/docs/annotation-rules.md` — annotation syntax and placement rules.
+- `.agents/skills/annotation-filling/docs/predicate-first-annotation.md` — mathematical predicates instead of algorithm mirrors.
+- `.agents/skills/annotation-filling/docs/common-annotation-errors.md` — common symexec/annotation failure patterns.
+- `.agents/skills/vc-proving/docs/` — proof tactics and separation-logic proof patterns.
+- `.agents/skills/final-check/` — final compile/check workflow.
+Use `verification-orchestrator` as the orchestration entry point. Use `annotation-filling` and `annotation-checking` for annotation/symexec. Use `vc-checking` and `vc-proving` for manual VC diagnosis/proofs. Use `final-check` to validate the current case before completion.
+
+Mode: run-proof.
+First run symexec exactly once from QualifiedCProgramming, then prove the generated proof_manual.v. After proof edits, run the QCP final-check sequence; do not rerun symexec unless the annotation changed.
+
+Inputs:
+- Input C name: `p152_compare.c` (original/source-integrity baseline)
+- Optional input V name: `p152_compare.v`
+- Target function: `p152_compare`
+- Active QCP annotated C: `QCP_examples/CAV/proof_20260625_23540131885_p152_compare/proof_20260625_23540131885_p152_compare.c`
+- Active QCP Coq directory: `SeparationLogic/examples/CAV/proof_20260625_23540131885_p152_compare`
+- Active QCP deps directory: `SeparationLogic/examples/CAV/proof_20260625_23540131885_p152_compare/deps`
+
+Run from QualifiedCProgramming:
+```bash
+linux-binary/symexec --goal-file=SeparationLogic/examples/CAV/proof_20260625_23540131885_p152_compare/p152_compare_goal.v --proof-auto-file=SeparationLogic/examples/CAV/proof_20260625_23540131885_p152_compare/p152_compare_proof_auto.v --proof-manual-file=SeparationLogic/examples/CAV/proof_20260625_23540131885_p152_compare/p152_compare_proof_manual.v --coq-logic-path=SimpleC.EE.CAV.proof_20260625_23540131885_p152_compare -slp QCP_examples/QCP_demos_LLM/ SimpleC.EE.QCP_demos_LLM --input-file=QCP_examples/CAV/proof_20260625_23540131885_p152_compare/proof_20260625_23540131885_p152_compare.c --no-exec-info
+cd SeparationLogic && coqc -Q examples/CAV/proof_20260625_23540131885_p152_compare/deps '' -R SeparationLogic SimpleC.SL -R unifysl Logic -R sets SetsClass -R compcert_lib compcert.lib -R auxlibs AUXLib -R examples SimpleC.EE -R StrategyLib SimpleC.StrategyLib -R Common SimpleC.Common -R fixedpoints FP -R MonadLib MonadLib -R listlib ListLib examples/CAV/proof_20260625_23540131885_p152_compare/deps/p152_compare.v
+cd SeparationLogic && coqc -Q examples/CAV/proof_20260625_23540131885_p152_compare/deps '' -R SeparationLogic SimpleC.SL -R unifysl Logic -R sets SetsClass -R compcert_lib compcert.lib -R auxlibs AUXLib -R examples SimpleC.EE -R StrategyLib SimpleC.StrategyLib -R Common SimpleC.Common -R fixedpoints FP -R MonadLib MonadLib -R listlib ListLib examples/CAV/proof_20260625_23540131885_p152_compare/p152_compare_goal.v
+cd SeparationLogic && coqc -Q examples/CAV/proof_20260625_23540131885_p152_compare/deps '' -R SeparationLogic SimpleC.SL -R unifysl Logic -R sets SetsClass -R compcert_lib compcert.lib -R auxlibs AUXLib -R examples SimpleC.EE -R StrategyLib SimpleC.StrategyLib -R Common SimpleC.Common -R fixedpoints FP -R MonadLib MonadLib -R listlib ListLib examples/CAV/proof_20260625_23540131885_p152_compare/p152_compare_proof_auto.v
+cd SeparationLogic && coqc -Q examples/CAV/proof_20260625_23540131885_p152_compare/deps '' -R SeparationLogic SimpleC.SL -R unifysl Logic -R sets SetsClass -R compcert_lib compcert.lib -R auxlibs AUXLib -R examples SimpleC.EE -R StrategyLib SimpleC.StrategyLib -R Common SimpleC.Common -R fixedpoints FP -R MonadLib MonadLib -R listlib ListLib examples/CAV/proof_20260625_23540131885_p152_compare/p152_compare_proof_manual.v
+cd SeparationLogic && coqc -Q examples/CAV/proof_20260625_23540131885_p152_compare/deps '' -R SeparationLogic SimpleC.SL -R unifysl Logic -R sets SetsClass -R compcert_lib compcert.lib -R auxlibs AUXLib -R examples SimpleC.EE -R StrategyLib SimpleC.StrategyLib -R Common SimpleC.Common -R fixedpoints FP -R MonadLib MonadLib -R listlib ListLib examples/CAV/proof_20260625_23540131885_p152_compare/p152_compare_goal_check.v
+```
+
+Write only `<function>_proof_manual.v` and `logs/issues.md` / `logs/metrics.md` after symexec generates files. Do not edit proof_auto.v, goal.v, goal_check.v, deps, or the annotated C.
+Runner acceptance expects the annotated program and contract to stay unchanged, and every manual proof obligation to be justified by real proof work from the available case facts. Separately, you must keep all work inside the active case workspace and must not use prior answers or unrelated runs.
+Only finish with Final Result: Success after the QCP final-check sequence succeeds and the mirror is ready for runner acceptance. If symexec fails or the annotation is insufficient, record the blocker in logs/issues.md and finish with Final Result: Fail only for a confirmed contract_program_mismatch_blocker.

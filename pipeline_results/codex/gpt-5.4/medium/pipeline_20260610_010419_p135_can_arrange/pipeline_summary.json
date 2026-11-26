@@ -1,0 +1,11 @@
+{
+  "status": "eval_gate_failed",
+  "name": "p135_can_arrange",
+  "workspaces": [
+    "/home/yangfp/CAV/C/CAV/pipeline_results/codex/gpt-5.4/medium/contract_20260610_010419c_p135_can_arrange",
+    "/home/yangfp/CAV/C/CAV/pipeline_results/codex/gpt-5.4/medium/eval_20260610_010419e_p135_can_arrange"
+  ],
+  "generated_input": "/home/yangfp/CAV/C/CAV/mid/humaneval/p135_can_arrange.c",
+  "generated_input_dir": "/home/yangfp/CAV/C/CAV/mid/humaneval",
+  "generated_input_cleanup": "deleted /home/yangfp/CAV/C/CAV/mid/humaneval/p135_can_arrange.c, /home/yangfp/CAV/C/CAV/mid/humaneval/p135_can_arrange.v"
+}

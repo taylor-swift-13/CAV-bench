@@ -44,6 +44,9 @@ Proof. Admitted.
 Lemma proof_of_minPath_safety_wit_8 : minPath_safety_wit_8.
 Proof. Admitted. 
 
+Lemma proof_of_minPath_safety_wit_9 : minPath_safety_wit_9.
+Proof. Admitted. 
+
 Lemma proof_of_minPath_safety_wit_10 : minPath_safety_wit_10.
 Proof. Admitted. 
 
@@ -159,9 +162,6 @@ Lemma proof_of_minPath_safety_wit_47 : minPath_safety_wit_47.
 Proof. Admitted. 
 
 Lemma proof_of_minPath_safety_wit_48 : minPath_safety_wit_48.
-Proof. Admitted. 
-
-Lemma proof_of_minPath_entail_wit_3 : minPath_entail_wit_3.
 Proof. Admitted. 
 
 Lemma proof_of_minPath_partial_solve_wit_1 : minPath_partial_solve_wit_1.

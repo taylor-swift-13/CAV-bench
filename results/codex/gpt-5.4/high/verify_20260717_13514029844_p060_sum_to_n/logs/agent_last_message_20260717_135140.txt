@@ -1,0 +1,5 @@
+Updated [p060_sum_to_n_proof_manual.v](/home/yangfp/CAV/2.0.4/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260717_13514029844_p060_sum_to_n/p060_sum_to_n_proof_manual.v) to replace the generated admitted return witness with a real proof. The proof splits on `Z.Even_or_Odd n_pre`, uses `Z.quot_unique_exact` to justify `((n * (n + 1)) ÷ 2)`, and then finishes the nat/Z arithmetic via `Nat2Z` plus `nia`. The C annotation file did not need changes.
+
+I reran the required local checks in the allowed order: `symexec`, `deps/p060_sum_to_n.v`, `p060_sum_to_n_goal.v`, `p060_sum_to_n_proof_auto.v`, `p060_sum_to_n_proof_manual.v`, and `p060_sum_to_n_goal_check.v`. They pass, and [issues.md](/home/yangfp/CAV/2.0.4/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260717_13514029844_p060_sum_to_n/logs/issues.md) plus [metrics.md](/home/yangfp/CAV/2.0.4/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260717_13514029844_p060_sum_to_n/logs/metrics.md) were written.
+
+Final Result: Success

@@ -1,0 +1,5 @@
+Wrote the contract-only C artifact at [p059_largest_prime_factor.c](/home/yangfp/CAV/2.0.4/CAV-bench/mid/humaneval/p059_largest_prime_factor.c:1). The spec states the mathematical result directly: the return value is a prime divisor of `n`, and every prime divisor of `n` is at most `__return`. I also added the RTE/UB preconditions the contract skill requires, especially `n <= 2147395600` to avoid signed overflow in `i * i <= n`.
+
+Updated the task logs at [issues.md](/home/yangfp/CAV/2.0.4/CAV-bench/pipeline_results/codex/gpt-5.4/medium/contract_20260716_194040c_p059_largest_prime_factor/logs/issues.md:1) and [metrics.md](/home/yangfp/CAV/2.0.4/CAV-bench/pipeline_results/codex/gpt-5.4/medium/contract_20260716_194040c_p059_largest_prime_factor/logs/metrics.md:1). I did not create a companion `.v` because the contract does not rely on external Rocq predicates.
+
+Verification status: `gcc -fsyntax-only -IQCP_examples/QCP_demos_LLM ../mid/humaneval/p059_largest_prime_factor.c` passed. The official `check_spec_wellformed` gate named by the skill is not exposed in this environment, so I recorded the result as incomplete rather than claiming full success.

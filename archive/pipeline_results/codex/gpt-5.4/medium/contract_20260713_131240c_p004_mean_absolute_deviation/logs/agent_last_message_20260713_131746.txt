@@ -1,0 +1,8 @@
+Updated [p004_mean_absolute_deviation.c](/home/yangfp/CAV/2.0.4/CAV-bench/mid/humaneval/p004_mean_absolute_deviation.c:1) so the mid-stage artifact now contains only a function-level `Require`/`Ensure`, no `Inv`/`Assert`/`which implies`, and keeps the required bare include names. I also kept the implementation-side `fabsf` fix from attempt 1 and simplified the postcondition to a syntax-safer nonnegativity fact.
+
+I rewrote the retry logs at [issues.md](/home/yangfp/CAV/2.0.4/CAV-bench/pipeline_results/codex/gpt-5.4/medium/contract_20260713_131240c_p004_mean_absolute_deviation/logs/issues.md:1) and [metrics.md](/home/yangfp/CAV/2.0.4/CAV-bench/pipeline_results/codex/gpt-5.4/medium/contract_20260713_131240c_p004_mean_absolute_deviation/logs/metrics.md:1) using only relative paths, and recorded the actual blockers in this checkout:
+- all requested `.agents/...` QCP docs are missing
+- `linux-binary/symexec` is missing, so `check_spec_wellformed` could not be run
+- the visible allowed QCP materials do not expose a float-array memory/model predicate, so I could not justify a full mathematical effect contract for `float* numbers`
+
+No companion `.v` was created.

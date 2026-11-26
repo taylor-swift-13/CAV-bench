@@ -1,0 +1,5 @@
+Updated [p102_choose_num_proof_manual.v](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260609_151320v_p102_choose_num/p102_choose_num_proof_manual.v) to discharge all 5 manual return witnesses. The required audit script now returns `0`, and `goal_check.v` compiles in the dependency-ordered audit sequence.
+
+Wrote [issues.md](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260609_151320v_p102_choose_num/logs/issues.md) and [metrics.md](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260609_151320v_p102_choose_num/logs/metrics.md), and cleaned the case-local `.tmp`/`.aux` artifacts.
+
+Final Result: Success

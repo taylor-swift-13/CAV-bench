@@ -1,0 +1,20 @@
+2026-07-16T10:09:00.745477Z ERROR codex_models_manager::manager: failed to refresh available models: timeout waiting for child process to exit
+2026-07-16T10:11:08.694912Z ERROR codex_core::tools::router: error=apply_patch verification failed: Failed to find expected lines in /home/yangfp/CAV/2.0.4/CAV-bench/pipeline_results/codex/gpt-5.4/medium/contract_20260716_175927c_p075_is_multiply_prime/logs/issues.md:
+Environment issue:
+
+- The contract skill requires `check_spec_wellformed`, but `check_spec_wellformed ../mid/humaneval/p075_is_multiply_prime.c` fails in this environment with `/bin/bash: line 1: check_spec_wellformed: command not found`.
+
+## Retry Fix
+
+- Previous failure detail: `symexec did not start: fatal error: bison: syntax error, unexpected PT_LESS, expecting PT_STRINGLIT ...`
+- Fix applied: removed the angle-bracket system include, kept only bare QCP-compatible include syntax, and retained a predicate-first function contract with a definition-only companion `.v`.
+- Result: `cc -fsyntax-only -IQCP_examples/QCP_demos_LLM ../mid/humaneval/p075_is_multiply_prime.c` now passes, and `coqc ../mid/humaneval/p075_is_multiply_prime.v` passes.
+
+## Contract Well-Formedness Failure
+
+- Stage: `contract-wellformed-gate`
+- Exit code: `30`
+- Generated C: `/home/yangfp/CAV/2.0.4/CAV-bench/mid/humaneval/p075_is_multiply_prime.c`
+- Detail: `symexec did not start: [1;31mfatal error: [0mbison: syntax error, unexpected PT_IDENT, expecting PT_SEMI in /tmp/wf_tqkswkqx/p075_is_multiply_prime.c:6:6 Start to symbolic execution on program : /tmp/wf_tqkswkqx/p075_is_multiply_prime.c`
+
+The generated contract is not parseable by QCP symexec, so the pipeline must retry contract generation before eval or verify.

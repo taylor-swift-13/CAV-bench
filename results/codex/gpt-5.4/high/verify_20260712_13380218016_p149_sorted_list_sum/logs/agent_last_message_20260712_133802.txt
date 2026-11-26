@@ -1,0 +1,5 @@
+Current mirror is not ready for runner acceptance.
+
+`symexec` succeeds on [verify_20260712_13380218016_p149_sorted_list_sum.c](/home/yangfp/CAV/DLC/CAV-bench/QualifiedCProgramming/QCP_examples/CAV/verify_20260712_13380218016_p149_sorted_list_sum/verify_20260712_13380218016_p149_sorted_list_sum.c), and `deps`, `goal`, `proof_auto` compile. I also rewrote [p149_sorted_list_sum_proof_manual.v](/home/yangfp/CAV/DLC/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260712_13380218016_p149_sorted_list_sum/p149_sorted_list_sum_proof_manual.v) substantially and got `entail_wit_1` and `entail_wit_2` onto real proofs, but `proof_manual.v` still fails during the `entail_wit_5`/heap-merge area. The current failing compile point is around line 192 in that file.
+
+This is not a `contract_program_mismatch_blocker`. It is still a proof-script gap in the manual VC phase.

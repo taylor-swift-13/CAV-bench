@@ -1,0 +1,43 @@
+未完成。
+
+当前进度：
+- 已补 `QCP_examples/CAV/verify_20260626_19003918785_p087_get_row/verify_20260626_19003918785_p087_get_row.c` 的 loop annotation，`symexec` 已到文件尾并生成了 `goal/proof_auto/goal_check`。
+- 已补 `spec/87.v`，并让 `SeparationLogic/examples/CAV/verify_20260626_19003918785_p087_get_row/deps/p087_get_row.v` 编译通过。
+- 已补 `p087_get_row_proof_manual.v` 中 `proof_of_get_row_safety_wit_3` 的真实证明。
+
+当前阻塞点：
+- `goal_check.v` 仍失败，因为 `proof_manual.v` 还缺这些 theorem：
+  - `proof_of_get_row_safety_wit_13`
+  - `proof_of_get_row_entail_wit_1`
+  - `proof_of_get_row_entail_wit_2`
+  - `proof_of_get_row_entail_wit_3`
+  - `proof_of_get_row_entail_wit_4`
+  - `proof_of_get_row_entail_wit_5`
+  - `proof_of_get_row_entail_wit_6_1`
+  - `proof_of_get_row_entail_wit_6_2`
+  - `proof_of_get_row_entail_wit_7`
+  - `proof_of_get_row_entail_wit_8`
+  - `proof_of_get_row_entail_wit_9`
+  - `proof_of_get_row_return_wit_1`
+
+关键原因不是 contract/program mismatch，而是剩余 Rocq bridge proofs 还没补完；其中一部分是纯算术/状态桥接，另一部分是 `IntPtrArray2::full <-> missing_i`、`scan_state_87`、`prefix_state_87` 的空间/存在量词桥接。
+
+本轮改动文件：
+- [verify_20260626_19003918785_p087_get_row.c](/home/yangfp/CAV/DLC/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260626_19003918785_p087_get_row/verify_20260626_19003918785_p087_get_row.c)
+- [p087_get_row_proof_manual.v](/home/yangfp/CAV/DLC/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260626_19003918785_p087_get_row/p087_get_row_proof_manual.v)
+- [spec/87.v](/home/yangfp/CAV/DLC/CAV/QualifiedCProgramming/spec/87.v)
+- [case spec/87.v](/home/yangfp/CAV/DLC/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260626_19003918785_p087_get_row/spec/87.v)
+
+已验证通过的命令：
+- `symexec`
+- `coqc deps/p087_get_row.v`
+- `coqc p087_get_row_goal.v`
+- `coqc p087_get_row_proof_auto.v`
+- `coqc p087_get_row_proof_manual.v`
+
+未通过：
+- `coqc p087_get_row_goal_check.v`
+
+如果你要我继续，我下一步会直接把剩余 12 个 manual witness 分成两组补：
+1. 纯 arithmetic / prefix-state bridge：`safety_wit_13`, `entail_wit_{1,2,3,5,8,9}`, `return_wit_1`
+2. 空间桥接：`entail_wit_{4,6_1,6_2,7}`

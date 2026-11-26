@@ -1,0 +1,7 @@
+Final Result: Fail
+
+Blocker: `proof_of_sorted_list_sum_entail_wit_2` still does not close in this mirror. After regenerating the goal from the updated annotation, the remaining subgoal is still an entailment of the form `CharArray.full row_ptr ... |-- store_string cur ...`, and the available local facts do not relate `cur` to `row_ptr` strongly enough to discharge it.
+
+I wrote the case report to:
+- [issues.md](/home/yangfp/CAV/DLC/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260712_18553725673_p149_sorted_list_sum/logs/issues.md)
+- [metrics.md](/home/yangfp/CAV/DLC/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260712_18553725673_p149_sorted_list_sum/logs/metrics.md)

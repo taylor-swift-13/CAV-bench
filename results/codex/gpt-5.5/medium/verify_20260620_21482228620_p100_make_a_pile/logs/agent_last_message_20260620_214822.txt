@@ -1,0 +1,14 @@
+Implemented and verified the case in the active QCP mirror.
+
+Changed:
+- Added the loop invariant in `verify_20260620_21482228620_p100_make_a_pile.c`.
+- Proved all 5 manual witnesses in `p100_make_a_pile_proof_manual.v`.
+- Added `logs/issues.md` and `logs/metrics.md`.
+
+Final checks passed:
+- `symexec` reached EOF.
+- `coqc` passed for deps, goal, proof_auto, proof_manual, and goal_check.
+- Manual proof has no `Admitted` or extra `Axiom`.
+- Case-local `.tmp` and `.aux` cleanup completed; runner/tool-owned `logs/.tmp` was left untouched.
+
+Final Result: Success

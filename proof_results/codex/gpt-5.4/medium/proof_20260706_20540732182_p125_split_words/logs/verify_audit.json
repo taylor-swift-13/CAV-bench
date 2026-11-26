@@ -1,0 +1,576 @@
+{
+  "ok": false,
+  "workspace": "/home/yangfp/CAV/DLC/CAV-bench/output/proof_20260706_20540732182_p125_split_words",
+  "case": "proof_20260706_20540732182_p125_split_words",
+  "inputs": {
+    "input_c": "/home/yangfp/CAV/DLC/CAV-bench/annotated_input/humaneval/p125_split_words.c",
+    "input_v": "/home/yangfp/CAV/DLC/CAV-bench/annotated_input/humaneval/p125_split_words.v",
+    "annotated_c": "/home/yangfp/CAV/DLC/CAV-bench/annotated/proof_20260706_20540732182_p125_split_words.c"
+  },
+  "summary": {
+    "findings": 55,
+    "errors": 54,
+    "warnings": 1,
+    "groups": {
+      "import_review": 1,
+      "proof_bypass": 54
+    },
+    "categories": {
+      "forbidden_import": 1,
+      "proof_stub": 54
+    },
+    "ok": false
+  },
+  "findings": [
+    {
+      "case": "proof_20260706_20540732182_p125_split_words",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/DLC/CAV-bench/output/proof_20260706_20540732182_p125_split_words/coq/generated/p125_split_words_proof_manual.v",
+      "line": 26,
+      "snippet": "Proof. Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "proof_20260706_20540732182_p125_split_words",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/DLC/CAV-bench/output/proof_20260706_20540732182_p125_split_words/coq/generated/p125_split_words_proof_manual.v",
+      "line": 29,
+      "snippet": "Proof. Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "proof_20260706_20540732182_p125_split_words",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/DLC/CAV-bench/output/proof_20260706_20540732182_p125_split_words/coq/generated/p125_split_words_proof_manual.v",
+      "line": 32,
+      "snippet": "Proof. Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "proof_20260706_20540732182_p125_split_words",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/DLC/CAV-bench/output/proof_20260706_20540732182_p125_split_words/coq/generated/p125_split_words_proof_manual.v",
+      "line": 35,
+      "snippet": "Proof. Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "proof_20260706_20540732182_p125_split_words",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/DLC/CAV-bench/output/proof_20260706_20540732182_p125_split_words/coq/generated/p125_split_words_proof_manual.v",
+      "line": 38,
+      "snippet": "Proof. Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "proof_20260706_20540732182_p125_split_words",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/DLC/CAV-bench/output/proof_20260706_20540732182_p125_split_words/coq/generated/p125_split_words_proof_manual.v",
+      "line": 41,
+      "snippet": "Proof. Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "proof_20260706_20540732182_p125_split_words",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/DLC/CAV-bench/output/proof_20260706_20540732182_p125_split_words/coq/generated/p125_split_words_proof_manual.v",
+      "line": 44,
+      "snippet": "Proof. Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "proof_20260706_20540732182_p125_split_words",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/DLC/CAV-bench/output/proof_20260706_20540732182_p125_split_words/coq/generated/p125_split_words_proof_manual.v",
+      "line": 47,
+      "snippet": "Proof. Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "proof_20260706_20540732182_p125_split_words",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/DLC/CAV-bench/output/proof_20260706_20540732182_p125_split_words/coq/generated/p125_split_words_proof_manual.v",
+      "line": 50,
+      "snippet": "Proof. Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "proof_20260706_20540732182_p125_split_words",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/DLC/CAV-bench/output/proof_20260706_20540732182_p125_split_words/coq/generated/p125_split_words_proof_manual.v",
+      "line": 53,
+      "snippet": "Proof. Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "proof_20260706_20540732182_p125_split_words",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/DLC/CAV-bench/output/proof_20260706_20540732182_p125_split_words/coq/generated/p125_split_words_proof_manual.v",
+      "line": 56,
+      "snippet": "Proof. Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "proof_20260706_20540732182_p125_split_words",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/DLC/CAV-bench/output/proof_20260706_20540732182_p125_split_words/coq/generated/p125_split_words_proof_manual.v",
+      "line": 59,
+      "snippet": "Proof. Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "proof_20260706_20540732182_p125_split_words",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/DLC/CAV-bench/output/proof_20260706_20540732182_p125_split_words/coq/generated/p125_split_words_proof_manual.v",
+      "line": 62,
+      "snippet": "Proof. Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "proof_20260706_20540732182_p125_split_words",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/DLC/CAV-bench/output/proof_20260706_20540732182_p125_split_words/coq/generated/p125_split_words_proof_manual.v",
+      "line": 65,
+      "snippet": "Proof. Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "proof_20260706_20540732182_p125_split_words",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/DLC/CAV-bench/output/proof_20260706_20540732182_p125_split_words/coq/generated/p125_split_words_proof_manual.v",
+      "line": 68,
+      "snippet": "Proof. Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "proof_20260706_20540732182_p125_split_words",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/DLC/CAV-bench/output/proof_20260706_20540732182_p125_split_words/coq/generated/p125_split_words_proof_manual.v",
+      "line": 71,
+      "snippet": "Proof. Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "proof_20260706_20540732182_p125_split_words",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/DLC/CAV-bench/output/proof_20260706_20540732182_p125_split_words/coq/generated/p125_split_words_proof_manual.v",
+      "line": 74,
+      "snippet": "Proof. Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "proof_20260706_20540732182_p125_split_words",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/DLC/CAV-bench/output/proof_20260706_20540732182_p125_split_words/coq/generated/p125_split_words_proof_manual.v",
+      "line": 77,
+      "snippet": "Proof. Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "proof_20260706_20540732182_p125_split_words",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/DLC/CAV-bench/output/proof_20260706_20540732182_p125_split_words/coq/generated/p125_split_words_proof_manual.v",
+      "line": 80,
+      "snippet": "Proof. Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "proof_20260706_20540732182_p125_split_words",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/DLC/CAV-bench/output/proof_20260706_20540732182_p125_split_words/coq/generated/p125_split_words_proof_manual.v",
+      "line": 83,
+      "snippet": "Proof. Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "proof_20260706_20540732182_p125_split_words",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/DLC/CAV-bench/output/proof_20260706_20540732182_p125_split_words/coq/generated/p125_split_words_proof_manual.v",
+      "line": 86,
+      "snippet": "Proof. Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "proof_20260706_20540732182_p125_split_words",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/DLC/CAV-bench/output/proof_20260706_20540732182_p125_split_words/coq/generated/p125_split_words_proof_manual.v",
+      "line": 89,
+      "snippet": "Proof. Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "proof_20260706_20540732182_p125_split_words",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/DLC/CAV-bench/output/proof_20260706_20540732182_p125_split_words/coq/generated/p125_split_words_proof_manual.v",
+      "line": 92,
+      "snippet": "Proof. Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "proof_20260706_20540732182_p125_split_words",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/DLC/CAV-bench/output/proof_20260706_20540732182_p125_split_words/coq/generated/p125_split_words_proof_manual.v",
+      "line": 95,
+      "snippet": "Proof. Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "proof_20260706_20540732182_p125_split_words",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/DLC/CAV-bench/output/proof_20260706_20540732182_p125_split_words/coq/generated/p125_split_words_proof_manual.v",
+      "line": 98,
+      "snippet": "Proof. Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "proof_20260706_20540732182_p125_split_words",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/DLC/CAV-bench/output/proof_20260706_20540732182_p125_split_words/coq/generated/p125_split_words_proof_manual.v",
+      "line": 101,
+      "snippet": "Proof. Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "proof_20260706_20540732182_p125_split_words",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/DLC/CAV-bench/output/proof_20260706_20540732182_p125_split_words/coq/generated/p125_split_words_proof_manual.v",
+      "line": 104,
+      "snippet": "Proof. Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "proof_20260706_20540732182_p125_split_words",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/DLC/CAV-bench/output/proof_20260706_20540732182_p125_split_words/coq/generated/p125_split_words_proof_manual.v",
+      "line": 107,
+      "snippet": "Proof. Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "proof_20260706_20540732182_p125_split_words",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/DLC/CAV-bench/output/proof_20260706_20540732182_p125_split_words/coq/generated/p125_split_words_proof_manual.v",
+      "line": 110,
+      "snippet": "Proof. Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "proof_20260706_20540732182_p125_split_words",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/DLC/CAV-bench/output/proof_20260706_20540732182_p125_split_words/coq/generated/p125_split_words_proof_manual.v",
+      "line": 113,
+      "snippet": "Proof. Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "proof_20260706_20540732182_p125_split_words",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/DLC/CAV-bench/output/proof_20260706_20540732182_p125_split_words/coq/generated/p125_split_words_proof_manual.v",
+      "line": 116,
+      "snippet": "Proof. Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "proof_20260706_20540732182_p125_split_words",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/DLC/CAV-bench/output/proof_20260706_20540732182_p125_split_words/coq/generated/p125_split_words_proof_manual.v",
+      "line": 119,
+      "snippet": "Proof. Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "proof_20260706_20540732182_p125_split_words",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/DLC/CAV-bench/output/proof_20260706_20540732182_p125_split_words/coq/generated/p125_split_words_proof_manual.v",
+      "line": 122,
+      "snippet": "Proof. Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "proof_20260706_20540732182_p125_split_words",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/DLC/CAV-bench/output/proof_20260706_20540732182_p125_split_words/coq/generated/p125_split_words_proof_manual.v",
+      "line": 125,
+      "snippet": "Proof. Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "proof_20260706_20540732182_p125_split_words",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/DLC/CAV-bench/output/proof_20260706_20540732182_p125_split_words/coq/generated/p125_split_words_proof_manual.v",
+      "line": 128,
+      "snippet": "Proof. Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "proof_20260706_20540732182_p125_split_words",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/DLC/CAV-bench/output/proof_20260706_20540732182_p125_split_words/coq/generated/p125_split_words_proof_manual.v",
+      "line": 131,
+      "snippet": "Proof. Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "proof_20260706_20540732182_p125_split_words",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/DLC/CAV-bench/output/proof_20260706_20540732182_p125_split_words/coq/generated/p125_split_words_proof_manual.v",
+      "line": 134,
+      "snippet": "Proof. Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "proof_20260706_20540732182_p125_split_words",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/DLC/CAV-bench/output/proof_20260706_20540732182_p125_split_words/coq/generated/p125_split_words_proof_manual.v",
+      "line": 137,
+      "snippet": "Proof. Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "proof_20260706_20540732182_p125_split_words",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/DLC/CAV-bench/output/proof_20260706_20540732182_p125_split_words/coq/generated/p125_split_words_proof_manual.v",
+      "line": 140,
+      "snippet": "Proof. Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "proof_20260706_20540732182_p125_split_words",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/DLC/CAV-bench/output/proof_20260706_20540732182_p125_split_words/coq/generated/p125_split_words_proof_manual.v",
+      "line": 143,
+      "snippet": "Proof. Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "proof_20260706_20540732182_p125_split_words",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/DLC/CAV-bench/output/proof_20260706_20540732182_p125_split_words/coq/generated/p125_split_words_proof_manual.v",
+      "line": 146,
+      "snippet": "Proof. Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "proof_20260706_20540732182_p125_split_words",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/DLC/CAV-bench/output/proof_20260706_20540732182_p125_split_words/coq/generated/p125_split_words_proof_manual.v",
+      "line": 149,
+      "snippet": "Proof. Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "proof_20260706_20540732182_p125_split_words",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/DLC/CAV-bench/output/proof_20260706_20540732182_p125_split_words/coq/generated/p125_split_words_proof_manual.v",
+      "line": 152,
+      "snippet": "Proof. Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "proof_20260706_20540732182_p125_split_words",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/DLC/CAV-bench/output/proof_20260706_20540732182_p125_split_words/coq/generated/p125_split_words_proof_manual.v",
+      "line": 155,
+      "snippet": "Proof. Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "proof_20260706_20540732182_p125_split_words",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/DLC/CAV-bench/output/proof_20260706_20540732182_p125_split_words/coq/generated/p125_split_words_proof_manual.v",
+      "line": 158,
+      "snippet": "Proof. Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "proof_20260706_20540732182_p125_split_words",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/DLC/CAV-bench/output/proof_20260706_20540732182_p125_split_words/coq/generated/p125_split_words_proof_manual.v",
+      "line": 161,
+      "snippet": "Proof. Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "proof_20260706_20540732182_p125_split_words",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/DLC/CAV-bench/output/proof_20260706_20540732182_p125_split_words/coq/generated/p125_split_words_proof_manual.v",
+      "line": 164,
+      "snippet": "Proof. Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "proof_20260706_20540732182_p125_split_words",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/DLC/CAV-bench/output/proof_20260706_20540732182_p125_split_words/coq/generated/p125_split_words_proof_manual.v",
+      "line": 167,
+      "snippet": "Proof. Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "proof_20260706_20540732182_p125_split_words",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/DLC/CAV-bench/output/proof_20260706_20540732182_p125_split_words/coq/generated/p125_split_words_proof_manual.v",
+      "line": 170,
+      "snippet": "Proof. Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "proof_20260706_20540732182_p125_split_words",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/DLC/CAV-bench/output/proof_20260706_20540732182_p125_split_words/coq/generated/p125_split_words_proof_manual.v",
+      "line": 173,
+      "snippet": "Proof. Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "proof_20260706_20540732182_p125_split_words",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/DLC/CAV-bench/output/proof_20260706_20540732182_p125_split_words/coq/generated/p125_split_words_proof_manual.v",
+      "line": 176,
+      "snippet": "Proof. Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "proof_20260706_20540732182_p125_split_words",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/DLC/CAV-bench/output/proof_20260706_20540732182_p125_split_words/coq/generated/p125_split_words_proof_manual.v",
+      "line": 179,
+      "snippet": "Proof. Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "proof_20260706_20540732182_p125_split_words",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/DLC/CAV-bench/output/proof_20260706_20540732182_p125_split_words/coq/generated/p125_split_words_proof_manual.v",
+      "line": 182,
+      "snippet": "Proof. Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "proof_20260706_20540732182_p125_split_words",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/DLC/CAV-bench/output/proof_20260706_20540732182_p125_split_words/coq/generated/p125_split_words_proof_manual.v",
+      "line": 185,
+      "snippet": "Proof. Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "proof_20260706_20540732182_p125_split_words",
+      "group": "import_review",
+      "category": "forbidden_import",
+      "severity": "warning",
+      "file": "/home/yangfp/CAV/DLC/CAV-bench/output/proof_20260706_20540732182_p125_split_words/coq/generated/p125_split_words_proof_manual.v",
+      "line": 22,
+      "snippet": "Require Import coins_125.",
+      "message": "Import `coins_125` is outside the known QCP/Coq library set; confirm it is not used to smuggle in an assumption."
+    }
+  ]
+}

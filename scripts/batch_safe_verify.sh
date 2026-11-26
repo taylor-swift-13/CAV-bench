@@ -578,11 +578,12 @@ run_one_problem_safe() {
   start="$(date +%s)"
   safe_label="${label//[^A-Za-z0-9_]/_}"
   echo "[$(date '+%F %T %z')] START config=$label problem=$name attempt=$attempt"
-  set +e
-  BATCH_LOG_SUFFIX="batch_safe_${safe_label}_${name}_$(date +%Y%m%d_%H%M%S)" \
-    start_batch "$config" "$name"
-  rc=$?
-  set -e
+  if BATCH_LOG_SUFFIX="batch_safe_${safe_label}_${name}_$(date +%Y%m%d_%H%M%S)" \
+    start_batch "$config" "$name"; then
+    rc=0
+  else
+    rc=$?
+  fi
   end="$(date +%s)"
   elapsed=$((end - start))
 

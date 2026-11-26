@@ -1,0 +1,44 @@
+2026-06-29T03:26:46.917934Z ERROR codex_core::tools::router: error=Full-history forked agents inherit the parent agent type, model, and reasoning effort; omit agent_type, model, and reasoning_effort, or spawn without a full-history fork.
+2026-06-29T03:26:55.066179Z ERROR codex_core::tools::router: error=collab spawn failed: no thread with id: 019f1168-6515-7ce2-802f-01f45417e22f
+2026-06-29T03:34:03.413296Z ERROR codex_core::tools::router: error=apply_patch verification failed: Failed to find expected lines in /home/yangfp/CAV/DLC/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260629_11244127205_p095_check_dict_case/p095_check_dict_case_proof_manual.v:
+Lemma proof_of_check_dict_case_safety_wit_31_split_goal_1 : check_dict_case_safety_wit_31_split_goal_1.
+Proof. Abort.
+
+Lemma proof_of_check_dict_case_safety_wit_31_split_goal_2 : check_dict_case_safety_wit_31_split_goal_2.
+Proof. Abort.
+
+Lemma proof_of_check_dict_case_safety_wit_31 : check_dict_case_safety_wit_31.
+Proof. Admitted. 
+
+Lemma proof_of_check_dict_case_safety_wit_32_split_goal_1 : check_dict_case_safety_wit_32_split_goal_1.
+Proof. Abort.
+
+Lemma proof_of_check_dict_case_safety_wit_32_split_goal_2 : check_dict_case_safety_wit_32_split_goal_2.
+Proof. Abort.
+
+Lemma proof_of_check_dict_case_safety_wit_32 : check_dict_case_safety_wit_32.
+Proof. Admitted. 
+
+Lemma proof_of_check_dict_case_safety_wit_36_split_goal_1 : check_dict_case_safety_wit_36_split_goal_1.
+Proof. Abort.
+
+Lemma proof_of_check_dict_case_safety_wit_36_split_goal_2 : check_dict_case_safety_wit_36_split_goal_2.
+Proof. Abort.
+
+Lemma proof_of_check_dict_case_safety_wit_36 : check_dict_case_safety_wit_36.
+Proof. Admitted. 
+
+Lemma proof_of_check_dict_case_entail_wit_1_split_goal_1 : check_dict_case_entail_wit_1_split_goal_1.
+Proof. Abort.
+
+Lemma proof_of_check_dict_case_entail_wit_1 : check_dict_case_entail_wit_1.
+Proof.
+  Proof. Admitted. 
+
+Lemma proof_of_check_dict_case_entail_wit_2_split_goal_spatial : check_dict_case_entail_wit_2_split_goal_spatial.
+Proof. Abort.
+
+Lemma proof_of_check_dict_case_entail_wit_2 : check_dict_case_entail_wit_2.
+Proof.
+2026-06-29T03:38:31.343516Z ERROR codex_core::tools::router: error=write_stdin failed: stdin is closed for this session; rerun exec_command with tty=true to keep stdin open
+2026-06-29T03:41:32.654057Z ERROR codex_core::tools::router: error=write_stdin failed: stdin is closed for this session; rerun exec_command with tty=true to keep stdin open

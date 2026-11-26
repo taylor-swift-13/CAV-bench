@@ -1,0 +1,31 @@
+# Verify Metrics
+
+- Stage: `verify`
+- Status: `Fail`
+- Attempts: `1`
+- Last agent exit code: `1`
+- Start time: `2026-07-21 02:01:17 +0800`
+- End time: `2026-07-21 02:44:27 +0800`
+- Wall-clock time (seconds): `2589.63`
+- Agent: `opencode`
+- Model: `glm-5.2`
+- Reasoning effort: `api`
+- Input C: `/home/yangfp/CAV/main/CAV-bench/input/humaneval/p132_is_nested.c`
+- Input V: `/home/yangfp/CAV/main/CAV-bench/input/humaneval/p132_is_nested.v`
+- Annotated C snapshot: `/home/yangfp/CAV/main/CAV-bench/results/opencode/glm-5.2/api/verify_20260721_02011726907_p132_is_nested/annotated/verify_20260721_02011726907_p132_is_nested.c`
+- Annotated C global cleanup: `deleted /home/yangfp/CAV/main/CAV-bench/annotated/verify_20260721_02011726907_p132_is_nested.c`
+- Prompt file: `/home/yangfp/CAV/main/CAV-bench/results/opencode/glm-5.2/api/verify_20260721_02011726907_p132_is_nested/logs/agent_prompt_20260721_020117.txt`
+- Agent stdout: `/home/yangfp/CAV/main/CAV-bench/results/opencode/glm-5.2/api/verify_20260721_02011726907_p132_is_nested/logs/agent_stdout_20260721_020117.jsonl`
+- Agent stdout timeline: `/home/yangfp/CAV/main/CAV-bench/results/opencode/glm-5.2/api/verify_20260721_02011726907_p132_is_nested/logs/agent_stdout_20260721_020117.jsonl.timeline.tsv`
+- Agent stderr: `/home/yangfp/CAV/main/CAV-bench/results/opencode/glm-5.2/api/verify_20260721_02011726907_p132_is_nested/logs/agent_stderr_20260721_020117.log`
+- Agent last message: `/home/yangfp/CAV/main/CAV-bench/results/opencode/glm-5.2/api/verify_20260721_02011726907_p132_is_nested/logs/agent_last_message_20260721_020117.txt`
+- Agent CLI input_tokens: `27758649`
+- Agent CLI output_tokens: `197505`
+- Agent CLI total_tokens: `27956154`
+- Agent CLI reasoning_output_tokens: `0`
+- Agent CLI uncached_input_tokens: `289081`
+- Agent CLI cached_input_tokens: `27469568`
+- Agent CLI cache_creation_input_tokens: `0`
+- Agent CLI opencode_usage_events: `151`
+- Experience updates: none
+Final Result: Fail

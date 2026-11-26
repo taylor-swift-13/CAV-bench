@@ -1,0 +1,13 @@
+2026-06-28T20:35:01.039468Z ERROR codex_core::tools::router: error=apply_patch verification failed: Failed to find expected lines in /home/yangfp/CAV/DLC/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260629_04095926536_p095_check_dict_case/logs/issues.md:
+- Initial symexec failure:
+  - location: `QCP_examples/CAV/verify_20260629_04095926536_p095_check_dict_case/verify_20260629_04095926536_p095_check_dict_case.c:52:8`
+  - message: `Cannot derive the precondition of Memory Read.`
+- Annotation updates applied:
+  - outer loop invariant strengthened with `scan_state_z(rows, k, 0, islower, isupper)` and `rows_well_formed_z`
+  - inner loop invariant strengthened with `scan_state_z(rows, k, i, islower, isupper)`
+  - branch assertions added for `invalid_char_seen_z` and `mixed_case_seen_z`
+  - success-path assertion added for `rows_have_uniform_case_z(rows)`
+- Current proof burden:
+  - `return_wit_1` still needs a real proof of `problem_95_spec_z(rows, 1)`
+  - `entail_wit_8/9/10` and `partial_solve` witnesses still need manual discharge
+  - generated `proof_manual.v` is still placeholder-only

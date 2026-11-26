@@ -1,0 +1,8 @@
+2026-06-16T12:36:18.410960Z ERROR codex_core::tools::router: error=apply_patch verification failed: Failed to find expected lines in /home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260616_20081422949_p067_fruit_distribution/p067_fruit_distribution_proof_manual.v:
+      - apply Z.leb_gt in Hcur_nonneg.
+        lia. }
+    destruct H12 as [_ Hout].
+    unfold fruit_output in Hout.
+    rewrite Hf1, Hf2 in Hout.
+    lia.
+  - dump_pre_spatial.

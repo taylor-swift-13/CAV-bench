@@ -1,0 +1,12 @@
+{
+  "status": "audit_check_failed",
+  "name": "p057_monotonic",
+  "workspaces": [
+    "/home/yangfp/CAV/2.0.4/CAV-bench/pipeline_results/codex/gpt-5.4/medium/contract_20260716_191538c_p057_monotonic",
+    "/home/yangfp/CAV/2.0.4/CAV-bench/pipeline_results/codex/gpt-5.4/medium/eval_20260716_191538e_p057_monotonic",
+    "/home/yangfp/CAV/2.0.4/CAV-bench/pipeline_results/codex/gpt-5.4/medium/verify_20260716_191538v_p057_monotonic"
+  ],
+  "generated_input": "/home/yangfp/CAV/2.0.4/CAV-bench/mid/humaneval/p057_monotonic.c",
+  "generated_input_dir": "/home/yangfp/CAV/2.0.4/CAV-bench/mid/humaneval",
+  "generated_input_cleanup": "deleted /home/yangfp/CAV/2.0.4/CAV-bench/mid/humaneval/p057_monotonic.c"
+}

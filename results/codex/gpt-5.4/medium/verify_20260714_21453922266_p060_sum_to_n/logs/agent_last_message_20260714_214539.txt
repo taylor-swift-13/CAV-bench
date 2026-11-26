@@ -1,0 +1,5 @@
+Implemented the manual proof in [p060_sum_to_n_proof_manual.v](/home/yangfp/CAV/2.0.4/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260714_21453922266_p060_sum_to_n/p060_sum_to_n_proof_manual.v). I kept the contract and C program unchanged, ran symexec once to generate the target artifacts, then completed the only manual obligation by proving the quotient-based arithmetic spec and discharging the entailment wrapper.
+
+Verification passed with the runner’s required sequence: `symexec`, then `deps`, `goal`, `proof_auto`, `proof_manual`, and `goal_check` via the exact provided `coqc` commands. Audit notes were written to [issues.md](/home/yangfp/CAV/2.0.4/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260714_21453922266_p060_sum_to_n/logs/issues.md) and [metrics.md](/home/yangfp/CAV/2.0.4/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260714_21453922266_p060_sum_to_n/logs/metrics.md).
+
+Final Result: Success

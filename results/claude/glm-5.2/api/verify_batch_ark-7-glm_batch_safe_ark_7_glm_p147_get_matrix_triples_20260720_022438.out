@@ -1,0 +1,4 @@
+[ark-7-glm] START p147_get_matrix_triples ts=20260720_022438558
+[ark-7-glm] RUN_DONE p147_get_matrix_triples rc=1 workspace=output/verify_20260720_022438558_p147_get_matrix_triples
+[ark-7-glm] COPIED p147_get_matrix_triples -> /home/yangfp/CAV/2.0.3/CAV-bench/results/claude/glm-5.2/api/verify_20260720_022438558_p147_get_matrix_triples
+[ark-7-glm] DONE p147_get_matrix_triples rc=1 workspace=output/verify_20260720_022438558_p147_get_matrix_triples

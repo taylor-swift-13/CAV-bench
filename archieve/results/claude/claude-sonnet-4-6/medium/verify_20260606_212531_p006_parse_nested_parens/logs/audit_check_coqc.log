@@ -1,0 +1,94 @@
+removed generated non-v entry: /home/yangfp/CAV/C/CAV/output/verify_20260606_212531_p006_parse_nested_parens/coq/generated/.p006_parse_nested_parens_goal.aux -> /home/yangfp/CAV/C/CAV/output/verify_20260606_212531_p006_parse_nested_parens/coq/generated/.p006_parse_nested_parens_goal.aux
+
+removed generated non-v entry: /home/yangfp/CAV/C/CAV/output/verify_20260606_212531_p006_parse_nested_parens/coq/generated/p006_parse_nested_parens_goal.glob -> /home/yangfp/CAV/C/CAV/output/verify_20260606_212531_p006_parse_nested_parens/coq/generated/p006_parse_nested_parens_goal.glob
+
+removed generated non-v entry: /home/yangfp/CAV/C/CAV/output/verify_20260606_212531_p006_parse_nested_parens/coq/generated/p006_parse_nested_parens_goal.vo -> /home/yangfp/CAV/C/CAV/output/verify_20260606_212531_p006_parse_nested_parens/coq/generated/p006_parse_nested_parens_goal.vo
+
+removed generated non-v entry: /home/yangfp/CAV/C/CAV/output/verify_20260606_212531_p006_parse_nested_parens/coq/generated/.p006_parse_nested_parens_proof_auto.aux -> /home/yangfp/CAV/C/CAV/output/verify_20260606_212531_p006_parse_nested_parens/coq/generated/.p006_parse_nested_parens_proof_auto.aux
+
+removed generated non-v entry: /home/yangfp/CAV/C/CAV/output/verify_20260606_212531_p006_parse_nested_parens/coq/generated/p006_parse_nested_parens_proof_auto.glob -> /home/yangfp/CAV/C/CAV/output/verify_20260606_212531_p006_parse_nested_parens/coq/generated/p006_parse_nested_parens_proof_auto.glob
+
+removed generated non-v entry: /home/yangfp/CAV/C/CAV/output/verify_20260606_212531_p006_parse_nested_parens/coq/generated/p006_parse_nested_parens_goal.vos -> /home/yangfp/CAV/C/CAV/output/verify_20260606_212531_p006_parse_nested_parens/coq/generated/p006_parse_nested_parens_goal.vos
+
+removed generated non-v entry: /home/yangfp/CAV/C/CAV/output/verify_20260606_212531_p006_parse_nested_parens/coq/generated/p006_parse_nested_parens_goal.vok -> /home/yangfp/CAV/C/CAV/output/verify_20260606_212531_p006_parse_nested_parens/coq/generated/p006_parse_nested_parens_goal.vok
+
+removed generated non-v entry: /home/yangfp/CAV/C/CAV/output/verify_20260606_212531_p006_parse_nested_parens/coq/generated/p006_parse_nested_parens_proof_auto.vo -> /home/yangfp/CAV/C/CAV/output/verify_20260606_212531_p006_parse_nested_parens/coq/generated/p006_parse_nested_parens_proof_auto.vo
+
+removed generated non-v entry: /home/yangfp/CAV/C/CAV/output/verify_20260606_212531_p006_parse_nested_parens/coq/generated/p006_parse_nested_parens_proof_auto.vos -> /home/yangfp/CAV/C/CAV/output/verify_20260606_212531_p006_parse_nested_parens/coq/generated/p006_parse_nested_parens_proof_auto.vos
+
+removed generated non-v entry: /home/yangfp/CAV/C/CAV/output/verify_20260606_212531_p006_parse_nested_parens/coq/generated/p006_parse_nested_parens_proof_auto.vok -> /home/yangfp/CAV/C/CAV/output/verify_20260606_212531_p006_parse_nested_parens/coq/generated/p006_parse_nested_parens_proof_auto.vok
+
+removed generated non-v entry: /home/yangfp/CAV/C/CAV/output/verify_20260606_212531_p006_parse_nested_parens/coq/generated/p006_parse_nested_parens_proof_manual.glob -> /home/yangfp/CAV/C/CAV/output/verify_20260606_212531_p006_parse_nested_parens/coq/generated/p006_parse_nested_parens_proof_manual.glob
+
+removed generated non-v entry: /home/yangfp/CAV/C/CAV/output/verify_20260606_212531_p006_parse_nested_parens/coq/generated/.p006_parse_nested_parens_proof_manual.aux -> /home/yangfp/CAV/C/CAV/output/verify_20260606_212531_p006_parse_nested_parens/coq/generated/.p006_parse_nested_parens_proof_manual.aux
+
+staged strategy dep: /home/yangfp/CAV/C/CAV/output/verify_20260606_212531_p006_parse_nested_parens/coq/deps/array_shape_strategy_goal.v
+
+staged strategy dep: /home/yangfp/CAV/C/CAV/output/verify_20260606_212531_p006_parse_nested_parens/coq/deps/array_shape_strategy_proof.v
+
+staged strategy dep: /home/yangfp/CAV/C/CAV/output/verify_20260606_212531_p006_parse_nested_parens/coq/deps/int_array_strategy_goal.v
+
+staged strategy dep: /home/yangfp/CAV/C/CAV/output/verify_20260606_212531_p006_parse_nested_parens/coq/deps/int_array_strategy_proof.v
+
+staged strategy dep: /home/yangfp/CAV/C/CAV/output/verify_20260606_212531_p006_parse_nested_parens/coq/deps/uint_array_strategy_goal.v
+
+staged strategy dep: /home/yangfp/CAV/C/CAV/output/verify_20260606_212531_p006_parse_nested_parens/coq/deps/uint_array_strategy_proof.v
+
+staged strategy dep: /home/yangfp/CAV/C/CAV/output/verify_20260606_212531_p006_parse_nested_parens/coq/deps/undef_uint_array_strategy_goal.v
+
+staged strategy dep: /home/yangfp/CAV/C/CAV/output/verify_20260606_212531_p006_parse_nested_parens/coq/deps/undef_uint_array_strategy_proof.v
+
+$ coqc /home/yangfp/CAV/C/CAV/output/verify_20260606_212531_p006_parse_nested_parens/coq/deps/array_shape_strategy_goal.v
+rc=0
+
+
+$ coqc /home/yangfp/CAV/C/CAV/output/verify_20260606_212531_p006_parse_nested_parens/coq/deps/int_array_strategy_goal.v
+rc=0
+
+
+$ coqc /home/yangfp/CAV/C/CAV/output/verify_20260606_212531_p006_parse_nested_parens/coq/deps/uint_array_strategy_goal.v
+rc=0
+
+
+$ coqc /home/yangfp/CAV/C/CAV/output/verify_20260606_212531_p006_parse_nested_parens/coq/deps/undef_uint_array_strategy_goal.v
+rc=0
+
+
+$ coqc /home/yangfp/CAV/C/CAV/output/verify_20260606_212531_p006_parse_nested_parens/coq/deps/array_shape_strategy_proof.v
+rc=0
+
+
+$ coqc /home/yangfp/CAV/C/CAV/output/verify_20260606_212531_p006_parse_nested_parens/coq/deps/int_array_strategy_proof.v
+rc=0
+
+
+$ coqc /home/yangfp/CAV/C/CAV/output/verify_20260606_212531_p006_parse_nested_parens/coq/deps/uint_array_strategy_proof.v
+rc=0
+
+
+$ coqc /home/yangfp/CAV/C/CAV/output/verify_20260606_212531_p006_parse_nested_parens/coq/deps/undef_uint_array_strategy_proof.v
+rc=0
+
+
+$ coqc /home/yangfp/CAV/C/CAV/output/verify_20260606_212531_p006_parse_nested_parens/original/p006_parse_nested_parens.v
+rc=0
+
+
+$ coqc /home/yangfp/CAV/C/CAV/output/verify_20260606_212531_p006_parse_nested_parens/original/string_bridge.v
+rc=0
+
+
+$ coqc /home/yangfp/CAV/C/CAV/output/verify_20260606_212531_p006_parse_nested_parens/coq/generated/p006_parse_nested_parens_goal.v
+rc=0
+
+
+$ coqc /home/yangfp/CAV/C/CAV/output/verify_20260606_212531_p006_parse_nested_parens/coq/generated/p006_parse_nested_parens_proof_auto.v
+rc=0
+
+
+$ coqc /home/yangfp/CAV/C/CAV/output/verify_20260606_212531_p006_parse_nested_parens/coq/generated/p006_parse_nested_parens_proof_manual.v
+rc=1
+File "/home/yangfp/CAV/C/CAV/output/verify_20260606_212531_p006_parse_nested_parens/coq/generated/p006_parse_nested_parens_proof_manual.v", line 160, characters 2-3:
+Error: [Focus] Wrong bullet -: Current bullet - is not finished.
+
+

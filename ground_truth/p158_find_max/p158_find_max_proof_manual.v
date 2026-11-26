@@ -35,6 +35,9 @@ Local Open Scope sac.
 
 
 
+
+Require Import gt_qcp210_heap_compat.
+
 Lemma rows_well_formed_158_row : forall rows n k,
   rows_well_formed_158 rows n ->
   0 <= k < n ->
@@ -508,14 +511,14 @@ Proof.
   pose proof (PtrArray.missing_i_merge_to_full
     x i n (Znth i row_ptrs 0) row_ptrs Hi) as Hptr_merge.
   unfold StorePtrAsElement.storeA in Hptr_merge.
-  rewrite <- sizeof_ptr in Hptr_merge.
-  sep_apply Hptr_merge.
+  try rewrite <- sizeof_ptr in Hptr_merge.
+  try (change Arch32.ptr_size_Z with ptr_size_Z in *); try rewrite sizeof_ptr in *; cbv [ptr_size_Z Arch32.ptr_size_Z Arch32.ptr_size] in *; sep_apply Hptr_merge.
   rewrite replace_Znth_Znth by lia.
   pose proof (PtrArray.full_split_to_missing_i x j n row_ptrs 0 Hj)
     as Hptr_split.
   unfold StorePtrAsElement.storeA in Hptr_split.
-  rewrite <- sizeof_ptr in Hptr_split.
-  sep_apply Hptr_split.
+  try rewrite <- sizeof_ptr in Hptr_split.
+  try (change Arch32.ptr_size_Z with ptr_size_Z in *); try rewrite sizeof_ptr in *; cbv [ptr_size_Z Arch32.ptr_size_Z Arch32.ptr_size] in *; sep_apply Hptr_split.
   sep_apply (row_blocks_missing_i_split_other_158 i j row_ptrs rows Hlen
     ltac:(lia) ltac:(lia) Hneq).
   Exists (Znth j row_ptrs 0).
@@ -644,8 +647,8 @@ Proof.
   pose proof (PtrArray.missing_i_merge_to_full
     x j n (Znth j row_ptrs 0) row_ptrs Hj) as Hptr_merge.
   unfold StorePtrAsElement.storeA in Hptr_merge.
-  rewrite <- sizeof_ptr in Hptr_merge.
-  sep_apply Hptr_merge.
+  try rewrite <- sizeof_ptr in Hptr_merge.
+  try (change Arch32.ptr_size_Z with ptr_size_Z in *); try rewrite sizeof_ptr in *; cbv [ptr_size_Z Arch32.ptr_size_Z Arch32.ptr_size] in *; sep_apply Hptr_merge.
   rewrite replace_Znth_Znth by lia.
   sep_apply (row_blocks_except_two_merge_missing_i_158
     i j row_ptrs rows Hlen ltac:(lia) ltac:(lia) Hneq).
@@ -703,12 +706,12 @@ Proof.
   pose proof (CharPtrArray2.missing_i_merge_to_full
     x i n row_i rows (Znth i rows nil)) as Hmerge.
   unfold StorePtrAsElement.storeA in Hmerge.
-  rewrite <- sizeof_ptr in Hmerge.
+  try rewrite <- sizeof_ptr in Hmerge.
   change (CharPtrArray2.ElemArray.full row_i
     (Zlength (Znth i rows nil)) (Znth i rows nil))
     with (CharArray.full row_i (Zlength (Znth i rows nil))
       (Znth i rows nil)) in Hmerge.
-  sep_apply Hmerge; try lia.
+  try (change Arch32.ptr_size_Z with ptr_size_Z in *); try rewrite sizeof_ptr in *; cbv [ptr_size_Z Arch32.ptr_size_Z Arch32.ptr_size] in *; sep_apply Hmerge; try lia.
   rewrite replace_Znth_Znth; try lia.
   entailer!.
 Qed.
@@ -1613,7 +1616,7 @@ Proof.
   exact Hunique_final.
 Qed.
 
-Lemma proof_of_find_max_entail_wit_15_1 : find_max_entail_wit_15_1.
+Lemma proof_of_find_max_entail_wit_15_5 : find_max_entail_wit_15_5.
 Proof.
   pre_process_default.
   - assert (Hj_len : j = string_lib.string_length (row_payload_z_158 (Znth i rows nil))).
@@ -1644,7 +1647,7 @@ Proof.
   all: try lia; try entailer!.
 Qed.
 
-Lemma proof_of_find_max_entail_wit_15_2 : find_max_entail_wit_15_2.
+Lemma proof_of_find_max_entail_wit_15_4 : find_max_entail_wit_15_4.
 Proof.
   pre_process_default.
   assert (Hj_len : j = string_lib.string_length (row_payload_z_158 (Znth i rows nil))).
@@ -1694,9 +1697,10 @@ Proof.
       words_pre words_size_pre i row_ptr best_idx best_ptr rows
       PreH17 ltac:(lia) ltac:(lia) ltac:(lia)).
   entailer!.
+  all: try congruence.
 Qed.
 
-Lemma proof_of_find_max_entail_wit_15_4 : find_max_entail_wit_15_4.
+Lemma proof_of_find_max_entail_wit_15_2 : find_max_entail_wit_15_2.
 Proof.
   right.
   pre_process_default.
@@ -1723,9 +1727,10 @@ Proof.
       words_pre words_size_pre i row_ptr best_idx best_ptr rows
       PreH17 ltac:(lia) ltac:(lia) ltac:(lia)).
   entailer!.
+  all: try congruence.
 Qed.
 
-Lemma proof_of_find_max_entail_wit_15_5 : find_max_entail_wit_15_5.
+Lemma proof_of_find_max_entail_wit_15_1 : find_max_entail_wit_15_1.
 Proof.
   pre_process_default.
   assert (Hj_len : j = string_lib.string_length (row_payload_z_158 (Znth i rows nil))).

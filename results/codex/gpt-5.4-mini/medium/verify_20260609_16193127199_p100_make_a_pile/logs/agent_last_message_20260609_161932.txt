@@ -1,0 +1,18 @@
+Blocked on the manual proof, not on the C annotation.
+
+What changed:
+- I updated the annotation in [verify_20260609_16193127199_p100_make_a_pile.c](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260609_16193127199_p100_make_a_pile/verify_20260609_16193127199_p100_make_a_pile.c) to add the loop invariant and post-loop assertion needed for symexec.
+- Symexec now completes and generates fresh `p100_make_a_pile_goal.v`, `p100_make_a_pile_proof_auto.v`, and `p100_make_a_pile_goal_check.v`.
+- I started [p100_make_a_pile_proof_manual.v](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260609_16193127199_p100_make_a_pile/p100_make_a_pile_proof_manual.v) with the first missing witness lemma.
+
+Current blocker:
+- `coqc` fails on [p100_make_a_pile_proof_manual.v](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260609_16193127199_p100_make_a_pile/p100_make_a_pile_proof_manual.v) with:
+  - `Attempt to save an incomplete proof`
+- The proof attempt for `proof_of_p100_make_a_pile_safety_wit_2` is still incomplete, so the audit does not reach a clean pass.
+
+Audit status:
+- `symexec`: passed
+- `coqc` on deps / goal / proof_auto: passed
+- `coqc` on proof_manual: failed
+
+I have not marked this as a contract mismatch. The next step is to finish the witness proof(s) in `p100_make_a_pile_proof_manual.v`, starting with `proof_of_p100_make_a_pile_safety_wit_2`, then rerun the audit.

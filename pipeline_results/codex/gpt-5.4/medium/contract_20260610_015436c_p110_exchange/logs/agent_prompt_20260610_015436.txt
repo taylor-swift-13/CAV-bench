@@ -1,0 +1,8 @@
+Follow this skill as the complete workflow: /home/yangfp/CAV/C/CAV/skills/contract/SKILL.md
+
+Inputs:
+- Raw markdown: `/home/yangfp/CAV/C/CAV/raw/humaneval/p110_exchange.md`
+- Target function: `p110_exchange`
+- Workspace: `/home/yangfp/CAV/C/CAV/pipeline_results/codex/gpt-5.4/medium/contract_20260610_015436c_p110_exchange`
+- Output C: `/home/yangfp/CAV/C/CAV/mid/humaneval/p110_exchange.c`
+- Optional output V: `/home/yangfp/CAV/C/CAV/mid/humaneval/p110_exchange.v`

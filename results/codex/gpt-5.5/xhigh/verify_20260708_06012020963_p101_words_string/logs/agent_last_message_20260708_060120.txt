@@ -1,0 +1,15 @@
+Completed the case in the active QCP mirror.
+
+Updated:
+- [verify_20260708_06012020963_p101_words_string.c](/home/yangfp/CAV/DLC/CAV-bench/QualifiedCProgramming/QCP_examples/CAV/verify_20260708_06012020963_p101_words_string/verify_20260708_06012020963_p101_words_string.c)
+- [p101_words_string_proof_manual.v](/home/yangfp/CAV/DLC/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260708_06012020963_p101_words_string/p101_words_string_proof_manual.v)
+- [issues.md](/home/yangfp/CAV/DLC/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260708_06012020963_p101_words_string/logs/issues.md)
+- [metrics.md](/home/yangfp/CAV/DLC/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260708_06012020963_p101_words_string/logs/metrics.md)
+
+Verified:
+- Formal symexec reaches file end.
+- Dependency-ordered `coqc` passed for dep, goal, proof_auto, proof_manual, and goal_check.
+- Manual proof has no `Admitted`, no top-level `Axiom`, and no forbidden lemma names.
+- Removed active case Coq sidecars and scratch files. Only environment-owned busy runtime dirs remain under `logs/.tmp`, documented in logs.
+
+Final Result: Success

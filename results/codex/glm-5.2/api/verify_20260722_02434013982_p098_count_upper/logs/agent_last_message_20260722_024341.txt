@@ -1,0 +1,25 @@
+All verification is complete. Here's the summary:
+
+**Case:** `p098_count_upper` — counts uppercase vowels at even indices in a C string. Mode: direct proof.
+
+**What was done:**
+- Built on prior work (annotation, symexec, lib file, deps compilation all completed by previous LLM)
+- Fixed all 14 manual VCs in `p098_count_upper_proof_manual.v` — the prior version had compilation errors
+
+**Key issues fixed:**
+- **Safety VCs (5):** `split_pure_spatial` failed because RHS is pure-only. Switched to `split_pures` + `dump_pre_spatial` + `lia` (pattern from `house_robber` and `sum` demos)
+- **`%` operator mismatch:** QCP maps C's `%` to `Z.rem`, not `Z.modulo`. Added `is_even_index_rem_true`/`is_even_index_rem_false` lemmas to `p098_count_upper_lib.v` that work with `Z.rem` directly
+- **Nested `match goal` failures:** Replaced with sequential `assert ... by assumption` for robust hypothesis extraction
+- **Hypothesis name fragility:** Used `match goal` patterns for all hypothesis references instead of hardcoded names
+
+**Compilation chain (all pass):**
+- `deps/string_bridge.v` → `deps/p098_count_upper.v` → `p098_count_upper_lib.v` → `p098_count_upper_goal.v` → `p098_count_upper_proof_auto.v` → `p098_count_upper_proof_manual.v` → `p098_count_upper_goal_check.v`
+
+**Files modified:**
+- `SeparationLogic/examples/CAV/verify_20260722_02434013982_p098_count_upper/p098_count_upper_proof_manual.v` — all 14 VCs proved
+- `SeparationLogic/examples/CAV/verify_20260722_02434013982_p098_count_upper/p098_count_upper_lib.v` — added 2 helper lemmas
+- `logs/issues.md` and `logs/metrics.md` — written
+
+**Cleanup:** `.tmp/` directory and all `.aux` files removed. No `Admitted` or extra `Axiom` in manual files.
+
+Final Result: Success

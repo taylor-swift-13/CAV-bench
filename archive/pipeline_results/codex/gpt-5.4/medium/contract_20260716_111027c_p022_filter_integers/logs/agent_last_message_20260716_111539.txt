@@ -1,0 +1,7 @@
+Updated [p022_filter_integers.c](../mid/humaneval/p022_filter_integers.c) to remove the parser-breaking system include form: line 4 is now `#include "stdlib.h"`, while the contract remains function-level only and the companion [p022_filter_integers.v](../mid/humaneval/p022_filter_integers.v) stays definition-only. I also corrected the run notes in [issues.md](../output/contract_20260716_111027c_p022_filter_integers/logs/issues.md) and [metrics.md](../output/contract_20260716_111027c_p022_filter_integers/logs/metrics.md) to reflect this retry and the docs actually present in this checkout.
+
+Verified locally:
+- `coqc ../mid/humaneval/p022_filter_integers.v` passed.
+- `gcc -fsyntax-only -I QCP_examples/QCP_demos_LLM ../mid/humaneval/p022_filter_integers.c` passed.
+
+I could not rerun the exact QCP `check_spec_wellformed` gate from this shell because `check_spec_wellformed` is not exposed in `PATH` here. The original failure was specifically at `p022_filter_integers.c:4:9` on the `<` from `#include <stdlib.h>`, and that parser trigger has been removed.

@@ -1,0 +1,9 @@
+The eval artifacts are written under `../output/eval_20260718_123754e_p007_filter_by_substring/logs`:
+
+- [issues.md](/home/yangfp/CAV/2.0.4/CAV-bench/pipeline_results/codex/gpt-5.4/medium/eval_20260718_123754e_p007_filter_by_substring/logs/issues.md)
+- [metrics.md](/home/yangfp/CAV/2.0.4/CAV-bench/pipeline_results/codex/gpt-5.4/medium/eval_20260718_123754e_p007_filter_by_substring/logs/metrics.md)
+- [final_result.md](/home/yangfp/CAV/2.0.4/CAV-bench/pipeline_results/codex/gpt-5.4/medium/eval_20260718_123754e_p007_filter_by_substring/logs/final_result.md)
+
+Verdict is `Spec verdict: Buggy`, `Judge verdict: Fail`, `Final Result: Fail`.
+
+The main reason is that the contract never constrains the returned `StrArray` at all: it says nothing about `out.data`, `out.size`, allocation-failure behavior, or the relationship between the returned array and the logical filtered rows. I also recorded that the required doc `.agents/skills/annotation-filling/docs/predicate-first-annotation.md` was missing at the exact path you specified, and noted a likely semantic mismatch between `ContainsSubstring` and `strstr` in the companion `.v`.

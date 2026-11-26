@@ -1,0 +1,46 @@
+{
+  "ok": false,
+  "workspace": "/home/yangfp/CAV/C/CAV/pipeline_results/codex/gpt-5.4/medium/verify_20260624_105404v_p065_circular_shift",
+  "case": "verify_20260624_105404v_p065_circular_shift",
+  "inputs": {
+    "input_c": "/home/yangfp/CAV/C/CAV/mid/humaneval/p065_circular_shift.c",
+    "input_v": "/home/yangfp/CAV/C/CAV/mid/humaneval/p065_circular_shift.v",
+    "annotated_c": "/home/yangfp/CAV/C/CAV/annotated/verify_20260624_105404v_p065_circular_shift.c"
+  },
+  "summary": {
+    "findings": 2,
+    "errors": 1,
+    "warnings": 1,
+    "groups": {
+      "import_review": 1,
+      "source_integrity": 1
+    },
+    "categories": {
+      "executable_c_changed": 1,
+      "forbidden_import": 1
+    },
+    "ok": false
+  },
+  "findings": [
+    {
+      "case": "verify_20260624_105404v_p065_circular_shift",
+      "group": "source_integrity",
+      "category": "executable_c_changed",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/C/CAV/annotated/verify_20260624_105404v_p065_circular_shift.c",
+      "line": 0,
+      "snippet": "",
+      "message": "Verified C changes executable code after removing comments/QCP annotations."
+    },
+    {
+      "case": "verify_20260624_105404v_p065_circular_shift",
+      "group": "import_review",
+      "category": "forbidden_import",
+      "severity": "warning",
+      "file": "/home/yangfp/CAV/C/CAV/pipeline_results/codex/gpt-5.4/medium/verify_20260624_105404v_p065_circular_shift/coq/generated/p065_circular_shift_proof_manual.v",
+      "line": 20,
+      "snippet": "Require Import p065_circular_shift.",
+      "message": "Import `p065_circular_shift` is outside the known QCP/Coq library set; confirm it is not used to smuggle in an assumption."
+    }
+  ]
+}

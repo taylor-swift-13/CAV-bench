@@ -1,0 +1,5 @@
+完成了。`p055_fib` 现在在当前 QCP mirror 下通过了完整 audit。
+
+我改了两处正式文件。C 侧在 [verify_20260617_14291924122_p055_fib.c](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260617_14291924122_p055_fib/verify_20260617_14291924122_p055_fib.c) 给 `for` 循环补了 predicate-first invariant，表达滚动变量 `a`/`b` 对应相邻 Fibonacci 值，并保留 `c` 的 local permission。Coq 侧在 [p055_fib_proof_manual.v](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260617_14291924122_p055_fib/p055_fib_proof_manual.v) 补了缺失的 manual witnesses，核心是 `safety_wit_4` 的整数范围证明，以及循环步进和返回语义的 entail/return witness。
+
+验证结果是：symexec 成功，依赖顺序 `coqc` 成功，`bash SeparationLogic/examples/CAV/verify_20260617_14291924122_p055_fib/run_audit.sh` 返回 0。日志已写到 [issues.md](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260617_14291924122_p055_fib/logs/issues.md) 和 [metrics.md](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260617_14291924122_p055_fib/logs/metrics.md)，并且本轮 `.tmp`/`.aux` 已清理。Final Result: Success

@@ -1,0 +1,3 @@
+Manual proofs were completed in [p003_below_zero_proof_manual.v](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/proof_20260622_15310830921_p003_below_zero/p003_below_zero_proof_manual.v), the required compile chain passed through `p003_below_zero_goal_check.v`, and the required logs were written to [issues.md](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/proof_20260622_15310830921_p003_below_zero/logs/issues.md) and [metrics.md](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/proof_20260622_15310830921_p003_below_zero/logs/metrics.md).
+
+Final Result: Success

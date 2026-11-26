@@ -1,0 +1,19 @@
+The existing memory note (`qcp-cav-nat-z-numbertheory-proofs.md`) already captures every pattern this case exercised — `Z2Nat.inj_mul` for `output = input*input` specs (line 18), `pre_process` auto-closing arithmetic safety goals / the "No such goal" signal (lines 24, 26, 29), and symexec not overwriting `proof_manual.v` (line 27). No new memory needed; adding a near-duplicate would violate the dedup rule.
+
+## Summary
+
+The case `p041_car_race_collision` is complete and verified. The contract and program were preserved exactly (no edits to the annotated C — `return n*n;` with the given `Require`/`Ensure`).
+
+**Work done:**
+- Ran symexec → empty `proof_auto.v`; both obligations landed in `proof_manual.v` as `Admitted`.
+- **`safety_wit_1`** (no-overflow of `n*n`): `pre_process.` alone fully discharges it — its int automation proves both `n*n <= INT_MAX` (from the precondition) and `INT_MIN <= n*n` (from `0 <= n`). My initial multi-tactic attempt hit `Error: No such goal` at `split_pures`, confirming `pre_process` had already closed it.
+- **`return_wit_1`** (postcondition `problem_41_spec_z n (n*n)`): after `pre_process. entailer!.` the goal reduces to `Z.to_nat (n*n) = Z.to_nat n * Z.to_nat n`, discharged by `unfold problem_41_spec_z, problem_41_spec. rewrite Z2Nat.inj_mul by lia. reflexivity.` (side conditions `0 <= n` from `PreH1`).
+
+**Final-check (dependency-ordered `coqc`, run from clean state):**
+- deps → goal → proof_auto → proof_manual → goal_check — all OK.
+- No `Admitted`, no added `Axiom`, no forbidden lemmas in `proof_manual.v`. The `Proof. Abort.` lines are QCP-generated `_split_goal_*` scaffolding (not part of `VC_Correct`) and compile as-is.
+- symexec re-run confirmed to preserve `proof_manual.v`.
+
+Logs written to `logs/issues.md` and `logs/metrics.md`; temp `.tmp/` backup and `.aux` files cleaned up.
+
+Final Result: Success

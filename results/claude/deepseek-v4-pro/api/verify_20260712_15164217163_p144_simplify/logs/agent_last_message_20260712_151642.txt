@@ -1,0 +1,5 @@
+I've exhausted all annotation approaches. The fundamental issue is that the `char_array.strategies` file lacks `seg` support (strategies 6-12) present in all other array types (`int_array`, `uint_array`, `long_array`). Strategy 4 consumes `CharArray::full` during invariant establishment, and without `CharArray::seg` read/write strategies, the symexec cannot access array elements from loop conditions. The Contract and original program are semantically consistent — this is a tool limitation, not a contract-program mismatch.
+
+The annotated C file has been restored with proper loop invariants (using `CharArray::seg` to avoid strategy 4 consumption), but the missing `CharArray::seg` read strategy (equivalent to `IntArray` strategy 7) prevents the symexec from reading `x[i]` in the loop condition `x[i] != 47`. All other array types support this pattern, but `char_array` was not updated with the same `seg` infrastructure.
+
+Documentation is in `logs/issues.md` and `logs/metrics.md`. The verification cannot proceed with the current tool configuration.

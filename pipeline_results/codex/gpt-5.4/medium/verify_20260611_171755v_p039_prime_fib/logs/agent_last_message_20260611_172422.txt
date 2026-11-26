@@ -1,0 +1,5 @@
+The case is blocked before VC generation. `run_audit.sh` fails in `symexec` with a parser error at `QCP_examples/CAV/verify_20260611_171755v_p039_prime_fib/verify_20260611_171755v_p039_prime_fib.c:42`, on `bool isprime = true;`.
+
+I did not change the staged C or Coq proofs because the audit enforces source integrity on the executable C after stripping annotations/comments, so any executable rewrite that would fix this parser issue would immediately fail the audit. This is not a `contract_program_mismatch_blocker`; it is a parser/source-integrity blocker in the staged executable source.
+
+I recorded the details in [issues.md](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260611_171755v_p039_prime_fib/logs/issues.md) and [metrics.md](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260611_171755v_p039_prime_fib/logs/metrics.md). Audit status remains nonzero.

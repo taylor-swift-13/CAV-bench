@@ -1,0 +1,18 @@
+2026-07-17T01:53:34.412383Z ERROR codex_core::tools::router: error=apply_patch verification failed: Failed to find expected lines in /home/yangfp/CAV/2.0.4/CAV-bench/mid/humaneval/p099_closest_integer.c:
+#include "verification_stdlib.h"
+#include "char_array_def.h"
+
+/*@ Extern Coq
+      (he_round_spec : float -> Z -> Prop)
+      (he_strtod_spec : list Z -> float -> Prop)
+      (p099_closest_integer_spec : list Z -> Z -> Prop)
+ */
+/*@ Import Coq Require Import humaneval.p099_closest_integer */
+
+int he_external_round(double x)
+/*@ Require emp
+    Ensure he_round_spec(x, __return)
+*/ ;
+
+double he_external_strtod(const char *s)
+/*@ With l n

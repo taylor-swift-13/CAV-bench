@@ -1,0 +1,30 @@
+2026-07-08T01:18:45.580770Z ERROR codex_core::tools::router: error=apply_patch verification failed: Failed to find expected lines in /home/yangfp/CAV/DLC/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260708_09115121942_p013_greatest_common_divisor/p013_greatest_common_divisor_proof_manual.v:
+Lemma proof_of_greatest_common_divisor_entail_wit_2_1_split_goal_1 : greatest_common_divisor_entail_wit_2_1_split_goal_1.
+Proof. Abort.
+
+Lemma proof_of_greatest_common_divisor_entail_wit_2_1_split_goal_2 : greatest_common_divisor_entail_wit_2_1_split_goal_2.
+Proof. Abort.
+
+Lemma proof_of_greatest_common_divisor_entail_wit_2_1 : greatest_common_divisor_entail_wit_2_1.
+Proof. Admitted. 
+
+Lemma proof_of_greatest_common_divisor_entail_wit_2_2_split_goal_1 : greatest_common_divisor_entail_wit_2_2_split_goal_1.
+Proof. Abort.
+
+Lemma proof_of_greatest_common_divisor_entail_wit_2_2_split_goal_2 : greatest_common_divisor_entail_wit_2_2_split_goal_2.
+Proof. Abort.
+
+Lemma proof_of_greatest_common_divisor_entail_wit_2_2 : greatest_common_divisor_entail_wit_2_2.
+Proof. Admitted. 
+
+Lemma proof_of_greatest_common_divisor_return_wit_1_split_goal_1 : greatest_common_divisor_return_wit_1_split_goal_1.
+Proof. Abort.
+
+Lemma proof_of_greatest_common_divisor_return_wit_2_split_goal_1 : greatest_common_divisor_return_wit_2_split_goal_1.
+Proof. Abort.
+
+2026-07-08T01:25:14.282274Z ERROR codex_core::tools::router: error=apply_patch verification failed: Failed to find expected lines in /home/yangfp/CAV/DLC/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260708_09115121942_p013_greatest_common_divisor/p013_greatest_common_divisor_proof_manual.v:
+  pre_process.
+  entailer!.
+  set (r := b mod a) in *.
+  assert (Hmod : 0 <= r < a) by (subst r; apply Z.mod_pos_bound; lia).

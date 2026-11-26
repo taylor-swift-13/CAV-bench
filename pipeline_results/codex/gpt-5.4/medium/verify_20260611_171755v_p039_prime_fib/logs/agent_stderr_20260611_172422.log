@@ -1,0 +1,1 @@
+2026-06-11T09:24:33.440575Z ERROR codex_api::endpoint::responses_websocket: failed to connect to websocket: IO error: tls handshake eof, url: wss://chatgpt.com/backend-api/codex/responses

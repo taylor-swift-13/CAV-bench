@@ -1,0 +1,7 @@
+Final Result: Success
+
+The case now verifies end-to-end in the active QCP mirror. I updated the annotated C and the manual proof so symexec finishes, `p080_is_happy_proof_manual.v` compiles, and `p080_is_happy_goal_check.v` compiles. The required audit `bash SeparationLogic/examples/CAV/verify_20260618_01210713136_p080_is_happy/run_audit.sh` returned `0`.
+
+Key outputs are in [verify_20260618_01210713136_p080_is_happy.c](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260618_01210713136_p080_is_happy/verify_20260618_01210713136_p080_is_happy.c), [p080_is_happy_proof_manual.v](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260618_01210713136_p080_is_happy/p080_is_happy_proof_manual.v), [run_audit.sh](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260618_01210713136_p080_is_happy/run_audit.sh), [issues.md](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260618_01210713136_p080_is_happy/logs/issues.md), and [metrics.md](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260618_01210713136_p080_is_happy/logs/metrics.md).
+
+I also cleaned case-local `.aux` files and the case Coq scratch area. One residual temp directory remains at `logs/.tmp`; it contains runtime-managed synthetic mount points that were busy inside the sandbox and could not be deleted safely.

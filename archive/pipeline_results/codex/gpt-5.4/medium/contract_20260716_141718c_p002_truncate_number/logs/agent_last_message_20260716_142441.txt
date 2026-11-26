@@ -1,0 +1,3 @@
+Updated [p002_truncate_number.c](../mid/humaneval/p002_truncate_number.c) to remove the unavailable `math.h` include and replace it with a direct declaration `float floorf(float x);`. The function contract stays function-level only, with no verify-stage annotations and no `.v` companion.
+
+Also updated [issues.md](../output/contract_20260716_141718c_p002_truncate_number/logs/issues.md) and [metrics.md](../output/contract_20260716_141718c_p002_truncate_number/logs/metrics.md) to record the attempt-3 fix and gate status. `gcc -fsyntax-only -IQCP_examples/QCP_demos_LLM ../mid/humaneval/p002_truncate_number.c` passes. I could not rerun the official wellformed gate because `check_spec_wellformed` is not available on `PATH` in this environment.

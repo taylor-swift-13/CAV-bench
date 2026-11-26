@@ -1,0 +1,8 @@
+评估已完成，结论是 `Correct / Pass`。
+
+已写入：
+- `../output/eval_20260611_215632e_p061_correct_bracketing/logs/issues.md`
+- `../output/eval_20260611_215632e_p061_correct_bracketing/logs/metrics.md`
+- `../output/eval_20260611_215632e_p061_correct_bracketing/logs/final_result.md`
+
+判定依据很直接：`correct_bracketing` 在 companion `.v` 中被定义为“总括号差为 0 且所有前缀的括号差非负”，这完整刻画了题目要求的 balanced parentheses 语义；C 合同也用 `__return == 1` 与 `correct_bracketing(l)`、`__return == 0` 与其否定做了双向刻画，没有遗漏输入、路径或后置语义。

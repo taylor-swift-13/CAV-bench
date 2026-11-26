@@ -1,0 +1,10 @@
+Updated `../mid/humaneval/p105_by_length.c` to remove the failing std headers, keep only the required bare QCP headers, declare `malloc`/`free`/`qsort` locally, replace `size_t`/`NULL` with runner-neutral forms, and make the contract self-contained with explicit `Extern Coq` declarations for `Zlength`, `PtrArray::full`, `GlobalStrings`, `descending_filtered_digits`, and `digit_name_literal_ptrs`. `../mid/humaneval/p105_by_length.v` remains definition-only. I also rewrote `../output/contract_20260706_224110c_p105_by_length/logs/issues.md` and `../output/contract_20260706_224110c_p105_by_length/logs/metrics.md` for attempt 3 using relative paths only.
+
+Local checks now pass:
+- `gcc -fsyntax-only -std=gnu99 -IQCP_examples/QCP_demos_LLM ../mid/humaneval/p105_by_length.c`
+- `coqc ../mid/humaneval/p105_by_length.v`
+- `cd ../mid/humaneval && coqtop -quiet -Q . ''` with `Require Import p105_by_length.`
+- definition-only scan on the `.v`
+- verify-stage annotation scan on the `.c`
+
+The official runner gate is still not executable in this shell because `check_spec_wellformed` and `symexec` are not on `PATH`, so I could not directly confirm the harness wellformed gate here.

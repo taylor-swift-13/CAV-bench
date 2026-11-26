@@ -1,0 +1,13 @@
+2026-06-28T02:50:01.490845Z ERROR codex_core::tools::router: error=Full-history forked agents inherit the parent agent type, model, and reasoning effort; omit agent_type, model, and reasoning_effort, or spawn without a full-history fork.
+2026-06-28T02:56:15.414856Z ERROR codex_core::tools::router: error=apply_patch verification failed: Failed to find expected lines in /home/yangfp/CAV/DLC/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260628_10471017868_p028_concatenate/verify_20260628_10471017868_p028_concatenate.c:
+              (exists row len0_v,
+                row == Znth(i, rows, nil) &&
+                len0 == len0_v &&
+                len0_v == string_length(row_payload_z_28(row)) &&
+                CharPtrArray2::missing_i(strings, strings_size@pre, i, cur, rows) *
+                CharArray::full(cur, Zlength(row), row))
+        */
+2026-06-28T03:02:58.215513Z ERROR codex_core::tools::router: error=apply_patch verification failed: Failed to find expected lines in /home/yangfp/CAV/DLC/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260628_10471017868_p028_concatenate/verify_20260628_10471017868_p028_concatenate.c:
+        len = (int)strlen(cur) /*@ where str = row_payload_z_28(Znth(i, rows, nil)) */;
+        /*@ Assert
+              0 <= i && i < strings_size@pre &&

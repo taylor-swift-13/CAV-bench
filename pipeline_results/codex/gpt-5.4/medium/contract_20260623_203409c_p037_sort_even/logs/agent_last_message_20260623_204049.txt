@@ -1,0 +1,8 @@
+Updated [p037_sort_even.c](/home/yangfp/CAV/C/CAV/mid/humaneval/p037_sort_even.c:1) to fit the contract-stage constraints: bare verification headers only, no verify-stage annotations, no system `<...>` includes, a QCP-style external `malloc_int_array` contract instead of direct `malloc`, a non-conflicting result struct name, and an `Ensure` that preserves the caller’s input array resource while specifying the even-index sorting effect. I also refreshed [issues.md](/home/yangfp/CAV/C/CAV/pipeline_results/codex/gpt-5.4/medium/contract_20260623_203409c_p037_sort_even/logs/issues.md:1) and [metrics.md](/home/yangfp/CAV/C/CAV/pipeline_results/codex/gpt-5.4/medium/contract_20260623_203409c_p037_sort_even/logs/metrics.md:1) for attempt 2.
+
+Local checks passed:
+- `gcc -fsyntax-only ../mid/humaneval/p037_sort_even.c`
+- forbidden annotation scan for `Inv|Assert|which implies|where`
+- angle-bracket include scan
+
+The remaining blocker is the official QCP wellformed gate: `check_spec_wellformed` is not available in the current shell or via `opam exec --switch=qcp-8.20`, so I could not confirm runner-side `well_formed` from this environment.

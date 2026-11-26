@@ -1,0 +1,8 @@
+The evaluation is complete and the required logs are written under `/home/yangfp/CAV/C/CAV/pipeline_results/codex/gpt-5.4/medium/eval_20260609_183602e_p055_fib/logs`.
+
+The result is `Spec verdict: Buggy`, `Judge verdict: Fail`, `Final Result: Fail`. The decisive issue is that the contract in [p055_fib.c](/home/yangfp/CAV/C/CAV/mid/humaneval/p055_fib.c:20) relies on `fib_seq` from [p055_fib.v](/home/yangfp/CAV/C/CAV/mid/humaneval/p055_fib.v:5), but that companion definition is not the intended 1-indexed Fibonacci sequence. On legal inputs, it is off by one from `n = 2` onward: for example, the implementation returns `1` for `n = 2` and `55` for `n = 10`, while `fib_seq(2) = 2` and `fib_seq(10) = 89`.
+
+Artifacts:
+- [issues.md](/home/yangfp/CAV/C/CAV/pipeline_results/codex/gpt-5.4/medium/eval_20260609_183602e_p055_fib/logs/issues.md)
+- [metrics.md](/home/yangfp/CAV/C/CAV/pipeline_results/codex/gpt-5.4/medium/eval_20260609_183602e_p055_fib/logs/metrics.md)
+- [final_result.md](/home/yangfp/CAV/C/CAV/pipeline_results/codex/gpt-5.4/medium/eval_20260609_183602e_p055_fib/logs/final_result.md)

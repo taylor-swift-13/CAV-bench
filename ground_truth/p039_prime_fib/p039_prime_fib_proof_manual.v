@@ -29,6 +29,9 @@ Open Scope Z_scope.
 
 
 
+
+Require Import gt_qcp210_heap_compat.
+
 Lemma pf_state_init : pf_state 0 2 3.
 Proof.
   unfold pf_state.
@@ -223,13 +226,9 @@ Proof.
   entailer!.
 Qed.
 
-Lemma proof_of_prime_fib_safety_wit_8 : prime_fib_safety_wit_8.
+Lemma gt_legacy_proof_of_prime_fib_safety_wit_8 : prime_fib_safety_wit_8.
 Proof.
-  unfold prime_fib_safety_wit_8.
-  left.
-  intros.
-  Intros.
-  entailer!.
+  pre_process.
 Qed.
 
 Lemma proof_of_prime_fib_entail_wit_1 : prime_fib_entail_wit_1.
@@ -255,14 +254,7 @@ Proof.
   entailer!.
 Qed.
 
-Lemma proof_of_prime_fib_entail_wit_3 : prime_fib_entail_wit_3.
-Proof.
-  unfold prime_fib_entail_wit_3.
-  right.
-  intros.
-  Intros.
-  entailer!.
-Qed.
+
 
 Lemma proof_of_prime_fib_entail_wit_4_1 : prime_fib_entail_wit_4_1.
 Proof.

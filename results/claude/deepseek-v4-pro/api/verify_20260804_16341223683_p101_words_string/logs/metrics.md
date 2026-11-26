@@ -1,0 +1,34 @@
+# Verify Metrics
+
+- Stage: `verify`
+- Status: `Fail`
+- Attempts: `1`
+- Last agent exit code: `1`
+- Start time: `2026-08-04 16:34:13 +0800`
+- End time: `2026-08-04 17:11:04 +0800`
+- Wall-clock time (seconds): `2210.35`
+- Agent: `claude`
+- Model: `deepseek-v4-pro`
+- Reasoning effort: `api`
+- Input C: `/home/yangfp/CAV/2.0.3/CAV-bench/input/humaneval/p101_words_string.c`
+- Input V: `/home/yangfp/CAV/2.0.3/CAV-bench/input/humaneval/p101_words_string.v`
+- Annotated C snapshot: `/home/yangfp/CAV/2.0.3/CAV-bench/output/verify_20260804_16341223683_p101_words_string/annotated/verify_20260804_16341223683_p101_words_string.c`
+- Annotated C global cleanup: `deleted /home/yangfp/CAV/2.0.3/CAV-bench/annotated/verify_20260804_16341223683_p101_words_string.c`
+- Prompt file: `/home/yangfp/CAV/2.0.3/CAV-bench/output/verify_20260804_16341223683_p101_words_string/logs/agent_prompt_20260804_163413.txt`
+- Agent stdout: `/home/yangfp/CAV/2.0.3/CAV-bench/output/verify_20260804_16341223683_p101_words_string/logs/agent_stdout_20260804_163413.jsonl`
+- Agent stdout timeline: `/home/yangfp/CAV/2.0.3/CAV-bench/output/verify_20260804_16341223683_p101_words_string/logs/agent_stdout_20260804_163413.jsonl.timeline.tsv`
+- Agent stderr: `/home/yangfp/CAV/2.0.3/CAV-bench/output/verify_20260804_16341223683_p101_words_string/logs/agent_stderr_20260804_163413.log`
+- Agent last message: `/home/yangfp/CAV/2.0.3/CAV-bench/output/verify_20260804_16341223683_p101_words_string/logs/agent_last_message_20260804_163413.txt`
+- Agent CLI input_tokens: `13118229`
+- Agent CLI output_tokens: `97212`
+- Agent CLI total_tokens: `13215441`
+- Agent CLI uncached_input_tokens: `1577749`
+- Agent CLI cache_creation_input_tokens: `0`
+- Agent CLI cache_read_input_tokens: `11540480`
+- Agent CLI claude_stream_input_tokens: `0`
+- Agent CLI claude_stream_output_tokens: `0`
+- Agent CLI claude_stream_cache_creation_input_tokens: `0`
+- Agent CLI claude_stream_cache_read_input_tokens: `0`
+- Agent CLI claude_stream_assistant_events: `222`
+- Experience updates: none
+Final Result: Fail

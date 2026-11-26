@@ -1,0 +1,31 @@
+2026-07-08T02:05:00.911305Z ERROR codex_core::tools::router: error=apply_patch verification failed: Failed to find expected lines in /home/yangfp/CAV/DLC/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260708_09513620848_p024_largest_divisor/p024_largest_divisor_proof_manual.v:
+Lemma proof_of_largest_divisor_safety_wit_2_split_goal_1 : largest_divisor_safety_wit_2_split_goal_1.
+Proof. Abort.
+
+Lemma proof_of_largest_divisor_safety_wit_2_split_goal_2 : largest_divisor_safety_wit_2_split_goal_2.
+Proof. Abort.
+
+Lemma proof_of_largest_divisor_safety_wit_2 : largest_divisor_safety_wit_2.
+Proof. Admitted. 
+
+Lemma proof_of_largest_divisor_entail_wit_2_split_goal_1 : largest_divisor_entail_wit_2_split_goal_1.
+Proof. Abort.
+
+Lemma proof_of_largest_divisor_entail_wit_2_split_goal_2 : largest_divisor_entail_wit_2_split_goal_2.
+Proof. Abort.
+
+Lemma proof_of_largest_divisor_entail_wit_2 : largest_divisor_entail_wit_2.
+Proof. Admitted. 
+
+Lemma proof_of_largest_divisor_return_wit_1_split_goal_1 : largest_divisor_return_wit_1_split_goal_1.
+Proof. Abort.
+
+Lemma proof_of_largest_divisor_return_wit_2_split_goal_1 : largest_divisor_return_wit_2_split_goal_1.
+Proof. Abort.
+
+Lemma proof_of_largest_divisor_return_wit_2 : largest_divisor_return_wit_2.
+Proof. Admitted. 
+2026-07-08T02:34:42.937696Z ERROR codex_core::tools::router: error=apply_patch verification failed: Failed to find expected lines in /home/yangfp/CAV/DLC/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260708_09513620848_p024_largest_divisor/p024_largest_divisor_proof_manual.v:
+    - intros j [Hj1 Hj2] Hmod.
+      assert (2 <= j) by lia.
+      assert (j < i \/ i <= j) by lia.

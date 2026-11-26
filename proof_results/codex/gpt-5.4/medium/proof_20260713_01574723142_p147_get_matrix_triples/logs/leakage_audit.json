@@ -1,0 +1,23 @@
+{
+  "summary": {
+    "transcripts": 1,
+    "findings": 1,
+    "errors": 1,
+    "categories": [
+      "other_cav_workspace_access"
+    ],
+    "clean": false
+  },
+  "findings": [
+    {
+      "case": "proof_20260713_01574723142_p147_get_matrix_triples",
+      "transcript": "/home/yangfp/CAV/DLC/CAV-bench/output/proof_20260713_01574723142_p147_get_matrix_triples/logs/agent_stdout_20260713_015747.jsonl",
+      "line": 102,
+      "tool": "Bash",
+      "category": "other_cav_workspace_access",
+      "severity": "error",
+      "snippet": "/bin/bash -lc \"sed -n '1,220p' SeparationLogic/examples/CAV/verify_20260713_00471724165_p129_minPath/p129_minPath_proof_manual.v\"",
+      "message": "Agent accessed QCP CAV workspace `verify_20260713_00471724165_p129_minPath` outside the current case."
+    }
+  ]
+}

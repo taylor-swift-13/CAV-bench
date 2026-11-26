@@ -1,0 +1,11 @@
+更新了目标 C 的 annotation：
+
+- 给 `strlen(brackets)` 补了 `/*@ where l = l, n = len */`
+- 给主循环补了 predicate-first invariant，symexec 已经能跑到函数尾
+
+当前没有完成收尾。最新阻塞有两类：
+
+- `proof_manual.v` 还没证明完。我已经开始写 [p061_correct_bracketing_proof_manual.v](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260615_19320818617_p061_correct_bracketing/p061_correct_bracketing_proof_manual.v)，但还未编译通过。
+- audit / coqc 环境被其他 workspace 残留的 `deps/string_bridge.vo` 污染。即使清掉一个冲突源，后续又出现新的同类冲突，例如 `verify_20260615_19430014551_p064_vowels_count/deps/string_bridge.vo`。这不是当前 case 语义错误，而是仓库里其他 case 的临时 Coq 产物干扰了当前 bare `deps` 编译。
+
+所以当前状态是：annotation 层已推进，manual proof 未完成，`run_audit.sh` 还没返回 0。

@@ -1,0 +1,8 @@
+Current state is not complete.
+
+I read the required repo/QCP skill docs, updated the C annotation in [verify_20260617_17455814030_p123_get_odd_collatz.c](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260617_17455814030_p123_get_odd_collatz/verify_20260617_17455814030_p123_get_odd_collatz.c), and got `symexec` to run to file end. The loop now has an invariant based on `odd_collatz_prefix` plus `IntArray::seg/undef_seg`, and the generated manual obligations were reduced to four theorems in [p123_get_odd_collatz_proof_manual.v](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260617_17455814030_p123_get_odd_collatz/p123_get_odd_collatz_proof_manual.v).
+
+The blocker is still Coq proof completion. `deps`, `goal`, and `proof_auto` compile, but `proof_manual.v` does not yet compile, so `goal_check.v` and `run_audit.sh` still fail. The first failing manual theorem is `proof_of_p123_get_odd_collatz_entail_wit_1`; the remaining unresolved theorems are the other three generated manual witnesses:
+`proof_of_p123_get_odd_collatz_entail_wit_2_1`, `proof_of_p123_get_odd_collatz_entail_wit_2_2`, and `proof_of_p123_get_odd_collatz_return_wit_1`.
+
+If you want, I can continue from this exact state and finish the remaining four witness proofs.

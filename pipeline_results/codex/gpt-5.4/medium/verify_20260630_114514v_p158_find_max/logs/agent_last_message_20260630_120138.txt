@@ -1,0 +1,5 @@
+Confirmed `contract_program_mismatch_blocker` and stopped there. The blocker is in `strcmp`: the official spec requires `store_string(s1, str1) * store_string(s2, str2)`, but this program can legally evaluate `strcmp(word, max)` with `word == max` on an allowed input, e.g. `words_size = 1` and `words[0] = ""`. That path is semantically valid C, but unverifiable under the staged library contract because it would require two separated copies of the same string resource.
+
+I reverted my exploratory annotation changes and wrote the blocker to [issues.md](/home/yangfp/CAV/DLC/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260630_114514v_p158_find_max/logs/issues.md) and [metrics.md](/home/yangfp/CAV/DLC/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260630_114514v_p158_find_max/logs/metrics.md).
+
+Final Result: Fail

@@ -1,0 +1,5 @@
+The case is not ready for runner acceptance.
+
+I completed the required skill/doc reads, repaired the C annotations enough for `symexec` to run to the end, and regenerated the case `.v` files in the active mirror. The remaining blocker is manual Rocq proof work: `p158_find_max_goal_check.v` still fails because `p158_find_max_proof_manual.v` does not yet provide the required witness theorems such as `proof_of_find_max_entail_wit_1`.
+
+I did not mark `Final Result: Success`, because that would be false.

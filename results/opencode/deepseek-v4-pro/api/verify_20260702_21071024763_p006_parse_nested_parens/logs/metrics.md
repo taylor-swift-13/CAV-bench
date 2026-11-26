@@ -1,0 +1,31 @@
+# Verify Metrics
+
+- Stage: `verify`
+- Status: `Fail`
+- Attempts: `1`
+- Last agent exit code: `1`
+- Start time: `2026-07-02 21:07:10 +0800`
+- End time: `2026-07-02 22:27:58 +0800`
+- Wall-clock time (seconds): `4847.72`
+- Agent: `opencode`
+- Model: `deepseek-v4-pro`
+- Reasoning effort: `api`
+- Input C: `/home/yangfp/CAV/C/CAV-bench/input/humaneval/p006_parse_nested_parens.c`
+- Input V: `/home/yangfp/CAV/C/CAV-bench/input/humaneval/p006_parse_nested_parens.v`
+- Annotated C snapshot: `/home/yangfp/CAV/C/CAV-bench/results/opencode/deepseek-v4-pro/api/verify_20260702_21071024763_p006_parse_nested_parens/annotated/verify_20260702_21071024763_p006_parse_nested_parens.c`
+- Annotated C global cleanup: `deleted /home/yangfp/CAV/C/CAV-bench/annotated/verify_20260702_21071024763_p006_parse_nested_parens.c`
+- Prompt file: `/home/yangfp/CAV/C/CAV-bench/results/opencode/deepseek-v4-pro/api/verify_20260702_21071024763_p006_parse_nested_parens/logs/agent_prompt_20260702_210710.txt`
+- Agent stdout: `/home/yangfp/CAV/C/CAV-bench/results/opencode/deepseek-v4-pro/api/verify_20260702_21071024763_p006_parse_nested_parens/logs/agent_stdout_20260702_210710.jsonl`
+- Agent stdout timeline: `/home/yangfp/CAV/C/CAV-bench/results/opencode/deepseek-v4-pro/api/verify_20260702_21071024763_p006_parse_nested_parens/logs/agent_stdout_20260702_210710.jsonl.timeline.tsv`
+- Agent stderr: `/home/yangfp/CAV/C/CAV-bench/results/opencode/deepseek-v4-pro/api/verify_20260702_21071024763_p006_parse_nested_parens/logs/agent_stderr_20260702_210710.log`
+- Agent last message: `/home/yangfp/CAV/C/CAV-bench/results/opencode/deepseek-v4-pro/api/verify_20260702_21071024763_p006_parse_nested_parens/logs/agent_last_message_20260702_210710.txt`
+- Agent CLI input_tokens: `20329571`
+- Agent CLI output_tokens: `152509`
+- Agent CLI total_tokens: `20587680`
+- Agent CLI reasoning_output_tokens: `105600`
+- Agent CLI uncached_input_tokens: `2967907`
+- Agent CLI cached_input_tokens: `17361664`
+- Agent CLI cache_creation_input_tokens: `0`
+- Agent CLI opencode_usage_events: `128`
+- Experience updates: none
+Final Result: Fail

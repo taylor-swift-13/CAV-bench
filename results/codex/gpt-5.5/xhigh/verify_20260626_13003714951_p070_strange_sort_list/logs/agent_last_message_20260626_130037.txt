@@ -1,0 +1,14 @@
+Implemented and verified the case in the active QCP mirror.
+
+Changed:
+- Added C annotations/invariants in `verify_20260626_13003714951_p070_strange_sort_list.c`.
+- Proved all 8 manual `entail_wit_*` obligations in `p070_strange_sort_list_proof_manual.v`.
+- Wrote `logs/issues.md` and `logs/metrics.md`.
+
+Verified:
+- `symexec` reaches end of `p070_strange_sort_list`.
+- `coqc` passes for dep, goal, proof_auto, proof_manual, and goal_check in order.
+- Manual proof has no `Admitted`, no extra `Axiom`, and no helper lemmas/definitions.
+- Case scratch and Coq compile artifacts were cleaned.
+
+Final Result: Success

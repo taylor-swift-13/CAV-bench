@@ -1,0 +1,18 @@
+Implemented and verified the case in the active QCP mirror.
+
+Changed:
+- `verify_20260705_20012327027_p031_is_prime.c`
+- `p031_is_prime_lib.v`
+- `p031_is_prime_proof_manual.v`
+- `logs/issues.md`
+- `logs/metrics.md`
+
+Verified:
+- `symexec` completed.
+- Dependency, case lib, goal, proof_auto, proof_manual, and goal_check all compile with `coqc`.
+- Manual proofs have no `Admitted`.
+- Forbidden lemma scan passed.
+
+Note: cleanup removed proof scratch and `.aux` files; remaining `.tmp` entries were sandbox busy mount artifacts recreated by command execution, recorded in `metrics.md`.
+
+Final Result: Success

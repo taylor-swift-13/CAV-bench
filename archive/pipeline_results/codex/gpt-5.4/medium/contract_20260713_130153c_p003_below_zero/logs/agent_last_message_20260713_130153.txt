@@ -1,0 +1,8 @@
+Blocked on a required input: the repo root here contains `QCP_examples/`, `SeparationLogic/`, and `linux-binary/`, but the required QCP docs under `.agents/skills/...` do not exist, so I cannot satisfy your “read these docs before editing” constraint as written.
+
+I did read `../skills/contract/SKILL.md` and `../raw/humaneval/p003_below_zero.md`. The target output paths `../mid/humaneval/p003_below_zero.c` and `../mid/humaneval/p003_below_zero.v` do not exist yet, which is fine for generation, but I should not edit anything until the missing `.agents/...` docs are available.
+
+Provide one of these and I can continue immediately:
+1. Add the `.agents/skills/annotation-checking/docs/...` and `.agents/skills/annotation-filling/docs/...` trees at this QCP root.
+2. Give the correct relative paths for those exact docs in this workspace.
+3. Explicitly waive the “read these docs before editing” requirement for this run.

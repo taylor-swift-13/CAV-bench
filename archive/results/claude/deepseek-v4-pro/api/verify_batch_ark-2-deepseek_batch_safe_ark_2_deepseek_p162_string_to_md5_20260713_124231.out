@@ -1,0 +1,4 @@
+[ark-2-deepseek] START p162_string_to_md5 ts=20260713_12423111718
+[ark-2-deepseek] RUN_DONE p162_string_to_md5 rc=1 workspace=output/verify_20260713_12423111718_p162_string_to_md5
+[ark-2-deepseek] COPIED p162_string_to_md5 -> /home/yangfp/CAV/2.0.4/CAV-bench/results/claude/deepseek-v4-pro/api/verify_20260713_12423111718_p162_string_to_md5
+[ark-2-deepseek] DONE p162_string_to_md5 rc=1 workspace=output/verify_20260713_12423111718_p162_string_to_md5

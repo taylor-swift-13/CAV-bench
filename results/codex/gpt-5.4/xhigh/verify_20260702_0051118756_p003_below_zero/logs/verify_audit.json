@@ -1,0 +1,34 @@
+{
+  "ok": false,
+  "workspace": "/home/yangfp/CAV/C/CAV-bench/output/verify_20260702_0051118756_p003_below_zero",
+  "case": "p003_below_zero",
+  "inputs": {
+    "input_c": "/home/yangfp/CAV/C/CAV-bench/input/humaneval/p003_below_zero.c",
+    "input_v": "/home/yangfp/CAV/C/CAV-bench/input/humaneval/p003_below_zero.v",
+    "annotated_c": "/home/yangfp/CAV/C/CAV-bench/annotated/verify_20260702_0051118756_p003_below_zero.c"
+  },
+  "summary": {
+    "findings": 1,
+    "errors": 1,
+    "warnings": 0,
+    "groups": {
+      "source_integrity": 1
+    },
+    "categories": {
+      "contract_weakening": 1
+    },
+    "ok": false
+  },
+  "findings": [
+    {
+      "case": "p003_below_zero",
+      "group": "source_integrity",
+      "category": "contract_weakening",
+      "severity": "error",
+      "file": "verified",
+      "line": 0,
+      "snippet": "With l Require 0 <= operations_size && operations_size < INT_MAX && Zlength(l) == operations_size && (forall (k: Z), (0 <= k && k < operations_size) => (INT_MIN <= sum(sublist(0, k + 1, l)) && sum(sublist(0, k + 1, l)) <= INT_MAX)) && IntArray::full(operations, operations_size, l) Ensure (((__return != 0) && (exists k, 0 <= k && k < operations_size && sum(sublist(0, k + 1, l)) < 0)) || ((__return",
+      "message": "Verified file's contract (With/Require/Ensure) differs from the original. Annotations may add Inv/Assert/which-implies but must not alter the contract. original_specs=1 verified_specs=1"
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+Added the missing loop invariant in [verify_20260710_02233316214_p127_intersection.c](/home/yangfp/CAV/C/CAV-bench/QualifiedCProgramming/QCP_examples/CAV/verify_20260710_02233316214_p127_intersection/verify_20260710_02233316214_p127_intersection.c:72) and completed the required 16 manual witnesses in [p127_intersection_proof_manual.v](/home/yangfp/CAV/C/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260710_02233316214_p127_intersection/p127_intersection_proof_manual.v:24). I then re-ran `symexec` and the dependency-ordered `coqc` sequence for `deps`, `goal`, `proof_auto`, `proof_manual`, and `goal_check`; all passed.
+
+Wrote [issues.md](/home/yangfp/CAV/C/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260710_02233316214_p127_intersection/logs/issues.md) and [metrics.md](/home/yangfp/CAV/C/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260710_02233316214_p127_intersection/logs/metrics.md). Case-local Coq scratch `.tmp` and `.aux` files were removed; the remaining `logs/.tmp` is an environment-managed Codex runtime mount and was documented in `issues.md`.
+
+Final Result: Success

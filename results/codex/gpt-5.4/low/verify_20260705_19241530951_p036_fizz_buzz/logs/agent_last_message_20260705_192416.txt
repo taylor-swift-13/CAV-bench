@@ -1,0 +1,5 @@
+The case is not ready for runner acceptance.
+
+I read the required repo/QCP skill docs, normalized the staged C include to `#include "verification_stdlib.h"`, added a case-local `coins_36.v` wrapper under [SeparationLogic/examples/CAV/verify_20260705_19241530951_p036_fizz_buzz/coins_36.v](/home/yangfp/CAV/DLC/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260705_19241530951_p036_fizz_buzz/coins_36.v), updated the staged Coq imports in the target files, and confirmed symexec succeeds on [verify_20260705_19241530951_p036_fizz_buzz.c](/home/yangfp/CAV/DLC/CAV-bench/QualifiedCProgramming/QCP_examples/CAV/verify_20260705_19241530951_p036_fizz_buzz/verify_20260705_19241530951_p036_fizz_buzz.c).
+
+Current blocker: the active proof state is still incomplete. `deps/p036_fizz_buzz.v`, `p036_fizz_buzz_goal.v`, and `p036_fizz_buzz_proof_auto.v` compile, but [p036_fizz_buzz_proof_manual.v](/home/yangfp/CAV/DLC/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260705_19241530951_p036_fizz_buzz/p036_fizz_buzz_proof_manual.v) still fails during the manual proof obligations, so I did not claim success.

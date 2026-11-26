@@ -1,0 +1,14 @@
+当前没有完成到 `Final Result: Success`。
+
+我已把 case 推进到这些状态：
+- `QCP_examples/CAV/verify_20260617_14505731619_p144_simplify/verify_20260617_14505731619_p144_simplify.c` 已补上四个解析循环的 `Inv Assert`，`symexec` 现在能跑到文件尾。
+- `p144_simplify_goal.v` / `proof_auto.v` / `goal_check.v` 已成功生成。
+- 额外补了 [p144_simplify_extra.v](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260617_14505731619_p144_simplify/p144_simplify_extra.v) 来提供 `ascii_range`，解决了 bare spec 缺符号的问题。
+- 还清理了另一个 workspace 的 `string_bridge` loadpath 冲突，否则当前 case 的 bare `Require Import string_bridge` 无法通过。
+
+现在剩余阻塞在 [p144_simplify_proof_manual.v](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260617_14505731619_p144_simplify/p144_simplify_proof_manual.v)：
+- `goal_check` 需要的 missing manual obligations 已经定位出来，主要是 `safety_wit_{7,8,9,15,16,17,23,24,25,31,32,33,37,38,39}`、`entail_wit_{1..8}`、`return_wit_{1,2}`、`partial_solve_wit_5_pure`。
+- 我已经开始填这些 proofs，但还没有把 `proof_manual.v` 调到可编译状态，所以审计还不能过。
+- 另外当前 case `deps/` 里还有我处理中间状态留下的 `string_bridge.*.blocked2` 残留，需要在继续前顺手清理。
+
+如果你要我继续，我会从 `proof_manual.v` 的首个真实编译错误开始，把这些 manual witness 逐个收敛到 `goal_check` 通过，然后补 `logs/issues.md` / `logs/metrics.md` 并重新跑 `run_audit.sh` 直到返回 0。

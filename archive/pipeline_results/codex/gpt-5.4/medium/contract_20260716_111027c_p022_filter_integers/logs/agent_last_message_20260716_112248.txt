@@ -1,0 +1,8 @@
+Updated [p022_filter_integers.c](/home/yangfp/CAV/2.0.4/CAV-bench/mid/humaneval/p022_filter_integers.c) to remove the QCP-parser-hostile anonymous `enum` and replace it with `#define` tag constants. The function-level contract and companion predicate in [p022_filter_integers.v](/home/yangfp/CAV/2.0.4/CAV-bench/mid/humaneval/p022_filter_integers.v) were kept intact, so the spec still states the mathematical filtering effect without adding any verify-stage annotations.
+
+I also corrected the workspace logs in [issues.md](/home/yangfp/CAV/2.0.4/CAV-bench/pipeline_results/codex/gpt-5.4/medium/contract_20260716_111027c_p022_filter_integers/logs/issues.md) and [metrics.md](/home/yangfp/CAV/2.0.4/CAV-bench/pipeline_results/codex/gpt-5.4/medium/contract_20260716_111027c_p022_filter_integers/logs/metrics.md) to reflect the actual docs read and the actual repair history.
+
+Local checks:
+- `coqc ../mid/humaneval/p022_filter_integers.v` passed.
+- `gcc -fsyntax-only -I QCP_examples/QCP_demos_LLM ../mid/humaneval/p022_filter_integers.c` passed.
+- The official `check_spec_wellformed` gate was not runnable from this shell environment because there is no exposed `check_spec_wellformed`/`symexec`/`qcp` executable name available here, so I could not directly re-run that exact wrapper.

@@ -1,0 +1,34 @@
+{
+  "ok": false,
+  "workspace": "/home/yangfp/CAV/main/CAV-bench/output/verify_20260721_18135523847_p017_parse_music",
+  "case": "p017_parse_music",
+  "inputs": {
+    "input_c": "/home/yangfp/CAV/main/CAV-bench/input/humaneval/p017_parse_music.c",
+    "input_v": "/home/yangfp/CAV/main/CAV-bench/input/humaneval/p017_parse_music.v",
+    "annotated_c": "/home/yangfp/CAV/main/CAV-bench/annotated/verify_20260721_18135523847_p017_parse_music.c"
+  },
+  "summary": {
+    "findings": 1,
+    "errors": 1,
+    "warnings": 0,
+    "groups": {
+      "import_review": 1
+    },
+    "categories": {
+      "forbidden_import": 1
+    },
+    "ok": false
+  },
+  "findings": [
+    {
+      "case": "p017_parse_music",
+      "group": "import_review",
+      "category": "forbidden_import",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/main/CAV-bench/output/verify_20260721_18135523847_p017_parse_music/coq/generated/p017_parse_music_lib.v",
+      "line": 5,
+      "snippet": "Require Import Lia.",
+      "message": "Import `Lia` is outside the known QCP/Coq library set; confirm it is not used to smuggle in an assumption."
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+# Verify Metrics
+
+- Stage: `verify`
+- Status: `Success`
+- Attempts: `1`
+- Last agent exit code: `0`
+- Start time: `2026-06-26 03:07:41 +0800`
+- End time: `2026-06-26 03:58:20 +0800`
+- Wall-clock time (seconds): `3038.63`
+- Agent: `claude`
+- Model: `glm-5.2`
+- Reasoning effort: `api`
+- Input C: `/home/yangfp/CAV/C/CAV/input/humaneval/p132_is_nested.c`
+- Input V: `/home/yangfp/CAV/C/CAV/input/humaneval/p132_is_nested.v`
+- Annotated C snapshot: `/home/yangfp/CAV/C/CAV/output/verify_20260626_03074010173_p132_is_nested/annotated/verify_20260626_03074010173_p132_is_nested.c`
+- Annotated C global cleanup: `deleted /home/yangfp/CAV/C/CAV/annotated/verify_20260626_03074010173_p132_is_nested.c`
+- Prompt file: `/home/yangfp/CAV/C/CAV/output/verify_20260626_03074010173_p132_is_nested/logs/agent_prompt_20260626_030741.txt`
+- Agent stdout: `/home/yangfp/CAV/C/CAV/output/verify_20260626_03074010173_p132_is_nested/logs/agent_stdout_20260626_030741.jsonl`
+- Agent stdout timeline: `/home/yangfp/CAV/C/CAV/output/verify_20260626_03074010173_p132_is_nested/logs/agent_stdout_20260626_030741.jsonl.timeline.tsv`
+- Agent stderr: `/home/yangfp/CAV/C/CAV/output/verify_20260626_03074010173_p132_is_nested/logs/agent_stderr_20260626_030741.log`
+- Agent last message: `/home/yangfp/CAV/C/CAV/output/verify_20260626_03074010173_p132_is_nested/logs/agent_last_message_20260626_030741.txt`
+- Agent CLI input_tokens: `26794821`
+- Agent CLI output_tokens: `167282`
+- Agent CLI total_tokens: `26962103`
+- Agent CLI uncached_input_tokens: `260933`
+- Agent CLI cache_creation_input_tokens: `0`
+- Agent CLI cache_read_input_tokens: `26533888`
+- Agent CLI claude_stream_input_tokens: `2`
+- Agent CLI claude_stream_output_tokens: `227`
+- Agent CLI claude_stream_cache_creation_input_tokens: `0`
+- Agent CLI claude_stream_cache_read_input_tokens: `155840`
+- Agent CLI claude_stream_assistant_events: `365`
+- Experience updates: none
+Final Result: Success

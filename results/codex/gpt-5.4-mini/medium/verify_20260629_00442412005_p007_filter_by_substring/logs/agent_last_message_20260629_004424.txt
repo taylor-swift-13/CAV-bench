@@ -1,0 +1,9 @@
+Blocked on `symexec` for [the case C file](/home/yangfp/CAV/DLC/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260629_00442412005_p007_filter_by_substring/verify_20260629_00442412005_p007_filter_by_substring.c). The repeated failure is on the `strings[i]` read and then the `strstr(cur, substring)` precondition; I could not get the current-row resource shape to satisfy QCP’s builtin string path.
+
+I wrote the case notes here:
+- [issues.md](/home/yangfp/CAV/DLC/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260629_00442412005_p007_filter_by_substring/logs/issues.md)
+- [metrics.md](/home/yangfp/CAV/DLC/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260629_00442412005_p007_filter_by_substring/logs/metrics.md)
+
+Next useful step would be to either:
+1. redesign the current-row annotation around a smaller string helper predicate, or
+2. inspect whether this case needs a different `CharPtrArray2`/string resource split than the current builtin path.

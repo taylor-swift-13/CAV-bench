@@ -1,0 +1,22 @@
+All green end-to-end via the exact prompt command sequence. The case is complete.
+
+## Summary
+
+**Case `p049_modp`** — verifies `modp(n,p)` computes `2^n mod p` via the loop `out = (out*2) % p`.
+
+**What I did** (edited only `p049_modp_proof_manual.v` — the C annotation and contract were left untouched):
+
+1. **Diagnosed the annotation is already correct.** `Zpow(2,i)` in the loop invariant is a QCP *built-in* that lowers to Coq `^` (`Z.pow`) — confirmed via the in-scope `LiteOS/GetSortLinkNextExpireTime.c` reference, whose `Zpow(2,64)` renders as `2^64` with no lib definition. Symexec correctly lowered `Zpow(2,i)`→`2^i`, matching the deps spec's `2 ^ n`. The redundant `Extern Coq (Zpow…)` line is harmless. No annotation change needed.
+
+2. **Proved the 4 manual VCs.** Key subtlety: the C `%` is `Z.rem` (per `IntLib.v`), while the spec's `mod` is `Z.modulo`.
+   - `safety_wit_5` (`out*2` in int range): `Z.pow_nonneg` + `Z.rem_bound_pos` ⇒ `0 ≤ out < p`, then `entailer!`/`lia` (INT_MIN/MAX are literal notations).
+   - `entail_wit_1` (init `1 = 2^0 % p`): `Z.pow_0_r`, `Z.rem_1_l`.
+   - `entail_wit_2` (preserve `(out*2)%p = 2^(i+1)%p`): `Z.mul_rem_idemp_l`, `Z.pow_add_r`, `Z.pow_1_r`.
+   - `return_wit_1` (`problem_49_spec`): `i = n_pre` by `lia`/`subst`, then `Z.rem_mod_nonneg` bridges `Z.rem`→`Z.modulo`.
+   - `_split_goal_*` scaffolding kept as `Proof. Abort.` (idiomatic; not in the `VC_Correct` module type).
+
+**Verification** (exact prompt commands, from a clean state): symexec success → deps → goal → proof_auto → proof_manual → goal_check all compile. proof_manual has no `Admitted`/`admit`/`Axiom`; forbidden-lemma scan clean; `Print Assumptions` shows the three entail/return witnesses are axiom-free and `safety_wit_5` uses only the standard QCP framework axioms. Symexec re-run preserves the manual proofs (`manual proof file not updated … already exists`), so runner re-check is safe.
+
+`logs/issues.md` and `logs/metrics.md` written; `.tmp` scratch cleaned up.
+
+Final Result: Success

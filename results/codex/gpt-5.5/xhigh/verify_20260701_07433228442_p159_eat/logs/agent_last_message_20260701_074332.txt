@@ -1,0 +1,11 @@
+Implemented and verified the case in the active QCP mirror.
+
+Updated [p159_eat_proof_manual.v](/home/yangfp/CAV/C/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260701_07433228442_p159_eat/p159_eat_proof_manual.v) with real proofs for all five manual witnesses. Wrote [issues.md](/home/yangfp/CAV/C/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260701_07433228442_p159_eat/logs/issues.md) and [metrics.md](/home/yangfp/CAV/C/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260701_07433228442_p159_eat/logs/metrics.md).
+
+Final checks passed:
+- symexec reached end of `p159_eat`
+- dependency-ordered `coqc` passed for dep, goal, proof_auto, proof_manual, goal_check
+- `proof_manual.v` has no `Admitted`, no `Axiom`, and no helper declarations
+- scratch and Coq build artifacts were cleaned
+
+Final Result: Success

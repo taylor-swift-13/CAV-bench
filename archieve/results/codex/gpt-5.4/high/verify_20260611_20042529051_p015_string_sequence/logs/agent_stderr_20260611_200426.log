@@ -1,0 +1,12 @@
+2026-06-11T12:24:12.964953Z ERROR codex_core::tools::router: error=write_stdin failed: stdin is closed for this session; rerun exec_command with tty=true to keep stdin open
+2026-06-11T12:46:12.631582Z ERROR codex_core::tools::router: error=apply_patch verification failed: Failed to find expected lines in /home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260611_20042529051_p015_string_sequence/p015_string_sequence_proof_manual.v:
+          functional induction (base_digits t 10).
+          - lia.
+          - simpl.
+            rewrite Z.leb_le by lia.
+            lia.
+          - simpl.
+            rewrite Z.leb_gt by (apply Z.div_pos; lia).
+            rewrite Zlength_app, Zlength_cons.
+            lia.
+        }

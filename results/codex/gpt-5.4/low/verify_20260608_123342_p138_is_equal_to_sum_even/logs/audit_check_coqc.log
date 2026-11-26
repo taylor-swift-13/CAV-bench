@@ -1,0 +1,268 @@
+acquired QCP mirror lock: /home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/_cav_locks/verify_20260608_123342_p138_is_equal_to_sum_even
+
+staged annotated C: /home/yangfp/CAV/C/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260608_123342_p138_is_equal_to_sum_even/verify_20260608_123342_p138_is_equal_to_sum_even.c <- /home/yangfp/CAV/C/CAV/annotated/verify_20260608_123342_p138_is_equal_to_sum_even.c
+
+staged root header: /home/yangfp/CAV/C/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260608_123342_p138_is_equal_to_sum_even/verification_stdlib.h <- /home/yangfp/CAV/C/CAV/verification_stdlib.h
+
+staged root header: /home/yangfp/CAV/C/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260608_123342_p138_is_equal_to_sum_even/verification_list.h <- /home/yangfp/CAV/C/CAV/verification_list.h
+
+staged root header: /home/yangfp/CAV/C/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260608_123342_p138_is_equal_to_sum_even/int_array_def.h <- /home/yangfp/CAV/C/CAV/int_array_def.h
+
+staged root header: /home/yangfp/CAV/C/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260608_123342_p138_is_equal_to_sum_even/long_array_def.h <- /home/yangfp/CAV/C/CAV/long_array_def.h
+
+staged root header: /home/yangfp/CAV/C/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260608_123342_p138_is_equal_to_sum_even/char_array_def.h <- /home/yangfp/CAV/C/CAV/char_array_def.h
+
+staged input header: /home/yangfp/CAV/C/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260608_123342_p138_is_equal_to_sum_even/char_array_def.h <- /home/yangfp/CAV/C/CAV/input/humaneval/char_array_def.h
+
+staged input header: /home/yangfp/CAV/C/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260608_123342_p138_is_equal_to_sum_even/int_array_def.h <- /home/yangfp/CAV/C/CAV/input/humaneval/int_array_def.h
+
+staged input header: /home/yangfp/CAV/C/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260608_123342_p138_is_equal_to_sum_even/long_array_def.h <- /home/yangfp/CAV/C/CAV/input/humaneval/long_array_def.h
+
+staged input header: /home/yangfp/CAV/C/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260608_123342_p138_is_equal_to_sum_even/verification_list.h <- /home/yangfp/CAV/C/CAV/input/humaneval/verification_list.h
+
+staged input header: /home/yangfp/CAV/C/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260608_123342_p138_is_equal_to_sum_even/verification_stdlib.h <- /home/yangfp/CAV/C/CAV/input/humaneval/verification_stdlib.h
+
+staged original v dep: /home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/_cav_original/verify_20260608_123342_p138_is_equal_to_sum_even/base_conversion_lib.v <- /home/yangfp/CAV/C/CAV/input/humaneval/base_conversion_lib.v
+
+staged original v dep: /home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/_cav_original/verify_20260608_123342_p138_is_equal_to_sum_even/binary_digits_lib.v <- /home/yangfp/CAV/C/CAV/input/humaneval/binary_digits_lib.v
+
+staged original v dep: /home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/_cav_original/verify_20260608_123342_p138_is_equal_to_sum_even/p003_below_zero.v <- /home/yangfp/CAV/C/CAV/input/humaneval/p003_below_zero.v
+
+staged original v dep: /home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/_cav_original/verify_20260608_123342_p138_is_equal_to_sum_even/p006_parse_nested_parens.v <- /home/yangfp/CAV/C/CAV/input/humaneval/p006_parse_nested_parens.v
+
+staged original v dep: /home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/_cav_original/verify_20260608_123342_p138_is_equal_to_sum_even/p008_sum_product.v <- /home/yangfp/CAV/C/CAV/input/humaneval/p008_sum_product.v
+
+staged original v dep: /home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/_cav_original/verify_20260608_123342_p138_is_equal_to_sum_even/p009_rolling_max.v <- /home/yangfp/CAV/C/CAV/input/humaneval/p009_rolling_max.v
+
+staged original v dep: /home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/_cav_original/verify_20260608_123342_p138_is_equal_to_sum_even/p010_make_palindrome.v <- /home/yangfp/CAV/C/CAV/input/humaneval/p010_make_palindrome.v
+
+staged original v dep: /home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/_cav_original/verify_20260608_123342_p138_is_equal_to_sum_even/p015_string_sequence.v <- /home/yangfp/CAV/C/CAV/input/humaneval/p015_string_sequence.v
+
+staged original v dep: /home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/_cav_original/verify_20260608_123342_p138_is_equal_to_sum_even/p016_count_distinct_characters.v <- /home/yangfp/CAV/C/CAV/input/humaneval/p016_count_distinct_characters.v
+
+staged original v dep: /home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/_cav_original/verify_20260608_123342_p138_is_equal_to_sum_even/p017_parse_music.v <- /home/yangfp/CAV/C/CAV/input/humaneval/p017_parse_music.v
+
+staged original v dep: /home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/_cav_original/verify_20260608_123342_p138_is_equal_to_sum_even/p018_how_many_times.v <- /home/yangfp/CAV/C/CAV/input/humaneval/p018_how_many_times.v
+
+staged original v dep: /home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/_cav_original/verify_20260608_123342_p138_is_equal_to_sum_even/p023_strlen.v <- /home/yangfp/CAV/C/CAV/input/humaneval/p023_strlen.v
+
+staged original v dep: /home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/_cav_original/verify_20260608_123342_p138_is_equal_to_sum_even/p025_factorize.v <- /home/yangfp/CAV/C/CAV/input/humaneval/p025_factorize.v
+
+staged original v dep: /home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/_cav_original/verify_20260608_123342_p138_is_equal_to_sum_even/p026_remove_duplicates.v <- /home/yangfp/CAV/C/CAV/input/humaneval/p026_remove_duplicates.v
+
+staged original v dep: /home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/_cav_original/verify_20260608_123342_p138_is_equal_to_sum_even/p027_filp_case.v <- /home/yangfp/CAV/C/CAV/input/humaneval/p027_filp_case.v
+
+staged original v dep: /home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/_cav_original/verify_20260608_123342_p138_is_equal_to_sum_even/p033_sort_third.v <- /home/yangfp/CAV/C/CAV/input/humaneval/p033_sort_third.v
+
+staged original v dep: /home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/_cav_original/verify_20260608_123342_p138_is_equal_to_sum_even/p034_unique.v <- /home/yangfp/CAV/C/CAV/input/humaneval/p034_unique.v
+
+staged original v dep: /home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/_cav_original/verify_20260608_123342_p138_is_equal_to_sum_even/p038_decode_cyclic.v <- /home/yangfp/CAV/C/CAV/input/humaneval/p038_decode_cyclic.v
+
+staged original v dep: /home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/_cav_original/verify_20260608_123342_p138_is_equal_to_sum_even/p040_triples_sum_to_zero.v <- /home/yangfp/CAV/C/CAV/input/humaneval/p040_triples_sum_to_zero.v
+
+staged original v dep: /home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/_cav_original/verify_20260608_123342_p138_is_equal_to_sum_even/p042_incr_list.v <- /home/yangfp/CAV/C/CAV/input/humaneval/p042_incr_list.v
+
+staged original v dep: /home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/_cav_original/verify_20260608_123342_p138_is_equal_to_sum_even/p043_pairs_sum_to_zero.v <- /home/yangfp/CAV/C/CAV/input/humaneval/p043_pairs_sum_to_zero.v
+
+staged original v dep: /home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/_cav_original/verify_20260608_123342_p138_is_equal_to_sum_even/p044_change_base.v <- /home/yangfp/CAV/C/CAV/input/humaneval/p044_change_base.v
+
+staged original v dep: /home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/_cav_original/verify_20260608_123342_p138_is_equal_to_sum_even/p046_fib4.v <- /home/yangfp/CAV/C/CAV/input/humaneval/p046_fib4.v
+
+staged original v dep: /home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/_cav_original/verify_20260608_123342_p138_is_equal_to_sum_even/p048_is_palindrome.v <- /home/yangfp/CAV/C/CAV/input/humaneval/p048_is_palindrome.v
+
+staged original v dep: /home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/_cav_original/verify_20260608_123342_p138_is_equal_to_sum_even/p050_decode_shift.v <- /home/yangfp/CAV/C/CAV/input/humaneval/p050_decode_shift.v
+
+staged original v dep: /home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/_cav_original/verify_20260608_123342_p138_is_equal_to_sum_even/p051_remove_vowels.v <- /home/yangfp/CAV/C/CAV/input/humaneval/p051_remove_vowels.v
+
+staged original v dep: /home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/_cav_original/verify_20260608_123342_p138_is_equal_to_sum_even/p052_below_threshold.v <- /home/yangfp/CAV/C/CAV/input/humaneval/p052_below_threshold.v
+
+staged original v dep: /home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/_cav_original/verify_20260608_123342_p138_is_equal_to_sum_even/p054_same_chars.v <- /home/yangfp/CAV/C/CAV/input/humaneval/p054_same_chars.v
+
+staged original v dep: /home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/_cav_original/verify_20260608_123342_p138_is_equal_to_sum_even/p055_fib.v <- /home/yangfp/CAV/C/CAV/input/humaneval/p055_fib.v
+
+staged original v dep: /home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/_cav_original/verify_20260608_123342_p138_is_equal_to_sum_even/p056_correct_bracketing.v <- /home/yangfp/CAV/C/CAV/input/humaneval/p056_correct_bracketing.v
+
+staged original v dep: /home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/_cav_original/verify_20260608_123342_p138_is_equal_to_sum_even/p058_common.v <- /home/yangfp/CAV/C/CAV/input/humaneval/p058_common.v
+
+staged original v dep: /home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/_cav_original/verify_20260608_123342_p138_is_equal_to_sum_even/p061_correct_bracketing.v <- /home/yangfp/CAV/C/CAV/input/humaneval/p061_correct_bracketing.v
+
+staged original v dep: /home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/_cav_original/verify_20260608_123342_p138_is_equal_to_sum_even/p063_fibfib.v <- /home/yangfp/CAV/C/CAV/input/humaneval/p063_fibfib.v
+
+staged original v dep: /home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/_cav_original/verify_20260608_123342_p138_is_equal_to_sum_even/p064_vowels_count.v <- /home/yangfp/CAV/C/CAV/input/humaneval/p064_vowels_count.v
+
+staged original v dep: /home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/_cav_original/verify_20260608_123342_p138_is_equal_to_sum_even/p065_circular_shift.v <- /home/yangfp/CAV/C/CAV/input/humaneval/p065_circular_shift.v
+
+staged original v dep: /home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/_cav_original/verify_20260608_123342_p138_is_equal_to_sum_even/p066_digitSum.v <- /home/yangfp/CAV/C/CAV/input/humaneval/p066_digitSum.v
+
+staged original v dep: /home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/_cav_original/verify_20260608_123342_p138_is_equal_to_sum_even/p067_fruit_distribution.v <- /home/yangfp/CAV/C/CAV/input/humaneval/p067_fruit_distribution.v
+
+staged original v dep: /home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/_cav_original/verify_20260608_123342_p138_is_equal_to_sum_even/p068_pluck.v <- /home/yangfp/CAV/C/CAV/input/humaneval/p068_pluck.v
+
+staged original v dep: /home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/_cav_original/verify_20260608_123342_p138_is_equal_to_sum_even/p069_search.v <- /home/yangfp/CAV/C/CAV/input/humaneval/p069_search.v
+
+staged original v dep: /home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/_cav_original/verify_20260608_123342_p138_is_equal_to_sum_even/p070_strange_sort_list.v <- /home/yangfp/CAV/C/CAV/input/humaneval/p070_strange_sort_list.v
+
+staged original v dep: /home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/_cav_original/verify_20260608_123342_p138_is_equal_to_sum_even/p072_will_it_fly.v <- /home/yangfp/CAV/C/CAV/input/humaneval/p072_will_it_fly.v
+
+staged original v dep: /home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/_cav_original/verify_20260608_123342_p138_is_equal_to_sum_even/p073_smallest_change.v <- /home/yangfp/CAV/C/CAV/input/humaneval/p073_smallest_change.v
+
+staged original v dep: /home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/_cav_original/verify_20260608_123342_p138_is_equal_to_sum_even/p076_is_simple_power.v <- /home/yangfp/CAV/C/CAV/input/humaneval/p076_is_simple_power.v
+
+staged original v dep: /home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/_cav_original/verify_20260608_123342_p138_is_equal_to_sum_even/p078_hex_key.v <- /home/yangfp/CAV/C/CAV/input/humaneval/p078_hex_key.v
+
+staged original v dep: /home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/_cav_original/verify_20260608_123342_p138_is_equal_to_sum_even/p079_decimal_to_binary.v <- /home/yangfp/CAV/C/CAV/input/humaneval/p079_decimal_to_binary.v
+
+staged original v dep: /home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/_cav_original/verify_20260608_123342_p138_is_equal_to_sum_even/p080_is_happy.v <- /home/yangfp/CAV/C/CAV/input/humaneval/p080_is_happy.v
+
+staged original v dep: /home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/_cav_original/verify_20260608_123342_p138_is_equal_to_sum_even/p082_prime_length.v <- /home/yangfp/CAV/C/CAV/input/humaneval/p082_prime_length.v
+
+staged original v dep: /home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/_cav_original/verify_20260608_123342_p138_is_equal_to_sum_even/p084_solve.v <- /home/yangfp/CAV/C/CAV/input/humaneval/p084_solve.v
+
+staged original v dep: /home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/_cav_original/verify_20260608_123342_p138_is_equal_to_sum_even/p085_add.v <- /home/yangfp/CAV/C/CAV/input/humaneval/p085_add.v
+
+staged original v dep: /home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/_cav_original/verify_20260608_123342_p138_is_equal_to_sum_even/p086_anti_shuffle.v <- /home/yangfp/CAV/C/CAV/input/humaneval/p086_anti_shuffle.v
+
+staged original v dep: /home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/_cav_original/verify_20260608_123342_p138_is_equal_to_sum_even/p088_sort_array.v <- /home/yangfp/CAV/C/CAV/input/humaneval/p088_sort_array.v
+
+staged original v dep: /home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/_cav_original/verify_20260608_123342_p138_is_equal_to_sum_even/p089_encrypt.v <- /home/yangfp/CAV/C/CAV/input/humaneval/p089_encrypt.v
+
+staged original v dep: /home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/_cav_original/verify_20260608_123342_p138_is_equal_to_sum_even/p090_next_smallest.v <- /home/yangfp/CAV/C/CAV/input/humaneval/p090_next_smallest.v
+
+staged original v dep: /home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/_cav_original/verify_20260608_123342_p138_is_equal_to_sum_even/p091_is_bored.v <- /home/yangfp/CAV/C/CAV/input/humaneval/p091_is_bored.v
+
+staged original v dep: /home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/_cav_original/verify_20260608_123342_p138_is_equal_to_sum_even/p093_encode.v <- /home/yangfp/CAV/C/CAV/input/humaneval/p093_encode.v
+
+staged original v dep: /home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/_cav_original/verify_20260608_123342_p138_is_equal_to_sum_even/p094_skjkasdkd.v <- /home/yangfp/CAV/C/CAV/input/humaneval/p094_skjkasdkd.v
+
+staged original v dep: /home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/_cav_original/verify_20260608_123342_p138_is_equal_to_sum_even/p096_count_up_to.v <- /home/yangfp/CAV/C/CAV/input/humaneval/p096_count_up_to.v
+
+staged original v dep: /home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/_cav_original/verify_20260608_123342_p138_is_equal_to_sum_even/p098_count_upper.v <- /home/yangfp/CAV/C/CAV/input/humaneval/p098_count_upper.v
+
+staged original v dep: /home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/_cav_original/verify_20260608_123342_p138_is_equal_to_sum_even/p100_make_a_pile.v <- /home/yangfp/CAV/C/CAV/input/humaneval/p100_make_a_pile.v
+
+staged original v dep: /home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/_cav_original/verify_20260608_123342_p138_is_equal_to_sum_even/p102_choose_num.v <- /home/yangfp/CAV/C/CAV/input/humaneval/p102_choose_num.v
+
+staged original v dep: /home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/_cav_original/verify_20260608_123342_p138_is_equal_to_sum_even/p103_rounded_avg.v <- /home/yangfp/CAV/C/CAV/input/humaneval/p103_rounded_avg.v
+
+staged original v dep: /home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/_cav_original/verify_20260608_123342_p138_is_equal_to_sum_even/p104_unique_digits.v <- /home/yangfp/CAV/C/CAV/input/humaneval/p104_unique_digits.v
+
+staged original v dep: /home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/_cav_original/verify_20260608_123342_p138_is_equal_to_sum_even/p106_f.v <- /home/yangfp/CAV/C/CAV/input/humaneval/p106_f.v
+
+staged original v dep: /home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/_cav_original/verify_20260608_123342_p138_is_equal_to_sum_even/p107_even_odd_palindrome.v <- /home/yangfp/CAV/C/CAV/input/humaneval/p107_even_odd_palindrome.v
+
+staged original v dep: /home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/_cav_original/verify_20260608_123342_p138_is_equal_to_sum_even/p108_count_nums.v <- /home/yangfp/CAV/C/CAV/input/humaneval/p108_count_nums.v
+
+staged original v dep: /home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/_cav_original/verify_20260608_123342_p138_is_equal_to_sum_even/p109_move_one_ball.v <- /home/yangfp/CAV/C/CAV/input/humaneval/p109_move_one_ball.v
+
+staged original v dep: /home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/_cav_original/verify_20260608_123342_p138_is_equal_to_sum_even/p110_exchange.v <- /home/yangfp/CAV/C/CAV/input/humaneval/p110_exchange.v
+
+staged original v dep: /home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/_cav_original/verify_20260608_123342_p138_is_equal_to_sum_even/p114_minSubArraySum.v <- /home/yangfp/CAV/C/CAV/input/humaneval/p114_minSubArraySum.v
+
+staged original v dep: /home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/_cav_original/verify_20260608_123342_p138_is_equal_to_sum_even/p116_sort_array.v <- /home/yangfp/CAV/C/CAV/input/humaneval/p116_sort_array.v
+
+staged original v dep: /home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/_cav_original/verify_20260608_123342_p138_is_equal_to_sum_even/p118_get_closest_vowel.v <- /home/yangfp/CAV/C/CAV/input/humaneval/p118_get_closest_vowel.v
+
+staged original v dep: /home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/_cav_original/verify_20260608_123342_p138_is_equal_to_sum_even/p119_match_parens.v <- /home/yangfp/CAV/C/CAV/input/humaneval/p119_match_parens.v
+
+staged original v dep: /home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/_cav_original/verify_20260608_123342_p138_is_equal_to_sum_even/p120_maximum.v <- /home/yangfp/CAV/C/CAV/input/humaneval/p120_maximum.v
+
+staged original v dep: /home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/_cav_original/verify_20260608_123342_p138_is_equal_to_sum_even/p121_solutions.v <- /home/yangfp/CAV/C/CAV/input/humaneval/p121_solutions.v
+
+staged original v dep: /home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/_cav_original/verify_20260608_123342_p138_is_equal_to_sum_even/p122_add_elements.v <- /home/yangfp/CAV/C/CAV/input/humaneval/p122_add_elements.v
+
+staged original v dep: /home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/_cav_original/verify_20260608_123342_p138_is_equal_to_sum_even/p123_get_odd_collatz.v <- /home/yangfp/CAV/C/CAV/input/humaneval/p123_get_odd_collatz.v
+
+staged original v dep: /home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/_cav_original/verify_20260608_123342_p138_is_equal_to_sum_even/p124_valid_date.v <- /home/yangfp/CAV/C/CAV/input/humaneval/p124_valid_date.v
+
+staged original v dep: /home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/_cav_original/verify_20260608_123342_p138_is_equal_to_sum_even/p126_is_sorted.v <- /home/yangfp/CAV/C/CAV/input/humaneval/p126_is_sorted.v
+
+staged original v dep: /home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/_cav_original/verify_20260608_123342_p138_is_equal_to_sum_even/p127_intersection.v <- /home/yangfp/CAV/C/CAV/input/humaneval/p127_intersection.v
+
+staged original v dep: /home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/_cav_original/verify_20260608_123342_p138_is_equal_to_sum_even/p128_prod_signs.v <- /home/yangfp/CAV/C/CAV/input/humaneval/p128_prod_signs.v
+
+staged original v dep: /home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/_cav_original/verify_20260608_123342_p138_is_equal_to_sum_even/p130_tri.v <- /home/yangfp/CAV/C/CAV/input/humaneval/p130_tri.v
+
+staged original v dep: /home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/_cav_original/verify_20260608_123342_p138_is_equal_to_sum_even/p131_digits.v <- /home/yangfp/CAV/C/CAV/input/humaneval/p131_digits.v
+
+staged original v dep: /home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/_cav_original/verify_20260608_123342_p138_is_equal_to_sum_even/p132_is_nested.v <- /home/yangfp/CAV/C/CAV/input/humaneval/p132_is_nested.v
+
+staged original v dep: /home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/_cav_original/verify_20260608_123342_p138_is_equal_to_sum_even/p134_check_if_last_char_is_a_letter.v <- /home/yangfp/CAV/C/CAV/input/humaneval/p134_check_if_last_char_is_a_letter.v
+
+staged original v dep: /home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/_cav_original/verify_20260608_123342_p138_is_equal_to_sum_even/p135_can_arrange.v <- /home/yangfp/CAV/C/CAV/input/humaneval/p135_can_arrange.v
+
+staged original v dep: /home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/_cav_original/verify_20260608_123342_p138_is_equal_to_sum_even/p136_largest_smallest_integers.v <- /home/yangfp/CAV/C/CAV/input/humaneval/p136_largest_smallest_integers.v
+
+staged original v dep: /home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/_cav_original/verify_20260608_123342_p138_is_equal_to_sum_even/p138_is_equal_to_sum_even.v <- /home/yangfp/CAV/C/CAV/input/humaneval/p138_is_equal_to_sum_even.v
+
+staged original v dep: /home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/_cav_original/verify_20260608_123342_p138_is_equal_to_sum_even/p139_special_factorial.v <- /home/yangfp/CAV/C/CAV/input/humaneval/p139_special_factorial.v
+
+staged original v dep: /home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/_cav_original/verify_20260608_123342_p138_is_equal_to_sum_even/p140_fix_spaces.v <- /home/yangfp/CAV/C/CAV/input/humaneval/p140_fix_spaces.v
+
+staged original v dep: /home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/_cav_original/verify_20260608_123342_p138_is_equal_to_sum_even/p141_file_name_check.v <- /home/yangfp/CAV/C/CAV/input/humaneval/p141_file_name_check.v
+
+staged original v dep: /home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/_cav_original/verify_20260608_123342_p138_is_equal_to_sum_even/p142_sum_squares.v <- /home/yangfp/CAV/C/CAV/input/humaneval/p142_sum_squares.v
+
+staged original v dep: /home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/_cav_original/verify_20260608_123342_p138_is_equal_to_sum_even/p143_words_in_sentence.v <- /home/yangfp/CAV/C/CAV/input/humaneval/p143_words_in_sentence.v
+
+staged original v dep: /home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/_cav_original/verify_20260608_123342_p138_is_equal_to_sum_even/p144_simplify.v <- /home/yangfp/CAV/C/CAV/input/humaneval/p144_simplify.v
+
+staged original v dep: /home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/_cav_original/verify_20260608_123342_p138_is_equal_to_sum_even/p145_order_by_points.v <- /home/yangfp/CAV/C/CAV/input/humaneval/p145_order_by_points.v
+
+staged original v dep: /home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/_cav_original/verify_20260608_123342_p138_is_equal_to_sum_even/p146_specialFilter.v <- /home/yangfp/CAV/C/CAV/input/humaneval/p146_specialFilter.v
+
+staged original v dep: /home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/_cav_original/verify_20260608_123342_p138_is_equal_to_sum_even/p150_x_or_y.v <- /home/yangfp/CAV/C/CAV/input/humaneval/p150_x_or_y.v
+
+staged original v dep: /home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/_cav_original/verify_20260608_123342_p138_is_equal_to_sum_even/p152_compare.v <- /home/yangfp/CAV/C/CAV/input/humaneval/p152_compare.v
+
+staged original v dep: /home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/_cav_original/verify_20260608_123342_p138_is_equal_to_sum_even/p154_cycpattern_check.v <- /home/yangfp/CAV/C/CAV/input/humaneval/p154_cycpattern_check.v
+
+staged original v dep: /home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/_cav_original/verify_20260608_123342_p138_is_equal_to_sum_even/p155_even_odd_count.v <- /home/yangfp/CAV/C/CAV/input/humaneval/p155_even_odd_count.v
+
+staged original v dep: /home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/_cav_original/verify_20260608_123342_p138_is_equal_to_sum_even/p156_int_to_mini_romank.v <- /home/yangfp/CAV/C/CAV/input/humaneval/p156_int_to_mini_romank.v
+
+staged original v dep: /home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/_cav_original/verify_20260608_123342_p138_is_equal_to_sum_even/p159_eat.v <- /home/yangfp/CAV/C/CAV/input/humaneval/p159_eat.v
+
+staged original v dep: /home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/_cav_original/verify_20260608_123342_p138_is_equal_to_sum_even/p161_solve.v <- /home/yangfp/CAV/C/CAV/input/humaneval/p161_solve.v
+
+staged original v dep: /home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/_cav_original/verify_20260608_123342_p138_is_equal_to_sum_even/p163_generate_integers.v <- /home/yangfp/CAV/C/CAV/input/humaneval/p163_generate_integers.v
+
+staged original v dep: /home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/_cav_original/verify_20260608_123342_p138_is_equal_to_sum_even/string_bridge.v <- /home/yangfp/CAV/C/CAV/input/humaneval/string_bridge.v
+
+staged proof_manual: /home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260608_123342_p138_is_equal_to_sum_even/p138_is_equal_to_sum_even_proof_manual.v <- /home/yangfp/CAV/C/CAV/output/verify_20260608_123342_p138_is_equal_to_sum_even/coq/generated/p138_is_equal_to_sum_even_proof_manual.v
+
+$ /home/yangfp/CAV/C/CAV/QualifiedCProgramming/linux-binary/symexec --goal-file=SeparationLogic/examples/CAV/verify_20260608_123342_p138_is_equal_to_sum_even/p138_is_equal_to_sum_even_goal.v --proof-auto-file=SeparationLogic/examples/CAV/verify_20260608_123342_p138_is_equal_to_sum_even/p138_is_equal_to_sum_even_proof_auto.v --proof-manual-file=SeparationLogic/examples/CAV/verify_20260608_123342_p138_is_equal_to_sum_even/p138_is_equal_to_sum_even_proof_manual.v --coq-logic-path=SimpleC.EE.CAV.verify_20260608_123342_p138_is_equal_to_sum_even -slp QCP_examples/QCP_demos_LLM/ SimpleC.EE.QCP_demos_LLM --input-file=QCP_examples/CAV/verify_20260608_123342_p138_is_equal_to_sum_even/verify_20260608_123342_p138_is_equal_to_sum_even.c --no-exec-info
+rc=0
+Start to symbolic execution on program : QCP_examples/CAV/verify_20260608_123342_p138_is_equal_to_sum_even/verify_20260608_123342_p138_is_equal_to_sum_even.c
+Symbolic Execution into function p138_is_equal_to_sum_even
+End of symbolic execution of function p138_is_equal_to_sum_even
+Warning: manual proof file not updated. file open failed or file already exists.
+Successfully finished symbolic execution
+
+
+$ coqc /home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/_cav_original/verify_20260608_123342_p138_is_equal_to_sum_even/p138_is_equal_to_sum_even.v
+rc=0
+
+
+$ coqc /home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260608_123342_p138_is_equal_to_sum_even/p138_is_equal_to_sum_even_goal.v
+rc=0
+
+
+$ coqc /home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260608_123342_p138_is_equal_to_sum_even/p138_is_equal_to_sum_even_proof_auto.v
+rc=0
+
+
+$ coqc /home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260608_123342_p138_is_equal_to_sum_even/p138_is_equal_to_sum_even_proof_manual.v
+rc=0
+
+
+$ coqc /home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260608_123342_p138_is_equal_to_sum_even/p138_is_equal_to_sum_even_goal_check.v
+rc=0
+
+
+collected final QCP artifact: /home/yangfp/CAV/C/CAV/output/verify_20260608_123342_p138_is_equal_to_sum_even/coq/generated/p138_is_equal_to_sum_even_goal.v <- /home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260608_123342_p138_is_equal_to_sum_even/p138_is_equal_to_sum_even_goal.v
+
+collected final QCP artifact: /home/yangfp/CAV/C/CAV/output/verify_20260608_123342_p138_is_equal_to_sum_even/coq/generated/p138_is_equal_to_sum_even_proof_auto.v <- /home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260608_123342_p138_is_equal_to_sum_even/p138_is_equal_to_sum_even_proof_auto.v
+
+collected final QCP artifact: /home/yangfp/CAV/C/CAV/output/verify_20260608_123342_p138_is_equal_to_sum_even/coq/generated/p138_is_equal_to_sum_even_proof_manual.v <- /home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260608_123342_p138_is_equal_to_sum_even/p138_is_equal_to_sum_even_proof_manual.v
+
+collected final QCP artifact: /home/yangfp/CAV/C/CAV/output/verify_20260608_123342_p138_is_equal_to_sum_even/coq/generated/p138_is_equal_to_sum_even_goal_check.v <- /home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260608_123342_p138_is_equal_to_sum_even/p138_is_equal_to_sum_even_goal_check.v

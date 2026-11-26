@@ -36,6 +36,7 @@ Local Open Scope sac.
 
 
 
+
 Lemma count_odd_digits_payload_113_nonneg : forall s,
   0 <= count_odd_digits_payload_113 s.
 Proof.
@@ -1536,7 +1537,7 @@ Proof.
           (string_length (row_payload_z_113 (row_at_113 i rows)) + 1)
           (c_string (row_payload_z_113 (row_at_113 i rows)))) ::
        (CharPtrArray2.missing_i lst_pre lst_size_pre i row_ptr rows) :: nil).
-    sep_apply Hmerge; try lia.
+    try (change Arch32.ptr_size_Z with ptr_size_Z in *); sep_apply Hmerge; try lia.
     assert (Hreplace_rows :
       replace_Znth i (c_string (row_payload_z_113 (row_at_113 i rows))) rows = rows).
     {

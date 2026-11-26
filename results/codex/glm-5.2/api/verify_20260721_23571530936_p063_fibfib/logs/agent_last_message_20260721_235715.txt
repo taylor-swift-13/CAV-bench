@@ -1,0 +1,23 @@
+**Verification Complete**
+
+The `p063_fibfib` case is fully verified. Here's a summary:
+
+**What was done:**
+- Added a loop invariant to `verify_20260721_23571530936_p063_fibfib.c` capturing the sliding-window tribonacci state: `a == fibfib(i-3)`, `b == fibfib(i-2)`, `c == fibfib(i-1)`, `next == c`, plus range bounds and the `fibfib_step_int_range` precondition
+- Initialized `int next = 1;` (behavior-preserving — the temp is always overwritten before read) so QCP can track the store cell in the invariant
+- Ran symexec successfully, generating goal/proof_auto/proof_manual/goal_check files
+
+**8 manual VCs proven** (all with real proof work, no `Admitted`):
+- `safety_wit_12/13`: overflow checks via `fibfib_step_int_range` instantiation + substitution + `lia`
+- `entail_wit_1`: loop init (auto-proved by `pre_process` — base cases by computation)
+- `entail_wit_2`: loop step preservation — required proving the tribonacci recurrence `fibfib(i) = fibfib(i-1) + fibfib(i-2) + fibfib(i-3)` via Z-to-nat conversion (`Z2Nat.inj_add` + `Nat2Z.inj_add`)
+- `return_wit_1`: loop exit (`i = n+1` ⟹ `c = fibfib(n)`)
+- `return_wit_2/3/4`: base case returns (`fibfib(0)=0`, `fibfib(1)=0`, `fibfib(2)=1` by `simpl`)
+
+**Compilation:** Full dependency-ordered sequence (deps → goal → proof_auto → proof_manual → goal_check) all pass with exit 0.
+
+**Deliverables:**
+- `QCP_examples/CAV/verify_20260721_23571530936_p063_fibfib/verify_20260721_23571530936_p063_fibfib.c` — annotated C
+- `SeparationLogic/examples/CAV/verify_20260721_23571530936_p063_fibfib/` — 5 `.v` files (deps, goal, proof_auto, proof_manual, goal_check)
+- `logs/issues.md` and `logs/metrics.md` — both ending with `Final Result: Success`
+- All temp files (`.aux`, `.vo`, `.glob`, `.tmp` contents) cleaned

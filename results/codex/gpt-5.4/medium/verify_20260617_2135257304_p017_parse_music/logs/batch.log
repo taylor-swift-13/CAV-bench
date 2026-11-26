@@ -1,0 +1,27 @@
+[codex-54-medium] START p017_parse_music ts=20260617_2135257304
+[verify] workspace=/home/yangfp/CAV/C/CAV/output/verify_20260617_2135257304_p017_parse_music
+[verify] input_c=/home/yangfp/CAV/C/CAV/input/humaneval/p017_parse_music.c
+[verify] function_name=p017_parse_music
+[verify] input_v=/home/yangfp/CAV/C/CAV/input/humaneval/p017_parse_music.v
+[verify] annotated_c=/home/yangfp/CAV/C/CAV/annotated/verify_20260617_2135257304_p017_parse_music.c
+[verify] qcp_agent_c=/home/yangfp/CAV/C/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260617_2135257304_p017_parse_music/verify_20260617_2135257304_p017_parse_music.c
+[verify] agent=codex
+[verify] model=gpt-5.4
+[verify] reasoning_effort=medium
+[verify] reasoning_effort_supported=False
+[verify] claude_effort_supported=False
+[verify] agent_exec_start attempt=1 round_timeout_seconds=5399 total_budget_seconds=5400
+[verify] codex_reasoning_effort_mode=config value=medium
+[verify] deps_spec_integrity=passed
+[verify] agent_exec_completed attempt=1 exit_code=0
+[verify] annotated_collection=collected QCP annotated C: /home/yangfp/CAV/C/CAV/annotated/verify_20260617_2135257304_p017_parse_music.c <- /home/yangfp/CAV/C/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260617_2135257304_p017_parse_music/verify_20260617_2135257304_p017_parse_music.c
+[verify] log_collection count=2
+[verify] artifact_collection count=4
+[verify] verify_incomplete attempt=1 final_result=metrics_missing_final_result detail=proof_manual_has_obligations:/home/yangfp/CAV/C/CAV/output/verify_20260617_2135257304_p017_parse_music/coq/generated/p017_parse_music_proof_manual.v
+[verify] cleaned_compile_artifacts count=0
+[verify] stdout_jsonl=/home/yangfp/CAV/C/CAV/output/verify_20260617_2135257304_p017_parse_music/logs/agent_stdout_20260617_213525.jsonl
+[verify] stdout_timeline=/home/yangfp/CAV/C/CAV/output/verify_20260617_2135257304_p017_parse_music/logs/agent_stdout_20260617_213525.jsonl.timeline.tsv
+[verify] stderr_log=/home/yangfp/CAV/C/CAV/output/verify_20260617_2135257304_p017_parse_music/logs/agent_stderr_20260617_213525.log
+[verify] last_message=/home/yangfp/CAV/C/CAV/output/verify_20260617_2135257304_p017_parse_music/logs/agent_last_message_20260617_213525.txt
+/home/yangfp/CAV/C/CAV/output/verify_20260617_2135257304_p017_parse_music
+[codex-54-medium] RUN_DONE p017_parse_music rc=1 workspace=output/verify_20260617_2135257304_p017_parse_music

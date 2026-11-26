@@ -364,3 +364,9 @@ Proof.
   rewrite last_y_add_miss with (n := len) by (auto; lia).
   lia.
 Qed.
+
+Lemma proof_of_p064_vowels_count_partial_solve_wit_1_pure : p064_vowels_count_partial_solve_wit_1_pure.
+Proof.
+  pre_process.
+  all: try solve [(entailer!; intros; lia) | entailer! | lia | nia | tauto].
+Qed.

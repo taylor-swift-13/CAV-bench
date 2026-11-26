@@ -1,0 +1,9 @@
+2026-07-14T13:44:04.689308Z ERROR codex_core::tools::router: error=apply_patch verification failed: Failed to find expected lines in /home/yangfp/CAV/2.0.4/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260714_21233819855_p059_largest_prime_factor/p059_largest_prime_factor_proof_manual.v:
+    assert (0 < k).
+    {
+      destruct (Z_le_gt_dec k 0) as [Hk_nonpos | Hk_pos].
+      - assert (n * k <= 0).
+        { nia. }
+        lia.
+      - lia.
+    }

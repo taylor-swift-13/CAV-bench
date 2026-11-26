@@ -1,0 +1,12 @@
+Final Result: Success
+
+Completed the case in the active QCP mirror. Added loop invariants to the annotated C, generated the QCP Coq files, proved the missing manual witnesses in `p040_triples_sum_to_zero_proof_manual.v`, and reran the full final-check sequence:
+
+`deps -> goal -> proof_auto -> proof_manual -> goal_check`
+
+All compiled successfully. I also wrote the required logs:
+
+- `SeparationLogic/examples/CAV/verify_20260619_19292524899_p040_triples_sum_to_zero/logs/issues.md`
+- `SeparationLogic/examples/CAV/verify_20260619_19292524899_p040_triples_sum_to_zero/logs/metrics.md`
+
+Review scan found no `Admitted.` or `Axiom` in the manual proof or staged spec dependency. All `.aux` files were removed; a sandbox-created busy `logs/.tmp` placeholder remains and is noted in the logs.

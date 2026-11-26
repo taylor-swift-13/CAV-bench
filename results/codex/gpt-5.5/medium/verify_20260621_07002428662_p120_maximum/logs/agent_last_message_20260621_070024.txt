@@ -1,0 +1,15 @@
+Completed the case in the active QCP mirror.
+
+Updated:
+- `QCP_examples/CAV/verify_20260621_07002428662_p120_maximum/verify_20260621_07002428662_p120_maximum.c`
+- `SeparationLogic/examples/CAV/verify_20260621_07002428662_p120_maximum/p120_maximum_proof_manual.v`
+- `SeparationLogic/examples/CAV/verify_20260621_07002428662_p120_maximum/logs/issues.md`
+- `SeparationLogic/examples/CAV/verify_20260621_07002428662_p120_maximum/logs/metrics.md`
+
+Verification status:
+- Symexec reached end of `p120_maximum`.
+- Dependency, goal, proof_auto, proof_manual, and goal_check all compile.
+- Manual proof has no `Admitted`, extra `Axiom`, `Show`, or top-level helper lemmas.
+- Temporary scratch and `.aux` cleanup was performed.
+
+Final Result: Success

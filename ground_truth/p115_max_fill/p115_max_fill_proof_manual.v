@@ -24,6 +24,9 @@ Local Open Scope sac.
 Local Open Scope bool_scope.
 Local Open Scope list_scope.
 
+
+Require Import gt_qcp210_heap_compat.
+
 Lemma row_sum_prefix_z_0 : forall row,
   row_sum_prefix_z row 0 = 0.
 Proof.
@@ -385,8 +388,8 @@ Proof.
       (IntArray.full row_ptr (Zlength (Znth i rows __default__List_Z))
         (Znth i rows __default__List_Z)).
     entailer!.
-    rewrite sizeof_ptr.
-    cancel.
+    all: try rewrite sizeof_ptr.
+    all: try cancel.
 Qed.
 
 
@@ -433,7 +436,7 @@ Proof.
     (Znth i rows __default__List_Z)) with
     (IntArray.full row_ptr (Zlength (Znth i rows __default__List_Z))
       (Znth i rows __default__List_Z)) in Hmerge.
-  sep_apply Hmerge; try lia.
+  try (change Arch32.ptr_size_Z with ptr_size_Z in *); sep_apply Hmerge; try lia.
   rewrite replace_Znth_Znth by lia.
   entailer!.
 Qed.

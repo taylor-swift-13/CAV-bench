@@ -1,0 +1,16 @@
+2026-06-27T07:07:53.177910Z ERROR codex_core::tools::router: error=apply_patch verification failed: Failed to find expected lines in /home/yangfp/CAV/DLC/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260627_1455408820_p012_longest/p012_longest_proof_manual.v:
+Lemma proof_of_longest_entail_wit_6_1_split_goal_spatial : longest_entail_wit_6_1_split_goal_spatial.
+Proof.
+  pre_process.
+  sep_apply_l_atomic
+    (CharPtrArray2.missing_i_merge_to_full
+       strings_pre i strings_size_pre row_ptr rows
+       (Znth i rows (@nil Z))).
+  - dump_pre_spatial.
+    split; [lia|].
+    pose proof (rows_well_formed_12_row rows strings_size_pre i PreH6 ltac:(lia)) as Hrow.
+    destruct Hrow as [_ [_ [_ Hlen]]].
+    exact Hlen.
+  - rewrite replace_Znth_Znth by lia.
+    cancel.
+Qed.

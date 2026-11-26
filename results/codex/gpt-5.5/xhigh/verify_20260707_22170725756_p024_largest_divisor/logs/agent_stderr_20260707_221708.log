@@ -1,0 +1,3 @@
+2026-07-07T14:20:18.185698Z ERROR codex_core::tools::router: error=Full-history forked agents inherit the parent agent type, model, and reasoning effort; omit agent_type, model, and reasoning_effort, or spawn without a full-history fork.
+2026-07-07T14:20:33.464715Z ERROR codex_core::tools::router: error=collab spawn failed: no thread with id: 019f3cf0-98a7-7fb2-94ae-d27b15e88cd1
+2026-07-07T14:39:06.369002Z ERROR codex_core::tools::router: error=exec_command failed for `/bin/bash -lc 'rm -rf SeparationLogic/examples/CAV/verify_20260707_22170725756_p024_largest_divisor/.tmp'`: CreateProcess { message: "Rejected(\"`/bin/bash -lc 'rm -rf SeparationLogic/examples/CAV/verify_20260707_22170725756_p024_largest_divisor/.tmp'` rejected: blocked by policy\")" }

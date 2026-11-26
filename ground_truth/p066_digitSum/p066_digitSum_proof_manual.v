@@ -27,6 +27,9 @@ Local Open Scope list_scope.
 
 (* Proof helpers moved from p066_digitSum.v so public contract files expose definitions only. *)
 
+Require Import gt_qcp210_compat.
+Ltac pre_process ::= gt_pre_process.
+
 Lemma sum_upper_upto_0 : forall l,
   sum_upper_upto 0 l = 0.
 Proof.
@@ -187,4 +190,10 @@ Proof.
   eapply problem_66_spec_intro; eauto.
   rewrite H2.
   reflexivity.
+Qed.
+
+Lemma proof_of_p066_digitSum_partial_solve_wit_1_pure : p066_digitSum_partial_solve_wit_1_pure.
+Proof.
+  pre_process.
+  all: try solve [(entailer!; intros; lia) | entailer! | lia | nia | tauto].
 Qed.

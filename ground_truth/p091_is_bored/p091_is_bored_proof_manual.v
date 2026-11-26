@@ -229,3 +229,9 @@ Proof.
   entailer!.
   eapply problem_91_spec_intro; eauto.
 Qed.
+
+Lemma proof_of_p091_is_bored_partial_solve_wit_1_pure : p091_is_bored_partial_solve_wit_1_pure.
+Proof.
+  pre_process.
+  all: try solve [(entailer!; intros; lia) | entailer! | lia | nia | tauto].
+Qed.

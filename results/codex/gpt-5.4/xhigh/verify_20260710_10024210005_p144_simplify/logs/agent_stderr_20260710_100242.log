@@ -1,0 +1,15 @@
+2026-07-10T02:13:00.864625Z ERROR codex_core::tools::router: error=Full-history forked agents inherit the parent agent type, model, and reasoning effort; omit agent_type, model, and reasoning_effort, or spawn without a full-history fork.
+2026-07-10T02:59:00.749364Z ERROR codex_models_manager::manager: failed to refresh available models: timeout waiting for child process to exit
+2026-07-10T03:04:15.900874Z ERROR codex_core::tools::router: error=apply_patch verification failed: Failed to find expected lines in /home/yangfp/CAV/C/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260710_10024210005_p144_simplify/p144_simplify_proof_manual.v:
+  all: rewrite app_Znth1 by lia.
+  all: lia.
+2026-07-10T03:34:24.645809Z ERROR codex_core::tools::router: error=apply_patch verification failed: Failed to find expected lines in /home/yangfp/CAV/C/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260710_10024210005_p144_simplify/p144_simplify_proof_manual.v:
+  {
+    rewrite app_Znth1 by lia.
+    rewrite Hsub.
+    rewrite H18.
+    unfold parse_digits.
+    rewrite Happend_last.
+    reflexivity.
+  }
+2026-07-10T03:47:41.676340Z ERROR codex_core::tools::router: error=exec_command failed for `/bin/bash -lc "rm -rf SeparationLogic/examples/CAV/verify_20260710_10024210005_p144_simplify/.tmp && find SeparationLogic/examples/CAV/verify_20260710_10024210005_p144_simplify -name '*.aux' -delete"`: CreateProcess { message: "Rejected(\"`/bin/bash -lc \\\"rm -rf SeparationLogic/examples/CAV/verify_20260710_10024210005_p144_simplify/.tmp && find SeparationLogic/examples/CAV/verify_20260710_10024210005_p144_simplify -name '*.aux' -delete\\\"` rejected: blocked by policy\")" }

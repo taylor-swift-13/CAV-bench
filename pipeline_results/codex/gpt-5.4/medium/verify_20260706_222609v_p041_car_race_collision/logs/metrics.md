@@ -1,0 +1,33 @@
+# Verify Metrics
+
+- Stage: `verify`
+- Status: `Success`
+- Attempts: `1`
+- Last agent exit code: `0`
+- Start time: `2026-07-06 22:33:13 +0800`
+- End time: `2026-07-06 22:39:22 +0800`
+- Wall-clock time (seconds): `369.59`
+- Agent: `codex`
+- Model: `gpt-5.4`
+- Reasoning effort: `medium`
+- Input C: `/home/yangfp/CAV/DLC/CAV-bench/mid/humaneval/p041_car_race_collision.c`
+- Input V: `<not provided>`
+- Annotated C snapshot: `/home/yangfp/CAV/DLC/CAV-bench/pipeline_results/codex/gpt-5.4/medium/verify_20260706_222609v_p041_car_race_collision/annotated/verify_20260706_222609v_p041_car_race_collision.c`
+- Annotated C global cleanup: `deleted /home/yangfp/CAV/DLC/CAV-bench/annotated/verify_20260706_222609v_p041_car_race_collision.c`
+- Prompt file: `/home/yangfp/CAV/DLC/CAV-bench/pipeline_results/codex/gpt-5.4/medium/verify_20260706_222609v_p041_car_race_collision/logs/agent_prompt_20260706_223313.txt`
+- Agent stdout: `/home/yangfp/CAV/DLC/CAV-bench/pipeline_results/codex/gpt-5.4/medium/verify_20260706_222609v_p041_car_race_collision/logs/agent_stdout_20260706_223313.jsonl`
+- Agent stdout timeline: `/home/yangfp/CAV/DLC/CAV-bench/pipeline_results/codex/gpt-5.4/medium/verify_20260706_222609v_p041_car_race_collision/logs/agent_stdout_20260706_223313.jsonl.timeline.tsv`
+- Agent stderr: `/home/yangfp/CAV/DLC/CAV-bench/pipeline_results/codex/gpt-5.4/medium/verify_20260706_222609v_p041_car_race_collision/logs/agent_stderr_20260706_223313.log`
+- Agent last message: `/home/yangfp/CAV/DLC/CAV-bench/pipeline_results/codex/gpt-5.4/medium/verify_20260706_222609v_p041_car_race_collision/logs/agent_last_message_20260706_223313.txt`
+- Agent CLI input_tokens: `3649653`
+- Agent CLI output_tokens: `16065`
+- Agent CLI total_tokens: `3665718`
+- Agent CLI reasoning_output_tokens: `4442`
+- Agent CLI cached_input_tokens: `3421824`
+- Annotation↔proof cycles (symexec runs): `1`
+- Annotation phase time (estimated seconds): `0.3`
+- Proof phase time (estimated seconds): `368.7`
+  - initial annotation (run start → 1st symexec): `0.3s`
+  - cycle 1: symexec, then `368.7s` proving/edit before next
+- Experience updates: none
+Final Result: Success

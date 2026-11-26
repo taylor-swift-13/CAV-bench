@@ -1,0 +1,17 @@
+I did not reach runner-ready state.
+
+Current status:
+- I read the required repo/QCP skill docs and worked only inside the active case workspace.
+- I updated [verify_20260628_07120230511_p014_all_prefixes.c](/home/yangfp/CAV/DLC/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260628_07120230511_p014_all_prefixes/verify_20260628_07120230511_p014_all_prefixes.c) to add a real outer loop invariant and intermediate assertions, and I reverted the temporary `string.h` relaxation back to the original `memcpy` spec.
+- Symexec is still failing in the loop body, now at the string-copy call site:
+  `Prefill Evaluation failed: Find error in Precondition for function call ...` at `strncpy(cur, str, len)`.
+
+What changed:
+- I restructured the loop state to track the partially built output array and allocated row buffers.
+- I tried both `memcpy` and a semantics-preserving refactor toward `strncpy`, but the staged call still lacks a QCP-acceptable precondition instantiation/resource shape.
+
+What remains:
+- Fix the row-copy annotation/call pattern so symexec gets past the per-iteration copy.
+- Then run the prescribed coqc chain, prove any manual VCs, do final forbidden-lemma/Admitted cleanup, and write `logs/issues.md` and `logs/metrics.md`.
+
+This is not a confirmed `contract_program_mismatch_blocker`; it is still an annotation/symexec issue.

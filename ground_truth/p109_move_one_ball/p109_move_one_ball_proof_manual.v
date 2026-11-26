@@ -28,6 +28,9 @@ Local Open Scope list_scope.
 
 (* Proof helpers moved from p109_move_one_ball.v so public contract files expose definitions only. *)
 
+Require Import gt_qcp210_compat.
+Ltac pre_process ::= gt_pre_process.
+
 Lemma count_descents_prefix_1 : forall arr,
   count_descents_prefix 1 arr = 0.
 Proof.
@@ -175,7 +178,7 @@ Proof.
   entailer!.
 Qed. 
 
-Lemma proof_of_p109_move_one_ball_return_wit_1 : p109_move_one_ball_return_wit_1.
+Lemma proof_of_p109_move_one_ball_return_wit_2 : p109_move_one_ball_return_wit_2.
 Proof.
   pre_process.
   assert (Hi : i = arr_size_pre) by lia.
@@ -190,7 +193,7 @@ Proof.
     lia.
 Qed. 
 
-Lemma proof_of_p109_move_one_ball_return_wit_2 : p109_move_one_ball_return_wit_2.
+Lemma proof_of_p109_move_one_ball_return_wit_1 : p109_move_one_ball_return_wit_1.
 Proof.
   pre_process.
   assert (Hi : i = arr_size_pre) by lia.
@@ -205,7 +208,7 @@ Proof.
     lia.
 Qed. 
 
-Lemma proof_of_p109_move_one_ball_return_wit_3 : p109_move_one_ball_return_wit_3.
+Lemma proof_of_p109_move_one_ball_return_wit_4 : p109_move_one_ball_return_wit_4.
 Proof.
   pre_process.
   assert (Hi : i = arr_size_pre) by lia.
@@ -220,7 +223,7 @@ Proof.
     lia.
 Qed. 
 
-Lemma proof_of_p109_move_one_ball_return_wit_4 : p109_move_one_ball_return_wit_4.
+Lemma proof_of_p109_move_one_ball_return_wit_3 : p109_move_one_ball_return_wit_3.
 Proof.
   pre_process.
   assert (Hi : i = arr_size_pre) by lia.

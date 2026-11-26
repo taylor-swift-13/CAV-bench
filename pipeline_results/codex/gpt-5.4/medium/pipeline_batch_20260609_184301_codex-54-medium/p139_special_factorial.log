@@ -1,0 +1,68 @@
+[codex-54-medium] START p139_special_factorial dataset=humaneval
+[codex-54-medium] $ python3 scripts/run_pipeline.py raw/humaneval/p139_special_factorial.md --function-name p139_special_factorial --dataset humaneval --agent codex --model gpt-5.4 --reasoning-effort medium
+[pipeline] target=/home/yangfp/CAV/C/CAV/raw/humaneval/p139_special_factorial.md name=p139_special_factorial raw=True dir=/home/yangfp/CAV/C/CAV/output/pipeline_20260609_184301_p139_special_factorial
+[pipeline] generated_input_dataset=humaneval input_c=/home/yangfp/CAV/C/CAV/mid/humaneval/p139_special_factorial.c
+[pipeline] $ /usr/bin/python3 /home/yangfp/CAV/C/CAV/scripts/run_contract.py /home/yangfp/CAV/C/CAV/raw/humaneval/p139_special_factorial.md --function-name p139_special_factorial --timestamp 20260609_184301c --workspace-name p139_special_factorial --timeout-seconds 1800 --dataset humaneval --keep-mid-output --agent codex --model gpt-5.4 --reasoning-effort medium
+[contract] workspace=/home/yangfp/CAV/C/CAV/output/contract_20260609_184301c_p139_special_factorial
+[contract] input_md=/home/yangfp/CAV/C/CAV/raw/humaneval/p139_special_factorial.md
+[contract] function_name=p139_special_factorial
+[contract] target_c=/home/yangfp/CAV/C/CAV/mid/humaneval/p139_special_factorial.c
+[contract] target_v=/home/yangfp/CAV/C/CAV/mid/humaneval/p139_special_factorial.v
+[contract] agent=codex
+[contract] model=gpt-5.4
+[contract] reasoning_effort=medium
+[contract] reasoning_effort_supported=False
+[contract] claude_effort_supported=False
+[contract] agent_exec_start attempt=1 round_timeout_seconds=1799 total_budget_seconds=1800
+[contract] wellformed=well_formed symexec_exit=1 detail=symbolic execution started; spec parses
+[contract] agent_exec_completed attempt=1 exit_code=0
+[contract] agent_exec_completed exit_code=0 attempts=1
+[contract] stdout_jsonl=/home/yangfp/CAV/C/CAV/output/contract_20260609_184301c_p139_special_factorial/logs/agent_stdout_20260609_184301.jsonl
+[contract] stderr_log=/home/yangfp/CAV/C/CAV/output/contract_20260609_184301c_p139_special_factorial/logs/agent_stderr_20260609_184301.log
+[contract] last_message=/home/yangfp/CAV/C/CAV/output/contract_20260609_184301c_p139_special_factorial/logs/agent_last_message_20260609_184301.txt
+/home/yangfp/CAV/C/CAV/output/contract_20260609_184301c_p139_special_factorial
+[pipeline] $ /usr/bin/python3 /home/yangfp/CAV/C/CAV/scripts/run_eval.py /home/yangfp/CAV/C/CAV/mid/humaneval/p139_special_factorial.c --function-name p139_special_factorial --timestamp 20260609_184301e --workspace-name p139_special_factorial --timeout-seconds 1800 --agent codex --model gpt-5.4 --reasoning-effort medium
+[eval] workspace=/home/yangfp/CAV/C/CAV/output/eval_20260609_184301e_p139_special_factorial
+[eval] function_name=p139_special_factorial agent=codex model=gpt-5.4
+[eval] reasoning_effort_supported=False
+[eval] claude_effort_supported=False
+[eval] agent_round=1 remaining=1799
+[eval] gate_pass spec:Correct|judge:Pass|evaluation_json_not_required
+[eval] status=Success verdict=Correct judge=Pass rounds=1 compute_evaluated=0
+/home/yangfp/CAV/C/CAV/output/eval_20260609_184301e_p139_special_factorial
+[pipeline] eval gate rc=0 spec=Correct judge=Pass runner_success=True
+[pipeline] $ /usr/bin/python3 /home/yangfp/CAV/C/CAV/scripts/run_verify.py /home/yangfp/CAV/C/CAV/mid/humaneval/p139_special_factorial.c --function-name p139_special_factorial --timestamp 20260609_184301v --workspace-name p139_special_factorial --timeout-seconds 7200 --agent codex --model gpt-5.4 --reasoning-effort medium
+[verify] workspace=/home/yangfp/CAV/C/CAV/output/verify_20260609_184301v_p139_special_factorial
+[verify] input_c=/home/yangfp/CAV/C/CAV/mid/humaneval/p139_special_factorial.c
+[verify] function_name=p139_special_factorial
+[verify] input_v=/home/yangfp/CAV/C/CAV/mid/humaneval/p139_special_factorial.v
+[verify] annotated_c=/home/yangfp/CAV/C/CAV/annotated/verify_20260609_184301v_p139_special_factorial.c
+[verify] qcp_agent_c=/home/yangfp/CAV/C/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260609_184301v_p139_special_factorial/verify_20260609_184301v_p139_special_factorial.c
+[verify] agent=codex
+[verify] model=gpt-5.4
+[verify] reasoning_effort=medium
+[verify] reasoning_effort_supported=False
+[verify] claude_effort_supported=False
+[verify] agent_exec_start attempt=1 round_timeout_seconds=7199 total_budget_seconds=7200
+[verify] codex_reasoning_effort_mode=config value=medium
+[verify] deps_spec_integrity=passed
+[verify] agent_exec_completed attempt=1 exit_code=0
+[verify] annotated_collection=collected QCP annotated C: /home/yangfp/CAV/C/CAV/annotated/verify_20260609_184301v_p139_special_factorial.c <- /home/yangfp/CAV/C/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260609_184301v_p139_special_factorial/verify_20260609_184301v_p139_special_factorial.c
+[verify] log_collection count=2
+[verify] artifact_collection count=4
+[verify] verify_completed=source_integrity_success:/home/yangfp/CAV/C/CAV/output/verify_20260609_184301v_p139_special_factorial/logs/source_integrity_gate.log;audit_check_success:/home/yangfp/CAV/C/CAV/output/verify_20260609_184301v_p139_special_factorial/logs/audit_check_coqc.log
+[verify] cleaned_compile_artifacts count=0
+[verify] stdout_jsonl=/home/yangfp/CAV/C/CAV/output/verify_20260609_184301v_p139_special_factorial/logs/agent_stdout_20260609_184810.jsonl
+[verify] stdout_timeline=/home/yangfp/CAV/C/CAV/output/verify_20260609_184301v_p139_special_factorial/logs/agent_stdout_20260609_184810.jsonl.timeline.tsv
+[verify] stderr_log=/home/yangfp/CAV/C/CAV/output/verify_20260609_184301v_p139_special_factorial/logs/agent_stderr_20260609_184810.log
+[verify] last_message=/home/yangfp/CAV/C/CAV/output/verify_20260609_184301v_p139_special_factorial/logs/agent_last_message_20260609_184810.txt
+/home/yangfp/CAV/C/CAV/output/verify_20260609_184301v_p139_special_factorial
+[pipeline] verify audit_check=passed
+[pipeline] cost_summary=/home/yangfp/CAV/C/CAV/output/pipeline_20260609_184301_p139_special_factorial/cost_summary.md
+[pipeline] status=success workspaces=3 summary=/home/yangfp/CAV/C/CAV/output/pipeline_20260609_184301_p139_special_factorial/pipeline_summary.json
+archived /home/yangfp/CAV/C/CAV/output/pipeline_20260609_184301_p139_special_factorial -> /home/yangfp/CAV/C/CAV/pipeline_results/codex/gpt-5.4/medium/pipeline_20260609_184301_p139_special_factorial
+archived /home/yangfp/CAV/C/CAV/output/contract_20260609_184301c_p139_special_factorial -> /home/yangfp/CAV/C/CAV/pipeline_results/codex/gpt-5.4/medium/contract_20260609_184301c_p139_special_factorial
+archived /home/yangfp/CAV/C/CAV/output/eval_20260609_184301e_p139_special_factorial -> /home/yangfp/CAV/C/CAV/pipeline_results/codex/gpt-5.4/medium/eval_20260609_184301e_p139_special_factorial
+archived /home/yangfp/CAV/C/CAV/output/verify_20260609_184301v_p139_special_factorial -> /home/yangfp/CAV/C/CAV/pipeline_results/codex/gpt-5.4/medium/verify_20260609_184301v_p139_special_factorial
+[codex-54-medium] ARCHIVED p139_special_factorial -> /home/yangfp/CAV/C/CAV/pipeline_results/codex-54-medium
+[codex-54-medium] DONE p139_special_factorial

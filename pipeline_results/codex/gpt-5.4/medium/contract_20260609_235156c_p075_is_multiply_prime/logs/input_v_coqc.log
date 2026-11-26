@@ -1,0 +1,7 @@
+$ coqc /home/yangfp/CAV/C/CAV/mid/humaneval/p075_is_multiply_prime.v
+rc=0
+
+# stdout
+
+# stderr
+

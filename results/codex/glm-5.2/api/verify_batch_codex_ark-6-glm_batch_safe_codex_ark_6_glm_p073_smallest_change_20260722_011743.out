@@ -1,0 +1,4 @@
+[codex-ark-6-glm] START p073_smallest_change ts=20260722_0117431984
+[codex-ark-6-glm] RUN_DONE p073_smallest_change rc=0 workspace=output/verify_20260722_0117431984_p073_smallest_change
+[codex-ark-6-glm] COPIED p073_smallest_change -> /home/yangfp/CAV/main/CAV-bench/results/codex/glm-5.2/api/verify_20260722_0117431984_p073_smallest_change
+[codex-ark-6-glm] DONE p073_smallest_change rc=0 workspace=output/verify_20260722_0117431984_p073_smallest_change

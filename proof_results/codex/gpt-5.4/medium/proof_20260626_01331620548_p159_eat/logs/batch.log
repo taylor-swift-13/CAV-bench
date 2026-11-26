@@ -1,0 +1,17 @@
+[codex-54-medium] START_PROOF_ONLY p159_eat ts=20260626_01331620548 annotated=/home/yangfp/CAV/C/CAV/annotated_input/humaneval/p159_eat.c
+[proof] workspace=/home/yangfp/CAV/C/CAV/output/proof_20260626_01331620548_p159_eat
+[proof] input_c=/home/yangfp/CAV/C/CAV/annotated_input/humaneval/p159_eat.c
+[proof] annotated_input_c=/home/yangfp/CAV/C/CAV/annotated_input/humaneval/p159_eat.c
+[proof] function_name=p159_eat
+[proof] qcp_agent_c=/home/yangfp/CAV/C/CAV/QualifiedCProgramming/QCP_examples/CAV/proof_20260626_01331620548_p159_eat/proof_20260626_01331620548_p159_eat.c
+[proof] agent=codex
+[proof] model=gpt-5.4
+[proof] reasoning_effort=medium
+[proof] agent_exec_completed exit_code=0
+[proof] annotated_collection=collected QCP annotated C: /home/yangfp/CAV/C/CAV/annotated/proof_20260626_01331620548_p159_eat.c <- /home/yangfp/CAV/C/CAV/QualifiedCProgramming/QCP_examples/CAV/proof_20260626_01331620548_p159_eat/proof_20260626_01331620548_p159_eat.c
+[proof] log_collection count=2
+[proof] artifact_collection count=4
+[proof] proof_completed=proof_audit_success:/home/yangfp/CAV/C/CAV/output/proof_20260626_01331620548_p159_eat/logs/audit_check_coqc.log;verify_audit_success:/home/yangfp/CAV/C/CAV/output/proof_20260626_01331620548_p159_eat/logs/verify_audit.json;audit_check_success:/home/yangfp/CAV/C/CAV/output/proof_20260626_01331620548_p159_eat/logs/audit_check_coqc.log
+[proof] cleaned_compile_artifacts count=0
+/home/yangfp/CAV/C/CAV/output/proof_20260626_01331620548_p159_eat
+[codex-54-medium] RUN_DONE p159_eat rc=0 workspace=output/proof_20260626_01331620548_p159_eat

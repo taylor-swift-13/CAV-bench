@@ -1,0 +1,15 @@
+Verification of `p122_add_elements` is complete. Here's what was done:
+
+**Annotation** — Added a predicate-first loop invariant connecting the running sum `s` with `sum_two_digit_upto(i, lv)`, carrying forward `@pre` bridging, array length, range bounds, `sum_two_digit_int_range`, and `IntArray::full`. The original C program and function contract (`Require`/`Ensure`) are unchanged.
+
+**Symexec** — Successful, reached end of function and generated goal, proof_auto, and goal_check files.
+
+**Manual proofs** — 6 witnesses in `p122_add_elements_proof_manual.v`, all discharged with real proofs (no `Admitted`, no `Axiom`, no helper definitions):
+- `safety_wit_6`: overflow safety via `sum_two_digit_int_range` specialization
+- `entail_wit_1`: loop entry (trivial by definition)
+- `entail_wit_2_1/2_2/2_3`: loop step in each branch of the `if` — unfolding `sum_two_digit_upto` via `Z2Nat.inj_succ` and `Z2Nat.id`
+- `return_wit_1`: loop exit — induction proving `sum_two_digit_upto_nat` ≡ `fold_left Z.add (filter is_at_most_two_digits (sublist 0 k lv)) 0`, using `sublist_split`, `sublist_single`, `filter_app`, `fold_left_app`, and the `is_at_most_two_digits` ↔ `Z.leb` boolean equivalence
+
+**Final compilation** — All 5 files compile in dependency order: deps → goal → proof_auto → proof_manual → goal_check. Build artifacts and temp files cleaned.
+
+Final Result: Success

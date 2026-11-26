@@ -1,0 +1,5 @@
+Implemented the three manual return proofs in [p138_is_equal_to_sum_even_proof_manual.v](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/proof_20260625_14501817063_p138_is_equal_to_sum_even/p138_is_equal_to_sum_even_proof_manual.v). I ran `symexec` exactly once, kept the staged C unchanged, and only wrote the manual proof plus [logs/issues.md](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/proof_20260625_14501817063_p138_is_equal_to_sum_even/logs/issues.md) and [logs/metrics.md](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/proof_20260625_14501817063_p138_is_equal_to_sum_even/logs/metrics.md).
+
+Final-check passed: source integrity check passed, ordered compilation `deps -> goal -> proof_auto -> proof_manual -> goal_check` passed, handwritten-file `Admitted`/`Axiom` scan passed, and case-local `.aux` residue was removed. The generated case imports required an added case-local `-Q examples/CAV/proof_20260625_14501817063_p138_is_equal_to_sum_even SimpleC.EE.CAV.proof_20260625_14501817063_p138_is_equal_to_sum_even` binding for `coqc`.
+
+Final Result: Success

@@ -1,0 +1,10 @@
+Final Result: Fail
+
+Symexec ran exactly once and succeeded, generating the target Coq files. The proof stage is blocked before manual proof checking because `p039_prime_fib_goal.v` imports `coins_39`, but the active deps directory only provides `p039_prime_fib.v`.
+
+I did not edit the staged C, deps, generated goal/auto/check files, or `p039_prime_fib_proof_manual.v`. I recorded the blocker in:
+
+- [issues.md](/home/yangfp/CAV/DLC/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/proof_20260706_02305010010_p039_prime_fib/logs/issues.md)
+- [metrics.md](/home/yangfp/CAV/DLC/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/proof_20260706_02305010010_p039_prime_fib/logs/metrics.md)
+
+Coq build byproducts from the attempted compile were cleaned up.

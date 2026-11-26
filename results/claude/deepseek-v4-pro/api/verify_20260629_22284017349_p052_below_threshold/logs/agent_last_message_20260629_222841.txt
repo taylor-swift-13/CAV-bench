@@ -1,0 +1,21 @@
+Final Result: Success
+
+## Summary
+
+Successfully verified `p052_below_threshold.c` - a function that checks if all elements in an integer array are below a given threshold.
+
+### What was done:
+
+1. **Annotation**: Added a loop invariant (`/*@ Inv ... */`) maintaining:
+   - `l == l@pre`, `l_size == l_size@pre`, `t == t@pre` (bridging to pre-state)
+   - `0 <= i <= l_size` (loop variable bounds)
+   - `forall j, 0 <= j < i => input_l[j] < t` (all checked elements are below threshold)
+
+2. **Symexec**: Generated VCs successfully after fixing syntax issues (used `Inv` not `Inv Assert`, typed `forall` binders, list access with `input_l[j]` syntax)
+
+3. **Manual proofs** (3 obligations in `proof_manual.v`):
+   - **entail_wit_2**: Loop invariant preservation when `l[i] < t` — proves the forall extends to `i+1`
+   - **return_wit_1**: Normal return (return 1) — proves `problem_52_spec(input_l, t_pre, true)` using `i = l_size_pre = Zlength input_l`
+   - **return_wit_2**: Early return (return 0) — proves `problem_52_spec(input_l, t_pre, false)` using the found element `>= t` to derive contradiction
+
+4. **Final check**: All 5 compilation steps (deps, goal, proof_auto, proof_manual, goal_check) succeeded with no `Admitted` left.

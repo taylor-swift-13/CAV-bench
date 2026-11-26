@@ -1,0 +1,17 @@
+Status: blocked.
+
+What changed:
+- Added a loop invariant to [the annotated C source](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260609_2043212865_p121_solutions/verify_20260609_2043212865_p121_solutions.c#L36), which got symexec past the loop-assertion failure.
+- Wrote the run notes to [issues.md](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260609_2043212865_p121_solutions/logs/issues.md) and [metrics.md](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260609_2043212865_p121_solutions/logs/metrics.md).
+
+Current blocker:
+- `run_audit.sh` still fails at `coqc` on `p121_solutions_goal.v` because Coq sees two compiled `p121_solutions.vo` libraries in the shared `-R examples SimpleC.EE` path, one from this case and one from the older `verify_20260609_200301622_p121_solutions` case.
+- This is an environment/stale-artifact collision, not a contract mismatch in the current program.
+
+Relevant evidence:
+- [issues.md](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260609_2043212865_p121_solutions/logs/issues.md#L5) records the duplicate-library error.
+- [metrics.md](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260609_2043212865_p121_solutions/logs/metrics.md#L6) records the three audit attempts.
+
+Next step:
+1. Clean or isolate the stale unrelated `p121_solutions.vo` artifact in `SeparationLogic/examples/CAV/verify_20260609_200301622_p121_solutions/deps/`.
+2. Rerun `bash SeparationLogic/examples/CAV/verify_20260609_2043212865_p121_solutions/run_audit.sh`.

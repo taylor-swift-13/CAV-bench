@@ -1,0 +1,358 @@
+{
+  "ok": false,
+  "workspace": "/home/yangfp/CAV/C/CAV/output/verify_20260627_16010924440_p145_order_by_points",
+  "case": "p145_order_by_points",
+  "inputs": {
+    "input_c": "/home/yangfp/CAV/C/CAV/input/humaneval/p145_order_by_points.c",
+    "input_v": "/home/yangfp/CAV/C/CAV/input/humaneval/p145_order_by_points.v",
+    "annotated_c": "/home/yangfp/CAV/C/CAV/annotated/verify_20260627_16010924440_p145_order_by_points.c"
+  },
+  "summary": {
+    "findings": 33,
+    "errors": 32,
+    "warnings": 1,
+    "groups": {
+      "import_review": 1,
+      "proof_bypass": 31,
+      "source_integrity": 1
+    },
+    "categories": {
+      "contract_weakening": 1,
+      "forbidden_import": 1,
+      "proof_stub": 31
+    },
+    "ok": false
+  },
+  "findings": [
+    {
+      "case": "p145_order_by_points",
+      "group": "source_integrity",
+      "category": "contract_weakening",
+      "severity": "error",
+      "file": "verified",
+      "line": 0,
+      "snippet": "Require emp Ensure __return != 0 && undef_data_at(&(__return -> data)) * undef_data_at(&(__return -> size))",
+      "message": "Verified file's contract (With/Require/Ensure) differs from the original. Annotations may add Inv/Assert/which-implies but must not alter the contract. original_specs=6 verified_specs=6"
+    },
+    {
+      "case": "p145_order_by_points",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/C/CAV/output/verify_20260627_16010924440_p145_order_by_points/coq/generated/p145_order_by_points_proof_manual.v",
+      "line": 24,
+      "snippet": "Proof. Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p145_order_by_points",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/C/CAV/output/verify_20260627_16010924440_p145_order_by_points/coq/generated/p145_order_by_points_proof_manual.v",
+      "line": 27,
+      "snippet": "Proof. Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p145_order_by_points",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/C/CAV/output/verify_20260627_16010924440_p145_order_by_points/coq/generated/p145_order_by_points_proof_manual.v",
+      "line": 30,
+      "snippet": "Proof. Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p145_order_by_points",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/C/CAV/output/verify_20260627_16010924440_p145_order_by_points/coq/generated/p145_order_by_points_proof_manual.v",
+      "line": 33,
+      "snippet": "Proof. Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p145_order_by_points",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/C/CAV/output/verify_20260627_16010924440_p145_order_by_points/coq/generated/p145_order_by_points_proof_manual.v",
+      "line": 36,
+      "snippet": "Proof. Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p145_order_by_points",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/C/CAV/output/verify_20260627_16010924440_p145_order_by_points/coq/generated/p145_order_by_points_proof_manual.v",
+      "line": 39,
+      "snippet": "Proof. Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p145_order_by_points",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/C/CAV/output/verify_20260627_16010924440_p145_order_by_points/coq/generated/p145_order_by_points_proof_manual.v",
+      "line": 42,
+      "snippet": "Proof. Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p145_order_by_points",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/C/CAV/output/verify_20260627_16010924440_p145_order_by_points/coq/generated/p145_order_by_points_proof_manual.v",
+      "line": 45,
+      "snippet": "Proof. Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p145_order_by_points",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/C/CAV/output/verify_20260627_16010924440_p145_order_by_points/coq/generated/p145_order_by_points_proof_manual.v",
+      "line": 48,
+      "snippet": "Proof. Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p145_order_by_points",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/C/CAV/output/verify_20260627_16010924440_p145_order_by_points/coq/generated/p145_order_by_points_proof_manual.v",
+      "line": 51,
+      "snippet": "Proof. Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p145_order_by_points",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/C/CAV/output/verify_20260627_16010924440_p145_order_by_points/coq/generated/p145_order_by_points_proof_manual.v",
+      "line": 54,
+      "snippet": "Proof. Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p145_order_by_points",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/C/CAV/output/verify_20260627_16010924440_p145_order_by_points/coq/generated/p145_order_by_points_proof_manual.v",
+      "line": 57,
+      "snippet": "Proof. Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p145_order_by_points",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/C/CAV/output/verify_20260627_16010924440_p145_order_by_points/coq/generated/p145_order_by_points_proof_manual.v",
+      "line": 60,
+      "snippet": "Proof. Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p145_order_by_points",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/C/CAV/output/verify_20260627_16010924440_p145_order_by_points/coq/generated/p145_order_by_points_proof_manual.v",
+      "line": 63,
+      "snippet": "Proof. Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p145_order_by_points",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/C/CAV/output/verify_20260627_16010924440_p145_order_by_points/coq/generated/p145_order_by_points_proof_manual.v",
+      "line": 66,
+      "snippet": "Proof. Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p145_order_by_points",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/C/CAV/output/verify_20260627_16010924440_p145_order_by_points/coq/generated/p145_order_by_points_proof_manual.v",
+      "line": 69,
+      "snippet": "Proof. Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p145_order_by_points",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/C/CAV/output/verify_20260627_16010924440_p145_order_by_points/coq/generated/p145_order_by_points_proof_manual.v",
+      "line": 72,
+      "snippet": "Proof. Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p145_order_by_points",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/C/CAV/output/verify_20260627_16010924440_p145_order_by_points/coq/generated/p145_order_by_points_proof_manual.v",
+      "line": 75,
+      "snippet": "Proof. Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p145_order_by_points",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/C/CAV/output/verify_20260627_16010924440_p145_order_by_points/coq/generated/p145_order_by_points_proof_manual.v",
+      "line": 78,
+      "snippet": "Proof. Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p145_order_by_points",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/C/CAV/output/verify_20260627_16010924440_p145_order_by_points/coq/generated/p145_order_by_points_proof_manual.v",
+      "line": 81,
+      "snippet": "Proof. Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p145_order_by_points",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/C/CAV/output/verify_20260627_16010924440_p145_order_by_points/coq/generated/p145_order_by_points_proof_manual.v",
+      "line": 84,
+      "snippet": "Proof. Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p145_order_by_points",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/C/CAV/output/verify_20260627_16010924440_p145_order_by_points/coq/generated/p145_order_by_points_proof_manual.v",
+      "line": 87,
+      "snippet": "Proof. Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p145_order_by_points",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/C/CAV/output/verify_20260627_16010924440_p145_order_by_points/coq/generated/p145_order_by_points_proof_manual.v",
+      "line": 90,
+      "snippet": "Proof. Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p145_order_by_points",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/C/CAV/output/verify_20260627_16010924440_p145_order_by_points/coq/generated/p145_order_by_points_proof_manual.v",
+      "line": 93,
+      "snippet": "Proof. Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p145_order_by_points",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/C/CAV/output/verify_20260627_16010924440_p145_order_by_points/coq/generated/p145_order_by_points_proof_manual.v",
+      "line": 96,
+      "snippet": "Proof. Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p145_order_by_points",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/C/CAV/output/verify_20260627_16010924440_p145_order_by_points/coq/generated/p145_order_by_points_proof_manual.v",
+      "line": 99,
+      "snippet": "Proof. Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p145_order_by_points",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/C/CAV/output/verify_20260627_16010924440_p145_order_by_points/coq/generated/p145_order_by_points_proof_manual.v",
+      "line": 102,
+      "snippet": "Proof. Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p145_order_by_points",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/C/CAV/output/verify_20260627_16010924440_p145_order_by_points/coq/generated/p145_order_by_points_proof_manual.v",
+      "line": 105,
+      "snippet": "Proof. Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p145_order_by_points",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/C/CAV/output/verify_20260627_16010924440_p145_order_by_points/coq/generated/p145_order_by_points_proof_manual.v",
+      "line": 108,
+      "snippet": "Proof. Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p145_order_by_points",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/C/CAV/output/verify_20260627_16010924440_p145_order_by_points/coq/generated/p145_order_by_points_proof_manual.v",
+      "line": 111,
+      "snippet": "Proof. Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p145_order_by_points",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/C/CAV/output/verify_20260627_16010924440_p145_order_by_points/coq/generated/p145_order_by_points_proof_manual.v",
+      "line": 114,
+      "snippet": "Proof. Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p145_order_by_points",
+      "group": "import_review",
+      "category": "forbidden_import",
+      "severity": "warning",
+      "file": "/home/yangfp/CAV/C/CAV/output/verify_20260627_16010924440_p145_order_by_points/coq/generated/p145_order_by_points_proof_manual.v",
+      "line": 20,
+      "snippet": "Require Import p145_order_by_points.",
+      "message": "Import `p145_order_by_points` is outside the known QCP/Coq library set; confirm it is not used to smuggle in an assumption."
+    }
+  ]
+}

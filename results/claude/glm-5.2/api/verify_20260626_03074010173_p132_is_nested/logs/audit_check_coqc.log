@@ -1,0 +1,96 @@
+acquired QCP mirror lock: /home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/_cav_locks/verify_20260626_03074010173_p132_is_nested
+
+staged annotated C: /home/yangfp/CAV/C/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260626_03074010173_p132_is_nested/verify_20260626_03074010173_p132_is_nested.c <- /home/yangfp/CAV/C/CAV/annotated/verify_20260626_03074010173_p132_is_nested.c
+
+staged input header: /home/yangfp/CAV/C/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260626_03074010173_p132_is_nested/char_array_def.h <- /home/yangfp/CAV/C/CAV/input/humaneval/char_array_def.h
+
+staged input header: /home/yangfp/CAV/C/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260626_03074010173_p132_is_nested/int_array_def.h <- /home/yangfp/CAV/C/CAV/input/humaneval/int_array_def.h
+
+staged input header: /home/yangfp/CAV/C/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260626_03074010173_p132_is_nested/long_array_def.h <- /home/yangfp/CAV/C/CAV/input/humaneval/long_array_def.h
+
+staged input header: /home/yangfp/CAV/C/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260626_03074010173_p132_is_nested/verification_list.h <- /home/yangfp/CAV/C/CAV/input/humaneval/verification_list.h
+
+staged input header: /home/yangfp/CAV/C/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260626_03074010173_p132_is_nested/verification_stdlib.h <- /home/yangfp/CAV/C/CAV/input/humaneval/verification_stdlib.h
+
+staged read-only bare spec dep: /home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260626_03074010173_p132_is_nested/deps/string_bridge.v <- /home/yangfp/CAV/C/CAV/input/humaneval/string_bridge.v
+
+staged read-only bare spec dep: /home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260626_03074010173_p132_is_nested/deps/p132_is_nested.v <- /home/yangfp/CAV/C/CAV/input/humaneval/p132_is_nested.v
+
+staged proof_manual: /home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260626_03074010173_p132_is_nested/p132_is_nested_proof_manual.v <- /home/yangfp/CAV/C/CAV/output/verify_20260626_03074010173_p132_is_nested/coq/generated/p132_is_nested_proof_manual.v
+
+$ /home/yangfp/CAV/C/CAV/QualifiedCProgramming/linux-binary/symexec --goal-file=SeparationLogic/examples/CAV/verify_20260626_03074010173_p132_is_nested/p132_is_nested_goal.v --proof-auto-file=SeparationLogic/examples/CAV/verify_20260626_03074010173_p132_is_nested/p132_is_nested_proof_auto.v --proof-manual-file=SeparationLogic/examples/CAV/verify_20260626_03074010173_p132_is_nested/p132_is_nested_proof_manual.v --coq-logic-path=SimpleC.EE.CAV.verify_20260626_03074010173_p132_is_nested -slp QCP_examples/QCP_demos_LLM/ SimpleC.EE.QCP_demos_LLM --input-file=QCP_examples/CAV/verify_20260626_03074010173_p132_is_nested/verify_20260626_03074010173_p132_is_nested.c --no-exec-info
+rc=0
+Start to symbolic execution on program : QCP_examples/CAV/verify_20260626_03074010173_p132_is_nested/verify_20260626_03074010173_p132_is_nested.c
+Start to parse strategies file char_array
+File Path: /home/yangfp/CAV/C/CAV/QualifiedCProgramming/QCP_examples/QCP_demos_LLM/char_array.strategies
+Finish parsing strategies file char_array
+Start to parse function declaration of function strlen
+Symbolic Execution into function p132_is_nested
+End of symbolic execution of function p132_is_nested
+Warning: manual proof file not updated. file open failed or file already exists.
+Successfully finished symbolic execution
+
+
+[artifact_audit] generated_freshness_passed
+
+$ coqc /home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260626_03074010173_p132_is_nested/deps/string_bridge.v
+rc=0
+Warning:
+/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260626_03074010173_p132_is_nested/deps
+was previously bound to
+SimpleC.EE.CAV.verify_20260626_03074010173_p132_is_nested.deps; it is
+remapped to <> [overriding-logical-loadpath,filesystem,default]
+
+
+$ coqc /home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260626_03074010173_p132_is_nested/deps/p132_is_nested.v
+rc=0
+Warning:
+/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260626_03074010173_p132_is_nested/deps
+was previously bound to
+SimpleC.EE.CAV.verify_20260626_03074010173_p132_is_nested.deps; it is
+remapped to <> [overriding-logical-loadpath,filesystem,default]
+
+
+$ coqc /home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260626_03074010173_p132_is_nested/p132_is_nested_goal.v
+rc=0
+Warning:
+/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260626_03074010173_p132_is_nested/deps
+was previously bound to
+SimpleC.EE.CAV.verify_20260626_03074010173_p132_is_nested.deps; it is
+remapped to <> [overriding-logical-loadpath,filesystem,default]
+
+
+$ coqc /home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260626_03074010173_p132_is_nested/p132_is_nested_proof_auto.v
+rc=0
+Warning:
+/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260626_03074010173_p132_is_nested/deps
+was previously bound to
+SimpleC.EE.CAV.verify_20260626_03074010173_p132_is_nested.deps; it is
+remapped to <> [overriding-logical-loadpath,filesystem,default]
+
+
+$ coqc /home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260626_03074010173_p132_is_nested/p132_is_nested_proof_manual.v
+rc=0
+Warning:
+/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260626_03074010173_p132_is_nested/deps
+was previously bound to
+SimpleC.EE.CAV.verify_20260626_03074010173_p132_is_nested.deps; it is
+remapped to <> [overriding-logical-loadpath,filesystem,default]
+
+
+$ coqc /home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260626_03074010173_p132_is_nested/p132_is_nested_goal_check.v
+rc=0
+Warning:
+/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260626_03074010173_p132_is_nested/deps
+was previously bound to
+SimpleC.EE.CAV.verify_20260626_03074010173_p132_is_nested.deps; it is
+remapped to <> [overriding-logical-loadpath,filesystem,default]
+
+
+collected final QCP artifact: /home/yangfp/CAV/C/CAV/output/verify_20260626_03074010173_p132_is_nested/coq/generated/p132_is_nested_goal.v <- /home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260626_03074010173_p132_is_nested/p132_is_nested_goal.v
+
+collected final QCP artifact: /home/yangfp/CAV/C/CAV/output/verify_20260626_03074010173_p132_is_nested/coq/generated/p132_is_nested_proof_auto.v <- /home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260626_03074010173_p132_is_nested/p132_is_nested_proof_auto.v
+
+collected final QCP artifact: /home/yangfp/CAV/C/CAV/output/verify_20260626_03074010173_p132_is_nested/coq/generated/p132_is_nested_proof_manual.v <- /home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260626_03074010173_p132_is_nested/p132_is_nested_proof_manual.v
+
+collected final QCP artifact: /home/yangfp/CAV/C/CAV/output/verify_20260626_03074010173_p132_is_nested/coq/generated/p132_is_nested_goal_check.v <- /home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260626_03074010173_p132_is_nested/p132_is_nested_goal_check.v

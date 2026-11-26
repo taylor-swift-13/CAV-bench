@@ -1,0 +1,28 @@
+2026-06-26T12:53:07.160388Z ERROR codex_core::tools::router: error=apply_patch verification failed: Failed to find expected lines in /home/yangfp/CAV/DLC/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260626_20485832529_p095_check_dict_case/verify_20260626_20485832529_p095_check_dict_case.c:
+        /*@ Assert
+          exists row_ptr,
+          0 <= k && k < dict_size@pre &&
+          0 < dict_size@pre && dict_size@pre <= 100 &&
+          dict_size == dict_size@pre &&
+          keys == keys@pre &&
+          key == row_ptr &&
+          rows_well_formed_z(rows, dict_size@pre) &&
+          problem_95_pre_z(rows) &&
+          scan_state_z(rows, k, 0, islower, isupper) &&
+          CharPtrArray2::missing_i(keys@pre, dict_size@pre, k, row_ptr, rows) *
+          data_at(keys@pre + k * sizeof(char *), char *, row_ptr) *
+          CharArray::full(row_ptr, Zlength(Znth(k, rows, nil)), Znth(k, rows, nil))
+        */
+        const char* key = keys[k];
+
+        /*@ Assert
+          exists row_ptr,
+2026-06-26T13:06:22.300825Z ERROR codex_core::tools::router: error=exec_command failed for `/bin/bash -lc 'rm -f SeparationLogic/examples/CAV/verify_20260626_20485832529_p095_check_dict_case/p095_check_dict_case.v SeparationLogic/examples/CAV/verify_20260626_20485832529_p095_check_dict_case/p095_check_dict_case.vo SeparationLogic/examples/CAV/verify_20260626_20485832529_p095_check_dict_case/p095_check_dict_case.vok SeparationLogic/examples/CAV/verify_20260626_20485832529_p095_check_dict_case/p095_check_dict_case.vos SeparationLogic/examples/CAV/verify_20260626_20485832529_p095_check_dict_case/p095_check_dict_case.glob'`: CreateProcess { message: "Rejected(\"`/bin/bash -lc 'rm -f SeparationLogic/examples/CAV/verify_20260626_20485832529_p095_check_dict_case/p095_check_dict_case.v SeparationLogic/examples/CAV/verify_20260626_20485832529_p095_check_dict_case/p095_check_dict_case.vo SeparationLogic/examples/CAV/verify_20260626_20485832529_p095_check_dict_case/p095_check_dict_case.vok SeparationLogic/examples/CAV/verify_20260626_20485832529_p095_check_dict_case/p095_check_dict_case.vos SeparationLogic/examples/CAV/verify_20260626_20485832529_p095_check_dict_case/p095_check_dict_case.glob'` rejected: blocked by policy\")" }
+2026-06-26T13:06:33.559972Z ERROR codex_core::tools::router: error=apply_patch verification failed: Failed to read /home/yangfp/CAV/DLC/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260626_20485832529_p095_check_dict_case/p095_check_dict_case.vo: invalid utf-8 sequence of 1 bytes from index 16
+2026-06-26T13:28:01.456200Z ERROR codex_core::tools::router: error=apply_patch verification failed: Failed to find expected lines in /home/yangfp/CAV/DLC/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260626_20485832529_p095_check_dict_case/p095_check_dict_case_proof_manual.v:
+Lemma proof_of_check_dict_case_entail_wit_8 : check_dict_case_entail_wit_8.
+Proof. prove_entail_basic. Qed.
+
+Lemma proof_of_check_dict_case_return_wit_1 : check_dict_case_return_wit_1.
+Proof.
+  pre_process_default.

@@ -1,0 +1,10 @@
+Current mirror is not ready for runner acceptance.
+
+I completed the annotation repair that mattered for correctness:
+- strengthened the `cmp < 0` branch assert in [verify_20260626_2035289308_p158_find_max.c](/home/yangfp/CAV/DLC/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260626_2035289308_p158_find_max/verify_20260626_2035289308_p158_find_max.c)
+- reran `symexec` successfully to file end
+- recompiled `p158_find_max_goal.v` and `p158_find_max_proof_auto.v`
+
+That fix removed the bogus old `find_max_safety_wit_36` shape. The remaining blocker is `p158_find_max_proof_manual.v`: several manual entailment lemmas still need to be rewritten against the regenerated VC shape, and `coqc` is currently failing there. I also backed up the pre-regeneration `.v` files under [`.tmp/pre_symexec/`](/home/yangfp/CAV/DLC/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260626_2035289308_p158_find_max/.tmp/pre_symexec) before rerunning `symexec`.
+
+The last concrete failure is in [p158_find_max_proof_manual.v](/home/yangfp/CAV/DLC/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260626_2035289308_p158_find_max/p158_find_max_proof_manual.v), during the early entailment lemmas after the regenerated goal changes. `goal_check.v` has not been rerun successfully because `proof_manual.v` does not compile yet.

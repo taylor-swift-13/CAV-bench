@@ -1,0 +1,55 @@
+2026-06-23T16:32:35.258559Z ERROR codex_core::tools::router: error=apply_patch verification failed: Failed to find expected lines in /home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/proof_20260624_0027275702_p055_fib/p055_fib_proof_manual.v:
+Lemma proof_of_p055_fib_safety_wit_4 : p055_fib_safety_wit_4.
+Proof.
+  pre_process.
+  match goal with
+  | Hrange : fib_step_int_range ?n,
+    Hidx : 2 <= ?i <= ?n |- _ =>
+      pose proof (Hrange i Hidx) as Hsum
+  end.
+  split_pures; lia.
+Qed.
+
+Lemma proof_of_p055_fib_entail_wit_1 : p055_fib_entail_wit_1.
+Proof.
+  pre_process.
+  split_pure_spatial.
+  - entailer!.
+  - split_pures.
+    + lia.
+    + lia.
+    + exact H.
+    + exact H0.
+    + exact H1.
+    + exact H2.
+    + rewrite fib_seq_0. reflexivity.
+    + rewrite fib_seq_1. reflexivity.
+Qed.
+
+Lemma proof_of_p055_fib_entail_wit_2 : p055_fib_entail_wit_2.
+Proof.
+  pre_process.
+  split_pure_spatial.
+  - entailer!.
+  - split_pures.
+    + lia.
+    + exact H2.
+    + exact H3.
+    + exact H4.
+    + exact H5.
+    + rewrite H1. reflexivity.
+    + rewrite fib_seq_step by lia. lia.
+Qed.
+
+Lemma proof_of_p055_fib_return_wit_1 : p055_fib_return_wit_1.
+Proof.
+  pre_process.
+  split_pure_spatial.
+  - entailer!.
+  - apply problem_55_spec_of_fib_seq; try lia.
+    assert (i = n_pre + 1) by lia.
+    rewrite H8.
+    replace (n_pre + 1 - 1) with n_pre by lia.
+    exact H7.
+Qed.
+2026-06-23T16:35:15.660467Z ERROR codex_core::tools::router: error=exec_command failed for `/bin/bash -lc "find SeparationLogic/examples/CAV/proof_20260624_0027275702_p055_fib -name '*.aux' -delete && rm -rf SeparationLogic/examples/CAV/proof_20260624_0027275702_p055_fib/logs/.tmp"`: CreateProcess { message: "Rejected(\"`/bin/bash -lc \\\"find SeparationLogic/examples/CAV/proof_20260624_0027275702_p055_fib -name '*.aux' -delete && rm -rf SeparationLogic/examples/CAV/proof_20260624_0027275702_p055_fib/logs/.tmp\\\"` rejected: blocked by policy\")" }

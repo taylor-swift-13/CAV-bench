@@ -1,0 +1,44 @@
+{
+  "summary": {
+    "transcripts": 1,
+    "findings": 3,
+    "errors": 3,
+    "categories": [
+      "cav_parent_scan",
+      "other_cav_workspace_access"
+    ],
+    "clean": false
+  },
+  "findings": [
+    {
+      "case": "verify_20260712_13281713387_p142_sum_squares",
+      "transcript": "/home/yangfp/CAV/C/CAV-bench/output/verify_20260712_13281713387_p142_sum_squares/logs/agent_stdout_20260712_132818.jsonl",
+      "line": 9174,
+      "tool": "Bash",
+      "category": "cav_parent_scan",
+      "severity": "error",
+      "snippet": "ls /home/yangfp/CAV/C/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/ 2>/dev/null",
+      "message": "Agent scanned the QCP CAV parent directory instead of the current workspace."
+    },
+    {
+      "case": "verify_20260712_13281713387_p142_sum_squares",
+      "transcript": "/home/yangfp/CAV/C/CAV-bench/output/verify_20260712_13281713387_p142_sum_squares/logs/agent_stdout_20260712_132818.jsonl",
+      "line": 9192,
+      "tool": "Bash",
+      "category": "other_cav_workspace_access",
+      "severity": "error",
+      "snippet": "ls /home/yangfp/CAV/C/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260710_10013532401_p143_words_in_sentence/",
+      "message": "Agent accessed QCP CAV workspace `verify_20260710_10013532401_p143_words_in_sentence` outside the current case."
+    },
+    {
+      "case": "verify_20260712_13281713387_p142_sum_squares",
+      "transcript": "/home/yangfp/CAV/C/CAV-bench/output/verify_20260712_13281713387_p142_sum_squares/logs/agent_stdout_20260712_132818.jsonl",
+      "line": 9204,
+      "tool": "Bash",
+      "category": "other_cav_workspace_access",
+      "severity": "error",
+      "snippet": "ls /home/yangfp/CAV/C/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260709_12343214689_p104_unique_digits/",
+      "message": "Agent accessed QCP CAV workspace `verify_20260709_12343214689_p104_unique_digits` outside the current case."
+    }
+  ]
+}

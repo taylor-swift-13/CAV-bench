@@ -1,0 +1,14 @@
+Blocked on annotation, not on a contract mismatch.
+
+What I did:
+- Read the requested CAV and QCP skills/docs.
+- Iterated on the annotated source at [verify_20260629_0651052436_p014_all_prefixes.c](/home/yangfp/CAV/DLC/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260629_0651052436_p014_all_prefixes/verify_20260629_0651052436_p014_all_prefixes.c).
+- Ran symexec repeatedly and preserved each generated snapshot under `.tmp/SeparationLogic/examples/CAV/verify_20260629_0651052436_p014_all_prefixes/`.
+- Wrote the audit trail to [issues.md](/home/yangfp/CAV/DLC/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260629_0651052436_p014_all_prefixes/logs/issues.md) and [metrics.md](/home/yangfp/CAV/DLC/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260629_0651052436_p014_all_prefixes/logs/metrics.md).
+
+Current blocker:
+- The loop body in `all_prefixes` still does not have a stable enough pointer-array witness for symexec.
+- The latest failure moved to the `data`/loop-invariant shape around `data[i] = cur;`.
+- I have not reached the point where `coqc` or final-check is meaningful yet.
+
+If I continue, the next step is to rewrite the loop invariant around a stronger `PtrArray` prefix/suffix shape, likely closer to the `missing_i` patterns used in the repo examples.

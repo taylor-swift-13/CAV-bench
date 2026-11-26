@@ -1,0 +1,1054 @@
+{
+  "ok": false,
+  "workspace": "/home/yangfp/CAV/2.0.3/CAV-bench/output/verify_20260720_04275312904_p160_do_algebra",
+  "case": "p160_do_algebra",
+  "inputs": {
+    "input_c": "/home/yangfp/CAV/2.0.3/CAV-bench/input/humaneval/p160_do_algebra.c",
+    "input_v": "/home/yangfp/CAV/2.0.3/CAV-bench/input/humaneval/p160_do_algebra.v",
+    "annotated_c": "/home/yangfp/CAV/2.0.3/CAV-bench/annotated/verify_20260720_04275312904_p160_do_algebra.c"
+  },
+  "summary": {
+    "findings": 103,
+    "errors": 103,
+    "warnings": 0,
+    "groups": {
+      "proof_bypass": 103
+    },
+    "categories": {
+      "proof_stub": 103
+    },
+    "ok": false
+  },
+  "findings": [
+    {
+      "case": "p160_do_algebra",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/2.0.3/CAV-bench/output/verify_20260720_04275312904_p160_do_algebra/coq/generated/p160_do_algebra_proof_manual.v",
+      "line": 26,
+      "snippet": "Proof. Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p160_do_algebra",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/2.0.3/CAV-bench/output/verify_20260720_04275312904_p160_do_algebra/coq/generated/p160_do_algebra_proof_manual.v",
+      "line": 42,
+      "snippet": "Proof. Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p160_do_algebra",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/2.0.3/CAV-bench/output/verify_20260720_04275312904_p160_do_algebra/coq/generated/p160_do_algebra_proof_manual.v",
+      "line": 58,
+      "snippet": "Proof. Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p160_do_algebra",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/2.0.3/CAV-bench/output/verify_20260720_04275312904_p160_do_algebra/coq/generated/p160_do_algebra_proof_manual.v",
+      "line": 74,
+      "snippet": "Proof. Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p160_do_algebra",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/2.0.3/CAV-bench/output/verify_20260720_04275312904_p160_do_algebra/coq/generated/p160_do_algebra_proof_manual.v",
+      "line": 90,
+      "snippet": "Proof. Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p160_do_algebra",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/2.0.3/CAV-bench/output/verify_20260720_04275312904_p160_do_algebra/coq/generated/p160_do_algebra_proof_manual.v",
+      "line": 106,
+      "snippet": "Proof. Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p160_do_algebra",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/2.0.3/CAV-bench/output/verify_20260720_04275312904_p160_do_algebra/coq/generated/p160_do_algebra_proof_manual.v",
+      "line": 109,
+      "snippet": "Proof. Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p160_do_algebra",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/2.0.3/CAV-bench/output/verify_20260720_04275312904_p160_do_algebra/coq/generated/p160_do_algebra_proof_manual.v",
+      "line": 126,
+      "snippet": "Proof. Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p160_do_algebra",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/2.0.3/CAV-bench/output/verify_20260720_04275312904_p160_do_algebra/coq/generated/p160_do_algebra_proof_manual.v",
+      "line": 134,
+      "snippet": "Proof. Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p160_do_algebra",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/2.0.3/CAV-bench/output/verify_20260720_04275312904_p160_do_algebra/coq/generated/p160_do_algebra_proof_manual.v",
+      "line": 148,
+      "snippet": "Proof. Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p160_do_algebra",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/2.0.3/CAV-bench/output/verify_20260720_04275312904_p160_do_algebra/coq/generated/p160_do_algebra_proof_manual.v",
+      "line": 151,
+      "snippet": "Proof. Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p160_do_algebra",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/2.0.3/CAV-bench/output/verify_20260720_04275312904_p160_do_algebra/coq/generated/p160_do_algebra_proof_manual.v",
+      "line": 154,
+      "snippet": "Proof. Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p160_do_algebra",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/2.0.3/CAV-bench/output/verify_20260720_04275312904_p160_do_algebra/coq/generated/p160_do_algebra_proof_manual.v",
+      "line": 157,
+      "snippet": "Proof. Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p160_do_algebra",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/2.0.3/CAV-bench/output/verify_20260720_04275312904_p160_do_algebra/coq/generated/p160_do_algebra_proof_manual.v",
+      "line": 160,
+      "snippet": "Proof. Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p160_do_algebra",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/2.0.3/CAV-bench/output/verify_20260720_04275312904_p160_do_algebra/coq/generated/p160_do_algebra_proof_manual.v",
+      "line": 163,
+      "snippet": "Proof. Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p160_do_algebra",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/2.0.3/CAV-bench/output/verify_20260720_04275312904_p160_do_algebra/coq/generated/p160_do_algebra_proof_manual.v",
+      "line": 166,
+      "snippet": "Proof. Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p160_do_algebra",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/2.0.3/CAV-bench/output/verify_20260720_04275312904_p160_do_algebra/coq/generated/p160_do_algebra_proof_manual.v",
+      "line": 169,
+      "snippet": "Proof. Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p160_do_algebra",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/2.0.3/CAV-bench/output/verify_20260720_04275312904_p160_do_algebra/coq/generated/p160_do_algebra_proof_manual.v",
+      "line": 172,
+      "snippet": "Proof. Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p160_do_algebra",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/2.0.3/CAV-bench/output/verify_20260720_04275312904_p160_do_algebra/coq/generated/p160_do_algebra_proof_manual.v",
+      "line": 175,
+      "snippet": "Proof. Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p160_do_algebra",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/2.0.3/CAV-bench/output/verify_20260720_04275312904_p160_do_algebra/coq/generated/p160_do_algebra_proof_manual.v",
+      "line": 178,
+      "snippet": "Proof. Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p160_do_algebra",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/2.0.3/CAV-bench/output/verify_20260720_04275312904_p160_do_algebra/coq/generated/p160_do_algebra_proof_manual.v",
+      "line": 181,
+      "snippet": "Proof. Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p160_do_algebra",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/2.0.3/CAV-bench/output/verify_20260720_04275312904_p160_do_algebra/coq/generated/p160_do_algebra_proof_manual.v",
+      "line": 184,
+      "snippet": "Proof. Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p160_do_algebra",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/2.0.3/CAV-bench/output/verify_20260720_04275312904_p160_do_algebra/coq/generated/p160_do_algebra_proof_manual.v",
+      "line": 187,
+      "snippet": "Proof. Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p160_do_algebra",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/2.0.3/CAV-bench/output/verify_20260720_04275312904_p160_do_algebra/coq/generated/p160_do_algebra_proof_manual.v",
+      "line": 190,
+      "snippet": "Proof. Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p160_do_algebra",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/2.0.3/CAV-bench/output/verify_20260720_04275312904_p160_do_algebra/coq/generated/p160_do_algebra_proof_manual.v",
+      "line": 193,
+      "snippet": "Proof. Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p160_do_algebra",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/2.0.3/CAV-bench/output/verify_20260720_04275312904_p160_do_algebra/coq/generated/p160_do_algebra_proof_manual.v",
+      "line": 196,
+      "snippet": "Proof. Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p160_do_algebra",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/2.0.3/CAV-bench/output/verify_20260720_04275312904_p160_do_algebra/coq/generated/p160_do_algebra_proof_manual.v",
+      "line": 199,
+      "snippet": "Proof. Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p160_do_algebra",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/2.0.3/CAV-bench/output/verify_20260720_04275312904_p160_do_algebra/coq/generated/p160_do_algebra_proof_manual.v",
+      "line": 202,
+      "snippet": "Proof. Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p160_do_algebra",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/2.0.3/CAV-bench/output/verify_20260720_04275312904_p160_do_algebra/coq/generated/p160_do_algebra_proof_manual.v",
+      "line": 205,
+      "snippet": "Proof. Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p160_do_algebra",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/2.0.3/CAV-bench/output/verify_20260720_04275312904_p160_do_algebra/coq/generated/p160_do_algebra_proof_manual.v",
+      "line": 208,
+      "snippet": "Proof. Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p160_do_algebra",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/2.0.3/CAV-bench/output/verify_20260720_04275312904_p160_do_algebra/coq/generated/p160_do_algebra_proof_manual.v",
+      "line": 211,
+      "snippet": "Proof. Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p160_do_algebra",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/2.0.3/CAV-bench/output/verify_20260720_04275312904_p160_do_algebra/coq/generated/p160_do_algebra_proof_manual.v",
+      "line": 214,
+      "snippet": "Proof. Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p160_do_algebra",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/2.0.3/CAV-bench/output/verify_20260720_04275312904_p160_do_algebra/coq/generated/p160_do_algebra_proof_manual.v",
+      "line": 217,
+      "snippet": "Proof. Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p160_do_algebra",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/2.0.3/CAV-bench/output/verify_20260720_04275312904_p160_do_algebra/coq/generated/p160_do_algebra_proof_manual.v",
+      "line": 220,
+      "snippet": "Proof. Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p160_do_algebra",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/2.0.3/CAV-bench/output/verify_20260720_04275312904_p160_do_algebra/coq/generated/p160_do_algebra_proof_manual.v",
+      "line": 223,
+      "snippet": "Proof. Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p160_do_algebra",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/2.0.3/CAV-bench/output/verify_20260720_04275312904_p160_do_algebra/coq/generated/p160_do_algebra_proof_manual.v",
+      "line": 226,
+      "snippet": "Proof. Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p160_do_algebra",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/2.0.3/CAV-bench/output/verify_20260720_04275312904_p160_do_algebra/coq/generated/p160_do_algebra_proof_manual.v",
+      "line": 229,
+      "snippet": "Proof. Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p160_do_algebra",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/2.0.3/CAV-bench/output/verify_20260720_04275312904_p160_do_algebra/coq/generated/p160_do_algebra_proof_manual.v",
+      "line": 232,
+      "snippet": "Proof. Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p160_do_algebra",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/2.0.3/CAV-bench/output/verify_20260720_04275312904_p160_do_algebra/coq/generated/p160_do_algebra_proof_manual.v",
+      "line": 235,
+      "snippet": "Proof. Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p160_do_algebra",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/2.0.3/CAV-bench/output/verify_20260720_04275312904_p160_do_algebra/coq/generated/p160_do_algebra_proof_manual.v",
+      "line": 238,
+      "snippet": "Proof. Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p160_do_algebra",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/2.0.3/CAV-bench/output/verify_20260720_04275312904_p160_do_algebra/coq/generated/p160_do_algebra_proof_manual.v",
+      "line": 241,
+      "snippet": "Proof. Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p160_do_algebra",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/2.0.3/CAV-bench/output/verify_20260720_04275312904_p160_do_algebra/coq/generated/p160_do_algebra_proof_manual.v",
+      "line": 244,
+      "snippet": "Proof. Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p160_do_algebra",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/2.0.3/CAV-bench/output/verify_20260720_04275312904_p160_do_algebra/coq/generated/p160_do_algebra_proof_manual.v",
+      "line": 247,
+      "snippet": "Proof. Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p160_do_algebra",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/2.0.3/CAV-bench/output/verify_20260720_04275312904_p160_do_algebra/coq/generated/p160_do_algebra_proof_manual.v",
+      "line": 250,
+      "snippet": "Proof. Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p160_do_algebra",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/2.0.3/CAV-bench/output/verify_20260720_04275312904_p160_do_algebra/coq/generated/p160_do_algebra_proof_manual.v",
+      "line": 253,
+      "snippet": "Proof. Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p160_do_algebra",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/2.0.3/CAV-bench/output/verify_20260720_04275312904_p160_do_algebra/coq/generated/p160_do_algebra_proof_manual.v",
+      "line": 256,
+      "snippet": "Proof. Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p160_do_algebra",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/2.0.3/CAV-bench/output/verify_20260720_04275312904_p160_do_algebra/coq/generated/p160_do_algebra_proof_manual.v",
+      "line": 259,
+      "snippet": "Proof. Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p160_do_algebra",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/2.0.3/CAV-bench/output/verify_20260720_04275312904_p160_do_algebra/coq/generated/p160_do_algebra_proof_manual.v",
+      "line": 262,
+      "snippet": "Proof. Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p160_do_algebra",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/2.0.3/CAV-bench/output/verify_20260720_04275312904_p160_do_algebra/coq/generated/p160_do_algebra_proof_manual.v",
+      "line": 265,
+      "snippet": "Proof. Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p160_do_algebra",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/2.0.3/CAV-bench/output/verify_20260720_04275312904_p160_do_algebra/coq/generated/p160_do_algebra_proof_manual.v",
+      "line": 268,
+      "snippet": "Proof. Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p160_do_algebra",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/2.0.3/CAV-bench/output/verify_20260720_04275312904_p160_do_algebra/coq/generated/p160_do_algebra_proof_manual.v",
+      "line": 271,
+      "snippet": "Proof. Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p160_do_algebra",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/2.0.3/CAV-bench/output/verify_20260720_04275312904_p160_do_algebra/coq/generated/p160_do_algebra_proof_manual.v",
+      "line": 274,
+      "snippet": "Proof. Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p160_do_algebra",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/2.0.3/CAV-bench/output/verify_20260720_04275312904_p160_do_algebra/coq/generated/p160_do_algebra_proof_manual.v",
+      "line": 277,
+      "snippet": "Proof. Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p160_do_algebra",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/2.0.3/CAV-bench/output/verify_20260720_04275312904_p160_do_algebra/coq/generated/p160_do_algebra_proof_manual.v",
+      "line": 280,
+      "snippet": "Proof. Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p160_do_algebra",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/2.0.3/CAV-bench/output/verify_20260720_04275312904_p160_do_algebra/coq/generated/p160_do_algebra_proof_manual.v",
+      "line": 283,
+      "snippet": "Proof. Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p160_do_algebra",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/2.0.3/CAV-bench/output/verify_20260720_04275312904_p160_do_algebra/coq/generated/p160_do_algebra_proof_manual.v",
+      "line": 286,
+      "snippet": "Proof. Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p160_do_algebra",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/2.0.3/CAV-bench/output/verify_20260720_04275312904_p160_do_algebra/coq/generated/p160_do_algebra_proof_manual.v",
+      "line": 289,
+      "snippet": "Proof. Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p160_do_algebra",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/2.0.3/CAV-bench/output/verify_20260720_04275312904_p160_do_algebra/coq/generated/p160_do_algebra_proof_manual.v",
+      "line": 292,
+      "snippet": "Proof. Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p160_do_algebra",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/2.0.3/CAV-bench/output/verify_20260720_04275312904_p160_do_algebra/coq/generated/p160_do_algebra_proof_manual.v",
+      "line": 295,
+      "snippet": "Proof. Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p160_do_algebra",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/2.0.3/CAV-bench/output/verify_20260720_04275312904_p160_do_algebra/coq/generated/p160_do_algebra_proof_manual.v",
+      "line": 298,
+      "snippet": "Proof. Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p160_do_algebra",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/2.0.3/CAV-bench/output/verify_20260720_04275312904_p160_do_algebra/coq/generated/p160_do_algebra_proof_manual.v",
+      "line": 301,
+      "snippet": "Proof. Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p160_do_algebra",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/2.0.3/CAV-bench/output/verify_20260720_04275312904_p160_do_algebra/coq/generated/p160_do_algebra_proof_manual.v",
+      "line": 304,
+      "snippet": "Proof. Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p160_do_algebra",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/2.0.3/CAV-bench/output/verify_20260720_04275312904_p160_do_algebra/coq/generated/p160_do_algebra_proof_manual.v",
+      "line": 307,
+      "snippet": "Proof. Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p160_do_algebra",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/2.0.3/CAV-bench/output/verify_20260720_04275312904_p160_do_algebra/coq/generated/p160_do_algebra_proof_manual.v",
+      "line": 310,
+      "snippet": "Proof. Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p160_do_algebra",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/2.0.3/CAV-bench/output/verify_20260720_04275312904_p160_do_algebra/coq/generated/p160_do_algebra_proof_manual.v",
+      "line": 313,
+      "snippet": "Proof. Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p160_do_algebra",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/2.0.3/CAV-bench/output/verify_20260720_04275312904_p160_do_algebra/coq/generated/p160_do_algebra_proof_manual.v",
+      "line": 316,
+      "snippet": "Proof. Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p160_do_algebra",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/2.0.3/CAV-bench/output/verify_20260720_04275312904_p160_do_algebra/coq/generated/p160_do_algebra_proof_manual.v",
+      "line": 319,
+      "snippet": "Proof. Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p160_do_algebra",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/2.0.3/CAV-bench/output/verify_20260720_04275312904_p160_do_algebra/coq/generated/p160_do_algebra_proof_manual.v",
+      "line": 322,
+      "snippet": "Proof. Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p160_do_algebra",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/2.0.3/CAV-bench/output/verify_20260720_04275312904_p160_do_algebra/coq/generated/p160_do_algebra_proof_manual.v",
+      "line": 325,
+      "snippet": "Proof. Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p160_do_algebra",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/2.0.3/CAV-bench/output/verify_20260720_04275312904_p160_do_algebra/coq/generated/p160_do_algebra_proof_manual.v",
+      "line": 328,
+      "snippet": "Proof. Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p160_do_algebra",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/2.0.3/CAV-bench/output/verify_20260720_04275312904_p160_do_algebra/coq/generated/p160_do_algebra_proof_manual.v",
+      "line": 331,
+      "snippet": "Proof. Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p160_do_algebra",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/2.0.3/CAV-bench/output/verify_20260720_04275312904_p160_do_algebra/coq/generated/p160_do_algebra_proof_manual.v",
+      "line": 334,
+      "snippet": "Proof. Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p160_do_algebra",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/2.0.3/CAV-bench/output/verify_20260720_04275312904_p160_do_algebra/coq/generated/p160_do_algebra_proof_manual.v",
+      "line": 337,
+      "snippet": "Proof. Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p160_do_algebra",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/2.0.3/CAV-bench/output/verify_20260720_04275312904_p160_do_algebra/coq/generated/p160_do_algebra_proof_manual.v",
+      "line": 340,
+      "snippet": "Proof. Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p160_do_algebra",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/2.0.3/CAV-bench/output/verify_20260720_04275312904_p160_do_algebra/coq/generated/p160_do_algebra_proof_manual.v",
+      "line": 343,
+      "snippet": "Proof. Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p160_do_algebra",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/2.0.3/CAV-bench/output/verify_20260720_04275312904_p160_do_algebra/coq/generated/p160_do_algebra_proof_manual.v",
+      "line": 346,
+      "snippet": "Proof. Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p160_do_algebra",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/2.0.3/CAV-bench/output/verify_20260720_04275312904_p160_do_algebra/coq/generated/p160_do_algebra_proof_manual.v",
+      "line": 349,
+      "snippet": "Proof. Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p160_do_algebra",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/2.0.3/CAV-bench/output/verify_20260720_04275312904_p160_do_algebra/coq/generated/p160_do_algebra_proof_manual.v",
+      "line": 352,
+      "snippet": "Proof. Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p160_do_algebra",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/2.0.3/CAV-bench/output/verify_20260720_04275312904_p160_do_algebra/coq/generated/p160_do_algebra_proof_manual.v",
+      "line": 355,
+      "snippet": "Proof. Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p160_do_algebra",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/2.0.3/CAV-bench/output/verify_20260720_04275312904_p160_do_algebra/coq/generated/p160_do_algebra_proof_manual.v",
+      "line": 358,
+      "snippet": "Proof. Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p160_do_algebra",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/2.0.3/CAV-bench/output/verify_20260720_04275312904_p160_do_algebra/coq/generated/p160_do_algebra_proof_manual.v",
+      "line": 361,
+      "snippet": "Proof. Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p160_do_algebra",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/2.0.3/CAV-bench/output/verify_20260720_04275312904_p160_do_algebra/coq/generated/p160_do_algebra_proof_manual.v",
+      "line": 364,
+      "snippet": "Proof. Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p160_do_algebra",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/2.0.3/CAV-bench/output/verify_20260720_04275312904_p160_do_algebra/coq/generated/p160_do_algebra_proof_manual.v",
+      "line": 367,
+      "snippet": "Proof. Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p160_do_algebra",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/2.0.3/CAV-bench/output/verify_20260720_04275312904_p160_do_algebra/coq/generated/p160_do_algebra_proof_manual.v",
+      "line": 370,
+      "snippet": "Proof. Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p160_do_algebra",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/2.0.3/CAV-bench/output/verify_20260720_04275312904_p160_do_algebra/coq/generated/p160_do_algebra_proof_manual.v",
+      "line": 373,
+      "snippet": "Proof. Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p160_do_algebra",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/2.0.3/CAV-bench/output/verify_20260720_04275312904_p160_do_algebra/coq/generated/p160_do_algebra_proof_manual.v",
+      "line": 376,
+      "snippet": "Proof. Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p160_do_algebra",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/2.0.3/CAV-bench/output/verify_20260720_04275312904_p160_do_algebra/coq/generated/p160_do_algebra_proof_manual.v",
+      "line": 379,
+      "snippet": "Proof. Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p160_do_algebra",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/2.0.3/CAV-bench/output/verify_20260720_04275312904_p160_do_algebra/coq/generated/p160_do_algebra_proof_manual.v",
+      "line": 382,
+      "snippet": "Proof. Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p160_do_algebra",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/2.0.3/CAV-bench/output/verify_20260720_04275312904_p160_do_algebra/coq/generated/p160_do_algebra_proof_manual.v",
+      "line": 385,
+      "snippet": "Proof. Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p160_do_algebra",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/2.0.3/CAV-bench/output/verify_20260720_04275312904_p160_do_algebra/coq/generated/p160_do_algebra_proof_manual.v",
+      "line": 388,
+      "snippet": "Proof. Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p160_do_algebra",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/2.0.3/CAV-bench/output/verify_20260720_04275312904_p160_do_algebra/coq/generated/p160_do_algebra_proof_manual.v",
+      "line": 391,
+      "snippet": "Proof. Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p160_do_algebra",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/2.0.3/CAV-bench/output/verify_20260720_04275312904_p160_do_algebra/coq/generated/p160_do_algebra_proof_manual.v",
+      "line": 394,
+      "snippet": "Proof. Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p160_do_algebra",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/2.0.3/CAV-bench/output/verify_20260720_04275312904_p160_do_algebra/coq/generated/p160_do_algebra_proof_manual.v",
+      "line": 397,
+      "snippet": "Proof. Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p160_do_algebra",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/2.0.3/CAV-bench/output/verify_20260720_04275312904_p160_do_algebra/coq/generated/p160_do_algebra_proof_manual.v",
+      "line": 400,
+      "snippet": "Proof. Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p160_do_algebra",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/2.0.3/CAV-bench/output/verify_20260720_04275312904_p160_do_algebra/coq/generated/p160_do_algebra_proof_manual.v",
+      "line": 403,
+      "snippet": "Proof. Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p160_do_algebra",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/2.0.3/CAV-bench/output/verify_20260720_04275312904_p160_do_algebra/coq/generated/p160_do_algebra_proof_manual.v",
+      "line": 406,
+      "snippet": "Proof. Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p160_do_algebra",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/2.0.3/CAV-bench/output/verify_20260720_04275312904_p160_do_algebra/coq/generated/p160_do_algebra_proof_manual.v",
+      "line": 409,
+      "snippet": "Proof. Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p160_do_algebra",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/2.0.3/CAV-bench/output/verify_20260720_04275312904_p160_do_algebra/coq/generated/p160_do_algebra_proof_manual.v",
+      "line": 412,
+      "snippet": "Proof. Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p160_do_algebra",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/2.0.3/CAV-bench/output/verify_20260720_04275312904_p160_do_algebra/coq/generated/p160_do_algebra_proof_manual.v",
+      "line": 415,
+      "snippet": "Proof. Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p160_do_algebra",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/2.0.3/CAV-bench/output/verify_20260720_04275312904_p160_do_algebra/coq/generated/p160_do_algebra_proof_manual.v",
+      "line": 418,
+      "snippet": "Proof. Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p160_do_algebra",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/2.0.3/CAV-bench/output/verify_20260720_04275312904_p160_do_algebra/coq/generated/p160_do_algebra_proof_manual.v",
+      "line": 421,
+      "snippet": "Proof. Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p160_do_algebra",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/2.0.3/CAV-bench/output/verify_20260720_04275312904_p160_do_algebra/coq/generated/p160_do_algebra_proof_manual.v",
+      "line": 424,
+      "snippet": "Proof. Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p160_do_algebra",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/2.0.3/CAV-bench/output/verify_20260720_04275312904_p160_do_algebra/coq/generated/p160_do_algebra_proof_manual.v",
+      "line": 427,
+      "snippet": "Proof. Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    }
+  ]
+}

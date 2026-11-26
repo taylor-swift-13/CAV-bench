@@ -1,0 +1,17 @@
+Final Result: Fail
+
+Symexec was run exactly once and succeeded. The proof stage then blocked before manual VC checking because generated files import `coins_125`, but the active deps directory only contains `p125_split_words.v`.
+
+Recorded the blocker in:
+
+- `SeparationLogic/examples/CAV/proof_20260706_05333710807_p125_split_words/logs/issues.md`
+- `SeparationLogic/examples/CAV/proof_20260706_05333710807_p125_split_words/logs/metrics.md`
+
+No C, annotation, deps, generated goal/auto/check files, or manual proof edits were made. The first failing gate is:
+
+```text
+p125_split_words_goal.v:20
+Error: Cannot find a physical path bound to logical path coins_125.
+```
+
+Case-local compile artifacts were cleaned. Two sandbox mount points under `logs/.tmp` remained busy after deletion attempts.

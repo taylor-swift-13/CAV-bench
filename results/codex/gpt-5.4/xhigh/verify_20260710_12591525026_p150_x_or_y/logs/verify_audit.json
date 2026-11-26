@@ -1,0 +1,46 @@
+{
+  "ok": false,
+  "workspace": "/home/yangfp/CAV/C/CAV-bench/output/verify_20260710_12591525026_p150_x_or_y",
+  "case": "p150_x_or_y",
+  "inputs": {
+    "input_c": "/home/yangfp/CAV/C/CAV-bench/input/humaneval/p150_x_or_y.c",
+    "input_v": "/home/yangfp/CAV/C/CAV-bench/input/humaneval/p150_x_or_y.v",
+    "annotated_c": "/home/yangfp/CAV/C/CAV-bench/annotated/verify_20260710_12591525026_p150_x_or_y.c"
+  },
+  "summary": {
+    "findings": 2,
+    "errors": 1,
+    "warnings": 1,
+    "groups": {
+      "import_review": 1,
+      "source_integrity": 1
+    },
+    "categories": {
+      "executable_c_changed": 1,
+      "forbidden_import": 1
+    },
+    "ok": false
+  },
+  "findings": [
+    {
+      "case": "p150_x_or_y",
+      "group": "source_integrity",
+      "category": "executable_c_changed",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/C/CAV-bench/annotated/verify_20260710_12591525026_p150_x_or_y.c",
+      "line": 0,
+      "snippet": "",
+      "message": "Verified C changes executable code after removing comments/QCP annotations."
+    },
+    {
+      "case": "p150_x_or_y",
+      "group": "import_review",
+      "category": "forbidden_import",
+      "severity": "warning",
+      "file": "/home/yangfp/CAV/C/CAV-bench/output/verify_20260710_12591525026_p150_x_or_y/coq/generated/p150_x_or_y_proof_manual.v",
+      "line": 21,
+      "snippet": "Require Import p150_x_or_y Coq.",
+      "message": "Import `p150_x_or_y` is outside the known QCP/Coq library set; confirm it is not used to smuggle in an assumption."
+    }
+  ]
+}

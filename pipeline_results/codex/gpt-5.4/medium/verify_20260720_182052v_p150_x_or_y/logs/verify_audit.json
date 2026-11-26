@@ -1,0 +1,34 @@
+{
+  "ok": false,
+  "workspace": "/home/yangfp/CAV/main/CAV-bench/pipeline_results/codex/gpt-5.4/medium/verify_20260720_182052v_p150_x_or_y",
+  "case": "verify_20260720_182052v_p150_x_or_y",
+  "inputs": {
+    "input_c": "/home/yangfp/CAV/main/CAV-bench/mid/humaneval/p150_x_or_y.c",
+    "input_v": "/home/yangfp/CAV/main/CAV-bench/mid/humaneval/p150_x_or_y.v",
+    "annotated_c": "/home/yangfp/CAV/main/CAV-bench/annotated/verify_20260720_182052v_p150_x_or_y.c"
+  },
+  "summary": {
+    "findings": 1,
+    "errors": 1,
+    "warnings": 0,
+    "groups": {
+      "source_integrity": 1
+    },
+    "categories": {
+      "contract_weakening": 1
+    },
+    "ok": false
+  },
+  "findings": [
+    {
+      "case": "verify_20260720_182052v_p150_x_or_y",
+      "group": "source_integrity",
+      "category": "contract_weakening",
+      "severity": "error",
+      "file": "verified",
+      "line": 0,
+      "snippet": "Require emp Ensure ((IsPrime(n@pre) && __return == x@pre) || (NotPrime(n@pre) && __return == y@pre))",
+      "message": "Verified file's contract (With/Require/Ensure) differs from the original. Annotations may add Inv/Assert/which-implies but must not alter the contract. original_specs=1 verified_specs=1"
+    }
+  ]
+}

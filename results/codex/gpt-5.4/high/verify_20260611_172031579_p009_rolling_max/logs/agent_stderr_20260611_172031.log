@@ -1,0 +1,15 @@
+2026-06-11T09:38:16.558167Z ERROR codex_core::tools::router: error=apply_patch verification failed: Failed to find expected lines in /home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260611_172031579_p009_rolling_max/p009_rolling_max_proof_manual.v:
+    assert (Hroll_snoc :
+      forall seed l x,
+        rolling_max_f seed (l ++ x :: nil) =
+        app (rolling_max_f seed l)
+            (cons (running_max_val seed (l ++ x :: nil)) nil)).
+    {
+      intros seed l.
+      induction l as [| a l IH]; intros x; simpl.
+      - reflexivity.
+      - rewrite IH. reflexivity.
+    }
+2026-06-11T09:39:54.663202Z ERROR codex_core::tools::router: error=apply_patch verification failed: Failed to find expected lines in /home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260611_172031579_p009_rolling_max/p009_rolling_max_proof_manual.v:
+    replace (running_max_val INTMIN (sublist 0 i lv)) with max by exact H8.
+2026-06-11T10:27:36.837765Z ERROR codex_core::tools::router: error=exec_command failed for `/bin/bash -lc "rm -rf SeparationLogic/examples/CAV/verify_20260611_172031579_p009_rolling_max/.tmp && find SeparationLogic/examples/CAV/verify_20260611_172031579_p009_rolling_max -maxdepth 2 -name '*.aux' -delete"`: CreateProcess { message: "Rejected(\"`/bin/bash -lc \\\"rm -rf SeparationLogic/examples/CAV/verify_20260611_172031579_p009_rolling_max/.tmp && find SeparationLogic/examples/CAV/verify_20260611_172031579_p009_rolling_max -maxdepth 2 -name '*.aux' -delete\\\"` rejected: blocked by policy\")" }

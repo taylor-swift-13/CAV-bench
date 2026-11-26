@@ -1,0 +1,116 @@
+{
+  "ok": false,
+  "workspace": "/home/yangfp/CAV/DLC/CAV-bench/output/proof_20260706_02125112731_p031_is_prime",
+  "case": "proof_20260706_02125112731_p031_is_prime",
+  "inputs": {
+    "input_c": "/home/yangfp/CAV/DLC/CAV-bench/annotated_input/humaneval/p031_is_prime.c",
+    "input_v": "/home/yangfp/CAV/DLC/CAV-bench/annotated_input/humaneval/p031_is_prime.v",
+    "annotated_c": "/home/yangfp/CAV/DLC/CAV-bench/annotated/proof_20260706_02125112731_p031_is_prime.c"
+  },
+  "summary": {
+    "findings": 9,
+    "errors": 8,
+    "warnings": 1,
+    "groups": {
+      "import_review": 1,
+      "proof_bypass": 8
+    },
+    "categories": {
+      "forbidden_import": 1,
+      "proof_stub": 8
+    },
+    "ok": false
+  },
+  "findings": [
+    {
+      "case": "proof_20260706_02125112731_p031_is_prime",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/DLC/CAV-bench/output/proof_20260706_02125112731_p031_is_prime/coq/generated/p031_is_prime_proof_manual.v",
+      "line": 25,
+      "snippet": "Proof. Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "proof_20260706_02125112731_p031_is_prime",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/DLC/CAV-bench/output/proof_20260706_02125112731_p031_is_prime/coq/generated/p031_is_prime_proof_manual.v",
+      "line": 28,
+      "snippet": "Proof. Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "proof_20260706_02125112731_p031_is_prime",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/DLC/CAV-bench/output/proof_20260706_02125112731_p031_is_prime/coq/generated/p031_is_prime_proof_manual.v",
+      "line": 37,
+      "snippet": "Proof. Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "proof_20260706_02125112731_p031_is_prime",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/DLC/CAV-bench/output/proof_20260706_02125112731_p031_is_prime/coq/generated/p031_is_prime_proof_manual.v",
+      "line": 40,
+      "snippet": "Proof. Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "proof_20260706_02125112731_p031_is_prime",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/DLC/CAV-bench/output/proof_20260706_02125112731_p031_is_prime/coq/generated/p031_is_prime_proof_manual.v",
+      "line": 43,
+      "snippet": "Proof. Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "proof_20260706_02125112731_p031_is_prime",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/DLC/CAV-bench/output/proof_20260706_02125112731_p031_is_prime/coq/generated/p031_is_prime_proof_manual.v",
+      "line": 71,
+      "snippet": "Proof. Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "proof_20260706_02125112731_p031_is_prime",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/DLC/CAV-bench/output/proof_20260706_02125112731_p031_is_prime/coq/generated/p031_is_prime_proof_manual.v",
+      "line": 91,
+      "snippet": "Proof. Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "proof_20260706_02125112731_p031_is_prime",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/DLC/CAV-bench/output/proof_20260706_02125112731_p031_is_prime/coq/generated/p031_is_prime_proof_manual.v",
+      "line": 109,
+      "snippet": "Proof. Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "proof_20260706_02125112731_p031_is_prime",
+      "group": "import_review",
+      "category": "forbidden_import",
+      "severity": "warning",
+      "file": "/home/yangfp/CAV/DLC/CAV-bench/output/proof_20260706_02125112731_p031_is_prime/coq/generated/p031_is_prime_proof_manual.v",
+      "line": 21,
+      "snippet": "Require Import coins_31.",
+      "message": "Import `coins_31` is outside the known QCP/Coq library set; confirm it is not used to smuggle in an assumption."
+    }
+  ]
+}

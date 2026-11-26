@@ -1,0 +1,6 @@
+2026-07-12T18:59:38.759510Z ERROR codex_core::tools::router: error=apply_patch verification failed: Failed to find expected lines in /home/yangfp/CAV/DLC/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/proof_20260713_02484811060_p160_do_algebra/p160_do_algebra_proof_manual.v:
+Lemma proof_of_operator_code_return_wit_5_split_goal_1 : operator_code_return_wit_5_split_goal_1.
+Proof. Abort.
+
+Lemma proof_of_operator_code_return_wit_5 : operator_code_return_wit_5.
+Proof. Admitted. 

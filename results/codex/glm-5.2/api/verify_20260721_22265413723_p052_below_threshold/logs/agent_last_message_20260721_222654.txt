@@ -1,0 +1,21 @@
+**Verification Complete — Final Result: Success**
+
+**What was done:**
+
+- **Annotation**: Added a predicate-first loop invariant to `verify_20260721_22265413723_p052_below_threshold.c:31-37` expressing the core mathematical property: all elements in `input_l[0..i-1]` are below threshold `t`. The original C program and function contract are unchanged.
+
+- **Symexec**: Ran successfully, generating `p052_below_threshold_goal.v`, `p052_below_threshold_proof_auto.v`, `p052_below_threshold_proof_manual.v`, and `p052_below_threshold_goal_check.v`.
+
+- **Manual VCs**: All 3 manual proof obligations in `p052_below_threshold_proof_manual.v` are genuinely discharged:
+  - `entail_wit_2` (loop step preservation): case-split `j = i` vs `j < i`, using element hypothesis and forall invariant
+  - `return_wit_1` (return 1): derives `forall k < Zlength input_l` from invariant + `IntArray.full_Zlength`
+  - `return_wit_2` (return 0): specializes the forall at index `i` to derive contradiction from `Znth i input_l 0 >= t_pre`
+
+- **Compilation**: Full dependency-ordered sequence passed: deps → goal → proof_auto → proof_manual → goal_check.
+
+- **Quality**: No `Admitted` or extra `Axiom` in `proof_manual.v`. `.aux` files cleaned up.
+
+**Issues encountered and resolved:**
+- `Znth j input_l 0` Curried syntax rejected by QCP parser; fixed by using bracket notation `input_l[j]`
+- Pre-staged empty `proof_manual.v` blocked symexec; deleted and re-ran
+- `match goal` conflicts with separation logic `match` notation; replaced with `eauto`

@@ -1,0 +1,34 @@
+{
+  "ok": true,
+  "workspace": "/home/yangfp/CAV/C/CAV-bench/output/verify_20260710_04290913511_p134_check_if_last_char_is_a_letter",
+  "case": "p134_check_if_last_char_is_a_letter",
+  "inputs": {
+    "input_c": "/home/yangfp/CAV/C/CAV-bench/input/humaneval/p134_check_if_last_char_is_a_letter.c",
+    "input_v": "/home/yangfp/CAV/C/CAV-bench/input/humaneval/p134_check_if_last_char_is_a_letter.v",
+    "annotated_c": "/home/yangfp/CAV/C/CAV-bench/annotated/verify_20260710_04290913511_p134_check_if_last_char_is_a_letter.c"
+  },
+  "summary": {
+    "findings": 1,
+    "errors": 0,
+    "warnings": 1,
+    "groups": {
+      "import_review": 1
+    },
+    "categories": {
+      "forbidden_import": 1
+    },
+    "ok": true
+  },
+  "findings": [
+    {
+      "case": "p134_check_if_last_char_is_a_letter",
+      "group": "import_review",
+      "category": "forbidden_import",
+      "severity": "warning",
+      "file": "/home/yangfp/CAV/C/CAV-bench/output/verify_20260710_04290913511_p134_check_if_last_char_is_a_letter/coq/generated/p134_check_if_last_char_is_a_letter_proof_manual.v",
+      "line": 20,
+      "snippet": "Require Import p134_check_if_last_char_is_a_letter.",
+      "message": "Import `p134_check_if_last_char_is_a_letter` is outside the known QCP/Coq library set; confirm it is not used to smuggle in an assumption."
+    }
+  ]
+}

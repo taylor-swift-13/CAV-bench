@@ -1,0 +1,9 @@
+Used `../skills/eval/SKILL.md` and the two required QCP spec-quality docs, then wrote the required outputs to:
+
+- `../output/eval_20260706_184937e_p007_filter_by_substring/logs/issues.md`
+- `../output/eval_20260706_184937e_p007_filter_by_substring/logs/metrics.md`
+- `../output/eval_20260706_184937e_p007_filter_by_substring/logs/final_result.md`
+
+Final verdict is `Spec verdict: Buggy`, `Judge verdict: Fail`, `Final Result: Fail`.
+
+The deciding issue is `Precondition strength`: the contract uses exclusive separation for `strings` and `substring`, which rules out safe read-only aliasing cases such as `substring == strings[i]` or `substring` pointing into one input string. The implementation only reads those buffers, so that restriction is stronger than the target behavior requires.

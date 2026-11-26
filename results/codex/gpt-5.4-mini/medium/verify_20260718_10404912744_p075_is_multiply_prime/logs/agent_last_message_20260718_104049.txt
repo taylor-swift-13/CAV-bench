@@ -1,0 +1,13 @@
+I wasn’t able to finish this case in the available time.
+
+Current state:
+- `proof_manual.v` is still not compiling.
+- The remaining failure is in `proof_of_is_multiply_prime_entail_wit_5`, inside the sub-branch proving the quotient-divisibility contradiction.
+- The latest `coqc` error is at the `Ha_k` step, where the product rearrangement still doesn’t line up after substituting `a ÷ i = k * (a ÷ i ÷ k)`.
+
+I did verify:
+- the earlier safety and entailment lemmas compile up to that point,
+- the generated goal/manual files are in the expected case directory,
+- the active obstruction is a real proof obligation, not a parse or path issue.
+
+If you want, I can continue from this exact point and finish the remaining `wit_5` branch, then rerun the full QCP compile/check sequence and write the required logs.

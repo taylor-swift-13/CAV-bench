@@ -1,0 +1,11 @@
+未完成。
+
+当前进展是：
+`symexec` 已经跑通到文件尾，目标 C 的 loop annotation 已补上；`deps`、`goal`、`proof_auto`、`proof_manual` 都能单独编译。当前卡在 `goal_check` 的手工 witness 链，核心问题是 odd 分支附近的 alias/field 绑定还不干净，导致生成的 entail witness 需要额外的 `data` 和 `out->data` 桥接。我已经定位到这一层，但还没把后续所有 manual obligations 收敛到 `run_audit.sh = 0`。
+
+现在 workspace 里已改动的是：
+[verify_20260616_02323819429_p123_get_odd_collatz.c](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260616_02323819429_p123_get_odd_collatz/verify_20260616_02323819429_p123_get_odd_collatz.c)
+[p123_get_odd_collatz_proof_manual.v](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260616_02323819429_p123_get_odd_collatz/p123_get_odd_collatz_proof_manual.v)
+
+当前最新阻塞点是：
+`goal_check.v` 仍未通过，原因不是 contract/program mismatch，而是 annotation 产生的 branch entail witness 还需要继续整理。`run_audit.sh` 还没有成功，所以不能写 `Final Result: Success`。

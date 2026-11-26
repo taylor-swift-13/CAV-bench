@@ -29,6 +29,9 @@ Local Open Scope list_scope.
 
 (* Proof helpers moved from p076_is_simple_power.v so public contract files expose definitions only. *)
 
+Require Import gt_qcp210_compat.
+Ltac pre_process ::= gt_pre_process.
+
 Lemma sp_inv_init :
   forall x n,
     sp_inv x n 0 1.
@@ -170,10 +173,7 @@ Qed.
 
 Lemma proof_of_p076_is_simple_power_safety_wit_5 : p076_is_simple_power_safety_wit_5.
 Proof.
-  unfold p076_is_simple_power_safety_wit_5.
-  intros.
-  Intros.
-  entailer!.
+  pre_process.
 Qed.
 
 Lemma proof_of_p076_is_simple_power_entail_wit_1 : p076_is_simple_power_entail_wit_1.

@@ -1,0 +1,7 @@
+Edited `../mid/humaneval/p004_mean_absolute_deviation.c` to remove the line-1 parser blocker: the file now starts with bare verification includes only, and the absolute-value step is inlined with a local `diff` branch instead of `#include <math.h>` / `fabsf`. I also updated `../output/contract_20260623_123104c_p004_mean_absolute_deviation/logs/issues.md` and `metrics.md` to record the retry, the prior `PT_LESS` failure, and the remaining `FloatArray::full` risk.
+
+Local checks passed:
+- `gcc -fsyntax-only -I. ../mid/humaneval/p004_mean_absolute_deviation.c`
+- `coqc ../mid/humaneval/p004_mean_absolute_deviation.v`
+
+I could not run the official QCP wellformed gate because `check_spec_wellformed` is not available in this shell, so I cannot truthfully mark the contract run as success yet. The most important remaining uncertainty is whether the official runner accepts `FloatArray::full(numbers, numbers_size, l)`, since the builtin-array docs I was allowed to read do not document a float-array builtin.

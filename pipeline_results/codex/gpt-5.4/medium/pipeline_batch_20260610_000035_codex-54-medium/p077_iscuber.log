@@ -1,0 +1,69 @@
+[codex-54-medium] START p077_iscuber dataset=humaneval
+[codex-54-medium] $ python3 scripts/run_pipeline.py raw/humaneval/p077_iscuber.md --function-name p077_iscuber --dataset humaneval --verify-timeout 1800 --agent codex --model gpt-5.4 --reasoning-effort medium
+[pipeline] target=/home/yangfp/CAV/C/CAV/raw/humaneval/p077_iscuber.md name=p077_iscuber raw=True dir=/home/yangfp/CAV/C/CAV/output/pipeline_20260610_000035_p077_iscuber
+[pipeline] generated_input_dataset=humaneval input_c=/home/yangfp/CAV/C/CAV/mid/humaneval/p077_iscuber.c
+[pipeline] $ /usr/bin/python3 /home/yangfp/CAV/C/CAV/scripts/run_contract.py /home/yangfp/CAV/C/CAV/raw/humaneval/p077_iscuber.md --function-name p077_iscuber --timestamp 20260610_000035c --workspace-name p077_iscuber --timeout-seconds 1800 --dataset humaneval --keep-mid-output --agent codex --model gpt-5.4 --reasoning-effort medium
+[contract] workspace=/home/yangfp/CAV/C/CAV/output/contract_20260610_000035c_p077_iscuber
+[contract] input_md=/home/yangfp/CAV/C/CAV/raw/humaneval/p077_iscuber.md
+[contract] function_name=p077_iscuber
+[contract] target_c=/home/yangfp/CAV/C/CAV/mid/humaneval/p077_iscuber.c
+[contract] target_v=/home/yangfp/CAV/C/CAV/mid/humaneval/p077_iscuber.v
+[contract] agent=codex
+[contract] model=gpt-5.4
+[contract] reasoning_effort=medium
+[contract] reasoning_effort_supported=False
+[contract] claude_effort_supported=False
+[contract] agent_exec_start attempt=1 round_timeout_seconds=1799 total_budget_seconds=1800
+[contract] wellformed=well_formed symexec_exit=1 detail=symbolic execution started; spec parses
+[contract] agent_exec_completed attempt=1 exit_code=0
+[contract] agent_exec_completed exit_code=0 attempts=1
+[contract] stdout_jsonl=/home/yangfp/CAV/C/CAV/output/contract_20260610_000035c_p077_iscuber/logs/agent_stdout_20260610_000035.jsonl
+[contract] stderr_log=/home/yangfp/CAV/C/CAV/output/contract_20260610_000035c_p077_iscuber/logs/agent_stderr_20260610_000035.log
+[contract] last_message=/home/yangfp/CAV/C/CAV/output/contract_20260610_000035c_p077_iscuber/logs/agent_last_message_20260610_000035.txt
+/home/yangfp/CAV/C/CAV/output/contract_20260610_000035c_p077_iscuber
+[pipeline] $ /usr/bin/python3 /home/yangfp/CAV/C/CAV/scripts/run_eval.py /home/yangfp/CAV/C/CAV/mid/humaneval/p077_iscuber.c --function-name p077_iscuber --timestamp 20260610_000035e --workspace-name p077_iscuber --timeout-seconds 1800 --agent codex --model gpt-5.4 --reasoning-effort medium
+[eval] workspace=/home/yangfp/CAV/C/CAV/output/eval_20260610_000035e_p077_iscuber
+[eval] function_name=p077_iscuber agent=codex model=gpt-5.4
+[eval] reasoning_effort_supported=False
+[eval] claude_effort_supported=False
+[eval] agent_round=1 remaining=1799
+[eval] gate_pass spec:Correct|judge:Pass|evaluation_json_not_required
+[eval] status=Success verdict=Correct judge=Pass rounds=1 compute_evaluated=0
+/home/yangfp/CAV/C/CAV/output/eval_20260610_000035e_p077_iscuber
+[pipeline] eval gate rc=0 spec=Correct judge=Pass runner_success=True
+[pipeline] $ /usr/bin/python3 /home/yangfp/CAV/C/CAV/scripts/run_verify.py /home/yangfp/CAV/C/CAV/mid/humaneval/p077_iscuber.c --function-name p077_iscuber --timestamp 20260610_000035v --workspace-name p077_iscuber --timeout-seconds 1800 --agent codex --model gpt-5.4 --reasoning-effort medium
+[verify] workspace=/home/yangfp/CAV/C/CAV/output/verify_20260610_000035v_p077_iscuber
+[verify] input_c=/home/yangfp/CAV/C/CAV/mid/humaneval/p077_iscuber.c
+[verify] function_name=p077_iscuber
+[verify] input_v=/home/yangfp/CAV/C/CAV/mid/humaneval/p077_iscuber.v
+[verify] annotated_c=/home/yangfp/CAV/C/CAV/annotated/verify_20260610_000035v_p077_iscuber.c
+[verify] qcp_agent_c=/home/yangfp/CAV/C/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260610_000035v_p077_iscuber/verify_20260610_000035v_p077_iscuber.c
+[verify] agent=codex
+[verify] model=gpt-5.4
+[verify] reasoning_effort=medium
+[verify] reasoning_effort_supported=False
+[verify] claude_effort_supported=False
+[verify] agent_exec_start attempt=1 round_timeout_seconds=1799 total_budget_seconds=1800
+[verify] codex_reasoning_effort_mode=config value=medium
+[verify] agent_exec_timeout attempt=1 detail=external agent run exceeded remaining timeout budget of 1799 seconds
+[verify] deps_spec_integrity=passed
+[verify] agent_exec_failed attempt=1 exit_code=124
+[verify] annotated_collection=collected QCP annotated C: /home/yangfp/CAV/C/CAV/annotated/verify_20260610_000035v_p077_iscuber.c <- /home/yangfp/CAV/C/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260610_000035v_p077_iscuber/verify_20260610_000035v_p077_iscuber.c
+[verify] log_collection count=0
+[verify] artifact_collection count=4
+[verify] agent_exec_budget_exhausted_after_attempt
+[verify] cleaned_compile_artifacts count=0
+[verify] stdout_jsonl=/home/yangfp/CAV/C/CAV/output/verify_20260610_000035v_p077_iscuber/logs/agent_stdout_20260610_000653.jsonl
+[verify] stdout_timeline=/home/yangfp/CAV/C/CAV/output/verify_20260610_000035v_p077_iscuber/logs/agent_stdout_20260610_000653.jsonl.timeline.tsv
+[verify] stderr_log=/home/yangfp/CAV/C/CAV/output/verify_20260610_000035v_p077_iscuber/logs/agent_stderr_20260610_000653.log
+[verify] last_message=/home/yangfp/CAV/C/CAV/output/verify_20260610_000035v_p077_iscuber/logs/agent_last_message_20260610_000653.txt
+/home/yangfp/CAV/C/CAV/output/verify_20260610_000035v_p077_iscuber
+[pipeline] verify audit_check=failed exit=124
+[pipeline] cost_summary=/home/yangfp/CAV/C/CAV/output/pipeline_20260610_000035_p077_iscuber/cost_summary.md
+[pipeline] status=audit_check_failed workspaces=3 summary=/home/yangfp/CAV/C/CAV/output/pipeline_20260610_000035_p077_iscuber/pipeline_summary.json
+archived /home/yangfp/CAV/C/CAV/output/pipeline_20260610_000035_p077_iscuber -> /home/yangfp/CAV/C/CAV/pipeline_results/codex/gpt-5.4/medium/pipeline_20260610_000035_p077_iscuber
+archived /home/yangfp/CAV/C/CAV/output/contract_20260610_000035c_p077_iscuber -> /home/yangfp/CAV/C/CAV/pipeline_results/codex/gpt-5.4/medium/contract_20260610_000035c_p077_iscuber
+archived /home/yangfp/CAV/C/CAV/output/eval_20260610_000035e_p077_iscuber -> /home/yangfp/CAV/C/CAV/pipeline_results/codex/gpt-5.4/medium/eval_20260610_000035e_p077_iscuber
+archived /home/yangfp/CAV/C/CAV/output/verify_20260610_000035v_p077_iscuber -> /home/yangfp/CAV/C/CAV/pipeline_results/codex/gpt-5.4/medium/verify_20260610_000035v_p077_iscuber
+[codex-54-medium] ARCHIVED p077_iscuber -> /home/yangfp/CAV/C/CAV/pipeline_results/codex-54-medium
+[codex-54-medium] PIPELINE_FAILED p077_iscuber rc=1 (artifacts archived)

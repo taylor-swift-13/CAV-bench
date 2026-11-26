@@ -1,0 +1,5 @@
+Completed in the active QCP mirror. I left the C annotation unchanged, replaced the generated `Abort.`/`Admitted.` skeleton in [p099_closest_integer_proof_manual.v](/home/yangfp/CAV/2.0.4/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260717_14323226543_p099_closest_integer/p099_closest_integer_proof_manual.v) with real proofs for all 11 manual witnesses, and wrote the required logs at [issues.md](/home/yangfp/CAV/2.0.4/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260717_14323226543_p099_closest_integer/logs/issues.md) and [metrics.md](/home/yangfp/CAV/2.0.4/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260717_14323226543_p099_closest_integer/logs/metrics.md).
+
+Verified with the runner-prescribed workflow: `coqc -v` reports Coq `8.20.1`, symexec succeeded, and the dependency-ordered Coq checks passed through `p099_closest_integer_goal_check.v`. The final manual proof file has no `Admitted.`, `Abort.`, `Axiom`, or forbidden lemma hits.
+
+Final Result: Success

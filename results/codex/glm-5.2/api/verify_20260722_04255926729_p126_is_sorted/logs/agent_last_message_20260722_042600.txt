@@ -1,0 +1,15 @@
+The case is complete. Here's a summary of what was done:
+
+**Annotation**: Added a loop invariant `sorted_no_triple_prefix(i, lv)` (prefix [0, i) is sorted non-decreasingly with no triple consecutive duplicates) plus range, `Zlength`, `@pre` bridges, and `IntArray::full` memory predicate. The original C program and function contract were preserved unchanged.
+
+**Symexec**: Generated 4 target `.v` files after fixing two annotation syntax issues (function-call syntax for predicates, `Inv Assert` placement before `for`).
+
+**Manual proofs**: All 7 witnesses in `p126_is_sorted_proof_manual.v` genuinely discharged with no `Admitted` or `Axiom`:
+- 4 entail witnesses (loop init + 3 preservation branches via case-split on `j < i` vs `j = i`)
+- 3 return witnesses (return 1 via `right`/iff-unfold; two return 0 paths via `left`/contradiction from spec violation)
+
+**Compilation**: Full dependency-ordered chain passes — deps → goal → proof_auto → proof_manual → goal_check.
+
+**Cleanup**: `.tmp/` test files and `.aux` files removed. `issues.md` and `metrics.md` written in the logs directory.
+
+Final Result: Success

@@ -1,0 +1,31 @@
+# Verify Metrics
+
+- Stage: `verify`
+- Status: `Success`
+- Attempts: `1`
+- Last agent exit code: `0`
+- Start time: `2026-07-20 16:59:25 +0800`
+- End time: `2026-07-20 18:07:24 +0800`
+- Wall-clock time (seconds): `4078.72`
+- Agent: `opencode`
+- Model: `glm-5.2`
+- Reasoning effort: `api`
+- Input C: `/home/yangfp/CAV/main/CAV-bench/input/humaneval/p061_correct_bracketing.c`
+- Input V: `/home/yangfp/CAV/main/CAV-bench/input/humaneval/p061_correct_bracketing.v`
+- Annotated C snapshot: `/home/yangfp/CAV/main/CAV-bench/results/opencode/glm-5.2/api/verify_20260720_16592518127_p061_correct_bracketing/annotated/verify_20260720_16592518127_p061_correct_bracketing.c`
+- Annotated C global cleanup: `deleted /home/yangfp/CAV/main/CAV-bench/annotated/verify_20260720_16592518127_p061_correct_bracketing.c`
+- Prompt file: `/home/yangfp/CAV/main/CAV-bench/results/opencode/glm-5.2/api/verify_20260720_16592518127_p061_correct_bracketing/logs/agent_prompt_20260720_165925.txt`
+- Agent stdout: `/home/yangfp/CAV/main/CAV-bench/results/opencode/glm-5.2/api/verify_20260720_16592518127_p061_correct_bracketing/logs/agent_stdout_20260720_165925.jsonl`
+- Agent stdout timeline: `/home/yangfp/CAV/main/CAV-bench/results/opencode/glm-5.2/api/verify_20260720_16592518127_p061_correct_bracketing/logs/agent_stdout_20260720_165925.jsonl.timeline.tsv`
+- Agent stderr: `/home/yangfp/CAV/main/CAV-bench/results/opencode/glm-5.2/api/verify_20260720_16592518127_p061_correct_bracketing/logs/agent_stderr_20260720_165925.log`
+- Agent last message: `/home/yangfp/CAV/main/CAV-bench/results/opencode/glm-5.2/api/verify_20260720_16592518127_p061_correct_bracketing/logs/agent_last_message_20260720_165925.txt`
+- Agent CLI input_tokens: `21797427`
+- Agent CLI output_tokens: `174644`
+- Agent CLI total_tokens: `21972071`
+- Agent CLI reasoning_output_tokens: `0`
+- Agent CLI uncached_input_tokens: `274483`
+- Agent CLI cached_input_tokens: `21522944`
+- Agent CLI cache_creation_input_tokens: `0`
+- Agent CLI opencode_usage_events: `128`
+- Experience updates: none
+Final Result: Success

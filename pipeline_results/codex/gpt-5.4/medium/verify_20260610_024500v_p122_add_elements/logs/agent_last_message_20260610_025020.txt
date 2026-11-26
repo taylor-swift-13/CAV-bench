@@ -1,0 +1,8 @@
+当前 case 没有完成。最新稳定状态是：`symexec` 成功，`deps` / `goal` / `proof_auto` / 空的 `proof_manual` 都能编译，但 `goal_check` 仍失败，因为缺少 `proof_of_p122_add_elements_safety_wit_6`。
+
+我保留了最近能跑通 `symexec` 的 annotation，在 [verify_20260610_024500v_p122_add_elements.c](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260610_024500v_p122_add_elements/verify_20260610_024500v_p122_add_elements.c:1) 只留下这个 loop invariant：
+`0 <= i && i <= k && k <= arr_size && problem_122_spec(lv, i, s) && IntArray::full(arr, arr_size, lv)`。
+失败分析写在 [issues.md](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260610_024500v_p122_add_elements/logs/issues.md:1)，摘要写在 [metrics.md](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260610_024500v_p122_add_elements/logs/metrics.md:1)。
+
+关键 blocker 不是 contract/program mismatch。问题是当前被 QCP 接受的 invariant 太弱，生成的 `wit_6` 里没有足够信息把当前 `i` 连接到 `filtered_prefix_sum_bounded lv k_pre`；而我尝试过的更强 invariant 形状会让 `symexec` 在 loop annotation 阶段直接报错，没法进入可证明的 VC 形态。  
+Final Result: not success yet.

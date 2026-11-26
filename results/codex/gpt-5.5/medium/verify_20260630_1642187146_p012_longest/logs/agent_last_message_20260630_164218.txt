@@ -1,0 +1,9 @@
+Final Result: Success
+
+Completed the `p012_longest` case in the active QCP mirror. Symexec succeeded, the ordered Coq compile passed through `p012_longest_goal_check.v`, and `p012_longest_proof_manual.v` has no `Admitted`, extra `Axiom`, or forbidden lemma usage.
+
+Wrote:
+- `SeparationLogic/examples/CAV/verify_20260630_1642187146_p012_longest/logs/issues.md`
+- `SeparationLogic/examples/CAV/verify_20260630_1642187146_p012_longest/logs/metrics.md`
+
+Cleanup note: regular `.tmp` scratch and `.aux` files were removed. `logs/.tmp` still contains sandbox-owned busy mount entries, recorded in `issues.md`.

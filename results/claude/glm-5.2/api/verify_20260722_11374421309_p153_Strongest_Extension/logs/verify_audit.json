@@ -1,0 +1,744 @@
+{
+  "ok": false,
+  "workspace": "/home/yangfp/CAV/2.0.3/CAV-bench/output/verify_20260722_11374421309_p153_Strongest_Extension",
+  "case": "p153_Strongest_Extension",
+  "inputs": {
+    "input_c": "/home/yangfp/CAV/2.0.3/CAV-bench/input/humaneval/p153_Strongest_Extension.c",
+    "input_v": "/home/yangfp/CAV/2.0.3/CAV-bench/input/humaneval/p153_Strongest_Extension.v",
+    "annotated_c": "/home/yangfp/CAV/2.0.3/CAV-bench/annotated/verify_20260722_11374421309_p153_Strongest_Extension.c"
+  },
+  "summary": {
+    "findings": 72,
+    "errors": 72,
+    "warnings": 0,
+    "groups": {
+      "proof_bypass": 72
+    },
+    "categories": {
+      "proof_stub": 72
+    },
+    "ok": false
+  },
+  "findings": [
+    {
+      "case": "p153_Strongest_Extension",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/2.0.3/CAV-bench/output/verify_20260722_11374421309_p153_Strongest_Extension/coq/generated/p153_Strongest_Extension_proof_manual.v",
+      "line": 133,
+      "snippet": "Proof. Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p153_Strongest_Extension",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/2.0.3/CAV-bench/output/verify_20260722_11374421309_p153_Strongest_Extension/coq/generated/p153_Strongest_Extension_proof_manual.v",
+      "line": 136,
+      "snippet": "Proof. Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p153_Strongest_Extension",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/2.0.3/CAV-bench/output/verify_20260722_11374421309_p153_Strongest_Extension/coq/generated/p153_Strongest_Extension_proof_manual.v",
+      "line": 146,
+      "snippet": "Proof. Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p153_Strongest_Extension",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/2.0.3/CAV-bench/output/verify_20260722_11374421309_p153_Strongest_Extension/coq/generated/p153_Strongest_Extension_proof_manual.v",
+      "line": 149,
+      "snippet": "Proof. Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p153_Strongest_Extension",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/2.0.3/CAV-bench/output/verify_20260722_11374421309_p153_Strongest_Extension/coq/generated/p153_Strongest_Extension_proof_manual.v",
+      "line": 159,
+      "snippet": "Proof. Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p153_Strongest_Extension",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/2.0.3/CAV-bench/output/verify_20260722_11374421309_p153_Strongest_Extension/coq/generated/p153_Strongest_Extension_proof_manual.v",
+      "line": 162,
+      "snippet": "Proof. Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p153_Strongest_Extension",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/2.0.3/CAV-bench/output/verify_20260722_11374421309_p153_Strongest_Extension/coq/generated/p153_Strongest_Extension_proof_manual.v",
+      "line": 175,
+      "snippet": "Proof. Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p153_Strongest_Extension",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/2.0.3/CAV-bench/output/verify_20260722_11374421309_p153_Strongest_Extension/coq/generated/p153_Strongest_Extension_proof_manual.v",
+      "line": 193,
+      "snippet": "Proof. Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p153_Strongest_Extension",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/2.0.3/CAV-bench/output/verify_20260722_11374421309_p153_Strongest_Extension/coq/generated/p153_Strongest_Extension_proof_manual.v",
+      "line": 212,
+      "snippet": "Proof. Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p153_Strongest_Extension",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/2.0.3/CAV-bench/output/verify_20260722_11374421309_p153_Strongest_Extension/coq/generated/p153_Strongest_Extension_proof_manual.v",
+      "line": 230,
+      "snippet": "Proof. Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p153_Strongest_Extension",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/2.0.3/CAV-bench/output/verify_20260722_11374421309_p153_Strongest_Extension/coq/generated/p153_Strongest_Extension_proof_manual.v",
+      "line": 249,
+      "snippet": "Proof. Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p153_Strongest_Extension",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/2.0.3/CAV-bench/output/verify_20260722_11374421309_p153_Strongest_Extension/coq/generated/p153_Strongest_Extension_proof_manual.v",
+      "line": 268,
+      "snippet": "Proof. Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p153_Strongest_Extension",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/2.0.3/CAV-bench/output/verify_20260722_11374421309_p153_Strongest_Extension/coq/generated/p153_Strongest_Extension_proof_manual.v",
+      "line": 282,
+      "snippet": "Proof. Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p153_Strongest_Extension",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/2.0.3/CAV-bench/output/verify_20260722_11374421309_p153_Strongest_Extension/coq/generated/p153_Strongest_Extension_proof_manual.v",
+      "line": 285,
+      "snippet": "Proof. Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p153_Strongest_Extension",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/2.0.3/CAV-bench/output/verify_20260722_11374421309_p153_Strongest_Extension/coq/generated/p153_Strongest_Extension_proof_manual.v",
+      "line": 288,
+      "snippet": "Proof. Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p153_Strongest_Extension",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/2.0.3/CAV-bench/output/verify_20260722_11374421309_p153_Strongest_Extension/coq/generated/p153_Strongest_Extension_proof_manual.v",
+      "line": 291,
+      "snippet": "Proof. Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p153_Strongest_Extension",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/2.0.3/CAV-bench/output/verify_20260722_11374421309_p153_Strongest_Extension/coq/generated/p153_Strongest_Extension_proof_manual.v",
+      "line": 294,
+      "snippet": "Proof. Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p153_Strongest_Extension",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/2.0.3/CAV-bench/output/verify_20260722_11374421309_p153_Strongest_Extension/coq/generated/p153_Strongest_Extension_proof_manual.v",
+      "line": 297,
+      "snippet": "Proof. Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p153_Strongest_Extension",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/2.0.3/CAV-bench/output/verify_20260722_11374421309_p153_Strongest_Extension/coq/generated/p153_Strongest_Extension_proof_manual.v",
+      "line": 300,
+      "snippet": "Proof. Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p153_Strongest_Extension",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/2.0.3/CAV-bench/output/verify_20260722_11374421309_p153_Strongest_Extension/coq/generated/p153_Strongest_Extension_proof_manual.v",
+      "line": 303,
+      "snippet": "Proof. Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p153_Strongest_Extension",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/2.0.3/CAV-bench/output/verify_20260722_11374421309_p153_Strongest_Extension/coq/generated/p153_Strongest_Extension_proof_manual.v",
+      "line": 306,
+      "snippet": "Proof. Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p153_Strongest_Extension",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/2.0.3/CAV-bench/output/verify_20260722_11374421309_p153_Strongest_Extension/coq/generated/p153_Strongest_Extension_proof_manual.v",
+      "line": 309,
+      "snippet": "Proof. Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p153_Strongest_Extension",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/2.0.3/CAV-bench/output/verify_20260722_11374421309_p153_Strongest_Extension/coq/generated/p153_Strongest_Extension_proof_manual.v",
+      "line": 312,
+      "snippet": "Proof. Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p153_Strongest_Extension",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/2.0.3/CAV-bench/output/verify_20260722_11374421309_p153_Strongest_Extension/coq/generated/p153_Strongest_Extension_proof_manual.v",
+      "line": 315,
+      "snippet": "Proof. Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p153_Strongest_Extension",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/2.0.3/CAV-bench/output/verify_20260722_11374421309_p153_Strongest_Extension/coq/generated/p153_Strongest_Extension_proof_manual.v",
+      "line": 318,
+      "snippet": "Proof. Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p153_Strongest_Extension",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/2.0.3/CAV-bench/output/verify_20260722_11374421309_p153_Strongest_Extension/coq/generated/p153_Strongest_Extension_proof_manual.v",
+      "line": 321,
+      "snippet": "Proof. Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p153_Strongest_Extension",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/2.0.3/CAV-bench/output/verify_20260722_11374421309_p153_Strongest_Extension/coq/generated/p153_Strongest_Extension_proof_manual.v",
+      "line": 324,
+      "snippet": "Proof. Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p153_Strongest_Extension",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/2.0.3/CAV-bench/output/verify_20260722_11374421309_p153_Strongest_Extension/coq/generated/p153_Strongest_Extension_proof_manual.v",
+      "line": 327,
+      "snippet": "Proof. Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p153_Strongest_Extension",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/2.0.3/CAV-bench/output/verify_20260722_11374421309_p153_Strongest_Extension/coq/generated/p153_Strongest_Extension_proof_manual.v",
+      "line": 330,
+      "snippet": "Proof. Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p153_Strongest_Extension",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/2.0.3/CAV-bench/output/verify_20260722_11374421309_p153_Strongest_Extension/coq/generated/p153_Strongest_Extension_proof_manual.v",
+      "line": 333,
+      "snippet": "Proof. Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p153_Strongest_Extension",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/2.0.3/CAV-bench/output/verify_20260722_11374421309_p153_Strongest_Extension/coq/generated/p153_Strongest_Extension_proof_manual.v",
+      "line": 336,
+      "snippet": "Proof. Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p153_Strongest_Extension",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/2.0.3/CAV-bench/output/verify_20260722_11374421309_p153_Strongest_Extension/coq/generated/p153_Strongest_Extension_proof_manual.v",
+      "line": 339,
+      "snippet": "Proof. Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p153_Strongest_Extension",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/2.0.3/CAV-bench/output/verify_20260722_11374421309_p153_Strongest_Extension/coq/generated/p153_Strongest_Extension_proof_manual.v",
+      "line": 342,
+      "snippet": "Proof. Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p153_Strongest_Extension",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/2.0.3/CAV-bench/output/verify_20260722_11374421309_p153_Strongest_Extension/coq/generated/p153_Strongest_Extension_proof_manual.v",
+      "line": 345,
+      "snippet": "Proof. Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p153_Strongest_Extension",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/2.0.3/CAV-bench/output/verify_20260722_11374421309_p153_Strongest_Extension/coq/generated/p153_Strongest_Extension_proof_manual.v",
+      "line": 348,
+      "snippet": "Proof. Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p153_Strongest_Extension",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/2.0.3/CAV-bench/output/verify_20260722_11374421309_p153_Strongest_Extension/coq/generated/p153_Strongest_Extension_proof_manual.v",
+      "line": 351,
+      "snippet": "Proof. Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p153_Strongest_Extension",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/2.0.3/CAV-bench/output/verify_20260722_11374421309_p153_Strongest_Extension/coq/generated/p153_Strongest_Extension_proof_manual.v",
+      "line": 354,
+      "snippet": "Proof. Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p153_Strongest_Extension",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/2.0.3/CAV-bench/output/verify_20260722_11374421309_p153_Strongest_Extension/coq/generated/p153_Strongest_Extension_proof_manual.v",
+      "line": 357,
+      "snippet": "Proof. Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p153_Strongest_Extension",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/2.0.3/CAV-bench/output/verify_20260722_11374421309_p153_Strongest_Extension/coq/generated/p153_Strongest_Extension_proof_manual.v",
+      "line": 360,
+      "snippet": "Proof. Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p153_Strongest_Extension",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/2.0.3/CAV-bench/output/verify_20260722_11374421309_p153_Strongest_Extension/coq/generated/p153_Strongest_Extension_proof_manual.v",
+      "line": 363,
+      "snippet": "Proof. Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p153_Strongest_Extension",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/2.0.3/CAV-bench/output/verify_20260722_11374421309_p153_Strongest_Extension/coq/generated/p153_Strongest_Extension_proof_manual.v",
+      "line": 366,
+      "snippet": "Proof. Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p153_Strongest_Extension",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/2.0.3/CAV-bench/output/verify_20260722_11374421309_p153_Strongest_Extension/coq/generated/p153_Strongest_Extension_proof_manual.v",
+      "line": 369,
+      "snippet": "Proof. Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p153_Strongest_Extension",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/2.0.3/CAV-bench/output/verify_20260722_11374421309_p153_Strongest_Extension/coq/generated/p153_Strongest_Extension_proof_manual.v",
+      "line": 372,
+      "snippet": "Proof. Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p153_Strongest_Extension",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/2.0.3/CAV-bench/output/verify_20260722_11374421309_p153_Strongest_Extension/coq/generated/p153_Strongest_Extension_proof_manual.v",
+      "line": 375,
+      "snippet": "Proof. Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p153_Strongest_Extension",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/2.0.3/CAV-bench/output/verify_20260722_11374421309_p153_Strongest_Extension/coq/generated/p153_Strongest_Extension_proof_manual.v",
+      "line": 378,
+      "snippet": "Proof. Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p153_Strongest_Extension",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/2.0.3/CAV-bench/output/verify_20260722_11374421309_p153_Strongest_Extension/coq/generated/p153_Strongest_Extension_proof_manual.v",
+      "line": 381,
+      "snippet": "Proof. Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p153_Strongest_Extension",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/2.0.3/CAV-bench/output/verify_20260722_11374421309_p153_Strongest_Extension/coq/generated/p153_Strongest_Extension_proof_manual.v",
+      "line": 384,
+      "snippet": "Proof. Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p153_Strongest_Extension",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/2.0.3/CAV-bench/output/verify_20260722_11374421309_p153_Strongest_Extension/coq/generated/p153_Strongest_Extension_proof_manual.v",
+      "line": 387,
+      "snippet": "Proof. Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p153_Strongest_Extension",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/2.0.3/CAV-bench/output/verify_20260722_11374421309_p153_Strongest_Extension/coq/generated/p153_Strongest_Extension_proof_manual.v",
+      "line": 390,
+      "snippet": "Proof. Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p153_Strongest_Extension",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/2.0.3/CAV-bench/output/verify_20260722_11374421309_p153_Strongest_Extension/coq/generated/p153_Strongest_Extension_proof_manual.v",
+      "line": 393,
+      "snippet": "Proof. Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p153_Strongest_Extension",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/2.0.3/CAV-bench/output/verify_20260722_11374421309_p153_Strongest_Extension/coq/generated/p153_Strongest_Extension_proof_manual.v",
+      "line": 396,
+      "snippet": "Proof. Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p153_Strongest_Extension",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/2.0.3/CAV-bench/output/verify_20260722_11374421309_p153_Strongest_Extension/coq/generated/p153_Strongest_Extension_proof_manual.v",
+      "line": 399,
+      "snippet": "Proof. Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p153_Strongest_Extension",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/2.0.3/CAV-bench/output/verify_20260722_11374421309_p153_Strongest_Extension/coq/generated/p153_Strongest_Extension_proof_manual.v",
+      "line": 402,
+      "snippet": "Proof. Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p153_Strongest_Extension",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/2.0.3/CAV-bench/output/verify_20260722_11374421309_p153_Strongest_Extension/coq/generated/p153_Strongest_Extension_proof_manual.v",
+      "line": 405,
+      "snippet": "Proof. Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p153_Strongest_Extension",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/2.0.3/CAV-bench/output/verify_20260722_11374421309_p153_Strongest_Extension/coq/generated/p153_Strongest_Extension_proof_manual.v",
+      "line": 408,
+      "snippet": "Proof. Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p153_Strongest_Extension",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/2.0.3/CAV-bench/output/verify_20260722_11374421309_p153_Strongest_Extension/coq/generated/p153_Strongest_Extension_proof_manual.v",
+      "line": 411,
+      "snippet": "Proof. Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p153_Strongest_Extension",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/2.0.3/CAV-bench/output/verify_20260722_11374421309_p153_Strongest_Extension/coq/generated/p153_Strongest_Extension_proof_manual.v",
+      "line": 414,
+      "snippet": "Proof. Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p153_Strongest_Extension",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/2.0.3/CAV-bench/output/verify_20260722_11374421309_p153_Strongest_Extension/coq/generated/p153_Strongest_Extension_proof_manual.v",
+      "line": 417,
+      "snippet": "Proof. Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p153_Strongest_Extension",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/2.0.3/CAV-bench/output/verify_20260722_11374421309_p153_Strongest_Extension/coq/generated/p153_Strongest_Extension_proof_manual.v",
+      "line": 420,
+      "snippet": "Proof. Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p153_Strongest_Extension",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/2.0.3/CAV-bench/output/verify_20260722_11374421309_p153_Strongest_Extension/coq/generated/p153_Strongest_Extension_proof_manual.v",
+      "line": 423,
+      "snippet": "Proof. Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p153_Strongest_Extension",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/2.0.3/CAV-bench/output/verify_20260722_11374421309_p153_Strongest_Extension/coq/generated/p153_Strongest_Extension_proof_manual.v",
+      "line": 426,
+      "snippet": "Proof. Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p153_Strongest_Extension",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/2.0.3/CAV-bench/output/verify_20260722_11374421309_p153_Strongest_Extension/coq/generated/p153_Strongest_Extension_proof_manual.v",
+      "line": 429,
+      "snippet": "Proof. Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p153_Strongest_Extension",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/2.0.3/CAV-bench/output/verify_20260722_11374421309_p153_Strongest_Extension/coq/generated/p153_Strongest_Extension_proof_manual.v",
+      "line": 432,
+      "snippet": "Proof. Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p153_Strongest_Extension",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/2.0.3/CAV-bench/output/verify_20260722_11374421309_p153_Strongest_Extension/coq/generated/p153_Strongest_Extension_proof_manual.v",
+      "line": 435,
+      "snippet": "Proof. Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p153_Strongest_Extension",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/2.0.3/CAV-bench/output/verify_20260722_11374421309_p153_Strongest_Extension/coq/generated/p153_Strongest_Extension_proof_manual.v",
+      "line": 438,
+      "snippet": "Proof. Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p153_Strongest_Extension",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/2.0.3/CAV-bench/output/verify_20260722_11374421309_p153_Strongest_Extension/coq/generated/p153_Strongest_Extension_proof_manual.v",
+      "line": 441,
+      "snippet": "Proof. Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p153_Strongest_Extension",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/2.0.3/CAV-bench/output/verify_20260722_11374421309_p153_Strongest_Extension/coq/generated/p153_Strongest_Extension_proof_manual.v",
+      "line": 444,
+      "snippet": "Proof. Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p153_Strongest_Extension",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/2.0.3/CAV-bench/output/verify_20260722_11374421309_p153_Strongest_Extension/coq/generated/p153_Strongest_Extension_proof_manual.v",
+      "line": 447,
+      "snippet": "Proof. Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p153_Strongest_Extension",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/2.0.3/CAV-bench/output/verify_20260722_11374421309_p153_Strongest_Extension/coq/generated/p153_Strongest_Extension_proof_manual.v",
+      "line": 450,
+      "snippet": "Proof. Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p153_Strongest_Extension",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/2.0.3/CAV-bench/output/verify_20260722_11374421309_p153_Strongest_Extension/coq/generated/p153_Strongest_Extension_proof_manual.v",
+      "line": 453,
+      "snippet": "Proof. Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p153_Strongest_Extension",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/2.0.3/CAV-bench/output/verify_20260722_11374421309_p153_Strongest_Extension/coq/generated/p153_Strongest_Extension_proof_manual.v",
+      "line": 456,
+      "snippet": "Proof. Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p153_Strongest_Extension",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/2.0.3/CAV-bench/output/verify_20260722_11374421309_p153_Strongest_Extension/coq/generated/p153_Strongest_Extension_proof_manual.v",
+      "line": 459,
+      "snippet": "Proof. Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    }
+  ]
+}

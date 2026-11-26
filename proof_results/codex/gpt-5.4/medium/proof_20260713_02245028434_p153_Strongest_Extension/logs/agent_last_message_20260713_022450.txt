@@ -1,0 +1,7 @@
+Symexec ran exactly once and succeeded. I stayed within [p153_Strongest_Extension_proof_manual.v](/home/yangfp/CAV/DLC/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/proof_20260713_02245028434_p153_Strongest_Extension/p153_Strongest_Extension_proof_manual.v) after generation.
+
+I also verified the generated Coq files need an extra case-local load-path to compile in this environment:
+`-Q examples/CAV/proof_20260713_02245028434_p153_Strongest_Extension SimpleC.EE.CAV.proof_20260713_02245028434_p153_Strongest_Extension`
+Without that, the user-provided `coqc` commands fail on unresolved logical paths.
+
+The proof stage is not finished. The current blocker is still inside the `extension_strength` invariant-update family, around `proof_of_extension_strength_entail_wit_3_1` / `3_2` and their `_split_goal_1` lemmas, where the proof needs a clean `snoc`-style normalization for `extension_strength_z (sublist 0 j str +:: chr)` before the boolean case analysis closes. I did not run final-check or write `logs/issues.md` / `logs/metrics.md`, because the manual proof is still incomplete and this is not a confirmed `contract_program_mismatch_blocker`.

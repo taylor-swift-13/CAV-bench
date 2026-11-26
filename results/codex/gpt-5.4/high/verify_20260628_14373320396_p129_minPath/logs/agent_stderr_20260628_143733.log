@@ -1,0 +1,12 @@
+2026-06-28T06:42:53.691313Z ERROR codex_core::tools::router: error=apply_patch verification failed: Failed to find expected lines in /home/yangfp/CAV/DLC/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260628_14373320396_p129_minPath/verify_20260628_14373320396_p129_minPath.c:
+        1 <= k && k < INT_MAX &&
+        n * n < INT_MAX &&
+        grid == grid@pre &&
+        out != 0 && data != 0 &&
+        find_one_state_129(rows, n, n, 0, x, y) &&
+2026-06-28T06:44:00.868642Z ERROR codex_core::tools::router: error=apply_patch verification failed: Failed to find expected lines in /home/yangfp/CAV/DLC/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260628_14373320396_p129_minPath/verify_20260628_14373320396_p129_minPath.c:
+        n * n < INT_MAX &&
+        grid == grid@pre &&
+        out != 0 && data != 0 &&
+        find_one_state_129(rows, n, n, 0, x, y) &&
+        min_neighbor_state_129(rows, n, x, y, min) &&

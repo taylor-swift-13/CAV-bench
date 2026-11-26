@@ -1,0 +1,8 @@
+Follow this skill as the complete workflow: /home/yangfp/CAV/C/CAV/skills/contract/SKILL.md
+
+Inputs:
+- Raw markdown: `/home/yangfp/CAV/C/CAV/raw/humaneval/p052_below_threshold.md`
+- Target function: `p052_below_threshold`
+- Workspace: `/home/yangfp/CAV/C/CAV/pipeline_results/codex/gpt-5.4/medium/contract_20260609_195859c_p052_below_threshold`
+- Output C: `/home/yangfp/CAV/C/CAV/mid/humaneval/p052_below_threshold.c`
+- Optional output V: `/home/yangfp/CAV/C/CAV/mid/humaneval/p052_below_threshold.v`

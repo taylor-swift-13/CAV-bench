@@ -1,0 +1,16 @@
+2026-07-18T03:49:23.562140Z ERROR codex_core::tools::router: error=apply_patch verification failed: Failed to find expected lines in /home/yangfp/CAV/2.0.4/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260718_11391926736_p071_triangle_area/p071_triangle_area_proof_manual.v:
+  { unfold heron_radicand_71_z. ring. }
+  destruct Hpre as
+    [_ [_ [_ [_ [_ [_ [_ [_ [_ [_ [_ [_ Hrad]]]]]]]]]]]].
+  destruct Hrad as [Hrad_lo Hrad_hi].
+  - replace ((a_pre + b_pre + c_pre) * (- a_pre + b_pre + c_pre) *
+      (a_pre - b_pre + c_pre) * (a_pre + b_pre - c_pre))
+      with (heron_radicand_71_z a_pre b_pre c_pre).
+    2:{ unfold heron_radicand_71_z. ring. }
+    exact Hrad_lo.
+  - replace ((a_pre + b_pre + c_pre) * (- a_pre + b_pre + c_pre) *
+      (a_pre - b_pre + c_pre) * (a_pre + b_pre - c_pre))
+      with (heron_radicand_71_z a_pre b_pre c_pre).
+    2:{ unfold heron_radicand_71_z. ring. }
+    exact Hrad_hi.
+Qed.

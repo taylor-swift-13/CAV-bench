@@ -1,0 +1,5 @@
+未完成。当前已做两步实质推进：
+
+[verify_20260616_0006044044_p136_largest_smallest_integers.c](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260616_0006044044_p136_largest_smallest_integers/verify_20260616_0006044044_p136_largest_smallest_integers.c) 已补上 predicate-first 的循环 `Inv Assert`，`symexec` 现在可以跑通并生成最新的 `goal/proof_auto/goal_check`。之后完整 audit 继续推进到 `goal_check.v`，暴露出真正缺口是手工 witness proof，不再是 annotation。
+
+现在卡在 [p136_largest_smallest_integers_proof_manual.v](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260616_0006044044_p136_largest_smallest_integers/p136_largest_smallest_integers_proof_manual.v) 的 Coq 证明细节上：我已经把缺失的 `entail_wit_*` / `return_wit_1` 结构搭起来了，但当前 `coqc` 仍失败，最新错误是第一个 entail proof 里 `entailer!` 后的子目标不再直接出现 `sublist_nil` 可改写的形状，所以 proof skeleton 还需要继续细化。最终 `run_audit.sh` 目前仍是非零，不能写 `Final Result: Success`。

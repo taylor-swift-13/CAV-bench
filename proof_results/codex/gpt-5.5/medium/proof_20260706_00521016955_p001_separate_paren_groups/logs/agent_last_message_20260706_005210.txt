@@ -1,0 +1,10 @@
+I could not complete the proof stage to runner acceptance.
+
+What happened:
+- Ran `symexec` exactly once.
+- Did not edit the annotated C or generated `goal/proof_auto/goal_check/deps` sources.
+- Edited only `p001_separate_paren_groups_proof_manual.v` plus allowed logs.
+- Proved several early witnesses, but `coqc` still stops in `proof_of_separate_paren_groups_entail_wit_6` on the row append/row length side condition.
+- Wrote the current blocker to `logs/issues.md` and status metrics to `logs/metrics.md`.
+
+This is not a confirmed `contract_program_mismatch_blocker`, so I am not reporting `Final Result: Fail`, and final-check did not succeed.

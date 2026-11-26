@@ -1,0 +1,19 @@
+2026-07-20T11:13:54.060800Z ERROR codex_models_manager::manager: failed to renew cache TTL: missing field `supports_reasoning_summaries` at line 86 column 5
+2026-07-20T11:17:03.540194Z ERROR codex_models_manager::manager: failed to renew cache TTL: missing field `supports_reasoning_summaries` at line 86 column 5
+2026-07-20T11:17:10.383978Z ERROR codex_models_manager::manager: failed to renew cache TTL: missing field `supports_reasoning_summaries` at line 86 column 5
+2026-07-20T11:17:17.981887Z ERROR codex_models_manager::manager: failed to renew cache TTL: missing field `supports_reasoning_summaries` at line 86 column 5
+2026-07-20T11:17:20.944375Z ERROR codex_models_manager::manager: failed to renew cache TTL: missing field `supports_reasoning_summaries` at line 86 column 5
+2026-07-20T11:17:29.217492Z ERROR codex_models_manager::manager: failed to renew cache TTL: missing field `supports_reasoning_summaries` at line 86 column 5
+2026-07-20T11:17:33.606971Z ERROR codex_models_manager::manager: failed to renew cache TTL: missing field `supports_reasoning_summaries` at line 86 column 5
+2026-07-20T11:17:36.543090Z ERROR codex_models_manager::manager: failed to renew cache TTL: missing field `supports_reasoning_summaries` at line 86 column 5
+2026-07-20T11:20:10.773519Z ERROR codex_models_manager::manager: failed to renew cache TTL: missing field `supports_reasoning_summaries` at line 86 column 5
+2026-07-20T11:20:27.928825Z ERROR codex_models_manager::manager: failed to renew cache TTL: missing field `supports_reasoning_summaries` at line 86 column 5
+2026-07-20T11:20:50.443829Z ERROR codex_models_manager::manager: failed to renew cache TTL: missing field `supports_reasoning_summaries` at line 86 column 5
+2026-07-20T11:20:56.935288Z ERROR codex_models_manager::manager: failed to renew cache TTL: missing field `supports_reasoning_summaries` at line 86 column 5
+2026-07-20T11:23:19.793476Z ERROR codex_models_manager::manager: failed to renew cache TTL: missing field `supports_reasoning_summaries` at line 86 column 5
+2026-07-20T11:23:27.606209Z ERROR codex_models_manager::manager: failed to renew cache TTL: missing field `supports_reasoning_summaries` at line 86 column 5
+2026-07-20T11:23:38.736541Z ERROR codex_models_manager::manager: failed to renew cache TTL: missing field `supports_reasoning_summaries` at line 86 column 5
+2026-07-20T11:23:41.921562Z ERROR codex_models_manager::manager: failed to renew cache TTL: missing field `supports_reasoning_summaries` at line 86 column 5
+2026-07-20T11:23:51.975961Z ERROR codex_models_manager::manager: failed to renew cache TTL: missing field `supports_reasoning_summaries` at line 86 column 5
+2026-07-20T11:23:57.334475Z ERROR codex_models_manager::manager: failed to renew cache TTL: missing field `supports_reasoning_summaries` at line 86 column 5
+2026-07-20T11:24:27.785970Z ERROR codex_core::tools::router: error=exec_command failed for `/bin/bash -lc "rm -rf SeparationLogic/examples/CAV/verify_20260720_190705v_p154_cycpattern_check/.tmp && find SeparationLogic/examples/CAV/verify_20260720_190705v_p154_cycpattern_check -name '*.aux' -delete && find SeparationLogic/examples/CAV/verify_20260720_190705v_p154_cycpattern_check/deps -name '*.aux' -delete"`: CreateProcess { message: "Rejected(\"`/bin/bash -lc \\\"rm -rf SeparationLogic/examples/CAV/verify_20260720_190705v_p154_cycpattern_check/.tmp && find SeparationLogic/examples/CAV/verify_20260720_190705v_p154_cycpattern_check -name '*.aux' -delete && find SeparationLogic/examples/CAV/verify_20260720_190705v_p154_cycpattern_check/deps -name '*.aux' -delete\\\"` rejected: rm -f style commands are not permitted. Use a safer approach\")" }

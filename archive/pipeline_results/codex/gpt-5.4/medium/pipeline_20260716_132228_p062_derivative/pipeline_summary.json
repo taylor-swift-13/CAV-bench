@@ -1,0 +1,11 @@
+{
+  "status": "eval_gate_failed",
+  "name": "p062_derivative",
+  "workspaces": [
+    "/home/yangfp/CAV/2.0.4/CAV-bench/pipeline_results/codex/gpt-5.4/medium/contract_20260716_132228c_p062_derivative",
+    "/home/yangfp/CAV/2.0.4/CAV-bench/pipeline_results/codex/gpt-5.4/medium/eval_20260716_132228e_p062_derivative"
+  ],
+  "generated_input": "/home/yangfp/CAV/2.0.4/CAV-bench/mid/humaneval/p062_derivative.c",
+  "generated_input_dir": "/home/yangfp/CAV/2.0.4/CAV-bench/mid/humaneval",
+  "generated_input_cleanup": "deleted /home/yangfp/CAV/2.0.4/CAV-bench/mid/humaneval/p062_derivative.c, /home/yangfp/CAV/2.0.4/CAV-bench/mid/humaneval/p062_derivative.v"
+}

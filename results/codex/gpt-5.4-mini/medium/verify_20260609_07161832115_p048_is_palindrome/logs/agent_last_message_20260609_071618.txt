@@ -1,0 +1,3 @@
+Final Result: Fail
+
+The case is blocked by a contract/program mismatch: the return witness `p048_is_palindrome_return_wit_1` demands a spatial entailment from `CharArray.full text ...` to `CharArray.full text_pre ...` with no hypothesis relating `text` and `text_pre`, so the proof obligation is not derivable as stated. I recorded the blocker in [issues.md](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260609_07161832115_p048_is_palindrome/logs/issues.md) and the summary in [metrics.md](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260609_07161832115_p048_is_palindrome/logs/metrics.md).

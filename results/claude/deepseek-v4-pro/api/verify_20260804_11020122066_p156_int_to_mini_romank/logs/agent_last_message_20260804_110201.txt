@@ -1,0 +1,9 @@
+Final Result: Fail
+
+The case is a `contract_program_mismatch_blocker`: the `append_roman_digit` function uses `With prefix cap` parameters with `where` clauses that call external Coq functions (`roman_thousand_list(original)`, `roman_prefix1_list(original)`, `roman_prefix2_list(original)`). The symexec tool cannot evaluate these external function calls in `where` clauses, causing precondition derivation to fail at all three call sites.
+
+Key findings:
+- **Original contract** (with `With prefix cap`): symexec fails with "Cannot derive the precondition of function append_roman_digit for spec (null)" — the `where` clause expressions cannot be reduced
+- **Simplified contract** (without `With`, using `CharArray::undef_seg`): symexec succeeds but generates semantically invalid VCs — `CharArray.full(out, pos+2, chunk)` starts at offset 0 while the function body writes to `out[pos]`
+- **Assert approach**: Adding `Assert` annotations consumes local program variables (`h`, `t`, `o`), causing subsequent assignment failures
+- No annotation or proof workaround can bridge this gap because the `where` clause mechanism fundamentally requires the symexec to evaluate expressions that it cannot reduce

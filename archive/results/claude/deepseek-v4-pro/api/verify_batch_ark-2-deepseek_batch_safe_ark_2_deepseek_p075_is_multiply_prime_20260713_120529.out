@@ -1,0 +1,4 @@
+[ark-2-deepseek] START p075_is_multiply_prime ts=20260713_1205297947
+[ark-2-deepseek] RUN_DONE p075_is_multiply_prime rc=1 workspace=output/verify_20260713_1205297947_p075_is_multiply_prime
+[ark-2-deepseek] COPIED p075_is_multiply_prime -> /home/yangfp/CAV/2.0.4/CAV-bench/results/claude/deepseek-v4-pro/api/verify_20260713_1205297947_p075_is_multiply_prime
+[ark-2-deepseek] DONE p075_is_multiply_prime rc=1 workspace=output/verify_20260713_1205297947_p075_is_multiply_prime

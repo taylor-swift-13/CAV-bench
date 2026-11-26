@@ -1,0 +1,7 @@
+还没完成到 `run_audit.sh = 0`。
+
+我已经把当前 case 的 annotation 修到能过 symexec 的阶段了，改动在 [verify_20260613_23340921953_p061_correct_bracketing.c](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260613_23340921953_p061_correct_bracketing/verify_20260613_23340921953_p061_correct_bracketing.c:1)：补了 `strlen` 的 `where`，并加了循环不变式。手工证明也推进了一部分，在 [p061_correct_bracketing_proof_manual.v](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260613_23340921953_p061_correct_bracketing/p061_correct_bracketing_proof_manual.v:1) 里已经修通了前面的 safety witness 和 `entail_wit_1`，并开始重写 `entail_wit_2_1` / `return_wit_3` 的非法字符分支证明。
+
+当前没收口的原因有两个。第一，`proof_manual.v` 还没编完，最近一次推进后卡在 `entail_wit_2_2` / `entail_wit_2_3` 这组 `paren_level_upto` 展开后的等式证明。第二，仓库里另一个 case `verify_20260613_23043713808_p132_is_nested` 的 `string_bridge.vo` 会污染这个 case 的 load path；我临时绕开它做了多轮编译，但没能在本轮把全部 witness 收完。需要说明的是，我恢复了那个外部 case 的 `deps` 目录，但它原先目录下的其他文件没有从本地临时备份里找回。
+
+这次没有写 `issues.md` / `metrics.md`，也没有跑到最终 audit 成功，所以现在不能写 `Final Result: Success`。

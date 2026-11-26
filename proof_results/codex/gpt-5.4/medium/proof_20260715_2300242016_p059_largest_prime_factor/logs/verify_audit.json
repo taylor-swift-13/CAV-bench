@@ -1,0 +1,44 @@
+{
+  "ok": false,
+  "workspace": "/home/yangfp/CAV/2.0.4/CAV-bench/output/proof_20260715_2300242016_p059_largest_prime_factor",
+  "case": "proof_20260715_2300242016_p059_largest_prime_factor",
+  "inputs": {
+    "input_c": "/home/yangfp/CAV/2.0.4/CAV-bench/annotated_input/humaneval/p059_largest_prime_factor.c",
+    "input_v": "/home/yangfp/CAV/2.0.4/CAV-bench/annotated_input/humaneval/p059_largest_prime_factor.v",
+    "annotated_c": "/home/yangfp/CAV/2.0.4/CAV-bench/annotated/proof_20260715_2300242016_p059_largest_prime_factor.c"
+  },
+  "summary": {
+    "findings": 2,
+    "errors": 2,
+    "warnings": 0,
+    "groups": {
+      "proof_bypass": 2
+    },
+    "categories": {
+      "proof_stub": 2
+    },
+    "ok": false
+  },
+  "findings": [
+    {
+      "case": "proof_20260715_2300242016_p059_largest_prime_factor",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/2.0.4/CAV-bench/output/proof_20260715_2300242016_p059_largest_prime_factor/coq/generated/p059_largest_prime_factor_proof_manual.v",
+      "line": 313,
+      "snippet": "Proof. Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "proof_20260715_2300242016_p059_largest_prime_factor",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/2.0.4/CAV-bench/output/proof_20260715_2300242016_p059_largest_prime_factor/coq/generated/p059_largest_prime_factor_proof_manual.v",
+      "line": 316,
+      "snippet": "Proof. Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    }
+  ]
+}

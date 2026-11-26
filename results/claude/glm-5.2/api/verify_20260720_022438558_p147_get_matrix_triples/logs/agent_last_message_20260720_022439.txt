@@ -1,0 +1,22 @@
+The case is complete. All completion requirements are satisfied.
+
+## Summary
+
+**Case:** `p147_get_matrix_triples` — a 3-level nested-loop C function counting triples `(i,j,k)` with `1≤i<j<k≤n` and `(i²−i+1)+(j²−j+1)+(k²−k+1)` divisible by 3, verified against the list-based contract `problem_147_spec_z` (in the read-only deps).
+
+**What was done (all inside the active QCP mirror workspace):**
+
+1. **Annotation** — Added `Inv Assert` for each of the 3 nested loops, tracking `count` with the deps-defined mirror predicates `triples_i_147`/`triples_j_147`/`triples_k_147` (plus range facts and `n==n@pre`). Kept function-scoped `j`/`k` alive in outer invariants so symexec didn't drop them. Original program and function contract left untouched.
+
+2. **symexec** — The `linux-binary/symexec` ELF had no execute bit, so per the CAV skill I ran it via the ld-linux loader fallback. Succeeded after the invariants were added.
+
+3. **Manual proofs (`proof_manual.v`)** — Discharged all 20 manual obligations with real proofs (no `Admitted`, no `Axiom`, no top-level helper lemmas):
+   - 12 safety wits (overflow bounds; wit_26 needed an inline chain bounding `triples_*` functions to prove `count+1 ≤ INT_MAX`).
+   - 7 entail wits (init/step/exit) using inline step lemmas Kstep/Jstep/Istep (`Z2Nat.inj_add`+`Nat.add_1_r`, `cbn [triples_*_aux_147]` to avoid `simpl` mangling).
+   - 1 return wit (the bridge from `count = triples_i_147 n (n+1)` to the list/no-Dup spec), proved via 15 helper lemmas (lengths Lk/Lj/Li, membership characterization k_char/j_char/i_char, list_spec, rem/mod correspondence, is_valid_triple↔triple_good correspondence, NoDup) **all inlined as `assert`s** inside the witness proof (no top-level helpers, per final-check rules).
+
+4. **Final-check** — Clean serial recompile from scratch of `deps → goal → proof_auto → proof_manual → goal_check`: **5/5 EXIT 0**.
+
+5. **Logs** — Wrote `logs/issues.md` and `logs/metrics.md`; `metrics.md` ends with the bare `Final Result: Success`. Cleaned up all probe/backup files (kept only `.tmp/` empty, the 4 target `.v`, deps, logs).
+
+Final Result: Success

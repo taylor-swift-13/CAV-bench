@@ -1,0 +1,10 @@
+Final Result: Success
+
+Completed the active QCP mirror for `p038_decode_cyclic`:
+- Added the verified loop annotation and required `string_bridge` Coq import in the annotated C.
+- Regenerated official QCP target `.v` files with symexec.
+- Proved all 9 manual witnesses in `p038_decode_cyclic_proof_manual.v`.
+- Ran the dependency-ordered final-check sequence successfully: deps, goal, proof_auto, proof_manual, goal_check.
+- Wrote `logs/issues.md` and `logs/metrics.md`.
+
+Cleanup removed case scratch and Coq byproducts. The only remaining `.tmp` path is `logs/.tmp`, which contains environment-owned busy mount/session directories and is documented in `metrics.md`.

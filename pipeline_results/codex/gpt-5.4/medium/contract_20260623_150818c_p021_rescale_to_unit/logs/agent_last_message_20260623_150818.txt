@@ -1,0 +1,8 @@
+生成了目标合同文件 [p021_rescale_to_unit.c](/home/yangfp/CAV/C/CAV/mid/humaneval/p021_rescale_to_unit.c) 和 companion 规格 [p021_rescale_to_unit.v](/home/yangfp/CAV/C/CAV/mid/humaneval/p021_rescale_to_unit.v)，并更新了工作区日志 [issues.md](/home/yangfp/CAV/C/CAV/pipeline_results/codex/gpt-5.4/medium/contract_20260623_150818c_p021_rescale_to_unit/logs/issues.md) 和 [metrics.md](/home/yangfp/CAV/C/CAV/pipeline_results/codex/gpt-5.4/medium/contract_20260623_150818c_p021_rescale_to_unit/logs/metrics.md)。
+
+这版合同沿用了当前 `humaneval` 里 float 题的做法：C 侧用纯 `input_model/result_model + emp`，`.v` 里给出 definition-only 的数学关系。另一个关键点是把参考实现里 `min = 100000` / `max = -100000` 的哨兵假设显式写进了输入模型，所以合同只覆盖抽象输入值落在 `[-100000, 100000]` 的情形，这一点也记进了 `issues.md`。
+
+验证结果是：
+- `opam exec --switch qcp-8.20 -- coqc ../mid/humaneval/p021_rescale_to_unit.v` 通过。
+- `gcc -fsyntax-only ../mid/humaneval/p021_rescale_to_unit.c` 通过。
+- `check_spec_wellformed` 这个命令在当前环境不可用，所以这一个 gate 不能直接跑；`metrics.md` 里已标成 pending。

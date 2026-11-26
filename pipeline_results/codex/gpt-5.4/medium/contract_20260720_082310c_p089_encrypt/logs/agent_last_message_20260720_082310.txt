@@ -1,0 +1,5 @@
+Added the contract artifacts for `p089_encrypt` in [p089_encrypt.c](/home/yangfp/CAV/main/CAV-bench/mid/humaneval/p089_encrypt.c) and [p089_encrypt.v](/home/yangfp/CAV/main/CAV-bench/mid/humaneval/p089_encrypt.v). The C contract keeps the required `malloc_char_array` and `strlen` stubs explicit, constrains the input to lowercase nonzero bytes, and tightens the length precondition to `n + 1 < INT_MAX` so the allocation call is within contract. The companion `.v` defines `encrypt_bytes` as the mathematical rotated-string result.
+
+I also wrote the workflow logs at [issues.md](/home/yangfp/CAV/main/CAV-bench/pipeline_results/codex/gpt-5.4/medium/contract_20260720_082310c_p089_encrypt/logs/issues.md) and [metrics.md](/home/yangfp/CAV/main/CAV-bench/pipeline_results/codex/gpt-5.4/medium/contract_20260720_082310c_p089_encrypt/logs/metrics.md).
+
+Verification status: `coqc ../mid/humaneval/p089_encrypt.v` passed. `check_spec_wellformed ../mid/humaneval/p089_encrypt.c` could not be run because `check_spec_wellformed` is not installed in the current shell environment, so the result is logged as incomplete rather than success.

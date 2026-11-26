@@ -1,0 +1,13 @@
+I could not complete this case to audit success.
+
+Current state:
+- Symexec regenerates the Coq artifacts after reverting the scalar-store annotation experiments.
+- Audit reaches `p010_make_palindrome_proof_manual.v`.
+- Manual proof is blocked at generated loop-exit VCs like `p010_make_palindrome_entail_wit_3_1`, where the precondition contains a scalar stack cell such as `(&( "i" )) # Int |-> i`, but the target assertion drops it.
+- The active `CRules` module does not expose a valid concrete garbage-collection theorem for dropping that cell. Attempts to preserve scalar stores in annotations made symexec fail at loop-body memory reads, so those changes were reverted.
+
+I wrote the current blocker summary to:
+- `SeparationLogic/examples/CAV/verify_20260618_12523522394_p010_make_palindrome/logs/issues.md`
+- `SeparationLogic/examples/CAV/verify_20260618_12523522394_p010_make_palindrome/logs/metrics.md`
+
+I am not marking `Final Result: Success` because `run_audit.sh` is still nonzero.

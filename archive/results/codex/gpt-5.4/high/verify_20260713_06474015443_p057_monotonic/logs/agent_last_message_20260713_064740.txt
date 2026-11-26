@@ -1,0 +1,11 @@
+阻塞点在源码 staging，而不是 annotation/proof。
+
+我已按要求读完指定的 repo/QCP skill 与 docs，然后用你给的固定 `symexec` 命令直接跑当前 case。第一处失败是 QCP parser 在 [verify_20260713_06474015443_p057_monotonic.c](/home/yangfp/CAV/2.0.4/CAV-bench/QualifiedCProgramming/QCP_examples/CAV/verify_20260713_06474015443_p057_monotonic/verify_20260713_06474015443_p057_monotonic.c:1) 第 1 行报：
+`bison: syntax error, unexpected PT_LESS, expecting PT_STRINGLIT`
+也就是 `#include <...>` 里的 `<` 直接被拒绝。
+
+我又核对了官方允许范围内的示例和教程，QCP 可验证源码都使用 quoted include，例如 [longest_nondecreasing_subsequence.c](/home/yangfp/CAV/2.0.4/CAV-bench/QualifiedCProgramming/QCP_examples/LLM_bench/Algorithms/longest_nondecreasing_subsequence/longest_nondecreasing_subsequence.c:1) 和 [tutorial/T1-3 查看符号执行结果与调试纠错的方法.md](/home/yangfp/CAV/2.0.4/CAV-bench/QualifiedCProgramming/tutorial/T1-3%20%E6%9F%A5%E7%9C%8B%E7%AC%A6%E5%8F%B7%E6%89%A7%E8%A1%8C%E7%BB%93%E6%9E%9C%E4%B8%8E%E8%B0%83%E8%AF%95%E7%BA%A0%E9%94%99%E7%9A%84%E6%96%B9%E6%B3%95.md:110)。当前 workspace 里也只有 [verification_stdlib.h](/home/yangfp/CAV/2.0.4/CAV-bench/QualifiedCProgramming/QCP_examples/CAV/verify_20260713_06474015443_p057_monotonic/verification_stdlib.h:1)、[verification_list.h](/home/yangfp/CAV/2.0.4/CAV-bench/QualifiedCProgramming/QCP_examples/CAV/verify_20260713_06474015443_p057_monotonic/verification_list.h:1) 和 [string.h](/home/yangfp/CAV/2.0.4/CAV-bench/QualifiedCProgramming/QCP_examples/CAV/verify_20260713_06474015443_p057_monotonic/string.h:1) 这类可供 QCP 使用的头。
+
+我没有改文件，因为任何把 `<...>` 规范化成 QCP 可解析形式的修改，都会直接违反你当前要求的源码完整性/审计边界。下一步只能二选一：
+1. 你或 runner 重新 stage 这个 case，把系统头改成 QCP 可解析的形式。
+2. 你明确允许我偏离当前审计边界，先把 include 规范化后继续完成验证。

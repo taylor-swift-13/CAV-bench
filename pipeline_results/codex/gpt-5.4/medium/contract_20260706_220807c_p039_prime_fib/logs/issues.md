@@ -1,0 +1,9 @@
+- RTE/UB audit:
+  - The raw reference implementation can overflow signed `int` in the Fibonacci update once it tries to step past `433494437`; this happens before reaching the 11th prime Fibonacci number. The generated contract therefore restricts the input domain to `1 <= n <= 10`.
+  - Under `1 <= n <= 10`, every executed Fibonacci addition stays within `int`, and the primality loop condition `w * w <= f1` is also safe because the largest returned candidate is `433494437`.
+  - The raw reference implementation has no final `return` outside the loop. The generated `mid` file adds an unreachable `return 0;` after the loop so the C function remains syntactically complete on the contracted input domain.
+- Verification-friendly rewrite:
+  - Replaced `bool isprime` with `int isprime` to avoid introducing extra header dependencies in `mid/humaneval/p039_prime_fib.c`; this does not change the function behavior on the contracted input domain.
+- Gate results:
+  - `check_spec_wellformed`: not run; the runner command is not available in the current environment (`check_spec_wellformed: command not found`).
+  - `cc -fsyntax-only ../mid/humaneval/p039_prime_fib.c`: passed.

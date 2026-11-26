@@ -1,0 +1,16 @@
+Implemented and verified the case.
+
+Changed:
+- Added `i == l_size` to the post-`sort_int_array` assertion in the annotated C.
+- Completed manual witness proofs in `p034_unique_proof_manual.v`.
+- Removed the now-auto-proved duplicate manual witness for `p034_unique_entail_wit_6`.
+- Wrote `logs/issues.md` and `logs/metrics.md`.
+
+Verified:
+- symexec: pass
+- deps, goal, proof_auto, proof_manual, goal_check `coqc`: pass
+- manual proof has no `Admitted` or extra `Axiom`
+
+Note: non-deps `.aux` and case scratch files were cleaned. Only busy tool-managed mount paths under `logs/.tmp` remain.
+
+Final Result: Success

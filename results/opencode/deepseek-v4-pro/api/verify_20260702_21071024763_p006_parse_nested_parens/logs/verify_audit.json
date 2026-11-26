@@ -1,0 +1,19 @@
+{
+  "ok": true,
+  "workspace": "/home/yangfp/CAV/C/CAV-bench/output/verify_20260702_21071024763_p006_parse_nested_parens",
+  "case": "p006_parse_nested_parens",
+  "inputs": {
+    "input_c": "/home/yangfp/CAV/C/CAV-bench/input/humaneval/p006_parse_nested_parens.c",
+    "input_v": "/home/yangfp/CAV/C/CAV-bench/input/humaneval/p006_parse_nested_parens.v",
+    "annotated_c": "/home/yangfp/CAV/C/CAV-bench/annotated/verify_20260702_21071024763_p006_parse_nested_parens.c"
+  },
+  "summary": {
+    "findings": 0,
+    "errors": 0,
+    "warnings": 0,
+    "groups": {},
+    "categories": {},
+    "ok": true
+  },
+  "findings": []
+}

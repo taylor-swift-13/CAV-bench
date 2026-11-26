@@ -1,0 +1,12 @@
+无法把这个 case 做到可验收完成，原因不是 proof 卡住，而是当前 runner 约束与 QCP parser 直接冲突。
+
+我已确认两点同时成立：
+1. 对原始 staged 源码运行你给的 `symexec` 命令，会在 `QCP_examples/CAV/verify_20260713_06380824941_p077_iscuber/verify_20260713_06380824941_p077_iscuber.c:1:9` 因 `#include <stdbool.h>` 报 `unexpected PT_LESS, expecting PT_STRINGLIT`，也就是 QCP 这里不接受 `<...>` include。
+2. 当前 case 的 [run_audit.sh](/home/yangfp/CAV/2.0.4/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260713_06380824941_p077_iscuber/run_audit.sh) 又强制要求：去掉注释后，可执行 C 必须和原始 staged 程序逐 token 完全一致，并且 `expected_contracts = []`，所以既不能把 include 改成 QCP 可解析的形式，也不能加函数 contract 作为最终状态。
+
+我已把工作区恢复到原始 staged 可执行源码，删除了诊断时产生的临时 `.v/.aux/.glob` 产物，并把结论写进：
+[issues.md](/home/yangfp/CAV/2.0.4/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260713_06380824941_p077_iscuber/logs/issues.md)
+和
+[metrics.md](/home/yangfp/CAV/2.0.4/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260713_06380824941_p077_iscuber/logs/metrics.md)
+
+要继续推进，必须先由 runner/输入侧放宽其中一个约束：要么允许把系统头改成 QCP 可解析形式，要么调整审计脚本的“可执行源码完全不变”检查。

@@ -1,0 +1,8 @@
+新增了 contract 产物 [p149_sorted_list_sum.c](/home/yangfp/CAV/DLC/CAV-bench/mid/humaneval/p149_sorted_list_sum.c) 和 [p149_sorted_list_sum.v](/home/yangfp/CAV/DLC/CAV-bench/mid/humaneval/p149_sorted_list_sum.v)，并更新了 [issues.md](/home/yangfp/CAV/DLC/CAV-bench/pipeline_results/codex/gpt-5.4/medium/contract_20260712_215809c_p149_sorted_list_sum/logs/issues.md) 与 [metrics.md](/home/yangfp/CAV/DLC/CAV-bench/pipeline_results/codex/gpt-5.4/medium/contract_20260712_215809c_p149_sorted_list_sum/logs/metrics.md)。
+
+这版 contract 做了两个明确建模取舍：用显式插入排序替代 `qsort`，以及把返回结果改成深拷贝字符串而不是复用输入指针，这样输出数组可以独立拥有自己的字符串资源，规格也能直接写成 `CharPtrArray2::full(...)`。数学效果由 `sorted_list_sum_spec_149` 定义为“恰好保留偶数长度字符串，并按长度优先、同长度按字典序排序”。
+
+本地验证结果是：
+- `coqc $(cat _CoqProject) ../mid/humaneval/p149_sorted_list_sum.v` 通过。
+- `cc -fsyntax-only -I../mid/humaneval ../mid/humaneval/p149_sorted_list_sum.c` 通过，只有 `string.h` 里现有的 libc builtin shadow 警告。
+- `check_spec_wellformed` 不能跑，因为当前环境没有这个命令；所以这次结果是 `partial`，不是完整 success。

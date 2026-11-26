@@ -1,0 +1,7 @@
+Updated the contract to eliminate the `R`-typed `Extern Coq` declarations that were causing the wellformed gate to fail. The mid C now uses only built-in `fp32_*`/`fp64_*` contract expressions for the sqrt-style stub and the triangle-area branch behavior in [p071_triangle_area.c](../mid/humaneval/p071_triangle_area.c:1). I also reduced the companion Coq file to definition-only real-side helpers in [p071_triangle_area.v](../mid/humaneval/p071_triangle_area.v:1), and recorded the retry-3 repair in [issues.md](../output/contract_20260716_134656c_p071_triangle_area/logs/issues.md:1) and [metrics.md](../output/contract_20260716_134656c_p071_triangle_area/logs/metrics.md:1).
+
+Local checks passed:
+`gcc -fsyntax-only -IQCP_examples/QCP_demos_LLM/ ../mid/humaneval/p071_triangle_area.c`
+`coqc ../mid/humaneval/p071_triangle_area.v`
+
+The exact `check_spec_wellformed` runner is not installed in this shell, so I could not rerun that gate directly here. The requested annotation doc filenames under `.agents/skills/annotation-filling/docs/` also do not exist in this checkout; I used the renamed files in that same directory and documented that path mismatch in the log.

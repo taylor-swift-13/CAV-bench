@@ -1,0 +1,30 @@
+All deliverables are complete. Here's a summary of what was accomplished:
+
+## Summary
+
+### Case: `p152_compare`
+The function computes absolute differences between two equal-length integer arrays and returns them in an `IntArray` struct.
+
+### Work Completed
+
+1. **Annotation**: Added a predicate-first loop invariant (`Inv Assert`) to the `for` loop in `p152_compare`, using:
+   - `compare_prefix(i, game_l, guess_l, prefix_l)` to track the mathematical property of the written prefix
+   - `IntArray::seg(data, 0, i, prefix_l)` for the written array segment
+   - `IntArray::undef_seg(data, i, n)` for the unwritten suffix
+   - `@pre` bridges and struct field ownership
+
+2. **Symexec**: Passed successfully after adding the invariant, generating 7 manual proof obligations.
+
+3. **Manual Proofs** (all 7 discharged with real proofs, no `Admitted`):
+   - `abs_return_wit_1/2` — solved by `pre_process` (absolute value facts)
+   - `p152_compare_safety_wit_5` / `partial_solve_wit_5_pure` — instantiated `compare_int_range` with the loop index
+   - `p152_compare_entail_wit_1` — loop initialization with `prefix_l = nil`
+   - `p152_compare_entail_wit_2` — loop step using `compare_prefix_list_step` helper lemma
+   - `p152_compare_return_wit_1` — return proof using `seg_to_full`, `compare_list_length`, and `compare_list_Znth`
+
+4. **Helper Lemmas** (5 proven, no Admitted/Axiom):
+   - `compare_list_app_single`, `compare_prefix_list_step`, `compare_list_length`, `compare_list_Znth`, `compare_prefix_list_full`
+
+5. **Final-check**: Full QCP compilation sequence passes (deps → goal → proof_auto → proof_manual → goal_check). Audit script reports `[audit] SUCCESS`.
+
+Final Result: Success

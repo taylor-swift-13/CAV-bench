@@ -1,0 +1,3 @@
+Symexec succeeded once and generated the case files, but I did not complete the manual proof or final-check sequence in this turn.
+
+The main blockers are remaining manual VC obligations around `scan_state_87`/`prefix_state_87` transitions and `total_cells_prefix_87` arithmetic equalities in [p087_get_row_proof_manual.v](/home/yangfp/CAV/DLC/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/proof_20260630_0050579573_p087_get_row/p087_get_row_proof_manual.v). This is not a confirmed `contract_program_mismatch_blocker`; it is an unfinished proof stage. I also did not write `logs/issues.md` or `logs/metrics.md`, since the run did not reach a valid terminal state under the case rules.

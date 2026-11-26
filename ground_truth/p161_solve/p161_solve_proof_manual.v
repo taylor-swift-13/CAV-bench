@@ -30,6 +30,9 @@ Local Open Scope list_scope.
 
 (* Proof helpers moved from p161_solve.v so public contract files expose definitions only. *)
 
+Require Import gt_qcp210_compat.
+Ltac pre_process ::= gt_pre_process.
+
 Lemma contains_letter_list_app : forall a b,
   contains_letter_list (a ++ b) =
   orb (contains_letter_list a) (contains_letter_list b).
@@ -541,9 +544,9 @@ Proof.
   entailer!.
 Qed.
 
-Lemma proof_of_p161_solve_entail_wit_2_1 : p161_solve_entail_wit_2_1.
+Lemma proof_of_p161_solve_entail_wit_2_2 : p161_solve_entail_wit_2_2.
 Proof.
-  unfold p161_solve_entail_wit_2_1.
+  unfold p161_solve_entail_wit_2_2.
   intros.
   prep_161.
   entailer!.
@@ -552,9 +555,9 @@ Proof.
   reflexivity.
 Qed.
 
-Lemma proof_of_p161_solve_entail_wit_2_2 : p161_solve_entail_wit_2_2.
+Lemma proof_of_p161_solve_entail_wit_2_1 : p161_solve_entail_wit_2_1.
 Proof.
-  unfold p161_solve_entail_wit_2_2.
+  unfold p161_solve_entail_wit_2_1.
   intros.
   prep_161.
   entailer!.
@@ -616,9 +619,9 @@ Proof.
   - rewrite Zlength_correct; lia.
 Qed.
 
-Lemma proof_of_p161_solve_entail_wit_4_1 : p161_solve_entail_wit_4_1.
+Lemma proof_of_p161_solve_entail_wit_4_5 : p161_solve_entail_wit_4_5.
 Proof.
-  unfold p161_solve_entail_wit_4_1.
+  unfold p161_solve_entail_wit_4_5.
   intros.
   prep_161.
   Exists (out_l_2 ++ signed_last_nbits (Znth (Zlength out_l_2) l 0) 8 :: nil).
@@ -628,22 +631,12 @@ Proof.
   all: try solve [rewrite Zlength_correct; lia | lia].
 Qed.
 
-Lemma proof_of_p161_solve_entail_wit_4_2 : p161_solve_entail_wit_4_2.
-Proof.
-  unfold p161_solve_entail_wit_4_2.
-  intros.
-  prep_161.
-  Exists (out_l_2 ++ Znth (Zlength out_l_2) l 0 :: nil).
-  finish_extend_flip_161.
-  all: try solve [rewrite Zlength_app, Zlength_cons, Zlength_nil; lia | lia | reflexivity].
-Qed.
-
 Lemma proof_of_p161_solve_entail_wit_4_3 : p161_solve_entail_wit_4_3.
 Proof.
   unfold p161_solve_entail_wit_4_3.
   intros.
   prep_161.
-  Exists (out_l_2 ++ signed_last_nbits (Znth (Zlength out_l_2) l 0) 8 :: nil).
+  Exists (out_l_2 ++ Znth (Zlength out_l_2) l 0 :: nil).
   finish_extend_flip_161.
   all: try solve [rewrite Zlength_app, Zlength_cons, Zlength_nil; lia | lia | reflexivity].
 Qed.
@@ -653,14 +646,24 @@ Proof.
   unfold p161_solve_entail_wit_4_4.
   intros.
   prep_161.
+  Exists (out_l_2 ++ signed_last_nbits (Znth (Zlength out_l_2) l 0) 8 :: nil).
+  finish_extend_flip_161.
+  all: try solve [rewrite Zlength_app, Zlength_cons, Zlength_nil; lia | lia | reflexivity].
+Qed.
+
+Lemma proof_of_p161_solve_entail_wit_4_2 : p161_solve_entail_wit_4_2.
+Proof.
+  unfold p161_solve_entail_wit_4_2.
+  intros.
+  prep_161.
   Exists (out_l_2 ++ (Znth (Zlength out_l_2) l 0 - 32) :: nil).
   finish_extend_flip_161.
   all: try solve [rewrite Zlength_app, Zlength_cons, Zlength_nil; lia | lia | reflexivity].
 Qed.
 
-Lemma proof_of_p161_solve_entail_wit_4_5 : p161_solve_entail_wit_4_5.
+Lemma proof_of_p161_solve_entail_wit_4_1 : p161_solve_entail_wit_4_1.
 Proof.
-  unfold p161_solve_entail_wit_4_5.
+  unfold p161_solve_entail_wit_4_1.
   intros.
   prep_161.
   Exists (out_l_2 ++ (Znth (Zlength out_l_2) l 0 + 32) :: nil).
@@ -703,9 +706,9 @@ Proof.
   all: try solve [rewrite Zlength_app, Zlength_cons, Zlength_nil; lia | lia | reflexivity].
 Qed.
 
-Lemma proof_of_p161_solve_return_wit_1 : p161_solve_return_wit_1.
+Lemma proof_of_p161_solve_return_wit_2 : p161_solve_return_wit_2.
 Proof.
-  unfold p161_solve_return_wit_1.
+  unfold p161_solve_return_wit_2.
   intros.
   prep_161.
   assert (Hout_len_eq : Zlength out_l_2 = Zlength l) by lia.
@@ -730,9 +733,9 @@ Proof.
     end.
 Qed.
 
-Lemma proof_of_p161_solve_return_wit_2 : p161_solve_return_wit_2.
+Lemma proof_of_p161_solve_return_wit_1 : p161_solve_return_wit_1.
 Proof.
-  unfold p161_solve_return_wit_2.
+  unfold p161_solve_return_wit_1.
   intros.
   prep_161.
   assert (Hout_len_eq : Zlength out_l_2 = Zlength l) by lia.
@@ -757,4 +760,10 @@ Proof.
         apply flip_char_nonzero;
         [ apply Hrange; lia | apply Hnz; lia ]
     end.
+Qed.
+
+Lemma proof_of_p161_solve_partial_solve_wit_1_pure : p161_solve_partial_solve_wit_1_pure.
+Proof.
+  pre_process.
+  all: try solve [(entailer!; intros; lia) | entailer! | lia | nia | tauto].
 Qed.

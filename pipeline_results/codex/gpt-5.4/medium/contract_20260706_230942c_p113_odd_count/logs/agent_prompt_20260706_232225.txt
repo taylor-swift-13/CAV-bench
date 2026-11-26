@@ -1,0 +1,165 @@
+Use the repo-level CAV contract skill plus QCP official workflow rules.
+First read exactly this repo-level skill file, and no other repo-level skill files:
+- `../skills/contract/SKILL.md`
+Do not read `../skills/COMMON.md`, `../skills/eval/`, `../skills/verify/`, `../scripts/`, git history, or unrelated workspaces.
+Do not read your harness transcript or prompt artifacts: `logs/agent_stdout_*.jsonl`, `logs/agent_prompt_*`, `logs/agent_stderr_*`, or `logs/agent_last_message_*`.
+Do not run broad repository searches such as `rg .`, `rg ..`, `find .`, `find ..`, or `ls ..`; every search must name a specific allowed QCP doc/example directory or the current task file.
+
+Before editing, read these QCP docs:
+- `.agents/skills/annotation-checking/docs/spec-quality-checklist.md` — spec-quality criteria; external Rocq predicates must have definitions and function contracts must state the mathematical effect.
+- `.agents/skills/annotation-filling/docs/annotation-rules.md` — syntax and placement rules for C annotations.
+- `.agents/skills/annotation-filling/docs/predicate-first-annotation.md` — how to define mathematical predicates instead of mirroring the C algorithm.
+- `.agents/skills/annotation-filling/docs/array-predicate-selection.md` — how to choose array/list predicates and spatial resources.
+- `.agents/skills/annotation-filling/docs/reference-cases.md` — known reference patterns to consult by task shape.
+- `.agents/skills/annotation-filling/docs/common-annotation-errors.md` — common annotation mistakes and fixes.
+- `.agents/skills/annotation-filling/docs/builtin-array-string-support.md` — built-in array/string predicate support and required side conditions.
+
+Use paths exactly as relative paths from the current QCP root. Do not use absolute paths in commands, logs, or generated documentation.
+
+Inputs:
+- Raw markdown: `../raw/humaneval/p113_odd_count.md`
+- Target function: `p113_odd_count`
+- Workspace: `../output/contract_20260706_230942c_p113_odd_count`
+- Output C: `../mid/humaneval/p113_odd_count.c`
+- Optional output V: `../mid/humaneval/p113_odd_count.v`
+
+Attempt: 2 (retry — the previous contract attempt failed its syntax check).
+
+Restart feedback (must be addressed before finishing this contract run):
+# Continue Log
+
+## retry-after-attempt-1 @ 2026-07-06 23:22:25 +0800
+
+Contract attempt 1 failed.
+
+- Agent exit code: `30`
+- Syntax check wellformed gate: `ill_formed`
+- Symexec exit: `1`
+- Detail: `symexec did not start: [1;31mfatal error: [0mCannot take the address of an rvalue in /tmp/wf_b4szokys/p113_odd_count.c:58:1 Start to symbolic execution on program : /tmp/wf_b4szokys/p113_odd_count.c Start to parse strategies file int_array File Path: /home/yangfp/CAV/DLC/CAV-bench/QualifiedCProgramming/QCP_examples/QCP_`
+
+Generated C from the failed attempt:
+
+```c
+#include "verification_stdlib.h"
+#include "verification_list.h"
+#include "int_array_def.h"
+#include "char_array_def.h"
+
+/*@ Extern Coq (CharPtrArray2::full : Z -> Z -> list (list Z) -> Assertion)
+               (CharPtrArray2::missing_i : Z -> Z -> Z -> Z -> list (list Z) -> Assertion)
+               (CharArray::full : Z -> Z -> list Z -> Assertion)
+               (CharArray::missing_i : Z -> Z -> Z -> Z -> list Z -> Assertion)
+               (Znth: {A} -> Z -> list A -> A -> A)
+               (Zlength: {A} -> list A -> Z)
+               (replace_Znth: {A} -> Z -> A -> list A -> list A)
+               (odd_count_rows : list (list Z) -> list (list Z))
+*/
+
+/*@ include strategies "ptr_array2.strategies" */
+/*@ include strategies "char_array.strategies" */
+/*@ Import Coq Require Import p113_odd_count */
+
+typedef struct {
+    char **data;
+    int size;
+} StrArray;
+
+int strlen(char *s)
+/*@ With l n
+    Require 0 <= n && n < INT_MAX &&
+            Zlength(l) == n &&
+            (forall (k: Z), (0 <= k && k < n) => Znth(k, l, 0) != 0) &&
+            CharArray::full(s, n + 1, app(l, cons(0, nil)))
+    Ensure __return == n &&
+           CharArray::full(s, n + 1, app(l, cons(0, nil)))
+*/;
+
+void *malloc(unsigned long size)
+/*@ Require 0 < size && size <= INT_MAX
+    Ensure __return != 0
+*/;
+
+StrArray p113_odd_count(char **lst, int lst_size)
+/*@ With rows
+    Require 0 <= lst_size && lst_size <= INT_MAX / 8 &&
+            Zlength(rows) == lst_size &&
+            (forall (i: Z),
+                (0 <= i && i < lst_size) =>
+                (1 <= Zlength(Znth(i, rows, nil)) &&
+                 Zlength(Znth(i, rows, nil)) <= INT_MAX &&
+                 Znth(Zlength(Znth(i, rows, nil)) - 1, Znth(i, rows, nil), 0) == 0 &&
+                 (forall (j: Z),
+                     (0 <= j && j < Zlength(Znth(i, rows, nil)) - 1) =>
+                     (48 <= Znth(j, Znth(i, rows, nil), 0) &&
+                      Znth(j, Znth(i, rows, nil), 0) <= 57)))) &&
+            CharPtrArray2::full(lst, lst_size, rows)
+    Ensure __return.size == lst_size &&
+           CharPtrArray2::full(lst, lst_size, rows) *
+           CharPtrArray2::full(__return.data, lst_size, odd_count_rows(rows))
+*/
+{
+    const char template_str[] = "the number of odd elements in the string i of the input.";
+    const int template_len = (int)(sizeof(template_str) - 1);
+    StrArray out;
+
+    out.size = lst_size;
+    if (lst_size == 0) {
+        out.data = (char **)0;
+        return out;
+    }
+
+    out.data = (char **)malloc((unsigned long)lst_size * sizeof(char *));
+
+    for (int i = 0; i < lst_size; ++i) {
+        int odd_count = 0;
+        int in_len = strlen(lst[i]);
+        char digit_buf[16];
+        int digit_count = 0;
+        int out_len = 0;
+        int digit_pos = 0;
+        int write_pos = 0;
+        int value = odd_count;
+
+        for (int j = 0; j < in_len; ++j) {
+            char ch = lst[i][j];
+            if (((ch - '0') & 1) == 1) {
+                odd_count += 1;
+            }
+        }
+
+        value = odd_count;
+        do {
+            digit_buf[digit_count] = (char)('0' + (value % 10));
+            digit_count += 1;
+            value /= 10;
+        } while (value > 0);
+
+        for (int j = 0; j < template_len; ++j) {
+            if (template_str[j] == 'i') {
+                out_len += digit_count;
+            } else {
+                out_len += 1;
+            }
+        }
+
+        out.data[i] = (char *)malloc((unsigned long)out_len + 1UL);
+
+        for (int j = 0; j < template_len; ++j) {
+            if (template_str[j] == 'i') {
+                for (digit_pos = digit_count - 1; digit_pos >= 0; --digit_pos) {
+                    out.data[i][write_pos] = digit_buf[digit_pos];
+                    write_pos += 1;
+                }
+            } else {
+                out.data[i][write_pos] = template_str[j];
+                write_pos += 1;
+            }
+        }
+        out.data[i][write_pos] = '\0';
+    }
+
+    return out;
+}
+```
+
+Required next action: regenerate or edit the contract so mid C has no verify-stage Inv/Assert/which-implies annotations, root headers use bare includes, optional mid V contains definitions only, and the QCP wellformed gate passes before eval or verify starts.

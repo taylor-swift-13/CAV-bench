@@ -1,0 +1,8 @@
+Evaluation is complete under [evaluation/logs](/home/yangfp/CAV/C/CAV/pipeline_results/codex/gpt-5.4/medium/eval_20260610_023849e_p035_max_element/evaluation/logs).
+
+The spec verdict is `Buggy` and the judge verdict is `Fail`. The decisive issue is the extra precondition at [p035_max_element.c:18](/home/yangfp/CAV/C/CAV/mid/humaneval/p035_max_element.c:18) requiring every element to be `>= -10000`. That restriction is not in the problem statement and only compensates for the implementation’s sentinel `max = -10000`, so `Precondition strength`, `Parameter coverage`, and `Completeness` fail.
+
+Artifacts written:
+- [final_result.md](/home/yangfp/CAV/C/CAV/pipeline_results/codex/gpt-5.4/medium/eval_20260610_023849e_p035_max_element/evaluation/logs/final_result.md)
+- [issues.md](/home/yangfp/CAV/C/CAV/pipeline_results/codex/gpt-5.4/medium/eval_20260610_023849e_p035_max_element/evaluation/logs/issues.md)
+- [metrics.md](/home/yangfp/CAV/C/CAV/pipeline_results/codex/gpt-5.4/medium/eval_20260610_023849e_p035_max_element/evaluation/logs/metrics.md)

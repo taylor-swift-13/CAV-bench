@@ -1,0 +1,18 @@
+All deliverables verified. Here's a summary of what was accomplished:
+
+**Problem**: The prior agent had annotated the C file, run symexec, and proved 2 of 12 manual VCs. The remaining 10 VCs had errors stemming from a systematic `Intros_p` fact-ordering bug.
+
+**Root cause**: The `arr_size_pre <> 0` precondition was skipped in `Intros_p` calls across 6 proofs, shifting all subsequent hypothesis names by one position. Additionally, `problem_128_pre` (= `True`) was auto-skipped by `Intros_p`, breaking 2 more proofs.
+
+**Fixes applied** (all in `p128_prod_signs_proof_manual.v`):
+- Added missing `Intros_p Hszneq0` for `arr_size_pre <> 0` in 6 proofs
+- Removed extra `Intros_p Hpre` for auto-skipped `True` in 2 proofs
+- Fixed `rewrite <- Hszlen` → `rewrite Hszlen` (wrong direction) in 2 proofs
+- Changed `apply sum_abs_prefix_step` → `rewrite sum_abs_prefix_step by lia` (equality sides swapped)
+- Reordered `rewrite Hsum, Hprods` before `simpl` in `return_wit_1` (avoiding `fold_right` unfolding mismatch)
+- Used `lia` for multiplication-by-constant goals (works fine; prior agent's `lia` limitation was a `simpl` artifact)
+- Fixed `return_wit_2` contradiction using `Zlength_nonneg`
+
+**Result**: All 12 manual VCs proved, full compilation chain passes (deps → goal → proof_auto → proof_manual → goal_check), no `Admitted`/`Axiom`, temp files cleaned.
+
+Final Result: Success

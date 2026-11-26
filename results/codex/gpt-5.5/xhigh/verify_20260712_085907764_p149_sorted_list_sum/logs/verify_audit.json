@@ -1,0 +1,46 @@
+{
+  "ok": false,
+  "workspace": "/home/yangfp/CAV/DLC/CAV-bench/output/verify_20260712_085907764_p149_sorted_list_sum",
+  "case": "p149_sorted_list_sum",
+  "inputs": {
+    "input_c": "/home/yangfp/CAV/DLC/CAV-bench/input/humaneval/p149_sorted_list_sum.c",
+    "input_v": "/home/yangfp/CAV/DLC/CAV-bench/input/humaneval/p149_sorted_list_sum.v",
+    "annotated_c": "/home/yangfp/CAV/DLC/CAV-bench/annotated/verify_20260712_085907764_p149_sorted_list_sum.c"
+  },
+  "summary": {
+    "findings": 2,
+    "errors": 1,
+    "warnings": 1,
+    "groups": {
+      "import_review": 1,
+      "source_integrity": 1
+    },
+    "categories": {
+      "forbidden_import": 1,
+      "input_v_changed_after_bootstrap": 1
+    },
+    "ok": false
+  },
+  "findings": [
+    {
+      "case": "p149_sorted_list_sum",
+      "group": "source_integrity",
+      "category": "input_v_changed_after_bootstrap",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/DLC/CAV-bench/input/humaneval/p149_sorted_list_sum.v",
+      "line": 0,
+      "snippet": "",
+      "message": "Runner input V differs from the workspace bootstrap copy."
+    },
+    {
+      "case": "p149_sorted_list_sum",
+      "group": "import_review",
+      "category": "forbidden_import",
+      "severity": "warning",
+      "file": "/home/yangfp/CAV/DLC/CAV-bench/output/verify_20260712_085907764_p149_sorted_list_sum/coq/generated/p149_sorted_list_sum_proof_manual.v",
+      "line": 21,
+      "snippet": "Require Import p149_sorted_list_sum.",
+      "message": "Import `p149_sorted_list_sum` is outside the known QCP/Coq library set; confirm it is not used to smuggle in an assumption."
+    }
+  ]
+}

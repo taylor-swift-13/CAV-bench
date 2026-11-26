@@ -1,0 +1,27 @@
+[codex-54-mini-medium] START p015_string_sequence ts=20260719_0546399279
+[verify] workspace=/home/yangfp/CAV/main/CAV-bench/output/verify_20260719_0546399279_p015_string_sequence
+[verify] input_c=/home/yangfp/CAV/main/CAV-bench/input/humaneval/p015_string_sequence.c
+[verify] function_name=p015_string_sequence
+[verify] input_v=/home/yangfp/CAV/main/CAV-bench/input/humaneval/p015_string_sequence.v
+[verify] annotated_c=/home/yangfp/CAV/main/CAV-bench/annotated/verify_20260719_0546399279_p015_string_sequence.c
+[verify] qcp_agent_c=/home/yangfp/CAV/main/CAV-bench/QualifiedCProgramming/QCP_examples/CAV/verify_20260719_0546399279_p015_string_sequence/verify_20260719_0546399279_p015_string_sequence.c
+[verify] agent=codex
+[verify] model=gpt-5.4-mini
+[verify] reasoning_effort=medium
+[verify] reasoning_effort_supported=False
+[verify] claude_effort_supported=False
+[verify] agent_exec_start attempt=1 round_timeout_seconds=5399 total_budget_seconds=5400
+[verify] codex_reasoning_effort_mode=config value=medium
+[verify] deps_spec_integrity=passed
+[verify] agent_exec_completed attempt=1 exit_code=0
+[verify] annotated_collection=collected QCP annotated C: /home/yangfp/CAV/main/CAV-bench/annotated/verify_20260719_0546399279_p015_string_sequence.c <- /home/yangfp/CAV/main/CAV-bench/QualifiedCProgramming/QCP_examples/CAV/verify_20260719_0546399279_p015_string_sequence/verify_20260719_0546399279_p015_string_sequence.c
+[verify] log_collection count=0
+[verify] artifact_collection count=4
+[verify] verify_incomplete attempt=1 final_result=missing_metrics:/home/yangfp/CAV/main/CAV-bench/output/verify_20260719_0546399279_p015_string_sequence/logs/metrics.md detail=leakage_audit_failed:/home/yangfp/CAV/main/CAV-bench/output/verify_20260719_0546399279_p015_string_sequence/logs/leakage_audit.json:categories=cav_parent_scan
+[verify] cleaned_compile_artifacts count=0
+[verify] stdout_jsonl=/home/yangfp/CAV/main/CAV-bench/output/verify_20260719_0546399279_p015_string_sequence/logs/agent_stdout_20260719_054639.jsonl
+[verify] stdout_timeline=/home/yangfp/CAV/main/CAV-bench/output/verify_20260719_0546399279_p015_string_sequence/logs/agent_stdout_20260719_054639.jsonl.timeline.tsv
+[verify] stderr_log=/home/yangfp/CAV/main/CAV-bench/output/verify_20260719_0546399279_p015_string_sequence/logs/agent_stderr_20260719_054639.log
+[verify] last_message=/home/yangfp/CAV/main/CAV-bench/output/verify_20260719_0546399279_p015_string_sequence/logs/agent_last_message_20260719_054639.txt
+/home/yangfp/CAV/main/CAV-bench/output/verify_20260719_0546399279_p015_string_sequence
+[codex-54-mini-medium] RUN_DONE p015_string_sequence rc=1 workspace=output/verify_20260719_0546399279_p015_string_sequence

@@ -1,0 +1,6 @@
+**Blocked**
+- `run_audit.sh` passed, but the case is not complete because `[p072_will_it_fly_proof_manual.v](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260609_11324913391_p072_will_it_fly/p072_will_it_fly_proof_manual.v)` is back at the admitted skeleton.
+- The remaining proof blocker is extracting the needed spatial length fact from the packed precondition, specifically the `IntArray.full` frame needed to recover `Zlength q_pre = s` before closing the arithmetic/palindrome witnesses.
+- I updated the case notes in `[issues.md](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260609_11324913391_p072_will_it_fly/logs/issues.md)` and `[metrics.md](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260609_11324913391_p072_will_it_fly/logs/metrics.md)` to record the current blocker and the passing audit state.
+
+If you want, I can continue from here with a proof-only pass focused on the packed precondition extraction step.

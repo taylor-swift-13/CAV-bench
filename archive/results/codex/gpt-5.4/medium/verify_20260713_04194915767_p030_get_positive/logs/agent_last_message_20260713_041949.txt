@@ -1,0 +1,5 @@
+当前没有完成验证。`symexec` 仍然卡在 [verify_20260713_04194915767_p030_get_positive.c](/home/yangfp/CAV/2.0.4/CAV-bench/QualifiedCProgramming/QCP_examples/CAV/verify_20260713_04194915767_p030_get_positive/verify_20260713_04194915767_p030_get_positive.c:51) 的 `l[i]` 读取，报错是 `Cannot derive the precondition of Memory Read.`
+
+我已经把前端能接受的最小修补和探针都做了：去掉不支持的系统头、用外部 helper 绕开本地 struct 返回、加了本地 [float_array.strategies](/home/yangfp/CAV/2.0.4/CAV-bench/QualifiedCProgramming/QCP_examples/CAV/verify_20260713_04194915767_p030_get_positive/float_array.strategies) 以及 shape 级 `FloatArray::*` 谓词声明。结论是 QCP 当前公开的 strategy/type token 里看不到 float 元素支持；`F32` 和 `float` token 都被 strategy parser 拒绝，退化成 `I32` 后能过 parser，但仍不能支撑 `float*` 的数组读。
+
+记录已经写到 [issues.md](/home/yangfp/CAV/2.0.4/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260713_04194915767_p030_get_positive/logs/issues.md) 和 [metrics.md](/home/yangfp/CAV/2.0.4/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260713_04194915767_p030_get_positive/logs/metrics.md)。由于还没走通 symexec，后续的 `goal/proof_manual/goal_check` 编译没有开始。

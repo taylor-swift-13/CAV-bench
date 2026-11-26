@@ -1,0 +1,11 @@
+未完成。
+
+当前状态：
+`QCP_examples/CAV/verify_20260618_2225345320_p155_even_odd_count/verify_20260618_2225345320_p155_even_odd_count.c` 已补 loop invariant，`symexec` 已成功到文件尾。
+`SeparationLogic/examples/CAV/verify_20260618_2225345320_p155_even_odd_count/p155_even_odd_count_proof_manual.v` 已补大部分 manual witness，`abs_return_wit_1/2`、初始化 witness、以及大部分循环 witness 证明框架已写入。
+
+阻塞点：
+`p155_even_odd_count_proof_manual.v` 仍未通过 `coqc`。最新失败在该文件约第 `335` 行，`proof_of_p155_even_odd_count_entail_wit_2_2` 的 bullet 结构尚未收敛，当前错误是：
+`[Focus] Wrong bullet +: Current bullet + is not finished.`
+
+因此我没有继续跑 `goal_check` / final-check，也没有写 `logs/issues.md` 和 `logs/metrics.md`，因为 case 还没达到可交付状态。

@@ -1,0 +1,10 @@
+Updated [p092_any_int.c](../mid/humaneval/p092_any_int.c) to replace `_Bool` with `int` for `p092_any_int`, keeping the 0/1 postcondition, the explicit `he_external_round` stub contract, and the definition-only companion [p092_any_int.v](../mid/humaneval/p092_any_int.v) unchanged. This is the smallest surface-level fix for the remaining likely QCP parser failure after attempt 2.
+
+I also updated [issues.md](../output/contract_20260717_094000c_p092_any_int/logs/issues.md) and [metrics.md](../output/contract_20260717_094000c_p092_any_int/logs/metrics.md) with the attempt-3 diagnosis, the exact docs/examples read, and the fact that several user-requested `.agents/skills/annotation-filling/docs/*.md` paths do not exist in this checkout, so I used the available docs in that same allowed directory instead.
+
+Local verification:
+- `cc -fsyntax-only -I QCP_examples/QCP_demos_LLM ../mid/humaneval/p092_any_int.c` passed
+- `gcc -fsyntax-only -I QCP_examples/QCP_demos_LLM ../mid/humaneval/p092_any_int.c` passed
+- `coqc ../mid/humaneval/p092_any_int.v` passed
+
+I could not run `check_spec_wellformed` here because it is not installed in `PATH`, and `opam exec -- which check_spec_wellformed` also failed, so the QCP wellformed gate remains unverified in this environment.

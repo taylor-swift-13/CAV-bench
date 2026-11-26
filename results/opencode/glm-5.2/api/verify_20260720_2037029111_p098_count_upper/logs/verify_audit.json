@@ -1,0 +1,19 @@
+{
+  "ok": true,
+  "workspace": "/home/yangfp/CAV/main/CAV-bench/output/verify_20260720_2037029111_p098_count_upper",
+  "case": "p098_count_upper",
+  "inputs": {
+    "input_c": "/home/yangfp/CAV/main/CAV-bench/input/humaneval/p098_count_upper.c",
+    "input_v": "/home/yangfp/CAV/main/CAV-bench/input/humaneval/p098_count_upper.v",
+    "annotated_c": "/home/yangfp/CAV/main/CAV-bench/annotated/verify_20260720_2037029111_p098_count_upper.c"
+  },
+  "summary": {
+    "findings": 0,
+    "errors": 0,
+    "warnings": 0,
+    "groups": {},
+    "categories": {},
+    "ok": true
+  },
+  "findings": []
+}

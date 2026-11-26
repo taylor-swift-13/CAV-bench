@@ -1,0 +1,11 @@
+Blocked.
+
+- `run_audit.sh` fails because `symexec` stops on `strlen(str)` inside [`verify_20260609_0036299825_p010_make_palindrome.c`](CAV/verify_20260609_0036299825_p010_make_palindrome/verify_20260609_0036299825_p010_make_palindrome.c) with `Cannot derive the precondition of function strlen for spec (null)`.
+- The `annotation-subagent` also returned `blocked`, reporting an assertion / loop-annotation mismatch around `p010_make_palindrome` and `strlen`.
+- I restored the formal C back to the staged baseline, so the mirror is not left with speculative edits.
+- I wrote the case notes to [`issues.md`](SeparationLogic/examples/CAV/verify_20260609_0036299825_p010_make_palindrome/logs/issues.md) and [`metrics.md`](SeparationLogic/examples/CAV/verify_20260609_0036299825_p010_make_palindrome/logs/metrics.md).
+
+Residual state:
+- Generated [`p010_make_palindrome_goal.v`](SeparationLogic/examples/CAV/verify_20260609_0036299825_p010_make_palindrome/p010_make_palindrome_goal.v), [`p010_make_palindrome_proof_auto.v`](SeparationLogic/examples/CAV/verify_20260609_0036299825_p010_make_palindrome/p010_make_palindrome_proof_auto.v), [`p010_make_palindrome_proof_manual.v`](SeparationLogic/examples/CAV/verify_20260609_0036299825_p010_make_palindrome/p010_make_palindrome_proof_manual.v), and [`p010_make_palindrome_goal_check.v`](SeparationLogic/examples/CAV/verify_20260609_0036299825_p010_make_palindrome/p010_make_palindrome_goal_check.v) are still 0 bytes because symexec never completed.
+
+If you want me to continue, the next move is to re-enter annotation with a different call-site / loop proof shape and re-run symexec from scratch.

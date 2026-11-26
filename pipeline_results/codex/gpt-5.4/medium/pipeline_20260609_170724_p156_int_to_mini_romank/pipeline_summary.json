@@ -1,0 +1,12 @@
+{
+  "status": "audit_check_failed",
+  "name": "p156_int_to_mini_romank",
+  "workspaces": [
+    "/home/yangfp/CAV/C/CAV/pipeline_results/codex/gpt-5.4/medium/contract_20260609_170724c_p156_int_to_mini_romank",
+    "/home/yangfp/CAV/C/CAV/pipeline_results/codex/gpt-5.4/medium/eval_20260609_170724e_p156_int_to_mini_romank",
+    "/home/yangfp/CAV/C/CAV/output/verify_20260609_170724v_p156_int_to_mini_romank"
+  ],
+  "generated_input": "/home/yangfp/CAV/C/CAV/mid/humaneval/p156_int_to_mini_romank.c",
+  "generated_input_dir": "/home/yangfp/CAV/C/CAV/mid/humaneval",
+  "generated_input_cleanup": "deleted /home/yangfp/CAV/C/CAV/mid/humaneval/p156_int_to_mini_romank.c, /home/yangfp/CAV/C/CAV/mid/humaneval/p156_int_to_mini_romank.v"
+}

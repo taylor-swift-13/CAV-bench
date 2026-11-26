@@ -1,0 +1,15 @@
+Completed the case in the active QCP mirror.
+
+Updated:
+- `verify_20260628_2141426922_p131_digits.c`
+- `p131_digits_proof_manual.v`
+- `logs/issues.md`
+- `logs/metrics.md`
+
+Verified:
+- Final symexec succeeded.
+- `coqc` passed in the required order: dep, goal, proof_auto, proof_manual, goal_check.
+- Manual proof has no `Admitted.` or `Axiom`.
+- Case-local `.tmp` content and Coq compiler byproducts were cleaned.
+
+Final Result: Success

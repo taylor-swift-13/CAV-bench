@@ -1,0 +1,25 @@
+[audit] source integrity passed
+[audit] bash -lc cd SeparationLogic && coqc -Q examples/CAV/proof_20260625_00532612389_p104_unique_digits/deps '' -R SeparationLogic SimpleC.SL -R unifysl Logic -R sets SetsClass -R compcert_lib compcert.lib -R auxlibs AUXLib -R examples SimpleC.EE -R StrategyLib SimpleC.StrategyLib -R Common SimpleC.Common -R fixedpoints FP -R MonadLib MonadLib -R listlib ListLib examples/CAV/proof_20260625_00532612389_p104_unique_digits/deps/p104_unique_digits.v
+File "./examples/CAV/proof_20260625_00532612389_p104_unique_digits/deps/p104_unique_digits.v", line 264, characters 17-39:
+Warning: Notation Nat.div_le_upper_bound is deprecated since 8.17.
+Use Div0.div_le_upper_bound instead.
+[deprecated-syntactic-definition-since-8.17,deprecated-since-8.17,deprecated-syntactic-definition,deprecated,default]
+File "./examples/CAV/proof_20260625_00532612389_p104_unique_digits/deps/p104_unique_digits.v", line 264, characters 17-39:
+Warning: Notation Nat.div_le_upper_bound is deprecated since 8.17.
+Use Div0.div_le_upper_bound instead.
+[deprecated-syntactic-definition-since-8.17,deprecated-since-8.17,deprecated-syntactic-definition,deprecated,default]
+File "./examples/CAV/proof_20260625_00532612389_p104_unique_digits/deps/p104_unique_digits.v", line 281, characters 14-36:
+Warning: Notation Nat.div_le_upper_bound is deprecated since 8.17.
+Use Div0.div_le_upper_bound instead.
+[deprecated-syntactic-definition-since-8.17,deprecated-since-8.17,deprecated-syntactic-definition,deprecated,default]
+File "./examples/CAV/proof_20260625_00532612389_p104_unique_digits/deps/p104_unique_digits.v", line 281, characters 14-36:
+Warning: Notation Nat.div_le_upper_bound is deprecated since 8.17.
+Use Div0.div_le_upper_bound instead.
+[deprecated-syntactic-definition-since-8.17,deprecated-since-8.17,deprecated-syntactic-definition,deprecated,default]
+[audit] bash -lc cd SeparationLogic && coqc -Q examples/CAV/proof_20260625_00532612389_p104_unique_digits/deps '' -R SeparationLogic SimpleC.SL -R unifysl Logic -R sets SetsClass -R compcert_lib compcert.lib -R auxlibs AUXLib -R examples SimpleC.EE -R StrategyLib SimpleC.StrategyLib -R Common SimpleC.Common -R fixedpoints FP -R MonadLib MonadLib -R listlib ListLib examples/CAV/proof_20260625_00532612389_p104_unique_digits/p104_unique_digits_goal.v
+[audit] bash -lc cd SeparationLogic && coqc -Q examples/CAV/proof_20260625_00532612389_p104_unique_digits/deps '' -R SeparationLogic SimpleC.SL -R unifysl Logic -R sets SetsClass -R compcert_lib compcert.lib -R auxlibs AUXLib -R examples SimpleC.EE -R StrategyLib SimpleC.StrategyLib -R Common SimpleC.Common -R fixedpoints FP -R MonadLib MonadLib -R listlib ListLib examples/CAV/proof_20260625_00532612389_p104_unique_digits/p104_unique_digits_proof_auto.v
+[audit] bash -lc cd SeparationLogic && coqc -Q examples/CAV/proof_20260625_00532612389_p104_unique_digits/deps '' -R SeparationLogic SimpleC.SL -R unifysl Logic -R sets SetsClass -R compcert_lib compcert.lib -R auxlibs AUXLib -R examples SimpleC.EE -R StrategyLib SimpleC.StrategyLib -R Common SimpleC.Common -R fixedpoints FP -R MonadLib MonadLib -R listlib ListLib examples/CAV/proof_20260625_00532612389_p104_unique_digits/p104_unique_digits_proof_manual.v
+File "./examples/CAV/proof_20260625_00532612389_p104_unique_digits/p104_unique_digits_proof_manual.v", line 166, characters 2-3:
+Error: [Focus] Wrong bullet -: Current bullet - is not finished.
+
+[audit] FAIL: command failed: bash -lc cd SeparationLogic && coqc -Q examples/CAV/proof_20260625_00532612389_p104_unique_digits/deps '' -R SeparationLogic SimpleC.SL -R unifysl Logic -R sets SetsClass -R compcert_lib compcert.lib -R auxlibs AUXLib -R examples SimpleC.EE -R StrategyLib SimpleC.StrategyLib -R Common SimpleC.Common -R fixedpoints FP -R MonadLib MonadLib -R listlib ListLib examples/CAV/proof_20260625_00532612389_p104_unique_digits/p104_unique_digits_proof_manual.v

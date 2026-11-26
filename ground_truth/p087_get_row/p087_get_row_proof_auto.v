@@ -26,6 +26,9 @@ Proof. Admitted.
 Lemma proof_of_get_row_safety_wit_2 : get_row_safety_wit_2.
 Proof. Admitted. 
 
+Lemma proof_of_get_row_safety_wit_3 : get_row_safety_wit_3.
+Proof. Admitted. 
+
 Lemma proof_of_get_row_safety_wit_4 : get_row_safety_wit_4.
 Proof. Admitted. 
 
@@ -51,6 +54,9 @@ Lemma proof_of_get_row_safety_wit_11 : get_row_safety_wit_11.
 Proof. Admitted. 
 
 Lemma proof_of_get_row_safety_wit_12 : get_row_safety_wit_12.
+Proof. Admitted. 
+
+Lemma proof_of_get_row_safety_wit_13 : get_row_safety_wit_13.
 Proof. Admitted. 
 
 Lemma proof_of_get_row_safety_wit_14 : get_row_safety_wit_14.

@@ -1,0 +1,8 @@
+Final Result: Success
+
+Symexec passed, the generated manual proof file has no manual obligations, and the dependency-ordered Coq sequence passed through `p162_string_to_md5_goal_check.v`. I also wrote the required audit files:
+
+- `SeparationLogic/examples/CAV/verify_20260714_18464323213_p162_string_to_md5/logs/issues.md`
+- `SeparationLogic/examples/CAV/verify_20260714_18464323213_p162_string_to_md5/logs/metrics.md`
+
+I cleaned local Coq build byproducts from the active case paths after verification.

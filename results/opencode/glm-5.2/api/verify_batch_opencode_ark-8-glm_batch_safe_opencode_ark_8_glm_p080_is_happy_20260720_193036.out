@@ -1,0 +1,4 @@
+[opencode-ark-8-glm] START p080_is_happy ts=20260720_19303613645
+[opencode-ark-8-glm] RUN_DONE p080_is_happy rc=0 workspace=output/verify_20260720_19303613645_p080_is_happy
+[opencode-ark-8-glm] COPIED p080_is_happy -> /home/yangfp/CAV/main/CAV-bench/results/opencode/glm-5.2/api/verify_20260720_19303613645_p080_is_happy
+[opencode-ark-8-glm] DONE p080_is_happy rc=0 workspace=output/verify_20260720_19303613645_p080_is_happy

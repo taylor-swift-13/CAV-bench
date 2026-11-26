@@ -1,0 +1,22 @@
+2026-06-27T23:45:14.148468Z ERROR codex_core::tools::router: error=apply_patch verification failed: Failed to find expected lines in /home/yangfp/CAV/DLC/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260628_0738505021_p029_filter_by_prefix/verify_20260628_0738505021_p029_filter_by_prefix.c:
+              data_at(&(out->data), data) *
+              data_at(&(out->size), 0) *
+              CharPtrArray2::missing_i(strings, strings_size, i, row_ptr, rows) *
+              data_at(strings + (i * sizeof(char *)), char *, row_ptr) *
+              store_string(cur, row_payload_z_29(Znth(i, rows, nil))) *
+              store_string(prefix, prefix_l) *
+              PtrArray::seg(data, 0, output_size, output_ptrs) *
+              PtrArray::undef_seg(data, output_size, strings_size)
+        */
+        
+        cmp = strncmp(cur, prefix, plen)
+          /*@ where str1 = row_payload_z_29(Znth(i, rows, nil)),
+                    str2 = prefix_l */;
+2026-06-27T23:47:55.251880Z ERROR codex_core::tools::router: error=apply_patch verification failed: Failed to find expected lines in /home/yangfp/CAV/DLC/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260628_0738505021_p029_filter_by_prefix/verify_20260628_0738505021_p029_filter_by_prefix.c:
+              store_string(prefix, prefix_l) *
+              PtrArray::seg(data, 0, output_size, output_ptrs) *
+              PtrArray::undef_seg(data, output_size, strings_size)
+        */
+        cmp = strncmp(cur, prefix, plen)
+          /*@ where str1 = row_payload_z_29(Znth(i, rows, nil)),
+                    str2 = prefix_l */;

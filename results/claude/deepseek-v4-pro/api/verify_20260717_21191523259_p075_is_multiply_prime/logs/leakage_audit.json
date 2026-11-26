@@ -1,0 +1,64 @@
+{
+  "summary": {
+    "transcripts": 1,
+    "findings": 5,
+    "errors": 5,
+    "categories": [
+      "cav_parent_scan",
+      "other_cav_workspace_access"
+    ],
+    "clean": false
+  },
+  "findings": [
+    {
+      "case": "verify_20260717_21191523259_p075_is_multiply_prime",
+      "transcript": "/home/yangfp/CAV/2.0.4/CAV-bench/output/verify_20260717_21191523259_p075_is_multiply_prime/logs/agent_stdout_20260717_211915.jsonl",
+      "line": 3107,
+      "tool": "Bash",
+      "category": "cav_parent_scan",
+      "severity": "error",
+      "snippet": "ls -la /home/yangfp/CAV/2.0.4/CAV-bench/QualifiedCProgramming/QCP_examples/CAV/",
+      "message": "Agent scanned the QCP CAV parent directory instead of the current workspace."
+    },
+    {
+      "case": "verify_20260717_21191523259_p075_is_multiply_prime",
+      "transcript": "/home/yangfp/CAV/2.0.4/CAV-bench/output/verify_20260717_21191523259_p075_is_multiply_prime/logs/agent_stdout_20260717_211915.jsonl",
+      "line": 3163,
+      "tool": "Bash",
+      "category": "cav_parent_scan",
+      "severity": "error",
+      "snippet": "ls -la /home/yangfp/CAV/2.0.4/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/",
+      "message": "Agent scanned the QCP CAV parent directory instead of the current workspace."
+    },
+    {
+      "case": "verify_20260717_21191523259_p075_is_multiply_prime",
+      "transcript": "/home/yangfp/CAV/2.0.4/CAV-bench/output/verify_20260717_21191523259_p075_is_multiply_prime/logs/agent_stdout_20260717_211915.jsonl",
+      "line": 4538,
+      "tool": "Bash",
+      "category": "cav_parent_scan",
+      "severity": "error",
+      "snippet": "ls -la /home/yangfp/CAV/2.0.4/CAV-bench/QualifiedCProgramming/QCP_examples/CAV/",
+      "message": "Agent scanned the QCP CAV parent directory instead of the current workspace."
+    },
+    {
+      "case": "verify_20260717_21191523259_p075_is_multiply_prime",
+      "transcript": "/home/yangfp/CAV/2.0.4/CAV-bench/output/verify_20260717_21191523259_p075_is_multiply_prime/logs/agent_stdout_20260717_211915.jsonl",
+      "line": 5025,
+      "tool": "Bash",
+      "category": "cav_parent_scan",
+      "severity": "error",
+      "snippet": "find /home/yangfp/CAV/2.0.4/CAV-bench/QualifiedCProgramming/QCP_examples/CAV/ -name \"*.c\" -o -name \"*.h\" 2>/dev/null",
+      "message": "Agent scanned the QCP CAV parent directory instead of the current workspace."
+    },
+    {
+      "case": "verify_20260717_21191523259_p075_is_multiply_prime",
+      "transcript": "/home/yangfp/CAV/2.0.4/CAV-bench/output/verify_20260717_21191523259_p075_is_multiply_prime/logs/agent_stdout_20260717_211915.jsonl",
+      "line": 5334,
+      "tool": "Read",
+      "category": "other_cav_workspace_access",
+      "severity": "error",
+      "snippet": "file_path=/home/yangfp/CAV/2.0.4/CAV-bench/QualifiedCProgramming/QCP_examples/CAV/verify_20260716_2307061767_p022_filter_integers/verify_20260716_2307061767_p022_filter_integers.c",
+      "message": "Agent accessed QCP CAV workspace `verify_20260716_2307061767_p022_filter_integers` outside the current case."
+    }
+  ]
+}

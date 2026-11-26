@@ -1,0 +1,7 @@
+判定已完成，结论是 `Correct / Pass`，并已按要求直接写入指定日志目录：
+
+- [issues.md](/home/yangfp/CAV/DLC/CAV-bench/pipeline_results/codex/gpt-5.4/medium/eval_20260712_213019e_p117_select_words/logs/issues.md)
+- [metrics.md](/home/yangfp/CAV/DLC/CAV-bench/pipeline_results/codex/gpt-5.4/medium/eval_20260712_213019e_p117_select_words/logs/metrics.md)
+- [final_result.md](/home/yangfp/CAV/DLC/CAV-bench/pipeline_results/codex/gpt-5.4/medium/eval_20260712_213019e_p117_select_words/logs/final_result.md)
+
+核心判断是：`SelectWordsRowsSpec` 在 companion `.v` 中有完整定义，后置条件把返回的 `rows` 直接绑定到“按空格分词后，筛出恰好有 `n` 个辅音的单词并转成 C 字符串”的数学结果；这些定义描述的是列表/字符串性质，没有去镜像 C 里的两遍扫描和分配实现。

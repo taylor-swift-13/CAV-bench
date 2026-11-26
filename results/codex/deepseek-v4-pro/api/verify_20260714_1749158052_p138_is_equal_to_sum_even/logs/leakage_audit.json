@@ -1,0 +1,34 @@
+{
+  "summary": {
+    "transcripts": 1,
+    "findings": 2,
+    "errors": 2,
+    "categories": [
+      "cav_workspace_glob",
+      "other_cav_workspace_access"
+    ],
+    "clean": false
+  },
+  "findings": [
+    {
+      "case": "verify_20260714_1749158052_p138_is_equal_to_sum_even",
+      "transcript": "/home/yangfp/CAV/main/CAV-bench/output/verify_20260714_1749158052_p138_is_equal_to_sum_even/logs/agent_stdout_20260714_174915.jsonl",
+      "line": 77,
+      "tool": "Bash",
+      "category": "other_cav_workspace_access",
+      "severity": "error",
+      "snippet": "/bin/bash -lc 'ls /home/yangfp/CAV/main/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260714_10550521949_p138_is_equal_to_sum_even/deps/*.vo 2>&1'",
+      "message": "Agent accessed QCP CAV workspace `verify_20260714_10550521949_p138_is_equal_to_sum_even` outside the current case."
+    },
+    {
+      "case": "verify_20260714_1749158052_p138_is_equal_to_sum_even",
+      "transcript": "/home/yangfp/CAV/main/CAV-bench/output/verify_20260714_1749158052_p138_is_equal_to_sum_even/logs/agent_stdout_20260714_174915.jsonl",
+      "line": 77,
+      "tool": "Bash",
+      "category": "cav_workspace_glob",
+      "severity": "error",
+      "snippet": "/bin/bash -lc 'ls /home/yangfp/CAV/main/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260714_10550521949_p138_is_equal_to_sum_even/deps/*.vo 2>&1'",
+      "message": "Agent used a glob under QCP CAV workspaces outside the current workspace, which can read other runs."
+    }
+  ]
+}

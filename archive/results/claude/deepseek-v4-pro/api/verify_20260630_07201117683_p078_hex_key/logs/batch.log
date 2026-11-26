@@ -1,0 +1,26 @@
+[ark-2-deepseek] START p078_hex_key ts=20260630_07201117683
+[verify] workspace=/home/yangfp/CAV/C/CAV-bench/output/verify_20260630_07201117683_p078_hex_key
+[verify] input_c=/home/yangfp/CAV/C/CAV-bench/input/humaneval/p078_hex_key.c
+[verify] function_name=p078_hex_key
+[verify] input_v=/home/yangfp/CAV/C/CAV-bench/input/humaneval/p078_hex_key.v
+[verify] annotated_c=/home/yangfp/CAV/C/CAV-bench/annotated/verify_20260630_07201117683_p078_hex_key.c
+[verify] qcp_agent_c=/home/yangfp/CAV/C/CAV-bench/QualifiedCProgramming/QCP_examples/CAV/verify_20260630_07201117683_p078_hex_key/verify_20260630_07201117683_p078_hex_key.c
+[verify] agent=claude
+[verify] model=deepseek-v4-pro
+[verify] reasoning_effort=api
+[verify] reasoning_effort_supported=False
+[verify] claude_effort_supported=True
+[verify] agent_exec_start attempt=1 round_timeout_seconds=5399 total_budget_seconds=5400
+[verify] deps_spec_integrity=passed
+[verify] agent_exec_failed attempt=1 exit_code=1
+[verify] annotated_collection=collected QCP annotated C: /home/yangfp/CAV/C/CAV-bench/annotated/verify_20260630_07201117683_p078_hex_key.c <- /home/yangfp/CAV/C/CAV-bench/QualifiedCProgramming/QCP_examples/CAV/verify_20260630_07201117683_p078_hex_key/verify_20260630_07201117683_p078_hex_key.c
+[verify] log_collection count=0
+[verify] artifact_collection count=0
+[verify] verify_incomplete attempt=1 final_result=missing_metrics:/home/yangfp/CAV/C/CAV-bench/output/verify_20260630_07201117683_p078_hex_key/logs/metrics.md detail=verify_audit_failed:/home/yangfp/CAV/C/CAV-bench/output/verify_20260630_07201117683_p078_hex_key/logs/verify_audit.json:categories=missing_target_generated_artifact
+[verify] cleaned_compile_artifacts count=0
+[verify] stdout_jsonl=/home/yangfp/CAV/C/CAV-bench/output/verify_20260630_07201117683_p078_hex_key/logs/agent_stdout_20260630_072011.jsonl
+[verify] stdout_timeline=/home/yangfp/CAV/C/CAV-bench/output/verify_20260630_07201117683_p078_hex_key/logs/agent_stdout_20260630_072011.jsonl.timeline.tsv
+[verify] stderr_log=/home/yangfp/CAV/C/CAV-bench/output/verify_20260630_07201117683_p078_hex_key/logs/agent_stderr_20260630_072011.log
+[verify] last_message=/home/yangfp/CAV/C/CAV-bench/output/verify_20260630_07201117683_p078_hex_key/logs/agent_last_message_20260630_072011.txt
+/home/yangfp/CAV/C/CAV-bench/output/verify_20260630_07201117683_p078_hex_key
+[ark-2-deepseek] RUN_DONE p078_hex_key rc=1 workspace=output/verify_20260630_07201117683_p078_hex_key

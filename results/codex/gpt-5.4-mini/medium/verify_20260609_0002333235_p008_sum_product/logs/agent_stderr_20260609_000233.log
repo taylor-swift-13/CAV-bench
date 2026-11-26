@@ -1,0 +1,14 @@
+2026-06-08T16:03:49.907886Z ERROR codex_core::tools::router: error=exec_command failed for `/bin/bash -lc "nl -ba QCP_examples/CAV/verify_20260609_0002333235_p008_sum_product/verify_20260609_0002333235_p008_sum_product.c | sed -n '1,220p'"`: CreateProcess { message: "Rejected(\"Failed to create unified exec process: No such file or directory (os error 2)\")" }
+2026-06-08T16:03:58.920282Z ERROR codex_core::tools::router: error=exec_command failed for `/bin/bash -lc "rg -n \"problem_8_spec|prefix_sum_product_int_range|list_int_range\" -S . | sed -n '1,240p'"`: CreateProcess { message: "Rejected(\"Failed to create unified exec process: No such file or directory (os error 2)\")" }
+2026-06-08T16:04:05.236975Z ERROR codex_core::tools::router: error=exec_command failed for `/bin/bash -lc "sed -n '1,140p' QCP_examples/QCP_demos_LLM/array_auto.c"`: CreateProcess { message: "Rejected(\"Failed to create unified exec process: No such file or directory (os error 2)\")" }
+2026-06-08T16:04:05.264657Z ERROR codex_core::tools::router: error=exec_command failed for `/bin/bash -lc "sed -n '1,140p' QCP_examples/QCP_demos_LLM/array_cases.c"`: CreateProcess { message: "Rejected(\"Failed to create unified exec process: No such file or directory (os error 2)\")" }
+2026-06-08T16:04:53.864706Z ERROR codex_core::tools::router: error=exec_command failed for `/bin/bash -lc "sed -n '1,80p' QCP_examples/QCP_demos_LLM/kmp_rel.c"`: CreateProcess { message: "Rejected(\"Failed to create unified exec process: No such file or directory (os error 2)\")" }
+2026-06-08T16:18:20.099929Z ERROR codex_core::tools::router: error=write_stdin failed: Unknown process id 78927
+2026-06-08T16:28:59.102743Z ERROR codex_core::tools::router: error=apply_patch verification failed: Failed to find expected lines in /home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260609_0002333235_p008_sum_product/p008_sum_product_proof_manual.v:
+  - dump_pre_spatial. exact H5.
+  - dump_pre_spatial. exact H6.
+Qed.
+
+Lemma proof_of_p008_sum_product_safety_wit_5 : p008_sum_product_safety_wit_5.
+Proof.
+2026-06-08T16:35:53.393754Z ERROR codex_core::tools::router: error=exec_command failed for `/bin/bash -lc 'rm -f SeparationLogic/examples/CAV/verify_20260609_0002333235_p008_sum_product/.tmp/probe_p008_sum_product.v SeparationLogic/examples/CAV/verify_20260609_0002333235_p008_sum_product/.tmp/probe_wit2.v SeparationLogic/examples/CAV/verify_20260609_0002333235_p008_sum_product/.tmp/probe_return.v'`: CreateProcess { message: "Rejected(\"`/bin/bash -lc 'rm -f SeparationLogic/examples/CAV/verify_20260609_0002333235_p008_sum_product/.tmp/probe_p008_sum_product.v SeparationLogic/examples/CAV/verify_20260609_0002333235_p008_sum_product/.tmp/probe_wit2.v SeparationLogic/examples/CAV/verify_20260609_0002333235_p008_sum_product/.tmp/probe_return.v'` rejected: blocked by policy\")" }

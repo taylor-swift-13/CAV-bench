@@ -1,0 +1,11 @@
+当前没有完成到 `Final Result: Success`。
+
+我已经把 annotation 和一部分 manual proof 推进到可编译中间态：
+- 目标 C 已补完 loop invariant / assert，并且 `symexec` 能跑到文件尾：[verify_20260617_16094928656_p010_make_palindrome.c](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260617_16094928656_p010_make_palindrome/verify_20260617_16094928656_p010_make_palindrome.c)
+- `proof_manual.v` 目前可单独通过 `coqc`：[p010_make_palindrome_proof_manual.v](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260617_16094928656_p010_make_palindrome/p010_make_palindrome_proof_manual.v)
+- 为当前 case 的 loadpath shim 新增了 [p010_make_palindrome.v](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260617_16094928656_p010_make_palindrome/p010_make_palindrome.v)
+
+目前 `goal_check` 还没过，顺序编译后的第一个真实缺口是：
+- `proof_of_p010_make_palindrome_entail_wit_2_1`
+
+也就是说，这个 case 现在还停在 manual VC 阶段，`run_audit.sh` 还没有成功返回 `0`，`issues.md` / `metrics.md` 也还没写。

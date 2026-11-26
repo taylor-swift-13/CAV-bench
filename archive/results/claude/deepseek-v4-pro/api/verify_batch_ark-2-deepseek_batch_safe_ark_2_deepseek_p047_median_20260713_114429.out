@@ -1,0 +1,4 @@
+[ark-2-deepseek] START p047_median ts=20260713_11443016749
+[ark-2-deepseek] RUN_DONE p047_median rc=1 workspace=output/verify_20260713_11443016749_p047_median
+[ark-2-deepseek] COPIED p047_median -> /home/yangfp/CAV/2.0.4/CAV-bench/results/claude/deepseek-v4-pro/api/verify_20260713_11443016749_p047_median
+[ark-2-deepseek] DONE p047_median rc=1 workspace=output/verify_20260713_11443016749_p047_median

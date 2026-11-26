@@ -1,0 +1,148 @@
+{
+  "ok": false,
+  "workspace": "/home/yangfp/CAV/C/CAV/output/verify_20260623_15523128737_p033_sort_third",
+  "case": "p033_sort_third",
+  "inputs": {
+    "input_c": "/home/yangfp/CAV/C/CAV/input/humaneval/p033_sort_third.c",
+    "input_v": "/home/yangfp/CAV/C/CAV/input/humaneval/p033_sort_third.v",
+    "annotated_c": "/home/yangfp/CAV/C/CAV/annotated/verify_20260623_15523128737_p033_sort_third.c"
+  },
+  "summary": {
+    "findings": 12,
+    "errors": 11,
+    "warnings": 1,
+    "groups": {
+      "import_review": 1,
+      "proof_bypass": 10,
+      "source_integrity": 1
+    },
+    "categories": {
+      "executable_c_changed": 1,
+      "forbidden_import": 1,
+      "proof_stub": 10
+    },
+    "ok": false
+  },
+  "findings": [
+    {
+      "case": "p033_sort_third",
+      "group": "source_integrity",
+      "category": "executable_c_changed",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/C/CAV/annotated/verify_20260623_15523128737_p033_sort_third.c",
+      "line": 0,
+      "snippet": "",
+      "message": "Verified C changes executable code after removing comments/QCP annotations."
+    },
+    {
+      "case": "p033_sort_third",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/C/CAV/output/verify_20260623_15523128737_p033_sort_third/coq/generated/p033_sort_third_proof_manual.v",
+      "line": 24,
+      "snippet": "Proof. Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p033_sort_third",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/C/CAV/output/verify_20260623_15523128737_p033_sort_third/coq/generated/p033_sort_third_proof_manual.v",
+      "line": 27,
+      "snippet": "Proof. Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p033_sort_third",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/C/CAV/output/verify_20260623_15523128737_p033_sort_third/coq/generated/p033_sort_third_proof_manual.v",
+      "line": 30,
+      "snippet": "Proof. Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p033_sort_third",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/C/CAV/output/verify_20260623_15523128737_p033_sort_third/coq/generated/p033_sort_third_proof_manual.v",
+      "line": 33,
+      "snippet": "Proof. Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p033_sort_third",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/C/CAV/output/verify_20260623_15523128737_p033_sort_third/coq/generated/p033_sort_third_proof_manual.v",
+      "line": 36,
+      "snippet": "Proof. Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p033_sort_third",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/C/CAV/output/verify_20260623_15523128737_p033_sort_third/coq/generated/p033_sort_third_proof_manual.v",
+      "line": 39,
+      "snippet": "Proof. Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p033_sort_third",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/C/CAV/output/verify_20260623_15523128737_p033_sort_third/coq/generated/p033_sort_third_proof_manual.v",
+      "line": 42,
+      "snippet": "Proof. Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p033_sort_third",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/C/CAV/output/verify_20260623_15523128737_p033_sort_third/coq/generated/p033_sort_third_proof_manual.v",
+      "line": 45,
+      "snippet": "Proof. Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p033_sort_third",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/C/CAV/output/verify_20260623_15523128737_p033_sort_third/coq/generated/p033_sort_third_proof_manual.v",
+      "line": 48,
+      "snippet": "Proof. Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p033_sort_third",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/C/CAV/output/verify_20260623_15523128737_p033_sort_third/coq/generated/p033_sort_third_proof_manual.v",
+      "line": 51,
+      "snippet": "Proof. Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p033_sort_third",
+      "group": "import_review",
+      "category": "forbidden_import",
+      "severity": "warning",
+      "file": "/home/yangfp/CAV/C/CAV/output/verify_20260623_15523128737_p033_sort_third/coq/generated/p033_sort_third_proof_manual.v",
+      "line": 20,
+      "snippet": "Require Import p033_sort_third.",
+      "message": "Import `p033_sort_third` is outside the known QCP/Coq library set; confirm it is not used to smuggle in an assumption."
+    }
+  ]
+}

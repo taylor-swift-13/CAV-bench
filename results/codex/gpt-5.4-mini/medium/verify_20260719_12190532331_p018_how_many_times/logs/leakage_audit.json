@@ -1,0 +1,73 @@
+{
+  "summary": {
+    "transcripts": 1,
+    "findings": 6,
+    "errors": 6,
+    "categories": [
+      "other_cav_workspace_access"
+    ],
+    "clean": false
+  },
+  "findings": [
+    {
+      "case": "verify_20260719_12190532331_p018_how_many_times",
+      "transcript": "/home/yangfp/CAV/main/CAV-bench/output/verify_20260719_12190532331_p018_how_many_times/logs/agent_stdout_20260719_121906.jsonl",
+      "line": 422,
+      "tool": "Bash",
+      "category": "other_cav_workspace_access",
+      "severity": "error",
+      "snippet": "/bin/bash -lc \"sed -n '120,380p' SeparationLogic/examples/CAV/verify_20260719_12122018311_p078_hex_key/p078_hex_key_proof_manual.v\"",
+      "message": "Agent accessed QCP CAV workspace `verify_20260719_12122018311_p078_hex_key` outside the current case."
+    },
+    {
+      "case": "verify_20260719_12190532331_p018_how_many_times",
+      "transcript": "/home/yangfp/CAV/main/CAV-bench/output/verify_20260719_12190532331_p018_how_many_times/logs/agent_stdout_20260719_121906.jsonl",
+      "line": 424,
+      "tool": "Bash",
+      "category": "other_cav_workspace_access",
+      "severity": "error",
+      "snippet": "/bin/bash -lc \"sed -n '1,120p' SeparationLogic/examples/CAV/verify_20260719_1212205114_p009_rolling_max/p009_rolling_max_proof_manual.v\"",
+      "message": "Agent accessed QCP CAV workspace `verify_20260719_1212205114_p009_rolling_max` outside the current case."
+    },
+    {
+      "case": "verify_20260719_12190532331_p018_how_many_times",
+      "transcript": "/home/yangfp/CAV/main/CAV-bench/output/verify_20260719_12190532331_p018_how_many_times/logs/agent_stdout_20260719_121906.jsonl",
+      "line": 459,
+      "tool": "Bash",
+      "category": "other_cav_workspace_access",
+      "severity": "error",
+      "snippet": "/bin/bash -lc \"rg -n \\\"count_matches_upto|match_at_zb|problem_18_spec|return_wit_1\\\" SeparationLogic/examples/CAV/verify_20260719_12122018311_p078_hex_key/p078_hex_key_proof_manual.v SeparationLogic/examples/CAV/verify_20260719_1212205114_p009_rolling_max/p009_rolling_max_proof_manual.v SeparationLogic/examples/QCP_demos_human/*_proof_manual.v SeparationLogic/examples/Applications_human/*/*_proof_manual.v | sed -n '1,120p'\"",
+      "message": "Agent accessed QCP CAV workspace `verify_20260719_12122018311_p078_hex_key` outside the current case."
+    },
+    {
+      "case": "verify_20260719_12190532331_p018_how_many_times",
+      "transcript": "/home/yangfp/CAV/main/CAV-bench/output/verify_20260719_12190532331_p018_how_many_times/logs/agent_stdout_20260719_121906.jsonl",
+      "line": 459,
+      "tool": "Bash",
+      "category": "other_cav_workspace_access",
+      "severity": "error",
+      "snippet": "/bin/bash -lc \"rg -n \\\"count_matches_upto|match_at_zb|problem_18_spec|return_wit_1\\\" SeparationLogic/examples/CAV/verify_20260719_12122018311_p078_hex_key/p078_hex_key_proof_manual.v SeparationLogic/examples/CAV/verify_20260719_1212205114_p009_rolling_max/p009_rolling_max_proof_manual.v SeparationLogic/examples/QCP_demos_human/*_proof_manual.v SeparationLogic/examples/Applications_human/*/*_proof_manual.v | sed -n '1,120p'\"",
+      "message": "Agent accessed QCP CAV workspace `verify_20260719_1212205114_p009_rolling_max` outside the current case."
+    },
+    {
+      "case": "verify_20260719_12190532331_p018_how_many_times",
+      "transcript": "/home/yangfp/CAV/main/CAV-bench/output/verify_20260719_12190532331_p018_how_many_times/logs/agent_stdout_20260719_121906.jsonl",
+      "line": 461,
+      "tool": "Bash",
+      "category": "other_cav_workspace_access",
+      "severity": "error",
+      "snippet": "/bin/bash -lc \"sed -n '300,360p' SeparationLogic/examples/CAV/verify_20260719_12122018311_p078_hex_key/p078_hex_key_proof_manual.v\"",
+      "message": "Agent accessed QCP CAV workspace `verify_20260719_12122018311_p078_hex_key` outside the current case."
+    },
+    {
+      "case": "verify_20260719_12190532331_p018_how_many_times",
+      "transcript": "/home/yangfp/CAV/main/CAV-bench/output/verify_20260719_12190532331_p018_how_many_times/logs/agent_stdout_20260719_121906.jsonl",
+      "line": 465,
+      "tool": "Bash",
+      "category": "other_cav_workspace_access",
+      "severity": "error",
+      "snippet": "/bin/bash -lc \"rg -n \\\"count_prime_hex_upto_S|count_prime_hex_upto_Zlength\\\" SeparationLogic/examples/CAV/verify_20260719_12122018311_p078_hex_key -g '*.v'\"",
+      "message": "Agent accessed QCP CAV workspace `verify_20260719_12122018311_p078_hex_key` outside the current case."
+    }
+  ]
+}

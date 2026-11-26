@@ -1,0 +1,34 @@
+{
+  "ok": true,
+  "workspace": "/home/yangfp/CAV/DLC/CAV-bench/output/proof_20260706_0154352161_p013_greatest_common_divisor",
+  "case": "proof_20260706_0154352161_p013_greatest_common_divisor",
+  "inputs": {
+    "input_c": "/home/yangfp/CAV/DLC/CAV-bench/annotated_input/humaneval/p013_greatest_common_divisor.c",
+    "input_v": "/home/yangfp/CAV/DLC/CAV-bench/annotated_input/humaneval/p013_greatest_common_divisor.v",
+    "annotated_c": "/home/yangfp/CAV/DLC/CAV-bench/annotated/proof_20260706_0154352161_p013_greatest_common_divisor.c"
+  },
+  "summary": {
+    "findings": 1,
+    "errors": 0,
+    "warnings": 1,
+    "groups": {
+      "import_review": 1
+    },
+    "categories": {
+      "forbidden_import": 1
+    },
+    "ok": true
+  },
+  "findings": [
+    {
+      "case": "proof_20260706_0154352161_p013_greatest_common_divisor",
+      "group": "import_review",
+      "category": "forbidden_import",
+      "severity": "warning",
+      "file": "/home/yangfp/CAV/DLC/CAV-bench/output/proof_20260706_0154352161_p013_greatest_common_divisor/coq/generated/p013_greatest_common_divisor_proof_manual.v",
+      "line": 21,
+      "snippet": "Require Import coins_13.",
+      "message": "Import `coins_13` is outside the known QCP/Coq library set; confirm it is not used to smuggle in an assumption."
+    }
+  ]
+}

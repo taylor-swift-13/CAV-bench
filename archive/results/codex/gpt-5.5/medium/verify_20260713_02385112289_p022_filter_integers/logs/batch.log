@@ -1,0 +1,27 @@
+[codex-55-medium] START p022_filter_integers ts=20260713_02385112289
+[verify] workspace=/home/yangfp/CAV/2.0.4/CAV-bench/output/verify_20260713_02385112289_p022_filter_integers
+[verify] input_c=/home/yangfp/CAV/2.0.4/CAV-bench/input/humaneval/p022_filter_integers.c
+[verify] function_name=p022_filter_integers
+[verify] input_v=/home/yangfp/CAV/2.0.4/CAV-bench/input/humaneval/p022_filter_integers.v
+[verify] annotated_c=/home/yangfp/CAV/2.0.4/CAV-bench/annotated/verify_20260713_02385112289_p022_filter_integers.c
+[verify] qcp_agent_c=/home/yangfp/CAV/2.0.4/CAV-bench/QualifiedCProgramming/QCP_examples/CAV/verify_20260713_02385112289_p022_filter_integers/verify_20260713_02385112289_p022_filter_integers.c
+[verify] agent=codex
+[verify] model=gpt-5.5
+[verify] reasoning_effort=medium
+[verify] reasoning_effort_supported=False
+[verify] claude_effort_supported=False
+[verify] agent_exec_start attempt=1 round_timeout_seconds=5399 total_budget_seconds=5400
+[verify] codex_reasoning_effort_mode=config value=medium
+[verify] deps_spec_integrity=passed
+[verify] agent_exec_completed attempt=1 exit_code=0
+[verify] annotated_collection=collected QCP annotated C: /home/yangfp/CAV/2.0.4/CAV-bench/annotated/verify_20260713_02385112289_p022_filter_integers.c <- /home/yangfp/CAV/2.0.4/CAV-bench/QualifiedCProgramming/QCP_examples/CAV/verify_20260713_02385112289_p022_filter_integers/verify_20260713_02385112289_p022_filter_integers.c
+[verify] log_collection count=2
+[verify] artifact_collection count=4
+[verify] verify_success_claim_rejected attempt=1 detail=leakage_audit_success:/home/yangfp/CAV/2.0.4/CAV-bench/output/verify_20260713_02385112289_p022_filter_integers/logs/leakage_audit.json;verify_audit_failed:/home/yangfp/CAV/2.0.4/CAV-bench/output/verify_20260713_02385112289_p022_filter_integers/logs/verify_audit.json:categories=contract_weakening,executable_c_changed
+[verify] cleaned_compile_artifacts count=4
+[verify] stdout_jsonl=/home/yangfp/CAV/2.0.4/CAV-bench/output/verify_20260713_02385112289_p022_filter_integers/logs/agent_stdout_20260713_023851.jsonl
+[verify] stdout_timeline=/home/yangfp/CAV/2.0.4/CAV-bench/output/verify_20260713_02385112289_p022_filter_integers/logs/agent_stdout_20260713_023851.jsonl.timeline.tsv
+[verify] stderr_log=/home/yangfp/CAV/2.0.4/CAV-bench/output/verify_20260713_02385112289_p022_filter_integers/logs/agent_stderr_20260713_023851.log
+[verify] last_message=/home/yangfp/CAV/2.0.4/CAV-bench/output/verify_20260713_02385112289_p022_filter_integers/logs/agent_last_message_20260713_023851.txt
+/home/yangfp/CAV/2.0.4/CAV-bench/output/verify_20260713_02385112289_p022_filter_integers
+[codex-55-medium] RUN_DONE p022_filter_integers rc=1 workspace=output/verify_20260713_02385112289_p022_filter_integers

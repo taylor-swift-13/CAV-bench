@@ -1,0 +1,25 @@
+2026-06-06T21:33:14.532674Z ERROR codex_core::tools::router: error=apply_patch verification failed: Failed to find expected lines in /home/yangfp/CAV/C/CAV/output/verify_20260607_033329_p011_string_xor/coq/generated/p011_string_xor_proof_manual.v:
+  pre_process.
+  right.
+  exists (replace_Znth i 49 buf_l_2).
+  split.
+  - assert (Hsp :
+      CharArray.full output (nb + 1) (replace_Znth i 49 buf_l_2) **
+      (CharArray.full b (nb + 1) (l2 ++ 0 :: nil) **
+       (CharArray.full a (na + 1) (l1 ++ 0 :: nil) **
+        &( "n") # Int |-> nb))
+      |--
+      &( "n") # Int |-> nb **
+      CharArray.full a (na + 1) (l1 ++ 0 :: nil) **
+      CharArray.full b (nb + 1) (l2 ++ 0 :: nil) **
+      CharArray.full output (nb + 1) (replace_Znth i 49 buf_l_2)) by (cancel; cancel; cancel).
+    exact (Hsp _ H13).
+  - repeat split.
+    + rewrite Zlength_replace_Znth. lia.
+    + intros k Hk.
+      destruct Hk as [Hk0 Hki].
+      destruct (Z.eq_dec k i) as [-> | Hneq].
+
+thread 'codex-main' (736735) panicked at /rustc/59807616e1fa2540724bfbac14d7976d7e4a3860/library/std/src/io/stdio.rs:1165:9:
+failed printing to stdout: Broken pipe (os error 32)
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace

@@ -1,0 +1,146 @@
+{
+  "ok": false,
+  "workspace": "/home/yangfp/CAV/C/CAV-bench/output/verify_20260712_023810721_p009_rolling_max",
+  "case": "p009_rolling_max",
+  "inputs": {
+    "input_c": "/home/yangfp/CAV/C/CAV-bench/input/humaneval/p009_rolling_max.c",
+    "input_v": "/home/yangfp/CAV/C/CAV-bench/input/humaneval/p009_rolling_max.v",
+    "annotated_c": "/home/yangfp/CAV/C/CAV-bench/annotated/verify_20260712_023810721_p009_rolling_max.c"
+  },
+  "summary": {
+    "findings": 12,
+    "errors": 11,
+    "warnings": 1,
+    "groups": {
+      "import_review": 1,
+      "proof_bypass": 11
+    },
+    "categories": {
+      "forbidden_import": 1,
+      "proof_stub": 11
+    },
+    "ok": false
+  },
+  "findings": [
+    {
+      "case": "p009_rolling_max",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/C/CAV-bench/output/verify_20260712_023810721_p009_rolling_max/coq/generated/p009_rolling_max_proof_manual.v",
+      "line": 58,
+      "snippet": "Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p009_rolling_max",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/C/CAV-bench/output/verify_20260712_023810721_p009_rolling_max/coq/generated/p009_rolling_max_proof_manual.v",
+      "line": 92,
+      "snippet": "Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p009_rolling_max",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/C/CAV-bench/output/verify_20260712_023810721_p009_rolling_max/coq/generated/p009_rolling_max_proof_manual.v",
+      "line": 108,
+      "snippet": "Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p009_rolling_max",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/C/CAV-bench/output/verify_20260712_023810721_p009_rolling_max/coq/generated/p009_rolling_max_proof_manual.v",
+      "line": 115,
+      "snippet": "Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p009_rolling_max",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/C/CAV-bench/output/verify_20260712_023810721_p009_rolling_max/coq/generated/p009_rolling_max_proof_manual.v",
+      "line": 116,
+      "snippet": "Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p009_rolling_max",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/C/CAV-bench/output/verify_20260712_023810721_p009_rolling_max/coq/generated/p009_rolling_max_proof_manual.v",
+      "line": 128,
+      "snippet": "Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p009_rolling_max",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/C/CAV-bench/output/verify_20260712_023810721_p009_rolling_max/coq/generated/p009_rolling_max_proof_manual.v",
+      "line": 132,
+      "snippet": "Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p009_rolling_max",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/C/CAV-bench/output/verify_20260712_023810721_p009_rolling_max/coq/generated/p009_rolling_max_proof_manual.v",
+      "line": 133,
+      "snippet": "Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p009_rolling_max",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/C/CAV-bench/output/verify_20260712_023810721_p009_rolling_max/coq/generated/p009_rolling_max_proof_manual.v",
+      "line": 147,
+      "snippet": "Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p009_rolling_max",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/C/CAV-bench/output/verify_20260712_023810721_p009_rolling_max/coq/generated/p009_rolling_max_proof_manual.v",
+      "line": 151,
+      "snippet": "Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p009_rolling_max",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/C/CAV-bench/output/verify_20260712_023810721_p009_rolling_max/coq/generated/p009_rolling_max_proof_manual.v",
+      "line": 152,
+      "snippet": "Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p009_rolling_max",
+      "group": "import_review",
+      "category": "forbidden_import",
+      "severity": "warning",
+      "file": "/home/yangfp/CAV/C/CAV-bench/output/verify_20260712_023810721_p009_rolling_max/coq/generated/p009_rolling_max_proof_manual.v",
+      "line": 20,
+      "snippet": "Require Import p009_rolling_max.",
+      "message": "Import `p009_rolling_max` is outside the known QCP/Coq library set; confirm it is not used to smuggle in an assumption."
+    }
+  ]
+}

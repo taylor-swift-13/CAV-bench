@@ -1,0 +1,5 @@
+Manual obligations are discharged in [p049_modp_proof_manual.v](/home/yangfp/CAV/DLC/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260710_0113064559_p049_modp/p049_modp_proof_manual.v). No annotation change was needed; the case stayed proof-only after symexec.
+
+I ran the case sequence in the active mirror: `symexec`, then dependency-ordered `coqc` for `deps/p049_modp.v`, `p049_modp_goal.v`, `p049_modp_proof_auto.v`, `p049_modp_proof_manual.v`, and `p049_modp_goal_check.v`. `proof_manual` has no residual `Admitted`/extra `Axiom`, the forbidden-lemma scan is clean, and case `.aux` files were removed. Logs are written to [issues.md](/home/yangfp/CAV/DLC/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260710_0113064559_p049_modp/logs/issues.md) and [metrics.md](/home/yangfp/CAV/DLC/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260710_0113064559_p049_modp/logs/metrics.md).
+
+Final Result: Success

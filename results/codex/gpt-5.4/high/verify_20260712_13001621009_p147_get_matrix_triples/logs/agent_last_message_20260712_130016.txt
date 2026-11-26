@@ -1,0 +1,18 @@
+Current state is not runner-acceptable yet.
+
+I updated the formal C at [verify_20260712_13001621009_p147_get_matrix_triples.c](/home/yangfp/CAV/DLC/CAV-bench/QualifiedCProgramming/QCP_examples/CAV/verify_20260712_13001621009_p147_get_matrix_triples/verify_20260712_13001621009_p147_get_matrix_triples.c) with the 3 loop invariants plus exit assertions. Formal `symexec` now reaches EOF, and these compile successfully in order: `deps/p147_get_matrix_triples.v`, `p147_get_matrix_triples_goal.v`, `p147_get_matrix_triples_proof_auto.v`, `p147_get_matrix_triples_proof_manual.v`. I also populated [p147_get_matrix_triples_proof_manual.v](/home/yangfp/CAV/DLC/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260712_13001621009_p147_get_matrix_triples/p147_get_matrix_triples_proof_manual.v) with the easy witness proofs that close by `pre_process` or small zero-fuel / boundary arguments.
+
+The remaining blocker is `goal_check`: it still fails because 6 manual proofs are missing:
+`proof_of_get_matrix_triples_safety_wit_26`,
+`proof_of_get_matrix_triples_entail_wit_4_1`,
+`proof_of_get_matrix_triples_entail_wit_4_2`,
+`proof_of_get_matrix_triples_entail_wit_6`,
+`proof_of_get_matrix_triples_entail_wit_8`,
+`proof_of_get_matrix_triples_return_wit_1`.
+
+The vc triage shows no contract/annotation mismatch. What remains is proof work on:
+- recursive successor equalities for `triples_k_147`, `triples_j_147`, `triples_i_147`
+- the `count + 1 <= INT_MAX` bound in `safety_wit_26`
+- the final bridge from `count = triples_i_147 n (n+1)` to `problem_147_spec_z n count`
+
+I also could not satisfy the strict `annotation-checking` `qcp-mcp` gate because `qcp-mcp` is not available in this environment, although direct `symexec` succeeded.

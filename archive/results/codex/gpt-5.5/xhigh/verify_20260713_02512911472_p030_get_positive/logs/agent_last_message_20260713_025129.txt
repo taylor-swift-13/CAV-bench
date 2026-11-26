@@ -1,0 +1,3 @@
+Canonical symexec reached EOF, the ordered Coq checks all passed, `proof_manual.v` has zero manual obligations, and `logs/issues.md` plus `logs/metrics.md` are written.
+
+Final Result: Success

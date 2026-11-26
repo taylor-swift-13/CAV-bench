@@ -1,0 +1,7 @@
+`p037_sort_even` is not fully complete locally.
+
+I made the active C file parser-compatible so `symexec` can run in this QCP mirror, and it now reaches EOF. The generated Coq artifacts are present, and [`p037_sort_even_proof_manual.v`](/home/yangfp/CAV/2.0.4/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260713_05145215551_p037_sort_even/p037_sort_even_proof_manual.v) is empty, so this case produced no manual proof obligations. The edited C file is [`verify_20260713_05145215551_p037_sort_even.c`](/home/yangfp/CAV/2.0.4/CAV-bench/QualifiedCProgramming/QCP_examples/CAV/verify_20260713_05145215551_p037_sort_even/verify_20260713_05145215551_p037_sort_even.c).
+
+What I could not finish is the local Coq final-check. The dependency-ordered `coqc` sequence fails before case-specific proof checking with `Cannot find a physical path bound to logical path int_auto with prefix AUXLib`, and further probing shows the current environment lacks the compiled global QCP Coq dependency closure (`AUXLib` / `compcert.lib` chain). I recorded the details in [`issues.md`](/home/yangfp/CAV/2.0.4/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260713_05145215551_p037_sort_even/logs/issues.md) and [`metrics.md`](/home/yangfp/CAV/2.0.4/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260713_05145215551_p037_sort_even/logs/metrics.md).
+
+Verification run summary: `symexec` passed; `deps/p037_sort_even.v` compiled; `p037_sort_even_goal.v` did not compile locally due the missing global library closure.

@@ -1,0 +1,7 @@
+[p014_all_prefixes.c](/home/yangfp/CAV/C/CAV/mid/humaneval/p014_all_prefixes.c) is rewritten to avoid the prior QCP failure mode. The contract now uses a verification-friendly interface, `char **p014_all_prefixes(char *str, int *out_size)`, so the result size is returned through writable memory instead of a by-value struct return. I also removed the call-site `where` annotation, kept only function-level `Require` / `Ensure`, preserved bare root includes, and kept the companion semantics in [p014_all_prefixes.v](/home/yangfp/CAV/C/CAV/mid/humaneval/p014_all_prefixes.v) definition-only.
+
+Local checks now pass for:
+- `cc -fsyntax-only -IQCP_examples/QCP_demos_LLM ../mid/humaneval/p014_all_prefixes.c` with only the expected `strlen` builtin warning
+- `coqc $(tr '\n' ' ' < _CoqProject) ../mid/humaneval/p014_all_prefixes.v`
+
+I updated [issues.md](/home/yangfp/CAV/C/CAV/pipeline_results/codex/gpt-5.4/medium/contract_20260623_135038c_p014_all_prefixes/logs/issues.md) and [metrics.md](/home/yangfp/CAV/C/CAV/pipeline_results/codex/gpt-5.4/medium/contract_20260623_135038c_p014_all_prefixes/logs/metrics.md) accordingly. The only remaining gap is the official `check_spec_wellformed` runner: it is not exposed on `PATH` in this shell, so I could not certify that gate locally.

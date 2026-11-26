@@ -1,0 +1,27 @@
+# Contract Metrics
+
+- Stage: `contract`
+- Status: `Fail`
+- Dry run: `false`
+- Exit code: `124`
+- Start time: `2026-07-16 11:10:28 +0800`
+- End time: `2026-07-16 11:40:27 +0800`
+- Wall-clock time (seconds): `1799.30`
+- Agent: `codex`
+- Model: `gpt-5.4`
+- Reasoning effort: `medium`
+- Output C: `/home/yangfp/CAV/2.0.4/CAV-bench/mid/humaneval/p022_filter_integers.c`
+- Output V: `/home/yangfp/CAV/2.0.4/CAV-bench/mid/humaneval/p022_filter_integers.v`
+- Mid output cleanup: `kept for pipeline`
+- Contract syntax check wellformed gate: `ill_formed` (symexec exit `1`)
+- Prompt file: `/home/yangfp/CAV/2.0.4/CAV-bench/pipeline_results/codex/gpt-5.4/medium/contract_20260716_111027c_p022_filter_integers/logs/agent_prompt_20260716_113911.txt`
+- Agent stdout: `/home/yangfp/CAV/2.0.4/CAV-bench/pipeline_results/codex/gpt-5.4/medium/contract_20260716_111027c_p022_filter_integers/logs/agent_stdout_20260716_113911.jsonl`
+- Agent stderr: `/home/yangfp/CAV/2.0.4/CAV-bench/pipeline_results/codex/gpt-5.4/medium/contract_20260716_111027c_p022_filter_integers/logs/agent_stderr_20260716_113911.log`
+- Agent last message: `/home/yangfp/CAV/2.0.4/CAV-bench/pipeline_results/codex/gpt-5.4/medium/contract_20260716_111027c_p022_filter_integers/logs/agent_last_message_20260716_113911.txt`
+- Agent CLI input_tokens: `5898769`
+- Agent CLI output_tokens: `67827`
+- Agent CLI total_tokens: `5966596`
+- Agent CLI cached_input_tokens: `5350272`
+- Agent CLI reasoning_output_tokens: `23687`
+- Experience updates: none
+Final Result: Fail

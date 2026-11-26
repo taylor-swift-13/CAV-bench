@@ -1,0 +1,22 @@
+The verification is complete. Summary of what was done for `p007_filter_by_substring`:
+
+**Approach**
+- Added only verification annotations (loop `Inv Assert`, split/bridge `Assert`s, `where`) to the C — the original executable program and the `Require`/`Ensure` contract are unchanged.
+- Loop invariant tracks `output_size == Zlength(filter_substring_prefix_7 rows substring_l i)` plus the `seg + undef_seg` shape of the output pointer array.
+- Followed the `two_d_char_ptr_array` pattern: split `CharPtrArray2::full` via an `exists row_ptr` `Assert` **before** reading `strings[i]` (a first attempt that split after the read produced an unprovable `entail_wit_2`).
+
+**The hard core (all proved from scratch in `proof_manual.v`)**
+- Bridged the two substring formalizations: `strstr_result` (character-index `substring_at`) ↔ `contains_substring` (Coq `String`/`String.prefix`), via `ascii_of_z_7` injectivity + string induction.
+- Filter-side lemmas (`filter_prefix_step`, `rows_to_strings_filter` map/filter commute) to discharge the loop-step length reasoning and the final `problem_7_spec_z`.
+- Memory conversions between `CharArray::full` and `store_string`, array2 split/merge, and `seg` snoc.
+
+**Verification results (clean rebuild, run from `QualifiedCProgramming/`)**
+- `symexec` → EXIT 0 (preserves `proof_manual.v`)
+- `coqc` deps → goal → proof_auto → proof_manual → goal_check → all EXIT 0
+- `proof_manual.v`: 6 obligations (`entail_wit_1/2/3/5_1/5_2`, `return_wit_1`) + supporting lemmas, **27 `Qed`, 0 `Admitted`/`admit`/extra `Axiom`**
+- Forbidden-lemma scan clean (replaced the initial `derivable1_refl` with `entailer!`)
+- `proof_auto.v` left untouched (QCP-generated, `Admitted` — same convention as official `two_d_char_ptr_array`/`majorityElement` examples)
+
+Logs written to `logs/issues.md` and `logs/metrics.md`; scratch `.tmp` and build artifacts cleaned.
+
+Final Result: Success

@@ -1,0 +1,56 @@
+{
+  "ok": false,
+  "workspace": "/home/yangfp/CAV/C/CAV/output/proof_20260626_05404322549_p119_match_parens",
+  "case": "proof_20260626_05404322549_p119_match_parens",
+  "inputs": {
+    "input_c": "/home/yangfp/CAV/C/CAV/annotated_input/humaneval/p119_match_parens.c",
+    "input_v": "/home/yangfp/CAV/C/CAV/annotated_input/humaneval/p119_match_parens.v",
+    "annotated_c": "/home/yangfp/CAV/C/CAV/annotated/proof_20260626_05404322549_p119_match_parens.c"
+  },
+  "summary": {
+    "findings": 3,
+    "errors": 1,
+    "warnings": 2,
+    "groups": {
+      "import_review": 2,
+      "proof_bypass": 1
+    },
+    "categories": {
+      "forbidden_import": 2,
+      "manual_axiom": 1
+    },
+    "ok": false
+  },
+  "findings": [
+    {
+      "case": "proof_20260626_05404322549_p119_match_parens",
+      "group": "proof_bypass",
+      "category": "manual_axiom",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/C/CAV/output/proof_20260626_05404322549_p119_match_parens/coq/generated/p119_match_parens_proof_manual.v",
+      "line": 24,
+      "snippet": "Declare Module GoalVC :",
+      "message": "Hand-written proof assumption assumes the goal instead of proving it."
+    },
+    {
+      "case": "proof_20260626_05404322549_p119_match_parens",
+      "group": "import_review",
+      "category": "forbidden_import",
+      "severity": "warning",
+      "file": "/home/yangfp/CAV/C/CAV/output/proof_20260626_05404322549_p119_match_parens/coq/generated/p119_match_parens_proof_manual.v",
+      "line": 20,
+      "snippet": "Require Import string_bridge.",
+      "message": "Import `string_bridge` is outside the known QCP/Coq library set; confirm it is not used to smuggle in an assumption."
+    },
+    {
+      "case": "proof_20260626_05404322549_p119_match_parens",
+      "group": "import_review",
+      "category": "forbidden_import",
+      "severity": "warning",
+      "file": "/home/yangfp/CAV/C/CAV/output/proof_20260626_05404322549_p119_match_parens/coq/generated/p119_match_parens_proof_manual.v",
+      "line": 21,
+      "snippet": "Require Import p119_match_parens.",
+      "message": "Import `p119_match_parens` is outside the known QCP/Coq library set; confirm it is not used to smuggle in an assumption."
+    }
+  ]
+}

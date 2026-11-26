@@ -1,0 +1,138 @@
+{
+  "ok": false,
+  "workspace": "/home/yangfp/CAV/C/CAV-bench/output/verify_20260710_10013532401_p143_words_in_sentence",
+  "case": "p143_words_in_sentence",
+  "inputs": {
+    "input_c": "/home/yangfp/CAV/C/CAV-bench/input/humaneval/p143_words_in_sentence.c",
+    "input_v": "/home/yangfp/CAV/C/CAV-bench/input/humaneval/p143_words_in_sentence.v",
+    "annotated_c": "/home/yangfp/CAV/C/CAV-bench/annotated/verify_20260710_10013532401_p143_words_in_sentence.c"
+  },
+  "summary": {
+    "findings": 11,
+    "errors": 9,
+    "warnings": 2,
+    "groups": {
+      "import_review": 2,
+      "proof_bypass": 8,
+      "source_integrity": 1
+    },
+    "categories": {
+      "executable_c_changed": 1,
+      "forbidden_import": 2,
+      "proof_stub": 8
+    },
+    "ok": false
+  },
+  "findings": [
+    {
+      "case": "p143_words_in_sentence",
+      "group": "source_integrity",
+      "category": "executable_c_changed",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/C/CAV-bench/annotated/verify_20260710_10013532401_p143_words_in_sentence.c",
+      "line": 0,
+      "snippet": "",
+      "message": "Verified C changes executable code after removing comments/QCP annotations."
+    },
+    {
+      "case": "p143_words_in_sentence",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/C/CAV-bench/output/verify_20260710_10013532401_p143_words_in_sentence/coq/generated/p143_words_in_sentence_proof_manual.v",
+      "line": 83,
+      "snippet": "Proof. Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p143_words_in_sentence",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/C/CAV-bench/output/verify_20260710_10013532401_p143_words_in_sentence/coq/generated/p143_words_in_sentence_proof_manual.v",
+      "line": 86,
+      "snippet": "Proof. Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p143_words_in_sentence",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/C/CAV-bench/output/verify_20260710_10013532401_p143_words_in_sentence/coq/generated/p143_words_in_sentence_proof_manual.v",
+      "line": 100,
+      "snippet": "Proof. Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p143_words_in_sentence",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/C/CAV-bench/output/verify_20260710_10013532401_p143_words_in_sentence/coq/generated/p143_words_in_sentence_proof_manual.v",
+      "line": 103,
+      "snippet": "Proof. Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p143_words_in_sentence",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/C/CAV-bench/output/verify_20260710_10013532401_p143_words_in_sentence/coq/generated/p143_words_in_sentence_proof_manual.v",
+      "line": 361,
+      "snippet": "Proof. Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p143_words_in_sentence",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/C/CAV-bench/output/verify_20260710_10013532401_p143_words_in_sentence/coq/generated/p143_words_in_sentence_proof_manual.v",
+      "line": 364,
+      "snippet": "Proof. Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p143_words_in_sentence",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/C/CAV-bench/output/verify_20260710_10013532401_p143_words_in_sentence/coq/generated/p143_words_in_sentence_proof_manual.v",
+      "line": 367,
+      "snippet": "Proof. Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p143_words_in_sentence",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/C/CAV-bench/output/verify_20260710_10013532401_p143_words_in_sentence/coq/generated/p143_words_in_sentence_proof_manual.v",
+      "line": 370,
+      "snippet": "Proof. Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p143_words_in_sentence",
+      "group": "import_review",
+      "category": "forbidden_import",
+      "severity": "warning",
+      "file": "/home/yangfp/CAV/C/CAV-bench/output/verify_20260710_10013532401_p143_words_in_sentence/coq/generated/p143_words_in_sentence_proof_manual.v",
+      "line": 20,
+      "snippet": "Require Import string_bridge.",
+      "message": "Import `string_bridge` is outside the known QCP/Coq library set; confirm it is not used to smuggle in an assumption."
+    },
+    {
+      "case": "p143_words_in_sentence",
+      "group": "import_review",
+      "category": "forbidden_import",
+      "severity": "warning",
+      "file": "/home/yangfp/CAV/C/CAV-bench/output/verify_20260710_10013532401_p143_words_in_sentence/coq/generated/p143_words_in_sentence_proof_manual.v",
+      "line": 21,
+      "snippet": "Require Import p143_words_in_sentence.",
+      "message": "Import `p143_words_in_sentence` is outside the known QCP/Coq library set; confirm it is not used to smuggle in an assumption."
+    }
+  ]
+}

@@ -1,0 +1,3 @@
+2026-07-09T17:01:13.114204Z ERROR codex_core::tools::router: error=exec_command failed for `/bin/bash -lc "rm -rf SeparationLogic/examples/CAV/verify_20260710_00453715987_p039_prime_fib/.tmp
+rm -rf SeparationLogic/examples/CAV/verify_20260710_00453715987_p039_prime_fib/logs/.tmp
+find SeparationLogic/examples/CAV/verify_20260710_00453715987_p039_prime_fib -name '*.aux' -delete"`: CreateProcess { message: "Rejected(\"`/bin/bash -lc \\\"rm -rf SeparationLogic/examples/CAV/verify_20260710_00453715987_p039_prime_fib/.tmp\\nrm -rf SeparationLogic/examples/CAV/verify_20260710_00453715987_p039_prime_fib/logs/.tmp\\nfind SeparationLogic/examples/CAV/verify_20260710_00453715987_p039_prime_fib -name '*.aux' -delete\\\"` rejected: blocked by policy\")" }

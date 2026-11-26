@@ -1,0 +1,9 @@
+Final Result: Success
+
+Completed the QCP case in the active mirror. Symexec reached the end, the dependency-ordered Coq final-check sequence passed through `p018_how_many_times_goal_check.v`, and `p018_how_many_times_proof_manual.v` has no `Admitted`, `Axiom`, or forbidden top-level definitions.
+
+Wrote:
+- `logs/issues.md`
+- `logs/metrics.md`
+
+Cleaned generated Coq artifacts and active `.tmp` scratch. The only remaining `.tmp` path is the environment-mounted `logs/.tmp`, which could not be removed because it is busy.

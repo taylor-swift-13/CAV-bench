@@ -1,0 +1,10 @@
+2026-07-15T16:28:27.421504Z ERROR codex_core::tools::router: error=apply_patch verification failed: Failed to find expected lines in /home/yangfp/CAV/2.0.4/CAV-bench/mid/humaneval/p062_derivative.c:
+        (1 < xs_size &&
+         ((__return.size == 0 &&
+           __return.data == 0) ||
+          (__return.size == xs_size - 1 &&
+           exists deriv,
+             DerivativeCoeffs(coeffs, deriv) &&
+             Zlength(deriv) == xs_size - 1 &&
+             FloatArray::full(__return.data, xs_size - 1, deriv))))
+{

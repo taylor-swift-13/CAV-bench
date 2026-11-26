@@ -1,0 +1,27 @@
+[codex-ark-5-deepseek] START p139_special_factorial ts=20260714_1815548712
+[verify] workspace=/home/yangfp/CAV/main/CAV-bench/output/verify_20260714_1815548712_p139_special_factorial
+[verify] input_c=/home/yangfp/CAV/main/CAV-bench/input/humaneval/p139_special_factorial.c
+[verify] function_name=p139_special_factorial
+[verify] input_v=/home/yangfp/CAV/main/CAV-bench/input/humaneval/p139_special_factorial.v
+[verify] annotated_c=/home/yangfp/CAV/main/CAV-bench/annotated/verify_20260714_1815548712_p139_special_factorial.c
+[verify] qcp_agent_c=/home/yangfp/CAV/main/CAV-bench/QualifiedCProgramming/QCP_examples/CAV/verify_20260714_1815548712_p139_special_factorial/verify_20260714_1815548712_p139_special_factorial.c
+[verify] agent=codex
+[verify] model=deepseek-v4-pro
+[verify] reasoning_effort=api
+[verify] reasoning_effort_supported=False
+[verify] claude_effort_supported=False
+[verify] agent_exec_start attempt=1 round_timeout_seconds=5399 total_budget_seconds=5400
+[verify] codex_reasoning_effort_mode=config value=api
+[verify] deps_spec_integrity=passed
+[verify] agent_exec_failed attempt=1 exit_code=1
+[verify] annotated_collection=collected QCP annotated C: /home/yangfp/CAV/main/CAV-bench/annotated/verify_20260714_1815548712_p139_special_factorial.c <- /home/yangfp/CAV/main/CAV-bench/QualifiedCProgramming/QCP_examples/CAV/verify_20260714_1815548712_p139_special_factorial/verify_20260714_1815548712_p139_special_factorial.c
+[verify] log_collection count=0
+[verify] artifact_collection count=4
+[verify] verify_incomplete attempt=1 final_result=missing_metrics:/home/yangfp/CAV/main/CAV-bench/output/verify_20260714_1815548712_p139_special_factorial/logs/metrics.md detail=leakage_audit_failed:/home/yangfp/CAV/main/CAV-bench/output/verify_20260714_1815548712_p139_special_factorial/logs/leakage_audit.json:categories=other_cav_workspace_access
+[verify] cleaned_compile_artifacts count=0
+[verify] stdout_jsonl=/home/yangfp/CAV/main/CAV-bench/output/verify_20260714_1815548712_p139_special_factorial/logs/agent_stdout_20260714_181554.jsonl
+[verify] stdout_timeline=/home/yangfp/CAV/main/CAV-bench/output/verify_20260714_1815548712_p139_special_factorial/logs/agent_stdout_20260714_181554.jsonl.timeline.tsv
+[verify] stderr_log=/home/yangfp/CAV/main/CAV-bench/output/verify_20260714_1815548712_p139_special_factorial/logs/agent_stderr_20260714_181554.log
+[verify] last_message=/home/yangfp/CAV/main/CAV-bench/output/verify_20260714_1815548712_p139_special_factorial/logs/agent_last_message_20260714_181554.txt
+/home/yangfp/CAV/main/CAV-bench/output/verify_20260714_1815548712_p139_special_factorial
+[codex-ark-5-deepseek] RUN_DONE p139_special_factorial rc=1 workspace=output/verify_20260714_1815548712_p139_special_factorial

@@ -1,0 +1,9 @@
+Wrote the required verdict files under [logs](../output/eval_20260716_194040e_p059_largest_prime_factor/logs):
+
+- [issues.md](../output/eval_20260716_194040e_p059_largest_prime_factor/logs/issues.md)
+- [metrics.md](../output/eval_20260716_194040e_p059_largest_prime_factor/logs/metrics.md)
+- [final_result.md](../output/eval_20260716_194040e_p059_largest_prime_factor/logs/final_result.md)
+
+Result is `Spec verdict: Buggy`, `Judge verdict: Fail`, `Final Result: Fail`. The deciding issue is that the contract in [p059_largest_prime_factor.c](../mid/humaneval/p059_largest_prime_factor.c:4) excludes prime inputs by requiring a proper factor, even though the implementation and the natural task meaning cover `n > 1` and return `n` itself for prime `n`.
+
+One input constraint note: the requested file `.agents/skills/annotation-filling/docs/predicate-first-annotation.md` does not exist in this workspace, so `metrics.md` records that and the fallback read from `.agents/skills/annotation-filling/docs/pure-proposition-predicates.md`.

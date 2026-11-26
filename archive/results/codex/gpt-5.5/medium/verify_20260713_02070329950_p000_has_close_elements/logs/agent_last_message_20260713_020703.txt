@@ -1,0 +1,14 @@
+Completed the active QCP mirror work.
+
+Symexec passed, and the dependency-ordered Coq sequence passed for:
+
+`deps -> goal -> proof_auto -> proof_manual -> goal_check`
+
+I also wrote:
+
+- `logs/issues.md`
+- `logs/metrics.md`
+
+and cleaned Coq byproducts from the active case directory. The manual proof file has no `Admitted`, `Abort`, or extra `Axiom`.
+
+Final Result: Success

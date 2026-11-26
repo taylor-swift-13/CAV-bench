@@ -35,6 +35,9 @@ Local Open Scope list_scope.
 
 (* Proof helpers moved from p103_rounded_avg.v so public contract files expose definitions only. *)
 
+Require Import gt_qcp210_compat.
+Ltac pre_process ::= gt_pre_process.
+
 Lemma repeat_Z_tail : forall {A: Type} (a: A) n,
   0 <= n ->
   repeat_Z a (n + 1) = repeat_Z a n ++ [a].

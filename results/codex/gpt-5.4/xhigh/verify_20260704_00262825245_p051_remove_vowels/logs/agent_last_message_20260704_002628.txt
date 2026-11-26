@@ -1,0 +1,5 @@
+已完成当前 case 的端到端验证。注释已在 [verify_20260704_00262825245_p051_remove_vowels.c](/home/yangfp/CAV/C/CAV-bench/QualifiedCProgramming/QCP_examples/CAV/verify_20260704_00262825245_p051_remove_vowels/verify_20260704_00262825245_p051_remove_vowels.c) 修正，manual VC 已在 [p051_remove_vowels_proof_manual.v](/home/yangfp/CAV/C/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260704_00262825245_p051_remove_vowels/p051_remove_vowels_proof_manual.v) 全部证明完成。symexec 已到文件尾，按依赖顺序的 exact Coq 检查链也已通过到 `p051_remove_vowels_goal_check.v`。
+
+我还清掉了 case-local `.aux` 和 `.tmp` 内容，并写入了 [issues.md](/home/yangfp/CAV/C/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260704_00262825245_p051_remove_vowels/logs/issues.md) 与 [metrics.md](/home/yangfp/CAV/C/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260704_00262825245_p051_remove_vowels/logs/metrics.md)。`logs/.tmp` 是 runner-owned 目录，保留未动。
+
+Final Result: Success

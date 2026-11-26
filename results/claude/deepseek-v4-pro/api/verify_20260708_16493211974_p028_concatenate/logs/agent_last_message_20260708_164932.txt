@@ -1,0 +1,18 @@
+All files are in place and the audit passed. Here's a summary:
+
+**p028_concatenate** — Verification Complete
+
+**What was done:**
+1. **Annotation filling**: Added loop invariants and assertions following the p113_odd_count pattern using `CharPtrArray2::missing_i`, `store_string`, and `CharArray::seg`/`undef_seg` predicates
+2. **Symexec**: Successfully generated all verification conditions
+3. **Compilation**: All files compile (deps → goal → proof_auto → proof_manual → goal_check)
+4. **Audit**: Full `run_audit.sh` passed with source integrity, symexec, and all coqc checks
+
+**Key challenges resolved:**
+- `strlen` precondition: Added `store_string` via `CharPtrArray2::missing_i` pattern
+- `memcpy` precondition: Added intermediate assertion to split `store_string` into `CharArray::full`
+- Local variable tracking: Used existential quantifiers (`exists c l0 l1, cur == c && len0 == l0 && len == l1`) in invariants
+- `out[k] = '\0'` write: Added post-loop assertion with proper `CharArray::undef_seg` splitting
+- Safety goal hypotheses: Added Require conditions to all inner assertions
+
+**Final Result: Success**

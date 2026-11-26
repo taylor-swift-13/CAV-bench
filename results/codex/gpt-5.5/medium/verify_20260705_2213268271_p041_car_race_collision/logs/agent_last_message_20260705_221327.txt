@@ -1,0 +1,17 @@
+Final Result: Success
+
+Completed the case in the active QCP mirror.
+
+Changed:
+- Added `p041_car_race_collision_lib.v` with the Z-level square spec bridge.
+- Updated the C annotation import to use that case-local lib while keeping the `Ensure problem_41_spec_z(n@pre, __return) && emp` contract intact.
+- Proved both manual witness obligations in `p041_car_race_collision_proof_manual.v`.
+- Wrote `logs/issues.md` and `logs/metrics.md`.
+
+Verified:
+- Symexec reaches end of `car_race_collision`.
+- `coqc` passes for case-local lib, staged dep, goal, proof_auto, proof_manual, and goal_check.
+- No `Admitted.` / extra `Axiom` in manual proof or case-local lib.
+- No forbidden lemma matches.
+
+Cleanup removed case `.tmp` and `.aux` artifacts. A sandbox-managed `logs/.tmp` mount stayed busy during tool execution; it is noted in `issues.md` and is not a QCP phase scratch artifact.

@@ -29,6 +29,9 @@ Local Open Scope list_scope.
 
 (* Proof helpers moved from p069_search.v so public contract files expose definitions only. *)
 
+Require Import gt_qcp210_compat.
+Ltac pre_process ::= gt_pre_process.
+
 Lemma search_outer_state_69_init : forall input,
   search_outer_state_69 input 0 [] [] (-1).
 Proof.
@@ -1093,7 +1096,7 @@ Qed.
 Lemma proof_of_p069_search_entail_wit_3_1 : p069_search_entail_wit_3_1.
 Proof.
   pre_process.
-  Left.
+  try Left.
   Exists cnts_l_2 vals_l_2.
   entailer!.
   unfold search_inner_to_outer_69.
@@ -1111,7 +1114,7 @@ Qed.
 Lemma proof_of_p069_search_entail_wit_3_2 : p069_search_entail_wit_3_2.
 Proof.
   pre_process.
-  Right.
+  try Right.
   Exists (replace_Znth j (Znth (j - 0) cnts_l_2 0 + 1) cnts_l_2) vals_l.
   replace (j - 0) with j in * by lia.
   entailer!.
@@ -1133,7 +1136,7 @@ Qed.
 Lemma proof_of_p069_search_entail_wit_3_3 : p069_search_entail_wit_3_3.
 Proof.
   pre_process.
-  Right.
+  try Right.
   Exists (replace_Znth j (Znth (j - 0) cnts_l_2 0 + 1) cnts_l_2) vals_l_2.
   replace (j - 0) with j in * by lia.
   entailer!.
@@ -1154,7 +1157,7 @@ Qed.
 Lemma proof_of_p069_search_entail_wit_3_4 : p069_search_entail_wit_3_4.
 Proof.
   pre_process.
-  Right.
+  try Right.
   Exists (replace_Znth j (Znth (j - 0) cnts_l_2 0 + 1) cnts_l_2) vals_l_2.
   replace (j - 0) with j in * by lia.
   entailer!.

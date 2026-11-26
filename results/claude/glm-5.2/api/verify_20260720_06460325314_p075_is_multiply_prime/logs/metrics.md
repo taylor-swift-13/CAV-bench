@@ -1,0 +1,31 @@
+# Verify Metrics
+
+- Stage: `verify`
+- Status: `Fail`
+- Attempts: `1`
+- Last agent exit code: `124`
+- Start time: `2026-07-20 06:46:03 +0800`
+- End time: `2026-07-20 08:16:11 +0800`
+- Wall-clock time (seconds): `5407.38`
+- Agent: `claude`
+- Model: `glm-5.2`
+- Reasoning effort: `api`
+- Input C: `/home/yangfp/CAV/2.0.4/CAV-bench/input/humaneval/p075_is_multiply_prime.c`
+- Input V: `/home/yangfp/CAV/2.0.4/CAV-bench/input/humaneval/p075_is_multiply_prime.v`
+- Annotated C snapshot: `/home/yangfp/CAV/2.0.4/CAV-bench/output/verify_20260720_06460325314_p075_is_multiply_prime/annotated/verify_20260720_06460325314_p075_is_multiply_prime.c`
+- Annotated C global cleanup: `deleted /home/yangfp/CAV/2.0.4/CAV-bench/annotated/verify_20260720_06460325314_p075_is_multiply_prime.c`
+- Prompt file: `/home/yangfp/CAV/2.0.4/CAV-bench/output/verify_20260720_06460325314_p075_is_multiply_prime/logs/agent_prompt_20260720_064603.txt`
+- Agent stdout: `/home/yangfp/CAV/2.0.4/CAV-bench/output/verify_20260720_06460325314_p075_is_multiply_prime/logs/agent_stdout_20260720_064603.jsonl`
+- Agent stdout timeline: `/home/yangfp/CAV/2.0.4/CAV-bench/output/verify_20260720_06460325314_p075_is_multiply_prime/logs/agent_stdout_20260720_064603.jsonl.timeline.tsv`
+- Agent stderr: `/home/yangfp/CAV/2.0.4/CAV-bench/output/verify_20260720_06460325314_p075_is_multiply_prime/logs/agent_stderr_20260720_064603.log`
+- Agent last message: `/home/yangfp/CAV/2.0.4/CAV-bench/output/verify_20260720_06460325314_p075_is_multiply_prime/logs/agent_last_message_20260720_064603.txt`
+- Agent CLI input_tokens: `3986399`
+- Agent CLI output_tokens: `48667`
+- Agent CLI total_tokens: `4035066`
+- Agent CLI claude_stream_input_tokens: `287`
+- Agent CLI claude_stream_output_tokens: `48667`
+- Agent CLI claude_stream_cache_creation_input_tokens: `0`
+- Agent CLI claude_stream_cache_read_input_tokens: `3986112`
+- Agent CLI claude_stream_assistant_events: `335`
+- Experience updates: none
+Final Result: Fail

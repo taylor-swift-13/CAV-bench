@@ -27,9 +27,9 @@ Verify 在 QCP C 程序上完成 annotation + proof + compile，不修改 functi
 - 输入：`input/<dataset>/<name>.c`、可选 `input/<dataset>/<name>.v`。
 - Workspace：`output/verify_<timestamp>_<name>/`，runner-owned artifact collection。
 - QCP C/header mirror：`QualifiedCProgramming/QCP_examples/CAV/<workspace>/`
-- QCP Coq mirror：`QualifiedCProgramming/SeparationLogic/examples/CAV/<workspace>/`
-- 原始 `.v` bare import deps：`QualifiedCProgramming/SeparationLogic/examples/CAV/<workspace>/deps/`
-- QCP mirror logs：`QualifiedCProgramming/SeparationLogic/examples/CAV/<workspace>/logs/`
+- QCP Coq mirror：`QualifiedCProgramming/Rocq/examples/CAV/<workspace>/`
+- 原始 `.v` bare import deps：`QualifiedCProgramming/Rocq/examples/CAV/<workspace>/deps/`
+- QCP mirror logs：`QualifiedCProgramming/Rocq/examples/CAV/<workspace>/logs/`
 
 规则：
 
@@ -37,7 +37,7 @@ Verify 在 QCP C 程序上完成 annotation + proof + compile，不修改 functi
 - 只写当前 workspace 对应的 QCP mirror C/header、Coq 目录中除 `deps/` 外的文件，以及 mirror logs 中的 `issues.md` / `metrics.md`。
 - 禁止修改 `output/`、repo-level `annotated/`、`input/`、原始 function contract、原始 C 实现、`scripts/`、repo-level `skills/`、QCP 源码或其它 workspace。
 - 禁止读取 `output/`、repo-level `annotated/`、`input/`、`scripts/`、自己的 `agent_stdout_*.jsonl`、`git log` / `git show`。除官方示例/教程目录和当前 workspace 外，禁止读取其它 QCP mirror workspace。
-- 禁止修改 `QualifiedCProgramming/SeparationLogic/examples/CAV/<workspace>/deps/` 中 staged 原始 `.v` 规格；若原始规格错误，只能走 `contract_program_mismatch_blocker`。
+- 禁止修改 `QualifiedCProgramming/Rocq/examples/CAV/<workspace>/deps/` 中 staged 原始 `.v` 规格；若原始规格错误，只能走 `contract_program_mismatch_blocker`。
 
 ## 2. 资料读取
 
@@ -50,13 +50,12 @@ Runner prompt 提供当前 case 的 QCP mirror 路径、QCP final-check 摘要�
   - CAV 历史同型 workspace 只能作为补充参考，不能替代上述官方示例源。
 - QCP skill 文档路径只作为可选参考，不要求启动时读取；annotation 语法、symexec 报错、proof tactic、final-check 细节不确定时，只读取一个最相关的小文件或章节：
   - orchestration：`QualifiedCProgramming/.agents/skills/verification-orchestrator/SKILL.md`
-  - annotation + symexec：`QualifiedCProgramming/.agents/skills/annotation-and-symbolic-execution/SKILL.md`
   - annotation filling：`QualifiedCProgramming/.agents/skills/annotation-filling/SKILL.md`
   - annotation checking：`QualifiedCProgramming/.agents/skills/annotation-checking/SKILL.md`
   - VC checking：`QualifiedCProgramming/.agents/skills/vc-checking/SKILL.md`
-  - VC proving：`QualifiedCProgramming/.agents/skills/vc-proving/SKILL.md`
+  - group proof：`QualifiedCProgramming/.agents/skills/group-worker-proving/SKILL.md`
   - final check：`QualifiedCProgramming/.agents/skills/final-check/SKILL.md`
-  - 常用细节文档：`QualifiedCProgramming/.agents/skills/annotation-filling/docs/annotation-rules.md`、`QualifiedCProgramming/.agents/skills/annotation-filling/docs/predicate-first-annotation.md`、`QualifiedCProgramming/.agents/skills/annotation-filling/docs/common-annotation-errors.md`、`QualifiedCProgramming/.agents/skills/vc-proving/docs/refinement-proof-tactics.md`、`QualifiedCProgramming/.agents/skills/vc-proving/docs/separation-logic-whole-proof-tactics.md`、`QualifiedCProgramming/.agents/skills/final-check/docs/coq-compilation.md`
+  - 常用细节文档：`QualifiedCProgramming/.agents/skills/annotation-filling/docs/annotation-guide.md`、`QualifiedCProgramming/.agents/skills/annotation-filling/docs/pure-proposition-predicates.md`、`QualifiedCProgramming/.agents/skills/annotation-filling/docs/array-string-guide.md`、`QualifiedCProgramming/.agents/skills/group-worker-proving/docs/refinement-proof-tactics.md`、`QualifiedCProgramming/.agents/skills/group-worker-proving/docs/separation-logic-whole-proof-tactics.md`、`QualifiedCProgramming/.agents/skills/final-check/docs/final-check-guide.md`
 - 示例检索必须围绕当前失败点和题型关键词；实际读取的示例路径要记录到 `logs/issues.md` 或 `logs/metrics.md`。
 - 按 runner prompt 给出的 QCP 阶段摘要推进 annotation、symexec、proof、final-check。
 - 以 runner prompt 给出的命令和 QCP final-check 顺序作为端到端编排入口。
@@ -111,8 +110,9 @@ linux-binary/symexec \
 从 `QualifiedCProgramming/` 根目录按依赖顺序编译 Coq，不并行跳步：
 
 ```bash
-cd SeparationLogic && coqc \
+cd Rocq && coqc \
   -Q examples/CAV/<workspace>/deps "" \
+  -R flocq/src Flocq \
   -R SeparationLogic SimpleC.SL \
   -R unifysl Logic \
   -R sets SetsClass \
@@ -133,10 +133,10 @@ cd SeparationLogic && coqc \
   -Q algorithms Algorithms \
   examples/CAV/<workspace>/deps/<dep>.v
 
-cd SeparationLogic && coqc <same load-path args> examples/CAV/<workspace>/<name>_goal.v
-cd SeparationLogic && coqc <same load-path args> examples/CAV/<workspace>/<name>_proof_auto.v
-cd SeparationLogic && coqc <same load-path args> examples/CAV/<workspace>/<name>_proof_manual.v
-cd SeparationLogic && coqc <same load-path args> examples/CAV/<workspace>/<name>_goal_check.v
+cd Rocq && coqc <same load-path args> examples/CAV/<workspace>/<name>_goal.v
+cd Rocq && coqc <same load-path args> examples/CAV/<workspace>/<name>_proof_auto.v
+cd Rocq && coqc <same load-path args> examples/CAV/<workspace>/<name>_proof_manual.v
+cd Rocq && coqc <same load-path args> examples/CAV/<workspace>/<name>_goal_check.v
 ```
 
 若有多个原始 bare-import deps，先把每个 `examples/CAV/<workspace>/deps/<dep>.v` 按 runner 给出的 dependency closure 顺序全部编译完，再编译四个 target `.v`。只修改 `proof_manual.v` 后，可以从 `proof_manual.v` 重新编译到 `goal_check.v`；annotation 改动后必须重新运行 symexec 并重新走完整编译顺序。
@@ -148,8 +148,8 @@ cd SeparationLogic && coqc <same load-path args> examples/CAV/<workspace>/<name>
 - 保持原始 executable C 和 function contract 不变；annotation 后 symexec 成功；按依赖顺序编译 original deps、goal、proof_auto、proof_manual、goal_check；`proof_manual.v` 的每个手工义务都由真实证明完成；全程遵守当前 case 的读写边界。
 
 1. annotated C 和公共头位于 `QualifiedCProgramming/QCP_examples/CAV/<workspace>/`。
-2. target Coq 文件位于 `QualifiedCProgramming/SeparationLogic/examples/CAV/<workspace>/`。
-3. 原始 `.v` bare-import 依赖闭包位于 `QualifiedCProgramming/SeparationLogic/examples/CAV/<workspace>/deps/`。
+2. target Coq 文件位于 `QualifiedCProgramming/Rocq/examples/CAV/<workspace>/`。
+3. 原始 `.v` bare-import 依赖闭包位于 `QualifiedCProgramming/Rocq/examples/CAV/<workspace>/deps/`。
 4. symexec 使用 `--coq-logic-path=SimpleC.EE.CAV.<workspace>`。
 5. QCP final-check 编译顺序是：
    `original deps -> goal -> proof_auto -> proof_manual -> goal_check`。
@@ -182,3 +182,5 @@ cd SeparationLogic && coqc <same load-path args> examples/CAV/<workspace>/<name>
 
 - proof-only 模式下只补 `proof_manual.v` 和运行 proof/final-check 相关检查。
 - 若 proof-only 暴露 annotation 缺口，回到 annotation/symexec 工作循环。
+
+The unified repository preserves historical answers and traces in `archive/` and `archieve/`. Agents must not read either directory; they are not tutorial/reference examples permitted for the current task.

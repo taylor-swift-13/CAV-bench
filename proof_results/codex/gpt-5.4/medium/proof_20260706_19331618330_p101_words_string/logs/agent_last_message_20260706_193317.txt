@@ -1,0 +1,10 @@
+I ran the required symexec exactly once from `QualifiedCProgramming`, and it generated:
+
+- [p101_words_string_goal.v](/home/yangfp/CAV/DLC/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/proof_20260706_19331618330_p101_words_string/p101_words_string_goal.v)
+- [p101_words_string_proof_auto.v](/home/yangfp/CAV/DLC/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/proof_20260706_19331618330_p101_words_string/p101_words_string_proof_auto.v)
+- [p101_words_string_proof_manual.v](/home/yangfp/CAV/DLC/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/proof_20260706_19331618330_p101_words_string/p101_words_string_proof_manual.v)
+- [p101_words_string_goal_check.v](/home/yangfp/CAV/DLC/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/proof_20260706_19331618330_p101_words_string/p101_words_string_goal_check.v)
+
+I also verified that `deps/p101_words_string.v`, `goal.v`, and `proof_auto.v` can be compiled in sequence in the current session once the generated artifacts are present.
+
+I did not finish the manual proof stage. The remaining obligations in [p101_words_string_proof_manual.v](/home/yangfp/CAV/DLC/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/proof_20260706_19331618330_p101_words_string/p101_words_string_proof_manual.v) are real separation-logic witnesses, not a contract/program mismatch blocker, so I cannot honestly end with `Final Result: Fail`. I also cannot end with `Final Result: Success` because final-check has not succeeded.

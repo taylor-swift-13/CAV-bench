@@ -1,0 +1,5 @@
+Updated [p150_x_or_y_proof_manual.v](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/proof_20260625_14583225526_p150_x_or_y/p150_x_or_y_proof_manual.v) to discharge all 7 manual witnesses. I ran `symexec` exactly once, then completed the post-proof compile chain successfully in sequence: `deps -> goal -> proof_auto -> proof_manual -> goal_check`.
+
+I also wrote [issues.md](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/proof_20260625_14583225526_p150_x_or_y/logs/issues.md) and [metrics.md](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/proof_20260625_14583225526_p150_x_or_y/logs/metrics.md), and cleaned the case-local `.aux` files plus the stray `.tmp/p150_backup` files. One note is recorded in `issues.md`: the prompt’s `cd SeparationLogic && coqc ...` form hit a logical-path lookup quirk, while the equivalent root-invoked `coqc` commands passed.
+
+Final Result: Success

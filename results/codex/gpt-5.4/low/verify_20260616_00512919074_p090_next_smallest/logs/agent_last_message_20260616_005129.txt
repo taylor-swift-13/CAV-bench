@@ -1,0 +1,16 @@
+当前没完成。
+
+我已经把 case 推到这一步：
+`sort_int_array` 调用前置条件已补齐，`symexec` 现在能完整跑到文件尾并重新生成 `goal/proof_auto/goal_check`。
+当前失败点已经从 annotation/symexec 前移到 manual VC，主要在 [p090_next_smallest_proof_manual.v](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260616_00512919074_p090_next_smallest/p090_next_smallest_proof_manual.v) 的 witness proofs 还没收束。
+
+我改动了：
+[verify_20260616_00512919074_p090_next_smallest.c](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260616_00512919074_p090_next_smallest/verify_20260616_00512919074_p090_next_smallest.c)
+[p090_next_smallest_proof_manual.v](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260616_00512919074_p090_next_smallest/p090_next_smallest_proof_manual.v)
+
+现状是：
+`bash SeparationLogic/examples/CAV/verify_20260616_00512919074_p090_next_smallest/run_audit.sh`
+会在 `coqc ... p090_next_smallest_proof_manual.v` 失败，不再是 symexec 失败。
+最新卡点是 `proof_of_p090_next_smallest_entail_wit_2` 这类 manual proof 的 proof script 和当前 regenerated goal 还没完全对齐。
+
+我没有写 `Final Result: Success`，因为审计还没过。

@@ -1,0 +1,13 @@
+Proof stage is blocked before any manual VC work.
+
+I ran the required symexec exactly once, which generated:
+[goal](/home/yangfp/CAV/DLC/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/proof_20260706_20131616040_p112_reverse_delete/p112_reverse_delete_goal.v),
+[proof_auto](/home/yangfp/CAV/DLC/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/proof_20260706_20131616040_p112_reverse_delete/p112_reverse_delete_proof_auto.v),
+[proof_manual](/home/yangfp/CAV/DLC/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/proof_20260706_20131616040_p112_reverse_delete/p112_reverse_delete_proof_manual.v),
+and [goal_check](/home/yangfp/CAV/DLC/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/proof_20260706_20131616040_p112_reverse_delete/p112_reverse_delete_goal_check.v).
+
+The compile gate then failed immediately because the generated files import `coins_112`, but there is no `coins_112.v` or compiled `coins_112` artifact anywhere in the workspace. The first hard failure is:
+`p112_reverse_delete_goal.v:20: Require Import coins_112.`
+`Error: Cannot find a physical path bound to logical path coins_112.`
+
+I did not edit the staged C, contracts, deps, or generated goal/proof_auto/goal_check files. I recorded the blocker in [issues.md](/home/yangfp/CAV/DLC/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/proof_20260706_20131616040_p112_reverse_delete/logs/issues.md) and [metrics.md](/home/yangfp/CAV/DLC/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/proof_20260706_20131616040_p112_reverse_delete/logs/metrics.md). To continue, the missing staged Coq module `coins_112` must be supplied in the case load path.

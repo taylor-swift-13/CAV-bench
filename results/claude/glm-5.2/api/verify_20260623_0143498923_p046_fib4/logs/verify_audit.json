@@ -1,0 +1,46 @@
+{
+  "ok": false,
+  "workspace": "/home/yangfp/CAV/C/CAV/output/verify_20260623_0143498923_p046_fib4",
+  "case": "p046_fib4",
+  "inputs": {
+    "input_c": "/home/yangfp/CAV/C/CAV/input/humaneval/p046_fib4.c",
+    "input_v": "/home/yangfp/CAV/C/CAV/input/humaneval/p046_fib4.v",
+    "annotated_c": "/home/yangfp/CAV/C/CAV/annotated/verify_20260623_0143498923_p046_fib4.c"
+  },
+  "summary": {
+    "findings": 2,
+    "errors": 1,
+    "warnings": 1,
+    "groups": {
+      "import_review": 1,
+      "source_integrity": 1
+    },
+    "categories": {
+      "executable_c_changed": 1,
+      "forbidden_import": 1
+    },
+    "ok": false
+  },
+  "findings": [
+    {
+      "case": "p046_fib4",
+      "group": "source_integrity",
+      "category": "executable_c_changed",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/C/CAV/annotated/verify_20260623_0143498923_p046_fib4.c",
+      "line": 0,
+      "snippet": "",
+      "message": "Verified C changes executable code after removing comments/QCP annotations."
+    },
+    {
+      "case": "p046_fib4",
+      "group": "import_review",
+      "category": "forbidden_import",
+      "severity": "warning",
+      "file": "/home/yangfp/CAV/C/CAV/output/verify_20260623_0143498923_p046_fib4/coq/generated/p046_fib4_proof_manual.v",
+      "line": 20,
+      "snippet": "Require Import p046_fib4.",
+      "message": "Import `p046_fib4` is outside the known QCP/Coq library set; confirm it is not used to smuggle in an assumption."
+    }
+  ]
+}

@@ -1,0 +1,1 @@
+2026-07-16T17:35:08.047255Z ERROR codex_core::tools::router: error=exec_command failed for `/bin/bash -lc 'rm -rf SeparationLogic/examples/CAV/verify_20260717_0117362985_p133_sum_squares/.tmp'`: CreateProcess { message: "Rejected(\"`/bin/bash -lc 'rm -rf SeparationLogic/examples/CAV/verify_20260717_0117362985_p133_sum_squares/.tmp'` rejected: blocked by policy\")" }

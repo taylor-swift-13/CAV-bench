@@ -1,0 +1,4 @@
+[codex-54-mini-medium] START p092_any_int ts=20260718_03545525968
+[codex-54-mini-medium] RUN_DONE p092_any_int rc=1 workspace=output/verify_20260718_03545525968_p092_any_int
+[codex-54-mini-medium] COPIED p092_any_int -> /home/yangfp/CAV/2.0.4/CAV-bench/results/codex/gpt-5.4-mini/medium/verify_20260718_03545525968_p092_any_int
+[codex-54-mini-medium] DONE p092_any_int rc=1 workspace=output/verify_20260718_03545525968_p092_any_int

@@ -1,0 +1,15 @@
+Final Result: Success
+
+Implemented and verified the case in the active QCP mirror.
+
+Changed:
+- Added the checked loop invariant in `verify_20260620_1016032261_p078_hex_key.c`.
+- Filled `p078_hex_key_proof_manual.v` with 15 real witness proofs.
+- Wrote `logs/issues.md` and `logs/metrics.md`.
+
+Verified:
+- Symexec passed.
+- Coq compile passed in order: deps, goal, proof_auto, proof_manual, goal_check.
+- Manual proof audit passed: no `Admitted`, no extra `Axiom`, no forbidden top-level definitions.
+
+Note: `logs/.tmp` still has live sandbox mount points that were busy and could not be removed from inside this process; active Coq scratch and `.aux` artifacts were cleaned.

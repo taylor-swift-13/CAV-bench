@@ -1,0 +1,5 @@
+Completed the proof stage in [p132_is_nested_proof_manual.v](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/proof_20260626_05521231115_p132_is_nested/p132_is_nested_proof_manual.v). I ran `symexec` exactly once, filled all 12 manual witness proofs with real proofs, and verified the case through `goal_check` compilation.
+
+I also wrote [issues.md](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/proof_20260626_05521231115_p132_is_nested/logs/issues.md) and [metrics.md](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/proof_20260626_05521231115_p132_is_nested/logs/metrics.md). The only caveat is environmental: the repo has unrelated compiled `string_bridge.vo` artifacts in other workspaces, so I had to verify with a minimal loadpath restricted to the active case plus `QCP_demos_LLM`; the proof artifacts themselves are unchanged and `p132_is_nested_goal_check.v` compiled successfully.
+
+Final Result: Success

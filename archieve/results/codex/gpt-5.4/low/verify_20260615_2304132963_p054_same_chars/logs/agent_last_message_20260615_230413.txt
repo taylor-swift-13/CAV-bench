@@ -1,0 +1,5 @@
+Updated [verify_20260615_2304132963_p054_same_chars.c](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260615_2304132963_p054_same_chars/verify_20260615_2304132963_p054_same_chars.c) to make `symexec` close: added `where` instantiations for `strlen`/`strchr`, and strengthened the local `Assert`/`Inv Assert` blocks to preserve `ascii_range`, `no_zero`, and the prefix relation through both loops. I also added a case-local `.tmp` `coqc` overlay wrapper to isolate this case from unrelated workspace loadpath collisions during the audit compile chain.
+
+`bash SeparationLogic/examples/CAV/verify_20260615_2304132963_p054_same_chars/run_audit.sh` now returns `0`. I wrote the required logs to [issues.md](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260615_2304132963_p054_same_chars/logs/issues.md) and [metrics.md](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260615_2304132963_p054_same_chars/logs/metrics.md).
+
+Final Result: Success

@@ -1,0 +1,19 @@
+Implemented and verified the case end to end.
+
+Updated:
+- [annotated C](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260627_16581023225_p100_make_a_pile/verify_20260627_16581023225_p100_make_a_pile.c)
+- [manual proofs](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260627_16581023225_p100_make_a_pile/p100_make_a_pile_proof_manual.v)
+- [issues.md](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260627_16581023225_p100_make_a_pile/logs/issues.md)
+- [metrics.md](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260627_16581023225_p100_make_a_pile/logs/metrics.md)
+
+Final checks passed:
+- `symexec`
+- dependency `coqc`
+- `p100_make_a_pile_goal.v`
+- `p100_make_a_pile_proof_auto.v`
+- `p100_make_a_pile_proof_manual.v`
+- `p100_make_a_pile_goal_check.v`
+- no `Admitted` / extra `Axiom` in manual proof
+- active Coq `.tmp` scratch and `.aux` cleanup completed
+
+Final Result: Success

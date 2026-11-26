@@ -1,0 +1,9 @@
+Wrote the eval outputs to:
+
+- `../output/eval_20260706_195121e_p013_greatest_common_divisor/logs/issues.md`
+- `../output/eval_20260706_195121e_p013_greatest_common_divisor/logs/metrics.md`
+- `../output/eval_20260706_195121e_p013_greatest_common_divisor/logs/final_result.md`
+
+Verdict is `Spec verdict: Buggy`, `Judge verdict: Fail`, `Final Result: Fail`.
+
+The decisive issue is that `../mid/humaneval/p013_greatest_common_divisor.c` uses external Coq symbol `Zgcd` to state the full functional postcondition, but no visible companion definition file `../mid/humaneval/p013_greatest_common_divisor.v` is present. Under the QCP spec-quality rules, that makes the postcondition semantically inadequate, so `Postcondition strength`, `Soundness`, and `Completeness` fail.

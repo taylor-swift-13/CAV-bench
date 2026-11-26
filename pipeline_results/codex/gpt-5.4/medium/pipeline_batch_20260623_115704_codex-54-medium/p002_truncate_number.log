@@ -1,0 +1,74 @@
+[codex-54-medium] START p002_truncate_number dataset=humaneval
+[codex-54-medium] $ python3 scripts/run_pipeline.py raw/humaneval/p002_truncate_number.md --function-name p002_truncate_number --dataset humaneval --agent codex --model gpt-5.4 --reasoning-effort medium
+[pipeline] target=/home/yangfp/CAV/C/CAV/raw/humaneval/p002_truncate_number.md name=p002_truncate_number raw=True dir=/home/yangfp/CAV/C/CAV/output/pipeline_20260623_115704_p002_truncate_number
+[pipeline] generated_input_dataset=humaneval input_c=/home/yangfp/CAV/C/CAV/mid/humaneval/p002_truncate_number.c
+[pipeline] $ /usr/bin/python3 /home/yangfp/CAV/C/CAV/scripts/run_contract.py /home/yangfp/CAV/C/CAV/raw/humaneval/p002_truncate_number.md --function-name p002_truncate_number --timestamp 20260623_115704c --workspace-name p002_truncate_number --timeout-seconds 1800 --dataset humaneval --keep-mid-output --agent codex --model gpt-5.4 --reasoning-effort medium
+[contract] workspace=/home/yangfp/CAV/C/CAV/output/contract_20260623_115704c_p002_truncate_number
+[contract] input_md=/home/yangfp/CAV/C/CAV/raw/humaneval/p002_truncate_number.md
+[contract] function_name=p002_truncate_number
+[contract] target_c=/home/yangfp/CAV/C/CAV/mid/humaneval/p002_truncate_number.c
+[contract] target_v=/home/yangfp/CAV/C/CAV/mid/humaneval/p002_truncate_number.v
+[contract] agent=codex
+[contract] model=gpt-5.4
+[contract] reasoning_effort=medium
+[contract] reasoning_effort_supported=False
+[contract] claude_effort_supported=False
+[contract] agent_exec_start attempt=1 round_timeout_seconds=1799 total_budget_seconds=1800
+[contract] wellformed=ill_formed symexec_exit=1 detail=symexec did not start: [1;31mfatal error: [0mCannot unify types Z and fp32 in /tmp/wf_1sg7m0u0/p002_truncate_number.c:13:1 Start to symbolic execution on program : /tmp/wf_1sg7m0u0/p002_truncate_number.c Start to parse strategies file int_array File Path: /home/yangfp/CAV/C/CAV/QualifiedCProgramming/QCP_examples/QCP_dem
+[contract] contract_incomplete_retrying attempt=1 detail=symexec did not start: [1;31mfatal error: [0mCannot unify types Z and fp32 in /tmp/wf_1sg7m0u0/p002_truncate_number.c:13:1 Start to symbolic execution on program : /tmp/wf_1sg7m0u0/p002_truncate_number.c Start to parse strategies file int_array File Path: /home/yangfp/CAV/C/CAV/QualifiedCProgramming/QCP_examples/QCP_dem
+[contract] agent_exec_start attempt=2 round_timeout_seconds=1344 total_budget_seconds=1800
+[contract] wellformed=ill_formed symexec_exit=1 detail=symexec did not start: [1;31mfatal error: [0mCannot unify types Z and fp32 in /tmp/wf_x2ksr8cp/p002_truncate_number.c:13:1 Start to symbolic execution on program : /tmp/wf_x2ksr8cp/p002_truncate_number.c Start to parse strategies file int_array File Path: /home/yangfp/CAV/C/CAV/QualifiedCProgramming/QCP_examples/QCP_dem
+[contract] contract_incomplete_retrying attempt=2 detail=symexec did not start: [1;31mfatal error: [0mCannot unify types Z and fp32 in /tmp/wf_x2ksr8cp/p002_truncate_number.c:13:1 Start to symbolic execution on program : /tmp/wf_x2ksr8cp/p002_truncate_number.c Start to parse strategies file int_array File Path: /home/yangfp/CAV/C/CAV/QualifiedCProgramming/QCP_examples/QCP_dem
+[contract] agent_exec_start attempt=3 round_timeout_seconds=946 total_budget_seconds=1800
+[contract] wellformed=well_formed symexec_exit=0 detail=symbolic execution started; spec parses
+[contract] agent_exec_completed attempt=3 exit_code=0
+[contract] agent_exec_completed exit_code=0 attempts=3
+[contract] stdout_jsonl=/home/yangfp/CAV/C/CAV/output/contract_20260623_115704c_p002_truncate_number/logs/agent_stdout_20260623_121118.jsonl
+[contract] stderr_log=/home/yangfp/CAV/C/CAV/output/contract_20260623_115704c_p002_truncate_number/logs/agent_stderr_20260623_121118.log
+[contract] last_message=/home/yangfp/CAV/C/CAV/output/contract_20260623_115704c_p002_truncate_number/logs/agent_last_message_20260623_121118.txt
+/home/yangfp/CAV/C/CAV/output/contract_20260623_115704c_p002_truncate_number
+[pipeline] $ /usr/bin/python3 /home/yangfp/CAV/C/CAV/scripts/run_eval.py /home/yangfp/CAV/C/CAV/mid/humaneval/p002_truncate_number.c --function-name p002_truncate_number --timestamp 20260623_115704e --workspace-name p002_truncate_number --timeout-seconds 1800 --agent codex --model gpt-5.4 --reasoning-effort medium
+[eval] workspace=/home/yangfp/CAV/C/CAV/output/eval_20260623_115704e_p002_truncate_number
+[eval] function_name=p002_truncate_number agent=codex model=gpt-5.4
+[eval] reasoning_effort_supported=False
+[eval] claude_effort_supported=False
+[eval] agent_round=1 remaining=1799
+[eval] gate_pass spec:Correct|judge:Pass|evaluation_json_not_required
+[eval] status=Success verdict=Correct judge=Pass rounds=1 compute_evaluated=0
+/home/yangfp/CAV/C/CAV/output/eval_20260623_115704e_p002_truncate_number
+[pipeline] eval gate rc=0 spec=Correct judge=Pass runner_success=True
+[pipeline] $ /usr/bin/python3 /home/yangfp/CAV/C/CAV/scripts/run_verify.py /home/yangfp/CAV/C/CAV/mid/humaneval/p002_truncate_number.c --function-name p002_truncate_number --timestamp 20260623_115704v --workspace-name p002_truncate_number --timeout-seconds 7200 --agent codex --model gpt-5.4 --reasoning-effort medium
+[verify] workspace=/home/yangfp/CAV/C/CAV/output/verify_20260623_115704v_p002_truncate_number
+[verify] input_c=/home/yangfp/CAV/C/CAV/mid/humaneval/p002_truncate_number.c
+[verify] function_name=p002_truncate_number
+[verify] input_v=/home/yangfp/CAV/C/CAV/mid/humaneval/p002_truncate_number.v
+[verify] annotated_c=/home/yangfp/CAV/C/CAV/annotated/verify_20260623_115704v_p002_truncate_number.c
+[verify] qcp_agent_c=/home/yangfp/CAV/C/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260623_115704v_p002_truncate_number/verify_20260623_115704v_p002_truncate_number.c
+[verify] agent=codex
+[verify] model=gpt-5.4
+[verify] reasoning_effort=medium
+[verify] reasoning_effort_supported=False
+[verify] claude_effort_supported=False
+[verify] agent_exec_start attempt=1 round_timeout_seconds=7199 total_budget_seconds=7200
+[verify] codex_reasoning_effort_mode=config value=medium
+[verify] deps_spec_integrity=passed
+[verify] agent_exec_completed attempt=1 exit_code=0
+[verify] annotated_collection=collected QCP annotated C: /home/yangfp/CAV/C/CAV/annotated/verify_20260623_115704v_p002_truncate_number.c <- /home/yangfp/CAV/C/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260623_115704v_p002_truncate_number/verify_20260623_115704v_p002_truncate_number.c
+[verify] log_collection count=2
+[verify] artifact_collection count=4
+[verify] verify_incomplete attempt=1 final_result=metrics_missing_final_result detail=verify_audit_failed:/home/yangfp/CAV/C/CAV/output/verify_20260623_115704v_p002_truncate_number/logs/verify_audit.json:categories=forbidden_import,proof_stub
+[verify] cleaned_compile_artifacts count=0
+[verify] stdout_jsonl=/home/yangfp/CAV/C/CAV/output/verify_20260623_115704v_p002_truncate_number/logs/agent_stdout_20260623_122416.jsonl
+[verify] stdout_timeline=/home/yangfp/CAV/C/CAV/output/verify_20260623_115704v_p002_truncate_number/logs/agent_stdout_20260623_122416.jsonl.timeline.tsv
+[verify] stderr_log=/home/yangfp/CAV/C/CAV/output/verify_20260623_115704v_p002_truncate_number/logs/agent_stderr_20260623_122416.log
+[verify] last_message=/home/yangfp/CAV/C/CAV/output/verify_20260623_115704v_p002_truncate_number/logs/agent_last_message_20260623_122416.txt
+/home/yangfp/CAV/C/CAV/output/verify_20260623_115704v_p002_truncate_number
+[pipeline] verify audit_check=failed exit=1
+[pipeline] cost_summary=/home/yangfp/CAV/C/CAV/output/pipeline_20260623_115704_p002_truncate_number/cost_summary.md
+[pipeline] status=audit_check_failed workspaces=3 summary=/home/yangfp/CAV/C/CAV/output/pipeline_20260623_115704_p002_truncate_number/pipeline_summary.json
+archived /home/yangfp/CAV/C/CAV/output/pipeline_20260623_115704_p002_truncate_number -> /home/yangfp/CAV/C/CAV/pipeline_results/codex/gpt-5.4/medium/pipeline_20260623_115704_p002_truncate_number
+archived /home/yangfp/CAV/C/CAV/output/contract_20260623_115704c_p002_truncate_number -> /home/yangfp/CAV/C/CAV/pipeline_results/codex/gpt-5.4/medium/contract_20260623_115704c_p002_truncate_number
+archived /home/yangfp/CAV/C/CAV/output/eval_20260623_115704e_p002_truncate_number -> /home/yangfp/CAV/C/CAV/pipeline_results/codex/gpt-5.4/medium/eval_20260623_115704e_p002_truncate_number
+archived /home/yangfp/CAV/C/CAV/output/verify_20260623_115704v_p002_truncate_number -> /home/yangfp/CAV/C/CAV/pipeline_results/codex/gpt-5.4/medium/verify_20260623_115704v_p002_truncate_number
+[codex-54-medium] ARCHIVED p002_truncate_number -> /home/yangfp/CAV/C/CAV/pipeline_results/codex/gpt-5.4/medium
+[codex-54-medium] PIPELINE_FAILED p002_truncate_number rc=1 (artifacts archived)

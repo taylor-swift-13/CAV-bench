@@ -1,0 +1,44 @@
+[
+  {
+    "content": "Run symexec to generate goal/proof_auto/proof_manual/goal_check files",
+    "id": "1",
+    "priority": "high",
+    "status": "completed"
+  },
+  {
+    "content": "Analyze generated proof_manual.v obligations",
+    "id": "2",
+    "priority": "high",
+    "status": "completed"
+  },
+  {
+    "content": "Add Inv Assert to C (done) and re-run symexec (done)",
+    "id": "3",
+    "priority": "high",
+    "status": "completed"
+  },
+  {
+    "content": "Compile deps + goal + proof_auto (done)",
+    "id": "4",
+    "priority": "high",
+    "status": "completed"
+  },
+  {
+    "content": "Fill in proof_manual.v with real proofs (6 VCs)",
+    "id": "5",
+    "priority": "high",
+    "status": "in_progress"
+  },
+  {
+    "content": "Compile proof_manual + goal_check (final-check)",
+    "id": "6",
+    "priority": "high",
+    "status": "pending"
+  },
+  {
+    "content": "Write logs/issues.md and logs/metrics.md",
+    "id": "7",
+    "priority": "medium",
+    "status": "pending"
+  }
+]

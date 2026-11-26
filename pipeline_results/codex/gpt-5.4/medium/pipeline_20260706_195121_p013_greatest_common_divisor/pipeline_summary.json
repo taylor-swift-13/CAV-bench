@@ -1,0 +1,11 @@
+{
+  "status": "eval_gate_failed",
+  "name": "p013_greatest_common_divisor",
+  "workspaces": [
+    "/home/yangfp/CAV/DLC/CAV-bench/pipeline_results/codex/gpt-5.4/medium/contract_20260706_195121c_p013_greatest_common_divisor",
+    "/home/yangfp/CAV/DLC/CAV-bench/pipeline_results/codex/gpt-5.4/medium/eval_20260706_195121e_p013_greatest_common_divisor"
+  ],
+  "generated_input": "/home/yangfp/CAV/DLC/CAV-bench/mid/humaneval/p013_greatest_common_divisor.c",
+  "generated_input_dir": "/home/yangfp/CAV/DLC/CAV-bench/mid/humaneval",
+  "generated_input_cleanup": "deleted /home/yangfp/CAV/DLC/CAV-bench/mid/humaneval/p013_greatest_common_divisor.c"
+}

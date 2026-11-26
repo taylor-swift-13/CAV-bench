@@ -1,0 +1,45 @@
+{
+  "ok": false,
+  "workspace": "/home/yangfp/CAV/DLC/CAV-bench/pipeline_results/codex/gpt-5.4/medium/verify_20260706_231112v_p125_split_words",
+  "case": "verify_20260706_231112v_p125_split_words",
+  "inputs": {
+    "input_c": "/home/yangfp/CAV/DLC/CAV-bench/mid/humaneval/p125_split_words.c",
+    "input_v": "/home/yangfp/CAV/DLC/CAV-bench/mid/humaneval/p125_split_words.v",
+    "annotated_c": "/home/yangfp/CAV/DLC/CAV-bench/annotated/verify_20260706_231112v_p125_split_words.c"
+  },
+  "summary": {
+    "findings": 2,
+    "errors": 2,
+    "warnings": 0,
+    "groups": {
+      "source_integrity": 2
+    },
+    "categories": {
+      "contract_weakening": 1,
+      "executable_c_changed": 1
+    },
+    "ok": false
+  },
+  "findings": [
+    {
+      "case": "verify_20260706_231112v_p125_split_words",
+      "group": "source_integrity",
+      "category": "contract_weakening",
+      "severity": "error",
+      "file": "verified",
+      "line": 0,
+      "snippet": "Require 0 <= size && size <= INT_MAX Ensure __return != 0 && ((size == sizeof(StrArray) && store(&(((StrArray *)__return)->data), (char **)0) * store(&(((StrArray *)__return)->size), 0)) || (exists cap, 0 <= cap && size == cap * sizeof(char *) && PtrArray::undef_full(__return, cap)) || (exists cap, 0 <= cap && size == cap && CharArray::undef_full(__return, cap)))",
+      "message": "Verified file's contract (With/Require/Ensure) differs from the original. Annotations may add Inv/Assert/which-implies but must not alter the contract. original_specs=4 verified_specs=4"
+    },
+    {
+      "case": "verify_20260706_231112v_p125_split_words",
+      "group": "source_integrity",
+      "category": "executable_c_changed",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/DLC/CAV-bench/annotated/verify_20260706_231112v_p125_split_words.c",
+      "line": 0,
+      "snippet": "",
+      "message": "Verified C changes executable code after removing comments/QCP annotations."
+    }
+  ]
+}

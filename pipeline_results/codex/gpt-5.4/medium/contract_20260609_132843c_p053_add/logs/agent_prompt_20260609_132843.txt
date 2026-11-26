@@ -1,0 +1,8 @@
+Follow this skill as the complete workflow: /home/yangfp/CAV/C/CAV/skills/contract/SKILL.md
+
+Inputs:
+- Raw markdown: `/home/yangfp/CAV/C/CAV/raw/humaneval/p053_add.md`
+- Target function: `p053_add`
+- Workspace: `/home/yangfp/CAV/C/CAV/output/contract_20260609_132843c_p053_add`
+- Output C: `/home/yangfp/CAV/C/CAV/mid/humaneval/p053_add.c`
+- Optional output V: `/home/yangfp/CAV/C/CAV/mid/humaneval/p053_add.v`

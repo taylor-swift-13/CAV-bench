@@ -1,0 +1,7 @@
+Updated [p062_derivative.c](/home/yangfp/CAV/2.0.4/CAV-bench/mid/humaneval/p062_derivative.c:1) to restore `/*@ Extern Coq (R : Type) */`, which addresses the exact attempt-2 wellformed failure: `Undefined identifier 'R'`. The contract still uses bare QCP includes, contains only function-level `Require`/`Ensure`, and keeps the companion definitions in [p062_derivative.v](/home/yangfp/CAV/2.0.4/CAV-bench/mid/humaneval/p062_derivative.v:1). I also updated [issues.md](/home/yangfp/CAV/2.0.4/CAV-bench/pipeline_results/codex/gpt-5.4/medium/contract_20260716_132228c_p062_derivative/logs/issues.md:1) and [metrics.md](/home/yangfp/CAV/2.0.4/CAV-bench/pipeline_results/codex/gpt-5.4/medium/contract_20260716_132228c_p062_derivative/logs/metrics.md:1) to reflect the third-attempt fix.
+
+Verification I could run:
+- `coqc ../mid/humaneval/p062_derivative.v`: passed
+- `cc -fsyntax-only -I QCP_examples/QCP_demos_LLM ../mid/humaneval/p062_derivative.c`: passed
+
+I could not confirm `check_spec_wellformed == well_formed` because `check_spec_wellformed` is not installed in this environment, and `opam exec -- check_spec_wellformed ...` also failed with `Command not found 'check_spec_wellformed'`. So the parser defect is fixed, but the named QCP wellformed gate remains unverified here.

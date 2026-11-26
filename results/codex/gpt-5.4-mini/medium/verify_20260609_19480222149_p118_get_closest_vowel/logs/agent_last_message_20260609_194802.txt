@@ -1,0 +1,13 @@
+Blocked at symexec: the audit still fails on `strlen(word)` in [verify_20260609_19480222149_p118_get_closest_vowel.c](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260609_19480222149_p118_get_closest_vowel/verify_20260609_19480222149_p118_get_closest_vowel.c#L117) with `Cannot derive the precondition of function strlen for spec (null)`.
+
+What I changed:
+- Added a `strlen` bridge attempt in [verification_stdlib.h](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260609_19480222149_p118_get_closest_vowel/verification_stdlib.h)
+- Added a small Coq support module in [strlen_support.v](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260609_19480222149_p118_get_closest_vowel/strlen_support.v) and verified it compiles
+- Wrote the required logs in [issues.md](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260609_19480222149_p118_get_closest_vowel/logs/issues.md) and [metrics.md](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260609_19480222149_p118_get_closest_vowel/logs/metrics.md)
+
+Observed outcome:
+- Repeated `run_audit.sh` runs still stop at the same symexec point
+- The generated `p118_get_closest_vowel_goal.v`, `p118_get_closest_vowel_proof_auto.v`, `p118_get_closest_vowel_proof_manual.v`, and `p118_get_closest_vowel_goal_check.v` remain empty because symexec never completes
+- I do not have evidence of a contract/program semantics mismatch; this looks like a QCP spec-resolution issue around `strlen`
+
+If you want me to keep going, the next useful step is to investigate the exact QCP binding path for external string helpers rather than the C proof itself.

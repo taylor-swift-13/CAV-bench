@@ -1,0 +1,27 @@
+[codex-54-mini-medium] START p074_total_match ts=20260626_19450722730
+[verify] workspace=/home/yangfp/CAV/DLC/CAV/output/verify_20260626_19450722730_p074_total_match
+[verify] input_c=/home/yangfp/CAV/DLC/CAV/input/humaneval/p074_total_match.c
+[verify] function_name=p074_total_match
+[verify] input_v=/home/yangfp/CAV/DLC/CAV/input/humaneval/p074_total_match.v
+[verify] annotated_c=/home/yangfp/CAV/DLC/CAV/annotated/verify_20260626_19450722730_p074_total_match.c
+[verify] qcp_agent_c=/home/yangfp/CAV/DLC/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260626_19450722730_p074_total_match/verify_20260626_19450722730_p074_total_match.c
+[verify] agent=codex
+[verify] model=gpt-5.4-mini
+[verify] reasoning_effort=medium
+[verify] reasoning_effort_supported=False
+[verify] claude_effort_supported=False
+[verify] agent_exec_start attempt=1 round_timeout_seconds=5399 total_budget_seconds=5400
+[verify] codex_reasoning_effort_mode=config value=medium
+[verify] deps_spec_integrity=passed
+[verify] agent_exec_completed attempt=1 exit_code=0
+[verify] annotated_collection=collected QCP annotated C: /home/yangfp/CAV/DLC/CAV/annotated/verify_20260626_19450722730_p074_total_match.c <- /home/yangfp/CAV/DLC/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260626_19450722730_p074_total_match/verify_20260626_19450722730_p074_total_match.c
+[verify] log_collection count=0
+[verify] artifact_collection count=4
+[verify] verify_incomplete attempt=1 final_result=missing_metrics:/home/yangfp/CAV/DLC/CAV/output/verify_20260626_19450722730_p074_total_match/logs/metrics.md detail=verify_audit_success:/home/yangfp/CAV/DLC/CAV/output/verify_20260626_19450722730_p074_total_match/logs/verify_audit.json;audit_check_coqc_failed:/home/yangfp/CAV/DLC/CAV/output/verify_20260626_19450722730_p074_total_match/logs/audit_check_coqc.log
+[verify] cleaned_compile_artifacts count=0
+[verify] stdout_jsonl=/home/yangfp/CAV/DLC/CAV/output/verify_20260626_19450722730_p074_total_match/logs/agent_stdout_20260626_194507.jsonl
+[verify] stdout_timeline=/home/yangfp/CAV/DLC/CAV/output/verify_20260626_19450722730_p074_total_match/logs/agent_stdout_20260626_194507.jsonl.timeline.tsv
+[verify] stderr_log=/home/yangfp/CAV/DLC/CAV/output/verify_20260626_19450722730_p074_total_match/logs/agent_stderr_20260626_194507.log
+[verify] last_message=/home/yangfp/CAV/DLC/CAV/output/verify_20260626_19450722730_p074_total_match/logs/agent_last_message_20260626_194507.txt
+/home/yangfp/CAV/DLC/CAV/output/verify_20260626_19450722730_p074_total_match
+[codex-54-mini-medium] RUN_DONE p074_total_match rc=1 workspace=output/verify_20260626_19450722730_p074_total_match

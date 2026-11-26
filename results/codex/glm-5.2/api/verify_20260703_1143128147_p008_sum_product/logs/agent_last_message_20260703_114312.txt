@@ -1,0 +1,19 @@
+The case is complete. Here's the summary:
+
+**Verification of `p008_sum_product` — Success**
+
+The previous agent had completed annotation and written 5 manual witnesses but left `proof_manual.v` untested. I picked up from there:
+
+**Fix applied**
+- `return_wit_1` failed to compile with `Error: H is already used` at `p008_sum_product_proof_manual.v:141` — the `intros m H` collided with an existing `H` from `pre_process`. Renamed to `intros m Hsp` / `destruct Hsp as` (no semantic change).
+
+**Final-check results**
+- **symexec**: re-ran; `goal.v` / `proof_auto.v` byte-identical (md5 unchanged), `proof_manual.v` preserved — generated files confirmed current.
+- **Full coqc chain** (dependency-ordered, sequential): deps → goal → proof_auto → proof_manual → goal_check — all pass.
+- **5 manual witnesses** proven: `safety_wit_5` (sum overflow), `safety_wit_6` (product overflow), `entail_wit_1` (loop entry), `entail_wit_2` (loop step), `return_wit_1` (return). The other 6 safety witnesses are auto-proven.
+- **Audit clean**: no `Admitted`/extra `Axiom` in `proof_manual.v` or `deps/`; `proof_manual.v` contains only 5 witness `Lemma` proofs (no helper lemmas / forbidden top-level defs); C contract (`Require`/`Ensure`) preserved — only `Inv Assert` added.
+- **Cleanup**: case `.tmp/` (probe files) and all `.aux` files deleted; `logs/.tmp` (sandbox infrastructure) left untouched.
+
+Logs written to `logs/issues.md` and `logs/metrics.md`.
+
+Final Result: Success

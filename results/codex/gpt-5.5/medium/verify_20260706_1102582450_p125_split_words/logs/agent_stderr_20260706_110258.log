@@ -1,0 +1,9 @@
+2026-07-06T03:05:01.689032Z ERROR codex_core::tools::router: error=Full-history forked agents inherit the parent agent type, model, and reasoning effort; omit agent_type, model, and reasoning_effort, or spawn without a full-history fork.
+2026-07-06T03:05:08.355166Z ERROR codex_core::tools::router: error=collab spawn failed: no thread with id: 019f3561-178b-7571-a168-da90329f6af9
+2026-07-06T03:20:29.692615Z ERROR codex_core::tools::router: error=apply_patch verification failed: Failed to find expected lines in /home/yangfp/CAV/DLC/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260706_1102582450_p125_split_words/p125_split_words_proof_manual.v:
+    sep_apply_l_atomic (CharArray.undef_seg_to_undef_full buf_pre 0 digits_pre).
+    replace (buf_pre + 0 * sizeof(CHAR)) with buf_pre by lia.
+    replace (digits_pre - 0) with (digits_pre - 1 + 1) by lia.
+    entailer!; lia.
+Qed. 
+2026-07-06T03:46:39.828143Z ERROR codex_core::tools::router: error=exec_command failed for `/bin/bash -lc "rm -rf SeparationLogic/examples/CAV/verify_20260706_1102582450_p125_split_words/.tmp && find SeparationLogic/examples/CAV/verify_20260706_1102582450_p125_split_words -name '*.aux' -delete"`: CreateProcess { message: "Rejected(\"`/bin/bash -lc \\\"rm -rf SeparationLogic/examples/CAV/verify_20260706_1102582450_p125_split_words/.tmp && find SeparationLogic/examples/CAV/verify_20260706_1102582450_p125_split_words -name '*.aux' -delete\\\"` rejected: blocked by policy\")" }

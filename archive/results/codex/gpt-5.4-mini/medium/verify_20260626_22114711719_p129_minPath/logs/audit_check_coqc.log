@@ -1,0 +1,38 @@
+acquired QCP mirror lock: /home/yangfp/CAV/DLC/CAV/QualifiedCProgramming/SeparationLogic/_cav_locks/verify_20260626_22114711719_p129_minPath
+
+staged annotated C: /home/yangfp/CAV/DLC/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260626_22114711719_p129_minPath/verify_20260626_22114711719_p129_minPath.c <- /home/yangfp/CAV/DLC/CAV/annotated/verify_20260626_22114711719_p129_minPath.c
+
+staged input header: /home/yangfp/CAV/DLC/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260626_22114711719_p129_minPath/char_array_def.h <- /home/yangfp/CAV/DLC/CAV/input/humaneval/char_array_def.h
+
+staged input header: /home/yangfp/CAV/DLC/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260626_22114711719_p129_minPath/int_array_def.h <- /home/yangfp/CAV/DLC/CAV/input/humaneval/int_array_def.h
+
+staged input header: /home/yangfp/CAV/DLC/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260626_22114711719_p129_minPath/int_ptr_array2_def.h <- /home/yangfp/CAV/DLC/CAV/input/humaneval/int_ptr_array2_def.h
+
+staged input header: /home/yangfp/CAV/DLC/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260626_22114711719_p129_minPath/long_array_def.h <- /home/yangfp/CAV/DLC/CAV/input/humaneval/long_array_def.h
+
+staged input header: /home/yangfp/CAV/DLC/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260626_22114711719_p129_minPath/ptr_array2_def.h <- /home/yangfp/CAV/DLC/CAV/input/humaneval/ptr_array2_def.h
+
+staged input header: /home/yangfp/CAV/DLC/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260626_22114711719_p129_minPath/string.h <- /home/yangfp/CAV/DLC/CAV/input/humaneval/string.h
+
+staged input header: /home/yangfp/CAV/DLC/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260626_22114711719_p129_minPath/verification_list.h <- /home/yangfp/CAV/DLC/CAV/input/humaneval/verification_list.h
+
+staged input header: /home/yangfp/CAV/DLC/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260626_22114711719_p129_minPath/verification_stdlib.h <- /home/yangfp/CAV/DLC/CAV/input/humaneval/verification_stdlib.h
+
+staged read-only bare spec dep: /home/yangfp/CAV/DLC/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260626_22114711719_p129_minPath/deps/p129_minPath.v <- /home/yangfp/CAV/DLC/CAV/input/humaneval/p129_minPath.v
+
+staged proof_manual: /home/yangfp/CAV/DLC/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260626_22114711719_p129_minPath/p129_minPath_proof_manual.v <- /home/yangfp/CAV/DLC/CAV/output/verify_20260626_22114711719_p129_minPath/coq/generated/p129_minPath_proof_manual.v
+
+$ /home/yangfp/CAV/DLC/CAV/QualifiedCProgramming/linux-binary/symexec --goal-file=SeparationLogic/examples/CAV/verify_20260626_22114711719_p129_minPath/p129_minPath_goal.v --proof-auto-file=SeparationLogic/examples/CAV/verify_20260626_22114711719_p129_minPath/p129_minPath_proof_auto.v --proof-manual-file=SeparationLogic/examples/CAV/verify_20260626_22114711719_p129_minPath/p129_minPath_proof_manual.v --coq-logic-path=SimpleC.EE.CAV.verify_20260626_22114711719_p129_minPath -slp QCP_examples/QCP_demos_LLM/ SimpleC.EE.QCP_demos_LLM --input-file=QCP_examples/CAV/verify_20260626_22114711719_p129_minPath/verify_20260626_22114711719_p129_minPath.c --no-exec-info
+rc=1
+Start to symbolic execution on program : QCP_examples/CAV/verify_20260626_22114711719_p129_minPath/verify_20260626_22114711719_p129_minPath.c
+Start to parse strategies file int_ptr_array2
+File Path: /home/yangfp/CAV/DLC/CAV/QualifiedCProgramming/QCP_examples/QCP_demos_LLM/int_ptr_array2.strategies
+Finish parsing strategies file int_ptr_array2
+Start to parse strategies file int_array
+File Path: /home/yangfp/CAV/DLC/CAV/QualifiedCProgramming/QCP_examples/QCP_demos_LLM/int_array.strategies
+Finish parsing strategies file int_array
+Start to parse function declaration of function malloc_int_array_struct
+Start to parse function declaration of function malloc_int_array
+Symbolic Execution into function minPath
+[1;31mfatal error: [0mCannot derive the precondition of Memory Read. in QCP_examples/CAV/verify_20260626_22114711719_p129_minPath/verify_20260626_22114711719_p129_minPath.c:133:12
+

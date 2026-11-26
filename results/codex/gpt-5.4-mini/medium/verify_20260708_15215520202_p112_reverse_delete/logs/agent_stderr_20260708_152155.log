@@ -1,0 +1,22 @@
+2026-07-08T07:38:17.527524Z ERROR codex_core::tools::router: error=apply_patch verification failed: Failed to find expected lines in /home/yangfp/CAV/DLC/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260708_15215520202_p112_reverse_delete/p112_reverse_delete_proof_manual.v:
+Proof.
+  pre_process.
+  left.
+  split_pures.
+  lia.
+Qed.
+
+Lemma proof_of_reverse_delete_safety_wit_20_split_goal_2 : reverse_delete_safety_wit_20_split_goal_2.
+Proof.
+  pre_process.
+  split_pures.
+  lia.
+Qed.
+
+Lemma proof_of_reverse_delete_safety_wit_20 : reverse_delete_safety_wit_20.
+Proof.
+  pre_process.
+  left.
+  split_pures.
+  lia.
+Qed.

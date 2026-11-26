@@ -1,0 +1,14 @@
+`p012_longest` is complete in the current mirror.
+
+What changed:
+- Added the missing C-side bridges around `strlen(cur)` and the final `return strings[best_idx]` in [verify_20260627_1306374496_p012_longest.c](/home/yangfp/CAV/DLC/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260627_1306374496_p012_longest/verify_20260627_1306374496_p012_longest.c).
+- Restored and aligned the hand proof in [p012_longest_proof_manual.v](/home/yangfp/CAV/DLC/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260627_1306374496_p012_longest/p012_longest_proof_manual.v) to the current generated theorem set.
+- Replaced the forbidden `derivable1_trans` usage with a direct left-branch proof.
+- Wrote the run notes in [issues.md](/home/yangfp/CAV/DLC/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260627_1306374496_p012_longest/logs/issues.md) and [metrics.md](/home/yangfp/CAV/DLC/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260627_1306374496_p012_longest/logs/metrics.md).
+
+Checks:
+- `symexec` succeeded after the annotation fixes.
+- `coqc` passed for `deps/p012_longest.v`, `p012_longest_goal.v`, `p012_longest_proof_auto.v`, `p012_longest_proof_manual.v`, and `p012_longest_goal_check.v`.
+- `Admitted` / `Axiom` review and forbidden-lemma scan on the manual proof and deps were clean.
+
+Final Result: Success

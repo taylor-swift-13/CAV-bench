@@ -1,0 +1,70 @@
+[codex-54-medium] START p063_fibfib dataset=humaneval
+[codex-54-medium] $ python3 scripts/run_pipeline.py raw/humaneval/p063_fibfib.md --function-name p063_fibfib --dataset humaneval --agent codex --model gpt-5.4 --reasoning-effort medium
+[pipeline] target=/home/yangfp/CAV/C/CAV/raw/humaneval/p063_fibfib.md name=p063_fibfib raw=True dir=/home/yangfp/CAV/C/CAV/output/pipeline_20260623_224745_p063_fibfib
+[pipeline] generated_input_dataset=humaneval input_c=/home/yangfp/CAV/C/CAV/mid/humaneval/p063_fibfib.c
+[pipeline] $ /usr/bin/python3 /home/yangfp/CAV/C/CAV/scripts/run_contract.py /home/yangfp/CAV/C/CAV/raw/humaneval/p063_fibfib.md --function-name p063_fibfib --timestamp 20260623_224745c --workspace-name p063_fibfib --timeout-seconds 1800 --dataset humaneval --keep-mid-output --agent codex --model gpt-5.4 --reasoning-effort medium
+[contract] workspace=/home/yangfp/CAV/C/CAV/output/contract_20260623_224745c_p063_fibfib
+[contract] input_md=/home/yangfp/CAV/C/CAV/raw/humaneval/p063_fibfib.md
+[contract] function_name=p063_fibfib
+[contract] target_c=/home/yangfp/CAV/C/CAV/mid/humaneval/p063_fibfib.c
+[contract] target_v=/home/yangfp/CAV/C/CAV/mid/humaneval/p063_fibfib.v
+[contract] agent=codex
+[contract] model=gpt-5.4
+[contract] reasoning_effort=medium
+[contract] reasoning_effort_supported=False
+[contract] claude_effort_supported=False
+[contract] agent_exec_start attempt=1 round_timeout_seconds=1799 total_budget_seconds=1800
+[contract] contract_incomplete_retrying attempt=1 detail=1
+[contract] agent_exec_start attempt=2 round_timeout_seconds=1739 total_budget_seconds=1800
+[contract] wellformed=well_formed symexec_exit=1 detail=symbolic execution started; spec parses
+[contract] agent_exec_completed attempt=2 exit_code=0
+[contract] agent_exec_completed exit_code=0 attempts=2
+[contract] stdout_jsonl=/home/yangfp/CAV/C/CAV/output/contract_20260623_224745c_p063_fibfib/logs/agent_stdout_20260623_224845.jsonl
+[contract] stderr_log=/home/yangfp/CAV/C/CAV/output/contract_20260623_224745c_p063_fibfib/logs/agent_stderr_20260623_224845.log
+[contract] last_message=/home/yangfp/CAV/C/CAV/output/contract_20260623_224745c_p063_fibfib/logs/agent_last_message_20260623_224845.txt
+/home/yangfp/CAV/C/CAV/output/contract_20260623_224745c_p063_fibfib
+[pipeline] $ /usr/bin/python3 /home/yangfp/CAV/C/CAV/scripts/run_eval.py /home/yangfp/CAV/C/CAV/mid/humaneval/p063_fibfib.c --function-name p063_fibfib --timestamp 20260623_224745e --workspace-name p063_fibfib --timeout-seconds 1800 --agent codex --model gpt-5.4 --reasoning-effort medium
+[eval] workspace=/home/yangfp/CAV/C/CAV/output/eval_20260623_224745e_p063_fibfib
+[eval] function_name=p063_fibfib agent=codex model=gpt-5.4
+[eval] reasoning_effort_supported=False
+[eval] claude_effort_supported=False
+[eval] agent_round=1 remaining=1799
+[eval] gate_pass spec:Correct|judge:Pass|evaluation_json_not_required
+[eval] status=Success verdict=Correct judge=Pass rounds=1 compute_evaluated=0
+/home/yangfp/CAV/C/CAV/output/eval_20260623_224745e_p063_fibfib
+[pipeline] eval gate rc=0 spec=Correct judge=Pass runner_success=True
+[pipeline] $ /usr/bin/python3 /home/yangfp/CAV/C/CAV/scripts/run_verify.py /home/yangfp/CAV/C/CAV/mid/humaneval/p063_fibfib.c --function-name p063_fibfib --timestamp 20260623_224745v --workspace-name p063_fibfib --timeout-seconds 5400 --agent codex --model gpt-5.4 --reasoning-effort medium
+[verify] workspace=/home/yangfp/CAV/C/CAV/output/verify_20260623_224745v_p063_fibfib
+[verify] input_c=/home/yangfp/CAV/C/CAV/mid/humaneval/p063_fibfib.c
+[verify] function_name=p063_fibfib
+[verify] input_v=/home/yangfp/CAV/C/CAV/mid/humaneval/p063_fibfib.v
+[verify] annotated_c=/home/yangfp/CAV/C/CAV/annotated/verify_20260623_224745v_p063_fibfib.c
+[verify] qcp_agent_c=/home/yangfp/CAV/C/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260623_224745v_p063_fibfib/verify_20260623_224745v_p063_fibfib.c
+[verify] agent=codex
+[verify] model=gpt-5.4
+[verify] reasoning_effort=medium
+[verify] reasoning_effort_supported=False
+[verify] claude_effort_supported=False
+[verify] agent_exec_start attempt=1 round_timeout_seconds=5399 total_budget_seconds=5400
+[verify] codex_reasoning_effort_mode=config value=medium
+[verify] deps_spec_integrity=passed
+[verify] agent_exec_completed attempt=1 exit_code=0
+[verify] annotated_collection=collected QCP annotated C: /home/yangfp/CAV/C/CAV/annotated/verify_20260623_224745v_p063_fibfib.c <- /home/yangfp/CAV/C/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260623_224745v_p063_fibfib/verify_20260623_224745v_p063_fibfib.c
+[verify] log_collection count=0
+[verify] artifact_collection count=4
+[verify] verify_incomplete attempt=1 final_result=missing_metrics:/home/yangfp/CAV/C/CAV/output/verify_20260623_224745v_p063_fibfib/logs/metrics.md detail=verify_audit_success:/home/yangfp/CAV/C/CAV/output/verify_20260623_224745v_p063_fibfib/logs/verify_audit.json;audit_check_coqc_failed:/home/yangfp/CAV/C/CAV/output/verify_20260623_224745v_p063_fibfib/logs/audit_check_coqc.log
+[verify] cleaned_compile_artifacts count=0
+[verify] stdout_jsonl=/home/yangfp/CAV/C/CAV/output/verify_20260623_224745v_p063_fibfib/logs/agent_stdout_20260623_225823.jsonl
+[verify] stdout_timeline=/home/yangfp/CAV/C/CAV/output/verify_20260623_224745v_p063_fibfib/logs/agent_stdout_20260623_225823.jsonl.timeline.tsv
+[verify] stderr_log=/home/yangfp/CAV/C/CAV/output/verify_20260623_224745v_p063_fibfib/logs/agent_stderr_20260623_225823.log
+[verify] last_message=/home/yangfp/CAV/C/CAV/output/verify_20260623_224745v_p063_fibfib/logs/agent_last_message_20260623_225823.txt
+/home/yangfp/CAV/C/CAV/output/verify_20260623_224745v_p063_fibfib
+[pipeline] verify audit_check=failed exit=1
+[pipeline] cost_summary=/home/yangfp/CAV/C/CAV/output/pipeline_20260623_224745_p063_fibfib/cost_summary.md
+[pipeline] status=audit_check_failed workspaces=3 summary=/home/yangfp/CAV/C/CAV/output/pipeline_20260623_224745_p063_fibfib/pipeline_summary.json
+archived /home/yangfp/CAV/C/CAV/output/pipeline_20260623_224745_p063_fibfib -> /home/yangfp/CAV/C/CAV/pipeline_results/codex/gpt-5.4/medium/pipeline_20260623_224745_p063_fibfib
+archived /home/yangfp/CAV/C/CAV/output/contract_20260623_224745c_p063_fibfib -> /home/yangfp/CAV/C/CAV/pipeline_results/codex/gpt-5.4/medium/contract_20260623_224745c_p063_fibfib
+archived /home/yangfp/CAV/C/CAV/output/eval_20260623_224745e_p063_fibfib -> /home/yangfp/CAV/C/CAV/pipeline_results/codex/gpt-5.4/medium/eval_20260623_224745e_p063_fibfib
+archived /home/yangfp/CAV/C/CAV/output/verify_20260623_224745v_p063_fibfib -> /home/yangfp/CAV/C/CAV/pipeline_results/codex/gpt-5.4/medium/verify_20260623_224745v_p063_fibfib
+[codex-54-medium] ARCHIVED p063_fibfib -> /home/yangfp/CAV/C/CAV/pipeline_results/codex/gpt-5.4/medium
+[codex-54-medium] PIPELINE_FAILED p063_fibfib rc=1 (artifacts archived)

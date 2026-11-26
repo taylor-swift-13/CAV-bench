@@ -1,0 +1,23 @@
+The case is fully verified. Summary of what was accomplished:
+
+## Final Result: Success
+
+**Case:** `p048_is_palindrome` (two-pointer palindrome check over a NUL-terminated char array)
+
+**Annotation work** — Added one `Inv Assert` to the `while (i < j)` loop capturing the predicate-first hidden property of the two-pointer scan:
+- mirror-index relation `j == n - 1 - i`
+- index ranges `0 <= i <= n`, `0 <= j < n`
+- the palindrome-prefix property `forall k, 0 <= k < i -> Znth(k, l, 0) == Znth(n - 1 - k, l, 0)`
+- preserved preconditions and the `CharArray::full` resource
+
+The function contract and original C implementation were preserved unchanged (audit `source integrity passed`).
+
+**Manual proofs** — All 4 manual obligations in `proof_manual.v` discharged with real `Qed` proofs (no `Admitted`/`Axiom`):
+- `entail_wit_2` — loop-step invariant preservation (splits on `k =? i`, uses `app_Znth1` to convert array reads)
+- `return_wit_1` — loop-exit `palindrome l` (return 1)
+- `return_wit_2` — mismatch case `~ palindrome l` (return 0)
+- `return_wit_3` — empty-string vacuous `palindrome l` (return 1)
+
+**Final-check** — Full dependency-ordered coqc sequence (deps → goal → proof_auto → proof_manual → goal_check) compiles with exit 0; `run_audit.sh` reports `[audit] SUCCESS`.
+
+Logs written: `logs/issues.md`, `logs/metrics.md`.

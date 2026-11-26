@@ -1,0 +1,102 @@
+2026-06-11T11:38:07.567316Z ERROR codex_core::tools::router: error=apply_patch verification failed: Failed to read file to update /home/yangfp/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260611_191358v_p050_decode_shift/p050_decode_shift_proof_manual.v: No such file or directory (os error 2)
+2026-06-11T11:47:24.513052Z ERROR codex_core::tools::router: error=apply_patch verification failed: Failed to find expected lines in /home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260611_191358v_p050_decode_shift/p050_decode_shift_proof_manual.v:
+Proof.
+  pre_process.
+  Intros wv.
+  entailer!.
+  - specialize (H6 i);
+    assert (97 <= Znth i (app l (cons 0 nil)) 0 <= 122).
+    { apply H6. lia. }
+    destruct H7 as [Hlo Hhi].
+    assert (0 <= (Znth i (app l (cons 0 nil)) 0 + 21 - 97) < 26) as Hrem_arg by lia.
+    assert (0 <= Z.rem (Znth i (app l (cons 0 nil)) 0 + 21 - 97) 26 < 26) as Hrem.
+    { apply Z.rem_bound_pos; lia. }
+    lia.
+  - specialize (H6 i);
+    assert (97 <= Znth i (app l (cons 0 nil)) 0 <= 122).
+    { apply H6. lia. }
+    destruct H7 as [Hlo Hhi].
+    assert (0 <= (Znth i (app l (cons 0 nil)) 0 + 21 - 97) < 26) as Hrem_arg by lia.
+    assert (0 <= Z.rem (Znth i (app l (cons 0 nil)) 0 + 21 - 97) 26 < 26) as Hrem.
+    { apply Z.rem_bound_pos; lia. }
+    lia.
+Qed.
+2026-06-11T11:50:02.762852Z ERROR codex_core::tools::router: error=apply_patch verification failed: Failed to find expected lines in /home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260611_191358v_p050_decode_shift/p050_decode_shift_proof_manual.v:
+Lemma proof_of_p050_decode_shift_safety_wit_6 : p050_decode_shift_safety_wit_6.
+Proof.
+  pre_process.
+  Intros wv.
+  entailer!.
+Qed.
+
+Lemma proof_of_p050_decode_shift_safety_wit_7 : p050_decode_shift_safety_wit_7.
+Proof.
+  pre_process.
+  Intros wv.
+  sep_apply_l_atomic (CharArray.full_split_to_missing_i s_pre i (n + 1) (app l (cons 0 nil)) 0).
+  - dump_pre_spatial. lia.
+  - prop_apply (valid_store_char (s_pre + i * sizeof (CHAR))).
+2026-06-11T11:51:19.989722Z ERROR codex_core::tools::router: error=apply_patch verification failed: Failed to find expected lines in /home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260611_191358v_p050_decode_shift/p050_decode_shift_proof_manual.v:
+  - prop_apply (valid_store_char (s_pre + i * sizeof (CHAR))).
+    Intros.
+    destruct H7 as [Hrange _].
+    entailer!.
+    - destruct Hrange as [Hmin Hmax]; lia.
+    - destruct Hrange as [Hmin Hmax]; lia.
+
+Lemma proof_of_p050_decode_shift_safety_wit_7 : p050_decode_shift_safety_wit_7.
+2026-06-11T12:14:37.143535Z ERROR codex_core::tools::router: error=write_stdin failed: stdin is closed for this session; rerun exec_command with tty=true to keep stdin open
+2026-06-11T12:22:15.953486Z ERROR codex_core::tools::router: error=apply_patch verification failed: Failed to find expected lines in /home/yangfp/CAV/C/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260611_191358v_p050_decode_shift/verify_20260611_191358v_p050_decode_shift.c:
+            s == s@pre &&
+            (forall (k: Z), (0 <= k && k < Zlength(l)) =>
+                97 <= Znth(k, l, 0) && Znth(k, l, 0) <= 122) &&
+            undef_data_at(&i) *
+            CharArray::full(s, Zlength(l) + 1, app(l, cons(0, nil)))
+    */
+    int n = strlen(s) /*@ where l = l, n = Zlength(l) */;
+
+    /*@ Assert
+            Zlength(l) == n &&
+            n == len &&
+            0 <= n && n < INT_MAX &&
+            s == s@pre &&
+            (forall (k: Z), (0 <= k && k < n) =>
+                97 <= Znth(k, l, 0) && Znth(k, l, 0) <= 122) &&
+            CharArray::full(s, n + 1, app(l, cons(0, nil)))
+    */
+    char *out = malloc_char_array(n + 1);
+
+    /*@ Assert
+            Zlength(l) == n &&
+            n == len &&
+            0 <= n && n < INT_MAX &&
+            s == s@pre &&
+            (forall (k: Z), (0 <= k && k < n) =>
+                97 <= Znth(k, l, 0) && Znth(k, l, 0) <= 122) &&
+            CharArray::undef_full(out, n + 1) *
+            CharArray::full(s, n + 1, app(l, cons(0, nil)))
+    */
+    /*@ Inv Assert
+            Zlength(l) == n &&
+            n == len &&
+            0 <= n && n < INT_MAX &&
+            0 <= i && i <= n &&
+            s == s@pre &&
+            (forall (k: Z), (0 <= k && k < n) =>
+                97 <= Znth(k, l, 0) && Znth(k, l, 0) <= 122) &&
+            exists out0,
+                Zlength(out0) == i &&
+2026-06-11T12:24:12.167035Z ERROR codex_core::tools::router: error=apply_patch verification failed: Failed to find expected lines in /home/yangfp/CAV/C/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260611_191358v_p050_decode_shift/verify_20260611_191358v_p050_decode_shift.c:
+    /*@ Assert
+            Zlength(l) == len &&
+            0 <= len && len < INT_MAX - 1 &&
+            0 <= Zlength(l) && Zlength(l) < INT_MAX &&
+            s == s@pre &&
+            (forall (k: Z), (0 <= k && k < Zlength(l)) => Znth(k, l, 0) != 0) &&
+            (forall (k: Z), (0 <= k && k < Zlength(l)) =>
+                97 <= Znth(k, l, 0) && Znth(k, l, 0) <= 122) &&
+            undef_data_at(&i) *
+            CharArray::full(s, Zlength(l) + 1, app(l, cons(0, nil)))
+    */
+    int n = strlen(s) /*@ where l = l, n = Zlength(l) */;
+    char *out = malloc_char_array(n + 1);

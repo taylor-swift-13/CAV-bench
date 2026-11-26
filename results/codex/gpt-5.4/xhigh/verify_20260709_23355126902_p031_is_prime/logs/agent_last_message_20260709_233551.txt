@@ -1,0 +1,5 @@
+Completed in the active QCP mirror. I finished the remaining manual witness proofs in [p031_is_prime_proof_manual.v](/home/yangfp/CAV/DLC/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260709_23355126902_p031_is_prime/p031_is_prime_proof_manual.v), and the required sequence now passes end to end: `symexec`, `deps/p031_is_prime.v`, `p031_is_prime_goal.v`, `p031_is_prime_proof_auto.v`, `p031_is_prime_proof_manual.v`, and `p031_is_prime_goal_check.v`.
+
+I also wrote [issues.md](/home/yangfp/CAV/DLC/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260709_23355126902_p031_is_prime/logs/issues.md) and [metrics.md](/home/yangfp/CAV/DLC/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260709_23355126902_p031_is_prime/logs/metrics.md). Case-generated `.aux` files were removed; the remaining `logs/.tmp` entries are sandbox-managed transient mounts and are noted in `issues.md`.
+
+Final Result: Success

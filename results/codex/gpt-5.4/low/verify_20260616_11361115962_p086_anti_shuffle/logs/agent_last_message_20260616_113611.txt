@@ -1,0 +1,18 @@
+未完成。
+
+我已经把 case 推到这一步：
+
+- `symexec` 已通过。
+- `p086_anti_shuffle_goal.v`、`p086_anti_shuffle_proof_auto.v` 都能编译。
+- 当前卡在 [p086_anti_shuffle_proof_manual.v](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260616_11361115962_p086_anti_shuffle/p086_anti_shuffle_proof_manual.v) 的手工 witness 证明，`goal_check.v` 因缺少 manual witness 无法通过。
+- 我已修正 [verify_20260616_11361115962_p086_anti_shuffle.c](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260616_11361115962_p086_anti_shuffle/verify_20260616_11361115962_p086_anti_shuffle.c)：
+  - `strlen` 调用增加了 `where` 绑定。
+  - 主 `for` 循环补了可过 `symexec` 的 invariant。
+  - Coq import 增加了 `string_bridge`，修复了 `goal.v` 的 `ascii_range` 缺依赖。
+
+当前最具体的阻塞点是 `proof_of_p086_anti_shuffle_entail_wit_2_1`。第一个 manual lemma `proof_of_p086_anti_shuffle_entail_wit_1` 已能证明；第二个 lemma 还在把
+`fst/snd (let '(out_l, cur_l) := anti_state_nat ... in ...)`
+化简到可 `cancel` 的标准形时失败。最新报错在：
+[p086_anti_shuffle_proof_manual.v](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260616_11361115962_p086_anti_shuffle/p086_anti_shuffle_proof_manual.v)
+
+我没有写 `issues.md` / `metrics.md`，因为 audit 还没到成功或确认 mismatch blocker 的退出条件。

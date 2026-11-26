@@ -1,0 +1,9 @@
+Final Result: Fail
+
+`proof_of_p008_sum_product_return_wit_1` is blocked by a contract/program mismatch. The generated return VC in [p008_sum_product_goal.v](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260609_0002333235_p008_sum_product/p008_sum_product_goal.v) requires `IntArray.full numbers0 numbers_size0 lv`, but the proof context only provides `IntArray.full numbers_pre numbers_size_pre lv` plus `numbers_size_pre = numbers_size0`. `IntArray.full` is address-sensitive, so there is no way to derive the required frame without an extra `numbers0 = numbers_pre` hypothesis or a regenerated contract.
+
+I recorded the blocker in:
+- [issues.md](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260609_0002333235_p008_sum_product/logs/issues.md)
+- [metrics.md](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260609_0002333235_p008_sum_product/logs/metrics.md)
+
+I also cleaned the temporary probe files under `.tmp/`.

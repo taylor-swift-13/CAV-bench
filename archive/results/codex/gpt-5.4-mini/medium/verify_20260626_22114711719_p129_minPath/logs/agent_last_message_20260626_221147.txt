@@ -1,0 +1,18 @@
+Blocked on the nested 2D scan loop.
+
+I added the current annotation draft to [the formal C file](/home/yangfp/CAV/DLC/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260626_22114711719_p129_minPath/verify_20260626_22114711719_p129_minPath.c) and recorded the run state in [issues](/home/yangfp/CAV/DLC/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260626_22114711719_p129_minPath/logs/issues.md) and [metrics](/home/yangfp/CAV/DLC/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260626_22114711719_p129_minPath/logs/metrics.md).
+
+What happened:
+- The scan / neighbor / output-prefix annotations are in place.
+- `symexec` got past parsing and then failed on the row access in the inner scan loop.
+- The current blocker is `Cannot derive the precondition of Memory Read` at the `grid[i][j]` access, despite the row-slice assertions.
+- I deleted the stale `.tmp` scratch copy after using it as a draft reference.
+
+Relevant failure points:
+- `Expected loop after loop invariant` at line 132 during the first iteration.
+- `cannot find the program variable i` at line 103 during the next parser pass.
+- `Cannot derive the precondition of Memory Read` at line 133 on the final scan attempt.
+
+If you want me to keep pushing this, the next practical move is either:
+1. allow a semantics-preserving source rewrite that exposes the current row pointer explicitly, or
+2. give me a known-good nested 2D-array annotation pattern from this repo so I can match the exact row-slice shape the verifier expects.

@@ -1,0 +1,10 @@
+Updated [p079_decimal_to_binary_proof_manual.v](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/proof_20260624_20095417369_p079_decimal_to_binary/p079_decimal_to_binary_proof_manual.v), [issues.md](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/proof_20260624_20095417369_p079_decimal_to_binary/logs/issues.md), and [metrics.md](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/proof_20260624_20095417369_p079_decimal_to_binary/logs/metrics.md).
+
+Symexec was run exactly once and succeeded. I replaced 8 `Admitted` holes with real proofs:
+`proof_of_p079_decimal_to_binary_safety_wit_24/31/36/39/42/45/52` and `proof_of_p079_decimal_to_binary_entail_wit_1`.
+
+The proof stage is not complete yet. Two blockers remain:
+1. The prompt’s exact final-check compile sequence is currently polluted by an unrelated `string_bridge.vo` in another CAV workspace, so the raw command fails before reaching this case’s proof.
+2. The remaining manual obligations are concentrated in the binary-digit state transition and loop-exit state reconstruction (`entail_wit_2` through `entail_wit_11`, `return_wit_1`, `return_wit_2`).
+
+I did not edit the staged C, contracts, annotations, generated `goal/proof_auto/goal_check`, or deps. No `Final Result` was written because the case is neither complete nor a confirmed `contract_program_mismatch_blocker`.

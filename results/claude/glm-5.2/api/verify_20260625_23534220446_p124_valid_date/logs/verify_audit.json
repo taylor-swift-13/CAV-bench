@@ -1,0 +1,57 @@
+{
+  "ok": false,
+  "workspace": "/home/yangfp/CAV/C/CAV/output/verify_20260625_23534220446_p124_valid_date",
+  "case": "p124_valid_date",
+  "inputs": {
+    "input_c": "/home/yangfp/CAV/C/CAV/input/humaneval/p124_valid_date.c",
+    "input_v": "/home/yangfp/CAV/C/CAV/input/humaneval/p124_valid_date.v",
+    "annotated_c": "/home/yangfp/CAV/C/CAV/annotated/verify_20260625_23534220446_p124_valid_date.c"
+  },
+  "summary": {
+    "findings": 3,
+    "errors": 2,
+    "warnings": 1,
+    "groups": {
+      "import_review": 1,
+      "source_integrity": 2
+    },
+    "categories": {
+      "forbidden_import": 1,
+      "input_c_changed_after_bootstrap": 1,
+      "input_v_changed_after_bootstrap": 1
+    },
+    "ok": false
+  },
+  "findings": [
+    {
+      "case": "p124_valid_date",
+      "group": "source_integrity",
+      "category": "input_c_changed_after_bootstrap",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/C/CAV/input/humaneval/p124_valid_date.c",
+      "line": 0,
+      "snippet": "",
+      "message": "Runner input C differs from the workspace bootstrap copy."
+    },
+    {
+      "case": "p124_valid_date",
+      "group": "source_integrity",
+      "category": "input_v_changed_after_bootstrap",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/C/CAV/input/humaneval/p124_valid_date.v",
+      "line": 0,
+      "snippet": "",
+      "message": "Runner input V differs from the workspace bootstrap copy."
+    },
+    {
+      "case": "p124_valid_date",
+      "group": "import_review",
+      "category": "forbidden_import",
+      "severity": "warning",
+      "file": "/home/yangfp/CAV/C/CAV/output/verify_20260625_23534220446_p124_valid_date/coq/generated/p124_valid_date_proof_manual.v",
+      "line": 20,
+      "snippet": "Require Import p124_valid_date.",
+      "message": "Import `p124_valid_date` is outside the known QCP/Coq library set; confirm it is not used to smuggle in an assumption."
+    }
+  ]
+}

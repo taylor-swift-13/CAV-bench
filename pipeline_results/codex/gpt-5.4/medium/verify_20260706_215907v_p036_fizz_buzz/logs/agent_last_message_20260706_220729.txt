@@ -1,0 +1,8 @@
+未完成。
+
+当前状态：
+`[verify_20260706_215907v_p036_fizz_buzz.c](/home/yangfp/CAV/DLC/CAV-bench/QualifiedCProgramming/QCP_examples/CAV/verify_20260706_215907v_p036_fizz_buzz/verify_20260706_215907v_p036_fizz_buzz.c)` 已补上外层/内层 invariant，`symexec` 能跑到文件尾；`deps`、`goal.v`、`proof_auto.v` 都能编译。
+
+卡点在 `[p036_fizz_buzz_proof_manual.v](/home/yangfp/CAV/DLC/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260706_215907v_p036_fizz_buzz/p036_fizz_buzz_proof_manual.v)` 的 `proof_of_p036_fizz_buzz_safety_wit_26`。本质是需要在 proof 里稳定证明 `count_sevens_in_digits_fuel` 的非负性，从而推出 `q % 10 = 7` 时 `1 <= count_sevens_in_digits q`；我已经把 C invariant 强化到携带 `0 <= count` 和 `count + count_sevens_in_digits(q) <= fizz_buzz_count_36(n)`，但当前 Coq 脚本里这条局部纯引理还没收敛，后续 `safety_wit_28` 也依赖同样论证。
+
+我保留了当前可继续工作的状态，包括 `.tmp/` 下的生成文件备份。

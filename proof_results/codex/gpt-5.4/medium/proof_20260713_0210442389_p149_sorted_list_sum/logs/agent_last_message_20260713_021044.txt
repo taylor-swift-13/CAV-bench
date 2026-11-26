@@ -1,0 +1,7 @@
+The proof stage is not complete.
+
+`symexec` ran exactly once and succeeded on the staged C. The generated Coq files compile only if the case directory is also mapped with `-Q examples/CAV/proof_20260713_0210442389_p149_sorted_list_sum SimpleC.EE.CAV.proof_20260713_0210442389_p149_sorted_list_sum`; with that fix, `deps`, `goal`, and `proof_auto` compile.
+
+The remaining blocker is in [p149_sorted_list_sum_proof_manual.v](/home/yangfp/CAV/DLC/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/proof_20260713_0210442389_p149_sorted_list_sum/p149_sorted_list_sum_proof_manual.v:37), specifically `proof_of_sorted_list_sum_entail_wit_2`. The unresolved part is the bridge from the `CharPtrArray2.full_split_to_missing_i` result to the expected `store_string` packaging without introducing nested `row_payload_z_149 (c_string ...)` terms during rewriting. Because `proof_manual.v` is still incomplete, I did not run the final-check sequence.
+
+I recorded the current state in [issues.md](/home/yangfp/CAV/DLC/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/proof_20260713_0210442389_p149_sorted_list_sum/logs/issues.md) and [metrics.md](/home/yangfp/CAV/DLC/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/proof_20260713_0210442389_p149_sorted_list_sum/logs/metrics.md).

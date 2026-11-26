@@ -1,0 +1,4 @@
+[ark-2-deepseek] START p030_get_positive ts=20260713_11292814387
+[ark-2-deepseek] RUN_DONE p030_get_positive rc=1 workspace=output/verify_20260713_11292814387_p030_get_positive
+[ark-2-deepseek] COPIED p030_get_positive -> /home/yangfp/CAV/2.0.4/CAV-bench/results/claude/deepseek-v4-pro/api/verify_20260713_11292814387_p030_get_positive
+[ark-2-deepseek] DONE p030_get_positive rc=1 workspace=output/verify_20260713_11292814387_p030_get_positive

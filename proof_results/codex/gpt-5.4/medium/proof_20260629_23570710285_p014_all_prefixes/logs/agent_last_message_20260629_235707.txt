@@ -1,0 +1,5 @@
+Proof stage is not complete.
+
+I ran the required symexec exactly once from `QualifiedCProgramming`, and it succeeded, generating the case files under `SeparationLogic/examples/CAV/proof_20260629_23570710285_p014_all_prefixes/`. I then started replacing the generated stubs in [p014_all_prefixes_proof_manual.v](/home/yangfp/CAV/DLC/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/proof_20260629_23570710285_p014_all_prefixes/p014_all_prefixes_proof_manual.v), but the manual proof does not compile yet. The current failure is in `proof_of_all_prefixes_entail_wit_2`, around the array/string split obligations; final-check was therefore not run to completion.
+
+I did not mark this as `Final Result: Fail`, because this is not a confirmed `contract_program_mismatch_blocker`. It is an unfinished proof.

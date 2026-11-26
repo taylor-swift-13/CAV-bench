@@ -1,0 +1,12 @@
+{
+  "status": "audit_check_failed",
+  "name": "p002_truncate_number",
+  "workspaces": [
+    "/home/yangfp/CAV/C/CAV/pipeline_results/codex/gpt-5.4/medium/contract_20260623_115704c_p002_truncate_number",
+    "/home/yangfp/CAV/C/CAV/pipeline_results/codex/gpt-5.4/medium/eval_20260623_115704e_p002_truncate_number",
+    "/home/yangfp/CAV/C/CAV/pipeline_results/codex/gpt-5.4/medium/verify_20260623_115704v_p002_truncate_number"
+  ],
+  "generated_input": "/home/yangfp/CAV/C/CAV/mid/humaneval/p002_truncate_number.c",
+  "generated_input_dir": "/home/yangfp/CAV/C/CAV/mid/humaneval",
+  "generated_input_cleanup": "deleted /home/yangfp/CAV/C/CAV/mid/humaneval/p002_truncate_number.c, /home/yangfp/CAV/C/CAV/mid/humaneval/p002_truncate_number.v"
+}

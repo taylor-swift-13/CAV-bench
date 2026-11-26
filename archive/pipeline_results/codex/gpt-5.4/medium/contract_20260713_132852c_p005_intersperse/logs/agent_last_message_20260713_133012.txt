@@ -1,0 +1,11 @@
+Created the missing contract file at [p005_intersperse.c](</home/yangfp/CAV/2.0.4/CAV-bench/mid/humaneval/p005_intersperse.c:1>) with bare verification headers, no `Inv`/`Assert`/`which implies`, and a function-level contract that:
+- preserves the input array,
+- requires writable output storage of length `0` or `2*n-1`,
+- states the mathematical effect by output length plus even/odd index equations,
+- bounds `numbers_size` to avoid signed overflow in `k = k + 1`.
+
+Updated the workspace logs at [issues.md](</home/yangfp/CAV/2.0.4/CAV-bench/pipeline_results/codex/gpt-5.4/medium/contract_20260713_132852c_p005_intersperse/logs/issues.md:1>) and [metrics.md](</home/yangfp/CAV/2.0.4/CAV-bench/pipeline_results/codex/gpt-5.4/medium/contract_20260713_132852c_p005_intersperse/logs/metrics.md:1>) with the missing-doc exception, UB audit, and gate results.
+
+Verification status: the exact `check_spec_wellformed` command is not present in this checkout, so I could not make the official wellformed gate pass locally. The available fallback command,
+`./linux-binary/symexec --input-file ../mid/humaneval/p005_intersperse.c -IQCP_examples/QCP_demos_LLM --strategy-folder-path QCP_examples/QCP_demos_LLM --no-coq-gen --no-exec-info`,
+parses the repaired annotations successfully, then continues into loop execution and stops at [p005_intersperse.c](</home/yangfp/CAV/2.0.4/CAV-bench/mid/humaneval/p005_intersperse.c:36>) because this stage intentionally omits verify-time invariants.

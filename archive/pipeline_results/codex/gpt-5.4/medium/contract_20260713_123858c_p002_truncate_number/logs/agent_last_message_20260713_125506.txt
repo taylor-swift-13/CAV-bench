@@ -1,0 +1,9 @@
+Updated the contract to avoid the fp32 arithmetic that was breaking the wellformed gate retries. The C spec now uses an external predicate in [p002_truncate_number.c](../mid/humaneval/p002_truncate_number.c:1), with the mathematical meaning defined in the new companion file [p002_truncate_number.v](../mid/humaneval/p002_truncate_number.v:1). The key change is the `Ensure` at [p002_truncate_number.c](../mid/humaneval/p002_truncate_number.c:15), which is now `p002_truncate_number_spec(number, __return)` instead of direct float expressions.
+
+I also updated the required workspace logs in [issues.md](../output/contract_20260713_123858c_p002_truncate_number/logs/issues.md:1) and [metrics.md](../output/contract_20260713_123858c_p002_truncate_number/logs/metrics.md:1), including the missing-docs condition and the retry history.
+
+Local checks:
+- `gcc -fsyntax-only -IQCP_examples/QCP_demos_LLM ../mid/humaneval/p002_truncate_number.c` passed
+- `coqc ../mid/humaneval/p002_truncate_number.v` passed
+
+Remaining limitation: the required official QCP docs under `.agents/skills/...` are absent in this checkout, and `check_spec_wellformed` is not on `PATH`, so I could not run the actual QCP wellformed gate locally.

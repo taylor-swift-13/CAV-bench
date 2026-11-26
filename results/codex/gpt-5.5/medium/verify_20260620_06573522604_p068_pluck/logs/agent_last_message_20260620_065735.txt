@@ -1,0 +1,15 @@
+Final Result: Success
+
+Completed the QCP verification for `p068_pluck` in the active mirror.
+
+Changed:
+- Added the checked loop invariant in `verify_20260620_06573522604_p068_pluck.c`.
+- Replaced all 8 `Admitted` manual witness proofs in `p068_pluck_proof_manual.v` with real proofs.
+- Kept `deps/p068_pluck.v` unchanged per runner read-only boundary.
+- Wrote `logs/issues.md` and `logs/metrics.md`.
+
+Verified:
+- Official symexec succeeded.
+- Official coqc order passed: deps -> goal -> proof_auto -> proof_manual -> goal_check.
+- No `Admitted` or extra `Axiom` in hand-written files.
+- Cleaned case-local `.tmp` contents and Coq byproducts.

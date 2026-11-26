@@ -1,0 +1,16 @@
+Implemented and verified the case in the active QCP mirror.
+
+Changed:
+- Added loop invariant and final assert to `verify_20260625_2354092384_p051_remove_vowels.c`.
+- Replaced all 14 `Admitted` manual witnesses in `p051_remove_vowels_proof_manual.v` with real proofs.
+- Wrote `logs/issues.md` and `logs/metrics.md`.
+
+Verified:
+- Final symexec passed.
+- Dependency-ordered Coq checks passed for deps, goal, proof_auto, proof_manual, and goal_check.
+- `proof_manual.v` has no `Admitted.` or extra `Axiom`.
+- Active proof scratch `.tmp` and Coq `.aux` files were cleaned. The only remaining `.tmp` is sandbox-owned under `logs/.tmp` and could not be deleted because of busy mounts.
+
+Note: local Coq needed `-exclude-dir deps` on `-R examples SimpleC.EE` because another unrelated CAV workspace has a stale bare `string_bridge.vo`; the active case deps were still compiled through the required `-Q .../deps ''`.
+
+Final Result: Success

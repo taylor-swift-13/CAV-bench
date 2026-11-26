@@ -1,0 +1,2 @@
+2026-07-16T09:09:05.714079Z ERROR rmcp::transport::worker: worker quit with fatal: Transport channel closed, when Client(HttpRequest(HttpRequest("http/request failed: error sending request for url (https://developers.openai.com/mcp)")))
+2026-07-16T09:11:33.734959Z ERROR codex_models_manager::manager: failed to refresh available models: timeout waiting for child process to exit

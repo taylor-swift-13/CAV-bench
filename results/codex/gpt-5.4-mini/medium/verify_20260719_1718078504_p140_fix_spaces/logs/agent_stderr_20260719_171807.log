@@ -1,0 +1,11 @@
+2026-07-19T09:30:30.653985Z ERROR codex_core::tools::router: error=apply_patch verification failed: Failed to find expected lines in /home/yangfp/CAV/main/CAV-bench/QualifiedCProgramming/QCP_examples/CAV/verify_20260719_1718078504_p140_fix_spaces/verify_20260719_1718078504_p140_fix_spaces.c:
+          0 <= i && i < len &&
+          n == len &&
+          0 <= k && k + spacelen <= i &&
+          has_ptr_permission(&buf) &&
+          Zlength(fix_spaces_prefix(i, l)) == k &&
+          spacelen == fix_spaces_pending(i, l) &&
+          CharArray::full(buf, k, fix_spaces_prefix(i, l)) *
+          CharArray::undef_seg(buf, k, len + 1) *
+          CharArray::full(text@pre, len + 1, app(l, cons(0, nil)))
+        */

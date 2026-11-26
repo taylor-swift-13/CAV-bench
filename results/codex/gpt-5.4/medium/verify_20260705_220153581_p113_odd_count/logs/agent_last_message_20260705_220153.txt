@@ -1,0 +1,9 @@
+The case is not complete. I restored my experimental edits, so the workspace is back to the original staged state for this case.
+
+Current blocker is still the first `symexec` gate at `QCP_examples/CAV/verify_20260705_220153581_p113_odd_count/verify_20260705_220153581_p113_odd_count.c:125` / current regenerated line around the `strlen(cur)` call. The command continues to fail with `Cannot derive the precondition of function strlen for spec (null)` or `Prefill Evaluation failed` on that call, before any `goal/proof_auto/proof_manual/goal_check` files are generated.
+
+The useful result from this pass is narrower:
+- `lst[i]` needs to be opened with the `CharPtrArray2::missing_i + data_at + row resource` pattern from [2DCharPtrArray.c](/home/yangfp/CAV/DLC/CAV-bench/QualifiedCProgramming/QCP_examples/QCP_demos_LLM/2DCharPtrArray.c:1).
+- The immediate bottleneck is not yet the counting loop or the template-copy loop; it is getting QCP to accept the `strlen(cur)` precondition from the row resource shape.
+
+I did not reach manual proof or final-check, and I did not write `issues.md` / `metrics.md` because the workflow never reached a stable intermediate state worth persisting.

@@ -1,0 +1,18 @@
+2026-06-14T17:49:16.024761Z ERROR codex_core::tools::router: error=apply_patch verification failed: Failed to find expected lines in /home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260615_0133136838_p008_sum_product/p008_sum_product_proof_manual.v:
+  - unfold prefix_sum in H7.
+    unfold prefix_sum in Hsum_range.
+    rewrite (sublist_split 0 (i + 1) i lv) in Hsum_range by lia.
+    rewrite fold_left_app in Hsum_range.
+    rewrite (sublist_single 0 i lv) in Hsum_range by lia.
+    simpl in Hsum_range.
+    rewrite <- H7 in Hsum_range.
+    lia.
+  - unfold prefix_sum in H7.
+    unfold prefix_sum in Hsum_range.
+    rewrite (sublist_split 0 (i + 1) i lv) in Hsum_range by lia.
+    rewrite fold_left_app in Hsum_range.
+    rewrite (sublist_single 0 i lv) in Hsum_range by lia.
+    simpl in Hsum_range.
+    rewrite <- H7 in Hsum_range.
+    Show.
+    lia.

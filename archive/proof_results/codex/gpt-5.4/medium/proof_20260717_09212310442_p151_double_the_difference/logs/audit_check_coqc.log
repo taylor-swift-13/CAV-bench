@@ -1,0 +1,50 @@
+[audit] source integrity passed
+[audit] bash -lc cd SeparationLogic && coqc -Q examples/CAV/proof_20260717_09212310442_p151_double_the_difference/deps '' -R flocq/src Flocq -R SeparationLogic SimpleC.SL -R unifysl Logic -R sets SetsClass -R compcert_lib compcert.lib -R auxlibs AUXLib -R examples SimpleC.EE -R stdlib SimpleC.StdLib -R StrategyLib SimpleC.StrategyLib -R Common SimpleC.Common -R fixedpoints FP -R MonadLib MonadLib -R listlib ListLib -R MaxMinLib MaxMinLib -R GraphLib GraphLib -R SumLib SumLib -R tracelib TraceLib -R coq-record-update/src RecordUpdate -Q algorithms Algorithms examples/CAV/proof_20260717_09212310442_p151_double_the_difference/deps/p151_double_the_difference.v
+[audit] bash -lc cd SeparationLogic && coqc -Q examples/CAV/proof_20260717_09212310442_p151_double_the_difference/deps '' -R flocq/src Flocq -R SeparationLogic SimpleC.SL -R unifysl Logic -R sets SetsClass -R compcert_lib compcert.lib -R auxlibs AUXLib -R examples SimpleC.EE -R stdlib SimpleC.StdLib -R StrategyLib SimpleC.StrategyLib -R Common SimpleC.Common -R fixedpoints FP -R MonadLib MonadLib -R listlib ListLib -R MaxMinLib MaxMinLib -R GraphLib GraphLib -R SumLib SumLib -R tracelib TraceLib -R coq-record-update/src RecordUpdate -Q algorithms Algorithms examples/CAV/proof_20260717_09212310442_p151_double_the_difference/p151_double_the_difference_goal.v
+[audit] bash -lc cd SeparationLogic && coqc -Q examples/CAV/proof_20260717_09212310442_p151_double_the_difference/deps '' -R flocq/src Flocq -R SeparationLogic SimpleC.SL -R unifysl Logic -R sets SetsClass -R compcert_lib compcert.lib -R auxlibs AUXLib -R examples SimpleC.EE -R stdlib SimpleC.StdLib -R StrategyLib SimpleC.StrategyLib -R Common SimpleC.Common -R fixedpoints FP -R MonadLib MonadLib -R listlib ListLib -R MaxMinLib MaxMinLib -R GraphLib GraphLib -R SumLib SumLib -R tracelib TraceLib -R coq-record-update/src RecordUpdate -Q algorithms Algorithms examples/CAV/proof_20260717_09212310442_p151_double_the_difference/p151_double_the_difference_proof_auto.v
+[audit] bash -lc cd SeparationLogic && coqc -Q examples/CAV/proof_20260717_09212310442_p151_double_the_difference/deps '' -R flocq/src Flocq -R SeparationLogic SimpleC.SL -R unifysl Logic -R sets SetsClass -R compcert_lib compcert.lib -R auxlibs AUXLib -R examples SimpleC.EE -R stdlib SimpleC.StdLib -R StrategyLib SimpleC.StrategyLib -R Common SimpleC.Common -R fixedpoints FP -R MonadLib MonadLib -R listlib ListLib -R MaxMinLib MaxMinLib -R GraphLib GraphLib -R SumLib SumLib -R tracelib TraceLib -R coq-record-update/src RecordUpdate -Q algorithms Algorithms examples/CAV/proof_20260717_09212310442_p151_double_the_difference/p151_double_the_difference_proof_manual.v
+File "./examples/CAV/proof_20260717_09212310442_p151_double_the_difference/p151_double_the_difference_proof_manual.v", line 80, characters 12-17:
+Error:
+In environment
+lst_size_pre, lst_pre : Z
+input : list Z
+sum, i : Z
+PreH2 : Znth i input 0 > 0
+PreH1 : Znth i input 0 % 2 <> 0
+PreH3 : i < lst_size_pre
+PreH4 : 0 <= i
+PreH5 : i <= lst_size_pre
+PreH6 : lst_size_pre < 2147483647
+PreH7 : 0 <= sum
+PreH8 : sum <= 2147483647
+PreH9 : Zlength input = lst_size_pre
+Hprefix_bound :
+  forall i : Z,
+  0 <= i <= Z.of_nat (Datatypes.length input) ->
+  0 <= sum_contributions_151 (firstn (Z.to_nat i) input) <= 2147483647
+l1, l2 : list Z
+PreH11 : sum = sum_contributions_151 l1
+Hnext :
+  0 <=
+  sum_contributions_151 l1 +
+  (if
+    ((0 <? nth (Datatypes.length l1) input 0) &&
+     Z.odd (nth (Datatypes.length l1) input 0))%bool
+   then nth (Datatypes.length l1) input 0 * nth (Datatypes.length l1) input 0
+   else 0) <= 2147483647
+H : 0 <= i + 1 <= Z.of_nat (Datatypes.length input)
+Hsum_app_single :
+  forall (l : list Z) (y : Z),
+  sum_contributions_151 (l +:: y) =
+  sum_contributions_151 l + contribution_151_z y
+Hi_nat : (Z.to_nat i < Datatypes.length input)%nat
+Hnth : nth_error input (Z.to_nat i) = Some (nth (Z.to_nat i) input 0)
+Hinput : input = l1 ++ nth (Z.to_nat i) input 0 :: l2
+Hlen : Datatypes.length l1 = Z.to_nat i
+Hti : Z.to_nat i = Datatypes.length l1
+Hzodd : Z.odd (Znth i input 0) = false
+The term "PreH1" has type "Znth i input 0 % 2 <> 0"
+while it is expected to have type "Znth i input 0 mod 2 <> 0"
+(cannot unify "Znth i input 0 mod 2 = 0" and "Znth i input 0 % 2 = 0").
+
+[audit] FAIL: command failed: bash -lc cd SeparationLogic && coqc -Q examples/CAV/proof_20260717_09212310442_p151_double_the_difference/deps '' -R flocq/src Flocq -R SeparationLogic SimpleC.SL -R unifysl Logic -R sets SetsClass -R compcert_lib compcert.lib -R auxlibs AUXLib -R examples SimpleC.EE -R stdlib SimpleC.StdLib -R StrategyLib SimpleC.StrategyLib -R Common SimpleC.Common -R fixedpoints FP -R MonadLib MonadLib -R listlib ListLib -R MaxMinLib MaxMinLib -R GraphLib GraphLib -R SumLib SumLib -R tracelib TraceLib -R coq-record-update/src RecordUpdate -Q algorithms Algorithms examples/CAV/proof_20260717_09212310442_p151_double_the_difference/p151_double_the_difference_proof_manual.v

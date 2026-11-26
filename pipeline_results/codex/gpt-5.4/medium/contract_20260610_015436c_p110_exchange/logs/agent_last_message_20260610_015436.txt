@@ -1,0 +1,11 @@
+Completed the contract workflow for `p110_exchange`.
+
+The generated artifacts are [p110_exchange.c](/home/yangfp/CAV/C/CAV/mid/humaneval/p110_exchange.c:1) and [p110_exchange.v](/home/yangfp/CAV/C/CAV/mid/humaneval/p110_exchange.v:1). I kept the function body unchanged, replaced the over-strong old `nonnegative_list` assumption with a parity-only spec, and retained the preconditions needed to rule out UB, especially `num` overflow via `lst1_size + lst2_size <= INT_MAX`.
+
+Gates passed:
+- `check_spec_wellformed`: `well_formed`
+- verify-annotation scan: `pass`
+- root-header include scan: `pass`
+- companion `.v` definition-only / `coqc`: `pass`
+
+Logs are in [issues.md](/home/yangfp/CAV/C/CAV/pipeline_results/codex/gpt-5.4/medium/contract_20260610_015436c_p110_exchange/logs/issues.md:1) and [metrics.md](/home/yangfp/CAV/C/CAV/pipeline_results/codex/gpt-5.4/medium/contract_20260610_015436c_p110_exchange/logs/metrics.md:1). Final Result: `Success`.

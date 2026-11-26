@@ -1,0 +1,5 @@
+Final Result: Success
+
+The case is ready in the active QCP mirror. I completed the manual witness proofs in [p001_separate_paren_groups_proof_manual.v](/home/yangfp/CAV/DLC/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260709_11042024213_p001_separate_paren_groups/p001_separate_paren_groups_proof_manual.v), and the required sequence succeeded: `symexec`, `coqc` on deps, `goal.v`, `proof_auto.v`, `proof_manual.v`, and `goal_check.v`.
+
+I also wrote [issues.md](/home/yangfp/CAV/DLC/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260709_11042024213_p001_separate_paren_groups/logs/issues.md) and [metrics.md](/home/yangfp/CAV/DLC/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260709_11042024213_p001_separate_paren_groups/logs/metrics.md), and removed the case-local `.aux` artifacts. No `Admitted` or top-level `Axiom` remains in the manual proof file.

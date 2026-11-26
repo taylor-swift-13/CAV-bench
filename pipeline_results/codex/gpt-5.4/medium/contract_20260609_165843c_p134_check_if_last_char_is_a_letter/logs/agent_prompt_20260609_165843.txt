@@ -1,0 +1,8 @@
+Follow this skill as the complete workflow: /home/yangfp/CAV/C/CAV/skills/contract/SKILL.md
+
+Inputs:
+- Raw markdown: `/home/yangfp/CAV/C/CAV/raw/humaneval/p134_check_if_last_char_is_a_letter.md`
+- Target function: `p134_check_if_last_char_is_a_letter`
+- Workspace: `/home/yangfp/CAV/C/CAV/pipeline_results/codex/gpt-5.4/medium/contract_20260609_165843c_p134_check_if_last_char_is_a_letter`
+- Output C: `/home/yangfp/CAV/C/CAV/mid/humaneval/p134_check_if_last_char_is_a_letter.c`
+- Optional output V: `/home/yangfp/CAV/C/CAV/mid/humaneval/p134_check_if_last_char_is_a_letter.v`

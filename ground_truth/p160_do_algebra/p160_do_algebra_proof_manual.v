@@ -36,6 +36,9 @@ Local Open Scope sac.
 
 
 
+
+Require Import gt_qcp210_heap_compat.
+
 Lemma list_ascii_of_string_string_of_ascii_list_160 :
   forall l,
     list_ascii_of_string (string_of_ascii_list_160 l) = l.
@@ -1623,8 +1626,8 @@ Ltac solve_160 :=
   try solve_eval_return_160;
   try solve_eval_safe_subrange_160;
   first [
-    Right; solve_find_prefix_160; entailer!
-  | Left; solve_find_prefix_160; entailer!
+    try Right; solve_find_prefix_160; entailer!
+  | try Left; solve_find_prefix_160; entailer!
   | entailer!
   ];
   solve_find_prefix_160;
@@ -1845,7 +1848,7 @@ Lemma proof_of_eval_range_entail_wit_1 : eval_range_entail_wit_1.
 Proof.
   unfold eval_range_entail_wit_1; intros.
   pre_process_default.
-  Right.
+  try Right.
   rewrite find_addsub_prefix_base_160.
   assert (lo_pre < hi_pre) by lia.
   entailer!.
@@ -1854,7 +1857,7 @@ Lemma proof_of_eval_range_entail_wit_2_1 : eval_range_entail_wit_2_1.
 Proof.
   unfold eval_range_entail_wit_2_1; intros.
   pre_process_default.
-  Left.
+  try Left.
   assert (Hhit : is_addsub_code_160 (Znth i ops_l 0) = true)
     by (unfold is_addsub_code_160; rewrite PreH1; cbn; reflexivity).
   rewrite (find_addsub_prefix_succ_hit_160 ops_l lo_pre i ltac:(lia) Hhit).
@@ -1864,7 +1867,7 @@ Lemma proof_of_eval_range_entail_wit_2_2 : eval_range_entail_wit_2_2.
 Proof.
   unfold eval_range_entail_wit_2_2; intros.
   pre_process_default.
-  Left.
+  try Left.
   assert (Hhit : is_addsub_code_160 (Znth i ops_l 0) = true)
     by (unfold is_addsub_code_160; rewrite PreH1; cbn; reflexivity).
   rewrite (find_addsub_prefix_succ_hit_160 ops_l lo_pre i ltac:(lia) Hhit).
@@ -1874,7 +1877,7 @@ Lemma proof_of_eval_range_entail_wit_2_3 : eval_range_entail_wit_2_3.
 Proof.
   unfold eval_range_entail_wit_2_3; intros.
   pre_process_default.
-  Left.
+  try Left.
   assert (Hhit : is_addsub_code_160 (Znth i ops_l 0) = true)
     by (unfold is_addsub_code_160; rewrite PreH1; cbn; reflexivity).
   rewrite (find_addsub_prefix_succ_hit_160 ops_l lo_pre i ltac:(lia) Hhit).
@@ -1884,7 +1887,7 @@ Lemma proof_of_eval_range_entail_wit_2_4 : eval_range_entail_wit_2_4.
 Proof.
   unfold eval_range_entail_wit_2_4; intros.
   pre_process_default.
-  Left.
+  try Left.
   assert (Hhit : is_addsub_code_160 (Znth i ops_l 0) = true)
     by (unfold is_addsub_code_160; rewrite PreH1; cbn; reflexivity).
   rewrite (find_addsub_prefix_succ_hit_160 ops_l lo_pre i ltac:(lia) Hhit).
@@ -1894,7 +1897,7 @@ Lemma proof_of_eval_range_entail_wit_2_5 : eval_range_entail_wit_2_5.
 Proof.
   unfold eval_range_entail_wit_2_5; intros.
   pre_process_default.
-  Left.
+  try Left.
   assert (Hmiss : is_addsub_code_160 (Znth i ops_l 0) = false).
   { unfold is_addsub_code_160. apply orb_false_iff; split; apply Z.eqb_neq; auto. }
   rewrite (find_addsub_prefix_succ_miss_160 ops_l lo_pre i ltac:(lia) Hmiss).
@@ -1905,7 +1908,7 @@ Lemma proof_of_eval_range_entail_wit_2_6 : eval_range_entail_wit_2_6.
 Proof.
   unfold eval_range_entail_wit_2_6; intros.
   pre_process_default.
-  Right.
+  try Right.
   assert (Hmiss : is_addsub_code_160 (Znth i ops_l 0) = false).
   { unfold is_addsub_code_160. apply orb_false_iff; split; apply Z.eqb_neq; auto. }
   rewrite (find_addsub_prefix_succ_miss_160 ops_l lo_pre i ltac:(lia) Hmiss).
@@ -1933,7 +1936,7 @@ Lemma proof_of_eval_range_entail_wit_4 : eval_range_entail_wit_4.
 Proof.
   unfold eval_range_entail_wit_4; intros.
   pre_process_default.
-  Left.
+  try Left.
   rewrite find_muldiv_prefix_base_160.
   entailer!.
 Qed.
@@ -1949,7 +1952,7 @@ Lemma proof_of_eval_range_entail_wit_5_5 : eval_range_entail_wit_5_5.
 Proof.
   unfold eval_range_entail_wit_5_5; intros.
   pre_process_default.
-  Left.
+  try Left.
   assert (Hmiss : is_muldiv_code_160 (Znth i ops_l 0) = false).
   { unfold is_muldiv_code_160. apply orb_false_iff; split; apply Z.eqb_neq; auto. }
   rewrite (find_muldiv_prefix_succ_miss_160 ops_l lo_pre i ltac:(lia) Hmiss).
@@ -1960,7 +1963,7 @@ Lemma proof_of_eval_range_entail_wit_5_6 : eval_range_entail_wit_5_6.
 Proof.
   unfold eval_range_entail_wit_5_6; intros.
   pre_process_default.
-  Right.
+  try Right.
   assert (Hmiss : is_muldiv_code_160 (Znth i ops_l 0) = false).
   { unfold is_muldiv_code_160. apply orb_false_iff; split; apply Z.eqb_neq; auto. }
   rewrite (find_muldiv_prefix_succ_miss_160 ops_l lo_pre i ltac:(lia) Hmiss).
@@ -1988,7 +1991,7 @@ Lemma proof_of_eval_range_entail_wit_7 : eval_range_entail_wit_7.
 Proof.
   unfold eval_range_entail_wit_7; intros.
   pre_process_default.
-  Right.
+  try Right.
   rewrite find_pow_left_prefix_base_160.
   entailer!.
 Qed.
@@ -1996,7 +1999,7 @@ Lemma proof_of_eval_range_entail_wit_8_1 : eval_range_entail_wit_8_1.
 Proof.
   unfold eval_range_entail_wit_8_1; intros.
   pre_process_default.
-  Left.
+  try Left.
   assert (Hhit : is_pow_code_160 (Znth i ops_l 0) = true)
     by (unfold is_pow_code_160; rewrite PreH1; cbn; reflexivity).
   rewrite (find_pow_left_prefix_succ_first_160 ops_l lo_pre i ltac:(lia) ltac:(lia) Hhit).
@@ -2006,7 +2009,7 @@ Lemma proof_of_eval_range_entail_wit_8_2 : eval_range_entail_wit_8_2.
 Proof.
   unfold eval_range_entail_wit_8_2; intros.
   pre_process_default.
-  Left.
+  try Left.
   rewrite (find_pow_left_prefix_succ_keep_160 ops_l lo_pre i ltac:(lia) ltac:(lia)).
   rewrite <- PreH5.
   entailer!.
@@ -2015,7 +2018,7 @@ Lemma proof_of_eval_range_entail_wit_8_3 : eval_range_entail_wit_8_3.
 Proof.
   unfold eval_range_entail_wit_8_3; intros.
   pre_process_default.
-  Right.
+  try Right.
   assert (Hmiss : is_pow_code_160 (Znth i ops_l 0) = false)
     by (unfold is_pow_code_160; apply Z.eqb_neq; exact PreH1).
   rewrite (find_pow_left_prefix_succ_miss_160 ops_l lo_pre i ltac:(lia) ltac:(lia) Hmiss).
@@ -2440,7 +2443,7 @@ Proof.
     (Zlength (Znth i rows nil)) (Znth i rows nil))
     with (CharArray.full row_ptr (Zlength (Znth i rows nil)) (Znth i rows nil)) in Hmerge.
   try rewrite sizeof_ptr.
-  sep_apply Hmerge; try lia.
+  try (change Arch32.ptr_size_Z with ptr_size_Z in *); sep_apply Hmerge; try lia.
   rewrite replace_Znth_Znth by lia.
   entailer!.
 Qed.
@@ -2473,29 +2476,11 @@ Proof.
     (Zlength (Znth i rows nil)) (Znth i rows nil))
     with (CharArray.full row_ptr (Zlength (Znth i rows nil)) (Znth i rows nil)) in Hmerge.
   try rewrite sizeof_ptr.
-  sep_apply Hmerge; try lia.
+  try (change Arch32.ptr_size_Z with ptr_size_Z in *); sep_apply Hmerge; try lia.
   rewrite replace_Znth_Znth by lia.
   entailer!.
 Qed.
-Lemma proof_of_do_algebra_entail_wit_5_split_goal_spatial : do_algebra_entail_wit_5_split_goal_spatial.
-Proof.
-  unfold do_algebra_entail_wit_5_split_goal_spatial; intros.
-  assert (Hi : i = operato_size_pre) by lia.
-  subst i.
-  assert (Hcodes_len : Zlength (operator_codes_160 rows) = operato_size_pre).
-  {
-    destruct PreH10 as [Hrows_len _].
-    unfold operator_codes_160.
-    rewrite Zlength_map_160.
-    exact Hrows_len.
-  }
-  rewrite PreH9.
-  rewrite sublist_self by (symmetry; exact Hcodes_len).
-  sep_apply (IntArray.seg_to_full ops 0 operato_size_pre (operator_codes_160 rows)).
-  replace (ops + 0 * sizeof(INT)) with ops by lia.
-  replace (operato_size_pre - 0) with operato_size_pre by lia.
-  entailer!.
-Qed.
+
 
 Lemma proof_of_do_algebra_entail_wit_5 : do_algebra_entail_wit_5.
 Proof.
@@ -2572,7 +2557,11 @@ Proof.
   unfold do_algebra_safe_160 in PreH12.
   destruct PreH12 as [_ [_ [Hsafe _]]].
   replace (operand_size_pre - 1) with (Zlength operands - 1).
-  - exact Hsafe.
+  - replace (operato_size_pre + 1 - 1) with (Zlength operands - 1).
+    + exact Hsafe.
+    + assert (Hl : Zlength operands = operato_size_pre + 1)
+        by (eapply problem_160_pre_z_operand_length_160; eauto).
+      lia.
   - pose proof (problem_160_pre_z_operand_length_160
       rows operands operato_size_pre PreH11 PreH10) as Hlen.
     lia.
@@ -2581,21 +2570,16 @@ Qed.
 Lemma proof_of_do_algebra_partial_solve_wit_4_pure : do_algebra_partial_solve_wit_4_pure.
 Proof.
   unfold do_algebra_partial_solve_wit_4_pure; right; intros.
+  pose proof (problem_160_pre_z_operand_length_160
+    rows operands operato_size_pre PreH11 PreH10) as Hlen.
+  assert (Hcodes_len : Zlength (operator_codes_160 rows) = operato_size_pre).
+  { destruct PreH10 as [Hrows_len _].
+    unfold operator_codes_160. rewrite Zlength_map_160. exact Hrows_len. }
+  unfold do_algebra_safe_160 in PreH12.
+  destruct PreH12 as [_ [_ [Hsafe _]]].
+  rewrite Hlen in Hsafe.
   pre_process_default; entailer!.
-  - unfold do_algebra_safe_160 in PreH12.
-    destruct PreH12 as [_ [_ [Hsafe _]]].
-    replace (operand_size_pre - 1) with (Zlength operands - 1).
-    + exact Hsafe.
-    + pose proof (problem_160_pre_z_operand_length_160
-        rows operands operato_size_pre PreH11 PreH10) as Hlen.
-      lia.
-  - pose proof (problem_160_pre_z_operand_length_160
-      rows operands operato_size_pre PreH11 PreH10) as Hlen.
-    lia.
-  - destruct PreH10 as [Hrows_len _].
-    unfold operator_codes_160.
-    try rewrite Zlength_map_160.
-    symmetry; exact Hrows_len.
+  all: try assumption; try lia.
 Qed.
 Lemma proof_of_do_algebra_partial_solve_wit_5_pure_split_goal_1 : do_algebra_partial_solve_wit_5_pure_split_goal_1.
 Proof.

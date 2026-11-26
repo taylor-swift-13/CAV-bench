@@ -1,0 +1,5 @@
+未完成。
+
+我已经把 [verify_20260629_15101727433_p129_minPath.c](/home/yangfp/CAV/DLC/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260629_15101727433_p129_minPath/verify_20260629_15101727433_p129_minPath.c) 的 annotation 补到可过 `symexec`，并成功生成了 `p129_minPath_goal.v`、`p129_minPath_proof_auto.v`、`p129_minPath_goal_check.v`。依赖编译到 `proof_manual.v` 也通过了。
+
+当前卡点在 `goal_check.v`：`VC_Correctness` 仍缺多条 manual witness，最先暴露的是 `proof_of_minPath_entail_wit_1`。我已经开始在 [p129_minPath_proof_manual.v](/home/yangfp/CAV/DLC/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260629_15101727433_p129_minPath/p129_minPath_proof_manual.v) 里补证明骨架，但还没有完成到 `goal_check.v` 通过的状态，所以现在不能写 `Final Result: Success`，也不能判定为 `contract_program_mismatch_blocker`。

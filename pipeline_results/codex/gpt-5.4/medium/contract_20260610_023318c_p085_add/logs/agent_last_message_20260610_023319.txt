@@ -1,0 +1,5 @@
+Completed the contract workflow for `p085_add`.
+
+The generated outputs are [p085_add.c](/home/yangfp/CAV/C/CAV/mid/humaneval/p085_add.c:1) and [p085_add.v](/home/yangfp/CAV/C/CAV/mid/humaneval/p085_add.v:1). I also updated the required workspace logs at [issues.md](/home/yangfp/CAV/C/CAV/pipeline_results/codex/gpt-5.4/medium/contract_20260610_023318c_p085_add/logs/issues.md:1) and [metrics.md](/home/yangfp/CAV/C/CAV/pipeline_results/codex/gpt-5.4/medium/contract_20260610_023318c_p085_add/logs/metrics.md:1), and copied the generated artifacts into the workspace `input/` snapshot.
+
+Verification gates passed: no verify-stage annotations, bare-name verification includes, `.v` is definition-only, `coqc` succeeded, and `check_spec_wellformed` returned `well_formed` for the C contract.

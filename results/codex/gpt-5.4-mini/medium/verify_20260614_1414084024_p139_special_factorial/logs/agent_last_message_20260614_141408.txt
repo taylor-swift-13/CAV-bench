@@ -1,0 +1,5 @@
+Annotation is in place in [`verify_20260614_1414084024_p139_special_factorial.c`](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260614_1414084024_p139_special_factorial/verify_20260614_1414084024_p139_special_factorial.c), and symexec now completes and generates the VC files under [`SeparationLogic/examples/CAV/verify_20260614_1414084024_p139_special_factorial/`](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260614_1414084024_p139_special_factorial/).
+
+The case is still blocked on `p139_special_factorial_proof_manual.v`: the remaining manual VC proofs need a cleaner Coq proof for the recursive factorial / `bfact_coq` bounds, and my current attempt is not yet compiling cleanly enough to run the audit to completion.
+
+If you want, I can continue from here and finish the proof file with a systematic lemma-based approach instead of the current finite-case draft.

@@ -1,0 +1,4 @@
+2026-07-12T22:17:47.021329Z ERROR codex_core::tools::router: error=apply_patch verification failed: Failed to find expected lines in /home/yangfp/CAV/2.0.4/CAV-bench/QualifiedCProgramming/QCP_examples/CAV/verify_20260713_06115724391_p062_derivative/verify_20260713_06115724391_p062_derivative.c:
+               (replace_Znth : {A} -> Z -> A -> list A -> A)
+               (store_float : Z -> fp32 -> Assertion)
+               (FloatArray::full : Z -> Z -> list fp32 -> Assertion)

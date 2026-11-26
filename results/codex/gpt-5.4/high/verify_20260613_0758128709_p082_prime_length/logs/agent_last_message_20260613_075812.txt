@@ -1,0 +1,5 @@
+Final Result: Success
+
+更新后的 case 在 [verify_20260613_0758128709_p082_prime_length.c](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260613_0758128709_p082_prime_length/verify_20260613_0758128709_p082_prime_length.c) 补上了 `strlen` 的 `where` 绑定和循环不变式，在 [p082_prime_length_proof_manual.v](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260613_0758128709_p082_prime_length/p082_prime_length_proof_manual.v) 完成了 6 个 manual obligations。正式审计 `bash SeparationLogic/examples/CAV/verify_20260613_0758128709_p082_prime_length/run_audit.sh` 返回 `0`，`goal_check.v` 编译通过，`proof_manual.v` 中没有 `Admitted/admit/Abort/Axiom`。
+
+结果摘要已写入 [issues.md](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260613_0758128709_p082_prime_length/logs/issues.md) 和 [metrics.md](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260613_0758128709_p082_prime_length/logs/metrics.md)。残留的 `logs/.tmp` 是 runner/agent 挂载目录，`deps/.p082_prime_length.aux` 位于受限 deps 区；其余本轮 case-local `.tmp` 和主目录 `.aux` 已清理。

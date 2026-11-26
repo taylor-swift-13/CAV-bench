@@ -1,0 +1,7 @@
+Final Result: Fail
+
+`linux-binary/symexec` repeatedly stops at the `strlen` call with `Cannot derive the precondition of function strlen for spec (null)`. Source integrity passes, but adding a case-local Coq lib plus extra `Import Coq` / `Extern Coq` bindings did not change the failure, so this is a `contract_program_mismatch_blocker` for the current framework setup.
+
+Logs written:
+- [issues.md](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260609_01512521597_p016_count_distinct_characters/logs/issues.md)
+- [metrics.md](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260609_01512521597_p016_count_distinct_characters/logs/metrics.md)

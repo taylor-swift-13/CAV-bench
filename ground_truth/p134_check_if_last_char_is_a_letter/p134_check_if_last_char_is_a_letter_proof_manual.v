@@ -215,3 +215,9 @@ Proof.
   apply not_ends_with_single_letter_empty.
   lia.
 Qed.
+
+Lemma proof_of_p134_check_if_last_char_is_a_letter_partial_solve_wit_1_pure : p134_check_if_last_char_is_a_letter_partial_solve_wit_1_pure.
+Proof.
+  pre_process.
+  all: try solve [(entailer!; intros; lia) | entailer! | lia | nia | tauto].
+Qed.

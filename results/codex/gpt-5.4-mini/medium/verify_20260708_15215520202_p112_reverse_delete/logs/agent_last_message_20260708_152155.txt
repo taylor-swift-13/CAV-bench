@@ -1,0 +1,12 @@
+Not complete yet.
+
+Current state:
+- `p112_reverse_delete_proof_manual.v` has been partially repaired.
+- `wit_20` split proofs and combined proof are in better shape.
+- The compile is still failing in the later safety witness block because the `filter_prefix_state_112` hypothesis index shifts between witness families, and the file now has a mix of `PreH20` and `PreH21` references that still need to be normalized per lemma.
+
+Latest failing point:
+- `SeparationLogic/examples/CAV/verify_20260708_15215520202_p112_reverse_delete/p112_reverse_delete_proof_manual.v:74`
+- The current error is a `PreH21` vs `PreH20` mismatch in `proof_of_reverse_delete_safety_wit_21_split_goal_1`.
+
+I have not yet run the full QCP compile chain or written the final `issues.md` / `metrics.md` because the proof file is still not compiling end to end.

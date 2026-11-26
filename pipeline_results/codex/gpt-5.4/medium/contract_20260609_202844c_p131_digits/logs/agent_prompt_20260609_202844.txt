@@ -1,0 +1,8 @@
+Follow this skill as the complete workflow: /home/yangfp/CAV/C/CAV/skills/contract/SKILL.md
+
+Inputs:
+- Raw markdown: `/home/yangfp/CAV/C/CAV/raw/humaneval/p131_digits.md`
+- Target function: `p131_digits`
+- Workspace: `/home/yangfp/CAV/C/CAV/pipeline_results/codex/gpt-5.4/medium/contract_20260609_202844c_p131_digits`
+- Output C: `/home/yangfp/CAV/C/CAV/mid/humaneval/p131_digits.c`
+- Optional output V: `/home/yangfp/CAV/C/CAV/mid/humaneval/p131_digits.v`

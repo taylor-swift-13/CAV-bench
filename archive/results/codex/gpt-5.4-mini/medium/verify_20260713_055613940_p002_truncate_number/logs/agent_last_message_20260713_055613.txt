@@ -1,0 +1,7 @@
+Status: blocked by `symexec` parsing, not by a contract mismatch.
+
+- The exact case command fails immediately with `bison: syntax error, unexpected PT_LESS, expecting PT_STRINGLIT` at `QCP_examples/CAV/verify_20260713_055613940_p002_truncate_number/verify_20260713_055613940_p002_truncate_number.c:1:9`.
+- I also reproed the same parser failure on minimal temp probes, including a version with no `floorf` call, so this is a parser/include-handling issue in this mirror, not a proof obligation issue.
+- I wrote the blocker notes to [issues.md](/home/yangfp/CAV/2.0.4/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260713_055613940_p002_truncate_number/logs/issues.md) and [metrics.md](/home/yangfp/CAV/2.0.4/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260713_055613940_p002_truncate_number/logs/metrics.md).
+
+No `*_goal.v`, `*_proof_auto.v`, `*_proof_manual.v`, or `*_goal_check.v` were generated for this case.

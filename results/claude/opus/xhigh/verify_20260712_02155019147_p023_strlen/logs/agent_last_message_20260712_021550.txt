@@ -1,0 +1,21 @@
+The case is complete and the QCP mirror is ready for runner acceptance.
+
+## Summary
+
+**Case:** `p023_strlen` (a `strlen` implementation) with a **fixed contract** modeling the buffer as `CharArray::full(str, n+1, app(l, cons(0, nil)))` and external predicates `problem_23_pre`/`problem_23_spec` (staged read-only in `deps/`).
+
+**What I did** (contract + original program preserved — only verification annotation added):
+
+1. **Annotation** — Added a single `Inv Assert` before `while (1)` following the reference `LLM_bench/Engineering/string/strlen.c`. It carries the cursor bound `0 <= i <= n`, the `@pre` bridge `str == str@pre`, the whole `CharArray::full` resource, and the fixed pure facts (`Zlength l = n`, `problem_23_pre l`, the element-non-zero property). Predicate-first — no Rocq algorithm mirror; the builtin `CharArray` predicate fully describes the memory.
+
+2. **Symexec** — Succeeded first attempt. Two manual VCs generated: `entail_wit_2` and `return_wit_1` (rest auto-discharged).
+
+3. **Manual proofs** (`proof_manual.v`, real work, no Admitted/Axiom):
+   - `entail_wit_2` (loop step): `i+1 <= n` via `app_Znth2` — if `i=n` then `Znth n (l++[0]) 0 = 0`, contradicting the loop guard.
+   - `return_wit_1` (return): `i = n` via `app_Znth1` — if `i<n` then `Znth i l 0 <> 0` contradicts `str[i]==0`; `problem_23_spec l i` unfolds to `i = Zlength l`, closed by `lia`.
+
+4. **Final check** — Full dependency-ordered `coqc` sequence (`deps → goal → proof_auto → proof_manual → goal_check`) passes, reproduced green from a clean rebuild. `goal_check.v` compiling confirms every VC is covered. `proof_manual.v` scans clean of Admitted/Axiom.
+
+5. **Logs** — Wrote `logs/issues.md` and `logs/metrics.md`; cleaned `.aux` byproducts; no `.tmp` scratch created.
+
+**Final Result: Success**

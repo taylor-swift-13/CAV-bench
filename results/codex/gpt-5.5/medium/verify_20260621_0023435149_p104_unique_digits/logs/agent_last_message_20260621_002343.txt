@@ -1,0 +1,13 @@
+Implemented and verified the QCP case.
+
+Changed:
+- Added/adjusted C annotations for `has_only_odd_digits_int` and `p104_unique_digits`.
+- Completed all 13 manual witness proofs in `p104_unique_digits_proof_manual.v`.
+- Wrote required `logs/issues.md` and `logs/metrics.md`.
+
+Verified:
+- Formal symexec passed.
+- Dependency-ordered `coqc` passed for dep, goal, proof_auto, proof_manual, and goal_check.
+- No `Admitted.` or `Axiom` in the formal manual proof or staged dependency.
+
+Final Result: Success

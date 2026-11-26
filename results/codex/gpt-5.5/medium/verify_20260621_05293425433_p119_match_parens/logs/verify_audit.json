@@ -1,0 +1,19 @@
+{
+  "ok": true,
+  "workspace": "/home/yangfp/CAV/C/CAV/output/verify_20260621_05293425433_p119_match_parens",
+  "case": "p119_match_parens",
+  "inputs": {
+    "input_c": "/home/yangfp/CAV/C/CAV/input/humaneval/p119_match_parens.c",
+    "input_v": "/home/yangfp/CAV/C/CAV/input/humaneval/p119_match_parens.v",
+    "annotated_c": "/home/yangfp/CAV/C/CAV/annotated/verify_20260621_05293425433_p119_match_parens.c"
+  },
+  "summary": {
+    "findings": 0,
+    "errors": 0,
+    "warnings": 0,
+    "groups": {},
+    "categories": {},
+    "ok": true
+  },
+  "findings": []
+}

@@ -1,0 +1,12 @@
+未完成。
+
+当前进展：
+- 已按要求读取 repo-level verify skill、QCP 官方 skills 和指定 docs。
+- 已只在当前 mirror 内修改 [verify_20260615_1400322771_p044_change_base.c](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260615_1400322771_p044_change_base/verify_20260615_1400322771_p044_change_base.c)。
+- 已补齐三处循环 annotation，`symexec` 现在能通过，并生成了当前 case 的 `.v` 文件。
+- audit 目前失败在 `goal_check`，原因是 [p044_change_base_proof_manual.v](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260615_1400322771_p044_change_base/p044_change_base_proof_manual.v) 还缺 manual witness 实现，首个缺口是 `proof_of_p044_change_base_safety_wit_12`，其后还缺 `safety_wit_15`、`entail_wit_1..7`、`return_wit_1`。
+
+关键状态：
+- 最新 audit 日志在 [agent_audit.log](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260615_1400322771_p044_change_base/logs/agent_audit.log)。
+- 失败点不是 `contract_program_mismatch_blocker`，而是 Rocq manual VC 尚未补完。
+- 我还没有写 `issues.md` / `metrics.md`，因为 audit 还没成功。

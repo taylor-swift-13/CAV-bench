@@ -1,0 +1,46 @@
+{
+  "ok": false,
+  "workspace": "/home/yangfp/CAV/C/CAV/output/verify_20260624_10540531564_p090_next_smallest",
+  "case": "p090_next_smallest",
+  "inputs": {
+    "input_c": "/home/yangfp/CAV/C/CAV/input/humaneval/p090_next_smallest.c",
+    "input_v": "/home/yangfp/CAV/C/CAV/input/humaneval/p090_next_smallest.v",
+    "annotated_c": "/home/yangfp/CAV/C/CAV/annotated/verify_20260624_10540531564_p090_next_smallest.c"
+  },
+  "summary": {
+    "findings": 2,
+    "errors": 1,
+    "warnings": 1,
+    "groups": {
+      "import_review": 1,
+      "source_integrity": 1
+    },
+    "categories": {
+      "contract_weakening": 1,
+      "forbidden_import": 1
+    },
+    "ok": false
+  },
+  "findings": [
+    {
+      "case": "p090_next_smallest",
+      "group": "source_integrity",
+      "category": "contract_weakening",
+      "severity": "error",
+      "file": "verified",
+      "line": 0,
+      "snippet": "With l Require array != 0 && init_size == Zlength(l) && 0 <= init_size && init_size <= size && 0 <= size && size < INT_MAX && IntArray::full(array, init_size, l) * IntArray::undef_seg(array, init_size, size) Ensure exists sorted_l sorted_full_l, init_size == Zlength(sorted_l) && size == Zlength(sorted_full_l) && sublist(0, init_size, sorted_full_l) == sorted_l && sorted_int_list_by(ascending, sort",
+      "message": "Verified file's contract (With/Require/Ensure) differs from the original. Annotations may add Inv/Assert/which-implies but must not alter the contract. original_specs=2 verified_specs=2"
+    },
+    {
+      "case": "p090_next_smallest",
+      "group": "import_review",
+      "category": "forbidden_import",
+      "severity": "warning",
+      "file": "/home/yangfp/CAV/C/CAV/output/verify_20260624_10540531564_p090_next_smallest/coq/generated/p090_next_smallest_proof_manual.v",
+      "line": 21,
+      "snippet": "Require Import p090_next_smallest.",
+      "message": "Import `p090_next_smallest` is outside the known QCP/Coq library set; confirm it is not used to smuggle in an assumption."
+    }
+  ]
+}

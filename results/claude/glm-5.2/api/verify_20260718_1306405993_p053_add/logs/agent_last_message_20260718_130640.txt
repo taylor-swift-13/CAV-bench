@@ -1,0 +1,20 @@
+The `logs/.tmp` contains only harness runtime task-output state (not my probes — my probes were in the Coq dir's `.tmp/`, now cleaned). Everything is in order.
+
+## Summary
+
+The `p053_add` case is complete. All completion requirements are satisfied:
+
+**Case**: `int add(int x, int y) { return x+y; }` with contract `problem_53_spec(x@pre, y@pre, __return) := (__return = x + y)` and an overflow guard in `Require`.
+
+**Work performed** (all inside the active QCP mirror workspace):
+1. **symexec** — ran the canonical runner command from the `QualifiedCProgramming` root; succeeded first try, generating the 4 target `.v` files. No annotation changes were needed (the staged annotated C already exposed the full contract).
+2. **Manual proof** — the only manual obligation was `proof_of_add_return_wit_1` in `p053_add_proof_manual.v` (originally `Admitted`). The return VC requires `TT && emp |-- problem_53_spec(x,y,x+y) && emp`, which is trivially valid since `problem_53_spec(x,y,x+y)` unfolds to `(x+y = x+y)` and the spatial side is `emp |-- emp`. I replaced the `Admitted` hole with `pre_process. Qed.` — the canonical QCP opener that genuinely closes the goal. Verified axiom-free via `Print Assumptions` → `Closed under the global context`.
+3. **proof_auto.v** — left untouched per the rules (its `Admitted` safety-wit skeleton is normal QCP output). The split_goal diagnostic lemma was left as `Proof. Abort.` per QCP convention (not a `VC_Correct` obligation).
+4. **Final-check** — the dependency-ordered coqc sequence (deps → goal → proof_auto → proof_manual → goal_check) all compiled with EXIT 0.
+5. **Cleanup** — removed all `.vo/.glob/.aux/.vos/.vok` byproducts and the `.tmp/` probe files; only the `.v` deliverables remain.
+
+**Boundaries respected**: original C and contract unchanged; `deps/`, `goal.v`, `proof_auto.v`, `goal_check.v` not modified; only `proof_manual.v` edited and `issues.md`/`metrics.md` written to the active logs dir.
+
+No `contract_program_mismatch_blocker` — the contract (`__return = x + y`) exactly matches the program (`return x+y`), and overflow is guarded by the precondition.
+
+Final Result: Success

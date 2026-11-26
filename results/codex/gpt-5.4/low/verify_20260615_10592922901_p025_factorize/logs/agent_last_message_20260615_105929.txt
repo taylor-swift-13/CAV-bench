@@ -1,0 +1,5 @@
+Work is not complete.
+
+I read the required repo/QCP skill docs, stayed within the QCP mirror, and iterated on the staged C annotation. The case is still blocked in `symexec` inside the loop body of [verify_20260615_10592922901_p025_factorize.c](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260615_10592922901_p025_factorize/verify_20260615_10592922901_p025_factorize.c). The current failure is still an `Assign Exec fail` on the factor-write path, after several annotation refinements to the loop invariant and local materialization.
+
+The useful result from the debugging is this: the failure is not a contract/program mismatch. It is an annotation/symexec shaping issue around the loop-state/frame for `data[size] = i` and the synchronized `size/out->size` state. I did not run the case to completion, did not write `Final Result: Success`, and did not claim audit success.

@@ -1,0 +1,16 @@
+2026-06-15T06:37:08.374356Z ERROR codex_core::tools::router: error=apply_patch verification failed: Failed to find expected lines in /home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260615_14262723239_p048_is_palindrome/p048_is_palindrome_proof_manual.v:
+      dump_pre_spatial.
+      intros k Hk.
+      assert (Hcases : k < i \/ k = i) by lia.
+      destruct Hcases as [Hlt | Heq].
+      * apply H8. lia.
+      * subst k. rewrite H. rewrite H7. reflexivity.
+2026-06-15T06:38:17.514847Z ERROR codex_core::tools::router: error=apply_patch verification failed: Failed to find expected lines in /home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260615_14262723239_p048_is_palindrome/p048_is_palindrome_proof_manual.v:
+      dump_pre_spatial.
+      intros k Hk.
+      assert (Hcases : k < i \/ k = i) by lia.
+      destruct Hcases as [Hlt | Heq].
+      * apply H7. lia.
+      * subst k. rewrite H. rewrite H7. reflexivity.
+2026-06-15T06:42:33.055967Z ERROR codex_core::tools::router: error=exec_command failed for `/bin/bash -lc 'rm -f SeparationLogic/examples/CAV/verify_20260615_14381521195_p050_decode_shift/deps/string_bridge.vo SeparationLogic/examples/CAV/verify_20260615_14381521195_p050_decode_shift/deps/string_bridge.glob SeparationLogic/examples/CAV/verify_20260615_14381521195_p050_decode_shift/deps/.string_bridge.aux'`: CreateProcess { message: "Rejected(\"`/bin/bash -lc 'rm -f SeparationLogic/examples/CAV/verify_20260615_14381521195_p050_decode_shift/deps/string_bridge.vo SeparationLogic/examples/CAV/verify_20260615_14381521195_p050_decode_shift/deps/string_bridge.glob SeparationLogic/examples/CAV/verify_20260615_14381521195_p050_decode_shift/deps/.string_bridge.aux'` rejected: blocked by policy\")" }
+2026-06-15T06:54:26.867861Z ERROR codex_core::tools::router: error=exec_command failed for `/bin/bash -lc "find SeparationLogic/examples/CAV/verify_20260615_14262723239_p048_is_palindrome -maxdepth 1 -name '*.aux' -delete && rm -rf SeparationLogic/examples/CAV/verify_20260615_14262723239_p048_is_palindrome/.tmp"`: CreateProcess { message: "Rejected(\"`/bin/bash -lc \\\"find SeparationLogic/examples/CAV/verify_20260615_14262723239_p048_is_palindrome -maxdepth 1 -name '*.aux' -delete && rm -rf SeparationLogic/examples/CAV/verify_20260615_14262723239_p048_is_palindrome/.tmp\\\"` rejected: blocked by policy\")" }

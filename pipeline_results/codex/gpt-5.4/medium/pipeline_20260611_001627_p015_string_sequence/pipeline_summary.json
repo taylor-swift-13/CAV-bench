@@ -1,0 +1,12 @@
+{
+  "status": "audit_check_failed",
+  "name": "p015_string_sequence",
+  "workspaces": [
+    "/home/yangfp/CAV/C/CAV/pipeline_results/codex/gpt-5.4/medium/contract_20260611_001627c_p015_string_sequence",
+    "/home/yangfp/CAV/C/CAV/pipeline_results/codex/gpt-5.4/medium/eval_20260611_001627e_p015_string_sequence",
+    "/home/yangfp/CAV/C/CAV/pipeline_results/codex/gpt-5.4/medium/verify_20260611_001627v_p015_string_sequence"
+  ],
+  "generated_input": "/home/yangfp/CAV/C/CAV/mid/humaneval/p015_string_sequence.c",
+  "generated_input_dir": "/home/yangfp/CAV/C/CAV/mid/humaneval",
+  "generated_input_cleanup": "deleted /home/yangfp/CAV/C/CAV/mid/humaneval/p015_string_sequence.c, /home/yangfp/CAV/C/CAV/mid/humaneval/p015_string_sequence.v"
+}

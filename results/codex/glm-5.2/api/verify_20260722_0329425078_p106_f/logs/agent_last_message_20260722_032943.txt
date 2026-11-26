@@ -1,0 +1,12 @@
+All steps complete. Here's a summary of what was done:
+
+**Result: All 6 manual VCs proved, full final-check sequence passes.**
+
+**Key fixes this session:**
+
+- **`Z.rem` vs `Z.modulo` mismatch** (entail_wit_2_1/2_2): QCP translates C's `%` to `Z.rem`, but `Zeven_mod` produces `Z.modulo`. Bridged with `Z.rem_mod_nonneg` (valid since `i >= 0` from the invariant). Also used `Zeq_bool_eq` instead of `Z.eqb_eq` since `Zeq_bool` and `Z.eqb` are distinct definitions.
+- **`p`/`s` vs `factorial i`/`triangular i`** (entail_wit_2_1/2_2): Added hypothesis rewrites before the final `reflexivity` to reconcile the loop variables with the recursive definitions.
+- **return_wit_1 spatial** (seg→full): Followed the `array_cases_proof_manual.v` demo pattern — rewrote `l_prefix` via pure hypothesis, then `replace (data_2 + 0 * sizeof(INT)) with data_2 by lia` and `rewrite Z.sub_0_r` before `entailer!`.
+- **return_wit_1 pure**: Changed `assumption` to `reflexivity` (goal was `n0 = n0` post-rewrite) and `sublist_self by assumption` to `sublist_self by lia` (symmetry).
+
+**Audit:** `p106_f_proof_manual.v` has 0 `Admitted`, 0 `Axiom`, 0 top-level definitions, and exactly 6 witness lemma proofs. Temp files (`.tmp/`, `.aux`) cleaned. `logs/issues.md` and `logs/metrics.md` written with `Final Result: Success`.

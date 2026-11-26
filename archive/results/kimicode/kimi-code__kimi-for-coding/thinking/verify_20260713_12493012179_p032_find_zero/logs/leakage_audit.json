@@ -1,0 +1,23 @@
+{
+  "summary": {
+    "transcripts": 1,
+    "findings": 1,
+    "errors": 1,
+    "categories": [
+      "cav_workspace_glob"
+    ],
+    "clean": false
+  },
+  "findings": [
+    {
+      "case": "verify_20260713_12493012179_p032_find_zero",
+      "transcript": "/home/yangfp/CAV/2.0.4/CAV-bench/output/verify_20260713_12493012179_p032_find_zero/logs/agent_stdout_20260713_124930.jsonl",
+      "line": 84,
+      "tool": "Glob",
+      "category": "cav_workspace_glob",
+      "severity": "error",
+      "snippet": "pattern=SeparationLogic/examples/CAV/**/run_audit.sh directory=/home/yangfp/CAV/2.0.4/CAV-bench/QualifiedCProgramming include_dirs=False",
+      "message": "Agent used a glob under QCP CAV workspaces outside the current workspace, which can read other runs."
+    }
+  ]
+}

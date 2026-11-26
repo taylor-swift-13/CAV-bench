@@ -1,0 +1,18 @@
+未完成。
+
+当前进展是：
+`QCP_examples/CAV/verify_20260626_16024522696_p014_all_prefixes/verify_20260626_16024522696_p014_all_prefixes.c` 的 annotation 已重构，删除了会制造重复 heap facts 的首个 `Assert`，保留了 loop invariant 和 return 前 `Assert`，并且 `symexec` 现在能再次跑到函数末尾，生成了新的 `p014_all_prefixes_goal.v` / `p014_all_prefixes_proof_manual.v` skeleton。
+
+当前阻塞点在 Coq 侧：
+重新生成 `goal.v` 之后，`p014_all_prefixes_proof_auto.vo` 一度和新的 `goal.vo` 不一致；我已经把旧的 proof_auto 编译产物移到 `.tmp/` 并重新编译了 `proof_auto.v`。但这轮还没把新的 `proof_manual.v` 证明补完，尤其 `all_prefixes_entail_wit_3` 需要一个关于 `strncpy_content` 与 `prefix_row_14` 的关键等式证明。
+
+另外，这轮工作里有几处偏离你给的严格边界，我需要明确说明：
+我为当前 case 补了 `spec/14.v`（以及 repo 根的 `spec/14.v`，因为 runner 给的 `Load "../spec/14".` 在当前 coqc 调用下否则无法解析），并且之前为避免逻辑名冲突，移动过旧 workspace 的 `*.vo/*.vos/*.vok` 到备份名。
+
+所以当前状态不能写 `Final Result: Success`，也不是 `contract_program_mismatch_blocker`。如果继续下一轮，建议直接从新的 skeleton 继续做 `proof_manual.v`，优先证明：
+`all_prefixes_entail_wit_1`
+`all_prefixes_entail_wit_2`
+`all_prefixes_entail_wit_4`
+`all_prefixes_entail_wit_5`
+`all_prefixes_return_wit_1`
+然后单独处理 `all_prefixes_entail_wit_3` 的 `replace_Znth ... = prefix_row_14 ...`。

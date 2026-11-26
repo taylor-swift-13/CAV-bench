@@ -1,0 +1,10 @@
+The contract workflow is complete.
+
+I wrote the normalized contract C to [p008_sum_product.c](/home/yangfp/CAV/C/CAV/mid/humaneval/p008_sum_product.c:1) and the definition-only companion spec to [p008_sum_product.v](/home/yangfp/CAV/C/CAV/mid/humaneval/p008_sum_product.v:1). The contract keeps the arithmetic safety boundary explicit with `list_int_range` plus `prefix_sum_product_int_range`, and the output postcondition fixes the returned 2-element array contents.
+
+The required audit logs are in [issues.md](/home/yangfp/CAV/C/CAV/output/contract_20260609_210402c_p008_sum_product/logs/issues.md:1) and [metrics.md](/home/yangfp/CAV/C/CAV/output/contract_20260609_210402c_p008_sum_product/logs/metrics.md:1). Gates passed:
+- `check_spec_wellformed`: `well_formed` (`symexec_exit=1`)
+- `.v` definition-only audit: pass
+- `coqc mid/humaneval/p008_sum_product.v`: pass
+
+Final Result: Success.

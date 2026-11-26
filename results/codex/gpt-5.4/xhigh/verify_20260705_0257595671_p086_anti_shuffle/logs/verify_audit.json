@@ -1,0 +1,68 @@
+{
+  "ok": false,
+  "workspace": "/home/yangfp/CAV/C/CAV-bench/output/verify_20260705_0257595671_p086_anti_shuffle",
+  "case": "p086_anti_shuffle",
+  "inputs": {
+    "input_c": "/home/yangfp/CAV/C/CAV-bench/input/humaneval/p086_anti_shuffle.c",
+    "input_v": "/home/yangfp/CAV/C/CAV-bench/input/humaneval/p086_anti_shuffle.v",
+    "annotated_c": "/home/yangfp/CAV/C/CAV-bench/annotated/verify_20260705_0257595671_p086_anti_shuffle.c"
+  },
+  "summary": {
+    "findings": 4,
+    "errors": 2,
+    "warnings": 2,
+    "groups": {
+      "import_review": 2,
+      "proof_bypass": 1,
+      "source_integrity": 1
+    },
+    "categories": {
+      "contract_weakening": 1,
+      "forbidden_import": 2,
+      "proof_stub": 1
+    },
+    "ok": false
+  },
+  "findings": [
+    {
+      "case": "p086_anti_shuffle",
+      "group": "source_integrity",
+      "category": "contract_weakening",
+      "severity": "error",
+      "file": "verified",
+      "line": 0,
+      "snippet": "With l len Require 0 <= len && len < INT_MAX && Zlength(l) == len && (forall (k: Z), (0 <= k && k < len) => Znth(k, l, 0) != 0) && CharArray::full(s, len + 1, app(l, cons(0, nil))) Ensure __return == len && (forall (k: Z), (0 <= k && k < len) => Znth(k, l, 0) != 0) && CharArray::full(s, len + 1, app(l, cons(0, nil)))",
+      "message": "Verified file's contract (With/Require/Ensure) differs from the original. Annotations may add Inv/Assert/which-implies but must not alter the contract. original_specs=6 verified_specs=6"
+    },
+    {
+      "case": "p086_anti_shuffle",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/C/CAV-bench/output/verify_20260705_0257595671_p086_anti_shuffle/coq/generated/p086_anti_shuffle_proof_manual.v",
+      "line": 224,
+      "snippet": "Proof. Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p086_anti_shuffle",
+      "group": "import_review",
+      "category": "forbidden_import",
+      "severity": "warning",
+      "file": "/home/yangfp/CAV/C/CAV-bench/output/verify_20260705_0257595671_p086_anti_shuffle/coq/generated/p086_anti_shuffle_proof_manual.v",
+      "line": 20,
+      "snippet": "Require Import string_bridge.",
+      "message": "Import `string_bridge` is outside the known QCP/Coq library set; confirm it is not used to smuggle in an assumption."
+    },
+    {
+      "case": "p086_anti_shuffle",
+      "group": "import_review",
+      "category": "forbidden_import",
+      "severity": "warning",
+      "file": "/home/yangfp/CAV/C/CAV-bench/output/verify_20260705_0257595671_p086_anti_shuffle/coq/generated/p086_anti_shuffle_proof_manual.v",
+      "line": 21,
+      "snippet": "Require Import p086_anti_shuffle.",
+      "message": "Import `p086_anti_shuffle` is outside the known QCP/Coq library set; confirm it is not used to smuggle in an assumption."
+    }
+  ]
+}

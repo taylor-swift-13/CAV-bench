@@ -1,0 +1,12 @@
+{
+  "status": "audit_check_failed",
+  "name": "p052_below_threshold",
+  "workspaces": [
+    "/home/yangfp/CAV/C/CAV/pipeline_results/codex/gpt-5.4/medium/contract_20260609_195859c_p052_below_threshold",
+    "/home/yangfp/CAV/C/CAV/pipeline_results/codex/gpt-5.4/medium/eval_20260609_195859e_p052_below_threshold",
+    "/home/yangfp/CAV/C/CAV/pipeline_results/codex/gpt-5.4/medium/verify_20260609_195859v_p052_below_threshold"
+  ],
+  "generated_input": "/home/yangfp/CAV/C/CAV/mid/humaneval/p052_below_threshold.c",
+  "generated_input_dir": "/home/yangfp/CAV/C/CAV/mid/humaneval",
+  "generated_input_cleanup": "deleted /home/yangfp/CAV/C/CAV/mid/humaneval/p052_below_threshold.c"
+}

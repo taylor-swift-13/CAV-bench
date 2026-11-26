@@ -1,0 +1,5 @@
+The proof stage did not complete.
+
+I ran the single required `symexec` pass, compiled `deps -> goal -> proof_auto -> proof_manual -> goal_check`, and wrote the required logs. `p088_sort_array_proof_manual.v` still has unresolved manual holes, so the QCP final-check review fails on `Admitted.` in the manual file. I did discharge `proof_of_p088_sort_array_safety_wit_6` and `proof_of_p088_sort_array_entail_wit_1`, but the remaining seven witnesses are still open.
+
+Logs are at [issues.md](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/proof_20260625_00003423264_p088_sort_array/logs/issues.md) and [metrics.md](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/proof_20260625_00003423264_p088_sort_array/logs/metrics.md). The main blocker is the constructive proof of the `copy_prefix` loop-exit fact and the dependent reverse-loop witnesses in [p088_sort_array_proof_manual.v](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/proof_20260625_00003423264_p088_sort_array/p088_sort_array_proof_manual.v).

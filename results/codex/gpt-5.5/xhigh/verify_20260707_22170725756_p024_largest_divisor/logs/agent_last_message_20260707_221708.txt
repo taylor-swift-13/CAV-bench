@@ -1,0 +1,15 @@
+Implemented and verified the case in the active QCP mirror.
+
+Changed:
+- [p024_largest_divisor_proof_manual.v](/home/yangfp/CAV/DLC/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260707_22170725756_p024_largest_divisor/p024_largest_divisor_proof_manual.v): replaced all four manual `Admitted` obligations with real proofs and removed unused aborted split-goal stubs.
+- [issues.md](/home/yangfp/CAV/DLC/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260707_22170725756_p024_largest_divisor/logs/issues.md) and [metrics.md](/home/yangfp/CAV/DLC/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260707_22170725756_p024_largest_divisor/logs/metrics.md): recorded final result and checks.
+
+Verified:
+- `symexec` passed.
+- Ordered `coqc` passed for dep, goal, proof_auto, proof_manual, and goal_check.
+- Manual proof/staged spec scans: no `Admitted.`, no top-level `Axiom`, no forbidden lemma usage.
+- Removed case `.tmp`, `.aux`, and Coq build byproducts after successful checks.
+
+`logs/.tmp` still contains environment-managed sandbox mount directories that the OS reported as busy; they are not case proof artifacts.
+
+Final Result: Success

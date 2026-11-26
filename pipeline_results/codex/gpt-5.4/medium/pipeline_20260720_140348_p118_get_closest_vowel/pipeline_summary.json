@@ -1,0 +1,10 @@
+{
+  "status": "contract_gate_failed",
+  "name": "p118_get_closest_vowel",
+  "workspaces": [
+    "/home/yangfp/CAV/main/CAV-bench/pipeline_results/codex/gpt-5.4/medium/contract_20260720_140348c_p118_get_closest_vowel"
+  ],
+  "generated_input": "/home/yangfp/CAV/main/CAV-bench/mid/humaneval/p118_get_closest_vowel.c",
+  "generated_input_dir": "/home/yangfp/CAV/main/CAV-bench/mid/humaneval",
+  "generated_input_cleanup": "nothing to delete"
+}

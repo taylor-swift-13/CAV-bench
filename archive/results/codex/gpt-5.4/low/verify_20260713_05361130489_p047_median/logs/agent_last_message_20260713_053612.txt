@@ -1,0 +1,5 @@
+当前 case 没能进入可证明状态，阻塞点不在 VC，而在官方 QCP 工作流能力边界。
+
+我确认了三层失败链：原始 staged C 先在 `#include <...>` 处被 QCP parser 拒绝；把这个前端问题做诊断性规避后，symexec 进一步卡在 `qsort` 缺少可用函数规格；再临时补一个极弱 `qsort` 规格做探测后，QCP 又在第一次 `l[...]` 读取处报 `Cannot derive the precondition of Memory Read`。结合允许范围内的官方技能、docs 和示例检索结果，这个 mirror 里没有 `qsort` 规格、没有函数指针 comparator 工作流示例，也没有 `FloatArray`/`DoubleArray` 资源模型可用，所以这不是继续补 annotation 或 manual proof 能解决的问题。
+
+我已把诊断性代码改动回滚，保留原始程序，并写了审计记录到 [issues.md](/home/yangfp/CAV/2.0.4/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260713_05361130489_p047_median/logs/issues.md) 和 [metrics.md](/home/yangfp/CAV/2.0.4/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260713_05361130489_p047_median/logs/metrics.md)。两者最后一行都已写 `Final Result: Fail`。

@@ -1,0 +1,11 @@
+未完成。
+
+当前进展是：
+`QCP_examples/CAV/verify_20260628_05483515233_p074_total_match/verify_20260628_05483515233_p074_total_match.c` 的 annotation 已修到 `symexec` 能到文件尾，并生成了当前 case 的 `goal/proof_auto/proof_manual/goal_check`。
+我在 [p074_total_match_proof_manual.v](/home/yangfp/CAV/DLC/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260628_05483515233_p074_total_match/p074_total_match_proof_manual.v) 里真实证明了 `proof_of_total_match_safety_wit_6` 和 `proof_of_total_match_safety_wit_9`。
+
+阻塞点不是 contract mismatch，而是仍有一批 manual VC 未完成：
+`goal_check` 现在继续报缺少 `proof_of_total_match_entail_wit_1`，而 [p074_total_match_goal.v](/home/yangfp/CAV/DLC/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260628_05483515233_p074_total_match/p074_total_match_goal.v) 里还列着 `entail_wit_1..9`、`return_wit_1..2` 等待手工证明。
+另外，按你给的原始 `coqc` 命令，`proof_auto.v`/`goal_check.v` 还需要额外补当前 case 目录的 `-Q examples/CAV/verify_20260628_05483515233_p074_total_match SimpleC.EE.CAV.verify_20260628_05483515233_p074_total_match` 才能正确绑定生成文件的逻辑路径；否则会先卡在 load-path，而不是 VC 本身。
+
+所以现在不能写 `Final Result: Success`，也不能写 `Fail`。

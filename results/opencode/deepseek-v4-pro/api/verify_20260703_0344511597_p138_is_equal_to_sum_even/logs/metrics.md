@@ -1,0 +1,31 @@
+# Verify Metrics
+
+- Stage: `verify`
+- Status: `Success`
+- Attempts: `1`
+- Last agent exit code: `0`
+- Start time: `2026-07-03 03:44:51 +0800`
+- End time: `2026-07-03 04:08:37 +0800`
+- Wall-clock time (seconds): `1426.22`
+- Agent: `opencode`
+- Model: `deepseek-v4-pro`
+- Reasoning effort: `api`
+- Input C: `/home/yangfp/CAV/C/CAV-bench/input/humaneval/p138_is_equal_to_sum_even.c`
+- Input V: `/home/yangfp/CAV/C/CAV-bench/input/humaneval/p138_is_equal_to_sum_even.v`
+- Annotated C snapshot: `/home/yangfp/CAV/C/CAV-bench/results/opencode/deepseek-v4-pro/api/verify_20260703_0344511597_p138_is_equal_to_sum_even/annotated/verify_20260703_0344511597_p138_is_equal_to_sum_even.c`
+- Annotated C global cleanup: `deleted /home/yangfp/CAV/C/CAV-bench/annotated/verify_20260703_0344511597_p138_is_equal_to_sum_even.c`
+- Prompt file: `/home/yangfp/CAV/C/CAV-bench/results/opencode/deepseek-v4-pro/api/verify_20260703_0344511597_p138_is_equal_to_sum_even/logs/agent_prompt_20260703_034451.txt`
+- Agent stdout: `/home/yangfp/CAV/C/CAV-bench/results/opencode/deepseek-v4-pro/api/verify_20260703_0344511597_p138_is_equal_to_sum_even/logs/agent_stdout_20260703_034451.jsonl`
+- Agent stdout timeline: `/home/yangfp/CAV/C/CAV-bench/results/opencode/deepseek-v4-pro/api/verify_20260703_0344511597_p138_is_equal_to_sum_even/logs/agent_stdout_20260703_034451.jsonl.timeline.tsv`
+- Agent stderr: `/home/yangfp/CAV/C/CAV-bench/results/opencode/deepseek-v4-pro/api/verify_20260703_0344511597_p138_is_equal_to_sum_even/logs/agent_stderr_20260703_034451.log`
+- Agent last message: `/home/yangfp/CAV/C/CAV-bench/results/opencode/deepseek-v4-pro/api/verify_20260703_0344511597_p138_is_equal_to_sum_even/logs/agent_last_message_20260703_034451.txt`
+- Agent CLI input_tokens: `4326444`
+- Agent CLI output_tokens: `47292`
+- Agent CLI total_tokens: `4398089`
+- Agent CLI reasoning_output_tokens: `24353`
+- Agent CLI uncached_input_tokens: `535852`
+- Agent CLI cached_input_tokens: `3790592`
+- Agent CLI cache_creation_input_tokens: `0`
+- Agent CLI opencode_usage_events: `53`
+- Experience updates: none
+Final Result: Success

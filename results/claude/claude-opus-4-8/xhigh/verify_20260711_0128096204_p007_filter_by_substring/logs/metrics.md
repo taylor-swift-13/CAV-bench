@@ -1,0 +1,34 @@
+# Verify Metrics
+
+- Stage: `verify`
+- Status: `Success`
+- Attempts: `1`
+- Last agent exit code: `0`
+- Start time: `2026-07-11 01:28:10 +0800`
+- End time: `2026-07-11 02:42:20 +0800`
+- Wall-clock time (seconds): `4450.08`
+- Agent: `claude`
+- Model: `opus`
+- Reasoning effort: `xhigh`
+- Input C: `/home/yangfp/CAV/DLC/CAV-bench/input/humaneval/p007_filter_by_substring.c`
+- Input V: `/home/yangfp/CAV/DLC/CAV-bench/input/humaneval/p007_filter_by_substring.v`
+- Annotated C snapshot: `/home/yangfp/CAV/DLC/CAV-bench/output/verify_20260711_0128096204_p007_filter_by_substring/annotated/verify_20260711_0128096204_p007_filter_by_substring.c`
+- Annotated C global cleanup: `deleted /home/yangfp/CAV/DLC/CAV-bench/annotated/verify_20260711_0128096204_p007_filter_by_substring.c`
+- Prompt file: `/home/yangfp/CAV/DLC/CAV-bench/output/verify_20260711_0128096204_p007_filter_by_substring/logs/agent_prompt_20260711_012810.txt`
+- Agent stdout: `/home/yangfp/CAV/DLC/CAV-bench/output/verify_20260711_0128096204_p007_filter_by_substring/logs/agent_stdout_20260711_012810.jsonl`
+- Agent stdout timeline: `/home/yangfp/CAV/DLC/CAV-bench/output/verify_20260711_0128096204_p007_filter_by_substring/logs/agent_stdout_20260711_012810.jsonl.timeline.tsv`
+- Agent stderr: `/home/yangfp/CAV/DLC/CAV-bench/output/verify_20260711_0128096204_p007_filter_by_substring/logs/agent_stderr_20260711_012810.log`
+- Agent last message: `/home/yangfp/CAV/DLC/CAV-bench/output/verify_20260711_0128096204_p007_filter_by_substring/logs/agent_last_message_20260711_012810.txt`
+- Agent CLI input_tokens: `53183699`
+- Agent CLI output_tokens: `325865`
+- Agent CLI total_tokens: `53509564`
+- Agent CLI uncached_input_tokens: `22670`
+- Agent CLI cache_creation_input_tokens: `611087`
+- Agent CLI cache_read_input_tokens: `52549942`
+- Agent CLI claude_stream_input_tokens: `73790`
+- Agent CLI claude_stream_output_tokens: `3537`
+- Agent CLI claude_stream_cache_creation_input_tokens: `1822793`
+- Agent CLI claude_stream_cache_read_input_tokens: `115873705`
+- Agent CLI claude_stream_assistant_events: `375`
+- Experience updates: none
+Final Result: Success

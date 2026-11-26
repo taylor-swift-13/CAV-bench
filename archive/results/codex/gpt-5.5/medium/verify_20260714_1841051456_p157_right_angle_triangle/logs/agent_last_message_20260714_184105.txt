@@ -1,0 +1,16 @@
+Completed the case in the active QCP mirror.
+
+Updated:
+- `p157_right_angle_triangle_proof_manual.v`
+- `logs/issues.md`
+- `logs/metrics.md`
+
+Verified:
+- Symexec completed successfully.
+- Freshness symexec into `.tmp/` matched generated `goal`, `proof_auto`, and `goal_check`.
+- Full dependency-ordered Coq sequence passed through `p157_right_angle_triangle_goal_check.v`.
+- Manual proof has no `Admitted.`, `Abort.`, or extra `Axiom`.
+- Forbidden lemma scan found no matches.
+- Coq byproducts and temp generated files were cleaned.
+
+Final Result: Success

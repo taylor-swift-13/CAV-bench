@@ -1,0 +1,10 @@
+已完成 contract 产物：
+
+`../mid/humaneval/p067_fruit_distribution.c` 现在包含题目要求的 `strlen` stub 和主函数 contract。主函数没有把 C 扫描逻辑镜像搬进 spec，而是用一个数学谓词 `FruitDistributionInput(chars, apples, oranges)` 表达“字符串里恰好有两段十进制数字”，并把结果写成 `total - apples - oranges`。前条件里也补了 RTE/UB 审计，覆盖十进制累积和返回表达式的有符号溢出边界。
+
+`../mid/humaneval/p067_fruit_distribution.v` 新增了 definition-only 的 companion 定义：`IsDigit`、`NoDigits`、`decimal_value` 和 `FruitDistributionInput`。日志也已更新到 `../output/contract_20260624_114453c_p067_fruit_distribution/logs/issues.md` 和 `../output/contract_20260624_114453c_p067_fruit_distribution/logs/metrics.md`。
+
+验证结果：
+- `coqc $(tr '\n' ' ' < _CoqProject) ../mid/humaneval/p067_fruit_distribution.v` 通过。
+- `cc -fsyntax-only -I../mid/humaneval ../mid/humaneval/p067_fruit_distribution.c` 通过；只有预期内的 `strlen` builtin 签名警告。
+- `check_spec_wellformed ../mid/humaneval/p067_fruit_distribution.c` 未能执行，因为当前环境里没有这个命令，`opam exec -- ...` 下也不存在。所以这一步还没闭环。

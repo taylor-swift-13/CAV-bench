@@ -1,0 +1,9 @@
+The eval verdict files are written under [logs](</home/yangfp/CAV/2.0.4/CAV-bench/pipeline_results/codex/gpt-5.4/medium/eval_20260720_202517e_p060_sum_to_n/logs>):
+
+- [issues.md](</home/yangfp/CAV/2.0.4/CAV-bench/pipeline_results/codex/gpt-5.4/medium/eval_20260720_202517e_p060_sum_to_n/logs/issues.md>)
+- [metrics.md](</home/yangfp/CAV/2.0.4/CAV-bench/pipeline_results/codex/gpt-5.4/medium/eval_20260720_202517e_p060_sum_to_n/logs/metrics.md>)
+- [final_result.md](</home/yangfp/CAV/2.0.4/CAV-bench/pipeline_results/codex/gpt-5.4/medium/eval_20260720_202517e_p060_sum_to_n/logs/final_result.md>)
+
+Judgment outcome: `Spec verdict: Correct`, `Judge verdict: Pass`, `Final Result: Success`.
+
+One required doc path was missing from this repo: `.agents/skills/annotation-filling/docs/predicate-first-annotation.md`. I recorded that in `metrics.md`. It did not change the semantic verdict here because the contract uses no external predicates and states the mathematical result directly.

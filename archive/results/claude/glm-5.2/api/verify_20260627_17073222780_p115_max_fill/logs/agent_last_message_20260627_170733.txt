@@ -1,0 +1,23 @@
+All checks pass. Let me provide a final summary.
+
+## Summary
+
+The case `verify_20260627_17073222780_p115_max_fill` has been completed successfully.
+
+### Work performed:
+
+1. **Annotation filling**: The staged C file had function-level `Require`/`Ensure` with spec predicates (`problem_115_pre_z`, `problem_115_spec_z`, `trips_prefix_z`, `row_sum_prefix_z`) but was missing all loop invariants and assertions. I added:
+   - **Outer loop `Inv Assert`**: tracks `out == trips_prefix_z(rows, i, capacity@pre)` and maintains full 2D array memory via `IntPtrArray2::full`
+   - **Pre-inner-loop `Assert`**: splits memory via `IntPtrArray2::missing_i` + `data_at` + `IntArray::full` to access row `i`, and establishes `sum == row_sum_prefix_z(Znth(i, rows, nil), 0)`
+   - **Inner loop `Inv Assert`**: tracks `sum == row_sum_prefix_z(Znth(i, rows, nil), j)` with the same memory split
+   - **Post-inner-loop `Assert`**: restores full memory and establishes `sum == row_sum_prefix_z(Znth(i, rows, nil), grid_cols@pre)`
+
+2. **Symexec**: Ran successfully, generating `goal.v`, `proof_auto.v`, `proof_manual.v`, `goal_check.v`.
+
+3. **Proof**: Filled all 9 manual proof obligations in `proof_manual.v` (3 safety, 6 entail, 1 return) using separation logic tactics (`pre_process_default`, `entailer!`, `sep_apply_l_atomic`, `cancel`), deps lemmas (`row_sum_prefix_z_step`, `trips_prefix_z_step_from_sum`, `trips_prefix_z_nonneg_bound_step`, `problem_115_spec_z_of_trips_prefix`), and `lia`/`nia` for arithmetic. No `Admitted` or extra `Axiom` remains.
+
+4. **Final-check**: All 5 files compiled in dependency order — all PASS.
+
+5. **Logs**: `issues.md` and `metrics.md` written to the active QCP logs directory.
+
+Final Result: Success

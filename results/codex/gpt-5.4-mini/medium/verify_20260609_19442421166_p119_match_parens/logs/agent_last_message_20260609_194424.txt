@@ -1,0 +1,8 @@
+Blocked on the manual proof layer in [p119_match_parens_proof_manual.v](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260609_19442421166_p119_match_parens/p119_match_parens_proof_manual.v).
+
+Current state:
+- Symexec is succeeding and regenerating the QCP artifacts.
+- The remaining failure is in the first manual witness cluster, where the proof needs a heap-aware cancellation or a different lemma shape; the current `pre_process`/`prop_apply`/`entailer!` route still leaves an open entailment goal.
+- The audit still fails before completion, so I did not write `issues.md` or `metrics.md`.
+
+If you want, I can keep going on the proof search from this exact state, but I have not closed the case yet.

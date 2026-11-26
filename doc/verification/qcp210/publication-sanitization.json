@@ -1,0 +1,16 @@
+{
+  "scanned_files": 53522,
+  "scanned_bytes": 13403962750,
+  "redacted_files": [],
+  "excluded_runtime_files": [
+    {
+      "path": "results/opencode/glm-5.2/api/verify_20260720_20514429289_p106_f/logs/.data/opencode/auth.json",
+      "reason": "authentication/runtime store"
+    },
+    {
+      "path": ".claude/scheduled_tasks.lock",
+      "reason": "compiled/cache artifact"
+    }
+  ],
+  "original_directories_modified": false
+}

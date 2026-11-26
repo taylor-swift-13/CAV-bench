@@ -1,0 +1,9 @@
+Updated [p071_triangle_area.c](/home/yangfp/CAV/2.0.4/CAV-bench/mid/humaneval/p071_triangle_area.c) to remove the float-typed external Rocq predicates that were triggering the previous parse failure. The helper contract now states the `0.5` square-root relation directly, and the main function contract states the invalid-triangle `-1.0` case plus Heron’s-formula relation directly in C annotation. I also synced the workspace copy at [p071_triangle_area.c](/home/yangfp/CAV/2.0.4/CAV-bench/pipeline_results/codex/gpt-5.4/medium/contract_20260716_004051c_p071_triangle_area/input/p071_triangle_area.c) and refreshed [issues.md](/home/yangfp/CAV/2.0.4/CAV-bench/pipeline_results/codex/gpt-5.4/medium/contract_20260716_004051c_p071_triangle_area/logs/issues.md) and [metrics.md](/home/yangfp/CAV/2.0.4/CAV-bench/pipeline_results/codex/gpt-5.4/medium/contract_20260716_004051c_p071_triangle_area/logs/metrics.md).
+
+Checks I could run:
+- `coqc ../mid/humaneval/p071_triangle_area.v`: passed
+- `gcc -fsyntax-only -IQCP_examples/QCP_demos_LLM ../mid/humaneval/p071_triangle_area.c`: passed
+- mid C has no verify-stage `Inv` / `Assert` / `which implies` / `where`
+- companion `.v` has no `Axiom` / `Parameter` / `Hypothesis` / `Admitted` / `Abort`
+
+I could not rerun the exact `check_spec_wellformed` gate because that wrapper is not available in this shell, so I cannot claim the QCP wellformed gate has passed from this surface.

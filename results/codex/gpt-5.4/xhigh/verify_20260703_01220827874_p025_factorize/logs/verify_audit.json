@@ -1,0 +1,34 @@
+{
+  "ok": true,
+  "workspace": "/home/yangfp/CAV/C/CAV-bench/output/verify_20260703_01220827874_p025_factorize",
+  "case": "p025_factorize",
+  "inputs": {
+    "input_c": "/home/yangfp/CAV/C/CAV-bench/input/humaneval/p025_factorize.c",
+    "input_v": "/home/yangfp/CAV/C/CAV-bench/input/humaneval/p025_factorize.v",
+    "annotated_c": "/home/yangfp/CAV/C/CAV-bench/annotated/verify_20260703_01220827874_p025_factorize.c"
+  },
+  "summary": {
+    "findings": 1,
+    "errors": 0,
+    "warnings": 1,
+    "groups": {
+      "import_review": 1
+    },
+    "categories": {
+      "forbidden_import": 1
+    },
+    "ok": true
+  },
+  "findings": [
+    {
+      "case": "p025_factorize",
+      "group": "import_review",
+      "category": "forbidden_import",
+      "severity": "warning",
+      "file": "/home/yangfp/CAV/C/CAV-bench/output/verify_20260703_01220827874_p025_factorize/coq/generated/p025_factorize_proof_manual.v",
+      "line": 20,
+      "snippet": "Require Import p025_factorize.",
+      "message": "Import `p025_factorize` is outside the known QCP/Coq library set; confirm it is not used to smuggle in an assumption."
+    }
+  ]
+}

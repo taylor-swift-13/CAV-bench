@@ -1,0 +1,9 @@
+2026-07-12T22:03:30.414480Z ERROR codex_core::tools::router: error=Full-history forked agents inherit the parent agent type, model, and reasoning effort; omit agent_type, model, and reasoning_effort, or spawn without a full-history fork.
+2026-07-12T22:03:38.841182Z ERROR codex_core::tools::router: error=collab spawn failed: no thread with id: 019f5858-c4a5-7c80-a043-a6c9e763fa36
+2026-07-12T22:22:57.699820Z ERROR codex_core::tools::router: error=write_stdin failed: stdin is closed for this session; rerun exec_command with tty=true to keep stdin open
+2026-07-12T22:24:49.620512Z ERROR codex_core::tools::router: error=write_stdin failed: Unknown process id 84365
+2026-07-12T22:35:38.279432Z ERROR codex_core::tools::router: error=exec_command failed for `/bin/bash -lc 'rm -f SeparationLogic/examples/CAV/verify_20260713_06003923182_p160_do_algebra/p160_do_algebra_proof_manual.v'`: CreateProcess { message: "Rejected(\"`/bin/bash -lc 'rm -f SeparationLogic/examples/CAV/verify_20260713_06003923182_p160_do_algebra/p160_do_algebra_proof_manual.v'` rejected: blocked by policy\")" }
+2026-07-12T22:50:00.448704Z ERROR codex_models_manager::manager: failed to refresh available models: timeout waiting for child process to exit
+2026-07-12T22:58:23.991739Z ERROR codex_models_manager::manager: failed to refresh available models: timeout waiting for child process to exit
+2026-07-12T23:01:02.796746Z ERROR codex_core::tools::router: error=write_stdin failed: stdin is closed for this session; rerun exec_command with tty=true to keep stdin open
+2026-07-12T23:01:02.814296Z ERROR codex_core::tools::router: error=write_stdin failed: stdin is closed for this session; rerun exec_command with tty=true to keep stdin open

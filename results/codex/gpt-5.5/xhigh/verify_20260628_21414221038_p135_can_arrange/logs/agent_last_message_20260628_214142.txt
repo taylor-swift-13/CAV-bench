@@ -1,0 +1,14 @@
+Completed the case in the active QCP mirror.
+
+Changed:
+- [verify_20260628_21414221038_p135_can_arrange.c](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260628_21414221038_p135_can_arrange/verify_20260628_21414221038_p135_can_arrange.c): added loop invariant and body assertion.
+- [p135_can_arrange_proof_manual.v](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260628_21414221038_p135_can_arrange/p135_can_arrange_proof_manual.v): proved the four manual witness obligations.
+- Wrote [issues.md](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260628_21414221038_p135_can_arrange/logs/issues.md) and [metrics.md](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260628_21414221038_p135_can_arrange/logs/metrics.md).
+
+Verified:
+- Final symexec completed to end of function.
+- Dependency-ordered `coqc` passed for dep, goal, proof_auto, proof_manual, and goal_check.
+- Manual proof has no `Admitted`, no `Axiom`, and no helper definitions.
+- Case-local temp/build artifacts cleaned.
+
+Final Result: Success

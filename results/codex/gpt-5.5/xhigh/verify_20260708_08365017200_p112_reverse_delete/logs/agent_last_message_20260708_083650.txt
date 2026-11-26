@@ -1,0 +1,7 @@
+Completed the case in the active QCP mirror.
+
+Final checks passed: symexec, dependency-ordered `coqc` for dep/goal/proof_auto/proof_manual/goal_check, `Admitted`/`Axiom` scan, and forbidden lemma scan. Wrote `logs/issues.md` and `logs/metrics.md`.
+
+Note: case `.tmp` scratch and `.aux` files were cleaned. The only unremovable temp entries were sandbox-owned busy mount points under `logs/.tmp`.
+
+Final Result: Success

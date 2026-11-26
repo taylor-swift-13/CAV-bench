@@ -1,0 +1,8 @@
+2026-06-17T16:27:42.545024Z ERROR codex_core::tools::router: error=apply_patch verification failed: Failed to find expected lines in /home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260618_00150930384_p065_circular_shift/p065_circular_shift_proof_manual.v:
+  unfold p065_circular_shift_safety_wit_23.
+  intros.
+  Intros.
+  assert (0 <= tmp mod 10 < 10) by (apply Z_mod_lt; lia).
+  entailer!.
+  - lia.
+Qed.

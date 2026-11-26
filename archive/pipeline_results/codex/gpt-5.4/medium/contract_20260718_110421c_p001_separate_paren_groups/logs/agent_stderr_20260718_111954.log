@@ -1,0 +1,1 @@
+2026-07-18T03:20:02.120816Z ERROR codex_api::endpoint::responses_websocket: failed to connect to websocket: HTTP error: 503 Service Unavailable, url: wss://chatgpt.com/backend-api/codex/responses

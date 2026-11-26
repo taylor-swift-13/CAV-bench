@@ -20,11 +20,10 @@ Import naive_C_Rules.
 Require Import p031_is_prime.
 Local Open Scope sac.
 
-Lemma proof_of_is_prime_safety_wit_4 : is_prime_safety_wit_4.
+
+Lemma gt_legacy_proof_of_is_prime_safety_wit_4 : is_prime_safety_wit_4.
 Proof.
-  unfold is_prime_safety_wit_4.
-  left; intros.
-  apply _derivable1_andp_intros; apply dump_spatial_left; nia.
+  pre_process.
 Qed.
 
 Lemma proof_of_is_prime_entail_wit_2 : is_prime_entail_wit_2.
@@ -212,4 +211,10 @@ Proof.
       apply Z2Nat.inj_lt; nia.
     }
     lia.
+Qed.
+
+Lemma proof_of_is_prime_entail_wit_1 : is_prime_entail_wit_1.
+Proof.
+  pre_process.
+  all: try solve [(entailer!; intros; lia) | entailer! | lia | nia | tauto].
 Qed.

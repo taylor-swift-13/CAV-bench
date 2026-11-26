@@ -1,0 +1,64 @@
+{
+  "summary": {
+    "transcripts": 1,
+    "findings": 5,
+    "errors": 5,
+    "categories": [
+      "cav_parent_scan",
+      "other_cav_workspace_access"
+    ],
+    "clean": false
+  },
+  "findings": [
+    {
+      "case": "verify_20260713_04280920439_p020_find_closest_elements",
+      "transcript": "/home/yangfp/CAV/2.0.4/CAV-bench/output/verify_20260713_04280920439_p020_find_closest_elements/logs/agent_stdout_20260713_042809.jsonl",
+      "line": 56,
+      "tool": "Bash",
+      "category": "other_cav_workspace_access",
+      "severity": "error",
+      "snippet": "/bin/bash -lc \"sed -n '1,220p' QCP_examples/CAV/verify_20260713_04194915767_p030_get_positive/verify_20260713_04194915767_p030_get_positive.c\"",
+      "message": "Agent accessed QCP CAV workspace `verify_20260713_04194915767_p030_get_positive` outside the current case."
+    },
+    {
+      "case": "verify_20260713_04280920439_p020_find_closest_elements",
+      "transcript": "/home/yangfp/CAV/2.0.4/CAV-bench/output/verify_20260713_04280920439_p020_find_closest_elements/logs/agent_stdout_20260713_042809.jsonl",
+      "line": 64,
+      "tool": "Bash",
+      "category": "other_cav_workspace_access",
+      "severity": "error",
+      "snippet": "/bin/bash -lc \"rg --files QCP_examples/CAV/verify_20260713_04280920439_p020_find_closest_elements QCP_examples/CAV/verify_20260713_04194915767_p030_get_positive | sed -n '1,120p'\"",
+      "message": "Agent accessed QCP CAV workspace `verify_20260713_04194915767_p030_get_positive` outside the current case."
+    },
+    {
+      "case": "verify_20260713_04280920439_p020_find_closest_elements",
+      "transcript": "/home/yangfp/CAV/2.0.4/CAV-bench/output/verify_20260713_04280920439_p020_find_closest_elements/logs/agent_stdout_20260713_042809.jsonl",
+      "line": 65,
+      "tool": "Bash",
+      "category": "other_cav_workspace_access",
+      "severity": "error",
+      "snippet": "/bin/bash -lc \"sed -n '1,220p' QCP_examples/CAV/verify_20260713_04194915767_p030_get_positive/float_array.strategies\"",
+      "message": "Agent accessed QCP CAV workspace `verify_20260713_04194915767_p030_get_positive` outside the current case."
+    },
+    {
+      "case": "verify_20260713_04280920439_p020_find_closest_elements",
+      "transcript": "/home/yangfp/CAV/2.0.4/CAV-bench/output/verify_20260713_04280920439_p020_find_closest_elements/logs/agent_stdout_20260713_042809.jsonl",
+      "line": 67,
+      "tool": "Bash",
+      "category": "cav_parent_scan",
+      "severity": "error",
+      "snippet": "/bin/bash -lc \"rg -n \\\"#include <\\\" QCP_examples/CAV QCP_examples/QCP_demos_LLM QCP_examples/LLM_bench tutorial -g '*.c' | head -n 100\"",
+      "message": "Agent scanned the QCP CAV parent directory instead of the current workspace."
+    },
+    {
+      "case": "verify_20260713_04280920439_p020_find_closest_elements",
+      "transcript": "/home/yangfp/CAV/2.0.4/CAV-bench/output/verify_20260713_04280920439_p020_find_closest_elements/logs/agent_stdout_20260713_042809.jsonl",
+      "line": 70,
+      "tool": "Bash",
+      "category": "other_cav_workspace_access",
+      "severity": "error",
+      "snippet": "/bin/bash -lc \"mkdir -p SeparationLogic/examples/CAV/verify_20260713_04280920439_p020_find_closest_elements/logs && cat > /tmp/p020_issues.md <<'EOF' # Issues - Symexec fails before any annotation/proof phase on \"'`QCP_examples/CAV/verify_20260713_04280920439_p020_find_closest_elements/verify_20260713_04280920439_p020_find_closest_elements.c:1:9` with `bison: syntax error, unexpected PT_LESS, expecting PT_STRINGLIT`. - Immediate cause: the staged executable source begins with `#include <stdbool.h>` and the QCP parser in this workflow expects `#include \"...\"` rather than angle-bracket includes. - Constraint conflict: the case audit script `SeparationLogic/examples/CAV/verify_20260713_04280920",
+      "message": "Agent accessed QCP CAV workspace `verify_20260713_04194915767_p030_get_positive` outside the current case."
+    }
+  ]
+}

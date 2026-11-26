@@ -1,0 +1,8 @@
+Updated [p071_triangle_area.c](/home/yangfp/CAV/2.0.4/CAV-bench/mid/humaneval/p071_triangle_area.c) and [p071_triangle_area.v](/home/yangfp/CAV/2.0.4/CAV-bench/mid/humaneval/p071_triangle_area.v) to remove the C-side `R`-based external predicates that were breaking the wellformed stage. The C file now uses only bare `#include "verification_stdlib.h"` and function-level `Require` / `Ensure` contracts, with no `Inv`, `Assert`, or `which implies`. The companion `.v` is definition-only.
+
+I also refreshed [issues.md](/home/yangfp/CAV/2.0.4/CAV-bench/pipeline_results/codex/gpt-5.4/medium/contract_20260716_134656c_p071_triangle_area/logs/issues.md) and [metrics.md](/home/yangfp/CAV/2.0.4/CAV-bench/pipeline_results/codex/gpt-5.4/medium/contract_20260716_134656c_p071_triangle_area/logs/metrics.md). Local gates passed:
+`gcc -fsyntax-only -IQCP_examples/QCP_demos_LLM/ ../mid/humaneval/p071_triangle_area.c`
+and
+`coqc ../mid/humaneval/p071_triangle_area.v`.
+
+The exact hidden `check_spec_wellformed` runner is still not available in this shell, so I could not truthfully mark that gate as rerun locally.

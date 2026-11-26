@@ -1,0 +1,3 @@
+2026-06-29T12:19:35.959302Z ERROR codex_models_manager::manager: failed to refresh available models: timeout waiting for child process to exit
+2026-06-29T12:24:08.236067Z ERROR codex_core::tools::router: error=apply_patch verification failed: Failed to read file to update /home/yangfp/CAV/DLC/CAV/output/contract_20260629_195406c_p007_filter_by_substring/logs/issues.md: No such file or directory (os error 2)
+2026-06-29T12:24:44.092633Z ERROR codex_core::tools::router: error=apply_patch verification failed: Failed to read file to update /home/yangfp/CAV/DLC/CAV/output/contract_20260629_195406c_p007_filter_by_substring/logs/issues.md: No such file or directory (os error 2)

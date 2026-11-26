@@ -1,0 +1,10 @@
+Progress is incomplete.
+
+I read the required repo/QCP skill and doc files, stayed within the case workspace boundary, and updated the staged C file at [verify_20260614_05354515678_p038_decode_cyclic.c](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260614_05354515678_p038_decode_cyclic/verify_20260614_05354515678_p038_decode_cyclic.c). The key annotation changes are:
+- imported `string_bridge`
+- constrained `strlen` with `where l = l, n = len`
+- added the loop invariant tracking decoded prefix
+- added branch-local asserts for `i + 2` / `i - 1`
+- strengthened the loop invariant with branch-index implications
+
+I also preserved the prior generated artifacts under `.tmp/` before rerunning symexec. Symexec now succeeds on the updated C, but `proof_manual.v` is still not compiling. The current blocker is in `proof_of_p038_decode_cyclic_entail_wit_2` inside [p038_decode_cyclic_proof_manual.v](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260614_05354515678_p038_decode_cyclic/p038_decode_cyclic_proof_manual.v): after strengthening the invariant, the VC shape improved, but the imported proof environment is still making the auxiliary `mod 3` contradiction proof behave differently from plain Coq, so the manual witness file remains unfinished. I did not reach a successful `run_audit.sh`, and I did not write `issues.md` / `metrics.md` because the case is not complete.

@@ -1,0 +1,20 @@
+**Verification Complete**
+
+All completion requirements satisfied for `p073_smallest_change`.
+
+**Annotation** — Added a loop invariant to `verify_20260722_0117431984_p073_smallest_change.c:37-46` expressing `out == count_half_mismatches_upto(i, lv)` with bounds `0 <= i && i + i <= arr_size`. Original program and function contract preserved unchanged.
+
+**Manual VCs** — All 5 proven with real proof work in `p073_smallest_change_proof_manual.v` (0 `Admitted`, 0 `Axiom`):
+- `safety_wit_9` — overflow check via `smallest_change_int_range`
+- `entail_wit_1` — loop init (`count_half_mismatches_upto(0, lv) = 0`)
+- `entail_wit_2_1` — loop step (mismatch): unfolds `count_half_mismatches_upto(i+1, lv)` via `Z2Nat.inj_succ` + `Z2Nat.id`
+- `entail_wit_2_2` — loop step (match): same unfolding with `Z.eqb_refl`
+- `return_wit_1` — loop exit: proves `i = Zlength lv / 2` via `Z.div_mod` + `lia`
+
+**Compilation** — Full final-check sequence passes in dependency order: deps → goal → proof_auto → proof_manual → goal_check.
+
+**Deliverables**:
+- `logs/issues.md` and `logs/metrics.md` written
+- `.tmp` test files and `.aux` files cleaned up
+
+Final Result: Success

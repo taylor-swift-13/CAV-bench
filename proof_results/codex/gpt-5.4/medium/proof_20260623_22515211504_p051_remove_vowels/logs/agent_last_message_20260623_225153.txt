@@ -1,0 +1,5 @@
+Updated [p051_remove_vowels_proof_manual.v](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/proof_20260623_22515211504_p051_remove_vowels/p051_remove_vowels_proof_manual.v) and wrote [issues.md](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/proof_20260623_22515211504_p051_remove_vowels/logs/issues.md) and [metrics.md](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/proof_20260623_22515211504_p051_remove_vowels/logs/metrics.md). I ran `symexec` exactly once, proved the generated manual obligations, and the final compile chain passed for `string_bridge.v`, `deps/p051_remove_vowels.v`, `p051_remove_vowels_goal.v`, `p051_remove_vowels_proof_auto.v`, `p051_remove_vowels_proof_manual.v`, and `p051_remove_vowels_goal_check.v`.
+
+`Admitted`/`Axiom` review is clean for the manual proof and deps spec file. Removable compile artifacts were deleted; the only leftover under `logs/.tmp` is the environment-managed busy mount pair `.agents` and `.codex`, which the session could not unlink and is recorded in `issues.md`.
+
+Final Result: Success

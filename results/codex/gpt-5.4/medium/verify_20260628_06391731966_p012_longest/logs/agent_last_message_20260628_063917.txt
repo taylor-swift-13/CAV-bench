@@ -1,0 +1,7 @@
+Current state is not runner-ready.
+
+`symexec` succeeds to EOF, and `deps/p012_longest.v`, `p012_longest_goal.v`, `p012_longest_proof_auto.v`, and `p012_longest_goal_check.v` compile. The remaining work is in [p012_longest_proof_manual.v](/home/yangfp/CAV/DLC/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260628_06391731966_p012_longest/p012_longest_proof_manual.v), where several manual witness proofs are still unfinished and the file does not yet pass the final `Admitted` audit.
+
+I did finish the annotation/symexec repair in [verify_20260628_06391731966_p012_longest.c](/home/yangfp/CAV/DLC/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260628_06391731966_p012_longest/verify_20260628_06391731966_p012_longest.c): the loop invariant now carries `0 < strings_size@pre`, `longest_prefix_z_12(...)`, and the string/array bridge facts needed by the generated VC. A fresh symexec run regenerated the current Coq artifacts successfully.
+
+The main blocker is proof engineering, not a contract/program mismatch. A fresh proving scratch from the subagent confirmed stable scripts for several split goals in `.tmp/p012_longest__vc_proving_subagent_tmp_proof_manual_r2.v`, but the main manual file still needs the remaining wrapper and return proofs completed and all `Admitted` removed before I can honestly report `Final Result: Success`.

@@ -1,0 +1,17 @@
+Completed the case in the active QCP mirror.
+
+Updated:
+- [verify_20260708_0058447552_p039_prime_fib.c](/home/yangfp/CAV/DLC/CAV-bench/QualifiedCProgramming/QCP_examples/CAV/verify_20260708_0058447552_p039_prime_fib/verify_20260708_0058447552_p039_prime_fib.c)
+- [p039_prime_fib_proof_manual.v](/home/yangfp/CAV/DLC/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260708_0058447552_p039_prime_fib/p039_prime_fib_proof_manual.v)
+- [issues.md](/home/yangfp/CAV/DLC/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260708_0058447552_p039_prime_fib/logs/issues.md)
+- [metrics.md](/home/yangfp/CAV/DLC/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260708_0058447552_p039_prime_fib/logs/metrics.md)
+
+Verification passed:
+- Symexec reaches EOF.
+- `deps/p039_prime_fib.v`, `goal.v`, `proof_auto.v`, `proof_manual.v`, and `goal_check.v` all compile in order.
+- Manual proof has the 9 required witness proofs, no helpers, no `Admitted`, no `Axiom`, and no forbidden lemma use.
+- Case `.tmp` scratch and `.aux` files are cleaned.
+
+Note: `qcp-mcp` was unavailable in this environment, so the accepted path used the prompt-provided direct symexec/coqc workflow.
+
+Final Result: Success

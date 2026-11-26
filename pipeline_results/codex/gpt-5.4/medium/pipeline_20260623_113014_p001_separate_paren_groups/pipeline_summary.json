@@ -1,0 +1,11 @@
+{
+  "status": "eval_gate_failed",
+  "name": "p001_separate_paren_groups",
+  "workspaces": [
+    "/home/yangfp/CAV/C/CAV/pipeline_results/codex/gpt-5.4/medium/contract_20260623_113014c_p001_separate_paren_groups",
+    "/home/yangfp/CAV/C/CAV/pipeline_results/codex/gpt-5.4/medium/eval_20260623_113014e_p001_separate_paren_groups"
+  ],
+  "generated_input": "/home/yangfp/CAV/C/CAV/mid/humaneval/p001_separate_paren_groups.c",
+  "generated_input_dir": "/home/yangfp/CAV/C/CAV/mid/humaneval",
+  "generated_input_cleanup": "deleted /home/yangfp/CAV/C/CAV/mid/humaneval/p001_separate_paren_groups.c, /home/yangfp/CAV/C/CAV/mid/humaneval/p001_separate_paren_groups.v"
+}

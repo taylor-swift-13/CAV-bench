@@ -1,0 +1,9 @@
+Updated [p012_longest.c](/home/yangfp/CAV/DLC/CAV/mid/humaneval/p012_longest.c:15) to remove the C-side `string`-typed `Extern Coq` declarations that caused the previous parser failure. The empty-input case now uses a file-local static empty buffer at [p012_longest.c](/home/yangfp/CAV/DLC/CAV/mid/humaneval/p012_longest.c:19) plus `store_string(p012_longest_empty, nil)`, and the main contract still returns either that empty result or the first longest row from the input array.
+
+I also rewrote [p012_longest.v](/home/yangfp/CAV/DLC/CAV/mid/humaneval/p012_longest.v:11) to definition-only, list-based predicates: `row_well_formed_12`, `rows_well_formed_12`, and `first_longest_index_12`. That keeps the function spec mathematical without depending on Rocq `string` values inside the C annotation.
+
+Local checks:
+- `coqc $(cat _CoqProject) ../mid/humaneval/p012_longest.v` passed.
+- `gcc -fsyntax-only ../mid/humaneval/p012_longest.c` passed with only the expected `strlen` stub warning.
+
+The remaining gap is the official QCP wellformed gate: `check_spec_wellformed`, `symexec`, and `qcp-mcp` are not available in this shell, so I could not rerun that gate locally. I recorded the current status in [issues.md](/home/yangfp/CAV/DLC/CAV/pipeline_results/codex/gpt-5.4/medium/contract_20260629_202406c_p012_longest/logs/issues.md:1) and [metrics.md](/home/yangfp/CAV/DLC/CAV/pipeline_results/codex/gpt-5.4/medium/contract_20260629_202406c_p012_longest/logs/metrics.md:1).

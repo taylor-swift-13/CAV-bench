@@ -1,0 +1,11 @@
+`p009_rolling_max` is not finished yet.
+
+I completed the annotation side: `symexec` now runs to the end on [verify_20260610_221711v_p009_rolling_max.c](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260610_221711v_p009_rolling_max/verify_20260610_221711v_p009_rolling_max.c), regenerates the case `.v` files, and `goal.v`, `proof_auto.v`, `proof_manual.v`, and `goal_check.v` all compile structurally. The remaining failure is the required audit’s manual-proof gate: [p009_rolling_max_proof_manual.v](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260610_221711v_p009_rolling_max/p009_rolling_max_proof_manual.v) still contains `Admitted` for four witnesses.
+
+Current blocker is proof work, not contract/program mismatch. The remaining manual obligations are:
+- `proof_of_p009_rolling_max_entail_wit_1`
+- `proof_of_p009_rolling_max_entail_wit_2_1`
+- `proof_of_p009_rolling_max_entail_wit_2_2`
+- `proof_of_p009_rolling_max_return_wit_1`
+
+I also staged probe work under `.tmp/` to inspect the generated VCs. The latest audit still exits nonzero because of those `Admitted` markers, so I did not write success logs.

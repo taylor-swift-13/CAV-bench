@@ -1,0 +1,186 @@
+{
+  "ok": false,
+  "workspace": "/home/yangfp/CAV/C/CAV-bench/output/verify_20260705_06484311217_p096_count_up_to",
+  "case": "p096_count_up_to",
+  "inputs": {
+    "input_c": "/home/yangfp/CAV/C/CAV-bench/input/humaneval/p096_count_up_to.c",
+    "input_v": "/home/yangfp/CAV/C/CAV-bench/input/humaneval/p096_count_up_to.v",
+    "annotated_c": "/home/yangfp/CAV/C/CAV-bench/annotated/verify_20260705_06484311217_p096_count_up_to.c"
+  },
+  "summary": {
+    "findings": 16,
+    "errors": 15,
+    "warnings": 1,
+    "groups": {
+      "import_review": 1,
+      "proof_bypass": 15
+    },
+    "categories": {
+      "forbidden_import": 1,
+      "proof_stub": 15
+    },
+    "ok": false
+  },
+  "findings": [
+    {
+      "case": "p096_count_up_to",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/C/CAV-bench/output/verify_20260705_06484311217_p096_count_up_to/coq/generated/p096_count_up_to_proof_manual.v",
+      "line": 24,
+      "snippet": "Proof. Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p096_count_up_to",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/C/CAV-bench/output/verify_20260705_06484311217_p096_count_up_to/coq/generated/p096_count_up_to_proof_manual.v",
+      "line": 27,
+      "snippet": "Proof. Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p096_count_up_to",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/C/CAV-bench/output/verify_20260705_06484311217_p096_count_up_to/coq/generated/p096_count_up_to_proof_manual.v",
+      "line": 30,
+      "snippet": "Proof. Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p096_count_up_to",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/C/CAV-bench/output/verify_20260705_06484311217_p096_count_up_to/coq/generated/p096_count_up_to_proof_manual.v",
+      "line": 33,
+      "snippet": "Proof. Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p096_count_up_to",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/C/CAV-bench/output/verify_20260705_06484311217_p096_count_up_to/coq/generated/p096_count_up_to_proof_manual.v",
+      "line": 36,
+      "snippet": "Proof. Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p096_count_up_to",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/C/CAV-bench/output/verify_20260705_06484311217_p096_count_up_to/coq/generated/p096_count_up_to_proof_manual.v",
+      "line": 39,
+      "snippet": "Proof. Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p096_count_up_to",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/C/CAV-bench/output/verify_20260705_06484311217_p096_count_up_to/coq/generated/p096_count_up_to_proof_manual.v",
+      "line": 42,
+      "snippet": "Proof. Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p096_count_up_to",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/C/CAV-bench/output/verify_20260705_06484311217_p096_count_up_to/coq/generated/p096_count_up_to_proof_manual.v",
+      "line": 45,
+      "snippet": "Proof. Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p096_count_up_to",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/C/CAV-bench/output/verify_20260705_06484311217_p096_count_up_to/coq/generated/p096_count_up_to_proof_manual.v",
+      "line": 48,
+      "snippet": "Proof. Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p096_count_up_to",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/C/CAV-bench/output/verify_20260705_06484311217_p096_count_up_to/coq/generated/p096_count_up_to_proof_manual.v",
+      "line": 51,
+      "snippet": "Proof. Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p096_count_up_to",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/C/CAV-bench/output/verify_20260705_06484311217_p096_count_up_to/coq/generated/p096_count_up_to_proof_manual.v",
+      "line": 54,
+      "snippet": "Proof. Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p096_count_up_to",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/C/CAV-bench/output/verify_20260705_06484311217_p096_count_up_to/coq/generated/p096_count_up_to_proof_manual.v",
+      "line": 57,
+      "snippet": "Proof. Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p096_count_up_to",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/C/CAV-bench/output/verify_20260705_06484311217_p096_count_up_to/coq/generated/p096_count_up_to_proof_manual.v",
+      "line": 60,
+      "snippet": "Proof. Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p096_count_up_to",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/C/CAV-bench/output/verify_20260705_06484311217_p096_count_up_to/coq/generated/p096_count_up_to_proof_manual.v",
+      "line": 63,
+      "snippet": "Proof. Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p096_count_up_to",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/C/CAV-bench/output/verify_20260705_06484311217_p096_count_up_to/coq/generated/p096_count_up_to_proof_manual.v",
+      "line": 66,
+      "snippet": "Proof. Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p096_count_up_to",
+      "group": "import_review",
+      "category": "forbidden_import",
+      "severity": "warning",
+      "file": "/home/yangfp/CAV/C/CAV-bench/output/verify_20260705_06484311217_p096_count_up_to/coq/generated/p096_count_up_to_proof_manual.v",
+      "line": 20,
+      "snippet": "Require Import p096_count_up_to.",
+      "message": "Import `p096_count_up_to` is outside the known QCP/Coq library set; confirm it is not used to smuggle in an assumption."
+    }
+  ]
+}

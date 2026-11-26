@@ -1,0 +1,5 @@
+[codex-ark-5-deepseek] removing stale lock at output/.codex-ark-5-deepseek.lock
+[codex-ark-5-deepseek] START p005_intersperse ts=20260723_16433229863
+[codex-ark-5-deepseek] RUN_DONE p005_intersperse rc=1 workspace=output/verify_20260723_16433229863_p005_intersperse
+[codex-ark-5-deepseek] COPIED p005_intersperse -> /home/yangfp/CAV/main/CAV-bench/results/codex/deepseek-v4-pro/api/verify_20260723_16433229863_p005_intersperse
+[codex-ark-5-deepseek] DONE p005_intersperse rc=1 workspace=output/verify_20260723_16433229863_p005_intersperse

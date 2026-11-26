@@ -1,0 +1,5 @@
+已生成合同产物 [p123_get_odd_collatz.c](/home/yangfp/CAV/main/CAV-bench/mid/humaneval/p123_get_odd_collatz.c) 和 [p123_get_odd_collatz.v](/home/yangfp/CAV/main/CAV-bench/mid/humaneval/p123_get_odd_collatz.v)，并更新了日志 [issues.md](/home/yangfp/CAV/main/CAV-bench/pipeline_results/codex/gpt-5.4/medium/contract_20260720_150051c_p123_get_odd_collatz/logs/issues.md) 与 [metrics.md](/home/yangfp/CAV/main/CAV-bench/pipeline_results/codex/gpt-5.4/medium/contract_20260720_150051c_p123_get_odd_collatz/logs/metrics.md)。
+
+合同里做了两件关键事：一是把 `sort_int_array` 的数学语义放进 companion `.v`，用“前缀排序且保持 permutation、后缀不变”的关系表达；二是给 `p123_get_odd_collatz` 加了安全前提 `p123_get_odd_collatz_pre`，约束 Collatz 轨迹终止、所有奇数步满足 `3*n+1` 不会溢出、且奇数输出个数不超过 `1024`。同时把实现里的 `sort_int_array(data, output_size, 1024, 1)` 改成了 `sort_int_array(data, 1024, output_size, 1)`，这样才和给定 helper stub 的参数语义一致。
+
+验证方面，`coqc ../mid/humaneval/p123_get_odd_collatz.v` 已通过。`check_spec_wellformed` 在当前环境里不存在，PATH 和活动 opam `bin` 目录里都没有这个命令，所以 C 合同的 well-formedness gate 我这里无法继续执行。

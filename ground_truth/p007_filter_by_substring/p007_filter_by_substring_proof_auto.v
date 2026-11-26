@@ -51,15 +51,6 @@ Proof. Admitted.
 Lemma proof_of_filter_by_substring_safety_wit_10 : filter_by_substring_safety_wit_10.
 Proof. Admitted. 
 
-Lemma proof_of_filter_by_substring_entail_wit_3 : filter_by_substring_entail_wit_3.
-Proof. Admitted. 
-
-Lemma proof_of_filter_by_substring_entail_wit_8_1 : filter_by_substring_entail_wit_8_1.
-Proof. Admitted. 
-
-Lemma proof_of_filter_by_substring_entail_wit_8_2 : filter_by_substring_entail_wit_8_2.
-Proof. Admitted. 
-
 Lemma proof_of_filter_by_substring_partial_solve_wit_1 : filter_by_substring_partial_solve_wit_1.
 Proof. Admitted. 
 

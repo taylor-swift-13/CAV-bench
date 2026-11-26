@@ -1,0 +1,14 @@
+Blocked before final-check.
+
+I completed the required skill/doc reads, compiled the staged dep successfully, and worked through annotation attempts for the loop. Symexec remains blocked at:
+
+`Cannot derive the precondition of function strncmp for spec (null)`
+
+at the `strncmp(cur, prefix, plen)` call.
+
+I wrote the required logs:
+
+- [issues.md](/home/yangfp/CAV/DLC/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260630_2025299790_p029_filter_by_prefix/logs/issues.md)
+- [metrics.md](/home/yangfp/CAV/DLC/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260630_2025299790_p029_filter_by_prefix/logs/metrics.md)
+
+No `Final Result: Success` was written because symexec/final-check did not pass. No `Final Result: Fail` was written because I did not confirm a contract-program mismatch.

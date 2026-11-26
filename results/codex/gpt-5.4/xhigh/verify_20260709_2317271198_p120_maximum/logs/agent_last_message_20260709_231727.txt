@@ -1,0 +1,7 @@
+Final Result: Success
+
+Updated the staged case C and manual proof so the active mirror is acceptance-ready: [verify_20260709_2317271198_p120_maximum.c](/home/yangfp/CAV/C/CAV-bench/QualifiedCProgramming/QCP_examples/CAV/verify_20260709_2317271198_p120_maximum/verify_20260709_2317271198_p120_maximum.c) and [p120_maximum_proof_manual.v](/home/yangfp/CAV/C/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260709_2317271198_p120_maximum/p120_maximum_proof_manual.v). The manual file now discharges all 5 entail witnesses and 2 return witnesses, with no `Admitted` in the manual proof.
+
+I reran the required compile chain in order and all steps passed: `deps/p120_maximum.v`, `p120_maximum_goal.v`, `p120_maximum_proof_auto.v`, `p120_maximum_proof_manual.v`, and `p120_maximum_goal_check.v`. Case-local Coq `.tmp` backups and `.aux` files under the active proof directory were removed. Logs were written to [issues.md](/home/yangfp/CAV/C/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260709_2317271198_p120_maximum/logs/issues.md) and [metrics.md](/home/yangfp/CAV/C/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260709_2317271198_p120_maximum/logs/metrics.md).
+
+`logs/.tmp` may still show Codex runtime mount directories while this agent session is alive; the case-local verification artifacts themselves are clean.

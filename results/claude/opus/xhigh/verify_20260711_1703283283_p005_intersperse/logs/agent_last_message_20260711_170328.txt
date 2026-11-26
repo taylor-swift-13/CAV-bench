@@ -1,0 +1,19 @@
+The verification is complete. Everything is in place and the full QCP final-check sequence compiles.
+
+## Summary
+
+I verified the QCP contract for `p005_intersperse` (interleaves a delimiter between array elements into an output array of length `2·numbers_size−1`), preserving the original program and the `Require`/`Ensure` contract exactly — adding only verification annotations plus real manual proofs.
+
+**Key technical hurdles solved (documented in `logs/issues.md`):**
+
+1. **First write to an `undef` int array outside the loop.** The int-array strategy set lacks the `undef_missing_i → undef_seg` rule that char arrays have, so a naive setup got stuck. Fix: a pre-loop `Assert` establishing `seg(out,0,k,nil) * undef_seg(out,k,2n−1)` using the **program variable `k`** (not literal `0`) as the boundary, keeping the region a genuine `undef_seg` so the write peels cleanly.
+
+2. **Loop-invariant boundary substitution.** Writing `k == 2*i-1` made symexec substitute `k → 2*i-1` (a compound term), which couldn't unify with the concrete first-write endpoint at loop entry. Fix: pin `k` with two **inequalities** `2*i-1 <= k && k <= 2*i-1`, keeping the seg endpoint a bare `k` that unifies, while `lia` still recovers `k = 2*i-1` for the body/exit bounds.
+
+3. **Stale empty `proof_manual.v`.** symexec refuses to overwrite an existing manual file; I removed the stale 0-byte one and re-ran so the manual stubs were generated.
+
+**Manual proofs** for `entail_wit_2`, `entail_wit_3`, `return_wit_1` were discharged for real (modeled on the official `array_cases` memset/array_copy proofs), using `Exists`/`cancel`/`lia` and the library lemmas `IntArray.undef_seg_empty` and `IntArray.seg_to_full`. No `Admitted`/`Axiom`/`admit` remain in `proof_manual.v`; `proof_auto.v` (standard QCP `Admitted` stubs) was left untouched.
+
+**Final-check:** `symexec` (preserves the filled `proof_manual.v`) → dependency-ordered `coqc` of `deps → goal → proof_auto → proof_manual → goal_check`, all exit 0.
+
+Final Result: Success

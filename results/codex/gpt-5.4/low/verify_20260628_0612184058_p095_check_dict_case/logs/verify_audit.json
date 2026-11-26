@@ -1,0 +1,318 @@
+{
+  "ok": false,
+  "workspace": "/home/yangfp/CAV/DLC/CAV/output/verify_20260628_0612184058_p095_check_dict_case",
+  "case": "p095_check_dict_case",
+  "inputs": {
+    "input_c": "/home/yangfp/CAV/DLC/CAV/input/humaneval/p095_check_dict_case.c",
+    "input_v": "/home/yangfp/CAV/DLC/CAV/input/humaneval/p095_check_dict_case.v",
+    "annotated_c": "/home/yangfp/CAV/DLC/CAV/annotated/verify_20260628_0612184058_p095_check_dict_case.c"
+  },
+  "summary": {
+    "findings": 29,
+    "errors": 28,
+    "warnings": 1,
+    "groups": {
+      "import_review": 1,
+      "proof_bypass": 27,
+      "source_integrity": 1
+    },
+    "categories": {
+      "executable_c_changed": 1,
+      "forbidden_import": 1,
+      "proof_stub": 27
+    },
+    "ok": false
+  },
+  "findings": [
+    {
+      "case": "p095_check_dict_case",
+      "group": "source_integrity",
+      "category": "executable_c_changed",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/DLC/CAV/annotated/verify_20260628_0612184058_p095_check_dict_case.c",
+      "line": 0,
+      "snippet": "",
+      "message": "Verified C changes executable code after removing comments/QCP annotations."
+    },
+    {
+      "case": "p095_check_dict_case",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/DLC/CAV/output/verify_20260628_0612184058_p095_check_dict_case/coq/generated/p095_check_dict_case_proof_manual.v",
+      "line": 163,
+      "snippet": "Proof. Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p095_check_dict_case",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/DLC/CAV/output/verify_20260628_0612184058_p095_check_dict_case/coq/generated/p095_check_dict_case_proof_manual.v",
+      "line": 166,
+      "snippet": "Proof. Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p095_check_dict_case",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/DLC/CAV/output/verify_20260628_0612184058_p095_check_dict_case/coq/generated/p095_check_dict_case_proof_manual.v",
+      "line": 169,
+      "snippet": "Proof. Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p095_check_dict_case",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/DLC/CAV/output/verify_20260628_0612184058_p095_check_dict_case/coq/generated/p095_check_dict_case_proof_manual.v",
+      "line": 172,
+      "snippet": "Proof. Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p095_check_dict_case",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/DLC/CAV/output/verify_20260628_0612184058_p095_check_dict_case/coq/generated/p095_check_dict_case_proof_manual.v",
+      "line": 175,
+      "snippet": "Proof. Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p095_check_dict_case",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/DLC/CAV/output/verify_20260628_0612184058_p095_check_dict_case/coq/generated/p095_check_dict_case_proof_manual.v",
+      "line": 178,
+      "snippet": "Proof. Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p095_check_dict_case",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/DLC/CAV/output/verify_20260628_0612184058_p095_check_dict_case/coq/generated/p095_check_dict_case_proof_manual.v",
+      "line": 181,
+      "snippet": "Proof. Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p095_check_dict_case",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/DLC/CAV/output/verify_20260628_0612184058_p095_check_dict_case/coq/generated/p095_check_dict_case_proof_manual.v",
+      "line": 184,
+      "snippet": "Proof. Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p095_check_dict_case",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/DLC/CAV/output/verify_20260628_0612184058_p095_check_dict_case/coq/generated/p095_check_dict_case_proof_manual.v",
+      "line": 187,
+      "snippet": "Proof. Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p095_check_dict_case",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/DLC/CAV/output/verify_20260628_0612184058_p095_check_dict_case/coq/generated/p095_check_dict_case_proof_manual.v",
+      "line": 190,
+      "snippet": "Proof. Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p095_check_dict_case",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/DLC/CAV/output/verify_20260628_0612184058_p095_check_dict_case/coq/generated/p095_check_dict_case_proof_manual.v",
+      "line": 193,
+      "snippet": "Proof. Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p095_check_dict_case",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/DLC/CAV/output/verify_20260628_0612184058_p095_check_dict_case/coq/generated/p095_check_dict_case_proof_manual.v",
+      "line": 196,
+      "snippet": "Proof. Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p095_check_dict_case",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/DLC/CAV/output/verify_20260628_0612184058_p095_check_dict_case/coq/generated/p095_check_dict_case_proof_manual.v",
+      "line": 199,
+      "snippet": "Proof. Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p095_check_dict_case",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/DLC/CAV/output/verify_20260628_0612184058_p095_check_dict_case/coq/generated/p095_check_dict_case_proof_manual.v",
+      "line": 202,
+      "snippet": "Proof. Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p095_check_dict_case",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/DLC/CAV/output/verify_20260628_0612184058_p095_check_dict_case/coq/generated/p095_check_dict_case_proof_manual.v",
+      "line": 205,
+      "snippet": "Proof. Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p095_check_dict_case",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/DLC/CAV/output/verify_20260628_0612184058_p095_check_dict_case/coq/generated/p095_check_dict_case_proof_manual.v",
+      "line": 208,
+      "snippet": "Proof. Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p095_check_dict_case",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/DLC/CAV/output/verify_20260628_0612184058_p095_check_dict_case/coq/generated/p095_check_dict_case_proof_manual.v",
+      "line": 211,
+      "snippet": "Proof. Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p095_check_dict_case",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/DLC/CAV/output/verify_20260628_0612184058_p095_check_dict_case/coq/generated/p095_check_dict_case_proof_manual.v",
+      "line": 214,
+      "snippet": "Proof. Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p095_check_dict_case",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/DLC/CAV/output/verify_20260628_0612184058_p095_check_dict_case/coq/generated/p095_check_dict_case_proof_manual.v",
+      "line": 217,
+      "snippet": "Proof. Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p095_check_dict_case",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/DLC/CAV/output/verify_20260628_0612184058_p095_check_dict_case/coq/generated/p095_check_dict_case_proof_manual.v",
+      "line": 220,
+      "snippet": "Proof. Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p095_check_dict_case",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/DLC/CAV/output/verify_20260628_0612184058_p095_check_dict_case/coq/generated/p095_check_dict_case_proof_manual.v",
+      "line": 223,
+      "snippet": "Proof. Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p095_check_dict_case",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/DLC/CAV/output/verify_20260628_0612184058_p095_check_dict_case/coq/generated/p095_check_dict_case_proof_manual.v",
+      "line": 226,
+      "snippet": "Proof. Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p095_check_dict_case",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/DLC/CAV/output/verify_20260628_0612184058_p095_check_dict_case/coq/generated/p095_check_dict_case_proof_manual.v",
+      "line": 229,
+      "snippet": "Proof. Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p095_check_dict_case",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/DLC/CAV/output/verify_20260628_0612184058_p095_check_dict_case/coq/generated/p095_check_dict_case_proof_manual.v",
+      "line": 232,
+      "snippet": "Proof. Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p095_check_dict_case",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/DLC/CAV/output/verify_20260628_0612184058_p095_check_dict_case/coq/generated/p095_check_dict_case_proof_manual.v",
+      "line": 235,
+      "snippet": "Proof. Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p095_check_dict_case",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/DLC/CAV/output/verify_20260628_0612184058_p095_check_dict_case/coq/generated/p095_check_dict_case_proof_manual.v",
+      "line": 238,
+      "snippet": "Proof. Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p095_check_dict_case",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/DLC/CAV/output/verify_20260628_0612184058_p095_check_dict_case/coq/generated/p095_check_dict_case_proof_manual.v",
+      "line": 241,
+      "snippet": "Proof. Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p095_check_dict_case",
+      "group": "import_review",
+      "category": "forbidden_import",
+      "severity": "warning",
+      "file": "/home/yangfp/CAV/DLC/CAV/output/verify_20260628_0612184058_p095_check_dict_case/coq/generated/p095_check_dict_case_proof_manual.v",
+      "line": 21,
+      "snippet": "Require Import p095_check_dict_case.",
+      "message": "Import `p095_check_dict_case` is outside the known QCP/Coq library set; confirm it is not used to smuggle in an assumption."
+    }
+  ]
+}

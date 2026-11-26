@@ -1,0 +1,8 @@
+未完成。当前进展是 `signed_digit_score` 的 symexec 已跑通，但 `p145_order_by_points` 仍卡在首个拷贝循环的 `data[i] = nums[i];` 上，报错是当前镜像文件中的 `symexec` 无法为该语句导出 `Memory Read` 前置条件，位置在 [verify_20260617_14595928678_p145_order_by_points.c](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260617_14595928678_p145_order_by_points/verify_20260617_14595928678_p145_order_by_points.c:204)。
+
+我已经做了这些有效修改：
+- 给 `signed_digit_score` 补了三处循环 annotation，并修到能完整通过 symexec。
+- 把 `p145_order_by_points` 的循环 annotation 初步改成了更接近官方数组案例的 `seg/undef_seg` 形状。
+- 确认当前失败点已经从“缺循环断言”推进到了“首个数组拷贝循环的读前置条件不足”。
+
+还没到可以写 `issues.md` / `metrics.md` 或跑最终 audit 成功的状态；`run_audit.sh` 现在仍会在 symexec 阶段失败。

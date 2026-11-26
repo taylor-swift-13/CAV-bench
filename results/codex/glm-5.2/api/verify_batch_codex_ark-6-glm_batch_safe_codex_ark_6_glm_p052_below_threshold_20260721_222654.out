@@ -1,0 +1,4 @@
+[codex-ark-6-glm] START p052_below_threshold ts=20260721_22265413723
+[codex-ark-6-glm] RUN_DONE p052_below_threshold rc=0 workspace=output/verify_20260721_22265413723_p052_below_threshold
+[codex-ark-6-glm] COPIED p052_below_threshold -> /home/yangfp/CAV/main/CAV-bench/results/codex/glm-5.2/api/verify_20260721_22265413723_p052_below_threshold
+[codex-ark-6-glm] DONE p052_below_threshold rc=0 workspace=output/verify_20260721_22265413723_p052_below_threshold

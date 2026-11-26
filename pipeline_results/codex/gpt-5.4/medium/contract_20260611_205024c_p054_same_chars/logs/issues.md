@@ -1,0 +1,7 @@
+- RTE/UB audit:
+  - Added `n < INT_MAX` bounds for both helper stubs and `p054_same_chars` so `strlen` results, loop indices, and `i++` stay within `int`.
+  - Added per-character constraints `0 < Znth(k, l, 0) <= 127` to exclude inner NUL bytes and keep `char` to `int` comparisons aligned with the `strchr` stub semantics.
+  - The contract uses separate `CharArray::full` resources for `s0` and `s1`; overlapping or aliased buffers are not covered by this verification-friendly contract shape.
+- Gate issue:
+  - `coqc ../mid/humaneval/p054_same_chars.v` passed.
+  - `check_spec_wellformed ../mid/humaneval/p054_same_chars.c` could not be executed because `check_spec_wellformed` is not available in the current environment.

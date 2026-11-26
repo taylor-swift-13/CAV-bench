@@ -1,0 +1,7 @@
+$ coqc /home/yangfp/CAV/2.0.4/CAV-bench/mid/humaneval/p062_derivative.v
+rc=0
+
+# stdout
+
+# stderr
+

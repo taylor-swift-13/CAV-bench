@@ -1,0 +1,58 @@
+{
+  "ok": false,
+  "workspace": "/home/yangfp/CAV/DLC/CAV-bench/output/verify_20260707_13480513183_p014_all_prefixes",
+  "case": "p014_all_prefixes",
+  "inputs": {
+    "input_c": "/home/yangfp/CAV/DLC/CAV-bench/input/humaneval/p014_all_prefixes.c",
+    "input_v": "/home/yangfp/CAV/DLC/CAV-bench/input/humaneval/p014_all_prefixes.v",
+    "annotated_c": "/home/yangfp/CAV/DLC/CAV-bench/annotated/verify_20260707_13480513183_p014_all_prefixes.c"
+  },
+  "summary": {
+    "findings": 3,
+    "errors": 2,
+    "warnings": 1,
+    "groups": {
+      "import_review": 1,
+      "proof_bypass": 1,
+      "source_integrity": 1
+    },
+    "categories": {
+      "contract_weakening": 1,
+      "forbidden_import": 1,
+      "proof_stub": 1
+    },
+    "ok": false
+  },
+  "findings": [
+    {
+      "case": "p014_all_prefixes",
+      "group": "source_integrity",
+      "category": "contract_weakening",
+      "severity": "error",
+      "file": "verified",
+      "line": 0,
+      "snippet": "Require emp Ensure __return != 0 && undef_data_at(&(__return -> data)) * undef_data_at(&(__return -> size))",
+      "message": "Verified file's contract (With/Require/Ensure) differs from the original. Annotations may add Inv/Assert/which-implies but must not alter the contract. original_specs=4 verified_specs=4"
+    },
+    {
+      "case": "p014_all_prefixes",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/DLC/CAV-bench/output/verify_20260707_13480513183_p014_all_prefixes/coq/generated/p014_all_prefixes_proof_manual.v",
+      "line": 385,
+      "snippet": "Proof. Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p014_all_prefixes",
+      "group": "import_review",
+      "category": "forbidden_import",
+      "severity": "warning",
+      "file": "/home/yangfp/CAV/DLC/CAV-bench/output/verify_20260707_13480513183_p014_all_prefixes/coq/generated/p014_all_prefixes_proof_manual.v",
+      "line": 24,
+      "snippet": "Require Import p014_all_prefixes.",
+      "message": "Import `p014_all_prefixes` is outside the known QCP/Coq library set; confirm it is not used to smuggle in an assumption."
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+Completed in the active QCP mirror.
+
+I fixed the annotation in [verify_20260627_14405915848_p007_filter_by_substring.c](/home/yangfp/CAV/DLC/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260627_14405915848_p007_filter_by_substring/verify_20260627_14405915848_p007_filter_by_substring.c) so `symexec` reaches end-of-file, then filled [p007_filter_by_substring_proof_manual.v](/home/yangfp/CAV/DLC/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260627_14405915848_p007_filter_by_substring/p007_filter_by_substring_proof_manual.v) with the required witness proofs. I also wrote [issues.md](/home/yangfp/CAV/DLC/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260627_14405915848_p007_filter_by_substring/logs/issues.md) and [metrics.md](/home/yangfp/CAV/DLC/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260627_14405915848_p007_filter_by_substring/logs/metrics.md).
+
+Verified:
+- `symexec` passed
+- `deps/p007_filter_by_substring.v` compiled
+- `p007_filter_by_substring_goal.v` compiled
+- `p007_filter_by_substring_proof_auto.v` compiled
+- `p007_filter_by_substring_proof_manual.v` compiled
+- `p007_filter_by_substring_goal_check.v` compiled
+
+I also scanned the handwritten proof/deps for `Admitted`, extra `Axiom`, and forbidden lemmas, and removed case-local `.aux` files.
+
+Final Result: Success

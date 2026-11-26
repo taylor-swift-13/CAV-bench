@@ -1,0 +1,6 @@
+未完成。
+
+当前状态是：
+`p156_int_to_mini_romank` 的 annotation 已修到 `symexec` 通过，`goal.v`、`proof_auto.v`、`proof_manual.v` 本身都能生成并单独编译到开始检查 manual obligations；`run_audit.sh` 现在卡在 `proof_manual.v` 的剩余证明，不再是 C annotation/symexec 失败。
+
+我改了 [verify_20260617_15045129630_p156_int_to_mini_romank.c](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260617_15045129630_p156_int_to_mini_romank/verify_20260617_15045129630_p156_int_to_mini_romank.c) 和 [p156_int_to_mini_romank_proof_manual.v](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260617_15045129630_p156_int_to_mini_romank/p156_int_to_mini_romank_proof_manual.v)。目前 `append_roman_digit_return_wit_1` 到 `..._10` 基本已打通到最后一小组主函数 entail proofs，首个实质卡点在 `proof_of_p156_int_to_mini_romank_entail_wit_1_1`，这里还需要把 `CharArray` 的空间目标和纯条件拆干净；我已经把问题缩小到这一步，但还没把 `goal_check.v` 编过，所以不能写 `Success`。

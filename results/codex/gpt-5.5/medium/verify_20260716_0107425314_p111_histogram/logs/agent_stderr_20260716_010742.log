@@ -1,0 +1,1 @@
+2026-07-15T17:23:43.783093Z ERROR codex_core::tools::router: error=exec_command failed for `/bin/bash -lc 'rm -rf SeparationLogic/examples/CAV/verify_20260716_0107425314_p111_histogram/.tmp'`: CreateProcess { message: "Rejected(\"`/bin/bash -lc 'rm -rf SeparationLogic/examples/CAV/verify_20260716_0107425314_p111_histogram/.tmp'` rejected: blocked by policy\")" }

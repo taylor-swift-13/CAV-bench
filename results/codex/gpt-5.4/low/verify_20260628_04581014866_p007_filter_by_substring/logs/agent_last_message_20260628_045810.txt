@@ -1,0 +1,7 @@
+未完成。当前不是 `contract_program_mismatch_blocker`，而是 annotation/symexec 仍卡在 `strstr(cur, substring)` 的调用前提。
+
+我已经读取了你指定的 repo/QCP skill 与文档，并在 [verify_20260628_04581014866_p007_filter_by_substring.c](/home/yangfp/CAV/DLC/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260628_04581014866_p007_filter_by_substring/verify_20260628_04581014866_p007_filter_by_substring.c) 里补了首轮 loop invariant 和按 `CharPtrArray2::missing_i` 拆单行字符串的 annotation。现在 `symexec` 已经从纯语法/类型问题推进到真实验证点，但仍报：
+
+`Cannot derive the precondition of function strstr ...` at line 135.
+
+现状是 QCP 还没有把 `strings[i]` 拆出的当前行资源稳定识别成 `strstr` 规格需要的 `store_string(cur, str1)`。这说明还需要继续调整该循环里的调用前断言/资源形状，当前镜像还不满足 runner acceptance，我也没有写 `Final Result: Success` 或 `Final Result: Fail`。

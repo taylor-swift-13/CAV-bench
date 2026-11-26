@@ -1,0 +1,44 @@
+{
+  "ok": true,
+  "workspace": "/home/yangfp/CAV/C/CAV/output/verify_20260620_2000318121_p096_count_up_to",
+  "case": "p096_count_up_to",
+  "inputs": {
+    "input_c": "/home/yangfp/CAV/C/CAV/input/humaneval/p096_count_up_to.c",
+    "input_v": "/home/yangfp/CAV/C/CAV/input/humaneval/p096_count_up_to.v",
+    "annotated_c": "/home/yangfp/CAV/C/CAV/annotated/verify_20260620_2000318121_p096_count_up_to.c"
+  },
+  "summary": {
+    "findings": 2,
+    "errors": 0,
+    "warnings": 2,
+    "groups": {
+      "import_review": 2
+    },
+    "categories": {
+      "forbidden_import": 2
+    },
+    "ok": true
+  },
+  "findings": [
+    {
+      "case": "p096_count_up_to",
+      "group": "import_review",
+      "category": "forbidden_import",
+      "severity": "warning",
+      "file": "/home/yangfp/CAV/C/CAV/output/verify_20260620_2000318121_p096_count_up_to/coq/generated/p096_count_up_to_proof_manual.v",
+      "line": 20,
+      "snippet": "Require Import p096_count_up_to.",
+      "message": "Import `p096_count_up_to` is outside the known QCP/Coq library set; confirm it is not used to smuggle in an assumption."
+    },
+    {
+      "case": "p096_count_up_to",
+      "group": "import_review",
+      "category": "forbidden_import",
+      "severity": "warning",
+      "file": "/home/yangfp/CAV/C/CAV/output/verify_20260620_2000318121_p096_count_up_to/coq/generated/p096_count_up_to_proof_manual.v",
+      "line": 21,
+      "snippet": "Require Import p096_count_up_to_helper.",
+      "message": "Import `p096_count_up_to_helper` is outside the known QCP/Coq library set; confirm it is not used to smuggle in an assumption."
+    }
+  ]
+}

@@ -36,6 +36,9 @@ Local Open Scope sac.
 
 
 
+
+Require Import gt_qcp210_heap_compat.
+
 Lemma row_payload_c_string_153 : forall s,
   row_payload_z_153 (string_lib.c_string s) = s.
 Proof.
@@ -894,18 +897,18 @@ Proof.
        pose proof (Hall_ascii j Hj_in);
        lia.
 Qed.
-Lemma proof_of_extension_strength_entail_wit_3_1_split_goal_1 : extension_strength_entail_wit_3_1_split_goal_1.
+Lemma proof_of_extension_strength_entail_wit_3_5_split_goal_1 : extension_strength_entail_wit_3_5_split_goal_1.
 Proof. solve_153. Qed.
-Lemma proof_of_extension_strength_entail_wit_3_1 : extension_strength_entail_wit_3_1.
+Lemma proof_of_extension_strength_entail_wit_3_5 : extension_strength_entail_wit_3_5.
 Proof. solve_153. Qed.
-Lemma proof_of_extension_strength_entail_wit_3_2_split_goal_1 : extension_strength_entail_wit_3_2_split_goal_1.
+Lemma proof_of_extension_strength_entail_wit_3_4_split_goal_1 : extension_strength_entail_wit_3_4_split_goal_1.
 Proof.
   pre_process; simpl in *; entailer!.
   eapply strength_scan_state_153_step_eq with (c := chr); eauto; try lia.
   rewrite (char_strength_delta_153_mid chr) by lia.
   lia.
 Qed.
-Lemma proof_of_extension_strength_entail_wit_3_2 : extension_strength_entail_wit_3_2.
+Lemma proof_of_extension_strength_entail_wit_3_4 : extension_strength_entail_wit_3_4.
 Proof.
   right.
   pre_process; simpl in *; entailer!.
@@ -928,14 +931,14 @@ Proof.
   rewrite (char_strength_delta_153_upper chr) by lia.
   lia.
 Qed.
-Lemma proof_of_extension_strength_entail_wit_3_4_split_goal_1 : extension_strength_entail_wit_3_4_split_goal_1.
+Lemma proof_of_extension_strength_entail_wit_3_2_split_goal_1 : extension_strength_entail_wit_3_2_split_goal_1.
 Proof.
   pre_process; simpl in *; entailer!.
   eapply strength_scan_state_153_step_eq with (c := chr); eauto; try lia.
   rewrite (char_strength_delta_153_high chr) by lia.
   lia.
 Qed.
-Lemma proof_of_extension_strength_entail_wit_3_4 : extension_strength_entail_wit_3_4.
+Lemma proof_of_extension_strength_entail_wit_3_2 : extension_strength_entail_wit_3_2.
 Proof.
   right.
   pre_process; simpl in *; entailer!.
@@ -943,14 +946,14 @@ Proof.
   rewrite (char_strength_delta_153_high chr) by lia.
   lia.
 Qed.
-Lemma proof_of_extension_strength_entail_wit_3_5_split_goal_1 : extension_strength_entail_wit_3_5_split_goal_1.
+Lemma proof_of_extension_strength_entail_wit_3_1_split_goal_1 : extension_strength_entail_wit_3_1_split_goal_1.
 Proof.
   pre_process; simpl in *; entailer!.
   eapply strength_scan_state_153_step_eq with (c := chr); eauto; try lia.
   rewrite (char_strength_delta_153_lower chr) by lia.
   lia.
 Qed.
-Lemma proof_of_extension_strength_entail_wit_3_5 : extension_strength_entail_wit_3_5.
+Lemma proof_of_extension_strength_entail_wit_3_1 : extension_strength_entail_wit_3_1.
 Proof.
   right.
   pre_process; simpl in *; entailer!.
@@ -1068,7 +1071,7 @@ Proof.
     (string_length (row_payload_z_153 (Znth 0 rows nil)) + 1)
     (c_string (row_payload_z_153 (Znth 0 rows nil)))).
   sepcon_lift (((extensions_pre + 0 * 4)) # Ptr |-> row_ptr).
-  sep_apply Hmerge.
+  try rewrite sizeof_ptr in *; cbv [ptr_size_Z Arch32.ptr_size_Z Arch32.ptr_size] in *; sep_apply Hmerge.
   rewrite <- Hrow_eq.
   rewrite replace_Znth_Znth by lia.
   cancel.
@@ -1099,7 +1102,7 @@ Proof.
     (string_length (row_payload_z_153 (Znth 0 rows nil)) + 1)
     (c_string (row_payload_z_153 (Znth 0 rows nil)))).
   sepcon_lift (((extensions_pre + 0 * 4)) # Ptr |-> row_ptr).
-  sep_apply Hmerge.
+  try rewrite sizeof_ptr in *; cbv [ptr_size_Z Arch32.ptr_size_Z Arch32.ptr_size] in *; sep_apply Hmerge.
   rewrite <- Hrow_eq.
   rewrite replace_Znth_Znth by lia.
   cancel.
@@ -1181,7 +1184,7 @@ Proof.
     (string_length (row_payload_z_153 (Znth i rows nil)) + 1)
     (c_string (row_payload_z_153 (Znth i rows nil)))).
   sepcon_lift (((extensions_pre + i * 4)) # Ptr |-> row_ptr).
-  sep_apply Hmerge.
+  try rewrite sizeof_ptr in *; cbv [ptr_size_Z Arch32.ptr_size_Z Arch32.ptr_size] in *; sep_apply Hmerge.
   rewrite <- Hrow_eq.
   rewrite replace_Znth_Znth by lia.
   cancel.
@@ -1211,12 +1214,12 @@ Proof.
     (string_length (row_payload_z_153 (Znth i rows nil)) + 1)
     (c_string (row_payload_z_153 (Znth i rows nil)))).
   sepcon_lift (((extensions_pre + i * 4)) # Ptr |-> row_ptr).
-  sep_apply Hmerge.
+  try rewrite sizeof_ptr in *; cbv [ptr_size_Z Arch32.ptr_size_Z Arch32.ptr_size] in *; sep_apply Hmerge.
   rewrite <- Hrow_eq.
   rewrite replace_Znth_Znth by lia.
   cancel.
 Qed.
-Lemma proof_of_Strongest_Extension_entail_wit_8_1_split_goal_1 : Strongest_Extension_entail_wit_8_1_split_goal_1.
+Lemma proof_of_Strongest_Extension_entail_wit_8_2_split_goal_1 : Strongest_Extension_entail_wit_8_2_split_goal_1.
 Proof.
   pre_process; simpl in *; entailer!.
   eapply best_prefix_state_153_step_keep with (cur_strength := strength).
@@ -1225,7 +1228,7 @@ Proof.
   - exact PreH7.
   - exact PreH2.
 Qed.
-Lemma proof_of_Strongest_Extension_entail_wit_8_1 : Strongest_Extension_entail_wit_8_1.
+Lemma proof_of_Strongest_Extension_entail_wit_8_2 : Strongest_Extension_entail_wit_8_2.
 Proof.
   left.
   pre_process; simpl in *; entailer!.
@@ -1235,7 +1238,7 @@ Proof.
     [exact PreH14 | destruct PreH11 as [Hlen _]; lia | exact PreH6 | exact PreH1]
   ].
 Qed.
-Lemma proof_of_Strongest_Extension_entail_wit_8_2_split_goal_1 : Strongest_Extension_entail_wit_8_2_split_goal_1.
+Lemma proof_of_Strongest_Extension_entail_wit_8_1_split_goal_1 : Strongest_Extension_entail_wit_8_1_split_goal_1.
 Proof.
   pre_process; simpl in *; entailer!.
   eapply best_prefix_state_153_step_update with
@@ -1245,7 +1248,7 @@ Proof.
   - exact PreH7.
   - lia.
 Qed.
-Lemma proof_of_Strongest_Extension_entail_wit_8_2 : Strongest_Extension_entail_wit_8_2.
+Lemma proof_of_Strongest_Extension_entail_wit_8_1 : Strongest_Extension_entail_wit_8_1.
 Proof.
   left.
   pre_process; simpl in *; entailer!.
@@ -1479,6 +1482,7 @@ Proof.
       replace (string_length (row_payload_z_153 (Znth best_idx rows nil)) - 0)
         with (string_length (row_payload_z_153 (Znth best_idx rows nil))) by lia.
       cancel.
+  all: try rewrite sizeof_char; try entailer!.
 Qed.
 Lemma proof_of_Strongest_Extension_entail_wit_15 : Strongest_Extension_entail_wit_15.
 Proof.
@@ -1514,6 +1518,7 @@ Proof.
         replace (string_length (row_payload_z_153 (Znth best_idx rows nil)) - 0)
           with (string_length (row_payload_z_153 (Znth best_idx rows nil))) by lia.
         cancel.
+  all: try rewrite sizeof_char; try entailer!.
 Qed.
 Lemma proof_of_Strongest_Extension_entail_wit_16_split_goal_spatial : Strongest_Extension_entail_wit_16_split_goal_spatial.
 Proof.
@@ -1532,7 +1537,9 @@ Proof.
   - apply derivable1s_coq_prop_r.
     pose proof (string_length_nonneg (row_payload_z_153 (Znth best_idx rows nil))).
     lia.
-  - replace (CharArray.full (out + (n1 + 1) * sizeof(CHAR))
+  -replace (out + (n1 + 1) * 1) with (out + (n1 + 1) * sizeof(CHAR))
+      by (rewrite sizeof_char; lia).
+    replace (CharArray.full (out + (n1 + 1) * sizeof(CHAR))
       (string_length (row_payload_z_153 (Znth best_idx rows nil)))
       (row_payload_z_153 (Znth best_idx rows nil)))
       with (CharArray.full (out + (n1 + 1) * sizeof(CHAR))
@@ -1576,7 +1583,8 @@ Proof.
     + apply derivable1s_coq_prop_r.
       pose proof (string_length_nonneg (row_payload_z_153 (Znth best_idx rows nil))).
       lia.
-    + replace (CharArray.full (out + (n1 + 1) * sizeof(CHAR))
+    + replace (out + (n1 + 1) * 1) with (out + (n1 + 1) * sizeof(CHAR)) by (rewrite sizeof_char; lia).
+      replace (CharArray.full (out + (n1 + 1) * sizeof(CHAR))
         (string_length (row_payload_z_153 (Znth best_idx rows nil)))
         (row_payload_z_153 (Znth best_idx rows nil)))
         with (CharArray.full (out + (n1 + 1) * sizeof(CHAR))
@@ -1668,7 +1676,7 @@ Proof.
     (string_length (row_payload_z_153 (Znth best_idx rows nil)) + 1)
     (c_string (row_payload_z_153 (Znth best_idx rows nil)))).
   sepcon_lift (((extensions_pre + best_idx * 4)) # Ptr |-> row_ptr).
-  sep_apply Hmerge.
+  try rewrite sizeof_ptr in *; cbv [ptr_size_Z Arch32.ptr_size_Z Arch32.ptr_size] in *; sep_apply Hmerge.
   rewrite <- Hrow_eq.
   rewrite replace_Znth_Znth by lia.
   cancel.

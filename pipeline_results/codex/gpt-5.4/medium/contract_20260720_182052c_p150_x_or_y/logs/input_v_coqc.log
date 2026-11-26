@@ -1,0 +1,7 @@
+$ coqc /home/yangfp/CAV/main/CAV-bench/mid/humaneval/p150_x_or_y.v
+rc=0
+
+# stdout
+
+# stderr
+

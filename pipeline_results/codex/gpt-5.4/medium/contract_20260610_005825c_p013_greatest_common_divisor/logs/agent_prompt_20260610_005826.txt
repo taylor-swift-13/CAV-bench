@@ -1,0 +1,8 @@
+Follow this skill as the complete workflow: /home/yangfp/CAV/C/CAV/skills/contract/SKILL.md
+
+Inputs:
+- Raw markdown: `/home/yangfp/CAV/C/CAV/raw/humaneval/p013_greatest_common_divisor.md`
+- Target function: `p013_greatest_common_divisor`
+- Workspace: `/home/yangfp/CAV/C/CAV/pipeline_results/codex/gpt-5.4/medium/contract_20260610_005825c_p013_greatest_common_divisor`
+- Output C: `/home/yangfp/CAV/C/CAV/mid/humaneval/p013_greatest_common_divisor.c`
+- Optional output V: `/home/yangfp/CAV/C/CAV/mid/humaneval/p013_greatest_common_divisor.v`

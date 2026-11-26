@@ -1,0 +1,8 @@
+I’m blocked on the manual proof layer for this case.
+
+What I established:
+- Symexec for `p011_string_xor` succeeds on the current annotated C.
+- The branch entailment witness `p011_string_xor_entail_wit_1_1` is close and I found the right proof-shape for its branch split.
+- The return witnesses `p011_string_xor_return_wit_1` and `p011_string_xor_return_wit_2` need more than the current visible proof context. The generated goal expands into pure side conditions plus a spatial buffer-shape obligation, and I haven’t yet completed the exact Coq proof skeleton that discharges both parts cleanly.
+
+I did not write a final audit result, and I did not claim success.

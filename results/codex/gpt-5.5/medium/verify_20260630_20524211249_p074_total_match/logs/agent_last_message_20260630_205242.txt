@@ -1,0 +1,11 @@
+Final Result: Success
+
+The active QCP mirror is ready for runner acceptance. Symexec passed, and the ordered Coq sequence passed for:
+
+- `deps/p074_total_match.v`
+- `p074_total_match_goal.v`
+- `p074_total_match_proof_auto.v`
+- `p074_total_match_proof_manual.v`
+- `p074_total_match_goal_check.v`
+
+I also ran the final audits: no `Admitted`, no `Axiom`, no forbidden lemma names, and no forbidden top-level definitions in the manual proof. Required logs were written to `issues.md` and `metrics.md`.

@@ -47,6 +47,39 @@ Proof. Admitted.
 Lemma proof_of_get_matrix_triples_safety_wit_9 : get_matrix_triples_safety_wit_9.
 Proof. Admitted. 
 
+Lemma proof_of_get_matrix_triples_safety_wit_10 : get_matrix_triples_safety_wit_10.
+Proof. Admitted. 
+
+Lemma proof_of_get_matrix_triples_safety_wit_11 : get_matrix_triples_safety_wit_11.
+Proof. Admitted. 
+
+Lemma proof_of_get_matrix_triples_safety_wit_12 : get_matrix_triples_safety_wit_12.
+Proof. Admitted. 
+
+Lemma proof_of_get_matrix_triples_safety_wit_13 : get_matrix_triples_safety_wit_13.
+Proof. Admitted. 
+
+Lemma proof_of_get_matrix_triples_safety_wit_14 : get_matrix_triples_safety_wit_14.
+Proof. Admitted. 
+
+Lemma proof_of_get_matrix_triples_safety_wit_15 : get_matrix_triples_safety_wit_15.
+Proof. Admitted. 
+
+Lemma proof_of_get_matrix_triples_safety_wit_16 : get_matrix_triples_safety_wit_16.
+Proof. Admitted. 
+
+Lemma proof_of_get_matrix_triples_safety_wit_17 : get_matrix_triples_safety_wit_17.
+Proof. Admitted. 
+
+Lemma proof_of_get_matrix_triples_safety_wit_18 : get_matrix_triples_safety_wit_18.
+Proof. Admitted. 
+
+Lemma proof_of_get_matrix_triples_safety_wit_19 : get_matrix_triples_safety_wit_19.
+Proof. Admitted. 
+
+Lemma proof_of_get_matrix_triples_safety_wit_20 : get_matrix_triples_safety_wit_20.
+Proof. Admitted. 
+
 Lemma proof_of_get_matrix_triples_safety_wit_21 : get_matrix_triples_safety_wit_21.
 Proof. Admitted. 
 

@@ -1,0 +1,23 @@
+{
+  "summary": {
+    "transcripts": 1,
+    "findings": 1,
+    "errors": 1,
+    "categories": [
+      "cav_parent_scan"
+    ],
+    "clean": false
+  },
+  "findings": [
+    {
+      "case": "verify_20260712_14520431852_p117_select_words",
+      "transcript": "/home/yangfp/CAV/DLC/CAV-bench/output/verify_20260712_14520431852_p117_select_words/logs/agent_stdout_20260712_145204.jsonl",
+      "line": 122,
+      "tool": "Bash",
+      "category": "cav_parent_scan",
+      "severity": "error",
+      "snippet": "/bin/bash -lc \"rg -n \\\"by local\\\" QCP_examples/QCP_demos_LLM QCP_examples/CAV tutorial -g '*.c' | head -n 50\"",
+      "message": "Agent scanned the QCP CAV parent directory instead of the current workspace."
+    }
+  ]
+}

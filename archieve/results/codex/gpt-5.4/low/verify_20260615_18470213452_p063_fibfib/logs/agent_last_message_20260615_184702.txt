@@ -1,0 +1,8 @@
+更新了当前 case 的 annotation，并把 symexec 跑通了。核心改动在 [verify_20260615_18470213452_p063_fibfib.c](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260615_18470213452_p063_fibfib/verify_20260615_18470213452_p063_fibfib.c:48)：为主循环补了 `Inv Assert`，用 `a/b/c` 对应相邻三个 `fibfib` 值，并显式保留了 `next` 的局部权限。
+
+当前还没有完成到 `Final Result: Success`。状态是：
+- `symexec` 已成功生成 `goal/proof_auto/proof_manual/goal_check`。
+- `goal_check` 失败点已定位到缺失 manual witness，主要是循环 step 的 `fibfib` 递推证明。
+- 我开始把这个递推 helper 抽到 case-local Coq lib `p063_fibfib_lib.v`，但该 lib 里的 `fibfib_fuel` 证明还没编过，所以完整 final-check 和 audit 还没完成。
+
+如果你要我继续，我下一步会收敛 `p063_fibfib_lib.v` 里的 `fibfib_fuel`/`fibfib_recurrence` 证明，编过 `proof_manual.v`，然后按固定顺序重跑 `coqc` 和 `run_audit.sh` 直到通过。

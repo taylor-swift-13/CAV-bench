@@ -1,0 +1,4 @@
+[ark-8-glm] START p148_bf ts=20260720_02265928852
+[ark-8-glm] RUN_DONE p148_bf rc=124 workspace=output/verify_20260720_02265928852_p148_bf
+[ark-8-glm] COPIED p148_bf -> /home/yangfp/CAV/2.0.3/CAV-bench/results/claude/glm-5.2/api/verify_20260720_02265928852_p148_bf
+[ark-8-glm] DONE p148_bf rc=124 workspace=output/verify_20260720_02265928852_p148_bf

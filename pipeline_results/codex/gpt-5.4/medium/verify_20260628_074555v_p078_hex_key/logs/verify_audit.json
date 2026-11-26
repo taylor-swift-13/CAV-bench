@@ -1,0 +1,19 @@
+{
+  "ok": true,
+  "workspace": "/home/yangfp/CAV/C/CAV/pipeline_results/codex/gpt-5.4/medium/verify_20260628_074555v_p078_hex_key",
+  "case": "verify_20260628_074555v_p078_hex_key",
+  "inputs": {
+    "input_c": "/home/yangfp/CAV/C/CAV/mid/humaneval/p078_hex_key.c",
+    "input_v": "/home/yangfp/CAV/C/CAV/mid/humaneval/p078_hex_key.v",
+    "annotated_c": "/home/yangfp/CAV/C/CAV/annotated/verify_20260628_074555v_p078_hex_key.c"
+  },
+  "summary": {
+    "findings": 0,
+    "errors": 0,
+    "warnings": 0,
+    "groups": {},
+    "categories": {},
+    "ok": true
+  },
+  "findings": []
+}

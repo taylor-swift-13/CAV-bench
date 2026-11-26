@@ -1,0 +1,44 @@
+{
+  "ok": true,
+  "workspace": "/home/yangfp/CAV/C/CAV/output/verify_20260623_03135026572_p048_is_palindrome",
+  "case": "p048_is_palindrome",
+  "inputs": {
+    "input_c": "/home/yangfp/CAV/C/CAV/input/humaneval/p048_is_palindrome.c",
+    "input_v": "/home/yangfp/CAV/C/CAV/input/humaneval/p048_is_palindrome.v",
+    "annotated_c": "/home/yangfp/CAV/C/CAV/annotated/verify_20260623_03135026572_p048_is_palindrome.c"
+  },
+  "summary": {
+    "findings": 2,
+    "errors": 0,
+    "warnings": 2,
+    "groups": {
+      "import_review": 2
+    },
+    "categories": {
+      "forbidden_import": 2
+    },
+    "ok": true
+  },
+  "findings": [
+    {
+      "case": "p048_is_palindrome",
+      "group": "import_review",
+      "category": "forbidden_import",
+      "severity": "warning",
+      "file": "/home/yangfp/CAV/C/CAV/output/verify_20260623_03135026572_p048_is_palindrome/coq/generated/p048_is_palindrome_proof_manual.v",
+      "line": 20,
+      "snippet": "Require Import string_bridge.",
+      "message": "Import `string_bridge` is outside the known QCP/Coq library set; confirm it is not used to smuggle in an assumption."
+    },
+    {
+      "case": "p048_is_palindrome",
+      "group": "import_review",
+      "category": "forbidden_import",
+      "severity": "warning",
+      "file": "/home/yangfp/CAV/C/CAV/output/verify_20260623_03135026572_p048_is_palindrome/coq/generated/p048_is_palindrome_proof_manual.v",
+      "line": 21,
+      "snippet": "Require Import p048_is_palindrome.",
+      "message": "Import `p048_is_palindrome` is outside the known QCP/Coq library set; confirm it is not used to smuggle in an assumption."
+    }
+  ]
+}

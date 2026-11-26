@@ -1,0 +1,4 @@
+[ark-1-deepseek] START p136_largest_smallest_integers ts=20260805_12145831578
+[ark-1-deepseek] RUN_DONE p136_largest_smallest_integers rc=1 workspace=output/verify_20260805_12145831578_p136_largest_smallest_integers
+[ark-1-deepseek] COPIED p136_largest_smallest_integers -> /home/yangfp/CAV/main/CAV-bench/results/claude/deepseek-v4-pro/api/verify_20260805_12145831578_p136_largest_smallest_integers
+[ark-1-deepseek] DONE p136_largest_smallest_integers rc=1 workspace=output/verify_20260805_12145831578_p136_largest_smallest_integers

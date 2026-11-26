@@ -1,0 +1,9 @@
+All QCP final-check stages compiled successfully:
+
+- symexec produced goal/proof_auto/proof_manual/goal_check after fixing the `Inv Assert` placement (must precede `while`, not sit between header and body).
+- deps `p023_strlen.v` compiled.
+- `p023_strlen_goal.v`, `p023_strlen_proof_auto.v`, `p023_strlen_proof_manual.v`, `p023_strlen_goal_check.v` all compiled.
+- Two manual VCs (`entail_wit_2`, `return_wit_1`) were genuinely discharged using `app_Znth1`/`app_Znth2` reasoning over `l ++ [0]` with `Zlength l = n` and the preserved "all `l` entries are non-zero" precondition.
+- `logs/issues.md` and `logs/metrics.md` written; no Admitted/Abort/Axiom remains in `proof_manual.v`.
+
+Final Result: Success

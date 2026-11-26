@@ -25,10 +25,8 @@ From SimpleC.EE.QCP_demos_LLM Require Import char_array_strategy_proof.
 (*----- Function is_prime_len -----*)
 
 Definition is_prime_len_safety_wit_1 := 
-forall (len_pre: Z) ,
-  “ (0 <= len_pre) ” 
-  &&  “ (len_pre <= 100) ”
-  &&  ((( &( "composite" ) )) # Int  |->_)
+forall (len_pre: Z) (PreH1 : (0 <= len_pre)) (PreH2 : (len_pre <= 100)) ,
+  ((( &( "composite" ) )) # Int  |->_)
   **  ((( &( "j" ) )) # Int  |->_)
   **  ((( &( "len" ) )) # Int  |-> len_pre)
 |--
@@ -37,10 +35,8 @@ forall (len_pre: Z) ,
 .
 
 Definition is_prime_len_safety_wit_2 := 
-forall (len_pre: Z) ,
-  “ (0 <= len_pre) ” 
-  &&  “ (len_pre <= 100) ”
-  &&  ((( &( "composite" ) )) # Int  |-> 0)
+forall (len_pre: Z) (PreH1 : (0 <= len_pre)) (PreH2 : (len_pre <= 100)) ,
+  ((( &( "composite" ) )) # Int  |-> 0)
   **  ((( &( "j" ) )) # Int  |->_)
   **  ((( &( "len" ) )) # Int  |-> len_pre)
 |--
@@ -49,11 +45,8 @@ forall (len_pre: Z) ,
 .
 
 Definition is_prime_len_safety_wit_3 := 
-forall (len_pre: Z) ,
-  “ (len_pre < 2) ” 
-  &&  “ (0 <= len_pre) ” 
-  &&  “ (len_pre <= 100) ”
-  &&  ((( &( "composite" ) )) # Int  |-> 0)
+forall (len_pre: Z) (PreH1 : (len_pre < 2)) (PreH2 : (0 <= len_pre)) (PreH3 : (len_pre <= 100)) ,
+  ((( &( "composite" ) )) # Int  |-> 0)
   **  ((( &( "j" ) )) # Int  |->_)
   **  ((( &( "len" ) )) # Int  |-> len_pre)
 |--
@@ -62,11 +55,8 @@ forall (len_pre: Z) ,
 .
 
 Definition is_prime_len_safety_wit_4 := 
-forall (len_pre: Z) ,
-  “ (len_pre >= 2) ” 
-  &&  “ (0 <= len_pre) ” 
-  &&  “ (len_pre <= 100) ”
-  &&  ((( &( "composite" ) )) # Int  |-> 0)
+forall (len_pre: Z) (PreH1 : (len_pre >= 2)) (PreH2 : (0 <= len_pre)) (PreH3 : (len_pre <= 100)) ,
+  ((( &( "composite" ) )) # Int  |-> 0)
   **  ((( &( "j" ) )) # Int  |->_)
   **  ((( &( "len" ) )) # Int  |-> len_pre)
 |--
@@ -75,16 +65,8 @@ forall (len_pre: Z) ,
 .
 
 Definition is_prime_len_safety_wit_5 := 
-forall (len_pre: Z) (composite: Z) (j: Z) ,
-  “ (j < len_pre) ” 
-  &&  “ (2 <= len_pre) ” 
-  &&  “ (len_pre <= 100) ” 
-  &&  “ (2 <= j) ” 
-  &&  “ (j <= len_pre) ” 
-  &&  “ (0 <= composite) ” 
-  &&  “ (composite <= 1) ” 
-  &&  “ (prime_loop_state len_pre j composite ) ”
-  &&  ((( &( "len" ) )) # Int  |-> len_pre)
+forall (len_pre: Z) (composite: Z) (j: Z) (PreH1 : (j < len_pre)) (PreH2 : (2 <= len_pre)) (PreH3 : (len_pre <= 100)) (PreH4 : (2 <= j)) (PreH5 : (j <= len_pre)) (PreH6 : (0 <= composite)) (PreH7 : (composite <= 1)) (PreH8 : (prime_loop_state len_pre j composite )) ,
+  ((( &( "len" ) )) # Int  |-> len_pre)
   **  ((( &( "j" ) )) # Int  |-> j)
   **  ((( &( "composite" ) )) # Int  |-> composite)
 |--
@@ -93,16 +75,8 @@ forall (len_pre: Z) (composite: Z) (j: Z) ,
 .
 
 Definition is_prime_len_safety_wit_6 := 
-forall (len_pre: Z) (composite: Z) (j: Z) ,
-  “ (j < len_pre) ” 
-  &&  “ (2 <= len_pre) ” 
-  &&  “ (len_pre <= 100) ” 
-  &&  “ (2 <= j) ” 
-  &&  “ (j <= len_pre) ” 
-  &&  “ (0 <= composite) ” 
-  &&  “ (composite <= 1) ” 
-  &&  “ (prime_loop_state len_pre j composite ) ”
-  &&  ((( &( "len" ) )) # Int  |-> len_pre)
+forall (len_pre: Z) (composite: Z) (j: Z) (PreH1 : (j < len_pre)) (PreH2 : (2 <= len_pre)) (PreH3 : (len_pre <= 100)) (PreH4 : (2 <= j)) (PreH5 : (j <= len_pre)) (PreH6 : (0 <= composite)) (PreH7 : (composite <= 1)) (PreH8 : (prime_loop_state len_pre j composite )) ,
+  ((( &( "len" ) )) # Int  |-> len_pre)
   **  ((( &( "j" ) )) # Int  |-> j)
   **  ((( &( "composite" ) )) # Int  |-> composite)
 |--
@@ -111,17 +85,8 @@ forall (len_pre: Z) (composite: Z) (j: Z) ,
 .
 
 Definition is_prime_len_safety_wit_7 := 
-forall (len_pre: Z) (composite: Z) (j: Z) ,
-  “ ((len_pre % ( j ) ) = 0) ” 
-  &&  “ (j < len_pre) ” 
-  &&  “ (2 <= len_pre) ” 
-  &&  “ (len_pre <= 100) ” 
-  &&  “ (2 <= j) ” 
-  &&  “ (j <= len_pre) ” 
-  &&  “ (0 <= composite) ” 
-  &&  “ (composite <= 1) ” 
-  &&  “ (prime_loop_state len_pre j composite ) ”
-  &&  ((( &( "len" ) )) # Int  |-> len_pre)
+forall (len_pre: Z) (composite: Z) (j: Z) (PreH1 : ((len_pre % ( j ) ) = 0)) (PreH2 : (j < len_pre)) (PreH3 : (2 <= len_pre)) (PreH4 : (len_pre <= 100)) (PreH5 : (2 <= j)) (PreH6 : (j <= len_pre)) (PreH7 : (0 <= composite)) (PreH8 : (composite <= 1)) (PreH9 : (prime_loop_state len_pre j composite )) ,
+  ((( &( "len" ) )) # Int  |-> len_pre)
   **  ((( &( "j" ) )) # Int  |-> j)
   **  ((( &( "composite" ) )) # Int  |-> composite)
 |--
@@ -130,36 +95,8 @@ forall (len_pre: Z) (composite: Z) (j: Z) ,
 .
 
 Definition is_prime_len_safety_wit_8 := 
-forall (len_pre: Z) (composite: Z) (j: Z) ,
-  “ ((len_pre % ( j ) ) <> 0) ” 
-  &&  “ (j < len_pre) ” 
-  &&  “ (2 <= len_pre) ” 
-  &&  “ (len_pre <= 100) ” 
-  &&  “ (2 <= j) ” 
-  &&  “ (j <= len_pre) ” 
-  &&  “ (0 <= composite) ” 
-  &&  “ (composite <= 1) ” 
-  &&  “ (prime_loop_state len_pre j composite ) ”
-  &&  ((( &( "len" ) )) # Int  |-> len_pre)
-  **  ((( &( "j" ) )) # Int  |-> j)
-  **  ((( &( "composite" ) )) # Int  |-> composite)
-|--
-  “ ((j + 1 ) <= INT_MAX) ” 
-  &&  “ ((INT_MIN) <= (j + 1 )) ”
-.
-
-Definition is_prime_len_safety_wit_9 := 
-forall (len_pre: Z) (composite: Z) (j: Z) ,
-  “ ((len_pre % ( j ) ) = 0) ” 
-  &&  “ (j < len_pre) ” 
-  &&  “ (2 <= len_pre) ” 
-  &&  “ (len_pre <= 100) ” 
-  &&  “ (2 <= j) ” 
-  &&  “ (j <= len_pre) ” 
-  &&  “ (0 <= composite) ” 
-  &&  “ (composite <= 1) ” 
-  &&  “ (prime_loop_state len_pre j composite ) ”
-  &&  ((( &( "len" ) )) # Int  |-> len_pre)
+forall (len_pre: Z) (composite: Z) (j: Z) (PreH1 : ((len_pre % ( j ) ) = 0)) (PreH2 : (j < len_pre)) (PreH3 : (2 <= len_pre)) (PreH4 : (len_pre <= 100)) (PreH5 : (2 <= j)) (PreH6 : (j <= len_pre)) (PreH7 : (0 <= composite)) (PreH8 : (composite <= 1)) (PreH9 : (prime_loop_state len_pre j composite )) ,
+  ((( &( "len" ) )) # Int  |-> len_pre)
   **  ((( &( "j" ) )) # Int  |-> j)
   **  ((( &( "composite" ) )) # Int  |-> 1)
 |--
@@ -167,17 +104,19 @@ forall (len_pre: Z) (composite: Z) (j: Z) ,
   &&  “ ((INT_MIN) <= (j + 1 )) ”
 .
 
+Definition is_prime_len_safety_wit_9 := 
+forall (len_pre: Z) (composite: Z) (j: Z) (PreH1 : ((len_pre % ( j ) ) <> 0)) (PreH2 : (j < len_pre)) (PreH3 : (2 <= len_pre)) (PreH4 : (len_pre <= 100)) (PreH5 : (2 <= j)) (PreH6 : (j <= len_pre)) (PreH7 : (0 <= composite)) (PreH8 : (composite <= 1)) (PreH9 : (prime_loop_state len_pre j composite )) ,
+  ((( &( "len" ) )) # Int  |-> len_pre)
+  **  ((( &( "j" ) )) # Int  |-> j)
+  **  ((( &( "composite" ) )) # Int  |-> composite)
+|--
+  “ ((j + 1 ) <= INT_MAX) ” 
+  &&  “ ((INT_MIN) <= (j + 1 )) ”
+.
+
 Definition is_prime_len_safety_wit_10 := 
-forall (len_pre: Z) (composite: Z) (j: Z) ,
-  “ (j >= len_pre) ” 
-  &&  “ (2 <= len_pre) ” 
-  &&  “ (len_pre <= 100) ” 
-  &&  “ (2 <= j) ” 
-  &&  “ (j <= len_pre) ” 
-  &&  “ (0 <= composite) ” 
-  &&  “ (composite <= 1) ” 
-  &&  “ (prime_loop_state len_pre j composite ) ”
-  &&  ((( &( "len" ) )) # Int  |-> len_pre)
+forall (len_pre: Z) (composite: Z) (j: Z) (PreH1 : (j >= len_pre)) (PreH2 : (2 <= len_pre)) (PreH3 : (len_pre <= 100)) (PreH4 : (2 <= j)) (PreH5 : (j <= len_pre)) (PreH6 : (0 <= composite)) (PreH7 : (composite <= 1)) (PreH8 : (prime_loop_state len_pre j composite )) ,
+  ((( &( "len" ) )) # Int  |-> len_pre)
   **  ((( &( "j" ) )) # Int  |-> j)
   **  ((( &( "composite" ) )) # Int  |-> composite)
 |--
@@ -186,17 +125,8 @@ forall (len_pre: Z) (composite: Z) (j: Z) ,
 .
 
 Definition is_prime_len_safety_wit_11 := 
-forall (len_pre: Z) (composite: Z) (j: Z) ,
-  “ (composite = 1) ” 
-  &&  “ (j >= len_pre) ” 
-  &&  “ (2 <= len_pre) ” 
-  &&  “ (len_pre <= 100) ” 
-  &&  “ (2 <= j) ” 
-  &&  “ (j <= len_pre) ” 
-  &&  “ (0 <= composite) ” 
-  &&  “ (composite <= 1) ” 
-  &&  “ (prime_loop_state len_pre j composite ) ”
-  &&  ((( &( "len" ) )) # Int  |-> len_pre)
+forall (len_pre: Z) (composite: Z) (j: Z) (PreH1 : (composite = 1)) (PreH2 : (j >= len_pre)) (PreH3 : (2 <= len_pre)) (PreH4 : (len_pre <= 100)) (PreH5 : (2 <= j)) (PreH6 : (j <= len_pre)) (PreH7 : (0 <= composite)) (PreH8 : (composite <= 1)) (PreH9 : (prime_loop_state len_pre j composite )) ,
+  ((( &( "len" ) )) # Int  |-> len_pre)
   **  ((( &( "j" ) )) # Int  |-> j)
   **  ((( &( "composite" ) )) # Int  |-> composite)
 |--
@@ -205,17 +135,8 @@ forall (len_pre: Z) (composite: Z) (j: Z) ,
 .
 
 Definition is_prime_len_safety_wit_12 := 
-forall (len_pre: Z) (composite: Z) (j: Z) ,
-  “ (composite <> 1) ” 
-  &&  “ (j >= len_pre) ” 
-  &&  “ (2 <= len_pre) ” 
-  &&  “ (len_pre <= 100) ” 
-  &&  “ (2 <= j) ” 
-  &&  “ (j <= len_pre) ” 
-  &&  “ (0 <= composite) ” 
-  &&  “ (composite <= 1) ” 
-  &&  “ (prime_loop_state len_pre j composite ) ”
-  &&  ((( &( "len" ) )) # Int  |-> len_pre)
+forall (len_pre: Z) (composite: Z) (j: Z) (PreH1 : (composite <> 1)) (PreH2 : (j >= len_pre)) (PreH3 : (2 <= len_pre)) (PreH4 : (len_pre <= 100)) (PreH5 : (2 <= j)) (PreH6 : (j <= len_pre)) (PreH7 : (0 <= composite)) (PreH8 : (composite <= 1)) (PreH9 : (prime_loop_state len_pre j composite )) ,
+  ((( &( "len" ) )) # Int  |-> len_pre)
   **  ((( &( "j" ) )) # Int  |-> j)
   **  ((( &( "composite" ) )) # Int  |-> composite)
 |--
@@ -224,11 +145,9 @@ forall (len_pre: Z) (composite: Z) (j: Z) ,
 .
 
 Definition is_prime_len_entail_wit_1 := 
-forall (len_pre: Z) ,
-  “ (len_pre >= 2) ” 
-  &&  “ (0 <= len_pre) ” 
-  &&  “ (len_pre <= 100) ”
-  &&  emp
+(
+forall (len_pre: Z) (PreH1 : (len_pre >= 2)) (PreH2 : (0 <= len_pre)) (PreH3 : (len_pre <= 100)) ,
+  TT && emp 
 |--
   “ (2 <= len_pre) ” 
   &&  “ (len_pre <= 100) ” 
@@ -238,20 +157,24 @@ forall (len_pre: Z) ,
   &&  “ (0 <= 1) ” 
   &&  “ (prime_loop_state len_pre 2 0 ) ”
   &&  emp
+) \/
+(
+forall (len_pre: Z) (PreH1 : (len_pre >= 2)) (PreH2 : (0 <= len_pre)) (PreH3 : (len_pre <= 100)) ,
+  TT && emp 
+|--
+  “ (prime_loop_state len_pre 2 0 ) ”
+  &&  emp
+).
+
+Definition is_prime_len_entail_wit_1_split_goal_1 := 
+forall (len_pre: Z) (PreH1 : (len_pre >= 2)) (PreH2 : (0 <= len_pre)) (PreH3 : (len_pre <= 100)) ,
+  (prime_loop_state len_pre 2 0 )
 .
 
 Definition is_prime_len_entail_wit_2_1 := 
-forall (len_pre: Z) (composite: Z) (j: Z) ,
-  “ ((len_pre % ( j ) ) = 0) ” 
-  &&  “ (j < len_pre) ” 
-  &&  “ (2 <= len_pre) ” 
-  &&  “ (len_pre <= 100) ” 
-  &&  “ (2 <= j) ” 
-  &&  “ (j <= len_pre) ” 
-  &&  “ (0 <= composite) ” 
-  &&  “ (composite <= 1) ” 
-  &&  “ (prime_loop_state len_pre j composite ) ”
-  &&  emp
+(
+forall (len_pre: Z) (composite: Z) (j: Z) (PreH1 : ((len_pre % ( j ) ) = 0)) (PreH2 : (j < len_pre)) (PreH3 : (2 <= len_pre)) (PreH4 : (len_pre <= 100)) (PreH5 : (2 <= j)) (PreH6 : (j <= len_pre)) (PreH7 : (0 <= composite)) (PreH8 : (composite <= 1)) (PreH9 : (prime_loop_state len_pre j composite )) ,
+  TT && emp 
 |--
   “ (2 <= len_pre) ” 
   &&  “ (len_pre <= 100) ” 
@@ -261,20 +184,24 @@ forall (len_pre: Z) (composite: Z) (j: Z) ,
   &&  “ (1 <= 1) ” 
   &&  “ (prime_loop_state len_pre (j + 1 ) 1 ) ”
   &&  emp
+) \/
+(
+forall (len_pre: Z) (composite: Z) (j: Z) (PreH1 : ((len_pre % ( j ) ) = 0)) (PreH2 : (j < len_pre)) (PreH3 : (2 <= len_pre)) (PreH4 : (len_pre <= 100)) (PreH5 : (2 <= j)) (PreH6 : (j <= len_pre)) (PreH7 : (0 <= composite)) (PreH8 : (composite <= 1)) (PreH9 : (prime_loop_state len_pre j composite )) ,
+  TT && emp 
+|--
+  “ (prime_loop_state len_pre (j + 1 ) 1 ) ”
+  &&  emp
+).
+
+Definition is_prime_len_entail_wit_2_1_split_goal_1 := 
+forall (len_pre: Z) (composite: Z) (j: Z) (PreH1 : ((len_pre % ( j ) ) = 0)) (PreH2 : (j < len_pre)) (PreH3 : (2 <= len_pre)) (PreH4 : (len_pre <= 100)) (PreH5 : (2 <= j)) (PreH6 : (j <= len_pre)) (PreH7 : (0 <= composite)) (PreH8 : (composite <= 1)) (PreH9 : (prime_loop_state len_pre j composite )) ,
+  (prime_loop_state len_pre (j + 1 ) 1 )
 .
 
 Definition is_prime_len_entail_wit_2_2 := 
-forall (len_pre: Z) (composite: Z) (j: Z) ,
-  “ ((len_pre % ( j ) ) <> 0) ” 
-  &&  “ (j < len_pre) ” 
-  &&  “ (2 <= len_pre) ” 
-  &&  “ (len_pre <= 100) ” 
-  &&  “ (2 <= j) ” 
-  &&  “ (j <= len_pre) ” 
-  &&  “ (0 <= composite) ” 
-  &&  “ (composite <= 1) ” 
-  &&  “ (prime_loop_state len_pre j composite ) ”
-  &&  emp
+(
+forall (len_pre: Z) (composite: Z) (j: Z) (PreH1 : ((len_pre % ( j ) ) <> 0)) (PreH2 : (j < len_pre)) (PreH3 : (2 <= len_pre)) (PreH4 : (len_pre <= 100)) (PreH5 : (2 <= j)) (PreH6 : (j <= len_pre)) (PreH7 : (0 <= composite)) (PreH8 : (composite <= 1)) (PreH9 : (prime_loop_state len_pre j composite )) ,
+  TT && emp 
 |--
   “ (2 <= len_pre) ” 
   &&  “ (len_pre <= 100) ” 
@@ -284,67 +211,89 @@ forall (len_pre: Z) (composite: Z) (j: Z) ,
   &&  “ (composite <= 1) ” 
   &&  “ (prime_loop_state len_pre (j + 1 ) composite ) ”
   &&  emp
+) \/
+(
+forall (len_pre: Z) (composite: Z) (j: Z) (PreH1 : ((len_pre % ( j ) ) <> 0)) (PreH2 : (j < len_pre)) (PreH3 : (2 <= len_pre)) (PreH4 : (len_pre <= 100)) (PreH5 : (2 <= j)) (PreH6 : (j <= len_pre)) (PreH7 : (0 <= composite)) (PreH8 : (composite <= 1)) (PreH9 : (prime_loop_state len_pre j composite )) ,
+  TT && emp 
+|--
+  “ (prime_loop_state len_pre (j + 1 ) composite ) ”
+  &&  emp
+).
+
+Definition is_prime_len_entail_wit_2_2_split_goal_1 := 
+forall (len_pre: Z) (composite: Z) (j: Z) (PreH1 : ((len_pre % ( j ) ) <> 0)) (PreH2 : (j < len_pre)) (PreH3 : (2 <= len_pre)) (PreH4 : (len_pre <= 100)) (PreH5 : (2 <= j)) (PreH6 : (j <= len_pre)) (PreH7 : (0 <= composite)) (PreH8 : (composite <= 1)) (PreH9 : (prime_loop_state len_pre j composite )) ,
+  (prime_loop_state len_pre (j + 1 ) composite )
 .
 
 Definition is_prime_len_return_wit_1 := 
-forall (len_pre: Z) (composite: Z) (j: Z) ,
-  “ (composite <> 1) ” 
-  &&  “ (j >= len_pre) ” 
-  &&  “ (2 <= len_pre) ” 
-  &&  “ (len_pre <= 100) ” 
-  &&  “ (2 <= j) ” 
-  &&  “ (j <= len_pre) ” 
-  &&  “ (0 <= composite) ” 
-  &&  “ (composite <= 1) ” 
-  &&  “ (prime_loop_state len_pre j composite ) ”
-  &&  emp
+(
+forall (len_pre: Z) (composite: Z) (j: Z) (PreH1 : (composite <> 1)) (PreH2 : (j >= len_pre)) (PreH3 : (2 <= len_pre)) (PreH4 : (len_pre <= 100)) (PreH5 : (2 <= j)) (PreH6 : (j <= len_pre)) (PreH7 : (0 <= composite)) (PreH8 : (composite <= 1)) (PreH9 : (prime_loop_state len_pre j composite )) ,
+  TT && emp 
 |--
   “ (1 = (prime_len_flag (len_pre))) ”
   &&  emp
+) \/
+(
+forall (len_pre: Z) (composite: Z) (j: Z) (PreH1 : (composite <> 1)) (PreH2 : (j >= len_pre)) (PreH3 : (2 <= len_pre)) (PreH4 : (len_pre <= 100)) (PreH5 : (2 <= j)) (PreH6 : (j <= len_pre)) (PreH7 : (0 <= composite)) (PreH8 : (composite <= 1)) (PreH9 : (prime_loop_state len_pre j composite )) ,
+  TT && emp 
+|--
+  “ (1 = (prime_len_flag (len_pre))) ”
+  &&  emp
+).
+
+Definition is_prime_len_return_wit_1_split_goal_1 := 
+forall (len_pre: Z) (composite: Z) (j: Z) (PreH1 : (composite <> 1)) (PreH2 : (j >= len_pre)) (PreH3 : (2 <= len_pre)) (PreH4 : (len_pre <= 100)) (PreH5 : (2 <= j)) (PreH6 : (j <= len_pre)) (PreH7 : (0 <= composite)) (PreH8 : (composite <= 1)) (PreH9 : (prime_loop_state len_pre j composite )) ,
+  (1 = (prime_len_flag (len_pre)))
 .
 
 Definition is_prime_len_return_wit_2 := 
-forall (len_pre: Z) (composite: Z) (j: Z) ,
-  “ (composite = 1) ” 
-  &&  “ (j >= len_pre) ” 
-  &&  “ (2 <= len_pre) ” 
-  &&  “ (len_pre <= 100) ” 
-  &&  “ (2 <= j) ” 
-  &&  “ (j <= len_pre) ” 
-  &&  “ (0 <= composite) ” 
-  &&  “ (composite <= 1) ” 
-  &&  “ (prime_loop_state len_pre j composite ) ”
-  &&  emp
+(
+forall (len_pre: Z) (composite: Z) (j: Z) (PreH1 : (composite = 1)) (PreH2 : (j >= len_pre)) (PreH3 : (2 <= len_pre)) (PreH4 : (len_pre <= 100)) (PreH5 : (2 <= j)) (PreH6 : (j <= len_pre)) (PreH7 : (0 <= composite)) (PreH8 : (composite <= 1)) (PreH9 : (prime_loop_state len_pre j composite )) ,
+  TT && emp 
 |--
   “ (0 = (prime_len_flag (len_pre))) ”
   &&  emp
+) \/
+(
+forall (len_pre: Z) (composite: Z) (j: Z) (PreH1 : (composite = 1)) (PreH2 : (j >= len_pre)) (PreH3 : (2 <= len_pre)) (PreH4 : (len_pre <= 100)) (PreH5 : (2 <= j)) (PreH6 : (j <= len_pre)) (PreH7 : (0 <= composite)) (PreH8 : (composite <= 1)) (PreH9 : (prime_loop_state len_pre j composite )) ,
+  TT && emp 
+|--
+  “ (0 = (prime_len_flag (len_pre))) ”
+  &&  emp
+).
+
+Definition is_prime_len_return_wit_2_split_goal_1 := 
+forall (len_pre: Z) (composite: Z) (j: Z) (PreH1 : (composite = 1)) (PreH2 : (j >= len_pre)) (PreH3 : (2 <= len_pre)) (PreH4 : (len_pre <= 100)) (PreH5 : (2 <= j)) (PreH6 : (j <= len_pre)) (PreH7 : (0 <= composite)) (PreH8 : (composite <= 1)) (PreH9 : (prime_loop_state len_pre j composite )) ,
+  (0 = (prime_len_flag (len_pre)))
 .
 
 Definition is_prime_len_return_wit_3 := 
-forall (len_pre: Z) ,
-  “ (len_pre < 2) ” 
-  &&  “ (0 <= len_pre) ” 
-  &&  “ (len_pre <= 100) ”
-  &&  emp
+(
+forall (len_pre: Z) (PreH1 : (len_pre < 2)) (PreH2 : (0 <= len_pre)) (PreH3 : (len_pre <= 100)) ,
+  TT && emp 
 |--
   “ (0 = (prime_len_flag (len_pre))) ”
   &&  emp
+) \/
+(
+forall (len_pre: Z) (PreH1 : (len_pre < 2)) (PreH2 : (0 <= len_pre)) (PreH3 : (len_pre <= 100)) ,
+  TT && emp 
+|--
+  “ (0 = (prime_len_flag (len_pre))) ”
+  &&  emp
+).
+
+Definition is_prime_len_return_wit_3_split_goal_1 := 
+forall (len_pre: Z) (PreH1 : (len_pre < 2)) (PreH2 : (0 <= len_pre)) (PreH3 : (len_pre <= 100)) ,
+  (0 = (prime_len_flag (len_pre)))
 .
 
 (*----- Function p143_words_in_sentence -----*)
 
 Definition p143_words_in_sentence_safety_wit_1 := 
-forall (sentence_pre: Z) (len: Z) (l: (@list Z)) (retval: Z) ,
-  “ (retval = len) ” 
-  &&  “ forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0)) ” 
-  &&  “ (1 <= len) ” 
-  &&  “ (len <= 100) ” 
-  &&  “ ((Zlength (l)) = len) ” 
-  &&  “ (problem_143_pre l ) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < len)) -> ((Znth (k_2) (l) (0)) <> 0)) ”
-  &&  ((( &( "out" ) )) # Ptr  |->_)
-  **  (CharArray.full sentence_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
+forall (sentence_pre: Z) (len: Z) (l: (@list Z)) (retval: Z) (PreH1 : (retval = len)) (PreH2 : forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0))) (PreH3 : (1 <= len)) (PreH4 : (len <= 100)) (PreH5 : ((Zlength (l)) = len)) (PreH6 : (problem_143_pre l )) (PreH7 : (ascii_range l )) (PreH8 : forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < len)) -> ((Znth (k_2) (l) (0)) <> 0))) ,
+  ((( &( "out" ) )) # Ptr  |->_)
+  **  (CharArray.full sentence_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
   **  ((( &( "n" ) )) # Int  |-> retval)
   **  ((( &( "sentence" ) )) # Ptr  |-> sentence_pre)
 |--
@@ -353,17 +302,9 @@ forall (sentence_pre: Z) (len: Z) (l: (@list Z)) (retval: Z) ,
 .
 
 Definition p143_words_in_sentence_safety_wit_2 := 
-forall (sentence_pre: Z) (len: Z) (l: (@list Z)) (retval: Z) ,
-  “ (retval = len) ” 
-  &&  “ forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0)) ” 
-  &&  “ (1 <= len) ” 
-  &&  “ (len <= 100) ” 
-  &&  “ ((Zlength (l)) = len) ” 
-  &&  “ (problem_143_pre l ) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < len)) -> ((Znth (k_2) (l) (0)) <> 0)) ”
-  &&  ((( &( "out" ) )) # Ptr  |->_)
-  **  (CharArray.full sentence_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
+forall (sentence_pre: Z) (len: Z) (l: (@list Z)) (retval: Z) (PreH1 : (retval = len)) (PreH2 : forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0))) (PreH3 : (1 <= len)) (PreH4 : (len <= 100)) (PreH5 : ((Zlength (l)) = len)) (PreH6 : (problem_143_pre l )) (PreH7 : (ascii_range l )) (PreH8 : forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < len)) -> ((Znth (k_2) (l) (0)) <> 0))) ,
+  ((( &( "out" ) )) # Ptr  |->_)
+  **  (CharArray.full sentence_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
   **  ((( &( "n" ) )) # Int  |-> retval)
   **  ((( &( "sentence" ) )) # Ptr  |-> sentence_pre)
 |--
@@ -372,21 +313,11 @@ forall (sentence_pre: Z) (len: Z) (l: (@list Z)) (retval: Z) ,
 .
 
 Definition p143_words_in_sentence_safety_wit_3 := 
-forall (sentence_pre: Z) (len: Z) (l: (@list Z)) (retval: Z) (retval_2: Z) ,
-  “ (retval_2 <> 0) ” 
-  &&  “ (0 <= (len + 1 )) ” 
-  &&  “ (retval = len) ” 
-  &&  “ forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0)) ” 
-  &&  “ (1 <= len) ” 
-  &&  “ (len <= 100) ” 
-  &&  “ ((Zlength (l)) = len) ” 
-  &&  “ (problem_143_pre l ) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < len)) -> ((Znth (k_2) (l) (0)) <> 0)) ”
-  &&  ((( &( "out_len" ) )) # Int  |->_)
+forall (sentence_pre: Z) (len: Z) (l: (@list Z)) (retval: Z) (retval_2: Z) (PreH1 : (retval_2 <> 0)) (PreH2 : (0 <= (len + 1 ))) (PreH3 : (retval = len)) (PreH4 : forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0))) (PreH5 : (1 <= len)) (PreH6 : (len <= 100)) (PreH7 : ((Zlength (l)) = len)) (PreH8 : (problem_143_pre l )) (PreH9 : (ascii_range l )) (PreH10 : forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < len)) -> ((Znth (k_2) (l) (0)) <> 0))) ,
+  ((( &( "out_len" ) )) # Int  |->_)
   **  (CharArray.undef_full retval_2 (retval + 2 ) )
   **  ((( &( "out" ) )) # Ptr  |-> retval_2)
-  **  (CharArray.full sentence_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
+  **  (CharArray.full sentence_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
   **  ((( &( "n" ) )) # Int  |-> retval)
   **  ((( &( "sentence" ) )) # Ptr  |-> sentence_pre)
 |--
@@ -395,22 +326,12 @@ forall (sentence_pre: Z) (len: Z) (l: (@list Z)) (retval: Z) (retval_2: Z) ,
 .
 
 Definition p143_words_in_sentence_safety_wit_4 := 
-forall (sentence_pre: Z) (len: Z) (l: (@list Z)) (retval: Z) (retval_2: Z) ,
-  “ (retval_2 <> 0) ” 
-  &&  “ (0 <= (len + 1 )) ” 
-  &&  “ (retval = len) ” 
-  &&  “ forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0)) ” 
-  &&  “ (1 <= len) ” 
-  &&  “ (len <= 100) ” 
-  &&  “ ((Zlength (l)) = len) ” 
-  &&  “ (problem_143_pre l ) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < len)) -> ((Znth (k_2) (l) (0)) <> 0)) ”
-  &&  ((( &( "i" ) )) # Int  |->_)
+forall (sentence_pre: Z) (len: Z) (l: (@list Z)) (retval: Z) (retval_2: Z) (PreH1 : (retval_2 <> 0)) (PreH2 : (0 <= (len + 1 ))) (PreH3 : (retval = len)) (PreH4 : forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0))) (PreH5 : (1 <= len)) (PreH6 : (len <= 100)) (PreH7 : ((Zlength (l)) = len)) (PreH8 : (problem_143_pre l )) (PreH9 : (ascii_range l )) (PreH10 : forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < len)) -> ((Znth (k_2) (l) (0)) <> 0))) ,
+  ((( &( "i" ) )) # Int  |->_)
   **  ((( &( "out_len" ) )) # Int  |-> 0)
   **  (CharArray.undef_full retval_2 (retval + 2 ) )
   **  ((( &( "out" ) )) # Ptr  |-> retval_2)
-  **  (CharArray.full sentence_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
+  **  (CharArray.full sentence_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
   **  ((( &( "n" ) )) # Int  |-> retval)
   **  ((( &( "sentence" ) )) # Ptr  |-> sentence_pre)
 |--
@@ -419,21 +340,8 @@ forall (sentence_pre: Z) (len: Z) (l: (@list Z)) (retval: Z) (retval_2: Z) ,
 .
 
 Definition p143_words_in_sentence_safety_wit_5 := 
-forall (sentence_pre: Z) (len: Z) (l: (@list Z)) (out: Z) (out_l: (@list Z)) (out_len: Z) (i: Z) ,
-  “ (i < len) ” 
-  &&  “ (1 <= len) ” 
-  &&  “ (len <= 100) ” 
-  &&  “ ((Zlength (l)) = len) ” 
-  &&  “ (problem_143_pre l ) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ (0 <= i) ” 
-  &&  “ (i <= len) ” 
-  &&  “ (scan_ready l len i ) ” 
-  &&  “ (0 <= out_len) ” 
-  &&  “ (out_len <= (i + 1 )) ” 
-  &&  “ ((Zlength (out_l)) = out_len) ” 
-  &&  “ (out_l = (words_in_sentence_prefix (i) (l))) ”
-  &&  (CharArray.full sentence_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
+forall (sentence_pre: Z) (len: Z) (l: (@list Z)) (out: Z) (out_l: (@list Z)) (out_len: Z) (i: Z) (PreH1 : (i < len)) (PreH2 : (1 <= len)) (PreH3 : (len <= 100)) (PreH4 : ((Zlength (l)) = len)) (PreH5 : (problem_143_pre l )) (PreH6 : (ascii_range l )) (PreH7 : (0 <= i)) (PreH8 : (i <= len)) (PreH9 : (scan_ready l len i )) (PreH10 : (0 <= out_len)) (PreH11 : (out_len <= (i + 1 ))) (PreH12 : ((Zlength (out_l)) = out_len)) (PreH13 : (out_l = (words_in_sentence_prefix (i) (l)))) ,
+  (CharArray.full sentence_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
   **  ((( &( "sentence" ) )) # Ptr  |-> sentence_pre)
   **  ((( &( "n" ) )) # Int  |-> len)
   **  ((( &( "i" ) )) # Int  |-> i)
@@ -447,22 +355,8 @@ forall (sentence_pre: Z) (len: Z) (l: (@list Z)) (out: Z) (out_l: (@list Z)) (ou
 .
 
 Definition p143_words_in_sentence_safety_wit_6 := 
-forall (sentence_pre: Z) (len: Z) (l: (@list Z)) (out: Z) (out_l: (@list Z)) (out_len: Z) (i: Z) ,
-  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) = 32) ” 
-  &&  “ (i < len) ” 
-  &&  “ (1 <= len) ” 
-  &&  “ (len <= 100) ” 
-  &&  “ ((Zlength (l)) = len) ” 
-  &&  “ (problem_143_pre l ) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ (0 <= i) ” 
-  &&  “ (i <= len) ” 
-  &&  “ (scan_ready l len i ) ” 
-  &&  “ (0 <= out_len) ” 
-  &&  “ (out_len <= (i + 1 )) ” 
-  &&  “ ((Zlength (out_l)) = out_len) ” 
-  &&  “ (out_l = (words_in_sentence_prefix (i) (l))) ”
-  &&  (CharArray.full sentence_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
+forall (sentence_pre: Z) (len: Z) (l: (@list Z)) (out: Z) (out_l: (@list Z)) (out_len: Z) (i: Z) (PreH1 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) = 32)) (PreH2 : (i < len)) (PreH3 : (1 <= len)) (PreH4 : (len <= 100)) (PreH5 : ((Zlength (l)) = len)) (PreH6 : (problem_143_pre l )) (PreH7 : (ascii_range l )) (PreH8 : (0 <= i)) (PreH9 : (i <= len)) (PreH10 : (scan_ready l len i )) (PreH11 : (0 <= out_len)) (PreH12 : (out_len <= (i + 1 ))) (PreH13 : ((Zlength (out_l)) = out_len)) (PreH14 : (out_l = (words_in_sentence_prefix (i) (l)))) ,
+  (CharArray.full sentence_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
   **  ((( &( "sentence" ) )) # Ptr  |-> sentence_pre)
   **  ((( &( "n" ) )) # Int  |-> len)
   **  ((( &( "i" ) )) # Int  |-> i)
@@ -476,22 +370,8 @@ forall (sentence_pre: Z) (len: Z) (l: (@list Z)) (out: Z) (out_l: (@list Z)) (ou
 .
 
 Definition p143_words_in_sentence_safety_wit_7 := 
-forall (sentence_pre: Z) (len: Z) (l: (@list Z)) (out: Z) (out_l: (@list Z)) (out_len: Z) (i: Z) ,
-  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) = 32) ” 
-  &&  “ (i < len) ” 
-  &&  “ (1 <= len) ” 
-  &&  “ (len <= 100) ” 
-  &&  “ ((Zlength (l)) = len) ” 
-  &&  “ (problem_143_pre l ) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ (0 <= i) ” 
-  &&  “ (i <= len) ” 
-  &&  “ (scan_ready l len i ) ” 
-  &&  “ (0 <= out_len) ” 
-  &&  “ (out_len <= (i + 1 )) ” 
-  &&  “ ((Zlength (out_l)) = out_len) ” 
-  &&  “ (out_l = (words_in_sentence_prefix (i) (l))) ”
-  &&  (CharArray.full sentence_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
+forall (sentence_pre: Z) (len: Z) (l: (@list Z)) (out: Z) (out_l: (@list Z)) (out_len: Z) (i: Z) (PreH1 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) = 32)) (PreH2 : (i < len)) (PreH3 : (1 <= len)) (PreH4 : (len <= 100)) (PreH5 : ((Zlength (l)) = len)) (PreH6 : (problem_143_pre l )) (PreH7 : (ascii_range l )) (PreH8 : (0 <= i)) (PreH9 : (i <= len)) (PreH10 : (scan_ready l len i )) (PreH11 : (0 <= out_len)) (PreH12 : (out_len <= (i + 1 ))) (PreH13 : ((Zlength (out_l)) = out_len)) (PreH14 : (out_l = (words_in_sentence_prefix (i) (l)))) ,
+  (CharArray.full sentence_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
   **  ((( &( "sentence" ) )) # Ptr  |-> sentence_pre)
   **  ((( &( "n" ) )) # Int  |-> len)
   **  ((( &( "i" ) )) # Int  |-> i)
@@ -505,23 +385,22 @@ forall (sentence_pre: Z) (len: Z) (l: (@list Z)) (out: Z) (out_l: (@list Z)) (ou
 .
 
 Definition p143_words_in_sentence_safety_wit_8 := 
-forall (sentence_pre: Z) (len: Z) (l: (@list Z)) (out: Z) (out_l: (@list Z)) (out_len: Z) (i: Z) ,
-  “ (i >= len) ” 
-  &&  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) <> 32) ” 
-  &&  “ (i < len) ” 
-  &&  “ (1 <= len) ” 
-  &&  “ (len <= 100) ” 
-  &&  “ ((Zlength (l)) = len) ” 
-  &&  “ (problem_143_pre l ) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ (0 <= i) ” 
-  &&  “ (i <= len) ” 
-  &&  “ (scan_ready l len i ) ” 
-  &&  “ (0 <= out_len) ” 
-  &&  “ (out_len <= (i + 1 )) ” 
-  &&  “ ((Zlength (out_l)) = out_len) ” 
-  &&  “ (out_l = (words_in_sentence_prefix (i) (l))) ”
-  &&  (CharArray.full sentence_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
+forall (sentence_pre: Z) (len: Z) (l: (@list Z)) (out: Z) (out_l: (@list Z)) (out_len: Z) (i: Z) (PreH1 : (i < len)) (PreH2 : (i >= len)) (PreH3 : (1 <= len)) (PreH4 : (len <= 100)) (PreH5 : ((Zlength (l)) = len)) (PreH6 : (problem_143_pre l )) (PreH7 : (ascii_range l )) (PreH8 : (0 <= i)) (PreH9 : (i <= len)) (PreH10 : (scan_ready l len i )) (PreH11 : (0 <= out_len)) (PreH12 : (out_len <= (i + 1 ))) (PreH13 : ((Zlength (out_l)) = out_len)) (PreH14 : (out_l = (words_in_sentence_prefix (i) (l)))) ,
+  ((( &( "sentence" ) )) # Ptr  |-> sentence_pre)
+  **  ((( &( "n" ) )) # Int  |-> len)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "out_len" ) )) # Int  |-> out_len)
+  **  (CharArray.full sentence_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
+  **  ((( &( "out" ) )) # Ptr  |-> out)
+  **  (CharArray.full out out_len out_l )
+  **  (CharArray.undef_seg out out_len (len + 2 ) )
+|--
+  “ False ”
+.
+
+Definition p143_words_in_sentence_safety_wit_9 := 
+forall (sentence_pre: Z) (len: Z) (l: (@list Z)) (out: Z) (out_l: (@list Z)) (out_len: Z) (i: Z) (PreH1 : (i >= len)) (PreH2 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <> 32)) (PreH3 : (i < len)) (PreH4 : (1 <= len)) (PreH5 : (len <= 100)) (PreH6 : ((Zlength (l)) = len)) (PreH7 : (problem_143_pre l )) (PreH8 : (ascii_range l )) (PreH9 : (0 <= i)) (PreH10 : (i <= len)) (PreH11 : (scan_ready l len i )) (PreH12 : (0 <= out_len)) (PreH13 : (out_len <= (i + 1 ))) (PreH14 : ((Zlength (out_l)) = out_len)) (PreH15 : (out_l = (words_in_sentence_prefix (i) (l)))) ,
+  (CharArray.full sentence_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
   **  ((( &( "sentence" ) )) # Ptr  |-> sentence_pre)
   **  ((( &( "n" ) )) # Int  |-> len)
   **  ((( &( "i" ) )) # Int  |-> i)
@@ -533,52 +412,9 @@ forall (sentence_pre: Z) (len: Z) (l: (@list Z)) (out: Z) (out_l: (@list Z)) (ou
   “ False ”
 .
 
-Definition p143_words_in_sentence_safety_wit_9 := 
-forall (sentence_pre: Z) (len: Z) (l: (@list Z)) (out: Z) (out_l: (@list Z)) (out_len: Z) (i: Z) ,
-  “ (i < len) ” 
-  &&  “ (i >= len) ” 
-  &&  “ (1 <= len) ” 
-  &&  “ (len <= 100) ” 
-  &&  “ ((Zlength (l)) = len) ” 
-  &&  “ (problem_143_pre l ) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ (0 <= i) ” 
-  &&  “ (i <= len) ” 
-  &&  “ (scan_ready l len i ) ” 
-  &&  “ (0 <= out_len) ” 
-  &&  “ (out_len <= (i + 1 )) ” 
-  &&  “ ((Zlength (out_l)) = out_len) ” 
-  &&  “ (out_l = (words_in_sentence_prefix (i) (l))) ”
-  &&  ((( &( "sentence" ) )) # Ptr  |-> sentence_pre)
-  **  ((( &( "n" ) )) # Int  |-> len)
-  **  ((( &( "i" ) )) # Int  |-> i)
-  **  ((( &( "out_len" ) )) # Int  |-> out_len)
-  **  (CharArray.full sentence_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
-  **  ((( &( "out" ) )) # Ptr  |-> out)
-  **  (CharArray.full out out_len out_l )
-  **  (CharArray.undef_seg out out_len (len + 2 ) )
-|--
-  “ False ”
-.
-
 Definition p143_words_in_sentence_safety_wit_10 := 
-forall (sentence_pre: Z) (len: Z) (l: (@list Z)) (out: Z) (out_l: (@list Z)) (out_len: Z) (i: Z) (start: Z) ,
-  “ (i < len) ” 
-  &&  “ (1 <= len) ” 
-  &&  “ (len <= 100) ” 
-  &&  “ ((Zlength (l)) = len) ” 
-  &&  “ (problem_143_pre l ) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ (0 <= start) ” 
-  &&  “ (start <= i) ” 
-  &&  “ (i <= len) ” 
-  &&  “ (word_start l start ) ” 
-  &&  “ (word_chars l start i ) ” 
-  &&  “ (0 <= out_len) ” 
-  &&  “ (out_len <= (start + 1 )) ” 
-  &&  “ ((Zlength (out_l)) = out_len) ” 
-  &&  “ (out_l = (words_in_sentence_prefix (start) (l))) ”
-  &&  (CharArray.full sentence_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
+forall (sentence_pre: Z) (len: Z) (l: (@list Z)) (out: Z) (out_l: (@list Z)) (out_len: Z) (i: Z) (start: Z) (PreH1 : (i < len)) (PreH2 : (1 <= len)) (PreH3 : (len <= 100)) (PreH4 : ((Zlength (l)) = len)) (PreH5 : (problem_143_pre l )) (PreH6 : (ascii_range l )) (PreH7 : (0 <= start)) (PreH8 : (start <= i)) (PreH9 : (i <= len)) (PreH10 : (word_start l start )) (PreH11 : (word_chars l start i )) (PreH12 : (0 <= out_len)) (PreH13 : (out_len <= (start + 1 ))) (PreH14 : ((Zlength (out_l)) = out_len)) (PreH15 : (out_l = (words_in_sentence_prefix (start) (l)))) ,
+  (CharArray.full sentence_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
   **  ((( &( "sentence" ) )) # Ptr  |-> sentence_pre)
   **  ((( &( "n" ) )) # Int  |-> len)
   **  ((( &( "start" ) )) # Int  |-> start)
@@ -593,24 +429,8 @@ forall (sentence_pre: Z) (len: Z) (l: (@list Z)) (out: Z) (out_l: (@list Z)) (ou
 .
 
 Definition p143_words_in_sentence_safety_wit_11 := 
-forall (sentence_pre: Z) (len: Z) (l: (@list Z)) (out: Z) (out_l: (@list Z)) (out_len: Z) (i: Z) (start: Z) ,
-  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) <> 32) ” 
-  &&  “ (i < len) ” 
-  &&  “ (1 <= len) ” 
-  &&  “ (len <= 100) ” 
-  &&  “ ((Zlength (l)) = len) ” 
-  &&  “ (problem_143_pre l ) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ (0 <= start) ” 
-  &&  “ (start <= i) ” 
-  &&  “ (i <= len) ” 
-  &&  “ (word_start l start ) ” 
-  &&  “ (word_chars l start i ) ” 
-  &&  “ (0 <= out_len) ” 
-  &&  “ (out_len <= (start + 1 )) ” 
-  &&  “ ((Zlength (out_l)) = out_len) ” 
-  &&  “ (out_l = (words_in_sentence_prefix (start) (l))) ”
-  &&  (CharArray.full sentence_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
+forall (sentence_pre: Z) (len: Z) (l: (@list Z)) (out: Z) (out_l: (@list Z)) (out_len: Z) (i: Z) (start: Z) (PreH1 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <> 32)) (PreH2 : (i < len)) (PreH3 : (1 <= len)) (PreH4 : (len <= 100)) (PreH5 : ((Zlength (l)) = len)) (PreH6 : (problem_143_pre l )) (PreH7 : (ascii_range l )) (PreH8 : (0 <= start)) (PreH9 : (start <= i)) (PreH10 : (i <= len)) (PreH11 : (word_start l start )) (PreH12 : (word_chars l start i )) (PreH13 : (0 <= out_len)) (PreH14 : (out_len <= (start + 1 ))) (PreH15 : ((Zlength (out_l)) = out_len)) (PreH16 : (out_l = (words_in_sentence_prefix (start) (l)))) ,
+  (CharArray.full sentence_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
   **  ((( &( "sentence" ) )) # Ptr  |-> sentence_pre)
   **  ((( &( "n" ) )) # Int  |-> len)
   **  ((( &( "start" ) )) # Int  |-> start)
@@ -625,24 +445,8 @@ forall (sentence_pre: Z) (len: Z) (l: (@list Z)) (out: Z) (out_l: (@list Z)) (ou
 .
 
 Definition p143_words_in_sentence_safety_wit_12 := 
-forall (sentence_pre: Z) (len: Z) (l: (@list Z)) (out: Z) (out_l: (@list Z)) (out_len: Z) (i: Z) (start: Z) ,
-  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) <> 32) ” 
-  &&  “ (i < len) ” 
-  &&  “ (1 <= len) ” 
-  &&  “ (len <= 100) ” 
-  &&  “ ((Zlength (l)) = len) ” 
-  &&  “ (problem_143_pre l ) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ (0 <= start) ” 
-  &&  “ (start <= i) ” 
-  &&  “ (i <= len) ” 
-  &&  “ (word_start l start ) ” 
-  &&  “ (word_chars l start i ) ” 
-  &&  “ (0 <= out_len) ” 
-  &&  “ (out_len <= (start + 1 )) ” 
-  &&  “ ((Zlength (out_l)) = out_len) ” 
-  &&  “ (out_l = (words_in_sentence_prefix (start) (l))) ”
-  &&  (CharArray.full sentence_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
+forall (sentence_pre: Z) (len: Z) (l: (@list Z)) (out: Z) (out_l: (@list Z)) (out_len: Z) (i: Z) (start: Z) (PreH1 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <> 32)) (PreH2 : (i < len)) (PreH3 : (1 <= len)) (PreH4 : (len <= 100)) (PreH5 : ((Zlength (l)) = len)) (PreH6 : (problem_143_pre l )) (PreH7 : (ascii_range l )) (PreH8 : (0 <= start)) (PreH9 : (start <= i)) (PreH10 : (i <= len)) (PreH11 : (word_start l start )) (PreH12 : (word_chars l start i )) (PreH13 : (0 <= out_len)) (PreH14 : (out_len <= (start + 1 ))) (PreH15 : ((Zlength (out_l)) = out_len)) (PreH16 : (out_l = (words_in_sentence_prefix (start) (l)))) ,
+  (CharArray.full sentence_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
   **  ((( &( "sentence" ) )) # Ptr  |-> sentence_pre)
   **  ((( &( "n" ) )) # Int  |-> len)
   **  ((( &( "start" ) )) # Int  |-> start)
@@ -657,30 +461,14 @@ forall (sentence_pre: Z) (len: Z) (l: (@list Z)) (out: Z) (out_l: (@list Z)) (ou
 .
 
 Definition p143_words_in_sentence_safety_wit_13 := 
-forall (sentence_pre: Z) (len: Z) (l: (@list Z)) (out: Z) (out_l: (@list Z)) (out_len: Z) (i: Z) (start: Z) ,
-  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) = 32) ” 
-  &&  “ (i < len) ” 
-  &&  “ (1 <= len) ” 
-  &&  “ (len <= 100) ” 
-  &&  “ ((Zlength (l)) = len) ” 
-  &&  “ (problem_143_pre l ) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ (0 <= start) ” 
-  &&  “ (start <= i) ” 
-  &&  “ (i <= len) ” 
-  &&  “ (word_start l start ) ” 
-  &&  “ (word_chars l start i ) ” 
-  &&  “ (0 <= out_len) ” 
-  &&  “ (out_len <= (start + 1 )) ” 
-  &&  “ ((Zlength (out_l)) = out_len) ” 
-  &&  “ (out_l = (words_in_sentence_prefix (start) (l))) ”
-  &&  ((( &( "word_len" ) )) # Int  |->_)
-  **  (CharArray.full sentence_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
+forall (sentence_pre: Z) (len: Z) (l: (@list Z)) (out: Z) (out_l: (@list Z)) (out_len: Z) (i: Z) (start: Z) (PreH1 : (i >= len)) (PreH2 : (1 <= len)) (PreH3 : (len <= 100)) (PreH4 : ((Zlength (l)) = len)) (PreH5 : (problem_143_pre l )) (PreH6 : (ascii_range l )) (PreH7 : (0 <= start)) (PreH8 : (start <= i)) (PreH9 : (i <= len)) (PreH10 : (word_start l start )) (PreH11 : (word_chars l start i )) (PreH12 : (0 <= out_len)) (PreH13 : (out_len <= (start + 1 ))) (PreH14 : ((Zlength (out_l)) = out_len)) (PreH15 : (out_l = (words_in_sentence_prefix (start) (l)))) ,
+  ((( &( "word_len" ) )) # Int  |->_)
   **  ((( &( "sentence" ) )) # Ptr  |-> sentence_pre)
   **  ((( &( "n" ) )) # Int  |-> len)
   **  ((( &( "start" ) )) # Int  |-> start)
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "out_len" ) )) # Int  |-> out_len)
+  **  (CharArray.full sentence_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
   **  ((( &( "out" ) )) # Ptr  |-> out)
   **  (CharArray.full out out_len out_l )
   **  (CharArray.undef_seg out out_len (len + 2 ) )
@@ -690,29 +478,14 @@ forall (sentence_pre: Z) (len: Z) (l: (@list Z)) (out: Z) (out_l: (@list Z)) (ou
 .
 
 Definition p143_words_in_sentence_safety_wit_14 := 
-forall (sentence_pre: Z) (len: Z) (l: (@list Z)) (out: Z) (out_l: (@list Z)) (out_len: Z) (i: Z) (start: Z) ,
-  “ (i >= len) ” 
-  &&  “ (1 <= len) ” 
-  &&  “ (len <= 100) ” 
-  &&  “ ((Zlength (l)) = len) ” 
-  &&  “ (problem_143_pre l ) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ (0 <= start) ” 
-  &&  “ (start <= i) ” 
-  &&  “ (i <= len) ” 
-  &&  “ (word_start l start ) ” 
-  &&  “ (word_chars l start i ) ” 
-  &&  “ (0 <= out_len) ” 
-  &&  “ (out_len <= (start + 1 )) ” 
-  &&  “ ((Zlength (out_l)) = out_len) ” 
-  &&  “ (out_l = (words_in_sentence_prefix (start) (l))) ”
-  &&  ((( &( "word_len" ) )) # Int  |->_)
+forall (sentence_pre: Z) (len: Z) (l: (@list Z)) (out: Z) (out_l: (@list Z)) (out_len: Z) (i: Z) (start: Z) (PreH1 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) = 32)) (PreH2 : (i < len)) (PreH3 : (1 <= len)) (PreH4 : (len <= 100)) (PreH5 : ((Zlength (l)) = len)) (PreH6 : (problem_143_pre l )) (PreH7 : (ascii_range l )) (PreH8 : (0 <= start)) (PreH9 : (start <= i)) (PreH10 : (i <= len)) (PreH11 : (word_start l start )) (PreH12 : (word_chars l start i )) (PreH13 : (0 <= out_len)) (PreH14 : (out_len <= (start + 1 ))) (PreH15 : ((Zlength (out_l)) = out_len)) (PreH16 : (out_l = (words_in_sentence_prefix (start) (l)))) ,
+  ((( &( "word_len" ) )) # Int  |->_)
+  **  (CharArray.full sentence_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
   **  ((( &( "sentence" ) )) # Ptr  |-> sentence_pre)
   **  ((( &( "n" ) )) # Int  |-> len)
   **  ((( &( "start" ) )) # Int  |-> start)
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "out_len" ) )) # Int  |-> out_len)
-  **  (CharArray.full sentence_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
   **  ((( &( "out" ) )) # Ptr  |-> out)
   **  (CharArray.full out out_len out_l )
   **  (CharArray.undef_seg out out_len (len + 2 ) )
@@ -722,33 +495,15 @@ forall (sentence_pre: Z) (len: Z) (l: (@list Z)) (out: Z) (out_l: (@list Z)) (ou
 .
 
 Definition p143_words_in_sentence_safety_wit_15 := 
-forall (sentence_pre: Z) (len: Z) (l: (@list Z)) (out: Z) (out_l: (@list Z)) (out_len: Z) (i: Z) (start: Z) (retval: Z) ,
-  “ (retval = (prime_len_flag ((i - start )))) ” 
-  &&  “ (0 <= (len + 1 )) ” 
-  &&  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) = 32) ” 
-  &&  “ (i < len) ” 
-  &&  “ (1 <= len) ” 
-  &&  “ (len <= 100) ” 
-  &&  “ ((Zlength (l)) = len) ” 
-  &&  “ (problem_143_pre l ) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ (0 <= start) ” 
-  &&  “ (start <= i) ” 
-  &&  “ (i <= len) ” 
-  &&  “ (word_start l start ) ” 
-  &&  “ (word_chars l start i ) ” 
-  &&  “ (0 <= out_len) ” 
-  &&  “ (out_len <= (start + 1 )) ” 
-  &&  “ ((Zlength (out_l)) = out_len) ” 
-  &&  “ (out_l = (words_in_sentence_prefix (start) (l))) ”
-  &&  ((( &( "prime" ) )) # Int  |-> retval)
+forall (sentence_pre: Z) (len: Z) (l: (@list Z)) (out: Z) (out_l: (@list Z)) (out_len: Z) (i: Z) (start: Z) (retval: Z) (PreH1 : (retval = (prime_len_flag ((i - start ))))) (PreH2 : (0 <= (len + 1 ))) (PreH3 : (i >= len)) (PreH4 : (1 <= len)) (PreH5 : (len <= 100)) (PreH6 : ((Zlength (l)) = len)) (PreH7 : (problem_143_pre l )) (PreH8 : (ascii_range l )) (PreH9 : (0 <= start)) (PreH10 : (start <= i)) (PreH11 : (i <= len)) (PreH12 : (word_start l start )) (PreH13 : (word_chars l start i )) (PreH14 : (0 <= out_len)) (PreH15 : (out_len <= (start + 1 ))) (PreH16 : ((Zlength (out_l)) = out_len)) (PreH17 : (out_l = (words_in_sentence_prefix (start) (l)))) ,
+  ((( &( "prime" ) )) # Int  |-> retval)
   **  ((( &( "word_len" ) )) # Int  |-> (i - start ))
-  **  (CharArray.full sentence_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
   **  ((( &( "sentence" ) )) # Ptr  |-> sentence_pre)
   **  ((( &( "n" ) )) # Int  |-> len)
   **  ((( &( "start" ) )) # Int  |-> start)
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "out_len" ) )) # Int  |-> out_len)
+  **  (CharArray.full sentence_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
   **  ((( &( "out" ) )) # Ptr  |-> out)
   **  (CharArray.full out out_len out_l )
   **  (CharArray.undef_seg out out_len (len + 2 ) )
@@ -758,32 +513,15 @@ forall (sentence_pre: Z) (len: Z) (l: (@list Z)) (out: Z) (out_l: (@list Z)) (ou
 .
 
 Definition p143_words_in_sentence_safety_wit_16 := 
-forall (sentence_pre: Z) (len: Z) (l: (@list Z)) (out: Z) (out_l: (@list Z)) (out_len: Z) (i: Z) (start: Z) (retval: Z) ,
-  “ (retval = (prime_len_flag ((i - start )))) ” 
-  &&  “ (0 <= (len + 1 )) ” 
-  &&  “ (i >= len) ” 
-  &&  “ (1 <= len) ” 
-  &&  “ (len <= 100) ” 
-  &&  “ ((Zlength (l)) = len) ” 
-  &&  “ (problem_143_pre l ) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ (0 <= start) ” 
-  &&  “ (start <= i) ” 
-  &&  “ (i <= len) ” 
-  &&  “ (word_start l start ) ” 
-  &&  “ (word_chars l start i ) ” 
-  &&  “ (0 <= out_len) ” 
-  &&  “ (out_len <= (start + 1 )) ” 
-  &&  “ ((Zlength (out_l)) = out_len) ” 
-  &&  “ (out_l = (words_in_sentence_prefix (start) (l))) ”
-  &&  ((( &( "prime" ) )) # Int  |-> retval)
+forall (sentence_pre: Z) (len: Z) (l: (@list Z)) (out: Z) (out_l: (@list Z)) (out_len: Z) (i: Z) (start: Z) (retval: Z) (PreH1 : (retval = (prime_len_flag ((i - start ))))) (PreH2 : (0 <= (len + 1 ))) (PreH3 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) = 32)) (PreH4 : (i < len)) (PreH5 : (1 <= len)) (PreH6 : (len <= 100)) (PreH7 : ((Zlength (l)) = len)) (PreH8 : (problem_143_pre l )) (PreH9 : (ascii_range l )) (PreH10 : (0 <= start)) (PreH11 : (start <= i)) (PreH12 : (i <= len)) (PreH13 : (word_start l start )) (PreH14 : (word_chars l start i )) (PreH15 : (0 <= out_len)) (PreH16 : (out_len <= (start + 1 ))) (PreH17 : ((Zlength (out_l)) = out_len)) (PreH18 : (out_l = (words_in_sentence_prefix (start) (l)))) ,
+  ((( &( "prime" ) )) # Int  |-> retval)
   **  ((( &( "word_len" ) )) # Int  |-> (i - start ))
+  **  (CharArray.full sentence_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
   **  ((( &( "sentence" ) )) # Ptr  |-> sentence_pre)
   **  ((( &( "n" ) )) # Int  |-> len)
   **  ((( &( "start" ) )) # Int  |-> start)
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "out_len" ) )) # Int  |-> out_len)
-  **  (CharArray.full sentence_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
   **  ((( &( "out" ) )) # Ptr  |-> out)
   **  (CharArray.full out out_len out_l )
   **  (CharArray.undef_seg out out_len (len + 2 ) )
@@ -793,26 +531,8 @@ forall (sentence_pre: Z) (len: Z) (l: (@list Z)) (out: Z) (out_l: (@list Z)) (ou
 .
 
 Definition p143_words_in_sentence_safety_wit_17 := 
-forall (sentence_pre: Z) (len: Z) (l: (@list Z)) (out: Z) (out_l: (@list Z)) (out_len: Z) (i: Z) (start: Z) (retval: Z) ,
-  “ (retval = 1) ” 
-  &&  “ (retval = (prime_len_flag ((i - start )))) ” 
-  &&  “ (0 <= (len + 1 )) ” 
-  &&  “ (i >= len) ” 
-  &&  “ (1 <= len) ” 
-  &&  “ (len <= 100) ” 
-  &&  “ ((Zlength (l)) = len) ” 
-  &&  “ (problem_143_pre l ) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ (0 <= start) ” 
-  &&  “ (start <= i) ” 
-  &&  “ (i <= len) ” 
-  &&  “ (word_start l start ) ” 
-  &&  “ (word_chars l start i ) ” 
-  &&  “ (0 <= out_len) ” 
-  &&  “ (out_len <= (start + 1 )) ” 
-  &&  “ ((Zlength (out_l)) = out_len) ” 
-  &&  “ (out_l = (words_in_sentence_prefix (start) (l))) ”
-  &&  ((( &( "k" ) )) # Int  |->_)
+forall (sentence_pre: Z) (len: Z) (l: (@list Z)) (out: Z) (out_l: (@list Z)) (out_len: Z) (i: Z) (start: Z) (retval: Z) (PreH1 : (retval = 1)) (PreH2 : (retval = (prime_len_flag ((i - start ))))) (PreH3 : (0 <= (len + 1 ))) (PreH4 : (i >= len)) (PreH5 : (1 <= len)) (PreH6 : (len <= 100)) (PreH7 : ((Zlength (l)) = len)) (PreH8 : (problem_143_pre l )) (PreH9 : (ascii_range l )) (PreH10 : (0 <= start)) (PreH11 : (start <= i)) (PreH12 : (i <= len)) (PreH13 : (word_start l start )) (PreH14 : (word_chars l start i )) (PreH15 : (0 <= out_len)) (PreH16 : (out_len <= (start + 1 ))) (PreH17 : ((Zlength (out_l)) = out_len)) (PreH18 : (out_l = (words_in_sentence_prefix (start) (l)))) ,
+  ((( &( "k" ) )) # Int  |->_)
   **  ((( &( "prime" ) )) # Int  |-> retval)
   **  ((( &( "word_len" ) )) # Int  |-> (i - start ))
   **  ((( &( "sentence" ) )) # Ptr  |-> sentence_pre)
@@ -820,7 +540,7 @@ forall (sentence_pre: Z) (len: Z) (l: (@list Z)) (out: Z) (out_l: (@list Z)) (ou
   **  ((( &( "start" ) )) # Int  |-> start)
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "out_len" ) )) # Int  |-> out_len)
-  **  (CharArray.full sentence_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
+  **  (CharArray.full sentence_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
   **  ((( &( "out" ) )) # Ptr  |-> out)
   **  (CharArray.full out out_len out_l )
   **  (CharArray.undef_seg out out_len (len + 2 ) )
@@ -830,30 +550,11 @@ forall (sentence_pre: Z) (len: Z) (l: (@list Z)) (out: Z) (out_l: (@list Z)) (ou
 .
 
 Definition p143_words_in_sentence_safety_wit_18 := 
-forall (sentence_pre: Z) (len: Z) (l: (@list Z)) (out: Z) (out_l: (@list Z)) (out_len: Z) (i: Z) (start: Z) (retval: Z) ,
-  “ (retval = 1) ” 
-  &&  “ (retval = (prime_len_flag ((i - start )))) ” 
-  &&  “ (0 <= (len + 1 )) ” 
-  &&  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) = 32) ” 
-  &&  “ (i < len) ” 
-  &&  “ (1 <= len) ” 
-  &&  “ (len <= 100) ” 
-  &&  “ ((Zlength (l)) = len) ” 
-  &&  “ (problem_143_pre l ) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ (0 <= start) ” 
-  &&  “ (start <= i) ” 
-  &&  “ (i <= len) ” 
-  &&  “ (word_start l start ) ” 
-  &&  “ (word_chars l start i ) ” 
-  &&  “ (0 <= out_len) ” 
-  &&  “ (out_len <= (start + 1 )) ” 
-  &&  “ ((Zlength (out_l)) = out_len) ” 
-  &&  “ (out_l = (words_in_sentence_prefix (start) (l))) ”
-  &&  ((( &( "k" ) )) # Int  |->_)
+forall (sentence_pre: Z) (len: Z) (l: (@list Z)) (out: Z) (out_l: (@list Z)) (out_len: Z) (i: Z) (start: Z) (retval: Z) (PreH1 : (retval = 1)) (PreH2 : (retval = (prime_len_flag ((i - start ))))) (PreH3 : (0 <= (len + 1 ))) (PreH4 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) = 32)) (PreH5 : (i < len)) (PreH6 : (1 <= len)) (PreH7 : (len <= 100)) (PreH8 : ((Zlength (l)) = len)) (PreH9 : (problem_143_pre l )) (PreH10 : (ascii_range l )) (PreH11 : (0 <= start)) (PreH12 : (start <= i)) (PreH13 : (i <= len)) (PreH14 : (word_start l start )) (PreH15 : (word_chars l start i )) (PreH16 : (0 <= out_len)) (PreH17 : (out_len <= (start + 1 ))) (PreH18 : ((Zlength (out_l)) = out_len)) (PreH19 : (out_l = (words_in_sentence_prefix (start) (l)))) ,
+  ((( &( "k" ) )) # Int  |->_)
   **  ((( &( "prime" ) )) # Int  |-> retval)
   **  ((( &( "word_len" ) )) # Int  |-> (i - start ))
-  **  (CharArray.full sentence_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
+  **  (CharArray.full sentence_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
   **  ((( &( "sentence" ) )) # Ptr  |-> sentence_pre)
   **  ((( &( "n" ) )) # Int  |-> len)
   **  ((( &( "start" ) )) # Int  |-> start)
@@ -868,36 +569,16 @@ forall (sentence_pre: Z) (len: Z) (l: (@list Z)) (out: Z) (out_l: (@list Z)) (ou
 .
 
 Definition p143_words_in_sentence_safety_wit_19 := 
-forall (sentence_pre: Z) (len: Z) (l: (@list Z)) (out: Z) (out_l: (@list Z)) (out_len: Z) (i: Z) (start: Z) (retval: Z) ,
-  “ (out_len > 0) ” 
-  &&  “ (retval = 1) ” 
-  &&  “ (retval = (prime_len_flag ((i - start )))) ” 
-  &&  “ (0 <= (len + 1 )) ” 
-  &&  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) = 32) ” 
-  &&  “ (i < len) ” 
-  &&  “ (1 <= len) ” 
-  &&  “ (len <= 100) ” 
-  &&  “ ((Zlength (l)) = len) ” 
-  &&  “ (problem_143_pre l ) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ (0 <= start) ” 
-  &&  “ (start <= i) ” 
-  &&  “ (i <= len) ” 
-  &&  “ (word_start l start ) ” 
-  &&  “ (word_chars l start i ) ” 
-  &&  “ (0 <= out_len) ” 
-  &&  “ (out_len <= (start + 1 )) ” 
-  &&  “ ((Zlength (out_l)) = out_len) ” 
-  &&  “ (out_l = (words_in_sentence_prefix (start) (l))) ”
-  &&  ((( &( "k" ) )) # Int  |->_)
+forall (sentence_pre: Z) (len: Z) (l: (@list Z)) (out: Z) (out_l: (@list Z)) (out_len: Z) (i: Z) (start: Z) (retval: Z) (PreH1 : (out_len > 0)) (PreH2 : (retval = 1)) (PreH3 : (retval = (prime_len_flag ((i - start ))))) (PreH4 : (0 <= (len + 1 ))) (PreH5 : (i >= len)) (PreH6 : (1 <= len)) (PreH7 : (len <= 100)) (PreH8 : ((Zlength (l)) = len)) (PreH9 : (problem_143_pre l )) (PreH10 : (ascii_range l )) (PreH11 : (0 <= start)) (PreH12 : (start <= i)) (PreH13 : (i <= len)) (PreH14 : (word_start l start )) (PreH15 : (word_chars l start i )) (PreH16 : (0 <= out_len)) (PreH17 : (out_len <= (start + 1 ))) (PreH18 : ((Zlength (out_l)) = out_len)) (PreH19 : (out_l = (words_in_sentence_prefix (start) (l)))) ,
+  ((( &( "k" ) )) # Int  |->_)
   **  ((( &( "prime" ) )) # Int  |-> retval)
   **  ((( &( "word_len" ) )) # Int  |-> (i - start ))
-  **  (CharArray.full sentence_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
   **  ((( &( "sentence" ) )) # Ptr  |-> sentence_pre)
   **  ((( &( "n" ) )) # Int  |-> len)
   **  ((( &( "start" ) )) # Int  |-> start)
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "out_len" ) )) # Int  |-> out_len)
+  **  (CharArray.full sentence_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
   **  ((( &( "out" ) )) # Ptr  |-> out)
   **  (CharArray.full out out_len out_l )
   **  (CharArray.undef_seg out out_len (len + 2 ) )
@@ -907,35 +588,16 @@ forall (sentence_pre: Z) (len: Z) (l: (@list Z)) (out: Z) (out_l: (@list Z)) (ou
 .
 
 Definition p143_words_in_sentence_safety_wit_20 := 
-forall (sentence_pre: Z) (len: Z) (l: (@list Z)) (out: Z) (out_l: (@list Z)) (out_len: Z) (i: Z) (start: Z) (retval: Z) ,
-  “ (out_len > 0) ” 
-  &&  “ (retval = 1) ” 
-  &&  “ (retval = (prime_len_flag ((i - start )))) ” 
-  &&  “ (0 <= (len + 1 )) ” 
-  &&  “ (i >= len) ” 
-  &&  “ (1 <= len) ” 
-  &&  “ (len <= 100) ” 
-  &&  “ ((Zlength (l)) = len) ” 
-  &&  “ (problem_143_pre l ) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ (0 <= start) ” 
-  &&  “ (start <= i) ” 
-  &&  “ (i <= len) ” 
-  &&  “ (word_start l start ) ” 
-  &&  “ (word_chars l start i ) ” 
-  &&  “ (0 <= out_len) ” 
-  &&  “ (out_len <= (start + 1 )) ” 
-  &&  “ ((Zlength (out_l)) = out_len) ” 
-  &&  “ (out_l = (words_in_sentence_prefix (start) (l))) ”
-  &&  ((( &( "k" ) )) # Int  |->_)
+forall (sentence_pre: Z) (len: Z) (l: (@list Z)) (out: Z) (out_l: (@list Z)) (out_len: Z) (i: Z) (start: Z) (retval: Z) (PreH1 : (out_len > 0)) (PreH2 : (retval = 1)) (PreH3 : (retval = (prime_len_flag ((i - start ))))) (PreH4 : (0 <= (len + 1 ))) (PreH5 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) = 32)) (PreH6 : (i < len)) (PreH7 : (1 <= len)) (PreH8 : (len <= 100)) (PreH9 : ((Zlength (l)) = len)) (PreH10 : (problem_143_pre l )) (PreH11 : (ascii_range l )) (PreH12 : (0 <= start)) (PreH13 : (start <= i)) (PreH14 : (i <= len)) (PreH15 : (word_start l start )) (PreH16 : (word_chars l start i )) (PreH17 : (0 <= out_len)) (PreH18 : (out_len <= (start + 1 ))) (PreH19 : ((Zlength (out_l)) = out_len)) (PreH20 : (out_l = (words_in_sentence_prefix (start) (l)))) ,
+  ((( &( "k" ) )) # Int  |->_)
   **  ((( &( "prime" ) )) # Int  |-> retval)
   **  ((( &( "word_len" ) )) # Int  |-> (i - start ))
+  **  (CharArray.full sentence_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
   **  ((( &( "sentence" ) )) # Ptr  |-> sentence_pre)
   **  ((( &( "n" ) )) # Int  |-> len)
   **  ((( &( "start" ) )) # Int  |-> start)
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "out_len" ) )) # Int  |-> out_len)
-  **  (CharArray.full sentence_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
   **  ((( &( "out" ) )) # Ptr  |-> out)
   **  (CharArray.full out out_len out_l )
   **  (CharArray.undef_seg out out_len (len + 2 ) )
@@ -945,27 +607,8 @@ forall (sentence_pre: Z) (len: Z) (l: (@list Z)) (out: Z) (out_l: (@list Z)) (ou
 .
 
 Definition p143_words_in_sentence_safety_wit_21 := 
-forall (sentence_pre: Z) (len: Z) (l: (@list Z)) (out: Z) (out_l: (@list Z)) (out_len: Z) (i: Z) (start: Z) (retval: Z) ,
-  “ (out_len > 0) ” 
-  &&  “ (retval = 1) ” 
-  &&  “ (retval = (prime_len_flag ((i - start )))) ” 
-  &&  “ (0 <= (len + 1 )) ” 
-  &&  “ (i >= len) ” 
-  &&  “ (1 <= len) ” 
-  &&  “ (len <= 100) ” 
-  &&  “ ((Zlength (l)) = len) ” 
-  &&  “ (problem_143_pre l ) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ (0 <= start) ” 
-  &&  “ (start <= i) ” 
-  &&  “ (i <= len) ” 
-  &&  “ (word_start l start ) ” 
-  &&  “ (word_chars l start i ) ” 
-  &&  “ (0 <= out_len) ” 
-  &&  “ (out_len <= (start + 1 )) ” 
-  &&  “ ((Zlength (out_l)) = out_len) ” 
-  &&  “ (out_l = (words_in_sentence_prefix (start) (l))) ”
-  &&  (CharArray.full out (out_len + 1 ) (app (out_l) ((cons (32) (nil)))) )
+forall (sentence_pre: Z) (len: Z) (l: (@list Z)) (out: Z) (out_l: (@list Z)) (out_len: Z) (i: Z) (start: Z) (retval: Z) (PreH1 : (out_len > 0)) (PreH2 : (retval = 1)) (PreH3 : (retval = (prime_len_flag ((i - start ))))) (PreH4 : (0 <= (len + 1 ))) (PreH5 : (i >= len)) (PreH6 : (1 <= len)) (PreH7 : (len <= 100)) (PreH8 : ((Zlength (l)) = len)) (PreH9 : (problem_143_pre l )) (PreH10 : (ascii_range l )) (PreH11 : (0 <= start)) (PreH12 : (start <= i)) (PreH13 : (i <= len)) (PreH14 : (word_start l start )) (PreH15 : (word_chars l start i )) (PreH16 : (0 <= out_len)) (PreH17 : (out_len <= (start + 1 ))) (PreH18 : ((Zlength (out_l)) = out_len)) (PreH19 : (out_l = (words_in_sentence_prefix (start) (l)))) ,
+  (CharArray.full out (out_len + 1 ) (app (out_l) ((cons (32) ((@nil Z))))) )
   **  (CharArray.undef_seg out (out_len + 1 ) (len + 2 ) )
   **  ((( &( "k" ) )) # Int  |->_)
   **  ((( &( "prime" ) )) # Int  |-> retval)
@@ -975,7 +618,7 @@ forall (sentence_pre: Z) (len: Z) (l: (@list Z)) (out: Z) (out_l: (@list Z)) (ou
   **  ((( &( "start" ) )) # Int  |-> start)
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "out_len" ) )) # Int  |-> out_len)
-  **  (CharArray.full sentence_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
+  **  (CharArray.full sentence_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
   **  ((( &( "out" ) )) # Ptr  |-> out)
 |--
   “ ((out_len + 1 ) <= INT_MAX) ” 
@@ -983,27 +626,8 @@ forall (sentence_pre: Z) (len: Z) (l: (@list Z)) (out: Z) (out_l: (@list Z)) (ou
 .
 
 Definition p143_words_in_sentence_safety_wit_22 := 
-forall (sentence_pre: Z) (len: Z) (l: (@list Z)) (out: Z) (out_l: (@list Z)) (out_len: Z) (i: Z) (start: Z) (retval: Z) ,
-  “ (out_len > 0) ” 
-  &&  “ (retval = 1) ” 
-  &&  “ (retval = (prime_len_flag ((i - start )))) ” 
-  &&  “ (0 <= (len + 1 )) ” 
-  &&  “ (i >= len) ” 
-  &&  “ (1 <= len) ” 
-  &&  “ (len <= 100) ” 
-  &&  “ ((Zlength (l)) = len) ” 
-  &&  “ (problem_143_pre l ) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ (0 <= start) ” 
-  &&  “ (start <= i) ” 
-  &&  “ (i <= len) ” 
-  &&  “ (word_start l start ) ” 
-  &&  “ (word_chars l start i ) ” 
-  &&  “ (0 <= out_len) ” 
-  &&  “ (out_len <= (start + 1 )) ” 
-  &&  “ ((Zlength (out_l)) = out_len) ” 
-  &&  “ (out_l = (words_in_sentence_prefix (start) (l))) ”
-  &&  (CharArray.full out (out_len + 1 ) (app (out_l) ((cons (32) (nil)))) )
+forall (sentence_pre: Z) (len: Z) (l: (@list Z)) (out: Z) (out_l: (@list Z)) (out_len: Z) (i: Z) (start: Z) (retval: Z) (PreH1 : (out_len > 0)) (PreH2 : (retval = 1)) (PreH3 : (retval = (prime_len_flag ((i - start ))))) (PreH4 : (0 <= (len + 1 ))) (PreH5 : (i >= len)) (PreH6 : (1 <= len)) (PreH7 : (len <= 100)) (PreH8 : ((Zlength (l)) = len)) (PreH9 : (problem_143_pre l )) (PreH10 : (ascii_range l )) (PreH11 : (0 <= start)) (PreH12 : (start <= i)) (PreH13 : (i <= len)) (PreH14 : (word_start l start )) (PreH15 : (word_chars l start i )) (PreH16 : (0 <= out_len)) (PreH17 : (out_len <= (start + 1 ))) (PreH18 : ((Zlength (out_l)) = out_len)) (PreH19 : (out_l = (words_in_sentence_prefix (start) (l)))) ,
+  (CharArray.full out (out_len + 1 ) (app (out_l) ((cons (32) ((@nil Z))))) )
   **  (CharArray.undef_seg out (out_len + 1 ) (len + 2 ) )
   **  ((( &( "k" ) )) # Int  |->_)
   **  ((( &( "prime" ) )) # Int  |-> retval)
@@ -1013,7 +637,7 @@ forall (sentence_pre: Z) (len: Z) (l: (@list Z)) (out: Z) (out_l: (@list Z)) (ou
   **  ((( &( "start" ) )) # Int  |-> start)
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "out_len" ) )) # Int  |-> out_len)
-  **  (CharArray.full sentence_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
+  **  (CharArray.full sentence_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
   **  ((( &( "out" ) )) # Ptr  |-> out)
 |--
   “ (1 <= INT_MAX) ” 
@@ -1021,33 +645,13 @@ forall (sentence_pre: Z) (len: Z) (l: (@list Z)) (out: Z) (out_l: (@list Z)) (ou
 .
 
 Definition p143_words_in_sentence_safety_wit_23 := 
-forall (sentence_pre: Z) (len: Z) (l: (@list Z)) (out: Z) (out_l: (@list Z)) (out_len: Z) (i: Z) (start: Z) (retval: Z) ,
-  “ (out_len > 0) ” 
-  &&  “ (retval = 1) ” 
-  &&  “ (retval = (prime_len_flag ((i - start )))) ” 
-  &&  “ (0 <= (len + 1 )) ” 
-  &&  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) = 32) ” 
-  &&  “ (i < len) ” 
-  &&  “ (1 <= len) ” 
-  &&  “ (len <= 100) ” 
-  &&  “ ((Zlength (l)) = len) ” 
-  &&  “ (problem_143_pre l ) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ (0 <= start) ” 
-  &&  “ (start <= i) ” 
-  &&  “ (i <= len) ” 
-  &&  “ (word_start l start ) ” 
-  &&  “ (word_chars l start i ) ” 
-  &&  “ (0 <= out_len) ” 
-  &&  “ (out_len <= (start + 1 )) ” 
-  &&  “ ((Zlength (out_l)) = out_len) ” 
-  &&  “ (out_l = (words_in_sentence_prefix (start) (l))) ”
-  &&  (CharArray.full out (out_len + 1 ) (app (out_l) ((cons (32) (nil)))) )
+forall (sentence_pre: Z) (len: Z) (l: (@list Z)) (out: Z) (out_l: (@list Z)) (out_len: Z) (i: Z) (start: Z) (retval: Z) (PreH1 : (out_len > 0)) (PreH2 : (retval = 1)) (PreH3 : (retval = (prime_len_flag ((i - start ))))) (PreH4 : (0 <= (len + 1 ))) (PreH5 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) = 32)) (PreH6 : (i < len)) (PreH7 : (1 <= len)) (PreH8 : (len <= 100)) (PreH9 : ((Zlength (l)) = len)) (PreH10 : (problem_143_pre l )) (PreH11 : (ascii_range l )) (PreH12 : (0 <= start)) (PreH13 : (start <= i)) (PreH14 : (i <= len)) (PreH15 : (word_start l start )) (PreH16 : (word_chars l start i )) (PreH17 : (0 <= out_len)) (PreH18 : (out_len <= (start + 1 ))) (PreH19 : ((Zlength (out_l)) = out_len)) (PreH20 : (out_l = (words_in_sentence_prefix (start) (l)))) ,
+  (CharArray.full out (out_len + 1 ) (app (out_l) ((cons (32) ((@nil Z))))) )
   **  (CharArray.undef_seg out (out_len + 1 ) (len + 2 ) )
   **  ((( &( "k" ) )) # Int  |->_)
   **  ((( &( "prime" ) )) # Int  |-> retval)
   **  ((( &( "word_len" ) )) # Int  |-> (i - start ))
-  **  (CharArray.full sentence_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
+  **  (CharArray.full sentence_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
   **  ((( &( "sentence" ) )) # Ptr  |-> sentence_pre)
   **  ((( &( "n" ) )) # Int  |-> len)
   **  ((( &( "start" ) )) # Int  |-> start)
@@ -1060,33 +664,13 @@ forall (sentence_pre: Z) (len: Z) (l: (@list Z)) (out: Z) (out_l: (@list Z)) (ou
 .
 
 Definition p143_words_in_sentence_safety_wit_24 := 
-forall (sentence_pre: Z) (len: Z) (l: (@list Z)) (out: Z) (out_l: (@list Z)) (out_len: Z) (i: Z) (start: Z) (retval: Z) ,
-  “ (out_len > 0) ” 
-  &&  “ (retval = 1) ” 
-  &&  “ (retval = (prime_len_flag ((i - start )))) ” 
-  &&  “ (0 <= (len + 1 )) ” 
-  &&  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) = 32) ” 
-  &&  “ (i < len) ” 
-  &&  “ (1 <= len) ” 
-  &&  “ (len <= 100) ” 
-  &&  “ ((Zlength (l)) = len) ” 
-  &&  “ (problem_143_pre l ) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ (0 <= start) ” 
-  &&  “ (start <= i) ” 
-  &&  “ (i <= len) ” 
-  &&  “ (word_start l start ) ” 
-  &&  “ (word_chars l start i ) ” 
-  &&  “ (0 <= out_len) ” 
-  &&  “ (out_len <= (start + 1 )) ” 
-  &&  “ ((Zlength (out_l)) = out_len) ” 
-  &&  “ (out_l = (words_in_sentence_prefix (start) (l))) ”
-  &&  (CharArray.full out (out_len + 1 ) (app (out_l) ((cons (32) (nil)))) )
+forall (sentence_pre: Z) (len: Z) (l: (@list Z)) (out: Z) (out_l: (@list Z)) (out_len: Z) (i: Z) (start: Z) (retval: Z) (PreH1 : (out_len > 0)) (PreH2 : (retval = 1)) (PreH3 : (retval = (prime_len_flag ((i - start ))))) (PreH4 : (0 <= (len + 1 ))) (PreH5 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) = 32)) (PreH6 : (i < len)) (PreH7 : (1 <= len)) (PreH8 : (len <= 100)) (PreH9 : ((Zlength (l)) = len)) (PreH10 : (problem_143_pre l )) (PreH11 : (ascii_range l )) (PreH12 : (0 <= start)) (PreH13 : (start <= i)) (PreH14 : (i <= len)) (PreH15 : (word_start l start )) (PreH16 : (word_chars l start i )) (PreH17 : (0 <= out_len)) (PreH18 : (out_len <= (start + 1 ))) (PreH19 : ((Zlength (out_l)) = out_len)) (PreH20 : (out_l = (words_in_sentence_prefix (start) (l)))) ,
+  (CharArray.full out (out_len + 1 ) (app (out_l) ((cons (32) ((@nil Z))))) )
   **  (CharArray.undef_seg out (out_len + 1 ) (len + 2 ) )
   **  ((( &( "k" ) )) # Int  |->_)
   **  ((( &( "prime" ) )) # Int  |-> retval)
   **  ((( &( "word_len" ) )) # Int  |-> (i - start ))
-  **  (CharArray.full sentence_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
+  **  (CharArray.full sentence_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
   **  ((( &( "sentence" ) )) # Ptr  |-> sentence_pre)
   **  ((( &( "n" ) )) # Int  |-> len)
   **  ((( &( "start" ) )) # Int  |-> start)
@@ -1099,66 +683,46 @@ forall (sentence_pre: Z) (len: Z) (l: (@list Z)) (out: Z) (out_l: (@list Z)) (ou
 .
 
 Definition p143_words_in_sentence_safety_wit_25 := 
-forall (sentence_pre: Z) (len: Z) (l: (@list Z)) (out: Z) (out_l: (@list Z)) (out_len: Z) (i: Z) (start: Z) (retval: Z) ,
-  “ (out_len <= 0) ” 
-  &&  “ (retval = 1) ” 
-  &&  “ (retval = (prime_len_flag ((i - start )))) ” 
-  &&  “ (0 <= (len + 1 )) ” 
-  &&  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) = 32) ” 
-  &&  “ (i < len) ” 
-  &&  “ (1 <= len) ” 
-  &&  “ (len <= 100) ” 
-  &&  “ ((Zlength (l)) = len) ” 
-  &&  “ (problem_143_pre l ) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ (0 <= start) ” 
-  &&  “ (start <= i) ” 
-  &&  “ (i <= len) ” 
-  &&  “ (word_start l start ) ” 
-  &&  “ (word_chars l start i ) ” 
-  &&  “ (0 <= out_len) ” 
-  &&  “ (out_len <= (start + 1 )) ” 
-  &&  “ ((Zlength (out_l)) = out_len) ” 
-  &&  “ (out_l = (words_in_sentence_prefix (start) (l))) ”
-  &&  ((( &( "k" ) )) # Int  |->_)
+forall (sentence_pre: Z) (len: Z) (l: (@list Z)) (out: Z) (out_l: (@list Z)) (out_len: Z) (i: Z) (start: Z) (retval: Z) (PreH1 : (out_len > 0)) (PreH2 : (retval = 1)) (PreH3 : (retval = (prime_len_flag ((i - start ))))) (PreH4 : (0 <= (len + 1 ))) (PreH5 : (i >= len)) (PreH6 : (1 <= len)) (PreH7 : (len <= 100)) (PreH8 : ((Zlength (l)) = len)) (PreH9 : (problem_143_pre l )) (PreH10 : (ascii_range l )) (PreH11 : (0 <= start)) (PreH12 : (start <= i)) (PreH13 : (i <= len)) (PreH14 : (word_start l start )) (PreH15 : (word_chars l start i )) (PreH16 : (0 <= out_len)) (PreH17 : (out_len <= (start + 1 ))) (PreH18 : ((Zlength (out_l)) = out_len)) (PreH19 : (out_l = (words_in_sentence_prefix (start) (l)))) ,
+  (CharArray.full out (out_len + 1 ) (app (out_l) ((cons (32) ((@nil Z))))) )
+  **  (CharArray.undef_seg out (out_len + 1 ) (len + 2 ) )
+  **  ((( &( "k" ) )) # Int  |->_)
   **  ((( &( "prime" ) )) # Int  |-> retval)
   **  ((( &( "word_len" ) )) # Int  |-> (i - start ))
-  **  (CharArray.full sentence_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
   **  ((( &( "sentence" ) )) # Ptr  |-> sentence_pre)
   **  ((( &( "n" ) )) # Int  |-> len)
   **  ((( &( "start" ) )) # Int  |-> start)
   **  ((( &( "i" ) )) # Int  |-> i)
-  **  ((( &( "out_len" ) )) # Int  |-> out_len)
+  **  ((( &( "out_len" ) )) # Int  |-> (out_len + 1 ))
+  **  (CharArray.full sentence_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
   **  ((( &( "out" ) )) # Ptr  |-> out)
-  **  (CharArray.full out out_len out_l )
-  **  (CharArray.undef_seg out out_len (len + 2 ) )
 |--
   “ (0 <= INT_MAX) ” 
   &&  “ ((INT_MIN) <= 0) ”
 .
 
 Definition p143_words_in_sentence_safety_wit_26 := 
-forall (sentence_pre: Z) (len: Z) (l: (@list Z)) (out: Z) (out_l: (@list Z)) (out_len: Z) (i: Z) (start: Z) (retval: Z) ,
-  “ (out_len <= 0) ” 
-  &&  “ (retval = 1) ” 
-  &&  “ (retval = (prime_len_flag ((i - start )))) ” 
-  &&  “ (0 <= (len + 1 )) ” 
-  &&  “ (i >= len) ” 
-  &&  “ (1 <= len) ” 
-  &&  “ (len <= 100) ” 
-  &&  “ ((Zlength (l)) = len) ” 
-  &&  “ (problem_143_pre l ) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ (0 <= start) ” 
-  &&  “ (start <= i) ” 
-  &&  “ (i <= len) ” 
-  &&  “ (word_start l start ) ” 
-  &&  “ (word_chars l start i ) ” 
-  &&  “ (0 <= out_len) ” 
-  &&  “ (out_len <= (start + 1 )) ” 
-  &&  “ ((Zlength (out_l)) = out_len) ” 
-  &&  “ (out_l = (words_in_sentence_prefix (start) (l))) ”
-  &&  ((( &( "k" ) )) # Int  |->_)
+forall (sentence_pre: Z) (len: Z) (l: (@list Z)) (out: Z) (out_l: (@list Z)) (out_len: Z) (i: Z) (start: Z) (retval: Z) (PreH1 : (out_len > 0)) (PreH2 : (retval = 1)) (PreH3 : (retval = (prime_len_flag ((i - start ))))) (PreH4 : (0 <= (len + 1 ))) (PreH5 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) = 32)) (PreH6 : (i < len)) (PreH7 : (1 <= len)) (PreH8 : (len <= 100)) (PreH9 : ((Zlength (l)) = len)) (PreH10 : (problem_143_pre l )) (PreH11 : (ascii_range l )) (PreH12 : (0 <= start)) (PreH13 : (start <= i)) (PreH14 : (i <= len)) (PreH15 : (word_start l start )) (PreH16 : (word_chars l start i )) (PreH17 : (0 <= out_len)) (PreH18 : (out_len <= (start + 1 ))) (PreH19 : ((Zlength (out_l)) = out_len)) (PreH20 : (out_l = (words_in_sentence_prefix (start) (l)))) ,
+  (CharArray.full out (out_len + 1 ) (app (out_l) ((cons (32) ((@nil Z))))) )
+  **  (CharArray.undef_seg out (out_len + 1 ) (len + 2 ) )
+  **  ((( &( "k" ) )) # Int  |->_)
+  **  ((( &( "prime" ) )) # Int  |-> retval)
+  **  ((( &( "word_len" ) )) # Int  |-> (i - start ))
+  **  (CharArray.full sentence_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
+  **  ((( &( "sentence" ) )) # Ptr  |-> sentence_pre)
+  **  ((( &( "n" ) )) # Int  |-> len)
+  **  ((( &( "start" ) )) # Int  |-> start)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "out_len" ) )) # Int  |-> (out_len + 1 ))
+  **  ((( &( "out" ) )) # Ptr  |-> out)
+|--
+  “ (0 <= INT_MAX) ” 
+  &&  “ ((INT_MIN) <= 0) ”
+.
+
+Definition p143_words_in_sentence_safety_wit_27 := 
+forall (sentence_pre: Z) (len: Z) (l: (@list Z)) (out: Z) (out_l: (@list Z)) (out_len: Z) (i: Z) (start: Z) (retval: Z) (PreH1 : (out_len <= 0)) (PreH2 : (retval = 1)) (PreH3 : (retval = (prime_len_flag ((i - start ))))) (PreH4 : (0 <= (len + 1 ))) (PreH5 : (i >= len)) (PreH6 : (1 <= len)) (PreH7 : (len <= 100)) (PreH8 : ((Zlength (l)) = len)) (PreH9 : (problem_143_pre l )) (PreH10 : (ascii_range l )) (PreH11 : (0 <= start)) (PreH12 : (start <= i)) (PreH13 : (i <= len)) (PreH14 : (word_start l start )) (PreH15 : (word_chars l start i )) (PreH16 : (0 <= out_len)) (PreH17 : (out_len <= (start + 1 ))) (PreH18 : ((Zlength (out_l)) = out_len)) (PreH19 : (out_l = (words_in_sentence_prefix (start) (l)))) ,
+  ((( &( "k" ) )) # Int  |->_)
   **  ((( &( "prime" ) )) # Int  |-> retval)
   **  ((( &( "word_len" ) )) # Int  |-> (i - start ))
   **  ((( &( "sentence" ) )) # Ptr  |-> sentence_pre)
@@ -1166,7 +730,7 @@ forall (sentence_pre: Z) (len: Z) (l: (@list Z)) (out: Z) (out_l: (@list Z)) (ou
   **  ((( &( "start" ) )) # Int  |-> start)
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "out_len" ) )) # Int  |-> out_len)
-  **  (CharArray.full sentence_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
+  **  (CharArray.full sentence_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
   **  ((( &( "out" ) )) # Ptr  |-> out)
   **  (CharArray.full out out_len out_l )
   **  (CharArray.undef_seg out out_len (len + 2 ) )
@@ -1175,107 +739,28 @@ forall (sentence_pre: Z) (len: Z) (l: (@list Z)) (out: Z) (out_l: (@list Z)) (ou
   &&  “ ((INT_MIN) <= 0) ”
 .
 
-Definition p143_words_in_sentence_safety_wit_27 := 
-forall (sentence_pre: Z) (len: Z) (l: (@list Z)) (out: Z) (out_l: (@list Z)) (out_len: Z) (i: Z) (start: Z) (retval: Z) ,
-  “ (out_len > 0) ” 
-  &&  “ (retval = 1) ” 
-  &&  “ (retval = (prime_len_flag ((i - start )))) ” 
-  &&  “ (0 <= (len + 1 )) ” 
-  &&  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) = 32) ” 
-  &&  “ (i < len) ” 
-  &&  “ (1 <= len) ” 
-  &&  “ (len <= 100) ” 
-  &&  “ ((Zlength (l)) = len) ” 
-  &&  “ (problem_143_pre l ) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ (0 <= start) ” 
-  &&  “ (start <= i) ” 
-  &&  “ (i <= len) ” 
-  &&  “ (word_start l start ) ” 
-  &&  “ (word_chars l start i ) ” 
-  &&  “ (0 <= out_len) ” 
-  &&  “ (out_len <= (start + 1 )) ” 
-  &&  “ ((Zlength (out_l)) = out_len) ” 
-  &&  “ (out_l = (words_in_sentence_prefix (start) (l))) ”
-  &&  (CharArray.full out (out_len + 1 ) (app (out_l) ((cons (32) (nil)))) )
-  **  (CharArray.undef_seg out (out_len + 1 ) (len + 2 ) )
-  **  ((( &( "k" ) )) # Int  |->_)
-  **  ((( &( "prime" ) )) # Int  |-> retval)
-  **  ((( &( "word_len" ) )) # Int  |-> (i - start ))
-  **  (CharArray.full sentence_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
-  **  ((( &( "sentence" ) )) # Ptr  |-> sentence_pre)
-  **  ((( &( "n" ) )) # Int  |-> len)
-  **  ((( &( "start" ) )) # Int  |-> start)
-  **  ((( &( "i" ) )) # Int  |-> i)
-  **  ((( &( "out_len" ) )) # Int  |-> (out_len + 1 ))
-  **  ((( &( "out" ) )) # Ptr  |-> out)
-|--
-  “ (0 <= INT_MAX) ” 
-  &&  “ ((INT_MIN) <= 0) ”
-.
-
 Definition p143_words_in_sentence_safety_wit_28 := 
-forall (sentence_pre: Z) (len: Z) (l: (@list Z)) (out: Z) (out_l: (@list Z)) (out_len: Z) (i: Z) (start: Z) (retval: Z) ,
-  “ (out_len > 0) ” 
-  &&  “ (retval = 1) ” 
-  &&  “ (retval = (prime_len_flag ((i - start )))) ” 
-  &&  “ (0 <= (len + 1 )) ” 
-  &&  “ (i >= len) ” 
-  &&  “ (1 <= len) ” 
-  &&  “ (len <= 100) ” 
-  &&  “ ((Zlength (l)) = len) ” 
-  &&  “ (problem_143_pre l ) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ (0 <= start) ” 
-  &&  “ (start <= i) ” 
-  &&  “ (i <= len) ” 
-  &&  “ (word_start l start ) ” 
-  &&  “ (word_chars l start i ) ” 
-  &&  “ (0 <= out_len) ” 
-  &&  “ (out_len <= (start + 1 )) ” 
-  &&  “ ((Zlength (out_l)) = out_len) ” 
-  &&  “ (out_l = (words_in_sentence_prefix (start) (l))) ”
-  &&  (CharArray.full out (out_len + 1 ) (app (out_l) ((cons (32) (nil)))) )
-  **  (CharArray.undef_seg out (out_len + 1 ) (len + 2 ) )
-  **  ((( &( "k" ) )) # Int  |->_)
+forall (sentence_pre: Z) (len: Z) (l: (@list Z)) (out: Z) (out_l: (@list Z)) (out_len: Z) (i: Z) (start: Z) (retval: Z) (PreH1 : (out_len <= 0)) (PreH2 : (retval = 1)) (PreH3 : (retval = (prime_len_flag ((i - start ))))) (PreH4 : (0 <= (len + 1 ))) (PreH5 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) = 32)) (PreH6 : (i < len)) (PreH7 : (1 <= len)) (PreH8 : (len <= 100)) (PreH9 : ((Zlength (l)) = len)) (PreH10 : (problem_143_pre l )) (PreH11 : (ascii_range l )) (PreH12 : (0 <= start)) (PreH13 : (start <= i)) (PreH14 : (i <= len)) (PreH15 : (word_start l start )) (PreH16 : (word_chars l start i )) (PreH17 : (0 <= out_len)) (PreH18 : (out_len <= (start + 1 ))) (PreH19 : ((Zlength (out_l)) = out_len)) (PreH20 : (out_l = (words_in_sentence_prefix (start) (l)))) ,
+  ((( &( "k" ) )) # Int  |->_)
   **  ((( &( "prime" ) )) # Int  |-> retval)
   **  ((( &( "word_len" ) )) # Int  |-> (i - start ))
+  **  (CharArray.full sentence_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
   **  ((( &( "sentence" ) )) # Ptr  |-> sentence_pre)
   **  ((( &( "n" ) )) # Int  |-> len)
   **  ((( &( "start" ) )) # Int  |-> start)
   **  ((( &( "i" ) )) # Int  |-> i)
-  **  ((( &( "out_len" ) )) # Int  |-> (out_len + 1 ))
-  **  (CharArray.full sentence_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
+  **  ((( &( "out_len" ) )) # Int  |-> out_len)
   **  ((( &( "out" ) )) # Ptr  |-> out)
+  **  (CharArray.full out out_len out_l )
+  **  (CharArray.undef_seg out out_len (len + 2 ) )
 |--
   “ (0 <= INT_MAX) ” 
   &&  “ ((INT_MIN) <= 0) ”
 .
 
 Definition p143_words_in_sentence_safety_wit_29 := 
-forall (sentence_pre: Z) (len: Z) (l: (@list Z)) (out: Z) (out_l: (@list Z)) (out_len: Z) (k: Z) (prime: Z) (word_len: Z) (i: Z) (start: Z) ,
-  “ (k < word_len) ” 
-  &&  “ (1 <= len) ” 
-  &&  “ (len <= 100) ” 
-  &&  “ ((Zlength (l)) = len) ” 
-  &&  “ (problem_143_pre l ) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ (0 <= start) ” 
-  &&  “ (start <= i) ” 
-  &&  “ (i <= len) ” 
-  &&  “ (scan_ready l len i ) ” 
-  &&  “ (word_start l start ) ” 
-  &&  “ (word_chars l start i ) ” 
-  &&  “ (word_len = (i - start )) ” 
-  &&  “ (prime = 1) ” 
-  &&  “ (prime = (prime_len_flag (word_len))) ” 
-  &&  “ (0 <= k) ” 
-  &&  “ (k <= word_len) ” 
-  &&  “ (0 <= out_len) ” 
-  &&  “ (((out_len + word_len ) - k ) <= (len + 2 )) ” 
-  &&  “ ((Zlength (out_l)) = out_len) ” 
-  &&  “ (out_l = (word_copy_prefix (start) (k) (l))) ”
-  &&  ((( &( "sentence" ) )) # Ptr  |-> sentence_pre)
+forall (sentence_pre: Z) (len: Z) (l: (@list Z)) (out: Z) (out_l: (@list Z)) (out_len: Z) (k: Z) (prime: Z) (word_len: Z) (i: Z) (start: Z) (PreH1 : (k < word_len)) (PreH2 : (1 <= len)) (PreH3 : (len <= 100)) (PreH4 : ((Zlength (l)) = len)) (PreH5 : (problem_143_pre l )) (PreH6 : (ascii_range l )) (PreH7 : (0 <= start)) (PreH8 : (start <= i)) (PreH9 : (i <= len)) (PreH10 : (scan_ready l len i )) (PreH11 : (word_start l start )) (PreH12 : (word_chars l start i )) (PreH13 : (word_len = (i - start ))) (PreH14 : (prime = 1)) (PreH15 : (prime = (prime_len_flag (word_len)))) (PreH16 : (0 <= k)) (PreH17 : (k <= word_len)) (PreH18 : (0 <= out_len)) (PreH19 : (((out_len + word_len ) - k ) <= (len + 2 ))) (PreH20 : ((Zlength (out_l)) = out_len)) (PreH21 : (out_l = (word_copy_prefix (start) (k) (l)))) ,
+  ((( &( "sentence" ) )) # Ptr  |-> sentence_pre)
   **  ((( &( "n" ) )) # Int  |-> len)
   **  ((( &( "start" ) )) # Int  |-> start)
   **  ((( &( "i" ) )) # Int  |-> i)
@@ -1283,7 +768,7 @@ forall (sentence_pre: Z) (len: Z) (l: (@list Z)) (out: Z) (out_l: (@list Z)) (ou
   **  ((( &( "prime" ) )) # Int  |-> prime)
   **  ((( &( "k" ) )) # Int  |-> k)
   **  ((( &( "out_len" ) )) # Int  |-> out_len)
-  **  (CharArray.full sentence_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
+  **  (CharArray.full sentence_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
   **  ((( &( "out" ) )) # Ptr  |-> out)
   **  (CharArray.full out out_len out_l )
   **  (CharArray.undef_seg out out_len (len + 2 ) )
@@ -1293,32 +778,10 @@ forall (sentence_pre: Z) (len: Z) (l: (@list Z)) (out: Z) (out_l: (@list Z)) (ou
 .
 
 Definition p143_words_in_sentence_safety_wit_30 := 
-forall (sentence_pre: Z) (len: Z) (l: (@list Z)) (out: Z) (out_l: (@list Z)) (out_len: Z) (k: Z) (prime: Z) (word_len: Z) (i: Z) (start: Z) ,
-  “ (0 <= (len + 1 )) ” 
-  &&  “ (k < word_len) ” 
-  &&  “ (1 <= len) ” 
-  &&  “ (len <= 100) ” 
-  &&  “ ((Zlength (l)) = len) ” 
-  &&  “ (problem_143_pre l ) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ (0 <= start) ” 
-  &&  “ (start <= i) ” 
-  &&  “ (i <= len) ” 
-  &&  “ (scan_ready l len i ) ” 
-  &&  “ (word_start l start ) ” 
-  &&  “ (word_chars l start i ) ” 
-  &&  “ (word_len = (i - start )) ” 
-  &&  “ (prime = 1) ” 
-  &&  “ (prime = (prime_len_flag (word_len))) ” 
-  &&  “ (0 <= k) ” 
-  &&  “ (k <= word_len) ” 
-  &&  “ (0 <= out_len) ” 
-  &&  “ (((out_len + word_len ) - k ) <= (len + 2 )) ” 
-  &&  “ ((Zlength (out_l)) = out_len) ” 
-  &&  “ (out_l = (word_copy_prefix (start) (k) (l))) ”
-  &&  (CharArray.full out (out_len + 1 ) (app (out_l) ((cons ((Znth (start + k ) (app (l) ((cons (0) (nil)))) 0)) (nil)))) )
+forall (sentence_pre: Z) (len: Z) (l: (@list Z)) (out: Z) (out_l: (@list Z)) (out_len: Z) (k: Z) (prime: Z) (word_len: Z) (i: Z) (start: Z) (PreH1 : (0 <= (len + 1 ))) (PreH2 : (k < word_len)) (PreH3 : (1 <= len)) (PreH4 : (len <= 100)) (PreH5 : ((Zlength (l)) = len)) (PreH6 : (problem_143_pre l )) (PreH7 : (ascii_range l )) (PreH8 : (0 <= start)) (PreH9 : (start <= i)) (PreH10 : (i <= len)) (PreH11 : (scan_ready l len i )) (PreH12 : (word_start l start )) (PreH13 : (word_chars l start i )) (PreH14 : (word_len = (i - start ))) (PreH15 : (prime = 1)) (PreH16 : (prime = (prime_len_flag (word_len)))) (PreH17 : (0 <= k)) (PreH18 : (k <= word_len)) (PreH19 : (0 <= out_len)) (PreH20 : (((out_len + word_len ) - k ) <= (len + 2 ))) (PreH21 : ((Zlength (out_l)) = out_len)) (PreH22 : (out_l = (word_copy_prefix (start) (k) (l)))) ,
+  (CharArray.full out (out_len + 1 ) (app (out_l) ((cons ((Znth (start + k ) (app (l) ((cons (0) ((@nil Z))))) 0)) ((@nil Z))))) )
   **  (CharArray.undef_seg out (out_len + 1 ) (len + 2 ) )
-  **  (CharArray.full sentence_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
+  **  (CharArray.full sentence_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
   **  ((( &( "sentence" ) )) # Ptr  |-> sentence_pre)
   **  ((( &( "n" ) )) # Int  |-> len)
   **  ((( &( "start" ) )) # Int  |-> start)
@@ -1334,32 +797,10 @@ forall (sentence_pre: Z) (len: Z) (l: (@list Z)) (out: Z) (out_l: (@list Z)) (ou
 .
 
 Definition p143_words_in_sentence_safety_wit_31 := 
-forall (sentence_pre: Z) (len: Z) (l: (@list Z)) (out: Z) (out_l: (@list Z)) (out_len: Z) (k: Z) (prime: Z) (word_len: Z) (i: Z) (start: Z) ,
-  “ (0 <= (len + 1 )) ” 
-  &&  “ (k < word_len) ” 
-  &&  “ (1 <= len) ” 
-  &&  “ (len <= 100) ” 
-  &&  “ ((Zlength (l)) = len) ” 
-  &&  “ (problem_143_pre l ) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ (0 <= start) ” 
-  &&  “ (start <= i) ” 
-  &&  “ (i <= len) ” 
-  &&  “ (scan_ready l len i ) ” 
-  &&  “ (word_start l start ) ” 
-  &&  “ (word_chars l start i ) ” 
-  &&  “ (word_len = (i - start )) ” 
-  &&  “ (prime = 1) ” 
-  &&  “ (prime = (prime_len_flag (word_len))) ” 
-  &&  “ (0 <= k) ” 
-  &&  “ (k <= word_len) ” 
-  &&  “ (0 <= out_len) ” 
-  &&  “ (((out_len + word_len ) - k ) <= (len + 2 )) ” 
-  &&  “ ((Zlength (out_l)) = out_len) ” 
-  &&  “ (out_l = (word_copy_prefix (start) (k) (l))) ”
-  &&  (CharArray.full out (out_len + 1 ) (app (out_l) ((cons ((Znth (start + k ) (app (l) ((cons (0) (nil)))) 0)) (nil)))) )
+forall (sentence_pre: Z) (len: Z) (l: (@list Z)) (out: Z) (out_l: (@list Z)) (out_len: Z) (k: Z) (prime: Z) (word_len: Z) (i: Z) (start: Z) (PreH1 : (0 <= (len + 1 ))) (PreH2 : (k < word_len)) (PreH3 : (1 <= len)) (PreH4 : (len <= 100)) (PreH5 : ((Zlength (l)) = len)) (PreH6 : (problem_143_pre l )) (PreH7 : (ascii_range l )) (PreH8 : (0 <= start)) (PreH9 : (start <= i)) (PreH10 : (i <= len)) (PreH11 : (scan_ready l len i )) (PreH12 : (word_start l start )) (PreH13 : (word_chars l start i )) (PreH14 : (word_len = (i - start ))) (PreH15 : (prime = 1)) (PreH16 : (prime = (prime_len_flag (word_len)))) (PreH17 : (0 <= k)) (PreH18 : (k <= word_len)) (PreH19 : (0 <= out_len)) (PreH20 : (((out_len + word_len ) - k ) <= (len + 2 ))) (PreH21 : ((Zlength (out_l)) = out_len)) (PreH22 : (out_l = (word_copy_prefix (start) (k) (l)))) ,
+  (CharArray.full out (out_len + 1 ) (app (out_l) ((cons ((Znth (start + k ) (app (l) ((cons (0) ((@nil Z))))) 0)) ((@nil Z))))) )
   **  (CharArray.undef_seg out (out_len + 1 ) (len + 2 ) )
-  **  (CharArray.full sentence_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
+  **  (CharArray.full sentence_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
   **  ((( &( "sentence" ) )) # Ptr  |-> sentence_pre)
   **  ((( &( "n" ) )) # Int  |-> len)
   **  ((( &( "start" ) )) # Int  |-> start)
@@ -1375,32 +816,10 @@ forall (sentence_pre: Z) (len: Z) (l: (@list Z)) (out: Z) (out_l: (@list Z)) (ou
 .
 
 Definition p143_words_in_sentence_safety_wit_32 := 
-forall (sentence_pre: Z) (len: Z) (l: (@list Z)) (out: Z) (out_l: (@list Z)) (out_len: Z) (k: Z) (prime: Z) (word_len: Z) (i: Z) (start: Z) ,
-  “ (0 <= (len + 1 )) ” 
-  &&  “ (k < word_len) ” 
-  &&  “ (1 <= len) ” 
-  &&  “ (len <= 100) ” 
-  &&  “ ((Zlength (l)) = len) ” 
-  &&  “ (problem_143_pre l ) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ (0 <= start) ” 
-  &&  “ (start <= i) ” 
-  &&  “ (i <= len) ” 
-  &&  “ (scan_ready l len i ) ” 
-  &&  “ (word_start l start ) ” 
-  &&  “ (word_chars l start i ) ” 
-  &&  “ (word_len = (i - start )) ” 
-  &&  “ (prime = 1) ” 
-  &&  “ (prime = (prime_len_flag (word_len))) ” 
-  &&  “ (0 <= k) ” 
-  &&  “ (k <= word_len) ” 
-  &&  “ (0 <= out_len) ” 
-  &&  “ (((out_len + word_len ) - k ) <= (len + 2 )) ” 
-  &&  “ ((Zlength (out_l)) = out_len) ” 
-  &&  “ (out_l = (word_copy_prefix (start) (k) (l))) ”
-  &&  (CharArray.full out (out_len + 1 ) (app (out_l) ((cons ((Znth (start + k ) (app (l) ((cons (0) (nil)))) 0)) (nil)))) )
+forall (sentence_pre: Z) (len: Z) (l: (@list Z)) (out: Z) (out_l: (@list Z)) (out_len: Z) (k: Z) (prime: Z) (word_len: Z) (i: Z) (start: Z) (PreH1 : (0 <= (len + 1 ))) (PreH2 : (k < word_len)) (PreH3 : (1 <= len)) (PreH4 : (len <= 100)) (PreH5 : ((Zlength (l)) = len)) (PreH6 : (problem_143_pre l )) (PreH7 : (ascii_range l )) (PreH8 : (0 <= start)) (PreH9 : (start <= i)) (PreH10 : (i <= len)) (PreH11 : (scan_ready l len i )) (PreH12 : (word_start l start )) (PreH13 : (word_chars l start i )) (PreH14 : (word_len = (i - start ))) (PreH15 : (prime = 1)) (PreH16 : (prime = (prime_len_flag (word_len)))) (PreH17 : (0 <= k)) (PreH18 : (k <= word_len)) (PreH19 : (0 <= out_len)) (PreH20 : (((out_len + word_len ) - k ) <= (len + 2 ))) (PreH21 : ((Zlength (out_l)) = out_len)) (PreH22 : (out_l = (word_copy_prefix (start) (k) (l)))) ,
+  (CharArray.full out (out_len + 1 ) (app (out_l) ((cons ((Znth (start + k ) (app (l) ((cons (0) ((@nil Z))))) 0)) ((@nil Z))))) )
   **  (CharArray.undef_seg out (out_len + 1 ) (len + 2 ) )
-  **  (CharArray.full sentence_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
+  **  (CharArray.full sentence_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
   **  ((( &( "sentence" ) )) # Ptr  |-> sentence_pre)
   **  ((( &( "n" ) )) # Int  |-> len)
   **  ((( &( "start" ) )) # Int  |-> start)
@@ -1416,25 +835,12 @@ forall (sentence_pre: Z) (len: Z) (l: (@list Z)) (out: Z) (out_l: (@list Z)) (ou
 .
 
 Definition p143_words_in_sentence_safety_wit_33 := 
-forall (sentence_pre: Z) (len: Z) (l: (@list Z)) (out: Z) (out_l: (@list Z)) (out_len: Z) (i: Z) ,
-  “ (i >= len) ” 
-  &&  “ (1 <= len) ” 
-  &&  “ (len <= 100) ” 
-  &&  “ ((Zlength (l)) = len) ” 
-  &&  “ (problem_143_pre l ) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ (0 <= i) ” 
-  &&  “ (i <= len) ” 
-  &&  “ (scan_ready l len i ) ” 
-  &&  “ (0 <= out_len) ” 
-  &&  “ (out_len <= (i + 1 )) ” 
-  &&  “ ((Zlength (out_l)) = out_len) ” 
-  &&  “ (out_l = (words_in_sentence_prefix (i) (l))) ”
-  &&  ((( &( "sentence" ) )) # Ptr  |-> sentence_pre)
+forall (sentence_pre: Z) (len: Z) (l: (@list Z)) (out: Z) (out_l: (@list Z)) (out_len: Z) (i: Z) (PreH1 : (i >= len)) (PreH2 : (1 <= len)) (PreH3 : (len <= 100)) (PreH4 : ((Zlength (l)) = len)) (PreH5 : (problem_143_pre l )) (PreH6 : (ascii_range l )) (PreH7 : (0 <= i)) (PreH8 : (i <= len)) (PreH9 : (scan_ready l len i )) (PreH10 : (0 <= out_len)) (PreH11 : (out_len <= (i + 1 ))) (PreH12 : ((Zlength (out_l)) = out_len)) (PreH13 : (out_l = (words_in_sentence_prefix (i) (l)))) ,
+  ((( &( "sentence" ) )) # Ptr  |-> sentence_pre)
   **  ((( &( "n" ) )) # Int  |-> len)
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "out_len" ) )) # Int  |-> out_len)
-  **  (CharArray.full sentence_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
+  **  (CharArray.full sentence_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
   **  ((( &( "out" ) )) # Ptr  |-> out)
   **  (CharArray.full out out_len out_l )
   **  (CharArray.undef_seg out out_len (len + 2 ) )
@@ -1444,19 +850,10 @@ forall (sentence_pre: Z) (len: Z) (l: (@list Z)) (out: Z) (out_l: (@list Z)) (ou
 .
 
 Definition p143_words_in_sentence_entail_wit_1 := 
-forall (sentence_pre: Z) (len: Z) (l: (@list Z)) (retval_2: Z) (retval: Z) ,
-  “ (retval <> 0) ” 
-  &&  “ (0 <= (len + 1 )) ” 
-  &&  “ (retval_2 = len) ” 
-  &&  “ forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0)) ” 
-  &&  “ (1 <= len) ” 
-  &&  “ (len <= 100) ” 
-  &&  “ ((Zlength (l)) = len) ” 
-  &&  “ (problem_143_pre l ) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < len)) -> ((Znth (k_2) (l) (0)) <> 0)) ”
-  &&  (CharArray.undef_full retval (retval_2 + 2 ) )
-  **  (CharArray.full sentence_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
+(
+forall (sentence_pre: Z) (len: Z) (l: (@list Z)) (retval_2: Z) (retval: Z) (PreH1 : (retval <> 0)) (PreH2 : (0 <= (len + 1 ))) (PreH3 : (retval_2 = len)) (PreH4 : forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0))) (PreH5 : (1 <= len)) (PreH6 : (len <= 100)) (PreH7 : ((Zlength (l)) = len)) (PreH8 : (problem_143_pre l )) (PreH9 : (ascii_range l )) (PreH10 : forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < len)) -> ((Znth (k_2) (l) (0)) <> 0))) ,
+  (CharArray.undef_full retval (retval_2 + 2 ) )
+  **  (CharArray.full sentence_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
   **  ((( &( "n" ) )) # Int  |-> retval_2)
 |--
   EX (out_l: (@list Z)) ,
@@ -1473,27 +870,52 @@ forall (sentence_pre: Z) (len: Z) (l: (@list Z)) (retval_2: Z) (retval: Z) ,
   &&  “ ((Zlength (out_l)) = 0) ” 
   &&  “ (out_l = (words_in_sentence_prefix (0) (l))) ”
   &&  ((( &( "n" ) )) # Int  |-> len)
-  **  (CharArray.full sentence_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
+  **  (CharArray.full sentence_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
   **  (CharArray.full retval 0 out_l )
   **  (CharArray.undef_seg retval 0 (len + 2 ) )
+) \/
+(
+forall (len: Z) (l: (@list Z)) (retval_2: Z) (retval: Z) (PreH1 : (retval <> 0)) (PreH2 : (0 <= (len + 1 ))) (PreH3 : (retval_2 = len)) (PreH4 : forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0))) (PreH5 : (1 <= len)) (PreH6 : (len <= 100)) (PreH7 : ((Zlength (l)) = len)) (PreH8 : (problem_143_pre l )) (PreH9 : (ascii_range l )) (PreH10 : forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < len)) -> ((Znth (k_2) (l) (0)) <> 0))) ,
+  (CharArray.undef_full retval (retval_2 + 2 ) )
+|--
+  “ ((@nil Z) = (words_in_sentence_prefix (0) (l))) ” 
+  &&  “ ((Zlength ((@nil Z))) = 0) ” 
+  &&  “ (scan_ready l len 0 ) ”
+  &&  (CharArray.undef_full retval (len + 2 ) )
+).
+
+Definition p143_words_in_sentence_entail_wit_1_split_goal_1 := 
+forall (len: Z) (l: (@list Z)) (retval_2: Z) (retval: Z) (PreH1 : (retval <> 0)) (PreH2 : (0 <= (len + 1 ))) (PreH3 : (retval_2 = len)) (PreH4 : forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0))) (PreH5 : (1 <= len)) (PreH6 : (len <= 100)) (PreH7 : ((Zlength (l)) = len)) (PreH8 : (problem_143_pre l )) (PreH9 : (ascii_range l )) (PreH10 : forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < len)) -> ((Znth (k_2) (l) (0)) <> 0))) ,
+  (CharArray.undef_full retval (retval_2 + 2 ) )
+|--
+  “ ((@nil Z) = (words_in_sentence_prefix (0) (l))) ”
+.
+
+Definition p143_words_in_sentence_entail_wit_1_split_goal_2 := 
+forall (len: Z) (l: (@list Z)) (retval_2: Z) (retval: Z) (PreH1 : (retval <> 0)) (PreH2 : (0 <= (len + 1 ))) (PreH3 : (retval_2 = len)) (PreH4 : forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0))) (PreH5 : (1 <= len)) (PreH6 : (len <= 100)) (PreH7 : ((Zlength (l)) = len)) (PreH8 : (problem_143_pre l )) (PreH9 : (ascii_range l )) (PreH10 : forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < len)) -> ((Znth (k_2) (l) (0)) <> 0))) ,
+  (CharArray.undef_full retval (retval_2 + 2 ) )
+|--
+  “ ((Zlength ((@nil Z))) = 0) ”
+.
+
+Definition p143_words_in_sentence_entail_wit_1_split_goal_3 := 
+forall (len: Z) (l: (@list Z)) (retval_2: Z) (retval: Z) (PreH1 : (retval <> 0)) (PreH2 : (0 <= (len + 1 ))) (PreH3 : (retval_2 = len)) (PreH4 : forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0))) (PreH5 : (1 <= len)) (PreH6 : (len <= 100)) (PreH7 : ((Zlength (l)) = len)) (PreH8 : (problem_143_pre l )) (PreH9 : (ascii_range l )) (PreH10 : forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < len)) -> ((Znth (k_2) (l) (0)) <> 0))) ,
+  (CharArray.undef_full retval (retval_2 + 2 ) )
+|--
+  “ (scan_ready l len 0 ) ”
+.
+
+Definition p143_words_in_sentence_entail_wit_1_split_goal_spatial := 
+forall (len: Z) (l: (@list Z)) (retval_2: Z) (retval: Z) (PreH1 : (retval <> 0)) (PreH2 : (0 <= (len + 1 ))) (PreH3 : (retval_2 = len)) (PreH4 : forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0))) (PreH5 : (1 <= len)) (PreH6 : (len <= 100)) (PreH7 : ((Zlength (l)) = len)) (PreH8 : (problem_143_pre l )) (PreH9 : (ascii_range l )) (PreH10 : forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < len)) -> ((Znth (k_2) (l) (0)) <> 0))) ,
+  (CharArray.undef_full retval (retval_2 + 2 ) )
+|--
+  (CharArray.undef_full retval (len + 2 ) )
 .
 
 Definition p143_words_in_sentence_entail_wit_2 := 
-forall (sentence_pre: Z) (len: Z) (l: (@list Z)) (out: Z) (out_l_2: (@list Z)) (out_len: Z) (i: Z) ,
-  “ (i < len) ” 
-  &&  “ (1 <= len) ” 
-  &&  “ (len <= 100) ” 
-  &&  “ ((Zlength (l)) = len) ” 
-  &&  “ (problem_143_pre l ) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ (0 <= i) ” 
-  &&  “ (i <= len) ” 
-  &&  “ (scan_ready l len i ) ” 
-  &&  “ (0 <= out_len) ” 
-  &&  “ (out_len <= (i + 1 )) ” 
-  &&  “ ((Zlength (out_l_2)) = out_len) ” 
-  &&  “ (out_l_2 = (words_in_sentence_prefix (i) (l))) ”
-  &&  (CharArray.full sentence_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
+(
+forall (sentence_pre: Z) (len: Z) (l: (@list Z)) (out: Z) (out_l_2: (@list Z)) (out_len: Z) (i: Z) (PreH1 : (i < len)) (PreH2 : (1 <= len)) (PreH3 : (len <= 100)) (PreH4 : ((Zlength (l)) = len)) (PreH5 : (problem_143_pre l )) (PreH6 : (ascii_range l )) (PreH7 : (0 <= i)) (PreH8 : (i <= len)) (PreH9 : (scan_ready l len i )) (PreH10 : (0 <= out_len)) (PreH11 : (out_len <= (i + 1 ))) (PreH12 : ((Zlength (out_l_2)) = out_len)) (PreH13 : (out_l_2 = (words_in_sentence_prefix (i) (l)))) ,
+  (CharArray.full sentence_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
   **  (CharArray.full out out_len out_l_2 )
   **  (CharArray.undef_seg out out_len (len + 2 ) )
 |--
@@ -1510,28 +932,27 @@ forall (sentence_pre: Z) (len: Z) (l: (@list Z)) (out: Z) (out_l_2: (@list Z)) (
   &&  “ (out_len <= (i + 1 )) ” 
   &&  “ ((Zlength (out_l)) = out_len) ” 
   &&  “ (out_l = (words_in_sentence_prefix (i) (l))) ”
-  &&  (CharArray.full sentence_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
+  &&  (CharArray.full sentence_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
   **  (CharArray.full out out_len out_l )
   **  (CharArray.undef_seg out out_len (len + 2 ) )
+) \/
+(
+forall (len: Z) (l: (@list Z)) (out_l_2: (@list Z)) (out_len: Z) (i: Z) (PreH1 : (i < len)) (PreH2 : (1 <= len)) (PreH3 : (len <= 100)) (PreH4 : ((Zlength (l)) = len)) (PreH5 : (problem_143_pre l )) (PreH6 : (ascii_range l )) (PreH7 : (0 <= i)) (PreH8 : (i <= len)) (PreH9 : (scan_ready l len i )) (PreH10 : (0 <= out_len)) (PreH11 : (out_len <= (i + 1 ))) (PreH12 : ((Zlength (out_l_2)) = out_len)) (PreH13 : (out_l_2 = (words_in_sentence_prefix (i) (l)))) ,
+  TT && emp 
+|--
+  “ ((Zlength (out_l_2)) = out_len) ”
+  &&  emp
+).
+
+Definition p143_words_in_sentence_entail_wit_2_split_goal_1 := 
+forall (len: Z) (l: (@list Z)) (out_l_2: (@list Z)) (out_len: Z) (i: Z) (PreH1 : (i < len)) (PreH2 : (1 <= len)) (PreH3 : (len <= 100)) (PreH4 : ((Zlength (l)) = len)) (PreH5 : (problem_143_pre l )) (PreH6 : (ascii_range l )) (PreH7 : (0 <= i)) (PreH8 : (i <= len)) (PreH9 : (scan_ready l len i )) (PreH10 : (0 <= out_len)) (PreH11 : (out_len <= (i + 1 ))) (PreH12 : ((Zlength (out_l_2)) = out_len)) (PreH13 : (out_l_2 = (words_in_sentence_prefix (i) (l)))) ,
+  ((Zlength (out_l_2)) = out_len)
 .
 
 Definition p143_words_in_sentence_entail_wit_3 := 
-forall (sentence_pre: Z) (len: Z) (l: (@list Z)) (out: Z) (out_l_2: (@list Z)) (out_len: Z) (i: Z) ,
-  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) = 32) ” 
-  &&  “ (i < len) ” 
-  &&  “ (1 <= len) ” 
-  &&  “ (len <= 100) ” 
-  &&  “ ((Zlength (l)) = len) ” 
-  &&  “ (problem_143_pre l ) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ (0 <= i) ” 
-  &&  “ (i <= len) ” 
-  &&  “ (scan_ready l len i ) ” 
-  &&  “ (0 <= out_len) ” 
-  &&  “ (out_len <= (i + 1 )) ” 
-  &&  “ ((Zlength (out_l_2)) = out_len) ” 
-  &&  “ (out_l_2 = (words_in_sentence_prefix (i) (l))) ”
-  &&  (CharArray.full sentence_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
+(
+forall (sentence_pre: Z) (len: Z) (l: (@list Z)) (out: Z) (out_l_2: (@list Z)) (out_len: Z) (i: Z) (PreH1 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) = 32)) (PreH2 : (i < len)) (PreH3 : (1 <= len)) (PreH4 : (len <= 100)) (PreH5 : ((Zlength (l)) = len)) (PreH6 : (problem_143_pre l )) (PreH7 : (ascii_range l )) (PreH8 : (0 <= i)) (PreH9 : (i <= len)) (PreH10 : (scan_ready l len i )) (PreH11 : (0 <= out_len)) (PreH12 : (out_len <= (i + 1 ))) (PreH13 : ((Zlength (out_l_2)) = out_len)) (PreH14 : (out_l_2 = (words_in_sentence_prefix (i) (l)))) ,
+  (CharArray.full sentence_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
   **  (CharArray.full out out_len out_l_2 )
   **  (CharArray.undef_seg out out_len (len + 2 ) )
 |--
@@ -1548,29 +969,39 @@ forall (sentence_pre: Z) (len: Z) (l: (@list Z)) (out: Z) (out_l_2: (@list Z)) (
   &&  “ (out_len <= ((i + 1 ) + 1 )) ” 
   &&  “ ((Zlength (out_l)) = out_len) ” 
   &&  “ (out_l = (words_in_sentence_prefix ((i + 1 )) (l))) ”
-  &&  (CharArray.full sentence_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
+  &&  (CharArray.full sentence_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
   **  (CharArray.full out out_len out_l )
   **  (CharArray.undef_seg out out_len (len + 2 ) )
+) \/
+(
+forall (len: Z) (l: (@list Z)) (out_l_2: (@list Z)) (out_len: Z) (i: Z) (PreH1 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) = 32)) (PreH2 : (i < len)) (PreH3 : (1 <= len)) (PreH4 : (len <= 100)) (PreH5 : ((Zlength (l)) = len)) (PreH6 : (problem_143_pre l )) (PreH7 : (ascii_range l )) (PreH8 : (0 <= i)) (PreH9 : (i <= len)) (PreH10 : (scan_ready l len i )) (PreH11 : (0 <= out_len)) (PreH12 : (out_len <= (i + 1 ))) (PreH13 : ((Zlength (out_l_2)) = out_len)) (PreH14 : (out_l_2 = (words_in_sentence_prefix (i) (l)))) ,
+  TT && emp 
+|--
+  “ ((Zlength ((words_in_sentence_prefix ((i + 1 )) (l)))) = out_len) ” 
+  &&  “ (scan_ready l len (i + 1 ) ) ” 
+  &&  “ (out_l_2 = (words_in_sentence_prefix ((i + 1 )) (l))) ”
+  &&  emp
+).
+
+Definition p143_words_in_sentence_entail_wit_3_split_goal_1 := 
+forall (len: Z) (l: (@list Z)) (out_l_2: (@list Z)) (out_len: Z) (i: Z) (PreH1 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) = 32)) (PreH2 : (i < len)) (PreH3 : (1 <= len)) (PreH4 : (len <= 100)) (PreH5 : ((Zlength (l)) = len)) (PreH6 : (problem_143_pre l )) (PreH7 : (ascii_range l )) (PreH8 : (0 <= i)) (PreH9 : (i <= len)) (PreH10 : (scan_ready l len i )) (PreH11 : (0 <= out_len)) (PreH12 : (out_len <= (i + 1 ))) (PreH13 : ((Zlength (out_l_2)) = out_len)) (PreH14 : (out_l_2 = (words_in_sentence_prefix (i) (l)))) ,
+  ((Zlength ((words_in_sentence_prefix ((i + 1 )) (l)))) = out_len)
+.
+
+Definition p143_words_in_sentence_entail_wit_3_split_goal_2 := 
+forall (len: Z) (l: (@list Z)) (out_l_2: (@list Z)) (out_len: Z) (i: Z) (PreH1 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) = 32)) (PreH2 : (i < len)) (PreH3 : (1 <= len)) (PreH4 : (len <= 100)) (PreH5 : ((Zlength (l)) = len)) (PreH6 : (problem_143_pre l )) (PreH7 : (ascii_range l )) (PreH8 : (0 <= i)) (PreH9 : (i <= len)) (PreH10 : (scan_ready l len i )) (PreH11 : (0 <= out_len)) (PreH12 : (out_len <= (i + 1 ))) (PreH13 : ((Zlength (out_l_2)) = out_len)) (PreH14 : (out_l_2 = (words_in_sentence_prefix (i) (l)))) ,
+  (scan_ready l len (i + 1 ) )
+.
+
+Definition p143_words_in_sentence_entail_wit_3_split_goal_3 := 
+forall (len: Z) (l: (@list Z)) (out_l_2: (@list Z)) (out_len: Z) (i: Z) (PreH1 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) = 32)) (PreH2 : (i < len)) (PreH3 : (1 <= len)) (PreH4 : (len <= 100)) (PreH5 : ((Zlength (l)) = len)) (PreH6 : (problem_143_pre l )) (PreH7 : (ascii_range l )) (PreH8 : (0 <= i)) (PreH9 : (i <= len)) (PreH10 : (scan_ready l len i )) (PreH11 : (0 <= out_len)) (PreH12 : (out_len <= (i + 1 ))) (PreH13 : ((Zlength (out_l_2)) = out_len)) (PreH14 : (out_l_2 = (words_in_sentence_prefix (i) (l)))) ,
+  (out_l_2 = (words_in_sentence_prefix ((i + 1 )) (l)))
 .
 
 Definition p143_words_in_sentence_entail_wit_4 := 
-forall (sentence_pre: Z) (len: Z) (l: (@list Z)) (out: Z) (out_l_2: (@list Z)) (out_len: Z) (i: Z) ,
-  “ (i < len) ” 
-  &&  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) <> 32) ” 
-  &&  “ (i < len) ” 
-  &&  “ (1 <= len) ” 
-  &&  “ (len <= 100) ” 
-  &&  “ ((Zlength (l)) = len) ” 
-  &&  “ (problem_143_pre l ) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ (0 <= i) ” 
-  &&  “ (i <= len) ” 
-  &&  “ (scan_ready l len i ) ” 
-  &&  “ (0 <= out_len) ” 
-  &&  “ (out_len <= (i + 1 )) ” 
-  &&  “ ((Zlength (out_l_2)) = out_len) ” 
-  &&  “ (out_l_2 = (words_in_sentence_prefix (i) (l))) ”
-  &&  (CharArray.full sentence_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
+(
+forall (sentence_pre: Z) (len: Z) (l: (@list Z)) (out: Z) (out_l_2: (@list Z)) (out_len: Z) (i: Z) (PreH1 : (i < len)) (PreH2 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <> 32)) (PreH3 : (i < len)) (PreH4 : (1 <= len)) (PreH5 : (len <= 100)) (PreH6 : ((Zlength (l)) = len)) (PreH7 : (problem_143_pre l )) (PreH8 : (ascii_range l )) (PreH9 : (0 <= i)) (PreH10 : (i <= len)) (PreH11 : (scan_ready l len i )) (PreH12 : (0 <= out_len)) (PreH13 : (out_len <= (i + 1 ))) (PreH14 : ((Zlength (out_l_2)) = out_len)) (PreH15 : (out_l_2 = (words_in_sentence_prefix (i) (l)))) ,
+  (CharArray.full sentence_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
   **  (CharArray.full out out_len out_l_2 )
   **  (CharArray.undef_seg out out_len (len + 2 ) )
 |--
@@ -1589,30 +1020,39 @@ forall (sentence_pre: Z) (len: Z) (l: (@list Z)) (out: Z) (out_l_2: (@list Z)) (
   &&  “ (out_len <= (i + 1 )) ” 
   &&  “ ((Zlength (out_l)) = out_len) ” 
   &&  “ (out_l = (words_in_sentence_prefix (i) (l))) ”
-  &&  (CharArray.full sentence_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
+  &&  (CharArray.full sentence_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
   **  (CharArray.full out out_len out_l )
   **  (CharArray.undef_seg out out_len (len + 2 ) )
+) \/
+(
+forall (len: Z) (l: (@list Z)) (out_l_2: (@list Z)) (out_len: Z) (i: Z) (PreH1 : (i < len)) (PreH2 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <> 32)) (PreH3 : (i < len)) (PreH4 : (1 <= len)) (PreH5 : (len <= 100)) (PreH6 : ((Zlength (l)) = len)) (PreH7 : (problem_143_pre l )) (PreH8 : (ascii_range l )) (PreH9 : (0 <= i)) (PreH10 : (i <= len)) (PreH11 : (scan_ready l len i )) (PreH12 : (0 <= out_len)) (PreH13 : (out_len <= (i + 1 ))) (PreH14 : ((Zlength (out_l_2)) = out_len)) (PreH15 : (out_l_2 = (words_in_sentence_prefix (i) (l)))) ,
+  TT && emp 
+|--
+  “ ((Zlength (out_l_2)) = out_len) ” 
+  &&  “ (word_chars l i i ) ” 
+  &&  “ (word_start l i ) ”
+  &&  emp
+).
+
+Definition p143_words_in_sentence_entail_wit_4_split_goal_1 := 
+forall (len: Z) (l: (@list Z)) (out_l_2: (@list Z)) (out_len: Z) (i: Z) (PreH1 : (i < len)) (PreH2 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <> 32)) (PreH3 : (i < len)) (PreH4 : (1 <= len)) (PreH5 : (len <= 100)) (PreH6 : ((Zlength (l)) = len)) (PreH7 : (problem_143_pre l )) (PreH8 : (ascii_range l )) (PreH9 : (0 <= i)) (PreH10 : (i <= len)) (PreH11 : (scan_ready l len i )) (PreH12 : (0 <= out_len)) (PreH13 : (out_len <= (i + 1 ))) (PreH14 : ((Zlength (out_l_2)) = out_len)) (PreH15 : (out_l_2 = (words_in_sentence_prefix (i) (l)))) ,
+  ((Zlength (out_l_2)) = out_len)
+.
+
+Definition p143_words_in_sentence_entail_wit_4_split_goal_2 := 
+forall (len: Z) (l: (@list Z)) (out_l_2: (@list Z)) (out_len: Z) (i: Z) (PreH1 : (i < len)) (PreH2 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <> 32)) (PreH3 : (i < len)) (PreH4 : (1 <= len)) (PreH5 : (len <= 100)) (PreH6 : ((Zlength (l)) = len)) (PreH7 : (problem_143_pre l )) (PreH8 : (ascii_range l )) (PreH9 : (0 <= i)) (PreH10 : (i <= len)) (PreH11 : (scan_ready l len i )) (PreH12 : (0 <= out_len)) (PreH13 : (out_len <= (i + 1 ))) (PreH14 : ((Zlength (out_l_2)) = out_len)) (PreH15 : (out_l_2 = (words_in_sentence_prefix (i) (l)))) ,
+  (word_chars l i i )
+.
+
+Definition p143_words_in_sentence_entail_wit_4_split_goal_3 := 
+forall (len: Z) (l: (@list Z)) (out_l_2: (@list Z)) (out_len: Z) (i: Z) (PreH1 : (i < len)) (PreH2 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <> 32)) (PreH3 : (i < len)) (PreH4 : (1 <= len)) (PreH5 : (len <= 100)) (PreH6 : ((Zlength (l)) = len)) (PreH7 : (problem_143_pre l )) (PreH8 : (ascii_range l )) (PreH9 : (0 <= i)) (PreH10 : (i <= len)) (PreH11 : (scan_ready l len i )) (PreH12 : (0 <= out_len)) (PreH13 : (out_len <= (i + 1 ))) (PreH14 : ((Zlength (out_l_2)) = out_len)) (PreH15 : (out_l_2 = (words_in_sentence_prefix (i) (l)))) ,
+  (word_start l i )
 .
 
 Definition p143_words_in_sentence_entail_wit_5 := 
-forall (sentence_pre: Z) (len: Z) (l: (@list Z)) (out: Z) (out_l_2: (@list Z)) (out_len: Z) (i: Z) (start: Z) ,
-  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) <> 32) ” 
-  &&  “ (i < len) ” 
-  &&  “ (1 <= len) ” 
-  &&  “ (len <= 100) ” 
-  &&  “ ((Zlength (l)) = len) ” 
-  &&  “ (problem_143_pre l ) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ (0 <= start) ” 
-  &&  “ (start <= i) ” 
-  &&  “ (i <= len) ” 
-  &&  “ (word_start l start ) ” 
-  &&  “ (word_chars l start i ) ” 
-  &&  “ (0 <= out_len) ” 
-  &&  “ (out_len <= (start + 1 )) ” 
-  &&  “ ((Zlength (out_l_2)) = out_len) ” 
-  &&  “ (out_l_2 = (words_in_sentence_prefix (start) (l))) ”
-  &&  (CharArray.full sentence_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
+(
+forall (sentence_pre: Z) (len: Z) (l: (@list Z)) (out: Z) (out_l_2: (@list Z)) (out_len: Z) (i: Z) (start: Z) (PreH1 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <> 32)) (PreH2 : (i < len)) (PreH3 : (1 <= len)) (PreH4 : (len <= 100)) (PreH5 : ((Zlength (l)) = len)) (PreH6 : (problem_143_pre l )) (PreH7 : (ascii_range l )) (PreH8 : (0 <= start)) (PreH9 : (start <= i)) (PreH10 : (i <= len)) (PreH11 : (word_start l start )) (PreH12 : (word_chars l start i )) (PreH13 : (0 <= out_len)) (PreH14 : (out_len <= (start + 1 ))) (PreH15 : ((Zlength (out_l_2)) = out_len)) (PreH16 : (out_l_2 = (words_in_sentence_prefix (start) (l)))) ,
+  (CharArray.full sentence_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
   **  (CharArray.full out out_len out_l_2 )
   **  (CharArray.undef_seg out out_len (len + 2 ) )
 |--
@@ -1631,35 +1071,35 @@ forall (sentence_pre: Z) (len: Z) (l: (@list Z)) (out: Z) (out_l_2: (@list Z)) (
   &&  “ (out_len <= (start + 1 )) ” 
   &&  “ ((Zlength (out_l)) = out_len) ” 
   &&  “ (out_l = (words_in_sentence_prefix (start) (l))) ”
-  &&  (CharArray.full sentence_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
+  &&  (CharArray.full sentence_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
   **  (CharArray.full out out_len out_l )
   **  (CharArray.undef_seg out out_len (len + 2 ) )
+) \/
+(
+forall (len: Z) (l: (@list Z)) (out_l_2: (@list Z)) (out_len: Z) (i: Z) (start: Z) (PreH1 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <> 32)) (PreH2 : (i < len)) (PreH3 : (1 <= len)) (PreH4 : (len <= 100)) (PreH5 : ((Zlength (l)) = len)) (PreH6 : (problem_143_pre l )) (PreH7 : (ascii_range l )) (PreH8 : (0 <= start)) (PreH9 : (start <= i)) (PreH10 : (i <= len)) (PreH11 : (word_start l start )) (PreH12 : (word_chars l start i )) (PreH13 : (0 <= out_len)) (PreH14 : (out_len <= (start + 1 ))) (PreH15 : ((Zlength (out_l_2)) = out_len)) (PreH16 : (out_l_2 = (words_in_sentence_prefix (start) (l)))) ,
+  TT && emp 
+|--
+  “ ((Zlength (out_l_2)) = out_len) ” 
+  &&  “ (word_chars l start (i + 1 ) ) ”
+  &&  emp
+).
+
+Definition p143_words_in_sentence_entail_wit_5_split_goal_1 := 
+forall (len: Z) (l: (@list Z)) (out_l_2: (@list Z)) (out_len: Z) (i: Z) (start: Z) (PreH1 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <> 32)) (PreH2 : (i < len)) (PreH3 : (1 <= len)) (PreH4 : (len <= 100)) (PreH5 : ((Zlength (l)) = len)) (PreH6 : (problem_143_pre l )) (PreH7 : (ascii_range l )) (PreH8 : (0 <= start)) (PreH9 : (start <= i)) (PreH10 : (i <= len)) (PreH11 : (word_start l start )) (PreH12 : (word_chars l start i )) (PreH13 : (0 <= out_len)) (PreH14 : (out_len <= (start + 1 ))) (PreH15 : ((Zlength (out_l_2)) = out_len)) (PreH16 : (out_l_2 = (words_in_sentence_prefix (start) (l)))) ,
+  ((Zlength (out_l_2)) = out_len)
+.
+
+Definition p143_words_in_sentence_entail_wit_5_split_goal_2 := 
+forall (len: Z) (l: (@list Z)) (out_l_2: (@list Z)) (out_len: Z) (i: Z) (start: Z) (PreH1 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <> 32)) (PreH2 : (i < len)) (PreH3 : (1 <= len)) (PreH4 : (len <= 100)) (PreH5 : ((Zlength (l)) = len)) (PreH6 : (problem_143_pre l )) (PreH7 : (ascii_range l )) (PreH8 : (0 <= start)) (PreH9 : (start <= i)) (PreH10 : (i <= len)) (PreH11 : (word_start l start )) (PreH12 : (word_chars l start i )) (PreH13 : (0 <= out_len)) (PreH14 : (out_len <= (start + 1 ))) (PreH15 : ((Zlength (out_l_2)) = out_len)) (PreH16 : (out_l_2 = (words_in_sentence_prefix (start) (l)))) ,
+  (word_chars l start (i + 1 ) )
 .
 
 Definition p143_words_in_sentence_entail_wit_6_1 := 
-forall (sentence_pre: Z) (len: Z) (l: (@list Z)) (out: Z) (out_l_2: (@list Z)) (out_len: Z) (i: Z) (start: Z) (retval: Z) ,
-  “ (out_len > 0) ” 
-  &&  “ (retval = 1) ” 
-  &&  “ (retval = (prime_len_flag ((i - start )))) ” 
-  &&  “ (0 <= (len + 1 )) ” 
-  &&  “ (i >= len) ” 
-  &&  “ (1 <= len) ” 
-  &&  “ (len <= 100) ” 
-  &&  “ ((Zlength (l)) = len) ” 
-  &&  “ (problem_143_pre l ) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ (0 <= start) ” 
-  &&  “ (start <= i) ” 
-  &&  “ (i <= len) ” 
-  &&  “ (word_start l start ) ” 
-  &&  “ (word_chars l start i ) ” 
-  &&  “ (0 <= out_len) ” 
-  &&  “ (out_len <= (start + 1 )) ” 
-  &&  “ ((Zlength (out_l_2)) = out_len) ” 
-  &&  “ (out_l_2 = (words_in_sentence_prefix (start) (l))) ”
-  &&  (CharArray.full out (out_len + 1 ) (app (out_l_2) ((cons (32) (nil)))) )
+(
+forall (sentence_pre: Z) (len: Z) (l: (@list Z)) (out: Z) (out_l_2: (@list Z)) (out_len: Z) (i: Z) (start: Z) (retval: Z) (PreH1 : (out_len > 0)) (PreH2 : (retval = 1)) (PreH3 : (retval = (prime_len_flag ((i - start ))))) (PreH4 : (0 <= (len + 1 ))) (PreH5 : (i >= len)) (PreH6 : (1 <= len)) (PreH7 : (len <= 100)) (PreH8 : ((Zlength (l)) = len)) (PreH9 : (problem_143_pre l )) (PreH10 : (ascii_range l )) (PreH11 : (0 <= start)) (PreH12 : (start <= i)) (PreH13 : (i <= len)) (PreH14 : (word_start l start )) (PreH15 : (word_chars l start i )) (PreH16 : (0 <= out_len)) (PreH17 : (out_len <= (start + 1 ))) (PreH18 : ((Zlength (out_l_2)) = out_len)) (PreH19 : (out_l_2 = (words_in_sentence_prefix (start) (l)))) ,
+  (CharArray.full out (out_len + 1 ) (app (out_l_2) ((cons (32) ((@nil Z))))) )
   **  (CharArray.undef_seg out (out_len + 1 ) (len + 2 ) )
-  **  (CharArray.full sentence_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
+  **  (CharArray.full sentence_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
 |--
   EX (out_l: (@list Z)) ,
   “ (1 <= len) ” 
@@ -1682,36 +1122,41 @@ forall (sentence_pre: Z) (len: Z) (l: (@list Z)) (out: Z) (out_l_2: (@list Z)) (
   &&  “ ((((out_len + 1 ) + (i - start ) ) - 0 ) <= (len + 2 )) ” 
   &&  “ ((Zlength (out_l)) = (out_len + 1 )) ” 
   &&  “ (out_l = (word_copy_prefix (start) (0) (l))) ”
-  &&  (CharArray.full sentence_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
+  &&  (CharArray.full sentence_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
   **  (CharArray.full out (out_len + 1 ) out_l )
   **  (CharArray.undef_seg out (out_len + 1 ) (len + 2 ) )
+) \/
+(
+forall (len: Z) (l: (@list Z)) (out_l_2: (@list Z)) (out_len: Z) (i: Z) (start: Z) (retval: Z) (PreH1 : (out_len > 0)) (PreH2 : (retval = 1)) (PreH3 : (retval = (prime_len_flag ((i - start ))))) (PreH4 : (0 <= (len + 1 ))) (PreH5 : (i >= len)) (PreH6 : (1 <= len)) (PreH7 : (len <= 100)) (PreH8 : ((Zlength (l)) = len)) (PreH9 : (problem_143_pre l )) (PreH10 : (ascii_range l )) (PreH11 : (0 <= start)) (PreH12 : (start <= i)) (PreH13 : (i <= len)) (PreH14 : (word_start l start )) (PreH15 : (word_chars l start i )) (PreH16 : (0 <= out_len)) (PreH17 : (out_len <= (start + 1 ))) (PreH18 : ((Zlength (out_l_2)) = out_len)) (PreH19 : (out_l_2 = (words_in_sentence_prefix (start) (l)))) ,
+  TT && emp 
+|--
+  “ ((Zlength ((word_copy_prefix (start) (0) (l)))) = (out_len + 1 )) ” 
+  &&  “ (scan_ready l len i ) ” 
+  &&  “ ((app (out_l_2) ((cons (32) ((@nil Z))))) = (word_copy_prefix (start) (0) (l))) ”
+  &&  emp
+).
+
+Definition p143_words_in_sentence_entail_wit_6_1_split_goal_1 := 
+forall (len: Z) (l: (@list Z)) (out_l_2: (@list Z)) (out_len: Z) (i: Z) (start: Z) (retval: Z) (PreH1 : (out_len > 0)) (PreH2 : (retval = 1)) (PreH3 : (retval = (prime_len_flag ((i - start ))))) (PreH4 : (0 <= (len + 1 ))) (PreH5 : (i >= len)) (PreH6 : (1 <= len)) (PreH7 : (len <= 100)) (PreH8 : ((Zlength (l)) = len)) (PreH9 : (problem_143_pre l )) (PreH10 : (ascii_range l )) (PreH11 : (0 <= start)) (PreH12 : (start <= i)) (PreH13 : (i <= len)) (PreH14 : (word_start l start )) (PreH15 : (word_chars l start i )) (PreH16 : (0 <= out_len)) (PreH17 : (out_len <= (start + 1 ))) (PreH18 : ((Zlength (out_l_2)) = out_len)) (PreH19 : (out_l_2 = (words_in_sentence_prefix (start) (l)))) ,
+  ((Zlength ((word_copy_prefix (start) (0) (l)))) = (out_len + 1 ))
+.
+
+Definition p143_words_in_sentence_entail_wit_6_1_split_goal_2 := 
+forall (len: Z) (l: (@list Z)) (out_l_2: (@list Z)) (out_len: Z) (i: Z) (start: Z) (retval: Z) (PreH1 : (out_len > 0)) (PreH2 : (retval = 1)) (PreH3 : (retval = (prime_len_flag ((i - start ))))) (PreH4 : (0 <= (len + 1 ))) (PreH5 : (i >= len)) (PreH6 : (1 <= len)) (PreH7 : (len <= 100)) (PreH8 : ((Zlength (l)) = len)) (PreH9 : (problem_143_pre l )) (PreH10 : (ascii_range l )) (PreH11 : (0 <= start)) (PreH12 : (start <= i)) (PreH13 : (i <= len)) (PreH14 : (word_start l start )) (PreH15 : (word_chars l start i )) (PreH16 : (0 <= out_len)) (PreH17 : (out_len <= (start + 1 ))) (PreH18 : ((Zlength (out_l_2)) = out_len)) (PreH19 : (out_l_2 = (words_in_sentence_prefix (start) (l)))) ,
+  (scan_ready l len i )
+.
+
+Definition p143_words_in_sentence_entail_wit_6_1_split_goal_3 := 
+forall (len: Z) (l: (@list Z)) (out_l_2: (@list Z)) (out_len: Z) (i: Z) (start: Z) (retval: Z) (PreH1 : (out_len > 0)) (PreH2 : (retval = 1)) (PreH3 : (retval = (prime_len_flag ((i - start ))))) (PreH4 : (0 <= (len + 1 ))) (PreH5 : (i >= len)) (PreH6 : (1 <= len)) (PreH7 : (len <= 100)) (PreH8 : ((Zlength (l)) = len)) (PreH9 : (problem_143_pre l )) (PreH10 : (ascii_range l )) (PreH11 : (0 <= start)) (PreH12 : (start <= i)) (PreH13 : (i <= len)) (PreH14 : (word_start l start )) (PreH15 : (word_chars l start i )) (PreH16 : (0 <= out_len)) (PreH17 : (out_len <= (start + 1 ))) (PreH18 : ((Zlength (out_l_2)) = out_len)) (PreH19 : (out_l_2 = (words_in_sentence_prefix (start) (l)))) ,
+  ((app (out_l_2) ((cons (32) ((@nil Z))))) = (word_copy_prefix (start) (0) (l)))
 .
 
 Definition p143_words_in_sentence_entail_wit_6_2 := 
-forall (sentence_pre: Z) (len: Z) (l: (@list Z)) (out: Z) (out_l_2: (@list Z)) (out_len: Z) (i: Z) (start: Z) (retval: Z) ,
-  “ (out_len > 0) ” 
-  &&  “ (retval = 1) ” 
-  &&  “ (retval = (prime_len_flag ((i - start )))) ” 
-  &&  “ (0 <= (len + 1 )) ” 
-  &&  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) = 32) ” 
-  &&  “ (i < len) ” 
-  &&  “ (1 <= len) ” 
-  &&  “ (len <= 100) ” 
-  &&  “ ((Zlength (l)) = len) ” 
-  &&  “ (problem_143_pre l ) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ (0 <= start) ” 
-  &&  “ (start <= i) ” 
-  &&  “ (i <= len) ” 
-  &&  “ (word_start l start ) ” 
-  &&  “ (word_chars l start i ) ” 
-  &&  “ (0 <= out_len) ” 
-  &&  “ (out_len <= (start + 1 )) ” 
-  &&  “ ((Zlength (out_l_2)) = out_len) ” 
-  &&  “ (out_l_2 = (words_in_sentence_prefix (start) (l))) ”
-  &&  (CharArray.full out (out_len + 1 ) (app (out_l_2) ((cons (32) (nil)))) )
+(
+forall (sentence_pre: Z) (len: Z) (l: (@list Z)) (out: Z) (out_l_2: (@list Z)) (out_len: Z) (i: Z) (start: Z) (retval: Z) (PreH1 : (out_len > 0)) (PreH2 : (retval = 1)) (PreH3 : (retval = (prime_len_flag ((i - start ))))) (PreH4 : (0 <= (len + 1 ))) (PreH5 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) = 32)) (PreH6 : (i < len)) (PreH7 : (1 <= len)) (PreH8 : (len <= 100)) (PreH9 : ((Zlength (l)) = len)) (PreH10 : (problem_143_pre l )) (PreH11 : (ascii_range l )) (PreH12 : (0 <= start)) (PreH13 : (start <= i)) (PreH14 : (i <= len)) (PreH15 : (word_start l start )) (PreH16 : (word_chars l start i )) (PreH17 : (0 <= out_len)) (PreH18 : (out_len <= (start + 1 ))) (PreH19 : ((Zlength (out_l_2)) = out_len)) (PreH20 : (out_l_2 = (words_in_sentence_prefix (start) (l)))) ,
+  (CharArray.full out (out_len + 1 ) (app (out_l_2) ((cons (32) ((@nil Z))))) )
   **  (CharArray.undef_seg out (out_len + 1 ) (len + 2 ) )
-  **  (CharArray.full sentence_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
+  **  (CharArray.full sentence_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
 |--
   EX (out_l: (@list Z)) ,
   “ (1 <= len) ” 
@@ -1734,33 +1179,39 @@ forall (sentence_pre: Z) (len: Z) (l: (@list Z)) (out: Z) (out_l_2: (@list Z)) (
   &&  “ ((((out_len + 1 ) + (i - start ) ) - 0 ) <= (len + 2 )) ” 
   &&  “ ((Zlength (out_l)) = (out_len + 1 )) ” 
   &&  “ (out_l = (word_copy_prefix (start) (0) (l))) ”
-  &&  (CharArray.full sentence_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
+  &&  (CharArray.full sentence_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
   **  (CharArray.full out (out_len + 1 ) out_l )
   **  (CharArray.undef_seg out (out_len + 1 ) (len + 2 ) )
+) \/
+(
+forall (len: Z) (l: (@list Z)) (out_l_2: (@list Z)) (out_len: Z) (i: Z) (start: Z) (retval: Z) (PreH1 : (out_len > 0)) (PreH2 : (retval = 1)) (PreH3 : (retval = (prime_len_flag ((i - start ))))) (PreH4 : (0 <= (len + 1 ))) (PreH5 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) = 32)) (PreH6 : (i < len)) (PreH7 : (1 <= len)) (PreH8 : (len <= 100)) (PreH9 : ((Zlength (l)) = len)) (PreH10 : (problem_143_pre l )) (PreH11 : (ascii_range l )) (PreH12 : (0 <= start)) (PreH13 : (start <= i)) (PreH14 : (i <= len)) (PreH15 : (word_start l start )) (PreH16 : (word_chars l start i )) (PreH17 : (0 <= out_len)) (PreH18 : (out_len <= (start + 1 ))) (PreH19 : ((Zlength (out_l_2)) = out_len)) (PreH20 : (out_l_2 = (words_in_sentence_prefix (start) (l)))) ,
+  TT && emp 
+|--
+  “ ((Zlength ((word_copy_prefix (start) (0) (l)))) = (out_len + 1 )) ” 
+  &&  “ (scan_ready l len i ) ” 
+  &&  “ ((app (out_l_2) ((cons (32) ((@nil Z))))) = (word_copy_prefix (start) (0) (l))) ”
+  &&  emp
+).
+
+Definition p143_words_in_sentence_entail_wit_6_2_split_goal_1 := 
+forall (len: Z) (l: (@list Z)) (out_l_2: (@list Z)) (out_len: Z) (i: Z) (start: Z) (retval: Z) (PreH1 : (out_len > 0)) (PreH2 : (retval = 1)) (PreH3 : (retval = (prime_len_flag ((i - start ))))) (PreH4 : (0 <= (len + 1 ))) (PreH5 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) = 32)) (PreH6 : (i < len)) (PreH7 : (1 <= len)) (PreH8 : (len <= 100)) (PreH9 : ((Zlength (l)) = len)) (PreH10 : (problem_143_pre l )) (PreH11 : (ascii_range l )) (PreH12 : (0 <= start)) (PreH13 : (start <= i)) (PreH14 : (i <= len)) (PreH15 : (word_start l start )) (PreH16 : (word_chars l start i )) (PreH17 : (0 <= out_len)) (PreH18 : (out_len <= (start + 1 ))) (PreH19 : ((Zlength (out_l_2)) = out_len)) (PreH20 : (out_l_2 = (words_in_sentence_prefix (start) (l)))) ,
+  ((Zlength ((word_copy_prefix (start) (0) (l)))) = (out_len + 1 ))
+.
+
+Definition p143_words_in_sentence_entail_wit_6_2_split_goal_2 := 
+forall (len: Z) (l: (@list Z)) (out_l_2: (@list Z)) (out_len: Z) (i: Z) (start: Z) (retval: Z) (PreH1 : (out_len > 0)) (PreH2 : (retval = 1)) (PreH3 : (retval = (prime_len_flag ((i - start ))))) (PreH4 : (0 <= (len + 1 ))) (PreH5 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) = 32)) (PreH6 : (i < len)) (PreH7 : (1 <= len)) (PreH8 : (len <= 100)) (PreH9 : ((Zlength (l)) = len)) (PreH10 : (problem_143_pre l )) (PreH11 : (ascii_range l )) (PreH12 : (0 <= start)) (PreH13 : (start <= i)) (PreH14 : (i <= len)) (PreH15 : (word_start l start )) (PreH16 : (word_chars l start i )) (PreH17 : (0 <= out_len)) (PreH18 : (out_len <= (start + 1 ))) (PreH19 : ((Zlength (out_l_2)) = out_len)) (PreH20 : (out_l_2 = (words_in_sentence_prefix (start) (l)))) ,
+  (scan_ready l len i )
+.
+
+Definition p143_words_in_sentence_entail_wit_6_2_split_goal_3 := 
+forall (len: Z) (l: (@list Z)) (out_l_2: (@list Z)) (out_len: Z) (i: Z) (start: Z) (retval: Z) (PreH1 : (out_len > 0)) (PreH2 : (retval = 1)) (PreH3 : (retval = (prime_len_flag ((i - start ))))) (PreH4 : (0 <= (len + 1 ))) (PreH5 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) = 32)) (PreH6 : (i < len)) (PreH7 : (1 <= len)) (PreH8 : (len <= 100)) (PreH9 : ((Zlength (l)) = len)) (PreH10 : (problem_143_pre l )) (PreH11 : (ascii_range l )) (PreH12 : (0 <= start)) (PreH13 : (start <= i)) (PreH14 : (i <= len)) (PreH15 : (word_start l start )) (PreH16 : (word_chars l start i )) (PreH17 : (0 <= out_len)) (PreH18 : (out_len <= (start + 1 ))) (PreH19 : ((Zlength (out_l_2)) = out_len)) (PreH20 : (out_l_2 = (words_in_sentence_prefix (start) (l)))) ,
+  ((app (out_l_2) ((cons (32) ((@nil Z))))) = (word_copy_prefix (start) (0) (l)))
 .
 
 Definition p143_words_in_sentence_entail_wit_6_3 := 
-forall (sentence_pre: Z) (len: Z) (l: (@list Z)) (out: Z) (out_l_2: (@list Z)) (out_len: Z) (i: Z) (start: Z) (retval: Z) ,
-  “ (out_len <= 0) ” 
-  &&  “ (retval = 1) ” 
-  &&  “ (retval = (prime_len_flag ((i - start )))) ” 
-  &&  “ (0 <= (len + 1 )) ” 
-  &&  “ (i >= len) ” 
-  &&  “ (1 <= len) ” 
-  &&  “ (len <= 100) ” 
-  &&  “ ((Zlength (l)) = len) ” 
-  &&  “ (problem_143_pre l ) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ (0 <= start) ” 
-  &&  “ (start <= i) ” 
-  &&  “ (i <= len) ” 
-  &&  “ (word_start l start ) ” 
-  &&  “ (word_chars l start i ) ” 
-  &&  “ (0 <= out_len) ” 
-  &&  “ (out_len <= (start + 1 )) ” 
-  &&  “ ((Zlength (out_l_2)) = out_len) ” 
-  &&  “ (out_l_2 = (words_in_sentence_prefix (start) (l))) ”
-  &&  (CharArray.full sentence_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
+(
+forall (sentence_pre: Z) (len: Z) (l: (@list Z)) (out: Z) (out_l_2: (@list Z)) (out_len: Z) (i: Z) (start: Z) (retval: Z) (PreH1 : (out_len <= 0)) (PreH2 : (retval = 1)) (PreH3 : (retval = (prime_len_flag ((i - start ))))) (PreH4 : (0 <= (len + 1 ))) (PreH5 : (i >= len)) (PreH6 : (1 <= len)) (PreH7 : (len <= 100)) (PreH8 : ((Zlength (l)) = len)) (PreH9 : (problem_143_pre l )) (PreH10 : (ascii_range l )) (PreH11 : (0 <= start)) (PreH12 : (start <= i)) (PreH13 : (i <= len)) (PreH14 : (word_start l start )) (PreH15 : (word_chars l start i )) (PreH16 : (0 <= out_len)) (PreH17 : (out_len <= (start + 1 ))) (PreH18 : ((Zlength (out_l_2)) = out_len)) (PreH19 : (out_l_2 = (words_in_sentence_prefix (start) (l)))) ,
+  (CharArray.full sentence_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
   **  (CharArray.full out out_len out_l_2 )
   **  (CharArray.undef_seg out out_len (len + 2 ) )
 |--
@@ -1785,34 +1236,52 @@ forall (sentence_pre: Z) (len: Z) (l: (@list Z)) (out: Z) (out_l_2: (@list Z)) (
   &&  “ (((out_len + (i - start ) ) - 0 ) <= (len + 2 )) ” 
   &&  “ ((Zlength (out_l)) = out_len) ” 
   &&  “ (out_l = (word_copy_prefix (start) (0) (l))) ”
-  &&  (CharArray.full sentence_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
+  &&  (CharArray.full sentence_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
   **  (CharArray.full out out_len out_l )
   **  (CharArray.undef_seg out out_len (len + 2 ) )
+) \/
+(
+forall (len: Z) (l: (@list Z)) (out: Z) (out_l_2: (@list Z)) (out_len: Z) (i: Z) (start: Z) (retval: Z) (PreH1 : (out_len <= 0)) (PreH2 : (retval = 1)) (PreH3 : (retval = (prime_len_flag ((i - start ))))) (PreH4 : (0 <= (len + 1 ))) (PreH5 : (i >= len)) (PreH6 : (1 <= len)) (PreH7 : (len <= 100)) (PreH8 : ((Zlength (l)) = len)) (PreH9 : (problem_143_pre l )) (PreH10 : (ascii_range l )) (PreH11 : (0 <= start)) (PreH12 : (start <= i)) (PreH13 : (i <= len)) (PreH14 : (word_start l start )) (PreH15 : (word_chars l start i )) (PreH16 : (0 <= out_len)) (PreH17 : (out_len <= (start + 1 ))) (PreH18 : ((Zlength (out_l_2)) = out_len)) (PreH19 : (out_l_2 = (words_in_sentence_prefix (start) (l)))) ,
+  (CharArray.undef_seg out out_len (len + 2 ) )
+|--
+  “ ((Zlength ((word_copy_prefix (start) (0) (l)))) = out_len) ” 
+  &&  “ (scan_ready l len i ) ” 
+  &&  “ (out_l_2 = (word_copy_prefix (start) (0) (l))) ”
+  &&  (CharArray.undef_full out (len + 2 ) )
+).
+
+Definition p143_words_in_sentence_entail_wit_6_3_split_goal_1 := 
+forall (len: Z) (l: (@list Z)) (out: Z) (out_l_2: (@list Z)) (out_len: Z) (i: Z) (start: Z) (retval: Z) (PreH1 : (out_len <= 0)) (PreH2 : (retval = 1)) (PreH3 : (retval = (prime_len_flag ((i - start ))))) (PreH4 : (0 <= (len + 1 ))) (PreH5 : (i >= len)) (PreH6 : (1 <= len)) (PreH7 : (len <= 100)) (PreH8 : ((Zlength (l)) = len)) (PreH9 : (problem_143_pre l )) (PreH10 : (ascii_range l )) (PreH11 : (0 <= start)) (PreH12 : (start <= i)) (PreH13 : (i <= len)) (PreH14 : (word_start l start )) (PreH15 : (word_chars l start i )) (PreH16 : (0 <= out_len)) (PreH17 : (out_len <= (start + 1 ))) (PreH18 : ((Zlength (out_l_2)) = out_len)) (PreH19 : (out_l_2 = (words_in_sentence_prefix (start) (l)))) ,
+  (CharArray.undef_seg out out_len (len + 2 ) )
+|--
+  “ ((Zlength ((word_copy_prefix (start) (0) (l)))) = out_len) ”
+.
+
+Definition p143_words_in_sentence_entail_wit_6_3_split_goal_2 := 
+forall (len: Z) (l: (@list Z)) (out: Z) (out_l_2: (@list Z)) (out_len: Z) (i: Z) (start: Z) (retval: Z) (PreH1 : (out_len <= 0)) (PreH2 : (retval = 1)) (PreH3 : (retval = (prime_len_flag ((i - start ))))) (PreH4 : (0 <= (len + 1 ))) (PreH5 : (i >= len)) (PreH6 : (1 <= len)) (PreH7 : (len <= 100)) (PreH8 : ((Zlength (l)) = len)) (PreH9 : (problem_143_pre l )) (PreH10 : (ascii_range l )) (PreH11 : (0 <= start)) (PreH12 : (start <= i)) (PreH13 : (i <= len)) (PreH14 : (word_start l start )) (PreH15 : (word_chars l start i )) (PreH16 : (0 <= out_len)) (PreH17 : (out_len <= (start + 1 ))) (PreH18 : ((Zlength (out_l_2)) = out_len)) (PreH19 : (out_l_2 = (words_in_sentence_prefix (start) (l)))) ,
+  (CharArray.undef_seg out out_len (len + 2 ) )
+|--
+  “ (scan_ready l len i ) ”
+.
+
+Definition p143_words_in_sentence_entail_wit_6_3_split_goal_3 := 
+forall (len: Z) (l: (@list Z)) (out: Z) (out_l_2: (@list Z)) (out_len: Z) (i: Z) (start: Z) (retval: Z) (PreH1 : (out_len <= 0)) (PreH2 : (retval = 1)) (PreH3 : (retval = (prime_len_flag ((i - start ))))) (PreH4 : (0 <= (len + 1 ))) (PreH5 : (i >= len)) (PreH6 : (1 <= len)) (PreH7 : (len <= 100)) (PreH8 : ((Zlength (l)) = len)) (PreH9 : (problem_143_pre l )) (PreH10 : (ascii_range l )) (PreH11 : (0 <= start)) (PreH12 : (start <= i)) (PreH13 : (i <= len)) (PreH14 : (word_start l start )) (PreH15 : (word_chars l start i )) (PreH16 : (0 <= out_len)) (PreH17 : (out_len <= (start + 1 ))) (PreH18 : ((Zlength (out_l_2)) = out_len)) (PreH19 : (out_l_2 = (words_in_sentence_prefix (start) (l)))) ,
+  (CharArray.undef_seg out out_len (len + 2 ) )
+|--
+  “ (out_l_2 = (word_copy_prefix (start) (0) (l))) ”
+.
+
+Definition p143_words_in_sentence_entail_wit_6_3_split_goal_spatial := 
+forall (len: Z) (l: (@list Z)) (out: Z) (out_l_2: (@list Z)) (out_len: Z) (i: Z) (start: Z) (retval: Z) (PreH1 : (out_len <= 0)) (PreH2 : (retval = 1)) (PreH3 : (retval = (prime_len_flag ((i - start ))))) (PreH4 : (0 <= (len + 1 ))) (PreH5 : (i >= len)) (PreH6 : (1 <= len)) (PreH7 : (len <= 100)) (PreH8 : ((Zlength (l)) = len)) (PreH9 : (problem_143_pre l )) (PreH10 : (ascii_range l )) (PreH11 : (0 <= start)) (PreH12 : (start <= i)) (PreH13 : (i <= len)) (PreH14 : (word_start l start )) (PreH15 : (word_chars l start i )) (PreH16 : (0 <= out_len)) (PreH17 : (out_len <= (start + 1 ))) (PreH18 : ((Zlength (out_l_2)) = out_len)) (PreH19 : (out_l_2 = (words_in_sentence_prefix (start) (l)))) ,
+  (CharArray.undef_seg out out_len (len + 2 ) )
+|--
+  (CharArray.undef_full out (len + 2 ) )
 .
 
 Definition p143_words_in_sentence_entail_wit_6_4 := 
-forall (sentence_pre: Z) (len: Z) (l: (@list Z)) (out: Z) (out_l_2: (@list Z)) (out_len: Z) (i: Z) (start: Z) (retval: Z) ,
-  “ (out_len <= 0) ” 
-  &&  “ (retval = 1) ” 
-  &&  “ (retval = (prime_len_flag ((i - start )))) ” 
-  &&  “ (0 <= (len + 1 )) ” 
-  &&  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) = 32) ” 
-  &&  “ (i < len) ” 
-  &&  “ (1 <= len) ” 
-  &&  “ (len <= 100) ” 
-  &&  “ ((Zlength (l)) = len) ” 
-  &&  “ (problem_143_pre l ) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ (0 <= start) ” 
-  &&  “ (start <= i) ” 
-  &&  “ (i <= len) ” 
-  &&  “ (word_start l start ) ” 
-  &&  “ (word_chars l start i ) ” 
-  &&  “ (0 <= out_len) ” 
-  &&  “ (out_len <= (start + 1 )) ” 
-  &&  “ ((Zlength (out_l_2)) = out_len) ” 
-  &&  “ (out_l_2 = (words_in_sentence_prefix (start) (l))) ”
-  &&  (CharArray.full sentence_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
+(
+forall (sentence_pre: Z) (len: Z) (l: (@list Z)) (out: Z) (out_l_2: (@list Z)) (out_len: Z) (i: Z) (start: Z) (retval: Z) (PreH1 : (out_len <= 0)) (PreH2 : (retval = 1)) (PreH3 : (retval = (prime_len_flag ((i - start ))))) (PreH4 : (0 <= (len + 1 ))) (PreH5 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) = 32)) (PreH6 : (i < len)) (PreH7 : (1 <= len)) (PreH8 : (len <= 100)) (PreH9 : ((Zlength (l)) = len)) (PreH10 : (problem_143_pre l )) (PreH11 : (ascii_range l )) (PreH12 : (0 <= start)) (PreH13 : (start <= i)) (PreH14 : (i <= len)) (PreH15 : (word_start l start )) (PreH16 : (word_chars l start i )) (PreH17 : (0 <= out_len)) (PreH18 : (out_len <= (start + 1 ))) (PreH19 : ((Zlength (out_l_2)) = out_len)) (PreH20 : (out_l_2 = (words_in_sentence_prefix (start) (l)))) ,
+  (CharArray.full sentence_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
   **  (CharArray.full out out_len out_l_2 )
   **  (CharArray.undef_seg out out_len (len + 2 ) )
 |--
@@ -1837,38 +1306,54 @@ forall (sentence_pre: Z) (len: Z) (l: (@list Z)) (out: Z) (out_l_2: (@list Z)) (
   &&  “ (((out_len + (i - start ) ) - 0 ) <= (len + 2 )) ” 
   &&  “ ((Zlength (out_l)) = out_len) ” 
   &&  “ (out_l = (word_copy_prefix (start) (0) (l))) ”
-  &&  (CharArray.full sentence_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
+  &&  (CharArray.full sentence_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
   **  (CharArray.full out out_len out_l )
   **  (CharArray.undef_seg out out_len (len + 2 ) )
+) \/
+(
+forall (len: Z) (l: (@list Z)) (out: Z) (out_l_2: (@list Z)) (out_len: Z) (i: Z) (start: Z) (retval: Z) (PreH1 : (out_len <= 0)) (PreH2 : (retval = 1)) (PreH3 : (retval = (prime_len_flag ((i - start ))))) (PreH4 : (0 <= (len + 1 ))) (PreH5 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) = 32)) (PreH6 : (i < len)) (PreH7 : (1 <= len)) (PreH8 : (len <= 100)) (PreH9 : ((Zlength (l)) = len)) (PreH10 : (problem_143_pre l )) (PreH11 : (ascii_range l )) (PreH12 : (0 <= start)) (PreH13 : (start <= i)) (PreH14 : (i <= len)) (PreH15 : (word_start l start )) (PreH16 : (word_chars l start i )) (PreH17 : (0 <= out_len)) (PreH18 : (out_len <= (start + 1 ))) (PreH19 : ((Zlength (out_l_2)) = out_len)) (PreH20 : (out_l_2 = (words_in_sentence_prefix (start) (l)))) ,
+  (CharArray.undef_seg out out_len (len + 2 ) )
+|--
+  “ ((Zlength ((word_copy_prefix (start) (0) (l)))) = out_len) ” 
+  &&  “ (scan_ready l len i ) ” 
+  &&  “ (out_l_2 = (word_copy_prefix (start) (0) (l))) ”
+  &&  (CharArray.undef_full out (len + 2 ) )
+).
+
+Definition p143_words_in_sentence_entail_wit_6_4_split_goal_1 := 
+forall (len: Z) (l: (@list Z)) (out: Z) (out_l_2: (@list Z)) (out_len: Z) (i: Z) (start: Z) (retval: Z) (PreH1 : (out_len <= 0)) (PreH2 : (retval = 1)) (PreH3 : (retval = (prime_len_flag ((i - start ))))) (PreH4 : (0 <= (len + 1 ))) (PreH5 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) = 32)) (PreH6 : (i < len)) (PreH7 : (1 <= len)) (PreH8 : (len <= 100)) (PreH9 : ((Zlength (l)) = len)) (PreH10 : (problem_143_pre l )) (PreH11 : (ascii_range l )) (PreH12 : (0 <= start)) (PreH13 : (start <= i)) (PreH14 : (i <= len)) (PreH15 : (word_start l start )) (PreH16 : (word_chars l start i )) (PreH17 : (0 <= out_len)) (PreH18 : (out_len <= (start + 1 ))) (PreH19 : ((Zlength (out_l_2)) = out_len)) (PreH20 : (out_l_2 = (words_in_sentence_prefix (start) (l)))) ,
+  (CharArray.undef_seg out out_len (len + 2 ) )
+|--
+  “ ((Zlength ((word_copy_prefix (start) (0) (l)))) = out_len) ”
+.
+
+Definition p143_words_in_sentence_entail_wit_6_4_split_goal_2 := 
+forall (len: Z) (l: (@list Z)) (out: Z) (out_l_2: (@list Z)) (out_len: Z) (i: Z) (start: Z) (retval: Z) (PreH1 : (out_len <= 0)) (PreH2 : (retval = 1)) (PreH3 : (retval = (prime_len_flag ((i - start ))))) (PreH4 : (0 <= (len + 1 ))) (PreH5 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) = 32)) (PreH6 : (i < len)) (PreH7 : (1 <= len)) (PreH8 : (len <= 100)) (PreH9 : ((Zlength (l)) = len)) (PreH10 : (problem_143_pre l )) (PreH11 : (ascii_range l )) (PreH12 : (0 <= start)) (PreH13 : (start <= i)) (PreH14 : (i <= len)) (PreH15 : (word_start l start )) (PreH16 : (word_chars l start i )) (PreH17 : (0 <= out_len)) (PreH18 : (out_len <= (start + 1 ))) (PreH19 : ((Zlength (out_l_2)) = out_len)) (PreH20 : (out_l_2 = (words_in_sentence_prefix (start) (l)))) ,
+  (CharArray.undef_seg out out_len (len + 2 ) )
+|--
+  “ (scan_ready l len i ) ”
+.
+
+Definition p143_words_in_sentence_entail_wit_6_4_split_goal_3 := 
+forall (len: Z) (l: (@list Z)) (out: Z) (out_l_2: (@list Z)) (out_len: Z) (i: Z) (start: Z) (retval: Z) (PreH1 : (out_len <= 0)) (PreH2 : (retval = 1)) (PreH3 : (retval = (prime_len_flag ((i - start ))))) (PreH4 : (0 <= (len + 1 ))) (PreH5 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) = 32)) (PreH6 : (i < len)) (PreH7 : (1 <= len)) (PreH8 : (len <= 100)) (PreH9 : ((Zlength (l)) = len)) (PreH10 : (problem_143_pre l )) (PreH11 : (ascii_range l )) (PreH12 : (0 <= start)) (PreH13 : (start <= i)) (PreH14 : (i <= len)) (PreH15 : (word_start l start )) (PreH16 : (word_chars l start i )) (PreH17 : (0 <= out_len)) (PreH18 : (out_len <= (start + 1 ))) (PreH19 : ((Zlength (out_l_2)) = out_len)) (PreH20 : (out_l_2 = (words_in_sentence_prefix (start) (l)))) ,
+  (CharArray.undef_seg out out_len (len + 2 ) )
+|--
+  “ (out_l_2 = (word_copy_prefix (start) (0) (l))) ”
+.
+
+Definition p143_words_in_sentence_entail_wit_6_4_split_goal_spatial := 
+forall (len: Z) (l: (@list Z)) (out: Z) (out_l_2: (@list Z)) (out_len: Z) (i: Z) (start: Z) (retval: Z) (PreH1 : (out_len <= 0)) (PreH2 : (retval = 1)) (PreH3 : (retval = (prime_len_flag ((i - start ))))) (PreH4 : (0 <= (len + 1 ))) (PreH5 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) = 32)) (PreH6 : (i < len)) (PreH7 : (1 <= len)) (PreH8 : (len <= 100)) (PreH9 : ((Zlength (l)) = len)) (PreH10 : (problem_143_pre l )) (PreH11 : (ascii_range l )) (PreH12 : (0 <= start)) (PreH13 : (start <= i)) (PreH14 : (i <= len)) (PreH15 : (word_start l start )) (PreH16 : (word_chars l start i )) (PreH17 : (0 <= out_len)) (PreH18 : (out_len <= (start + 1 ))) (PreH19 : ((Zlength (out_l_2)) = out_len)) (PreH20 : (out_l_2 = (words_in_sentence_prefix (start) (l)))) ,
+  (CharArray.undef_seg out out_len (len + 2 ) )
+|--
+  (CharArray.undef_full out (len + 2 ) )
 .
 
 Definition p143_words_in_sentence_entail_wit_7 := 
-forall (sentence_pre: Z) (len: Z) (l: (@list Z)) (out: Z) (out_l_2: (@list Z)) (out_len: Z) (k: Z) (prime: Z) (word_len: Z) (i: Z) (start: Z) ,
-  “ (0 <= (len + 1 )) ” 
-  &&  “ (k < word_len) ” 
-  &&  “ (1 <= len) ” 
-  &&  “ (len <= 100) ” 
-  &&  “ ((Zlength (l)) = len) ” 
-  &&  “ (problem_143_pre l ) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ (0 <= start) ” 
-  &&  “ (start <= i) ” 
-  &&  “ (i <= len) ” 
-  &&  “ (scan_ready l len i ) ” 
-  &&  “ (word_start l start ) ” 
-  &&  “ (word_chars l start i ) ” 
-  &&  “ (word_len = (i - start )) ” 
-  &&  “ (prime = 1) ” 
-  &&  “ (prime = (prime_len_flag (word_len))) ” 
-  &&  “ (0 <= k) ” 
-  &&  “ (k <= word_len) ” 
-  &&  “ (0 <= out_len) ” 
-  &&  “ (((out_len + word_len ) - k ) <= (len + 2 )) ” 
-  &&  “ ((Zlength (out_l_2)) = out_len) ” 
-  &&  “ (out_l_2 = (word_copy_prefix (start) (k) (l))) ”
-  &&  (CharArray.full out (out_len + 1 ) (app (out_l_2) ((cons ((Znth (start + k ) (app (l) ((cons (0) (nil)))) 0)) (nil)))) )
+(
+forall (sentence_pre: Z) (len: Z) (l: (@list Z)) (out: Z) (out_l_2: (@list Z)) (out_len: Z) (k: Z) (prime: Z) (word_len: Z) (i: Z) (start: Z) (PreH1 : (0 <= (len + 1 ))) (PreH2 : (k < word_len)) (PreH3 : (1 <= len)) (PreH4 : (len <= 100)) (PreH5 : ((Zlength (l)) = len)) (PreH6 : (problem_143_pre l )) (PreH7 : (ascii_range l )) (PreH8 : (0 <= start)) (PreH9 : (start <= i)) (PreH10 : (i <= len)) (PreH11 : (scan_ready l len i )) (PreH12 : (word_start l start )) (PreH13 : (word_chars l start i )) (PreH14 : (word_len = (i - start ))) (PreH15 : (prime = 1)) (PreH16 : (prime = (prime_len_flag (word_len)))) (PreH17 : (0 <= k)) (PreH18 : (k <= word_len)) (PreH19 : (0 <= out_len)) (PreH20 : (((out_len + word_len ) - k ) <= (len + 2 ))) (PreH21 : ((Zlength (out_l_2)) = out_len)) (PreH22 : (out_l_2 = (word_copy_prefix (start) (k) (l)))) ,
+  (CharArray.full out (out_len + 1 ) (app (out_l_2) ((cons ((Znth (start + k ) (app (l) ((cons (0) ((@nil Z))))) 0)) ((@nil Z))))) )
   **  (CharArray.undef_seg out (out_len + 1 ) (len + 2 ) )
-  **  (CharArray.full sentence_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
+  **  (CharArray.full sentence_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
 |--
   EX (out_l: (@list Z)) ,
   “ (1 <= len) ” 
@@ -1891,28 +1376,33 @@ forall (sentence_pre: Z) (len: Z) (l: (@list Z)) (out: Z) (out_l_2: (@list Z)) (
   &&  “ ((((out_len + 1 ) + word_len ) - (k + 1 ) ) <= (len + 2 )) ” 
   &&  “ ((Zlength (out_l)) = (out_len + 1 )) ” 
   &&  “ (out_l = (word_copy_prefix (start) ((k + 1 )) (l))) ”
-  &&  (CharArray.full sentence_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
+  &&  (CharArray.full sentence_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
   **  (CharArray.full out (out_len + 1 ) out_l )
   **  (CharArray.undef_seg out (out_len + 1 ) (len + 2 ) )
+) \/
+(
+forall (len: Z) (l: (@list Z)) (out_l_2: (@list Z)) (out_len: Z) (k: Z) (prime: Z) (word_len: Z) (i: Z) (start: Z) (PreH1 : (0 <= (len + 1 ))) (PreH2 : (k < word_len)) (PreH3 : (1 <= len)) (PreH4 : (len <= 100)) (PreH5 : ((Zlength (l)) = len)) (PreH6 : (problem_143_pre l )) (PreH7 : (ascii_range l )) (PreH8 : (0 <= start)) (PreH9 : (start <= i)) (PreH10 : (i <= len)) (PreH11 : (scan_ready l len i )) (PreH12 : (word_start l start )) (PreH13 : (word_chars l start i )) (PreH14 : (word_len = (i - start ))) (PreH15 : (prime = 1)) (PreH16 : (prime = (prime_len_flag (word_len)))) (PreH17 : (0 <= k)) (PreH18 : (k <= word_len)) (PreH19 : (0 <= out_len)) (PreH20 : (((out_len + word_len ) - k ) <= (len + 2 ))) (PreH21 : ((Zlength (out_l_2)) = out_len)) (PreH22 : (out_l_2 = (word_copy_prefix (start) (k) (l)))) ,
+  TT && emp 
+|--
+  “ ((Zlength ((word_copy_prefix (start) ((k + 1 )) (l)))) = (out_len + 1 )) ” 
+  &&  “ ((app (out_l_2) ((cons ((Znth (start + k ) (app (l) ((cons (0) ((@nil Z))))) 0)) ((@nil Z))))) = (word_copy_prefix (start) ((k + 1 )) (l))) ”
+  &&  emp
+).
+
+Definition p143_words_in_sentence_entail_wit_7_split_goal_1 := 
+forall (len: Z) (l: (@list Z)) (out_l_2: (@list Z)) (out_len: Z) (k: Z) (prime: Z) (word_len: Z) (i: Z) (start: Z) (PreH1 : (0 <= (len + 1 ))) (PreH2 : (k < word_len)) (PreH3 : (1 <= len)) (PreH4 : (len <= 100)) (PreH5 : ((Zlength (l)) = len)) (PreH6 : (problem_143_pre l )) (PreH7 : (ascii_range l )) (PreH8 : (0 <= start)) (PreH9 : (start <= i)) (PreH10 : (i <= len)) (PreH11 : (scan_ready l len i )) (PreH12 : (word_start l start )) (PreH13 : (word_chars l start i )) (PreH14 : (word_len = (i - start ))) (PreH15 : (prime = 1)) (PreH16 : (prime = (prime_len_flag (word_len)))) (PreH17 : (0 <= k)) (PreH18 : (k <= word_len)) (PreH19 : (0 <= out_len)) (PreH20 : (((out_len + word_len ) - k ) <= (len + 2 ))) (PreH21 : ((Zlength (out_l_2)) = out_len)) (PreH22 : (out_l_2 = (word_copy_prefix (start) (k) (l)))) ,
+  ((Zlength ((word_copy_prefix (start) ((k + 1 )) (l)))) = (out_len + 1 ))
+.
+
+Definition p143_words_in_sentence_entail_wit_7_split_goal_2 := 
+forall (len: Z) (l: (@list Z)) (out_l_2: (@list Z)) (out_len: Z) (k: Z) (prime: Z) (word_len: Z) (i: Z) (start: Z) (PreH1 : (0 <= (len + 1 ))) (PreH2 : (k < word_len)) (PreH3 : (1 <= len)) (PreH4 : (len <= 100)) (PreH5 : ((Zlength (l)) = len)) (PreH6 : (problem_143_pre l )) (PreH7 : (ascii_range l )) (PreH8 : (0 <= start)) (PreH9 : (start <= i)) (PreH10 : (i <= len)) (PreH11 : (scan_ready l len i )) (PreH12 : (word_start l start )) (PreH13 : (word_chars l start i )) (PreH14 : (word_len = (i - start ))) (PreH15 : (prime = 1)) (PreH16 : (prime = (prime_len_flag (word_len)))) (PreH17 : (0 <= k)) (PreH18 : (k <= word_len)) (PreH19 : (0 <= out_len)) (PreH20 : (((out_len + word_len ) - k ) <= (len + 2 ))) (PreH21 : ((Zlength (out_l_2)) = out_len)) (PreH22 : (out_l_2 = (word_copy_prefix (start) (k) (l)))) ,
+  ((app (out_l_2) ((cons ((Znth (start + k ) (app (l) ((cons (0) ((@nil Z))))) 0)) ((@nil Z))))) = (word_copy_prefix (start) ((k + 1 )) (l)))
 .
 
 Definition p143_words_in_sentence_entail_wit_8_1 := 
-forall (sentence_pre: Z) (len: Z) (l: (@list Z)) (out: Z) (out_l_2: (@list Z)) (out_len: Z) (i: Z) ,
-  “ (i >= len) ” 
-  &&  “ (i >= len) ” 
-  &&  “ (1 <= len) ” 
-  &&  “ (len <= 100) ” 
-  &&  “ ((Zlength (l)) = len) ” 
-  &&  “ (problem_143_pre l ) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ (0 <= i) ” 
-  &&  “ (i <= len) ” 
-  &&  “ (scan_ready l len i ) ” 
-  &&  “ (0 <= out_len) ” 
-  &&  “ (out_len <= (i + 1 )) ” 
-  &&  “ ((Zlength (out_l_2)) = out_len) ” 
-  &&  “ (out_l_2 = (words_in_sentence_prefix (i) (l))) ”
-  &&  (CharArray.full sentence_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
+(
+forall (sentence_pre: Z) (len: Z) (l: (@list Z)) (out: Z) (out_l_2: (@list Z)) (out_len: Z) (k: Z) (prime: Z) (word_len: Z) (i: Z) (start: Z) (PreH1 : (k >= word_len)) (PreH2 : (1 <= len)) (PreH3 : (len <= 100)) (PreH4 : ((Zlength (l)) = len)) (PreH5 : (problem_143_pre l )) (PreH6 : (ascii_range l )) (PreH7 : (0 <= start)) (PreH8 : (start <= i)) (PreH9 : (i <= len)) (PreH10 : (scan_ready l len i )) (PreH11 : (word_start l start )) (PreH12 : (word_chars l start i )) (PreH13 : (word_len = (i - start ))) (PreH14 : (prime = 1)) (PreH15 : (prime = (prime_len_flag (word_len)))) (PreH16 : (0 <= k)) (PreH17 : (k <= word_len)) (PreH18 : (0 <= out_len)) (PreH19 : (((out_len + word_len ) - k ) <= (len + 2 ))) (PreH20 : ((Zlength (out_l_2)) = out_len)) (PreH21 : (out_l_2 = (word_copy_prefix (start) (k) (l)))) ,
+  (CharArray.full sentence_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
   **  (CharArray.full out out_len out_l_2 )
   **  (CharArray.undef_seg out out_len (len + 2 ) )
 |--
@@ -1929,32 +1419,39 @@ forall (sentence_pre: Z) (len: Z) (l: (@list Z)) (out: Z) (out_l_2: (@list Z)) (
   &&  “ (out_len <= (i + 1 )) ” 
   &&  “ ((Zlength (out_l)) = out_len) ” 
   &&  “ (out_l = (words_in_sentence_prefix (i) (l))) ”
-  &&  (CharArray.full sentence_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
+  &&  (CharArray.full sentence_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
   **  (CharArray.full out out_len out_l )
   **  (CharArray.undef_seg out out_len (len + 2 ) )
+) \/
+(
+forall (len: Z) (l: (@list Z)) (out_l_2: (@list Z)) (out_len: Z) (k: Z) (prime: Z) (word_len: Z) (i: Z) (start: Z) (PreH1 : (k >= word_len)) (PreH2 : (1 <= len)) (PreH3 : (len <= 100)) (PreH4 : ((Zlength (l)) = len)) (PreH5 : (problem_143_pre l )) (PreH6 : (ascii_range l )) (PreH7 : (0 <= start)) (PreH8 : (start <= i)) (PreH9 : (i <= len)) (PreH10 : (scan_ready l len i )) (PreH11 : (word_start l start )) (PreH12 : (word_chars l start i )) (PreH13 : (word_len = (i - start ))) (PreH14 : (prime = 1)) (PreH15 : (prime = (prime_len_flag (word_len)))) (PreH16 : (0 <= k)) (PreH17 : (k <= word_len)) (PreH18 : (0 <= out_len)) (PreH19 : (((out_len + word_len ) - k ) <= (len + 2 ))) (PreH20 : ((Zlength (out_l_2)) = out_len)) (PreH21 : (out_l_2 = (word_copy_prefix (start) (k) (l)))) ,
+  TT && emp 
+|--
+  “ ((Zlength ((words_in_sentence_prefix (i) (l)))) = out_len) ” 
+  &&  “ (out_len <= (i + 1 )) ” 
+  &&  “ (out_l_2 = (words_in_sentence_prefix (i) (l))) ”
+  &&  emp
+).
+
+Definition p143_words_in_sentence_entail_wit_8_1_split_goal_1 := 
+forall (len: Z) (l: (@list Z)) (out_l_2: (@list Z)) (out_len: Z) (k: Z) (prime: Z) (word_len: Z) (i: Z) (start: Z) (PreH1 : (k >= word_len)) (PreH2 : (1 <= len)) (PreH3 : (len <= 100)) (PreH4 : ((Zlength (l)) = len)) (PreH5 : (problem_143_pre l )) (PreH6 : (ascii_range l )) (PreH7 : (0 <= start)) (PreH8 : (start <= i)) (PreH9 : (i <= len)) (PreH10 : (scan_ready l len i )) (PreH11 : (word_start l start )) (PreH12 : (word_chars l start i )) (PreH13 : (word_len = (i - start ))) (PreH14 : (prime = 1)) (PreH15 : (prime = (prime_len_flag (word_len)))) (PreH16 : (0 <= k)) (PreH17 : (k <= word_len)) (PreH18 : (0 <= out_len)) (PreH19 : (((out_len + word_len ) - k ) <= (len + 2 ))) (PreH20 : ((Zlength (out_l_2)) = out_len)) (PreH21 : (out_l_2 = (word_copy_prefix (start) (k) (l)))) ,
+  ((Zlength ((words_in_sentence_prefix (i) (l)))) = out_len)
+.
+
+Definition p143_words_in_sentence_entail_wit_8_1_split_goal_2 := 
+forall (len: Z) (l: (@list Z)) (out_l_2: (@list Z)) (out_len: Z) (k: Z) (prime: Z) (word_len: Z) (i: Z) (start: Z) (PreH1 : (k >= word_len)) (PreH2 : (1 <= len)) (PreH3 : (len <= 100)) (PreH4 : ((Zlength (l)) = len)) (PreH5 : (problem_143_pre l )) (PreH6 : (ascii_range l )) (PreH7 : (0 <= start)) (PreH8 : (start <= i)) (PreH9 : (i <= len)) (PreH10 : (scan_ready l len i )) (PreH11 : (word_start l start )) (PreH12 : (word_chars l start i )) (PreH13 : (word_len = (i - start ))) (PreH14 : (prime = 1)) (PreH15 : (prime = (prime_len_flag (word_len)))) (PreH16 : (0 <= k)) (PreH17 : (k <= word_len)) (PreH18 : (0 <= out_len)) (PreH19 : (((out_len + word_len ) - k ) <= (len + 2 ))) (PreH20 : ((Zlength (out_l_2)) = out_len)) (PreH21 : (out_l_2 = (word_copy_prefix (start) (k) (l)))) ,
+  (out_len <= (i + 1 ))
+.
+
+Definition p143_words_in_sentence_entail_wit_8_1_split_goal_3 := 
+forall (len: Z) (l: (@list Z)) (out_l_2: (@list Z)) (out_len: Z) (k: Z) (prime: Z) (word_len: Z) (i: Z) (start: Z) (PreH1 : (k >= word_len)) (PreH2 : (1 <= len)) (PreH3 : (len <= 100)) (PreH4 : ((Zlength (l)) = len)) (PreH5 : (problem_143_pre l )) (PreH6 : (ascii_range l )) (PreH7 : (0 <= start)) (PreH8 : (start <= i)) (PreH9 : (i <= len)) (PreH10 : (scan_ready l len i )) (PreH11 : (word_start l start )) (PreH12 : (word_chars l start i )) (PreH13 : (word_len = (i - start ))) (PreH14 : (prime = 1)) (PreH15 : (prime = (prime_len_flag (word_len)))) (PreH16 : (0 <= k)) (PreH17 : (k <= word_len)) (PreH18 : (0 <= out_len)) (PreH19 : (((out_len + word_len ) - k ) <= (len + 2 ))) (PreH20 : ((Zlength (out_l_2)) = out_len)) (PreH21 : (out_l_2 = (word_copy_prefix (start) (k) (l)))) ,
+  (out_l_2 = (words_in_sentence_prefix (i) (l)))
 .
 
 Definition p143_words_in_sentence_entail_wit_8_2 := 
-forall (sentence_pre: Z) (len: Z) (l: (@list Z)) (out: Z) (out_l_2: (@list Z)) (out_len: Z) (i: Z) (start: Z) (retval: Z) ,
-  “ (retval <> 1) ” 
-  &&  “ (retval = (prime_len_flag ((i - start )))) ” 
-  &&  “ (0 <= (len + 1 )) ” 
-  &&  “ (i >= len) ” 
-  &&  “ (1 <= len) ” 
-  &&  “ (len <= 100) ” 
-  &&  “ ((Zlength (l)) = len) ” 
-  &&  “ (problem_143_pre l ) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ (0 <= start) ” 
-  &&  “ (start <= i) ” 
-  &&  “ (i <= len) ” 
-  &&  “ (word_start l start ) ” 
-  &&  “ (word_chars l start i ) ” 
-  &&  “ (0 <= out_len) ” 
-  &&  “ (out_len <= (start + 1 )) ” 
-  &&  “ ((Zlength (out_l_2)) = out_len) ” 
-  &&  “ (out_l_2 = (words_in_sentence_prefix (start) (l))) ”
-  &&  (CharArray.full sentence_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
+(
+forall (sentence_pre: Z) (len: Z) (l: (@list Z)) (out: Z) (out_l_2: (@list Z)) (out_len: Z) (i: Z) (start: Z) (retval: Z) (PreH1 : (retval <> 1)) (PreH2 : (retval = (prime_len_flag ((i - start ))))) (PreH3 : (0 <= (len + 1 ))) (PreH4 : (i >= len)) (PreH5 : (1 <= len)) (PreH6 : (len <= 100)) (PreH7 : ((Zlength (l)) = len)) (PreH8 : (problem_143_pre l )) (PreH9 : (ascii_range l )) (PreH10 : (0 <= start)) (PreH11 : (start <= i)) (PreH12 : (i <= len)) (PreH13 : (word_start l start )) (PreH14 : (word_chars l start i )) (PreH15 : (0 <= out_len)) (PreH16 : (out_len <= (start + 1 ))) (PreH17 : ((Zlength (out_l_2)) = out_len)) (PreH18 : (out_l_2 = (words_in_sentence_prefix (start) (l)))) ,
+  (CharArray.full sentence_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
   **  (CharArray.full out out_len out_l_2 )
   **  (CharArray.undef_seg out out_len (len + 2 ) )
 |--
@@ -1971,33 +1468,39 @@ forall (sentence_pre: Z) (len: Z) (l: (@list Z)) (out: Z) (out_l_2: (@list Z)) (
   &&  “ (out_len <= (i + 1 )) ” 
   &&  “ ((Zlength (out_l)) = out_len) ” 
   &&  “ (out_l = (words_in_sentence_prefix (i) (l))) ”
-  &&  (CharArray.full sentence_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
+  &&  (CharArray.full sentence_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
   **  (CharArray.full out out_len out_l )
   **  (CharArray.undef_seg out out_len (len + 2 ) )
+) \/
+(
+forall (len: Z) (l: (@list Z)) (out_l_2: (@list Z)) (out_len: Z) (i: Z) (start: Z) (retval: Z) (PreH1 : (retval <> 1)) (PreH2 : (retval = (prime_len_flag ((i - start ))))) (PreH3 : (0 <= (len + 1 ))) (PreH4 : (i >= len)) (PreH5 : (1 <= len)) (PreH6 : (len <= 100)) (PreH7 : ((Zlength (l)) = len)) (PreH8 : (problem_143_pre l )) (PreH9 : (ascii_range l )) (PreH10 : (0 <= start)) (PreH11 : (start <= i)) (PreH12 : (i <= len)) (PreH13 : (word_start l start )) (PreH14 : (word_chars l start i )) (PreH15 : (0 <= out_len)) (PreH16 : (out_len <= (start + 1 ))) (PreH17 : ((Zlength (out_l_2)) = out_len)) (PreH18 : (out_l_2 = (words_in_sentence_prefix (start) (l)))) ,
+  TT && emp 
+|--
+  “ ((Zlength ((words_in_sentence_prefix (i) (l)))) = out_len) ” 
+  &&  “ (scan_ready l len i ) ” 
+  &&  “ (out_l_2 = (words_in_sentence_prefix (i) (l))) ”
+  &&  emp
+).
+
+Definition p143_words_in_sentence_entail_wit_8_2_split_goal_1 := 
+forall (len: Z) (l: (@list Z)) (out_l_2: (@list Z)) (out_len: Z) (i: Z) (start: Z) (retval: Z) (PreH1 : (retval <> 1)) (PreH2 : (retval = (prime_len_flag ((i - start ))))) (PreH3 : (0 <= (len + 1 ))) (PreH4 : (i >= len)) (PreH5 : (1 <= len)) (PreH6 : (len <= 100)) (PreH7 : ((Zlength (l)) = len)) (PreH8 : (problem_143_pre l )) (PreH9 : (ascii_range l )) (PreH10 : (0 <= start)) (PreH11 : (start <= i)) (PreH12 : (i <= len)) (PreH13 : (word_start l start )) (PreH14 : (word_chars l start i )) (PreH15 : (0 <= out_len)) (PreH16 : (out_len <= (start + 1 ))) (PreH17 : ((Zlength (out_l_2)) = out_len)) (PreH18 : (out_l_2 = (words_in_sentence_prefix (start) (l)))) ,
+  ((Zlength ((words_in_sentence_prefix (i) (l)))) = out_len)
+.
+
+Definition p143_words_in_sentence_entail_wit_8_2_split_goal_2 := 
+forall (len: Z) (l: (@list Z)) (out_l_2: (@list Z)) (out_len: Z) (i: Z) (start: Z) (retval: Z) (PreH1 : (retval <> 1)) (PreH2 : (retval = (prime_len_flag ((i - start ))))) (PreH3 : (0 <= (len + 1 ))) (PreH4 : (i >= len)) (PreH5 : (1 <= len)) (PreH6 : (len <= 100)) (PreH7 : ((Zlength (l)) = len)) (PreH8 : (problem_143_pre l )) (PreH9 : (ascii_range l )) (PreH10 : (0 <= start)) (PreH11 : (start <= i)) (PreH12 : (i <= len)) (PreH13 : (word_start l start )) (PreH14 : (word_chars l start i )) (PreH15 : (0 <= out_len)) (PreH16 : (out_len <= (start + 1 ))) (PreH17 : ((Zlength (out_l_2)) = out_len)) (PreH18 : (out_l_2 = (words_in_sentence_prefix (start) (l)))) ,
+  (scan_ready l len i )
+.
+
+Definition p143_words_in_sentence_entail_wit_8_2_split_goal_3 := 
+forall (len: Z) (l: (@list Z)) (out_l_2: (@list Z)) (out_len: Z) (i: Z) (start: Z) (retval: Z) (PreH1 : (retval <> 1)) (PreH2 : (retval = (prime_len_flag ((i - start ))))) (PreH3 : (0 <= (len + 1 ))) (PreH4 : (i >= len)) (PreH5 : (1 <= len)) (PreH6 : (len <= 100)) (PreH7 : ((Zlength (l)) = len)) (PreH8 : (problem_143_pre l )) (PreH9 : (ascii_range l )) (PreH10 : (0 <= start)) (PreH11 : (start <= i)) (PreH12 : (i <= len)) (PreH13 : (word_start l start )) (PreH14 : (word_chars l start i )) (PreH15 : (0 <= out_len)) (PreH16 : (out_len <= (start + 1 ))) (PreH17 : ((Zlength (out_l_2)) = out_len)) (PreH18 : (out_l_2 = (words_in_sentence_prefix (start) (l)))) ,
+  (out_l_2 = (words_in_sentence_prefix (i) (l)))
 .
 
 Definition p143_words_in_sentence_entail_wit_8_3 := 
-forall (sentence_pre: Z) (len: Z) (l: (@list Z)) (out: Z) (out_l_2: (@list Z)) (out_len: Z) (i: Z) (start: Z) (retval: Z) ,
-  “ (retval <> 1) ” 
-  &&  “ (retval = (prime_len_flag ((i - start )))) ” 
-  &&  “ (0 <= (len + 1 )) ” 
-  &&  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) = 32) ” 
-  &&  “ (i < len) ” 
-  &&  “ (1 <= len) ” 
-  &&  “ (len <= 100) ” 
-  &&  “ ((Zlength (l)) = len) ” 
-  &&  “ (problem_143_pre l ) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ (0 <= start) ” 
-  &&  “ (start <= i) ” 
-  &&  “ (i <= len) ” 
-  &&  “ (word_start l start ) ” 
-  &&  “ (word_chars l start i ) ” 
-  &&  “ (0 <= out_len) ” 
-  &&  “ (out_len <= (start + 1 )) ” 
-  &&  “ ((Zlength (out_l_2)) = out_len) ” 
-  &&  “ (out_l_2 = (words_in_sentence_prefix (start) (l))) ”
-  &&  (CharArray.full sentence_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
+(
+forall (sentence_pre: Z) (len: Z) (l: (@list Z)) (out: Z) (out_l_2: (@list Z)) (out_len: Z) (i: Z) (start: Z) (retval: Z) (PreH1 : (retval <> 1)) (PreH2 : (retval = (prime_len_flag ((i - start ))))) (PreH3 : (0 <= (len + 1 ))) (PreH4 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) = 32)) (PreH5 : (i < len)) (PreH6 : (1 <= len)) (PreH7 : (len <= 100)) (PreH8 : ((Zlength (l)) = len)) (PreH9 : (problem_143_pre l )) (PreH10 : (ascii_range l )) (PreH11 : (0 <= start)) (PreH12 : (start <= i)) (PreH13 : (i <= len)) (PreH14 : (word_start l start )) (PreH15 : (word_chars l start i )) (PreH16 : (0 <= out_len)) (PreH17 : (out_len <= (start + 1 ))) (PreH18 : ((Zlength (out_l_2)) = out_len)) (PreH19 : (out_l_2 = (words_in_sentence_prefix (start) (l)))) ,
+  (CharArray.full sentence_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
   **  (CharArray.full out out_len out_l_2 )
   **  (CharArray.undef_seg out out_len (len + 2 ) )
 |--
@@ -2014,35 +1517,39 @@ forall (sentence_pre: Z) (len: Z) (l: (@list Z)) (out: Z) (out_l_2: (@list Z)) (
   &&  “ (out_len <= (i + 1 )) ” 
   &&  “ ((Zlength (out_l)) = out_len) ” 
   &&  “ (out_l = (words_in_sentence_prefix (i) (l))) ”
-  &&  (CharArray.full sentence_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
+  &&  (CharArray.full sentence_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
   **  (CharArray.full out out_len out_l )
   **  (CharArray.undef_seg out out_len (len + 2 ) )
+) \/
+(
+forall (len: Z) (l: (@list Z)) (out_l_2: (@list Z)) (out_len: Z) (i: Z) (start: Z) (retval: Z) (PreH1 : (retval <> 1)) (PreH2 : (retval = (prime_len_flag ((i - start ))))) (PreH3 : (0 <= (len + 1 ))) (PreH4 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) = 32)) (PreH5 : (i < len)) (PreH6 : (1 <= len)) (PreH7 : (len <= 100)) (PreH8 : ((Zlength (l)) = len)) (PreH9 : (problem_143_pre l )) (PreH10 : (ascii_range l )) (PreH11 : (0 <= start)) (PreH12 : (start <= i)) (PreH13 : (i <= len)) (PreH14 : (word_start l start )) (PreH15 : (word_chars l start i )) (PreH16 : (0 <= out_len)) (PreH17 : (out_len <= (start + 1 ))) (PreH18 : ((Zlength (out_l_2)) = out_len)) (PreH19 : (out_l_2 = (words_in_sentence_prefix (start) (l)))) ,
+  TT && emp 
+|--
+  “ ((Zlength ((words_in_sentence_prefix (i) (l)))) = out_len) ” 
+  &&  “ (scan_ready l len i ) ” 
+  &&  “ (out_l_2 = (words_in_sentence_prefix (i) (l))) ”
+  &&  emp
+).
+
+Definition p143_words_in_sentence_entail_wit_8_3_split_goal_1 := 
+forall (len: Z) (l: (@list Z)) (out_l_2: (@list Z)) (out_len: Z) (i: Z) (start: Z) (retval: Z) (PreH1 : (retval <> 1)) (PreH2 : (retval = (prime_len_flag ((i - start ))))) (PreH3 : (0 <= (len + 1 ))) (PreH4 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) = 32)) (PreH5 : (i < len)) (PreH6 : (1 <= len)) (PreH7 : (len <= 100)) (PreH8 : ((Zlength (l)) = len)) (PreH9 : (problem_143_pre l )) (PreH10 : (ascii_range l )) (PreH11 : (0 <= start)) (PreH12 : (start <= i)) (PreH13 : (i <= len)) (PreH14 : (word_start l start )) (PreH15 : (word_chars l start i )) (PreH16 : (0 <= out_len)) (PreH17 : (out_len <= (start + 1 ))) (PreH18 : ((Zlength (out_l_2)) = out_len)) (PreH19 : (out_l_2 = (words_in_sentence_prefix (start) (l)))) ,
+  ((Zlength ((words_in_sentence_prefix (i) (l)))) = out_len)
+.
+
+Definition p143_words_in_sentence_entail_wit_8_3_split_goal_2 := 
+forall (len: Z) (l: (@list Z)) (out_l_2: (@list Z)) (out_len: Z) (i: Z) (start: Z) (retval: Z) (PreH1 : (retval <> 1)) (PreH2 : (retval = (prime_len_flag ((i - start ))))) (PreH3 : (0 <= (len + 1 ))) (PreH4 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) = 32)) (PreH5 : (i < len)) (PreH6 : (1 <= len)) (PreH7 : (len <= 100)) (PreH8 : ((Zlength (l)) = len)) (PreH9 : (problem_143_pre l )) (PreH10 : (ascii_range l )) (PreH11 : (0 <= start)) (PreH12 : (start <= i)) (PreH13 : (i <= len)) (PreH14 : (word_start l start )) (PreH15 : (word_chars l start i )) (PreH16 : (0 <= out_len)) (PreH17 : (out_len <= (start + 1 ))) (PreH18 : ((Zlength (out_l_2)) = out_len)) (PreH19 : (out_l_2 = (words_in_sentence_prefix (start) (l)))) ,
+  (scan_ready l len i )
+.
+
+Definition p143_words_in_sentence_entail_wit_8_3_split_goal_3 := 
+forall (len: Z) (l: (@list Z)) (out_l_2: (@list Z)) (out_len: Z) (i: Z) (start: Z) (retval: Z) (PreH1 : (retval <> 1)) (PreH2 : (retval = (prime_len_flag ((i - start ))))) (PreH3 : (0 <= (len + 1 ))) (PreH4 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) = 32)) (PreH5 : (i < len)) (PreH6 : (1 <= len)) (PreH7 : (len <= 100)) (PreH8 : ((Zlength (l)) = len)) (PreH9 : (problem_143_pre l )) (PreH10 : (ascii_range l )) (PreH11 : (0 <= start)) (PreH12 : (start <= i)) (PreH13 : (i <= len)) (PreH14 : (word_start l start )) (PreH15 : (word_chars l start i )) (PreH16 : (0 <= out_len)) (PreH17 : (out_len <= (start + 1 ))) (PreH18 : ((Zlength (out_l_2)) = out_len)) (PreH19 : (out_l_2 = (words_in_sentence_prefix (start) (l)))) ,
+  (out_l_2 = (words_in_sentence_prefix (i) (l)))
 .
 
 Definition p143_words_in_sentence_entail_wit_8_4 := 
-forall (sentence_pre: Z) (len: Z) (l: (@list Z)) (out: Z) (out_l_2: (@list Z)) (out_len: Z) (k: Z) (prime: Z) (word_len: Z) (i: Z) (start: Z) ,
-  “ (k >= word_len) ” 
-  &&  “ (1 <= len) ” 
-  &&  “ (len <= 100) ” 
-  &&  “ ((Zlength (l)) = len) ” 
-  &&  “ (problem_143_pre l ) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ (0 <= start) ” 
-  &&  “ (start <= i) ” 
-  &&  “ (i <= len) ” 
-  &&  “ (scan_ready l len i ) ” 
-  &&  “ (word_start l start ) ” 
-  &&  “ (word_chars l start i ) ” 
-  &&  “ (word_len = (i - start )) ” 
-  &&  “ (prime = 1) ” 
-  &&  “ (prime = (prime_len_flag (word_len))) ” 
-  &&  “ (0 <= k) ” 
-  &&  “ (k <= word_len) ” 
-  &&  “ (0 <= out_len) ” 
-  &&  “ (((out_len + word_len ) - k ) <= (len + 2 )) ” 
-  &&  “ ((Zlength (out_l_2)) = out_len) ” 
-  &&  “ (out_l_2 = (word_copy_prefix (start) (k) (l))) ”
-  &&  (CharArray.full sentence_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
+(
+forall (sentence_pre: Z) (len: Z) (l: (@list Z)) (out: Z) (out_l_2: (@list Z)) (out_len: Z) (i: Z) (PreH1 : (i >= len)) (PreH2 : (i >= len)) (PreH3 : (1 <= len)) (PreH4 : (len <= 100)) (PreH5 : ((Zlength (l)) = len)) (PreH6 : (problem_143_pre l )) (PreH7 : (ascii_range l )) (PreH8 : (0 <= i)) (PreH9 : (i <= len)) (PreH10 : (scan_ready l len i )) (PreH11 : (0 <= out_len)) (PreH12 : (out_len <= (i + 1 ))) (PreH13 : ((Zlength (out_l_2)) = out_len)) (PreH14 : (out_l_2 = (words_in_sentence_prefix (i) (l)))) ,
+  (CharArray.full sentence_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
   **  (CharArray.full out out_len out_l_2 )
   **  (CharArray.undef_seg out out_len (len + 2 ) )
 |--
@@ -2059,30 +1566,29 @@ forall (sentence_pre: Z) (len: Z) (l: (@list Z)) (out: Z) (out_l_2: (@list Z)) (
   &&  “ (out_len <= (i + 1 )) ” 
   &&  “ ((Zlength (out_l)) = out_len) ” 
   &&  “ (out_l = (words_in_sentence_prefix (i) (l))) ”
-  &&  (CharArray.full sentence_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
+  &&  (CharArray.full sentence_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
   **  (CharArray.full out out_len out_l )
   **  (CharArray.undef_seg out out_len (len + 2 ) )
+) \/
+(
+forall (len: Z) (l: (@list Z)) (out_l_2: (@list Z)) (out_len: Z) (i: Z) (PreH1 : (i >= len)) (PreH2 : (i >= len)) (PreH3 : (1 <= len)) (PreH4 : (len <= 100)) (PreH5 : ((Zlength (l)) = len)) (PreH6 : (problem_143_pre l )) (PreH7 : (ascii_range l )) (PreH8 : (0 <= i)) (PreH9 : (i <= len)) (PreH10 : (scan_ready l len i )) (PreH11 : (0 <= out_len)) (PreH12 : (out_len <= (i + 1 ))) (PreH13 : ((Zlength (out_l_2)) = out_len)) (PreH14 : (out_l_2 = (words_in_sentence_prefix (i) (l)))) ,
+  TT && emp 
+|--
+  “ ((Zlength (out_l_2)) = out_len) ”
+  &&  emp
+).
+
+Definition p143_words_in_sentence_entail_wit_8_4_split_goal_1 := 
+forall (len: Z) (l: (@list Z)) (out_l_2: (@list Z)) (out_len: Z) (i: Z) (PreH1 : (i >= len)) (PreH2 : (i >= len)) (PreH3 : (1 <= len)) (PreH4 : (len <= 100)) (PreH5 : ((Zlength (l)) = len)) (PreH6 : (problem_143_pre l )) (PreH7 : (ascii_range l )) (PreH8 : (0 <= i)) (PreH9 : (i <= len)) (PreH10 : (scan_ready l len i )) (PreH11 : (0 <= out_len)) (PreH12 : (out_len <= (i + 1 ))) (PreH13 : ((Zlength (out_l_2)) = out_len)) (PreH14 : (out_l_2 = (words_in_sentence_prefix (i) (l)))) ,
+  ((Zlength (out_l_2)) = out_len)
 .
 
 Definition p143_words_in_sentence_return_wit_1 := 
-forall (sentence_pre: Z) (len: Z) (l: (@list Z)) (out: Z) (out_l_2: (@list Z)) (out_len_2: Z) (i: Z) ,
-  “ (0 <= (len + 1 )) ” 
-  &&  “ (i >= len) ” 
-  &&  “ (1 <= len) ” 
-  &&  “ (len <= 100) ” 
-  &&  “ ((Zlength (l)) = len) ” 
-  &&  “ (problem_143_pre l ) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ (0 <= i) ” 
-  &&  “ (i <= len) ” 
-  &&  “ (scan_ready l len i ) ” 
-  &&  “ (0 <= out_len_2) ” 
-  &&  “ (out_len_2 <= (i + 1 )) ” 
-  &&  “ ((Zlength (out_l_2)) = out_len_2) ” 
-  &&  “ (out_l_2 = (words_in_sentence_prefix (i) (l))) ”
-  &&  (CharArray.full out (out_len_2 + 1 ) (app (out_l_2) ((cons (0) (nil)))) )
+(
+forall (sentence_pre: Z) (len: Z) (l: (@list Z)) (out: Z) (out_l_2: (@list Z)) (out_len_2: Z) (i: Z) (PreH1 : (0 <= (len + 1 ))) (PreH2 : (i >= len)) (PreH3 : (1 <= len)) (PreH4 : (len <= 100)) (PreH5 : ((Zlength (l)) = len)) (PreH6 : (problem_143_pre l )) (PreH7 : (ascii_range l )) (PreH8 : (0 <= i)) (PreH9 : (i <= len)) (PreH10 : (scan_ready l len i )) (PreH11 : (0 <= out_len_2)) (PreH12 : (out_len_2 <= (i + 1 ))) (PreH13 : ((Zlength (out_l_2)) = out_len_2)) (PreH14 : (out_l_2 = (words_in_sentence_prefix (i) (l)))) ,
+  (CharArray.full out (out_len_2 + 1 ) (app (out_l_2) ((cons (0) ((@nil Z))))) )
   **  (CharArray.undef_seg out (out_len_2 + 1 ) (len + 2 ) )
-  **  (CharArray.full sentence_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
+  **  (CharArray.full sentence_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
 |--
   EX (out_l: (@list Z))  (out_len: Z) ,
   “ (0 <= out_len) ” 
@@ -2090,38 +1596,88 @@ forall (sentence_pre: Z) (len: Z) (l: (@list Z)) (out: Z) (out_l_2: (@list Z)) (
   &&  “ ((Zlength (out_l)) = out_len) ” 
   &&  “ (out_l = (words_in_sentence_output (l))) ” 
   &&  “ (problem_143_spec l out_l ) ”
-  &&  (CharArray.full sentence_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
-  **  (CharArray.full out (out_len + 1 ) (app (out_l) ((cons (0) (nil)))) )
+  &&  (CharArray.full sentence_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
+  **  (CharArray.full out (out_len + 1 ) (app (out_l) ((cons (0) ((@nil Z))))) )
   **  (CharArray.undef_seg out (out_len + 1 ) (len + 2 ) )
+) \/
+(
+forall (len: Z) (l: (@list Z)) (out: Z) (out_l_2: (@list Z)) (out_len_2: Z) (i: Z) (PreH1 : (0 <= (out_len_2 + 1 ))) (PreH2 : (0 <= (len + 1 ))) (PreH3 : (i >= len)) (PreH4 : (1 <= len)) (PreH5 : (len <= 100)) (PreH6 : ((Zlength (l)) = len)) (PreH7 : (problem_143_pre l )) (PreH8 : (ascii_range l )) (PreH9 : (0 <= i)) (PreH10 : (i <= len)) (PreH11 : (scan_ready l len i )) (PreH12 : (0 <= out_len_2)) (PreH13 : (out_len_2 <= (i + 1 ))) (PreH14 : ((Zlength (out_l_2)) = out_len_2)) (PreH15 : (out_l_2 = (words_in_sentence_prefix (i) (l)))) ,
+  (CharArray.full out (out_len_2 + 1 ) (app (out_l_2) ((cons (0) ((@nil Z))))) )
+  **  (CharArray.undef_seg out (out_len_2 + 1 ) (len + 2 ) )
+|--
+  “ (problem_143_spec l (words_in_sentence_output (l)) ) ” 
+  &&  “ ((Zlength ((words_in_sentence_output (l)))) <= (len + 1 )) ” 
+  &&  “ (0 <= (Zlength ((words_in_sentence_output (l))))) ”
+  &&  (CharArray.full out ((Zlength ((words_in_sentence_output (l)))) + 1 ) (app ((words_in_sentence_output (l))) ((cons (0) ((@nil Z))))) )
+  **  (CharArray.undef_seg out ((Zlength ((words_in_sentence_output (l)))) + 1 ) (len + 2 ) )
+).
+
+Definition p143_words_in_sentence_return_wit_1_split_goal_1 := 
+forall (len: Z) (l: (@list Z)) (out: Z) (out_l_2: (@list Z)) (out_len_2: Z) (i: Z) (PreH1 : (0 <= (out_len_2 + 1 ))) (PreH2 : (0 <= (len + 1 ))) (PreH3 : (i >= len)) (PreH4 : (1 <= len)) (PreH5 : (len <= 100)) (PreH6 : ((Zlength (l)) = len)) (PreH7 : (problem_143_pre l )) (PreH8 : (ascii_range l )) (PreH9 : (0 <= i)) (PreH10 : (i <= len)) (PreH11 : (scan_ready l len i )) (PreH12 : (0 <= out_len_2)) (PreH13 : (out_len_2 <= (i + 1 ))) (PreH14 : ((Zlength (out_l_2)) = out_len_2)) (PreH15 : (out_l_2 = (words_in_sentence_prefix (i) (l)))) ,
+  (CharArray.full out (out_len_2 + 1 ) (app (out_l_2) ((cons (0) ((@nil Z))))) )
+  **  (CharArray.undef_seg out (out_len_2 + 1 ) (len + 2 ) )
+|--
+  “ (problem_143_spec l (words_in_sentence_output (l)) ) ”
+.
+
+Definition p143_words_in_sentence_return_wit_1_split_goal_2 := 
+forall (len: Z) (l: (@list Z)) (out: Z) (out_l_2: (@list Z)) (out_len_2: Z) (i: Z) (PreH1 : (0 <= (out_len_2 + 1 ))) (PreH2 : (0 <= (len + 1 ))) (PreH3 : (i >= len)) (PreH4 : (1 <= len)) (PreH5 : (len <= 100)) (PreH6 : ((Zlength (l)) = len)) (PreH7 : (problem_143_pre l )) (PreH8 : (ascii_range l )) (PreH9 : (0 <= i)) (PreH10 : (i <= len)) (PreH11 : (scan_ready l len i )) (PreH12 : (0 <= out_len_2)) (PreH13 : (out_len_2 <= (i + 1 ))) (PreH14 : ((Zlength (out_l_2)) = out_len_2)) (PreH15 : (out_l_2 = (words_in_sentence_prefix (i) (l)))) ,
+  (CharArray.full out (out_len_2 + 1 ) (app (out_l_2) ((cons (0) ((@nil Z))))) )
+  **  (CharArray.undef_seg out (out_len_2 + 1 ) (len + 2 ) )
+|--
+  “ ((Zlength ((words_in_sentence_output (l)))) <= (len + 1 )) ”
+.
+
+Definition p143_words_in_sentence_return_wit_1_split_goal_3 := 
+forall (len: Z) (l: (@list Z)) (out: Z) (out_l_2: (@list Z)) (out_len_2: Z) (i: Z) (PreH1 : (0 <= (out_len_2 + 1 ))) (PreH2 : (0 <= (len + 1 ))) (PreH3 : (i >= len)) (PreH4 : (1 <= len)) (PreH5 : (len <= 100)) (PreH6 : ((Zlength (l)) = len)) (PreH7 : (problem_143_pre l )) (PreH8 : (ascii_range l )) (PreH9 : (0 <= i)) (PreH10 : (i <= len)) (PreH11 : (scan_ready l len i )) (PreH12 : (0 <= out_len_2)) (PreH13 : (out_len_2 <= (i + 1 ))) (PreH14 : ((Zlength (out_l_2)) = out_len_2)) (PreH15 : (out_l_2 = (words_in_sentence_prefix (i) (l)))) ,
+  (CharArray.full out (out_len_2 + 1 ) (app (out_l_2) ((cons (0) ((@nil Z))))) )
+  **  (CharArray.undef_seg out (out_len_2 + 1 ) (len + 2 ) )
+|--
+  “ (0 <= (Zlength ((words_in_sentence_output (l))))) ”
+.
+
+Definition p143_words_in_sentence_return_wit_1_split_goal_spatial := 
+forall (len: Z) (l: (@list Z)) (out: Z) (out_l_2: (@list Z)) (out_len_2: Z) (i: Z) (PreH1 : (0 <= (out_len_2 + 1 ))) (PreH2 : (0 <= (len + 1 ))) (PreH3 : (i >= len)) (PreH4 : (1 <= len)) (PreH5 : (len <= 100)) (PreH6 : ((Zlength (l)) = len)) (PreH7 : (problem_143_pre l )) (PreH8 : (ascii_range l )) (PreH9 : (0 <= i)) (PreH10 : (i <= len)) (PreH11 : (scan_ready l len i )) (PreH12 : (0 <= out_len_2)) (PreH13 : (out_len_2 <= (i + 1 ))) (PreH14 : ((Zlength (out_l_2)) = out_len_2)) (PreH15 : (out_l_2 = (words_in_sentence_prefix (i) (l)))) ,
+  (CharArray.full out (out_len_2 + 1 ) (app (out_l_2) ((cons (0) ((@nil Z))))) )
+  **  (CharArray.undef_seg out (out_len_2 + 1 ) (len + 2 ) )
+|--
+  (CharArray.full out ((Zlength ((words_in_sentence_output (l)))) + 1 ) (app ((words_in_sentence_output (l))) ((cons (0) ((@nil Z))))) )
+  **  (CharArray.undef_seg out ((Zlength ((words_in_sentence_output (l)))) + 1 ) (len + 2 ) )
 .
 
 Definition p143_words_in_sentence_partial_solve_wit_1_pure := 
-forall (sentence_pre: Z) (len: Z) (l: (@list Z)) ,
-  “ (1 <= len) ” 
-  &&  “ (len <= 100) ” 
-  &&  “ ((Zlength (l)) = len) ” 
-  &&  “ (problem_143_pre l ) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < len)) -> ((Znth (k_2) (l) (0)) <> 0)) ”
-  &&  ((( &( "n" ) )) # Int  |->_)
+(
+forall (sentence_pre: Z) (len: Z) (l: (@list Z)) (PreH1 : (1 <= len)) (PreH2 : (len <= 100)) (PreH3 : ((Zlength (l)) = len)) (PreH4 : (problem_143_pre l )) (PreH5 : (ascii_range l )) (PreH6 : forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < len)) -> ((Znth (k_2) (l) (0)) <> 0))) ,
+  ((( &( "n" ) )) # Int  |->_)
   **  ((( &( "sentence" ) )) # Ptr  |-> sentence_pre)
-  **  (CharArray.full sentence_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
+  **  (CharArray.full sentence_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
 |--
   “ (0 <= len) ” 
   &&  “ (len < INT_MAX) ” 
   &&  “ ((Zlength (l)) = len) ” 
   &&  “ forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0)) ”
+) \/
+(
+forall (sentence_pre: Z) (len: Z) (l: (@list Z)) (PreH1 : (0 <= (len + 1 ))) (PreH2 : (1 <= len)) (PreH3 : (len <= 100)) (PreH4 : ((Zlength (l)) = len)) (PreH5 : (problem_143_pre l )) (PreH6 : (ascii_range l )) (PreH7 : forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < len)) -> ((Znth (k_2) (l) (0)) <> 0))) ,
+  ((( &( "n" ) )) # Int  |->_)
+  **  ((( &( "sentence" ) )) # Ptr  |-> sentence_pre)
+  **  (CharArray.full sentence_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
+|--
+  “ forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0)) ”
+).
+
+Definition p143_words_in_sentence_partial_solve_wit_1_pure_split_goal_1 := 
+forall (sentence_pre: Z) (len: Z) (l: (@list Z)) (PreH1 : (0 <= (len + 1 ))) (PreH2 : (1 <= len)) (PreH3 : (len <= 100)) (PreH4 : ((Zlength (l)) = len)) (PreH5 : (problem_143_pre l )) (PreH6 : (ascii_range l )) (PreH7 : forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < len)) -> ((Znth (k_2) (l) (0)) <> 0))) ,
+  ((( &( "n" ) )) # Int  |->_)
+  **  ((( &( "sentence" ) )) # Ptr  |-> sentence_pre)
+  **  (CharArray.full sentence_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
+|--
+  “ forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0)) ”
 .
 
 Definition p143_words_in_sentence_partial_solve_wit_1_aux := 
-forall (sentence_pre: Z) (len: Z) (l: (@list Z)) ,
-  “ (1 <= len) ” 
-  &&  “ (len <= 100) ” 
-  &&  “ ((Zlength (l)) = len) ” 
-  &&  “ (problem_143_pre l ) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < len)) -> ((Znth (k_2) (l) (0)) <> 0)) ”
-  &&  (CharArray.full sentence_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
+forall (sentence_pre: Z) (len: Z) (l: (@list Z)) (PreH1 : (1 <= len)) (PreH2 : (len <= 100)) (PreH3 : ((Zlength (l)) = len)) (PreH4 : (problem_143_pre l )) (PreH5 : (ascii_range l )) (PreH6 : forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < len)) -> ((Znth (k_2) (l) (0)) <> 0))) ,
+  (CharArray.full sentence_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
 |--
   “ (0 <= len) ” 
   &&  “ (len < INT_MAX) ” 
@@ -2133,23 +1689,15 @@ forall (sentence_pre: Z) (len: Z) (l: (@list Z)) ,
   &&  “ (problem_143_pre l ) ” 
   &&  “ (ascii_range l ) ” 
   &&  “ forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < len)) -> ((Znth (k_2) (l) (0)) <> 0)) ”
-  &&  (CharArray.full sentence_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
+  &&  (CharArray.full sentence_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
 .
 
 Definition p143_words_in_sentence_partial_solve_wit_1 := p143_words_in_sentence_partial_solve_wit_1_pure -> p143_words_in_sentence_partial_solve_wit_1_aux.
 
 Definition p143_words_in_sentence_partial_solve_wit_2_pure := 
-forall (sentence_pre: Z) (len: Z) (l: (@list Z)) (retval: Z) ,
-  “ (retval = len) ” 
-  &&  “ forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0)) ” 
-  &&  “ (1 <= len) ” 
-  &&  “ (len <= 100) ” 
-  &&  “ ((Zlength (l)) = len) ” 
-  &&  “ (problem_143_pre l ) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < len)) -> ((Znth (k_2) (l) (0)) <> 0)) ”
-  &&  ((( &( "out" ) )) # Ptr  |->_)
-  **  (CharArray.full sentence_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
+forall (sentence_pre: Z) (len: Z) (l: (@list Z)) (retval: Z) (PreH1 : (retval = len)) (PreH2 : forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0))) (PreH3 : (1 <= len)) (PreH4 : (len <= 100)) (PreH5 : ((Zlength (l)) = len)) (PreH6 : (problem_143_pre l )) (PreH7 : (ascii_range l )) (PreH8 : forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < len)) -> ((Znth (k_2) (l) (0)) <> 0))) ,
+  ((( &( "out" ) )) # Ptr  |->_)
+  **  (CharArray.full sentence_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
   **  ((( &( "n" ) )) # Int  |-> retval)
   **  ((( &( "sentence" ) )) # Ptr  |-> sentence_pre)
 |--
@@ -2157,16 +1705,8 @@ forall (sentence_pre: Z) (len: Z) (l: (@list Z)) (retval: Z) ,
 .
 
 Definition p143_words_in_sentence_partial_solve_wit_2_aux := 
-forall (sentence_pre: Z) (len: Z) (l: (@list Z)) (retval: Z) ,
-  “ (retval = len) ” 
-  &&  “ forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0)) ” 
-  &&  “ (1 <= len) ” 
-  &&  “ (len <= 100) ” 
-  &&  “ ((Zlength (l)) = len) ” 
-  &&  “ (problem_143_pre l ) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < len)) -> ((Znth (k_2) (l) (0)) <> 0)) ”
-  &&  (CharArray.full sentence_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
+forall (sentence_pre: Z) (len: Z) (l: (@list Z)) (retval: Z) (PreH1 : (retval = len)) (PreH2 : forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0))) (PreH3 : (1 <= len)) (PreH4 : (len <= 100)) (PreH5 : ((Zlength (l)) = len)) (PreH6 : (problem_143_pre l )) (PreH7 : (ascii_range l )) (PreH8 : forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < len)) -> ((Znth (k_2) (l) (0)) <> 0))) ,
+  (CharArray.full sentence_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
 |--
   “ ((retval + 2 ) > 0) ” 
   &&  “ (0 <= (len + 1 )) ” 
@@ -2178,27 +1718,14 @@ forall (sentence_pre: Z) (len: Z) (l: (@list Z)) (retval: Z) ,
   &&  “ (problem_143_pre l ) ” 
   &&  “ (ascii_range l ) ” 
   &&  “ forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < len)) -> ((Znth (k_2) (l) (0)) <> 0)) ”
-  &&  (CharArray.full sentence_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
+  &&  (CharArray.full sentence_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
 .
 
 Definition p143_words_in_sentence_partial_solve_wit_2 := p143_words_in_sentence_partial_solve_wit_2_pure -> p143_words_in_sentence_partial_solve_wit_2_aux.
 
 Definition p143_words_in_sentence_partial_solve_wit_3 := 
-forall (sentence_pre: Z) (len: Z) (l: (@list Z)) (out: Z) (out_l: (@list Z)) (out_len: Z) (i: Z) ,
-  “ (i < len) ” 
-  &&  “ (1 <= len) ” 
-  &&  “ (len <= 100) ” 
-  &&  “ ((Zlength (l)) = len) ” 
-  &&  “ (problem_143_pre l ) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ (0 <= i) ” 
-  &&  “ (i <= len) ” 
-  &&  “ (scan_ready l len i ) ” 
-  &&  “ (0 <= out_len) ” 
-  &&  “ (out_len <= (i + 1 )) ” 
-  &&  “ ((Zlength (out_l)) = out_len) ” 
-  &&  “ (out_l = (words_in_sentence_prefix (i) (l))) ”
-  &&  (CharArray.full sentence_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
+forall (sentence_pre: Z) (len: Z) (l: (@list Z)) (out: Z) (out_l: (@list Z)) (out_len: Z) (i: Z) (PreH1 : (i < len)) (PreH2 : (1 <= len)) (PreH3 : (len <= 100)) (PreH4 : ((Zlength (l)) = len)) (PreH5 : (problem_143_pre l )) (PreH6 : (ascii_range l )) (PreH7 : (0 <= i)) (PreH8 : (i <= len)) (PreH9 : (scan_ready l len i )) (PreH10 : (0 <= out_len)) (PreH11 : (out_len <= (i + 1 ))) (PreH12 : ((Zlength (out_l)) = out_len)) (PreH13 : (out_l = (words_in_sentence_prefix (i) (l)))) ,
+  (CharArray.full sentence_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
   **  (CharArray.full out out_len out_l )
   **  (CharArray.undef_seg out out_len (len + 2 ) )
 |--
@@ -2215,30 +1742,15 @@ forall (sentence_pre: Z) (len: Z) (l: (@list Z)) (out: Z) (out_l: (@list Z)) (ou
   &&  “ (out_len <= (i + 1 )) ” 
   &&  “ ((Zlength (out_l)) = out_len) ” 
   &&  “ (out_l = (words_in_sentence_prefix (i) (l))) ”
-  &&  (((sentence_pre + (i * sizeof(CHAR) ) )) # Char  |-> (Znth i (app (l) ((cons (0) (nil)))) 0))
-  **  (CharArray.missing_i sentence_pre i 0 (len + 1 ) (app (l) ((cons (0) (nil)))) )
+  &&  (((sentence_pre + (i * sizeof(CHAR)))) # Char  |-> (Znth i (app (l) ((cons (0) ((@nil Z))))) 0))
+  **  (CharArray.missing_i sentence_pre i 0 (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
   **  (CharArray.full out out_len out_l )
   **  (CharArray.undef_seg out out_len (len + 2 ) )
 .
 
 Definition p143_words_in_sentence_partial_solve_wit_4 := 
-forall (sentence_pre: Z) (len: Z) (l: (@list Z)) (out: Z) (out_l: (@list Z)) (out_len: Z) (i: Z) (start: Z) ,
-  “ (i < len) ” 
-  &&  “ (1 <= len) ” 
-  &&  “ (len <= 100) ” 
-  &&  “ ((Zlength (l)) = len) ” 
-  &&  “ (problem_143_pre l ) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ (0 <= start) ” 
-  &&  “ (start <= i) ” 
-  &&  “ (i <= len) ” 
-  &&  “ (word_start l start ) ” 
-  &&  “ (word_chars l start i ) ” 
-  &&  “ (0 <= out_len) ” 
-  &&  “ (out_len <= (start + 1 )) ” 
-  &&  “ ((Zlength (out_l)) = out_len) ” 
-  &&  “ (out_l = (words_in_sentence_prefix (start) (l))) ”
-  &&  (CharArray.full sentence_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
+forall (sentence_pre: Z) (len: Z) (l: (@list Z)) (out: Z) (out_l: (@list Z)) (out_len: Z) (i: Z) (start: Z) (PreH1 : (i < len)) (PreH2 : (1 <= len)) (PreH3 : (len <= 100)) (PreH4 : ((Zlength (l)) = len)) (PreH5 : (problem_143_pre l )) (PreH6 : (ascii_range l )) (PreH7 : (0 <= start)) (PreH8 : (start <= i)) (PreH9 : (i <= len)) (PreH10 : (word_start l start )) (PreH11 : (word_chars l start i )) (PreH12 : (0 <= out_len)) (PreH13 : (out_len <= (start + 1 ))) (PreH14 : ((Zlength (out_l)) = out_len)) (PreH15 : (out_l = (words_in_sentence_prefix (start) (l)))) ,
+  (CharArray.full sentence_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
   **  (CharArray.full out out_len out_l )
   **  (CharArray.undef_seg out out_len (len + 2 ) )
 |--
@@ -2257,37 +1769,22 @@ forall (sentence_pre: Z) (len: Z) (l: (@list Z)) (out: Z) (out_l: (@list Z)) (ou
   &&  “ (out_len <= (start + 1 )) ” 
   &&  “ ((Zlength (out_l)) = out_len) ” 
   &&  “ (out_l = (words_in_sentence_prefix (start) (l))) ”
-  &&  (((sentence_pre + (i * sizeof(CHAR) ) )) # Char  |-> (Znth i (app (l) ((cons (0) (nil)))) 0))
-  **  (CharArray.missing_i sentence_pre i 0 (len + 1 ) (app (l) ((cons (0) (nil)))) )
+  &&  (((sentence_pre + (i * sizeof(CHAR)))) # Char  |-> (Znth i (app (l) ((cons (0) ((@nil Z))))) 0))
+  **  (CharArray.missing_i sentence_pre i 0 (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
   **  (CharArray.full out out_len out_l )
   **  (CharArray.undef_seg out out_len (len + 2 ) )
 .
 
 Definition p143_words_in_sentence_partial_solve_wit_5_pure := 
-forall (sentence_pre: Z) (len: Z) (l: (@list Z)) (out: Z) (out_l: (@list Z)) (out_len: Z) (i: Z) (start: Z) ,
-  “ (i >= len) ” 
-  &&  “ (1 <= len) ” 
-  &&  “ (len <= 100) ” 
-  &&  “ ((Zlength (l)) = len) ” 
-  &&  “ (problem_143_pre l ) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ (0 <= start) ” 
-  &&  “ (start <= i) ” 
-  &&  “ (i <= len) ” 
-  &&  “ (word_start l start ) ” 
-  &&  “ (word_chars l start i ) ” 
-  &&  “ (0 <= out_len) ” 
-  &&  “ (out_len <= (start + 1 )) ” 
-  &&  “ ((Zlength (out_l)) = out_len) ” 
-  &&  “ (out_l = (words_in_sentence_prefix (start) (l))) ”
-  &&  ((( &( "prime" ) )) # Int  |->_)
+forall (sentence_pre: Z) (len: Z) (l: (@list Z)) (out: Z) (out_l: (@list Z)) (out_len: Z) (i: Z) (start: Z) (PreH1 : (i >= len)) (PreH2 : (1 <= len)) (PreH3 : (len <= 100)) (PreH4 : ((Zlength (l)) = len)) (PreH5 : (problem_143_pre l )) (PreH6 : (ascii_range l )) (PreH7 : (0 <= start)) (PreH8 : (start <= i)) (PreH9 : (i <= len)) (PreH10 : (word_start l start )) (PreH11 : (word_chars l start i )) (PreH12 : (0 <= out_len)) (PreH13 : (out_len <= (start + 1 ))) (PreH14 : ((Zlength (out_l)) = out_len)) (PreH15 : (out_l = (words_in_sentence_prefix (start) (l)))) ,
+  ((( &( "prime" ) )) # Int  |->_)
   **  ((( &( "word_len" ) )) # Int  |-> (i - start ))
   **  ((( &( "sentence" ) )) # Ptr  |-> sentence_pre)
   **  ((( &( "n" ) )) # Int  |-> len)
   **  ((( &( "start" ) )) # Int  |-> start)
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "out_len" ) )) # Int  |-> out_len)
-  **  (CharArray.full sentence_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
+  **  (CharArray.full sentence_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
   **  ((( &( "out" ) )) # Ptr  |-> out)
   **  (CharArray.full out out_len out_l )
   **  (CharArray.undef_seg out out_len (len + 2 ) )
@@ -2297,23 +1794,8 @@ forall (sentence_pre: Z) (len: Z) (l: (@list Z)) (out: Z) (out_l: (@list Z)) (ou
 .
 
 Definition p143_words_in_sentence_partial_solve_wit_5_aux := 
-forall (sentence_pre: Z) (len: Z) (l: (@list Z)) (out: Z) (out_l: (@list Z)) (out_len: Z) (i: Z) (start: Z) ,
-  “ (i >= len) ” 
-  &&  “ (1 <= len) ” 
-  &&  “ (len <= 100) ” 
-  &&  “ ((Zlength (l)) = len) ” 
-  &&  “ (problem_143_pre l ) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ (0 <= start) ” 
-  &&  “ (start <= i) ” 
-  &&  “ (i <= len) ” 
-  &&  “ (word_start l start ) ” 
-  &&  “ (word_chars l start i ) ” 
-  &&  “ (0 <= out_len) ” 
-  &&  “ (out_len <= (start + 1 )) ” 
-  &&  “ ((Zlength (out_l)) = out_len) ” 
-  &&  “ (out_l = (words_in_sentence_prefix (start) (l))) ”
-  &&  (CharArray.full sentence_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
+forall (sentence_pre: Z) (len: Z) (l: (@list Z)) (out: Z) (out_l: (@list Z)) (out_len: Z) (i: Z) (start: Z) (PreH1 : (i >= len)) (PreH2 : (1 <= len)) (PreH3 : (len <= 100)) (PreH4 : ((Zlength (l)) = len)) (PreH5 : (problem_143_pre l )) (PreH6 : (ascii_range l )) (PreH7 : (0 <= start)) (PreH8 : (start <= i)) (PreH9 : (i <= len)) (PreH10 : (word_start l start )) (PreH11 : (word_chars l start i )) (PreH12 : (0 <= out_len)) (PreH13 : (out_len <= (start + 1 ))) (PreH14 : ((Zlength (out_l)) = out_len)) (PreH15 : (out_l = (words_in_sentence_prefix (start) (l)))) ,
+  (CharArray.full sentence_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
   **  (CharArray.full out out_len out_l )
   **  (CharArray.undef_seg out out_len (len + 2 ) )
 |--
@@ -2335,7 +1817,7 @@ forall (sentence_pre: Z) (len: Z) (l: (@list Z)) (out: Z) (out_l: (@list Z)) (ou
   &&  “ (out_len <= (start + 1 )) ” 
   &&  “ ((Zlength (out_l)) = out_len) ” 
   &&  “ (out_l = (words_in_sentence_prefix (start) (l))) ”
-  &&  (CharArray.full sentence_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
+  &&  (CharArray.full sentence_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
   **  (CharArray.full out out_len out_l )
   **  (CharArray.undef_seg out out_len (len + 2 ) )
 .
@@ -2343,26 +1825,10 @@ forall (sentence_pre: Z) (len: Z) (l: (@list Z)) (out: Z) (out_l: (@list Z)) (ou
 Definition p143_words_in_sentence_partial_solve_wit_5 := p143_words_in_sentence_partial_solve_wit_5_pure -> p143_words_in_sentence_partial_solve_wit_5_aux.
 
 Definition p143_words_in_sentence_partial_solve_wit_6_pure := 
-forall (sentence_pre: Z) (len: Z) (l: (@list Z)) (out: Z) (out_l: (@list Z)) (out_len: Z) (i: Z) (start: Z) ,
-  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) = 32) ” 
-  &&  “ (i < len) ” 
-  &&  “ (1 <= len) ” 
-  &&  “ (len <= 100) ” 
-  &&  “ ((Zlength (l)) = len) ” 
-  &&  “ (problem_143_pre l ) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ (0 <= start) ” 
-  &&  “ (start <= i) ” 
-  &&  “ (i <= len) ” 
-  &&  “ (word_start l start ) ” 
-  &&  “ (word_chars l start i ) ” 
-  &&  “ (0 <= out_len) ” 
-  &&  “ (out_len <= (start + 1 )) ” 
-  &&  “ ((Zlength (out_l)) = out_len) ” 
-  &&  “ (out_l = (words_in_sentence_prefix (start) (l))) ”
-  &&  ((( &( "prime" ) )) # Int  |->_)
+forall (sentence_pre: Z) (len: Z) (l: (@list Z)) (out: Z) (out_l: (@list Z)) (out_len: Z) (i: Z) (start: Z) (PreH1 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) = 32)) (PreH2 : (i < len)) (PreH3 : (1 <= len)) (PreH4 : (len <= 100)) (PreH5 : ((Zlength (l)) = len)) (PreH6 : (problem_143_pre l )) (PreH7 : (ascii_range l )) (PreH8 : (0 <= start)) (PreH9 : (start <= i)) (PreH10 : (i <= len)) (PreH11 : (word_start l start )) (PreH12 : (word_chars l start i )) (PreH13 : (0 <= out_len)) (PreH14 : (out_len <= (start + 1 ))) (PreH15 : ((Zlength (out_l)) = out_len)) (PreH16 : (out_l = (words_in_sentence_prefix (start) (l)))) ,
+  ((( &( "prime" ) )) # Int  |->_)
   **  ((( &( "word_len" ) )) # Int  |-> (i - start ))
-  **  (CharArray.full sentence_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
+  **  (CharArray.full sentence_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
   **  ((( &( "sentence" ) )) # Ptr  |-> sentence_pre)
   **  ((( &( "n" ) )) # Int  |-> len)
   **  ((( &( "start" ) )) # Int  |-> start)
@@ -2377,31 +1843,15 @@ forall (sentence_pre: Z) (len: Z) (l: (@list Z)) (out: Z) (out_l: (@list Z)) (ou
 .
 
 Definition p143_words_in_sentence_partial_solve_wit_6_aux := 
-forall (sentence_pre: Z) (len: Z) (l: (@list Z)) (out: Z) (out_l: (@list Z)) (out_len: Z) (i: Z) (start: Z) ,
-  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) = 32) ” 
-  &&  “ (i < len) ” 
-  &&  “ (1 <= len) ” 
-  &&  “ (len <= 100) ” 
-  &&  “ ((Zlength (l)) = len) ” 
-  &&  “ (problem_143_pre l ) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ (0 <= start) ” 
-  &&  “ (start <= i) ” 
-  &&  “ (i <= len) ” 
-  &&  “ (word_start l start ) ” 
-  &&  “ (word_chars l start i ) ” 
-  &&  “ (0 <= out_len) ” 
-  &&  “ (out_len <= (start + 1 )) ” 
-  &&  “ ((Zlength (out_l)) = out_len) ” 
-  &&  “ (out_l = (words_in_sentence_prefix (start) (l))) ”
-  &&  (CharArray.full sentence_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
+forall (sentence_pre: Z) (len: Z) (l: (@list Z)) (out: Z) (out_l: (@list Z)) (out_len: Z) (i: Z) (start: Z) (PreH1 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) = 32)) (PreH2 : (i < len)) (PreH3 : (1 <= len)) (PreH4 : (len <= 100)) (PreH5 : ((Zlength (l)) = len)) (PreH6 : (problem_143_pre l )) (PreH7 : (ascii_range l )) (PreH8 : (0 <= start)) (PreH9 : (start <= i)) (PreH10 : (i <= len)) (PreH11 : (word_start l start )) (PreH12 : (word_chars l start i )) (PreH13 : (0 <= out_len)) (PreH14 : (out_len <= (start + 1 ))) (PreH15 : ((Zlength (out_l)) = out_len)) (PreH16 : (out_l = (words_in_sentence_prefix (start) (l)))) ,
+  (CharArray.full sentence_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
   **  (CharArray.full out out_len out_l )
   **  (CharArray.undef_seg out out_len (len + 2 ) )
 |--
   “ (0 <= (i - start )) ” 
   &&  “ ((i - start ) <= 100) ” 
   &&  “ (0 <= (len + 1 )) ” 
-  &&  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) = 32) ” 
+  &&  “ ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) = 32) ” 
   &&  “ (i < len) ” 
   &&  “ (1 <= len) ” 
   &&  “ (len <= 100) ” 
@@ -2417,7 +1867,7 @@ forall (sentence_pre: Z) (len: Z) (l: (@list Z)) (out: Z) (out_l: (@list Z)) (ou
   &&  “ (out_len <= (start + 1 )) ” 
   &&  “ ((Zlength (out_l)) = out_len) ” 
   &&  “ (out_l = (words_in_sentence_prefix (start) (l))) ”
-  &&  (CharArray.full sentence_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
+  &&  (CharArray.full sentence_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
   **  (CharArray.full out out_len out_l )
   **  (CharArray.undef_seg out out_len (len + 2 ) )
 .
@@ -2425,28 +1875,8 @@ forall (sentence_pre: Z) (len: Z) (l: (@list Z)) (out: Z) (out_l: (@list Z)) (ou
 Definition p143_words_in_sentence_partial_solve_wit_6 := p143_words_in_sentence_partial_solve_wit_6_pure -> p143_words_in_sentence_partial_solve_wit_6_aux.
 
 Definition p143_words_in_sentence_partial_solve_wit_7 := 
-forall (sentence_pre: Z) (len: Z) (l: (@list Z)) (out: Z) (out_l: (@list Z)) (out_len: Z) (i: Z) (start: Z) (retval: Z) ,
-  “ (out_len > 0) ” 
-  &&  “ (retval = 1) ” 
-  &&  “ (retval = (prime_len_flag ((i - start )))) ” 
-  &&  “ (0 <= (len + 1 )) ” 
-  &&  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) = 32) ” 
-  &&  “ (i < len) ” 
-  &&  “ (1 <= len) ” 
-  &&  “ (len <= 100) ” 
-  &&  “ ((Zlength (l)) = len) ” 
-  &&  “ (problem_143_pre l ) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ (0 <= start) ” 
-  &&  “ (start <= i) ” 
-  &&  “ (i <= len) ” 
-  &&  “ (word_start l start ) ” 
-  &&  “ (word_chars l start i ) ” 
-  &&  “ (0 <= out_len) ” 
-  &&  “ (out_len <= (start + 1 )) ” 
-  &&  “ ((Zlength (out_l)) = out_len) ” 
-  &&  “ (out_l = (words_in_sentence_prefix (start) (l))) ”
-  &&  (CharArray.full sentence_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
+forall (sentence_pre: Z) (len: Z) (l: (@list Z)) (out: Z) (out_l: (@list Z)) (out_len: Z) (i: Z) (start: Z) (retval: Z) (PreH1 : (out_len > 0)) (PreH2 : (retval = 1)) (PreH3 : (retval = (prime_len_flag ((i - start ))))) (PreH4 : (0 <= (len + 1 ))) (PreH5 : (i >= len)) (PreH6 : (1 <= len)) (PreH7 : (len <= 100)) (PreH8 : ((Zlength (l)) = len)) (PreH9 : (problem_143_pre l )) (PreH10 : (ascii_range l )) (PreH11 : (0 <= start)) (PreH12 : (start <= i)) (PreH13 : (i <= len)) (PreH14 : (word_start l start )) (PreH15 : (word_chars l start i )) (PreH16 : (0 <= out_len)) (PreH17 : (out_len <= (start + 1 ))) (PreH18 : ((Zlength (out_l)) = out_len)) (PreH19 : (out_l = (words_in_sentence_prefix (start) (l)))) ,
+  (CharArray.full sentence_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
   **  (CharArray.full out out_len out_l )
   **  (CharArray.undef_seg out out_len (len + 2 ) )
 |--
@@ -2454,8 +1884,7 @@ forall (sentence_pre: Z) (len: Z) (l: (@list Z)) (out: Z) (out_l: (@list Z)) (ou
   &&  “ (retval = 1) ” 
   &&  “ (retval = (prime_len_flag ((i - start )))) ” 
   &&  “ (0 <= (len + 1 )) ” 
-  &&  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) = 32) ” 
-  &&  “ (i < len) ” 
+  &&  “ (i >= len) ” 
   &&  “ (1 <= len) ” 
   &&  “ (len <= 100) ” 
   &&  “ ((Zlength (l)) = len) ” 
@@ -2470,34 +1899,15 @@ forall (sentence_pre: Z) (len: Z) (l: (@list Z)) (out: Z) (out_l: (@list Z)) (ou
   &&  “ (out_len <= (start + 1 )) ” 
   &&  “ ((Zlength (out_l)) = out_len) ” 
   &&  “ (out_l = (words_in_sentence_prefix (start) (l))) ”
-  &&  (((out + (out_len * sizeof(CHAR) ) )) # Char  |->_)
+  &&  (((out + (out_len * sizeof(CHAR)))) # Char  |->_)
   **  (CharArray.undef_missing_i out out_len out_len (len + 2 ) )
-  **  (CharArray.full sentence_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
+  **  (CharArray.full sentence_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
   **  (CharArray.full out out_len out_l )
 .
 
 Definition p143_words_in_sentence_partial_solve_wit_8 := 
-forall (sentence_pre: Z) (len: Z) (l: (@list Z)) (out: Z) (out_l: (@list Z)) (out_len: Z) (i: Z) (start: Z) (retval: Z) ,
-  “ (out_len > 0) ” 
-  &&  “ (retval = 1) ” 
-  &&  “ (retval = (prime_len_flag ((i - start )))) ” 
-  &&  “ (0 <= (len + 1 )) ” 
-  &&  “ (i >= len) ” 
-  &&  “ (1 <= len) ” 
-  &&  “ (len <= 100) ” 
-  &&  “ ((Zlength (l)) = len) ” 
-  &&  “ (problem_143_pre l ) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ (0 <= start) ” 
-  &&  “ (start <= i) ” 
-  &&  “ (i <= len) ” 
-  &&  “ (word_start l start ) ” 
-  &&  “ (word_chars l start i ) ” 
-  &&  “ (0 <= out_len) ” 
-  &&  “ (out_len <= (start + 1 )) ” 
-  &&  “ ((Zlength (out_l)) = out_len) ” 
-  &&  “ (out_l = (words_in_sentence_prefix (start) (l))) ”
-  &&  (CharArray.full sentence_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
+forall (sentence_pre: Z) (len: Z) (l: (@list Z)) (out: Z) (out_l: (@list Z)) (out_len: Z) (i: Z) (start: Z) (retval: Z) (PreH1 : (out_len > 0)) (PreH2 : (retval = 1)) (PreH3 : (retval = (prime_len_flag ((i - start ))))) (PreH4 : (0 <= (len + 1 ))) (PreH5 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) = 32)) (PreH6 : (i < len)) (PreH7 : (1 <= len)) (PreH8 : (len <= 100)) (PreH9 : ((Zlength (l)) = len)) (PreH10 : (problem_143_pre l )) (PreH11 : (ascii_range l )) (PreH12 : (0 <= start)) (PreH13 : (start <= i)) (PreH14 : (i <= len)) (PreH15 : (word_start l start )) (PreH16 : (word_chars l start i )) (PreH17 : (0 <= out_len)) (PreH18 : (out_len <= (start + 1 ))) (PreH19 : ((Zlength (out_l)) = out_len)) (PreH20 : (out_l = (words_in_sentence_prefix (start) (l)))) ,
+  (CharArray.full sentence_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
   **  (CharArray.full out out_len out_l )
   **  (CharArray.undef_seg out out_len (len + 2 ) )
 |--
@@ -2505,7 +1915,8 @@ forall (sentence_pre: Z) (len: Z) (l: (@list Z)) (out: Z) (out_l: (@list Z)) (ou
   &&  “ (retval = 1) ” 
   &&  “ (retval = (prime_len_flag ((i - start )))) ” 
   &&  “ (0 <= (len + 1 )) ” 
-  &&  “ (i >= len) ” 
+  &&  “ ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) = 32) ” 
+  &&  “ (i < len) ” 
   &&  “ (1 <= len) ” 
   &&  “ (len <= 100) ” 
   &&  “ ((Zlength (l)) = len) ” 
@@ -2520,36 +1931,15 @@ forall (sentence_pre: Z) (len: Z) (l: (@list Z)) (out: Z) (out_l: (@list Z)) (ou
   &&  “ (out_len <= (start + 1 )) ” 
   &&  “ ((Zlength (out_l)) = out_len) ” 
   &&  “ (out_l = (words_in_sentence_prefix (start) (l))) ”
-  &&  (((out + (out_len * sizeof(CHAR) ) )) # Char  |->_)
+  &&  (((out + (out_len * sizeof(CHAR)))) # Char  |->_)
   **  (CharArray.undef_missing_i out out_len out_len (len + 2 ) )
-  **  (CharArray.full sentence_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
+  **  (CharArray.full sentence_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
   **  (CharArray.full out out_len out_l )
 .
 
 Definition p143_words_in_sentence_partial_solve_wit_9 := 
-forall (sentence_pre: Z) (len: Z) (l: (@list Z)) (out: Z) (out_l: (@list Z)) (out_len: Z) (k: Z) (prime: Z) (word_len: Z) (i: Z) (start: Z) ,
-  “ (k < word_len) ” 
-  &&  “ (1 <= len) ” 
-  &&  “ (len <= 100) ” 
-  &&  “ ((Zlength (l)) = len) ” 
-  &&  “ (problem_143_pre l ) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ (0 <= start) ” 
-  &&  “ (start <= i) ” 
-  &&  “ (i <= len) ” 
-  &&  “ (scan_ready l len i ) ” 
-  &&  “ (word_start l start ) ” 
-  &&  “ (word_chars l start i ) ” 
-  &&  “ (word_len = (i - start )) ” 
-  &&  “ (prime = 1) ” 
-  &&  “ (prime = (prime_len_flag (word_len))) ” 
-  &&  “ (0 <= k) ” 
-  &&  “ (k <= word_len) ” 
-  &&  “ (0 <= out_len) ” 
-  &&  “ (((out_len + word_len ) - k ) <= (len + 2 )) ” 
-  &&  “ ((Zlength (out_l)) = out_len) ” 
-  &&  “ (out_l = (word_copy_prefix (start) (k) (l))) ”
-  &&  (CharArray.full sentence_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
+forall (sentence_pre: Z) (len: Z) (l: (@list Z)) (out: Z) (out_l: (@list Z)) (out_len: Z) (k: Z) (prime: Z) (word_len: Z) (i: Z) (start: Z) (PreH1 : (k < word_len)) (PreH2 : (1 <= len)) (PreH3 : (len <= 100)) (PreH4 : ((Zlength (l)) = len)) (PreH5 : (problem_143_pre l )) (PreH6 : (ascii_range l )) (PreH7 : (0 <= start)) (PreH8 : (start <= i)) (PreH9 : (i <= len)) (PreH10 : (scan_ready l len i )) (PreH11 : (word_start l start )) (PreH12 : (word_chars l start i )) (PreH13 : (word_len = (i - start ))) (PreH14 : (prime = 1)) (PreH15 : (prime = (prime_len_flag (word_len)))) (PreH16 : (0 <= k)) (PreH17 : (k <= word_len)) (PreH18 : (0 <= out_len)) (PreH19 : (((out_len + word_len ) - k ) <= (len + 2 ))) (PreH20 : ((Zlength (out_l)) = out_len)) (PreH21 : (out_l = (word_copy_prefix (start) (k) (l)))) ,
+  (CharArray.full sentence_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
   **  (CharArray.full out out_len out_l )
   **  (CharArray.undef_seg out out_len (len + 2 ) )
 |--
@@ -2574,36 +1964,15 @@ forall (sentence_pre: Z) (len: Z) (l: (@list Z)) (out: Z) (out_l: (@list Z)) (ou
   &&  “ (((out_len + word_len ) - k ) <= (len + 2 )) ” 
   &&  “ ((Zlength (out_l)) = out_len) ” 
   &&  “ (out_l = (word_copy_prefix (start) (k) (l))) ”
-  &&  (((sentence_pre + ((start + k ) * sizeof(CHAR) ) )) # Char  |-> (Znth (start + k ) (app (l) ((cons (0) (nil)))) 0))
-  **  (CharArray.missing_i sentence_pre (start + k ) 0 (len + 1 ) (app (l) ((cons (0) (nil)))) )
+  &&  (((sentence_pre + ((start + k ) * sizeof(CHAR)))) # Char  |-> (Znth (start + k ) (app (l) ((cons (0) ((@nil Z))))) 0))
+  **  (CharArray.missing_i sentence_pre (start + k ) 0 (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
   **  (CharArray.full out out_len out_l )
   **  (CharArray.undef_seg out out_len (len + 2 ) )
 .
 
 Definition p143_words_in_sentence_partial_solve_wit_10 := 
-forall (sentence_pre: Z) (len: Z) (l: (@list Z)) (out: Z) (out_l: (@list Z)) (out_len: Z) (k: Z) (prime: Z) (word_len: Z) (i: Z) (start: Z) ,
-  “ (k < word_len) ” 
-  &&  “ (1 <= len) ” 
-  &&  “ (len <= 100) ” 
-  &&  “ ((Zlength (l)) = len) ” 
-  &&  “ (problem_143_pre l ) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ (0 <= start) ” 
-  &&  “ (start <= i) ” 
-  &&  “ (i <= len) ” 
-  &&  “ (scan_ready l len i ) ” 
-  &&  “ (word_start l start ) ” 
-  &&  “ (word_chars l start i ) ” 
-  &&  “ (word_len = (i - start )) ” 
-  &&  “ (prime = 1) ” 
-  &&  “ (prime = (prime_len_flag (word_len))) ” 
-  &&  “ (0 <= k) ” 
-  &&  “ (k <= word_len) ” 
-  &&  “ (0 <= out_len) ” 
-  &&  “ (((out_len + word_len ) - k ) <= (len + 2 )) ” 
-  &&  “ ((Zlength (out_l)) = out_len) ” 
-  &&  “ (out_l = (word_copy_prefix (start) (k) (l))) ”
-  &&  (CharArray.full sentence_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
+forall (sentence_pre: Z) (len: Z) (l: (@list Z)) (out: Z) (out_l: (@list Z)) (out_len: Z) (k: Z) (prime: Z) (word_len: Z) (i: Z) (start: Z) (PreH1 : (k < word_len)) (PreH2 : (1 <= len)) (PreH3 : (len <= 100)) (PreH4 : ((Zlength (l)) = len)) (PreH5 : (problem_143_pre l )) (PreH6 : (ascii_range l )) (PreH7 : (0 <= start)) (PreH8 : (start <= i)) (PreH9 : (i <= len)) (PreH10 : (scan_ready l len i )) (PreH11 : (word_start l start )) (PreH12 : (word_chars l start i )) (PreH13 : (word_len = (i - start ))) (PreH14 : (prime = 1)) (PreH15 : (prime = (prime_len_flag (word_len)))) (PreH16 : (0 <= k)) (PreH17 : (k <= word_len)) (PreH18 : (0 <= out_len)) (PreH19 : (((out_len + word_len ) - k ) <= (len + 2 ))) (PreH20 : ((Zlength (out_l)) = out_len)) (PreH21 : (out_l = (word_copy_prefix (start) (k) (l)))) ,
+  (CharArray.full sentence_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
   **  (CharArray.full out out_len out_l )
   **  (CharArray.undef_seg out out_len (len + 2 ) )
 |--
@@ -2629,28 +1998,15 @@ forall (sentence_pre: Z) (len: Z) (l: (@list Z)) (out: Z) (out_l: (@list Z)) (ou
   &&  “ (((out_len + word_len ) - k ) <= (len + 2 )) ” 
   &&  “ ((Zlength (out_l)) = out_len) ” 
   &&  “ (out_l = (word_copy_prefix (start) (k) (l))) ”
-  &&  (((out + (out_len * sizeof(CHAR) ) )) # Char  |->_)
+  &&  (((out + (out_len * sizeof(CHAR)))) # Char  |->_)
   **  (CharArray.undef_missing_i out out_len out_len (len + 2 ) )
-  **  (CharArray.full sentence_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
+  **  (CharArray.full sentence_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
   **  (CharArray.full out out_len out_l )
 .
 
 Definition p143_words_in_sentence_partial_solve_wit_11 := 
-forall (sentence_pre: Z) (len: Z) (l: (@list Z)) (out: Z) (out_l: (@list Z)) (out_len: Z) (i: Z) ,
-  “ (i >= len) ” 
-  &&  “ (1 <= len) ” 
-  &&  “ (len <= 100) ” 
-  &&  “ ((Zlength (l)) = len) ” 
-  &&  “ (problem_143_pre l ) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ (0 <= i) ” 
-  &&  “ (i <= len) ” 
-  &&  “ (scan_ready l len i ) ” 
-  &&  “ (0 <= out_len) ” 
-  &&  “ (out_len <= (i + 1 )) ” 
-  &&  “ ((Zlength (out_l)) = out_len) ” 
-  &&  “ (out_l = (words_in_sentence_prefix (i) (l))) ”
-  &&  (CharArray.full sentence_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
+forall (sentence_pre: Z) (len: Z) (l: (@list Z)) (out: Z) (out_l: (@list Z)) (out_len: Z) (i: Z) (PreH1 : (i >= len)) (PreH2 : (1 <= len)) (PreH3 : (len <= 100)) (PreH4 : ((Zlength (l)) = len)) (PreH5 : (problem_143_pre l )) (PreH6 : (ascii_range l )) (PreH7 : (0 <= i)) (PreH8 : (i <= len)) (PreH9 : (scan_ready l len i )) (PreH10 : (0 <= out_len)) (PreH11 : (out_len <= (i + 1 ))) (PreH12 : ((Zlength (out_l)) = out_len)) (PreH13 : (out_l = (words_in_sentence_prefix (i) (l)))) ,
+  (CharArray.full sentence_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
   **  (CharArray.full out out_len out_l )
   **  (CharArray.undef_seg out out_len (len + 2 ) )
 |--
@@ -2668,9 +2024,9 @@ forall (sentence_pre: Z) (len: Z) (l: (@list Z)) (out: Z) (out_l: (@list Z)) (ou
   &&  “ (out_len <= (i + 1 )) ” 
   &&  “ ((Zlength (out_l)) = out_len) ” 
   &&  “ (out_l = (words_in_sentence_prefix (i) (l))) ”
-  &&  (((out + (out_len * sizeof(CHAR) ) )) # Char  |->_)
+  &&  (((out + (out_len * sizeof(CHAR)))) # Char  |->_)
   **  (CharArray.undef_missing_i out out_len out_len (len + 2 ) )
-  **  (CharArray.full sentence_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
+  **  (CharArray.full sentence_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
   **  (CharArray.full out out_len out_l )
 .
 

@@ -1,0 +1,106 @@
+{
+  "ok": false,
+  "workspace": "/home/yangfp/CAV/C/CAV/output/verify_20260618_2249497247_p161_solve",
+  "case": "p161_solve",
+  "inputs": {
+    "input_c": "/home/yangfp/CAV/C/CAV/input/humaneval/p161_solve.c",
+    "input_v": "/home/yangfp/CAV/C/CAV/input/humaneval/p161_solve.v",
+    "annotated_c": "/home/yangfp/CAV/C/CAV/annotated/verify_20260618_2249497247_p161_solve.c"
+  },
+  "summary": {
+    "findings": 8,
+    "errors": 7,
+    "warnings": 1,
+    "groups": {
+      "import_review": 1,
+      "proof_bypass": 7
+    },
+    "categories": {
+      "forbidden_import": 1,
+      "proof_stub": 7
+    },
+    "ok": false
+  },
+  "findings": [
+    {
+      "case": "p161_solve",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/C/CAV/output/verify_20260618_2249497247_p161_solve/coq/generated/p161_solve_proof_manual.v",
+      "line": 37,
+      "snippet": "Proof. Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p161_solve",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/C/CAV/output/verify_20260618_2249497247_p161_solve/coq/generated/p161_solve_proof_manual.v",
+      "line": 40,
+      "snippet": "Proof. Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p161_solve",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/C/CAV/output/verify_20260618_2249497247_p161_solve/coq/generated/p161_solve_proof_manual.v",
+      "line": 43,
+      "snippet": "Proof. Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p161_solve",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/C/CAV/output/verify_20260618_2249497247_p161_solve/coq/generated/p161_solve_proof_manual.v",
+      "line": 46,
+      "snippet": "Proof. Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p161_solve",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/C/CAV/output/verify_20260618_2249497247_p161_solve/coq/generated/p161_solve_proof_manual.v",
+      "line": 49,
+      "snippet": "Proof. Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p161_solve",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/C/CAV/output/verify_20260618_2249497247_p161_solve/coq/generated/p161_solve_proof_manual.v",
+      "line": 396,
+      "snippet": "Proof. Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p161_solve",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/C/CAV/output/verify_20260618_2249497247_p161_solve/coq/generated/p161_solve_proof_manual.v",
+      "line": 399,
+      "snippet": "Proof. Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p161_solve",
+      "group": "import_review",
+      "category": "forbidden_import",
+      "severity": "warning",
+      "file": "/home/yangfp/CAV/C/CAV/output/verify_20260618_2249497247_p161_solve/coq/generated/p161_solve_proof_manual.v",
+      "line": 20,
+      "snippet": "Require Import p161_solve.",
+      "message": "Import `p161_solve` is outside the known QCP/Coq library set; confirm it is not used to smuggle in an assumption."
+    }
+  ]
+}

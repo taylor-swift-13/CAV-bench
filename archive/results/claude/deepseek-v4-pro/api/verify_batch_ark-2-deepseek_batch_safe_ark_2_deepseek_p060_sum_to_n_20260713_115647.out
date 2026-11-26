@@ -1,0 +1,4 @@
+[ark-2-deepseek] START p060_sum_to_n ts=20260713_11564720290
+[ark-2-deepseek] RUN_DONE p060_sum_to_n rc=1 workspace=output/verify_20260713_11564720290_p060_sum_to_n
+[ark-2-deepseek] COPIED p060_sum_to_n -> /home/yangfp/CAV/2.0.4/CAV-bench/results/claude/deepseek-v4-pro/api/verify_20260713_11564720290_p060_sum_to_n
+[ark-2-deepseek] DONE p060_sum_to_n rc=1 workspace=output/verify_20260713_11564720290_p060_sum_to_n

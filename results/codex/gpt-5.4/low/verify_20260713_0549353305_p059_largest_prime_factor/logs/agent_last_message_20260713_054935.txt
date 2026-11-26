@@ -1,0 +1,5 @@
+未完成。当前进展是：
+
+`QCP_examples/CAV/verify_20260713_0549353305_p059_largest_prime_factor/verify_20260713_0549353305_p059_largest_prime_factor.c` 已补上 contract 和循环 annotation，本地 `case_lib` `[p059_largest_prime_factor_lib.v](/home/yangfp/CAV/2.0.4/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260713_0549353305_p059_largest_prime_factor/p059_largest_prime_factor_lib.v)` 已建立，且我把 `i * i <= n` 改写成等价的 `i <= n / i` 后，symexec 可以稳定跑通并生成 VC。`[p059_largest_prime_factor_proof_manual.v](/home/yangfp/CAV/2.0.4/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260713_0549353305_p059_largest_prime_factor/p059_largest_prime_factor_proof_manual.v)` 也已经从空文件恢复为 skeleton，并填入了第一版手工证明框架。
+
+阻塞点在 Coq 证明，不是 contract/program mismatch。当前 `case_lib` 里的“除以当前因子后保持 largest-prime-factor 语义不变”这组数论引理还没有完全证明通，导致后续 `proof_manual.v` 也还不能完成。我没有写 `Final Result: Success` 或 `Final Result: Fail`，因为现在既没通过 final-check，也没有确认到必须回退 contract 的 blocker。

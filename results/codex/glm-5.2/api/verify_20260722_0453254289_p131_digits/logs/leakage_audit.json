@@ -1,0 +1,63 @@
+{
+  "summary": {
+    "transcripts": 1,
+    "findings": 5,
+    "errors": 5,
+    "categories": [
+      "other_cav_workspace_access"
+    ],
+    "clean": false
+  },
+  "findings": [
+    {
+      "case": "verify_20260722_0453254289_p131_digits",
+      "transcript": "/home/yangfp/CAV/main/CAV-bench/output/verify_20260722_0453254289_p131_digits/logs/agent_stdout_20260722_045325.jsonl",
+      "line": 63,
+      "tool": "Bash",
+      "category": "other_cav_workspace_access",
+      "severity": "error",
+      "snippet": "/bin/bash -lc 'cat QCP_examples/CAV/verify_20260722_03484031899_p104_unique_digits/verification_stdlib.h 2>/dev/null | head -30; echo \"=== C FILE ===\"; cat QCP_examples/CAV/verify_20260722_03484031899_p104_unique_digits/verify_20260722_03484031899_p104_unique_digits.c 2>/dev/null | head -80'",
+      "message": "Agent accessed QCP CAV workspace `verify_20260722_03484031899_p104_unique_digits` outside the current case."
+    },
+    {
+      "case": "verify_20260722_0453254289_p131_digits",
+      "transcript": "/home/yangfp/CAV/main/CAV-bench/output/verify_20260722_0453254289_p131_digits/logs/agent_stdout_20260722_045325.jsonl",
+      "line": 69,
+      "tool": "Bash",
+      "category": "other_cav_workspace_access",
+      "severity": "error",
+      "snippet": "/bin/bash -lc 'cat QCP_examples/CAV/verify_20260722_03484031899_p104_unique_digits/verify_20260722_03484031899_p104_unique_digits.c 2>/dev/null | head -200'",
+      "message": "Agent accessed QCP CAV workspace `verify_20260722_03484031899_p104_unique_digits` outside the current case."
+    },
+    {
+      "case": "verify_20260722_0453254289_p131_digits",
+      "transcript": "/home/yangfp/CAV/main/CAV-bench/output/verify_20260722_0453254289_p131_digits/logs/agent_stdout_20260722_045325.jsonl",
+      "line": 74,
+      "tool": "Bash",
+      "category": "other_cav_workspace_access",
+      "severity": "error",
+      "snippet": "/bin/bash -lc 'cat SeparationLogic/examples/CAV/verify_20260722_03484031899_p104_unique_digits/deps/p104_unique_digits.v 2>/dev/null'",
+      "message": "Agent accessed QCP CAV workspace `verify_20260722_03484031899_p104_unique_digits` outside the current case."
+    },
+    {
+      "case": "verify_20260722_0453254289_p131_digits",
+      "transcript": "/home/yangfp/CAV/main/CAV-bench/output/verify_20260722_0453254289_p131_digits/logs/agent_stdout_20260722_045325.jsonl",
+      "line": 75,
+      "tool": "Bash",
+      "category": "other_cav_workspace_access",
+      "severity": "error",
+      "snippet": "/bin/bash -lc 'ls SeparationLogic/examples/CAV/verify_20260722_03484031899_p104_unique_digits/ 2>/dev/null'",
+      "message": "Agent accessed QCP CAV workspace `verify_20260722_03484031899_p104_unique_digits` outside the current case."
+    },
+    {
+      "case": "verify_20260722_0453254289_p131_digits",
+      "transcript": "/home/yangfp/CAV/main/CAV-bench/output/verify_20260722_0453254289_p131_digits/logs/agent_stdout_20260722_045325.jsonl",
+      "line": 78,
+      "tool": "Bash",
+      "category": "other_cav_workspace_access",
+      "severity": "error",
+      "snippet": "/bin/bash -lc 'cat SeparationLogic/examples/CAV/verify_20260722_03484031899_p104_unique_digits/p104_unique_digits_proof_manual.v 2>/dev/null'",
+      "message": "Agent accessed QCP CAV workspace `verify_20260722_03484031899_p104_unique_digits` outside the current case."
+    }
+  ]
+}

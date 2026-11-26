@@ -1,0 +1,5 @@
+当前还没到 `audit=0`。
+
+我已经把 annotation 推到 `symexec` 通过，改动都在 [verify_20260617_1659371265_p026_remove_duplicates.c](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260617_1659371265_p026_remove_duplicates/verify_20260617_1659371265_p026_remove_duplicates.c) 和 [p026_remove_duplicates_proof_manual.v](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260617_1659371265_p026_remove_duplicates/p026_remove_duplicates_proof_manual.v)。现在 `symexec` 能到文件尾，`deps -> goal -> proof_auto -> proof_manual` 也能按顺序编过；我已经补掉了 `contains` 相关的 4 个 manual witness，以及 `proof_of_p026_remove_duplicates_entail_wit_1`。
+
+当前卡点在 `goal_check`：下一个缺失字段是 `proof_of_p026_remove_duplicates_entail_wit_6_1`。这已经进入主函数第一段循环的 branch-update 证明，需要证明 `remove_duplicates_first_loop` 在“元素已在 `has1`、不在 `has2`”分支下的步进语义。之后还剩 `entail_wit_6_2/6_3/7/8_1/8_2`、`return_wit_1`、`partial_solve_wit_13_pure/14_pure`，其中最终的 `return_wit_1` 会是最大的一块，因为它要把 `remove_duplicates_first_loop`/`remove_duplicates_second_loop` 收束到 `problem_26_spec`。

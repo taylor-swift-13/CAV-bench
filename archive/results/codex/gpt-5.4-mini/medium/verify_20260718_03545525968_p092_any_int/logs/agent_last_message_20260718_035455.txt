@@ -1,0 +1,11 @@
+Patched the manual proof, reran the QCP symexec and the full dependency-ordered Coq compile sequence, and cleaned the generated build artifacts.
+
+Files:
+- [`p092_any_int_proof_manual.v`](/home/yangfp/CAV/2.0.4/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260718_03545525968_p092_any_int/p092_any_int_proof_manual.v)
+- [`issues.md`](/home/yangfp/CAV/2.0.4/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260718_03545525968_p092_any_int/logs/issues.md)
+- [`metrics.md`](/home/yangfp/CAV/2.0.4/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260718_03545525968_p092_any_int/logs/metrics.md)
+
+Notable point:
+- The first goal compile hit a stale sibling `.vo` collision on `p092_any_int`; I removed the generated artifacts and reran the checks successfully.
+
+Final Result: Success

@@ -1,0 +1,7 @@
+$ coqc /home/yangfp/CAV/C/CAV/mid/humaneval/p128_prod_signs.v
+rc=0
+
+# stdout
+
+# stderr
+

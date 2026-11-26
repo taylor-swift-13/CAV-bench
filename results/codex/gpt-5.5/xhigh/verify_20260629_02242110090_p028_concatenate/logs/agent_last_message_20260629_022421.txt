@@ -1,0 +1,11 @@
+Completed the case in the active QCP mirror.
+
+Updated:
+- [annotated C](/home/yangfp/CAV/DLC/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260629_02242110090_p028_concatenate/verify_20260629_02242110090_p028_concatenate.c)
+- [manual proofs](/home/yangfp/CAV/DLC/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260629_02242110090_p028_concatenate/p028_concatenate_proof_manual.v)
+- [issues.md](/home/yangfp/CAV/DLC/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260629_02242110090_p028_concatenate/logs/issues.md)
+- [metrics.md](/home/yangfp/CAV/DLC/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260629_02242110090_p028_concatenate/logs/metrics.md)
+
+Final checks passed: symexec reached the end, `deps -> goal -> proof_auto -> proof_manual -> goal_check` all compiled, and manual/spec scans found no `Admitted`, extra `Axiom`, or forbidden lemma usage. `qcp-mcp` was unavailable in this environment; that is recorded in `issues.md`.
+
+Final Result: Success

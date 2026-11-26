@@ -1,0 +1,14 @@
+2026-06-16T03:45:37.064962Z ERROR codex_core::tools::router: error=apply_patch verification failed: Failed to find expected lines in /home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260616_11361115962_p086_anti_shuffle/p086_anti_shuffle_proof_manual.v:
+  sep_apply CharArray.undef_full_to_undef_seg.
+  sep_apply CharArray.undef_full_to_undef_seg.
+  unfold anti_out_prefix, anti_cur_prefix.
+  simpl.
+  rewrite (CharArray.full_empty retval_2 0).
+  rewrite (CharArray.full_empty retval_3 0).
+  split_pure_spatial.
+  Show.
+  - cancel (CharArray.undef_seg retval_3 0 (retval + 1)).
+    cancel (CharArray.undef_seg retval_2 0 (retval + 1)).
+    cancel (CharArray.full s_pre (len + 1) (l ++ 0 :: nil)).
+  - split_pures.
+    all: dump_pre_spatial; try lia; auto.

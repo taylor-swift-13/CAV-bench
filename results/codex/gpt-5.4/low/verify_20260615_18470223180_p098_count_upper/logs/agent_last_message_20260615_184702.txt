@@ -1,0 +1,16 @@
+当前还没完成到 `run_audit.sh = 0`。
+
+我已经把 case 推进到这一步：
+- `symexec` 已通过，当前 annotation 在 [verify_20260615_18470223180_p098_count_upper.c](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260615_18470223180_p098_count_upper/verify_20260615_18470223180_p098_count_upper.c) 上可生成最新 `goal/proof_auto/goal_check`。
+- 修了 `strlen` 调用的 ghost 实参，并补了循环 invariant，把前缀计数绑定到 `count_upper_even_upto(i, l)`。
+- 处理了 repo 内 `string_bridge.vo` 重名导致的 `coqc` loadpath 冲突，临时 wrapper 放在 [coqc](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260615_18470223180_p098_count_upper/.tmp/bin/coqc)。
+- 开始补 [p098_count_upper_proof_manual.v](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260615_18470223180_p098_count_upper/p098_count_upper_proof_manual.v)，`proof_of_p098_count_upper_safety_wit_11` 已可编译。
+
+现在的剩余问题是 manual VC 还没补完。`goal_check` 继续报缺：
+- `proof_of_p098_count_upper_safety_wit_13`
+- `proof_of_p098_count_upper_safety_wit_15`
+- `proof_of_p098_count_upper_safety_wit_17`
+- `proof_of_p098_count_upper_safety_wit_19`
+- 以及 `entail_wit_1`、`entail_wit_2_1..2_7`、`return_wit_1`
+
+也就是说，当前不是 contract/program mismatch，而是 proof 还没收尾。

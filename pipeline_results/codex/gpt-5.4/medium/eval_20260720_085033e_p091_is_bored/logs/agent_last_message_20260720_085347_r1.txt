@@ -1,0 +1,3 @@
+Wrote the required verdict files under `../output/eval_20260720_085033e_p091_is_bored/logs/`.
+
+The judgment is `Spec verdict: Buggy`, `Judge verdict: Fail`, `Final Result: Fail`. The precondition is acceptable, but the functional contract fails QCP spec-quality review because `../mid/humaneval/p091_is_bored.c:24` delegates the entire meaning to `bored_count`, and `../mid/humaneval/p091_is_bored.v:16-36` defines that symbol as an implementation-shaped recursive scanner rather than a predicate-first mathematical characterization of the counted sentence positions.

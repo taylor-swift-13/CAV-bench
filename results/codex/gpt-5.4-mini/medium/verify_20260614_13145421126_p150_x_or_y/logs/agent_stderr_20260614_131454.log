@@ -1,0 +1,53 @@
+2026-06-14T05:24:37.210477Z ERROR codex_core::tools::router: error=apply_patch verification failed: Failed to find expected lines in /home/yangfp/CAV/C/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260614_13145421126_p150_x_or_y/verify_20260614_13145421126_p150_x_or_y.c:
+        x == x@pre &&
+        y == y@pre &&
+        2 <= i && i <= n &&
+        0 <= isp && isp <= 1 &&
+        isp == 1 && emp
+        which implies
+        forall (j: Z), 2 <= j && j < i -> n % j != 0 &&
+        isp == 0 && emp
+        which implies
+        exists (j: Z), 2 <= j && j < i && n % j == 0
+    */
+2026-06-14T05:52:53.230642Z ERROR codex_core::tools::router: error=apply_patch verification failed: Failed to find expected lines in /home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260614_13145421126_p150_x_or_y/p150_x_or_y_proof_manual.v:
+Lemma proof_of_p150_x_or_y_safety_wit_13 : p150_x_or_y_safety_wit_13.
+Proof.
+  pre_process.
+  repeat split_pures.
+  all: (
+    assert (Hi_nonneg : 0 <= i) by lia;
+    assert (Hi_sq : i * i <= n_pre).
+    {
+      assert (Hi_mul : i * i <= i * (n_pre ÷ i)) by nia;
+      eapply Z.le_trans; [exact Hi_mul|].
+      apply Z.mul_quot_le; lia.
+    };
+    assert (Hi_int : i * i <= INT_MAX) by (eapply Z.le_trans; [exact Hi_sq|lia]);
+    nia
+  ).
+Qed.
+2026-06-14T05:53:19.754983Z ERROR codex_core::tools::router: error=apply_patch verification failed: Failed to find expected lines in /home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260614_13145421126_p150_x_or_y/p150_x_or_y_proof_manual.v:
+Lemma proof_of_p150_x_or_y_safety_wit_14 : p150_x_or_y_safety_wit_14.
+Proof.
+  pre_process.
+  repeat split_pures.
+  all: (
+    assert (Hi_nonneg : 0 <= i) by lia;
+    assert (Hi_sq : i * i <= n_pre).
+    {
+      assert (Hi_mul : i * i <= i * (n_pre ÷ i)) by nia;
+      eapply Z.le_trans; [exact Hi_mul|].
+      apply Z.mul_quot_le; lia.
+    };
+    assert (Hi_int : i * i <= INT_MAX) by (eapply Z.le_trans; [exact Hi_sq|lia]);
+    nia
+  ).
+Qed.
+2026-06-14T05:55:03.966577Z ERROR codex_core::tools::router: error=apply_patch verification failed: Failed to find expected lines in /home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260614_13145421126_p150_x_or_y/p150_x_or_y_proof_manual.v:
+  ]
+  | match goal with
+    | Hi_ge : i >= Int.min_signed |- _ => nia
+    end
+  ].
+2026-06-14T06:04:49.547202Z ERROR codex_core::tools::router: error=write_stdin failed: stdin is closed for this session; rerun exec_command with tty=true to keep stdin open

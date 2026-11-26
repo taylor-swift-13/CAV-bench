@@ -1,0 +1,12 @@
+2026-06-28T04:44:32.422781Z ERROR codex_core::tools::router: error=apply_patch verification failed: Failed to find expected lines in /home/yangfp/CAV/DLC/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260628_12344315353_p095_check_dict_case/p095_check_dict_case_proof_manual.v:
+Lemma proof_of_check_dict_case_return_wit_1 : check_dict_case_return_wit_1.
+Proof. Admitted. 
+
+Lemma proof_of_check_dict_case_return_wit_2 : check_dict_case_return_wit_2.
+Proof. Admitted. 
+
+Lemma proof_of_check_dict_case_return_wit_3 : check_dict_case_return_wit_3.
+Proof. Admitted. 
+
+Lemma proof_of_check_dict_case_return_wit_4 : check_dict_case_return_wit_4.
+Proof. Admitted. 

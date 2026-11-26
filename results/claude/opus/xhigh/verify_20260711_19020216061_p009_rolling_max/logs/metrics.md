@@ -1,0 +1,34 @@
+# Verify Metrics
+
+- Stage: `verify`
+- Status: `Fail`
+- Attempts: `1`
+- Last agent exit code: `1`
+- Start time: `2026-07-11 19:02:03 +0800`
+- End time: `2026-07-11 19:49:30 +0800`
+- Wall-clock time (seconds): `2847.44`
+- Agent: `claude`
+- Model: `opus`
+- Reasoning effort: `xhigh`
+- Input C: `/home/yangfp/CAV/C/CAV-bench/input/humaneval/p009_rolling_max.c`
+- Input V: `/home/yangfp/CAV/C/CAV-bench/input/humaneval/p009_rolling_max.v`
+- Annotated C snapshot: `/home/yangfp/CAV/C/CAV-bench/results/claude/opus/xhigh/verify_20260711_19020216061_p009_rolling_max/annotated/verify_20260711_19020216061_p009_rolling_max.c`
+- Annotated C global cleanup: `deleted /home/yangfp/CAV/C/CAV-bench/annotated/verify_20260711_19020216061_p009_rolling_max.c`
+- Prompt file: `/home/yangfp/CAV/C/CAV-bench/results/claude/opus/xhigh/verify_20260711_19020216061_p009_rolling_max/logs/agent_prompt_20260711_190203.txt`
+- Agent stdout: `/home/yangfp/CAV/C/CAV-bench/results/claude/opus/xhigh/verify_20260711_19020216061_p009_rolling_max/logs/agent_stdout_20260711_190203.jsonl`
+- Agent stdout timeline: `/home/yangfp/CAV/C/CAV-bench/results/claude/opus/xhigh/verify_20260711_19020216061_p009_rolling_max/logs/agent_stdout_20260711_190203.jsonl.timeline.tsv`
+- Agent stderr: `/home/yangfp/CAV/C/CAV-bench/results/claude/opus/xhigh/verify_20260711_19020216061_p009_rolling_max/logs/agent_stderr_20260711_190203.log`
+- Agent last message: `/home/yangfp/CAV/C/CAV-bench/results/claude/opus/xhigh/verify_20260711_19020216061_p009_rolling_max/logs/agent_last_message_20260711_190203.txt`
+- Agent CLI input_tokens: `11355165`
+- Agent CLI output_tokens: `177439`
+- Agent CLI total_tokens: `11532604`
+- Agent CLI uncached_input_tokens: `121`
+- Agent CLI cache_creation_input_tokens: `278115`
+- Agent CLI cache_read_input_tokens: `11076929`
+- Agent CLI claude_stream_input_tokens: `311`
+- Agent CLI claude_stream_output_tokens: `1151`
+- Agent CLI claude_stream_cache_creation_input_tokens: `702222`
+- Agent CLI claude_stream_cache_read_input_tokens: `27491850`
+- Agent CLI claude_stream_assistant_events: `171`
+- Experience updates: none
+Final Result: Fail

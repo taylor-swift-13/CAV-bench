@@ -1,0 +1,5 @@
+I did not finish the proof stage.
+
+I read the required repo/QCP skill docs, confirmed `coqc` is `8.20.1`, and ran the required symexec exactly once from the repo root. I then started proving [p075_is_multiply_prime_proof_manual.v](/home/yangfp/CAV/2.0.4/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/proof_20260716_00355421118_p075_is_multiply_prime/p075_is_multiply_prime_proof_manual.v), but the file still does not compile cleanly, so I did not run the full final-check sequence and I did not write `logs/issues.md` or `logs/metrics.md`.
+
+Current status: the early invariant obligations are proved or close, but the proof is still blocked in the later arithmetic/prime-factor obligations inside the post-division and return-spec proofs. Since the case is not verified end-to-end, I cannot honestly report `Final Result: Success`, and there is no confirmed `contract_program_mismatch_blocker` either.

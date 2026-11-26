@@ -1,0 +1,5 @@
+`p083_starts_one_ends` is ready for runner acceptance.
+
+I added the loop invariant in [verify_20260717_1415089804_p083_starts_one_ends.c](/home/yangfp/CAV/2.0.4/CAV-bench/QualifiedCProgramming/QCP_examples/CAV/verify_20260717_1415089804_p083_starts_one_ends/verify_20260717_1415089804_p083_starts_one_ends.c:22) and filled the required manual witnesses in [p083_starts_one_ends_proof_manual.v](/home/yangfp/CAV/2.0.4/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260717_1415089804_p083_starts_one_ends/p083_starts_one_ends_proof_manual.v:23). The final prescribed dependency-ordered compile chain passed: `deps -> goal -> proof_auto -> proof_manual -> goal_check`, after a successful symexec.
+
+I also wrote the case logs in [issues.md](/home/yangfp/CAV/2.0.4/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260717_1415089804_p083_starts_one_ends/logs/issues.md:1) and [metrics.md](/home/yangfp/CAV/2.0.4/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260717_1415089804_p083_starts_one_ends/logs/metrics.md:1), both ending with `Final Result: Success`.

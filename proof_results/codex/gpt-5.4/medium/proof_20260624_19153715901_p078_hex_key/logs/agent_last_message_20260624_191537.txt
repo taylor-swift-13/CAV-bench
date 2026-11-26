@@ -1,0 +1,5 @@
+Completed the proof stage for `p078_hex_key` without changing the staged C or annotations. I ran `symexec` exactly once, proved the generated manual obligations in [p078_hex_key_proof_manual.v](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/proof_20260624_19153715901_p078_hex_key/p078_hex_key_proof_manual.v), then ran the final-check compile sequence through `goal_check.v` successfully.
+
+I also verified source integrity, confirmed there is no `Admitted` or extra `Axiom` in the manual proof file, cleaned the case-local `.aux` files, and wrote the required logs at [issues.md](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/proof_20260624_19153715901_p078_hex_key/logs/issues.md) and [metrics.md](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/proof_20260624_19153715901_p078_hex_key/logs/metrics.md).
+
+Final Result: Success

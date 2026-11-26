@@ -1,0 +1,4 @@
+[ark-2-deepseek] START p019_sort_numbers ts=20260713_11172515206
+[ark-2-deepseek] RUN_DONE p019_sort_numbers rc=1 workspace=output/verify_20260713_11172515206_p019_sort_numbers
+[ark-2-deepseek] COPIED p019_sort_numbers -> /home/yangfp/CAV/2.0.4/CAV-bench/results/claude/deepseek-v4-pro/api/verify_20260713_11172515206_p019_sort_numbers
+[ark-2-deepseek] DONE p019_sort_numbers rc=1 workspace=output/verify_20260713_11172515206_p019_sort_numbers

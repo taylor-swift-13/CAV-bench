@@ -1,0 +1,17 @@
+没有完成。
+
+已完成的部分是：
+- 读取了你要求的 repo/QCP skills 与相关 docs。
+- 在 [verify_20260615_23301710997_p155_even_odd_count.c](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260615_23301710997_p155_even_odd_count/verify_20260615_23301710997_p155_even_odd_count.c) 补了循环不变量，并补上 `num == num@pre` 桥接。
+- `symexec` 现在能成功生成当前 case 的 `goal/proof_auto/goal_check` 文件。
+- 依赖、`goal.v`、`proof_auto.v`、空的 `proof_manual.v` 都能编译；失败点在 `goal_check.v`，因为还缺 manual witness 证明。
+
+当前未完成的关键点是：
+- [p155_even_odd_count_proof_manual.v](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260615_23301710997_p155_even_odd_count/p155_even_odd_count_proof_manual.v) 仍未收敛，里面还有未完成草稿，不能用于 audit。
+- `run_audit.sh` 现在还不会通过。
+
+主要原因不是 contract/program mismatch，而是这个 case 的剩余 manual VC 需要补数学连接：
+- `digit_count_state` 与循环步进的保持性
+- `count_result_c` 与 `problem_155_spec` / `even_odd_count_impl` 的连接
+
+这些连接目前 `deps/p155_even_odd_count.v` 里没有现成 lemma，需要继续完成 Rocq 证明。

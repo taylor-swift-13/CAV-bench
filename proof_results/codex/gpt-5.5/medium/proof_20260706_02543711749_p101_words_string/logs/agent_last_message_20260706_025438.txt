@@ -1,0 +1,12 @@
+Final Result: Success
+
+Completed proof stage only. Symexec was run exactly once, the annotated C was not edited, and only the manual proof plus logs were written.
+
+Final checks passed:
+- `deps/p101_words_string.v`
+- `p101_words_string_goal.v`
+- `p101_words_string_proof_auto.v`
+- `p101_words_string_proof_manual.v`
+- `p101_words_string_goal_check.v`
+
+Audits passed: no `Admitted`, no new top-level `Axiom`, no forbidden lemma hits in the manual proof. `.aux` files were removed. `logs/issues.md` and `logs/metrics.md` record the successful result and the active sandbox `.tmp` mount cleanup note.

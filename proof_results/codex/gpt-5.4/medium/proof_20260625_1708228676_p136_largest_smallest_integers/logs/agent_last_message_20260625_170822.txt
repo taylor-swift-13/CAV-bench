@@ -1,0 +1,7 @@
+Completed proof stage for `p136_largest_smallest_integers`.
+
+I ran symexec exactly once, proved all 9 manual obligations in [p136_largest_smallest_integers_proof_manual.v](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/proof_20260625_1708228676_p136_largest_smallest_integers/p136_largest_smallest_integers_proof_manual.v), and left the annotated C unchanged. I also wrote [issues.md](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/proof_20260625_1708228676_p136_largest_smallest_integers/logs/issues.md) and [metrics.md](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/proof_20260625_1708228676_p136_largest_smallest_integers/logs/metrics.md).
+
+Final-check compilation passed for `deps`, `goal`, `proof_auto`, `proof_manual`, and `goal_check`. One environment-specific note: the supplied `coqc` command needed an extra case-local `-Q examples/CAV/proof_20260625_1708228676_p136_largest_smallest_integers SimpleC.EE.CAV.proof_20260625_1708228676_p136_largest_smallest_integers` binding so `proof_auto.v` could resolve the generated `goal` module; this is recorded in `logs/issues.md`. Case-local `.aux` files were removed. The only remaining `.tmp` entries are sandbox-owned synthetic mount placeholders under `logs/.tmp`, also recorded in the logs.
+
+Final Result: Success

@@ -1,0 +1,17 @@
+**Final Result: Success**
+
+The QCP verification case for `p141_file_name_check` is complete:
+
+1. **Annotation**: Added a loop invariant for the digit/dot counting `while` loop, including `n >= 5`, `alpha == 1`, `suffix == 1`, `is_alpha`, `suffix_ok`, `len < INT_MAX`, and the digit/dot count relationships.
+
+2. **Symexec**: Ran successfully, generating goal.v, proof_auto.v, proof_manual.v, and goal_check.v.
+
+3. **Final-check compilation sequence**: All files compile in dependency order:
+   - `deps/string_bridge.v` ✓
+   - `deps/p141_file_name_check.v` ✓
+   - `p141_file_name_check_goal.v` ✓
+   - `p141_file_name_check_proof_auto.v` ✓
+   - `p141_file_name_check_proof_manual.v` ✓
+   - `p141_file_name_check_goal_check.v` ✓
+
+4. **Logs**: Written `issues.md` and `metrics.md` to the active QCP logs directory.

@@ -30,6 +30,9 @@ Local Open Scope list_scope.
 
 (* Proof helpers moved from p119_match_parens.v so public contract files expose definitions only. *)
 
+Require Import gt_qcp210_compat.
+Ltac pre_process ::= gt_pre_process.
+
 Lemma paren_level_upto_0 : forall l,
   paren_level_upto 0 l = 0.
 Proof.
@@ -762,9 +765,9 @@ Proof.
     congruence.
 Qed. 
 
-Lemma proof_of_p119_match_parens_entail_wit_2_4 : p119_match_parens_entail_wit_2_4.
+Lemma proof_of_p119_match_parens_entail_wit_2_6 : p119_match_parens_entail_wit_2_6.
 Proof.
-  unfold p119_match_parens_entail_wit_2_4.
+  unfold p119_match_parens_entail_wit_2_6.
   intros.
   pre_process; subst.
   pose proof (problem_119_pre_l1_char l1 l2 i ltac:(eassumption) ltac:(eassumption) ltac:(lia)) as [Hc | Hc].
@@ -802,9 +805,9 @@ Proof.
     + lia.
 Qed. 
 
-Lemma proof_of_p119_match_parens_entail_wit_2_6 : p119_match_parens_entail_wit_2_6.
+Lemma proof_of_p119_match_parens_entail_wit_2_4 : p119_match_parens_entail_wit_2_4.
 Proof.
-  unfold p119_match_parens_entail_wit_2_6.
+  unfold p119_match_parens_entail_wit_2_4.
   intros.
   pre_process; subst.
   assert (Hchar_concat : Znth i (l1 ++ l2) 0 = 40).
@@ -902,9 +905,9 @@ Proof.
     congruence.
 Qed. 
 
-Lemma proof_of_p119_match_parens_entail_wit_4_4 : p119_match_parens_entail_wit_4_4.
+Lemma proof_of_p119_match_parens_entail_wit_4_6 : p119_match_parens_entail_wit_4_6.
 Proof.
-  unfold p119_match_parens_entail_wit_4_4.
+  unfold p119_match_parens_entail_wit_4_6.
   intros; pre_process; subst.
   pose proof (problem_119_pre_l2_char l1 l2 i ltac:(eassumption) ltac:(eassumption) ltac:(lia)) as [Hc | Hc].
   - assert (Znth i (l2 ++ cons 0 nil) 0 = 40) by (rewrite Znth_app_left_119 by lia; exact Hc).
@@ -941,9 +944,9 @@ Proof.
     + lia.
 Qed. 
 
-Lemma proof_of_p119_match_parens_entail_wit_4_6 : p119_match_parens_entail_wit_4_6.
+Lemma proof_of_p119_match_parens_entail_wit_4_4 : p119_match_parens_entail_wit_4_4.
 Proof.
-  unfold p119_match_parens_entail_wit_4_6.
+  unfold p119_match_parens_entail_wit_4_4.
   intros; pre_process; subst.
   assert (Hchar_concat : Znth (Zlength l1 + i) (l1 ++ l2) 0 = 40).
   {
@@ -1046,9 +1049,9 @@ Proof.
     congruence.
 Qed. 
 
-Lemma proof_of_p119_match_parens_entail_wit_7_4 : p119_match_parens_entail_wit_7_4.
+Lemma proof_of_p119_match_parens_entail_wit_7_6 : p119_match_parens_entail_wit_7_6.
 Proof.
-  unfold p119_match_parens_entail_wit_7_4.
+  unfold p119_match_parens_entail_wit_7_6.
   intros; pre_process; subst.
   pose proof (problem_119_pre_l2_char l1 l2 i ltac:(eassumption) ltac:(eassumption) ltac:(lia)) as [Hc | Hc].
   - assert (Znth i (l2 ++ cons 0 nil) 0 = 40) by (rewrite Znth_app_left_119 by lia; exact Hc).
@@ -1082,9 +1085,9 @@ Proof.
     + lia.
 Qed. 
 
-Lemma proof_of_p119_match_parens_entail_wit_7_6 : p119_match_parens_entail_wit_7_6.
+Lemma proof_of_p119_match_parens_entail_wit_7_4 : p119_match_parens_entail_wit_7_4.
 Proof.
-  unfold p119_match_parens_entail_wit_7_6.
+  unfold p119_match_parens_entail_wit_7_4.
   intros; pre_process; subst.
   assert (Hchar_concat : Znth i (l2 ++ l1) 0 = 40).
   {
@@ -1179,9 +1182,9 @@ Proof.
     congruence.
 Qed. 
 
-Lemma proof_of_p119_match_parens_entail_wit_9_4 : p119_match_parens_entail_wit_9_4.
+Lemma proof_of_p119_match_parens_entail_wit_9_6 : p119_match_parens_entail_wit_9_6.
 Proof.
-  unfold p119_match_parens_entail_wit_9_4.
+  unfold p119_match_parens_entail_wit_9_6.
   intros; pre_process; subst.
   pose proof (problem_119_pre_l1_char l1 l2 i ltac:(eassumption) ltac:(eassumption) ltac:(lia)) as [Hc | Hc].
   - assert (Znth i (l1 ++ cons 0 nil) 0 = 40) by (rewrite Znth_app_left_119 by lia; exact Hc).
@@ -1218,9 +1221,9 @@ Proof.
     + lia.
 Qed. 
 
-Lemma proof_of_p119_match_parens_entail_wit_9_6 : p119_match_parens_entail_wit_9_6.
+Lemma proof_of_p119_match_parens_entail_wit_9_4 : p119_match_parens_entail_wit_9_4.
 Proof.
-  unfold p119_match_parens_entail_wit_9_6.
+  unfold p119_match_parens_entail_wit_9_4.
   intros; pre_process; subst.
   assert (Hchar_concat : Znth (Zlength l2 + i) (l2 ++ l1) 0 = 40).
   {
@@ -1314,3 +1317,15 @@ Proof.
   - solve_119_nonzero.
   - solve_119_nonzero.
 Qed. 
+
+Lemma proof_of_p119_match_parens_partial_solve_wit_1_pure : p119_match_parens_partial_solve_wit_1_pure.
+Proof.
+  pre_process.
+  all: try solve [(entailer!; intros; lia) | entailer! | lia | nia | tauto].
+Qed.
+
+Lemma proof_of_p119_match_parens_partial_solve_wit_2_pure : p119_match_parens_partial_solve_wit_2_pure.
+Proof.
+  pre_process.
+  all: try solve [(entailer!; intros; lia) | entailer! | lia | nia | tauto].
+Qed.

@@ -1,0 +1,9 @@
+Final Result: Success
+
+- `run_audit.sh` now returns `0`.
+- `p044_change_base_goal_check.v` compiles.
+- The case’s `.tmp` content and Coq sidecar files were cleaned up.
+- Persistent logs were written here:
+  - [issues.md](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260609_0703241532_p044_change_base/logs/issues.md)
+  - [metrics.md](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260609_0703241532_p044_change_base/logs/metrics.md)
+

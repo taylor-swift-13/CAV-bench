@@ -1,0 +1,24 @@
+All work is complete. Summary of what was accomplished for `verify_20260711_2325584472_p105_by_length`:
+
+## Result
+
+The C annotations were already complete, so `symexec` succeeded on the first run. My work was authoring **`p105_by_length_proof_manual.v`** — all 22 manual proof obligations required by the `VC_Correct` module type are now genuinely discharged with `Qed` (0 `Admitted`):
+- `entail_wit_1..8`, `entail_wit_9_1..9_11`, `entail_wit_10`, `entail_wit_11`, `return_wit_1`
+
+The 22 generated `*_split_goal_*` helper lemmas are not part of `VC_Correct`, so their generated `Proof. Abort.` is left untouched. `proof_auto.v` was left as QCP-generated output per the prompt.
+
+## Key proof techniques
+- **Disjunctive VCs**: `aggressive_pre_process` (strategy branch) closed most witnesses; `pre_process` (raw branch) was used for `entail_wit_1`, converting the nine `store_stringLit` into `store_string` via the deps `*_lit_to_store_105` lemmas.
+- **Array shape lemmas** (`ArrayLibCore`): `undef_full_to_undef_seg`, `seg_empty`, `undef_missing_i_to_undef_seg_head`, `missing_i_merge_to_full`+`replace_Znth_Znth`.
+- **Refinement step lemmas** from deps drove the reverse-and-map loop: `output_state_105_{skip,hit}_step`, `digit_ptrs_between_105_{skip,hit}_step`, `target_digit_105_{true,false_high,false_low}`, and `problem_105_spec_z_of_output_state_intro` for the final spec.
+- A **name-independent `match goal` hit-case tactic** so one identical body proves all nine digit branches (including `9_3` where `d=9` is only derivable by `lia`).
+
+## Verification
+- Full dependency-ordered final-check compiles cleanly: deps → goal → proof_auto → **proof_manual** → **goal_check**, all exit 0. `goal_check.v` compiling confirms `VC_Correctness : VC_Correct` holds.
+- Re-running `symexec` preserves `proof_manual.v` and regenerates goal/proof_auto byte-identical.
+- Forbidden-lemma scan: 0 hits. No `Admitted`/`Axiom`/`admit` or added top-level definitions in `proof_manual.v`.
+- Original program and contract preserved; no `contract_program_mismatch_blocker`.
+
+`logs/issues.md` and `logs/metrics.md` written; scratch cleaned.
+
+Final Result: Success

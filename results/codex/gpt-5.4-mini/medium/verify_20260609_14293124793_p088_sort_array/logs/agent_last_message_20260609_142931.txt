@@ -1,0 +1,15 @@
+Blocked.
+
+`run_audit.sh` still fails at `symexec`, so there is no compiled `goal/proof/manual/check` pipeline to finish yet.
+
+Current blocker:
+- The reverse loop in [`verify_20260609_14293124793_p088_sort_array.c`](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260609_14293124793_p088_sort_array/verify_20260609_14293124793_p088_sort_array.c) is still not accepted by QCP.
+- Latest failure is `cannot find the program variable i in assertion` at the second `for` loop, reported in [`agent_audit.log`](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260609_14293124793_p088_sort_array/logs/agent_audit.log) around line 136.
+- I already tried multiple loop-invariant shapes: direct bounds, `data == out->data`, explicit `IntArray::full(...)`, `where l = input_l`, and a segmented `sublist` decomposition. The verifier still rejects the reverse loop before VC generation.
+
+What is currently true:
+- The source integrity check still passes.
+- The failure is still inside annotation/symexec, not in Rocq proof.
+- No successful generated `goal/proof_manual/check` compilation exists yet for this case.
+
+If you want me to keep going, the next useful step is to rework the reverse loop annotation from scratch against a known-good array-swap style invariant, because the current shape is not being accepted by QCP.

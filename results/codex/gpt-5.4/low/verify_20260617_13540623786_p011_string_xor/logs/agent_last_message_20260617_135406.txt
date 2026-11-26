@@ -1,0 +1,21 @@
+当前没完成到 `Final Result: Success`。
+
+我已经把 case 推进到 `symexec` 通过，并修正了两个 annotation 层问题：
+
+- 给主循环补了 `Inv Assert`，把已写前缀的 XOR 语义和 `CharArray::full(output, n + 1, app(out_l, suffix))` 资源写出来了。
+- 去掉了不可证的 `output != 0`，并把 `n` 是 `min(na, nb)` 的分支语义补进 invariant。
+
+这些改动在 [verify_20260617_13540623786_p011_string_xor.c](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260617_13540623786_p011_string_xor/verify_20260617_13540623786_p011_string_xor.c) 里。重跑后 `symexec`、`goal.v`、`proof_auto.v`、`goal_check.v` 的编译链都能走到 `proof_manual` 审计之前。
+
+现在剩余阻塞是 [p011_string_xor_proof_manual.v](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260617_13540623786_p011_string_xor/p011_string_xor_proof_manual.v) 仍是 QCP 生成的 `Admitted` 骨架，当前未完成的 obligations 有 8 个：
+
+- `proof_of_p011_string_xor_entail_wit_2_1`
+- `proof_of_p011_string_xor_entail_wit_2_2`
+- `proof_of_p011_string_xor_entail_wit_3_1`
+- `proof_of_p011_string_xor_entail_wit_3_2`
+- `proof_of_p011_string_xor_entail_wit_3_3`
+- `proof_of_p011_string_xor_entail_wit_3_4`
+- `proof_of_p011_string_xor_return_wit_1`
+- `proof_of_p011_string_xor_return_wit_2`
+
+我还按规则把每次 symexec 前的旧 `.v` 备份到了当前 Coq 目录的 `.tmp/`。最新 audit 失败原因仍然是 `proof_manual still has obligations`，不是 contract/program mismatch。

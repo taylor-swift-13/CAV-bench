@@ -1,0 +1,8 @@
+Final Result: Success
+
+The QCP mirror is ready for runner acceptance. I updated the active annotated C and integrated real manual proofs for all generated obligations in `p027_filp_case_proof_manual.v`.
+
+Final checks passed: symexec, dependency `coqc`, generated goal, proof auto, proof manual, and `goal_check.v`. Manual proof audit found no `Admitted`, `Axiom`, aborts, or forbidden top-level helper definitions. I also wrote the required logs:
+
+- `SeparationLogic/examples/CAV/verify_20260619_15230611839_p027_filp_case/logs/issues.md`
+- `SeparationLogic/examples/CAV/verify_20260619_15230611839_p027_filp_case/logs/metrics.md`

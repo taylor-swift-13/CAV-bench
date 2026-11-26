@@ -1,0 +1,17 @@
+2026-06-17T11:10:05.746249Z ERROR codex_core::tools::router: error=failed to parse function arguments: duplicate field `yield_time_ms` at line 1 column 200
+2026-06-17T11:11:19.815768Z ERROR codex_core::tools::router: error=Full-history forked agents inherit the parent agent type, model, and reasoning effort; omit agent_type, model, and reasoning_effort, or spawn without a full-history fork.
+2026-06-17T11:20:24.176142Z ERROR codex_core::tools::router: error=exec_command failed for `/bin/bash -lc 'rm -rf SeparationLogic/examples/CAV/verify_20260617_1907317264_p156_int_to_mini_romank/.tmp/pre_symexec_backup_round2 && mkdir -p SeparationLogic/examples/CAV/verify_20260617_1907317264_p156_int_to_mini_romank/.tmp/pre_symexec_backup_round2 && cp SeparationLogic/examples/CAV/verify_20260617_1907317264_p156_int_to_mini_romank/p156_int_to_mini_romank_goal.v SeparationLogic/examples/CAV/verify_20260617_1907317264_p156_int_to_mini_romank/p156_int_to_mini_romank_goal_check.v SeparationLogic/examples/CAV/verify_20260617_1907317264_p156_int_to_mini_romank/p156_int_to_mini_romank_proof_auto.v SeparationLogic/examples/CAV/verify_20260617_1907317264_p156_int_to_mini_romank/p156_int_to_mini_romank_proof_manual.v SeparationLogic/examples/CAV/verify_20260617_1907317264_p156_int_to_mini_romank/.tmp/pre_symexec_backup_round2/'`: CreateProcess { message: "Rejected(\"`/bin/bash -lc 'rm -rf SeparationLogic/examples/CAV/verify_20260617_1907317264_p156_int_to_mini_romank/.tmp/pre_symexec_backup_round2 && mkdir -p SeparationLogic/examples/CAV/verify_20260617_1907317264_p156_int_to_mini_romank/.tmp/pre_symexec_backup_round2 && cp SeparationLogic/examples/CAV/verify_20260617_1907317264_p156_int_to_mini_romank/p156_int_to_mini_romank_goal.v SeparationLogic/examples/CAV/verify_20260617_1907317264_p156_int_to_mini_romank/p156_int_to_mini_romank_goal_check.v SeparationLogic/examples/CAV/verify_20260617_1907317264_p156_int_to_mini_romank/p156_int_to_mini_romank_proof_auto.v SeparationLogic/examples/CAV/verify_20260617_1907317264_p156_int_to_mini_romank/p156_int_to_mini_romank_proof_manual.v SeparationLogic/examples/CAV/verify_20260617_1907317264_p156_int_to_mini_romank/.tmp/pre_symexec_backup_round2/'` rejected: blocked by policy\")" }
+2026-06-17T11:42:49.662251Z ERROR codex_core::tools::router: error=apply_patch verification failed: Failed to find expected lines in /home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260617_1907317264_p156_int_to_mini_romank/.tmp/p156_int_to_mini_romank__vc_proving_subagent_tmp_proof_manual.v:
+    change (app prefix (five_pre :: nil)) with (app prefix (five_pre :: nil)).
+    cancel.
+2026-06-17T11:59:08.798449Z ERROR codex_core::tools::router: error=apply_patch verification failed: Failed to find expected lines in /home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260617_1907317264_p156_int_to_mini_romank/.tmp/p156_int_to_mini_romank__vc_proving_subagent_tmp_proof_manual.v:
+  split_pure_spatial.
+  - cancel.
+  - pose proof (Z.mod_pos_bound (number_pre ÷ 100) 10 ltac:(lia)) as Hmod.
+    split_pures; dump_pre_spatial; lia.
+Admitted.
+2026-06-17T12:03:51.829490Z ERROR codex_core::tools::router: error=apply_patch verification failed: Failed to find expected lines in /home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260617_1907317264_p156_int_to_mini_romank/.tmp/p156_int_to_mini_romank__vc_proving_subagent_tmp_proof_manual.v:
+  split_pure_spatial.
+  - cancel.
+  - split_pures.
+Qed.

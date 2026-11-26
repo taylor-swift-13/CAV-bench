@@ -1,0 +1,17 @@
+Not finished.
+
+I got the safety and entailment proofs mostly aligned, but the case is still blocked in the return witnesses, specifically:
+- [`p024_largest_divisor_proof_manual.v`](/home/yangfp/CAV/DLC/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260708_09513620848_p024_largest_divisor/p024_largest_divisor_proof_manual.v)
+- current failures are in `proof_of_largest_divisor_return_wit_1` and `proof_of_largest_divisor_return_wit_2`
+
+What I changed:
+- fixed the safety aggregate proofs to match the generated goal shape
+- fixed the entailment split goals around the `i <= 46340` bound
+- started replacing the return proofs with explicit divisibility arguments
+
+What is still broken:
+- `proof_of_largest_divisor_return_wit_1_split_goal_1` still needs a clean proof of the nat/Z remainder bridge
+- `proof_of_largest_divisor_return_wit_1` still does not match the `... && emp` branch shape
+- `proof_of_largest_divisor_return_wit_2_split_goal_1` has not been completed and still needs a cleaner quotient/divisibility argument
+
+I did not run the full `goal_check.v` successfully yet, so this case is not ready for runner acceptance.

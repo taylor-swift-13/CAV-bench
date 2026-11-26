@@ -1,0 +1,360 @@
+Require Import Coq.ZArith.ZArith.
+Require Import Coq.Bool.Bool.
+Require Import Coq.Strings.String.
+Require Import Coq.Strings.Ascii.
+Require Import Coq.Lists.List.
+Require Import Coq.Classes.RelationClasses.
+Require Import Coq.Classes.Morphisms.
+Require Import Coq.micromega.Psatz.
+Require Import Coq.Sorting.Permutation.
+From AUXLib Require Import int_auto Axioms Feq Idents ListLib VMap.
+Require Import SetsClass.SetsClass. Import SetsNotation.
+From SimpleC.SL Require Import Mem SeparationLogic.
+Require Import Logic.LogicGenerator.demo932.Interface.
+Local Open Scope Z_scope.
+Local Open Scope sets.
+Local Open Scope string_scope.
+Local Open Scope list.
+Import naive_C_Rules.
+Local Open Scope sac.
+From SimpleC.EE.QCP_demos_LLM Require Import int_array_strategy_goal.
+From SimpleC.EE.QCP_demos_LLM Require Import int_array_strategy_proof.
+From SimpleC.EE.QCP_demos_LLM Require Import uint_array_strategy_goal.
+From SimpleC.EE.QCP_demos_LLM Require Import uint_array_strategy_proof.
+From SimpleC.EE.QCP_demos_LLM Require Import undef_uint_array_strategy_goal.
+From SimpleC.EE.QCP_demos_LLM Require Import undef_uint_array_strategy_proof.
+From SimpleC.EE.QCP_demos_LLM Require Import array_shape_strategy_goal.
+From SimpleC.EE.QCP_demos_LLM Require Import array_shape_strategy_proof.
+From SimpleC.EE.QCP_demos_LLM Require Import char_array_strategy_goal.
+From SimpleC.EE.QCP_demos_LLM Require Import char_array_strategy_proof.
+
+(*----- Function p042_incr_list -----*)
+
+Definition p042_incr_list_safety_wit_1 := 
+forall (l_size_pre: Z) (l_pre: Z) (l0: (@list Z)) (retval: Z) (retval_2: Z) ,
+  “ (retval_2 <> 0) ” 
+  &&  “ (retval <> 0) ” 
+  &&  “ (0 <= l_size_pre) ” 
+  &&  “ (l_size_pre < INT_MAX) ” 
+  &&  “ ((Zlength (l0)) = l_size_pre) ” 
+  &&  “ forall (i: Z) , (((0 <= i) /\ (i < l_size_pre)) -> ((Znth i l0 0) < INT_MAX)) ”
+  &&  ((( &( "data" ) )) # Ptr  |-> retval_2)
+  **  (IntArray.undef_full retval_2 l_size_pre )
+  **  ((&((retval)  # "<anonymous struct>" ->ₛ "data")) # Ptr  |-> retval_2)
+  **  ((&((retval)  # "<anonymous struct>" ->ₛ "size")) # Int  |-> l_size_pre)
+  **  ((( &( "out" ) )) # Ptr  |-> retval)
+  **  ((( &( "i" ) )) # Int  |->_)
+  **  ((( &( "l_size" ) )) # Int  |-> l_size_pre)
+  **  ((( &( "l" ) )) # Ptr  |-> l_pre)
+  **  (IntArray.full l_pre l_size_pre l0 )
+|--
+  “ (0 <= INT_MAX) ” 
+  &&  “ ((INT_MIN) <= 0) ”
+.
+
+Definition p042_incr_list_safety_wit_2 := 
+forall (l_size_pre: Z) (l_pre: Z) (l0: (@list Z)) (prefix: (@list Z)) (data: Z) (out: Z) (i: Z) ,
+  “ (i < l_size_pre) ” 
+  &&  “ (0 <= i) ” 
+  &&  “ (i <= l_size_pre) ” 
+  &&  “ (out <> 0) ” 
+  &&  “ (data <> 0) ” 
+  &&  “ ((Zlength (prefix)) = i) ” 
+  &&  “ forall (k: Z) , (((0 <= k) /\ (k < l_size_pre)) -> ((Znth k l0 0) < INT_MAX)) ” 
+  &&  “ forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < i)) -> ((Znth k_2 prefix 0) = ((Znth k_2 l0 0) + 1 ))) ”
+  &&  (IntArray.full l_pre l_size_pre l0 )
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "l" ) )) # Ptr  |-> l_pre)
+  **  ((( &( "l_size" ) )) # Int  |-> l_size_pre)
+  **  ((( &( "out" ) )) # Ptr  |-> out)
+  **  ((( &( "data" ) )) # Ptr  |-> data)
+  **  ((&((out)  # "<anonymous struct>" ->ₛ "data")) # Ptr  |-> data)
+  **  ((&((out)  # "<anonymous struct>" ->ₛ "size")) # Int  |-> l_size_pre)
+  **  (IntArray.seg data 0 i prefix )
+  **  (IntArray.undef_seg data i l_size_pre )
+|--
+  “ (((Znth i l0 0) + 1 ) <= INT_MAX) ” 
+  &&  “ ((INT_MIN) <= ((Znth i l0 0) + 1 )) ”
+.
+
+Definition p042_incr_list_safety_wit_3 := 
+forall (l_size_pre: Z) (l_pre: Z) (l0: (@list Z)) (prefix: (@list Z)) (data: Z) (out: Z) (i: Z) ,
+  “ (i < l_size_pre) ” 
+  &&  “ (0 <= i) ” 
+  &&  “ (i <= l_size_pre) ” 
+  &&  “ (out <> 0) ” 
+  &&  “ (data <> 0) ” 
+  &&  “ ((Zlength (prefix)) = i) ” 
+  &&  “ forall (k: Z) , (((0 <= k) /\ (k < l_size_pre)) -> ((Znth k l0 0) < INT_MAX)) ” 
+  &&  “ forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < i)) -> ((Znth k_2 prefix 0) = ((Znth k_2 l0 0) + 1 ))) ”
+  &&  (IntArray.full l_pre l_size_pre l0 )
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "l" ) )) # Ptr  |-> l_pre)
+  **  ((( &( "l_size" ) )) # Int  |-> l_size_pre)
+  **  ((( &( "out" ) )) # Ptr  |-> out)
+  **  ((( &( "data" ) )) # Ptr  |-> data)
+  **  ((&((out)  # "<anonymous struct>" ->ₛ "data")) # Ptr  |-> data)
+  **  ((&((out)  # "<anonymous struct>" ->ₛ "size")) # Int  |-> l_size_pre)
+  **  (IntArray.seg data 0 i prefix )
+  **  (IntArray.undef_seg data i l_size_pre )
+|--
+  “ (1 <= INT_MAX) ” 
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition p042_incr_list_safety_wit_4 := 
+forall (l_size_pre: Z) (l_pre: Z) (l0: (@list Z)) (prefix: (@list Z)) (data: Z) (out: Z) (i: Z) ,
+  “ (i < l_size_pre) ” 
+  &&  “ (0 <= i) ” 
+  &&  “ (i <= l_size_pre) ” 
+  &&  “ (out <> 0) ” 
+  &&  “ (data <> 0) ” 
+  &&  “ ((Zlength (prefix)) = i) ” 
+  &&  “ forall (k: Z) , (((0 <= k) /\ (k < l_size_pre)) -> ((Znth k l0 0) < INT_MAX)) ” 
+  &&  “ forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < i)) -> ((Znth k_2 prefix 0) = ((Znth k_2 l0 0) + 1 ))) ”
+  &&  (IntArray.seg data 0 (i + 1 ) (app (prefix) ((cons (((Znth i l0 0) + 1 )) (nil)))) )
+  **  (IntArray.undef_seg data (i + 1 ) l_size_pre )
+  **  (IntArray.full l_pre l_size_pre l0 )
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "l" ) )) # Ptr  |-> l_pre)
+  **  ((( &( "l_size" ) )) # Int  |-> l_size_pre)
+  **  ((( &( "out" ) )) # Ptr  |-> out)
+  **  ((( &( "data" ) )) # Ptr  |-> data)
+  **  ((&((out)  # "<anonymous struct>" ->ₛ "data")) # Ptr  |-> data)
+  **  ((&((out)  # "<anonymous struct>" ->ₛ "size")) # Int  |-> l_size_pre)
+|--
+  “ ((i + 1 ) <= INT_MAX) ” 
+  &&  “ ((INT_MIN) <= (i + 1 )) ”
+.
+
+Definition p042_incr_list_entail_wit_1 := 
+forall (l_size_pre: Z) (l_pre: Z) (l0: (@list Z)) (retval: Z) (retval_2: Z) ,
+  “ (retval_2 <> 0) ” 
+  &&  “ (retval <> 0) ” 
+  &&  “ (0 <= l_size_pre) ” 
+  &&  “ (l_size_pre < INT_MAX) ” 
+  &&  “ ((Zlength (l0)) = l_size_pre) ” 
+  &&  “ forall (i: Z) , (((0 <= i) /\ (i < l_size_pre)) -> ((Znth i l0 0) < INT_MAX)) ”
+  &&  (IntArray.undef_full retval_2 l_size_pre )
+  **  ((&((retval)  # "<anonymous struct>" ->ₛ "data")) # Ptr  |-> retval_2)
+  **  ((&((retval)  # "<anonymous struct>" ->ₛ "size")) # Int  |-> l_size_pre)
+  **  (IntArray.full l_pre l_size_pre l0 )
+|--
+  EX (prefix: (@list Z)) ,
+  “ (0 <= 0) ” 
+  &&  “ (0 <= l_size_pre) ” 
+  &&  “ (retval <> 0) ” 
+  &&  “ (retval_2 <> 0) ” 
+  &&  “ ((Zlength (prefix)) = 0) ” 
+  &&  “ forall (k: Z) , (((0 <= k) /\ (k < l_size_pre)) -> ((Znth k l0 0) < INT_MAX)) ” 
+  &&  “ forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < 0)) -> ((Znth k_2 prefix 0) = ((Znth k_2 l0 0) + 1 ))) ”
+  &&  (IntArray.full l_pre l_size_pre l0 )
+  **  ((&((retval)  # "<anonymous struct>" ->ₛ "data")) # Ptr  |-> retval_2)
+  **  ((&((retval)  # "<anonymous struct>" ->ₛ "size")) # Int  |-> l_size_pre)
+  **  (IntArray.seg retval_2 0 0 prefix )
+  **  (IntArray.undef_seg retval_2 0 l_size_pre )
+.
+
+Definition p042_incr_list_entail_wit_2 := 
+forall (l_size_pre: Z) (l_pre: Z) (l0: (@list Z)) (prefix_2: (@list Z)) (data: Z) (out: Z) (i: Z) ,
+  “ (i < l_size_pre) ” 
+  &&  “ (0 <= i) ” 
+  &&  “ (i <= l_size_pre) ” 
+  &&  “ (out <> 0) ” 
+  &&  “ (data <> 0) ” 
+  &&  “ ((Zlength (prefix_2)) = i) ” 
+  &&  “ forall (k: Z) , (((0 <= k) /\ (k < l_size_pre)) -> ((Znth k l0 0) < INT_MAX)) ” 
+  &&  “ forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < i)) -> ((Znth k_2 prefix_2 0) = ((Znth k_2 l0 0) + 1 ))) ”
+  &&  (IntArray.seg data 0 (i + 1 ) (app (prefix_2) ((cons (((Znth i l0 0) + 1 )) (nil)))) )
+  **  (IntArray.undef_seg data (i + 1 ) l_size_pre )
+  **  (IntArray.full l_pre l_size_pre l0 )
+  **  ((&((out)  # "<anonymous struct>" ->ₛ "data")) # Ptr  |-> data)
+  **  ((&((out)  # "<anonymous struct>" ->ₛ "size")) # Int  |-> l_size_pre)
+|--
+  EX (prefix: (@list Z)) ,
+  “ (0 <= (i + 1 )) ” 
+  &&  “ ((i + 1 ) <= l_size_pre) ” 
+  &&  “ (out <> 0) ” 
+  &&  “ (data <> 0) ” 
+  &&  “ ((Zlength (prefix)) = (i + 1 )) ” 
+  &&  “ forall (k: Z) , (((0 <= k) /\ (k < l_size_pre)) -> ((Znth k l0 0) < INT_MAX)) ” 
+  &&  “ forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < (i + 1 ))) -> ((Znth k_2 prefix 0) = ((Znth k_2 l0 0) + 1 ))) ”
+  &&  (IntArray.full l_pre l_size_pre l0 )
+  **  ((&((out)  # "<anonymous struct>" ->ₛ "data")) # Ptr  |-> data)
+  **  ((&((out)  # "<anonymous struct>" ->ₛ "size")) # Int  |-> l_size_pre)
+  **  (IntArray.seg data 0 (i + 1 ) prefix )
+  **  (IntArray.undef_seg data (i + 1 ) l_size_pre )
+.
+
+Definition p042_incr_list_return_wit_1 := 
+forall (l_size_pre: Z) (l_pre: Z) (l0: (@list Z)) (prefix: (@list Z)) (data: Z) (out: Z) (i_2: Z) ,
+  “ (i_2 >= l_size_pre) ” 
+  &&  “ (0 <= i_2) ” 
+  &&  “ (i_2 <= l_size_pre) ” 
+  &&  “ (out <> 0) ” 
+  &&  “ (data <> 0) ” 
+  &&  “ ((Zlength (prefix)) = i_2) ” 
+  &&  “ forall (k: Z) , (((0 <= k) /\ (k < l_size_pre)) -> ((Znth k l0 0) < INT_MAX)) ” 
+  &&  “ forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < i_2)) -> ((Znth k_2 prefix 0) = ((Znth k_2 l0 0) + 1 ))) ”
+  &&  (IntArray.full l_pre l_size_pre l0 )
+  **  ((&((out)  # "<anonymous struct>" ->ₛ "data")) # Ptr  |-> data)
+  **  ((&((out)  # "<anonymous struct>" ->ₛ "size")) # Int  |-> l_size_pre)
+  **  (IntArray.seg data 0 i_2 prefix )
+  **  (IntArray.undef_seg data i_2 l_size_pre )
+|--
+  EX (out_l: (@list Z))  (out_data: Z) ,
+  “ (out <> 0) ” 
+  &&  “ (out_data <> 0) ” 
+  &&  “ ((Zlength (out_l)) = l_size_pre) ” 
+  &&  “ forall (i: Z) , (((0 <= i) /\ (i < l_size_pre)) -> ((Znth i out_l 0) = ((Znth i l0 0) + 1 ))) ”
+  &&  (IntArray.full l_pre l_size_pre l0 )
+  **  ((&((out)  # "<anonymous struct>" ->ₛ "data")) # Ptr  |-> out_data)
+  **  ((&((out)  # "<anonymous struct>" ->ₛ "size")) # Int  |-> l_size_pre)
+  **  (IntArray.full out_data l_size_pre out_l )
+.
+
+Definition p042_incr_list_partial_solve_wit_1 := 
+forall (l_size_pre: Z) (l_pre: Z) (l0: (@list Z)) ,
+  “ (0 <= l_size_pre) ” 
+  &&  “ (l_size_pre < INT_MAX) ” 
+  &&  “ ((Zlength (l0)) = l_size_pre) ” 
+  &&  “ forall (i: Z) , (((0 <= i) /\ (i < l_size_pre)) -> ((Znth i l0 0) < INT_MAX)) ”
+  &&  (IntArray.full l_pre l_size_pre l0 )
+|--
+  “ (0 <= l_size_pre) ” 
+  &&  “ (l_size_pre < INT_MAX) ” 
+  &&  “ ((Zlength (l0)) = l_size_pre) ” 
+  &&  “ forall (i: Z) , (((0 <= i) /\ (i < l_size_pre)) -> ((Znth i l0 0) < INT_MAX)) ”
+  &&  (IntArray.full l_pre l_size_pre l0 )
+.
+
+Definition p042_incr_list_partial_solve_wit_2_pure := 
+forall (l_size_pre: Z) (l_pre: Z) (l0: (@list Z)) (retval: Z) ,
+  “ (retval <> 0) ” 
+  &&  “ (0 <= l_size_pre) ” 
+  &&  “ (l_size_pre < INT_MAX) ” 
+  &&  “ ((Zlength (l0)) = l_size_pre) ” 
+  &&  “ forall (i: Z) , (((0 <= i) /\ (i < l_size_pre)) -> ((Znth i l0 0) < INT_MAX)) ”
+  &&  ((&((retval)  # "<anonymous struct>" ->ₛ "data")) # Ptr  |->_)
+  **  ((&((retval)  # "<anonymous struct>" ->ₛ "size")) # Int  |-> l_size_pre)
+  **  ((( &( "out" ) )) # Ptr  |-> retval)
+  **  ((( &( "i" ) )) # Int  |->_)
+  **  ((( &( "l_size" ) )) # Int  |-> l_size_pre)
+  **  ((( &( "l" ) )) # Ptr  |-> l_pre)
+  **  (IntArray.full l_pre l_size_pre l0 )
+|--
+  “ (0 <= l_size_pre) ” 
+  &&  “ (l_size_pre < INT_MAX) ”
+.
+
+Definition p042_incr_list_partial_solve_wit_2_aux := 
+forall (l_size_pre: Z) (l_pre: Z) (l0: (@list Z)) (retval: Z) ,
+  “ (retval <> 0) ” 
+  &&  “ (0 <= l_size_pre) ” 
+  &&  “ (l_size_pre < INT_MAX) ” 
+  &&  “ ((Zlength (l0)) = l_size_pre) ” 
+  &&  “ forall (i: Z) , (((0 <= i) /\ (i < l_size_pre)) -> ((Znth i l0 0) < INT_MAX)) ”
+  &&  ((&((retval)  # "<anonymous struct>" ->ₛ "data")) # Ptr  |->_)
+  **  ((&((retval)  # "<anonymous struct>" ->ₛ "size")) # Int  |-> l_size_pre)
+  **  (IntArray.full l_pre l_size_pre l0 )
+|--
+  “ (0 <= l_size_pre) ” 
+  &&  “ (l_size_pre < INT_MAX) ” 
+  &&  “ (retval <> 0) ” 
+  &&  “ (0 <= l_size_pre) ” 
+  &&  “ (l_size_pre < INT_MAX) ” 
+  &&  “ ((Zlength (l0)) = l_size_pre) ” 
+  &&  “ forall (i: Z) , (((0 <= i) /\ (i < l_size_pre)) -> ((Znth i l0 0) < INT_MAX)) ”
+  &&  ((&((retval)  # "<anonymous struct>" ->ₛ "data")) # Ptr  |->_)
+  **  ((&((retval)  # "<anonymous struct>" ->ₛ "size")) # Int  |-> l_size_pre)
+  **  (IntArray.full l_pre l_size_pre l0 )
+.
+
+Definition p042_incr_list_partial_solve_wit_2 := p042_incr_list_partial_solve_wit_2_pure -> p042_incr_list_partial_solve_wit_2_aux.
+
+Definition p042_incr_list_partial_solve_wit_3 := 
+forall (l_size_pre: Z) (l_pre: Z) (l0: (@list Z)) (prefix: (@list Z)) (data: Z) (out: Z) (i: Z) ,
+  “ (i < l_size_pre) ” 
+  &&  “ (0 <= i) ” 
+  &&  “ (i <= l_size_pre) ” 
+  &&  “ (out <> 0) ” 
+  &&  “ (data <> 0) ” 
+  &&  “ ((Zlength (prefix)) = i) ” 
+  &&  “ forall (k: Z) , (((0 <= k) /\ (k < l_size_pre)) -> ((Znth k l0 0) < INT_MAX)) ” 
+  &&  “ forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < i)) -> ((Znth k_2 prefix 0) = ((Znth k_2 l0 0) + 1 ))) ”
+  &&  (IntArray.full l_pre l_size_pre l0 )
+  **  ((&((out)  # "<anonymous struct>" ->ₛ "data")) # Ptr  |-> data)
+  **  ((&((out)  # "<anonymous struct>" ->ₛ "size")) # Int  |-> l_size_pre)
+  **  (IntArray.seg data 0 i prefix )
+  **  (IntArray.undef_seg data i l_size_pre )
+|--
+  “ (i < l_size_pre) ” 
+  &&  “ (0 <= i) ” 
+  &&  “ (i <= l_size_pre) ” 
+  &&  “ (out <> 0) ” 
+  &&  “ (data <> 0) ” 
+  &&  “ ((Zlength (prefix)) = i) ” 
+  &&  “ forall (k: Z) , (((0 <= k) /\ (k < l_size_pre)) -> ((Znth k l0 0) < INT_MAX)) ” 
+  &&  “ forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < i)) -> ((Znth k_2 prefix 0) = ((Znth k_2 l0 0) + 1 ))) ”
+  &&  (((l_pre + (i * sizeof(INT) ) )) # Int  |-> (Znth i l0 0))
+  **  (IntArray.missing_i l_pre i 0 l_size_pre l0 )
+  **  ((&((out)  # "<anonymous struct>" ->ₛ "data")) # Ptr  |-> data)
+  **  ((&((out)  # "<anonymous struct>" ->ₛ "size")) # Int  |-> l_size_pre)
+  **  (IntArray.seg data 0 i prefix )
+  **  (IntArray.undef_seg data i l_size_pre )
+.
+
+Definition p042_incr_list_partial_solve_wit_4 := 
+forall (l_size_pre: Z) (l_pre: Z) (l0: (@list Z)) (prefix: (@list Z)) (data: Z) (out: Z) (i: Z) ,
+  “ (i < l_size_pre) ” 
+  &&  “ (0 <= i) ” 
+  &&  “ (i <= l_size_pre) ” 
+  &&  “ (out <> 0) ” 
+  &&  “ (data <> 0) ” 
+  &&  “ ((Zlength (prefix)) = i) ” 
+  &&  “ forall (k: Z) , (((0 <= k) /\ (k < l_size_pre)) -> ((Znth k l0 0) < INT_MAX)) ” 
+  &&  “ forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < i)) -> ((Znth k_2 prefix 0) = ((Znth k_2 l0 0) + 1 ))) ”
+  &&  (IntArray.full l_pre l_size_pre l0 )
+  **  ((&((out)  # "<anonymous struct>" ->ₛ "data")) # Ptr  |-> data)
+  **  ((&((out)  # "<anonymous struct>" ->ₛ "size")) # Int  |-> l_size_pre)
+  **  (IntArray.seg data 0 i prefix )
+  **  (IntArray.undef_seg data i l_size_pre )
+|--
+  “ (i < l_size_pre) ” 
+  &&  “ (0 <= i) ” 
+  &&  “ (i <= l_size_pre) ” 
+  &&  “ (out <> 0) ” 
+  &&  “ (data <> 0) ” 
+  &&  “ ((Zlength (prefix)) = i) ” 
+  &&  “ forall (k: Z) , (((0 <= k) /\ (k < l_size_pre)) -> ((Znth k l0 0) < INT_MAX)) ” 
+  &&  “ forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < i)) -> ((Znth k_2 prefix 0) = ((Znth k_2 l0 0) + 1 ))) ”
+  &&  (((data + (i * sizeof(INT) ) )) # Int  |->_)
+  **  (IntArray.undef_seg data (i + 1 ) l_size_pre )
+  **  (IntArray.full l_pre l_size_pre l0 )
+  **  ((&((out)  # "<anonymous struct>" ->ₛ "data")) # Ptr  |-> data)
+  **  ((&((out)  # "<anonymous struct>" ->ₛ "size")) # Int  |-> l_size_pre)
+  **  (IntArray.seg data 0 i prefix )
+.
+
+Module Type VC_Correct.
+
+Include int_array_Strategy_Correct.
+Include uint_array_Strategy_Correct.
+Include undef_uint_array_Strategy_Correct.
+Include array_shape_Strategy_Correct.
+Include char_array_Strategy_Correct.
+
+Axiom proof_of_p042_incr_list_safety_wit_1 : p042_incr_list_safety_wit_1.
+Axiom proof_of_p042_incr_list_safety_wit_2 : p042_incr_list_safety_wit_2.
+Axiom proof_of_p042_incr_list_safety_wit_3 : p042_incr_list_safety_wit_3.
+Axiom proof_of_p042_incr_list_safety_wit_4 : p042_incr_list_safety_wit_4.
+Axiom proof_of_p042_incr_list_entail_wit_1 : p042_incr_list_entail_wit_1.
+Axiom proof_of_p042_incr_list_entail_wit_2 : p042_incr_list_entail_wit_2.
+Axiom proof_of_p042_incr_list_return_wit_1 : p042_incr_list_return_wit_1.
+Axiom proof_of_p042_incr_list_partial_solve_wit_1 : p042_incr_list_partial_solve_wit_1.
+Axiom proof_of_p042_incr_list_partial_solve_wit_2_pure : p042_incr_list_partial_solve_wit_2_pure.
+Axiom proof_of_p042_incr_list_partial_solve_wit_2 : p042_incr_list_partial_solve_wit_2.
+Axiom proof_of_p042_incr_list_partial_solve_wit_3 : p042_incr_list_partial_solve_wit_3.
+Axiom proof_of_p042_incr_list_partial_solve_wit_4 : p042_incr_list_partial_solve_wit_4.
+
+End VC_Correct.

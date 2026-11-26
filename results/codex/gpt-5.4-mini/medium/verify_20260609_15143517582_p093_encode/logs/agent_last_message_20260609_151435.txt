@@ -1,0 +1,19 @@
+Blocked on the manual proof, not on annotation or symexec.
+
+What I changed:
+- Added the explicit `strlen` call-site instantiation in [verify_20260609_15143517582_p093_encode.c](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260609_15143517582_p093_encode/verify_20260609_15143517582_p093_encode.c).
+- Added the loop invariant for the output prefix and `encode_char` relation in the same file.
+- Added `string_bridge` to the annotated Coq import list so `ascii_range` is visible in the generated goal.
+- Started [p093_encode_proof_manual.v](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260609_15143517582_p093_encode/p093_encode_proof_manual.v) with the first manual entailment proof, but it still does not compile cleanly end-to-end.
+
+Current state:
+- `symexec` now regenerates `p093_encode_goal.v`, `p093_encode_proof_auto.v`, and `p093_encode_goal_check.v`.
+- The remaining blocker is the manual witness proof set, starting with `proof_of_p093_encode_entail_wit_1`.
+- I also cleared stale `string_bridge.vo/.glob` artifacts from the previous case during the reruns to remove the loadpath collision.
+
+Logs written:
+- [issues.md](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260609_15143517582_p093_encode/logs/issues.md)
+- [metrics.md](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260609_15143517582_p093_encode/logs/metrics.md)
+
+Next step:
+1. Finish the manual proof file for `p093_encode_entail_wit_1` and then rerun `bash SeparationLogic/examples/CAV/verify_20260609_15143517582_p093_encode/run_audit.sh`.

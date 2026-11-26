@@ -1,0 +1,11 @@
+{
+  "status": "eval_gate_failed",
+  "name": "p151_double_the_difference",
+  "workspaces": [
+    "/home/yangfp/CAV/2.0.4/CAV-bench/pipeline_results/codex/gpt-5.4/medium/contract_20260717_095714c_p151_double_the_difference",
+    "/home/yangfp/CAV/2.0.4/CAV-bench/pipeline_results/codex/gpt-5.4/medium/eval_20260717_095714e_p151_double_the_difference"
+  ],
+  "generated_input": "/home/yangfp/CAV/2.0.4/CAV-bench/mid/humaneval/p151_double_the_difference.c",
+  "generated_input_dir": "/home/yangfp/CAV/2.0.4/CAV-bench/mid/humaneval",
+  "generated_input_cleanup": "deleted /home/yangfp/CAV/2.0.4/CAV-bench/mid/humaneval/p151_double_the_difference.c, /home/yangfp/CAV/2.0.4/CAV-bench/mid/humaneval/p151_double_the_difference.v"
+}

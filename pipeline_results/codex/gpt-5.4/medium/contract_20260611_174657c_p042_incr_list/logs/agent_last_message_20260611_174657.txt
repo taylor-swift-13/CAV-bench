@@ -1,0 +1,3 @@
+已按你限定的 contract 范围产出 [p042_incr_list.c](/home/yangfp/CAV/C/CAV/mid/humaneval/p042_incr_list.c)。我把它建成了纯 contract 版本：保留两个 malloc stub 的显式规格，主函数前置条件约束了 `l_size`、输入数组长度一致性，以及 `l[i] + 1` 的有符号溢出风险；后置条件直接给出“返回新 `IntArray`，其 `size` 等于输入长度，`data` 中每个元素等于输入元素加一”的数学效果。这个 case 不需要额外 companion `.v`，所以 `../mid/humaneval/p042_incr_list.v` 没有创建。
+
+日志已写到 [issues.md](/home/yangfp/CAV/C/CAV/pipeline_results/codex/gpt-5.4/medium/contract_20260611_174657c_p042_incr_list/logs/issues.md) 和 [metrics.md](/home/yangfp/CAV/C/CAV/pipeline_results/codex/gpt-5.4/medium/contract_20260611_174657c_p042_incr_list/logs/metrics.md)。当前没法标成完整成功，因为环境里找不到 `check_spec_wellformed` 命令；我也确认了 `coqc` 在，但本题没有 `.v` 需要编译。如果你提供这个 checker 的实际调用入口，我可以继续把 gate 补完。

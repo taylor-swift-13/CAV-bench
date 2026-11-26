@@ -1,0 +1,7 @@
+The case is not in a runner-acceptable state.
+
+I read the required repo/QCP skill material, worked in the active mirror only, and iterated on the staged C. The concrete progress was: I fixed the initial `strlen`/`strchr` witness binding issue with explicit `where` clauses, added loop invariants for the three loops, exported `reverse_delete_filter` for annotation use, and reworked the allocation-failure path plus the struct-return handling enough to move symexec several steps forward.
+
+The current blocker is still in annotation/symexec, not proof. The latest exact failure is at [verify_20260706_230512v_p112_reverse_delete.c](/home/yangfp/CAV/DLC/CAV-bench/QualifiedCProgramming/QCP_examples/CAV/verify_20260706_230512v_p112_reverse_delete/verify_20260706_230512v_p112_reverse_delete.c:136): `Cannot derive the precondition of function free_char_array for spec (null)` in the `result == 0` failure branch after `filtered = malloc_char_array(k + 1)`. Because symexec does not reach completion, the target Coq files were not generated, so the VC/proof/final-check phases could not start.
+
+I recorded the exact failure history and current status in [issues.md](/home/yangfp/CAV/DLC/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260706_230512v_p112_reverse_delete/logs/issues.md) and [metrics.md](/home/yangfp/CAV/DLC/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260706_230512v_p112_reverse_delete/logs/metrics.md).

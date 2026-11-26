@@ -1,0 +1,51 @@
+$ coqc /home/yangfp/CAV/C/CAV/output/verify_20260607_094255_p126_is_sorted/coq/deps/array_shape_strategy_goal.v
+rc=0
+
+
+$ coqc /home/yangfp/CAV/C/CAV/output/verify_20260607_094255_p126_is_sorted/coq/deps/int_array_strategy_goal.v
+rc=0
+
+
+$ coqc /home/yangfp/CAV/C/CAV/output/verify_20260607_094255_p126_is_sorted/coq/deps/uint_array_strategy_goal.v
+rc=0
+
+
+$ coqc /home/yangfp/CAV/C/CAV/output/verify_20260607_094255_p126_is_sorted/coq/deps/undef_uint_array_strategy_goal.v
+rc=0
+
+
+$ coqc /home/yangfp/CAV/C/CAV/output/verify_20260607_094255_p126_is_sorted/coq/deps/array_shape_strategy_proof.v
+rc=0
+
+
+$ coqc /home/yangfp/CAV/C/CAV/output/verify_20260607_094255_p126_is_sorted/coq/deps/int_array_strategy_proof.v
+rc=0
+
+
+$ coqc /home/yangfp/CAV/C/CAV/output/verify_20260607_094255_p126_is_sorted/coq/deps/uint_array_strategy_proof.v
+rc=0
+
+
+$ coqc /home/yangfp/CAV/C/CAV/output/verify_20260607_094255_p126_is_sorted/coq/deps/undef_uint_array_strategy_proof.v
+rc=0
+
+
+$ coqc /home/yangfp/CAV/C/CAV/output/verify_20260607_094255_p126_is_sorted/original/p126_is_sorted.v
+rc=0
+
+
+$ coqc /home/yangfp/CAV/C/CAV/output/verify_20260607_094255_p126_is_sorted/coq/generated/p126_is_sorted_goal.v
+rc=0
+
+
+$ coqc /home/yangfp/CAV/C/CAV/output/verify_20260607_094255_p126_is_sorted/coq/generated/p126_is_sorted_proof_auto.v
+rc=0
+
+
+$ coqc /home/yangfp/CAV/C/CAV/output/verify_20260607_094255_p126_is_sorted/coq/generated/p126_is_sorted_proof_manual.v
+rc=0
+
+
+$ coqc /home/yangfp/CAV/C/CAV/output/verify_20260607_094255_p126_is_sorted/coq/generated/p126_is_sorted_goal_check.v
+rc=0
+

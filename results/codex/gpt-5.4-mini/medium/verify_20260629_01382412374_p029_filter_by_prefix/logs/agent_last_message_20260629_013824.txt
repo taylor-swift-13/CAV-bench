@@ -1,0 +1,8 @@
+Blocked on `symexec` in the loop body of [`verify_20260629_01382412374_p029_filter_by_prefix.c`](/home/yangfp/CAV/DLC/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260629_01382412374_p029_filter_by_prefix/verify_20260629_01382412374_p029_filter_by_prefix.c).
+
+Current status:
+- I added a case-local helper file: [`p029_filter_by_prefix_heap.v`](/home/yangfp/CAV/DLC/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260629_01382412374_p029_filter_by_prefix/p029_filter_by_prefix_heap.v)
+- `symexec` still fails before generating usable VC files, currently on `strncmp` precondition / loop-index scoping in the row-load path
+- I have not started `coqc` because the generated `.v` files are still not stable
+
+The blocker is annotation/symexec shape, not a confirmed contract-program mismatch. If you want, I can keep iterating on the loop annotation, but I do not have a working end-to-end proof yet.

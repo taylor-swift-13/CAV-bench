@@ -1,0 +1,7 @@
+Updated the contract in [p007_filter_by_substring.c](/home/yangfp/CAV/2.0.4/CAV-bench/mid/humaneval/p007_filter_by_substring.c:1) and trimmed the companion definitions in [p007_filter_by_substring.v](/home/yangfp/CAV/2.0.4/CAV-bench/mid/humaneval/p007_filter_by_substring.v:1). The key fix was removing all struct-by-value field projections from `Ensure`; the previous forms `__return.field` and `out.field` were the source of the July 18, 2026 wellformed failures. The contract now keeps the string and input-array safety requirements and states the filtering effect through `exists filtered_rows, FilterBySubstringRows(rows, needle, filtered_rows)`.
+
+I also updated the workspace logs in [issues.md](/home/yangfp/CAV/2.0.4/CAV-bench/pipeline_results/codex/gpt-5.4/medium/contract_20260718_123754c_p007_filter_by_substring/logs/issues.md:1) and [metrics.md](/home/yangfp/CAV/2.0.4/CAV-bench/pipeline_results/codex/gpt-5.4/medium/contract_20260718_123754c_p007_filter_by_substring/logs/metrics.md:1). Local checks passed:
+- `gcc -fsyntax-only -I QCP_examples/QCP_demos_LLM ../mid/humaneval/p007_filter_by_substring.c`
+- `coqc ../mid/humaneval/p007_filter_by_substring.v`
+
+The remaining gap is unchanged: `check_spec_wellformed` is not available in this shell, so I could not run the official wellformed gate here.

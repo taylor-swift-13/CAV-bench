@@ -1,0 +1,8 @@
+I strengthened the staged C annotations and added a local helper library in the active Coq directory:
+
+- [verify_20260715_235922v_p059_largest_prime_factor.c](/home/yangfp/CAV/2.0.4/CAV-bench/QualifiedCProgramming/QCP_examples/CAV/verify_20260715_235922v_p059_largest_prime_factor/verify_20260715_235922v_p059_largest_prime_factor.c)
+- [p059_largest_prime_factor_lib.v](/home/yangfp/CAV/2.0.4/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260715_235922v_p059_largest_prime_factor/p059_largest_prime_factor_lib.v)
+
+`coqc -v` matches Coq 8.20.1, and the prescribed `symexec` now succeeds. I also preserved previous generated `.v` files under the case-local `.tmp/` before each rerun, per the workflow rule.
+
+The case is not complete yet. The remaining work is in `proof_manual.v`: `goal_check.v` still requires real witness proofs for the pure VC obligations generated from the strengthened loop invariants. I did not write `Final Result: Success` or `Final Result: Fail`, because this is not a confirmed `contract_program_mismatch_blocker`; it is an unfinished proof task.

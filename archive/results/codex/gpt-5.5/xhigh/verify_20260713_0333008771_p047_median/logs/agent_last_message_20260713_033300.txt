@@ -1,0 +1,12 @@
+Canonical symexec fails before annotations are parsed:
+
+`unexpected PT_LESS, expecting PT_STRINGLIT` at `verify_20260713_0333008771_p047_median.c:1:9`, on `#include <stdbool.h>`.
+
+The runner audit preserves the original executable token stream and empty contract list, so changing the include form or adding a new `Ensure` would violate the case boundary. Symexec left empty partial `.v` files, so Coq final-check was not valid to run.
+
+Recorded the blocker in:
+
+- [issues.md](/home/yangfp/CAV/2.0.4/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260713_0333008771_p047_median/logs/issues.md)
+- [metrics.md](/home/yangfp/CAV/2.0.4/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260713_0333008771_p047_median/logs/metrics.md)
+
+Final Result: Fail

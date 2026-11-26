@@ -1,0 +1,5 @@
+I read the required repo/QCP skill docs, inspected the active case, and worked only in the active QCP mirror.
+
+I made progress on the C annotation side in [verify_20260706_231112v_p125_split_words.c](/home/yangfp/CAV/DLC/CAV-bench/QualifiedCProgramming/QCP_examples/CAV/verify_20260706_231112v_p125_split_words/verify_20260706_231112v_p125_split_words.c): fixed the initial `malloc`/struct-field symbolic-execution failure, added explicit `where` instantiations for `strlen`/`strchr`, normalized escaped whitespace chars to numeric literals for QCP parsing, and added initial loop annotations plus intermediate state assertions. Symexec now gets substantially further than the initial failure.
+
+The case is not complete. The current blocking point is still in symexec, at the second token-building loop: memory-read precondition failure on `txt[i]` around line 230 of the active C file, after entering the nested `while (i <= n0)` path. I did not reach Coq generation, manual proof, or final-check, and I did not write `issues.md` / `metrics.md` because the case is not yet in an acceptable end state.

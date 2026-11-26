@@ -1,0 +1,23 @@
+未完成。
+
+当前进展是：
+`QCP_examples/CAV/verify_20260610_030418v_p126_is_sorted/verify_20260610_030418v_p126_is_sorted.c` 的 loop invariant 已调整为
+
+```c
+1 <= i && i <= lst_size + 1 &&
+problem_126_pre(input_l) &&
+IntArray::full(lst, lst_size, input_l) &&
+problem_126_ok(sublist(0, i, input_l))
+```
+
+这版能让 `symexec` 跑通并重新生成当前 case 的 `.v` 文件。我也把旧生成物先备份到了 `SeparationLogic/examples/CAV/verify_20260610_030418v_p126_is_sorted/.tmp/`，并在 [p126_is_sorted_proof_manual.v](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260610_030418v_p126_is_sorted/p126_is_sorted_proof_manual.v:1) 里补上了 `proof_of_p126_is_sorted_entail_wit_1`，单独 `coqc` 这个 manual 文件已通过。
+
+现在卡住的点不是 annotation 了，而是剩余 manual VC 还没补完，所以完整 audit 仍然失败在 `goal_check`。下一步需要继续证明：
+`proof_of_p126_is_sorted_entail_wit_2_1`
+`proof_of_p126_is_sorted_entail_wit_2_2`
+`proof_of_p126_is_sorted_entail_wit_2_3`
+`proof_of_p126_is_sorted_return_wit_1`
+`proof_of_p126_is_sorted_return_wit_2`
+`proof_of_p126_is_sorted_return_wit_3`
+
+目前不能写 `Final Result: Success`，因为 `bash SeparationLogic/examples/CAV/verify_20260610_030418v_p126_is_sorted/run_audit.sh` 还没返回 0。

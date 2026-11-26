@@ -1,0 +1,16 @@
+Final Result: Success
+
+Completed the case in the active QCP mirror.
+
+Changed:
+- `QCP_examples/CAV/verify_20260621_1125197843_p126_is_sorted/verify_20260621_1125197843_p126_is_sorted.c`
+- `SeparationLogic/examples/CAV/verify_20260621_1125197843_p126_is_sorted/p126_is_sorted_proof_manual.v`
+- `SeparationLogic/examples/CAV/verify_20260621_1125197843_p126_is_sorted/logs/issues.md`
+- `SeparationLogic/examples/CAV/verify_20260621_1125197843_p126_is_sorted/logs/metrics.md`
+
+Verified:
+- symexec passed
+- `coqc` passed for dep, goal, proof_auto, proof_manual, goal_check in order
+- manual proof has no `Admitted` / extra `Axiom`
+- all 7 manual obligations are proved
+- proof scratch and Coq build byproducts were cleaned; `logs/.tmp` had sandbox mount entries reported busy by the OS and this is recorded in `metrics.md`

@@ -1,0 +1,34 @@
+# Verify Metrics
+
+- Stage: `verify`
+- Status: `Fail`
+- Attempts: `1`
+- Last agent exit code: `1`
+- Start time: `2026-07-11 07:03:09 +0800`
+- End time: `2026-07-11 08:02:11 +0800`
+- Wall-clock time (seconds): `3541.89`
+- Agent: `claude`
+- Model: `opus`
+- Reasoning effort: `xhigh`
+- Input C: `/home/yangfp/CAV/DLC/CAV-bench/input/humaneval/p029_filter_by_prefix.c`
+- Input V: `/home/yangfp/CAV/DLC/CAV-bench/input/humaneval/p029_filter_by_prefix.v`
+- Annotated C snapshot: `/home/yangfp/CAV/DLC/CAV-bench/output/verify_20260711_07030916457_p029_filter_by_prefix/annotated/verify_20260711_07030916457_p029_filter_by_prefix.c`
+- Annotated C global cleanup: `deleted /home/yangfp/CAV/DLC/CAV-bench/annotated/verify_20260711_07030916457_p029_filter_by_prefix.c`
+- Prompt file: `/home/yangfp/CAV/DLC/CAV-bench/output/verify_20260711_07030916457_p029_filter_by_prefix/logs/agent_prompt_20260711_070309.txt`
+- Agent stdout: `/home/yangfp/CAV/DLC/CAV-bench/output/verify_20260711_07030916457_p029_filter_by_prefix/logs/agent_stdout_20260711_070309.jsonl`
+- Agent stdout timeline: `/home/yangfp/CAV/DLC/CAV-bench/output/verify_20260711_07030916457_p029_filter_by_prefix/logs/agent_stdout_20260711_070309.jsonl.timeline.tsv`
+- Agent stderr: `/home/yangfp/CAV/DLC/CAV-bench/output/verify_20260711_07030916457_p029_filter_by_prefix/logs/agent_stderr_20260711_070309.log`
+- Agent last message: `/home/yangfp/CAV/DLC/CAV-bench/output/verify_20260711_07030916457_p029_filter_by_prefix/logs/agent_last_message_20260711_070309.txt`
+- Agent CLI input_tokens: `30219830`
+- Agent CLI output_tokens: `271004`
+- Agent CLI total_tokens: `30490834`
+- Agent CLI uncached_input_tokens: `14479`
+- Agent CLI cache_creation_input_tokens: `440070`
+- Agent CLI cache_read_input_tokens: `29765281`
+- Agent CLI claude_stream_input_tokens: `44194`
+- Agent CLI claude_stream_output_tokens: `1911`
+- Agent CLI claude_stream_cache_creation_input_tokens: `1160115`
+- Agent CLI claude_stream_cache_read_input_tokens: `71516928`
+- Agent CLI claude_stream_assistant_events: `279`
+- Experience updates: none
+Final Result: Fail

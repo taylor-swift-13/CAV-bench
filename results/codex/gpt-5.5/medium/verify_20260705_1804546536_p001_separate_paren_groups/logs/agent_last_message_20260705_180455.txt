@@ -1,0 +1,11 @@
+Final Result: Success
+
+Completed the case in the active QCP mirror. `p001_separate_paren_groups_proof_manual.v` now proves all 14 manual witnesses with no `Admitted`, no extra `Axiom`, and no forbidden lemma use in the manual proof.
+
+Verified:
+- symexec passed
+- exact `coqc` sequence passed through deps, goal, proof_auto, proof_manual, and goal_check
+- logs written:
+  - `logs/issues.md`
+  - `logs/metrics.md`
+- active Coq object/temp artifacts cleaned after verification.

@@ -1,0 +1,7 @@
+未完成。
+
+当前进展：
+`[verify_20260618_18542525727_p118_get_closest_vowel.c](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260618_18542525727_p118_get_closest_vowel/verify_20260618_18542525727_p118_get_closest_vowel.c)` 已补上可过 `symexec` 的 annotation，`ascii_range` 依赖也已移除，生成文件已刷新。`deps/string_bridge.v`、`deps/p118_get_closest_vowel.v`、`goal.v`、`proof_auto.v`、空/手写 `proof_manual.v` 都能到 proof 阶段。
+
+当前卡点：
+`goal_check.v` 仍失败，因为 `proof_manual.v` 还没补齐缺失 witness。正在收敛到 `[p118_get_closest_vowel_proof_manual.v](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260618_18542525727_p118_get_closest_vowel/p118_get_closest_vowel_proof_manual.v)` 中的 `proof_of_p118_get_closest_vowel_entail_wit_2`。最新 `coqc` 报错是该 lemma 仍有未关闭 goals；`goal_check` 还没重新跑通，因此我没有写 `Final Result: Success/Fail` 到 logs。

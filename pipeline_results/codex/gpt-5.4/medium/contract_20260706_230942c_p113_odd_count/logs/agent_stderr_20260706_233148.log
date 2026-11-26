@@ -1,0 +1,1 @@
+2026-07-06T15:37:45.797104Z ERROR codex_core::tools::router: error=exec_command failed for `/bin/bash -lc 'dune exec -- check_spec_wellformed -- --help'`: CreateProcess { message: "Rejected(\"Failed to create unified exec process: No such file or directory (os error 2)\")" }

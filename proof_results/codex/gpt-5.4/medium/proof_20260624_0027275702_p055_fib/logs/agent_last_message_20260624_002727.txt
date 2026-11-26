@@ -1,0 +1,5 @@
+Completed the proof stage for `p055_fib` by editing only [p055_fib_proof_manual.v](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/proof_20260624_0027275702_p055_fib/p055_fib_proof_manual.v). I ran symexec exactly once, proved the 4 generated manual obligations, and then ran the final-check compilation chain successfully in order: `deps -> goal -> proof_auto -> proof_manual -> goal_check`.
+
+I also wrote [issues.md](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/proof_20260624_0027275702_p055_fib/logs/issues.md) and [metrics.md](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/proof_20260624_0027275702_p055_fib/logs/metrics.md). The staged C stayed unchanged. Case `.aux` files were removed; the only residual temp paths are busy Codex-managed mount shells under `logs/.tmp`, which are noted in the logs.
+
+Final Result: Success

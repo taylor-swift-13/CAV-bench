@@ -1,0 +1,19 @@
+Progress stalled in `proof_manual`, not in annotation or contract.
+
+What I changed:
+- Added loop invariants and return assertions in [verify_20260617_1418534154_p054_same_chars.c](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260617_1418534154_p054_same_chars/verify_20260617_1418534154_p054_same_chars.c:79). `symexec` now reaches the end successfully.
+- Patched [run_audit.sh](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260617_1418534154_p054_same_chars/run_audit.sh:14) to clean stale `string_bridge` build artifacts that were causing cross-workspace loadpath conflicts.
+- Started filling [p054_same_chars_proof_manual.v](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260617_1418534154_p054_same_chars/p054_same_chars_proof_manual.v:24), but it still does not compile.
+
+Current state:
+- `symexec`: passes.
+- deps compile: passes after the `string_bridge` workaround.
+- `proof_auto.v`: compiles.
+- `proof_manual.v`: still fails. Latest concrete error is a proof-structure issue:
+  `Wrong bullet -: Current bullet - is not finished.`
+- `goal_check.v`: not reached because `proof_manual.v` is still failing.
+
+Main unresolved file:
+- [p054_same_chars_proof_manual.v](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260617_1418534154_p054_same_chars/p054_same_chars_proof_manual.v)
+
+No `contract_program_mismatch_blocker` was found. The remaining blocker is Coq proof completion, not contract/program inconsistency.

@@ -1,0 +1,44 @@
+2026-06-13T22:20:47.485209Z ERROR codex_core::tools::router: error=apply_patch verification failed: Failed to find expected lines in /home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260614_05354515678_p038_decode_cyclic/p038_decode_cyclic_proof_manual.v:
+        }
+        replace (3 * q + r + 1) with ((r + 1) + q * 3) in Hjmod by lia.
+        replace (((r + 1) + q * 3) mod 3) with ((r + 1) mod 3) in Hjmod.
+        2: { symmetry. apply Z_mod_plus_full. }
+        destruct (Z.eq_dec r 0) as [Hr0 | Hneq].
+        - subst r. rewrite Hr0. reflexivity.
+        - assert (Hr12 : r = 1 \/ r = 2) by lia.
+          destruct Hr12 as [Hr1 | Hr2].
+          + rewrite Hr1 in Hjmod. vm_compute in Hjmod. discriminate.
+          + rewrite Hr2 in Hjmod. vm_compute in Hjmod. discriminate.
+      }
+      assert (Hi_mod : i % 3 = 0).
+      {
+        apply Hmod_zero.
+        - lia.
+        - exact H.
+      }
+      pose (q := i / 3).
+      pose (r := len / 3).
+      assert (Hi_eq : i = 3 * q).
+      {
+        unfold q.
+        pose proof (Z.div_mod i 3 ltac:(lia)) as Hdivi.
+        lia.
+      }
+      assert (Hi2_lt : i + 2 < 3 * r).
+      {
+        unfold r in H0.
+        rewrite H8 in H0.
+        rewrite Z.quot_div_nonneg in H0 by lia.
+        rewrite Hi_eq in H0.
+        lia.
+      }
+      assert (Hr_le : 3 * r <= len).
+      {
+        unfold r.
+        pose proof (Z.mul_div_le len 3) as Hdivlen.
+        lia.
+      }
+      lia.
+    + dump_pre_spatial. exact H13.
+    + dump_pre_spatial. exact H14.
+    + dump_pre_spatial. exact H15.

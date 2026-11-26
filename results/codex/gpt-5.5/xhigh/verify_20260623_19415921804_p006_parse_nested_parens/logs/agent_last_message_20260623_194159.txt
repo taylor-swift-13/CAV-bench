@@ -1,0 +1,21 @@
+Completed the case in the active QCP mirror.
+
+Changed:
+- Added/adjusted C annotations in `verify_20260623_19415921804_p006_parse_nested_parens.c`
+- Regenerated QCP target files via `symexec`
+- Replaced all 11 manual `Admitted` witness proofs in `p006_parse_nested_parens_proof_manual.v`
+- Wrote `logs/issues.md` and `logs/metrics.md`
+- Cleaned `.tmp` and Coq compile artifacts
+
+Final checks passed:
+- `symexec`
+- `coqc deps/string_bridge.v`
+- `coqc deps/p006_parse_nested_parens.v`
+- `coqc p006_parse_nested_parens_goal.v`
+- `coqc p006_parse_nested_parens_proof_auto.v`
+- `coqc p006_parse_nested_parens_proof_manual.v`
+- `coqc p006_parse_nested_parens_goal_check.v`
+
+Manual proof audit is clean: no `Admitted`, no extra `Axiom`, and no helper lemmas/definitions in the formal manual.
+
+Final Result: Success

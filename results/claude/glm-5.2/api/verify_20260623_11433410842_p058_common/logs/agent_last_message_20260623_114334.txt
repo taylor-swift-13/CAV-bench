@@ -1,0 +1,3 @@
+All artifacts are in place: annotated C, four Coq target files, deps, logs/{issues.md, metrics.md}. The QCP final-check sequence (deps → goal → proof_auto → proof_manual → goal_check) compiles cleanly, and `proof_manual.v` has no `Admitted`, `Axiom`, or `admit`.
+
+Final Result: Success

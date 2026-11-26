@@ -21,16 +21,17 @@ Require Import p049_modp.
 Local Open Scope sac.
 
 Lemma proof_of_modp_safety_wit_1 : modp_safety_wit_1.
-Proof. Admitted.
+Proof. Admitted. 
 
 Lemma proof_of_modp_safety_wit_2 : modp_safety_wit_2.
-Proof. Admitted.
+Proof. Admitted. 
 
 Lemma proof_of_modp_safety_wit_3 : modp_safety_wit_3.
-Proof. Admitted.
+Proof. Admitted. 
 
 Lemma proof_of_modp_safety_wit_4 : modp_safety_wit_4.
-Proof. Admitted.
+Proof. Admitted. 
 
 Lemma proof_of_modp_safety_wit_6 : modp_safety_wit_6.
-Proof. Admitted.
+Proof. Admitted. 
+

@@ -1,0 +1,14 @@
+Current state is not complete.
+
+`symexec` now runs to file end on [verify_20260618_00150930384_p065_circular_shift.c](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260618_00150930384_p065_circular_shift/verify_20260618_00150930384_p065_circular_shift.c), and the dependency-ordered Coq compile reaches `goal_check`. I added one manual proof plus one missing entail proof in [p065_circular_shift_proof_manual.v](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260618_00150930384_p065_circular_shift/p065_circular_shift_proof_manual.v).
+
+The remaining blocker is manual witness coverage: `goal_check` now fails on missing `proof_of_p065_circular_shift_entail_wit_2`, and after that there are still other missing `entail_wit_*` / `return_wit_*` proofs. The hard part is that these witnesses depend on nontrivial facts connecting `base_count_state` / `base_fill_full_state` to `decimal_digits` and `circular_shift_prefix`, not just arithmetic or frame reshaping.
+
+What changed:
+- Added loop invariants and a branch-join assertion in [verify_20260618_00150930384_p065_circular_shift.c](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260618_00150930384_p065_circular_shift/verify_20260618_00150930384_p065_circular_shift.c) so `symexec` succeeds.
+- Added `proof_of_p065_circular_shift_safety_wit_23` and `proof_of_p065_circular_shift_entail_wit_1` in [p065_circular_shift_proof_manual.v](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260618_00150930384_p065_circular_shift/p065_circular_shift_proof_manual.v).
+
+Last verified status:
+- `symexec`: passes.
+- `deps`, `goal`, `proof_auto`, `proof_manual`: compile.
+- `goal_check`: fails because `proof_of_p065_circular_shift_entail_wit_2` is still missing.

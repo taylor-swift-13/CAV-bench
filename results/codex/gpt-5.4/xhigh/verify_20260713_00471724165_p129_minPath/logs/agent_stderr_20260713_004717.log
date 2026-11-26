@@ -1,0 +1,20 @@
+2026-07-12T16:50:35.124317Z ERROR codex_core::tools::router: error=Full-history forked agents inherit the parent agent type, model, and reasoning effort; omit agent_type, model, and reasoning_effort, or spawn without a full-history fork.
+2026-07-12T16:50:46.352833Z ERROR codex_core::tools::router: error=collab spawn failed: no thread with id: 019f5739-ed94-77f3-b2a2-60a3e429135f
+2026-07-12T16:57:27.481510Z ERROR codex_core::tools::router: error=exec_command failed for `/bin/bash -lc 'rm -f .tmp/QCP_examples/CAV/verify_20260713_00471724165_p129_minPath/verify_20260713_00471724165_p129_minPath__annotation_subagent_tmp.c && rmdir --ignore-fail-on-non-empty .tmp/QCP_examples/CAV/verify_20260713_00471724165_p129_minPath && rmdir --ignore-fail-on-non-empty .tmp/QCP_examples/CAV && rmdir --ignore-fail-on-non-empty .tmp/QCP_examples'`: CreateProcess { message: "Rejected(\"`/bin/bash -lc 'rm -f .tmp/QCP_examples/CAV/verify_20260713_00471724165_p129_minPath/verify_20260713_00471724165_p129_minPath__annotation_subagent_tmp.c && rmdir --ignore-fail-on-non-empty .tmp/QCP_examples/CAV/verify_20260713_00471724165_p129_minPath && rmdir --ignore-fail-on-non-empty .tmp/QCP_examples/CAV && rmdir --ignore-fail-on-non-empty .tmp/QCP_examples'` rejected: blocked by policy\")" }
+2026-07-12T16:58:26.160005Z ERROR codex_core::tools::router: error=apply_patch verification failed: Failed to find expected lines in /home/yangfp/CAV/DLC/CAV-bench/QualifiedCProgramming/QCP_examples/CAV/verify_20260713_00471724165_p129_minPath/verify_20260713_00471724165_p129_minPath.c:
+        IntPtrArray2::full(grid@pre, n@pre, rows)
+2026-07-12T17:19:31.759574Z ERROR codex_core::tools::router: error=Full-history forked agents inherit the parent agent type, model, and reasoning effort; omit agent_type, model, and reasoning_effort, or spawn without a full-history fork.
+2026-07-12T17:33:40.255343Z ERROR codex_core::tools::router: error=apply_patch verification failed: Failed to find expected lines in /home/yangfp/CAV/DLC/CAV-bench/QualifiedCProgramming/QCP_examples/CAV/verify_20260713_00471724165_p129_minPath/verify_20260713_00471724165_p129_minPath.c:
+            data_at(&(out -> data), data) *
+            data_at(&(out -> size), k@pre) *
+            IntArray::seg(data, 0, t, output_l) *
+            undef_data_at(data + (t * sizeof(int))) *
+            IntArray::undef_seg(data, t + 1, k@pre) *
+            IntPtrArray2::full(grid, n@pre, rows)
+2026-07-12T17:43:21.682412Z ERROR codex_core::tools::router: error=write_stdin failed: stdin is closed for this session; rerun exec_command with tty=true to keep stdin open
+2026-07-12T17:48:33.010843Z ERROR codex_core::tools::router: error=apply_patch verification failed: Failed to find expected lines in /home/yangfp/CAV/DLC/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260713_00471724165_p129_minPath/.tmp/vc_proving_round_20260713/p129_minPath_proof_manual.v:
+  repeat split; try lia.
+  left; exact Hx.
+2026-07-12T18:00:05.818308Z ERROR codex_core::tools::router: error=exec_command failed for `/bin/bash -lc 'rm -f /tmp/qcp_debug_output_prefix.v'`: CreateProcess { message: "Rejected(\"`/bin/bash -lc 'rm -f /tmp/qcp_debug_output_prefix.v'` rejected: blocked by policy\")" }
+2026-07-12T18:02:09.936883Z ERROR codex_core::tools::router: error=write_stdin failed: stdin is closed for this session; rerun exec_command with tty=true to keep stdin open
+2026-07-12T18:07:03.251725Z ERROR codex_core::tools::router: error=write_stdin failed: stdin is closed for this session; rerun exec_command with tty=true to keep stdin open

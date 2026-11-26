@@ -1,0 +1,114 @@
+acquired QCP mirror lock: /home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/_cav_locks/verify_20260621_2349591901_p104_unique_digits
+
+staged annotated C: /home/yangfp/CAV/C/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260621_2349591901_p104_unique_digits/verify_20260621_2349591901_p104_unique_digits.c <- /home/yangfp/CAV/C/CAV/annotated/verify_20260621_2349591901_p104_unique_digits.c
+
+staged input header: /home/yangfp/CAV/C/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260621_2349591901_p104_unique_digits/char_array_def.h <- /home/yangfp/CAV/C/CAV/input/humaneval/char_array_def.h
+
+staged input header: /home/yangfp/CAV/C/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260621_2349591901_p104_unique_digits/int_array_def.h <- /home/yangfp/CAV/C/CAV/input/humaneval/int_array_def.h
+
+staged input header: /home/yangfp/CAV/C/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260621_2349591901_p104_unique_digits/long_array_def.h <- /home/yangfp/CAV/C/CAV/input/humaneval/long_array_def.h
+
+staged input header: /home/yangfp/CAV/C/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260621_2349591901_p104_unique_digits/verification_list.h <- /home/yangfp/CAV/C/CAV/input/humaneval/verification_list.h
+
+staged input header: /home/yangfp/CAV/C/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260621_2349591901_p104_unique_digits/verification_stdlib.h <- /home/yangfp/CAV/C/CAV/input/humaneval/verification_stdlib.h
+
+staged read-only bare spec dep: /home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260621_2349591901_p104_unique_digits/deps/p104_unique_digits.v <- /home/yangfp/CAV/C/CAV/input/humaneval/p104_unique_digits.v
+
+staged proof_manual: /home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260621_2349591901_p104_unique_digits/p104_unique_digits_proof_manual.v <- /home/yangfp/CAV/C/CAV/output/verify_20260621_2349591901_p104_unique_digits/coq/generated/p104_unique_digits_proof_manual.v
+
+$ /home/yangfp/CAV/C/CAV/QualifiedCProgramming/linux-binary/symexec --goal-file=SeparationLogic/examples/CAV/verify_20260621_2349591901_p104_unique_digits/p104_unique_digits_goal.v --proof-auto-file=SeparationLogic/examples/CAV/verify_20260621_2349591901_p104_unique_digits/p104_unique_digits_proof_auto.v --proof-manual-file=SeparationLogic/examples/CAV/verify_20260621_2349591901_p104_unique_digits/p104_unique_digits_proof_manual.v --coq-logic-path=SimpleC.EE.CAV.verify_20260621_2349591901_p104_unique_digits -slp QCP_examples/QCP_demos_LLM/ SimpleC.EE.QCP_demos_LLM --input-file=QCP_examples/CAV/verify_20260621_2349591901_p104_unique_digits/verify_20260621_2349591901_p104_unique_digits.c --no-exec-info
+rc=0
+Start to symbolic execution on program : QCP_examples/CAV/verify_20260621_2349591901_p104_unique_digits/verify_20260621_2349591901_p104_unique_digits.c
+Start to parse strategies file int_array
+File Path: /home/yangfp/CAV/C/CAV/QualifiedCProgramming/QCP_examples/QCP_demos_LLM/int_array.strategies
+Finish parsing strategies file int_array
+Start to parse strategies file uint_array
+File Path: /home/yangfp/CAV/C/CAV/QualifiedCProgramming/QCP_examples/QCP_demos_LLM/uint_array.strategies
+Finish parsing strategies file uint_array
+Start to parse strategies file undef_uint_array
+File Path: /home/yangfp/CAV/C/CAV/QualifiedCProgramming/QCP_examples/QCP_demos_LLM/undef_uint_array.strategies
+Finish parsing strategies file undef_uint_array
+Start to parse strategies file array_shape
+File Path: /home/yangfp/CAV/C/CAV/QualifiedCProgramming/QCP_examples/QCP_demos_LLM/array_shape.strategies
+Finish parsing strategies file array_shape
+Start to parse function declaration of function malloc_int_array_struct
+Start to parse function declaration of function malloc_int_array
+Start to parse function declaration of function sort_int_array
+Symbolic Execution into function has_only_odd_digits_int
+End of symbolic execution of function has_only_odd_digits_int
+Symbolic Execution into function p104_unique_digits
+End of symbolic execution of function p104_unique_digits
+Warning: manual proof file not updated. file open failed or file already exists.
+Successfully finished symbolic execution
+
+
+[artifact_audit] generated_freshness_passed
+
+$ coqc /home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260621_2349591901_p104_unique_digits/deps/p104_unique_digits.v
+rc=0
+Warning:
+/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260621_2349591901_p104_unique_digits/deps
+was previously bound to
+SimpleC.EE.CAV.verify_20260621_2349591901_p104_unique_digits.deps; it is
+remapped to <> [overriding-logical-loadpath,filesystem,default]
+File "/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260621_2349591901_p104_unique_digits/deps/p104_unique_digits.v", line 264, characters 17-39:
+Warning: Notation Nat.div_le_upper_bound is deprecated since 8.17.
+Use Div0.div_le_upper_bound instead.
+[deprecated-syntactic-definition-since-8.17,deprecated-since-8.17,deprecated-syntactic-definition,deprecated,default]
+File "/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260621_2349591901_p104_unique_digits/deps/p104_unique_digits.v", line 264, characters 17-39:
+Warning: Notation Nat.div_le_upper_bound is deprecated since 8.17.
+Use Div0.div_le_upper_bound instead.
+[deprecated-syntactic-definition-since-8.17,deprecated-since-8.17,deprecated-syntactic-definition,deprecated,default]
+File "/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260621_2349591901_p104_unique_digits/deps/p104_unique_digits.v", line 281, characters 14-36:
+Warning: Notation Nat.div_le_upper_bound is deprecated since 8.17.
+Use Div0.div_le_upper_bound instead.
+[deprecated-syntactic-definition-since-8.17,deprecated-since-8.17,deprecated-syntactic-definition,deprecated,default]
+File "/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260621_2349591901_p104_unique_digits/deps/p104_unique_digits.v", line 281, characters 14-36:
+Warning: Notation Nat.div_le_upper_bound is deprecated since 8.17.
+Use Div0.div_le_upper_bound instead.
+[deprecated-syntactic-definition-since-8.17,deprecated-since-8.17,deprecated-syntactic-definition,deprecated,default]
+
+
+$ coqc /home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260621_2349591901_p104_unique_digits/p104_unique_digits_goal.v
+rc=0
+Warning:
+/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260621_2349591901_p104_unique_digits/deps
+was previously bound to
+SimpleC.EE.CAV.verify_20260621_2349591901_p104_unique_digits.deps; it is
+remapped to <> [overriding-logical-loadpath,filesystem,default]
+
+
+$ coqc /home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260621_2349591901_p104_unique_digits/p104_unique_digits_proof_auto.v
+rc=0
+Warning:
+/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260621_2349591901_p104_unique_digits/deps
+was previously bound to
+SimpleC.EE.CAV.verify_20260621_2349591901_p104_unique_digits.deps; it is
+remapped to <> [overriding-logical-loadpath,filesystem,default]
+
+
+$ coqc /home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260621_2349591901_p104_unique_digits/p104_unique_digits_proof_manual.v
+rc=0
+Warning:
+/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260621_2349591901_p104_unique_digits/deps
+was previously bound to
+SimpleC.EE.CAV.verify_20260621_2349591901_p104_unique_digits.deps; it is
+remapped to <> [overriding-logical-loadpath,filesystem,default]
+
+
+$ coqc /home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260621_2349591901_p104_unique_digits/p104_unique_digits_goal_check.v
+rc=0
+Warning:
+/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260621_2349591901_p104_unique_digits/deps
+was previously bound to
+SimpleC.EE.CAV.verify_20260621_2349591901_p104_unique_digits.deps; it is
+remapped to <> [overriding-logical-loadpath,filesystem,default]
+
+
+collected final QCP artifact: /home/yangfp/CAV/C/CAV/output/verify_20260621_2349591901_p104_unique_digits/coq/generated/p104_unique_digits_goal.v <- /home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260621_2349591901_p104_unique_digits/p104_unique_digits_goal.v
+
+collected final QCP artifact: /home/yangfp/CAV/C/CAV/output/verify_20260621_2349591901_p104_unique_digits/coq/generated/p104_unique_digits_proof_auto.v <- /home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260621_2349591901_p104_unique_digits/p104_unique_digits_proof_auto.v
+
+collected final QCP artifact: /home/yangfp/CAV/C/CAV/output/verify_20260621_2349591901_p104_unique_digits/coq/generated/p104_unique_digits_proof_manual.v <- /home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260621_2349591901_p104_unique_digits/p104_unique_digits_proof_manual.v
+
+collected final QCP artifact: /home/yangfp/CAV/C/CAV/output/verify_20260621_2349591901_p104_unique_digits/coq/generated/p104_unique_digits_goal_check.v <- /home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260621_2349591901_p104_unique_digits/p104_unique_digits_goal_check.v

@@ -1,0 +1,10 @@
+当前还没完成。
+
+我已经做了两类实质性推进：
+
+`run_audit.sh` 已修到能避开外部 workspace 的 `string_bridge.vo` 冲突，`deps`、`goal`、`proof_auto` 现在都能过，阻塞已经收缩到 [p156_int_to_mini_romank_proof_manual.v](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260616_11083021002_p156_int_to_mini_romank/p156_int_to_mini_romank_proof_manual.v)。
+`append_roman_digit_return_wit_1` 到 `return_wit_9` 的证明脚本已经改成可编译方向，主要模式是先用 `lia` 固定 `digit_pre`，再做列表/长度规范化后 `entailer!`。
+
+现在的具体卡点是 `proof_of_append_roman_digit_return_wit_10`：它的 pure branch 还留有未收掉的 separation-logic 原子目标，导致 `proof_manual.v` 仍然不能 `coqc` 通过，所以 audit 还不会返回 0。临时探针文件都放在当前 case 的 `.tmp/` 下，没有写到 logs 之外的禁区。
+
+如果你要我继续，我会从 `return_wit_10` 的剩余 goals 继续收尾，然后再处理 `append_roman_thousand_return_wit_*` 和主函数剩余 4 个 manual obligations，直到 `run_audit.sh` 返回 0。

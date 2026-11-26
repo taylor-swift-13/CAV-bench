@@ -1,0 +1,5 @@
+Updated [p062_derivative.c](../mid/humaneval/p062_derivative.c) to remove all `__return.data` / `__return.size` projections from the contract. That was the concrete retry-2 failure mode: QCP reported `Cannot take the address of an rvalue`, and I did not find a supported example pattern for field-projection on a returned struct in the allowed docs/examples.
+
+The companion [p062_derivative.v](../mid/humaneval/p062_derivative.v) still compiles with `coqc`. I also updated [issues.md](../output/contract_20260716_002216c_p062_derivative/logs/issues.md) and [metrics.md](../output/contract_20260716_002216c_p062_derivative/logs/metrics.md) with the attempt-3 repair and the remaining gap.
+
+I could not run `check_spec_wellformed` from this shell because no callable gate entry point was available through the current environment, so this run remains incomplete pending the harness rerun of the wellformed gate.

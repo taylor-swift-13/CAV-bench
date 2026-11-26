@@ -1,0 +1,81 @@
+removed generated non-v entry: /home/yangfp/CAV/C/CAV/output/verify_20260607_085159_p042_incr_list/coq/generated/p042_incr_list_goal.vos -> /home/yangfp/CAV/C/CAV/output/verify_20260607_085159_p042_incr_list/coq/generated/p042_incr_list_goal.vos
+
+removed generated non-v entry: /home/yangfp/CAV/C/CAV/output/verify_20260607_085159_p042_incr_list/coq/generated/p042_incr_list_goal.glob -> /home/yangfp/CAV/C/CAV/output/verify_20260607_085159_p042_incr_list/coq/generated/p042_incr_list_goal.glob
+
+removed generated non-v entry: /home/yangfp/CAV/C/CAV/output/verify_20260607_085159_p042_incr_list/coq/generated/.p042_incr_list_goal_check.aux -> /home/yangfp/CAV/C/CAV/output/verify_20260607_085159_p042_incr_list/coq/generated/.p042_incr_list_goal_check.aux
+
+removed generated non-v entry: /home/yangfp/CAV/C/CAV/output/verify_20260607_085159_p042_incr_list/coq/generated/p042_incr_list_proof_manual.vo -> /home/yangfp/CAV/C/CAV/output/verify_20260607_085159_p042_incr_list/coq/generated/p042_incr_list_proof_manual.vo
+
+removed generated non-v entry: /home/yangfp/CAV/C/CAV/output/verify_20260607_085159_p042_incr_list/coq/generated/p042_incr_list_proof_auto.vo -> /home/yangfp/CAV/C/CAV/output/verify_20260607_085159_p042_incr_list/coq/generated/p042_incr_list_proof_auto.vo
+
+removed generated non-v entry: /home/yangfp/CAV/C/CAV/output/verify_20260607_085159_p042_incr_list/coq/generated/.p042_incr_list_proof_auto.aux -> /home/yangfp/CAV/C/CAV/output/verify_20260607_085159_p042_incr_list/coq/generated/.p042_incr_list_proof_auto.aux
+
+removed generated non-v entry: /home/yangfp/CAV/C/CAV/output/verify_20260607_085159_p042_incr_list/coq/generated/p042_incr_list_proof_manual.vok -> /home/yangfp/CAV/C/CAV/output/verify_20260607_085159_p042_incr_list/coq/generated/p042_incr_list_proof_manual.vok
+
+removed generated non-v entry: /home/yangfp/CAV/C/CAV/output/verify_20260607_085159_p042_incr_list/coq/generated/p042_incr_list_proof_manual.glob -> /home/yangfp/CAV/C/CAV/output/verify_20260607_085159_p042_incr_list/coq/generated/p042_incr_list_proof_manual.glob
+
+removed generated non-v entry: /home/yangfp/CAV/C/CAV/output/verify_20260607_085159_p042_incr_list/coq/generated/p042_incr_list_proof_auto.glob -> /home/yangfp/CAV/C/CAV/output/verify_20260607_085159_p042_incr_list/coq/generated/p042_incr_list_proof_auto.glob
+
+removed generated non-v entry: /home/yangfp/CAV/C/CAV/output/verify_20260607_085159_p042_incr_list/coq/generated/p042_incr_list_goal_check.glob -> /home/yangfp/CAV/C/CAV/output/verify_20260607_085159_p042_incr_list/coq/generated/p042_incr_list_goal_check.glob
+
+removed generated non-v entry: /home/yangfp/CAV/C/CAV/output/verify_20260607_085159_p042_incr_list/coq/generated/.p042_incr_list_goal.aux -> /home/yangfp/CAV/C/CAV/output/verify_20260607_085159_p042_incr_list/coq/generated/.p042_incr_list_goal.aux
+
+removed generated non-v entry: /home/yangfp/CAV/C/CAV/output/verify_20260607_085159_p042_incr_list/coq/generated/p042_incr_list_goal.vok -> /home/yangfp/CAV/C/CAV/output/verify_20260607_085159_p042_incr_list/coq/generated/p042_incr_list_goal.vok
+
+removed generated non-v entry: /home/yangfp/CAV/C/CAV/output/verify_20260607_085159_p042_incr_list/coq/generated/.p042_incr_list_proof_manual.aux -> /home/yangfp/CAV/C/CAV/output/verify_20260607_085159_p042_incr_list/coq/generated/.p042_incr_list_proof_manual.aux
+
+removed generated non-v entry: /home/yangfp/CAV/C/CAV/output/verify_20260607_085159_p042_incr_list/coq/generated/p042_incr_list_goal.vo -> /home/yangfp/CAV/C/CAV/output/verify_20260607_085159_p042_incr_list/coq/generated/p042_incr_list_goal.vo
+
+removed generated non-v entry: /home/yangfp/CAV/C/CAV/output/verify_20260607_085159_p042_incr_list/coq/generated/p042_incr_list_proof_auto.vos -> /home/yangfp/CAV/C/CAV/output/verify_20260607_085159_p042_incr_list/coq/generated/p042_incr_list_proof_auto.vos
+
+removed generated non-v entry: /home/yangfp/CAV/C/CAV/output/verify_20260607_085159_p042_incr_list/coq/generated/p042_incr_list_proof_auto.vok -> /home/yangfp/CAV/C/CAV/output/verify_20260607_085159_p042_incr_list/coq/generated/p042_incr_list_proof_auto.vok
+
+removed generated non-v entry: /home/yangfp/CAV/C/CAV/output/verify_20260607_085159_p042_incr_list/coq/generated/p042_incr_list_proof_manual.vos -> /home/yangfp/CAV/C/CAV/output/verify_20260607_085159_p042_incr_list/coq/generated/p042_incr_list_proof_manual.vos
+
+$ coqc /home/yangfp/CAV/C/CAV/output/verify_20260607_085159_p042_incr_list/coq/deps/array_shape_strategy_goal.v
+rc=0
+
+
+$ coqc /home/yangfp/CAV/C/CAV/output/verify_20260607_085159_p042_incr_list/coq/deps/int_array_strategy_goal.v
+rc=0
+
+
+$ coqc /home/yangfp/CAV/C/CAV/output/verify_20260607_085159_p042_incr_list/coq/deps/uint_array_strategy_goal.v
+rc=0
+
+
+$ coqc /home/yangfp/CAV/C/CAV/output/verify_20260607_085159_p042_incr_list/coq/deps/undef_uint_array_strategy_goal.v
+rc=0
+
+
+$ coqc /home/yangfp/CAV/C/CAV/output/verify_20260607_085159_p042_incr_list/coq/deps/array_shape_strategy_proof.v
+rc=0
+
+
+$ coqc /home/yangfp/CAV/C/CAV/output/verify_20260607_085159_p042_incr_list/coq/deps/int_array_strategy_proof.v
+rc=0
+
+
+$ coqc /home/yangfp/CAV/C/CAV/output/verify_20260607_085159_p042_incr_list/coq/deps/uint_array_strategy_proof.v
+rc=0
+
+
+$ coqc /home/yangfp/CAV/C/CAV/output/verify_20260607_085159_p042_incr_list/coq/deps/undef_uint_array_strategy_proof.v
+rc=0
+
+
+$ coqc /home/yangfp/CAV/C/CAV/output/verify_20260607_085159_p042_incr_list/original/p042_incr_list.v
+rc=0
+
+
+$ coqc /home/yangfp/CAV/C/CAV/output/verify_20260607_085159_p042_incr_list/coq/generated/p042_incr_list_goal.v
+rc=0
+
+
+$ coqc /home/yangfp/CAV/C/CAV/output/verify_20260607_085159_p042_incr_list/coq/generated/p042_incr_list_proof_auto.v
+rc=1
+File "/home/yangfp/CAV/C/CAV/output/verify_20260607_085159_p042_incr_list/coq/generated/p042_incr_list_proof_auto.v", line 13, characters 41-60:
+Error: Cannot find a physical path bound to logical path
+p042_incr_list_goal with prefix SimpleC.EE.humaneval.
+
+

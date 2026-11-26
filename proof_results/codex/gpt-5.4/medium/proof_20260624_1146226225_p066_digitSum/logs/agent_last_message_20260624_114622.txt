@@ -1,0 +1,7 @@
+`p066_digitSum_proof_manual.v` has been updated with partial real proof work in [p066_digitSum_proof_manual.v](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/proof_20260624_1146226225_p066_digitSum/p066_digitSum_proof_manual.v). I ran `symexec` exactly once, and I did not touch the annotated C, `goal.v`, `proof_auto.v`, `goal_check.v`, or `deps`.
+
+The proof stage is not complete. Final-check did not succeed for two concrete reasons:
+- The standard `coqc` chain is blocked by a repo-local `string_bridge.vo` loadpath collision with another case.
+- The manual proof still needs more work around the `sum_upper_upto` step lemmas for the loop-step and return witnesses.
+
+I recorded the blockers in [issues.md](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/proof_20260624_1146226225_p066_digitSum/logs/issues.md) and the run status in [metrics.md](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/proof_20260624_1146226225_p066_digitSum/logs/metrics.md). No contract/program mismatch was confirmed, so I did not write `Final Result: Fail`.

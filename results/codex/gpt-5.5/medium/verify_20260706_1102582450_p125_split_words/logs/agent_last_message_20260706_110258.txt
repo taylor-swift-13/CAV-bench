@@ -1,0 +1,7 @@
+Final Result: Success
+
+Symexec completed, and the QCP compile chain passes through `p125_split_words_goal_check.v`. I also ran the final scans: no `Admitted`, `Axiom`, `Abort`, or forbidden lemma names remain in the manual proof or case-local library.
+
+Wrote:
+- `logs/issues.md`
+- `logs/metrics.md`

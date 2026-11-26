@@ -1,0 +1,3 @@
+未完成。`symexec` 已按要求只运行了 1 次并成功生成目标文件，我也开始在 [p107_even_odd_palindrome_proof_manual.v](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/proof_20260625_08144522417_p107_even_odd_palindrome/p107_even_odd_palindrome_proof_manual.v:23) 上替换 `Admitted`，但当前 manual proof 仍未编译通过，因此我没有运行完整 final-check，也不能给出 `Final Result: Success`。
+
+当前卡点是最前面的 `is_pal_safety_wit_3` 证明脚本还没把纯算术目标和分离逻辑 entailment 形状完全对齐；`coqc` 现在停在该文件第 33 行附近。没有发现 `contract_program_mismatch_blocker`，所以这不是 annotation/contract 与程序语义冲突，而是 proof script 仍需继续完成。

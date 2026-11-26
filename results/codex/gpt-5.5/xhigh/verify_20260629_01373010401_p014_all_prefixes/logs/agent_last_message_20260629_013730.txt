@@ -1,0 +1,5 @@
+Final Result: Success
+
+Symexec completed, and the serial Coq sequence passed for deps, goal, proof_auto, proof_manual, and goal_check. Manual proofs are discharged with no `Admitted`/`Abort`/extra `Axiom` and no forbidden lemma hits.
+
+Logs written to `issues.md` and `metrics.md`.

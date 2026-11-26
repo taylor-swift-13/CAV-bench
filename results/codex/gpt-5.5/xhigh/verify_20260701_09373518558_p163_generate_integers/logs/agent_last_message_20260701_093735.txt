@@ -1,0 +1,16 @@
+Completed the case in the active QCP mirror.
+
+Changed:
+- Added predicate-first annotations in [verify_20260701_09373518558_p163_generate_integers.c](/home/yangfp/CAV/C/CAV-bench/QualifiedCProgramming/QCP_examples/CAV/verify_20260701_09373518558_p163_generate_integers/verify_20260701_09373518558_p163_generate_integers.c).
+- Replaced all 12 manual `Admitted` witness proofs in [p163_generate_integers_proof_manual.v](/home/yangfp/CAV/C/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260701_09373518558_p163_generate_integers/p163_generate_integers_proof_manual.v).
+- Wrote [issues.md](/home/yangfp/CAV/C/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260701_09373518558_p163_generate_integers/logs/issues.md) and [metrics.md](/home/yangfp/CAV/C/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260701_09373518558_p163_generate_integers/logs/metrics.md).
+
+Verified:
+- Final `symexec` passed.
+- Final ordered `coqc` sequence passed for dep, goal, proof_auto, proof_manual, and goal_check.
+- Manual proof and staged spec scan found no `Admitted` or extra `Axiom`.
+- Formal manual has only witness lemmas as top-level lemmas.
+
+Cleanup note: active Coq `.tmp` and `.aux` artifacts were removed. Sandbox-created busy mount roots under `logs/.tmp` could not be fully removed from inside this running sandbox; this is recorded in `metrics.md`.
+
+Final Result: Success

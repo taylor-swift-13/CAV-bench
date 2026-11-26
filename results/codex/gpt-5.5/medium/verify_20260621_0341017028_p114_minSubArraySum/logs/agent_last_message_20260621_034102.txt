@@ -1,0 +1,14 @@
+Implemented and verified the case in the active QCP mirror.
+
+Changed:
+- Added the checked loop invariant in `verify_20260621_0341017028_p114_minSubArraySum.c`.
+- Completed all required manual witness proofs in `p114_minSubArraySum_proof_manual.v`.
+- Wrote `logs/issues.md` and `logs/metrics.md`.
+
+Verified:
+- Official symexec reaches end of `p114_minSubArraySum`.
+- Exact dependency-ordered `coqc` sequence passes: deps, goal, proof_auto, proof_manual, goal_check.
+- Manual proof audit is clean: no `Admitted`, `Axiom`, `Abort`, unsupported imports, or top-level helper definitions.
+- Cleaned case `.tmp` scratch and Coq build artifacts.
+
+Final Result: Success

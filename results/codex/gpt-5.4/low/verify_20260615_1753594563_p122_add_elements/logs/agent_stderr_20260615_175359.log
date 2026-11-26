@@ -1,0 +1,32 @@
+2026-06-15T09:55:55.181396Z ERROR codex_core::tools::router: error=Full-history forked agents inherit the parent agent type, model, and reasoning effort; omit agent_type, model, and reasoning_effort, or spawn without a full-history fork.
+2026-06-15T09:57:05.713670Z ERROR codex_core::tools::router: error=apply_patch verification failed: Failed to find expected lines in /home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260615_1753594563_p122_add_elements/p122_add_elements_proof_manual.v:
+Local Open Scope sac.
+
+Lemma proof_of_p122_add_elements_safety_wit_1 : p122_add_elements_safety_wit_1.
+Proof. Admitted. 
+2026-06-15T10:00:12.913739Z ERROR codex_core::tools::router: error=apply_patch verification failed: Failed to find expected lines in /home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260615_1753594563_p122_add_elements/p122_add_elements_proof_manual.v:
+Lemma proof_of_p122_add_elements_safety_wit_6 : p122_add_elements_safety_wit_6.
+Proof.
+  pre_process.
+  assert (Hr := H8 i H9 H1).
+  destruct Hr as [_ Hr].
+  split_pures.
+  - dump_pre_spatial. lia.
+  - dump_pre_spatial. lia.
+Qed.
+
+Lemma proof_of_p122_add_elements_entail_wit_1 : p122_add_elements_entail_wit_1.
+Proof. Admitted. 
+
+Lemma proof_of_p122_add_elements_entail_wit_2_1 : p122_add_elements_entail_wit_2_1.
+Proof. Admitted. 
+
+Lemma proof_of_p122_add_elements_entail_wit_2_2 : p122_add_elements_entail_wit_2_2.
+Proof. Admitted. 
+
+Lemma proof_of_p122_add_elements_entail_wit_2_3 : p122_add_elements_entail_wit_2_3.
+Proof. Admitted. 
+
+Lemma proof_of_p122_add_elements_return_wit_1 : p122_add_elements_return_wit_1.
+Proof. Admitted. 
+2026-06-15T10:22:59.507702Z ERROR codex_core::tools::router: error=exec_command failed for `/bin/bash -lc "rm -rf SeparationLogic/examples/CAV/verify_20260615_1753594563_p122_add_elements/.tmp && find SeparationLogic/examples/CAV/verify_20260615_1753594563_p122_add_elements -maxdepth 1 -name '*.aux' -delete && find SeparationLogic/examples/CAV/verify_20260615_1753594563_p122_add_elements/deps -maxdepth 1 -name '*.aux' -delete"`: CreateProcess { message: "Rejected(\"`/bin/bash -lc \\\"rm -rf SeparationLogic/examples/CAV/verify_20260615_1753594563_p122_add_elements/.tmp && find SeparationLogic/examples/CAV/verify_20260615_1753594563_p122_add_elements -maxdepth 1 -name '*.aux' -delete && find SeparationLogic/examples/CAV/verify_20260615_1753594563_p122_add_elements/deps -maxdepth 1 -name '*.aux' -delete\\\"` rejected: blocked by policy\")" }

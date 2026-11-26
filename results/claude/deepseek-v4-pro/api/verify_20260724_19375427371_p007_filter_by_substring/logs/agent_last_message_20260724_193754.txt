@@ -1,0 +1,21 @@
+The verification is blocked by a fundamental tool limitation in the `CharArray::full`/`store_string` matching. Here's the final summary:
+
+**Final Result: Fail** (tool limitation, not contract/program mismatch)
+
+**Root Cause**: The `strstr` call at line 88 cannot be verified because:
+1. `CharPtrArray2` strategy produces `CharArray::full(cur, Zlength(Znth(i, rows, nil)), Znth(i, rows, nil))`
+2. `strstr` spec requires `store_string(cur, str1)` which expands to `CharArray::full(cur, string_length(str1) + 1, c_string(str1))`
+3. The `CharArray::full` matching strategy requires exact syntactic equality of the length argument
+4. `Zlength(Znth(i, rows, nil))` ≠ `string_length(str1) + 1` syntactically (though semantically equal via `rows_well_formed_7`)
+
+**What was accomplished**:
+- Loop invariant successfully added with proper spatial resources (`CharPtrArray2::full`, `store_string`, `PtrArray::seg`, `PtrArray::undef_seg`, `data_at` for struct fields)
+- Symexec succeeds with empty loop body
+- Deps, goal, and proof_auto compile successfully
+- Issues and metrics documented in the logs directory
+
+**What was not possible**:
+- The `strstr` call cannot be verified with any combination of local declarations, `where` clauses, or `emp` spec workarounds
+- The empty loop body VCs are not provable because they require the filter relationship that depends on substring matching
+
+The annotated C file, generated `.v` files, and logs are in the active QCP mirror directories for the runner to collect.

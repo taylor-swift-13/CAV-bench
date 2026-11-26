@@ -1,0 +1,165 @@
+{
+  "summary": {
+    "transcripts": 1,
+    "findings": 15,
+    "errors": 15,
+    "categories": [
+      "cav_parent_scan",
+      "cav_workspace_glob",
+      "other_cav_workspace_access"
+    ],
+    "clean": false
+  },
+  "findings": [
+    {
+      "case": "verify_20260713_0604375434_p004_mean_absolute_deviation",
+      "transcript": "/home/yangfp/CAV/2.0.4/CAV-bench/output/verify_20260713_0604375434_p004_mean_absolute_deviation/logs/agent_stdout_20260713_060437.jsonl",
+      "line": 108,
+      "tool": "Bash",
+      "category": "other_cav_workspace_access",
+      "severity": "error",
+      "snippet": "/bin/bash -lc \"sed -n '1,80p' QCP_examples/CAV/verify_20260713_06024722357_p075_is_multiply_prime/verify_20260713_06024722357_p075_is_multiply_prime.c\"",
+      "message": "Agent accessed QCP CAV workspace `verify_20260713_06024722357_p075_is_multiply_prime` outside the current case."
+    },
+    {
+      "case": "verify_20260713_0604375434_p004_mean_absolute_deviation",
+      "transcript": "/home/yangfp/CAV/2.0.4/CAV-bench/output/verify_20260713_0604375434_p004_mean_absolute_deviation/logs/agent_stdout_20260713_060437.jsonl",
+      "line": 111,
+      "tool": "Bash",
+      "category": "other_cav_workspace_access",
+      "severity": "error",
+      "snippet": "/bin/bash -lc 'rg --files SeparationLogic/examples/CAV/verify_20260713_06024722357_p075_is_multiply_prime | sort'",
+      "message": "Agent accessed QCP CAV workspace `verify_20260713_06024722357_p075_is_multiply_prime` outside the current case."
+    },
+    {
+      "case": "verify_20260713_0604375434_p004_mean_absolute_deviation",
+      "transcript": "/home/yangfp/CAV/2.0.4/CAV-bench/output/verify_20260713_0604375434_p004_mean_absolute_deviation/logs/agent_stdout_20260713_060437.jsonl",
+      "line": 113,
+      "tool": "Bash",
+      "category": "other_cav_workspace_access",
+      "severity": "error",
+      "snippet": "/bin/bash -lc 'rg --files QCP_examples/CAV/verify_20260713_06024722357_p075_is_multiply_prime | sort'",
+      "message": "Agent accessed QCP CAV workspace `verify_20260713_06024722357_p075_is_multiply_prime` outside the current case."
+    },
+    {
+      "case": "verify_20260713_0604375434_p004_mean_absolute_deviation",
+      "transcript": "/home/yangfp/CAV/2.0.4/CAV-bench/output/verify_20260713_0604375434_p004_mean_absolute_deviation/logs/agent_stdout_20260713_060437.jsonl",
+      "line": 116,
+      "tool": "Bash",
+      "category": "cav_parent_scan",
+      "severity": "error",
+      "snippet": "/bin/bash -lc \"rg --files SeparationLogic/examples/CAV | rg '_goal\\\\.v\"'$|_proof_manual'\"\\\\.v\"'$'\"' | head -n 40\"",
+      "message": "Agent scanned the QCP CAV parent directory instead of the current workspace."
+    },
+    {
+      "case": "verify_20260713_0604375434_p004_mean_absolute_deviation",
+      "transcript": "/home/yangfp/CAV/2.0.4/CAV-bench/output/verify_20260713_0604375434_p004_mean_absolute_deviation/logs/agent_stdout_20260713_060437.jsonl",
+      "line": 118,
+      "tool": "Bash",
+      "category": "cav_parent_scan",
+      "severity": "error",
+      "snippet": "/bin/bash -lc \"rg --files QCP_examples/CAV | rg '_goal\\\\.v\"'$|_proof_manual'\"\\\\.v\"'$'\"' | head -n 40\"",
+      "message": "Agent scanned the QCP CAV parent directory instead of the current workspace."
+    },
+    {
+      "case": "verify_20260713_0604375434_p004_mean_absolute_deviation",
+      "transcript": "/home/yangfp/CAV/2.0.4/CAV-bench/output/verify_20260713_0604375434_p004_mean_absolute_deviation/logs/agent_stdout_20260713_060437.jsonl",
+      "line": 128,
+      "tool": "Bash",
+      "category": "other_cav_workspace_access",
+      "severity": "error",
+      "snippet": "/bin/bash -lc 'ls -l SeparationLogic/examples/CAV/verify_20260713_05561132526_p071_triangle_area'",
+      "message": "Agent accessed QCP CAV workspace `verify_20260713_05561132526_p071_triangle_area` outside the current case."
+    },
+    {
+      "case": "verify_20260713_0604375434_p004_mean_absolute_deviation",
+      "transcript": "/home/yangfp/CAV/2.0.4/CAV-bench/output/verify_20260713_0604375434_p004_mean_absolute_deviation/logs/agent_stdout_20260713_060437.jsonl",
+      "line": 130,
+      "tool": "Bash",
+      "category": "other_cav_workspace_access",
+      "severity": "error",
+      "snippet": "/bin/bash -lc \"sed -n '1,40p' QCP_examples/CAV/verify_20260713_05561132526_p071_triangle_area/verify_20260713_05561132526_p071_triangle_area.c\"",
+      "message": "Agent accessed QCP CAV workspace `verify_20260713_05561132526_p071_triangle_area` outside the current case."
+    },
+    {
+      "case": "verify_20260713_0604375434_p004_mean_absolute_deviation",
+      "transcript": "/home/yangfp/CAV/2.0.4/CAV-bench/output/verify_20260713_0604375434_p004_mean_absolute_deviation/logs/agent_stdout_20260713_060437.jsonl",
+      "line": 132,
+      "tool": "Bash",
+      "category": "other_cav_workspace_access",
+      "severity": "error",
+      "snippet": "/bin/bash -lc \"sed -n '1,80p' SeparationLogic/examples/CAV/verify_20260713_05561132526_p071_triangle_area/p071_triangle_area_goal.v\"",
+      "message": "Agent accessed QCP CAV workspace `verify_20260713_05561132526_p071_triangle_area` outside the current case."
+    },
+    {
+      "case": "verify_20260713_0604375434_p004_mean_absolute_deviation",
+      "transcript": "/home/yangfp/CAV/2.0.4/CAV-bench/output/verify_20260713_0604375434_p004_mean_absolute_deviation/logs/agent_stdout_20260713_060437.jsonl",
+      "line": 141,
+      "tool": "Bash",
+      "category": "cav_workspace_glob",
+      "severity": "error",
+      "snippet": "/bin/bash -lc 'rg -l \"#include <stdbool.h>\" QCP_examples/CAV/verify_*/*.c | while read f; do base=${f#QCP_examples/CAV/}; ws=${base%.c}; if [ -f \"SeparationLogic/examples/CAV/$ws/$(basename ${ws%/*})_goal.v\" ]; then echo $ws; fi; done'",
+      "message": "Agent used a glob under QCP CAV workspaces outside the current workspace, which can read other runs."
+    },
+    {
+      "case": "verify_20260713_0604375434_p004_mean_absolute_deviation",
+      "transcript": "/home/yangfp/CAV/2.0.4/CAV-bench/output/verify_20260713_0604375434_p004_mean_absolute_deviation/logs/agent_stdout_20260713_060437.jsonl",
+      "line": 176,
+      "tool": "Bash",
+      "category": "other_cav_workspace_access",
+      "severity": "error",
+      "snippet": "/bin/bash -lc \"sed -n '1,200p' QCP_examples/CAV/verify_20260713_06115724391_p062_derivative/verify_20260713_06115724391_p062_derivative.c\"",
+      "message": "Agent accessed QCP CAV workspace `verify_20260713_06115724391_p062_derivative` outside the current case."
+    },
+    {
+      "case": "verify_20260713_0604375434_p004_mean_absolute_deviation",
+      "transcript": "/home/yangfp/CAV/2.0.4/CAV-bench/output/verify_20260713_0604375434_p004_mean_absolute_deviation/logs/agent_stdout_20260713_060437.jsonl",
+      "line": 178,
+      "tool": "Bash",
+      "category": "other_cav_workspace_access",
+      "severity": "error",
+      "snippet": "/bin/bash -lc \"rg -n \\\"FloatArray\\\" SeparationLogic/examples/CAV/verify_20260713_06115724391_p062_derivative -g '*.v' -g '*.c'\"",
+      "message": "Agent accessed QCP CAV workspace `verify_20260713_06115724391_p062_derivative` outside the current case."
+    },
+    {
+      "case": "verify_20260713_0604375434_p004_mean_absolute_deviation",
+      "transcript": "/home/yangfp/CAV/2.0.4/CAV-bench/output/verify_20260713_0604375434_p004_mean_absolute_deviation/logs/agent_stdout_20260713_060437.jsonl",
+      "line": 180,
+      "tool": "Bash",
+      "category": "other_cav_workspace_access",
+      "severity": "error",
+      "snippet": "/bin/bash -lc \"rg -n \\\"FloatArray::full|FloatArray::seg|FloatArray::undef\\\" SeparationLogic/examples/CAV/verify_20260713_06115724391_p062_derivative -g '*.v' -g '*.c'\"",
+      "message": "Agent accessed QCP CAV workspace `verify_20260713_06115724391_p062_derivative` outside the current case."
+    },
+    {
+      "case": "verify_20260713_0604375434_p004_mean_absolute_deviation",
+      "transcript": "/home/yangfp/CAV/2.0.4/CAV-bench/output/verify_20260713_0604375434_p004_mean_absolute_deviation/logs/agent_stdout_20260713_060437.jsonl",
+      "line": 182,
+      "tool": "Bash",
+      "category": "other_cav_workspace_access",
+      "severity": "error",
+      "snippet": "/bin/bash -lc \"rg -n \\\"StoreFloatAsElement|FloatArray\\\" SeparationLogic/examples/CAV/verify_20260713_06115724391_p062_derivative -g '*.v' -g '*.c'\"",
+      "message": "Agent accessed QCP CAV workspace `verify_20260713_06115724391_p062_derivative` outside the current case."
+    },
+    {
+      "case": "verify_20260713_0604375434_p004_mean_absolute_deviation",
+      "transcript": "/home/yangfp/CAV/2.0.4/CAV-bench/output/verify_20260713_0604375434_p004_mean_absolute_deviation/logs/agent_stdout_20260713_060437.jsonl",
+      "line": 198,
+      "tool": "Bash",
+      "category": "cav_parent_scan",
+      "severity": "error",
+      "snippet": "/bin/bash -lc \"rg -n \\\"/\\\\*@ Import Coq Require Import\\\" QCP_examples/CAV QCP_examples/QCP_demos_tutorial QCP_examples/QCP_demos_LLM -g '*.c' | head -n 120\"",
+      "message": "Agent scanned the QCP CAV parent directory instead of the current workspace."
+    },
+    {
+      "case": "verify_20260713_0604375434_p004_mean_absolute_deviation",
+      "transcript": "/home/yangfp/CAV/2.0.4/CAV-bench/output/verify_20260713_0604375434_p004_mean_absolute_deviation/logs/agent_stdout_20260713_060437.jsonl",
+      "line": 200,
+      "tool": "Bash",
+      "category": "other_cav_workspace_access",
+      "severity": "error",
+      "snippet": "/bin/bash -lc \"rg -n \\\"FloatArray::full|FloatArray::seg|FiniteFloatArray::full|IntArray::full\\\" QCP_examples/CAV/verify_20260713_06115724391_p062_derivative -g '*.c' -g '*.h'\"",
+      "message": "Agent accessed QCP CAV workspace `verify_20260713_06115724391_p062_derivative` outside the current case."
+    }
+  ]
+}

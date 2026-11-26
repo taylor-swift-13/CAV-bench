@@ -1,0 +1,5 @@
+The proof stage is not complete.
+
+I ran the required single `symexec` pass successfully and generated the case files. I then patched [p151_double_the_difference_proof_manual.v](/home/yangfp/CAV/2.0.4/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/proof_20260717_09212310442_p151_double_the_difference/p151_double_the_difference_proof_manual.v), and the runner-provided compile chain reaches that file cleanly after `deps`, `goal`, and `proof_auto`.
+
+The remaining blocker is still inside the manual proof, not in the staged C or spec. Current failing compile point is in [p151_double_the_difference_proof_manual.v](/home/yangfp/CAV/2.0.4/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/proof_20260717_09212310442_p151_double_the_difference/p151_double_the_difference_proof_manual.v) at line 80: the proof needs a bridge between the generated `% 2` hypothesis form and the `Zmod_odd` lemma’s `mod 2` form. I did not run the final `goal_check` or write `logs/issues.md` / `logs/metrics.md` because the manual proof does not compile yet.

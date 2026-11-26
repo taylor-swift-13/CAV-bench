@@ -1,0 +1,11 @@
+{
+  "status": "eval_gate_failed",
+  "name": "p114_minSubArraySum",
+  "workspaces": [
+    "/home/yangfp/CAV/C/CAV/pipeline_results/codex/gpt-5.4/medium/contract_20260610_032825c_p114_minSubArraySum",
+    "/home/yangfp/CAV/C/CAV/pipeline_results/codex/gpt-5.4/medium/eval_20260610_032825e_p114_minSubArraySum"
+  ],
+  "generated_input": "/home/yangfp/CAV/C/CAV/mid/humaneval/p114_minSubArraySum.c",
+  "generated_input_dir": "/home/yangfp/CAV/C/CAV/mid/humaneval",
+  "generated_input_cleanup": "deleted /home/yangfp/CAV/C/CAV/mid/humaneval/p114_minSubArraySum.c, /home/yangfp/CAV/C/CAV/mid/humaneval/p114_minSubArraySum.v"
+}

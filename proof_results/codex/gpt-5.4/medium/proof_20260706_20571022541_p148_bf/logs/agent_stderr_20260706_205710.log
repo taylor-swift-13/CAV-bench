@@ -1,0 +1,1 @@
+2026-07-06T13:03:16.605348Z ERROR codex_models_manager::manager: failed to refresh available models: stream disconnected before completion: error sending request for url (https://chatgpt.com/backend-api/codex/models?client_version=0.142.5)

@@ -1,0 +1,21 @@
+The verification is complete. Here's a summary of what was accomplished:
+
+## Summary
+
+**Case**: `p132_is_nested` — a bracket nesting checker that uses a state machine to detect if a string of `[` (91) and `]` (93) contains a `[[]]` pattern.
+
+### Annotation
+- Added a loop invariant `Inv Assert` with the core logical property: `state == subseq_state_prefix(i, l)`, which connects the C state machine variable to the Rocq `subseq_state_prefix` function that folds `subseq_step` over the prefix of the input list.
+- Also included range constraints (`0 <= i <= n`, `0 <= state <= 4`), memory resource (`CharArray::full`), length bindings (`n == len`, `Zlength(l) == len`), and the no-embedded-nulls fact (`forall k, Znth(k,l,0) <> 0`).
+
+### Proof (proof_manual.v)
+- **7 helper lemmas** proved: `subseq_state_list_app`, `subseq_state_list_single`, `firstn_S_decompose`, `nth_app_left_local`, `subseq_state_prefix_step` (key step lemma connecting `subseq_state_prefix(i+1,l)` to `subseq_step(subseq_state_prefix(i,l), Znth(i,l,0))`), `subseq_state_prefix_full`, and `Znth_app_tail_eq`.
+- **12 manual VCs** all discharged with real proofs (no `Admitted`, no `Axiom`):
+  - 1 loop entry VC
+  - 9 loop step VCs (one per state-machine path)
+  - 2 return VCs (return 1 when state=4, return 0 otherwise)
+
+### Final-check
+All 6 compilation steps passed: `string_bridge.v` → `p132_is_nested.v` → `goal.v` → `proof_auto.v` → `proof_manual.v` → `goal_check.v`.
+
+Final Result: Success

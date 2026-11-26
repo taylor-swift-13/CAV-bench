@@ -1,0 +1,18 @@
+Final Result: Success
+
+Completed proof stage for `p013_greatest_common_divisor`.
+
+Updated:
+- `SeparationLogic/examples/CAV/proof_20260706_0154352161_p013_greatest_common_divisor/p013_greatest_common_divisor_proof_manual.v`
+- `.../logs/issues.md`
+- `.../logs/metrics.md`
+
+Verified:
+- Symexec ran exactly once and succeeded.
+- Did not edit annotated C, contracts, annotations, generated goal/auto/check files, or deps source.
+- Final Coq compile sequence passed: deps, goal, proof_auto, proof_manual, goal_check.
+- Source integrity check passed.
+- Manual proof has no `Admitted.` / extra `Axiom`.
+- Forbidden lemma scan clean.
+
+Note: `logs/.tmp` has sandbox-owned busy mount entries that could not be removed from inside the environment; `.aux` files were removed.

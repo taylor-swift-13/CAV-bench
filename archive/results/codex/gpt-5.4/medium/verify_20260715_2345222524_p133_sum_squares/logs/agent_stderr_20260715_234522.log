@@ -1,0 +1,4 @@
+2026-07-15T15:54:30.975574Z ERROR codex_models_manager::manager: failed to refresh available models: timeout waiting for child process to exit
+2026-07-15T15:59:26.099035Z ERROR codex_core::tools::router: error=apply_patch verification failed: Failed to find expected lines in /home/yangfp/CAV/2.0.4/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260715_2345222524_p133_sum_squares/p133_sum_squares_proof_manual.v:
+  unfold problem_133_pre_z in PreH7.
+  destruct PreH7 as [_ Hpre0].

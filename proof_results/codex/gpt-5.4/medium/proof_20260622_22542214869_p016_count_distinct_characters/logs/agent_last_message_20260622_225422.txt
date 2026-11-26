@@ -1,0 +1,5 @@
+I did not complete the proof stage.
+
+What’s done: I read the required skills/docs, ran `symexec` exactly once, generated the case `.v` files, compiled the deps/`goal`/`proof_auto` chain, and started replacing `Admitted` blocks in [p016_count_distinct_characters_proof_manual.v](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/proof_20260622_22542214869_p016_count_distinct_characters/p016_count_distinct_characters_proof_manual.v). The early outer-loop setup witnesses are partially proved.
+
+What’s not done: the manual proof still fails to compile, so I did not run the final-check sequence to completion and I cannot report `Final Result: Success`. The current failure is in the inner-loop transition proof around `proof_of_p016_count_distinct_characters_entail_wit_3_1`, where the `lower_seen_state` step proof still needs cleanup and then the remaining `3_*`, `4_*`, and `return_wit_1` obligations still need real proofs.

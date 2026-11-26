@@ -1,0 +1,32 @@
+acquired QCP mirror lock: /home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/_cav_locks/verify_20260609_0118166976_p015_string_sequence
+
+staged annotated C: /home/yangfp/CAV/C/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260609_0118166976_p015_string_sequence/verify_20260609_0118166976_p015_string_sequence.c <- /home/yangfp/CAV/C/CAV/annotated/verify_20260609_0118166976_p015_string_sequence.c
+
+staged input header: /home/yangfp/CAV/C/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260609_0118166976_p015_string_sequence/char_array_def.h <- /home/yangfp/CAV/C/CAV/input/humaneval/char_array_def.h
+
+staged input header: /home/yangfp/CAV/C/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260609_0118166976_p015_string_sequence/int_array_def.h <- /home/yangfp/CAV/C/CAV/input/humaneval/int_array_def.h
+
+staged input header: /home/yangfp/CAV/C/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260609_0118166976_p015_string_sequence/long_array_def.h <- /home/yangfp/CAV/C/CAV/input/humaneval/long_array_def.h
+
+staged input header: /home/yangfp/CAV/C/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260609_0118166976_p015_string_sequence/verification_list.h <- /home/yangfp/CAV/C/CAV/input/humaneval/verification_list.h
+
+staged input header: /home/yangfp/CAV/C/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260609_0118166976_p015_string_sequence/verification_stdlib.h <- /home/yangfp/CAV/C/CAV/input/humaneval/verification_stdlib.h
+
+staged read-only bare spec dep: /home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260609_0118166976_p015_string_sequence/deps/string_bridge.v <- /home/yangfp/CAV/C/CAV/input/humaneval/string_bridge.v
+
+staged read-only bare spec dep: /home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260609_0118166976_p015_string_sequence/deps/base_conversion_lib.v <- /home/yangfp/CAV/C/CAV/input/humaneval/base_conversion_lib.v
+
+staged read-only bare spec dep: /home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260609_0118166976_p015_string_sequence/deps/p015_string_sequence.v <- /home/yangfp/CAV/C/CAV/input/humaneval/p015_string_sequence.v
+
+staged proof_manual: /home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260609_0118166976_p015_string_sequence/p015_string_sequence_proof_manual.v <- /home/yangfp/CAV/C/CAV/output/verify_20260609_0118166976_p015_string_sequence/coq/generated/p015_string_sequence_proof_manual.v
+
+$ /home/yangfp/CAV/C/CAV/QualifiedCProgramming/linux-binary/symexec --goal-file=SeparationLogic/examples/CAV/verify_20260609_0118166976_p015_string_sequence/p015_string_sequence_goal.v --proof-auto-file=SeparationLogic/examples/CAV/verify_20260609_0118166976_p015_string_sequence/p015_string_sequence_proof_auto.v --proof-manual-file=SeparationLogic/examples/CAV/verify_20260609_0118166976_p015_string_sequence/p015_string_sequence_proof_manual.v --coq-logic-path=SimpleC.EE.CAV.verify_20260609_0118166976_p015_string_sequence -slp QCP_examples/QCP_demos_LLM/ SimpleC.EE.QCP_demos_LLM --input-file=QCP_examples/CAV/verify_20260609_0118166976_p015_string_sequence/verify_20260609_0118166976_p015_string_sequence.c --no-exec-info
+rc=1
+Start to symbolic execution on program : QCP_examples/CAV/verify_20260609_0118166976_p015_string_sequence/verify_20260609_0118166976_p015_string_sequence.c
+Start to parse strategies file char_array
+File Path: /home/yangfp/CAV/C/CAV/QualifiedCProgramming/QCP_examples/QCP_demos_LLM/char_array.strategies
+Finish parsing strategies file char_array
+Start to parse function declaration of function malloc_char_array
+Symbolic Execution into function p015_string_sequence
+[1;31mfatal error: [0mcannot find the program variable j(363) in assertion, please check the @pre or related which implies in QCP_examples/CAV/verify_20260609_0118166976_p015_string_sequence/verify_20260609_0118166976_p015_string_sequence.c:95:12
+

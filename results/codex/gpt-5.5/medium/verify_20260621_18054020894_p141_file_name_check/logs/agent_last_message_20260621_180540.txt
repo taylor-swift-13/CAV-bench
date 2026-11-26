@@ -1,0 +1,15 @@
+Final Result: Success
+
+Completed the case in the active QCP mirror.
+
+Updated:
+- `QCP_examples/CAV/verify_20260621_18054020894_p141_file_name_check/verify_20260621_18054020894_p141_file_name_check.c`
+- `SeparationLogic/examples/CAV/verify_20260621_18054020894_p141_file_name_check/p141_file_name_check_proof_manual.v`
+- `SeparationLogic/examples/CAV/verify_20260621_18054020894_p141_file_name_check/logs/issues.md`
+- `SeparationLogic/examples/CAV/verify_20260621_18054020894_p141_file_name_check/logs/metrics.md`
+
+Verification completed:
+- Official symexec reached end of `p141_file_name_check`.
+- Exact dependency-ordered QCP `coqc` sequence passed through `p141_file_name_check_goal_check.v`.
+- Manual proof has no `Admitted`, no `Axiom`, and only witness lemmas.
+- Current-case Coq byproducts were cleaned. Only busy sandbox mount entries remain under `logs/.tmp` while tools are active.

@@ -1,0 +1,5 @@
+`p048_is_palindrome_proof_manual.v` is proved and the local final-check compile sequence passed through `p048_is_palindrome_goal_check.v`. I only edited [p048_is_palindrome_proof_manual.v](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/proof_20260623_22193030173_p048_is_palindrome/p048_is_palindrome_proof_manual.v) and wrote [issues.md](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/proof_20260623_22193030173_p048_is_palindrome/logs/issues.md) plus [metrics.md](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/proof_20260623_22193030173_p048_is_palindrome/logs/metrics.md). Symexec was run exactly once and not rerun, since the annotation did not change.
+
+One environment-specific note: the runner-style `coqc` commands hit a local bare-import collision on `string_bridge.vo` from another workspace, so I used an equivalent narrowed loadpath for the final compilation loop and recorded that in `logs/issues.md`. I also removed the current case `.aux` files; only sandbox-created hidden mountpoints under `logs/.tmp` remained busy and were logged as such.
+
+Final Result: Success

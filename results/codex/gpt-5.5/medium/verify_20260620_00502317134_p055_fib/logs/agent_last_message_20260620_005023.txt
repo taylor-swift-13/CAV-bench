@@ -1,0 +1,7 @@
+Completed the QCP case for `p055_fib`.
+
+Changed the active annotated C loop invariant and added the required manual VC proofs in `p055_fib_proof_manual.v`. Final symexec succeeded, and the dependency-ordered Coq sequence passed through `p055_fib_goal_check.v`. Manual proof audit is clean: no `Admitted` or top-level `Axiom`.
+
+Wrote `logs/issues.md` and `logs/metrics.md`. Active Coq `.tmp` and `.aux` artifacts were cleaned; only runner/session-owned busy mount directories remain under `logs/.tmp`.
+
+Final Result: Success

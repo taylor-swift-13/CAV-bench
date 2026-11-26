@@ -1,0 +1,99 @@
+2026-06-27T07:50:51.983775Z ERROR codex_core::tools::router: error=apply_patch verification failed: Failed to find expected lines in /home/yangfp/CAV/DLC/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260627_15482621856_p029_filter_by_prefix/verify_20260627_15482621856_p029_filter_by_prefix.c:
+{
+    int plen = (int)strlen(prefix);
+    StrArray *out = malloc_str_array_struct();
+    out->size = 0;
+    out->data = malloc_char_ptr_array(strings_size);
+    char **data = out->data;
+    int output_size = 0;
+    int cmp = 0;
+    char *cur = 0;
+    
+    for (int i=0;i<strings_size;i++) {
+        
+        cur = strings[i];
+        
+        cmp = strncmp(cur, prefix, plen);
+        if (cmp == 0) {
+            
+            data[output_size] = cur;
+            output_size = output_size + 1;
+            
+        } else {
+            
+            
+        }
+    }
+    out->size = output_size;
+    out->size = output_size;
+    return out;
+}
+2026-06-27T08:02:00.716220Z ERROR codex_core::tools::router: error=apply_patch verification failed: Failed to find expected lines in /home/yangfp/CAV/DLC/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260627_15482621856_p029_filter_by_prefix/p029_filter_by_prefix_proof_manual.v:
+Local Open Scope string_scope.
+Local Open Scope list.
+Import naive_C_Rules.
+Require Import SimpleC.StdLib.string_lib.
+Require Import p029_filter_by_prefix.
+Local Open Scope sac.
+
+Lemma proof_of_filter_by_prefix_entail_wit_1 : filter_by_prefix_entail_wit_1.
+Proof.
+  right.
+  intros.
+  pre_process.
+  split_pure_spatial.
+  - cancel (PtrArray.undef_full retval_3 strings_size_pre).
+  - split_pures.
+    + dump_pre_spatial.
+      apply filter_prefix_state_29_initial.
+    + dump_pre_spatial.
+      rewrite PreH3.
+      unfold string_length.
+      apply Zlength_nonneg.
+Qed.
+
+Lemma proof_of_filter_by_prefix_entail_wit_2 : filter_by_prefix_entail_wit_2.
+Proof.
+  left.
+  intros.
+  pre_process.
+  Exists (@nil Z).
+  Exists (@nil (list Z)).
+  split_pure_spatial.
+  - rewrite PtrArray.seg_empty.
+    cancel.
+  - split_pures.
+    + dump_pre_spatial. lia.
+    + dump_pre_spatial. exact PreH1.
+    + dump_pre_spatial. exact PreH2.
+    + dump_pre_spatial. exact PreH3.
+    + dump_pre_spatial. exact PreH4.
+    + dump_pre_spatial. exact PreH5.
+    + dump_pre_spatial. exact PreH9.
+    + dump_pre_spatial. exact PreH10.
+    + dump_pre_spatial. exact PreH11.
+    + dump_pre_spatial. exact PreH12.
+    + dump_pre_spatial. apply filter_prefix_state_29_initial.
+Qed.
+
+Lemma proof_of_filter_by_prefix_entail_wit_3 : filter_by_prefix_entail_wit_3.
+Proof. pre_process. Qed.
+
+Lemma proof_of_filter_by_prefix_entail_wit_6 : filter_by_prefix_entail_wit_6.
+Proof. pre_process. Qed.
+
+Lemma proof_of_filter_by_prefix_entail_wit_7 : filter_by_prefix_entail_wit_7.
+Proof. pre_process. Qed.
+
+Lemma proof_of_filter_by_prefix_entail_wit_8 : filter_by_prefix_entail_wit_8.
+Proof. pre_process. Qed.
+
+Lemma proof_of_filter_by_prefix_entail_wit_9 : filter_by_prefix_entail_wit_9.
+Proof. pre_process. Qed.
+
+Lemma proof_of_filter_by_prefix_entail_wit_11 : filter_by_prefix_entail_wit_11.
+Proof. pre_process. Qed.
+Qed.
+
+Lemma proof_of_filter_by_prefix_return_wit_1 : filter_by_prefix_return_wit_1.
+Proof. pre_process. Qed.

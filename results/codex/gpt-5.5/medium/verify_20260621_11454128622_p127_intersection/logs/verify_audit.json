@@ -1,0 +1,34 @@
+{
+  "ok": true,
+  "workspace": "/home/yangfp/CAV/C/CAV/output/verify_20260621_11454128622_p127_intersection",
+  "case": "p127_intersection",
+  "inputs": {
+    "input_c": "/home/yangfp/CAV/C/CAV/input/humaneval/p127_intersection.c",
+    "input_v": "/home/yangfp/CAV/C/CAV/input/humaneval/p127_intersection.v",
+    "annotated_c": "/home/yangfp/CAV/C/CAV/annotated/verify_20260621_11454128622_p127_intersection.c"
+  },
+  "summary": {
+    "findings": 1,
+    "errors": 0,
+    "warnings": 1,
+    "groups": {
+      "import_review": 1
+    },
+    "categories": {
+      "forbidden_import": 1
+    },
+    "ok": true
+  },
+  "findings": [
+    {
+      "case": "p127_intersection",
+      "group": "import_review",
+      "category": "forbidden_import",
+      "severity": "warning",
+      "file": "/home/yangfp/CAV/C/CAV/output/verify_20260621_11454128622_p127_intersection/coq/generated/p127_intersection_proof_manual.v",
+      "line": 20,
+      "snippet": "Require Import p127_intersection.",
+      "message": "Import `p127_intersection` is outside the known QCP/Coq library set; confirm it is not used to smuggle in an assumption."
+    }
+  ]
+}

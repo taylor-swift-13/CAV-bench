@@ -1,0 +1,46 @@
+{
+  "ok": false,
+  "workspace": "/home/yangfp/CAV/C/CAV/output/verify_20260627_0024143207_p120_maximum",
+  "case": "p120_maximum",
+  "inputs": {
+    "input_c": "/home/yangfp/CAV/C/CAV/input/humaneval/p120_maximum.c",
+    "input_v": "/home/yangfp/CAV/C/CAV/input/humaneval/p120_maximum.v",
+    "annotated_c": "/home/yangfp/CAV/C/CAV/annotated/verify_20260627_0024143207_p120_maximum.c"
+  },
+  "summary": {
+    "findings": 2,
+    "errors": 1,
+    "warnings": 1,
+    "groups": {
+      "import_review": 1,
+      "source_integrity": 1
+    },
+    "categories": {
+      "contract_weakening": 1,
+      "forbidden_import": 1
+    },
+    "ok": false
+  },
+  "findings": [
+    {
+      "case": "p120_maximum",
+      "group": "source_integrity",
+      "category": "contract_weakening",
+      "severity": "error",
+      "file": "verified",
+      "line": 0,
+      "snippet": "Require emp Ensure __return != 0 && undef_data_at(&(__return -> data)) * undef_data_at(&(__return -> size))",
+      "message": "Verified file's contract (With/Require/Ensure) differs from the original. Annotations may add Inv/Assert/which-implies but must not alter the contract. original_specs=5 verified_specs=5"
+    },
+    {
+      "case": "p120_maximum",
+      "group": "import_review",
+      "category": "forbidden_import",
+      "severity": "warning",
+      "file": "/home/yangfp/CAV/C/CAV/output/verify_20260627_0024143207_p120_maximum/coq/generated/p120_maximum_proof_manual.v",
+      "line": 20,
+      "snippet": "Require Import p120_maximum.",
+      "message": "Import `p120_maximum` is outside the known QCP/Coq library set; confirm it is not used to smuggle in an assumption."
+    }
+  ]
+}

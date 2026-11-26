@@ -1,0 +1,34 @@
+# Verify Metrics
+
+- Stage: `verify`
+- Status: `Fail`
+- Attempts: `1`
+- Last agent exit code: `1`
+- Start time: `2026-08-04 08:52:15 +0800`
+- End time: `2026-08-04 09:28:05 +0800`
+- Wall-clock time (seconds): `2149.93`
+- Agent: `claude`
+- Model: `deepseek-v4-pro`
+- Reasoning effort: `api`
+- Input C: `/home/yangfp/CAV/main/CAV-bench/input/humaneval/p119_match_parens.c`
+- Input V: `/home/yangfp/CAV/main/CAV-bench/input/humaneval/p119_match_parens.v`
+- Annotated C snapshot: `/home/yangfp/CAV/main/CAV-bench/results/claude/deepseek-v4-pro/api/verify_20260804_08521519589_p119_match_parens/annotated/verify_20260804_08521519589_p119_match_parens.c`
+- Annotated C global cleanup: `deleted /home/yangfp/CAV/main/CAV-bench/annotated/verify_20260804_08521519589_p119_match_parens.c`
+- Prompt file: `/home/yangfp/CAV/main/CAV-bench/results/claude/deepseek-v4-pro/api/verify_20260804_08521519589_p119_match_parens/logs/agent_prompt_20260804_085215.txt`
+- Agent stdout: `/home/yangfp/CAV/main/CAV-bench/results/claude/deepseek-v4-pro/api/verify_20260804_08521519589_p119_match_parens/logs/agent_stdout_20260804_085215.jsonl`
+- Agent stdout timeline: `/home/yangfp/CAV/main/CAV-bench/results/claude/deepseek-v4-pro/api/verify_20260804_08521519589_p119_match_parens/logs/agent_stdout_20260804_085215.jsonl.timeline.tsv`
+- Agent stderr: `/home/yangfp/CAV/main/CAV-bench/results/claude/deepseek-v4-pro/api/verify_20260804_08521519589_p119_match_parens/logs/agent_stderr_20260804_085215.log`
+- Agent last message: `/home/yangfp/CAV/main/CAV-bench/results/claude/deepseek-v4-pro/api/verify_20260804_08521519589_p119_match_parens/logs/agent_last_message_20260804_085215.txt`
+- Agent CLI input_tokens: `16864298`
+- Agent CLI output_tokens: `95213`
+- Agent CLI total_tokens: `16959511`
+- Agent CLI uncached_input_tokens: `2286634`
+- Agent CLI cache_creation_input_tokens: `0`
+- Agent CLI cache_read_input_tokens: `14577664`
+- Agent CLI claude_stream_input_tokens: `274737`
+- Agent CLI claude_stream_output_tokens: `18`
+- Agent CLI claude_stream_cache_creation_input_tokens: `0`
+- Agent CLI claude_stream_cache_read_input_tokens: `550560`
+- Agent CLI claude_stream_assistant_events: `297`
+- Experience updates: none
+Final Result: Fail

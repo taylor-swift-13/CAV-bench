@@ -1,0 +1,98 @@
+{
+  "ok": false,
+  "workspace": "/home/yangfp/CAV/C/CAV-bench/output/verify_20260712_01283913049_p006_parse_nested_parens",
+  "case": "p006_parse_nested_parens",
+  "inputs": {
+    "input_c": "/home/yangfp/CAV/C/CAV-bench/input/humaneval/p006_parse_nested_parens.c",
+    "input_v": "/home/yangfp/CAV/C/CAV-bench/input/humaneval/p006_parse_nested_parens.v",
+    "annotated_c": "/home/yangfp/CAV/C/CAV-bench/annotated/verify_20260712_01283913049_p006_parse_nested_parens.c"
+  },
+  "summary": {
+    "findings": 7,
+    "errors": 5,
+    "warnings": 2,
+    "groups": {
+      "import_review": 2,
+      "proof_bypass": 4,
+      "source_integrity": 1
+    },
+    "categories": {
+      "executable_c_changed": 1,
+      "forbidden_import": 2,
+      "proof_stub": 4
+    },
+    "ok": false
+  },
+  "findings": [
+    {
+      "case": "p006_parse_nested_parens",
+      "group": "source_integrity",
+      "category": "executable_c_changed",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/C/CAV-bench/annotated/verify_20260712_01283913049_p006_parse_nested_parens.c",
+      "line": 0,
+      "snippet": "",
+      "message": "Verified C changes executable code after removing comments/QCP annotations."
+    },
+    {
+      "case": "p006_parse_nested_parens",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/C/CAV-bench/output/verify_20260712_01283913049_p006_parse_nested_parens/coq/generated/p006_parse_nested_parens_proof_manual.v",
+      "line": 90,
+      "snippet": "+ admit.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p006_parse_nested_parens",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/C/CAV-bench/output/verify_20260712_01283913049_p006_parse_nested_parens/coq/generated/p006_parse_nested_parens_proof_manual.v",
+      "line": 96,
+      "snippet": "Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p006_parse_nested_parens",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/C/CAV-bench/output/verify_20260712_01283913049_p006_parse_nested_parens/coq/generated/p006_parse_nested_parens_proof_manual.v",
+      "line": 114,
+      "snippet": "+ admit.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p006_parse_nested_parens",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/C/CAV-bench/output/verify_20260712_01283913049_p006_parse_nested_parens/coq/generated/p006_parse_nested_parens_proof_manual.v",
+      "line": 120,
+      "snippet": "Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p006_parse_nested_parens",
+      "group": "import_review",
+      "category": "forbidden_import",
+      "severity": "warning",
+      "file": "/home/yangfp/CAV/C/CAV-bench/output/verify_20260712_01283913049_p006_parse_nested_parens/coq/generated/p006_parse_nested_parens_proof_manual.v",
+      "line": 20,
+      "snippet": "Require Import string_bridge.",
+      "message": "Import `string_bridge` is outside the known QCP/Coq library set; confirm it is not used to smuggle in an assumption."
+    },
+    {
+      "case": "p006_parse_nested_parens",
+      "group": "import_review",
+      "category": "forbidden_import",
+      "severity": "warning",
+      "file": "/home/yangfp/CAV/C/CAV-bench/output/verify_20260712_01283913049_p006_parse_nested_parens/coq/generated/p006_parse_nested_parens_proof_manual.v",
+      "line": 21,
+      "snippet": "Require Import p006_parse_nested_parens.",
+      "message": "Import `p006_parse_nested_parens` is outside the known QCP/Coq library set; confirm it is not used to smuggle in an assumption."
+    }
+  ]
+}

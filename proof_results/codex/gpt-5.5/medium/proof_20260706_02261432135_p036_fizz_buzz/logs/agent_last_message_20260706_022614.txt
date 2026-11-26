@@ -1,0 +1,14 @@
+Final Result: Fail
+
+Symexec ran exactly once and succeeded, generating the target Coq files. The proof stage then blocked before manual VC proving: `p036_fizz_buzz_goal.v` imports `coins_36`, but the active deps directory only contains `deps/p036_fizz_buzz.v`, so `coqc` fails with:
+
+```text
+Cannot find a physical path bound to logical path coins_36.
+```
+
+I did not edit the annotated C, deps, generated files, or `p036_fizz_buzz_proof_manual.v`. I recorded the blocker in:
+
+- [issues.md](/home/yangfp/CAV/DLC/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/proof_20260706_02261432135_p036_fizz_buzz/logs/issues.md)
+- [metrics.md](/home/yangfp/CAV/DLC/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/proof_20260706_02261432135_p036_fizz_buzz/logs/metrics.md)
+
+Temporary Coq build byproducts from the compile probe were cleaned up.

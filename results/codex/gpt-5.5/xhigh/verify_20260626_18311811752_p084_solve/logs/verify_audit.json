@@ -1,0 +1,34 @@
+{
+  "ok": true,
+  "workspace": "/home/yangfp/CAV/C/CAV/output/verify_20260626_18311811752_p084_solve",
+  "case": "p084_solve",
+  "inputs": {
+    "input_c": "/home/yangfp/CAV/C/CAV/input/humaneval/p084_solve.c",
+    "input_v": "/home/yangfp/CAV/C/CAV/input/humaneval/p084_solve.v",
+    "annotated_c": "/home/yangfp/CAV/C/CAV/annotated/verify_20260626_18311811752_p084_solve.c"
+  },
+  "summary": {
+    "findings": 1,
+    "errors": 0,
+    "warnings": 1,
+    "groups": {
+      "import_review": 1
+    },
+    "categories": {
+      "forbidden_import": 1
+    },
+    "ok": true
+  },
+  "findings": [
+    {
+      "case": "p084_solve",
+      "group": "import_review",
+      "category": "forbidden_import",
+      "severity": "warning",
+      "file": "/home/yangfp/CAV/C/CAV/output/verify_20260626_18311811752_p084_solve/coq/generated/p084_solve_proof_manual.v",
+      "line": 10,
+      "snippet": "Require Import Recdef.",
+      "message": "Import `Recdef` is outside the known QCP/Coq library set; confirm it is not used to smuggle in an assumption."
+    }
+  ]
+}

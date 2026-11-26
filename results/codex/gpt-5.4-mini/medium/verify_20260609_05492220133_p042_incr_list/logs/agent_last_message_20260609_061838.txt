@@ -1,0 +1,13 @@
+I’m blocked in `proof_of_p042_incr_list_entail_wit_2` on the spatial merge proof. The VC is down to the array-frame/cell-merge case, but the current Coq proof script is still not closing cleanly, so I can’t claim success yet.
+
+What I have done:
+- Added the loop invariant annotation to [`verify_20260609_05492220133_p042_incr_list.c`](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260609_05492220133_p042_incr_list/verify_20260609_05492220133_p042_incr_list.c).
+- Re-ran the required audit successfully once the generated files were refreshed.
+- Started replacing the `Admitted` manual proofs in [`p042_incr_list_proof_manual.v`](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260609_05492220133_p042_incr_list/p042_incr_list_proof_manual.v).
+
+Current status:
+- `proof_of_p042_incr_list_entail_wit_2` is still unresolved.
+- I’ve confirmed the remaining issue is not the loop invariant itself, but the manual separation-logic proof around the `IntArray.missing_i_merge_to_full` step.
+- I have not reached final-check yet.
+
+If you want, I can keep iterating on the proof script from this current state.

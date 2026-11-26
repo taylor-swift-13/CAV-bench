@@ -1,0 +1,7 @@
+Updated the case annotation and manual proof so the QCP pipeline completes in the active mirror.
+
+The main C change was adding a loop invariant and exit assertion that preserve the descent-count meaning, `descents_int_range`, length/pre-state bridges, and the array resource in [verify_20260616_00001723745_p109_move_one_ball.c](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260616_00001723745_p109_move_one_ball/verify_20260616_00001723745_p109_move_one_ball.c:1). I then proved the remaining missing witnesses in [p109_move_one_ball_proof_manual.v](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260616_00001723745_p109_move_one_ball/p109_move_one_ball_proof_manual.v:1).
+
+Verification status is complete: `symexec` reached end of file, the dependency-ordered `coqc` sequence passed through `goal_check`, and `bash SeparationLogic/examples/CAV/verify_20260616_00001723745_p109_move_one_ball/run_audit.sh` returned success. I also wrote the required summaries to [issues.md](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260616_00001723745_p109_move_one_ball/logs/issues.md:1) and [metrics.md](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260616_00001723745_p109_move_one_ball/logs/metrics.md:1).
+
+One cleanup limitation remains: `logs/.tmp/.agents` and `logs/.tmp/.codex` were reported as `Device or resource busy`, so they were left in place and recorded in the logs.

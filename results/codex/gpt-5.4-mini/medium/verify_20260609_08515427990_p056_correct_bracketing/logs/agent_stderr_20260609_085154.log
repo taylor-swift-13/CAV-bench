@@ -1,0 +1,9 @@
+2026-06-09T00:54:42.307009Z ERROR codex_core::tools::router: error=exec_command failed for `/bin/bash -lc 'bash SeparationLogic/examples/CAV/verify_20260609_08515427990_p056_correct_bracketing/run_audit.sh'`: CreateProcess { message: "Rejected(\"Failed to create unified exec process: No such file or directory (os error 2)\")" }
+2026-06-09T00:56:00.895964Z ERROR codex_core::tools::router: error=exec_command failed for `/bin/bash -lc "sed -n '1,120p' SeparationLogic/examples/CAV/verify_20260609_08515427990_p056_correct_bracketing/p056_correct_bracketing_goal_check.v"`: CreateProcess { message: "Rejected(\"Failed to create unified exec process: No such file or directory (os error 2)\")" }
+2026-06-09T00:56:00.896034Z ERROR codex_core::tools::router: error=exec_command failed for `/bin/bash -lc "sed -n '1,220p' SeparationLogic/examples/CAV/verify_20260609_08515427990_p056_correct_bracketing/p056_correct_bracketing_proof_manual.v"`: CreateProcess { message: "Rejected(\"Failed to create unified exec process: No such file or directory (os error 2)\")" }
+2026-06-09T01:03:07.139685Z ERROR codex_core::tools::router: error=write_stdin failed: stdin is closed for this session; rerun exec_command with tty=true to keep stdin open
+2026-06-09T01:08:23.747979Z ERROR codex_core::tools::router: error=apply_patch verification failed: Failed to find expected lines in /home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260609_08515427990_p056_correct_bracketing/p056_correct_bracketing_proof_manual.v:
+  }
+  - apply dump_spatial_left.
+    lia.
+Qed.

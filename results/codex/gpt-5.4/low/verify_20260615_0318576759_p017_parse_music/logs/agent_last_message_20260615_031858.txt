@@ -1,0 +1,9 @@
+未完成。
+
+我已经把 annotation 修到 `symexec` 通过，并把当前 case 推进到了 Coq `goal_check` 阶段。关键改动在 [verify_20260615_0318576759_p017_parse_music.c](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260615_0318576759_p017_parse_music/verify_20260615_0318576759_p017_parse_music.c)：
+`strlen` 调用补了 `where l = l, n = len`，主循环补了 prefix/state invariant，并额外加入了 pending-note 容量约束 `((state != 1 && state != 2 && state != 4) || out_size + 1 <= i)`。这让之前卡住的 `p017_parse_music_safety_wit_62` 变成 auto 可证。
+
+目前还卡在 [p017_parse_music_proof_manual.v](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260615_0318576759_p017_parse_music/p017_parse_music_proof_manual.v) 的后续 entailment witness 补证。我已经补通了 `proof_of_p017_parse_music_entail_wit_1`，但完整 audit 现在继续缺 `proof_of_p017_parse_music_entail_wit_2_1`。最新失败点在 [agent_audit.log](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260615_0318576759_p017_parse_music/logs/agent_audit.log) 末尾：
+`The field proof_of_p017_parse_music_entail_wit_2_1 is missing ...`
+
+我没有写 `issues.md` / `metrics.md`，因为 audit 还没到成功状态。

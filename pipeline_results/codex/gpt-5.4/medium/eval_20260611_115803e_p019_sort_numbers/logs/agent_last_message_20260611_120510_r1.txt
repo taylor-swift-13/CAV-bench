@@ -1,0 +1,8 @@
+已按指定边界完成 eval，只读取了 `../skills/eval/SKILL.md`、两份 QCP 文档，以及当前任务的 `../mid/humaneval/p019_sort_numbers.c` / `.v`。
+
+结论是 `Spec verdict: Correct`、`Judge verdict: Pass`、`Final Result: Success`。结果文件已写到：
+- [issues.md](../output/eval_20260611_115803e_p019_sort_numbers/logs/issues.md)
+- [metrics.md](../output/eval_20260611_115803e_p019_sort_numbers/logs/metrics.md)
+- [final_result.md](../output/eval_20260611_115803e_p019_sort_numbers/logs/final_result.md)
+
+核心判断依据是：companion `.v` 中的外部谓词都有 definition-only 的数学定义，且 `Ensure` 明确约束输出为“输入数字多重集的非降序重排并重新渲染”的字符串，而不是 Rocq 算法镜像。

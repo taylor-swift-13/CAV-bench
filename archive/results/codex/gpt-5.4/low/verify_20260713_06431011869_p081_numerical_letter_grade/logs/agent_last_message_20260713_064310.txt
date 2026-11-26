@@ -1,0 +1,9 @@
+未完成。
+
+当前进展是把这个 case 推进到了真正的 `grades[i]` 读前提，`malloc`/结构体返回/基础 parser 问题都已经拆开了；现在卡点是 QCP 需要一个合法的 `float*` 数组读权限规格，但在允许读取的官方示例、教程和 skill 文档范围内，没有找到可用的 `float` 数组谓词或 Coq 侧 low-level float store 记法。直接用纯前置、`store(..., float, ...)` 量化、或解引用量化都分别触发了 `Prop/Assertion` 混用、数组大小推断失败、或无法判定解引用类型。
+
+我已修改的 active files 在：
+[verify_20260713_06431011869_p081_numerical_letter_grade.c](/home/yangfp/CAV/2.0.4/CAV-bench/QualifiedCProgramming/QCP_examples/CAV/verify_20260713_06431011869_p081_numerical_letter_grade/verify_20260713_06431011869_p081_numerical_letter_grade.c)
+[p081_numerical_letter_grade_lib.v](/home/yangfp/CAV/2.0.4/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260713_06431011869_p081_numerical_letter_grade/p081_numerical_letter_grade_lib.v)
+
+如果你要我继续，我下一步会针对 `float` 内存模型做更激进的本地尝试；但基于当前允许读取范围，我还没有得到一个可证明且合规的入口。

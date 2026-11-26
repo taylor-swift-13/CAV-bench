@@ -1,0 +1,13 @@
+Final Result: Fail
+
+The case is blocked by a semantic mismatch in the generated VC, not by Coq syntax or imports:
+
+- `spec/95.v` says the empty dictionary must return `false`.
+- `p095_check_dict_case_goal.v` still requires `proof_of_check_dict_case_return_wit_1 : check_dict_case_return_wit_1`, whose conclusion demands `problem_95_spec_z rows 1`.
+- That witness is satisfiable with `rows = []`, `dict_size_pre = 0`, `k = 0`, `islower = 0`, `isupper = 0`, so it is not provable as stated.
+
+I recorded the blocker in:
+- [issues.md](/home/yangfp/CAV/DLC/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260626_20485832529_p095_check_dict_case/logs/issues.md)
+- [metrics.md](/home/yangfp/CAV/DLC/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260626_20485832529_p095_check_dict_case/logs/metrics.md)
+
+The generated `goal.v`, `proof_auto.v`, and `goal_check.v` do compile, but the manual witness set is not semantically consistent enough to finish cleanly.

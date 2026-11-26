@@ -1,0 +1,5 @@
+`p106_f_proof_manual.v` is proved and the full QCP compile chain passed: `deps/p106_f.v`, `p106_f_goal.v`, `p106_f_proof_auto.v`, `p106_f_proof_manual.v`, and `p106_f_goal_check.v`.
+
+I updated [p106_f_proof_manual.v](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/proof_20260625_0814456193_p106_f/p106_f_proof_manual.v), [issues.md](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/proof_20260625_0814456193_p106_f/logs/issues.md), and [metrics.md](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/proof_20260625_0814456193_p106_f/logs/metrics.md). `p106_f_proof_manual.v` has no `Admitted` or extra `Axiom`. `.aux` files were removed; the only remaining `.tmp` note is the live Codex sandbox mount stubs recorded in the logs while this session is active.
+
+Final Result: Success

@@ -1,0 +1,27 @@
+[codex-54-high] START p057_monotonic ts=20260713_06474015443
+[verify] workspace=/home/yangfp/CAV/2.0.4/CAV-bench/output/verify_20260713_06474015443_p057_monotonic
+[verify] input_c=/home/yangfp/CAV/2.0.4/CAV-bench/input/humaneval/p057_monotonic.c
+[verify] function_name=p057_monotonic
+[verify] input_v=/home/yangfp/CAV/2.0.4/CAV-bench/input/humaneval/p057_monotonic.v
+[verify] annotated_c=/home/yangfp/CAV/2.0.4/CAV-bench/annotated/verify_20260713_06474015443_p057_monotonic.c
+[verify] qcp_agent_c=/home/yangfp/CAV/2.0.4/CAV-bench/QualifiedCProgramming/QCP_examples/CAV/verify_20260713_06474015443_p057_monotonic/verify_20260713_06474015443_p057_monotonic.c
+[verify] agent=codex
+[verify] model=gpt-5.4
+[verify] reasoning_effort=high
+[verify] reasoning_effort_supported=False
+[verify] claude_effort_supported=False
+[verify] agent_exec_start attempt=1 round_timeout_seconds=5399 total_budget_seconds=5400
+[verify] codex_reasoning_effort_mode=config value=high
+[verify] deps_spec_integrity=passed
+[verify] agent_exec_completed attempt=1 exit_code=0
+[verify] annotated_collection=collected QCP annotated C: /home/yangfp/CAV/2.0.4/CAV-bench/annotated/verify_20260713_06474015443_p057_monotonic.c <- /home/yangfp/CAV/2.0.4/CAV-bench/QualifiedCProgramming/QCP_examples/CAV/verify_20260713_06474015443_p057_monotonic/verify_20260713_06474015443_p057_monotonic.c
+[verify] log_collection count=0
+[verify] artifact_collection count=4
+[verify] verify_incomplete attempt=1 final_result=missing_metrics:/home/yangfp/CAV/2.0.4/CAV-bench/output/verify_20260713_06474015443_p057_monotonic/logs/metrics.md detail=leakage_audit_success:/home/yangfp/CAV/2.0.4/CAV-bench/output/verify_20260713_06474015443_p057_monotonic/logs/leakage_audit.json;verify_audit_success:/home/yangfp/CAV/2.0.4/CAV-bench/output/verify_20260713_06474015443_p057_monotonic/logs/verify_audit.json;audit_check_coqc_failed:/home/yangfp/CAV/2.0.4/CAV-bench/output/verify_20260713_06474015443_p057_monotonic/logs/audit_check_coqc.log
+[verify] cleaned_compile_artifacts count=0
+[verify] stdout_jsonl=/home/yangfp/CAV/2.0.4/CAV-bench/output/verify_20260713_06474015443_p057_monotonic/logs/agent_stdout_20260713_064740.jsonl
+[verify] stdout_timeline=/home/yangfp/CAV/2.0.4/CAV-bench/output/verify_20260713_06474015443_p057_monotonic/logs/agent_stdout_20260713_064740.jsonl.timeline.tsv
+[verify] stderr_log=/home/yangfp/CAV/2.0.4/CAV-bench/output/verify_20260713_06474015443_p057_monotonic/logs/agent_stderr_20260713_064740.log
+[verify] last_message=/home/yangfp/CAV/2.0.4/CAV-bench/output/verify_20260713_06474015443_p057_monotonic/logs/agent_last_message_20260713_064740.txt
+/home/yangfp/CAV/2.0.4/CAV-bench/output/verify_20260713_06474015443_p057_monotonic
+[codex-54-high] RUN_DONE p057_monotonic rc=1 workspace=output/verify_20260713_06474015443_p057_monotonic

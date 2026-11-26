@@ -1,0 +1,5 @@
+Blocked by a staging-level `contract_program_mismatch_blocker`. The active source [verify_20260713_03494514474_p032_find_zero.c](/home/yangfp/CAV/2.0.4/CAV-bench/QualifiedCProgramming/QCP_examples/CAV/verify_20260713_03494514474_p032_find_zero/verify_20260713_03494514474_p032_find_zero.c:1) is only a 13-line `he_external_pow` stub and contains no `p032_find_zero`, while the mandated `symexec` command fails immediately on line 1 with `unexpected PT_LESS, expecting PT_STRINGLIT`. Because [run_audit.sh](/home/yangfp/CAV/2.0.4/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260713_03494514474_p032_find_zero/run_audit.sh:20) enforces executable-source integrity, replacing this stub or rewriting its `#include <...>` lines would violate acceptance rather than fix the case.
+
+I recorded the evidence in [issues.md](/home/yangfp/CAV/2.0.4/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260713_03494514474_p032_find_zero/logs/issues.md:1) and [metrics.md](/home/yangfp/CAV/2.0.4/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260713_03494514474_p032_find_zero/logs/metrics.md:1).
+
+Final Result: Fail

@@ -1,0 +1,21 @@
+The verification is complete. Here's a summary of what was accomplished:
+
+**Final Result: Success**
+
+All 28 manual VCs for `p064_vowels_count` are proven, and the full QCP final-check compilation sequence passes.
+
+**Key fixes applied to `proof_manual.v`:**
+- Removed duplicate proof section (old broken code with `s_pre` variable references vs. new `cancel_ca` pattern-matching approach)
+- Fixed `entail_wit_1` spatial part: used pattern-matching `lazymatch` to find `retval = len` equality and rewrite before `cancel`
+- Fixed `solve_preserve_vowel`/`solve_preserve_nonvowel`: swapped rewrite order (step lemma before `Hcv`), fixed `Znth_app_cons_zero` direction (`rewrite` instead of `apply`), added `rewrite Hstep` before `split_pure_spatial`, changed pure tactic to `first [assumption | lia | reflexivity]`
+- Rewrote all 4 `return_wit` proofs: added `Hceq` assertion, fixed `Hy2`/`Hz` assertions (`rewrite` instead of `apply`), added `is_y`/`Z.eqb` case analysis, fixed `Hl0` assertion order (`apply Zlength_nil_inv` before rewrite)
+
+**Compilation results** (all pass):
+- `deps/string_bridge.v` → `deps/p064_vowels_count.v` → `p064_vowels_count_goal.v` → `p064_vowels_count_proof_auto.v` → `p064_vowels_count_proof_manual.v` → `p064_vowels_count_goal_check.v`
+
+**Quality checks:**
+- No `Admitted` or `Axiom` declarations
+- No forbidden top-level `Definition`/`Fixpoint`/`Inductive`/`Notation`
+- Only `Lemma` (helpers + witness proofs) and `Ltac` definitions
+- All temporary files (`.vo`, `.glob`, `.aux`, `.vok`, `.vos`, `.tmp`) cleaned up
+- `logs/issues.md` and `logs/metrics.md` written with `Final Result: Success`

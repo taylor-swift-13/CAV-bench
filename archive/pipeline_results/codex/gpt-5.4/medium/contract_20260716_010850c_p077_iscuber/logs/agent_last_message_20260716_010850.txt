@@ -1,0 +1,14 @@
+两处输入与仓库现状不一致，继续编辑前需要你确认：
+
+1. 你指定的 6 个 `.agents/skills/annotation-filling/docs/...` 文件在当前仓库不存在。当前目录里可见的是：
+`annotation-guide.md`, `array-string-guide.md`, `pure-proposition-predicates.md`, `qcp-reference-guide.md` 等。
+2. 你给的输出路径 `../mid/humaneval/p077_iscuber.c` 和可选 `../mid/humaneval/p077_iscuber.v` 目前也不存在；当前 workspace `../output/contract_20260716_010850c_p077_iscuber/` 只有 `raw/`, `input/`, `logs/`。
+
+已按你的限制读取了：
+- `../skills/contract/SKILL.md`
+- `.agents/skills/annotation-checking/docs/spec-quality-checklist.md`
+- `../raw/humaneval/p077_iscuber.md`
+
+需要你二选一确认后我再继续：
+1. 允许我使用 `annotation-filling/docs/` 下现有的等价文档继续，并按你给的 `../mid/humaneval/...` 路径新建产物。
+2. 你提供那 6 个文档的正确相对路径，以及确认实际输出路径。

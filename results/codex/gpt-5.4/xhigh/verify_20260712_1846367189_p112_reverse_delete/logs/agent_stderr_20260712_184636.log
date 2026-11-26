@@ -1,0 +1,2 @@
+2026-07-12T10:57:29.738377Z ERROR codex_core::tools::router: error=write_stdin failed: stdin is closed for this session; rerun exec_command with tty=true to keep stdin open
+2026-07-12T12:05:12.902325Z ERROR codex_models_manager::manager: failed to refresh available models: timeout waiting for child process to exit

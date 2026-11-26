@@ -1,0 +1,12 @@
+Final Result: Success
+
+The active QCP mirror is ready for runner acceptance. I completed annotation, regenerated via symexec, discharged all 18 manual witness obligations, and ran the dependency-ordered final-check sequence through `p017_parse_music_goal_check.v` successfully.
+
+Changed:
+- `QCP_examples/CAV/verify_20260618_1503417007_p017_parse_music/verify_20260618_1503417007_p017_parse_music.c`
+- `SeparationLogic/examples/CAV/verify_20260618_1503417007_p017_parse_music/p017_parse_music_proof_manual.v`
+- `SeparationLogic/examples/CAV/verify_20260618_1503417007_p017_parse_music/deps/p017_parse_music.v`
+- `SeparationLogic/examples/CAV/verify_20260618_1503417007_p017_parse_music/logs/issues.md`
+- `SeparationLogic/examples/CAV/verify_20260618_1503417007_p017_parse_music/logs/metrics.md`
+
+Final scans found no `Admitted.` or `Axiom` in the manual proof or case spec/helper file. The only cleanup residue is `logs/.tmp` bind-mount scaffolding owned by the sandbox runtime; regular temporary files and active case `.aux` files were removed.

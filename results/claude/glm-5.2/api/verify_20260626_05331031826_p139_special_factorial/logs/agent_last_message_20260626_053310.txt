@@ -1,0 +1,26 @@
+The case is complete. Here's a summary of what was done:
+
+## Summary
+
+**Case**: `p139_special_factorial` — Brazilian factorial computation (product of factorials 1! × 2! × ... × n!)
+
+### Annotation
+Added a loop invariant expressing the key mathematical property: at loop head with counter `i`, `fact == factorial(i-1)` and `bfact == bfact_coq(i-1)`. On loop exit (`i = n+1`), `bfact = bfact_coq(n)`, satisfying the postcondition `problem_139_spec(n@pre, __return)`.
+
+### Proof (proof_manual.v)
+Discharged all 5 manual proof obligations with real proofs (no Admitted, no extra Axiom):
+
+1. **safety_wit_4** (int64 overflow for `fact * i`): Used `factorial_bound` lemma + `nia`
+2. **safety_wit_5** (int64 overflow for `bfact * (fact * i)`): Used `bfact_coq_bound` + `factorial_bound` + intermediate bound + `nia`
+3. **entail_wit_1** (loop init): Auto-solved by `pre_process`
+4. **entail_wit_2** (loop preservation): Used `factorial_step` and `bfact_coq_step` helper lemmas
+5. **return_wit_1** (postcondition): Derived `i = n+1` from exit condition, then `bfact = bfact_coq(n)`
+
+Helper lemmas proved: `factorial_step`, `bfact_coq_step`, `factorial_bound`, `bfact_coq_bound`
+
+### Final Check
+- All 5 Coq compilation steps passed (deps → goal → proof_auto → proof_manual → goal_check)
+- `run_audit.sh` reports SUCCESS
+- Source integrity verified (contract and executable C preserved)
+
+Final Result: Success

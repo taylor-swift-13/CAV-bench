@@ -1,0 +1,7 @@
+Updated [p071_triangle_area_proof_manual.v](/home/yangfp/CAV/2.0.4/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260717_14034416650_p071_triangle_area/p071_triangle_area_proof_manual.v) to replace every manual `Admitted.` with real proofs and remove the generated `_split_goal_` / `Abort.` diagnostics from the final manual file. The main fix was for the large arithmetic bound witnesses, which now use `pre_process` plus direct extraction of the corresponding bounds from `problem_71_pre_z`.
+
+I also wrote [issues.md](/home/yangfp/CAV/2.0.4/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260717_14034416650_p071_triangle_area/logs/issues.md) and [metrics.md](/home/yangfp/CAV/2.0.4/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260717_14034416650_p071_triangle_area/logs/metrics.md).
+
+Verification: the exact runner-provided `symexec` command succeeded, then the ordered `coqc` sequence succeeded through `p071_triangle_area_goal_check.v`. Final structure scans found no `Admitted.`, `Abort.`, `_split_goal_`, forbidden lemmas, or extra `Axiom` in the active proof/spec files.
+
+Final Result: Success

@@ -1,0 +1,21 @@
+The verification case is complete and green.
+
+## Summary
+
+**Case:** `p003_below_zero` — the HumanEval "below_zero" problem: scan running prefix sums, return `1` as soon as a prefix sum goes strictly negative, else return `0`.
+
+**What I did (Verify phase only — contract untouched):**
+- Read the repo-level CAV verify skill and all required QCP official skills/docs, then studied the closest reference examples: `sum.c`/`sum_proof_manual.v` (running-sum `sum(sublist(0,i,l))` invariant + the `sublist_split`/`sum_app`/`sublist_single` proof idiom) and `swap.c`/`swap_proof_manual.v` (disjunctive postcondition via `Left`/`Right`/`Exists`).
+- Added a **single `Inv Assert` loop invariant** carrying: `@pre` bridges, `0 ≤ i ≤ operations_size`, the running-sum equation `num == sum(sublist(0,i,l))`, the hidden property "every prefix sum seen so far is ≥ 0", the re-carried Require range bound (needed for the `num += operations[i]` overflow-safety VC), and `IntArray::full`. `sum`/`sublist` are builtin, so no external predicate definitions were needed.
+- Ran symexec → 5 manual obligations. Wrote real proofs for all 5 in `proof_manual.v`:
+  - `entail_wit_1` (loop entry) — `pre_process` alone;
+  - `safety_wit_3`, `entail_wit_2`, `return_wit_2` — via the inline step lemma `sum(sublist 0 (i+1) l) = sum(sublist 0 i l) + Znth i l 0`;
+  - `return_wit_1`/`return_wit_2` — the disjunctive Ensure via `Left` / `Right; Exists i`.
+
+**Verification (runner acceptance sequence, from `QualifiedCProgramming/`):** symexec (non-destructive to my proofs) then dependency-ordered `coqc` on deps → goal → proof_auto → proof_manual → goal_check — **all EXIT 0**.
+
+- `proof_manual.v`: exactly 5 witness `Qed` proofs, **no `Admitted`/`admit`/new `Axiom`/`Definition`**; no `_lib.v` needed.
+- Contract (`Require`/`Ensure`) and the executable program body are byte-for-byte the staged originals.
+- Wrote `logs/issues.md` and `logs/metrics.md`; cleaned up temporary `.tmp/` backups.
+
+**Final Result: Success**

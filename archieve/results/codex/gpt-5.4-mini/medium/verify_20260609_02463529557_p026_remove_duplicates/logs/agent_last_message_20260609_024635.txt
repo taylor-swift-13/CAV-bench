@@ -1,0 +1,12 @@
+Final Result: Fail
+
+`goal_check` stops on [`proof_of_contains_return_wit_1`]( /home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260609_02463529557_p026_remove_duplicates/logs/issues.md ), and the generated witness is not derivable as stated: [`contains_return_wit_1`]( /home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260609_02463529557_p026_remove_duplicates/p026_remove_duplicates_goal.v#L125 ) requires `list_not_contains x_pre l`, but the available preconditions only constrain the unrelated loop variable `x`.
+
+What succeeded:
+- `symexec`
+- `coqc` on deps, goal, proof_auto, and proof_manual
+- `proof_of_contains_entail_wit_2` was added and compiles in [`p026_remove_duplicates_proof_manual.v`]( /home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260609_02463529557_p026_remove_duplicates/p026_remove_duplicates_proof_manual.v )
+
+Recorded audit status and blocker details in:
+- [`issues.md`]( /home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260609_02463529557_p026_remove_duplicates/logs/issues.md )
+- [`metrics.md`]( /home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260609_02463529557_p026_remove_duplicates/logs/metrics.md )

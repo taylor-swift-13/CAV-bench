@@ -1,0 +1,9 @@
+Final Result: Success
+
+Implemented the loop invariant, regenerated symexec outputs, proved all 11 manual witnesses, and passed the full dependency-ordered final-check sequence: deps, goal, proof_auto, proof_manual, goal_check.
+
+Wrote:
+- `logs/issues.md`
+- `logs/metrics.md`
+
+Cleaned case `.tmp`, `.aux`, and Coq build byproducts. The only residual `.tmp` seen is `logs/.tmp`, which is an active sandbox mount and could not be removed while the tool session is running.

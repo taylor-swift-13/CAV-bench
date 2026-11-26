@@ -21,43 +21,50 @@ Require Import p039_prime_fib.
 Local Open Scope sac.
 
 Lemma proof_of_prime_fib_safety_wit_1 : prime_fib_safety_wit_1.
-Proof. Admitted.
+Proof. Admitted. 
 
 Lemma proof_of_prime_fib_safety_wit_2 : prime_fib_safety_wit_2.
-Proof. Admitted.
+Proof. Admitted. 
 
 Lemma proof_of_prime_fib_safety_wit_3 : prime_fib_safety_wit_3.
-Proof. Admitted.
+Proof. Admitted. 
 
 Lemma proof_of_prime_fib_safety_wit_4 : prime_fib_safety_wit_4.
-Proof. Admitted.
+Proof. Admitted. 
 
 Lemma proof_of_prime_fib_safety_wit_6 : prime_fib_safety_wit_6.
-Proof. Admitted.
+Proof. Admitted. 
 
 Lemma proof_of_prime_fib_safety_wit_7 : prime_fib_safety_wit_7.
-Proof. Admitted.
+Proof. Admitted. 
+
+Lemma proof_of_prime_fib_safety_wit_8 : prime_fib_safety_wit_8.
+Proof. Admitted. 
 
 Lemma proof_of_prime_fib_safety_wit_9 : prime_fib_safety_wit_9.
-Proof. Admitted.
+Proof. Admitted. 
 
 Lemma proof_of_prime_fib_safety_wit_10 : prime_fib_safety_wit_10.
-Proof. Admitted.
+Proof. Admitted. 
 
 Lemma proof_of_prime_fib_safety_wit_11 : prime_fib_safety_wit_11.
-Proof. Admitted.
+Proof. Admitted. 
 
 Lemma proof_of_prime_fib_safety_wit_12 : prime_fib_safety_wit_12.
-Proof. Admitted.
+Proof. Admitted. 
 
 Lemma proof_of_prime_fib_safety_wit_13 : prime_fib_safety_wit_13.
-Proof. Admitted.
+Proof. Admitted. 
 
 Lemma proof_of_prime_fib_safety_wit_14 : prime_fib_safety_wit_14.
-Proof. Admitted.
+Proof. Admitted. 
 
 Lemma proof_of_prime_fib_safety_wit_15 : prime_fib_safety_wit_15.
-Proof. Admitted.
+Proof. Admitted. 
 
 Lemma proof_of_prime_fib_safety_wit_16 : prime_fib_safety_wit_16.
-Proof. Admitted.
+Proof. Admitted. 
+
+Lemma proof_of_prime_fib_entail_wit_3 : prime_fib_entail_wit_3.
+Proof. Admitted. 
+

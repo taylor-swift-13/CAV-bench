@@ -1,0 +1,15 @@
+未完成。
+
+当前进展：
+`[verify_20260616_01181430442_p058_common.c](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260616_01181430442_p058_common/verify_20260616_01181430442_p058_common.c)` 已补上 `contains` 和 `p058_common` 的 loop annotations，`symexec` 现在可以跑到文件尾。
+`[p058_common_proof_manual.v](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260616_01181430442_p058_common/p058_common_proof_manual.v)` 已补上 `contains_*` 的 4 个 manual witness 和 `p058_common_entail_wit_1`、`p058_common_entail_wit_3_1`、`p058_common_entail_wit_3_2`。
+
+当前卡点：
+`goal_check` 还缺 `proof_of_p058_common_entail_wit_4`，后面大概率还会继续暴露 `p058_common_entail_wit_5_*` 到 `*_9_*` 这一串 branch-shape/manual entailment witness。也就是说，case 已经从 annotation 问题推进到了主函数剩余 manual VC 收尾阶段，但还没完成最终 audit。
+
+已验证到这里：
+`symexec` 通过。
+`deps/p058_common.v`、`p058_common_goal.v`、`p058_common_proof_auto.v`、`p058_common_proof_manual.v` 编译通过。
+`p058_common_goal_check.v` 仍失败，最新缺失 witness 是 `proof_of_p058_common_entail_wit_4`。
+
+如果你要我继续，我会从 `p058_common_entail_wit_4` 往后把这一串 `p058_common` 的 branch/manual entailment 一次补完，再重跑 `goal_check` 和 `run_audit.sh`。

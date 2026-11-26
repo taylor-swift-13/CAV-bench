@@ -1,0 +1,10 @@
+{
+  "status": "contract_gate_failed",
+  "name": "p022_filter_integers",
+  "workspaces": [
+    "/home/yangfp/CAV/2.0.4/CAV-bench/pipeline_results/codex/gpt-5.4/medium/contract_20260716_111027c_p022_filter_integers"
+  ],
+  "generated_input": "/home/yangfp/CAV/2.0.4/CAV-bench/mid/humaneval/p022_filter_integers.c",
+  "generated_input_dir": "/home/yangfp/CAV/2.0.4/CAV-bench/mid/humaneval",
+  "generated_input_cleanup": "deleted /home/yangfp/CAV/2.0.4/CAV-bench/mid/humaneval/p022_filter_integers.c, /home/yangfp/CAV/2.0.4/CAV-bench/mid/humaneval/p022_filter_integers.v, /home/yangfp/CAV/2.0.4/CAV-bench/mid/humaneval/p022_filter_integers.vo, /home/yangfp/CAV/2.0.4/CAV-bench/mid/humaneval/p022_filter_integers.glob, /home/yangfp/CAV/2.0.4/CAV-bench/mid/humaneval/p022_filter_integers.vok, /home/yangfp/CAV/2.0.4/CAV-bench/mid/humaneval/p022_filter_integers.vos, /home/yangfp/CAV/2.0.4/CAV-bench/mid/humaneval/.p022_filter_integers.aux"
+}

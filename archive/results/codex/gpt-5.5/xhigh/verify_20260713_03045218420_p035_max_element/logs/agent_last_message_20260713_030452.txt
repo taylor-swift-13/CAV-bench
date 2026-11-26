@@ -1,0 +1,5 @@
+The case is blocked before annotation/proof: the provided QCP command fails parsing the staged source at line 1 because `symexec` rejects `#include <stdbool.h>` and expects a string-literal include.
+
+I verified this is not a float support issue: a temporary probe with the same function body but only QCP string includes runs through `symexec` successfully and generates no manual obligations. The active source cannot be changed to string includes without violating the runner’s source-integrity audit, which expects the original executable token stream including the six angle-bracket system includes.
+
+I did not write `Final Result: Success` or `Final Result: Fail`, because this is not a confirmed contract/program semantic mismatch; it is a parser/source-integrity workflow conflict that needs runner or contract-side decision.

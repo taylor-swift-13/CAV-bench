@@ -27,6 +27,9 @@ Local Open Scope list_scope.
 
 (* Proof helpers moved from p034_unique.v so public contract files expose definitions only. *)
 
+Require Import gt_qcp210_compat.
+Ltac pre_process ::= gt_pre_process.
+
 Lemma Znth_In_range : forall (l : list Z) i d,
   0 <= i < Zlength l ->
   In (Znth i l d) l.
@@ -226,7 +229,7 @@ Proof.
 Qed.
 
 
-Lemma proof_of_contains_entail_wit_2 : contains_entail_wit_2.
+Lemma gt_legacy_proof_of_contains_entail_wit_2 : contains_entail_wit_2.
 Proof.
   pre_process.
   asrt_simpl_pure; sepcon_assoc_change; andp_cancel; simpl_entail.
@@ -239,7 +242,7 @@ Qed.
 Lemma proof_of_contains_return_wit_1 : contains_return_wit_1.
 Proof.
   pre_process.
-  Right.
+  try Right.
   asrt_simpl_pure; sepcon_assoc_change; andp_cancel; simpl_entail.
   unfold list_not_contains.
   intros Hin.
@@ -251,7 +254,7 @@ Qed.
 Lemma proof_of_contains_return_wit_2 : contains_return_wit_2.
 Proof.
   pre_process.
-  Left.
+  try Left.
   asrt_simpl_pure; sepcon_assoc_change; andp_cancel; simpl_entail.
   unfold list_contains.
   rewrite <- H.
@@ -297,4 +300,10 @@ Proof.
   apply problem_34_spec_from_sort with (unique_l := output_l_2); try assumption.
   replace (Zlength input_l) with i by lia.
   assumption.
+Qed.
+
+Lemma proof_of_contains_entail_wit_1 : contains_entail_wit_1.
+Proof.
+  pre_process.
+  all: try solve [(entailer!; intros; lia) | entailer! | lia | nia | tauto].
 Qed.

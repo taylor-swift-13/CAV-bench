@@ -1,0 +1,15 @@
+未完成。当前进展是：
+
+[verify_20260611_20042529051_p015_string_sequence.c](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260611_20042529051_p015_string_sequence/verify_20260611_20042529051_p015_string_sequence.c) 维持了可跑到文件尾的 annotation；主要工作集中在 [p015_string_sequence_proof_manual.v](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260611_20042529051_p015_string_sequence/p015_string_sequence_proof_manual.v)。
+我已经修掉了前面的 `base_digits` 长度引理、`safety_wit_19`、`safety_wit_34`，并确认这个 case 的 `coqc` 必须在隔离 buildroot 下跑，避免仓库里别的 case 的 `string_bridge` 污染 loadpath。隔离 buildroot 在 [buildroot](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260611_20042529051_p015_string_sequence/.tmp/buildroot/SeparationLogic)。
+
+当前仍然卡在 `proof_of_p015_string_sequence_entail_wit_1`。最新失败点是同一文件第 118 行附近，`entailer!` 之后留下的子目标结构和我手写的 `intros p [Hp0 Hp1]` 不匹配，`p` 被实例化成了 `model` 而不是 `Z`，所以 manual 还没有编过。`goal_check` 和必需的 `run_audit.sh` 也还没有成功跑通。
+
+如果继续接手，建议直接从这一步开始：
+1. 在隔离 buildroot 下继续调 `proof_of_p015_string_sequence_entail_wit_1`。
+2. 命令用：
+```bash
+BUILD=SeparationLogic/examples/CAV/verify_20260611_20042529051_p015_string_sequence/.tmp/buildroot/SeparationLogic
+cd "$BUILD" && /home/yangfp/.opam/qcp-8.20/bin/coqc -Q examples/CAV/verify_20260611_20042529051_p015_string_sequence/deps '' -R SeparationLogic SimpleC.SL -R unifysl Logic -R sets SetsClass -R compcert_lib compcert.lib -R auxlibs AUXLib -R examples SimpleC.EE -R StrategyLib SimpleC.StrategyLib -R Common SimpleC.Common -R fixedpoints FP -R MonadLib MonadLib -R listlib ListLib examples/CAV/verify_20260611_20042529051_p015_string_sequence/p015_string_sequence_proof_manual.v
+```
+3. `entail_wit_1` 修通后，再继续顺序编 `goal_check`，最后再想办法把同样的隔离方式包到 `run_audit.sh` 的执行环境里，否则官方脚本会再次撞上 `string_bridge` loadpath 冲突。

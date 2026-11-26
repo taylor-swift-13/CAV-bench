@@ -1,0 +1,13 @@
+Blocked on `proof_of_total_match_entail_wit_1` in [p074_total_match_proof_manual.v](/home/yangfp/CAV/DLC/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260626_19450722730_p074_total_match/p074_total_match_proof_manual.v:75).
+
+What is done:
+- `symexec` already succeeds with the updated C annotations.
+- `p074_total_match_goal.v` and `p074_total_match_proof_auto.v` compile.
+- I added and compiled several manual witnesses, including `safety_wit_6` and `safety_wit_9`.
+
+Current blocker:
+- `wit_1` is still not compiling in the full file.
+- The remaining subgoal is a spatial frame entailment around `CharPtrArray2.full lst2_pre lst2_size_pre rows2`, and the proof shape that works in isolation is not carrying through cleanly in the repository file.
+- I have not confirmed a contract/program mismatch, so I’m not calling this a fail case.
+
+If you want, I can keep iterating on the remaining witness proof, but I can’t honestly mark the case complete yet.

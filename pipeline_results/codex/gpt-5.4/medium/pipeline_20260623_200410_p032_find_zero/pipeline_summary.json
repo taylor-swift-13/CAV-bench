@@ -1,0 +1,10 @@
+{
+  "status": "contract_gate_failed",
+  "name": "p032_find_zero",
+  "workspaces": [
+    "/home/yangfp/CAV/C/CAV/pipeline_results/codex/gpt-5.4/medium/contract_20260623_200410c_p032_find_zero"
+  ],
+  "generated_input": "/home/yangfp/CAV/C/CAV/mid/humaneval/p032_find_zero.c",
+  "generated_input_dir": "/home/yangfp/CAV/C/CAV/mid/humaneval",
+  "generated_input_cleanup": "deleted /home/yangfp/CAV/C/CAV/mid/humaneval/p032_find_zero.c, /home/yangfp/CAV/C/CAV/mid/humaneval/p032_find_zero.v, /home/yangfp/CAV/C/CAV/mid/humaneval/p032_find_zero.vo, /home/yangfp/CAV/C/CAV/mid/humaneval/p032_find_zero.glob, /home/yangfp/CAV/C/CAV/mid/humaneval/p032_find_zero.vok, /home/yangfp/CAV/C/CAV/mid/humaneval/p032_find_zero.vos, /home/yangfp/CAV/C/CAV/mid/humaneval/.p032_find_zero.aux"
+}

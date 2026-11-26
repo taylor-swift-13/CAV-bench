@@ -1,0 +1,5 @@
+还没完成到 `audit=0`。
+
+当前已确认的有效改动在 [verify_20260610_015436v_p110_exchange.c](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260610_015436v_p110_exchange/verify_20260610_015436v_p110_exchange.c:1)：两个循环现在都有 invariant，第二个循环还补了 `0 <= num`、`Zlength` 保持式和 `num + (lst2_size - i) <= INT_MAX`。这已经把 `symexec` 从最初的 loop-assertion failure 推进到了可生成完整 `.v` 产物的状态。
+
+当前卡点在 [p110_exchange_proof_manual.v](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260610_015436v_p110_exchange/p110_exchange_proof_manual.v:1) 的 manual entail proofs，尤其是 `proof_of_p110_exchange_entail_wit_4_1` / `4_2` 的本地 `count_even_list` 前缀步进证明；`coqc` 仍报 `Cannot find witness`。最近一次正式 audit 还未通过，所以我没有写 `issues.md` / `metrics.md`，也不能写 `Final Result: Success`。当前可复用的调试产物都在本 case 的 `.tmp/` 下。

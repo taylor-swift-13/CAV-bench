@@ -1,0 +1,24 @@
+2026-07-18T03:15:32.946140Z ERROR codex_core::tools::router: error=apply_patch verification failed: Failed to find expected lines in /home/yangfp/CAV/2.0.4/CAV-bench/pipeline_results/codex/gpt-5.4/medium/contract_20260718_110421c_p001_separate_paren_groups/logs/metrics.md:
+- Read repo-level skill: `../skills/contract/SKILL.md`
+- Read QCP docs:
+  - `.agents/skills/annotation-checking/docs/spec-quality-checklist.md`
+  - `.agents/skills/annotation-filling/docs/annotation-guide.md`
+  - `.agents/skills/annotation-filling/docs/branch-control-annotation.md`
+  - `.agents/skills/annotation-filling/docs/array-string-guide.md`
+  - `.agents/skills/annotation-filling/docs/pure-proposition-predicates.md`
+  - `.agents/skills/annotation-filling/docs/qcp-reference-guide.md`
+  - `.agents/skills/annotation-filling/docs/correct-examples/binary-search-annotation.md`
+  - `.agents/skills/annotation-filling/docs/incorrect-examples/algorithm-mirror.md`
+- Read reference examples:
+  - `QCP_examples/QCP_demos_LLM/2DCharPtrArray.c`
+  - `QCP_examples/QCP_demos_LLM/2DIntPtrArray.c`
+  - `QCP_examples/QCP_demos_LLM/chars.c`
+  - `QCP_examples/QCP_demos_LLM/sum.c`
+  - `QCP_examples/QCP_demos_LLM/functional_queue.c`
+  - `QCP_examples/QCP_demos_LLM/majorityElement.c`
+  - `QCP_examples/QCP_demos_LLM/ptr_array2_def.h`
+  - `QCP_examples/LLM_bench/Engineering/string/strlen.c`
+- Gates:
+  - `check_spec_wellformed ../mid/humaneval/p001_separate_paren_groups.c`: unavailable in environment (`command not found`)
+  - `coqc ../mid/humaneval/p001_separate_paren_groups.v`: passed
+  - `cc -fsyntax-only ../mid/humaneval/p001_separate_paren_groups.c -IQCP_examples/QCP_demos_LLM`: passed

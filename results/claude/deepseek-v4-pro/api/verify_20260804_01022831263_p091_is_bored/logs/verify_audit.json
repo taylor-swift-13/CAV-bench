@@ -1,0 +1,54 @@
+{
+  "ok": false,
+  "workspace": "/home/yangfp/CAV/main/CAV-bench/output/verify_20260804_01022831263_p091_is_bored",
+  "case": "p091_is_bored",
+  "inputs": {
+    "input_c": "/home/yangfp/CAV/main/CAV-bench/input/humaneval/p091_is_bored.c",
+    "input_v": "/home/yangfp/CAV/main/CAV-bench/input/humaneval/p091_is_bored.v",
+    "annotated_c": "/home/yangfp/CAV/main/CAV-bench/annotated/verify_20260804_01022831263_p091_is_bored.c"
+  },
+  "summary": {
+    "findings": 3,
+    "errors": 3,
+    "warnings": 0,
+    "groups": {
+      "proof_bypass": 3
+    },
+    "categories": {
+      "proof_stub": 3
+    },
+    "ok": false
+  },
+  "findings": [
+    {
+      "case": "p091_is_bored",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/main/CAV-bench/output/verify_20260804_01022831263_p091_is_bored/coq/generated/p091_is_bored_proof_manual.v",
+      "line": 131,
+      "snippet": "Proof. Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p091_is_bored",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/main/CAV-bench/output/verify_20260804_01022831263_p091_is_bored/coq/generated/p091_is_bored_proof_manual.v",
+      "line": 136,
+      "snippet": "Proof. Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p091_is_bored",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/main/CAV-bench/output/verify_20260804_01022831263_p091_is_bored/coq/generated/p091_is_bored_proof_manual.v",
+      "line": 423,
+      "snippet": "Proof. Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    }
+  ]
+}

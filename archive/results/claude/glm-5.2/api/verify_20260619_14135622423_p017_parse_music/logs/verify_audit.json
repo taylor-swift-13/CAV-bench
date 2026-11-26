@@ -1,0 +1,34 @@
+{
+  "ok": false,
+  "workspace": "/home/yangfp/CAV/C/CAV/output/verify_20260619_14135622423_p017_parse_music",
+  "case": "p017_parse_music",
+  "inputs": {
+    "input_c": "/home/yangfp/CAV/C/CAV/input/humaneval/p017_parse_music.c",
+    "input_v": "/home/yangfp/CAV/C/CAV/input/humaneval/p017_parse_music.v",
+    "annotated_c": "/home/yangfp/CAV/C/CAV/annotated/verify_20260619_14135622423_p017_parse_music.c"
+  },
+  "summary": {
+    "findings": 1,
+    "errors": 1,
+    "warnings": 0,
+    "groups": {
+      "source_integrity": 1
+    },
+    "categories": {
+      "contract_weakening": 1
+    },
+    "ok": false
+  },
+  "findings": [
+    {
+      "case": "p017_parse_music",
+      "group": "source_integrity",
+      "category": "contract_weakening",
+      "severity": "error",
+      "file": "verified",
+      "line": 0,
+      "snippet": "Require emp Ensure __return != 0 && undef_data_at(&(__return -> data)) * undef_data_at(&(__return -> size))",
+      "message": "Verified file's contract (With/Require/Ensure) differs from the original. Annotations may add Inv/Assert/which-implies but must not alter the contract. original_specs=4 verified_specs=4"
+    }
+  ]
+}

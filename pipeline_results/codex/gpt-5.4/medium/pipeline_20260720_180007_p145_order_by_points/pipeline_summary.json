@@ -1,0 +1,12 @@
+{
+  "status": "audit_check_failed",
+  "name": "p145_order_by_points",
+  "workspaces": [
+    "/home/yangfp/CAV/main/CAV-bench/pipeline_results/codex/gpt-5.4/medium/contract_20260720_180007c_p145_order_by_points",
+    "/home/yangfp/CAV/main/CAV-bench/pipeline_results/codex/gpt-5.4/medium/eval_20260720_180007e_p145_order_by_points",
+    "/home/yangfp/CAV/main/CAV-bench/pipeline_results/codex/gpt-5.4/medium/verify_20260720_180007v_p145_order_by_points"
+  ],
+  "generated_input": "/home/yangfp/CAV/main/CAV-bench/mid/humaneval/p145_order_by_points.c",
+  "generated_input_dir": "/home/yangfp/CAV/main/CAV-bench/mid/humaneval",
+  "generated_input_cleanup": "deleted /home/yangfp/CAV/main/CAV-bench/mid/humaneval/p145_order_by_points.c, /home/yangfp/CAV/main/CAV-bench/mid/humaneval/p145_order_by_points.v"
+}

@@ -1,0 +1,15 @@
+2026-06-26T08:53:56.308577Z ERROR codex_core::tools::router: error=Full-history forked agents inherit the parent agent type, model, and reasoning effort; omit agent_type, model, and reasoning_effort, or spawn without a full-history fork.
+2026-06-26T08:54:10.055225Z ERROR codex_core::tools::router: error=collab spawn failed: no thread with id: 019f031f-d1ee-72f1-97e9-1875bea449f2
+2026-06-26T09:20:38.326567Z ERROR codex_core::tools::router: error=invalid agent id 25890: Error(ParseSimpleLength { len: 5 })
+2026-06-26T09:21:00.141035Z ERROR codex_models_manager::manager: failed to refresh available models: timeout waiting for child process to exit
+2026-06-26T09:33:07.645599Z ERROR codex_models_manager::manager: failed to refresh available models: timeout waiting for child process to exit
+2026-06-26T09:33:23.210594Z ERROR codex_core::tools::router: error=apply_patch verification failed: Failed to find expected lines in /home/yangfp/CAV/DLC/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260626_16504110279_p028_concatenate/p028_concatenate_proof_manual.v:
+Lemma proof_of_concatenate_return_wit_1 : concatenate_return_wit_1.
+Proof.
+  pre_process_default.
+  Exists out_l_2.
+  assert (Hout_len : k = Zlength out_l_2).
+  {
+    unfold copy_prefix_state_28 in PreH10 +++ PreH11.
+  Abort.
+Qed.

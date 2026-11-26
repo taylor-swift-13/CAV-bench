@@ -1,0 +1,8 @@
+Blocked on QCP symexec, not on a confirmed contract mismatch.
+
+- I updated the case logs at [issues.md](/home/yangfp/CAV/DLC/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260627_14160332297_p158_find_max/logs/issues.md) and [metrics.md](/home/yangfp/CAV/DLC/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260627_14160332297_p158_find_max/logs/metrics.md).
+- The blocker is repeated symbolic-execution failure around the local `seen` buffer and its reset loop in [verify_20260627_14160332297_p158_find_max.c](/home/yangfp/CAV/DLC/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260627_14160332297_p158_find_max/verify_20260627_14160332297_p158_find_max.c), with alternating errors about loop-variable binding, array-size inference, and `memset` preconditions.
+- I did not reach generated `goal/proof` files, so there was no proof compilation or final-check pass.
+
+1. If you want, I can keep going with a different annotation strategy for the `seen` buffer, likely by refactoring that part of the C code more aggressively.
+2. If you prefer, I can stop here and leave the case in this blocked state.

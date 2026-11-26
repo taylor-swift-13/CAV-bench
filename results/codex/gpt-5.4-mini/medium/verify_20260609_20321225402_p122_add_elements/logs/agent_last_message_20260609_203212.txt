@@ -1,0 +1,10 @@
+Blocked on Coq loadpath ambiguity, not on the case logic itself.
+
+- I updated the annotation in [`verify_20260609_20321225402_p122_add_elements.c`](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260609_20321225402_p122_add_elements/verify_20260609_20321225402_p122_add_elements.c) so `symexec` now runs to the end.
+- I filled most of [`p122_add_elements_proof_manual.v`](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260609_20321225402_p122_add_elements/p122_add_elements_proof_manual.v) with the missing witness proofs.
+- `coqc` is currently blocked because `p122_add_elements` resolves to two different `.vo` files in the loadpath, one in this case and one in another case workspace:
+  - `/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260609_20441219575_p122_add_elements/deps/p122_add_elements.vo`
+- I wrote the blocker summary to [`issues.md`](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260609_20321225402_p122_add_elements/logs/issues.md) and [`metrics.md`](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260609_20321225402_p122_add_elements/logs/metrics.md).
+
+Next step:
+1. Remove or isolate the conflicting `p122_add_elements.vo` outside this case, then rerun `run_audit.sh`.

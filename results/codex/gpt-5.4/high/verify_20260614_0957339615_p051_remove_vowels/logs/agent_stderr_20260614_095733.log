@@ -1,0 +1,27 @@
+2026-06-14T02:03:26.622177Z ERROR codex_core::tools::router: error=exec_command failed for `/bin/bash -lc 'rm -f SeparationLogic/examples/CAV/verify_20260614_09491129483_p050_decode_shift/deps/string_bridge.vo'`: CreateProcess { message: "Rejected(\"`/bin/bash -lc 'rm -f SeparationLogic/examples/CAV/verify_20260614_09491129483_p050_decode_shift/deps/string_bridge.vo'` rejected: blocked by policy\")" }
+2026-06-14T02:03:33.329170Z ERROR codex_core::tools::router: error=apply_patch verification failed: Failed to read /home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260614_09491129483_p050_decode_shift/deps/string_bridge.vo: invalid utf-8 sequence of 1 bytes from index 16
+2026-06-14T02:45:30.075606Z ERROR codex_core::tools::router: error=apply_patch verification failed: Failed to find expected lines in /home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260614_0957339615_p051_remove_vowels/p051_remove_vowels_proof_manual.v:
+      rewrite Hlen1.
+      replace (Z.to_nat (Zlength l1 + 1)) with (length l1 + 1)%nat by (rewrite Zlength_correct; lia).
+      replace (Z.to_nat (Zlength l1)) with (length l1) by (rewrite Zlength_correct; lia).
+      rewrite firstn_app_2.
+      rewrite firstn_app_2.
+2026-06-14T02:48:17.517044Z ERROR codex_core::tools::router: error=apply_patch verification failed: Failed to find expected lines in /home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260614_0957339615_p051_remove_vowels/p051_remove_vowels_proof_manual.v:
+      rewrite firstn_app_2 by lia.
+      rewrite firstn_app_2 by lia.
+      simpl.
+      rewrite app_nil_r.
+      induction l1 as [|x xs IH]; simpl.
+2026-06-14T02:56:42.285603Z ERROR codex_core::tools::router: error=apply_patch verification failed: Failed to find expected lines in /home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260614_0957339615_p051_remove_vowels/p051_remove_vowels_proof_manual.v:
+    + match goal with
+      | Hpref : out_prefix_2 = remove_vowels_prefix i l |- _ => rewrite Hpref
+      end.
+      rewrite Hsigned_app.
+      rewrite Hl.
+      rewrite Hl2.
+      unfold remove_vowels_prefix.
+2026-06-14T03:25:24.594498Z ERROR codex_core::tools::router: error=apply_patch verification failed: Failed to read file to update /home/yangfp/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260614_0957339615_p051_remove_vowels/p051_remove_vowels_proof_manual.v: No such file or directory (os error 2)
+
+thread 'codex-main' (725885) panicked at /rustc/59807616e1fa2540724bfbac14d7976d7e4a3860/library/std/src/io/stdio.rs:1165:9:
+failed printing to stdout: Broken pipe (os error 32)
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace

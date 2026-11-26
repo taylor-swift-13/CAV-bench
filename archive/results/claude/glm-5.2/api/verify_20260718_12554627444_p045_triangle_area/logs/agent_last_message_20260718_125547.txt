@@ -1,0 +1,26 @@
+The case is complete. Summary:
+
+## Result: Success
+
+**Case:** `p045_triangle_area` — `int triangle_area(int a, int h) { return a * h; }`
+
+**Contract correctness (confirmed):** The program returns `a * h`; the spec `problem_45_spec_twice_z a h output := output = a * h` matches. Bounds `0 <= a,h <= 46340` guarantee `a*h <= 2,147,395,600 < INT_MAX`, so no signed-overflow. No contract/program mismatch.
+
+**Work performed (all inside the active QCP mirror):**
+1. **symexec** — ran the exact prompt command from `QualifiedCProgramming/`; succeeded first try, generating `goal`, `proof_auto`, `proof_manual`, `goal_check`.
+2. **Deps + goal + proof_auto** compiled (dependency order) — all exit 0.
+3. **proof_manual.v** — the one real manual obligation `proof_of_triangle_area_return_wit_1` (left as `Admitted.`) was discharged with a genuine proof:
+   ```coq
+   Proof. pre_process. Qed.
+   ```
+   `pre_process` selects the original VC branch, reduces `TT && emp |-- [| problem_45_spec_twice_z a_pre h_pre (a_pre*h_pre) |] && emp` to the pure proposition, unfolds the transparent predicate to `(a_pre*h_pre) = (a_pre*h_pre)`, and closes it. Confirmed via a `.tmp/` probe before committing. The `_split_goal_1` lemma was left as symexec's `Abort.` (diagnostics, not a `VC_Correct` obligation). `proof_auto.v` was not touched (QCP-generated, per rules).
+4. **Final-check sequence** — `deps → goal → proof_auto → proof_manual → goal_check`, all exit 0 (verified end-to-end with a clean rebuild).
+5. **Structure scan** — `\bAdmitted\.|\bAxiom\b` on `proof_manual.v`: 0 matches.
+
+**Artifacts:**
+- Annotated C: unchanged (original program + contract preserved).
+- Edited: `p045_triangle_area_proof_manual.v`.
+- Logs: `logs/issues.md`, `logs/metrics.md` (last line `Final Result: Success`).
+- Original symexec output backed up under `.tmp/`; probe files removed.
+
+One self-resolved tooling note documented in `issues.md`: the persistent shell cwd compounded `cd SeparationLogic`, so each coqc invocation used an absolute `cd` and a bash-array load path to preserve the empty-string `-Q` argument.

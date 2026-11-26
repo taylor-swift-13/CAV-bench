@@ -1,0 +1,5 @@
+Filled the five manual proofs in [p085_add_proof_manual.v](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/proof_20260624_20444015035_p085_add/p085_add_proof_manual.v). I ran symexec exactly once, then compiled `deps/p085_add.v`, `p085_add_goal.v`, `p085_add_proof_auto.v`, `p085_add_proof_manual.v`, and `p085_add_goal_check.v` successfully, and cleared the case `.aux` files.
+
+I also wrote [issues.md](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/proof_20260624_20444015035_p085_add/logs/issues.md) and [metrics.md](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/proof_20260624_20444015035_p085_add/logs/metrics.md). One note: the root-level `coqc` strings from the prompt did not resolve this case’s local loadpath as written, so the successful final-check compile used the case-directory equivalent `-R ../.. SimpleC.EE` layout recorded in the logs.
+
+Final Result: Success

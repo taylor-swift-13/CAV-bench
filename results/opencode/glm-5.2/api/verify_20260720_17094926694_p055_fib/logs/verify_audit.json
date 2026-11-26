@@ -1,0 +1,64 @@
+{
+  "ok": false,
+  "workspace": "/home/yangfp/CAV/main/CAV-bench/output/verify_20260720_17094926694_p055_fib",
+  "case": "p055_fib",
+  "inputs": {
+    "input_c": "/home/yangfp/CAV/main/CAV-bench/input/humaneval/p055_fib.c",
+    "input_v": "/home/yangfp/CAV/main/CAV-bench/input/humaneval/p055_fib.v",
+    "annotated_c": "/home/yangfp/CAV/main/CAV-bench/annotated/verify_20260720_17094926694_p055_fib.c"
+  },
+  "summary": {
+    "findings": 4,
+    "errors": 4,
+    "warnings": 0,
+    "groups": {
+      "proof_bypass": 4
+    },
+    "categories": {
+      "proof_stub": 4
+    },
+    "ok": false
+  },
+  "findings": [
+    {
+      "case": "p055_fib",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/main/CAV-bench/output/verify_20260720_17094926694_p055_fib/coq/generated/p055_fib_proof_manual.v",
+      "line": 24,
+      "snippet": "Proof. Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p055_fib",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/main/CAV-bench/output/verify_20260720_17094926694_p055_fib/coq/generated/p055_fib_proof_manual.v",
+      "line": 27,
+      "snippet": "Proof. Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p055_fib",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/main/CAV-bench/output/verify_20260720_17094926694_p055_fib/coq/generated/p055_fib_proof_manual.v",
+      "line": 30,
+      "snippet": "Proof. Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p055_fib",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/main/CAV-bench/output/verify_20260720_17094926694_p055_fib/coq/generated/p055_fib_proof_manual.v",
+      "line": 33,
+      "snippet": "Proof. Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    }
+  ]
+}

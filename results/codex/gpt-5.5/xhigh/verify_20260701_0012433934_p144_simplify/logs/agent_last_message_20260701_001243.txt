@@ -1,0 +1,14 @@
+Completed the case in the active QCP mirror.
+
+Changed:
+- [verify_20260701_0012433934_p144_simplify.c](/home/yangfp/CAV/C/CAV-bench/QualifiedCProgramming/QCP_examples/CAV/verify_20260701_0012433934_p144_simplify/verify_20260701_0012433934_p144_simplify.c): added loop/full assertions for the fraction parsing logic.
+- [p144_simplify_proof_manual.v](/home/yangfp/CAV/C/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260701_0012433934_p144_simplify/p144_simplify_proof_manual.v): added real proofs for the missing manual witnesses.
+- [issues.md](/home/yangfp/CAV/C/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260701_0012433934_p144_simplify/logs/issues.md) and [metrics.md](/home/yangfp/CAV/C/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260701_0012433934_p144_simplify/logs/metrics.md).
+
+Verified:
+- Final `symexec` reached the end of `p144_simplify`.
+- Dependency-ordered `coqc` passed for deps, goal, proof_auto, proof_manual, and goal_check.
+- Manual proof scan found no `Admitted`, extra `Axiom`, helper definitions, or forbidden top-level declarations.
+- Case-local `.tmp` and Coq byproducts were cleaned.
+
+Final Result: Success

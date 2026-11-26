@@ -1,0 +1,22 @@
+All verification steps are complete. Here's a summary:
+
+**Case**: `p109_move_one_ball` (direct proof) — determines if an array can be sorted by right-shift rotations by counting cyclic descents.
+
+**What was done**:
+- Added a loop `Inv Assert` to the pre-staged annotated C, expressing `num == count_descents_prefix(i, input_l)` plus `@pre` bridges, range constraints, `descents_int_range(input_l)`, and `IntArray::full` resource
+- Ran symexec successfully — generated 9 manual VCs
+- Proved all 9 manual VCs inline in `p109_move_one_ball_proof_manual.v` using QCP separation logic tactics (`pre_process`, `split_pure_spatial`, `cancel`, `split_pures`, `dump_pre_spatial`) plus standard Coq tactics (`lia`, `cbn`, `Z2Nat` lemmas)
+- Full dependency-ordered coqc sequence passes: deps → goal → proof_auto → proof_manual → goal_check
+
+**Key proof techniques**:
+- `count_descents_prefix` step equation proved inline via `assert` with `Z2Nat.inj_add` and `cbn [count_descents_prefix_nat]`
+- `cyclic_descents` unfolded with `if`-condition resolved by rewriting `arr_size_pre = Zlength input_l` before `lia`
+- `entail_wit_1` auto-proved by `pre_process` (computational reduction of `count_descents_prefix(1, l) = 0`)
+
+**Compliance**:
+- No `Admitted` or extra `Axiom` in `proof_manual.v`
+- No forbidden top-level definitions — exactly 9 witness lemmas
+- Original C program and function contract unchanged
+- `.tmp/` and `.aux` files cleaned; `issues.md` and `metrics.md` written to logs
+
+Final Result: Success

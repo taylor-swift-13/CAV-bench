@@ -1,0 +1,12 @@
+当前 case 没法做成 runner-ready。
+
+我确认了两个互相冲突的约束：
+
+- 保持原始可执行源码不变时，`symexec` 在 `2026-07-13` 这份 mirror 上必定死在第 1 行 `#include <stdbool.h>`，报 `unexpected PT_LESS, expecting PT_STRINGLIT`。
+- 把这些标准库 `#include <...>` 临时改成 QCP 可解析的 quoted form 后，`symexec` 能成功，且生成的 `proof_manual.v` 为空；但当前 case 自带的 [run_audit.sh](/home/yangfp/CAV/2.0.4/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260713_04223426494_p004_mean_absolute_deviation/run_audit.sh) 会因为“executable C changed”直接拒绝。
+
+我已把 active C 恢复为原始形态，并把证据写入：
+[issues.md](/home/yangfp/CAV/2.0.4/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260713_04223426494_p004_mean_absolute_deviation/logs/issues.md)
+[metrics.md](/home/yangfp/CAV/2.0.4/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260713_04223426494_p004_mean_absolute_deviation/logs/metrics.md)
+
+结论已按你要求落为 `Final Result: Fail`。

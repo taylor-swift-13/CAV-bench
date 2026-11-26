@@ -1,0 +1,14 @@
+Implemented and verified the case end to end.
+
+Changed:
+- [verify_20260630_21141118817_p141_file_name_check.c](/home/yangfp/CAV/C/CAV-bench/QualifiedCProgramming/QCP_examples/CAV/verify_20260630_21141118817_p141_file_name_check/verify_20260630_21141118817_p141_file_name_check.c): added predicate-first assertions and loop invariant.
+- [p141_file_name_check_proof_manual.v](/home/yangfp/CAV/C/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260630_21141118817_p141_file_name_check/p141_file_name_check_proof_manual.v): replaced all 29 generated `Admitted.` witness proofs with real proofs.
+- [issues.md](/home/yangfp/CAV/C/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260630_21141118817_p141_file_name_check/logs/issues.md) and [metrics.md](/home/yangfp/CAV/C/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260630_21141118817_p141_file_name_check/logs/metrics.md) written.
+
+Final checks passed:
+- Official symexec completed successfully.
+- Dependency-ordered `coqc` passed for `string_bridge.v`, `p141_file_name_check.v`, goal, proof_auto, proof_manual, and goal_check.
+- `proof_manual.v` has no `Admitted.`, no real `Axiom` declarations, and only witness lemmas.
+- Case `.tmp` and Coq build artifacts were cleaned.
+
+Final Result: Success

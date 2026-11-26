@@ -1,0 +1,13 @@
+Blocked before verification. The current staged QCP mirror is incomplete:
+
+- `.agents/skills/` docs requested by the prompt are absent.
+- `linux-binary/symexec` is missing, so the exact required symexec command fails.
+- Generated target files are absent: `p062_derivative_goal.v`, `p062_derivative_proof_auto.v`, `p062_derivative_proof_manual.v`, `p062_derivative_goal_check.v`.
+- The Coq dep compiles under Coq 8.20.1, but the mirror lacks normal QCP library load-path directories.
+
+I wrote the permitted logs only:
+
+- [issues.md](/home/yangfp/CAV/2.0.4/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260713_11245620804_p062_derivative/logs/issues.md)
+- [metrics.md](/home/yangfp/CAV/2.0.4/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260713_11245620804_p062_derivative/logs/metrics.md)
+
+I did not emit `Final Result: Success` because final-check cannot run here, and I did not emit `Final Result: Fail` because this is not a confirmed contract/program mismatch.

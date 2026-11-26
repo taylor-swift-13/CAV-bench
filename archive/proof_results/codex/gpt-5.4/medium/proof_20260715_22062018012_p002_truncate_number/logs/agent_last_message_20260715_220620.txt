@@ -1,0 +1,5 @@
+Completed the proof-only run for `p002_truncate_number`.
+
+I ran symexec exactly once, proved the generated manual obligation in [p002_truncate_number_proof_manual.v](/home/yangfp/CAV/2.0.4/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/proof_20260715_22062018012_p002_truncate_number/p002_truncate_number_proof_manual.v), and then ran the case audit/final compile sequence with [run_audit.sh](/home/yangfp/CAV/2.0.4/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/proof_20260715_22062018012_p002_truncate_number/run_audit.sh). The key proof step was bridging generated `%` (`Z.rem` in `sac` scope) to the staged spec’s `Z.modulo` via `Z.rem_mod_nonneg`, then discharging the range with `Z.mod_pos_bound`.
+
+I also wrote the required logs at [issues.md](/home/yangfp/CAV/2.0.4/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/proof_20260715_22062018012_p002_truncate_number/logs/issues.md) and [metrics.md](/home/yangfp/CAV/2.0.4/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/proof_20260715_22062018012_p002_truncate_number/logs/metrics.md). Final Result: Success

@@ -28,6 +28,9 @@ Local Open Scope list_scope.
 
 (* Proof helpers moved from p140_fix_spaces.v so public contract files expose definitions only. *)
 
+Require Import gt_qcp210_compat.
+Ltac pre_process ::= gt_pre_process.
+
 Lemma list_nonzero_app : forall a b,
   list_nonzero a ->
   list_nonzero b ->
@@ -587,9 +590,9 @@ Proof.
     symmetry; exact Hp.
 Qed.
 
-Lemma proof_of_p140_fix_spaces_entail_wit_2_2 : p140_fix_spaces_entail_wit_2_2.
+Lemma proof_of_p140_fix_spaces_entail_wit_2_5 : p140_fix_spaces_entail_wit_2_5.
 Proof.
-  unfold p140_fix_spaces_entail_wit_2_2.
+  unfold p140_fix_spaces_entail_wit_2_5.
   intros.
   pre_process.
   repeat rewrite app_Znth1 in * by lia.
@@ -609,9 +612,9 @@ Proof.
   - rewrite Zlength_app, Zlength_cons, Zlength_nil. lia.
 Qed.
 
-Lemma proof_of_p140_fix_spaces_entail_wit_2_3 : p140_fix_spaces_entail_wit_2_3.
+Lemma proof_of_p140_fix_spaces_entail_wit_2_4 : p140_fix_spaces_entail_wit_2_4.
 Proof.
-  unfold p140_fix_spaces_entail_wit_2_3.
+  unfold p140_fix_spaces_entail_wit_2_4.
   intros.
   pre_process.
   repeat rewrite app_Znth1 in * by lia.
@@ -630,9 +633,9 @@ Proof.
   - rewrite !Zlength_app, !Zlength_cons, Zlength_nil. lia.
 Qed.
 
-Lemma proof_of_p140_fix_spaces_entail_wit_2_4 : p140_fix_spaces_entail_wit_2_4.
+Lemma proof_of_p140_fix_spaces_entail_wit_2_3 : p140_fix_spaces_entail_wit_2_3.
 Proof.
-  unfold p140_fix_spaces_entail_wit_2_4.
+  unfold p140_fix_spaces_entail_wit_2_3.
   intros.
   pre_process.
   repeat rewrite app_Znth1 in * by lia.
@@ -651,9 +654,9 @@ Proof.
   - rewrite !Zlength_app, !Zlength_cons, Zlength_nil. lia.
 Qed.
 
-Lemma proof_of_p140_fix_spaces_entail_wit_2_5 : p140_fix_spaces_entail_wit_2_5.
+Lemma proof_of_p140_fix_spaces_entail_wit_2_2 : p140_fix_spaces_entail_wit_2_2.
 Proof.
-  unfold p140_fix_spaces_entail_wit_2_5.
+  unfold p140_fix_spaces_entail_wit_2_2.
   intros.
   pre_process.
   repeat rewrite app_Znth1 in * by lia.
@@ -672,9 +675,9 @@ Proof.
   - rewrite !Zlength_app, !Zlength_cons, Zlength_nil. lia.
 Qed.
 
-Lemma proof_of_p140_fix_spaces_return_wit_1 : p140_fix_spaces_return_wit_1.
+Lemma proof_of_p140_fix_spaces_return_wit_4 : p140_fix_spaces_return_wit_4.
 Proof.
-  unfold p140_fix_spaces_return_wit_1.
+  unfold p140_fix_spaces_return_wit_4.
   intros.
   pre_process.
   assert (Hsp0 : spacelen = 0) by lia.
@@ -699,9 +702,9 @@ Proof.
     end.
 Qed.
 
-Lemma proof_of_p140_fix_spaces_return_wit_2 : p140_fix_spaces_return_wit_2.
+Lemma proof_of_p140_fix_spaces_return_wit_3 : p140_fix_spaces_return_wit_3.
 Proof.
-  unfold p140_fix_spaces_return_wit_2.
+  unfold p140_fix_spaces_return_wit_3.
   intros.
   pre_process.
   Exists (out_l_2 ++ cons 45 nil) (k_3 + 1).
@@ -723,9 +726,9 @@ Proof.
   - solve_list_nonzero_goal.
 Qed.
 
-Lemma proof_of_p140_fix_spaces_return_wit_3 : p140_fix_spaces_return_wit_3.
+Lemma proof_of_p140_fix_spaces_return_wit_2 : p140_fix_spaces_return_wit_2.
 Proof.
-  unfold p140_fix_spaces_return_wit_3.
+  unfold p140_fix_spaces_return_wit_2.
   intros.
   pre_process.
   Exists ((out_l_2 ++ cons 95 nil) ++ cons 95 nil) ((k_3 + 1) + 1).
@@ -748,9 +751,9 @@ Proof.
   - solve_list_nonzero_goal.
 Qed.
 
-Lemma proof_of_p140_fix_spaces_return_wit_4 : p140_fix_spaces_return_wit_4.
+Lemma proof_of_p140_fix_spaces_return_wit_1 : p140_fix_spaces_return_wit_1.
 Proof.
-  unfold p140_fix_spaces_return_wit_4.
+  unfold p140_fix_spaces_return_wit_1.
   intros.
   pre_process.
   Exists (out_l_2 ++ cons 95 nil) (k_3 + 1).
@@ -770,4 +773,10 @@ Proof.
     end.
   - rewrite Zlength_app, Zlength_cons, Zlength_nil. lia.
   - solve_list_nonzero_goal.
+Qed.
+
+Lemma proof_of_p140_fix_spaces_partial_solve_wit_1_pure : p140_fix_spaces_partial_solve_wit_1_pure.
+Proof.
+  pre_process.
+  all: try solve [(entailer!; intros; lia) | entailer! | lia | nia | tauto].
 Qed.

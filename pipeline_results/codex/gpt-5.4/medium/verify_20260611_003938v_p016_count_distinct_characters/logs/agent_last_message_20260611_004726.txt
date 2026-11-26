@@ -1,0 +1,22 @@
+已推进到 `symexec` 和 `proof_manual.v` 编译通过。
+
+当前状态：
+- 修了 `strlen` 调用前置条件问题，`symexec` 现在能到文件尾。
+- 修了错误的 Coq import，`goal.v` / `proof_auto.v` / `proof_manual.v` 都能 `coqc`。
+- 为 `safety_wit_41` 补了一个手工证明，`proof_manual.v` 里没有 `Admitted` / `Axiom`。
+
+剩余问题：
+- `goal_check.v` 仍失败，当前缺少多组 manual witness：
+  - `entail_wit_1`
+  - `entail_wit_2`
+  - `entail_wit_3_1`, `3_2`, `3_3`
+  - `entail_wit_4_2`, `4_4`, `4_5`, `4_8`, `4_9`, `4_11`
+  - `entail_wit_5_1`, `5_2`
+  - `return_wit_1`
+  - `partial_solve_wit_1_pure`
+
+已修改文件：
+- [verify_20260611_003938v_p016_count_distinct_characters.c](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260611_003938v_p016_count_distinct_characters/verify_20260611_003938v_p016_count_distinct_characters.c)
+- [p016_count_distinct_characters_proof_manual.v](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260611_003938v_p016_count_distinct_characters/p016_count_distinct_characters_proof_manual.v)
+
+我没有把 audit 跑到 `0`，所以当前还不能写 `Final Result: Success`。

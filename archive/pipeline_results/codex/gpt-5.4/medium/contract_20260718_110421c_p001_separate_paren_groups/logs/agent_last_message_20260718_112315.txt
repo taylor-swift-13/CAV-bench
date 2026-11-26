@@ -1,0 +1,11 @@
+The contract source is unchanged in [p001_separate_paren_groups.c](/home/yangfp/CAV/2.0.4/CAV-bench/mid/humaneval/p001_separate_paren_groups.c:1) and [p001_separate_paren_groups.v](/home/yangfp/CAV/2.0.4/CAV-bench/mid/humaneval/p001_separate_paren_groups.v:1). It already matches the retry requirements now: bare QCP includes, function-level `Require`/`Ensure` only, and a definition-only companion `.v`.
+
+I fixed the workspace audit to match that accepted state by updating [issues.md](/home/yangfp/CAV/2.0.4/CAV-bench/pipeline_results/codex/gpt-5.4/medium/contract_20260718_110421c_p001_separate_paren_groups/logs/issues.md:1) and [metrics.md](/home/yangfp/CAV/2.0.4/CAV-bench/pipeline_results/codex/gpt-5.4/medium/contract_20260718_110421c_p001_separate_paren_groups/logs/metrics.md:1). The stale “wellformed failure” entry is removed, and the logs now record the repo skill, the allowed QCP docs actually present in this checkout, the narrow reference examples used, and the accepted gate state.
+
+Verified locally:
+- `cc -fsyntax-only ../mid/humaneval/p001_separate_paren_groups.c -IQCP_examples/QCP_demos_LLM`
+- `coqc ../mid/humaneval/p001_separate_paren_groups.v`
+
+Task-local gate status recorded in the workspace:
+- `contract_include_gate.log`: passed
+- `contract_annotation_gate.log`: passed

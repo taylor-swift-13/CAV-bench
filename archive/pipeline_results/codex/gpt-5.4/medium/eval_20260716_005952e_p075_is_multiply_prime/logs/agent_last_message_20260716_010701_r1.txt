@@ -1,0 +1,9 @@
+Wrote the eval outputs under [logs](../output/eval_20260716_005952e_p075_is_multiply_prime/logs):
+
+- [issues.md](../output/eval_20260716_005952e_p075_is_multiply_prime/logs/issues.md)
+- [metrics.md](../output/eval_20260716_005952e_p075_is_multiply_prime/logs/metrics.md)
+- [final_result.md](../output/eval_20260716_005952e_p075_is_multiply_prime/logs/final_result.md)
+
+Verdict is `Spec verdict: Buggy`, `Judge verdict: Fail`, `Final Result: Fail`. The contract is mathematically well-formed and uses a proper non-mirroring predicate, but the precondition `a < 100` is over-strong and leaves the behavior for larger inputs unjustifiably outside the specified domain.
+
+One constraint issue also surfaced: the requested file `.agents/skills/annotation-filling/docs/predicate-first-annotation.md` does not exist in this workspace, so I used the closest available annotation-filling guidance docs and recorded that in the logs.

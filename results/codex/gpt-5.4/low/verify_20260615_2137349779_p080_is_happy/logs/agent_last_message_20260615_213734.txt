@@ -1,0 +1,17 @@
+卡在 `proof_manual` 阶段，当前不是 `contract_program_mismatch_blocker`，而是 annotation/VC 结构问题还没收敛。
+
+已完成的是：
+- 修了 `strlen` 调用点，加入 `/*@ where l = l, n = len */`。
+- 补了循环 `Inv Assert`，并保留了 `3 <= len`，symexec 现在能跑通并刷新生成文件。
+- 依赖顺序编译里，`deps/string_bridge.v` 需要额外先按 `-R examples SimpleC.EE` 编一次，否则后续 `proof_auto/goal_check` 会因为 case-prefixed `deps.string_bridge` loadpath 失败。
+
+当前阻塞点是 `p080_is_happy_entail_wit_2` 一类 manual VC：生成的 entailment里源状态只有 `&( "s") |-> s`，目标却要求 `&( "s") |-> s_pre`，但没有可用的纯桥 `s = s_pre`。我尝试：
+- 直接在 `proof_manual.v` 证明这些缺失 witness；
+- 在 loop 前加桥接 `Assert`；
+都没收敛，后者还会触发 `i` 这个未初始化局部变量被 assertion 丢失的 symexec 错误。
+
+现在工作区保留了：
+- 已修正的 C 文件：[verify_20260615_2137349779_p080_is_happy.c](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260615_2137349779_p080_is_happy/verify_20260615_2137349779_p080_is_happy.c)
+- 我正在尝试的 manual proof 草稿：[p080_is_happy_proof_manual.v](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260615_2137349779_p080_is_happy/p080_is_happy_proof_manual.v)
+
+没有写 `issues.md` / `metrics.md`，因为 audit 还没通过，也没有确认到允许写 `Final Result: Fail` 的 contract blocker。

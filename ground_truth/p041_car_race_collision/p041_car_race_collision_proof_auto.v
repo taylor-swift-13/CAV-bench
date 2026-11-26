@@ -19,3 +19,7 @@ Local Open Scope list.
 Import naive_C_Rules.
 Require Import p041_car_race_collision.
 Local Open Scope sac.
+
+Lemma proof_of_car_race_collision_safety_wit_1 : car_race_collision_safety_wit_1.
+Proof. Admitted. 
+

@@ -1,0 +1,97 @@
+removed generated non-v entry: /home/yangfp/CAV/C/CAV/output/verify_20260607_033329_p011_string_xor/coq/generated/p011_string_xor_goal.vo -> /home/yangfp/CAV/C/CAV/output/verify_20260607_033329_p011_string_xor/coq/generated/p011_string_xor_goal.vo
+
+removed generated non-v entry: /home/yangfp/CAV/C/CAV/output/verify_20260607_033329_p011_string_xor/coq/generated/.p011_string_xor_goal.aux -> /home/yangfp/CAV/C/CAV/output/verify_20260607_033329_p011_string_xor/coq/generated/.p011_string_xor_goal.aux
+
+removed generated non-v entry: /home/yangfp/CAV/C/CAV/output/verify_20260607_033329_p011_string_xor/coq/generated/p011_string_xor_proof_auto.glob -> /home/yangfp/CAV/C/CAV/output/verify_20260607_033329_p011_string_xor/coq/generated/p011_string_xor_proof_auto.glob
+
+removed generated non-v entry: /home/yangfp/CAV/C/CAV/output/verify_20260607_033329_p011_string_xor/coq/generated/p011_string_xor_proof_auto.vo -> /home/yangfp/CAV/C/CAV/output/verify_20260607_033329_p011_string_xor/coq/generated/p011_string_xor_proof_auto.vo
+
+removed generated non-v entry: /home/yangfp/CAV/C/CAV/output/verify_20260607_033329_p011_string_xor/coq/generated/p011_string_xor_proof_auto.vok -> /home/yangfp/CAV/C/CAV/output/verify_20260607_033329_p011_string_xor/coq/generated/p011_string_xor_proof_auto.vok
+
+removed generated non-v entry: /home/yangfp/CAV/C/CAV/output/verify_20260607_033329_p011_string_xor/coq/generated/p011_string_xor_goal.vos -> /home/yangfp/CAV/C/CAV/output/verify_20260607_033329_p011_string_xor/coq/generated/p011_string_xor_goal.vos
+
+removed generated non-v entry: /home/yangfp/CAV/C/CAV/output/verify_20260607_033329_p011_string_xor/coq/generated/.p011_string_xor_proof_manual.aux -> /home/yangfp/CAV/C/CAV/output/verify_20260607_033329_p011_string_xor/coq/generated/.p011_string_xor_proof_manual.aux
+
+removed generated non-v entry: /home/yangfp/CAV/C/CAV/output/verify_20260607_033329_p011_string_xor/coq/generated/p011_string_xor_goal.vok -> /home/yangfp/CAV/C/CAV/output/verify_20260607_033329_p011_string_xor/coq/generated/p011_string_xor_goal.vok
+
+removed generated non-v entry: /home/yangfp/CAV/C/CAV/output/verify_20260607_033329_p011_string_xor/coq/generated/p011_string_xor_goal.glob -> /home/yangfp/CAV/C/CAV/output/verify_20260607_033329_p011_string_xor/coq/generated/p011_string_xor_goal.glob
+
+removed generated non-v entry: /home/yangfp/CAV/C/CAV/output/verify_20260607_033329_p011_string_xor/coq/generated/p011_string_xor_proof_manual.glob -> /home/yangfp/CAV/C/CAV/output/verify_20260607_033329_p011_string_xor/coq/generated/p011_string_xor_proof_manual.glob
+
+removed generated non-v entry: /home/yangfp/CAV/C/CAV/output/verify_20260607_033329_p011_string_xor/coq/generated/.p011_string_xor_proof_auto.aux -> /home/yangfp/CAV/C/CAV/output/verify_20260607_033329_p011_string_xor/coq/generated/.p011_string_xor_proof_auto.aux
+
+removed generated non-v entry: /home/yangfp/CAV/C/CAV/output/verify_20260607_033329_p011_string_xor/coq/generated/p011_string_xor_proof_auto.vos -> /home/yangfp/CAV/C/CAV/output/verify_20260607_033329_p011_string_xor/coq/generated/p011_string_xor_proof_auto.vos
+
+$ coqc /home/yangfp/CAV/C/CAV/output/verify_20260607_033329_p011_string_xor/coq/deps/char_array_strategy_goal.v
+rc=0
+
+
+$ coqc /home/yangfp/CAV/C/CAV/output/verify_20260607_033329_p011_string_xor/coq/deps/char_array_strategy_proof.v
+rc=0
+
+
+$ coqc /home/yangfp/CAV/C/CAV/output/verify_20260607_033329_p011_string_xor/coq/generated/p011_string_xor_goal.v
+rc=0
+
+
+$ coqc /home/yangfp/CAV/C/CAV/output/verify_20260607_033329_p011_string_xor/coq/generated/p011_string_xor_proof_auto.v
+rc=0
+
+
+$ coqc /home/yangfp/CAV/C/CAV/output/verify_20260607_033329_p011_string_xor/coq/generated/p011_string_xor_proof_manual.v
+rc=1
+File "/home/yangfp/CAV/C/CAV/output/verify_20260607_033329_p011_string_xor/coq/generated/p011_string_xor_proof_manual.v", line 160, characters 11-20:
+Error:
+In environment
+nb, na : Z
+l2, l1 : list Z
+output, b, a : Z
+buf_l_2 : list Z
+i : Z
+H : Znth i (l1 ++ 0 :: nil) 0 = Znth i (l2 ++ 0 :: nil) 0
+H0 : 0 <= na + 1
+H1 : 0 <= nb + 1
+H2 : i < na
+H3 : 0 <= i
+H4 : i <= na
+H5 : 0 <= na
+H6 : na < 2147483647
+H7 : 0 <= nb
+H8 : nb < 2147483647
+H9 : na <= nb
+H10 : Zlength buf_l_2 = na + 1
+H11 :
+  forall k : Z,
+  0 <= k < i ->
+  Znth k l1 0 = Znth k l2 0 /\ Znth k buf_l_2 0 = 48 \/
+  Znth k l1 0 <> Znth k l2 0 /\ Znth k buf_l_2 0 = 49
+H12 : forall k_2 : Z, 0 <= k_2 < i -> Znth k_2 buf_l_2 0 <> 0
+m : model
+H13 :
+  (CharArray.full output (na + 1) (replace_Znth i 48 buf_l_2) **
+   (CharArray.full b (nb + 1) (l2 ++ 0 :: nil) **
+    (CharArray.full a (na + 1) (l1 ++ 0 :: nil) ** &( "n") # Int |-> na))) m
+Hsp :
+  CharArray.full output (na + 1) (replace_Znth i 48 buf_l_2) **
+  (CharArray.full b (nb + 1) (l2 ++ 0 :: nil) **
+   (CharArray.full a (na + 1) (l1 ++ 0 :: nil) ** &( "n") # Int |-> na))
+  |-- &( "n") # Int |-> na ** CharArray.full a (na + 1) (l1 ++ 0 :: nil) **
+      CharArray.full b (nb + 1) (l2 ++ 0 :: nil) **
+      CharArray.full output (na + 1) (replace_Znth i 48 buf_l_2)
+The term "Hsp m H13" has type
+ "(&( "n") # Int |-> na ** CharArray.full a (na + 1) (l1 ++ 0 :: nil) **
+   CharArray.full b (nb + 1) (l2 ++ 0 :: nil) **
+   CharArray.full output (na + 1) (replace_Znth i 48 buf_l_2)) m"
+while it is expected to have type
+ "(“ 0 <= i + 1 ” && “ i + 1 <= na ” && “ 0 <= na ” && “ na < 2147483647 ” &&
+   “ 0 <= nb ” && “ nb < 2147483647 ” && “ na <= nb ” &&
+   “ Zlength (replace_Znth i 48 buf_l_2) = na + 1 ” &&
+   “ forall k : Z,
+     0 <= k < i + 1 ->
+     Znth k l1 0 = Znth k l2 0 /\ Znth k (replace_Znth i 48 buf_l_2) 0 = 48 \/
+     Znth k l1 0 <> Znth k l2 0 /\ Znth k (replace_Znth i 48 buf_l_2) 0 = 49
+   ” &&
+   “ forall k_2 : Z,
+     0 <= k_2 < i + 1 -> Znth k_2 (replace_Znth i 48 buf_l_2) 0 <> 0 ”) m".
+
+

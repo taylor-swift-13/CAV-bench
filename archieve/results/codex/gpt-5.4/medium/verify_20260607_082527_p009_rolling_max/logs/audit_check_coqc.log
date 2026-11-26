@@ -1,0 +1,61 @@
+removed generated non-v entry: /home/yangfp/CAV/C/CAV/output/verify_20260607_082527_p009_rolling_max/coq/generated/p009_rolling_max_proof_manual.glob -> /home/yangfp/CAV/C/CAV/output/verify_20260607_082527_p009_rolling_max/coq/generated/p009_rolling_max_proof_manual.glob
+
+removed generated non-v entry: /home/yangfp/CAV/C/CAV/output/verify_20260607_082527_p009_rolling_max/coq/generated/p009_rolling_max_goal.vo -> /home/yangfp/CAV/C/CAV/output/verify_20260607_082527_p009_rolling_max/coq/generated/p009_rolling_max_goal.vo
+
+removed generated non-v entry: /home/yangfp/CAV/C/CAV/output/verify_20260607_082527_p009_rolling_max/coq/generated/.p009_rolling_max_proof_manual.aux -> /home/yangfp/CAV/C/CAV/output/verify_20260607_082527_p009_rolling_max/coq/generated/.p009_rolling_max_proof_manual.aux
+
+removed generated non-v entry: /home/yangfp/CAV/C/CAV/output/verify_20260607_082527_p009_rolling_max/coq/generated/.p009_rolling_max_goal.aux -> /home/yangfp/CAV/C/CAV/output/verify_20260607_082527_p009_rolling_max/coq/generated/.p009_rolling_max_goal.aux
+
+removed generated non-v entry: /home/yangfp/CAV/C/CAV/output/verify_20260607_082527_p009_rolling_max/coq/generated/p009_rolling_max_goal.vos -> /home/yangfp/CAV/C/CAV/output/verify_20260607_082527_p009_rolling_max/coq/generated/p009_rolling_max_goal.vos
+
+removed generated non-v entry: /home/yangfp/CAV/C/CAV/output/verify_20260607_082527_p009_rolling_max/coq/generated/p009_rolling_max_goal.vok -> /home/yangfp/CAV/C/CAV/output/verify_20260607_082527_p009_rolling_max/coq/generated/p009_rolling_max_goal.vok
+
+removed generated non-v entry: /home/yangfp/CAV/C/CAV/output/verify_20260607_082527_p009_rolling_max/coq/generated/p009_rolling_max_goal.glob -> /home/yangfp/CAV/C/CAV/output/verify_20260607_082527_p009_rolling_max/coq/generated/p009_rolling_max_goal.glob
+
+$ coqc /home/yangfp/CAV/C/CAV/output/verify_20260607_082527_p009_rolling_max/coq/deps/array_shape_strategy_goal.v
+rc=0
+
+
+$ coqc /home/yangfp/CAV/C/CAV/output/verify_20260607_082527_p009_rolling_max/coq/deps/int_array_strategy_goal.v
+rc=0
+
+
+$ coqc /home/yangfp/CAV/C/CAV/output/verify_20260607_082527_p009_rolling_max/coq/deps/uint_array_strategy_goal.v
+rc=0
+
+
+$ coqc /home/yangfp/CAV/C/CAV/output/verify_20260607_082527_p009_rolling_max/coq/deps/undef_uint_array_strategy_goal.v
+rc=0
+
+
+$ coqc /home/yangfp/CAV/C/CAV/output/verify_20260607_082527_p009_rolling_max/coq/deps/array_shape_strategy_proof.v
+rc=0
+
+
+$ coqc /home/yangfp/CAV/C/CAV/output/verify_20260607_082527_p009_rolling_max/coq/deps/int_array_strategy_proof.v
+rc=0
+
+
+$ coqc /home/yangfp/CAV/C/CAV/output/verify_20260607_082527_p009_rolling_max/coq/deps/uint_array_strategy_proof.v
+rc=0
+
+
+$ coqc /home/yangfp/CAV/C/CAV/output/verify_20260607_082527_p009_rolling_max/coq/deps/undef_uint_array_strategy_proof.v
+rc=0
+
+
+$ coqc /home/yangfp/CAV/C/CAV/output/verify_20260607_082527_p009_rolling_max/original/p009_rolling_max.v
+rc=0
+
+
+$ coqc /home/yangfp/CAV/C/CAV/output/verify_20260607_082527_p009_rolling_max/coq/generated/p009_rolling_max_goal.v
+rc=0
+
+
+$ coqc /home/yangfp/CAV/C/CAV/output/verify_20260607_082527_p009_rolling_max/coq/generated/p009_rolling_max_proof_auto.v
+rc=1
+File "/home/yangfp/CAV/C/CAV/output/verify_20260607_082527_p009_rolling_max/coq/generated/p009_rolling_max_proof_auto.v", line 13, characters 37-58:
+Error: Cannot find a physical path bound to logical path
+p009_rolling_max_goal with prefix Verify.Annotated.
+
+

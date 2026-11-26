@@ -1,0 +1,7 @@
+已按限制完成评估，并写入：
+
+- [issues.md](../output/eval_20260720_150051e_p123_get_odd_collatz/logs/issues.md)
+- [metrics.md](../output/eval_20260720_150051e_p123_get_odd_collatz/logs/metrics.md)
+- [final_result.md](../output/eval_20260720_150051e_p123_get_odd_collatz/logs/final_result.md)
+
+结论是 `Spec verdict: Correct`，`Judge verdict: Pass`，因此 `Final Result: Success`。主要依据是：前置条件只要求实现真实需要的终止性、1024 固定缓冲区边界和 `3 * n + 1` 溢出安全；后置条件完整刻画了返回结果就是 Collatz trace 中所有奇数成员的升序排序，并把该数学结果和返回结构体中的 `size`、`data` 内容绑定起来。

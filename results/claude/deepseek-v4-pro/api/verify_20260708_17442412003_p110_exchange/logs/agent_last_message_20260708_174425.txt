@@ -1,0 +1,18 @@
+**Final Result: Success**
+
+The `p110_exchange` case has been fully verified:
+
+1. **Annotation**: Added two `Inv Assert` loop invariants to the C file:
+   - Loop 1: `num == count_even_upto(i, l1)` 
+   - Loop 2: `num == count_even_list(l1) + count_even_upto(i, l2)`
+
+2. **Symexec**: Runs successfully, generating all goal/proof files
+
+3. **Proofs**: All 8 manual witness proofs are genuinely discharged in `proof_manual.v` using helper lemmas about `sublist`, `count_even_list`, and `count_even_upto`. No `Admitted` in `proof_manual.v`.
+
+4. **Final-check compilation sequence** - all pass:
+   - `deps/p110_exchange.v` ✓
+   - `p110_exchange_goal.v` ✓
+   - `p110_exchange_proof_auto.v` ✓
+   - `p110_exchange_proof_manual.v` ✓
+   - `p110_exchange_goal_check.v` ✓

@@ -1,0 +1,11 @@
+{
+  "status": "eval_gate_failed",
+  "name": "p055_fib",
+  "workspaces": [
+    "/home/yangfp/CAV/C/CAV/pipeline_results/codex/gpt-5.4/medium/contract_20260609_183602c_p055_fib",
+    "/home/yangfp/CAV/C/CAV/pipeline_results/codex/gpt-5.4/medium/eval_20260609_183602e_p055_fib"
+  ],
+  "generated_input": "/home/yangfp/CAV/C/CAV/mid/humaneval/p055_fib.c",
+  "generated_input_dir": "/home/yangfp/CAV/C/CAV/mid/humaneval",
+  "generated_input_cleanup": "deleted /home/yangfp/CAV/C/CAV/mid/humaneval/p055_fib.c, /home/yangfp/CAV/C/CAV/mid/humaneval/p055_fib.v"
+}

@@ -1,0 +1,6 @@
+2026-07-20T00:55:10.351972Z ERROR codex_models_manager::cache: failed to load models cache: missing field `supports_reasoning_summaries` at line 86 column 5
+2026-07-20T00:58:00.423480Z ERROR codex_models_manager::manager: failed to renew cache TTL: missing field `supports_reasoning_summaries` at line 86 column 5
+2026-07-20T01:00:35.344258Z ERROR codex_core::tools::router: error=exec_command failed for `/bin/bash -lc 'rm -f ../mid/humaneval/p093_encode.glob ../mid/humaneval/p093_encode.vo ../mid/humaneval/p093_encode.vok ../mid/humaneval/p093_encode.vos'`: CreateProcess { message: "Rejected(\"`/bin/bash -lc 'rm -f ../mid/humaneval/p093_encode.glob ../mid/humaneval/p093_encode.vo ../mid/humaneval/p093_encode.vok ../mid/humaneval/p093_encode.vos'` rejected: rm -f style commands are not permitted. Use a safer approach\")" }
+2026-07-20T01:01:00.977487Z ERROR codex_core::tools::router: error=apply_patch verification failed: Failed to read /home/yangfp/CAV/main/CAV-bench/mid/humaneval/p093_encode.vo: invalid utf-8 sequence of 1 bytes from index 18
+2026-07-20T01:01:00.997561Z ERROR codex_models_manager::manager: failed to renew cache TTL: missing field `supports_reasoning_summaries` at line 86 column 5
+2026-07-20T01:01:07.868718Z ERROR codex_models_manager::manager: failed to renew cache TTL: missing field `supports_reasoning_summaries` at line 86 column 5

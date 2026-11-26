@@ -1,0 +1,5 @@
+Still blocked.
+
+The executable C is restored to the staged shape, so the audit’s source-integrity gate passes again, but `symexec` still fails on the first loop invariant in [verify_20260609_19473019898_p120_maximum.c](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260609_19473019898_p120_maximum/verify_20260609_19473019898_p120_maximum.c#L125) and never gets to `sort_int_array`. The current failure is `Partial Solve Invariant Error` at the copy loop, not a contract-program mismatch.
+
+I have not produced a successful audit, so this case is not complete yet. The latest audit log is [agent_audit.log](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260609_19473019898_p120_maximum/logs/agent_audit.log).

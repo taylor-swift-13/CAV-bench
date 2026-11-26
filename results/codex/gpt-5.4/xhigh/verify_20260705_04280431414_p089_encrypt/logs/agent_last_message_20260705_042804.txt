@@ -1,0 +1,5 @@
+已在 [verify_20260705_04280431414_p089_encrypt.c](/home/yangfp/CAV/C/CAV-bench/QualifiedCProgramming/QCP_examples/CAV/verify_20260705_04280431414_p089_encrypt/verify_20260705_04280431414_p089_encrypt.c:51) 固化循环 invariant，并在 [p089_encrypt_proof_manual.v](/home/yangfp/CAV/C/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260705_04280431414_p089_encrypt/p089_encrypt_proof_manual.v:25) 完成全部缺失 witness 证明。`proof_manual.v` 现在只含 6 个 witness lemmas，没有额外 helper lemma、`Admitted` 或 `Axiom`。我也写入了 [issues.md](/home/yangfp/CAV/C/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260705_04280431414_p089_encrypt/logs/issues.md:1) 和 [metrics.md](/home/yangfp/CAV/C/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260705_04280431414_p089_encrypt/logs/metrics.md:1)。
+
+按给定顺序完成了 final-check：`symexec` 成功，随后 `string_bridge.v`、`p089_encrypt.v`、`p089_encrypt_goal.v`、`p089_encrypt_proof_auto.v`、`p089_encrypt_proof_manual.v`、`p089_encrypt_goal_check.v` 全部 `coqc` 通过。case 目录下 `.aux` 和可删除的 `.tmp` 内容已清理；仅剩 `logs/.tmp` 里的当前会话占用挂载目录，属于环境运行时残留，不是 case 证明产物。
+
+Final Result: Success

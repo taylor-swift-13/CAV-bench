@@ -1,0 +1,44 @@
+{
+  "ok": true,
+  "workspace": "/home/yangfp/CAV/C/CAV/output/verify_20260620_1016032261_p078_hex_key",
+  "case": "p078_hex_key",
+  "inputs": {
+    "input_c": "/home/yangfp/CAV/C/CAV/input/humaneval/p078_hex_key.c",
+    "input_v": "/home/yangfp/CAV/C/CAV/input/humaneval/p078_hex_key.v",
+    "annotated_c": "/home/yangfp/CAV/C/CAV/annotated/verify_20260620_1016032261_p078_hex_key.c"
+  },
+  "summary": {
+    "findings": 2,
+    "errors": 0,
+    "warnings": 2,
+    "groups": {
+      "import_review": 2
+    },
+    "categories": {
+      "forbidden_import": 2
+    },
+    "ok": true
+  },
+  "findings": [
+    {
+      "case": "p078_hex_key",
+      "group": "import_review",
+      "category": "forbidden_import",
+      "severity": "warning",
+      "file": "/home/yangfp/CAV/C/CAV/output/verify_20260620_1016032261_p078_hex_key/coq/generated/p078_hex_key_proof_manual.v",
+      "line": 21,
+      "snippet": "Require Import string_bridge.",
+      "message": "Import `string_bridge` is outside the known QCP/Coq library set; confirm it is not used to smuggle in an assumption."
+    },
+    {
+      "case": "p078_hex_key",
+      "group": "import_review",
+      "category": "forbidden_import",
+      "severity": "warning",
+      "file": "/home/yangfp/CAV/C/CAV/output/verify_20260620_1016032261_p078_hex_key/coq/generated/p078_hex_key_proof_manual.v",
+      "line": 22,
+      "snippet": "Require Import p078_hex_key.",
+      "message": "Import `p078_hex_key` is outside the known QCP/Coq library set; confirm it is not used to smuggle in an assumption."
+    }
+  ]
+}

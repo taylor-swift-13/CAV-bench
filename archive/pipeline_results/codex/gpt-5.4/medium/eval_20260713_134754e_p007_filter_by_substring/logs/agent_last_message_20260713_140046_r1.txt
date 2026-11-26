@@ -1,0 +1,9 @@
+The eval is complete. I wrote the required verdict files under [logs](../output/eval_20260713_134754e_p007_filter_by_substring/logs):
+
+- [issues.md](../output/eval_20260713_134754e_p007_filter_by_substring/logs/issues.md)
+- [metrics.md](../output/eval_20260713_134754e_p007_filter_by_substring/logs/metrics.md)
+- [final_result.md](../output/eval_20260713_134754e_p007_filter_by_substring/logs/final_result.md)
+
+Verdict: `Spec verdict: Buggy`, `Judge verdict: Fail`, `Final Result: Fail`.
+
+The core reason is straightforward: the contract for `p007_filter_by_substring` restores the input arrays but does not specify the returned `StrArray` at all, so it does not state the filtering effect, does not cover `out.size`/`out.data`, and does not distinguish the allocation-failure path from the successful filtering path. I also recorded that the two mandated QCP docs were missing at the exact paths you provided, so I did not substitute any other repo-level skill files.

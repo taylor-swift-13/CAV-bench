@@ -1,0 +1,16 @@
+Final Result: Success
+
+Completed the case in the active QCP mirror. I added the required C annotations, regenerated the QCP Coq targets, proved all ten manual witnesses in `p110_exchange_proof_manual.v`, and ran the full final-check sequence successfully:
+
+- `symexec`: passed
+- dep `p110_exchange.v`: passed
+- `p110_exchange_goal.v`: passed
+- `p110_exchange_proof_auto.v`: passed
+- `p110_exchange_proof_manual.v`: passed
+- `p110_exchange_goal_check.v`: passed
+
+Logs written:
+- `SeparationLogic/examples/CAV/verify_20260621_03214017933_p110_exchange/logs/issues.md`
+- `SeparationLogic/examples/CAV/verify_20260621_03214017933_p110_exchange/logs/metrics.md`
+
+Note: `qcp-mcp` was not exposed in this environment, so annotation checking used semantic subagent review plus official `symexec` validation.

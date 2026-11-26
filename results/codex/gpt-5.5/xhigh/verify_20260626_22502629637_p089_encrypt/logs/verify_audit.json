@@ -1,0 +1,54 @@
+{
+  "ok": true,
+  "workspace": "/home/yangfp/CAV/C/CAV/output/verify_20260626_22502629637_p089_encrypt",
+  "case": "p089_encrypt",
+  "inputs": {
+    "input_c": "/home/yangfp/CAV/C/CAV/input/humaneval/p089_encrypt.c",
+    "input_v": "/home/yangfp/CAV/C/CAV/input/humaneval/p089_encrypt.v",
+    "annotated_c": "/home/yangfp/CAV/C/CAV/annotated/verify_20260626_22502629637_p089_encrypt.c"
+  },
+  "summary": {
+    "findings": 3,
+    "errors": 0,
+    "warnings": 3,
+    "groups": {
+      "import_review": 3
+    },
+    "categories": {
+      "forbidden_import": 3
+    },
+    "ok": true
+  },
+  "findings": [
+    {
+      "case": "p089_encrypt",
+      "group": "import_review",
+      "category": "forbidden_import",
+      "severity": "warning",
+      "file": "/home/yangfp/CAV/C/CAV/output/verify_20260626_22502629637_p089_encrypt/coq/generated/p089_encrypt_proof_manual.v",
+      "line": 15,
+      "snippet": "Require Import Lia.",
+      "message": "Import `Lia` is outside the known QCP/Coq library set; confirm it is not used to smuggle in an assumption."
+    },
+    {
+      "case": "p089_encrypt",
+      "group": "import_review",
+      "category": "forbidden_import",
+      "severity": "warning",
+      "file": "/home/yangfp/CAV/C/CAV/output/verify_20260626_22502629637_p089_encrypt/coq/generated/p089_encrypt_proof_manual.v",
+      "line": 21,
+      "snippet": "Require Import string_bridge.",
+      "message": "Import `string_bridge` is outside the known QCP/Coq library set; confirm it is not used to smuggle in an assumption."
+    },
+    {
+      "case": "p089_encrypt",
+      "group": "import_review",
+      "category": "forbidden_import",
+      "severity": "warning",
+      "file": "/home/yangfp/CAV/C/CAV/output/verify_20260626_22502629637_p089_encrypt/coq/generated/p089_encrypt_proof_manual.v",
+      "line": 22,
+      "snippet": "Require Import p089_encrypt.",
+      "message": "Import `p089_encrypt` is outside the known QCP/Coq library set; confirm it is not used to smuggle in an assumption."
+    }
+  ]
+}

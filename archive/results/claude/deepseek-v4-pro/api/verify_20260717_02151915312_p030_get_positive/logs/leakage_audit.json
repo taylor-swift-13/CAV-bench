@@ -1,0 +1,34 @@
+{
+  "summary": {
+    "transcripts": 1,
+    "findings": 2,
+    "errors": 2,
+    "categories": [
+      "cav_parent_scan",
+      "other_cav_workspace_access"
+    ],
+    "clean": false
+  },
+  "findings": [
+    {
+      "case": "verify_20260717_02151915312_p030_get_positive",
+      "transcript": "/home/yangfp/CAV/2.0.4/CAV-bench/output/verify_20260717_02151915312_p030_get_positive/logs/agent_stdout_20260717_021519.jsonl",
+      "line": 19454,
+      "tool": "Bash",
+      "category": "other_cav_workspace_access",
+      "severity": "error",
+      "snippet": "find /home/yangfp/CAV/2.0.4/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/ -name \"*proof_manual*\" -newer /home/yangfp/CAV/2.0.4/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260716_2307066304_p030_get_positive/ 2>/dev/null | head -5",
+      "message": "Agent accessed QCP CAV workspace `verify_20260716_2307066304_p030_get_positive` outside the current case."
+    },
+    {
+      "case": "verify_20260717_02151915312_p030_get_positive",
+      "transcript": "/home/yangfp/CAV/2.0.4/CAV-bench/output/verify_20260717_02151915312_p030_get_positive/logs/agent_stdout_20260717_021519.jsonl",
+      "line": 19454,
+      "tool": "Bash",
+      "category": "cav_parent_scan",
+      "severity": "error",
+      "snippet": "find /home/yangfp/CAV/2.0.4/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/ -name \"*proof_manual*\" -newer /home/yangfp/CAV/2.0.4/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260716_2307066304_p030_get_positive/ 2>/dev/null | head -5",
+      "message": "Agent scanned the QCP CAV parent directory instead of the current workspace."
+    }
+  ]
+}

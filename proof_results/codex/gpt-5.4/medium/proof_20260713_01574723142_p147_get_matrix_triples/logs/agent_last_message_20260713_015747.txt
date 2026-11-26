@@ -1,0 +1,5 @@
+The proof run is not complete.
+
+I ran the required single symexec pass successfully, and the staged dep, goal, and auto files compile. I updated [p147_get_matrix_triples_proof_manual.v](/home/yangfp/CAV/DLC/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/proof_20260713_01574723142_p147_get_matrix_triples/p147_get_matrix_triples_proof_manual.v) with partial manual proofs, but `coqc` still fails in the manual file at the nonlinear bound subproof for `proof_of_get_matrix_triples_safety_wit_26_split_goal_1`. Because manual proof compilation is still failing, I could not complete the QCP final-check sequence or report `Final Result: Success`.
+
+I recorded the current state in [issues.md](/home/yangfp/CAV/DLC/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/proof_20260713_01574723142_p147_get_matrix_triples/logs/issues.md) and [metrics.md](/home/yangfp/CAV/DLC/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/proof_20260713_01574723142_p147_get_matrix_triples/logs/metrics.md). The current blocker is the `coqc` error at line 158 of the manual proof, inside the recursive counter bound argument for `count + 1 <= INT_MAX`.

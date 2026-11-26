@@ -1,0 +1,3 @@
+已完成 eval 判定。结论是 `Spec verdict: Correct`、`Judge verdict: Pass`、`Final Result: Success`，依据是这份 contract 在成功路径上完整刻画了“奇数下标保持不变、偶数下标子序列非降序、且该子序列是输入偶数下标子序列的一个 permutation”的数学效果，前置条件也只包含长度/内存/整数安全所必需的约束。
+
+结果文件已写到指定目录：[issues.md](/home/yangfp/CAV/C/CAV/pipeline_results/codex/gpt-5.4/medium/eval_20260623_203409e_p037_sort_even/logs/issues.md)、[metrics.md](/home/yangfp/CAV/C/CAV/pipeline_results/codex/gpt-5.4/medium/eval_20260623_203409e_p037_sort_even/logs/metrics.md)、[final_result.md](/home/yangfp/CAV/C/CAV/pipeline_results/codex/gpt-5.4/medium/eval_20260623_203409e_p037_sort_even/logs/final_result.md)。另外，未发现 companion `.v` 文件；当前判定基于 C 合同本身以及显式导入的标准 Coq `Permutation`。

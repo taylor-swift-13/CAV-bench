@@ -1,0 +1,4 @@
+[ark-2-deepseek] START p035_max_element ts=20260713_11353018679
+[ark-2-deepseek] RUN_DONE p035_max_element rc=1 workspace=output/verify_20260713_11353018679_p035_max_element
+[ark-2-deepseek] COPIED p035_max_element -> /home/yangfp/CAV/2.0.4/CAV-bench/results/claude/deepseek-v4-pro/api/verify_20260713_11353018679_p035_max_element
+[ark-2-deepseek] DONE p035_max_element rc=1 workspace=output/verify_20260713_11353018679_p035_max_element

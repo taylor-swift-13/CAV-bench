@@ -1,0 +1,14 @@
+Implemented and verified the case in the active QCP mirror.
+
+Changed:
+- [verify_20260623_1904058780_p005_intersperse.c](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260623_1904058780_p005_intersperse/verify_20260623_1904058780_p005_intersperse.c): added loop/resource annotations and removed an unused Coq import annotation.
+- [p005_intersperse_proof_manual.v](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260623_1904058780_p005_intersperse/p005_intersperse_proof_manual.v): added the four required manual witness proofs.
+- Wrote [issues.md](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260623_1904058780_p005_intersperse/logs/issues.md) and [metrics.md](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260623_1904058780_p005_intersperse/logs/metrics.md).
+
+Final checks passed:
+- symexec completed to function end.
+- `coqc` passed for `goal`, `proof_auto`, `proof_manual`, and `goal_check`.
+- Manual proof scan found no `Admitted`, `Axiom`, or forbidden helper definitions.
+- Case `.tmp` and `.aux` files were cleaned; only busy sandbox mount entries under `logs/.tmp` could not be removed.
+
+Final Result: Success

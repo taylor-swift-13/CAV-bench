@@ -1,0 +1,7 @@
+$ coqc /home/yangfp/CAV/main/CAV-bench/mid/humaneval/p123_get_odd_collatz.v
+rc=0
+
+# stdout
+
+# stderr
+

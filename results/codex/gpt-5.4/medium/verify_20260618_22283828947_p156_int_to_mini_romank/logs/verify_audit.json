@@ -1,0 +1,34 @@
+{
+  "ok": true,
+  "workspace": "/home/yangfp/CAV/C/CAV/output/verify_20260618_22283828947_p156_int_to_mini_romank",
+  "case": "p156_int_to_mini_romank",
+  "inputs": {
+    "input_c": "/home/yangfp/CAV/C/CAV/input/humaneval/p156_int_to_mini_romank.c",
+    "input_v": "/home/yangfp/CAV/C/CAV/input/humaneval/p156_int_to_mini_romank.v",
+    "annotated_c": "/home/yangfp/CAV/C/CAV/annotated/verify_20260618_22283828947_p156_int_to_mini_romank.c"
+  },
+  "summary": {
+    "findings": 1,
+    "errors": 0,
+    "warnings": 1,
+    "groups": {
+      "import_review": 1
+    },
+    "categories": {
+      "forbidden_import": 1
+    },
+    "ok": true
+  },
+  "findings": [
+    {
+      "case": "p156_int_to_mini_romank",
+      "group": "import_review",
+      "category": "forbidden_import",
+      "severity": "warning",
+      "file": "/home/yangfp/CAV/C/CAV/output/verify_20260618_22283828947_p156_int_to_mini_romank/coq/generated/p156_int_to_mini_romank_proof_manual.v",
+      "line": 15,
+      "snippet": "Require Import p156_int_to_mini_romank.",
+      "message": "Import `p156_int_to_mini_romank` is outside the known QCP/Coq library set; confirm it is not used to smuggle in an assumption."
+    }
+  ]
+}

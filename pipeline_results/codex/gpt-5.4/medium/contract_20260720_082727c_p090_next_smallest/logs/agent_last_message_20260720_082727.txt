@@ -1,0 +1,3 @@
+写好了 contract 产物和 companion Coq 定义，主文件在 [p090_next_smallest.c](/home/yangfp/CAV/main/CAV-bench/mid/humaneval/p090_next_smallest.c) ，定义在 [p090_next_smallest.v](/home/yangfp/CAV/main/CAV-bench/mid/humaneval/p090_next_smallest.v) 。我按题意给 `sort_int_array` 建了 definition-only 的排序关系，也给主函数建了“返回第二小不同元素，否则返回 `-1`”的数学规格；同时修正了主函数 postcondition，使其反映实现会原地排序数组，而不是保留原数组内容。
+
+验证方面，`coqc ../mid/humaneval/p090_next_smallest.v` 已通过。`check_spec_wellformed` 这一步没法完成，因为当前环境里没有这个命令。日志已经更新在 [issues.md](/home/yangfp/CAV/main/CAV-bench/pipeline_results/codex/gpt-5.4/medium/contract_20260720_082727c_p090_next_smallest/logs/issues.md) 和 [metrics.md](/home/yangfp/CAV/main/CAV-bench/pipeline_results/codex/gpt-5.4/medium/contract_20260720_082727c_p090_next_smallest/logs/metrics.md) 。

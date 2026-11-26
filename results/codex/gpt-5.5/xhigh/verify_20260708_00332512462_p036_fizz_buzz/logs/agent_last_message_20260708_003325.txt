@@ -1,0 +1,14 @@
+Completed the QCP mirror verification for `p036_fizz_buzz`.
+
+Updated:
+- `SeparationLogic/examples/CAV/verify_20260708_00332512462_p036_fizz_buzz/p036_fizz_buzz_proof_manual.v`
+- `SeparationLogic/examples/CAV/verify_20260708_00332512462_p036_fizz_buzz/logs/issues.md`
+- `SeparationLogic/examples/CAV/verify_20260708_00332512462_p036_fizz_buzz/logs/metrics.md`
+
+Verified:
+- symexec passed
+- deps, goal, proof_auto, proof_manual, goal_check all compiled in order
+- no `Admitted`, `Abort`, extra `Axiom`, or forbidden lemma hits
+- case `.tmp` and Coq build artifacts cleaned
+
+Final Result: Success

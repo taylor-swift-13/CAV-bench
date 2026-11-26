@@ -1,0 +1,5 @@
+Final Result: Fail
+
+这是一个确认过的 `contract_program_mismatch_blocker`。活跃源文件 [verify_20260713_0812029916_p092_any_int.c](/home/yangfp/CAV/2.0.4/CAV-bench/QualifiedCProgramming/QCP_examples/CAV/verify_20260713_0812029916_p092_any_int/verify_20260713_0812029916_p092_any_int.c:10) 里只有 `he_external_round(double x)` 的声明和 `he_round_spec(x, __return)` 合同，没有 runner 指定的 `p092_any_int`；同时 `he_round_spec` 也不在当前 case、deps 或允许读取的公共 QCP 参考里。按你给的原始 `symexec` 命令实跑后，立即在第 1 行 `#include <...>` 处报 parser 错误；而 `deps/p092_any_int.v` 的首个 `coqc` 检查是通过的，所以不是工具链坏了，而是 staged source/contract 本身不满足当前 QCP workflow 输入要求。
+
+证据和结论已写入 [issues.md](/home/yangfp/CAV/2.0.4/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260713_0812029916_p092_any_int/logs/issues.md:1) 和 [metrics.md](/home/yangfp/CAV/2.0.4/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260713_0812029916_p092_any_int/logs/metrics.md:1)。在不改原 executable 程序、不过度发明 `he_round_spec` 语义、也不凭空新增/改名目标函数的前提下，这个 case 不能继续验证，必须回到 Contract/runner staging 修正。

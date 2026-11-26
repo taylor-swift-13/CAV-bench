@@ -1,0 +1,5 @@
+Updated the contract in [p022_filter_integers.c](/home/yangfp/CAV/2.0.4/CAV-bench/mid/humaneval/p022_filter_integers.c:1) and [p022_filter_integers.v](/home/yangfp/CAV/2.0.4/CAV-bench/mid/humaneval/p022_filter_integers.v:1). The main change was to replace the previous proof-shaped helper with a definition-only business relation over encoded `(type_tag, payload)` cells, while keeping the C side as a function-level contract only. I also tightened the size precondition to conservatively rule out index and allocation-size overflow in this normalized model.
+
+I created and updated [issues.md](/home/yangfp/CAV/2.0.4/CAV-bench/pipeline_results/codex/gpt-5.4/medium/contract_20260716_143415c_p022_filter_integers/logs/issues.md:1) and [metrics.md](/home/yangfp/CAV/2.0.4/CAV-bench/pipeline_results/codex/gpt-5.4/medium/contract_20260716_143415c_p022_filter_integers/logs/metrics.md:1) with the RTE/UB audit, the semantic normalization note, the missing-doc-path discrepancy, and the gate results.
+
+Verification: `coqc ../mid/humaneval/p022_filter_integers.v` passed. `check_spec_wellformed` could not be run because that executable is not installed in the current environment.

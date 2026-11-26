@@ -1,0 +1,33 @@
+# Verify Metrics
+
+- Stage: `verify`
+- Status: `Success`
+- Attempts: `1`
+- Last agent exit code: `0`
+- Start time: `2026-06-29 23:21:43 +0800`
+- End time: `2026-06-29 23:49:24 +0800`
+- Wall-clock time (seconds): `1660.62`
+- Agent: `claude`
+- Model: `deepseek-v4-pro`
+- Reasoning effort: `api`
+- Input C: `/home/yangfp/CAV/C/CAV-bench/input/humaneval/p138_is_equal_to_sum_even.c`
+- Input V: `/home/yangfp/CAV/C/CAV-bench/input/humaneval/p138_is_equal_to_sum_even.v`
+- Annotated C snapshot: `/home/yangfp/CAV/C/CAV-bench/output/verify_20260629_2321424507_p138_is_equal_to_sum_even/annotated/verify_20260629_2321424507_p138_is_equal_to_sum_even.c`
+- Annotated C global cleanup: `deleted /home/yangfp/CAV/C/CAV-bench/annotated/verify_20260629_2321424507_p138_is_equal_to_sum_even.c`
+- Prompt file: `/home/yangfp/CAV/C/CAV-bench/output/verify_20260629_2321424507_p138_is_equal_to_sum_even/logs/agent_prompt_20260629_232143.txt`
+- Agent stdout: `/home/yangfp/CAV/C/CAV-bench/output/verify_20260629_2321424507_p138_is_equal_to_sum_even/logs/agent_stdout_20260629_232143.jsonl`
+- Agent stdout timeline: `/home/yangfp/CAV/C/CAV-bench/output/verify_20260629_2321424507_p138_is_equal_to_sum_even/logs/agent_stdout_20260629_232143.jsonl.timeline.tsv`
+- Agent stderr: `/home/yangfp/CAV/C/CAV-bench/output/verify_20260629_2321424507_p138_is_equal_to_sum_even/logs/agent_stderr_20260629_232143.log`
+- Agent last message: `/home/yangfp/CAV/C/CAV-bench/output/verify_20260629_2321424507_p138_is_equal_to_sum_even/logs/agent_last_message_20260629_232143.txt`
+- Agent CLI input_tokens: `11333282`
+- Agent CLI output_tokens: `62655`
+- Agent CLI total_tokens: `11395937`
+- Agent CLI uncached_input_tokens: `512930`
+- Agent CLI cache_creation_input_tokens: `0`
+- Agent CLI cache_read_input_tokens: `10820352`
+- Agent CLI claude_stream_input_tokens: `24620789`
+- Agent CLI claude_stream_output_tokens: `477`
+- Agent CLI claude_stream_cache_read_input_tokens: `0`
+- Agent CLI claude_stream_assistant_events: `304`
+- Experience updates: none
+Final Result: Success

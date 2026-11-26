@@ -1,0 +1,15 @@
+Completed the case in the active QCP mirror.
+
+Updated:
+- [verify_20260627_23214616878_p110_exchange.c](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260627_23214616878_p110_exchange/verify_20260627_23214616878_p110_exchange.c)
+- [p110_exchange_proof_manual.v](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260627_23214616878_p110_exchange/p110_exchange_proof_manual.v)
+- [issues.md](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260627_23214616878_p110_exchange/logs/issues.md)
+- [metrics.md](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260627_23214616878_p110_exchange/logs/metrics.md)
+
+Verified:
+- symexec completed to file end.
+- `deps/p110_exchange.v`, `p110_exchange_goal.v`, `p110_exchange_proof_auto.v`, `p110_exchange_proof_manual.v`, and `p110_exchange_goal_check.v` all compile in order.
+- Manual proof has no `Admitted`, no extra `Axiom`, and only the nine witness lemmas.
+- Case-generated Coq build artifacts and active Coq `.tmp` scratch were cleaned. Sandbox-managed `logs/.tmp` mount dirs were recreated by shell execution and reported busy on deletion; they are not case proof artifacts.
+
+Final Result: Success

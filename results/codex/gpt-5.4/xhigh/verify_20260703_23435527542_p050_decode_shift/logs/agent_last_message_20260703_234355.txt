@@ -1,0 +1,5 @@
+Updated [verify_20260703_23435527542_p050_decode_shift.c](/home/yangfp/CAV/C/CAV-bench/QualifiedCProgramming/QCP_examples/CAV/verify_20260703_23435527542_p050_decode_shift/verify_20260703_23435527542_p050_decode_shift.c) and completed the manual witness proofs in [p050_decode_shift_proof_manual.v](/home/yangfp/CAV/C/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260703_23435527542_p050_decode_shift/p050_decode_shift_proof_manual.v). The current mirror now has successful symexec on the annotated C and the ordered `coqc` sequence passes through `p050_decode_shift_goal_check.v`.
+
+Wrote [issues.md](/home/yangfp/CAV/C/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260703_23435527542_p050_decode_shift/logs/issues.md) and [metrics.md](/home/yangfp/CAV/C/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260703_23435527542_p050_decode_shift/logs/metrics.md). I removed the case `.aux` files and cleared the case `.tmp`; the only hidden leftovers I could not delete were sandbox-created busy mount directories under `logs/.tmp` (`.agents`, `.codex`).
+
+Final Result: Success

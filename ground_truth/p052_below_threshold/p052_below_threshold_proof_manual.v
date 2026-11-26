@@ -26,6 +26,9 @@ Local Open Scope list_scope.
 
 (* Proof helpers moved from p052_below_threshold.v so public contract files expose definitions only. *)
 
+Require Import gt_qcp210_compat.
+Ltac pre_process ::= gt_pre_process.
+
 Lemma problem_52_spec_false_of_counter : forall l n t i,
   Zlength l = n ->
   0 <= i < n ->
@@ -56,7 +59,7 @@ Proof.
 Qed.
 
 
-Lemma proof_of_p052_below_threshold_entail_wit_2 : p052_below_threshold_entail_wit_2.
+Lemma gt_legacy_proof_of_p052_below_threshold_entail_wit_2 : p052_below_threshold_entail_wit_2.
 Proof.
   pre_process.
   andp_cancel; auto; try lia.
@@ -73,7 +76,7 @@ Lemma proof_of_p052_below_threshold_return_wit_1 : p052_below_threshold_return_w
 Proof.
   pre_process.
   prop_apply (IntArray.full_Zlength l_pre). Intros.
-  Right.
+  try Right.
   andp_cancel; auto; try lia.
   apply problem_52_spec_true_of_all_below with (n := l_size_pre); auto.
   intros k Hk.
@@ -87,8 +90,14 @@ Lemma proof_of_p052_below_threshold_return_wit_2 : p052_below_threshold_return_w
 Proof.
   pre_process.
   prop_apply (IntArray.full_Zlength l_pre). Intros.
-  Left.
+  try Left.
   andp_cancel; auto; try lia.
   apply problem_52_spec_false_of_counter with (n := l_size_pre) (i := i);
     auto; lia.
+Qed.
+
+Lemma proof_of_p052_below_threshold_entail_wit_1 : p052_below_threshold_entail_wit_1.
+Proof.
+  pre_process.
+  all: try solve [(entailer!; intros; lia) | entailer! | lia | nia | tauto].
 Qed.

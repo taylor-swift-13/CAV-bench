@@ -191,7 +191,7 @@ Proof.
   prepare_127.
 Qed.
 
-Lemma proof_of_p127_intersection_safety_wit_12 : p127_intersection_safety_wit_12.
+Lemma gt_legacy_proof_of_p127_intersection_safety_wit_12 : p127_intersection_safety_wit_12.
 Proof.
   unfold p127_intersection_safety_wit_12.
   intros.

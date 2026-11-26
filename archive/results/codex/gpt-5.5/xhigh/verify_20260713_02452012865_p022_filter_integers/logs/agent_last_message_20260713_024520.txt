@@ -1,0 +1,3 @@
+Symexec and the dependency-ordered Coq final-check sequence passed. `p022_filter_integers_proof_manual.v` is empty, so there are no manual obligations. Wrote `logs/issues.md` and `logs/metrics.md`.
+
+Final Result: Success

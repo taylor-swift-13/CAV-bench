@@ -1,0 +1,5 @@
+Wrote the required eval outputs to [issues.md](/home/yangfp/CAV/C/CAV/pipeline_results/codex/gpt-5.4/medium/eval_20260611_163327e_p036_fizz_buzz/logs/issues.md), [metrics.md](/home/yangfp/CAV/C/CAV/pipeline_results/codex/gpt-5.4/medium/eval_20260611_163327e_p036_fizz_buzz/logs/metrics.md), and [final_result.md](/home/yangfp/CAV/C/CAV/pipeline_results/codex/gpt-5.4/medium/eval_20260611_163327e_p036_fizz_buzz/logs/final_result.md).
+
+Verdict is `Spec verdict: Buggy`, `Judge verdict: Fail`, `Final Result: Fail`. The main reasons are that the contract adds an unsupported upper bound `n <= 1000000000` in [p036_fizz_buzz.c](/home/yangfp/CAV/C/CAV/mid/humaneval/p036_fizz_buzz.c:8), and the companion spec in [p036_fizz_buzz.v](/home/yangfp/CAV/C/CAV/mid/humaneval/p036_fizz_buzz.v:10) is algorithm-shaped recursion rather than a predicate-first mathematical characterization under the QCP spec-quality rules.
+
+I did not run compile or proof gates, consistent with the eval-stage boundary you specified.

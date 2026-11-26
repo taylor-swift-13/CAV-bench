@@ -28,6 +28,9 @@ Local Open Scope list_scope.
 
 (* Proof helpers moved from p108_count_nums.v so public contract files expose definitions only. *)
 
+Require Import gt_qcp210_compat.
+Ltac pre_process ::= gt_pre_process.
+
 Lemma signed_digit_loop_last : forall fuel current sum,
   0 <= current < 10 ->
   signed_digit_loop fuel current sum = sum - current.

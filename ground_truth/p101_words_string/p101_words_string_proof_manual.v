@@ -35,6 +35,9 @@ Local Open Scope sac.
 
 
 
+
+Require Import gt_qcp210_heap_compat.
+
 Lemma words_rows_heap_101_nil :
   emp |-- words_rows_heap_101 nil nil.
 Proof.
@@ -845,7 +848,8 @@ Proof.
   Exists output_ptrs_2 output_rows_2.
   unfold store_string; words_entailer.
   rewrite word_payload_101_step_offset_c_string by (unfold string_length in *; lia).
-  reflexivity.
+  try reflexivity.
+  all: try (rewrite CharArray.undef_seg_empty; entailer!).
 Qed.
 
 Lemma proof_of_words_string_entail_wit_4 : words_string_entail_wit_4.
@@ -853,12 +857,13 @@ Proof.
   constructor; pre_process_default.
   Exists output_ptrs_2 output_rows_2.
   unfold store_string.
-  rewrite CharArray.undef_seg_empty.
+  try rewrite CharArray.undef_seg_empty.
   words_entailer.
   rewrite word_row_101_unfold.
   replace (start + k) with i by lia.
   replace (k + 1) with (len + 1) by lia.
-  reflexivity.
+  try reflexivity.
+  all: try (rewrite CharArray.undef_seg_empty; entailer!).
 Qed.
 
 Lemma proof_of_words_string_entail_wit_5 : words_string_entail_wit_5.
@@ -889,7 +894,7 @@ Proof.
   - rewrite Zlength_app, Zlength_cons, Zlength_nil; lia.
 Qed.
 
-Lemma proof_of_words_string_entail_wit_6_1 : words_string_entail_wit_6_1.
+Lemma proof_of_words_string_entail_wit_6_2 : words_string_entail_wit_6_2.
 Proof.
   constructor; pre_process_default.
   Exists output_ptrs_2 output_rows_2.
@@ -901,7 +906,7 @@ Proof.
   - unfold string_length in *; lia.
 Qed.
 
-Lemma proof_of_words_string_entail_wit_6_2 : words_string_entail_wit_6_2.
+Lemma proof_of_words_string_entail_wit_6_1 : words_string_entail_wit_6_1.
 Proof.
   constructor; pre_process_default.
   Exists output_ptrs_2 output_rows_2.
@@ -913,7 +918,7 @@ Proof.
   - unfold string_length in *; lia.
 Qed.
 
-Lemma proof_of_words_string_entail_wit_7_1 : words_string_entail_wit_7_1.
+Lemma proof_of_words_string_entail_wit_7_2 : words_string_entail_wit_7_2.
 Proof.
   constructor; pre_process_default.
   Exists output_ptrs_2 output_rows_2.
@@ -928,7 +933,7 @@ Proof.
   - unfold string_length in *; lia.
 Qed.
 
-Lemma proof_of_words_string_entail_wit_7_2 : words_string_entail_wit_7_2.
+Lemma proof_of_words_string_entail_wit_7_1 : words_string_entail_wit_7_1.
 Proof.
   constructor; pre_process_default.
   Exists output_ptrs_2 output_rows_2.
@@ -960,10 +965,11 @@ Proof.
   Exists output_ptrs_2 output_rows_2.
   unfold store_string; words_entailer.
   rewrite word_payload_101_step_offset_c_string by (unfold string_length in *; lia).
-  reflexivity.
+  try reflexivity.
+  all: try (rewrite CharArray.undef_seg_empty; entailer!).
 Qed.
 
-Lemma proof_of_words_string_entail_wit_11_1 : words_string_entail_wit_11_1.
+Lemma proof_of_words_string_entail_wit_11_2 : words_string_entail_wit_11_2.
 Proof.
   constructor; pre_process_default.
   replace i with n in * by lia.
@@ -982,7 +988,7 @@ Proof.
     exact PreH19.
 Qed.
 
-Lemma proof_of_words_string_entail_wit_11_2 : words_string_entail_wit_11_2.
+Lemma proof_of_words_string_entail_wit_11_1 : words_string_entail_wit_11_1.
 Proof.
   constructor; pre_process_default.
   replace k with len in * by lia.

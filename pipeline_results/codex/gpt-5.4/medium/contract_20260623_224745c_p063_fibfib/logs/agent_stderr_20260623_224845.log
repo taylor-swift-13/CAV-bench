@@ -1,0 +1,1 @@
+2026-06-23T14:53:01.127027Z ERROR codex_core::tools::router: error=apply_patch verification failed: Failed to read file to update /home/yangfp/CAV/C/CAV/QualifiedCProgramming/mid/humaneval/p063_fibfib.c: No such file or directory (os error 2)

@@ -1,0 +1,29 @@
+未完成。
+
+annotation/symexec 已修到稳定：`run_audit.sh` 现在能跑过 source integrity、symexec、`goal.v`、`proof_auto.v`、`proof_manual.v` 编译，以及 `goal_check.v` 编译。当前唯一失败点是 audit 对 [p011_string_xor_proof_manual.v](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260617_21140614123_p011_string_xor/p011_string_xor_proof_manual.v) 的 obligation scan，文件里还保留 13 个 `Admitted`.
+
+我已经把 C 侧关键问题修正到：
+[verify_20260617_21140614123_p011_string_xor.c](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260617_21140614123_p011_string_xor/verify_20260617_21140614123_p011_string_xor.c)
+主要是补全 loop invariant、return 前 live locals frame，以及 if/else 后把 `n` 精确桥接为 `min(na, nb)`。这一步消掉了之前不可证的 loop-entry branch 混淆。
+
+当前真实剩余 manual lemmas 是这 13 个：
+`proof_of_p011_string_xor_entail_wit_1_2`
+`proof_of_p011_string_xor_entail_wit_2_1`
+`proof_of_p011_string_xor_entail_wit_2_2`
+`proof_of_p011_string_xor_entail_wit_3_1`
+`proof_of_p011_string_xor_entail_wit_3_2`
+`proof_of_p011_string_xor_entail_wit_3_3`
+`proof_of_p011_string_xor_entail_wit_3_4`
+`proof_of_p011_string_xor_entail_wit_4_1`
+`proof_of_p011_string_xor_entail_wit_4_2`
+`proof_of_p011_string_xor_entail_wit_5_1`
+`proof_of_p011_string_xor_entail_wit_5_2`
+`proof_of_p011_string_xor_return_wit_1`
+`proof_of_p011_string_xor_return_wit_2`
+
+有用现状：
+- 旧 `.v` 备份在 [SeparationLogic/examples/CAV/verify_20260617_21140614123_p011_string_xor/.tmp](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260617_21140614123_p011_string_xor/.tmp)
+- 最新 audit log 在 [agent_audit.log](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260617_21140614123_p011_string_xor/logs/agent_audit.log)
+- 两个子 agent 的结论是：`entail_wit_2_*`、`return_wit_*`、`entail_wit_5_*` 应该是局部可解；`entail_wit_3_*`、`entail_wit_4_*` 是真正的 loop-step / loop-exit proofs。
+
+如果继续，下一步应该直接把 [p011_string_xor_proof_manual.v](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260617_21140614123_p011_string_xor/p011_string_xor_proof_manual.v) 的 13 个 lemma 逐个替换成正式证明，而不是再改 annotation。

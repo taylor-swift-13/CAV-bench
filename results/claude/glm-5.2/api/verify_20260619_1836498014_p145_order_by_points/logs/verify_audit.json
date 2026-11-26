@@ -1,0 +1,46 @@
+{
+  "ok": false,
+  "workspace": "/home/yangfp/CAV/C/CAV/output/verify_20260619_1836498014_p145_order_by_points",
+  "case": "p145_order_by_points",
+  "inputs": {
+    "input_c": "/home/yangfp/CAV/C/CAV/input/humaneval/p145_order_by_points.c",
+    "input_v": "/home/yangfp/CAV/C/CAV/input/humaneval/p145_order_by_points.v",
+    "annotated_c": "/home/yangfp/CAV/C/CAV/annotated/verify_20260619_1836498014_p145_order_by_points.c"
+  },
+  "summary": {
+    "findings": 2,
+    "errors": 1,
+    "warnings": 1,
+    "groups": {
+      "import_review": 1,
+      "source_integrity": 1
+    },
+    "categories": {
+      "contract_weakening": 1,
+      "forbidden_import": 1
+    },
+    "ok": false
+  },
+  "findings": [
+    {
+      "case": "p145_order_by_points",
+      "group": "source_integrity",
+      "category": "contract_weakening",
+      "severity": "error",
+      "file": "verified",
+      "line": 0,
+      "snippet": "Require emp Ensure __return != 0 && undef_data_at(&(__return -> data)) * undef_data_at(&(__return -> size))",
+      "message": "Verified file's contract (With/Require/Ensure) differs from the original. Annotations may add Inv/Assert/which-implies but must not alter the contract. original_specs=6 verified_specs=6"
+    },
+    {
+      "case": "p145_order_by_points",
+      "group": "import_review",
+      "category": "forbidden_import",
+      "severity": "warning",
+      "file": "/home/yangfp/CAV/C/CAV/output/verify_20260619_1836498014_p145_order_by_points/coq/generated/p145_order_by_points_proof_manual.v",
+      "line": 20,
+      "snippet": "Require Import p145_order_by_points.",
+      "message": "Import `p145_order_by_points` is outside the known QCP/Coq library set; confirm it is not used to smuggle in an assumption."
+    }
+  ]
+}

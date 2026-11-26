@@ -1,0 +1,169 @@
+acquired QCP mirror lock: /home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/_cav_locks/verify_20260627_19484614902_p154_cycpattern_check
+
+staged annotated C: /home/yangfp/CAV/C/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260627_19484614902_p154_cycpattern_check/verify_20260627_19484614902_p154_cycpattern_check.c <- /home/yangfp/CAV/C/CAV/annotated/verify_20260627_19484614902_p154_cycpattern_check.c
+
+staged input header: /home/yangfp/CAV/C/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260627_19484614902_p154_cycpattern_check/char_array_def.h <- /home/yangfp/CAV/C/CAV/input/humaneval/char_array_def.h
+
+staged input header: /home/yangfp/CAV/C/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260627_19484614902_p154_cycpattern_check/int_array_def.h <- /home/yangfp/CAV/C/CAV/input/humaneval/int_array_def.h
+
+staged input header: /home/yangfp/CAV/C/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260627_19484614902_p154_cycpattern_check/long_array_def.h <- /home/yangfp/CAV/C/CAV/input/humaneval/long_array_def.h
+
+staged input header: /home/yangfp/CAV/C/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260627_19484614902_p154_cycpattern_check/verification_list.h <- /home/yangfp/CAV/C/CAV/input/humaneval/verification_list.h
+
+staged input header: /home/yangfp/CAV/C/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260627_19484614902_p154_cycpattern_check/verification_stdlib.h <- /home/yangfp/CAV/C/CAV/input/humaneval/verification_stdlib.h
+
+staged read-only bare spec dep: /home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260627_19484614902_p154_cycpattern_check/deps/string_bridge.v <- /home/yangfp/CAV/C/CAV/input/humaneval/string_bridge.v
+
+staged read-only bare spec dep: /home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260627_19484614902_p154_cycpattern_check/deps/p154_cycpattern_check.v <- /home/yangfp/CAV/C/CAV/input/humaneval/p154_cycpattern_check.v
+
+staged local generated dep: /home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260627_19484614902_p154_cycpattern_check/debug_entail1.v <- /home/yangfp/CAV/C/CAV/output/verify_20260627_19484614902_p154_cycpattern_check/coq/generated/debug_entail1.v
+
+staged local generated dep: /home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260627_19484614902_p154_cycpattern_check/debug_proof_of_p154_cycpattern_check_entail_wit_1.v <- /home/yangfp/CAV/C/CAV/output/verify_20260627_19484614902_p154_cycpattern_check/coq/generated/debug_proof_of_p154_cycpattern_check_entail_wit_1.v
+
+staged local generated dep: /home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260627_19484614902_p154_cycpattern_check/debug_proof_of_p154_cycpattern_check_entail_wit_2_1.v <- /home/yangfp/CAV/C/CAV/output/verify_20260627_19484614902_p154_cycpattern_check/coq/generated/debug_proof_of_p154_cycpattern_check_entail_wit_2_1.v
+
+staged local generated dep: /home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260627_19484614902_p154_cycpattern_check/debug_proof_of_p154_cycpattern_check_entail_wit_2_2.v <- /home/yangfp/CAV/C/CAV/output/verify_20260627_19484614902_p154_cycpattern_check/coq/generated/debug_proof_of_p154_cycpattern_check_entail_wit_2_2.v
+
+staged local generated dep: /home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260627_19484614902_p154_cycpattern_check/debug_proof_of_p154_cycpattern_check_entail_wit_2_3.v <- /home/yangfp/CAV/C/CAV/output/verify_20260627_19484614902_p154_cycpattern_check/coq/generated/debug_proof_of_p154_cycpattern_check_entail_wit_2_3.v
+
+staged local generated dep: /home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260627_19484614902_p154_cycpattern_check/debug_proof_of_p154_cycpattern_check_entail_wit_2_4.v <- /home/yangfp/CAV/C/CAV/output/verify_20260627_19484614902_p154_cycpattern_check/coq/generated/debug_proof_of_p154_cycpattern_check_entail_wit_2_4.v
+
+staged local generated dep: /home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260627_19484614902_p154_cycpattern_check/debug_proof_of_p154_cycpattern_check_partial_solve_wit_2_pure.v <- /home/yangfp/CAV/C/CAV/output/verify_20260627_19484614902_p154_cycpattern_check/coq/generated/debug_proof_of_p154_cycpattern_check_partial_solve_wit_2_pure.v
+
+staged local generated dep: /home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260627_19484614902_p154_cycpattern_check/debug_proof_of_p154_cycpattern_check_partial_solve_wit_3_pure.v <- /home/yangfp/CAV/C/CAV/output/verify_20260627_19484614902_p154_cycpattern_check/coq/generated/debug_proof_of_p154_cycpattern_check_partial_solve_wit_3_pure.v
+
+staged local generated dep: /home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260627_19484614902_p154_cycpattern_check/debug_proof_of_p154_cycpattern_check_partial_solve_wit_4_pure.v <- /home/yangfp/CAV/C/CAV/output/verify_20260627_19484614902_p154_cycpattern_check/coq/generated/debug_proof_of_p154_cycpattern_check_partial_solve_wit_4_pure.v
+
+staged local generated dep: /home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260627_19484614902_p154_cycpattern_check/debug_proof_of_p154_cycpattern_check_return_wit_1.v <- /home/yangfp/CAV/C/CAV/output/verify_20260627_19484614902_p154_cycpattern_check/coq/generated/debug_proof_of_p154_cycpattern_check_return_wit_1.v
+
+staged local generated dep: /home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260627_19484614902_p154_cycpattern_check/debug_proof_of_p154_cycpattern_check_return_wit_2.v <- /home/yangfp/CAV/C/CAV/output/verify_20260627_19484614902_p154_cycpattern_check/coq/generated/debug_proof_of_p154_cycpattern_check_return_wit_2.v
+
+staged local generated dep: /home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260627_19484614902_p154_cycpattern_check/debug_proof_of_p154_cycpattern_check_return_wit_3.v <- /home/yangfp/CAV/C/CAV/output/verify_20260627_19484614902_p154_cycpattern_check/coq/generated/debug_proof_of_p154_cycpattern_check_return_wit_3.v
+
+staged local generated dep: /home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260627_19484614902_p154_cycpattern_check/debug_proof_of_p154_cycpattern_check_return_wit_4.v <- /home/yangfp/CAV/C/CAV/output/verify_20260627_19484614902_p154_cycpattern_check/coq/generated/debug_proof_of_p154_cycpattern_check_return_wit_4.v
+
+staged local generated dep: /home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260627_19484614902_p154_cycpattern_check/debug_proof_of_rotation_match_at_entail_wit_1.v <- /home/yangfp/CAV/C/CAV/output/verify_20260627_19484614902_p154_cycpattern_check/coq/generated/debug_proof_of_rotation_match_at_entail_wit_1.v
+
+staged local generated dep: /home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260627_19484614902_p154_cycpattern_check/debug_proof_of_rotation_match_at_entail_wit_2_1.v <- /home/yangfp/CAV/C/CAV/output/verify_20260627_19484614902_p154_cycpattern_check/coq/generated/debug_proof_of_rotation_match_at_entail_wit_2_1.v
+
+staged local generated dep: /home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260627_19484614902_p154_cycpattern_check/debug_proof_of_rotation_match_at_entail_wit_2_2.v <- /home/yangfp/CAV/C/CAV/output/verify_20260627_19484614902_p154_cycpattern_check/coq/generated/debug_proof_of_rotation_match_at_entail_wit_2_2.v
+
+staged local generated dep: /home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260627_19484614902_p154_cycpattern_check/debug_proof_of_rotation_match_at_entail_wit_2_3.v <- /home/yangfp/CAV/C/CAV/output/verify_20260627_19484614902_p154_cycpattern_check/coq/generated/debug_proof_of_rotation_match_at_entail_wit_2_3.v
+
+staged local generated dep: /home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260627_19484614902_p154_cycpattern_check/debug_proof_of_rotation_match_at_entail_wit_2_4.v <- /home/yangfp/CAV/C/CAV/output/verify_20260627_19484614902_p154_cycpattern_check/coq/generated/debug_proof_of_rotation_match_at_entail_wit_2_4.v
+
+staged local generated dep: /home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260627_19484614902_p154_cycpattern_check/debug_proof_of_rotation_match_at_entail_wit_2_5.v <- /home/yangfp/CAV/C/CAV/output/verify_20260627_19484614902_p154_cycpattern_check/coq/generated/debug_proof_of_rotation_match_at_entail_wit_2_5.v
+
+staged local generated dep: /home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260627_19484614902_p154_cycpattern_check/debug_proof_of_rotation_match_at_entail_wit_2_6.v <- /home/yangfp/CAV/C/CAV/output/verify_20260627_19484614902_p154_cycpattern_check/coq/generated/debug_proof_of_rotation_match_at_entail_wit_2_6.v
+
+staged local generated dep: /home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260627_19484614902_p154_cycpattern_check/debug_proof_of_rotation_match_at_entail_wit_2_7.v <- /home/yangfp/CAV/C/CAV/output/verify_20260627_19484614902_p154_cycpattern_check/coq/generated/debug_proof_of_rotation_match_at_entail_wit_2_7.v
+
+staged local generated dep: /home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260627_19484614902_p154_cycpattern_check/debug_proof_of_rotation_match_at_entail_wit_2_8.v <- /home/yangfp/CAV/C/CAV/output/verify_20260627_19484614902_p154_cycpattern_check/coq/generated/debug_proof_of_rotation_match_at_entail_wit_2_8.v
+
+staged local generated dep: /home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260627_19484614902_p154_cycpattern_check/debug_proof_of_rotation_match_at_return_wit_1.v <- /home/yangfp/CAV/C/CAV/output/verify_20260627_19484614902_p154_cycpattern_check/coq/generated/debug_proof_of_rotation_match_at_return_wit_1.v
+
+staged local generated dep: /home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260627_19484614902_p154_cycpattern_check/debug_proof_of_rotation_match_at_return_wit_2.v <- /home/yangfp/CAV/C/CAV/output/verify_20260627_19484614902_p154_cycpattern_check/coq/generated/debug_proof_of_rotation_match_at_return_wit_2.v
+
+staged local generated dep: /home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260627_19484614902_p154_cycpattern_check/debug_proof_of_rotation_match_at_safety_wit_3.v <- /home/yangfp/CAV/C/CAV/output/verify_20260627_19484614902_p154_cycpattern_check/coq/generated/debug_proof_of_rotation_match_at_safety_wit_3.v
+
+staged local generated dep: /home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260627_19484614902_p154_cycpattern_check/debug_proof_of_rotation_match_at_safety_wit_4.v <- /home/yangfp/CAV/C/CAV/output/verify_20260627_19484614902_p154_cycpattern_check/coq/generated/debug_proof_of_rotation_match_at_safety_wit_4.v
+
+staged local generated dep: /home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260627_19484614902_p154_cycpattern_check/debug_proof_of_rotation_occurs_at_shift_entail_wit_1.v <- /home/yangfp/CAV/C/CAV/output/verify_20260627_19484614902_p154_cycpattern_check/coq/generated/debug_proof_of_rotation_occurs_at_shift_entail_wit_1.v
+
+staged local generated dep: /home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260627_19484614902_p154_cycpattern_check/debug_proof_of_rotation_occurs_at_shift_entail_wit_2_1.v <- /home/yangfp/CAV/C/CAV/output/verify_20260627_19484614902_p154_cycpattern_check/coq/generated/debug_proof_of_rotation_occurs_at_shift_entail_wit_2_1.v
+
+staged local generated dep: /home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260627_19484614902_p154_cycpattern_check/debug_proof_of_rotation_occurs_at_shift_entail_wit_2_2.v <- /home/yangfp/CAV/C/CAV/output/verify_20260627_19484614902_p154_cycpattern_check/coq/generated/debug_proof_of_rotation_occurs_at_shift_entail_wit_2_2.v
+
+staged local generated dep: /home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260627_19484614902_p154_cycpattern_check/debug_proof_of_rotation_occurs_at_shift_entail_wit_2_3.v <- /home/yangfp/CAV/C/CAV/output/verify_20260627_19484614902_p154_cycpattern_check/coq/generated/debug_proof_of_rotation_occurs_at_shift_entail_wit_2_3.v
+
+staged local generated dep: /home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260627_19484614902_p154_cycpattern_check/debug_proof_of_rotation_occurs_at_shift_entail_wit_2_4.v <- /home/yangfp/CAV/C/CAV/output/verify_20260627_19484614902_p154_cycpattern_check/coq/generated/debug_proof_of_rotation_occurs_at_shift_entail_wit_2_4.v
+
+staged local generated dep: /home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260627_19484614902_p154_cycpattern_check/debug_proof_of_rotation_occurs_at_shift_partial_solve_wit_1_pure.v <- /home/yangfp/CAV/C/CAV/output/verify_20260627_19484614902_p154_cycpattern_check/coq/generated/debug_proof_of_rotation_occurs_at_shift_partial_solve_wit_1_pure.v
+
+staged local generated dep: /home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260627_19484614902_p154_cycpattern_check/debug_proof_of_rotation_occurs_at_shift_partial_solve_wit_2_pure.v <- /home/yangfp/CAV/C/CAV/output/verify_20260627_19484614902_p154_cycpattern_check/coq/generated/debug_proof_of_rotation_occurs_at_shift_partial_solve_wit_2_pure.v
+
+staged local generated dep: /home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260627_19484614902_p154_cycpattern_check/debug_proof_of_rotation_occurs_at_shift_return_wit_1.v <- /home/yangfp/CAV/C/CAV/output/verify_20260627_19484614902_p154_cycpattern_check/coq/generated/debug_proof_of_rotation_occurs_at_shift_return_wit_1.v
+
+staged local generated dep: /home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260627_19484614902_p154_cycpattern_check/debug_proof_of_rotation_occurs_at_shift_return_wit_2.v <- /home/yangfp/CAV/C/CAV/output/verify_20260627_19484614902_p154_cycpattern_check/coq/generated/debug_proof_of_rotation_occurs_at_shift_return_wit_2.v
+
+staged local generated dep: /home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260627_19484614902_p154_cycpattern_check/p154_cycpattern_check_helpers.v <- /home/yangfp/CAV/C/CAV/output/verify_20260627_19484614902_p154_cycpattern_check/coq/generated/p154_cycpattern_check_helpers.v
+
+staged proof_manual: /home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260627_19484614902_p154_cycpattern_check/p154_cycpattern_check_proof_manual.v <- /home/yangfp/CAV/C/CAV/output/verify_20260627_19484614902_p154_cycpattern_check/coq/generated/p154_cycpattern_check_proof_manual.v
+
+$ /home/yangfp/CAV/C/CAV/QualifiedCProgramming/linux-binary/symexec --goal-file=SeparationLogic/examples/CAV/verify_20260627_19484614902_p154_cycpattern_check/p154_cycpattern_check_goal.v --proof-auto-file=SeparationLogic/examples/CAV/verify_20260627_19484614902_p154_cycpattern_check/p154_cycpattern_check_proof_auto.v --proof-manual-file=SeparationLogic/examples/CAV/verify_20260627_19484614902_p154_cycpattern_check/p154_cycpattern_check_proof_manual.v --coq-logic-path=SimpleC.EE.CAV.verify_20260627_19484614902_p154_cycpattern_check -slp QCP_examples/QCP_demos_LLM/ SimpleC.EE.QCP_demos_LLM --input-file=QCP_examples/CAV/verify_20260627_19484614902_p154_cycpattern_check/verify_20260627_19484614902_p154_cycpattern_check.c --no-exec-info
+rc=0
+Start to symbolic execution on program : QCP_examples/CAV/verify_20260627_19484614902_p154_cycpattern_check/verify_20260627_19484614902_p154_cycpattern_check.c
+Start to parse strategies file char_array
+File Path: /home/yangfp/CAV/C/CAV/QualifiedCProgramming/QCP_examples/QCP_demos_LLM/char_array.strategies
+Finish parsing strategies file char_array
+Start to parse function declaration of function strlen
+Symbolic Execution into function rotation_match_at
+End of symbolic execution of function rotation_match_at
+Symbolic Execution into function rotation_occurs_at_shift
+End of symbolic execution of function rotation_occurs_at_shift
+Symbolic Execution into function p154_cycpattern_check
+End of symbolic execution of function p154_cycpattern_check
+Warning: manual proof file not updated. file open failed or file already exists.
+Successfully finished symbolic execution
+
+
+[artifact_audit] generated_freshness_passed
+
+$ coqc /home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260627_19484614902_p154_cycpattern_check/deps/string_bridge.v
+rc=0
+Warning:
+/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260627_19484614902_p154_cycpattern_check/deps
+was previously bound to
+SimpleC.EE.CAV.verify_20260627_19484614902_p154_cycpattern_check.deps; it is
+remapped to <> [overriding-logical-loadpath,filesystem,default]
+
+
+$ coqc /home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260627_19484614902_p154_cycpattern_check/deps/p154_cycpattern_check.v
+rc=0
+Warning:
+/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260627_19484614902_p154_cycpattern_check/deps
+was previously bound to
+SimpleC.EE.CAV.verify_20260627_19484614902_p154_cycpattern_check.deps; it is
+remapped to <> [overriding-logical-loadpath,filesystem,default]
+
+
+$ coqc /home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260627_19484614902_p154_cycpattern_check/p154_cycpattern_check_goal.v
+rc=0
+Warning:
+/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260627_19484614902_p154_cycpattern_check/deps
+was previously bound to
+SimpleC.EE.CAV.verify_20260627_19484614902_p154_cycpattern_check.deps; it is
+remapped to <> [overriding-logical-loadpath,filesystem,default]
+
+
+$ coqc /home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260627_19484614902_p154_cycpattern_check/p154_cycpattern_check_proof_auto.v
+rc=0
+Warning:
+/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260627_19484614902_p154_cycpattern_check/deps
+was previously bound to
+SimpleC.EE.CAV.verify_20260627_19484614902_p154_cycpattern_check.deps; it is
+remapped to <> [overriding-logical-loadpath,filesystem,default]
+
+
+$ coqc /home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260627_19484614902_p154_cycpattern_check/p154_cycpattern_check_helpers.v
+rc=0
+Warning:
+/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260627_19484614902_p154_cycpattern_check/deps
+was previously bound to
+SimpleC.EE.CAV.verify_20260627_19484614902_p154_cycpattern_check.deps; it is
+remapped to <> [overriding-logical-loadpath,filesystem,default]
+
+
+$ coqc /home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260627_19484614902_p154_cycpattern_check/p154_cycpattern_check_proof_manual.v
+rc=1
+Warning:
+/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260627_19484614902_p154_cycpattern_check/deps
+was previously bound to
+SimpleC.EE.CAV.verify_20260627_19484614902_p154_cycpattern_check.deps; it is
+remapped to <> [overriding-logical-loadpath,filesystem,default]
+File "/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260627_19484614902_p154_cycpattern_check/p154_cycpattern_check_proof_manual.v", line 164, characters 0-4:
+Error:
+ (in proof proof_of_p154_cycpattern_check_partial_solve_wit_2_pure): Attempt to save an incomplete proof
+(there are remaining open goals).
+
+

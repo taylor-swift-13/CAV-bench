@@ -1,0 +1,5 @@
+Implemented the contract-stage output in [p082_prime_length.c](/home/yangfp/CAV/main/CAV-bench/mid/humaneval/p082_prime_length.c) and updated the required workspace logs in [issues.md](/home/yangfp/CAV/main/CAV-bench/pipeline_results/codex/gpt-5.4/medium/contract_20260720_070234c_p082_prime_length/logs/issues.md) and [metrics.md](/home/yangfp/CAV/main/CAV-bench/pipeline_results/codex/gpt-5.4/medium/contract_20260720_070234c_p082_prime_length/logs/metrics.md).
+
+The only code rewrite was changing the loop guard from `i * i <= n` to `i <= n / i` to remove signed-overflow UB without changing the algorithm’s meaning. The function contract models the input as a NUL-terminated nonzero-byte string and specifies the mathematical prime-length result directly, so no companion `.v` file was needed.
+
+Verification status: `gcc -fsyntax-only` passed on the C file. The required `check_spec_wellformed` runner could not be executed because that binary is not installed in the current environment, so the contract-stage gate is still blocked on tool availability.

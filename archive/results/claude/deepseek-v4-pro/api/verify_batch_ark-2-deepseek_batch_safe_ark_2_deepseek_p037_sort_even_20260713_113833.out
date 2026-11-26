@@ -1,0 +1,4 @@
+[ark-2-deepseek] START p037_sort_even ts=20260713_11383323720
+[ark-2-deepseek] RUN_DONE p037_sort_even rc=1 workspace=output/verify_20260713_11383323720_p037_sort_even
+[ark-2-deepseek] COPIED p037_sort_even -> /home/yangfp/CAV/2.0.4/CAV-bench/results/claude/deepseek-v4-pro/api/verify_20260713_11383323720_p037_sort_even
+[ark-2-deepseek] DONE p037_sort_even rc=1 workspace=output/verify_20260713_11383323720_p037_sort_even

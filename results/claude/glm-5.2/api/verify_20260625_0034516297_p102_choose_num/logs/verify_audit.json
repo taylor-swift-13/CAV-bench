@@ -1,0 +1,19 @@
+{
+  "ok": true,
+  "workspace": "/home/yangfp/CAV/C/CAV/output/verify_20260625_0034516297_p102_choose_num",
+  "case": "p102_choose_num",
+  "inputs": {
+    "input_c": "/home/yangfp/CAV/C/CAV/input/humaneval/p102_choose_num.c",
+    "input_v": "/home/yangfp/CAV/C/CAV/input/humaneval/p102_choose_num.v",
+    "annotated_c": "/home/yangfp/CAV/C/CAV/annotated/verify_20260625_0034516297_p102_choose_num.c"
+  },
+  "summary": {
+    "findings": 0,
+    "errors": 0,
+    "warnings": 0,
+    "groups": {},
+    "categories": {},
+    "ok": true
+  },
+  "findings": []
+}

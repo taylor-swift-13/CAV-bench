@@ -1,0 +1,5 @@
+Final Result: Success
+
+补全了 [verify_20260617_16094922840_p011_string_xor.c](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260617_16094922840_p011_string_xor/verify_20260617_16094922840_p011_string_xor.c) 的 loop invariant，把输入字符串前缀非零性质带入循环；随后重跑 symexec，并把 [p011_string_xor_proof_manual.v](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260617_16094922840_p011_string_xor/p011_string_xor_proof_manual.v) 调整到匹配新的 VC。
+
+验证结果已经全部通过：`goal.v`、`proof_auto.v`、`proof_manual.v`、`goal_check.v` 顺序编译成功，`run_audit.sh` 返回 `0`。结果文件已写入 [issues.md](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260617_16094922840_p011_string_xor/logs/issues.md) 和 [metrics.md](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260617_16094922840_p011_string_xor/logs/metrics.md)，并清理了本轮 `.tmp`/`.aux` 临时产物。

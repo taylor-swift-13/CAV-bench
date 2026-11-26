@@ -1,0 +1,5 @@
+The official manual proof is complete in [p024_largest_divisor_proof_manual.v](/home/yangfp/CAV/DLC/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260709_17090611903_p024_largest_divisor/p024_largest_divisor_proof_manual.v). I discharged the previously open safety, entailment, and return witnesses without `Admitted` or extra `Axiom`.
+
+I reran the case symexec command, then the dependency-ordered `coqc` sequence on `deps`, `goal`, `proof_auto`, `proof_manual`, and `goal_check`; all passed. The case audit script also passed, and the case workspace is clean of `.tmp`, `.aux`, and `.glob` residue. Required log artifacts are in [issues.md](/home/yangfp/CAV/DLC/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260709_17090611903_p024_largest_divisor/logs/issues.md) and [metrics.md](/home/yangfp/CAV/DLC/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260709_17090611903_p024_largest_divisor/logs/metrics.md).
+
+Final Result: Success

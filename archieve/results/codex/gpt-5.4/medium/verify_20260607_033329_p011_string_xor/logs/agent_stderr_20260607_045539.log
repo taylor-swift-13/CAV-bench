@@ -1,0 +1,10 @@
+2026-06-06T21:02:49.949609Z ERROR codex_core::tools::router: error=apply_patch verification failed: Failed to find expected lines in /home/yangfp/CAV/C/CAV/output/verify_20260607_033329_p011_string_xor/coq/generated/p011_string_xor_proof_manual.v:
+    left.
+    exists l.
+    rewrite Heq.
+    split_pure_spatial.
+    + cancel.
+    + split_pures; try lia; try assumption.
+      * exact Hlen.
+      * intros k Hk. lia.
+      * intros k Hk. lia.

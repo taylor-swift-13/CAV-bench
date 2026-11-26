@@ -1,0 +1,5 @@
+Manual proof is complete. I only changed [p008_sum_product_proof_manual.v](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/proof_20260622_21285719847_p008_sum_product/p008_sum_product_proof_manual.v) plus [issues.md](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/proof_20260622_21285719847_p008_sum_product/logs/issues.md) and [metrics.md](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/proof_20260622_21285719847_p008_sum_product/logs/metrics.md). The staged C, contracts, loop invariants, assertions, and generated `goal/proof_auto/goal_check` sources were left unchanged after the single required `symexec` run.
+
+Checks completed: `symexec` ran exactly once, then `deps/p008_sum_product.v`, `p008_sum_product_goal.v`, `p008_sum_product_proof_auto.v`, `p008_sum_product_proof_manual.v`, and `p008_sum_product_goal_check.v` all compiled. I also removed the generated `.aux` files and confirmed no `Admitted.` or extra `Axiom` remain in the handwritten proof file or deps spec file.
+
+Final Result: Success

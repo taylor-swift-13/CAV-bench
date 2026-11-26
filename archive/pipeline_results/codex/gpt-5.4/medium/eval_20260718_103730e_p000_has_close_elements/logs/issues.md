@@ -1,0 +1,3 @@
+# Issues
+
+- `../mid/humaneval/p000_has_close_elements.c:15-23` — `Require` is over-strong for the visible task semantics. It excludes inputs unless `threshold` is finite, every array element is finite, and every pairwise `fp32_sub(l[i], l[j])` is finite. The function body only reads floats, subtracts them, takes a sign flip, and compares against `threshold`; there is no C memory-safety or integer-UB reason in the visible task file that justifies shrinking the input domain this aggressively. Under the eval skill's domain rule, this makes `Precondition strength` fail and leaves the contract incomplete for excluded otherwise-reasonable numeric inputs.

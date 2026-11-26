@@ -1,0 +1,5 @@
+Blocked.
+
+The audit still fails in symexec, now at the array write site in [`verify_20260609_0231257190_p025_factorize.c`](file:///home/yangfp/CAV/C/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260609_0231257190_p025_factorize/verify_20260609_0231257190_p025_factorize.c) around the `data[out->size] = i;` path. The latest log shows `Assign Exec fail` at line 103:12, and no generated goal/manual files are getting far enough to compile.
+
+I did not confirm a contract/program mismatch blocker. The issue is still on the annotation/symexec side, specifically the loop branch state around the factor write and size update.

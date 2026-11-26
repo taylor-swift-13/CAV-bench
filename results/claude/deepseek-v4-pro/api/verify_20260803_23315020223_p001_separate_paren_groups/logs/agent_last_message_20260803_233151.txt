@@ -1,0 +1,11 @@
+The case is confirmed as a `contract_program_mismatch_blocker`. The symexec binary does not support writes to `PtrArray` (pointer array) elements. The Contract requires the program to write row pointers into the `data` array (`data[out_size] = row`), but the symexec consistently fails with `Assign Exec fail` on this operation. A minimal test confirmed that even without any invariant, `data[0] = (char*)1` fails when `data` is from `PtrArray::undef_full`.
+
+Multiple approaches were attempted:
+- Custom `ptr_array.strategies` with `store`-based and `data_at`-based strategies (parsed but never matched)
+- `PtrArray::full` instead of `PtrArray::seg`/`undef_seg` in invariants
+- `CharPtrArray2` with conversion strategy (type error)
+- Strategy file loaded from different locations
+
+No existing examples in the codebase write to pointer arrays - all array write examples use `IntArray` or `CharArray`.
+
+**Final Result: Fail**

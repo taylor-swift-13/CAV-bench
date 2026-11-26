@@ -1,0 +1,20 @@
+Blocked.
+
+The manual proof file now compiles, but the audit still fails at `p005_intersperse_goal_check.v` because it requires `proof_of_p005_intersperse_return_wit_1`, and that return witness is not currently provable from the generated theorem statement as written.
+
+Evidence:
+- `p005_intersperse_proof_manual.v` now proves:
+  - `proof_of_p005_intersperse_entail_wit_1`
+  - `proof_of_p005_intersperse_entail_wit_2`
+  - `proof_of_p005_intersperse_safety_wit_8`
+  - `proof_of_p005_intersperse_safety_wit_10`
+- `coqc` on `p005_intersperse_proof_manual.v` succeeds.
+- `run_audit.sh` still stops at:
+  - `The field proof_of_p005_intersperse_return_wit_1 is missing in ... VC_Correctness.`
+- The generated return witness theorem in `p005_intersperse_goal.v` quantifies `out_pre`, `numbers_size_pre`, and `numbers_pre` independently of the premise, but the conclusion requires `IntArray.full numbers_pre numbers_size_pre l` and `IntArray.full out_pre ...`, which do not follow from the current antecedent as generated.
+
+Next step needed:
+1. Regenerate or inspect the symbolic-execution output for the return witness.
+2. Confirm whether `p005_intersperse_return_wit_1` is a generator bug or whether the proof should target a different witness shape.
+
+If you want, I can keep investigating the return witness theorem specifically.

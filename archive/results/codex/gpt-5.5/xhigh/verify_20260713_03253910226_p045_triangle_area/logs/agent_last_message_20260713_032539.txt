@@ -1,0 +1,11 @@
+Final Result: Fail
+
+I could not produce a valid runner-acceptable candidate. With the original executable C restored, the exact symexec command fails before VC generation:
+
+`fatal error: bison: syntax error, unexpected PT_LESS, expecting PT_STRINGLIT ... .c:1:9`
+
+The active audit expects the original angle-bracket includes to be preserved, but QCP symexec rejects `#include <stdbool.h>`. A temporary include-normalized probe reached end-of-symexec with no manual obligations, but that changed the stripped executable text, so I removed those stale generated `.v` files.
+
+Logs written:
+- [issues.md](/home/yangfp/CAV/2.0.4/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260713_03253910226_p045_triangle_area/logs/issues.md)
+- [metrics.md](/home/yangfp/CAV/2.0.4/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260713_03253910226_p045_triangle_area/logs/metrics.md)

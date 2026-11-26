@@ -1,0 +1,5 @@
+Final Result: Success
+
+The active QCP mirror now passes the prescribed workflow: symexec succeeded, and `deps -> goal -> proof_auto -> proof_manual -> goal_check` all compiled in order with Coq 8.20.1.
+
+No manual proof obligations were generated; `p083_starts_one_ends_proof_manual.v` is empty. I wrote the required logs at `logs/issues.md` and `logs/metrics.md`.

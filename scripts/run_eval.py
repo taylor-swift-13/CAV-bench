@@ -30,7 +30,7 @@ import agent_config
 import agent_metrics
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
-QCP_ROOT = REPO_ROOT / "QualifiedCProgramming"
+QCP_ROOT = Path(os.environ.get("QCP_ROOT", str(REPO_ROOT / "QualifiedCProgramming")))
 import coq_runner
 
 DEFAULT_SKILL = REPO_ROOT / "skills" / "eval" / "SKILL.md"
@@ -162,7 +162,7 @@ def build_prompt(
 
 
 def run_agent_once(
-    *, agent: str, codex_bin: str, claude_bin: str, kimicode_bin: str, model: str,
+    *, agent: str, codex_bin: str, claude_bin: str, kimicode_bin: str, opencode_bin: str, model: str,
     reasoning_effort: str, prompt: str, logs_dir: Path, run_label: str,
     env: dict[str, str], timeout_seconds: int,
     reasoning_effort_supported: bool,
@@ -200,6 +200,17 @@ def run_agent_once(
         if model:
             cmd.extend(["--model", model])
         cmd.append("--no-thinking" if reasoning_effort == "no-thinking" else "--thinking")
+    elif agent == "opencode":
+        opencode_model = model
+        opencode_provider = os.environ.get("OPENCODE_PROVIDER")
+        if opencode_model and "/" not in opencode_model and opencode_provider:
+            opencode_model = f"{opencode_provider}/{opencode_model}"
+        cmd = [opencode_bin, "run", "--format", "json", "--agent", "build"]
+        if opencode_model:
+            cmd.extend(["--model", opencode_model])
+        if reasoning_effort and reasoning_effort not in {"api", "none", "default"}:
+            cmd.extend(["--variant", reasoning_effort])
+        cmd.append(prompt)
     else:
         cmd = [codex_bin, "--dangerously-bypass-approvals-and-sandbox", "exec",
                "--json", "--skip-git-repo-check", "-C", str(QCP_ROOT),
@@ -213,7 +224,8 @@ def run_agent_once(
     start_wall = time.time()
     try:
         with stdout_jsonl.open("w", encoding="utf-8") as out_f, stderr_log.open("w", encoding="utf-8") as err_f:
-            proc = subprocess.run(cmd, input=prompt, text=True, stdout=out_f,
+            stdin = None if agent == "opencode" else prompt
+            proc = subprocess.run(cmd, input=stdin, text=True, stdout=out_f,
                                   stderr=err_f, cwd=QCP_ROOT, env=env, timeout=timeout_seconds)
         rc = proc.returncode
     except subprocess.TimeoutExpired:
@@ -228,12 +240,26 @@ def run_agent_once(
             last_message_path.write_text(stdout_jsonl.read_text(encoding="utf-8", errors="replace"), encoding="utf-8")
     elif agent == "kimicode" and stdout_jsonl.exists():
         last_message_path.write_text(stdout_jsonl.read_text(encoding="utf-8", errors="replace"), encoding="utf-8")
+    elif agent == "opencode":
+        last_message = agent_metrics.extract_opencode_last_message(stdout_jsonl)
+        if last_message is not None:
+            last_message_path.write_text(last_message, encoding="utf-8")
+        elif stdout_jsonl.exists():
+            last_message_path.write_text(stdout_jsonl.read_text(encoding="utf-8", errors="replace"), encoding="utf-8")
     if agent == "kimicode":
         agent_metrics.capture_kimicode_context_usage(
             logs_dir=logs_dir,
             started_at=start_wall,
             ended_at=end_wall,
             needles=[str(logs_dir.parent)],
+        )
+    if agent == "opencode":
+        agent_metrics.cleanup_opencode_heavy_artifacts(
+            logs_dir=logs_dir,
+            data_home=env.get("XDG_DATA_HOME"),
+            config_home=env.get("XDG_CONFIG_HOME"),
+            state_home=env.get("XDG_STATE_HOME"),
+            cache_home=env.get("XDG_CACHE_HOME"),
         )
     usage = agent_metrics.parse_usage(agent, stdout_jsonl)
     return rc, usage, stdout_jsonl
@@ -383,9 +409,13 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--workspace-name")
     p.add_argument("--timestamp")
     p.add_argument("--config", default=None)
-    p.add_argument("--agent", choices=["codex", "claude", "kimicode"], default=None)
+    p.add_argument("--agent", choices=["codex", "claude", "kimicode", "opencode"], default=None)
     p.add_argument("--model", default=None)
     p.add_argument("--reasoning-effort", default=None)
+    p.add_argument("--codex-bin", default=None)
+    p.add_argument("--claude-bin", default=None)
+    p.add_argument("--kimicode-bin", default=None)
+    p.add_argument("--opencode-bin", default=None)
     p.add_argument("--max-agent-rounds", type=int, default=2,
                    help="Cap on agent sessions (round 1 + compute finalize).")
     p.add_argument("--timeout-seconds", type=int, default=900)
@@ -415,9 +445,10 @@ def main() -> int:
         if agent == "kimicode"
         else (args.reasoning_effort or cfg.reasoning_effort(DEFAULT_REASONING_EFFORT))
     )
-    codex_bin = cfg.bin("codex", "codex")
-    claude_bin = cfg.bin("claude", "claude")
-    kimicode_bin = cfg.bin("kimicode", "kimi")
+    codex_bin = args.codex_bin or cfg.bin("codex", "codex")
+    claude_bin = args.claude_bin or cfg.bin("claude", "claude")
+    kimicode_bin = args.kimicode_bin or cfg.bin("kimicode", "kimi")
+    opencode_bin = args.opencode_bin or cfg.bin("opencode", "opencode")
 
     function_name = args.function_name or input_c.stem
     input_v = input_c.with_suffix(".v")
@@ -473,7 +504,7 @@ def main() -> int:
         run_label = dt.datetime.now().strftime("%Y%m%d_%H%M%S") + f"_r{rounds}"
         emit_log(f"agent_round={rounds} remaining={remaining}")
         last_rc, usage, _ = run_agent_once(
-            agent=agent, codex_bin=codex_bin, claude_bin=claude_bin, kimicode_bin=kimicode_bin, model=model,
+            agent=agent, codex_bin=codex_bin, claude_bin=claude_bin, kimicode_bin=kimicode_bin, opencode_bin=opencode_bin, model=model,
             reasoning_effort=reasoning_effort, prompt=prompt, logs_dir=logs_dir,
             run_label=run_label, env=env, timeout_seconds=remaining,
             reasoning_effort_supported=reasoning_effort_supported,

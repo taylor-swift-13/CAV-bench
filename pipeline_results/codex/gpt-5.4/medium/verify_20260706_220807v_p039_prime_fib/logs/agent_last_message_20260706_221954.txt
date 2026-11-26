@@ -1,0 +1,15 @@
+当前 case 没完成 runner 验收。
+
+已完成的部分：
+- 在 [verify_20260706_220807v_p039_prime_fib.c](/home/yangfp/CAV/DLC/CAV-bench/QualifiedCProgramming/QCP_examples/CAV/verify_20260706_220807v_p039_prime_fib/verify_20260706_220807v_p039_prime_fib.c) 加了外层/内层 invariant，并引入 case-local Coq lib。
+- 新建了 [p039_prime_fib_lib.v](/home/yangfp/CAV/DLC/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260706_220807v_p039_prime_fib/p039_prime_fib_lib.v) 的基础定义。
+- `symexec` 已经跑通，生成了 `goal/proof_auto/proof_manual/goal_check`。
+- 重新编过 `p039_prime_fib_lib.v` 和 `p039_prime_fib_goal.v`。
+
+当前阻塞：
+- [p039_prime_fib_proof_manual.v](/home/yangfp/CAV/DLC/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260706_220807v_p039_prime_fib/p039_prime_fib_proof_manual.v) 还没补完。`goal_check` 之前的真实缺口是缺少 manual witness，例如 `proof_of_p039_prime_fib_safety_wit_5` 等。
+- 我已经开始写 manual proofs，但当前脚本里大量 `vm_compute` + 有界枚举导致 `coqc` 太慢，还没收敛到可通过版本。
+
+建议下一步直接继续做两件事：
+1. 把 `proof_manual.v` 里的有限枚举证明改成更小粒度、分 lemma 的 case split，先让 `proof_manual.v` 本身编过。
+2. 再按顺序重跑 `proof_auto.v -> proof_manual.v -> goal_check.v`，最后补 `logs/issues.md` 和 `logs/metrics.md`。

@@ -1,0 +1,17 @@
+2026-06-09T01:18:00.064861Z ERROR codex_core::tools::router: error=apply_patch verification failed: Failed to find expected lines in /home/yangfp/CAV/C/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260609_09131413972_p058_common/verify_20260609_09131413972_p058_common.c:
+/*@ Extern Coq (problem_58_pre: list Z -> list Z -> Prop)
+               (problem_58_spec: list Z -> list Z -> Prop)
+               (list_contains: Z -> list Z -> Prop)
+               (list_not_contains: Z -> list Z -> Prop)
+               (common_first_loop: list Z -> list Z -> Z -> list Z -> Prop)
+               (sorted_int_list_by: Z -> list Z -> Prop)
+               (Permutation: list Z -> list Z -> Prop) */
+2026-06-09T01:20:53.617972Z ERROR codex_core::tools::router: error=exec_command failed for `/bin/bash -lc "nl -ba QCP_examples/CAV/verify_20260609_09131413972_p058_common/verify_20260609_09131413972_p058_common.c | sed -n '142,154p'"`: CreateProcess { message: "Rejected(\"Failed to create unified exec process: No such file or directory (os error 2)\")" }
+2026-06-09T01:23:53.902132Z ERROR codex_core::tools::router: error=apply_patch verification failed: Failed to find expected lines in /home/yangfp/CAV/C/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260609_09131413972_p058_common/verify_20260609_09131413972_p058_common.c:
+        int current = l1[i];
+        int in_output = contains(data, output_size, current);
+        if (!in_output) {
+            /*@ Assert
+                0 <= l2_size && l2_size < INT_MAX &&
+                l2_size == Zlength(input_l2) &&
+                current == current &&

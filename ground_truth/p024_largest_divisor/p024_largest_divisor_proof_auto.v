@@ -21,22 +21,23 @@ Require Import p024_largest_divisor.
 Local Open Scope sac.
 
 Lemma proof_of_largest_divisor_safety_wit_1 : largest_divisor_safety_wit_1.
-Proof. Admitted.
+Proof. Admitted. 
+
+Lemma proof_of_largest_divisor_safety_wit_2 : largest_divisor_safety_wit_2.
+Proof. Admitted. 
 
 Lemma proof_of_largest_divisor_safety_wit_3 : largest_divisor_safety_wit_3.
-Proof. Admitted.
+Proof. Admitted. 
 
 Lemma proof_of_largest_divisor_safety_wit_4 : largest_divisor_safety_wit_4.
-Proof. Admitted.
+Proof. Admitted. 
 
 Lemma proof_of_largest_divisor_safety_wit_5 : largest_divisor_safety_wit_5.
-Proof. Admitted.
+Proof. Admitted. 
 
 Lemma proof_of_largest_divisor_safety_wit_6 : largest_divisor_safety_wit_6.
-Proof. Admitted.
+Proof. Admitted. 
 
 Lemma proof_of_largest_divisor_safety_wit_7 : largest_divisor_safety_wit_7.
-Proof. Admitted.
+Proof. Admitted. 
 
-Lemma proof_of_largest_divisor_entail_wit_1 : largest_divisor_entail_wit_1.
-Proof. Admitted.

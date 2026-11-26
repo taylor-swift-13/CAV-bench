@@ -1,0 +1,5 @@
+Completed the QCP mirror verification for `p037_sort_even`.
+
+Symexec passed, then the ordered Coq sequence passed: deps, goal, proof_auto, proof_manual, and goal_check. The manual proof file is empty with 0 obligations, and no forbidden proof markers were found. Logs were written under the active QCP logs directory.
+
+Final Result: Success

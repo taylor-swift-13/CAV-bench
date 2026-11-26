@@ -1,0 +1,8 @@
+[1;31mfatal error: [0munexpected function argument type.
+the function expression is signed_last_nbits(number@pre,  32 )
+the function type is _Imply_Z__Imply_Z_Z
+the type of type is 1
+the atype_equal result : 0
+the argument expression is number@pre
+the argument type is fp32
+the argument type should be Z in /home/yangfp/CAV/2.0.4/CAV-bench/annotated/verify_20260716_181524v_p002_truncate_number.c:18:1

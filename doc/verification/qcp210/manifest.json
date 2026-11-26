@@ -1,0 +1,2240 @@
+{
+  "qcp_tag": "QCP-v2.1.0",
+  "qcp_commit": "8ed089eb91746e14ab04ad99eb97e29effa4ecc6",
+  "coq": "8.20.1",
+  "task_count": 140,
+  "cases": [
+    {
+      "name": "p003_below_zero",
+      "source_cohort": "main",
+      "full_replay": "Success",
+      "sha256": {
+        "ground_truth/p003_below_zero/p003_below_zero_proof_auto.v": "a81531870f1aa297c0baf091732b41dcd267cd8f1f35bfac78f2f1e985889c0c",
+        "ground_truth/p003_below_zero/gt_qcp210_compat.v": "c3bcf8e6e0a7ff9eac39c970e8d55ac03aafb6a8971302749fcbc2ae87f4e0dc",
+        "ground_truth/p003_below_zero/p003_below_zero_goal.v": "bf22a0785263055cf9024802b4fad22402c81c45f673347be2064251108501a5",
+        "ground_truth/p003_below_zero/p003_below_zero.c": "9d6ff320df329c3f790c71056f2c0245b2d1a1dab404c78dcfcfea763ae75586",
+        "ground_truth/p003_below_zero/p003_below_zero_proof_manual.v": "6dc5b341c58a313edb4f3da1d23ce7a09092a2e80ab9da831726e24ab0588fb6",
+        "ground_truth/p003_below_zero/p003_below_zero.v": "87d5efd7eca70a74783cacc2f9384f1b620cc550c134ca6a0a81ec0869ae8fc1",
+        "ground_truth/p003_below_zero/p003_below_zero_goal_check.v": "97a545a4b18f6999a0f9761a27662ce6751099ac016c2148f75df2502846055d",
+        "input/humaneval/p003_below_zero.c": "ad0587f7829c9ee2c3f64d6f65fd1289e03a768d8edb57892e507f437a326e93",
+        "input/humaneval/p003_below_zero.v": "87d5efd7eca70a74783cacc2f9384f1b620cc550c134ca6a0a81ec0869ae8fc1"
+      }
+    },
+    {
+      "name": "p005_intersperse",
+      "source_cohort": "main",
+      "full_replay": "Success",
+      "sha256": {
+        "ground_truth/p005_intersperse/p005_intersperse_proof_auto.v": "7488a918c55671a820e2a7f79582fd7e5aebc37d3ac746d5704da61294d62a57",
+        "ground_truth/p005_intersperse/p005_intersperse_proof_manual.v": "04865e3e6141cd399610d863433a523cba4a89fac6842f9a5a329177a97d1646",
+        "ground_truth/p005_intersperse/p005_intersperse_goal.v": "aaad8cc78cd22a9605c9e007f42d07cf3b167b54dfabd7c9a4a203620bf23d6e",
+        "ground_truth/p005_intersperse/p005_intersperse.c": "c121db1fb6166a4d9fdac1664799cd2e413e2caea0b2a1500b21054374528216",
+        "ground_truth/p005_intersperse/gt_qcp210_compat.v": "c3bcf8e6e0a7ff9eac39c970e8d55ac03aafb6a8971302749fcbc2ae87f4e0dc",
+        "ground_truth/p005_intersperse/p005_intersperse_goal_check.v": "b5a312ccc513fccd3433f94c70125952cb28865e4ea9b3c61f18319c94e6bcec",
+        "ground_truth/p005_intersperse/p005_intersperse.v": "dd978c946ed01b45845f6d0756e275a784478b3c830f82596f2b83917d4d66fc",
+        "input/humaneval/p005_intersperse.c": "3f4cffe795e70503fb9d754dad5c80362b2a647ee3175450275dae4bdd0aaef2",
+        "input/humaneval/p005_intersperse.v": "dd978c946ed01b45845f6d0756e275a784478b3c830f82596f2b83917d4d66fc"
+      }
+    },
+    {
+      "name": "p006_parse_nested_parens",
+      "source_cohort": "main",
+      "full_replay": "Success",
+      "sha256": {
+        "ground_truth/p006_parse_nested_parens/p006_parse_nested_parens_goal.v": "425ca64d0ea849130e32e0db35a65324271ece24e6caff1786a1a46ea362d8de",
+        "ground_truth/p006_parse_nested_parens/p006_parse_nested_parens_proof_auto.v": "fc8ada77d5ab9def339c19038138aa26a2d67a541e98afacd5a2e3792821af2a",
+        "ground_truth/p006_parse_nested_parens/p006_parse_nested_parens.c": "7d2d3932506efe2ce5c17999fa246427dea785da1c77a1541d8b7ae26de2c2a9",
+        "ground_truth/p006_parse_nested_parens/p006_parse_nested_parens_proof_manual.v": "455e2d6eef2a4ffa4c2828cb38f64a27bf22fb66efb4e88408464ba636b5d6cd",
+        "ground_truth/p006_parse_nested_parens/p006_parse_nested_parens.v": "c01a67b313e17f2ee17b7dbbd9eae23a59dffa21dd463cbe3d3c99246dab3605",
+        "ground_truth/p006_parse_nested_parens/p006_parse_nested_parens_goal_check.v": "529466f7aafc0753735b3aacead0d123f2b03de3c48c48ef1a054b70eda5a29f",
+        "input/humaneval/p006_parse_nested_parens.c": "e866c834f4b14703884e78ae3659091a3458ba2d3c6ed4aae10f3ff7bc43d5ee",
+        "input/humaneval/p006_parse_nested_parens.v": "c01a67b313e17f2ee17b7dbbd9eae23a59dffa21dd463cbe3d3c99246dab3605"
+      }
+    },
+    {
+      "name": "p008_sum_product",
+      "source_cohort": "main",
+      "full_replay": "Success",
+      "sha256": {
+        "ground_truth/p008_sum_product/p008_sum_product_proof_manual.v": "415af9b0d4ff4620366b1b33d5c084d35f7b25f32eb1b6a1263a8b2d49f84269",
+        "ground_truth/p008_sum_product/p008_sum_product.v": "e038923423076038a525fd70fcc87a64680067fcd9016680acd40291aae3570a",
+        "ground_truth/p008_sum_product/p008_sum_product.c": "71830acab24f690bdd30440ca4a408ea0e04958ed5fcffd71d1cff4e1c4ffff5",
+        "ground_truth/p008_sum_product/p008_sum_product_proof_auto.v": "68e05c55c08927224bc0362f504b627998a256494dbc3707de4e91b6cd34327b",
+        "ground_truth/p008_sum_product/p008_sum_product_goal_check.v": "28fade713c79a58a7f86b6a3a30d95b6be12d885daaf02b272be058334f161e0",
+        "ground_truth/p008_sum_product/p008_sum_product_goal.v": "32267abe5d2a5d9bb96d228f58bff6fb58513fc1691d9e2efb200a2577dcc038",
+        "input/humaneval/p008_sum_product.c": "d3d3bf0d3a918d079d880abcdc5bcccb7cfe849e6755243791943903352252fa",
+        "input/humaneval/p008_sum_product.v": "e038923423076038a525fd70fcc87a64680067fcd9016680acd40291aae3570a"
+      }
+    },
+    {
+      "name": "p009_rolling_max",
+      "source_cohort": "main",
+      "full_replay": "Success",
+      "sha256": {
+        "ground_truth/p009_rolling_max/p009_rolling_max_proof_manual.v": "f6f6a49a119491deb334dba4e473563edfd79853a49e466e2fc6628c04c1e0ef",
+        "ground_truth/p009_rolling_max/gt_qcp210_compat.v": "c3bcf8e6e0a7ff9eac39c970e8d55ac03aafb6a8971302749fcbc2ae87f4e0dc",
+        "ground_truth/p009_rolling_max/p009_rolling_max.c": "976e8066004644e8c222f70662b3abcacacef76eb12a0662a65d244d9b59dd4a",
+        "ground_truth/p009_rolling_max/p009_rolling_max_goal_check.v": "4d4c4d0598cad858057ff5940ef09101009b22521852e63916355fd4496765ad",
+        "ground_truth/p009_rolling_max/p009_rolling_max.v": "efbc99b0902079e05113ef6b5a9844f116b5ed8f56d1c2852bd708924f717a55",
+        "ground_truth/p009_rolling_max/p009_rolling_max_proof_auto.v": "70fdfa5c4703155947729783d79e7959e0774eec210a7e848b260dedd9cb2423",
+        "ground_truth/p009_rolling_max/p009_rolling_max_goal.v": "4b4701e2c9fc0267e59491f2e504de8f1ecfd7f31a221fe1f847e6d955ec912a",
+        "input/humaneval/p009_rolling_max.c": "66ccd734f3b1dc121f973bcfb47d5f5704d1a46a692759d95dce59c80e093f65",
+        "input/humaneval/p009_rolling_max.v": "efbc99b0902079e05113ef6b5a9844f116b5ed8f56d1c2852bd708924f717a55"
+      }
+    },
+    {
+      "name": "p010_make_palindrome",
+      "source_cohort": "main",
+      "full_replay": "Success",
+      "sha256": {
+        "ground_truth/p010_make_palindrome/p010_make_palindrome_goal.v": "53146bd369c118157ae1fd91beb1a18a807e1662f7a6395a4d413193195184d9",
+        "ground_truth/p010_make_palindrome/p010_make_palindrome_proof_manual.v": "7aa1b8713266219eb1abc3ced01514a40d438c0bba47ca3170aa550146e2e659",
+        "ground_truth/p010_make_palindrome/gt_qcp210_compat.v": "46d643931641399483dd67428998424ff7467d7d6854f708577b57a716862992",
+        "ground_truth/p010_make_palindrome/p010_make_palindrome_proof_auto.v": "287e3a1ed102cbed329ecf1f6c95e9cf6fbe4f63b5931160c6ee66704da21c01",
+        "ground_truth/p010_make_palindrome/p010_make_palindrome.c": "7274551576d44c5735b6a0e36638e8ba682d14ea0714659da8866ef416973d08",
+        "ground_truth/p010_make_palindrome/p010_make_palindrome_goal_check.v": "8219012a8bde36313885007a01eb952d1c911634571eed64e2d4912ea71e8548",
+        "ground_truth/p010_make_palindrome/p010_make_palindrome.v": "ed77ce98732691524ad20120dba39cdc029a5ad061de860d721d6c6db24c172b",
+        "ground_truth/p010_make_palindrome/string_bridge.v": "4c9ca74b8a196ecd33b330de93b834fb34dbbd4d99c99981f26b023e465edade",
+        "input/humaneval/p010_make_palindrome.c": "86ffd0181e4568311b10f98d485a3b1af5d7707acbc50382cbf7d46c2bb9fe65",
+        "input/humaneval/p010_make_palindrome.v": "ed77ce98732691524ad20120dba39cdc029a5ad061de860d721d6c6db24c172b"
+      }
+    },
+    {
+      "name": "p011_string_xor",
+      "source_cohort": "main",
+      "full_replay": "Success",
+      "sha256": {
+        "ground_truth/p011_string_xor/p011_string_xor_goal_check.v": "0c5c851d9190c16727003a6c6628fb47b873f97b542b8a497c708b72ad686cb6",
+        "ground_truth/p011_string_xor/p011_string_xor_goal.v": "ff5422c4b0dfaf7b1e34eddbf23d7ea8523d67a831e65e9f79637a1f1224c074",
+        "ground_truth/p011_string_xor/gt_qcp210_compat.v": "9357526fbfd62dcd3347107d1568c37a85a121651ff7ad21569a4ca17ae5a3fa",
+        "ground_truth/p011_string_xor/p011_string_xor_proof_manual.v": "71980057ce81a8ce2f4beb7cee3fa4ececd826d08fec474447f83f150279f49f",
+        "ground_truth/p011_string_xor/p011_string_xor.c": "b6c91e58956b5355faf54b28311647068ad48e680e8377b6c91cefa2bee7d1ce",
+        "ground_truth/p011_string_xor/p011_string_xor_proof_auto.v": "be955f1cfbcb548f13325332c5a65d7d8e6c65416e212b1330226b4b8378a6f2",
+        "input/humaneval/p011_string_xor.c": "d44d1513640d5763441d1439427ede4a4ed4c6ad391bd92b86452138e4963298"
+      }
+    },
+    {
+      "name": "p015_string_sequence",
+      "source_cohort": "main",
+      "full_replay": "Success",
+      "sha256": {
+        "ground_truth/p015_string_sequence/p015_string_sequence.v": "6f26b2a328ec671b0fdd1a0c45ef3b213dc53ac16f05e7517422cbe5c4d2a0fa",
+        "ground_truth/p015_string_sequence/gt_qcp210_compat.v": "46d643931641399483dd67428998424ff7467d7d6854f708577b57a716862992",
+        "ground_truth/p015_string_sequence/p015_string_sequence_goal_check.v": "7d07680ea664dd50d23e371bc04cd0e631f256c75309f192c4f0028cb76491ad",
+        "ground_truth/p015_string_sequence/p015_string_sequence.c": "1bed14d5655e2d27f55628d165298228d7a9ae5e90827205884d57fa00ab6d2f",
+        "ground_truth/p015_string_sequence/p015_string_sequence_goal.v": "1706b3613f2746bf9174601238e1d2e93c2c839946b16bfd948a7b5d173caebd",
+        "ground_truth/p015_string_sequence/p015_string_sequence_proof_auto.v": "df254186d90a20ecaf291cebd5f8640851e621c42e5b0f8de05953b3e04bced4",
+        "ground_truth/p015_string_sequence/p015_string_sequence_proof_manual.v": "b671b98afb58993540768e3ddf3e4920324895c26157d4401adb0568544f2c96",
+        "input/humaneval/p015_string_sequence.c": "199bce4047e3ec3384b31cb6fcb49102dd7ca6e9391128c148b7682a0d80e7eb",
+        "input/humaneval/p015_string_sequence.v": "6f26b2a328ec671b0fdd1a0c45ef3b213dc53ac16f05e7517422cbe5c4d2a0fa"
+      }
+    },
+    {
+      "name": "p016_count_distinct_characters",
+      "source_cohort": "main",
+      "full_replay": "Success",
+      "sha256": {
+        "ground_truth/p016_count_distinct_characters/p016_count_distinct_characters.v": "7287ddd66d283d45ed778d61cb519af3293b444619d05de6ce8e8b24f517cb54",
+        "ground_truth/p016_count_distinct_characters/p016_count_distinct_characters.c": "b008c0414d717018b2e06dc26456bf9aa63a4861dc3fbb249866752bc8378187",
+        "ground_truth/p016_count_distinct_characters/p016_count_distinct_characters_goal_check.v": "104c75b0e8f7ba6df98204ead24c3fec141bc7131c1c297257f0576e618336c8",
+        "ground_truth/p016_count_distinct_characters/gt_qcp210_compat.v": "c3bcf8e6e0a7ff9eac39c970e8d55ac03aafb6a8971302749fcbc2ae87f4e0dc",
+        "ground_truth/p016_count_distinct_characters/p016_count_distinct_characters_proof_manual.v": "04a337e57ce658e8facccb71565e01f65e59fc9e93b8da9c65521d1b2d61e3e4",
+        "ground_truth/p016_count_distinct_characters/p016_count_distinct_characters_proof_auto.v": "2b0421d9e9aa58c858f5850c3e6b432a1dba2d80bab86be014ea0301ff4647a4",
+        "ground_truth/p016_count_distinct_characters/p016_count_distinct_characters_goal.v": "465c8dba8e768a53085640a7f420c6511dc55bd987909fd011d29293f09c1786",
+        "input/humaneval/p016_count_distinct_characters.c": "99ca5062525785ea2714010ea381ed22f4d6102480d5af5bffdb3d351a370b99",
+        "input/humaneval/p016_count_distinct_characters.v": "7287ddd66d283d45ed778d61cb519af3293b444619d05de6ce8e8b24f517cb54"
+      }
+    },
+    {
+      "name": "p017_parse_music",
+      "source_cohort": "main",
+      "full_replay": "Success",
+      "sha256": {
+        "ground_truth/p017_parse_music/p017_parse_music.c": "7f7959700ea78b40593d0694d0a82edeee75e9449670030244cad3a984ac7180",
+        "ground_truth/p017_parse_music/p017_parse_music_proof_manual.v": "3b2a87bd54280193498739c4d7f16d9ce5f31fdefc2b99b8eca41cd8adab84fd",
+        "ground_truth/p017_parse_music/gt_qcp210_compat.v": "c3bcf8e6e0a7ff9eac39c970e8d55ac03aafb6a8971302749fcbc2ae87f4e0dc",
+        "ground_truth/p017_parse_music/p017_parse_music.v": "106de349e90bba917ec0e64b63fe8cd3dd886bb59ad0e66ca6156d3eec525b55",
+        "ground_truth/p017_parse_music/p017_parse_music_proof_auto.v": "2fdeeec8c64621398f218fa8d0b73bc6f6127fd9fbe7281d07689944608f2cb3",
+        "ground_truth/p017_parse_music/p017_parse_music_goal.v": "2bf817091c49db732138cf49ccbaa763f6a29761f7edef010fe6b1b7139d45eb",
+        "ground_truth/p017_parse_music/p017_parse_music_goal_check.v": "358e97954f1ea318a8e7e3fa2b6de41d41c3321a499fb45ea6798e190040d212",
+        "input/humaneval/p017_parse_music.c": "bd3027e41f438516dc9df231a53a591b9074ed0fd0a6935e32b38509a9055ecf",
+        "input/humaneval/p017_parse_music.v": "106de349e90bba917ec0e64b63fe8cd3dd886bb59ad0e66ca6156d3eec525b55"
+      }
+    },
+    {
+      "name": "p018_how_many_times",
+      "source_cohort": "main",
+      "full_replay": "Success",
+      "sha256": {
+        "ground_truth/p018_how_many_times/p018_how_many_times_proof_auto.v": "330b893123f8627caf843c651a94102bd1ab93c4cce31e83365edc5c90b7396e",
+        "ground_truth/p018_how_many_times/p018_how_many_times_goal.v": "e15a933a7236039734fc92a4507a6b5f41b3d0b281762a97eeb2564ab9407c82",
+        "ground_truth/p018_how_many_times/gt_qcp210_compat.v": "46d643931641399483dd67428998424ff7467d7d6854f708577b57a716862992",
+        "ground_truth/p018_how_many_times/p018_how_many_times.c": "a5ac36de7914abbb471d3070288266ab05583d7751a0aa4817d9ad03c830682a",
+        "ground_truth/p018_how_many_times/p018_how_many_times_proof_manual.v": "d639ac9499de611cb0202d4f4fe4746c2ed9646f23d08563e4f528d84ef179f4",
+        "ground_truth/p018_how_many_times/p018_how_many_times.v": "902bfe9f64ba715b43ece8e37f2386e3aa841dec3d602acad1af4010ca15203f",
+        "ground_truth/p018_how_many_times/p018_how_many_times_goal_check.v": "cfb933131c1e58f514ae38817d824823cacbca9d0db142e178d5940bf9e555ef",
+        "input/humaneval/p018_how_many_times.c": "9e169daab705208d86a46539622da9315d3085752a99f5dbbee77a36bbe2ffbd",
+        "input/humaneval/p018_how_many_times.v": "902bfe9f64ba715b43ece8e37f2386e3aa841dec3d602acad1af4010ca15203f"
+      }
+    },
+    {
+      "name": "p023_strlen",
+      "source_cohort": "main",
+      "full_replay": "Success",
+      "sha256": {
+        "ground_truth/p023_strlen/p023_strlen_proof_manual.v": "ebea2bb5824ad9de8f3755f55e1923cf32cf5f294051c943d81b6f589447fcb8",
+        "ground_truth/p023_strlen/p023_strlen.v": "22a656cba867120cd0c286c4ed6a9985a2b483c91681456fcbf00f93b83b1922",
+        "ground_truth/p023_strlen/p023_strlen_goal.v": "ccd4499195776090ccb3be79db87f9df8622206cfdf2167525480bb53f970d5a",
+        "ground_truth/p023_strlen/p023_strlen_goal_check.v": "d993b7ecdb709b71c0e0e5cf71b8785404d9313e9ac2a1d4585b241f3bec2ac1",
+        "ground_truth/p023_strlen/p023_strlen.c": "b844edf9c63764218152b5bb7adf06e290bcf8f05d111eb755526ff9a07e6916",
+        "ground_truth/p023_strlen/p023_strlen_proof_auto.v": "e5f67bc342e0ca0bb8f23f8e4acb3777d0e4405a86cecaecc735b41545b23c97",
+        "input/humaneval/p023_strlen.c": "39543e359ca55d241920ec93767ecba74104e8a85f344016c0320d80c0765d4a",
+        "input/humaneval/p023_strlen.v": "22a656cba867120cd0c286c4ed6a9985a2b483c91681456fcbf00f93b83b1922"
+      }
+    },
+    {
+      "name": "p025_factorize",
+      "source_cohort": "main",
+      "full_replay": "Success",
+      "sha256": {
+        "ground_truth/p025_factorize/p025_factorize_proof_auto.v": "c0a138882d2556e8d8d7fe5e6ac4c7a3236123e26a8451fd574b351b57bb345e",
+        "ground_truth/p025_factorize/p025_factorize.v": "288cc50cb51b8c8d948aae329364883ed8057b5867e392a49386e3277728fd50",
+        "ground_truth/p025_factorize/gt_qcp210_compat.v": "c3bcf8e6e0a7ff9eac39c970e8d55ac03aafb6a8971302749fcbc2ae87f4e0dc",
+        "ground_truth/p025_factorize/p025_factorize.c": "8c25b779a5569008cc54df16eeb918173a80a2bc0171f877341b498741c3bacb",
+        "ground_truth/p025_factorize/p025_factorize_goal_check.v": "53bcc38368404d96d2420a8e7c6916f187ed701b26b3c47b75b3799c684a00af",
+        "ground_truth/p025_factorize/p025_factorize_proof_manual.v": "6124b5a03e4fcf5493d45e7c86bba01053be990c4145d6bbc54602be5b653a05",
+        "ground_truth/p025_factorize/p025_factorize_goal.v": "9275a19407bb509f3577c02dad3af215551fb4357a1604bb4b55aa21d17c1fd6",
+        "input/humaneval/p025_factorize.c": "ccbb53c98bf210e3301dbc96f759b2afa54248c43f393b1870b97bef499d2be3",
+        "input/humaneval/p025_factorize.v": "288cc50cb51b8c8d948aae329364883ed8057b5867e392a49386e3277728fd50"
+      }
+    },
+    {
+      "name": "p026_remove_duplicates",
+      "source_cohort": "main",
+      "full_replay": "Success",
+      "sha256": {
+        "ground_truth/p026_remove_duplicates/p026_remove_duplicates_goal_check.v": "8820cccfec769e89e7cd5ef366ee890500232bb53e054043a74462c2e547dbcc",
+        "ground_truth/p026_remove_duplicates/p026_remove_duplicates_proof_auto.v": "38f1af1765807a63e5a93c7777ba7e986eb9498eb07adfc8df62373f1b45931e",
+        "ground_truth/p026_remove_duplicates/gt_qcp210_compat.v": "c3bcf8e6e0a7ff9eac39c970e8d55ac03aafb6a8971302749fcbc2ae87f4e0dc",
+        "ground_truth/p026_remove_duplicates/p026_remove_duplicates.v": "4df6d62f82cb3911b0eb35b4b8890fd0d1834db6c0d83db569f96ef779e40c5c",
+        "ground_truth/p026_remove_duplicates/p026_remove_duplicates.c": "4304f808bc264cbb63901486c14ce590f118f1851396e911a1b83489ffdd03c1",
+        "ground_truth/p026_remove_duplicates/p026_remove_duplicates_goal.v": "2a37d939a802f52ff03886ea6b0504e83532677a0a6299fd10b1c3bb722372a8",
+        "ground_truth/p026_remove_duplicates/p026_remove_duplicates_proof_manual.v": "baf8dde0c3418636c98d53ee234c7df9754f6e9b2a90742659fb6062c2792afe",
+        "input/humaneval/p026_remove_duplicates.c": "b6746e9a842069d61947dcc13509988f4327328274ee051356da171c2146ef97",
+        "input/humaneval/p026_remove_duplicates.v": "4df6d62f82cb3911b0eb35b4b8890fd0d1834db6c0d83db569f96ef779e40c5c"
+      }
+    },
+    {
+      "name": "p027_filp_case",
+      "source_cohort": "main",
+      "full_replay": "Success",
+      "sha256": {
+        "ground_truth/p027_filp_case/gt_qcp210_compat.v": "c3bcf8e6e0a7ff9eac39c970e8d55ac03aafb6a8971302749fcbc2ae87f4e0dc",
+        "ground_truth/p027_filp_case/p027_filp_case.c": "d2e1fb2f7fd78a3ccac0a356717593cf4658a5dab41a2ae9731260c32828b88e",
+        "ground_truth/p027_filp_case/p027_filp_case_proof_auto.v": "628aebe17f98591028d62306883504c5aad88bbad0e2976f44f47a5127dadf5a",
+        "ground_truth/p027_filp_case/p027_filp_case_goal.v": "010cf7599fab87fb1dd9f35f265df8e07faf451bb8131000077e7f44634d4fee",
+        "ground_truth/p027_filp_case/p027_filp_case.v": "98a6d8f6407fddcf5bfc04c18861b012b732df3d165ff30d298ff9b61a1b1c6a",
+        "ground_truth/p027_filp_case/p027_filp_case_proof_manual.v": "d99364478ebb195affb3096a7810ac970ae8c571d4b5902dad55653750f44db7",
+        "ground_truth/p027_filp_case/p027_filp_case_goal_check.v": "5b95870a2bef79760bc14ed92ab2acb5cecfad2fdfbe343fbbf00ee970579a17",
+        "input/humaneval/p027_filp_case.c": "594e208cfdad6e75aa2e2ded096b3a849a3a99c407319772c846d58547088d9e",
+        "input/humaneval/p027_filp_case.v": "98a6d8f6407fddcf5bfc04c18861b012b732df3d165ff30d298ff9b61a1b1c6a"
+      }
+    },
+    {
+      "name": "p033_sort_third",
+      "source_cohort": "main",
+      "full_replay": "Success",
+      "sha256": {
+        "ground_truth/p033_sort_third/gt_qcp210_compat.v": "46d643931641399483dd67428998424ff7467d7d6854f708577b57a716862992",
+        "ground_truth/p033_sort_third/p033_sort_third_goal_check.v": "788531c805442a2fd3a763ad5ab192cbfa8e941d9199596487329115deabdd6b",
+        "ground_truth/p033_sort_third/p033_sort_third_goal.v": "02db05d20c7b5b5e0df135945ec843460941a8cb16fe138e43d1584aa3375d52",
+        "ground_truth/p033_sort_third/p033_sort_third_proof_manual.v": "8403477949bf132767eb76a00c6791a1a64bbcd4f137d4d24aeb690d47f42f23",
+        "ground_truth/p033_sort_third/p033_sort_third.c": "cfc8511320b5edb70889b5218cd07ea6082d3f68eec10eb0f01a52dc6195a3f9",
+        "ground_truth/p033_sort_third/p033_sort_third_proof_auto.v": "2b4c105f57434ce0f3056ba367359a7e084985d1908d723a402b0177dc2a29aa",
+        "ground_truth/p033_sort_third/p033_sort_third.v": "28ec47c54220cc06796b98ea2534ffeeff1f035d24507d7352419dffffc84939",
+        "input/humaneval/p033_sort_third.c": "37eaa74d18887c61869f3ab5fc7833ec07dc44a6d76a563687c63c0409403f4f",
+        "input/humaneval/p033_sort_third.v": "28ec47c54220cc06796b98ea2534ffeeff1f035d24507d7352419dffffc84939"
+      }
+    },
+    {
+      "name": "p034_unique",
+      "source_cohort": "main",
+      "full_replay": "Success",
+      "sha256": {
+        "ground_truth/p034_unique/p034_unique_proof_manual.v": "94c6bb9a7a9a706d889ede44b7bddf7d352f6f93b159789d17bb4aab55906081",
+        "ground_truth/p034_unique/gt_qcp210_compat.v": "c3bcf8e6e0a7ff9eac39c970e8d55ac03aafb6a8971302749fcbc2ae87f4e0dc",
+        "ground_truth/p034_unique/p034_unique_goal.v": "11a41a6fb84f306dd55943f8d2b92bf8256440a713f368c7b5afc7f91ba4e50e",
+        "ground_truth/p034_unique/p034_unique_proof_auto.v": "6295236060cc06311b042810fffe2a8f55a2a72ba8327617997e04c2ddd251c7",
+        "ground_truth/p034_unique/p034_unique.c": "b215e6559ffec28f61bd799f692fa5f671f150a06630d1d5c71804e1b71e13b3",
+        "ground_truth/p034_unique/p034_unique_goal_check.v": "b589bb4d5611d5bf96492baf5a5833a8141cb43669117e5a842ee9fd179679f4",
+        "ground_truth/p034_unique/p034_unique.v": "5dd2f50d9c9c32fad189f1e2d7e352ea80313e68fa3ba2a01e7e9ae09bde6cc1",
+        "input/humaneval/p034_unique.c": "8af5741164d397662592cc6ff44e0d3f11a54d7a6095d10ffc984f9d4af6264b",
+        "input/humaneval/p034_unique.v": "5dd2f50d9c9c32fad189f1e2d7e352ea80313e68fa3ba2a01e7e9ae09bde6cc1"
+      }
+    },
+    {
+      "name": "p038_decode_cyclic",
+      "source_cohort": "main",
+      "full_replay": "Success",
+      "sha256": {
+        "ground_truth/p038_decode_cyclic/gt_qcp210_compat.v": "9357526fbfd62dcd3347107d1568c37a85a121651ff7ad21569a4ca17ae5a3fa",
+        "ground_truth/p038_decode_cyclic/p038_decode_cyclic_proof_manual.v": "49c111b3f14294319c3af8d5b97b1b5c69c1e6f040d8e2760eb67e396a08d9a9",
+        "ground_truth/p038_decode_cyclic/p038_decode_cyclic_goal_check.v": "e457ae539baeea9656f3452e8b31c0df19c1f1663f2d29aba9156b628882f036",
+        "ground_truth/p038_decode_cyclic/p038_decode_cyclic_proof_auto.v": "8c6fdc4e107786f6906ba77fc94043c03aa0a3511d8c4ff58d3981350289abac",
+        "ground_truth/p038_decode_cyclic/p038_decode_cyclic.c": "309f121d4e79a6e4c4428347d37b376c784427c50ebf50f20c2378bbc3894edc",
+        "ground_truth/p038_decode_cyclic/p038_decode_cyclic_goal.v": "cd23cec99de62cfb3177b6c31f535e92e99097aa3a17ee54a10fe9c4917f542b",
+        "ground_truth/p038_decode_cyclic/p038_decode_cyclic.v": "4b99ab095be68bccd7f2fcf37cb85a388b8eee780b724f9a3a4efd2dad485ec3",
+        "input/humaneval/p038_decode_cyclic.c": "6819915cc8b5bf372b9a24da5989fc9c190279ae5434274f93312405e7369a82",
+        "input/humaneval/p038_decode_cyclic.v": "4b99ab095be68bccd7f2fcf37cb85a388b8eee780b724f9a3a4efd2dad485ec3"
+      }
+    },
+    {
+      "name": "p040_triples_sum_to_zero",
+      "source_cohort": "main",
+      "full_replay": "Success",
+      "sha256": {
+        "ground_truth/p040_triples_sum_to_zero/p040_triples_sum_to_zero_goal_check.v": "4d5a2dd418851ac060d2f27b377b0fd7fdf1f93d5c1f4dc30d237af83ed44992",
+        "ground_truth/p040_triples_sum_to_zero/p040_triples_sum_to_zero.c": "3e75df64ed5a9273993bb6beef3410215b62182088f94ef74f2d443683a8fff2",
+        "ground_truth/p040_triples_sum_to_zero/p040_triples_sum_to_zero_goal.v": "d9595ea6820d788e4fe15767ec979e12fbb877fed9a1135d51653c26ef5ffb1d",
+        "ground_truth/p040_triples_sum_to_zero/gt_qcp210_compat.v": "c3bcf8e6e0a7ff9eac39c970e8d55ac03aafb6a8971302749fcbc2ae87f4e0dc",
+        "ground_truth/p040_triples_sum_to_zero/p040_triples_sum_to_zero.v": "7e291f59ae6be212641f33a6931f084d0c6cd14cc40b1afb2b20985070af783a",
+        "ground_truth/p040_triples_sum_to_zero/p040_triples_sum_to_zero_proof_manual.v": "7baddc915d250da3d0fe147abaa022e3448d82c7c416fa6e55686517d2c7679f",
+        "ground_truth/p040_triples_sum_to_zero/p040_triples_sum_to_zero_proof_auto.v": "ee9de26df24bf0f8dc015a5bddb5c569b8d92ea95b083595312640661c4c85aa",
+        "input/humaneval/p040_triples_sum_to_zero.c": "db56fdda2c31f81a9f3f90f03192a511a8a4b960612c2507a865ee87c1d89f77",
+        "input/humaneval/p040_triples_sum_to_zero.v": "7e291f59ae6be212641f33a6931f084d0c6cd14cc40b1afb2b20985070af783a"
+      }
+    },
+    {
+      "name": "p042_incr_list",
+      "source_cohort": "main",
+      "full_replay": "Success",
+      "sha256": {
+        "ground_truth/p042_incr_list/p042_incr_list_proof_manual.v": "79844e6ff32d6647bee100e60dab6139ad15b7c5c50cb4dedfea755b4db6f5ec",
+        "ground_truth/p042_incr_list/p042_incr_list_goal_check.v": "b8abb627a9dcf43affa68343952f9097d7d349f6a9894b6b72d0fcac1f66d8ad",
+        "ground_truth/p042_incr_list/gt_qcp210_compat.v": "c3bcf8e6e0a7ff9eac39c970e8d55ac03aafb6a8971302749fcbc2ae87f4e0dc",
+        "ground_truth/p042_incr_list/p042_incr_list_goal.v": "8aab9a1c780a729742b8b7fc5d84558183e2bdd25306b835376b0b7d1aded75a",
+        "ground_truth/p042_incr_list/p042_incr_list_proof_auto.v": "0d4126ecc5635e948442bf6227644ef3aecf72200c34d8a7852053f9e72b821e",
+        "ground_truth/p042_incr_list/p042_incr_list.c": "65a76460305a495140702ad94f4f8f5324ed47c61967552c3ea8a3f4eaa17157",
+        "ground_truth/p042_incr_list/p042_incr_list.v": "6a3f274832c3c5ffef9983019fcc154ebb41c8fc30a5703586559d3534ec82e2",
+        "input/humaneval/p042_incr_list.c": "bf62b6521d7c1687ddc4e672ab7a9884af9283a2a7da5eb1a8049dcb033aa2b7",
+        "input/humaneval/p042_incr_list.v": "6a3f274832c3c5ffef9983019fcc154ebb41c8fc30a5703586559d3534ec82e2"
+      }
+    },
+    {
+      "name": "p043_pairs_sum_to_zero",
+      "source_cohort": "main",
+      "full_replay": "Success",
+      "sha256": {
+        "ground_truth/p043_pairs_sum_to_zero/p043_pairs_sum_to_zero.v": "9b76b2da6ae289c79ee0b34831d6b9cb6a97d4d1915fdbbd8bdf36e6206112ba",
+        "ground_truth/p043_pairs_sum_to_zero/gt_qcp210_compat.v": "c3bcf8e6e0a7ff9eac39c970e8d55ac03aafb6a8971302749fcbc2ae87f4e0dc",
+        "ground_truth/p043_pairs_sum_to_zero/p043_pairs_sum_to_zero.c": "1824f832c54da95b6369e86d229463086a779e18519b0ffad242a5a482c2ded9",
+        "ground_truth/p043_pairs_sum_to_zero/p043_pairs_sum_to_zero_proof_auto.v": "81afd4c6b58649abef636be3002cc41866f9fe512550fb29e253335c7170ec5f",
+        "ground_truth/p043_pairs_sum_to_zero/p043_pairs_sum_to_zero_goal_check.v": "5b934237c0d6c486b7adb17376295ee48013b5a9f83090745e0cd58eeef34c14",
+        "ground_truth/p043_pairs_sum_to_zero/p043_pairs_sum_to_zero_goal.v": "dec78545186e37543d6df1b6939fb8930fbc6f5689e428f441c78651ec778b60",
+        "ground_truth/p043_pairs_sum_to_zero/p043_pairs_sum_to_zero_proof_manual.v": "69055859e0b9e03369f609802f57f8fc38a524fbebdfc917477f6908e6eb7563",
+        "input/humaneval/p043_pairs_sum_to_zero.c": "1e3ec1b7690fdeceeeb9a3343b72732d70dfe10f03c4f66f13070915034ea22e",
+        "input/humaneval/p043_pairs_sum_to_zero.v": "9b76b2da6ae289c79ee0b34831d6b9cb6a97d4d1915fdbbd8bdf36e6206112ba"
+      }
+    },
+    {
+      "name": "p044_change_base",
+      "source_cohort": "main",
+      "full_replay": "Success",
+      "sha256": {
+        "ground_truth/p044_change_base/gt_qcp210_compat.v": "c3bcf8e6e0a7ff9eac39c970e8d55ac03aafb6a8971302749fcbc2ae87f4e0dc",
+        "ground_truth/p044_change_base/p044_change_base_proof_auto.v": "8cfcdd0d2d3a33fbeb6a2121670cbb0bb3dd7b7ea271bcf1de7fb091beb5dc26",
+        "ground_truth/p044_change_base/p044_change_base_goal.v": "b8f42ec6270211985821245e68e109b11f4fcd9728cb5b7f4fabd437bbd4e135",
+        "ground_truth/p044_change_base/p044_change_base_proof_manual.v": "8e33c9cf7764c5b57bbacc9029e57d1d72ae65be670a5d7f301d3508c63b53bf",
+        "ground_truth/p044_change_base/p044_change_base.c": "a5b5efdb399322a5e5fac03eda1993dce8869001e654b4104f6ebbd53a9bd791",
+        "ground_truth/p044_change_base/p044_change_base_goal_check.v": "f7a9e2221050474efa0349efb68d54dc0a66a3039541f0aebd1751809bc88653",
+        "ground_truth/p044_change_base/p044_change_base.v": "68da683535e7f69c5cd3cd96bf27191400eddbf9f643aa182ca32b80a6f3cd71",
+        "input/humaneval/p044_change_base.c": "4650f44bba079fc71b89ff4a0222cbfdbee44944d5ab9ba6d99bf83725ac3a1c",
+        "input/humaneval/p044_change_base.v": "68da683535e7f69c5cd3cd96bf27191400eddbf9f643aa182ca32b80a6f3cd71"
+      }
+    },
+    {
+      "name": "p046_fib4",
+      "source_cohort": "main",
+      "full_replay": "Success",
+      "sha256": {
+        "ground_truth/p046_fib4/p046_fib4_goal.v": "06b9187b2410d4e9dc152671bfd93f025c711740c0890e0c3a4f1e8d9985d052",
+        "ground_truth/p046_fib4/p046_fib4_proof_auto.v": "b946af29676acb68c7ff9e1f66b7512e6e495852b941c45e0ef8f586d0304b73",
+        "ground_truth/p046_fib4/gt_qcp210_compat.v": "c3bcf8e6e0a7ff9eac39c970e8d55ac03aafb6a8971302749fcbc2ae87f4e0dc",
+        "ground_truth/p046_fib4/p046_fib4_proof_manual.v": "0c2274a9d55d73346f269924db7f9926a49618998effe08669543e554edee5d7",
+        "ground_truth/p046_fib4/p046_fib4_goal_check.v": "f7534902b64dd6c46a96c0fcc83b752517fa3e039853f753834a8ce740cfe0d5",
+        "ground_truth/p046_fib4/p046_fib4.v": "21572bbaac133edd96cdc4b8be4f0bd652d1079fad50e6a9def2c74e71f717d9",
+        "ground_truth/p046_fib4/p046_fib4.c": "122c9f6984d9321e1c07b9bd31de67d50a38272a6e07a7274a348981bcab814d",
+        "input/humaneval/p046_fib4.c": "1fac606ae7d2e37e4cbc4ccb3e3b18432638b77f789f34f99f29ba5ee51c9dae",
+        "input/humaneval/p046_fib4.v": "21572bbaac133edd96cdc4b8be4f0bd652d1079fad50e6a9def2c74e71f717d9"
+      }
+    },
+    {
+      "name": "p048_is_palindrome",
+      "source_cohort": "main",
+      "full_replay": "Success",
+      "sha256": {
+        "ground_truth/p048_is_palindrome/p048_is_palindrome_proof_auto.v": "ef8c475505059b43c85ea48b7c9a1df7736c0a5d4cb63d8d99d1d7da21d7cf73",
+        "ground_truth/p048_is_palindrome/p048_is_palindrome.c": "d18661dfc6c5924d42006ff45d4e7f47854c65a8c9681cd897692c919decccb3",
+        "ground_truth/p048_is_palindrome/p048_is_palindrome_goal_check.v": "5f071ed2322741e57e3c45e6a51a4e9b1e5ef5933926b212e26834ec80144ed8",
+        "ground_truth/p048_is_palindrome/p048_is_palindrome_proof_manual.v": "043e3f48a120eb599c85b96687d54232be301ed5f41e0d5e9c54f966b69794f8",
+        "ground_truth/p048_is_palindrome/p048_is_palindrome_goal.v": "75052949230c0e7ecebdb5fd44a9ef2370e71ebfeac35830ae8099682810f4c2",
+        "ground_truth/p048_is_palindrome/p048_is_palindrome.v": "3346217c5cd666de0e5aef48563b438011808844047d10c3424d41b8909646ca",
+        "input/humaneval/p048_is_palindrome.c": "5296c765d4850f203eda394147bbd69a87dc3909b7f230b60bc94787a9a92348",
+        "input/humaneval/p048_is_palindrome.v": "3346217c5cd666de0e5aef48563b438011808844047d10c3424d41b8909646ca"
+      }
+    },
+    {
+      "name": "p050_decode_shift",
+      "source_cohort": "main",
+      "full_replay": "Success",
+      "sha256": {
+        "ground_truth/p050_decode_shift/p050_decode_shift.c": "9b6c87d4399b305b6d57cfc6f17b1c22fd6054722e466799a1bf84f77d3d034b",
+        "ground_truth/p050_decode_shift/p050_decode_shift_proof_auto.v": "2d610df7a539f9554d9a29c5de1c67694bb12941eb3d3877ae18b706a314c5f6",
+        "ground_truth/p050_decode_shift/gt_qcp210_compat.v": "3fa29f35bfd8557551398c887001b730143d82c135c4a4813627f7debe9b2f45",
+        "ground_truth/p050_decode_shift/p050_decode_shift_goal.v": "f7b68c858779ed3255e0d9c227580487c7a71900b691436816303af6c19c1648",
+        "ground_truth/p050_decode_shift/p050_decode_shift_goal_check.v": "7cedaa0f0530f20ab6a469819409dbcadd685dbba998ec9b2b8944d456a0095f",
+        "ground_truth/p050_decode_shift/p050_decode_shift_proof_manual.v": "191e41ef4e10f6cc0404d8068eb5a95b2d47eb700244ba94ac03fd336aee4023",
+        "ground_truth/p050_decode_shift/p050_decode_shift.v": "27a2bf2d6532d0f01b4d057bf5d0416269036dd28c8d0c7eb79475fac1815a99",
+        "input/humaneval/p050_decode_shift.c": "4c78cbfdd93e8e4698ae14e1eb7fe345995cf8f90809644f85883250a5b37599",
+        "input/humaneval/p050_decode_shift.v": "27a2bf2d6532d0f01b4d057bf5d0416269036dd28c8d0c7eb79475fac1815a99"
+      }
+    },
+    {
+      "name": "p051_remove_vowels",
+      "source_cohort": "main",
+      "full_replay": "Success",
+      "sha256": {
+        "ground_truth/p051_remove_vowels/p051_remove_vowels.v": "7f4f5a36b06040c661894d10ca11c7260bfe390bfd40acb0a6dc3927d2da1b75",
+        "ground_truth/p051_remove_vowels/p051_remove_vowels_proof_auto.v": "b9e69ef47908eb1811c16c87e60a969c4f6a0c1de9d331e7a0cf7238885877a6",
+        "ground_truth/p051_remove_vowels/p051_remove_vowels_goal_check.v": "7fd62b6ee0de0ecf36aaa828c327bae780bb3340828c0c824942e469f36bee61",
+        "ground_truth/p051_remove_vowels/gt_qcp210_compat.v": "c3bcf8e6e0a7ff9eac39c970e8d55ac03aafb6a8971302749fcbc2ae87f4e0dc",
+        "ground_truth/p051_remove_vowels/p051_remove_vowels_proof_manual.v": "259ef25abe6cfb54c4be5a24d831dfda12c86723412faa086df3bfbeef071bea",
+        "ground_truth/p051_remove_vowels/p051_remove_vowels_goal.v": "a75d3bb563ef96c375c13172a039454244809e1e030a7628d81d807e28ff56e6",
+        "ground_truth/p051_remove_vowels/p051_remove_vowels.c": "eb6d3bc39d286ad4d84ec7fc07fa08db6920960140d14873d74bf81fae9418a8",
+        "input/humaneval/p051_remove_vowels.c": "a98ca5d3698e06aa468a2796f8075466be287737f3fd25e505f1a7db06eb1f4d",
+        "input/humaneval/p051_remove_vowels.v": "7f4f5a36b06040c661894d10ca11c7260bfe390bfd40acb0a6dc3927d2da1b75"
+      }
+    },
+    {
+      "name": "p052_below_threshold",
+      "source_cohort": "main",
+      "full_replay": "Success",
+      "sha256": {
+        "ground_truth/p052_below_threshold/p052_below_threshold_proof_manual.v": "a20d1a60d188665a8b3d30b19f4d74b080e146a06c7ca2946d503c11dc95984e",
+        "ground_truth/p052_below_threshold/p052_below_threshold.v": "dc632eeaee918051939e5c3eae5300717122c78623b14b2971f115bba221a8c0",
+        "ground_truth/p052_below_threshold/p052_below_threshold_proof_auto.v": "a949bade18479b16d92666dc9988d528ab7b9ad8d5a31f69787a51fee8d99242",
+        "ground_truth/p052_below_threshold/gt_qcp210_compat.v": "c3bcf8e6e0a7ff9eac39c970e8d55ac03aafb6a8971302749fcbc2ae87f4e0dc",
+        "ground_truth/p052_below_threshold/p052_below_threshold_goal.v": "35fe3282fad9dfee06b04f537676c8dee0e87fb3773bb943424883a676d0c53f",
+        "ground_truth/p052_below_threshold/p052_below_threshold.c": "fff9a77b759c764547ee1b6376f7a06aa438bede4d2255adfdfa9d904f592f5f",
+        "ground_truth/p052_below_threshold/p052_below_threshold_goal_check.v": "61fdbf35d518ab6c04168f975dfff1170f8bfb4a07b2c62fc3b249ccee57d162",
+        "input/humaneval/p052_below_threshold.c": "b8c15c14041d4987fe6af370d586de193a97953f44aedaca92f690340b985c8f",
+        "input/humaneval/p052_below_threshold.v": "dc632eeaee918051939e5c3eae5300717122c78623b14b2971f115bba221a8c0"
+      }
+    },
+    {
+      "name": "p054_same_chars",
+      "source_cohort": "main",
+      "full_replay": "Success",
+      "sha256": {
+        "ground_truth/p054_same_chars/p054_same_chars.c": "6cf1a49c7c8fe3dedd041dc26e54cb3b3e008acef6bf1f8340164457197075b3",
+        "ground_truth/p054_same_chars/p054_same_chars.v": "809b6e698b16402147f83669a03d15ada44ffd7063d2460fddda74d934298e72",
+        "ground_truth/p054_same_chars/p054_same_chars_proof_manual.v": "2596a50728b595912c73825ce42b3f8e0ce53a66c1e5fb2d7e5d150c71507922",
+        "ground_truth/p054_same_chars/p054_same_chars_proof_auto.v": "a7e42fb8c8e0d29e42ecc9fcb41d11c7279d1f76fd0d2826511b9b6236415759",
+        "ground_truth/p054_same_chars/p054_same_chars_goal_check.v": "43318b5b0ae2c0cfc10dab45c897559dd3e23a322ec3bda7381d844a5eee3a4f",
+        "ground_truth/p054_same_chars/p054_same_chars_goal.v": "f47a484d2253a84f1c3883c96aa6350fb3112d9c359631398b8dc722bab3a29f",
+        "input/humaneval/p054_same_chars.c": "1810566a340f1fb6510f667bdd72251f297b647d7af573099129ebed4e898cd6",
+        "input/humaneval/p054_same_chars.v": "809b6e698b16402147f83669a03d15ada44ffd7063d2460fddda74d934298e72"
+      }
+    },
+    {
+      "name": "p055_fib",
+      "source_cohort": "main",
+      "full_replay": "Success",
+      "sha256": {
+        "ground_truth/p055_fib/p055_fib_goal.v": "688791085bbd73eb4eaa121b36daebdbf1eec48715d9d006021c865b9636c0d7",
+        "ground_truth/p055_fib/p055_fib.v": "b3bcd7113390b3cf1590149538b884898f193bd1b8374eab518fda18313d2166",
+        "ground_truth/p055_fib/p055_fib_proof_auto.v": "317eb42a42c79227d46962fdf4485e9c30a68e92813e35338820b0471f092971",
+        "ground_truth/p055_fib/p055_fib_goal_check.v": "ee1ff36d893ab0c70bd32d4df007bfd8e0aa9eb7a7675f622cfcbde80b0148c5",
+        "ground_truth/p055_fib/p055_fib.c": "eb205735e0e2ef06fef8e3e687177ba5d71eae883c778706c42765ed86835eac",
+        "ground_truth/p055_fib/p055_fib_proof_manual.v": "2129846618646a36e6b161dcf52c51a0072e1028912c2412b8125d40de937840",
+        "input/humaneval/p055_fib.c": "6f97c851a5e52b8c14ecd8499a3844468d73e9f8b1a32dba1ef2d3cf6cc196ec",
+        "input/humaneval/p055_fib.v": "b3bcd7113390b3cf1590149538b884898f193bd1b8374eab518fda18313d2166"
+      }
+    },
+    {
+      "name": "p056_correct_bracketing",
+      "source_cohort": "main",
+      "full_replay": "Success",
+      "sha256": {
+        "ground_truth/p056_correct_bracketing/p056_correct_bracketing_goal_check.v": "e348cd8304b59624c20d8244c43b7162ae20ee88e6e0c289f4629423709e6607",
+        "ground_truth/p056_correct_bracketing/gt_qcp210_compat.v": "c3bcf8e6e0a7ff9eac39c970e8d55ac03aafb6a8971302749fcbc2ae87f4e0dc",
+        "ground_truth/p056_correct_bracketing/p056_correct_bracketing_goal.v": "d1c8277017dfe390645d018393a4b9cf92f517f7edd5183628db8b27d03adc01",
+        "ground_truth/p056_correct_bracketing/p056_correct_bracketing_proof_manual.v": "01817b8089f1692e5dec26f338875a1bf6c6962ae0dbf85f7d78b8b018b33544",
+        "ground_truth/p056_correct_bracketing/p056_correct_bracketing.c": "f32b44054188cd7b6e08e0f779c1f380da4382464e8de378d3e79a5c67c5bb81",
+        "ground_truth/p056_correct_bracketing/p056_correct_bracketing_proof_auto.v": "d04ddc4d25b2531d5b5412b39b9c66a1cd1a6cb9fe54044e84774e19d48439fb",
+        "ground_truth/p056_correct_bracketing/p056_correct_bracketing.v": "47524b06ecd5e0c109fb0ca13e886811f91fa45076b580e94ae885adfc7d12aa",
+        "input/humaneval/p056_correct_bracketing.c": "4ab48d7b881abc4e6ac11f113a9f682b31012f6223caf0b3c083a192c2885c63",
+        "input/humaneval/p056_correct_bracketing.v": "47524b06ecd5e0c109fb0ca13e886811f91fa45076b580e94ae885adfc7d12aa"
+      }
+    },
+    {
+      "name": "p058_common",
+      "source_cohort": "main",
+      "full_replay": "Success",
+      "sha256": {
+        "ground_truth/p058_common/gt_qcp210_compat.v": "c3bcf8e6e0a7ff9eac39c970e8d55ac03aafb6a8971302749fcbc2ae87f4e0dc",
+        "ground_truth/p058_common/p058_common.c": "b98c6e159789cf3b704c33a2c8a7383ac5811251899d189c208a35a2528587d6",
+        "ground_truth/p058_common/p058_common.v": "d233f4925c64236c6b0ece02f526e229c6da4fe03f0e88db757d37348989d215",
+        "ground_truth/p058_common/p058_common_goal.v": "222829d6a507f8ec7bac8bfd52e6c9e20228366d84830853a8fc5ae807f66467",
+        "ground_truth/p058_common/p058_common_proof_manual.v": "f6e275f80c50c7e417528dde0dcbd22ad40ee9f5483eba4bd8f59a2d7ef41a96",
+        "ground_truth/p058_common/p058_common_goal_check.v": "24b0ab6b2de3549687ba017278c1e79a6950c9c56ae6e457af635f06692c91f6",
+        "ground_truth/p058_common/p058_common_proof_auto.v": "024c3b5ead9ff7b2320728ac9cb3836b070d50d1eb0b1714291fbe6e5719afe6",
+        "input/humaneval/p058_common.c": "44b32a85f80aa0e3bcc5abea0bd6ec812fcfb1a76ef8d131210f2fe40e5eb22b",
+        "input/humaneval/p058_common.v": "d233f4925c64236c6b0ece02f526e229c6da4fe03f0e88db757d37348989d215"
+      }
+    },
+    {
+      "name": "p061_correct_bracketing",
+      "source_cohort": "main",
+      "full_replay": "Success",
+      "sha256": {
+        "ground_truth/p061_correct_bracketing/p061_correct_bracketing_proof_auto.v": "8475292ab687c3c1d5034c68902e13d42372af578b377c8af7b0c276ba6d4a6f",
+        "ground_truth/p061_correct_bracketing/gt_qcp210_compat.v": "c3bcf8e6e0a7ff9eac39c970e8d55ac03aafb6a8971302749fcbc2ae87f4e0dc",
+        "ground_truth/p061_correct_bracketing/p061_correct_bracketing_goal_check.v": "f305cc1e9548ba0b94175fae27162fe55e3e0bde468659cd2e3113e12a123f1a",
+        "ground_truth/p061_correct_bracketing/p061_correct_bracketing_goal.v": "ca7799f7fc6239f1a0ea7549a95519b6516b187d5a6bdea038d4a1d800c45366",
+        "ground_truth/p061_correct_bracketing/p061_correct_bracketing_proof_manual.v": "764b7e224e3abd9293ebcc28a6e341709debf95332b0a56306290d5647bb8acd",
+        "ground_truth/p061_correct_bracketing/p061_correct_bracketing.c": "b80111fac94e9f6b454ca495cec6627cfcd252d1e1003904288d1d7924e79e2e",
+        "ground_truth/p061_correct_bracketing/p061_correct_bracketing.v": "f86e2d88fa2fc1845f1e36a8dcf730c0956cf7cb1310085cb4b5594bf2d27769",
+        "input/humaneval/p061_correct_bracketing.c": "22dd56e0066fafbe594594b47726b573e36c2042aec5dd113bea6932d5910a82",
+        "input/humaneval/p061_correct_bracketing.v": "f86e2d88fa2fc1845f1e36a8dcf730c0956cf7cb1310085cb4b5594bf2d27769"
+      }
+    },
+    {
+      "name": "p063_fibfib",
+      "source_cohort": "main",
+      "full_replay": "Success",
+      "sha256": {
+        "ground_truth/p063_fibfib/p063_fibfib_proof_auto.v": "7022b6867230a50b0a678c2574448867787521e37c0e538e85a68159cb3e728a",
+        "ground_truth/p063_fibfib/p063_fibfib.v": "b954b76521835bbc2d7e2795725be906dc98955f2b0400bbe35f68e313d5656d",
+        "ground_truth/p063_fibfib/p063_fibfib_goal.v": "eee885a590490a25b4f7871018c8a599cdde0555c8d4f7019eb172c913506079",
+        "ground_truth/p063_fibfib/p063_fibfib_proof_manual.v": "96efe51bab76e2d3e87ae4aaadc787b106a0d8a479f4971606175ea2b6462113",
+        "ground_truth/p063_fibfib/p063_fibfib.c": "3c72359581b695f892eea16284315e48375d03107e6c83136671926dbdd850b6",
+        "ground_truth/p063_fibfib/p063_fibfib_goal_check.v": "59d30a457a5d6e4ad029623318ae8914e4736c4682593084272a14a50fefc76c",
+        "input/humaneval/p063_fibfib.c": "c92d12661bf537ec28baafe1838f4451fd2603fa894444d80cb7ede24a8d3307",
+        "input/humaneval/p063_fibfib.v": "b954b76521835bbc2d7e2795725be906dc98955f2b0400bbe35f68e313d5656d"
+      }
+    },
+    {
+      "name": "p064_vowels_count",
+      "source_cohort": "main",
+      "full_replay": "Success",
+      "sha256": {
+        "ground_truth/p064_vowels_count/p064_vowels_count_goal_check.v": "6ec37fc54ecffb1bb6012a9dcc3167b852ba4a93b56a23ebc4ec8d67f27cfa2e",
+        "ground_truth/p064_vowels_count/p064_vowels_count_proof_auto.v": "3f901a424c9bb9be50f274527dfa79815dc51efe9a8b4992f23b2031d318f477",
+        "ground_truth/p064_vowels_count/p064_vowels_count_goal.v": "8c8bfb743bb9231d6874c4c0255cd8d4f444fadf094853ee8484b03247aa3467",
+        "ground_truth/p064_vowels_count/p064_vowels_count.v": "bd9e5b779974550a2c27f34126a66331858e413b40cf32ec03a0d0a69bfa6e3c",
+        "ground_truth/p064_vowels_count/p064_vowels_count_proof_manual.v": "68e7985ace16a9dd47cf4549371113e0c0fa6ddeac0d5b74dc5bf5f219ec2a8c",
+        "ground_truth/p064_vowels_count/p064_vowels_count.c": "3439575d50dd544bf4dbb6cca3a2750676efd930493e9b247063e7582095dc9e",
+        "input/humaneval/p064_vowels_count.c": "b23b2dd510511e821920c27cbd335f1a4a81e89f5b911287b3a7620cac0a56d1",
+        "input/humaneval/p064_vowels_count.v": "bd9e5b779974550a2c27f34126a66331858e413b40cf32ec03a0d0a69bfa6e3c"
+      }
+    },
+    {
+      "name": "p065_circular_shift",
+      "source_cohort": "main",
+      "full_replay": "Success",
+      "sha256": {
+        "ground_truth/p065_circular_shift/gt_qcp210_compat.v": "c3bcf8e6e0a7ff9eac39c970e8d55ac03aafb6a8971302749fcbc2ae87f4e0dc",
+        "ground_truth/p065_circular_shift/p065_circular_shift_proof_auto.v": "d8b63d0861964e0291baead7f874ffed886a19a59f0cb7e0cb64ae7a84d2d459",
+        "ground_truth/p065_circular_shift/p065_circular_shift.v": "abd7bd9d06fb01efc01e8d391d6bfa2849f93defd7110371d33e6f9631355398",
+        "ground_truth/p065_circular_shift/p065_circular_shift.c": "ba3e26874824219ab54cdc655afed8914d253cc045746dceb037f0f974a30f24",
+        "ground_truth/p065_circular_shift/p065_circular_shift_proof_manual.v": "a2c3915992b3afca4b89f6b9f17b394281580db5885e1fcd7faef79d4d6a5436",
+        "ground_truth/p065_circular_shift/p065_circular_shift_goal_check.v": "79d93b21db36a857bc5fdb5d70e1507dadff5120976ace48a406540a3cc0fea9",
+        "ground_truth/p065_circular_shift/p065_circular_shift_goal.v": "2d6b47430239eefa10926e5ab16cbd1883145293ac9e6e4549a588943e34f4bd",
+        "input/humaneval/p065_circular_shift.c": "a4d4479f4c384e76f1b582754ac3fb75cad2dcb23e0c4075f2dbd7e2b2704103",
+        "input/humaneval/p065_circular_shift.v": "abd7bd9d06fb01efc01e8d391d6bfa2849f93defd7110371d33e6f9631355398"
+      }
+    },
+    {
+      "name": "p066_digitSum",
+      "source_cohort": "main",
+      "full_replay": "Success",
+      "sha256": {
+        "ground_truth/p066_digitSum/p066_digitSum_proof_manual.v": "c95faa9f5a71ee6f9f74a15f09ac275dc992ea7adf9d6bd24219ca747fe424d6",
+        "ground_truth/p066_digitSum/gt_qcp210_compat.v": "c3bcf8e6e0a7ff9eac39c970e8d55ac03aafb6a8971302749fcbc2ae87f4e0dc",
+        "ground_truth/p066_digitSum/p066_digitSum.c": "9aadec85039498443eb46dd61e44b51e096936a1f74ee4c9616aab757a89a747",
+        "ground_truth/p066_digitSum/p066_digitSum_goal.v": "1983e77c72f49184c22290c7d8dd2f07f82e3329e94fc319f3ccc62a8fa66676",
+        "ground_truth/p066_digitSum/p066_digitSum_goal_check.v": "9c1038904c176f408b9bbdec9a1f2b7bfa140ebb1dd9258c040d5150fb6f5690",
+        "ground_truth/p066_digitSum/p066_digitSum_proof_auto.v": "609743e3c28440cec33662ff47de8c45651c71362a8bc642ef65ddebef8dd0d7",
+        "ground_truth/p066_digitSum/p066_digitSum.v": "353c8b23958ae3db363922aa9820fe2361ad52136dbe1a2e6aa0058520b2bf05",
+        "input/humaneval/p066_digitSum.c": "6bd2cf79369337c286cf6d3c16dca861419535e8b2089f92d0c215577d1f20f9",
+        "input/humaneval/p066_digitSum.v": "353c8b23958ae3db363922aa9820fe2361ad52136dbe1a2e6aa0058520b2bf05"
+      }
+    },
+    {
+      "name": "p067_fruit_distribution",
+      "source_cohort": "main",
+      "full_replay": "Success",
+      "sha256": {
+        "ground_truth/p067_fruit_distribution/p067_fruit_distribution.v": "d156d5108ab8424b400433c26b1faca2d1bc5e4540b73dddfabfb7dd230c0ba1",
+        "ground_truth/p067_fruit_distribution/p067_fruit_distribution.c": "373ca3ac3774b21af163a411d9d3138a19152d374f4a9acdbee8310a2f5ddd39",
+        "ground_truth/p067_fruit_distribution/p067_fruit_distribution_goal.v": "b62ba4ebb83c709baf38336fe4b59d31dc2176f2b9f68590d4a2f8df56720cf4",
+        "ground_truth/p067_fruit_distribution/p067_fruit_distribution_goal_check.v": "1681b27876e6cf8e369f9f207aed2615dc0fc60956b5e25685c5b82d20d2577a",
+        "ground_truth/p067_fruit_distribution/p067_fruit_distribution_proof_auto.v": "d9428705636d2408e461af1a0e9bc34605b25c21a4b92be2980c6c61bf8316cc",
+        "ground_truth/p067_fruit_distribution/p067_fruit_distribution_proof_manual.v": "ba2c2c9ec8da11ae09f459a8b7f4603643af35ab78e13ef98a40ed9756887eb0",
+        "input/humaneval/p067_fruit_distribution.c": "8b0914f068a2ee44e4fa03e13b4732aefa986fdb1fd498a970d51d9cf8bc7c08",
+        "input/humaneval/p067_fruit_distribution.v": "d156d5108ab8424b400433c26b1faca2d1bc5e4540b73dddfabfb7dd230c0ba1"
+      }
+    },
+    {
+      "name": "p068_pluck",
+      "source_cohort": "main",
+      "full_replay": "Success",
+      "sha256": {
+        "ground_truth/p068_pluck/p068_pluck_proof_auto.v": "ca60b59e60b47edd6803124b14634221e8f437fa009172a31812a2ecaa8c7013",
+        "ground_truth/p068_pluck/gt_qcp210_compat.v": "9357526fbfd62dcd3347107d1568c37a85a121651ff7ad21569a4ca17ae5a3fa",
+        "ground_truth/p068_pluck/p068_pluck_goal_check.v": "1f6ce71abf1844afc879e38508960642dfd06eafa2b35faacd25ba33bbfa0c99",
+        "ground_truth/p068_pluck/p068_pluck.c": "7009d087f07032febb927f4eefcc7fcfaa6e6f5b70a43a81d6c84bb8645ce637",
+        "ground_truth/p068_pluck/p068_pluck.v": "c352a83abf21356a079efceb7a5634e0e921b0eddd3339c3db140963bcc1fe25",
+        "ground_truth/p068_pluck/p068_pluck_goal.v": "76a837a352dacfa8c61ca7740f66ada0d2bfc6e896922a2765b1a1de1c3ef1c0",
+        "ground_truth/p068_pluck/p068_pluck_proof_manual.v": "a4259f6d934b22c64637a1ed5e1c9055fe6c87b054bf2adab95efde9943c2505",
+        "input/humaneval/p068_pluck.c": "14e80a86128ed9b5ebb6894bc91fa8dcc180d2d91b46c4383116a64cf5cabc5f",
+        "input/humaneval/p068_pluck.v": "c352a83abf21356a079efceb7a5634e0e921b0eddd3339c3db140963bcc1fe25"
+      }
+    },
+    {
+      "name": "p069_search",
+      "source_cohort": "main",
+      "full_replay": "Success",
+      "sha256": {
+        "ground_truth/p069_search/p069_search.c": "337f976ee7baea0c200e95dcbdf35cb8b9e602c6d5223251be08db6bd0605e4f",
+        "ground_truth/p069_search/p069_search.v": "140318b636f543567184f08c32ae4090b4b9cafb81bbd7bf8ea78135f1728924",
+        "ground_truth/p069_search/gt_qcp210_compat.v": "c3bcf8e6e0a7ff9eac39c970e8d55ac03aafb6a8971302749fcbc2ae87f4e0dc",
+        "ground_truth/p069_search/p069_search_proof_manual.v": "b3f7c8630adb0bf4d47d5a72061fc084c3a88164d0cc06f98fdc02a2c5351b35",
+        "ground_truth/p069_search/p069_search_goal_check.v": "31a5506847210045d56edc30ada4766650ad91dbc875a65a3b7d3c5b5114930c",
+        "ground_truth/p069_search/p069_search_proof_auto.v": "5f1f8e08b3313b5936b62a8fdd0bf9dd097f3285156d4b053ff6eef41dfae689",
+        "ground_truth/p069_search/p069_search_goal.v": "46f1e5301e4d1a2a7080838e4305b6cfde4aae480b8ec6791f9c2e33bb70749e",
+        "input/humaneval/p069_search.c": "c11385289976d6e678f70f53d364ab6a3c878e04989bb8c1d10255da49266151",
+        "input/humaneval/p069_search.v": "140318b636f543567184f08c32ae4090b4b9cafb81bbd7bf8ea78135f1728924"
+      }
+    },
+    {
+      "name": "p070_strange_sort_list",
+      "source_cohort": "main",
+      "full_replay": "Success",
+      "sha256": {
+        "ground_truth/p070_strange_sort_list/p070_strange_sort_list.c": "db6fb86079989f398adafdaba5877d3b3a7779e23480d9ccf91faa37762f513d",
+        "ground_truth/p070_strange_sort_list/gt_qcp210_compat.v": "c3bcf8e6e0a7ff9eac39c970e8d55ac03aafb6a8971302749fcbc2ae87f4e0dc",
+        "ground_truth/p070_strange_sort_list/p070_strange_sort_list_proof_manual.v": "d29ac6ec8e044163a8ce6eedc6924e196e62ce3264ed093dcf82e2ade8089b80",
+        "ground_truth/p070_strange_sort_list/p070_strange_sort_list_goal_check.v": "e1eb863ab0c8fdcce79db648f574ebe42b500e48c39dda2861bc4738d4141130",
+        "ground_truth/p070_strange_sort_list/p070_strange_sort_list_goal.v": "407680418817b0e8f70b81ba7193a9b3b8ff3c65ed317169302a56293f5d8809",
+        "ground_truth/p070_strange_sort_list/p070_strange_sort_list.v": "e46db283651447db98699de32d3809f87b8880b921774cc2f77f9cc4fac3712c",
+        "ground_truth/p070_strange_sort_list/p070_strange_sort_list_proof_auto.v": "5bd03d7ec379b414d8a6567d3d0dff9d9f1356d0e1b4077826ccfe1afe82f2d1",
+        "input/humaneval/p070_strange_sort_list.c": "a3a088ce252f5a2ea1dbc512a174b09df1152270b675634eda47a71abbc3426c",
+        "input/humaneval/p070_strange_sort_list.v": "e46db283651447db98699de32d3809f87b8880b921774cc2f77f9cc4fac3712c"
+      }
+    },
+    {
+      "name": "p072_will_it_fly",
+      "source_cohort": "main",
+      "full_replay": "Success",
+      "sha256": {
+        "ground_truth/p072_will_it_fly/p072_will_it_fly_goal.v": "6996dc05a9e3ce5aa4fe5ad63c2f64e83e56e876d2c109a9a615aab34298a141",
+        "ground_truth/p072_will_it_fly/p072_will_it_fly_proof_auto.v": "3e7a36b84de184ff44edcc1a7cd594a7ebf6d879605e7960b1b1808edf941c19",
+        "ground_truth/p072_will_it_fly/p072_will_it_fly.v": "e5b7c3b79a6f336c05d0a8d9542264ef4447f8646e9295cc876b33369643972c",
+        "ground_truth/p072_will_it_fly/gt_qcp210_compat.v": "c3bcf8e6e0a7ff9eac39c970e8d55ac03aafb6a8971302749fcbc2ae87f4e0dc",
+        "ground_truth/p072_will_it_fly/p072_will_it_fly_goal_check.v": "b03eef038e3e25c5aebb8d8040ef738eb638317a11a163cf0f16fb9055d28650",
+        "ground_truth/p072_will_it_fly/p072_will_it_fly.c": "6d74717eeca464cf9ca5943cdcb309201aacd514e543197e73a2ce2d683af88e",
+        "ground_truth/p072_will_it_fly/p072_will_it_fly_proof_manual.v": "e3c543b94dfe6d7cb7bbb14dee3a37551ab61b95e12ee0f42353a9c374252619",
+        "input/humaneval/p072_will_it_fly.c": "056a98082967028fb488750148d9644db84fcd454ddc9ec9bf715887a0a1cef7",
+        "input/humaneval/p072_will_it_fly.v": "e5b7c3b79a6f336c05d0a8d9542264ef4447f8646e9295cc876b33369643972c"
+      }
+    },
+    {
+      "name": "p073_smallest_change",
+      "source_cohort": "main",
+      "full_replay": "Success",
+      "sha256": {
+        "ground_truth/p073_smallest_change/p073_smallest_change_proof_manual.v": "e73062862ba52eb5ecc95cd28942bcb47b5c15334c5ff6801878aa55bce831fa",
+        "ground_truth/p073_smallest_change/p073_smallest_change_proof_auto.v": "9a6b73c5b865064bbbcd3d638691f80595776ae9e446a3ade514ca2de954c77e",
+        "ground_truth/p073_smallest_change/gt_qcp210_compat.v": "c3bcf8e6e0a7ff9eac39c970e8d55ac03aafb6a8971302749fcbc2ae87f4e0dc",
+        "ground_truth/p073_smallest_change/p073_smallest_change_goal_check.v": "3450454f63305631f5ffa21eeefe23f7dc1c91e24f2935fc3e28ead301992ea9",
+        "ground_truth/p073_smallest_change/p073_smallest_change_goal.v": "8908b8fc51989b6de7fc91bbb06104b7ad315617fcc10ca280ccad5044b422b9",
+        "ground_truth/p073_smallest_change/p073_smallest_change.v": "e5b189b255a38164233a6ee8e3286182f14fcd817e568fa06e35624054ab42bd",
+        "ground_truth/p073_smallest_change/p073_smallest_change.c": "2b2964dfe7089758ed189dd640c93229858098d6e07fc695ec325e0de117f282",
+        "input/humaneval/p073_smallest_change.c": "86eb3c4250e257dd1c95f038fe918ba5644ff0082446e763ec66ca0b0af1e546",
+        "input/humaneval/p073_smallest_change.v": "e5b189b255a38164233a6ee8e3286182f14fcd817e568fa06e35624054ab42bd"
+      }
+    },
+    {
+      "name": "p076_is_simple_power",
+      "source_cohort": "main",
+      "full_replay": "Success",
+      "sha256": {
+        "ground_truth/p076_is_simple_power/p076_is_simple_power_proof_manual.v": "28d246e878a28ac9d18b464ed150bd755834b8d1c4391137220a0471fb864a9a",
+        "ground_truth/p076_is_simple_power/p076_is_simple_power_goal_check.v": "db7c9b067a958c57d83e03041ba3a8dfd2147444361d7dba46a66f5e77907bfc",
+        "ground_truth/p076_is_simple_power/gt_qcp210_compat.v": "46d643931641399483dd67428998424ff7467d7d6854f708577b57a716862992",
+        "ground_truth/p076_is_simple_power/p076_is_simple_power.v": "379f3ce3f9d50f35e1da7846eb98485fb6eafe2ab13a84ba1c864ef5bcb2ffa1",
+        "ground_truth/p076_is_simple_power/p076_is_simple_power.c": "f85c0716a57e08ed861c62116315fa908b7ba779f5e28c2208612b449eacef96",
+        "ground_truth/p076_is_simple_power/p076_is_simple_power_proof_auto.v": "b78fedf479bd0283b3d2fccd59207c9a282ec3d3e1c3e731ef22577029ffcc41",
+        "ground_truth/p076_is_simple_power/p076_is_simple_power_goal.v": "492110a73941e1fba0ab876e6dd837b85607751c84864c77c4e9c61de218da0d",
+        "input/humaneval/p076_is_simple_power.c": "d243dbe1aa7cb39febc883125a6731b62570ae4f68b18c1a33e47e605c7a5ab6",
+        "input/humaneval/p076_is_simple_power.v": "379f3ce3f9d50f35e1da7846eb98485fb6eafe2ab13a84ba1c864ef5bcb2ffa1"
+      }
+    },
+    {
+      "name": "p078_hex_key",
+      "source_cohort": "main",
+      "full_replay": "Success",
+      "sha256": {
+        "ground_truth/p078_hex_key/p078_hex_key_proof_manual.v": "19f494b1b1edf9b61bc48b662f28a12fd3fc946b0139f0650053d4be4d66614f",
+        "ground_truth/p078_hex_key/p078_hex_key.v": "d50c9b3d55df33eb0c4e41c55708e86a175460a7a9800efddbbf3d030e196807",
+        "ground_truth/p078_hex_key/gt_qcp210_compat.v": "c3bcf8e6e0a7ff9eac39c970e8d55ac03aafb6a8971302749fcbc2ae87f4e0dc",
+        "ground_truth/p078_hex_key/p078_hex_key.c": "32c7b62cbc3f4c0024bb681692dcbc074b6185611af582a6eda01f847d9a51ba",
+        "ground_truth/p078_hex_key/p078_hex_key_proof_auto.v": "6fe1123840042974b0086fde4bdd5f5642f257b4501d2a47e93e31872c2ae33b",
+        "ground_truth/p078_hex_key/p078_hex_key_goal_check.v": "c00f00766fe89c8367a7aa52fd156cd867bc39b6a4313461785dd17d9aff84a0",
+        "ground_truth/p078_hex_key/p078_hex_key_goal.v": "8f477280ffaf13fd2c5a6e16984baf02832733fc710388a5f6941828da5020f2",
+        "input/humaneval/p078_hex_key.c": "abbc2735f68c41f64b073273edbea2a4f98270a41754a4f2c75245abd14def30",
+        "input/humaneval/p078_hex_key.v": "d50c9b3d55df33eb0c4e41c55708e86a175460a7a9800efddbbf3d030e196807"
+      }
+    },
+    {
+      "name": "p079_decimal_to_binary",
+      "source_cohort": "main",
+      "full_replay": "Success",
+      "sha256": {
+        "ground_truth/p079_decimal_to_binary/p079_decimal_to_binary_proof_manual.v": "deb386ace352bbf6ff5a548276e556799e5cccdf3fe0d265b407e6121bc2c433",
+        "ground_truth/p079_decimal_to_binary/gt_qcp210_compat.v": "c3bcf8e6e0a7ff9eac39c970e8d55ac03aafb6a8971302749fcbc2ae87f4e0dc",
+        "ground_truth/p079_decimal_to_binary/p079_decimal_to_binary_goal.v": "ba5d50a5277b31ab22637661d58dac261412adbb6fff9cf9b83cf69c05087de1",
+        "ground_truth/p079_decimal_to_binary/p079_decimal_to_binary_proof_auto.v": "ce5dd291ce192e33bd131c2ba3f28c975fe43b09f96bc1d8d511c8229ce60122",
+        "ground_truth/p079_decimal_to_binary/p079_decimal_to_binary.c": "8abeee7ef747cfb8b1e5bcc04f348c96289c4636996e04c78ba4a1dacd101db4",
+        "ground_truth/p079_decimal_to_binary/p079_decimal_to_binary_goal_check.v": "df71180b8e152abb9667729f9661f4dc53e3aab0eb2099355ee8bb8ef7fc694e",
+        "ground_truth/p079_decimal_to_binary/p079_decimal_to_binary.v": "5212d09c8f12243c6ec5aca7e4cead0a63a28a2283f1b82778a3960cc204e4de",
+        "input/humaneval/p079_decimal_to_binary.c": "e70c580fea9926ad0ec96ebac4a4a6e067595f9c6a0b617e67f1c009c5e5742e",
+        "input/humaneval/p079_decimal_to_binary.v": "5212d09c8f12243c6ec5aca7e4cead0a63a28a2283f1b82778a3960cc204e4de"
+      }
+    },
+    {
+      "name": "p080_is_happy",
+      "source_cohort": "main",
+      "full_replay": "Success",
+      "sha256": {
+        "ground_truth/p080_is_happy/p080_is_happy_proof_auto.v": "2879ad716ec8b67b5b3fbfc8bc606a6bc1f243cda8f2a73dea0a250e30ab10f8",
+        "ground_truth/p080_is_happy/p080_is_happy.v": "c7e09d7e5293a507943ce0aa541493fc60d992c9a94492a910ae7dabf61ed7d9",
+        "ground_truth/p080_is_happy/p080_is_happy_proof_manual.v": "5005965f7d3006dae8e57356eb542187ced32c2446ff413798d8806b95716932",
+        "ground_truth/p080_is_happy/p080_is_happy.c": "b11508420ee0e7fac60493f81eb067c84d0720a5c2f556273b7b1519beda111e",
+        "ground_truth/p080_is_happy/p080_is_happy_goal.v": "a4e134d44758c2902c6fe7a0c6fe4b3045cef9d5f4ee217f25a095ebf269acfa",
+        "ground_truth/p080_is_happy/p080_is_happy_goal_check.v": "f52f85531c9880fe7d96d9a1ae76e3a1d01046be1b229b0629ae63e2d304d230",
+        "input/humaneval/p080_is_happy.c": "a59fb0718483f6df39b9a9fe84470bfc16e61423b8809da1c1afc8573a39212d",
+        "input/humaneval/p080_is_happy.v": "c7e09d7e5293a507943ce0aa541493fc60d992c9a94492a910ae7dabf61ed7d9"
+      }
+    },
+    {
+      "name": "p082_prime_length",
+      "source_cohort": "main",
+      "full_replay": "Success",
+      "sha256": {
+        "ground_truth/p082_prime_length/p082_prime_length_goal_check.v": "266653c79814e61239209780bbbb1a747bb9a86557b8566898724e43d9cbee33",
+        "ground_truth/p082_prime_length/p082_prime_length_goal.v": "7beff6a9595c70784f8b7151226695e3866de27d9a9e1bf9ba4123dc08697efd",
+        "ground_truth/p082_prime_length/p082_prime_length.c": "1f8219132265485697ed371586aa655d26d015e5004b67fb4a2683b5bd37697e",
+        "ground_truth/p082_prime_length/p082_prime_length_proof_manual.v": "b7cf6721d0b4cbc35248e1bfad681856f5b0de948274f804e5cc4f1c7b9c5388",
+        "ground_truth/p082_prime_length/p082_prime_length.v": "c9a63c0aecf94e971783bf29e93a905aefac642e845e0c87d8d4aa1ac7fd4876",
+        "ground_truth/p082_prime_length/p082_prime_length_proof_auto.v": "dc5be825391a67d18730c45bb5971b96a1968ce2886dae098bb5cf81ee67fe2d",
+        "input/humaneval/p082_prime_length.c": "ee57c4d29866c9577463bd1d8307fa05c0e515502d8828238c2e0477a587dd8e",
+        "input/humaneval/p082_prime_length.v": "c9a63c0aecf94e971783bf29e93a905aefac642e845e0c87d8d4aa1ac7fd4876"
+      }
+    },
+    {
+      "name": "p084_solve",
+      "source_cohort": "main",
+      "full_replay": "Success",
+      "sha256": {
+        "ground_truth/p084_solve/p084_solve_proof_auto.v": "15b7987dd29f985fb562c719176cf0bddda6009ec6d781a57274bd13c29793d9",
+        "ground_truth/p084_solve/gt_qcp210_compat.v": "c3bcf8e6e0a7ff9eac39c970e8d55ac03aafb6a8971302749fcbc2ae87f4e0dc",
+        "ground_truth/p084_solve/p084_solve.c": "10be8feaf0bc39021dd25af069dd23f326ae68335a5e5e133294e1f0aad7ea8b",
+        "ground_truth/p084_solve/p084_solve_proof_manual.v": "99c11acb848dc0acf48032447267af429607152de17a77611e712b4f0c291b47",
+        "ground_truth/p084_solve/p084_solve_goal.v": "43768b52ce734bcb6494c0ac78e44db5dc6b62c7c39b72384dee1f04a2c23e1d",
+        "ground_truth/p084_solve/p084_solve.v": "ff27b1c915a369a337209d838ae53a56191d81ab6ac42c24c51312e3562d77ed",
+        "ground_truth/p084_solve/p084_solve_goal_check.v": "63517d3639cdc1d9d411a92e2bceb1433effb87e2fb9c44d3aeb699b2644a8c8",
+        "input/humaneval/p084_solve.c": "0c12efe5b262ad6fd4aa4f25f0702c01e5176b090865756aa34619977aed9366",
+        "input/humaneval/p084_solve.v": "ff27b1c915a369a337209d838ae53a56191d81ab6ac42c24c51312e3562d77ed"
+      }
+    },
+    {
+      "name": "p085_add",
+      "source_cohort": "main",
+      "full_replay": "Success",
+      "sha256": {
+        "ground_truth/p085_add/p085_add_proof_manual.v": "db4f1a1b877167eae67bdfd5783b44a0e43c9e8ae096c42b2072a41f9660f325",
+        "ground_truth/p085_add/p085_add_goal_check.v": "fe9291f3c83be3ad4a8104840c7d0cf401ecb8ff1194d9fad314a9ce7b7233a4",
+        "ground_truth/p085_add/p085_add.c": "8d1c2b004d748207fb5a35c8914b5d4903db127cb54bae350b65c81e7a69b486",
+        "ground_truth/p085_add/p085_add_goal.v": "b95480fd794482b1f6fd205880777c0df268c0af0aeac360652be90d55f971a2",
+        "ground_truth/p085_add/p085_add.v": "866c16c95233bfd21f9ede20878cb44dc2dc45896cfdcbc5476de9be1cffd5e8",
+        "ground_truth/p085_add/p085_add_proof_auto.v": "f1f6237c8c88dc09b66b7e0c1449f7db188711dca20622b2d948fcb6f5e3469a",
+        "input/humaneval/p085_add.c": "2e9828cd1196f3c65deba7974d4eeeabf7f443ab3f5ce79ebcd31dcd559ae7a6",
+        "input/humaneval/p085_add.v": "866c16c95233bfd21f9ede20878cb44dc2dc45896cfdcbc5476de9be1cffd5e8"
+      }
+    },
+    {
+      "name": "p086_anti_shuffle",
+      "source_cohort": "main",
+      "full_replay": "Success",
+      "sha256": {
+        "ground_truth/p086_anti_shuffle/p086_anti_shuffle_proof_manual.v": "96cf86a5faab9566a79d9093ea537d21248c0ec3a2b71b78c4e68e50b8a8742b",
+        "ground_truth/p086_anti_shuffle/gt_qcp210_compat.v": "c3bcf8e6e0a7ff9eac39c970e8d55ac03aafb6a8971302749fcbc2ae87f4e0dc",
+        "ground_truth/p086_anti_shuffle/p086_anti_shuffle.c": "df86dabd88ad7a7d2f2abb42686e234dd7c4bbf2a86fb9eb5a0b7eb4b483ea4c",
+        "ground_truth/p086_anti_shuffle/p086_anti_shuffle_goal_check.v": "f25b259a90971a897de0c9dbd0c2834fc0e789c1dca4803a8f81738e66aa9309",
+        "ground_truth/p086_anti_shuffle/p086_anti_shuffle.v": "9a304082f2607f175c40f03b886584060fef414142b6650c210785e7e6718c92",
+        "ground_truth/p086_anti_shuffle/p086_anti_shuffle_goal.v": "7ae72b92c537983a959de3560695610de64e7e486c945fad356c2959f8dec6ac",
+        "ground_truth/p086_anti_shuffle/p086_anti_shuffle_proof_auto.v": "87d6fa85e68c362586aa77562388c833b14f12322f2c030ad8172811961826ac",
+        "input/humaneval/p086_anti_shuffle.c": "36c16faff01d1de6830ebd97e8f4e980ba244ba254e2053b4d7c5920ca3405b4",
+        "input/humaneval/p086_anti_shuffle.v": "9a304082f2607f175c40f03b886584060fef414142b6650c210785e7e6718c92"
+      }
+    },
+    {
+      "name": "p088_sort_array",
+      "source_cohort": "main",
+      "full_replay": "Success",
+      "sha256": {
+        "ground_truth/p088_sort_array/p088_sort_array_goal_check.v": "944fb5987d191e3aed1a5b844ba1220c7545b5f9ed52924292e341b6a7763c64",
+        "ground_truth/p088_sort_array/p088_sort_array_goal.v": "5ca0ab2f88161e95fc979468f5974885ab923a9934e457f9e43473c073a509e2",
+        "ground_truth/p088_sort_array/p088_sort_array.v": "0bc78791869c3b780eac1151d9ace1838a01cd74097a93fc3c3937e32a0e333c",
+        "ground_truth/p088_sort_array/p088_sort_array.c": "73ac7cb875802030558f9a661f39610dc9a1281594d6f9034316915a6b3c6259",
+        "ground_truth/p088_sort_array/p088_sort_array_proof_auto.v": "497327a4016a73a2d3e02e97dcea201c8f3959bc8996338145e9c3c2eac5ee16",
+        "ground_truth/p088_sort_array/gt_qcp210_compat.v": "c3bcf8e6e0a7ff9eac39c970e8d55ac03aafb6a8971302749fcbc2ae87f4e0dc",
+        "ground_truth/p088_sort_array/p088_sort_array_proof_manual.v": "3eeaedba8907caafe20b597850c12625bb2cbe6005c392740baa75674233e347",
+        "input/humaneval/p088_sort_array.c": "a92311f0887eab98deec7bb17ce8a4b411521daf9cfde0321e4b414850881715",
+        "input/humaneval/p088_sort_array.v": "0bc78791869c3b780eac1151d9ace1838a01cd74097a93fc3c3937e32a0e333c"
+      }
+    },
+    {
+      "name": "p089_encrypt",
+      "source_cohort": "main",
+      "full_replay": "Success",
+      "sha256": {
+        "ground_truth/p089_encrypt/p089_encrypt_goal.v": "b21cc9be62a26a514390e3643a813b90ccab4658eaf1374da40b390d7747c4e0",
+        "ground_truth/p089_encrypt/p089_encrypt_goal_check.v": "f3bb2c9b54be1dab7430ca8e0e4a285887cb692c4d722774a0bae2c45d7f38fa",
+        "ground_truth/p089_encrypt/p089_encrypt_proof_auto.v": "497086da3948602420dc083fa0306e5d3ba8b481176b440462b6b5e372a7c74b",
+        "ground_truth/p089_encrypt/gt_qcp210_compat.v": "9357526fbfd62dcd3347107d1568c37a85a121651ff7ad21569a4ca17ae5a3fa",
+        "ground_truth/p089_encrypt/p089_encrypt_proof_manual.v": "75ea924950044f464d53df82ea3cfd2b557a69690abfc7a3bc5906786d10ad26",
+        "ground_truth/p089_encrypt/p089_encrypt.v": "ff9eb98622de0bd276ac6c1636c12c2c486e4e378a1ed16c62fd82892e561b9d",
+        "ground_truth/p089_encrypt/p089_encrypt.c": "2e00170e072916e76d361a001dfe979d44420fbcf4502c48d36500a4ee2e451e",
+        "input/humaneval/p089_encrypt.c": "c32387f04649e34132ccabae984a0d4e51f2ec448808ff86e6efc4e8bc3ebfb4",
+        "input/humaneval/p089_encrypt.v": "ff9eb98622de0bd276ac6c1636c12c2c486e4e378a1ed16c62fd82892e561b9d"
+      }
+    },
+    {
+      "name": "p090_next_smallest",
+      "source_cohort": "main",
+      "full_replay": "Success",
+      "sha256": {
+        "ground_truth/p090_next_smallest/p090_next_smallest.c": "c4c0748bc0d550f4c852c1866e67b1095b28cb1a42917e49d82908c40e445390",
+        "ground_truth/p090_next_smallest/p090_next_smallest_proof_manual.v": "106e10b3c81e62d7148c7c17cbbfd46d9fe446081dfe5de173fd5bbcec1ede61",
+        "ground_truth/p090_next_smallest/gt_qcp210_compat.v": "c3bcf8e6e0a7ff9eac39c970e8d55ac03aafb6a8971302749fcbc2ae87f4e0dc",
+        "ground_truth/p090_next_smallest/p090_next_smallest.v": "1d87e24cf8460e5d3ee8311ac5e251551be20671f722f08a60a47e5be8d453aa",
+        "ground_truth/p090_next_smallest/p090_next_smallest_goal.v": "09322ed44897536614ebf43c9f1a146dea58748dee5dc69614d1ab033cbce783",
+        "ground_truth/p090_next_smallest/p090_next_smallest_goal_check.v": "c785fd8bea15f353bc300070727755a5f382d139ab90dcd8ef0b287413420c37",
+        "ground_truth/p090_next_smallest/p090_next_smallest_proof_auto.v": "856a6a11476ab4e72980e049d84156fe4afbcfae49ab9f0ee2def1901315d4cb",
+        "input/humaneval/p090_next_smallest.c": "c7a75296c2c3893b59881a32027ae5ab1731bc77a917adfd7aa7a49f404d0e5e",
+        "input/humaneval/p090_next_smallest.v": "1d87e24cf8460e5d3ee8311ac5e251551be20671f722f08a60a47e5be8d453aa"
+      }
+    },
+    {
+      "name": "p091_is_bored",
+      "source_cohort": "main",
+      "full_replay": "Success",
+      "sha256": {
+        "ground_truth/p091_is_bored/p091_is_bored.c": "7b04dcba3622900cb577abf52cd5fa7d20622c7b5f95673f0e95f5ae5ad991bd",
+        "ground_truth/p091_is_bored/p091_is_bored_proof_manual.v": "6260f055b1da8535691d8a113fff609b53748dfa349822738d250e2e264bd278",
+        "ground_truth/p091_is_bored/p091_is_bored_proof_auto.v": "65c7eb4e28552e4d1cd60e690d89e0a3794a208d6e783ecdf6674fcf49f78de9",
+        "ground_truth/p091_is_bored/p091_is_bored_goal.v": "de5525e7e6ccd5130e34730aa786f75a77c9bf98d8b63006d32c25a7be9dec2e",
+        "ground_truth/p091_is_bored/p091_is_bored_goal_check.v": "ed4f9c972b127225c073e4057b3c04064451d4decf629ced2588e14df963c05b",
+        "ground_truth/p091_is_bored/p091_is_bored.v": "6945622c59adead9cf0d16ad40fa6ef185a0e4b1c0670f84d5e2765ad2d6a75f",
+        "input/humaneval/p091_is_bored.c": "fad034903f67043525419df6665b43d997a4d12334932e25cf81bacc4fbc7f2c",
+        "input/humaneval/p091_is_bored.v": "6945622c59adead9cf0d16ad40fa6ef185a0e4b1c0670f84d5e2765ad2d6a75f"
+      }
+    },
+    {
+      "name": "p093_encode",
+      "source_cohort": "main",
+      "full_replay": "Success",
+      "sha256": {
+        "ground_truth/p093_encode/p093_encode_proof_auto.v": "7414232c8c600b6cdbab4345f4fd684cf529202bd31cc67a3912bdaa65a08fb8",
+        "ground_truth/p093_encode/gt_qcp210_compat.v": "46d643931641399483dd67428998424ff7467d7d6854f708577b57a716862992",
+        "ground_truth/p093_encode/p093_encode.c": "fb0560f6263d3a3831829d58eca7c0608693a61eafe1730063aaaba1595c2473",
+        "ground_truth/p093_encode/p093_encode.v": "1fcab67782ee2109002ec467ea2dd5ad53a1488f032ae4d2e89be498826b9f0a",
+        "ground_truth/p093_encode/p093_encode_goal.v": "b0fe76141e9e1146221dab85bde95c44a9a105d5c6a435442bba0cc3208c65ca",
+        "ground_truth/p093_encode/p093_encode_proof_manual.v": "fb0f4f9d2742525682a08463c5407d7a376eb6e6e4e4c798888561220c7c8136",
+        "ground_truth/p093_encode/p093_encode_goal_check.v": "5384b2563e78a61d2863de8f81ac58f1b78bcb279344f17533bf82244dc6f68d",
+        "input/humaneval/p093_encode.c": "b20c71d51a2e18c8b473158d884bfe7df5f1f034b69961f4d20ecaecd61a41ba",
+        "input/humaneval/p093_encode.v": "1fcab67782ee2109002ec467ea2dd5ad53a1488f032ae4d2e89be498826b9f0a"
+      }
+    },
+    {
+      "name": "p094_skjkasdkd",
+      "source_cohort": "main",
+      "full_replay": "Success",
+      "sha256": {
+        "ground_truth/p094_skjkasdkd/p094_skjkasdkd_goal_check.v": "d8e0146816c156363ebe763a232072d7a265d90f6c0734c376bc646183c3eb39",
+        "ground_truth/p094_skjkasdkd/gt_qcp210_compat.v": "46d643931641399483dd67428998424ff7467d7d6854f708577b57a716862992",
+        "ground_truth/p094_skjkasdkd/p094_skjkasdkd_proof_manual.v": "77ec5436a6dc77d05ab81557e1c5ef8bbf6ef328e669891b023e9c9a8e70015c",
+        "ground_truth/p094_skjkasdkd/p094_skjkasdkd_proof_auto.v": "19f62df89c06a17d5bdec7889e830dccacf46185a305445ffff21376213467a5",
+        "ground_truth/p094_skjkasdkd/p094_skjkasdkd.v": "b710ad3a1564e1c87a33e91bb849b75870251c64e8ee3b25c6b1d0f6486cf7af",
+        "ground_truth/p094_skjkasdkd/p094_skjkasdkd_goal.v": "5b5f01c80d61e54c110b6f3818e996076604b0be181ede24fb848e11d0565ef5",
+        "ground_truth/p094_skjkasdkd/p094_skjkasdkd.c": "5106e6f86cc548fb423075fe0e54c670da3a92186014dd47d208fea4455c01f5",
+        "input/humaneval/p094_skjkasdkd.c": "3c2d406921167d3c897fef16ab0c667379c04016465c19c1d278ba1b57859165",
+        "input/humaneval/p094_skjkasdkd.v": "b710ad3a1564e1c87a33e91bb849b75870251c64e8ee3b25c6b1d0f6486cf7af"
+      }
+    },
+    {
+      "name": "p096_count_up_to",
+      "source_cohort": "main",
+      "full_replay": "Success",
+      "sha256": {
+        "ground_truth/p096_count_up_to/gt_qcp210_compat.v": "9357526fbfd62dcd3347107d1568c37a85a121651ff7ad21569a4ca17ae5a3fa",
+        "ground_truth/p096_count_up_to/p096_count_up_to.c": "83f89c6db644a3b0136e81595c1b7fbdadd61d8ca9a6b7ecf6b7eff6a1314236",
+        "ground_truth/p096_count_up_to/p096_count_up_to_proof_auto.v": "b86abc8cf3a4c59d96b8e7250e2cda6fa7f0b872e44dccdf9124e05ebc84218e",
+        "ground_truth/p096_count_up_to/p096_count_up_to_goal.v": "39dc04601202acea410ce14902ded993acd7468c4bcb40b9089830972382a68b",
+        "ground_truth/p096_count_up_to/p096_count_up_to_goal_check.v": "50c9b2388134baa38839e08119d8fb4ec4747b5b1c19e6c77ef793a297645352",
+        "ground_truth/p096_count_up_to/p096_count_up_to.v": "762d10e92799b03ee935b7c8f92b8ce0489b21fc9b42f1b2d5b8c66ac9562a1e",
+        "ground_truth/p096_count_up_to/p096_count_up_to_proof_manual.v": "f8b9c2ff188819e9e9c7798e102d2f1690e9dfaf7f9c13730a543993f63567af",
+        "input/humaneval/p096_count_up_to.c": "e9db8d0ff36050806d225f4a8ebf1ad88c20564a5cdb5992edc5da0a1ad48fb2",
+        "input/humaneval/p096_count_up_to.v": "762d10e92799b03ee935b7c8f92b8ce0489b21fc9b42f1b2d5b8c66ac9562a1e"
+      }
+    },
+    {
+      "name": "p098_count_upper",
+      "source_cohort": "main",
+      "full_replay": "Success",
+      "sha256": {
+        "ground_truth/p098_count_upper/p098_count_upper_goal.v": "0ed6a95a7dd8e547f2c71259394a8b655b6eb191e487bdd78df07c4fa860b4cc",
+        "ground_truth/p098_count_upper/p098_count_upper_proof_manual.v": "2a109f5e2ce61bbcaf219a46f859f8c6ca7baec8a10dd18f48f8c3feb7534dfa",
+        "ground_truth/p098_count_upper/p098_count_upper.v": "3279d33330c26a71abbe0c11a0fea975358555dc78f289de9ad8d1eb82cca7a9",
+        "ground_truth/p098_count_upper/p098_count_upper_goal_check.v": "a7648ccd29c637c1438ae4340ff851ad5fd326cf03e590c56bcbe9c4122e189b",
+        "ground_truth/p098_count_upper/p098_count_upper_proof_auto.v": "bc131fe295c475a9f470d747e1880a77be1b9498981cec946eab5c44c7141eec",
+        "ground_truth/p098_count_upper/p098_count_upper.c": "a346b517a070ca549ef86b0d8941ab5a6fcc88fe9f6c033e47e623ed99883c6a",
+        "input/humaneval/p098_count_upper.c": "50611a155ec5dcef5b786c0770b74c0f587aebe2b45279bea7c999e76527fbd9",
+        "input/humaneval/p098_count_upper.v": "3279d33330c26a71abbe0c11a0fea975358555dc78f289de9ad8d1eb82cca7a9"
+      }
+    },
+    {
+      "name": "p100_make_a_pile",
+      "source_cohort": "main",
+      "full_replay": "Success",
+      "sha256": {
+        "ground_truth/p100_make_a_pile/p100_make_a_pile.c": "3f75a7a694f8ba8aeec1e81491516ac56da10f1d0da1c5842103e8b6bce22ce5",
+        "ground_truth/p100_make_a_pile/p100_make_a_pile.v": "5e7ef1a7795fdc4c3e41655f3d0d8fc6a56095b6917fa526130ec84598b10716",
+        "ground_truth/p100_make_a_pile/p100_make_a_pile_goal_check.v": "79ea8354ad8be2b80923f56d5e85d60ce1ec1600df804c753b610146eadf5a39",
+        "ground_truth/p100_make_a_pile/p100_make_a_pile_proof_manual.v": "a529412070aba6a9fb9255cbf38c9adf5f930e29534f2e458fe357637c8bfb36",
+        "ground_truth/p100_make_a_pile/p100_make_a_pile_goal.v": "ba3b5d0be4cad9503a6778211db5755029902b47963fe6d05f88d2d5fdb0449a",
+        "ground_truth/p100_make_a_pile/p100_make_a_pile_proof_auto.v": "19451596f1d0bb9ca1cc21e05a29df3f5d1de742edfd0403aa7d6c642581832b",
+        "input/humaneval/p100_make_a_pile.c": "b9aa08ef55f24c0329b79e5930504c784c2bc2d44bbfeaef094ef42524dc13cd",
+        "input/humaneval/p100_make_a_pile.v": "5e7ef1a7795fdc4c3e41655f3d0d8fc6a56095b6917fa526130ec84598b10716"
+      }
+    },
+    {
+      "name": "p102_choose_num",
+      "source_cohort": "main",
+      "full_replay": "Success",
+      "sha256": {
+        "ground_truth/p102_choose_num/p102_choose_num_goal_check.v": "1dda7dde9e7580bdf0a45b9dd5110111b1c8dc228d75dd5130368862d6179447",
+        "ground_truth/p102_choose_num/p102_choose_num_proof_auto.v": "7feea80f507bb023465a97bac83d4fc655c1598ca52ad9745edc2a9829f3a703",
+        "ground_truth/p102_choose_num/p102_choose_num_goal.v": "ea92d8e2db6c19299705a9a82cb6d077972c02a4385d1db98056d939e74d43dc",
+        "ground_truth/p102_choose_num/gt_qcp210_compat.v": "46d643931641399483dd67428998424ff7467d7d6854f708577b57a716862992",
+        "ground_truth/p102_choose_num/p102_choose_num_proof_manual.v": "f6de709ac6de1ed62eba6d625cd7e8a25b928ade884e8be45303ceddde727604",
+        "ground_truth/p102_choose_num/p102_choose_num.v": "748f40ea4f9f9823b2035b166f1345d74350a38576e51d841c992a5149d53ce8",
+        "ground_truth/p102_choose_num/p102_choose_num.c": "d030492937bf08cdc914eefe14c735f7ce943bf9b5bc1a4e152d617198b1b678",
+        "input/humaneval/p102_choose_num.c": "d030492937bf08cdc914eefe14c735f7ce943bf9b5bc1a4e152d617198b1b678",
+        "input/humaneval/p102_choose_num.v": "748f40ea4f9f9823b2035b166f1345d74350a38576e51d841c992a5149d53ce8"
+      }
+    },
+    {
+      "name": "p103_rounded_avg",
+      "source_cohort": "main",
+      "full_replay": "Success",
+      "sha256": {
+        "ground_truth/p103_rounded_avg/p103_rounded_avg_proof_auto.v": "78ee7fa00ee943284fba8b1c4c433752296c1bea210f7d2d7c22f2931d9e6676",
+        "ground_truth/p103_rounded_avg/gt_qcp210_compat.v": "c3bcf8e6e0a7ff9eac39c970e8d55ac03aafb6a8971302749fcbc2ae87f4e0dc",
+        "ground_truth/p103_rounded_avg/p103_rounded_avg_goal.v": "3d939763640723e889722b1983a130648ac6bac1a1725d221101094fd7e4eb0f",
+        "ground_truth/p103_rounded_avg/p103_rounded_avg.v": "e3a93024b08ebd9b838d9803a16a34f45072f8e9edf58234911d3975fbb7149e",
+        "ground_truth/p103_rounded_avg/p103_rounded_avg.c": "aa7205f1656732faa0ba4382c25b2fda8f30719ec13b60609ca7184f71db8a77",
+        "ground_truth/p103_rounded_avg/p103_rounded_avg_proof_manual.v": "30b604989745259cf2ce6e8040536827e80c74f047b8f975b74f20a32651af68",
+        "ground_truth/p103_rounded_avg/p103_rounded_avg_goal_check.v": "5f3677e8836d537ea9f7485f077b17477a43e2f06b193e84406eb3766043fa15",
+        "input/humaneval/p103_rounded_avg.c": "522a254a424964155da8ab5f642b022875239dd93d4aab11f9c547eb3d373b7e",
+        "input/humaneval/p103_rounded_avg.v": "e3a93024b08ebd9b838d9803a16a34f45072f8e9edf58234911d3975fbb7149e"
+      }
+    },
+    {
+      "name": "p104_unique_digits",
+      "source_cohort": "main",
+      "full_replay": "Success",
+      "sha256": {
+        "ground_truth/p104_unique_digits/p104_unique_digits.v": "ad2161e5946a269dc59867ab729ace9a1c6b3831f1c3cf58437710362b58805e",
+        "ground_truth/p104_unique_digits/p104_unique_digits_proof_manual.v": "b995f60c32fe3ae5afb45ab722052eeaa0efab4c02c0252445725b950af3a301",
+        "ground_truth/p104_unique_digits/gt_qcp210_compat.v": "c3bcf8e6e0a7ff9eac39c970e8d55ac03aafb6a8971302749fcbc2ae87f4e0dc",
+        "ground_truth/p104_unique_digits/p104_unique_digits_proof_auto.v": "1d88aca4d6e014621835d8c1dfc92ffb4e71913064a709636c7e51e8554747d3",
+        "ground_truth/p104_unique_digits/p104_unique_digits.c": "26fa7dedf6e79d770dc447bff3cde4f7cefa1bd874e4840e69fc24cd4eb17871",
+        "ground_truth/p104_unique_digits/p104_unique_digits_goal_check.v": "3bd4db509f064d39f4489fd4ebf902877e0a631ea574c4a05d84bae193480abb",
+        "ground_truth/p104_unique_digits/p104_unique_digits_goal.v": "b66589c5353c05f0504f0a5e41e4bdd0cde392f657296391068e6a7e895592e7",
+        "input/humaneval/p104_unique_digits.c": "35d0b2e8384e26e24ffeda7d44dd8d03fbdebd5efb2726e373c5009c609b3f4f",
+        "input/humaneval/p104_unique_digits.v": "ad2161e5946a269dc59867ab729ace9a1c6b3831f1c3cf58437710362b58805e"
+      }
+    },
+    {
+      "name": "p106_f",
+      "source_cohort": "main",
+      "full_replay": "Success",
+      "sha256": {
+        "ground_truth/p106_f/p106_f.c": "6c6b0382b268935a3979f53e7990f627cca8437bd25f3b0db3ce8924d6363026",
+        "ground_truth/p106_f/p106_f_proof_manual.v": "db6c4d7a89a40c05d13c67b8c41888dcb9c340b2b5f78d927d25c9f5a66c0dfa",
+        "ground_truth/p106_f/p106_f.v": "ce8c5a7a62bdf9893d44f2d862ae608752d79bb4d7ccba2dbbe769100fd316af",
+        "ground_truth/p106_f/p106_f_goal_check.v": "5bd10c030f22e8c864e011ca824b2c9e7442717007bd076423ba32316969c378",
+        "ground_truth/p106_f/p106_f_goal.v": "6530fbf350dcd494de447def4d7d0c1cfec486c36e4da194af0116916230dbd8",
+        "ground_truth/p106_f/p106_f_proof_auto.v": "80942938a802a6ff4f17532f52cf1cf5dc035c61f5181ce4fcdf54189cd56993",
+        "input/humaneval/p106_f.c": "d67b4d87a5f8eb759d947e89a2e68e20bd4fc1c552238c909521c4924c0c3ab5",
+        "input/humaneval/p106_f.v": "ce8c5a7a62bdf9893d44f2d862ae608752d79bb4d7ccba2dbbe769100fd316af"
+      }
+    },
+    {
+      "name": "p107_even_odd_palindrome",
+      "source_cohort": "main",
+      "full_replay": "Success",
+      "sha256": {
+        "ground_truth/p107_even_odd_palindrome/p107_even_odd_palindrome_proof_manual.v": "d1aa1c833e9cae6189c3abab5efb1d498479487e5782b7c7d940f37155ab49cd",
+        "ground_truth/p107_even_odd_palindrome/p107_even_odd_palindrome_goal.v": "ad8da0c8681037fa9ffcda8094d08d0ac58e95ad89572aada1ddfca3fa7ef0ae",
+        "ground_truth/p107_even_odd_palindrome/gt_qcp210_compat.v": "c3bcf8e6e0a7ff9eac39c970e8d55ac03aafb6a8971302749fcbc2ae87f4e0dc",
+        "ground_truth/p107_even_odd_palindrome/p107_even_odd_palindrome_goal_check.v": "449d91f81de909210424a005ae14c8b818534ef7ee26897dd1270e289b8b7f88",
+        "ground_truth/p107_even_odd_palindrome/p107_even_odd_palindrome_proof_auto.v": "8649f4c22a4177cead6a6545b568c2cd740359dd24d23dff6fec0f3d1b6f22b2",
+        "ground_truth/p107_even_odd_palindrome/p107_even_odd_palindrome.v": "d3d1176dd2a5b4ce2a6edf3b7c723ffcec49e4fe55e643f03a00d624f194fbbb",
+        "ground_truth/p107_even_odd_palindrome/p107_even_odd_palindrome.c": "86086bd32882043b5e1f5b591adc16d1a93aebea5efd91bf7e3cec8d6cf0cc48",
+        "input/humaneval/p107_even_odd_palindrome.c": "a0f03cc8e33b74b9b8dbefcd623145a4d7b8d6d33f2565b820a49f94cdb67051",
+        "input/humaneval/p107_even_odd_palindrome.v": "d3d1176dd2a5b4ce2a6edf3b7c723ffcec49e4fe55e643f03a00d624f194fbbb"
+      }
+    },
+    {
+      "name": "p108_count_nums",
+      "source_cohort": "main",
+      "full_replay": "Success",
+      "sha256": {
+        "ground_truth/p108_count_nums/p108_count_nums_proof_auto.v": "46294d6c8412957993799bea589cc0c532620d391325e3f3479c1c0c186ecdd8",
+        "ground_truth/p108_count_nums/p108_count_nums_goal.v": "f02855343e3a0e7581686cc66c887319a51a16bd50a8bc7b7f0ea105b9757a0c",
+        "ground_truth/p108_count_nums/p108_count_nums_proof_manual.v": "61967fa5c22ed5857ecf7197d4fc58eca8c5f593acb8067d0e3ecdf9d24b7a4c",
+        "ground_truth/p108_count_nums/p108_count_nums.v": "498d214e696f67923105c50eb2f0955fc14d9f4567ee782e7b0baeabbcedc161",
+        "ground_truth/p108_count_nums/gt_qcp210_compat.v": "c3bcf8e6e0a7ff9eac39c970e8d55ac03aafb6a8971302749fcbc2ae87f4e0dc",
+        "ground_truth/p108_count_nums/p108_count_nums.c": "f1c97400c541f7aafef1166efa5452993a58b8de8bb78e2a6b2ff71ca16a4029",
+        "ground_truth/p108_count_nums/p108_count_nums_goal_check.v": "1a188807bf075569775b7b7142b69656ab7bf6670551d574e7f2d8992f983333",
+        "input/humaneval/p108_count_nums.c": "e3e9a2ea5ee461b4f0f34908fb054dfb4a48f33b6fbf34110a40ce6dd3eb0e45",
+        "input/humaneval/p108_count_nums.v": "498d214e696f67923105c50eb2f0955fc14d9f4567ee782e7b0baeabbcedc161"
+      }
+    },
+    {
+      "name": "p109_move_one_ball",
+      "source_cohort": "main",
+      "full_replay": "Success",
+      "sha256": {
+        "ground_truth/p109_move_one_ball/p109_move_one_ball_proof_manual.v": "93ae8bb706bce100422bf8c81d76b4503fe8162b726abb346550ba3cb3e8a624",
+        "ground_truth/p109_move_one_ball/gt_qcp210_compat.v": "c3bcf8e6e0a7ff9eac39c970e8d55ac03aafb6a8971302749fcbc2ae87f4e0dc",
+        "ground_truth/p109_move_one_ball/p109_move_one_ball_proof_auto.v": "99ed1e61c4fcb34ea30fc2921b69f7ad7a992efa21062d35ac60ab8eac1e2503",
+        "ground_truth/p109_move_one_ball/p109_move_one_ball.c": "f32a9662d53627938e0805ed5dbf81bf3c3b587893e203993118744f431abab4",
+        "ground_truth/p109_move_one_ball/p109_move_one_ball.v": "dc969130fa3f350bb863c8274d90b87123c08a1aaa7618e0c05426952dbbb316",
+        "ground_truth/p109_move_one_ball/p109_move_one_ball_goal.v": "01fac016339ec45769fac54be769d8d85b71da90fccd7c2dd3893d19556d3664",
+        "ground_truth/p109_move_one_ball/p109_move_one_ball_goal_check.v": "6c44bd249ebb01f3a7a6c6d4e8c6e354ef134102594c5642aed8615194c34cf6",
+        "input/humaneval/p109_move_one_ball.c": "c7c992a532a5934c0e5c6f7b319f5a6a9f599c6c8527c189a532cfce74a6b9ca",
+        "input/humaneval/p109_move_one_ball.v": "dc969130fa3f350bb863c8274d90b87123c08a1aaa7618e0c05426952dbbb316"
+      }
+    },
+    {
+      "name": "p110_exchange",
+      "source_cohort": "main",
+      "full_replay": "Success",
+      "sha256": {
+        "ground_truth/p110_exchange/p110_exchange_proof_manual.v": "136a7f87dc5f4aa60de8049eaf7bc1bfdf0748ab65e62b787326ce2867849056",
+        "ground_truth/p110_exchange/p110_exchange.c": "f1f20efa5a7f7d7941f4d68ab5263c7c565ed41dfd8615bdc1d27aca71b3082a",
+        "ground_truth/p110_exchange/p110_exchange_goal_check.v": "2edec3037f860aaea5337af244dedabacc2040bbba4bfae4e6a00c210a2b957c",
+        "ground_truth/p110_exchange/p110_exchange_goal.v": "9445294271ba9826fff716d239b8dfb4c3e09893117731b7fa5303f59a27e907",
+        "ground_truth/p110_exchange/p110_exchange.v": "3e08c33982e01bff2ed4c727b9a41c936d6131bbf552a5cc6ab58e8816c67be5",
+        "ground_truth/p110_exchange/p110_exchange_proof_auto.v": "313bd6c6a8f118435e64f5af452f2af1fde98b3422307b8c535c0aac73848d92",
+        "input/humaneval/p110_exchange.c": "d9079f6911da699572e9047941e13a022178c0f55d188abe4379a0dbb70db1a3",
+        "input/humaneval/p110_exchange.v": "3e08c33982e01bff2ed4c727b9a41c936d6131bbf552a5cc6ab58e8816c67be5"
+      }
+    },
+    {
+      "name": "p114_minSubArraySum",
+      "source_cohort": "main",
+      "full_replay": "Success",
+      "sha256": {
+        "ground_truth/p114_minSubArraySum/p114_minSubArraySum_proof_auto.v": "424329175c86814b376025c06dc35e2339bf64cd91932d3a0b56ef64f4337f7e",
+        "ground_truth/p114_minSubArraySum/p114_minSubArraySum.c": "7a7b5f283ae8081233eacec61e59bb22c4963673b35ef90af5335a19818cdeee",
+        "ground_truth/p114_minSubArraySum/p114_minSubArraySum_proof_manual.v": "83df8d3845626acce171751c6269188dc0cef1101223e799d4180558b7983ae7",
+        "ground_truth/p114_minSubArraySum/long_array_def.h": "1a25e102961c0d498fce005f1df47d63f8706c394ddef2340a1b66441f37940a",
+        "ground_truth/p114_minSubArraySum/gt_qcp210_compat.v": "c3bcf8e6e0a7ff9eac39c970e8d55ac03aafb6a8971302749fcbc2ae87f4e0dc",
+        "ground_truth/p114_minSubArraySum/p114_minSubArraySum.v": "9e27850e7a15ac66f480e62fa9eb863c3c12b6f345586d90a0c061ee5f116560",
+        "ground_truth/p114_minSubArraySum/long_array_strategy_goal.v": "8e28b668c1e8ad6c8ade3473faa04e4e58e8d25850b214bca5f457821699a69e",
+        "ground_truth/p114_minSubArraySum/long_array_strategy_goal_check.v": "32302eb4fc3cba2fc12e834bf21949be69e477bd41904d2e48f6d3445d968f15",
+        "ground_truth/p114_minSubArraySum/gt_long_array_decls.h": "a7bf6993b6fc165b0997a4c917b6905a3082aa8e81a1274891742f47bdcf7594",
+        "ground_truth/p114_minSubArraySum/p114_minSubArraySum_goal_check.v": "1c2c5d8d6e78cc8d5a1c1033e012402c89a12f5879de532b58893bd1188f55e5",
+        "ground_truth/p114_minSubArraySum/gt_long_array_import.h": "97e6d2e06e55e93da971b5263ea3814f6a6fe1c929bf2ba6d430d290b45b896f",
+        "ground_truth/p114_minSubArraySum/long_array_strategy_proof.v": "0e23f600fe1d7b052d3ce8558fc7f42ac30f441cd8168e558540798a07e897de",
+        "ground_truth/p114_minSubArraySum/gt_long_array.v": "6823254e1fa8dfaeb0726c1f1e90815e3ed240a921cd2265bcf0e4335d951f7e",
+        "ground_truth/p114_minSubArraySum/long_array.strategies": "8704e0126dfc216ab03d4474cc02ecba838e8edc75c15fa44d6cc801e1e39ccc",
+        "ground_truth/p114_minSubArraySum/p114_minSubArraySum_goal.v": "df253ed576f823d59f785a84981f9e8a224504d66808c6466b4181ebf9229ac2",
+        "input/humaneval/p114_minSubArraySum.c": "532bffc408e015dbcc2763bcb83845bf9f7e55de63191b9dd5fb649518406f2d",
+        "input/humaneval/p114_minSubArraySum.v": "9e27850e7a15ac66f480e62fa9eb863c3c12b6f345586d90a0c061ee5f116560"
+      }
+    },
+    {
+      "name": "p116_sort_array",
+      "source_cohort": "main",
+      "full_replay": "Success",
+      "sha256": {
+        "ground_truth/p116_sort_array/p116_sort_array_proof_manual.v": "3154de308fd47dc6d3053a1b772b06ef7d26cab1e650136662923312fbaaab73",
+        "ground_truth/p116_sort_array/gt_qcp210_compat.v": "c3bcf8e6e0a7ff9eac39c970e8d55ac03aafb6a8971302749fcbc2ae87f4e0dc",
+        "ground_truth/p116_sort_array/p116_sort_array_goal_check.v": "1a5202cb482b12858fb9b5559379eb642e9589c2c1e55d1002e18a9073d92045",
+        "ground_truth/p116_sort_array/p116_sort_array_proof_auto.v": "b4f657cb4f3ea8683da9278eafd0831eaa6e60ecf0b4af16d0c29c0dbbf2e168",
+        "ground_truth/p116_sort_array/p116_sort_array.v": "1b78b8a840c179ad3d9ab27a44d1f3a6317d79be304420966f9790938ef3a950",
+        "ground_truth/p116_sort_array/p116_sort_array_goal.v": "79d63eede3338530307a874690d0e59b003be7a077633ccfa2c1284422f31cc2",
+        "ground_truth/p116_sort_array/p116_sort_array.c": "815fe156006fef9dc51badfbde3706d1a0519aa59f82b4ac85b2fa486144183c",
+        "input/humaneval/p116_sort_array.c": "b4237450a5abae8828cc0776922f8dc2d53f4c33f9a8108926f2fdc1ff58b25a",
+        "input/humaneval/p116_sort_array.v": "1b78b8a840c179ad3d9ab27a44d1f3a6317d79be304420966f9790938ef3a950"
+      }
+    },
+    {
+      "name": "p118_get_closest_vowel",
+      "source_cohort": "main",
+      "full_replay": "Success",
+      "sha256": {
+        "ground_truth/p118_get_closest_vowel/p118_get_closest_vowel_proof_auto.v": "bb9c1c7795c279144484adaa5537f5cc0e17385d2520e60d23ea9dc220a120d4",
+        "ground_truth/p118_get_closest_vowel/gt_qcp210_compat.v": "c3bcf8e6e0a7ff9eac39c970e8d55ac03aafb6a8971302749fcbc2ae87f4e0dc",
+        "ground_truth/p118_get_closest_vowel/p118_get_closest_vowel.c": "984579aea32a844860a3c9ed4925fa0a2422ae9e0f78534203bd156984efb9e5",
+        "ground_truth/p118_get_closest_vowel/p118_get_closest_vowel.v": "e58f0667853821666b566d3aea49437793e421dbbee675d7ccb67a15478fab20",
+        "ground_truth/p118_get_closest_vowel/p118_get_closest_vowel_goal.v": "8be0fd822e04a4729be218a1e01f909b78de2c1a909d7bd7f6c602c2ccde9f31",
+        "ground_truth/p118_get_closest_vowel/p118_get_closest_vowel_goal_check.v": "d88a5ed8a79bd9cc0e4621dbc6222604cdd3d015fcb41b148105b0e41393b23b",
+        "ground_truth/p118_get_closest_vowel/p118_get_closest_vowel_proof_manual.v": "1b9c80e4afcc2b98176c5920a177783b44a442485bdd819652e85c7f24208f1f",
+        "input/humaneval/p118_get_closest_vowel.c": "dc4fac7100b0c5f9162a8680b19a09b95dbd363c1eebef7772df04f13dcc95ad",
+        "input/humaneval/p118_get_closest_vowel.v": "e58f0667853821666b566d3aea49437793e421dbbee675d7ccb67a15478fab20"
+      }
+    },
+    {
+      "name": "p119_match_parens",
+      "source_cohort": "main",
+      "full_replay": "Success",
+      "sha256": {
+        "ground_truth/p119_match_parens/p119_match_parens.c": "89fd7941608fa06c288048dd89d78238602ddf85bae82a42fd31ae815f987e60",
+        "ground_truth/p119_match_parens/p119_match_parens_goal.v": "5631721f436d51e80cfbce7e6f3947197f839ffbc134c86b5825f8751094e1c1",
+        "ground_truth/p119_match_parens/p119_match_parens_proof_auto.v": "b96922b6f43fd81252eafe6336ff91b02f37512d27568480d184f61aab27984b",
+        "ground_truth/p119_match_parens/p119_match_parens.v": "abf8fe4f5a48fd83576dbc5cc529691fbbf1eb097f324e37ce13a5cee6c8a3df",
+        "ground_truth/p119_match_parens/gt_qcp210_compat.v": "c3bcf8e6e0a7ff9eac39c970e8d55ac03aafb6a8971302749fcbc2ae87f4e0dc",
+        "ground_truth/p119_match_parens/p119_match_parens_goal_check.v": "c492eeb848b2e9f43f0e773dffda8f40dab074766c02a473ce349e2a1a36248f",
+        "ground_truth/p119_match_parens/p119_match_parens_proof_manual.v": "12804128f0c4009996410e97d2eb9682ee3bbbadeb4731a3be68ee34aecde1c0",
+        "input/humaneval/p119_match_parens.c": "79d819c1054d660b8b91b123aeb27a494d5c0e274ff690bf68bf269e12a2207c",
+        "input/humaneval/p119_match_parens.v": "abf8fe4f5a48fd83576dbc5cc529691fbbf1eb097f324e37ce13a5cee6c8a3df"
+      }
+    },
+    {
+      "name": "p120_maximum",
+      "source_cohort": "main",
+      "full_replay": "Success",
+      "sha256": {
+        "ground_truth/p120_maximum/p120_maximum_proof_auto.v": "3647bac6c4cc1dd0cd7952764694449998049d2b04adab881ffcf137219ec726",
+        "ground_truth/p120_maximum/gt_qcp210_compat.v": "c3bcf8e6e0a7ff9eac39c970e8d55ac03aafb6a8971302749fcbc2ae87f4e0dc",
+        "ground_truth/p120_maximum/p120_maximum_goal_check.v": "e5c36afe54194dd99e53911a7b3bcd4eefc9746cacf0982f77f8ad9be75f7bb4",
+        "ground_truth/p120_maximum/p120_maximum_goal.v": "4817c4c5d26fd2c96f88e7fb1ed9f3896977d0b278b56a49be7b2676aab9f680",
+        "ground_truth/p120_maximum/p120_maximum.c": "93ddc7d9ff7b3a5a1021cd5137a543846ea66dea8697b8babb1b62ade03a35fb",
+        "ground_truth/p120_maximum/p120_maximum_proof_manual.v": "2ac2b2c1c441cf08feca36eea096abe8b82638e4ca0f6962ccb6a3af0963725d",
+        "ground_truth/p120_maximum/p120_maximum.v": "e37b5f82053c8dd6195e0cf919b7fabdd5532e325c3597a1b066eee878105043",
+        "input/humaneval/p120_maximum.c": "82e72a4883e9d83e11559f1ae3b808a4d23094ff08daca331db7b1516d1e2110",
+        "input/humaneval/p120_maximum.v": "e37b5f82053c8dd6195e0cf919b7fabdd5532e325c3597a1b066eee878105043"
+      }
+    },
+    {
+      "name": "p121_solutions",
+      "source_cohort": "main",
+      "full_replay": "Success",
+      "sha256": {
+        "ground_truth/p121_solutions/p121_solutions_proof_auto.v": "c36618b6628a552ce72abb0050d0de7bc9fdfcd987d97719bcf13c3ee75ad40c",
+        "ground_truth/p121_solutions/p121_solutions_proof_manual.v": "1d77e90c06c86b0f1bcf74c52088ad82ed9e9e268b66ee49a32631e63f7d16d7",
+        "ground_truth/p121_solutions/p121_solutions_goal.v": "6c3d1b504f0f299ce0fc4ced36c808f562c4c4e76232398ffafb9244d8c4a0e4",
+        "ground_truth/p121_solutions/p121_solutions.c": "636f8e4ecd0395de65d17fa62ca9bafb193bb886a2a809f5da4b9658742e49d7",
+        "ground_truth/p121_solutions/p121_solutions.v": "a44a237674f38048466a789158a43e3f68e16d3920d62ae89936a9cb854075f6",
+        "ground_truth/p121_solutions/p121_solutions_goal_check.v": "8b598bd3cfce70cc80e3929bb7fa39a2304cf52f53acf76b2da53473647bfd96",
+        "input/humaneval/p121_solutions.c": "9ed11bb11c32eca6b5f63680b8d20d5b4a70d1ed3d7e3dbddcbca9232482fb5b",
+        "input/humaneval/p121_solutions.v": "a44a237674f38048466a789158a43e3f68e16d3920d62ae89936a9cb854075f6"
+      }
+    },
+    {
+      "name": "p122_add_elements",
+      "source_cohort": "main",
+      "full_replay": "Success",
+      "sha256": {
+        "ground_truth/p122_add_elements/p122_add_elements_proof_manual.v": "812b397b173e224690429d0480facd2a82ba8bfab40fe5176a53166e551adfa9",
+        "ground_truth/p122_add_elements/p122_add_elements_proof_auto.v": "52748d1b9077b07ef0aeb0b42366df54665f3dafd25b253b75832da932c9bec5",
+        "ground_truth/p122_add_elements/p122_add_elements.c": "00098336facbbbed94c28e4ca120470e4f51aabad43e740225110d1e06de366f",
+        "ground_truth/p122_add_elements/p122_add_elements_goal_check.v": "b5dbc2f2ca61a0f6da51d7b1c69a2373cfcd4f514fc9f88997241782b61853ad",
+        "ground_truth/p122_add_elements/p122_add_elements_goal.v": "b4cda3d283a82d065be6c3f2d7205a37beb0c4e8414eb223180096f81146d403",
+        "ground_truth/p122_add_elements/p122_add_elements.v": "e9b89af436b34593b1a9b6e62b23242ab65bc3836139b076cfb172895abdb304",
+        "input/humaneval/p122_add_elements.c": "3a0d355a3e9b6f1067e70ab74fb080784c41ad9bc952c2b12043c24c9154b973",
+        "input/humaneval/p122_add_elements.v": "e9b89af436b34593b1a9b6e62b23242ab65bc3836139b076cfb172895abdb304"
+      }
+    },
+    {
+      "name": "p123_get_odd_collatz",
+      "source_cohort": "main",
+      "full_replay": "Success",
+      "sha256": {
+        "ground_truth/p123_get_odd_collatz/gt_qcp210_compat.v": "46d643931641399483dd67428998424ff7467d7d6854f708577b57a716862992",
+        "ground_truth/p123_get_odd_collatz/p123_get_odd_collatz.c": "0fdac2370c05a378c664cabfd7d20aa8d7802f4d778d50417d8a6f58c9c44a5c",
+        "ground_truth/p123_get_odd_collatz/p123_get_odd_collatz.v": "57876e34e8c4a2ae46366142a33f2ff8cd057fe2f5cf140e7fba6c8f160007e1",
+        "ground_truth/p123_get_odd_collatz/p123_get_odd_collatz_proof_auto.v": "6099e950c252e0b7f9d2de589dad8d063575d4464cdf6ef1bc1e5a82f6aa82f3",
+        "ground_truth/p123_get_odd_collatz/p123_get_odd_collatz_proof_manual.v": "ca2322aae46e72768ae33abc77096544e9fb41c0f768fe95fbfc867b8d834bbf",
+        "ground_truth/p123_get_odd_collatz/p123_get_odd_collatz_goal.v": "dab207783c15c2c721d3c765be69d2524c56093b967b1bcaf27c7780b6bf131b",
+        "ground_truth/p123_get_odd_collatz/p123_get_odd_collatz_goal_check.v": "554be00e2b7f608f979a67e54e921e4ab5ed6d6323ed010cfb27d72eb65c4c33",
+        "input/humaneval/p123_get_odd_collatz.c": "35b31d3ab8e6243a55c4eb8812d2c7786093d28bc3b500a9888c6cf3bb29e6b6",
+        "input/humaneval/p123_get_odd_collatz.v": "57876e34e8c4a2ae46366142a33f2ff8cd057fe2f5cf140e7fba6c8f160007e1"
+      }
+    },
+    {
+      "name": "p124_valid_date",
+      "source_cohort": "main",
+      "full_replay": "Success",
+      "sha256": {
+        "ground_truth/p124_valid_date/p124_valid_date.v": "26a6d97edd71af8c1f3257970396c10b982e28f9e474426e816ca68a40b4301b",
+        "ground_truth/p124_valid_date/gt_qcp210_compat.v": "c3bcf8e6e0a7ff9eac39c970e8d55ac03aafb6a8971302749fcbc2ae87f4e0dc",
+        "ground_truth/p124_valid_date/p124_valid_date_goal_check.v": "e32f6dbe880e2d782e3acdcbc566b9b49b5cde316e1cb7de113cd34dbebe46f2",
+        "ground_truth/p124_valid_date/p124_valid_date.c": "5102b3221af61225ab1d1a09033eb86c7dd39c191d3541354c4ea5427b4b030e",
+        "ground_truth/p124_valid_date/p124_valid_date_goal.v": "31133e3f873cab5e3f53c37eb55f7c42621411c54bc7c1dba068ec8fb368d4a3",
+        "ground_truth/p124_valid_date/p124_valid_date_proof_manual.v": "ff57cb24dd53178efa44c308f0d4067bbafcc777a6bd11d6c0c2c76ce1cdcfa4",
+        "ground_truth/p124_valid_date/p124_valid_date_proof_auto.v": "91d663f79da9429279ffce3011fd47d95285abbbdcd88e0dd16bbd130891e1fb",
+        "input/humaneval/p124_valid_date.c": "a04e645955ae0ff89ca58d69bb5929c41a8a5621fefd05c38e2b370fc5780df7",
+        "input/humaneval/p124_valid_date.v": "26a6d97edd71af8c1f3257970396c10b982e28f9e474426e816ca68a40b4301b"
+      }
+    },
+    {
+      "name": "p126_is_sorted",
+      "source_cohort": "main",
+      "full_replay": "Success",
+      "sha256": {
+        "ground_truth/p126_is_sorted/p126_is_sorted_goal_check.v": "669eceefa1e1e33653e266de755776554d5124f1f488faba83598f8600c5e7f4",
+        "ground_truth/p126_is_sorted/p126_is_sorted_goal.v": "f05516025cefed0a8d2ac3fa551eb46086bd373e689eb2454fde60d0e6438725",
+        "ground_truth/p126_is_sorted/p126_is_sorted.c": "7e08d4b9ea1850fb3231cae02e37b92f9ba8ec3c5851a576017b1aaed85f90f6",
+        "ground_truth/p126_is_sorted/gt_qcp210_compat.v": "46d643931641399483dd67428998424ff7467d7d6854f708577b57a716862992",
+        "ground_truth/p126_is_sorted/p126_is_sorted_proof_manual.v": "d2bda2c8c538560f08e74501543bc7af29eea91e37c99c9f45441631502a9fc6",
+        "ground_truth/p126_is_sorted/p126_is_sorted.v": "17d9a7e28f3cacee7e327eca722fa808f500258289e3ffe0726dea713dee8b99",
+        "ground_truth/p126_is_sorted/p126_is_sorted_proof_auto.v": "39249c878c3fa4720a5b6d78fd51e8bea0d12e9929cb8679ebef5dad5a8673d8",
+        "input/humaneval/p126_is_sorted.c": "2d3576ea6d68fe0c7016859dab43fd12122925aa8d5ca57062c5284dd34646ef",
+        "input/humaneval/p126_is_sorted.v": "17d9a7e28f3cacee7e327eca722fa808f500258289e3ffe0726dea713dee8b99"
+      }
+    },
+    {
+      "name": "p127_intersection",
+      "source_cohort": "main",
+      "full_replay": "Success",
+      "sha256": {
+        "ground_truth/p127_intersection/p127_intersection.v": "c0d44fe3da2c8b024cf1d3a984eee5e89f817e058a232557e074b575aed040a7",
+        "ground_truth/p127_intersection/p127_intersection_goal_check.v": "21082606d09b09d0a48f5a4bcc72a84cc8d58097878beb24502ec86ff41ff077",
+        "ground_truth/p127_intersection/p127_intersection_goal.v": "82f230087e1414b5b4dc30e5f1842146e9b88909b660f3cb0e1213f011b36892",
+        "ground_truth/p127_intersection/p127_intersection.c": "c539ae221ed481f568c4987ee7bf4821fafdc3edd33f0dd81ec126b66fe93c87",
+        "ground_truth/p127_intersection/p127_intersection_proof_manual.v": "7b3873a580f053567aba4cea178b625533b3426c1d0e9be907154a508335bd5e",
+        "ground_truth/p127_intersection/p127_intersection_proof_auto.v": "83d2263198f8304047a6ad70d8df38776eebb128ef1b6397029445d7151f7a90",
+        "input/humaneval/p127_intersection.c": "1efea78615242f4db8f6c036d9e0ba345a7a03c753ece285c623527e670d79c4",
+        "input/humaneval/p127_intersection.v": "c0d44fe3da2c8b024cf1d3a984eee5e89f817e058a232557e074b575aed040a7"
+      }
+    },
+    {
+      "name": "p128_prod_signs",
+      "source_cohort": "main",
+      "full_replay": "Success",
+      "sha256": {
+        "ground_truth/p128_prod_signs/p128_prod_signs.v": "338450fae33527e5c3453cf9acb27377457084a883fe4f98a8e76a911dc0bcfa",
+        "ground_truth/p128_prod_signs/gt_qcp210_compat.v": "c3bcf8e6e0a7ff9eac39c970e8d55ac03aafb6a8971302749fcbc2ae87f4e0dc",
+        "ground_truth/p128_prod_signs/p128_prod_signs_proof_auto.v": "a9c5d53a67accc31e0077d796bc4d3dcff1bbb1f37ccd6a397864fee4b640327",
+        "ground_truth/p128_prod_signs/p128_prod_signs_goal.v": "2a4ab6154986046cc74d9778cc029409bd198bcb17fcf42fb80e27b8f97878e9",
+        "ground_truth/p128_prod_signs/p128_prod_signs_goal_check.v": "682ebff92dacd7b6bb50b205cc2c56853383f3000a5cd4b2912499a4329c63da",
+        "ground_truth/p128_prod_signs/p128_prod_signs_proof_manual.v": "6e0d6b8f2b74b18f0c9b2d20312fe87f5dfcf896612a8dffe375b2112f9ed594",
+        "ground_truth/p128_prod_signs/p128_prod_signs.c": "71cbb34ee96709490f485b7df1edbbbfd6197f60f811c91c9058008146359644",
+        "input/humaneval/p128_prod_signs.c": "3892ef83ded0d06a54e6d28c97ba2ff8f6a6945ddc27ab50f3fe2f772d41a4f7",
+        "input/humaneval/p128_prod_signs.v": "338450fae33527e5c3453cf9acb27377457084a883fe4f98a8e76a911dc0bcfa"
+      }
+    },
+    {
+      "name": "p130_tri",
+      "source_cohort": "main",
+      "full_replay": "Success",
+      "sha256": {
+        "ground_truth/p130_tri/p130_tri.c": "6121e0e57e4e988eae6fd96d4e159a5f89c4520195b1c15ba530badb143f5402",
+        "ground_truth/p130_tri/p130_tri_proof_manual.v": "38b223a08ba0f71e1aaa66baa5120ed3f84ba01655d3b6c8440e7ecaa9726aae",
+        "ground_truth/p130_tri/gt_qcp210_compat.v": "c3bcf8e6e0a7ff9eac39c970e8d55ac03aafb6a8971302749fcbc2ae87f4e0dc",
+        "ground_truth/p130_tri/p130_tri_goal_check.v": "25c441032152d4f639c299fbbd7f19974ca84f84c5ec11a3170a62cb1b72b879",
+        "ground_truth/p130_tri/p130_tri.v": "1ee7f6960a378aa3aaa1b42d531297ddae88478782433281f950f36e381fa1b0",
+        "ground_truth/p130_tri/p130_tri_goal.v": "9da2863b3c9455f7221fc98af11569b7049cbdd9a60d8164754931cb3cfd2687",
+        "ground_truth/p130_tri/p130_tri_proof_auto.v": "4bba8beb45aac86945df8d10f7b17cb788b971456860ae9424ce5c03b0562f22",
+        "input/humaneval/p130_tri.c": "2f63caa038249092bb59f4f6070468fe96af713eb2ff09421c1d6a290c6c0d24",
+        "input/humaneval/p130_tri.v": "1ee7f6960a378aa3aaa1b42d531297ddae88478782433281f950f36e381fa1b0"
+      }
+    },
+    {
+      "name": "p131_digits",
+      "source_cohort": "main",
+      "full_replay": "Success",
+      "sha256": {
+        "ground_truth/p131_digits/p131_digits_proof_manual.v": "f657866d8550d3c61c7cc769a85c243da98fcfdc5e80bc2dcafe5b18a7485451",
+        "ground_truth/p131_digits/p131_digits_proof_auto.v": "2b404e265212b00969b6e8874480e09d04824336b671034221e1d753744da4eb",
+        "ground_truth/p131_digits/gt_qcp210_compat.v": "c3bcf8e6e0a7ff9eac39c970e8d55ac03aafb6a8971302749fcbc2ae87f4e0dc",
+        "ground_truth/p131_digits/p131_digits.v": "b817ffce358b38f72d90e57c8700fa12ade36b156f90a2628b8052cecd7738c7",
+        "ground_truth/p131_digits/p131_digits.c": "125f6c5b63f3074b5c204694bb66017542c7e124ff979ffb0fd68d1d14eadef8",
+        "ground_truth/p131_digits/p131_digits_goal_check.v": "130840d37a9687c19a4d81d76b763a6407acac3a60f47a3514e117dd5f25ae06",
+        "ground_truth/p131_digits/p131_digits_goal.v": "3e0970874f51d4ebf3852136e1a09d71e2c4a3239113b9b09dd05b365fbbe456",
+        "input/humaneval/p131_digits.c": "0cedd746c56b0697b7bf5fd3f781415d7cd21ff7cffe8046a4e8faf8bb32daaa",
+        "input/humaneval/p131_digits.v": "b817ffce358b38f72d90e57c8700fa12ade36b156f90a2628b8052cecd7738c7"
+      }
+    },
+    {
+      "name": "p132_is_nested",
+      "source_cohort": "main",
+      "full_replay": "Success",
+      "sha256": {
+        "ground_truth/p132_is_nested/p132_is_nested.v": "5cc4c443ce866a5e8de210c8a3360dcfde943b36031d61aef09c84da5d0f829c",
+        "ground_truth/p132_is_nested/p132_is_nested_proof_auto.v": "fd3ff7dbaa019d30e8a1cd1c1b1c6b2c6816e19845314ed7eb050587381f2bf5",
+        "ground_truth/p132_is_nested/p132_is_nested_goal_check.v": "cd6b0ccf79bf5e042f622c67eda7205e1b5cc79ed20a8d5f70f7319224db786b",
+        "ground_truth/p132_is_nested/p132_is_nested_proof_manual.v": "3e3e0d56e7bcac810f5f30f4d926f54d46f487c893e3e4fe142b755c3eb7f008",
+        "ground_truth/p132_is_nested/p132_is_nested.c": "8381154a655593a0a100e9777f44dabe3e658366f24936012a8ea81c86298bd2",
+        "ground_truth/p132_is_nested/p132_is_nested_goal.v": "424874430ab0ffc1bb910bf2387ecb2b4c8aba668fbfe6ed0c33a82aa1d7e779",
+        "input/humaneval/p132_is_nested.c": "f91f46eaf7cca247d508ee31bc52d6e22aebe14c64ee869fff98b649c183467e",
+        "input/humaneval/p132_is_nested.v": "5cc4c443ce866a5e8de210c8a3360dcfde943b36031d61aef09c84da5d0f829c"
+      }
+    },
+    {
+      "name": "p134_check_if_last_char_is_a_letter",
+      "source_cohort": "main",
+      "full_replay": "Success",
+      "sha256": {
+        "ground_truth/p134_check_if_last_char_is_a_letter/p134_check_if_last_char_is_a_letter_goal.v": "6f1ce9d59b407cd9cf6957b5ae3fbd594f286989509ba9a861633b9bb7aacd46",
+        "ground_truth/p134_check_if_last_char_is_a_letter/p134_check_if_last_char_is_a_letter.c": "449e30e2762b67bc564bf5364f1590f467342ec825d24b9efe058ad9854de8b7",
+        "ground_truth/p134_check_if_last_char_is_a_letter/p134_check_if_last_char_is_a_letter_proof_manual.v": "3846819d8229401077f281e67095ab043f1c336d02531f92b9b2074b7b776eb6",
+        "ground_truth/p134_check_if_last_char_is_a_letter/p134_check_if_last_char_is_a_letter_proof_auto.v": "674be073fd40f3b2eaaeb0dbfad29259da0b78991b41d2b56b63c8d5791328c0",
+        "ground_truth/p134_check_if_last_char_is_a_letter/p134_check_if_last_char_is_a_letter_goal_check.v": "d570ec4d7be4237d858a1be81db70bcbda8307c2b8cd3026158bb6b2e5319227",
+        "ground_truth/p134_check_if_last_char_is_a_letter/p134_check_if_last_char_is_a_letter.v": "376d2fddfd25ffe7b365e4a3fd2c432f220579d9b9677775a8140fda50721cae",
+        "input/humaneval/p134_check_if_last_char_is_a_letter.c": "da01be1223929f9ed4e8880ec89555a193eb2659f2d3a81ceacd6a98437a4f2b",
+        "input/humaneval/p134_check_if_last_char_is_a_letter.v": "376d2fddfd25ffe7b365e4a3fd2c432f220579d9b9677775a8140fda50721cae"
+      }
+    },
+    {
+      "name": "p135_can_arrange",
+      "source_cohort": "main",
+      "full_replay": "Success",
+      "sha256": {
+        "ground_truth/p135_can_arrange/p135_can_arrange_goal_check.v": "80c8451f230eaabd03ff3551022ff7d2200524a7fca9d3d3458d49b5ca1d41ef",
+        "ground_truth/p135_can_arrange/gt_qcp210_compat.v": "c3bcf8e6e0a7ff9eac39c970e8d55ac03aafb6a8971302749fcbc2ae87f4e0dc",
+        "ground_truth/p135_can_arrange/p135_can_arrange.v": "f15c647845aaea3a1f1fdae7bef1e889a79b8383318de364412824ca0584ac32",
+        "ground_truth/p135_can_arrange/p135_can_arrange_proof_auto.v": "dcf7d3e7f753314f3033b63e0125328d893cf923c734d62012aefa066750caa4",
+        "ground_truth/p135_can_arrange/p135_can_arrange_goal.v": "20140d9c17488829d9a4db48f0539c1bc9d83ce0dad1bd606c8c7a7881c3b0c0",
+        "ground_truth/p135_can_arrange/p135_can_arrange.c": "42da888dbf92b100cea2de75b88841d689d4b43dd5806eecb3c6d04abe58e3c5",
+        "ground_truth/p135_can_arrange/p135_can_arrange_proof_manual.v": "882cc7d58b0692948619dbd71c6b0f28bbd407bc74363ea18e9fe35b31b10e63",
+        "input/humaneval/p135_can_arrange.c": "ac69cb33368dbaacd1e06114d8ac147a5372440020d1f79caeab4ada26681433",
+        "input/humaneval/p135_can_arrange.v": "f15c647845aaea3a1f1fdae7bef1e889a79b8383318de364412824ca0584ac32"
+      }
+    },
+    {
+      "name": "p136_largest_smallest_integers",
+      "source_cohort": "main",
+      "full_replay": "Success",
+      "sha256": {
+        "ground_truth/p136_largest_smallest_integers/p136_largest_smallest_integers_proof_manual.v": "1ad9a8b9973d5da5dc05a27b9229a97c75af5fe2d4e8156ef64e6f00bc96361b",
+        "ground_truth/p136_largest_smallest_integers/p136_largest_smallest_integers.v": "db587eb0896e5fae9d87ba4ec8499f72a739c4964391342391134502974a61f9",
+        "ground_truth/p136_largest_smallest_integers/gt_qcp210_compat.v": "c3bcf8e6e0a7ff9eac39c970e8d55ac03aafb6a8971302749fcbc2ae87f4e0dc",
+        "ground_truth/p136_largest_smallest_integers/p136_largest_smallest_integers_goal.v": "c9da438e18322fe9d4b7406e0a1da26c153137016bda514e6618e4f8e1a56bef",
+        "ground_truth/p136_largest_smallest_integers/p136_largest_smallest_integers_proof_auto.v": "d2e3e02179d8ca9adf7f95168923210599338b21e9392ddf52d0caf36eeae606",
+        "ground_truth/p136_largest_smallest_integers/p136_largest_smallest_integers.c": "95d42f40f75bf2a76bc285bc44eeba39221c66b49c9663ec0c8d8627c9658c62",
+        "ground_truth/p136_largest_smallest_integers/p136_largest_smallest_integers_goal_check.v": "e09eded287c6f0c861da7884ad9dad79c86db456a57075b3280f2eb8765e65d4",
+        "input/humaneval/p136_largest_smallest_integers.c": "8377619805a4edb8344592c25c1d2e28d7deea6f374f37c7c8f962a637cdaeb1",
+        "input/humaneval/p136_largest_smallest_integers.v": "db587eb0896e5fae9d87ba4ec8499f72a739c4964391342391134502974a61f9"
+      }
+    },
+    {
+      "name": "p138_is_equal_to_sum_even",
+      "source_cohort": "main",
+      "full_replay": "Success",
+      "sha256": {
+        "ground_truth/p138_is_equal_to_sum_even/p138_is_equal_to_sum_even_proof_manual.v": "080cd9932d0475d91951b8444be1a3b14e4330d6be18ade5c028a93f762693c0",
+        "ground_truth/p138_is_equal_to_sum_even/p138_is_equal_to_sum_even_goal.v": "f2bab12e4421b452b6d3fe2813dfd582134ddef9a1dc5be4b3ae2cd3d619927d",
+        "ground_truth/p138_is_equal_to_sum_even/p138_is_equal_to_sum_even.c": "40ad6ac204af4ef5f287948537b7fc7b48ef3604afbc66dbfad9e3f3d43ef136",
+        "ground_truth/p138_is_equal_to_sum_even/p138_is_equal_to_sum_even_proof_auto.v": "7362b5b75966ec4c54db836d53fbdae4edb05c0fc97ab97b7d0a2229dc31c81b",
+        "ground_truth/p138_is_equal_to_sum_even/p138_is_equal_to_sum_even_goal_check.v": "227b0a4967fdea13ec87b935123a8e42937c813ef102c892ca8942bc1d17db90",
+        "ground_truth/p138_is_equal_to_sum_even/p138_is_equal_to_sum_even.v": "9adbc72bc57a404a3a5b6102e4619d95cb4e16b957786c13fd5bbb1d23c178bb",
+        "input/humaneval/p138_is_equal_to_sum_even.c": "40ad6ac204af4ef5f287948537b7fc7b48ef3604afbc66dbfad9e3f3d43ef136",
+        "input/humaneval/p138_is_equal_to_sum_even.v": "9adbc72bc57a404a3a5b6102e4619d95cb4e16b957786c13fd5bbb1d23c178bb"
+      }
+    },
+    {
+      "name": "p139_special_factorial",
+      "source_cohort": "main",
+      "full_replay": "Success",
+      "sha256": {
+        "ground_truth/p139_special_factorial/p139_special_factorial_goal.v": "d00df8d077117a2cde0d24d67112dd42bcaca1b6cffa0f8096e84b80c8ae1368",
+        "ground_truth/p139_special_factorial/gt_qcp210_compat.v": "46d643931641399483dd67428998424ff7467d7d6854f708577b57a716862992",
+        "ground_truth/p139_special_factorial/p139_special_factorial_proof_auto.v": "c9e1b87c807164dfa692459642c98527da23add736c953a53f272aaee0233435",
+        "ground_truth/p139_special_factorial/p139_special_factorial_goal_check.v": "ddae4bdb3495973f9296b723b30e28b029ffdd82e49c4c3c9710f139a157dad3",
+        "ground_truth/p139_special_factorial/p139_special_factorial.c": "26063710b52ed809c48dac79d252e611253c848cb85b7e004b8dc19bf01b81d3",
+        "ground_truth/p139_special_factorial/p139_special_factorial_proof_manual.v": "502cbb6df2d0b0d34f021d51af1320e13b36ab6b46bdb8e2d2965341dde32a0e",
+        "ground_truth/p139_special_factorial/p139_special_factorial.v": "505a78c5b78f464ce3c4f5c729d9b1256e360ec3d782c1f7abd205a08134ad53",
+        "input/humaneval/p139_special_factorial.c": "a477b90169fdc29eb638d757dbe4a33025f29a98a3b5305b9c7d5abaec70cba4",
+        "input/humaneval/p139_special_factorial.v": "505a78c5b78f464ce3c4f5c729d9b1256e360ec3d782c1f7abd205a08134ad53"
+      }
+    },
+    {
+      "name": "p140_fix_spaces",
+      "source_cohort": "main",
+      "full_replay": "Success",
+      "sha256": {
+        "ground_truth/p140_fix_spaces/p140_fix_spaces_goal.v": "f510599d4d29d458d7af077a060a16d661b7af0a9248afb1675fd459c9ba61c7",
+        "ground_truth/p140_fix_spaces/p140_fix_spaces_goal_check.v": "065d4804da2bf008c4cd738fbf98137b226bee22a78e0f940806211684dabc4a",
+        "ground_truth/p140_fix_spaces/p140_fix_spaces.c": "aea789c715e24a1f9382bb41205292349d151cb2f9d845fd59166525c60b245f",
+        "ground_truth/p140_fix_spaces/gt_qcp210_compat.v": "c3bcf8e6e0a7ff9eac39c970e8d55ac03aafb6a8971302749fcbc2ae87f4e0dc",
+        "ground_truth/p140_fix_spaces/p140_fix_spaces_proof_manual.v": "fb494ad7c1360355f2c1f18d45f5b15cc02b87e84c0a1321e1a600e819dde4fe",
+        "ground_truth/p140_fix_spaces/p140_fix_spaces.v": "dae2413c99a716a6cdea68e3ce2fba4480c5b4746e3ae8568566af6f75ade49f",
+        "ground_truth/p140_fix_spaces/p140_fix_spaces_proof_auto.v": "a5a691ae68ba441f5ce02663a81547f6c0b59e77431a9641767285b6caf4ccc0",
+        "input/humaneval/p140_fix_spaces.c": "7c6ab924e09eac8a17b62c5d59868590efdbe2cd280f634ffe3bbeae06f9ff80",
+        "input/humaneval/p140_fix_spaces.v": "dae2413c99a716a6cdea68e3ce2fba4480c5b4746e3ae8568566af6f75ade49f"
+      }
+    },
+    {
+      "name": "p141_file_name_check",
+      "source_cohort": "main",
+      "full_replay": "Success",
+      "sha256": {
+        "ground_truth/p141_file_name_check/p141_file_name_check.v": "7f2c5499e10912f39023fe572e12e0a15d6b3a544b88d2c976b7a902bdcad966",
+        "ground_truth/p141_file_name_check/p141_file_name_check.c": "21bce988ab6fb6038e2aebdcfce10db53d65857fa543cb8e8030bb88d859cc07",
+        "ground_truth/p141_file_name_check/gt_qcp210_compat.v": "46d643931641399483dd67428998424ff7467d7d6854f708577b57a716862992",
+        "ground_truth/p141_file_name_check/p141_file_name_check_proof_manual.v": "253314b4cf724b52057cd276df0296f5d65b6305ad699f35babc71e3d10979ef",
+        "ground_truth/p141_file_name_check/p141_file_name_check_goal_check.v": "85976c554f507569ed1cf3138b926f3c4e6345a97ed6b60500734b1d5e151a0e",
+        "ground_truth/p141_file_name_check/p141_file_name_check_goal.v": "c124da650814e20f9f842fc642af63fb07b2780b09f3704d516acf493cf8a954",
+        "ground_truth/p141_file_name_check/p141_file_name_check_proof_auto.v": "54f4441f8e5781ead664d028b1898edb16477b323eafd759987fd69107177bf7",
+        "input/humaneval/p141_file_name_check.c": "e6b62a3b7154ffd2563dc4fad954181b896a0b9e930edd18602231df06f37ea7",
+        "input/humaneval/p141_file_name_check.v": "7f2c5499e10912f39023fe572e12e0a15d6b3a544b88d2c976b7a902bdcad966"
+      }
+    },
+    {
+      "name": "p142_sum_squares",
+      "source_cohort": "main",
+      "full_replay": "Success",
+      "sha256": {
+        "ground_truth/p142_sum_squares/p142_sum_squares_proof_manual.v": "acb9db5140193d868ae30a127b31ff3713acb62febf9a56c65c60e7701daa8f5",
+        "ground_truth/p142_sum_squares/gt_qcp210_compat.v": "c3bcf8e6e0a7ff9eac39c970e8d55ac03aafb6a8971302749fcbc2ae87f4e0dc",
+        "ground_truth/p142_sum_squares/p142_sum_squares_goal_check.v": "8ae22b5d2c813827a2d328873fc8c8ecec3c9d1253697c2a3d2e56f538420b27",
+        "ground_truth/p142_sum_squares/p142_sum_squares.c": "c9f3a6afbe49c1d4c3e93ca8f296ebe79c6254f716d11550a247db16e7f74a69",
+        "ground_truth/p142_sum_squares/p142_sum_squares_goal.v": "f7b4764b193dfc1a4eb9ac21fc574b32f16622986a6a8e9e89affcef4e6ea5fa",
+        "ground_truth/p142_sum_squares/p142_sum_squares.v": "57355b89b2b2c0f6e5a25e3eede830828775bc0acee42ebac771f122491bbd02",
+        "ground_truth/p142_sum_squares/p142_sum_squares_proof_auto.v": "4f4055e97de54f59b3c02ee7eb03b45c3a847170ae989d406b17fa57c5548263",
+        "input/humaneval/p142_sum_squares.c": "8c765481ffcbbd1905c7d639579a77f1a2834e58c85c99a8ae56a9f132ec382e",
+        "input/humaneval/p142_sum_squares.v": "57355b89b2b2c0f6e5a25e3eede830828775bc0acee42ebac771f122491bbd02"
+      }
+    },
+    {
+      "name": "p143_words_in_sentence",
+      "source_cohort": "main",
+      "full_replay": "Success",
+      "sha256": {
+        "ground_truth/p143_words_in_sentence/p143_words_in_sentence_goal.v": "10210e94c78bcc7c997a8b97f8c022e55d7a70c66f369f90a76229d51d542b63",
+        "ground_truth/p143_words_in_sentence/p143_words_in_sentence_proof_manual.v": "6ebb0f21920f380758887d8d68ef45daba8ceb4250336ad66beb9d32b9a0b5f8",
+        "ground_truth/p143_words_in_sentence/gt_qcp210_compat.v": "46d643931641399483dd67428998424ff7467d7d6854f708577b57a716862992",
+        "ground_truth/p143_words_in_sentence/p143_words_in_sentence_proof_auto.v": "72a3f445255661680982a8b68a57b7d737eb7e157461c0b61cde8557dab5399d",
+        "ground_truth/p143_words_in_sentence/p143_words_in_sentence.v": "472f9b59c522e7b0e5f2c3235693e20bb47a1bd41bf6e4a3fff130e0bfa00adf",
+        "ground_truth/p143_words_in_sentence/p143_words_in_sentence_goal_check.v": "dc6e0b87db4971de213cf42c240f5c0666ec58fcb64d2f00aa83b7aed0ead220",
+        "ground_truth/p143_words_in_sentence/p143_words_in_sentence.c": "81772a26bc4076aaed341b506da9fc552bc62c342072c0e300442b6858c18924",
+        "input/humaneval/p143_words_in_sentence.c": "e5cfc5b7a372ae6bff90d433a1838f30e13c9ead28430edede5859e4c34ca955",
+        "input/humaneval/p143_words_in_sentence.v": "472f9b59c522e7b0e5f2c3235693e20bb47a1bd41bf6e4a3fff130e0bfa00adf"
+      }
+    },
+    {
+      "name": "p144_simplify",
+      "source_cohort": "main",
+      "full_replay": "Success",
+      "sha256": {
+        "ground_truth/p144_simplify/p144_simplify_proof_auto.v": "4d5c4dacd41a2fe702c5b8f3e840d6b8f26d412d02861772692fe5edd1341f30",
+        "ground_truth/p144_simplify/p144_simplify_goal_check.v": "84b092b96a98020dbd39f2b0129036d5ce0b07035b6e6fa8c290b6f44e2cabde",
+        "ground_truth/p144_simplify/gt_qcp210_compat.v": "46d643931641399483dd67428998424ff7467d7d6854f708577b57a716862992",
+        "ground_truth/p144_simplify/p144_simplify_goal.v": "f503e33a1b06e8ffd4f2c434af21c1cf4f448c6264d9f50576ca1d1e80e312be",
+        "ground_truth/p144_simplify/p144_simplify.v": "b785312d63d4f5687679e3b2862d69eaefa691831c603f5e9744be7836e300b3",
+        "ground_truth/p144_simplify/p144_simplify.c": "512cc9df536dff0bedfb89ef5be2fb25fb71ba38ab67566aa8af35da9d552b5c",
+        "ground_truth/p144_simplify/p144_simplify_proof_manual.v": "0a81bae62d92cbc794d99fd27ccfd37bf966c0dcdc7cc09bcaadccc8a1d464b6",
+        "input/humaneval/p144_simplify.c": "f33505cef76dbfb48b8567a2849c1f6df48978eb731ee4ef7bfdb66a4c5a182d",
+        "input/humaneval/p144_simplify.v": "b785312d63d4f5687679e3b2862d69eaefa691831c603f5e9744be7836e300b3"
+      }
+    },
+    {
+      "name": "p145_order_by_points",
+      "source_cohort": "main",
+      "full_replay": "Success",
+      "sha256": {
+        "ground_truth/p145_order_by_points/p145_order_by_points.v": "495dd298e47178098944343dbb832d30150098a63e9c02a765d0f6c461095989",
+        "ground_truth/p145_order_by_points/gt_qcp210_compat.v": "c3bcf8e6e0a7ff9eac39c970e8d55ac03aafb6a8971302749fcbc2ae87f4e0dc",
+        "ground_truth/p145_order_by_points/p145_order_by_points.c": "1e1390398c553962e9dfdfeeafb372635625999a808479075090aae5d3d8db00",
+        "ground_truth/p145_order_by_points/p145_order_by_points_proof_manual.v": "06158393ad864164767eebeb0378648a6e749e35d7c724889ca36de80b825991",
+        "ground_truth/p145_order_by_points/p145_order_by_points_goal.v": "c575bf155f6292c36faeb6aaa3b2d72b15bac27f8ecdfd0084a675c3455510e6",
+        "ground_truth/p145_order_by_points/p145_order_by_points_goal_check.v": "cfde63995289cb3fe7bcc09fcde09a5cc6049757617aa9c080cc22071c84fa5c",
+        "ground_truth/p145_order_by_points/p145_order_by_points_proof_auto.v": "d20c0577e8af77f9eb6a977dbd1f57466742283996c10bc7689a55e6ee07c134",
+        "input/humaneval/p145_order_by_points.c": "b007efd01eb13d5410b65133e891d0fd46aaa0283f3fa852ceca87f8d6340f16",
+        "input/humaneval/p145_order_by_points.v": "495dd298e47178098944343dbb832d30150098a63e9c02a765d0f6c461095989"
+      }
+    },
+    {
+      "name": "p146_specialFilter",
+      "source_cohort": "main",
+      "full_replay": "Success",
+      "sha256": {
+        "ground_truth/p146_specialFilter/p146_specialFilter_proof_manual.v": "f4a14233a0ec970022d61ba1546f412b32eea5a21acd79444447bd5ac40d3d4e",
+        "ground_truth/p146_specialFilter/gt_qcp210_compat.v": "c3bcf8e6e0a7ff9eac39c970e8d55ac03aafb6a8971302749fcbc2ae87f4e0dc",
+        "ground_truth/p146_specialFilter/p146_specialFilter.c": "02fee11ff78b387f4a4a5c2c80826b5f8d2b691a711398e5304e18e208a5acd3",
+        "ground_truth/p146_specialFilter/p146_specialFilter_goal_check.v": "d521b3ec22fcc00660e17bfcd40212158cdf0dc515aeed6cf1912e2a818d692f",
+        "ground_truth/p146_specialFilter/p146_specialFilter_proof_auto.v": "ef0448d3d319e8e8ac11f1d191a00d8072dd73001916391323befa5007b4c140",
+        "ground_truth/p146_specialFilter/p146_specialFilter.v": "37109b9f1077ad19b77df51a8a0bbb1a65544a3e5b628961b5f9c70a7d0bab5b",
+        "ground_truth/p146_specialFilter/p146_specialFilter_goal.v": "0ab3caff33ea39f1d784152d8d929380a5b5a93e50789271ef8725c42b8f51d0",
+        "input/humaneval/p146_specialFilter.c": "ea7cab69712dca9afc246f4d1c309e95581f6ec49512d3a992fc505242fab20d",
+        "input/humaneval/p146_specialFilter.v": "37109b9f1077ad19b77df51a8a0bbb1a65544a3e5b628961b5f9c70a7d0bab5b"
+      }
+    },
+    {
+      "name": "p150_x_or_y",
+      "source_cohort": "main",
+      "full_replay": "Success",
+      "sha256": {
+        "ground_truth/p150_x_or_y/p150_x_or_y_proof_manual.v": "36f6d759bb12ef1e0d3bb7a962cfebe3973e028a9b1a2a9b5801d3bdec332a43",
+        "ground_truth/p150_x_or_y/p150_x_or_y_goal_check.v": "67d2b27ca488be72730347465b9fd0e7bbf64bf987ab68c850728ec813d17dea",
+        "ground_truth/p150_x_or_y/gt_qcp210_compat.v": "9357526fbfd62dcd3347107d1568c37a85a121651ff7ad21569a4ca17ae5a3fa",
+        "ground_truth/p150_x_or_y/p150_x_or_y.c": "743555f84d64cfb2623862dcc1c42d553a5e6154e32b32fc1e50a5642150c375",
+        "ground_truth/p150_x_or_y/p150_x_or_y_goal.v": "cd75e78bd09396934cda2ab5f83ec6dca643961085b64f8dcd7f2d4526a76236",
+        "ground_truth/p150_x_or_y/p150_x_or_y_proof_auto.v": "10a22f901b09a1ea41847786fc76e1984893972257f14acfadaa3890426bd4c9",
+        "ground_truth/p150_x_or_y/p150_x_or_y.v": "1b5fc921ceae60eaad8388c9fee7551cba78062edd9c3b85db850427ac59bf15",
+        "input/humaneval/p150_x_or_y.c": "4191ff74b094ce7b7a79c230eff2126e33a7e3cfaa7aa6f36ca30a6eef1b3dfc",
+        "input/humaneval/p150_x_or_y.v": "1b5fc921ceae60eaad8388c9fee7551cba78062edd9c3b85db850427ac59bf15"
+      }
+    },
+    {
+      "name": "p152_compare",
+      "source_cohort": "main",
+      "full_replay": "Success",
+      "sha256": {
+        "ground_truth/p152_compare/p152_compare.c": "77a4b6a7dd08e0b11493fb4b54ed8f17777fcd4600667107106d779b84640381",
+        "ground_truth/p152_compare/p152_compare_proof_manual.v": "93f2a46508e9199a18f42948f3c9a5e1f7dfe661897a780b8608119e74549d10",
+        "ground_truth/p152_compare/gt_qcp210_compat.v": "c3bcf8e6e0a7ff9eac39c970e8d55ac03aafb6a8971302749fcbc2ae87f4e0dc",
+        "ground_truth/p152_compare/p152_compare_goal.v": "e96adfd886b8bfd394a55c42e529f4d67f6e8465e9078f6b5298b838b01892ce",
+        "ground_truth/p152_compare/p152_compare_goal_check.v": "a55f117db3f08e045d4309a0aa58e37b38e11475914f02ab542bd8b47e466e60",
+        "ground_truth/p152_compare/p152_compare.v": "c39035c9522d111c7ac4bd6952bc9acc59644c8174270159e5a94817922e8fe5",
+        "ground_truth/p152_compare/p152_compare_proof_auto.v": "ef589d31826bb667a96ab200dbca03ff97a6fc76a5d8781b7d368ba332d60221",
+        "input/humaneval/p152_compare.c": "0c72f2874a68f8bb219055d69b7a85bd195600ea0b08ecfd3f05a5c045f4de75",
+        "input/humaneval/p152_compare.v": "c39035c9522d111c7ac4bd6952bc9acc59644c8174270159e5a94817922e8fe5"
+      }
+    },
+    {
+      "name": "p154_cycpattern_check",
+      "source_cohort": "main",
+      "full_replay": "Success",
+      "sha256": {
+        "ground_truth/p154_cycpattern_check/p154_cycpattern_check_proof_auto.v": "73ff904f734094f6a131eaa7f5f58ec3e8539d96093d9e95cd7063872ede33c5",
+        "ground_truth/p154_cycpattern_check/gt_qcp210_compat.v": "46d643931641399483dd67428998424ff7467d7d6854f708577b57a716862992",
+        "ground_truth/p154_cycpattern_check/p154_cycpattern_check_goal_check.v": "5084b5fdaba9a028e529ee7d834d513e11a6e724b7783e4807e7fe0f4b3497fb",
+        "ground_truth/p154_cycpattern_check/p154_cycpattern_check.c": "aed8fce87c58ee3c4f1566cc14fda273dc0f5ba51d5ed897c1c3be44c898f576",
+        "ground_truth/p154_cycpattern_check/p154_cycpattern_check.v": "1c6ab34a6d7997b027dcece25ec1cc94df0fe8479590ba1ba071a17f7aa88059",
+        "ground_truth/p154_cycpattern_check/p154_cycpattern_check_proof_manual.v": "7b6bfcb712316fe924a1cc5daaac6c48defb23c539403517a76eb267edcf9be5",
+        "ground_truth/p154_cycpattern_check/p154_cycpattern_check_goal.v": "3d3d44a98fdb1416d5a9711d0953251015e9b3bf9181b6a7482feacf530a3d58",
+        "input/humaneval/p154_cycpattern_check.c": "44621514a16d176bdb9bf508b429972651d0644e0bdbb707794681da74141388",
+        "input/humaneval/p154_cycpattern_check.v": "1c6ab34a6d7997b027dcece25ec1cc94df0fe8479590ba1ba071a17f7aa88059"
+      }
+    },
+    {
+      "name": "p155_even_odd_count",
+      "source_cohort": "main",
+      "full_replay": "Success",
+      "sha256": {
+        "ground_truth/p155_even_odd_count/gt_qcp210_compat.v": "c3bcf8e6e0a7ff9eac39c970e8d55ac03aafb6a8971302749fcbc2ae87f4e0dc",
+        "ground_truth/p155_even_odd_count/p155_even_odd_count_goal_check.v": "796bf91b3ed0ba230db07d12cc11d7daad167f7ca23f454c6e9119a2bf294038",
+        "ground_truth/p155_even_odd_count/p155_even_odd_count_proof_manual.v": "41306360730f8a766eb57605edf493fd34355650c76ee6db8098962789a5b0d9",
+        "ground_truth/p155_even_odd_count/p155_even_odd_count.v": "ec3e19a53f2e885a8aa8d0f0e7e1f6b5261b49fe3f650f1aa68074d79f65f2dc",
+        "ground_truth/p155_even_odd_count/p155_even_odd_count_goal.v": "2689dc94be65d65058fc713a7cb6459c3a98b2abf0c90a89848a223478262a6b",
+        "ground_truth/p155_even_odd_count/p155_even_odd_count.c": "498b0d99055b41ced356a91a10b16f5b7966b0ee8b3803387dc571f42cce32bf",
+        "ground_truth/p155_even_odd_count/p155_even_odd_count_proof_auto.v": "0151b31260327167f6196fdf59aab8fef38f6c7d3e37fae052ac69ea7ca85a83",
+        "input/humaneval/p155_even_odd_count.c": "c5df36b983831d5606afccf315260052ffd22a3a264059a39dadd2d4e891b4f8",
+        "input/humaneval/p155_even_odd_count.v": "ec3e19a53f2e885a8aa8d0f0e7e1f6b5261b49fe3f650f1aa68074d79f65f2dc"
+      }
+    },
+    {
+      "name": "p156_int_to_mini_romank",
+      "source_cohort": "main",
+      "full_replay": "Success",
+      "sha256": {
+        "ground_truth/p156_int_to_mini_romank/p156_int_to_mini_romank_proof_manual.v": "d94b0e875d96be2116f925e297771a2f7d62db098ca00f004f65f076d9fb8948",
+        "ground_truth/p156_int_to_mini_romank/p156_int_to_mini_romank.c": "4b7241b86a96b9da7a033963c17c02cf6b791ee4637884d79bba49348ee08272",
+        "ground_truth/p156_int_to_mini_romank/p156_int_to_mini_romank_proof_auto.v": "b04bb502358c1b06dc5b711c4e16bbe331d5ac66b3f3f8a4ba90257e2c5375e6",
+        "ground_truth/p156_int_to_mini_romank/gt_qcp210_compat.v": "c3bcf8e6e0a7ff9eac39c970e8d55ac03aafb6a8971302749fcbc2ae87f4e0dc",
+        "ground_truth/p156_int_to_mini_romank/p156_int_to_mini_romank_goal_check.v": "63820b024145d50781bed529b71f78fc6f1924caab8f42a5849aa321ffa74c38",
+        "ground_truth/p156_int_to_mini_romank/p156_int_to_mini_romank.v": "ac84f52b0dc48be1e93302390953a839305524a51d684796b2dd56ecdd552975",
+        "ground_truth/p156_int_to_mini_romank/p156_int_to_mini_romank_goal.v": "777f2df41ea41b38d69df5833c20652de95e4e3764076873cd95d0e180194d72",
+        "input/humaneval/p156_int_to_mini_romank.c": "a2b456f636c59ee7e1d6092b7c8d8e8ad1ce9df9ed45a1f90e750a64fc30d030",
+        "input/humaneval/p156_int_to_mini_romank.v": "ac84f52b0dc48be1e93302390953a839305524a51d684796b2dd56ecdd552975"
+      }
+    },
+    {
+      "name": "p159_eat",
+      "source_cohort": "main",
+      "full_replay": "Success",
+      "sha256": {
+        "ground_truth/p159_eat/p159_eat_proof_auto.v": "c9eff09f03bd32796999d053bc9f35e067afaa28f0b7eb22f4043e125ae7e7a3",
+        "ground_truth/p159_eat/p159_eat_proof_manual.v": "9ba28e424109e9548b30fba0ec8adfa3b911d04c6354e1f23dd599b3845a3e75",
+        "ground_truth/p159_eat/p159_eat_goal.v": "558ac803cacbfeb2e2bbf2ad54f5dd435d02cc51812a9da257c1fa30741ce995",
+        "ground_truth/p159_eat/p159_eat.v": "66c07dedc49d3bc9f3219bb0feb131617468e75b686f04aa5c2910e278d89c7a",
+        "ground_truth/p159_eat/p159_eat.c": "081a88bb54c7ac5b896580364c53ddcb23ae60d1331fc0ff0e2bdf16ba3842bb",
+        "ground_truth/p159_eat/p159_eat_goal_check.v": "d4b504bb7d113ba1f30530143e546f235fb485b92967f622cb32517dc02d3a5e",
+        "input/humaneval/p159_eat.c": "081a88bb54c7ac5b896580364c53ddcb23ae60d1331fc0ff0e2bdf16ba3842bb",
+        "input/humaneval/p159_eat.v": "66c07dedc49d3bc9f3219bb0feb131617468e75b686f04aa5c2910e278d89c7a"
+      }
+    },
+    {
+      "name": "p161_solve",
+      "source_cohort": "main",
+      "full_replay": "Success",
+      "sha256": {
+        "ground_truth/p161_solve/gt_qcp210_compat.v": "c3bcf8e6e0a7ff9eac39c970e8d55ac03aafb6a8971302749fcbc2ae87f4e0dc",
+        "ground_truth/p161_solve/p161_solve.c": "6c5c275d03c86a26c61604c4085534cb21ef5de49a224e63f930d01003e9a2ab",
+        "ground_truth/p161_solve/p161_solve.v": "ef605af3bfd5dca7d800a4d7aa2ea8e81b203bf337271aa7cb6dcb9d8dc02367",
+        "ground_truth/p161_solve/p161_solve_goal_check.v": "0d4652aef98729014367ed6a5d2a6b8bf29f43db85f22593b7e889831413507d",
+        "ground_truth/p161_solve/p161_solve_goal.v": "26e79ca4519c9cf4f8f9ce26d047bef57e6db23a5900fbe80da65c1ebd2b42d5",
+        "ground_truth/p161_solve/p161_solve_proof_auto.v": "2b4e3c545048188504707d292c483186aab23648632e2171631efe375ba0584b",
+        "ground_truth/p161_solve/p161_solve_proof_manual.v": "aa9c0ba45b42461203e437f4082f30959a0a446c2f3618f6b5b575700047a036",
+        "input/humaneval/p161_solve.c": "d28a828290e0bed4d8364b2bdaa3758ec68088bd7f45557ee62d4dc3aa51e208",
+        "input/humaneval/p161_solve.v": "ef605af3bfd5dca7d800a4d7aa2ea8e81b203bf337271aa7cb6dcb9d8dc02367"
+      }
+    },
+    {
+      "name": "p163_generate_integers",
+      "source_cohort": "main",
+      "full_replay": "Success",
+      "sha256": {
+        "ground_truth/p163_generate_integers/gt_qcp210_compat.v": "c3bcf8e6e0a7ff9eac39c970e8d55ac03aafb6a8971302749fcbc2ae87f4e0dc",
+        "ground_truth/p163_generate_integers/p163_generate_integers_proof_auto.v": "2e5b2877f22e8f13c1274278e77a397962e69075c0b23cf9efc7d76fe8f18a51",
+        "ground_truth/p163_generate_integers/p163_generate_integers.c": "b6da9fc5ebfeeaf5c29be5a6f36f6fd59d1bbc7fd42910240e86fd039aee6290",
+        "ground_truth/p163_generate_integers/p163_generate_integers_goal_check.v": "88ba426e162dd19396fec68ccbd3f63af350ade24b1a3fa6543b5914445b9d1b",
+        "ground_truth/p163_generate_integers/p163_generate_integers_goal.v": "9bdeeeb43bc3f0c8fe194f8fed04fc1ad08d1e5f9ae1bbb24043dfd61ddaa720",
+        "ground_truth/p163_generate_integers/p163_generate_integers_proof_manual.v": "7740e4b5dfcb27a0bda863767f4a0adc57b331569d1f32615f6db7f70c21fe7d",
+        "ground_truth/p163_generate_integers/p163_generate_integers.v": "cafda8e5dbdefebdaf8ef44b7511e520bfa6c23019e655608248bcd0f4c70ec8",
+        "input/humaneval/p163_generate_integers.c": "c7cf1d1b0fe8b5a20d8e0822931cd4e863eee3168c227af406c5cabaeda7959f",
+        "input/humaneval/p163_generate_integers.v": "cafda8e5dbdefebdaf8ef44b7511e520bfa6c23019e655608248bcd0f4c70ec8"
+      }
+    },
+    {
+      "name": "p001_separate_paren_groups",
+      "source_cohort": "2.0.3",
+      "full_replay": "Success",
+      "sha256": {
+        "ground_truth/p001_separate_paren_groups/p001_separate_paren_groups_goal.v": "206ab8ed4c8d81a4ae18ec02ba1554874f619bd7788059eed0fc0d1d3b4134dc",
+        "ground_truth/p001_separate_paren_groups/p001_separate_paren_groups.v": "f1dad3c2bbd6969f40faf94013cc291dfede9e452b810900653a598554b27342",
+        "ground_truth/p001_separate_paren_groups/p001_separate_paren_groups.c": "16dc7c3a7484905b11beaa275566ffc68f0a914b34d338fed996141fe2e21ca1",
+        "ground_truth/p001_separate_paren_groups/p001_separate_paren_groups_proof_auto.v": "0e50811ac528c621fdf4aea5c8be1f3b2d8d96749e24c03a1d7d9b1d12473f03",
+        "ground_truth/p001_separate_paren_groups/gt_qcp210_heap_compat.v": "c46f18d07d4ab5e1d01a815703d83888105de3262a429eeddf3e639bdfc3294b",
+        "ground_truth/p001_separate_paren_groups/gt_qcp210_compat.v": "c3bcf8e6e0a7ff9eac39c970e8d55ac03aafb6a8971302749fcbc2ae87f4e0dc",
+        "ground_truth/p001_separate_paren_groups/p001_separate_paren_groups_goal_check.v": "6f13f0618c3b3a3b11ecf6f08de2ff7d93defa633fbcf0d588fda9b02abfb360",
+        "ground_truth/p001_separate_paren_groups/p001_separate_paren_groups_proof_manual.v": "709d7ae0730b2d1d09395edf1256eb94e52e8f6f1b10de370fbc1810f8bc23ba",
+        "input/humaneval/p001_separate_paren_groups.c": "5a6e3adbac49ab8d2b14ca992a954fa78d8df121ab2347ebdadbb274ba295ec6",
+        "input/humaneval/p001_separate_paren_groups.v": "f1dad3c2bbd6969f40faf94013cc291dfede9e452b810900653a598554b27342"
+      }
+    },
+    {
+      "name": "p007_filter_by_substring",
+      "source_cohort": "2.0.3",
+      "full_replay": "Success",
+      "sha256": {
+        "ground_truth/p007_filter_by_substring/p007_filter_by_substring_goal_check.v": "16589290db14dfd820ccf34e9b7673a4d744e788c221ccd0bb212855383dce5e",
+        "ground_truth/p007_filter_by_substring/gt_qcp210_compat.v": "c3bcf8e6e0a7ff9eac39c970e8d55ac03aafb6a8971302749fcbc2ae87f4e0dc",
+        "ground_truth/p007_filter_by_substring/p007_filter_by_substring_proof_auto.v": "7d177878efd7feceb0a79df12f72a64e0577b8b3f05090dd466ab69622ad9d07",
+        "ground_truth/p007_filter_by_substring/p007_filter_by_substring_proof_manual.v": "755324dfd48c399e44bada63c2c804d6f580963a00a31bbd0b63d0bc442aa3bb",
+        "ground_truth/p007_filter_by_substring/p007_filter_by_substring.c": "6add8edba8b9c9a97e3460bbdfbe714314b69ead3e823b55069e530db0ac4a54",
+        "ground_truth/p007_filter_by_substring/p007_filter_by_substring_goal.v": "034c3ad6d4062a93a2a86208ce12fe42aab9ac5f84b3f6559520822c96dfd7ce",
+        "ground_truth/p007_filter_by_substring/p007_filter_by_substring.v": "e6e20697656ad801015ba5e86ef255903536d007032f984541e7ebb4e225fca3",
+        "input/humaneval/p007_filter_by_substring.c": "95155e69c1e22133d4f5c20d291109e0d465ca8d9ccff6154223a1aad95b18a1",
+        "input/humaneval/p007_filter_by_substring.v": "e6e20697656ad801015ba5e86ef255903536d007032f984541e7ebb4e225fca3"
+      }
+    },
+    {
+      "name": "p012_longest",
+      "source_cohort": "2.0.3",
+      "full_replay": "Success",
+      "sha256": {
+        "ground_truth/p012_longest/p012_longest_proof_manual.v": "95a7e199bc057155473474276e19a1fcc1d62eaed857e5914f42b106d60d02ef",
+        "ground_truth/p012_longest/gt_qcp210_heap_compat.v": "c4bc38a5435faaebed93862710b3d5714a4eb94d1912077abb9ac0664e471261",
+        "ground_truth/p012_longest/gt_qcp210_compat.v": "c3bcf8e6e0a7ff9eac39c970e8d55ac03aafb6a8971302749fcbc2ae87f4e0dc",
+        "ground_truth/p012_longest/p012_longest.c": "e764b38128b9991cec4705a4faca1d4588adb817434ef4815771d2defabda126",
+        "ground_truth/p012_longest/p012_longest_goal.v": "6eff41b38bcf55f80f3f778f260115198d96465d041aeb43718295947a87b9a1",
+        "ground_truth/p012_longest/p012_longest_goal_check.v": "a544d9b26ddd2666faf1cbf1272fe43cb9275be5d084e8d3f066099b7cbc0158",
+        "ground_truth/p012_longest/p012_longest_proof_auto.v": "d409bee980bd637c72d6efa6dc185116f203910d10560604f432691a9855080a",
+        "ground_truth/p012_longest/p012_longest.v": "9a9549097614063f5d6229246b05f6071d487443c0c6686cf83c69b4fdbfb20e",
+        "input/humaneval/p012_longest.c": "39ccc0afbaa43fd3e6639094bf930ea3d6872aa2832d1323ce47df35dd2fcfdc",
+        "input/humaneval/p012_longest.v": "9a9549097614063f5d6229246b05f6071d487443c0c6686cf83c69b4fdbfb20e"
+      }
+    },
+    {
+      "name": "p013_greatest_common_divisor",
+      "source_cohort": "2.0.3",
+      "full_replay": "Success",
+      "sha256": {
+        "ground_truth/p013_greatest_common_divisor/p013_greatest_common_divisor_proof_manual.v": "06a888927db381e681e7372ae4e2704e647d5bbb41bc21738b3d012e6da70787",
+        "ground_truth/p013_greatest_common_divisor/p013_greatest_common_divisor_proof_auto.v": "ce17732af6b91146ac0469a30739b6eb6a88acb406a34c6836adeb9346b91e88",
+        "ground_truth/p013_greatest_common_divisor/p013_greatest_common_divisor_goal.v": "af5bcd6c0aad8c74525f67c3e2b3df65d9cdcb6b0eb225658a81824157f82998",
+        "ground_truth/p013_greatest_common_divisor/p013_greatest_common_divisor_goal_check.v": "8d472a81d70023eb80ad4f9bfefc49e0a695408f0cf59a777b7ec5d4d026254c",
+        "ground_truth/p013_greatest_common_divisor/p013_greatest_common_divisor.v": "fce39a5c6b4fed3ac70789e668c42ea6aa6e1cd49f35caaeaab01efa343a6843",
+        "ground_truth/p013_greatest_common_divisor/p013_greatest_common_divisor.c": "0278e8d02424b754e67d429d87a753299e74a78f89da9e77de40ef97011524c7",
+        "input/humaneval/p013_greatest_common_divisor.c": "4681b8dd7e96c4583cd67c79ec543b14c7e238de411e62be500445335246d358",
+        "input/humaneval/p013_greatest_common_divisor.v": "fce39a5c6b4fed3ac70789e668c42ea6aa6e1cd49f35caaeaab01efa343a6843"
+      }
+    },
+    {
+      "name": "p014_all_prefixes",
+      "source_cohort": "2.0.3",
+      "full_replay": "Success",
+      "sha256": {
+        "ground_truth/p014_all_prefixes/p014_all_prefixes_goal_check.v": "17ef0cb20b1625ba47a7ca61d725097f19fa14bd6b3a4ce329d1578172b2d389",
+        "ground_truth/p014_all_prefixes/p014_all_prefixes_goal.v": "08fa68e8029e41d286011b4131fda8bbe2ffe1ebe1a85c68e956b656a4974802",
+        "ground_truth/p014_all_prefixes/p014_all_prefixes.c": "a0744b2bc692d038bb28aadae499258c75334a31ecbf2b138dc4cc8ca52d5162",
+        "ground_truth/p014_all_prefixes/p014_all_prefixes_proof_auto.v": "3d71d7468cbfb6338ec3b9c18f9c1f6b44082109fbaf8404d1beb06f50b09ead",
+        "ground_truth/p014_all_prefixes/p014_all_prefixes.v": "f0dc9dceca26d7bfaf390ccee98dea0bc0d25c53d282c830a8c06430682fd8f1",
+        "ground_truth/p014_all_prefixes/p014_all_prefixes_proof_manual.v": "03bb2863bf34be7c90c4eff9355267ff5119dc725bf499e466322793c6f5b2ab",
+        "input/humaneval/p014_all_prefixes.c": "a6aacbd823b42ac2d6c0daee048b6ffa65ebf754bc31c56b219510ee21f0d6ae",
+        "input/humaneval/p014_all_prefixes.v": "f0dc9dceca26d7bfaf390ccee98dea0bc0d25c53d282c830a8c06430682fd8f1"
+      }
+    },
+    {
+      "name": "p024_largest_divisor",
+      "source_cohort": "2.0.3",
+      "full_replay": "Success",
+      "sha256": {
+        "ground_truth/p024_largest_divisor/p024_largest_divisor_proof_auto.v": "bb9ced8aeccd4df7d5d6b7246cf75b46c4cb4d6d5da3adb285104343a2385846",
+        "ground_truth/p024_largest_divisor/p024_largest_divisor.v": "678ba79931ca4b704f08e246830c83377b38fcf2fe7c428caeede5bcf3ef4d45",
+        "ground_truth/p024_largest_divisor/gt_qcp210_compat.v": "c3bcf8e6e0a7ff9eac39c970e8d55ac03aafb6a8971302749fcbc2ae87f4e0dc",
+        "ground_truth/p024_largest_divisor/p024_largest_divisor_goal_check.v": "031d5b3f684f3067996e9a3877ddd0bc4bca80de72b1eff0500b3c5e14dbe850",
+        "ground_truth/p024_largest_divisor/p024_largest_divisor_proof_manual.v": "539f2ee00cbe13f48dc4aaccb908bdf7547460b5ce833cac36a70ebe5af72cd7",
+        "ground_truth/p024_largest_divisor/p024_largest_divisor.c": "533e667d8c74bd200f9b5e92afa388d557b41b7bd94826bddc5719559d0f9608",
+        "ground_truth/p024_largest_divisor/p024_largest_divisor_goal.v": "8661fbf218baf4e6f99d2b80b741d36ee76f6557dbcb8c8247f4ad937eb42876",
+        "input/humaneval/p024_largest_divisor.c": "db9f00274f3d860c849ef3348e2335b445a60578622175252ce27668303bc703",
+        "input/humaneval/p024_largest_divisor.v": "678ba79931ca4b704f08e246830c83377b38fcf2fe7c428caeede5bcf3ef4d45"
+      }
+    },
+    {
+      "name": "p028_concatenate",
+      "source_cohort": "2.0.3",
+      "full_replay": "Success",
+      "sha256": {
+        "ground_truth/p028_concatenate/gt_qcp210_heap_compat.v": "c46f18d07d4ab5e1d01a815703d83888105de3262a429eeddf3e639bdfc3294b",
+        "ground_truth/p028_concatenate/p028_concatenate_goal_check.v": "47b295d3273b51b25a4b4ef70b58bca8b697eda229f2ef4584c98d7c9b96401d",
+        "ground_truth/p028_concatenate/gt_qcp210_compat.v": "c3bcf8e6e0a7ff9eac39c970e8d55ac03aafb6a8971302749fcbc2ae87f4e0dc",
+        "ground_truth/p028_concatenate/p028_concatenate.v": "740c0ac60248ed065f20e0500988494d9b10c132e2e986092c08a9ab765e1654",
+        "ground_truth/p028_concatenate/p028_concatenate.c": "9984dfcc01cf49a0518399c8453e414a4756f94d752a8c04f8bf492208557d4d",
+        "ground_truth/p028_concatenate/p028_concatenate_goal.v": "3525829ba684dffb4621bc17ab9bc4b8253757bd1c94a419c2ba64f066694ac0",
+        "ground_truth/p028_concatenate/p028_concatenate_proof_manual.v": "cb7864a6324b91858449430e1e145e4cd78ec39fafa24e1e362fca516f108bf4",
+        "ground_truth/p028_concatenate/p028_concatenate_proof_auto.v": "ce8af4b8b6905e356d73b605b84bbed8ec11350670de003a013102a9d8020738",
+        "input/humaneval/p028_concatenate.c": "0cbc5df8e8522f7365f8562d5f7ce4f5b337a61b91aadb80711880661fa489e3",
+        "input/humaneval/p028_concatenate.v": "740c0ac60248ed065f20e0500988494d9b10c132e2e986092c08a9ab765e1654"
+      }
+    },
+    {
+      "name": "p029_filter_by_prefix",
+      "source_cohort": "2.0.3",
+      "full_replay": "Success",
+      "sha256": {
+        "ground_truth/p029_filter_by_prefix/p029_filter_by_prefix_proof_manual.v": "3f3977424d71b201af67f124fd3d6fc7e2bc2dc8fdd64e6f409a59ebbf9aa4de",
+        "ground_truth/p029_filter_by_prefix/gt_qcp210_compat.v": "c3bcf8e6e0a7ff9eac39c970e8d55ac03aafb6a8971302749fcbc2ae87f4e0dc",
+        "ground_truth/p029_filter_by_prefix/p029_filter_by_prefix_goal_check.v": "1ddf30dd1ce31b25defa720922123fdcccee350777cc103d0de2574e1864bd13",
+        "ground_truth/p029_filter_by_prefix/p029_filter_by_prefix.c": "1f9180e0956028c6c4d7034fa1fafef3564de29252fa45d075bf99cfc71124ca",
+        "ground_truth/p029_filter_by_prefix/p029_filter_by_prefix_goal.v": "e703c75d6e5428b515fd0d016088c54bb0e4a895e3025fb5b06f44a6d74681ae",
+        "ground_truth/p029_filter_by_prefix/p029_filter_by_prefix_proof_auto.v": "fbb774b64f71fe742ff6b6ecd325b7cea86e57bfe7ad001e05d8a4709431be30",
+        "ground_truth/p029_filter_by_prefix/p029_filter_by_prefix.v": "aeb7e6c3da9470383474e6a55fe2a42be62c899a0ad8d559d561f713db386ea7",
+        "input/humaneval/p029_filter_by_prefix.c": "c753fcf90f5929331ca244fb17d58a229d0ef0ee63aecd192381af14345bfc66",
+        "input/humaneval/p029_filter_by_prefix.v": "aeb7e6c3da9470383474e6a55fe2a42be62c899a0ad8d559d561f713db386ea7"
+      }
+    },
+    {
+      "name": "p031_is_prime",
+      "source_cohort": "2.0.3",
+      "full_replay": "Success",
+      "sha256": {
+        "ground_truth/p031_is_prime/p031_is_prime_proof_manual.v": "be65cd781cd775a23bbe5597b8aa59ddafdb7daf30bd6b1bb8f03abbecc83756",
+        "ground_truth/p031_is_prime/p031_is_prime_goal.v": "85b266a8c1d81300daeec44dee9ee2f66f0fe9a6f576350e0db0f962021027f3",
+        "ground_truth/p031_is_prime/gt_qcp210_compat.v": "c3bcf8e6e0a7ff9eac39c970e8d55ac03aafb6a8971302749fcbc2ae87f4e0dc",
+        "ground_truth/p031_is_prime/p031_is_prime.v": "281148bd50b04a7d6c1e3dd1852adaa86ec4b1bd60e742d2418dad8f5b23cfbc",
+        "ground_truth/p031_is_prime/p031_is_prime_goal_check.v": "607db4e036b53def9e1dc146a897e694bb9817e79e23c6003ca7306cbe599932",
+        "ground_truth/p031_is_prime/p031_is_prime.c": "22552d1f4f74549848a16a7108cd6b73a3fa2706d5bb83510b70aa3d290dfc58",
+        "ground_truth/p031_is_prime/p031_is_prime_proof_auto.v": "32f0af0373e8c7a3eac2bea1bd99cc0021025271180023e8acd17188036d3bca",
+        "input/humaneval/p031_is_prime.c": "c9ef98a0ed0e8b74ea77e824b4b4fd83393e43c1a469cdd0377ff31f48df6133",
+        "input/humaneval/p031_is_prime.v": "281148bd50b04a7d6c1e3dd1852adaa86ec4b1bd60e742d2418dad8f5b23cfbc"
+      }
+    },
+    {
+      "name": "p036_fizz_buzz",
+      "source_cohort": "2.0.3",
+      "full_replay": "Success",
+      "sha256": {
+        "ground_truth/p036_fizz_buzz/p036_fizz_buzz_goal.v": "72b766b0cd87c8e6e4c43c368f6d990bcbe7f944ee99b057a1948bfba2989a14",
+        "ground_truth/p036_fizz_buzz/p036_fizz_buzz.c": "99cd10721bfb5211650672f5e819335727f489e27406af8730403c1d4eab9c33",
+        "ground_truth/p036_fizz_buzz/p036_fizz_buzz_goal_check.v": "93697d78a7159414f17a379daf6cc13f5e9abc06993c15733237ccc184d402f0",
+        "ground_truth/p036_fizz_buzz/p036_fizz_buzz.v": "6472552259f1b417a7175714323e7f4c58e931c697031d5189cfcb8b81770f6e",
+        "ground_truth/p036_fizz_buzz/p036_fizz_buzz_proof_auto.v": "004241ebade76b2bed8aaf7a53260a9b84a7cd1df7c75a5e2787d562cb5e9d43",
+        "ground_truth/p036_fizz_buzz/p036_fizz_buzz_proof_manual.v": "ca7e4638e1db892d0675376ac7b509d1910ca63beb3f78b2b866ebea07ec5b52",
+        "input/humaneval/p036_fizz_buzz.c": "b2d853636d4a121ead0ff68e3fbf2914d6e77ace2b7226b2638753330675e1cf",
+        "input/humaneval/p036_fizz_buzz.v": "6472552259f1b417a7175714323e7f4c58e931c697031d5189cfcb8b81770f6e"
+      }
+    },
+    {
+      "name": "p039_prime_fib",
+      "source_cohort": "2.0.3",
+      "full_replay": "Success",
+      "sha256": {
+        "ground_truth/p039_prime_fib/p039_prime_fib_goal_check.v": "ad40dfd629b356b931c14c6d4e4d3a43150e7aa07e3696c371fb6edda9fdedb5",
+        "ground_truth/p039_prime_fib/gt_qcp210_heap_compat.v": "c46f18d07d4ab5e1d01a815703d83888105de3262a429eeddf3e639bdfc3294b",
+        "ground_truth/p039_prime_fib/p039_prime_fib_goal.v": "4c5ade3169d1c28c3e39110d14f9bba059ebae58ac38e64faae5069fbcd86262",
+        "ground_truth/p039_prime_fib/p039_prime_fib_proof_auto.v": "48b471dd6f082f1b76b3385dc312346e5f1ffebd806f95c5e4925d7fc7356b3a",
+        "ground_truth/p039_prime_fib/gt_qcp210_compat.v": "c3bcf8e6e0a7ff9eac39c970e8d55ac03aafb6a8971302749fcbc2ae87f4e0dc",
+        "ground_truth/p039_prime_fib/p039_prime_fib.c": "ef7b9c2c68fdf50c7bc40117a0aebe21fafb34fd743f1b075de555f30195ae90",
+        "ground_truth/p039_prime_fib/p039_prime_fib.v": "214f45f095be434701380240941399b237980d9e8c0104e6ff06e28041604fbf",
+        "ground_truth/p039_prime_fib/p039_prime_fib_proof_manual.v": "e1191fe0c6b8955cf80a259f9855027c2a60b4f1a3efe837e12597feccbe06bc",
+        "input/humaneval/p039_prime_fib.c": "29fc46ad6d4a9d8537088f504a0248b3b434e323c8695728e4f47cbedc71d7e2",
+        "input/humaneval/p039_prime_fib.v": "214f45f095be434701380240941399b237980d9e8c0104e6ff06e28041604fbf"
+      }
+    },
+    {
+      "name": "p041_car_race_collision",
+      "source_cohort": "2.0.3",
+      "full_replay": "Success",
+      "sha256": {
+        "ground_truth/p041_car_race_collision/p041_car_race_collision_proof_manual.v": "17f2f143bb192b81827cec80c86349fd35dd18caac8ea389ea22a2ec08da869c",
+        "ground_truth/p041_car_race_collision/gt_qcp210_compat.v": "c3bcf8e6e0a7ff9eac39c970e8d55ac03aafb6a8971302749fcbc2ae87f4e0dc",
+        "ground_truth/p041_car_race_collision/p041_car_race_collision_proof_auto.v": "04909665b577bec224605632b7c2180ec0e80655f73d5169b713a19dc6fae1bb",
+        "ground_truth/p041_car_race_collision/p041_car_race_collision.v": "e6a7c4b537262f9566db0dbf57bd44c33227e9372e22937635e8b4c0d54f5549",
+        "ground_truth/p041_car_race_collision/p041_car_race_collision.c": "9fea6d5e072fbbf811301b2f68b7ad6302b27d8ce1206faa47a899d1d2bd29d8",
+        "ground_truth/p041_car_race_collision/p041_car_race_collision_goal_check.v": "03e321a898c9d8a56bd7843fe794c018f0b51118c3e8013e6ef63d671829b4f4",
+        "ground_truth/p041_car_race_collision/p041_car_race_collision_goal.v": "b0d0b595578e91f4a9176b5027ab569eeb844ce11b6ed4f83653525601b253d0",
+        "input/humaneval/p041_car_race_collision.c": "9fea6d5e072fbbf811301b2f68b7ad6302b27d8ce1206faa47a899d1d2bd29d8",
+        "input/humaneval/p041_car_race_collision.v": "e6a7c4b537262f9566db0dbf57bd44c33227e9372e22937635e8b4c0d54f5549"
+      }
+    },
+    {
+      "name": "p049_modp",
+      "source_cohort": "2.0.3",
+      "full_replay": "Success",
+      "sha256": {
+        "ground_truth/p049_modp/p049_modp_proof_manual.v": "1294e7cf4541bd2d0105f48318227c9b2de40c7e5f6e1d0341161d32589e7c01",
+        "ground_truth/p049_modp/p049_modp_goal_check.v": "c3e4f1517426abf660e2341b3b5ec6c5c45d4f75db008d652f47db1bb66415a4",
+        "ground_truth/p049_modp/p049_modp_goal.v": "c363f7c67ec4141d6fefda3ec291833110bfb486559c3c1eced68ff4e8485362",
+        "ground_truth/p049_modp/p049_modp.c": "ddd5c2ae4215cc9c798c192607da069d5c43396353ed81141e44c9094ada1759",
+        "ground_truth/p049_modp/p049_modp.v": "c33297876d6a486855accb5579afa0a09d9c3575bf3f9839bf81f04f301ff7a5",
+        "ground_truth/p049_modp/p049_modp_proof_auto.v": "caf3e8baa3f6ae23fffcf8e777d0a711751a21c3696d52159b7f0e5eec23021f",
+        "input/humaneval/p049_modp.c": "e37d9ac5e2de247ea97ecb1aa0b817106f009f0bfaa7a8876f22222be0f737e6",
+        "input/humaneval/p049_modp.v": "c33297876d6a486855accb5579afa0a09d9c3575bf3f9839bf81f04f301ff7a5"
+      }
+    },
+    {
+      "name": "p074_total_match",
+      "source_cohort": "2.0.3",
+      "full_replay": "Success",
+      "sha256": {
+        "ground_truth/p074_total_match/gt_qcp210_heap_compat.v": "c4bc38a5435faaebed93862710b3d5714a4eb94d1912077abb9ac0664e471261",
+        "ground_truth/p074_total_match/gt_qcp210_compat.v": "c3bcf8e6e0a7ff9eac39c970e8d55ac03aafb6a8971302749fcbc2ae87f4e0dc",
+        "ground_truth/p074_total_match/p074_total_match.c": "467a26a060a7b1f450a5e29a43a2ce7786caff7e828360abf66b3cfd4ce35460",
+        "ground_truth/p074_total_match/p074_total_match_proof_auto.v": "7fe3407d938ceefc114fbf2148899659957f5c054cf01be49a44e00c11b05702",
+        "ground_truth/p074_total_match/p074_total_match_goal.v": "9f8e91cd0dd5a3ef93f72d00060d666eda17f86fda671c4b271a963ecc8644b5",
+        "ground_truth/p074_total_match/p074_total_match.v": "ee221503691b5fd382a72533efe4e8f33b6d1e727268ad87307d04b6f04dc04b",
+        "ground_truth/p074_total_match/p074_total_match_goal_check.v": "b570fdbb6291d4d7cf1a799a2d008652586f507d039b3e47c67cac0fbcb7629c",
+        "ground_truth/p074_total_match/p074_total_match_proof_manual.v": "0c435ae86924f54fe7a204d78766ce2842df92b3190f409c1c6d079453a64a73",
+        "input/humaneval/p074_total_match.c": "48ad99f80134aa2a8315a1a6cd3a21b89ef272142d3122e267985a65f5c74b7e",
+        "input/humaneval/p074_total_match.v": "ee221503691b5fd382a72533efe4e8f33b6d1e727268ad87307d04b6f04dc04b"
+      }
+    },
+    {
+      "name": "p087_get_row",
+      "source_cohort": "2.0.3",
+      "full_replay": "Success",
+      "sha256": {
+        "ground_truth/p087_get_row/p087_get_row_proof_manual.v": "5f492bb7ce0a278b6b40d259e5e9c1307e87cfb67f039cf4532cfd3192860be3",
+        "ground_truth/p087_get_row/p087_get_row.c": "630a51a372b8bae5a72c15d1819b2f455addc844fd9125dccdd6c19e4f098755",
+        "ground_truth/p087_get_row/gt_qcp210_heap_compat.v": "c4bc38a5435faaebed93862710b3d5714a4eb94d1912077abb9ac0664e471261",
+        "ground_truth/p087_get_row/p087_get_row_proof_auto.v": "d859dc87a2c221c4608c59affc8b3113a0532f07ff39e770dc8d753568541876",
+        "ground_truth/p087_get_row/gt_qcp210_compat.v": "c3bcf8e6e0a7ff9eac39c970e8d55ac03aafb6a8971302749fcbc2ae87f4e0dc",
+        "ground_truth/p087_get_row/p087_get_row_goal_check.v": "369ec5b3d52129e65d3b360e995d7ad604bd75cff6d918d59e06a2cbb0086f0a",
+        "ground_truth/p087_get_row/p087_get_row.v": "04357bcd96664cd60847a85feac896d311a0cdc3cebf72483d29840e417c43d1",
+        "ground_truth/p087_get_row/p087_get_row_goal.v": "afdf417a3baa5c989c15044431e5f6296f3d8d7fb7e563d17995159145724eda",
+        "input/humaneval/p087_get_row.c": "2555e869dec24e23a9bcedaac088675f7c967add2900e45746b41938f28a0469",
+        "input/humaneval/p087_get_row.v": "04357bcd96664cd60847a85feac896d311a0cdc3cebf72483d29840e417c43d1"
+      }
+    },
+    {
+      "name": "p095_check_dict_case",
+      "source_cohort": "2.0.3",
+      "full_replay": "Success",
+      "sha256": {
+        "ground_truth/p095_check_dict_case/p095_check_dict_case_goal_check.v": "061fe903efc99c8bba512ce8c3711f0747d79d912350d4340a964097d28d3cd6",
+        "ground_truth/p095_check_dict_case/p095_check_dict_case_proof_manual.v": "779263301ba6525fbba2867465c4efd2b64eae62546034c9b7239db840292ba2",
+        "ground_truth/p095_check_dict_case/gt_qcp210_heap_compat.v": "c4bc38a5435faaebed93862710b3d5714a4eb94d1912077abb9ac0664e471261",
+        "ground_truth/p095_check_dict_case/gt_qcp210_compat.v": "c3bcf8e6e0a7ff9eac39c970e8d55ac03aafb6a8971302749fcbc2ae87f4e0dc",
+        "ground_truth/p095_check_dict_case/p095_check_dict_case_goal.v": "d92f299ee668724538413789926e60f8baea2649a83b0fb95d154df8679b4c78",
+        "ground_truth/p095_check_dict_case/p095_check_dict_case_proof_auto.v": "e7c52bc3dc9d1abd030c363de8184ac69e9983db2bb4c023bb99672d2b6dd31b",
+        "ground_truth/p095_check_dict_case/p095_check_dict_case.c": "3727d9bfed96fdf39e620931e3b7353dcc9d47bb66a79dca9e241a6fbf09ac4a",
+        "ground_truth/p095_check_dict_case/p095_check_dict_case.v": "830656f5818de81db3c24c7df1f4bf467002d918d8e2a8c5bf9aa03f77e2770d",
+        "input/humaneval/p095_check_dict_case.c": "c6b098f7eba7b994e6907baaa9bb917524fc0ec6f9891da19a4a92c82a940c09",
+        "input/humaneval/p095_check_dict_case.v": "830656f5818de81db3c24c7df1f4bf467002d918d8e2a8c5bf9aa03f77e2770d"
+      }
+    },
+    {
+      "name": "p101_words_string",
+      "source_cohort": "2.0.3",
+      "full_replay": "Success",
+      "sha256": {
+        "ground_truth/p101_words_string/p101_words_string.v": "3bbb19ebcf11ac896f7d9ae71140f67f1d00f3e7f9072ce2864563ab566ec813",
+        "ground_truth/p101_words_string/p101_words_string_goal.v": "b1f695be37664972b59232714ff1433389bbe01bd079de96253dcec42b19b01a",
+        "ground_truth/p101_words_string/p101_words_string_proof_auto.v": "5d9ee82f77692735dd9bc11c29551e4934aa8136a474b5a6b4640ee00d7ae360",
+        "ground_truth/p101_words_string/gt_qcp210_heap_compat.v": "c4bc38a5435faaebed93862710b3d5714a4eb94d1912077abb9ac0664e471261",
+        "ground_truth/p101_words_string/p101_words_string.c": "3baec378d6b7c02f339ca882e38d7eef956cce854b0ca5b148fd6b18ae68f6df",
+        "ground_truth/p101_words_string/gt_qcp210_compat.v": "c3bcf8e6e0a7ff9eac39c970e8d55ac03aafb6a8971302749fcbc2ae87f4e0dc",
+        "ground_truth/p101_words_string/p101_words_string_goal_check.v": "3fec0883fd7c6e5b633f213ecfc0ac5c269f585830bab2a241795bf909b1c5ed",
+        "ground_truth/p101_words_string/p101_words_string_proof_manual.v": "8f3cec74262d916c9501f058052b88b5f81ae341bd533ea638aaef46f363dfc0",
+        "input/humaneval/p101_words_string.c": "2cc486ba2e8ce11a54faede5dda73b72fd556c68a0e82c55ee084fbe2ac79c7d",
+        "input/humaneval/p101_words_string.v": "3bbb19ebcf11ac896f7d9ae71140f67f1d00f3e7f9072ce2864563ab566ec813"
+      }
+    },
+    {
+      "name": "p105_by_length",
+      "source_cohort": "2.0.3",
+      "full_replay": "Success",
+      "sha256": {
+        "ground_truth/p105_by_length/p105_by_length_proof_auto.v": "1baf119b394d004394651ff9adc864911c628bd557900171cbc7fbb8951f04bd",
+        "ground_truth/p105_by_length/gt_qcp210_heap_compat.v": "c4bc38a5435faaebed93862710b3d5714a4eb94d1912077abb9ac0664e471261",
+        "ground_truth/p105_by_length/p105_by_length_goal.v": "cccb98acb44393c503cdd54fe1cf35000868d085e8bf2987828a81a1e066be4d",
+        "ground_truth/p105_by_length/gt_qcp210_compat.v": "c3bcf8e6e0a7ff9eac39c970e8d55ac03aafb6a8971302749fcbc2ae87f4e0dc",
+        "ground_truth/p105_by_length/p105_by_length.v": "316b5363a5275583f7d61cb8a5f7e032b1cdc0bc8fb61ee9bb15a411548367f5",
+        "ground_truth/p105_by_length/p105_by_length_proof_manual.v": "c89d97c181248efbfa54af7734b7feca7f93d66d24dd99d058eea930fa12c011",
+        "ground_truth/p105_by_length/p105_by_length.c": "7a31eb90afdf98323cf2ca54d3a20f9b2ce2c1bdf71e9b29b24c6b962437a84c",
+        "ground_truth/p105_by_length/p105_by_length_goal_check.v": "5cc69d444a2649f4f8f734e68e086306ba5ef1b235b4a74c3a4e522ccc978414",
+        "input/humaneval/p105_by_length.c": "1b4d92e4f6956388ea51b1547bce17eec1f21bf46d40555edf2db09a06d99ce0",
+        "input/humaneval/p105_by_length.v": "316b5363a5275583f7d61cb8a5f7e032b1cdc0bc8fb61ee9bb15a411548367f5"
+      }
+    },
+    {
+      "name": "p112_reverse_delete",
+      "source_cohort": "2.0.3",
+      "full_replay": "Success",
+      "sha256": {
+        "ground_truth/p112_reverse_delete/p112_reverse_delete_proof_manual.v": "8dc97fee7a3dca939bdd4c4e7c9f09f3c7c911063cf56920230208068fccae43",
+        "ground_truth/p112_reverse_delete/p112_reverse_delete_goal.v": "55c9578af2d2ad90147282caf91161e530af9892a83afc5fff54d677c2750e38",
+        "ground_truth/p112_reverse_delete/p112_reverse_delete_proof_auto.v": "30620900e19ea0df03b7728ae066d69524fb0e601099c6a6471a5e9e26aca89c",
+        "ground_truth/p112_reverse_delete/p112_reverse_delete.v": "c0edaa97574dba0e8e6a53419ab583d494e742a3648cca79473e8e2cc8d6676c",
+        "ground_truth/p112_reverse_delete/gt_qcp210_heap_compat.v": "c4bc38a5435faaebed93862710b3d5714a4eb94d1912077abb9ac0664e471261",
+        "ground_truth/p112_reverse_delete/p112_reverse_delete_goal_check.v": "43b6097f8a69aea419653621c252dae32a410895cd4b0a42f6f437a165b9b825",
+        "ground_truth/p112_reverse_delete/gt_qcp210_compat.v": "c3bcf8e6e0a7ff9eac39c970e8d55ac03aafb6a8971302749fcbc2ae87f4e0dc",
+        "ground_truth/p112_reverse_delete/p112_reverse_delete.c": "d0b03c4a71e6f635b6f4ca8a1ef8b9d16b3145bbb81976106645c532cc433eab",
+        "input/humaneval/p112_reverse_delete.c": "1f32bf1d07a4a975541ebdad21243ff9467745be98a557e709d3d3fe5103d3f8",
+        "input/humaneval/p112_reverse_delete.v": "c0edaa97574dba0e8e6a53419ab583d494e742a3648cca79473e8e2cc8d6676c"
+      }
+    },
+    {
+      "name": "p113_odd_count",
+      "source_cohort": "2.0.3",
+      "full_replay": "Success",
+      "sha256": {
+        "ground_truth/p113_odd_count/p113_odd_count_proof_manual.v": "dd3cb684dfda6f964dcf4461b12413a0cc7c97d2b6a61c23daed5991a4ef0f87",
+        "ground_truth/p113_odd_count/gt_qcp210_compat.v": "c3bcf8e6e0a7ff9eac39c970e8d55ac03aafb6a8971302749fcbc2ae87f4e0dc",
+        "ground_truth/p113_odd_count/p113_odd_count_proof_auto.v": "dc063d00f5e152e37b075b83c694d066e811e32064f8fdfaec439e836ca3deef",
+        "ground_truth/p113_odd_count/p113_odd_count_goal_check.v": "1623e06797d5064c1c4645b6d737a371e8986a66359cd49c8a851ddee0f3cd5b",
+        "ground_truth/p113_odd_count/p113_odd_count.c": "a57fe97c446f8c80b1cc5e26eb39988404fdab35e6235bd8d2838e2006254945",
+        "ground_truth/p113_odd_count/p113_odd_count_goal.v": "b32df130d673d73b8d3cfbefee54926e32c8608e62c3e1dd1e7c77fe7ae85549",
+        "ground_truth/p113_odd_count/p113_odd_count.v": "c937dbffe2db28d0e7dcb122e44c17edc2b25890f9bc6ae1f0ee3c4a089cce5b",
+        "input/humaneval/p113_odd_count.c": "94c1ecb98474549ead1a7da7167c21090727babc4091049f849d76a858f522ab",
+        "input/humaneval/p113_odd_count.v": "c937dbffe2db28d0e7dcb122e44c17edc2b25890f9bc6ae1f0ee3c4a089cce5b"
+      }
+    },
+    {
+      "name": "p115_max_fill",
+      "source_cohort": "2.0.3",
+      "full_replay": "Success",
+      "sha256": {
+        "ground_truth/p115_max_fill/p115_max_fill.c": "94f407a487f33dcf1ef27e500cfc9dddbaa4b100f0aa8860fc2d8dd561db2372",
+        "ground_truth/p115_max_fill/gt_qcp210_heap_compat.v": "c4bc38a5435faaebed93862710b3d5714a4eb94d1912077abb9ac0664e471261",
+        "ground_truth/p115_max_fill/gt_qcp210_compat.v": "c3bcf8e6e0a7ff9eac39c970e8d55ac03aafb6a8971302749fcbc2ae87f4e0dc",
+        "ground_truth/p115_max_fill/p115_max_fill.v": "f6d0ccb2d86e4995da97649b9d2557704fd8aa4498f3c46b8f8d12440db46f7a",
+        "ground_truth/p115_max_fill/p115_max_fill_proof_manual.v": "d12020abb89915db5bc42774d2ea11f7761194bfdec9097424cf0124d4794e63",
+        "ground_truth/p115_max_fill/p115_max_fill_goal_check.v": "978277e6f4848364a233ccbfcc5dce20a0a6a9afa5837d5423b3d293e4376147",
+        "ground_truth/p115_max_fill/p115_max_fill_goal.v": "d4afdd9e41a8e828726b0903a97db1ca5c05c855025848f2d6836f06eaeaad1b",
+        "ground_truth/p115_max_fill/p115_max_fill_proof_auto.v": "d72443f4ddee39bb881af5a3c5e86eb325fbdfa4a6d6920ed2304cc6f865dad3",
+        "input/humaneval/p115_max_fill.c": "ce960d965dd342e4970f6dd544cf8ac65018c1047a9007212bd2edf00d0a86f3",
+        "input/humaneval/p115_max_fill.v": "f6d0ccb2d86e4995da97649b9d2557704fd8aa4498f3c46b8f8d12440db46f7a"
+      }
+    },
+    {
+      "name": "p117_select_words",
+      "source_cohort": "2.0.3",
+      "full_replay": "Success",
+      "sha256": {
+        "ground_truth/p117_select_words/gt_qcp210_heap_compat.v": "c4bc38a5435faaebed93862710b3d5714a4eb94d1912077abb9ac0664e471261",
+        "ground_truth/p117_select_words/p117_select_words_goal_check.v": "6f0aa2c1d21e0a9ee7f840564bf36ddd4ffb10fb2761adc1d4f522c5169d4b0b",
+        "ground_truth/p117_select_words/gt_qcp210_compat.v": "c3bcf8e6e0a7ff9eac39c970e8d55ac03aafb6a8971302749fcbc2ae87f4e0dc",
+        "ground_truth/p117_select_words/p117_select_words_goal.v": "97af9f9fd0835387523aca07b4567cd9822dc1ad846ee711e06c13313693e2ce",
+        "ground_truth/p117_select_words/p117_select_words_proof_manual.v": "6d95a01518442649eff820ab0403241444967105e535b6beb4b849ccd5b36d2e",
+        "ground_truth/p117_select_words/p117_select_words_proof_auto.v": "9dfc2dc116900a3999f36689e8d54fa8bbc98b3b66838ec13670cde10db5d93f",
+        "ground_truth/p117_select_words/p117_select_words.v": "5ff8600d962b6ba22b75b9dd9b64c2f4e43037db7c95fdf55f57168d3b6265b1",
+        "ground_truth/p117_select_words/p117_select_words.c": "5111402f97cbcd5fd926903c15b7ea4cc36c94efd9d1fa573b0c25d855548461",
+        "input/humaneval/p117_select_words.c": "b851536684de3df9cbac5fa62860a434bd0ae446fb8a8ed08a807acb197de9c4",
+        "input/humaneval/p117_select_words.v": "5ff8600d962b6ba22b75b9dd9b64c2f4e43037db7c95fdf55f57168d3b6265b1"
+      }
+    },
+    {
+      "name": "p125_split_words",
+      "source_cohort": "2.0.3",
+      "full_replay": "Success",
+      "sha256": {
+        "ground_truth/p125_split_words/p125_split_words_goal_check.v": "6a21de76a54a992454c24ab88f49030269a645229fa08e0dc81bf4d68d16b2e6",
+        "ground_truth/p125_split_words/gt_qcp210_heap_compat.v": "c4bc38a5435faaebed93862710b3d5714a4eb94d1912077abb9ac0664e471261",
+        "ground_truth/p125_split_words/gt_qcp210_compat.v": "c3bcf8e6e0a7ff9eac39c970e8d55ac03aafb6a8971302749fcbc2ae87f4e0dc",
+        "ground_truth/p125_split_words/p125_split_words_proof_manual.v": "b989293df1a8e6f60b8c315706f74cf1f15d1caa69d79cdde03c0edb9a5ad04f",
+        "ground_truth/p125_split_words/p125_split_words_goal.v": "b11fc19633314f7b8c6f64fe5c7323fdae2535ceca0436b103b1b6ec0f4d0de5",
+        "ground_truth/p125_split_words/p125_split_words.c": "0f87661eca0f2a09c2031320e7afca1f47097938e088f74fb5f30981798fab91",
+        "ground_truth/p125_split_words/p125_split_words_proof_auto.v": "9e0dcf6048f64a05607ac66f2a86a8119f7115c5006fa92c0d5e31d7b25b16f8",
+        "ground_truth/p125_split_words/p125_split_words.v": "9084060c20f1aeabad26272cd2230b2f59d58bf5c553f82cac9431f0e21352f8",
+        "input/humaneval/p125_split_words.c": "e7ea8ef52099692e71d06b0d573cd8a6aa07a14d8c028b53055ee498389cb1af",
+        "input/humaneval/p125_split_words.v": "9084060c20f1aeabad26272cd2230b2f59d58bf5c553f82cac9431f0e21352f8"
+      }
+    },
+    {
+      "name": "p129_minPath",
+      "source_cohort": "2.0.3",
+      "full_replay": "Success",
+      "sha256": {
+        "ground_truth/p129_minPath/gt_qcp210_heap_compat.v": "c4bc38a5435faaebed93862710b3d5714a4eb94d1912077abb9ac0664e471261",
+        "ground_truth/p129_minPath/p129_minPath_proof_manual.v": "1d8425aec53738bef8b07d2ff3d836d25bb74c9deb033ff6f867d7fe539ea6ab",
+        "ground_truth/p129_minPath/gt_qcp210_compat.v": "c3bcf8e6e0a7ff9eac39c970e8d55ac03aafb6a8971302749fcbc2ae87f4e0dc",
+        "ground_truth/p129_minPath/p129_minPath_goal_check.v": "0497a483e0496a7b54d0a39df8f02776d12e39c7df2150b2e9e9a97c9c0e7051",
+        "ground_truth/p129_minPath/p129_minPath_goal.v": "18417ba553366183af2f5726bba079dc6899298259978a1c00578bcebd51edfe",
+        "ground_truth/p129_minPath/p129_minPath.c": "36a0a124a4012c4e8a1e761ae88ef51501f718a60bf79f2ae32433739837c26a",
+        "ground_truth/p129_minPath/p129_minPath_proof_auto.v": "19a05995d98a236967dc29516f66a2db2963382b0785b4b42b428cdea4067baa",
+        "ground_truth/p129_minPath/p129_minPath.v": "11c947918aeff0a23d7fe22a2852a7ede2b33a31c660ed14c65c2df38002be1c",
+        "input/humaneval/p129_minPath.c": "f0fa0863b70c844951cce14ad6a2ff79b97bc53a803f580a692061a86fc9fde6",
+        "input/humaneval/p129_minPath.v": "11c947918aeff0a23d7fe22a2852a7ede2b33a31c660ed14c65c2df38002be1c"
+      }
+    },
+    {
+      "name": "p147_get_matrix_triples",
+      "source_cohort": "2.0.3",
+      "full_replay": "Success",
+      "sha256": {
+        "ground_truth/p147_get_matrix_triples/p147_get_matrix_triples_goal_check.v": "efe0e5ca7ccf472c62d9147f6b22b19516f6e8a343abcfdacadc6d0a085d86d9",
+        "ground_truth/p147_get_matrix_triples/gt_qcp210_compat.v": "c3bcf8e6e0a7ff9eac39c970e8d55ac03aafb6a8971302749fcbc2ae87f4e0dc",
+        "ground_truth/p147_get_matrix_triples/p147_get_matrix_triples.c": "a81012bc8c0a8165b8b01e3e89b5e61f59076cf071c540de33a6a6057c5e023a",
+        "ground_truth/p147_get_matrix_triples/p147_get_matrix_triples_goal.v": "c65b9ca7d5c6667345fc7a9c723c83b41ba61a8e23a1a1196cee2178b68afd2f",
+        "ground_truth/p147_get_matrix_triples/p147_get_matrix_triples_proof_manual.v": "67e7787356aeeef30dfa8b8b987ef1df68d677adb9e0be264b7be07e64079e68",
+        "ground_truth/p147_get_matrix_triples/p147_get_matrix_triples.v": "ca552b50029b207bd74849ec6dd56836ec3487f02b1330c1c0c79f0539da68e6",
+        "ground_truth/p147_get_matrix_triples/p147_get_matrix_triples_proof_auto.v": "cf04d6de554a6b9e7fbd55a91304f583f882a56e731f6e966042b330a0f4ac82",
+        "input/humaneval/p147_get_matrix_triples.c": "15dfbf1ea5edd07f6bc30488d72e8edc3a5293170882a50c820302f26e2a2b1e",
+        "input/humaneval/p147_get_matrix_triples.v": "ca552b50029b207bd74849ec6dd56836ec3487f02b1330c1c0c79f0539da68e6"
+      }
+    },
+    {
+      "name": "p148_bf",
+      "source_cohort": "2.0.3",
+      "full_replay": "Success",
+      "sha256": {
+        "ground_truth/p148_bf/p148_bf_proof_manual.v": "24640042ac964f5583f719a1e98532b7ab00abdf4a772e8102ff748ab06d66b3",
+        "ground_truth/p148_bf/gt_qcp210_heap_compat.v": "c46f18d07d4ab5e1d01a815703d83888105de3262a429eeddf3e639bdfc3294b",
+        "ground_truth/p148_bf/gt_qcp210_compat.v": "c3bcf8e6e0a7ff9eac39c970e8d55ac03aafb6a8971302749fcbc2ae87f4e0dc",
+        "ground_truth/p148_bf/p148_bf.c": "8c8479da547c5ac4dca688e98e71815e9d77fb19d97c214bfed68ed1bb7bfe32",
+        "ground_truth/p148_bf/p148_bf_goal.v": "4b28feefc2d46953409055520685e91904e98ae4e1387a6a44f1266c180e450e",
+        "ground_truth/p148_bf/p148_bf_goal_check.v": "0a1da84efe0adba13de4ca2e1f5bb71540cbea62f701514669506087b70a0ace",
+        "ground_truth/p148_bf/p148_bf_proof_auto.v": "e6f0c79227d2e34cceb7f85394860ea555da3be2741794bd33a79b0d153e0ecc",
+        "ground_truth/p148_bf/p148_bf.v": "ff08c435785b8915f4253c44355165ab59b5f2cc18a5c6b2d19215479f23acc2",
+        "input/humaneval/p148_bf.c": "0f84202b1e669ff588087934aed80a5cdf470e034fd319146a591e248c79c56d",
+        "input/humaneval/p148_bf.v": "ff08c435785b8915f4253c44355165ab59b5f2cc18a5c6b2d19215479f23acc2"
+      }
+    },
+    {
+      "name": "p149_sorted_list_sum",
+      "source_cohort": "2.0.3",
+      "full_replay": "Success",
+      "sha256": {
+        "ground_truth/p149_sorted_list_sum/gt_qcp210_heap_compat.v": "c4bc38a5435faaebed93862710b3d5714a4eb94d1912077abb9ac0664e471261",
+        "ground_truth/p149_sorted_list_sum/p149_sorted_list_sum.v": "cb0eaee1ecda08391670c6407949ea352e5fc014f7df36706e1d9ca4e6283ecd",
+        "ground_truth/p149_sorted_list_sum/gt_qcp210_compat.v": "c3bcf8e6e0a7ff9eac39c970e8d55ac03aafb6a8971302749fcbc2ae87f4e0dc",
+        "ground_truth/p149_sorted_list_sum/p149_sorted_list_sum.c": "c1d4ba0502c69813b35cfae628222a409a25f6162b0afdd19e43dd3730e3d02b",
+        "ground_truth/p149_sorted_list_sum/p149_sorted_list_sum_proof_auto.v": "5e370cd783bea013c47e271d4ce2283fa8af397064514f9c4565b648319a2a1f",
+        "ground_truth/p149_sorted_list_sum/p149_sorted_list_sum_proof_manual.v": "c89a96f7724e270e2f3fddf94371f6bde2edf6ef486a4d9c8189dec21c8af1ee",
+        "ground_truth/p149_sorted_list_sum/p149_sorted_list_sum_goal.v": "38b9242007704ff4418f92607daf7d1ed5522d3b81ba5df7f7c294a464903cd5",
+        "ground_truth/p149_sorted_list_sum/p149_sorted_list_sum_goal_check.v": "fbd13211f1d19cc9a9a4a07e9870d65fc2c47dc86c3c4f1b049afe2128c6fd3c",
+        "input/humaneval/p149_sorted_list_sum.c": "66df51a1d2fcf617bdd15de5ba5abf2367660b62428d852b184b1f62e3375886",
+        "input/humaneval/p149_sorted_list_sum.v": "cb0eaee1ecda08391670c6407949ea352e5fc014f7df36706e1d9ca4e6283ecd"
+      }
+    },
+    {
+      "name": "p153_Strongest_Extension",
+      "source_cohort": "2.0.3",
+      "full_replay": "Success",
+      "sha256": {
+        "ground_truth/p153_Strongest_Extension/p153_Strongest_Extension_proof_manual.v": "88b0735379ae90f3ee6ee0135b3e30c01e4932482888144e4e9a611a2965d44b",
+        "ground_truth/p153_Strongest_Extension/gt_qcp210_heap_compat.v": "c4bc38a5435faaebed93862710b3d5714a4eb94d1912077abb9ac0664e471261",
+        "ground_truth/p153_Strongest_Extension/gt_qcp210_compat.v": "c3bcf8e6e0a7ff9eac39c970e8d55ac03aafb6a8971302749fcbc2ae87f4e0dc",
+        "ground_truth/p153_Strongest_Extension/p153_Strongest_Extension.c": "0ba58a19b7ed5c3bb1b3d0c37c7dcd592d725ecfeb0a9a1611f76b3ffa0943d2",
+        "ground_truth/p153_Strongest_Extension/p153_Strongest_Extension.v": "a3032b0a7fa57d947f7bbaa79330d55f46082c3ca5bd34973c3f592bcd3c580a",
+        "ground_truth/p153_Strongest_Extension/p153_Strongest_Extension_goal.v": "0a59af3a41b419531eba51bf84c3952b4d9d86c81a538af0285acd58f162e7d8",
+        "ground_truth/p153_Strongest_Extension/p153_Strongest_Extension_goal_check.v": "9b136fb523b5208314af3f1635fa1adca16c90e142cfaccd406296b18559c9bc",
+        "ground_truth/p153_Strongest_Extension/p153_Strongest_Extension_proof_auto.v": "a5008e22a6d2f8b2fc2ef057a0005623c6c6922d95fab0bc4a2f95118d5447f7",
+        "input/humaneval/p153_Strongest_Extension.c": "0736b3fc0fbd14126fd9036304cea57b36e2f3edeb2d6c121234cb539e010608",
+        "input/humaneval/p153_Strongest_Extension.v": "a3032b0a7fa57d947f7bbaa79330d55f46082c3ca5bd34973c3f592bcd3c580a"
+      }
+    },
+    {
+      "name": "p158_find_max",
+      "source_cohort": "2.0.3",
+      "full_replay": "Success",
+      "sha256": {
+        "ground_truth/p158_find_max/p158_find_max_goal_check.v": "c6f54a639c615a689ec5d384395cfb6e63d5da53ca727444bbfaf1906f123051",
+        "ground_truth/p158_find_max/gt_qcp210_heap_compat.v": "c4bc38a5435faaebed93862710b3d5714a4eb94d1912077abb9ac0664e471261",
+        "ground_truth/p158_find_max/p158_find_max_goal.v": "2332120e09d9e8279b361a317f9d74bb7184053a7a58cfb4cdb076c3283b9123",
+        "ground_truth/p158_find_max/p158_find_max.c": "16534e624264bd4dcf659606c79940679ea97cdf1c1f32faa228580ba924d8d0",
+        "ground_truth/p158_find_max/p158_find_max.v": "f534a0b2dde329ae22274d0e56f08543a55b26196169b1232f4aae804198ba2f",
+        "ground_truth/p158_find_max/gt_qcp210_compat.v": "c3bcf8e6e0a7ff9eac39c970e8d55ac03aafb6a8971302749fcbc2ae87f4e0dc",
+        "ground_truth/p158_find_max/p158_find_max_proof_auto.v": "5f031ef54d25d1730c9859c45d720829d93a7fcf139714519521d2aa0d09c9da",
+        "ground_truth/p158_find_max/p158_find_max_proof_manual.v": "d0dafa739d55d99017926ad73a1fd8fe522600083d9791907cd3199880559c7e",
+        "input/humaneval/p158_find_max.c": "6afda6b289a7c9e07b40be7caa27186b6eecaaa69c0b2c934602fdcb36d522f2",
+        "input/humaneval/p158_find_max.v": "f534a0b2dde329ae22274d0e56f08543a55b26196169b1232f4aae804198ba2f"
+      }
+    },
+    {
+      "name": "p160_do_algebra",
+      "source_cohort": "2.0.3",
+      "full_replay": "Success",
+      "sha256": {
+        "ground_truth/p160_do_algebra/gt_qcp210_heap_compat.v": "c4bc38a5435faaebed93862710b3d5714a4eb94d1912077abb9ac0664e471261",
+        "ground_truth/p160_do_algebra/gt_qcp210_compat.v": "c3bcf8e6e0a7ff9eac39c970e8d55ac03aafb6a8971302749fcbc2ae87f4e0dc",
+        "ground_truth/p160_do_algebra/p160_do_algebra.c": "0ba574ff8487787221985bfcc4e2c7f14d234686f8a5d747d656cc254d56eb11",
+        "ground_truth/p160_do_algebra/p160_do_algebra_proof_auto.v": "8bdf5c0517d27c168590162f882e451bb28f519192433d9f7520fa46e98991be",
+        "ground_truth/p160_do_algebra/p160_do_algebra.v": "5fbc45ea83b06321706073ec8a57ecce07fdd0cf0915d2c2af12ec04ccd34fd8",
+        "ground_truth/p160_do_algebra/p160_do_algebra_goal.v": "1f080414184a16a0b37288e98a1a24b93043411fdd7a2f8eb1330c2f40ed5b16",
+        "ground_truth/p160_do_algebra/p160_do_algebra_goal_check.v": "4f587802e5f4d85abc8b2ae3ea2de3f9523d1f09c6ae4f9f060469005692622a",
+        "ground_truth/p160_do_algebra/p160_do_algebra_proof_manual.v": "13823791e635701e7fc9d92022efdb220357dfbe143659f187aaf6097224ce00",
+        "input/humaneval/p160_do_algebra.c": "a61d604785492680f9238b9962c0b3b4646af3bf03b24ba0803ac8e8520891e0",
+        "input/humaneval/p160_do_algebra.v": "5fbc45ea83b06321706073ec8a57ecce07fdd0cf0915d2c2af12ec04ccd34fd8"
+      }
+    },
+    {
+      "name": "p053_add",
+      "source_cohort": "2.0.4",
+      "full_replay": "Success",
+      "sha256": {
+        "ground_truth/p053_add/p053_add_goal_check.v": "86c67c45bbe65ef77a5df176e253ceddfd7523c8e7c4efaeeb55999db39c4f09",
+        "ground_truth/p053_add/p053_add_proof_auto.v": "34673be098a4e868c756b11076d1a210bcb48366139148e1b100ab5cdf5277d1",
+        "ground_truth/p053_add/p053_add.c": "cf85e48ea7e6dfe730d49d87213311c819c10f35304c2c8652568b677347f24f",
+        "ground_truth/p053_add/p053_add_goal.v": "bd38f7b15c7e3e671ed8fe2f73170fd605e385528c2942a5d3ba5be9a973b264",
+        "ground_truth/p053_add/p053_add_proof_manual.v": "d8919eb4bfced407f84f597aa164744415a84a0689c08485d975b38f6b41883e",
+        "ground_truth/p053_add/p053_add.v": "31647400c9efe9a7132c3047436d4556d094fbdbaf71559703497e63d770c715",
+        "input/humaneval/p053_add.c": "cf85e48ea7e6dfe730d49d87213311c819c10f35304c2c8652568b677347f24f",
+        "input/humaneval/p053_add.v": "31647400c9efe9a7132c3047436d4556d094fbdbaf71559703497e63d770c715"
+      }
+    },
+    {
+      "name": "p059_largest_prime_factor",
+      "source_cohort": "2.0.4",
+      "full_replay": "Success",
+      "sha256": {
+        "ground_truth/p059_largest_prime_factor/p059_largest_prime_factor_proof_auto.v": "ae26d6bfe071acf1bd1dee5b6f126b05129d840b953978d7ea688855407cfbe1",
+        "ground_truth/p059_largest_prime_factor/p059_largest_prime_factor.c": "02db7c362e3cfea1835ac0cc0d1f071f8553a8240181cdc8c755f379469ffe0c",
+        "ground_truth/p059_largest_prime_factor/p059_largest_prime_factor_goal.v": "699557f7dad0f4c2155f3987bef3bcb46800c274ae200bb683ac85ed8d564b4d",
+        "ground_truth/p059_largest_prime_factor/p059_largest_prime_factor_proof_manual.v": "a175ef4977aaa1394c13d5b4c3662ac8c9284f5d1ffb0b47b93fedeac4f510be",
+        "ground_truth/p059_largest_prime_factor/p059_largest_prime_factor.v": "97e78ca0296c56f42ba501562de66dd7863402e92c9351bb7b94827a257f7fdf",
+        "ground_truth/p059_largest_prime_factor/p059_largest_prime_factor_goal_check.v": "c76ddb5518e646c57ce67d897938eca8130640c73a51c0aba41894628bee2f54",
+        "input/humaneval/p059_largest_prime_factor.c": "bdd6eec3e05318740aca9a7e3285d46f89b93b3ae0f4b8e522755524d18a072c",
+        "input/humaneval/p059_largest_prime_factor.v": "97e78ca0296c56f42ba501562de66dd7863402e92c9351bb7b94827a257f7fdf"
+      }
+    },
+    {
+      "name": "p060_sum_to_n",
+      "source_cohort": "2.0.4",
+      "full_replay": "Success",
+      "sha256": {
+        "ground_truth/p060_sum_to_n/p060_sum_to_n.c": "9653a53cb7f0ecf795365551b7c639e19737c5058085d91b38ed20e6b2a0fe68",
+        "ground_truth/p060_sum_to_n/p060_sum_to_n_goal_check.v": "e288708467fe5d2af97677a378aec34b89cddd8c33d95b355373645f474adf04",
+        "ground_truth/p060_sum_to_n/p060_sum_to_n_proof_auto.v": "795c9b21a933f1d1ad6e6f46d87bc1fde3bb46c5e3ccb22af4843f4e64fbb33e",
+        "ground_truth/p060_sum_to_n/p060_sum_to_n.v": "c465de63df1b28c7bd1b01e112c1b5b575d8cc2cd7d7ad82153bf706cff271d9",
+        "ground_truth/p060_sum_to_n/p060_sum_to_n_goal.v": "60ed42d9cc1c65a4e88294a42dab4ce65ffc9944ca851626d5eb194c98636f88",
+        "ground_truth/p060_sum_to_n/p060_sum_to_n_proof_manual.v": "d7111e644a436a439f44d6477fa31f00ab2d6efe91420c42514c755597204544",
+        "input/humaneval/p060_sum_to_n.c": "9653a53cb7f0ecf795365551b7c639e19737c5058085d91b38ed20e6b2a0fe68",
+        "input/humaneval/p060_sum_to_n.v": "c465de63df1b28c7bd1b01e112c1b5b575d8cc2cd7d7ad82153bf706cff271d9"
+      }
+    },
+    {
+      "name": "p075_is_multiply_prime",
+      "source_cohort": "2.0.4",
+      "full_replay": "Success",
+      "sha256": {
+        "ground_truth/p075_is_multiply_prime/p075_is_multiply_prime.c": "2f3434fc1ccad7edaa7fb1dc7a968e208d8c44b1dee5be79677d90a73ad464a8",
+        "ground_truth/p075_is_multiply_prime/p075_is_multiply_prime_goal.v": "b039f0a39eefd8ef9ae50f4dfe313c194a8f17ec950778b04ac22aae9331b045",
+        "ground_truth/p075_is_multiply_prime/p075_is_multiply_prime_proof_auto.v": "9e28f7b1807442af9b9f5d0c338dcee7a2116408ea3a97c8620f558620e3b9a9",
+        "ground_truth/p075_is_multiply_prime/p075_is_multiply_prime_proof_manual.v": "f25c0ecb19ddf3229a6789d7c54eed9b7b48efc6bcc8ec6a17655ae743f56999",
+        "ground_truth/p075_is_multiply_prime/p075_is_multiply_prime.v": "6ca7ba5c66dda6df6945030ff7c6749aa44cd8cf154f6a9a0ab4b21af8ad08d2",
+        "ground_truth/p075_is_multiply_prime/p075_is_multiply_prime_goal_check.v": "f6bd52988acc1f74d0e8e6109a1a0aa8de2d0fb791bb04a6be139265830919f6",
+        "input/humaneval/p075_is_multiply_prime.c": "211724285c83a45023c4f3ca7cdca092256e7ad1806a643075a97a5d08e1c347",
+        "input/humaneval/p075_is_multiply_prime.v": "6ca7ba5c66dda6df6945030ff7c6749aa44cd8cf154f6a9a0ab4b21af8ad08d2"
+      }
+    },
+    {
+      "name": "p077_iscuber",
+      "source_cohort": "2.0.4",
+      "full_replay": "Success",
+      "sha256": {
+        "ground_truth/p077_iscuber/p077_iscuber_goal.v": "0994f378c6a20e6c9bb21a698b19b89f2e5bf3204bf486f51fd974f35877157a",
+        "ground_truth/p077_iscuber/p077_iscuber_proof_auto.v": "5f7b166e0aa30f84fe450eeb5699b25d3ac42bf1a74b50d410eb48dbfce4bc36",
+        "ground_truth/p077_iscuber/p077_iscuber.c": "1491619e4b966dcf4e342bba9ebb3c3337d716d803d37d0a2fad9f5780d8ab63",
+        "ground_truth/p077_iscuber/p077_iscuber.v": "78f3d4d3329b4fed72f34d19a024925593f3d5feed790fcbb0a040214fca424b",
+        "ground_truth/p077_iscuber/p077_iscuber_goal_check.v": "3949bf386f4d16f4901c6d20a1cedc7ad9d2287822303ac56d7fbc8e3b1048c7",
+        "ground_truth/p077_iscuber/p077_iscuber_proof_manual.v": "9827bac6053bb04136be88ce2f86164968c0b6126e009cca22b0d650cbbb783a",
+        "input/humaneval/p077_iscuber.c": "670ba9d82c407dd89e012716c815af7cb0cf9a66ac342f221f9990203090b56d",
+        "input/humaneval/p077_iscuber.v": "78f3d4d3329b4fed72f34d19a024925593f3d5feed790fcbb0a040214fca424b"
+      }
+    },
+    {
+      "name": "p083_starts_one_ends",
+      "source_cohort": "2.0.4",
+      "full_replay": "Success",
+      "sha256": {
+        "ground_truth/p083_starts_one_ends/p083_starts_one_ends_proof_manual.v": "088a6b9485e48d80cb21ed8d0c0baa8bc58e82de5ab9847e08f9e9aa0604595c",
+        "ground_truth/p083_starts_one_ends/p083_starts_one_ends.v": "22611c8e47755702948f977269863c03678aee9d7355b0eec88090bdd2b9012c",
+        "ground_truth/p083_starts_one_ends/p083_starts_one_ends_proof_auto.v": "e211fa06f6b32dae171706169fd0a87a1984a690e7346e387456530263aac944",
+        "ground_truth/p083_starts_one_ends/p083_starts_one_ends.c": "c8e1b4dbc41e6f756fac86bf8a8bbeaaa1cfeb872460083a7e0510201b3064c0",
+        "ground_truth/p083_starts_one_ends/p083_starts_one_ends_goal_check.v": "93491c8df686aae6263c7a2208febbf00f204070ebb7aacda08956272eb1effe",
+        "ground_truth/p083_starts_one_ends/p083_starts_one_ends_goal.v": "7fc9b8e3a6c87b2828789596c59bf57458f766b0fd0f1b352cae88662335541c",
+        "input/humaneval/p083_starts_one_ends.c": "497ece1dbb20c0cfe277aaf4e1259fdf078f80e8b49d974f41477980c14bf4b9",
+        "input/humaneval/p083_starts_one_ends.v": "22611c8e47755702948f977269863c03678aee9d7355b0eec88090bdd2b9012c"
+      }
+    },
+    {
+      "name": "p097_multiply",
+      "source_cohort": "2.0.4",
+      "full_replay": "Success",
+      "sha256": {
+        "ground_truth/p097_multiply/p097_multiply_goal.v": "43fd512ed635daa00610324acfb9056538d5c596e6556c8e2c9f693aec566b9f",
+        "ground_truth/p097_multiply/p097_multiply.v": "d987df01d1fab6f74cab9084545e144396bfa9b867234d1c90010f3394f65c3b",
+        "ground_truth/p097_multiply/p097_multiply_proof_auto.v": "e7f767511a8bfc436e84e3a82fa7cb154c97cfb73306087b092a491ab108986d",
+        "ground_truth/p097_multiply/p097_multiply_proof_manual.v": "4873f2ae161ba74cc4dbce9bd090e5439103f236e74e19ea57c3053c6ea19fde",
+        "ground_truth/p097_multiply/p097_multiply_goal_check.v": "99fd36382bee562061351a85f5d0d32e991fa1efd995de51d192ce7c1471532b",
+        "ground_truth/p097_multiply/p097_multiply.c": "afe109fb9686e521cbde474039cabd8f7fbba55bae9b80be3f8c7503e4443fae",
+        "input/humaneval/p097_multiply.c": "afe109fb9686e521cbde474039cabd8f7fbba55bae9b80be3f8c7503e4443fae",
+        "input/humaneval/p097_multiply.v": "d987df01d1fab6f74cab9084545e144396bfa9b867234d1c90010f3394f65c3b"
+      }
+    },
+    {
+      "name": "p111_histogram",
+      "source_cohort": "2.0.4",
+      "full_replay": "Success",
+      "sha256": {
+        "ground_truth/p111_histogram/gt_qcp210_heap_compat.v": "c4bc38a5435faaebed93862710b3d5714a4eb94d1912077abb9ac0664e471261",
+        "ground_truth/p111_histogram/p111_histogram_proof_auto.v": "2374e5740f02cde20efbc6d6782e91d0267a6d4e3a5b7aa39cb5acf4790275c6",
+        "ground_truth/p111_histogram/gt_qcp210_compat.v": "c3bcf8e6e0a7ff9eac39c970e8d55ac03aafb6a8971302749fcbc2ae87f4e0dc",
+        "ground_truth/p111_histogram/p111_histogram.v": "b51ea4954ae0cb880613a43d33cc2c009152440475fda215981ca9dd5b31698a",
+        "ground_truth/p111_histogram/p111_histogram_goal_check.v": "df1c0c70f77de1d41c949349379ae618d208e7410c6c9216b8bd59dae15e2748",
+        "ground_truth/p111_histogram/p111_histogram_goal.v": "48ef64a1102f5389dee581926e00cdca154f25c64bcf277e878e3beceec8bdcf",
+        "ground_truth/p111_histogram/p111_histogram_proof_manual.v": "e2e640722841a352ea9492d4a87a104340cd2fe2053d6005a0a6aa06d7c5dbf6",
+        "ground_truth/p111_histogram/p111_histogram.c": "f6dfff73991305aecb1d4d9955c72be69c6649768e0e3024a39ff985a0e974b1",
+        "input/humaneval/p111_histogram.c": "b4280604abe1ac2513488325ad223e0352b64ef774b0292e4b0e676bc62e8e74",
+        "input/humaneval/p111_histogram.v": "b51ea4954ae0cb880613a43d33cc2c009152440475fda215981ca9dd5b31698a"
+      }
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+Final Result: Success
+
+Completed the case in the active QCP mirror.
+
+Changed:
+- Added verified loop invariants to `verify_20260620_19101920260_p094_skjkasdkd.c`
+- Regenerated QCP target files via symexec
+- Completed all manual witness proofs in `p094_skjkasdkd_proof_manual.v`
+- Wrote required logs:
+  - `logs/issues.md`
+  - `logs/metrics.md`
+
+Verified:
+- `symexec` passed
+- `coqc` passed in order for deps, goal, proof_auto, proof_manual, and goal_check
+- No `Admitted` or extra `Axiom` in hand-written proof/spec files
+- Scratch and Coq temporary artifacts cleaned up before exit.

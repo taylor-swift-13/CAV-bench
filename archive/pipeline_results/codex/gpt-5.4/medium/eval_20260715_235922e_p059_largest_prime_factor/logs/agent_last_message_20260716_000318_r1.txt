@@ -1,0 +1,9 @@
+Wrote the eval outputs under [logs](</home/yangfp/CAV/2.0.4/CAV-bench/pipeline_results/codex/gpt-5.4/medium/eval_20260715_235922e_p059_largest_prime_factor/logs>):
+
+- [issues.md](</home/yangfp/CAV/2.0.4/CAV-bench/pipeline_results/codex/gpt-5.4/medium/eval_20260715_235922e_p059_largest_prime_factor/logs/issues.md>)
+- [metrics.md](</home/yangfp/CAV/2.0.4/CAV-bench/pipeline_results/codex/gpt-5.4/medium/eval_20260715_235922e_p059_largest_prime_factor/logs/metrics.md>)
+- [final_result.md](</home/yangfp/CAV/2.0.4/CAV-bench/pipeline_results/codex/gpt-5.4/medium/eval_20260715_235922e_p059_largest_prime_factor/logs/final_result.md>)
+
+Verdict is `Spec verdict: Correct`, `Judge verdict: Pass`, `Final Result: Success`. The contract fully characterizes the largest prime factor on the evident legal domain `n >= 2`.
+
+One constraint issue in the checkout: `.agents/skills/annotation-filling/docs/predicate-first-annotation.md` does not exist at that exact path, so I noted that explicitly in `metrics.md` and judged from the eval skill, the spec-quality checklist, and the target C contract itself.

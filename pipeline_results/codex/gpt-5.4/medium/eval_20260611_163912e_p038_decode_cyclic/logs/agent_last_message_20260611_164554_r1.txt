@@ -1,0 +1,9 @@
+已按约束完成 eval，并把结果写到：
+
+- [issues.md](../output/eval_20260611_163912e_p038_decode_cyclic/logs/issues.md)
+- [metrics.md](../output/eval_20260611_163912e_p038_decode_cyclic/logs/metrics.md)
+- [final_result.md](../output/eval_20260611_163912e_p038_decode_cyclic/logs/final_result.md)
+
+结论是 `Spec verdict: Correct`、`Judge verdict: Pass`、`Final Result: Success`。这份 contract 的外部谓词在 companion `.v` 中有定义，后置条件按位置映射完整刻画了输出内容，属于直接的数学性质描述，不是 Rocq 算法镜像。
+
+按你给的 stage boundary，我没有额外做 contract runner 负责的 parse/compile/wellformed/forbidden-assumption 检查。

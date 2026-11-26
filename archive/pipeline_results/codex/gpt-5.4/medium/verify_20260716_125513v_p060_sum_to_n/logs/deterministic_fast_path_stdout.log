@@ -1,0 +1,8 @@
+# symexec
+Start to symbolic execution on program : /home/yangfp/CAV/2.0.4/CAV-bench/annotated/verify_20260716_125513v_p060_sum_to_n.c
+Symbolic Execution into function p060_sum_to_n
+End of symbolic execution of function p060_sum_to_n
+Successfully finished symbolic execution
+
+# audit
+Skipping pre-audit coqc replay; verify_audit_check owns the single authoritative compile pass for this deterministic fast path.

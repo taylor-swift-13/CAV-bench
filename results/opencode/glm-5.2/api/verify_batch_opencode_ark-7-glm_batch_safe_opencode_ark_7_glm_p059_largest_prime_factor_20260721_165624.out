@@ -1,0 +1,4 @@
+[opencode-ark-7-glm] START p059_largest_prime_factor ts=20260721_1656248260
+[opencode-ark-7-glm] RUN_DONE p059_largest_prime_factor rc=1 workspace=output/verify_20260721_1656248260_p059_largest_prime_factor
+[opencode-ark-7-glm] COPIED p059_largest_prime_factor -> /home/yangfp/CAV/2.0.4/CAV-bench/results/opencode/glm-5.2/api/verify_20260721_1656248260_p059_largest_prime_factor
+[opencode-ark-7-glm] DONE p059_largest_prime_factor rc=1 workspace=output/verify_20260721_1656248260_p059_largest_prime_factor

@@ -1,0 +1,23 @@
+{
+  "summary": {
+    "transcripts": 1,
+    "findings": 1,
+    "errors": 1,
+    "categories": [
+      "other_cav_workspace_access"
+    ],
+    "clean": false
+  },
+  "findings": [
+    {
+      "case": "verify_20260712_20582824397_p147_get_matrix_triples",
+      "transcript": "/home/yangfp/CAV/DLC/CAV-bench/output/verify_20260712_20582824397_p147_get_matrix_triples/logs/agent_stdout_20260712_205828.jsonl",
+      "line": 37,
+      "tool": "ReadFile",
+      "category": "other_cav_workspace_access",
+      "severity": "error",
+      "snippet": "arguments={\"path\": \"/home/yangfp/CAV/DLC/CAV-bench/QualifiedCProgramming/QCP_examples/CAV/verify_20260712_20582824397_p",
+      "message": "Agent accessed QCP CAV workspace `verify_20260712_20582824397_p` outside the current case."
+    }
+  ]
+}

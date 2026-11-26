@@ -1,0 +1,5 @@
+Updated the staged case in the active QCP mirror. The C file now has the required loop invariant and element-binding assertion, and `p151_double_the_difference_proof_manual.v` now contains the missing safety / entail / return witness proofs.
+
+Verification succeeded in the mirror: symexec reached the end of `double_the_difference`, the ordered Coq sequence passed through `p151_double_the_difference_goal_check.v`, and I wrote the required logs to `SeparationLogic/examples/CAV/verify_20260717_14563311957_p151_double_the_difference/logs/issues.md` and `.../logs/metrics.md`.
+
+Final Result: Success

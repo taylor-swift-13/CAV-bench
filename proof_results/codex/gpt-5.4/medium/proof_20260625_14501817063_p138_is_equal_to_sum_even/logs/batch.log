@@ -1,0 +1,17 @@
+[codex-54-medium] START_PROOF_ONLY p138_is_equal_to_sum_even ts=20260625_14501817063 annotated=/home/yangfp/CAV/C/CAV/annotated_input/humaneval/p138_is_equal_to_sum_even.c
+[proof] workspace=/home/yangfp/CAV/C/CAV/output/proof_20260625_14501817063_p138_is_equal_to_sum_even
+[proof] input_c=/home/yangfp/CAV/C/CAV/annotated_input/humaneval/p138_is_equal_to_sum_even.c
+[proof] annotated_input_c=/home/yangfp/CAV/C/CAV/annotated_input/humaneval/p138_is_equal_to_sum_even.c
+[proof] function_name=p138_is_equal_to_sum_even
+[proof] qcp_agent_c=/home/yangfp/CAV/C/CAV/QualifiedCProgramming/QCP_examples/CAV/proof_20260625_14501817063_p138_is_equal_to_sum_even/proof_20260625_14501817063_p138_is_equal_to_sum_even.c
+[proof] agent=codex
+[proof] model=gpt-5.4
+[proof] reasoning_effort=medium
+[proof] agent_exec_completed exit_code=0
+[proof] annotated_collection=collected QCP annotated C: /home/yangfp/CAV/C/CAV/annotated/proof_20260625_14501817063_p138_is_equal_to_sum_even.c <- /home/yangfp/CAV/C/CAV/QualifiedCProgramming/QCP_examples/CAV/proof_20260625_14501817063_p138_is_equal_to_sum_even/proof_20260625_14501817063_p138_is_equal_to_sum_even.c
+[proof] log_collection count=2
+[proof] artifact_collection count=4
+[proof] proof_completed=proof_audit_success:/home/yangfp/CAV/C/CAV/output/proof_20260625_14501817063_p138_is_equal_to_sum_even/logs/audit_check_coqc.log;verify_audit_success:/home/yangfp/CAV/C/CAV/output/proof_20260625_14501817063_p138_is_equal_to_sum_even/logs/verify_audit.json;audit_check_success:/home/yangfp/CAV/C/CAV/output/proof_20260625_14501817063_p138_is_equal_to_sum_even/logs/audit_check_coqc.log
+[proof] cleaned_compile_artifacts count=0
+/home/yangfp/CAV/C/CAV/output/proof_20260625_14501817063_p138_is_equal_to_sum_even
+[codex-54-medium] RUN_DONE p138_is_equal_to_sum_even rc=0 workspace=output/proof_20260625_14501817063_p138_is_equal_to_sum_even

@@ -1,0 +1,15 @@
+Implemented and verified the case in the active QCP mirror.
+
+Changed:
+- [annotated C](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260626_14165830392_p073_smallest_change/verify_20260626_14165830392_p073_smallest_change.c)
+- [manual proofs](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260626_14165830392_p073_smallest_change/p073_smallest_change_proof_manual.v)
+- [issues.md](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260626_14165830392_p073_smallest_change/logs/issues.md)
+- [metrics.md](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260626_14165830392_p073_smallest_change/logs/metrics.md)
+
+Final checks passed:
+- `symexec`
+- `coqc` for deps, goal, proof_auto, proof_manual, goal_check
+- manual proof audit: no `Admitted`, no extra `Axiom`, no helper lemmas/definitions
+- active case `.tmp` and `.aux` cleanup completed
+
+Final Result: Success

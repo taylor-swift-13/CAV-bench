@@ -1,0 +1,46 @@
+{
+  "ok": false,
+  "workspace": "/home/yangfp/CAV/DLC/CAV-bench/output/verify_20260707_1614124939_p029_filter_by_prefix",
+  "case": "p029_filter_by_prefix",
+  "inputs": {
+    "input_c": "/home/yangfp/CAV/DLC/CAV-bench/input/humaneval/p029_filter_by_prefix.c",
+    "input_v": "/home/yangfp/CAV/DLC/CAV-bench/input/humaneval/p029_filter_by_prefix.v",
+    "annotated_c": "/home/yangfp/CAV/DLC/CAV-bench/annotated/verify_20260707_1614124939_p029_filter_by_prefix.c"
+  },
+  "summary": {
+    "findings": 2,
+    "errors": 1,
+    "warnings": 1,
+    "groups": {
+      "import_review": 1,
+      "source_integrity": 1
+    },
+    "categories": {
+      "executable_c_changed": 1,
+      "forbidden_import": 1
+    },
+    "ok": false
+  },
+  "findings": [
+    {
+      "case": "p029_filter_by_prefix",
+      "group": "source_integrity",
+      "category": "executable_c_changed",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/DLC/CAV-bench/annotated/verify_20260707_1614124939_p029_filter_by_prefix.c",
+      "line": 0,
+      "snippet": "",
+      "message": "Verified C changes executable code after removing comments/QCP annotations."
+    },
+    {
+      "case": "p029_filter_by_prefix",
+      "group": "import_review",
+      "category": "forbidden_import",
+      "severity": "warning",
+      "file": "/home/yangfp/CAV/DLC/CAV-bench/output/verify_20260707_1614124939_p029_filter_by_prefix/coq/generated/p029_filter_by_prefix_proof_manual.v",
+      "line": 23,
+      "snippet": "Require Import p029_filter_by_prefix.",
+      "message": "Import `p029_filter_by_prefix` is outside the known QCP/Coq library set; confirm it is not used to smuggle in an assumption."
+    }
+  ]
+}

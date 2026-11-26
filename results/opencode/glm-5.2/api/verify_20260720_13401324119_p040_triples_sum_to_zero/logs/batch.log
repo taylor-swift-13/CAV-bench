@@ -1,0 +1,28 @@
+[opencode-ark-8-glm] START p040_triples_sum_to_zero ts=20260720_13401324119
+[verify] workspace=/home/yangfp/CAV/main/CAV-bench/output/verify_20260720_13401324119_p040_triples_sum_to_zero
+[verify] input_c=/home/yangfp/CAV/main/CAV-bench/input/humaneval/p040_triples_sum_to_zero.c
+[verify] function_name=p040_triples_sum_to_zero
+[verify] input_v=/home/yangfp/CAV/main/CAV-bench/input/humaneval/p040_triples_sum_to_zero.v
+[verify] annotated_c=/home/yangfp/CAV/main/CAV-bench/annotated/verify_20260720_13401324119_p040_triples_sum_to_zero.c
+[verify] qcp_agent_c=/home/yangfp/CAV/main/CAV-bench/QualifiedCProgramming/QCP_examples/CAV/verify_20260720_13401324119_p040_triples_sum_to_zero/verify_20260720_13401324119_p040_triples_sum_to_zero.c
+[verify] agent=opencode
+[verify] model=glm-5.2
+[verify] reasoning_effort=api
+[verify] reasoning_effort_supported=False
+[verify] claude_effort_supported=False
+[verify] agent_exec_start attempt=1 round_timeout_seconds=5399 total_budget_seconds=5400
+[verify] agent_exec_timeout attempt=1 detail=external agent run exceeded remaining timeout budget of 5399 seconds
+[verify] opencode_runtime_artifacts_removed=5
+[verify] deps_spec_integrity=passed
+[verify] agent_exec_failed attempt=1 exit_code=124
+[verify] annotated_collection=collected QCP annotated C: /home/yangfp/CAV/main/CAV-bench/annotated/verify_20260720_13401324119_p040_triples_sum_to_zero.c <- /home/yangfp/CAV/main/CAV-bench/QualifiedCProgramming/QCP_examples/CAV/verify_20260720_13401324119_p040_triples_sum_to_zero/verify_20260720_13401324119_p040_triples_sum_to_zero.c
+[verify] log_collection count=0
+[verify] artifact_collection count=0
+[verify] agent_exec_budget_exhausted_after_attempt
+[verify] cleaned_compile_artifacts count=0
+[verify] stdout_jsonl=/home/yangfp/CAV/main/CAV-bench/output/verify_20260720_13401324119_p040_triples_sum_to_zero/logs/agent_stdout_20260720_134013.jsonl
+[verify] stdout_timeline=/home/yangfp/CAV/main/CAV-bench/output/verify_20260720_13401324119_p040_triples_sum_to_zero/logs/agent_stdout_20260720_134013.jsonl.timeline.tsv
+[verify] stderr_log=/home/yangfp/CAV/main/CAV-bench/output/verify_20260720_13401324119_p040_triples_sum_to_zero/logs/agent_stderr_20260720_134013.log
+[verify] last_message=/home/yangfp/CAV/main/CAV-bench/output/verify_20260720_13401324119_p040_triples_sum_to_zero/logs/agent_last_message_20260720_134013.txt
+/home/yangfp/CAV/main/CAV-bench/output/verify_20260720_13401324119_p040_triples_sum_to_zero
+[opencode-ark-8-glm] RUN_DONE p040_triples_sum_to_zero rc=124 workspace=output/verify_20260720_13401324119_p040_triples_sum_to_zero

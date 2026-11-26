@@ -1,0 +1,3 @@
+已完成 contract 产物，主要文件是 [p036_fizz_buzz.c](/home/yangfp/CAV/C/CAV/mid/humaneval/p036_fizz_buzz.c) 和 [p036_fizz_buzz.v](/home/yangfp/CAV/C/CAV/mid/humaneval/p036_fizz_buzz.v)。`C` 侧只保留函数级 `Require/Ensure`，把数学语义放到 companion `.v` 的 `total_seven_count_below` 里，避免在 contract 阶段引入 loop invariant 或证明期 annotation。前条件用了 `0 <= n && n <= 1000000000`，用于排除负数语义偏差并控制 `count` 的有符号溢出风险。
+
+验证方面，`coqc ../mid/humaneval/p036_fizz_buzz.v` 已通过；`check_spec_wellformed` 在当前环境中不存在，无法执行这个 gate。日志已写到 [issues.md](/home/yangfp/CAV/C/CAV/pipeline_results/codex/gpt-5.4/medium/contract_20260611_163327c_p036_fizz_buzz/logs/issues.md) 和 [metrics.md](/home/yangfp/CAV/C/CAV/pipeline_results/codex/gpt-5.4/medium/contract_20260611_163327c_p036_fizz_buzz/logs/metrics.md)。

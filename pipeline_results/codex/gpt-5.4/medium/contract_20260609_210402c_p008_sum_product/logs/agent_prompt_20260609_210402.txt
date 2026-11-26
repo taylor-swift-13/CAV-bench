@@ -1,0 +1,8 @@
+Follow this skill as the complete workflow: /home/yangfp/CAV/C/CAV/skills/contract/SKILL.md
+
+Inputs:
+- Raw markdown: `/home/yangfp/CAV/C/CAV/raw/humaneval/p008_sum_product.md`
+- Target function: `p008_sum_product`
+- Workspace: `/home/yangfp/CAV/C/CAV/output/contract_20260609_210402c_p008_sum_product`
+- Output C: `/home/yangfp/CAV/C/CAV/mid/humaneval/p008_sum_product.c`
+- Optional output V: `/home/yangfp/CAV/C/CAV/mid/humaneval/p008_sum_product.v`

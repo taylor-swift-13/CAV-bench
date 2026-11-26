@@ -30,6 +30,9 @@ Local Open Scope list_scope.
 
 (* Proof helpers moved from p015_string_sequence.v so public contract files expose definitions only. *)
 
+Require Import gt_qcp210_compat.
+Ltac pre_process ::= gt_pre_process.
+
 Lemma p015_sequence_prefix_1 :
   sequence_prefix 1 = [48].
 Proof.
@@ -367,10 +370,7 @@ Proof.
   unfold CharArray.full, store_array.
   simpl store_array_rec.
   entailer!.
-  - replace (0 + 1) with 1 by lia.
-    replace (retval + 0 * sizeof(CHAR)) with (retval + 0) by lia.
-    entailer!.
-  - intros q [Hq0 Hq1].
+  intros q [Hq0 Hq1].
     assert (q = 0) by lia.
     subst q.
     simpl.

@@ -1,0 +1,1 @@
+2026-06-11T13:57:00.379239Z ERROR codex_core::tools::router: error=exec_command failed for `/bin/bash -lc "sed -n '1,260p' .agents/skills/annotation-filling/docs/builtin-array-string-support.md"`: CreateProcess { message: "Rejected(\"Failed to create unified exec process: No such file or directory (os error 2)\")" }

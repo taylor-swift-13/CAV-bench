@@ -1,0 +1,26 @@
+[ark-4-glm] START p028_concatenate ts=20260627_13123110960
+[verify] workspace=/home/yangfp/CAV/DLC/CAV/output/verify_20260627_13123110960_p028_concatenate
+[verify] input_c=/home/yangfp/CAV/DLC/CAV/input/humaneval/p028_concatenate.c
+[verify] function_name=p028_concatenate
+[verify] input_v=/home/yangfp/CAV/DLC/CAV/input/humaneval/p028_concatenate.v
+[verify] annotated_c=/home/yangfp/CAV/DLC/CAV/annotated/verify_20260627_13123110960_p028_concatenate.c
+[verify] qcp_agent_c=/home/yangfp/CAV/DLC/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260627_13123110960_p028_concatenate/verify_20260627_13123110960_p028_concatenate.c
+[verify] agent=claude
+[verify] model=glm-5.2
+[verify] reasoning_effort=api
+[verify] reasoning_effort_supported=False
+[verify] claude_effort_supported=True
+[verify] agent_exec_start attempt=1 round_timeout_seconds=5399 total_budget_seconds=5400
+[verify] deps_spec_integrity=passed
+[verify] agent_exec_completed attempt=1 exit_code=0
+[verify] annotated_collection=collected QCP annotated C: /home/yangfp/CAV/DLC/CAV/annotated/verify_20260627_13123110960_p028_concatenate.c <- /home/yangfp/CAV/DLC/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260627_13123110960_p028_concatenate/verify_20260627_13123110960_p028_concatenate.c
+[verify] log_collection count=2
+[verify] artifact_collection count=4
+[verify] verify_completed=verify_audit_success:/home/yangfp/CAV/DLC/CAV/output/verify_20260627_13123110960_p028_concatenate/logs/verify_audit.json;audit_check_success:/home/yangfp/CAV/DLC/CAV/output/verify_20260627_13123110960_p028_concatenate/logs/audit_check_coqc.log
+[verify] cleaned_compile_artifacts count=0
+[verify] stdout_jsonl=/home/yangfp/CAV/DLC/CAV/output/verify_20260627_13123110960_p028_concatenate/logs/agent_stdout_20260627_131231.jsonl
+[verify] stdout_timeline=/home/yangfp/CAV/DLC/CAV/output/verify_20260627_13123110960_p028_concatenate/logs/agent_stdout_20260627_131231.jsonl.timeline.tsv
+[verify] stderr_log=/home/yangfp/CAV/DLC/CAV/output/verify_20260627_13123110960_p028_concatenate/logs/agent_stderr_20260627_131231.log
+[verify] last_message=/home/yangfp/CAV/DLC/CAV/output/verify_20260627_13123110960_p028_concatenate/logs/agent_last_message_20260627_131231.txt
+/home/yangfp/CAV/DLC/CAV/output/verify_20260627_13123110960_p028_concatenate
+[ark-4-glm] RUN_DONE p028_concatenate rc=0 workspace=output/verify_20260627_13123110960_p028_concatenate

@@ -1,0 +1,8 @@
+评测已完成。`p042_incr_list` 的 contract 判定为 `Spec verdict: Correct`、`Judge verdict: Pass`，`Final Result: Success`。
+
+结论依据很直接：前置条件只要求合法输入数组、精确长度和避免 `+1` 溢出的最小整数约束；后置条件逐点刻画 `out_l[i] == l0[i] + 1`，同时保留输入数组并完整描述返回结构体与输出数组资源。这满足 QCP 的 spec-quality 要求，也没有落入算法镜像式规格。
+
+结果文件已写到：
+- `../output/eval_20260611_174657e_p042_incr_list/logs/issues.md`
+- `../output/eval_20260611_174657e_p042_incr_list/logs/metrics.md`
+- `../output/eval_20260611_174657e_p042_incr_list/logs/final_result.md`

@@ -1,0 +1,9 @@
+Created [p002_truncate_number.c](/home/yangfp/CAV/2.0.4/CAV-bench/mid/humaneval/p002_truncate_number.c:1) with a function-level contract only, no verify-phase annotations, and no companion `.v` because the allowed references contained no float-specific predicate library to define a better external semantic wrapper.
+
+The contract requires a nonnegative finite float domain and ensures the result is `number - floorf(number)` with `0.0f <= __return < 1.0f`. I also wrote the required logs in [issues.md](/home/yangfp/CAV/2.0.4/CAV-bench/pipeline_results/codex/gpt-5.4/medium/contract_20260716_105338c_p002_truncate_number/logs/issues.md:1) and [metrics.md](/home/yangfp/CAV/2.0.4/CAV-bench/pipeline_results/codex/gpt-5.4/medium/contract_20260716_105338c_p002_truncate_number/logs/metrics.md:1).
+
+Validation I could run:
+- `cc -fsyntax-only -IQCP_examples/QCP_demos_LLM ../mid/humaneval/p002_truncate_number.c` passed.
+
+Validation I could not run:
+- `check_spec_wellformed` and `symexec` were not available on `PATH` in this environment.

@@ -1,0 +1,10 @@
+当前还不能写 `Final Result: Success`。
+
+`symexec`、`deps`、`goal`、`proof_auto`、以及当前的 `proof_manual` 都能编译，但 `goal_check` 仍失败。现在的失败点已经从最初的 theorem 重名冲突，推进到了 `VC_Correctness` 缺少 `proof_auto` 未提供的字段，第一项是 `proof_of_concatenate_safety_wit_9`。这说明这个 case 里 `proof_manual.v` 需要只用原名补齐 `proof_auto.v` 缺失的那批 VC，而我目前只把已写证明保留成了 `_manual` 辅助引理，还没有把缺失字段那一批全部正式补齐。
+
+我已经把可直接完成的部分推进到：
+- `p028_concatenate_proof_manual.v` 编译通过
+- `goal_check.v` 不再报 theorem 重名
+- `goal_check.v` 现在卡在缺少手工 VC 实现，而不是基础编译或 annotation 问题
+
+剩余工作是继续在 [p028_concatenate_proof_manual.v](/home/yangfp/CAV/DLC/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260626_22290125207_p028_concatenate/p028_concatenate_proof_manual.v) 中，用原名补齐 `proof_auto` 缺失的那些 theorem，例如 `proof_of_concatenate_safety_wit_9`、`proof_of_concatenate_entail_wit_1..5/7..13/15/16`、`proof_of_concatenate_partial_solve_wit_1_pure`、`proof_of_concatenate_partial_solve_wit_3_pure`。

@@ -1,0 +1,21 @@
+The case is fully verified. Here's a summary of what was accomplished.
+
+## Summary
+
+I verified `p012_longest` (HumanEval "longest string in a vector") in the QCP mirror, preserving the original executable program and function contract and adding only verification annotations.
+
+**Annotations added** to the C file:
+- A partial loop `Inv` carrying the hidden property `longest_prefix_z_12(rows, i, best_idx, best)` plus existential tracking of the scratch locals `cur`/`len`.
+- Three `which implies` blocks: split `CharPtrArray2::full` → `missing_i * data_at * store_string` before `strlen`; merge back to `full` after the update; post-loop split into `missing_i * data_at * CharArray::full` so `return strings[best_idx]` binds the pointer directly.
+- A `where str = ...` clause instantiating `strlen`'s spec variable.
+
+**Proofs** (`p012_longest_proof_manual.v`): 13 supporting helper lemmas (list/string/`longest_prefix`/`problem_12_spec` bridges) and all 9 manual witnesses — loop init, invariant maintenance for the strict-max update (both branches), the functional some-branch/none-branch return specs, the loop-exit reduction, and the three `which implies` entailments. The functional-correctness ordering clauses are discharged from the *real* length inequalities in `longest_prefix_z_12`, not vacuously.
+
+**Final-check (dependency-ordered, from `SeparationLogic/`)** — reproduced from a clean state:
+- symexec: success (preserves the hand-written proof_manual)
+- `deps/p012_longest.v` → `goal.v` → `proof_auto.v` → `proof_manual.v` → `goal_check.v`: all exit 0
+- No `Admitted`, no extra `Axiom`, no forbidden lemma (all 23 scanned)
+
+`logs/issues.md` and `logs/metrics.md` are written; `deps/` left pristine; temp files cleaned.
+
+Final Result: Success

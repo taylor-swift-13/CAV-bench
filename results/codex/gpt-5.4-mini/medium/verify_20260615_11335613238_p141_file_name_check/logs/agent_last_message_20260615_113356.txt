@@ -1,0 +1,11 @@
+Audit still fails.
+
+What I changed:
+- Strengthened the loop invariant and increment-site assertions in [`verify_20260615_11335613238_p141_file_name_check.c`](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260615_11335613238_p141_file_name_check/verify_20260615_11335613238_p141_file_name_check.c).
+- Rebuilt [`p141_file_name_check_proof_manual.v`](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260615_11335613238_p141_file_name_check/p141_file_name_check_proof_manual.v) with a working proof skeleton for the `entail_wit_1_*` family.
+
+Current blocker:
+- `coqc` fails in [`p141_file_name_check_proof_manual.v`](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260615_11335613238_p141_file_name_check/p141_file_name_check_proof_manual.v) at line 139 inside `proof_of_p141_file_name_check_entail_wit_2`.
+- The remaining spatial subgoal reduces to a local-store frame proving `emp`, and the current `cancel`/`sep_apply` sequence does not discharge it.
+
+I have not written `logs/issues.md` or `logs/metrics.md` because the required audit still returns nonzero.

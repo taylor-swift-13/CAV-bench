@@ -1,0 +1,75 @@
+[codex-54-medium] START p037_sort_even dataset=humaneval
+[codex-54-medium] $ python3 scripts/run_pipeline.py raw/humaneval/p037_sort_even.md --function-name p037_sort_even --dataset humaneval --agent codex --model gpt-5.4 --reasoning-effort medium
+[pipeline] target=/home/yangfp/CAV/C/CAV/raw/humaneval/p037_sort_even.md name=p037_sort_even raw=True dir=/home/yangfp/CAV/C/CAV/output/pipeline_20260623_203409_p037_sort_even
+[pipeline] generated_input_dataset=humaneval input_c=/home/yangfp/CAV/C/CAV/mid/humaneval/p037_sort_even.c
+[pipeline] $ /usr/bin/python3 /home/yangfp/CAV/C/CAV/scripts/run_contract.py /home/yangfp/CAV/C/CAV/raw/humaneval/p037_sort_even.md --function-name p037_sort_even --timestamp 20260623_203409c --workspace-name p037_sort_even --timeout-seconds 1800 --dataset humaneval --keep-mid-output --agent codex --model gpt-5.4 --reasoning-effort medium
+[contract] workspace=/home/yangfp/CAV/C/CAV/output/contract_20260623_203409c_p037_sort_even
+[contract] input_md=/home/yangfp/CAV/C/CAV/raw/humaneval/p037_sort_even.md
+[contract] function_name=p037_sort_even
+[contract] target_c=/home/yangfp/CAV/C/CAV/mid/humaneval/p037_sort_even.c
+[contract] target_v=/home/yangfp/CAV/C/CAV/mid/humaneval/p037_sort_even.v
+[contract] agent=codex
+[contract] model=gpt-5.4
+[contract] reasoning_effort=medium
+[contract] reasoning_effort_supported=False
+[contract] claude_effort_supported=False
+[contract] agent_exec_start attempt=1 round_timeout_seconds=1799 total_budget_seconds=1800
+[contract] wellformed=ill_formed symexec_exit=1 detail=symexec did not start: [1;31mfatal error: [0mbison: syntax error, unexpected PT_LESS, expecting PT_STRINGLIT in /tmp/wf_8ya6a_gm/p037_sort_even.c:5:10 Start to symbolic execution on program : /tmp/wf_8ya6a_gm/p037_sort_even.c Start to parse strategies file int_array File Path: /home/yangfp/CAV/C/CAV/QualifiedCProgrammin
+[contract] contract_incomplete_retrying attempt=1 detail=symexec did not start: [1;31mfatal error: [0mbison: syntax error, unexpected PT_LESS, expecting PT_STRINGLIT in /tmp/wf_8ya6a_gm/p037_sort_even.c:5:10 Start to symbolic execution on program : /tmp/wf_8ya6a_gm/p037_sort_even.c Start to parse strategies file int_array File Path: /home/yangfp/CAV/C/CAV/QualifiedCProgrammin
+[contract] agent_exec_start attempt=2 round_timeout_seconds=1400 total_budget_seconds=1800
+[contract] wellformed=ill_formed symexec_exit=1 detail=symexec did not start: [1;31mfatal error: [0mCannot take the address of an rvalue in /tmp/wf_erckvv6h/p037_sort_even.c:49:1 Start to symbolic execution on program : /tmp/wf_erckvv6h/p037_sort_even.c Start to parse strategies file int_array File Path: /home/yangfp/CAV/C/CAV/QualifiedCProgramming/QCP_examples/QCP_demos_LL
+[contract] contract_incomplete_retrying attempt=2 detail=symexec did not start: [1;31mfatal error: [0mCannot take the address of an rvalue in /tmp/wf_erckvv6h/p037_sort_even.c:49:1 Start to symbolic execution on program : /tmp/wf_erckvv6h/p037_sort_even.c Start to parse strategies file int_array File Path: /home/yangfp/CAV/C/CAV/QualifiedCProgramming/QCP_examples/QCP_demos_LL
+[contract] agent_exec_start attempt=3 round_timeout_seconds=1016 total_budget_seconds=1800
+[contract] wellformed=well_formed symexec_exit=1 detail=symbolic execution started; spec parses
+[contract] agent_exec_completed attempt=3 exit_code=0
+[contract] agent_exec_completed exit_code=0 attempts=3
+[contract] stdout_jsonl=/home/yangfp/CAV/C/CAV/output/contract_20260623_203409c_p037_sort_even/logs/agent_stdout_20260623_204713.jsonl
+[contract] stderr_log=/home/yangfp/CAV/C/CAV/output/contract_20260623_203409c_p037_sort_even/logs/agent_stderr_20260623_204713.log
+[contract] last_message=/home/yangfp/CAV/C/CAV/output/contract_20260623_203409c_p037_sort_even/logs/agent_last_message_20260623_204713.txt
+/home/yangfp/CAV/C/CAV/output/contract_20260623_203409c_p037_sort_even
+[pipeline] $ /usr/bin/python3 /home/yangfp/CAV/C/CAV/scripts/run_eval.py /home/yangfp/CAV/C/CAV/mid/humaneval/p037_sort_even.c --function-name p037_sort_even --timestamp 20260623_203409e --workspace-name p037_sort_even --timeout-seconds 1800 --agent codex --model gpt-5.4 --reasoning-effort medium
+[eval] workspace=/home/yangfp/CAV/C/CAV/output/eval_20260623_203409e_p037_sort_even
+[eval] function_name=p037_sort_even agent=codex model=gpt-5.4
+[eval] reasoning_effort_supported=False
+[eval] claude_effort_supported=False
+[eval] agent_round=1 remaining=1799
+[eval] gate_pass spec:Correct|judge:Pass|evaluation_json_not_required
+[eval] status=Success verdict=Correct judge=Pass rounds=1 compute_evaluated=0
+/home/yangfp/CAV/C/CAV/output/eval_20260623_203409e_p037_sort_even
+[pipeline] eval gate rc=0 spec=Correct judge=Pass runner_success=True
+[pipeline] $ /usr/bin/python3 /home/yangfp/CAV/C/CAV/scripts/run_verify.py /home/yangfp/CAV/C/CAV/mid/humaneval/p037_sort_even.c --function-name p037_sort_even --timestamp 20260623_203409v --workspace-name p037_sort_even --timeout-seconds 7200 --agent codex --model gpt-5.4 --reasoning-effort medium
+[verify] workspace=/home/yangfp/CAV/C/CAV/output/verify_20260623_203409v_p037_sort_even
+[verify] input_c=/home/yangfp/CAV/C/CAV/mid/humaneval/p037_sort_even.c
+[verify] function_name=p037_sort_even
+[verify] input_v=<not provided>
+[verify] annotated_c=/home/yangfp/CAV/C/CAV/annotated/verify_20260623_203409v_p037_sort_even.c
+[verify] qcp_agent_c=/home/yangfp/CAV/C/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260623_203409v_p037_sort_even/verify_20260623_203409v_p037_sort_even.c
+[verify] agent=codex
+[verify] model=gpt-5.4
+[verify] reasoning_effort=medium
+[verify] reasoning_effort_supported=False
+[verify] claude_effort_supported=False
+[verify] trivial_fast_path_skipped detail=has_control_flow:\bfor\b
+[verify] agent_exec_start attempt=1 round_timeout_seconds=7199 total_budget_seconds=7200
+[verify] codex_reasoning_effort_mode=config value=medium
+[verify] deps_spec_integrity=passed
+[verify] agent_exec_completed attempt=1 exit_code=0
+[verify] annotated_collection=collected QCP annotated C: /home/yangfp/CAV/C/CAV/annotated/verify_20260623_203409v_p037_sort_even.c <- /home/yangfp/CAV/C/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260623_203409v_p037_sort_even/verify_20260623_203409v_p037_sort_even.c
+[verify] log_collection count=0
+[verify] artifact_collection count=4
+[verify] verify_incomplete attempt=1 final_result=missing_metrics:/home/yangfp/CAV/C/CAV/output/verify_20260623_203409v_p037_sort_even/logs/metrics.md detail=verify_audit_failed:/home/yangfp/CAV/C/CAV/output/verify_20260623_203409v_p037_sort_even/logs/verify_audit.json:categories=contract_weakening
+[verify] cleaned_compile_artifacts count=0
+[verify] stdout_jsonl=/home/yangfp/CAV/C/CAV/output/verify_20260623_203409v_p037_sort_even/logs/agent_stdout_20260623_205445.jsonl
+[verify] stdout_timeline=/home/yangfp/CAV/C/CAV/output/verify_20260623_203409v_p037_sort_even/logs/agent_stdout_20260623_205445.jsonl.timeline.tsv
+[verify] stderr_log=/home/yangfp/CAV/C/CAV/output/verify_20260623_203409v_p037_sort_even/logs/agent_stderr_20260623_205445.log
+[verify] last_message=/home/yangfp/CAV/C/CAV/output/verify_20260623_203409v_p037_sort_even/logs/agent_last_message_20260623_205445.txt
+/home/yangfp/CAV/C/CAV/output/verify_20260623_203409v_p037_sort_even
+[pipeline] verify audit_check=failed exit=1
+[pipeline] cost_summary=/home/yangfp/CAV/C/CAV/output/pipeline_20260623_203409_p037_sort_even/cost_summary.md
+[pipeline] status=audit_check_failed workspaces=3 summary=/home/yangfp/CAV/C/CAV/output/pipeline_20260623_203409_p037_sort_even/pipeline_summary.json
+archived /home/yangfp/CAV/C/CAV/output/pipeline_20260623_203409_p037_sort_even -> /home/yangfp/CAV/C/CAV/pipeline_results/codex/gpt-5.4/medium/pipeline_20260623_203409_p037_sort_even
+archived /home/yangfp/CAV/C/CAV/output/contract_20260623_203409c_p037_sort_even -> /home/yangfp/CAV/C/CAV/pipeline_results/codex/gpt-5.4/medium/contract_20260623_203409c_p037_sort_even
+archived /home/yangfp/CAV/C/CAV/output/eval_20260623_203409e_p037_sort_even -> /home/yangfp/CAV/C/CAV/pipeline_results/codex/gpt-5.4/medium/eval_20260623_203409e_p037_sort_even
+archived /home/yangfp/CAV/C/CAV/output/verify_20260623_203409v_p037_sort_even -> /home/yangfp/CAV/C/CAV/pipeline_results/codex/gpt-5.4/medium/verify_20260623_203409v_p037_sort_even
+[codex-54-medium] ARCHIVED p037_sort_even -> /home/yangfp/CAV/C/CAV/pipeline_results/codex/gpt-5.4/medium
+[codex-54-medium] PIPELINE_FAILED p037_sort_even rc=1 (artifacts archived)

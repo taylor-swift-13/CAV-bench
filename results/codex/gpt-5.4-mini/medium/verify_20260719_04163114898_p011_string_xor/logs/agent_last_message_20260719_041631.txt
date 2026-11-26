@@ -1,0 +1,11 @@
+The case is still blocked on `proof_of_p011_string_xor_entail_wit_2_1` in [p011_string_xor_proof_manual.v](/home/yangfp/CAV/main/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260719_04163114898_p011_string_xor/p011_string_xor_proof_manual.v#L22).
+
+Current status:
+- `p011_string_xor_goal.v` still compiles.
+- `p011_string_xor_proof_auto.v` still compiles.
+- `p011_string_xor_proof_manual.v` does not compile yet.
+- `p011_string_xor_goal_check.v` cannot compile until the manual proof exports `proof_of_p011_string_xor_entail_wit_2_1`.
+
+The immediate failure is a Coq focus/bullet issue in the first manual witness proof, currently reported at [p011_string_xor_proof_manual.v](/home/yangfp/CAV/main/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260719_04163114898_p011_string_xor/p011_string_xor_proof_manual.v#L43).
+
+I have not written final `issues.md` / `metrics.md` yet because the case is not complete.

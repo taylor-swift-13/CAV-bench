@@ -1,0 +1,14 @@
+Blocked on missing required inputs.
+
+I read `../skills/contract/SKILL.md` and `../raw/humaneval/p008_sum_product.md`. But the mandatory QCP docs you required before editing are not present at the specified paths, and the target C file also does not exist yet:
+
+- `.agents/skills/annotation-checking/docs/spec-quality-checklist.md` is missing
+- `.agents/skills/annotation-filling/docs/annotation-rules.md` is missing
+- `.agents/skills/annotation-filling/docs/predicate-first-annotation.md` is missing
+- `.agents/skills/annotation-filling/docs/array-predicate-selection.md` is therefore also likely missing from the same absent tree
+- `.agents/skills/annotation-filling/docs/reference-cases.md` is therefore also likely missing
+- `.agents/skills/annotation-filling/docs/common-annotation-errors.md` is therefore also likely missing
+- `.agents/skills/annotation-filling/docs/builtin-array-string-support.md` is therefore also likely missing
+- `../mid/humaneval/p008_sum_product.c` is missing; `../mid/humaneval/` is empty
+
+Because you explicitly required those docs to be read before editing, I stopped rather than guessing or bypassing the workflow. If you want, send the correct doc paths or restore that `.agents/skills/.../docs` tree, and I’ll continue by creating `../mid/humaneval/p008_sum_product.c`, any needed `../mid/humaneval/p008_sum_product.v`, and the required workspace logs.

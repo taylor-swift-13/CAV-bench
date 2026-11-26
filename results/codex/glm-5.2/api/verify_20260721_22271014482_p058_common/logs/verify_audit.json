@@ -1,0 +1,34 @@
+{
+  "ok": false,
+  "workspace": "/home/yangfp/CAV/main/CAV-bench/output/verify_20260721_22271014482_p058_common",
+  "case": "p058_common",
+  "inputs": {
+    "input_c": "/home/yangfp/CAV/main/CAV-bench/input/humaneval/p058_common.c",
+    "input_v": "/home/yangfp/CAV/main/CAV-bench/input/humaneval/p058_common.v",
+    "annotated_c": "/home/yangfp/CAV/main/CAV-bench/annotated/verify_20260721_22271014482_p058_common.c"
+  },
+  "summary": {
+    "findings": 1,
+    "errors": 1,
+    "warnings": 0,
+    "groups": {
+      "import_review": 1
+    },
+    "categories": {
+      "forbidden_import": 1
+    },
+    "ok": false
+  },
+  "findings": [
+    {
+      "case": "p058_common",
+      "group": "import_review",
+      "category": "forbidden_import",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/main/CAV-bench/output/verify_20260721_22271014482_p058_common/coq/generated/p058_common_proof_manual.v",
+      "line": 11,
+      "snippet": "Require Import Lia.",
+      "message": "Import `Lia` is outside the known QCP/Coq library set; confirm it is not used to smuggle in an assumption."
+    }
+  ]
+}

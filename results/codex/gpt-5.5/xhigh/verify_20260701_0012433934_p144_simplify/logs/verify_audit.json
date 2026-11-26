@@ -1,0 +1,44 @@
+{
+  "ok": true,
+  "workspace": "/home/yangfp/CAV/C/CAV-bench/output/verify_20260701_0012433934_p144_simplify",
+  "case": "p144_simplify",
+  "inputs": {
+    "input_c": "/home/yangfp/CAV/C/CAV-bench/input/humaneval/p144_simplify.c",
+    "input_v": "/home/yangfp/CAV/C/CAV-bench/input/humaneval/p144_simplify.v",
+    "annotated_c": "/home/yangfp/CAV/C/CAV-bench/annotated/verify_20260701_0012433934_p144_simplify.c"
+  },
+  "summary": {
+    "findings": 2,
+    "errors": 0,
+    "warnings": 2,
+    "groups": {
+      "import_review": 2
+    },
+    "categories": {
+      "forbidden_import": 2
+    },
+    "ok": true
+  },
+  "findings": [
+    {
+      "case": "p144_simplify",
+      "group": "import_review",
+      "category": "forbidden_import",
+      "severity": "warning",
+      "file": "/home/yangfp/CAV/C/CAV-bench/output/verify_20260701_0012433934_p144_simplify/coq/generated/p144_simplify_proof_manual.v",
+      "line": 21,
+      "snippet": "Require Import string_bridge.",
+      "message": "Import `string_bridge` is outside the known QCP/Coq library set; confirm it is not used to smuggle in an assumption."
+    },
+    {
+      "case": "p144_simplify",
+      "group": "import_review",
+      "category": "forbidden_import",
+      "severity": "warning",
+      "file": "/home/yangfp/CAV/C/CAV-bench/output/verify_20260701_0012433934_p144_simplify/coq/generated/p144_simplify_proof_manual.v",
+      "line": 22,
+      "snippet": "Require Import p144_simplify.",
+      "message": "Import `p144_simplify` is outside the known QCP/Coq library set; confirm it is not used to smuggle in an assumption."
+    }
+  ]
+}

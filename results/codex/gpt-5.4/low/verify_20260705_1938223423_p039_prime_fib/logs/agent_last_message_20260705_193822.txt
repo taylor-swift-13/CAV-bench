@@ -1,0 +1,7 @@
+完成了。当前 mirror 已满足这轮 runner 的验收链。
+
+我在 active Coq 目录补了 [`coins_39.v`](/home/yangfp/CAV/DLC/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260705_1938223423_p039_prime_fib/coins_39.v)，把固定 contract 里的 `problem_39_pre_z`、`prime_fib_spec`、`pf_state` 对齐到这个 case；同时把 C 里的 Coq import 改成了当前 case 的完整逻辑路径，并把 [`p039_prime_fib_proof_manual.v`](/home/yangfp/CAV/DLC/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260705_1938223423_p039_prime_fib/p039_prime_fib_proof_manual.v) 里所有 `Abort`/`Admitted` 替换成了真实证明。
+
+我已跑通 `symexec`，并按顺序通过了 `deps/p039_prime_fib.v`、`p039_prime_fib_goal.v`、`p039_prime_fib_proof_auto.v`、`p039_prime_fib_proof_manual.v`、`p039_prime_fib_goal_check.v` 的 `coqc`。日志已写到 [`issues.md`](/home/yangfp/CAV/DLC/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260705_1938223423_p039_prime_fib/logs/issues.md) 和 [`metrics.md`](/home/yangfp/CAV/DLC/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260705_1938223423_p039_prime_fib/logs/metrics.md)，`.aux` 临时文件也清掉了。
+
+Final Result: Success

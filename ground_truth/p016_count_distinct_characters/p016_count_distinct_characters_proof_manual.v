@@ -28,6 +28,9 @@ Import naive_C_Rules.
 Require Import p016_count_distinct_characters.
 Local Open Scope sac.
 
+Require Import gt_qcp210_compat.
+Ltac pre_process ::= gt_pre_process.
+
 Lemma proof_of_p016_count_distinct_characters_entail_wit_1 : p016_count_distinct_characters_entail_wit_1.
 Proof.
   pre_process.
@@ -200,7 +203,7 @@ Proof.
   - intros Hfalse. lia.
 Qed.
 
-Lemma proof_of_p016_count_distinct_characters_entail_wit_3_4 : p016_count_distinct_characters_entail_wit_3_4.
+Lemma proof_of_p016_count_distinct_characters_entail_wit_3_6 : p016_count_distinct_characters_entail_wit_3_6.
 Proof.
   pre_process.
   entailer!.
@@ -269,7 +272,7 @@ Proof.
     + intros Hs. lia.
 Qed.
 
-Lemma proof_of_p016_count_distinct_characters_entail_wit_3_6 : p016_count_distinct_characters_entail_wit_3_6.
+Lemma proof_of_p016_count_distinct_characters_entail_wit_3_4 : p016_count_distinct_characters_entail_wit_3_4.
 Proof.
   pre_process.
   entailer!.
@@ -602,4 +605,10 @@ Proof.
   rewrite (sublist_self l len) by (symmetry; exact H2).
   rewrite <- Zcomplements.Zlength_correct.
   reflexivity.
+Qed.
+
+Lemma proof_of_p016_count_distinct_characters_partial_solve_wit_1_pure : p016_count_distinct_characters_partial_solve_wit_1_pure.
+Proof.
+  pre_process.
+  all: try solve [(entailer!; intros; lia) | entailer! | lia | nia | tauto].
 Qed.

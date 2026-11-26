@@ -1,0 +1,7 @@
+$ coqc /home/yangfp/CAV/C/CAV/mid/humaneval/p018_how_many_times.v
+rc=0
+
+# stdout
+
+# stderr
+

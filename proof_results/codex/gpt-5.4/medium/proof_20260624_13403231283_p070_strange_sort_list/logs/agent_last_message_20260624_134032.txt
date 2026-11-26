@@ -1,0 +1,10 @@
+`proof_manual.v` is not complete yet, so the requested final-check sequence did not pass.
+
+I did complete the required one-time `symexec` run and generated the case Coq artifacts. I also filled substantial parts of [p070_strange_sort_list_proof_manual.v](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/proof_20260624_13403231283_p070_strange_sort_list/p070_strange_sort_list_proof_manual.v), and verified that the first nontrivial manual prefix-extension obligation moved past its earlier failures. The current remaining blocker is proof work in `entail_wit_3` and likely downstream obligations that require a clean local lemma/argument for `copy_prefix lst_size_pre input_l = input_l` under `lst_size_pre = Zlength input_l`.
+
+Two concrete notes:
+- The case-local compile path needs an extra case mapping to compile `proof_auto.v`/`proof_manual.v` at all:
+  `-Q examples/CAV/proof_20260624_13403231283_p070_strange_sort_list SimpleC.EE.CAV.proof_20260624_13403231283_p070_strange_sort_list`
+- I have not written `logs/issues.md` / `logs/metrics.md`, because the run has not reached a successful or contract-mismatch terminal state.
+
+Final Result: not complete.

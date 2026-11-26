@@ -1,0 +1,4 @@
+[ark-6-glm] START p117_select_words ts=20260720_00565611538
+[ark-6-glm] RUN_DONE p117_select_words rc=124 workspace=output/verify_20260720_00565611538_p117_select_words
+[ark-6-glm] COPIED p117_select_words -> /home/yangfp/CAV/2.0.3/CAV-bench/results/claude/glm-5.2/api/verify_20260720_00565611538_p117_select_words
+[ark-6-glm] DONE p117_select_words rc=124 workspace=output/verify_20260720_00565611538_p117_select_words

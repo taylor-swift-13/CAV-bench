@@ -1,0 +1,15 @@
+Implemented and verified the case end to end.
+
+Changed:
+- `QCP_examples/CAV/verify_20260621_12493331652_p130_tri/verify_20260621_12493331652_p130_tri.c`
+- `SeparationLogic/examples/CAV/verify_20260621_12493331652_p130_tri/p130_tri_proof_manual.v`
+- `SeparationLogic/examples/CAV/verify_20260621_12493331652_p130_tri/logs/issues.md`
+- `SeparationLogic/examples/CAV/verify_20260621_12493331652_p130_tri/logs/metrics.md`
+
+Verified:
+- Formal `symexec` passed.
+- Dependency-ordered `coqc` passed for `deps/p130_tri.v`, `p130_tri_goal.v`, `p130_tri_proof_auto.v`, `p130_tri_proof_manual.v`, and `p130_tri_goal_check.v`.
+- `p130_tri_proof_manual.v` has no `Admitted`, extra `Axiom`, helper definitions, or non-witness top-level lemmas.
+- Case `.tmp` and Coq `.aux` files were cleaned. The hidden `logs/.tmp` sandbox mount is recreated by the execution environment during tool calls.
+
+Final Result: Success

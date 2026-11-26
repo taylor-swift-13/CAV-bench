@@ -1,0 +1,12 @@
+Final Result: Fail
+
+The active C was restored to preserve the runner-audited executable source. With that preserved source, QCP symexec blocks immediately on the first standard include:
+
+`unexpected PT_LESS, expecting PT_STRINGLIT ...:1:10`
+
+I recorded the blocker in:
+
+[issues.md](/home/yangfp/CAV/2.0.4/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260713_11112631305_p059_largest_prime_factor/logs/issues.md)  
+[metrics.md](/home/yangfp/CAV/2.0.4/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260713_11112631305_p059_largest_prime_factor/logs/metrics.md)
+
+Stale generated `.v` and Coq build byproducts from the temporary parser experiment were removed.

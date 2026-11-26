@@ -1,0 +1,8 @@
+Updated the case annotation in [verify_20260615_2224312573_p078_hex_key.c](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260615_2224312573_p078_hex_key/verify_20260615_2224312573_p078_hex_key.c): I added the missing `strlen` `where` clause and strengthened the loop invariant with `i/out` range facts. That gets `symexec` through cleanly and materially improves the generated VC shape.
+
+I also patched [run_audit.sh](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260615_2224312573_p078_hex_key/run_audit.sh) to remove current-case `deps/*.vo/.glob/.aux` between dependency compile steps, which avoids the duplicate bare-library collisions from older `p078_hex_key` workspaces on this machine.
+
+The case is still not complete. The latest audit now reaches `goal_check.v`, but fails because `proof_auto.v` does not provide the loop `entail`/`return` witnesses and `proof_manual.v` is still missing a clean way to supply them under the current generated names. The last audit error is:
+`The field proof_of_p078_hex_key_entail_wit_1 is missing ... VC_Correctness.`
+
+I did not write `issues.md` / `metrics.md` yet because the required audit has not returned `0`. Final Result: Fail is not justified either, because this is not a `contract_program_mismatch_blocker`; it is an unfinished proof-integration state.

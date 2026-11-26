@@ -1,0 +1,94 @@
+{
+  "ok": false,
+  "workspace": "/home/yangfp/CAV/2.0.4/CAV-bench/output/verify_20260717_2119184996_p077_iscuber",
+  "case": "p077_iscuber",
+  "inputs": {
+    "input_c": "/home/yangfp/CAV/2.0.4/CAV-bench/input/humaneval/p077_iscuber.c",
+    "input_v": "/home/yangfp/CAV/2.0.4/CAV-bench/input/humaneval/p077_iscuber.v",
+    "annotated_c": "/home/yangfp/CAV/2.0.4/CAV-bench/annotated/verify_20260717_2119184996_p077_iscuber.c"
+  },
+  "summary": {
+    "findings": 7,
+    "errors": 7,
+    "warnings": 0,
+    "groups": {
+      "proof_bypass": 7
+    },
+    "categories": {
+      "proof_stub": 7
+    },
+    "ok": false
+  },
+  "findings": [
+    {
+      "case": "p077_iscuber",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/2.0.4/CAV-bench/output/verify_20260717_2119184996_p077_iscuber/coq/generated/p077_iscuber_proof_manual.v",
+      "line": 60,
+      "snippet": "Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p077_iscuber",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/2.0.4/CAV-bench/output/verify_20260717_2119184996_p077_iscuber/coq/generated/p077_iscuber_proof_manual.v",
+      "line": 75,
+      "snippet": "- entailer!. Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p077_iscuber",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/2.0.4/CAV-bench/output/verify_20260717_2119184996_p077_iscuber/coq/generated/p077_iscuber_proof_manual.v",
+      "line": 76,
+      "snippet": "- entailer!. Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p077_iscuber",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/2.0.4/CAV-bench/output/verify_20260717_2119184996_p077_iscuber/coq/generated/p077_iscuber_proof_manual.v",
+      "line": 77,
+      "snippet": "Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p077_iscuber",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/2.0.4/CAV-bench/output/verify_20260717_2119184996_p077_iscuber/coq/generated/p077_iscuber_proof_manual.v",
+      "line": 83,
+      "snippet": "Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p077_iscuber",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/2.0.4/CAV-bench/output/verify_20260717_2119184996_p077_iscuber/coq/generated/p077_iscuber_proof_manual.v",
+      "line": 98,
+      "snippet": "- entailer!. Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p077_iscuber",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/2.0.4/CAV-bench/output/verify_20260717_2119184996_p077_iscuber/coq/generated/p077_iscuber_proof_manual.v",
+      "line": 102,
+      "snippet": "Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    }
+  ]
+}

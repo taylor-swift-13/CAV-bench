@@ -1,0 +1,17 @@
+Annotation repair is in place and `symexec` now completes. I also resolved the staged dep collision around `string_bridge` inside the active case audit wrapper so the audit gets through the dep compiles again.
+
+The case is not finished. The current blocker is `p079_decimal_to_binary_proof_manual.v`: `goal_check` still requires manual witness proofs, and even the first missing one (`proof_of_p079_decimal_to_binary_safety_wit_24`) is not yet discharged. The audit currently fails during `coqc` of [p079_decimal_to_binary_proof_manual.v](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260618_00584623493_p079_decimal_to_binary/p079_decimal_to_binary_proof_manual.v:22).
+
+Relevant files changed:
+[verify_20260618_00584623493_p079_decimal_to_binary.c](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260618_00584623493_p079_decimal_to_binary/verify_20260618_00584623493_p079_decimal_to_binary.c:1)
+[run_audit.sh](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260618_00584623493_p079_decimal_to_binary/run_audit.sh:1)
+[p079_decimal_to_binary_proof_manual.v](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260618_00584623493_p079_decimal_to_binary/p079_decimal_to_binary_proof_manual.v:1)
+
+Current audit status:
+- `symexec`: passes
+- dep `coqc`: passes under the patched active audit wrapper
+- `goal.v` / `proof_auto.v`: pass
+- `proof_manual.v`: fails
+- final result: not successful yet
+
+I did not write `issues.md` / `metrics.md` because the required audit has not returned `0`.

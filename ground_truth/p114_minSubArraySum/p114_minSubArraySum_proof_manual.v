@@ -26,6 +26,9 @@ Local Open Scope list_scope.
 
 (* Proof helpers moved from p114_minSubArraySum.v so public contract files expose definitions only. *)
 
+Require Import gt_qcp210_compat.
+Ltac pre_process ::= gt_pre_process.
+
 Lemma list_sum_Z_114_unfold : forall l,
   list_sum_Z_114 l = fold_left Z.add l 0.
 Proof. reflexivity. Qed.
@@ -536,7 +539,7 @@ Proof.
   entailer!.
 Qed. 
 
-Lemma proof_of_p114_minSubArraySum_entail_wit_2_3 : p114_minSubArraySum_entail_wit_2_3.
+Lemma proof_of_p114_minSubArraySum_entail_wit_2_4 : p114_minSubArraySum_entail_wit_2_4.
 Proof.
   pre_process.
   subst current min.
@@ -551,7 +554,7 @@ Proof.
   entailer!.
 Qed. 
 
-Lemma proof_of_p114_minSubArraySum_entail_wit_2_4 : p114_minSubArraySum_entail_wit_2_4.
+Lemma proof_of_p114_minSubArraySum_entail_wit_2_3 : p114_minSubArraySum_entail_wit_2_3.
 Proof.
   pre_process.
   subst current min.

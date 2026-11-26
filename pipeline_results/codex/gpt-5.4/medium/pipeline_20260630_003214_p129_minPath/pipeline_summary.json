@@ -1,0 +1,12 @@
+{
+  "status": "audit_check_failed",
+  "name": "p129_minPath",
+  "workspaces": [
+    "/home/yangfp/CAV/DLC/CAV-bench/pipeline_results/codex/gpt-5.4/medium/contract_20260630_003214c_p129_minPath",
+    "/home/yangfp/CAV/DLC/CAV-bench/pipeline_results/codex/gpt-5.4/medium/eval_20260630_003214e_p129_minPath",
+    "/home/yangfp/CAV/DLC/CAV-bench/pipeline_results/codex/gpt-5.4/medium/verify_20260630_003214v_p129_minPath"
+  ],
+  "generated_input": "/home/yangfp/CAV/DLC/CAV-bench/mid/humaneval/p129_minPath.c",
+  "generated_input_dir": "/home/yangfp/CAV/DLC/CAV-bench/mid/humaneval",
+  "generated_input_cleanup": "deleted /home/yangfp/CAV/DLC/CAV-bench/mid/humaneval/p129_minPath.c, /home/yangfp/CAV/DLC/CAV-bench/mid/humaneval/p129_minPath.v"
+}

@@ -1,0 +1,18 @@
+Blocked on repository state, before any edits.
+
+I read the required repo-level skill at `../skills/contract/SKILL.md` and the task markdown at `../raw/humaneval/p005_intersperse.md`. The next mandatory step was to read the QCP docs at:
+
+- `.agents/skills/annotation-checking/docs/spec-quality-checklist.md`
+- `.agents/skills/annotation-filling/docs/...`
+
+Those paths do not exist in this checkout. I confirmed the issue with targeted path checks only:
+- `.agents` exists but is empty from this working directory
+- `.agents/skills` does not exist
+- `../mid/humaneval/` exists, but `../mid/humaneval/p005_intersperse.c` is not present yet
+
+Because your instructions require reading those exact QCP docs before editing, I stopped rather than inventing the workflow or editing without the required references.
+
+If you want me to continue, provide one of:
+1. The correct QCP root/path where `.agents/skills/...` exists, or
+2. A checkout that includes that doc tree, or
+3. An explicit instruction to proceed without those missing docs.

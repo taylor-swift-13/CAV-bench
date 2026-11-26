@@ -30,6 +30,9 @@ Local Open Scope list_scope.
 
 (* Proof helpers moved from p027_filp_case.v so public contract files expose definitions only. *)
 
+Require Import gt_qcp210_compat.
+Ltac pre_process ::= gt_pre_process.
+
 Lemma string_of_list_length_nat : forall l,
   String.length (string_of_list l) = List.length l.
 Proof.
@@ -304,38 +307,38 @@ Proof.
   lia.
 Qed. 
 
-Lemma proof_of_p027_filp_case_entail_wit_2_1 : p027_filp_case_entail_wit_2_1.
+Lemma proof_of_p027_filp_case_entail_wit_2_4 : p027_filp_case_entail_wit_2_4.
 Proof.
-  unfold p027_filp_case_entail_wit_2_1.
-  intros.
+  unfold p027_filp_case_entail_wit_2_4.
+  try left; intros.
   solve_step_with l out_l_2 i (Znth i l 0).
 Qed. 
 
-Lemma proof_of_p027_filp_case_entail_wit_2_2 : p027_filp_case_entail_wit_2_2.
+Lemma proof_of_p027_filp_case_entail_wit_2_5 : p027_filp_case_entail_wit_2_5.
 Proof.
-  unfold p027_filp_case_entail_wit_2_2.
-  intros.
+  unfold p027_filp_case_entail_wit_2_5.
+  try left; intros.
   solve_step_with l out_l_2 i (signed_last_nbits (Znth i l 0) 8).
 Qed. 
 
 Lemma proof_of_p027_filp_case_entail_wit_2_3 : p027_filp_case_entail_wit_2_3.
 Proof.
   unfold p027_filp_case_entail_wit_2_3.
-  intros.
+  try left; intros.
   solve_step_with l out_l_2 i (signed_last_nbits (Znth i l 0) 8).
 Qed. 
 
-Lemma proof_of_p027_filp_case_entail_wit_2_4 : p027_filp_case_entail_wit_2_4.
+Lemma proof_of_p027_filp_case_entail_wit_2_2 : p027_filp_case_entail_wit_2_2.
 Proof.
-  unfold p027_filp_case_entail_wit_2_4.
-  intros.
+  unfold p027_filp_case_entail_wit_2_2.
+  try left; intros.
   solve_step_with l out_l_2 i (Znth i l 0 + 32).
 Qed. 
 
-Lemma proof_of_p027_filp_case_entail_wit_2_5 : p027_filp_case_entail_wit_2_5.
+Lemma proof_of_p027_filp_case_entail_wit_2_1 : p027_filp_case_entail_wit_2_1.
 Proof.
-  unfold p027_filp_case_entail_wit_2_5.
-  intros.
+  unfold p027_filp_case_entail_wit_2_1.
+  try left; intros.
   solve_step_with l out_l_2 i (Znth i l 0 - 32).
 Qed. 
 
@@ -368,3 +371,9 @@ Proof.
         [apply Hrange | apply Hnz]; lia
     end.
 Qed. 
+
+Lemma proof_of_p027_filp_case_partial_solve_wit_1_pure : p027_filp_case_partial_solve_wit_1_pure.
+Proof.
+  pre_process.
+  all: try solve [(entailer!; intros; lia) | entailer! | lia | nia | tauto].
+Qed.

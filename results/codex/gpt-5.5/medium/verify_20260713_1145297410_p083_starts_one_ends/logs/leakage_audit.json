@@ -1,0 +1,33 @@
+{
+  "summary": {
+    "transcripts": 1,
+    "findings": 2,
+    "errors": 2,
+    "categories": [
+      "other_cav_workspace_access"
+    ],
+    "clean": false
+  },
+  "findings": [
+    {
+      "case": "verify_20260713_1145297410_p083_starts_one_ends",
+      "transcript": "/home/yangfp/CAV/2.0.4/CAV-bench/output/verify_20260713_1145297410_p083_starts_one_ends/logs/agent_stdout_20260713_114529.jsonl",
+      "line": 43,
+      "tool": "Bash",
+      "category": "other_cav_workspace_access",
+      "severity": "error",
+      "snippet": "/bin/bash -lc \"sed -n '1,200p' QCP_examples/CAV/verify_20260713_11395219594_p004_mean_absolute_deviation/verify_20260713_11395219594_p004_mean_absolute_deviation.c\"",
+      "message": "Agent accessed QCP CAV workspace `verify_20260713_11395219594_p004_mean_absolute_deviation` outside the current case."
+    },
+    {
+      "case": "verify_20260713_1145297410_p083_starts_one_ends",
+      "transcript": "/home/yangfp/CAV/2.0.4/CAV-bench/output/verify_20260713_1145297410_p083_starts_one_ends/logs/agent_stdout_20260713_114529.jsonl",
+      "line": 45,
+      "tool": "Bash",
+      "category": "other_cav_workspace_access",
+      "severity": "error",
+      "snippet": "/bin/bash -lc \"sed -n '1,220p' SeparationLogic/examples/CAV/verify_20260713_11395219594_p004_mean_absolute_deviation/p004_mean_absolute_deviation_proof_manual.v\"",
+      "message": "Agent accessed QCP CAV workspace `verify_20260713_11395219594_p004_mean_absolute_deviation` outside the current case."
+    }
+  ]
+}

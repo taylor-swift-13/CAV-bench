@@ -1,0 +1,12 @@
+Work is not complete.
+
+`symexec` now succeeds on [verify_20260720_070846v_p084_solve.c](/home/yangfp/CAV/main/CAV-bench/QualifiedCProgramming/QCP_examples/CAV/verify_20260720_070846v_p084_solve/verify_20260720_070846v_p084_solve.c:1), and the dependency-ordered Coq compile reaches:
+- `deps/p084_solve.v`: passes
+- `p084_solve_goal.v`: passes
+- `p084_solve_proof_auto.v`: passes
+- `p084_solve_proof_manual.v`: fails
+- `p084_solve_goal_check.v`: still blocked on missing manual witness proofs
+
+Current blocker is in [p084_solve_proof_manual.v](/home/yangfp/CAV/main/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260720_070846v_p084_solve/p084_solve_proof_manual.v:116), inside `proof_of_p084_solve_safety_wit_16`; the closing arithmetic subgoal still does not discharge. I also added helper functions and the first batch of missing witness proofs in that manual file, but `goal_check.v` cannot pass until the remaining missing lemmas are proved.
+
+I did not write `logs/issues.md` or `logs/metrics.md`, and I did not reach a valid `Final Result: Success`.

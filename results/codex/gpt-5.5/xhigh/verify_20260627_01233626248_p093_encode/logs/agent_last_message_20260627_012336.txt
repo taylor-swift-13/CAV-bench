@@ -1,0 +1,14 @@
+Implemented and verified the QCP case.
+
+Changed:
+- Added loop invariant/assertions in `verify_20260627_01233626248_p093_encode.c`.
+- Proved all 18 manual witnesses in `p093_encode_proof_manual.v`.
+- Wrote `logs/issues.md` and `logs/metrics.md`.
+
+Verified:
+- Final symexec reached end of `p093_encode`.
+- `coqc` passed in runner-specified order for deps, goal, proof_auto, proof_manual, and goal_check.
+- Formal manual scan is clean: no `Admitted`, no extra `Axiom`, no helper definitions.
+- Removed case `.tmp` scratch and Coq build byproducts outside runner log support state.
+
+Final Result: Success

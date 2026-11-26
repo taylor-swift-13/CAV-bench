@@ -1,0 +1,6 @@
+From SimpleC.EE.CAV.verify_20260713_12075321505_p021_rescale_to_unit Require Import p021_rescale_to_unit_goal p021_rescale_to_unit_proof_auto p021_rescale_to_unit_proof_manual.
+
+Module VC_Correctness : VC_Correct.
+  Include p021_rescale_to_unit_proof_auto.
+  Include p021_rescale_to_unit_proof_manual.
+End VC_Correctness.

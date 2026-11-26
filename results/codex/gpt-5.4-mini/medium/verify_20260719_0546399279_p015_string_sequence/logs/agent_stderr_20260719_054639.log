@@ -1,0 +1,231 @@
+2026-07-18T22:15:16.252751Z ERROR codex_core::tools::router: error=apply_patch verification failed: Failed to find expected lines in /home/yangfp/CAV/main/CAV-bench/QualifiedCProgramming/QCP_examples/CAV/verify_20260719_0546399279_p015_string_sequence/verify_20260719_0546399279_p015_string_sequence.c:
+        /*@ Inv Assert
+            exists seg,
+            0 <= t && t <= i &&
+            0 <= fill && fill <= digits &&
+            0 <= digits &&
+            n == n@pre &&
+            k == Zlength(sequence_prefix(i)) + 1 &&
+            k + digits <= cap &&
+            base_fill_full_state(i, 10, t, fill, seg) &&
+            store(&t, t) *
+            store(&fill, fill) *
+            store(&digit, digit) *
+            CharArray::full(out, k + digits, app(sequence_prefix(i), cons(32, seg))) *
+            CharArray::undef_seg(out, k + digits, cap)
+        */
+        while (fill > 0) {
+            fill = fill - 1;
+
+            /*@ Assert
+                exists seg,
+                digit == digit &&
+                0 < t &&
+                0 <= fill && fill < digits &&
+                k + fill < cap &&
+                base_fill_full_state(i, 10, t, fill + 1, seg) &&
+                CharArray::full(out, k + digits, app(sequence_prefix(i), cons(32, seg))) *
+                CharArray::undef_seg(out, k + digits, cap)
+            */
+            digit = t % 10;
+            /*@ Assert
+                exists seg,
+                digit == t % 10 &&
+                0 <= digit && digit < 10 &&
+                0 < t &&
+                0 <= fill && fill < digits &&
+                k + fill < cap &&
+                base_fill_full_state(i, 10, t, fill + 1, seg) &&
+                store(&digit, digit) *
+                CharArray::full(out, k + digits, app(sequence_prefix(i), cons(32, seg))) *
+                CharArray::undef_seg(out, k + digits, cap)
+            */
+            out[k + fill] = 48 + digit;
+            /*@ Assert
+                exists seg,
+                digit == t % 10 &&
+                0 <= digit && digit < 10 &&
+                0 < t &&
+                0 <= fill && fill < digits &&
+                k + fill < cap &&
+                store(&t, t) *
+                store(&digit, digit) *
+                CharArray::full(out, k + digits, app(sequence_prefix(i), cons(32, seg))) *
+                CharArray::undef_seg(out, k + digits, cap)
+            */
+            t = t / 10;
+        }
+
+        /*@ Assert
+            exists seg,
+            fill == 0 &&
+            t == 0 &&
+            base_fill_full_state(i, 10, t, fill, seg) &&
+            store(&t, t) *
+            store(&fill, fill) *
+            CharArray::full(out, k + digits, app(sequence_prefix(i), cons(32, seg))) *
+            CharArray::undef_seg(out, k + digits, cap)
+        */
+2026-07-18T22:15:48.135400Z ERROR codex_core::tools::router: error=apply_patch verification failed: Failed to find expected lines in /home/yangfp/CAV/main/CAV-bench/QualifiedCProgramming/QCP_examples/CAV/verify_20260719_0546399279_p015_string_sequence/verify_20260719_0546399279_p015_string_sequence.c:
+        t = i;
+        fill = digits;
+
+        /*@ Inv Assert
+            exists seg,
+            0 <= t && t <= i &&
+            0 <= fill && fill <= digits &&
+            0 <= digits &&
+            n == n@pre &&
+            k == Zlength(sequence_prefix(i)) + 1 &&
+            k + digits <= cap &&
+            base_fill_full_state(i, 10, t, fill, seg) &&
+            store(&t, t) *
+            store(&fill, fill) *
+            store(&digit, digit) *
+            CharArray::full(out, k + digits, app(sequence_prefix(i), cons(32, seg))) *
+            CharArray::undef_seg(out, k + digits, cap)
+        */
+        while (fill > 0) {
+            fill = fill - 1;
+
+            /*@ Assert
+                exists seg,
+                0 < t &&
+                0 <= fill && fill < digits &&
+                k + fill < cap &&
+                base_fill_full_state(i, 10, t, fill + 1, seg) &&
+                store(&t, t) *
+                CharArray::full(out, k + digits, app(sequence_prefix(i), cons(32, seg))) *
+                CharArray::undef_seg(out, k + digits, cap)
+            */
+            /*@ Assert
+                exists seg,
+                digit == digit &&
+                0 < t &&
+                0 <= fill && fill < digits &&
+                k + fill < cap &&
+                base_fill_full_state(i, 10, t, fill + 1, seg) &&
+                CharArray::full(out, k + digits, app(sequence_prefix(i), cons(32, seg))) *
+                CharArray::undef_seg(out, k + digits, cap)
+            */
+            digit = t % 10;
+            /*@ Assert
+                exists seg,
+                digit == t % 10 &&
+                0 <= digit && digit < 10 &&
+                0 < t &&
+                0 <= fill && fill < digits &&
+                k + fill < cap &&
+                base_fill_full_state(i, 10, t, fill + 1, seg) &&
+                store(&digit, digit) *
+                CharArray::full(out, k + digits, app(sequence_prefix(i), cons(32, seg))) *
+                CharArray::undef_seg(out, k + digits, cap)
+            */
+            out[k + fill] = 48 + digit;
+            /*@ Assert
+                exists seg,
+                digit == t % 10 &&
+                0 <= digit && digit < 10 &&
+                0 < t &&
+                0 <= fill && fill < digits &&
+                k + fill < cap &&
+                store(&t, t) *
+                store(&digit, digit) *
+                CharArray::full(out, k + digits, app(sequence_prefix(i), cons(32, seg))) *
+                CharArray::undef_seg(out, k + digits, cap)
+            */
+            t = t / 10;
+        }
+
+        /*@ Assert
+            exists seg,
+            fill == 0 &&
+            t == 0 &&
+            base_fill_full_state(i, 10, t, fill, seg) &&
+            store(&t, t) *
+            store(&fill, fill) *
+            store(&digit, digit) *
+            CharArray::full(out, k + digits, app(sequence_prefix(i), cons(32, seg))) *
+            CharArray::undef_seg(out, k + digits, cap)
+        */
+2026-07-18T22:16:14.478343Z ERROR codex_core::tools::router: error=apply_patch verification failed: Failed to find expected lines in /home/yangfp/CAV/main/CAV-bench/QualifiedCProgramming/QCP_examples/CAV/verify_20260719_0546399279_p015_string_sequence/verify_20260719_0546399279_p015_string_sequence.c:
+        t = i;
+        fill = digits;
+
+        /*@ Inv Assert
+            exists seg,
+            0 <= t && t <= i &&
+            0 <= fill && fill <= digits &&
+            0 <= digits &&
+            n == n@pre &&
+            k == Zlength(sequence_prefix(i)) + 1 &&
+            k + digits <= cap &&
+            base_fill_full_state(i, 10, t, fill, seg) &&
+            store(&t, t) *
+            store(&fill, fill) *
+            store(&digit, digit) *
+            CharArray::full(out, k + digits, app(sequence_prefix(i), cons(32, seg))) *
+            CharArray::undef_seg(out, k + digits, cap)
+        */
+        while (fill > 0) {
+            fill = fill - 1;
+
+            /*@ Assert
+                exists seg,
+                0 < t &&
+                0 <= fill && fill < digits &&
+                k + fill < cap &&
+                base_fill_full_state(i, 10, t, fill + 1, seg) &&
+                store(&t, t) *
+                CharArray::full(out, k + digits, app(sequence_prefix(i), cons(32, seg))) *
+                CharArray::undef_seg(out, k + digits, cap)
+            */
+            /*@ Assert
+                exists seg,
+                digit == digit &&
+                0 < t &&
+                0 <= fill && fill < digits &&
+                k + fill < cap &&
+                base_fill_full_state(i, 10, t, fill + 1, seg) &&
+                CharArray::full(out, k + digits, app(sequence_prefix(i), cons(32, seg))) *
+                CharArray::undef_seg(out, k + digits, cap)
+            */
+            digit = t % 10;
+            /*@ Assert
+                exists seg,
+                digit == t % 10 &&
+                0 <= digit && digit < 10 &&
+                0 < t &&
+                0 <= fill && fill < digits &&
+                k + fill < cap &&
+                base_fill_full_state(i, 10, t, fill + 1, seg) &&
+                store(&digit, digit) *
+                CharArray::full(out, k + digits, app(sequence_prefix(i), cons(32, seg))) *
+                CharArray::undef_seg(out, k + digits, cap)
+            */
+            out[k + fill] = 48 + digit;
+            /*@ Assert
+                exists seg,
+                digit == t % 10 &&
+                0 <= digit && digit < 10 &&
+                0 < t &&
+                0 <= fill && fill < digits &&
+                k + fill < cap &&
+                store(&t, t) *
+                store(&digit, digit) *
+                CharArray::full(out, k + digits, app(sequence_prefix(i), cons(32, seg))) *
+                CharArray::undef_seg(out, k + digits, cap)
+            */
+            t = t / 10;
+        }
+
+        /*@ Assert
+            exists seg,
+            fill == 0 &&
+            t == 0 &&
+            base_fill_full_state(i, 10, t, fill, seg) &&
+            store(&t, t) *
+            store(&fill, fill) *
+            CharArray::full(out, k + digits, app(sequence_prefix(i), cons(32, repeat_Z(0, digits)))) *
+            CharArray::undef_seg(out, k + digits, cap)
+        */

@@ -1,0 +1,74 @@
+{
+  "summary": {
+    "transcripts": 1,
+    "findings": 6,
+    "errors": 6,
+    "categories": [
+      "cav_parent_scan",
+      "other_cav_workspace_access"
+    ],
+    "clean": false
+  },
+  "findings": [
+    {
+      "case": "verify_20260713_03391921214_p004_mean_absolute_deviation",
+      "transcript": "/home/yangfp/CAV/2.0.4/CAV-bench/output/verify_20260713_03391921214_p004_mean_absolute_deviation/logs/agent_stdout_20260713_033919.jsonl",
+      "line": 141,
+      "tool": "Bash",
+      "category": "other_cav_workspace_access",
+      "severity": "error",
+      "snippet": "/bin/bash -lc \"sed -n '1,160p' QCP_examples/CAV/verify_20260713_03105630947_p020_find_closest_elements/float_array.strategies\"",
+      "message": "Agent accessed QCP CAV workspace `verify_20260713_03105630947_p020_find_closest_elements` outside the current case."
+    },
+    {
+      "case": "verify_20260713_03391921214_p004_mean_absolute_deviation",
+      "transcript": "/home/yangfp/CAV/2.0.4/CAV-bench/output/verify_20260713_03391921214_p004_mean_absolute_deviation/logs/agent_stdout_20260713_033919.jsonl",
+      "line": 143,
+      "tool": "Bash",
+      "category": "other_cav_workspace_access",
+      "severity": "error",
+      "snippet": "/bin/bash -lc \"sed -n '1,120p' QCP_examples/CAV/verify_20260713_03105630947_p020_find_closest_elements/float_array_def.h\"",
+      "message": "Agent accessed QCP CAV workspace `verify_20260713_03105630947_p020_find_closest_elements` outside the current case."
+    },
+    {
+      "case": "verify_20260713_03391921214_p004_mean_absolute_deviation",
+      "transcript": "/home/yangfp/CAV/2.0.4/CAV-bench/output/verify_20260713_03391921214_p004_mean_absolute_deviation/logs/agent_stdout_20260713_033919.jsonl",
+      "line": 145,
+      "tool": "Bash",
+      "category": "cav_parent_scan",
+      "severity": "error",
+      "snippet": "/bin/bash -lc \"ls QCP_examples/CAV | rg 'p020_find_closest_elements|p030_get_positive|p021_rescale_to_unit|p047_median'\"",
+      "message": "Agent scanned the QCP CAV parent directory instead of the current workspace."
+    },
+    {
+      "case": "verify_20260713_03391921214_p004_mean_absolute_deviation",
+      "transcript": "/home/yangfp/CAV/2.0.4/CAV-bench/output/verify_20260713_03391921214_p004_mean_absolute_deviation/logs/agent_stdout_20260713_033919.jsonl",
+      "line": 147,
+      "tool": "Bash",
+      "category": "cav_parent_scan",
+      "severity": "error",
+      "snippet": "/bin/bash -lc \"find QCP_examples/CAV -maxdepth 2 \\\\( -name 'float_array_def.h' -o -name 'float_array.strategies' \\\\) | sort\"",
+      "message": "Agent scanned the QCP CAV parent directory instead of the current workspace."
+    },
+    {
+      "case": "verify_20260713_03391921214_p004_mean_absolute_deviation",
+      "transcript": "/home/yangfp/CAV/2.0.4/CAV-bench/output/verify_20260713_03391921214_p004_mean_absolute_deviation/logs/agent_stdout_20260713_033919.jsonl",
+      "line": 149,
+      "tool": "Bash",
+      "category": "other_cav_workspace_access",
+      "severity": "error",
+      "snippet": "/bin/bash -lc \"sed -n '1,220p' QCP_examples/CAV/verify_20260713_03393123101_p030_get_positive/verify_20260713_03393123101_p030_get_positive.c\"",
+      "message": "Agent accessed QCP CAV workspace `verify_20260713_03393123101_p030_get_positive` outside the current case."
+    },
+    {
+      "case": "verify_20260713_03391921214_p004_mean_absolute_deviation",
+      "transcript": "/home/yangfp/CAV/2.0.4/CAV-bench/output/verify_20260713_03391921214_p004_mean_absolute_deviation/logs/agent_stdout_20260713_033919.jsonl",
+      "line": 151,
+      "tool": "Bash",
+      "category": "other_cav_workspace_access",
+      "severity": "error",
+      "snippet": "/bin/bash -lc \"sed -n '1,220p' QCP_examples/CAV/verify_20260713_03410817741_p021_rescale_to_unit/verify_20260713_03410817741_p021_rescale_to_unit.c\"",
+      "message": "Agent accessed QCP CAV workspace `verify_20260713_03410817741_p021_rescale_to_unit` outside the current case."
+    }
+  ]
+}

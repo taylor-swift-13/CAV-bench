@@ -1,0 +1,34 @@
+2026-06-09T01:34:21.375234Z ERROR codex_core::tools::router: error=exec_command failed for `/bin/bash -lc "rg --files .agents | rg 'verify_20260609_09334918701_p063_fibfib|case_brief|phase_status|timing|ledger|checklist'"`: CreateProcess { message: "Rejected(\"Failed to create unified exec process: No such file or directory (os error 2)\")" }
+2026-06-09T01:34:21.378533Z ERROR codex_core::tools::router: error=exec_command failed for `/bin/bash -lc "sed -n '1,240p' SeparationLogic/examples/CAV/verify_20260609_09334918701_p063_fibfib/run_audit.sh"`: CreateProcess { message: "Rejected(\"Failed to create unified exec process: No such file or directory (os error 2)\")" }
+2026-06-09T01:34:21.527540Z ERROR codex_core::tools::router: error=exec_command failed for `/bin/bash -lc "sed -n '1,260p' SeparationLogic/examples/CAV/verify_20260609_09334918701_p063_fibfib/deps/p063_fibfib.v"`: CreateProcess { message: "Rejected(\"Failed to create unified exec process: No such file or directory (os error 2)\")" }
+2026-06-09T01:34:21.528047Z ERROR codex_core::tools::router: error=exec_command failed for `/bin/bash -lc "sed -n '1,260p' QCP_examples/CAV/verify_20260609_09334918701_p063_fibfib/verify_20260609_09334918701_p063_fibfib.c"`: CreateProcess { message: "Rejected(\"Failed to create unified exec process: No such file or directory (os error 2)\")" }
+2026-06-09T01:34:41.602182Z ERROR codex_core::tools::router: error=exec_command failed for `/bin/bash -lc "sed -n '1,260p' SeparationLogic/examples/CAV/verify_20260609_09334918701_p063_fibfib/p063_fibfib_goal_check.v"`: CreateProcess { message: "Rejected(\"Failed to create unified exec process: No such file or directory (os error 2)\")" }
+2026-06-09T02:00:22.431435Z ERROR codex_core::tools::router: error=apply_patch verification failed: Failed to find expected lines in /home/yangfp/CAV/C/CAV/QualifiedCProgramming/.tmp/p063_probe.v:
+Lemma probe : p063_fibfib_safety_wit_12.
+Proof.
+  pre_process.
+  split_pures.
+  subst.
+  entailer!.
+  destruct (H6 i ltac:(lia)) as [_ Hrange].
+  destruct Hrange as [_ Hhi].
+  assert (Hfix : fibfib (i - 3) + fibfib (i - 2) + fibfib (i - 1) <= INT_MAX) by exact Hhi.
+  Unshelve.
+  exact Hfix.
+Qed.
+2026-06-09T02:03:23.453075Z ERROR codex_core::tools::router: error=apply_patch verification failed: Failed to find expected lines in /home/yangfp/CAV/C/CAV/QualifiedCProgramming/.tmp/p063_probe.v:
+Lemma probe : p063_fibfib_safety_wit_12.
+Proof.
+  pre_process.
+  split_pures.
+  prop_apply_p_p (store_int_range (&("c")) c).
+  prop_apply_p (store_int_range (&("b")) b).
+  prop_apply_p (store_int_range (&("a")) a).
+  subst.
+  destruct (H6 i ltac:(lia)) as [_ Hrange].
+  destruct Hrange as [_ Hhi].
+  entailer!.
+  Show Existentials.
+Abort.
+2026-06-09T02:06:13.969628Z ERROR codex_core::tools::router: error=exec_command failed for `/bin/bash -lc 'rm -f .tmp/p063_probe.v .tmp/p063_probe.vo .tmp/p063_probe.glob .tmp/p063_probe.vos .tmp/p063_probe.vok && rm -f SeparationLogic/examples/CAV/verify_20260609_09334918701_p063_fibfib/*.aux SeparationLogic/examples/CAV/verify_20260609_09334918701_p063_fibfib/*.glob SeparationLogic/examples/CAV/verify_20260609_09334918701_p063_fibfib/*.vo SeparationLogic/examples/CAV/verify_20260609_09334918701_p063_fibfib/*.vok SeparationLogic/examples/CAV/verify_20260609_09334918701_p063_fibfib/*.vos && rm -rf SeparationLogic/examples/CAV/verify_20260609_09334918701_p063_fibfib/logs/.tmp'`: CreateProcess { message: "Rejected(\"`/bin/bash -lc 'rm -f .tmp/p063_probe.v .tmp/p063_probe.vo .tmp/p063_probe.glob .tmp/p063_probe.vos .tmp/p063_probe.vok && rm -f SeparationLogic/examples/CAV/verify_20260609_09334918701_p063_fibfib/*.aux SeparationLogic/examples/CAV/verify_20260609_09334918701_p063_fibfib/*.glob SeparationLogic/examples/CAV/verify_20260609_09334918701_p063_fibfib/*.vo SeparationLogic/examples/CAV/verify_20260609_09334918701_p063_fibfib/*.vok SeparationLogic/examples/CAV/verify_20260609_09334918701_p063_fibfib/*.vos && rm -rf SeparationLogic/examples/CAV/verify_20260609_09334918701_p063_fibfib/logs/.tmp'` rejected: blocked by policy\")" }
+2026-06-09T02:06:43.592914Z ERROR codex_core::tools::router: error=apply_patch verification failed: Failed to read /home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260609_09334918701_p063_fibfib/p063_fibfib_goal.vo: invalid utf-8 sequence of 1 bytes from index 17

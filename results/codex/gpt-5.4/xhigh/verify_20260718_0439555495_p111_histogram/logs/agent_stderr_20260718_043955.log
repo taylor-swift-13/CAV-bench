@@ -1,0 +1,13 @@
+2026-07-17T21:48:19.739448Z ERROR codex_core::tools::router: error=apply_patch verification failed: Failed to find expected lines in /home/yangfp/CAV/2.0.4/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260718_0439555495_p111_histogram/.tmp/scan_state_probe.v:
+  assert (Hlen_rhs_nat :
+    Datatypes.length
+      (replace_Znth (Znth i (c_string input) 0)
+        (Znth (Znth i (c_string input) 0) (counts_at_111 input i) 0 + 1)
+        (counts_at_111 input i)) = 256%nat).
+  { apply Nat2Z.inj.
+    rewrite <- !Zlength_correct.
+    rewrite Zlength_replace_Znth.
+    unfold counts_at_111, byte_domain_111.
+    rewrite !Zlength_correct.
+    rewrite !length_map, seq_length.
+    reflexivity. }

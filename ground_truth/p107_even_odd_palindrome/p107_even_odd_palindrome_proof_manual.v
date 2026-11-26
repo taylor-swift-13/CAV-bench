@@ -28,6 +28,9 @@ Local Open Scope list_scope.
 
 (* Proof helpers moved from p107_even_odd_palindrome.v so public contract files expose definitions only. *)
 
+Require Import gt_qcp210_compat.
+Ltac pre_process ::= gt_pre_process.
+
 Lemma pal_reverse_loop_state_init : forall x,
   1 <= x <= 1000 ->
   pal_reverse_loop_state x x 0.
@@ -336,7 +339,7 @@ Proof.
   apply pal_reverse_loop_state_step; auto.
 Qed.
 
-Lemma proof_of_is_pal_return_wit_1 : is_pal_return_wit_1.
+Lemma proof_of_is_pal_return_wit_2 : is_pal_return_wit_2.
 Proof.
   pre_process.
   assert (Ht0: t = 0)
@@ -350,7 +353,7 @@ Proof.
   lia.
 Qed.
 
-Lemma proof_of_is_pal_return_wit_2 : is_pal_return_wit_2.
+Lemma proof_of_is_pal_return_wit_1 : is_pal_return_wit_1.
 Proof.
   pre_process.
   assert (Ht0: t = 0)
@@ -412,7 +415,7 @@ Proof.
   rewrite <- H2. exact H1.
 Qed.
 
-Lemma proof_of_p107_even_odd_palindrome_entail_wit_3_3 : p107_even_odd_palindrome_entail_wit_3_3.
+Lemma proof_of_p107_even_odd_palindrome_entail_wit_3_4 : p107_even_odd_palindrome_entail_wit_3_4.
 Proof.
   pre_process.
   entailer!.
@@ -420,7 +423,7 @@ Proof.
   lia.
 Qed.
 
-Lemma proof_of_p107_even_odd_palindrome_entail_wit_3_4 : p107_even_odd_palindrome_entail_wit_3_4.
+Lemma proof_of_p107_even_odd_palindrome_entail_wit_3_3 : p107_even_odd_palindrome_entail_wit_3_3.
 Proof.
   pre_process.
   entailer!.

@@ -1,0 +1,16 @@
+未完成。
+
+当前进展：
+- 已按指定规则读取 repo/QCP skill 与 docs。
+- 已在 [verify_20260617_2321031162_p056_correct_bracketing.c](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260617_2321031162_p056_correct_bracketing/verify_20260617_2321031162_p056_correct_bracketing.c) 补上 loop invariant，并进一步加了 `level <= i` / `level <= i + 1` 上界。
+- `symexec` 现在能稳定通过，并刷新了当前 case 的 `.v` 文件。
+- 当前正式 [p056_correct_bracketing_proof_manual.v](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260617_2321031162_p056_correct_bracketing/p056_correct_bracketing_proof_manual.v) 已开始回填 manual proof，但还没有编译通过。
+- 我额外在当前 case `.tmp/` 下建了隔离 Coq 树，用来避开仓库里其它 workspace 的裸 `string_bridge.vo` 冲突；在这个隔离树里，`deps` 可编译，说明正式 audit 的 `string_bridge` 冲突来自当前仓库里别的 workspace 生成物，不是本 case contract 本身的问题。
+
+当前阻塞点：
+- 还剩 7 条 manual obligations，主要是 `entail_wit_2_*` 和 `return_wit_*` 的纯逻辑/前缀平衡证明。
+- 我已经确认第一轮失败不是 tactic 选择，而是 annotation 缺了 `level` 上界；这部分已修正。
+- 现在剩下的是 Coq 证明脚本细化，还需要继续收敛。
+- 正式 `run_audit.sh` 仍然不会返回 `0`。
+
+如果你要我继续，我建议下一步直接沿当前 `.tmp/isocoq_run1` 的隔离编译回路把 7 条 proof 一条条收完，再决定怎么处理正式 audit 的 `string_bridge.vo` 环境冲突。

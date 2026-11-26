@@ -1,0 +1,9 @@
+Completed the case.
+
+- Added the missing loop annotation around `memcpy` and the per-iteration array-shape assertions in [the C source](/home/yangfp/CAV/DLC/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260627_1320452324_p014_all_prefixes/verify_20260627_1320452324_p014_all_prefixes.c#L69).
+- Filled [the manual proof](/home/yangfp/CAV/DLC/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260627_1320452324_p014_all_prefixes/p014_all_prefixes_proof_manual.v#L25) to match the current generated VC set and the current `return_wit_1` shape.
+- Ran the full compile chain successfully: `symexec`, then `coqc` on `deps`, `goal`, `proof_auto`, `proof_manual`, and `goal_check`.
+- Cleaned the generated `.aux` files from the case mirror.
+- Wrote the run summaries to [issues.md](/home/yangfp/CAV/DLC/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260627_1320452324_p014_all_prefixes/logs/issues.md) and [metrics.md](/home/yangfp/CAV/DLC/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260627_1320452324_p014_all_prefixes/logs/metrics.md).
+
+Final Result: Success

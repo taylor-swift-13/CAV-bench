@@ -1,0 +1,7 @@
+$ coqc /home/yangfp/CAV/2.0.4/CAV-bench/mid/humaneval/p007_filter_by_substring.v
+rc=0
+
+# stdout
+
+# stderr
+

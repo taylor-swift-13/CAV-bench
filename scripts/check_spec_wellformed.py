@@ -19,6 +19,7 @@ classification is ``not_run`` and the caller should not block on it.
 from __future__ import annotations
 
 import argparse
+import os
 import shutil
 from pathlib import Path
 import re
@@ -27,7 +28,7 @@ import sys
 import tempfile
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
-QCP_ROOT = REPO_ROOT / "QualifiedCProgramming"
+QCP_ROOT = Path(os.environ.get("QCP_ROOT", str(REPO_ROOT / "QualifiedCProgramming")))
 SYMEXEC = QCP_ROOT / "linux-binary" / "symexec"
 # Output marker that means symbolic execution actually started (spec parsed).
 _STARTED_RE = re.compile(r"Symbolic Execution into function")

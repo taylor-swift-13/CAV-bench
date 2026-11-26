@@ -1,0 +1,65 @@
+2026-07-08T08:34:52.136923Z ERROR codex_core::tools::router: error=apply_patch verification failed: Failed to find expected lines in /home/yangfp/CAV/DLC/CAV-bench/QualifiedCProgramming/QCP_examples/CAV/verify_20260708_1616197615_p113_odd_count/verify_20260708_1616197615_p113_odd_count.c:
+    int k = 0;
+    int t = 0;
+    const char *tpl = "the number of odd elements in the string i of the input.";
+    char *numbuf = malloc_char_array(32);
+    char *cur = 0;
+    int i = 0;
+2026-07-08T08:37:42.992228Z ERROR codex_core::tools::router: error=apply_patch verification failed: Failed to find expected lines in /home/yangfp/CAV/DLC/CAV-bench/QualifiedCProgramming/QCP_examples/CAV/verify_20260708_1616197615_p113_odd_count/verify_20260708_1616197615_p113_odd_count.c:
+            int n = (int)strlen(lst[i]) /*@ where str = row_payload_z_113(row_at_113(i, rows)) */;
+            int sum = 0;
+            int ch = 0;
+            /*@ Assert
+                0 <= i && i < lst_size@pre &&
+2026-07-08T08:46:53.059396Z ERROR codex_core::tools::router: error=apply_patch verification failed: Failed to find expected lines in /home/yangfp/CAV/DLC/CAV-bench/QualifiedCProgramming/QCP_examples/CAV/verify_20260708_1616197615_p113_odd_count/verify_20260708_1616197615_p113_odd_count.c:
+            const char *tpl = "the number of odd elements in the string i of the input.";
+            int k = 0;
+            int t = 0;
+            /*@ Assert
+                GlobalStrings(LitMap) *
+                store_stringLit(tpl, template_literal_113)
+            */
+            /*@ Inv Assert
+                exists out_l,
+                0 <= t && t <= 56 &&
+                sum == sum@pre &&
+                k >= 0 && k <= outlen + 1 &&
+                GlobalStrings(LitMap) *
+                store_stringLit(tpl, template_literal_113) &&
+                template_fill_state_113(t, decimal_digits_113(sum), k, out_l) &&
+                CharArray::seg(row_out, 0, k, out_l) *
+                CharArray::undef_seg(row_out, k, outlen + 1)
+            */
+            while (t < 56) {
+                int ch = tpl[t];
+2026-07-08T08:47:47.976701Z ERROR codex_core::tools::router: error=apply_patch verification failed: Failed to find expected lines in /home/yangfp/CAV/DLC/CAV-bench/QualifiedCProgramming/QCP_examples/CAV/verify_20260708_1616197615_p113_odd_count/verify_20260708_1616197615_p113_odd_count.c:
+            }
+
+            int numlen = write_decimal(numbuf, sum);
+            int outlen = 56 + 4 * (numlen - 1);
+            char *row_out = malloc_char_array(outlen + 1);
+            int k = 0;
+            int t = 0;
+2026-07-08T09:05:57.526573Z ERROR codex_core::tools::router: error=apply_patch verification failed: Failed to find expected lines in /home/yangfp/CAV/DLC/CAV-bench/QualifiedCProgramming/QCP_examples/CAV/verify_20260708_1616197615_p113_odd_count/verify_20260708_1616197615_p113_odd_count.c:
+                    row_out[k] = ch;
+                    k += 1;
+                    /*@ Assert
+                        0 <= t && t < 56 &&
+                        k >= 0 && k <= outlen + 1 &&
+                        CharArray::undef_seg(row_out, k, outlen + 1)
+                    */
+                }
+                t += 1;
+                /*@ Assert
+                    t == t@pre + 1 &&
+                    0 <= t && t <= 56 &&
+                    k >= 0 && k <= outlen + 1 &&
+                    CharArray::undef_seg(row_out, k, outlen + 1)
+                */
+            }
+2026-07-08T09:09:35.144852Z ERROR codex_core::tools::router: error=apply_patch verification failed: Failed to find expected lines in /home/yangfp/CAV/DLC/CAV-bench/QualifiedCProgramming/QCP_examples/CAV/verify_20260708_1616197615_p113_odd_count/verify_20260708_1616197615_p113_odd_count.c:
+            int k = 0;
+            int t = 0;
+            /*@ Assert
+                GlobalStrings(LitMap)
+            */

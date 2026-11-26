@@ -1,0 +1,5 @@
+评估已完成，结果写入 [final_result.md](/home/yangfp/CAV/C/CAV/pipeline_results/codex/gpt-5.4/medium/eval_20260610_190814e_p005_intersperse/logs/final_result.md:1)、[issues.md](/home/yangfp/CAV/C/CAV/pipeline_results/codex/gpt-5.4/medium/eval_20260610_190814e_p005_intersperse/logs/issues.md:1)、[metrics.md](/home/yangfp/CAV/C/CAV/pipeline_results/codex/gpt-5.4/medium/eval_20260610_190814e_p005_intersperse/logs/metrics.md:1)。
+
+结论是 `Spec verdict: Correct`、`Judge verdict: Pass`、`Final Result: Success`。对 [p005_intersperse.c](/home/yangfp/CAV/C/CAV/mid/humaneval/p005_intersperse.c:13) 和 [p005_intersperse.v](/home/yangfp/CAV/C/CAV/mid/humaneval/p005_intersperse.v:7) 的判断依据是：`problem_5_output` 有 companion 定义，且它是在列表层面直接刻画 “在相邻元素间插入分隔符” 的结果，不是按 C 循环状态重放的算法镜像；`Require` 只加入了数组资源和 `int` 溢出安全所需约束；`Ensure` 则完整固定了输出数组的长度与内容。
+
+按你给的 stage boundary，这轮没有运行 `coqc` / `check_spec_wellformed` 等 contract-runner gate，也没有生成 `compute_queries`。

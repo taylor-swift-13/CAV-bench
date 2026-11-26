@@ -1,0 +1,8 @@
+Follow this skill as the complete workflow: /home/yangfp/CAV/C/CAV/skills/contract/SKILL.md
+
+Inputs:
+- Raw markdown: `/home/yangfp/CAV/C/CAV/raw/humaneval/p135_can_arrange.md`
+- Target function: `p135_can_arrange`
+- Workspace: `/home/yangfp/CAV/C/CAV/pipeline_results/codex/gpt-5.4/medium/contract_20260610_010419c_p135_can_arrange`
+- Output C: `/home/yangfp/CAV/C/CAV/mid/humaneval/p135_can_arrange.c`
+- Optional output V: `/home/yangfp/CAV/C/CAV/mid/humaneval/p135_can_arrange.v`

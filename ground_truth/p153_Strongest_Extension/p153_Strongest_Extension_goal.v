@@ -448,16 +448,12 @@ forall (str: (@list Z)) (retval: Z) (PreH1 : (retval = (string_length (str)))) (
 
 Definition extension_strength_entail_wit_1_split_goal_1 := 
 forall (str: (@list Z)) (retval: Z) (PreH1 : (retval = (string_length (str)))) (PreH2 : (0 <= ((string_length (str)) + 1 ))) (PreH3 : (valid_string str )) (PreH4 : ((string_length (str)) <= 100)) (PreH5 : ((string_length (str)) < INT_MAX)) ,
-  TT && emp 
-|--
-  “ (strength_scan_state_153 str 0 0 ) ”
+  (strength_scan_state_153 str 0 0 )
 .
 
 Definition extension_strength_entail_wit_1_split_goal_2 := 
 forall (str: (@list Z)) (retval: Z) (PreH1 : (retval = (string_length (str)))) (PreH2 : (0 <= ((string_length (str)) + 1 ))) (PreH3 : (valid_string str )) (PreH4 : ((string_length (str)) <= 100)) (PreH5 : ((string_length (str)) < INT_MAX)) ,
-  TT && emp 
-|--
-  “ (0 <= retval) ”
+  (0 <= retval)
 .
 
 Definition extension_strength_entail_wit_2 := 
@@ -488,28 +484,22 @@ forall (str: (@list Z)) (chr: Z) (strength: Z) (n: Z) (j: Z) (PreH1 : (0 <= ((st
 
 Definition extension_strength_entail_wit_2_split_goal_1 := 
 forall (str: (@list Z)) (chr: Z) (strength: Z) (n: Z) (j: Z) (PreH1 : (0 <= ((string_length (str)) + 1 ))) (PreH2 : (j < n)) (PreH3 : (0 <= j)) (PreH4 : (j <= n)) (PreH5 : (n = (string_length (str)))) (PreH6 : ((string_length (str)) <= 100)) (PreH7 : (valid_string str )) (PreH8 : (strength_scan_state_153 str j strength )) (PreH9 : (0 <= chr)) (PreH10 : (chr <= 127)) ,
-  TT && emp 
-|--
-  “ ((Znth j (c_string (str)) 0) = (Znth (j) (str) (0))) ”
+  ((Znth j (c_string (str)) 0) = (Znth (j) (str) (0)))
 .
 
 Definition extension_strength_entail_wit_2_split_goal_2 := 
 forall (str: (@list Z)) (chr: Z) (strength: Z) (n: Z) (j: Z) (PreH1 : (0 <= ((string_length (str)) + 1 ))) (PreH2 : (j < n)) (PreH3 : (0 <= j)) (PreH4 : (j <= n)) (PreH5 : (n = (string_length (str)))) (PreH6 : ((string_length (str)) <= 100)) (PreH7 : (valid_string str )) (PreH8 : (strength_scan_state_153 str j strength )) (PreH9 : (0 <= chr)) (PreH10 : (chr <= 127)) ,
-  TT && emp 
-|--
-  “ ((Znth j (c_string (str)) 0) <= 127) ”
+  ((Znth j (c_string (str)) 0) <= 127)
 .
 
 Definition extension_strength_entail_wit_2_split_goal_3 := 
 forall (str: (@list Z)) (chr: Z) (strength: Z) (n: Z) (j: Z) (PreH1 : (0 <= ((string_length (str)) + 1 ))) (PreH2 : (j < n)) (PreH3 : (0 <= j)) (PreH4 : (j <= n)) (PreH5 : (n = (string_length (str)))) (PreH6 : ((string_length (str)) <= 100)) (PreH7 : (valid_string str )) (PreH8 : (strength_scan_state_153 str j strength )) (PreH9 : (0 <= chr)) (PreH10 : (chr <= 127)) ,
-  TT && emp 
-|--
-  “ (0 <= (Znth j (c_string (str)) 0)) ”
+  (0 <= (Znth j (c_string (str)) 0))
 .
 
 Definition extension_strength_entail_wit_3_1 := 
 (
-forall (s_pre: Z) (str: (@list Z)) (j: Z) (n: Z) (chr: Z) (strength: Z) (PreH1 : (chr < 97)) (PreH2 : (chr < 65)) (PreH3 : (0 <= j)) (PreH4 : (j < n)) (PreH5 : (n = (string_length (str)))) (PreH6 : ((string_length (str)) <= 100)) (PreH7 : (valid_string str )) (PreH8 : (0 <= chr)) (PreH9 : (chr <= 127)) (PreH10 : (chr = (Znth (j) (str) (0)))) (PreH11 : (strength_scan_state_153 str j strength )) ,
+forall (s_pre: Z) (str: (@list Z)) (j: Z) (n: Z) (chr: Z) (strength: Z) (PreH1 : (chr <= 122)) (PreH2 : (chr >= 97)) (PreH3 : (chr > 90)) (PreH4 : (chr >= 65)) (PreH5 : (0 <= j)) (PreH6 : (j < n)) (PreH7 : (n = (string_length (str)))) (PreH8 : ((string_length (str)) <= 100)) (PreH9 : (valid_string str )) (PreH10 : (0 <= chr)) (PreH11 : (chr <= 127)) (PreH12 : (chr = (Znth (j) (str) (0)))) (PreH13 : (strength_scan_state_153 str j strength )) ,
   (store_string s_pre str )
 |--
   “ (0 <= (j + 1 )) ” 
@@ -519,27 +509,25 @@ forall (s_pre: Z) (str: (@list Z)) (j: Z) (n: Z) (chr: Z) (strength: Z) (PreH1 :
   &&  “ (valid_string str ) ” 
   &&  “ (0 <= chr) ” 
   &&  “ (chr <= 127) ” 
-  &&  “ (strength_scan_state_153 str (j + 1 ) strength ) ”
+  &&  “ (strength_scan_state_153 str (j + 1 ) (strength - 1 ) ) ”
   &&  (store_string s_pre str )
 ) \/
 (
-forall (str: (@list Z)) (j: Z) (n: Z) (chr: Z) (strength: Z) (PreH1 : (0 <= ((string_length (str)) + 1 ))) (PreH2 : (chr < 97)) (PreH3 : (chr < 65)) (PreH4 : (0 <= j)) (PreH5 : (j < n)) (PreH6 : (n = (string_length (str)))) (PreH7 : ((string_length (str)) <= 100)) (PreH8 : (valid_string str )) (PreH9 : (0 <= chr)) (PreH10 : (chr <= 127)) (PreH11 : (chr = (Znth (j) (str) (0)))) (PreH12 : (strength_scan_state_153 str j strength )) ,
+forall (str: (@list Z)) (j: Z) (n: Z) (chr: Z) (strength: Z) (PreH1 : (0 <= ((string_length (str)) + 1 ))) (PreH2 : (chr <= 122)) (PreH3 : (chr >= 97)) (PreH4 : (chr > 90)) (PreH5 : (chr >= 65)) (PreH6 : (0 <= j)) (PreH7 : (j < n)) (PreH8 : (n = (string_length (str)))) (PreH9 : ((string_length (str)) <= 100)) (PreH10 : (valid_string str )) (PreH11 : (0 <= chr)) (PreH12 : (chr <= 127)) (PreH13 : (chr = (Znth (j) (str) (0)))) (PreH14 : (strength_scan_state_153 str j strength )) ,
   TT && emp 
 |--
-  “ (strength_scan_state_153 str (j + 1 ) strength ) ”
+  “ (strength_scan_state_153 str (j + 1 ) (strength - 1 ) ) ”
   &&  emp
 ).
 
 Definition extension_strength_entail_wit_3_1_split_goal_1 := 
-forall (str: (@list Z)) (j: Z) (n: Z) (chr: Z) (strength: Z) (PreH1 : (0 <= ((string_length (str)) + 1 ))) (PreH2 : (chr < 97)) (PreH3 : (chr < 65)) (PreH4 : (0 <= j)) (PreH5 : (j < n)) (PreH6 : (n = (string_length (str)))) (PreH7 : ((string_length (str)) <= 100)) (PreH8 : (valid_string str )) (PreH9 : (0 <= chr)) (PreH10 : (chr <= 127)) (PreH11 : (chr = (Znth (j) (str) (0)))) (PreH12 : (strength_scan_state_153 str j strength )) ,
-  TT && emp 
-|--
-  “ (strength_scan_state_153 str (j + 1 ) strength ) ”
+forall (str: (@list Z)) (j: Z) (n: Z) (chr: Z) (strength: Z) (PreH1 : (0 <= ((string_length (str)) + 1 ))) (PreH2 : (chr <= 122)) (PreH3 : (chr >= 97)) (PreH4 : (chr > 90)) (PreH5 : (chr >= 65)) (PreH6 : (0 <= j)) (PreH7 : (j < n)) (PreH8 : (n = (string_length (str)))) (PreH9 : ((string_length (str)) <= 100)) (PreH10 : (valid_string str )) (PreH11 : (0 <= chr)) (PreH12 : (chr <= 127)) (PreH13 : (chr = (Znth (j) (str) (0)))) (PreH14 : (strength_scan_state_153 str j strength )) ,
+  (strength_scan_state_153 str (j + 1 ) (strength - 1 ) )
 .
 
 Definition extension_strength_entail_wit_3_2 := 
 (
-forall (s_pre: Z) (str: (@list Z)) (j: Z) (n: Z) (chr: Z) (strength: Z) (PreH1 : (chr < 97)) (PreH2 : (chr > 90)) (PreH3 : (chr >= 65)) (PreH4 : (0 <= j)) (PreH5 : (j < n)) (PreH6 : (n = (string_length (str)))) (PreH7 : ((string_length (str)) <= 100)) (PreH8 : (valid_string str )) (PreH9 : (0 <= chr)) (PreH10 : (chr <= 127)) (PreH11 : (chr = (Znth (j) (str) (0)))) (PreH12 : (strength_scan_state_153 str j strength )) ,
+forall (s_pre: Z) (str: (@list Z)) (j: Z) (n: Z) (chr: Z) (strength: Z) (PreH1 : (chr > 122)) (PreH2 : (chr >= 97)) (PreH3 : (chr > 90)) (PreH4 : (chr >= 65)) (PreH5 : (0 <= j)) (PreH6 : (j < n)) (PreH7 : (n = (string_length (str)))) (PreH8 : ((string_length (str)) <= 100)) (PreH9 : (valid_string str )) (PreH10 : (0 <= chr)) (PreH11 : (chr <= 127)) (PreH12 : (chr = (Znth (j) (str) (0)))) (PreH13 : (strength_scan_state_153 str j strength )) ,
   (store_string s_pre str )
 |--
   “ (0 <= (j + 1 )) ” 
@@ -553,7 +541,7 @@ forall (s_pre: Z) (str: (@list Z)) (j: Z) (n: Z) (chr: Z) (strength: Z) (PreH1 :
   &&  (store_string s_pre str )
 ) \/
 (
-forall (str: (@list Z)) (j: Z) (n: Z) (chr: Z) (strength: Z) (PreH1 : (0 <= ((string_length (str)) + 1 ))) (PreH2 : (chr < 97)) (PreH3 : (chr > 90)) (PreH4 : (chr >= 65)) (PreH5 : (0 <= j)) (PreH6 : (j < n)) (PreH7 : (n = (string_length (str)))) (PreH8 : ((string_length (str)) <= 100)) (PreH9 : (valid_string str )) (PreH10 : (0 <= chr)) (PreH11 : (chr <= 127)) (PreH12 : (chr = (Znth (j) (str) (0)))) (PreH13 : (strength_scan_state_153 str j strength )) ,
+forall (str: (@list Z)) (j: Z) (n: Z) (chr: Z) (strength: Z) (PreH1 : (0 <= ((string_length (str)) + 1 ))) (PreH2 : (chr > 122)) (PreH3 : (chr >= 97)) (PreH4 : (chr > 90)) (PreH5 : (chr >= 65)) (PreH6 : (0 <= j)) (PreH7 : (j < n)) (PreH8 : (n = (string_length (str)))) (PreH9 : ((string_length (str)) <= 100)) (PreH10 : (valid_string str )) (PreH11 : (0 <= chr)) (PreH12 : (chr <= 127)) (PreH13 : (chr = (Znth (j) (str) (0)))) (PreH14 : (strength_scan_state_153 str j strength )) ,
   TT && emp 
 |--
   “ (strength_scan_state_153 str (j + 1 ) strength ) ”
@@ -561,10 +549,8 @@ forall (str: (@list Z)) (j: Z) (n: Z) (chr: Z) (strength: Z) (PreH1 : (0 <= ((st
 ).
 
 Definition extension_strength_entail_wit_3_2_split_goal_1 := 
-forall (str: (@list Z)) (j: Z) (n: Z) (chr: Z) (strength: Z) (PreH1 : (0 <= ((string_length (str)) + 1 ))) (PreH2 : (chr < 97)) (PreH3 : (chr > 90)) (PreH4 : (chr >= 65)) (PreH5 : (0 <= j)) (PreH6 : (j < n)) (PreH7 : (n = (string_length (str)))) (PreH8 : ((string_length (str)) <= 100)) (PreH9 : (valid_string str )) (PreH10 : (0 <= chr)) (PreH11 : (chr <= 127)) (PreH12 : (chr = (Znth (j) (str) (0)))) (PreH13 : (strength_scan_state_153 str j strength )) ,
-  TT && emp 
-|--
-  “ (strength_scan_state_153 str (j + 1 ) strength ) ”
+forall (str: (@list Z)) (j: Z) (n: Z) (chr: Z) (strength: Z) (PreH1 : (0 <= ((string_length (str)) + 1 ))) (PreH2 : (chr > 122)) (PreH3 : (chr >= 97)) (PreH4 : (chr > 90)) (PreH5 : (chr >= 65)) (PreH6 : (0 <= j)) (PreH7 : (j < n)) (PreH8 : (n = (string_length (str)))) (PreH9 : ((string_length (str)) <= 100)) (PreH10 : (valid_string str )) (PreH11 : (0 <= chr)) (PreH12 : (chr <= 127)) (PreH13 : (chr = (Znth (j) (str) (0)))) (PreH14 : (strength_scan_state_153 str j strength )) ,
+  (strength_scan_state_153 str (j + 1 ) strength )
 .
 
 Definition extension_strength_entail_wit_3_3 := 
@@ -592,14 +578,12 @@ forall (str: (@list Z)) (j: Z) (n: Z) (chr: Z) (strength: Z) (PreH1 : (0 <= ((st
 
 Definition extension_strength_entail_wit_3_3_split_goal_1 := 
 forall (str: (@list Z)) (j: Z) (n: Z) (chr: Z) (strength: Z) (PreH1 : (0 <= ((string_length (str)) + 1 ))) (PreH2 : (chr < 97)) (PreH3 : (chr <= 90)) (PreH4 : (chr >= 65)) (PreH5 : (0 <= j)) (PreH6 : (j < n)) (PreH7 : (n = (string_length (str)))) (PreH8 : ((string_length (str)) <= 100)) (PreH9 : (valid_string str )) (PreH10 : (0 <= chr)) (PreH11 : (chr <= 127)) (PreH12 : (chr = (Znth (j) (str) (0)))) (PreH13 : (strength_scan_state_153 str j strength )) ,
-  TT && emp 
-|--
-  “ (strength_scan_state_153 str (j + 1 ) (strength + 1 ) ) ”
+  (strength_scan_state_153 str (j + 1 ) (strength + 1 ) )
 .
 
 Definition extension_strength_entail_wit_3_4 := 
 (
-forall (s_pre: Z) (str: (@list Z)) (j: Z) (n: Z) (chr: Z) (strength: Z) (PreH1 : (chr > 122)) (PreH2 : (chr >= 97)) (PreH3 : (chr > 90)) (PreH4 : (chr >= 65)) (PreH5 : (0 <= j)) (PreH6 : (j < n)) (PreH7 : (n = (string_length (str)))) (PreH8 : ((string_length (str)) <= 100)) (PreH9 : (valid_string str )) (PreH10 : (0 <= chr)) (PreH11 : (chr <= 127)) (PreH12 : (chr = (Znth (j) (str) (0)))) (PreH13 : (strength_scan_state_153 str j strength )) ,
+forall (s_pre: Z) (str: (@list Z)) (j: Z) (n: Z) (chr: Z) (strength: Z) (PreH1 : (chr < 97)) (PreH2 : (chr > 90)) (PreH3 : (chr >= 65)) (PreH4 : (0 <= j)) (PreH5 : (j < n)) (PreH6 : (n = (string_length (str)))) (PreH7 : ((string_length (str)) <= 100)) (PreH8 : (valid_string str )) (PreH9 : (0 <= chr)) (PreH10 : (chr <= 127)) (PreH11 : (chr = (Znth (j) (str) (0)))) (PreH12 : (strength_scan_state_153 str j strength )) ,
   (store_string s_pre str )
 |--
   “ (0 <= (j + 1 )) ” 
@@ -613,7 +597,7 @@ forall (s_pre: Z) (str: (@list Z)) (j: Z) (n: Z) (chr: Z) (strength: Z) (PreH1 :
   &&  (store_string s_pre str )
 ) \/
 (
-forall (str: (@list Z)) (j: Z) (n: Z) (chr: Z) (strength: Z) (PreH1 : (0 <= ((string_length (str)) + 1 ))) (PreH2 : (chr > 122)) (PreH3 : (chr >= 97)) (PreH4 : (chr > 90)) (PreH5 : (chr >= 65)) (PreH6 : (0 <= j)) (PreH7 : (j < n)) (PreH8 : (n = (string_length (str)))) (PreH9 : ((string_length (str)) <= 100)) (PreH10 : (valid_string str )) (PreH11 : (0 <= chr)) (PreH12 : (chr <= 127)) (PreH13 : (chr = (Znth (j) (str) (0)))) (PreH14 : (strength_scan_state_153 str j strength )) ,
+forall (str: (@list Z)) (j: Z) (n: Z) (chr: Z) (strength: Z) (PreH1 : (0 <= ((string_length (str)) + 1 ))) (PreH2 : (chr < 97)) (PreH3 : (chr > 90)) (PreH4 : (chr >= 65)) (PreH5 : (0 <= j)) (PreH6 : (j < n)) (PreH7 : (n = (string_length (str)))) (PreH8 : ((string_length (str)) <= 100)) (PreH9 : (valid_string str )) (PreH10 : (0 <= chr)) (PreH11 : (chr <= 127)) (PreH12 : (chr = (Znth (j) (str) (0)))) (PreH13 : (strength_scan_state_153 str j strength )) ,
   TT && emp 
 |--
   “ (strength_scan_state_153 str (j + 1 ) strength ) ”
@@ -621,15 +605,13 @@ forall (str: (@list Z)) (j: Z) (n: Z) (chr: Z) (strength: Z) (PreH1 : (0 <= ((st
 ).
 
 Definition extension_strength_entail_wit_3_4_split_goal_1 := 
-forall (str: (@list Z)) (j: Z) (n: Z) (chr: Z) (strength: Z) (PreH1 : (0 <= ((string_length (str)) + 1 ))) (PreH2 : (chr > 122)) (PreH3 : (chr >= 97)) (PreH4 : (chr > 90)) (PreH5 : (chr >= 65)) (PreH6 : (0 <= j)) (PreH7 : (j < n)) (PreH8 : (n = (string_length (str)))) (PreH9 : ((string_length (str)) <= 100)) (PreH10 : (valid_string str )) (PreH11 : (0 <= chr)) (PreH12 : (chr <= 127)) (PreH13 : (chr = (Znth (j) (str) (0)))) (PreH14 : (strength_scan_state_153 str j strength )) ,
-  TT && emp 
-|--
-  “ (strength_scan_state_153 str (j + 1 ) strength ) ”
+forall (str: (@list Z)) (j: Z) (n: Z) (chr: Z) (strength: Z) (PreH1 : (0 <= ((string_length (str)) + 1 ))) (PreH2 : (chr < 97)) (PreH3 : (chr > 90)) (PreH4 : (chr >= 65)) (PreH5 : (0 <= j)) (PreH6 : (j < n)) (PreH7 : (n = (string_length (str)))) (PreH8 : ((string_length (str)) <= 100)) (PreH9 : (valid_string str )) (PreH10 : (0 <= chr)) (PreH11 : (chr <= 127)) (PreH12 : (chr = (Znth (j) (str) (0)))) (PreH13 : (strength_scan_state_153 str j strength )) ,
+  (strength_scan_state_153 str (j + 1 ) strength )
 .
 
 Definition extension_strength_entail_wit_3_5 := 
 (
-forall (s_pre: Z) (str: (@list Z)) (j: Z) (n: Z) (chr: Z) (strength: Z) (PreH1 : (chr <= 122)) (PreH2 : (chr >= 97)) (PreH3 : (chr > 90)) (PreH4 : (chr >= 65)) (PreH5 : (0 <= j)) (PreH6 : (j < n)) (PreH7 : (n = (string_length (str)))) (PreH8 : ((string_length (str)) <= 100)) (PreH9 : (valid_string str )) (PreH10 : (0 <= chr)) (PreH11 : (chr <= 127)) (PreH12 : (chr = (Znth (j) (str) (0)))) (PreH13 : (strength_scan_state_153 str j strength )) ,
+forall (s_pre: Z) (str: (@list Z)) (j: Z) (n: Z) (chr: Z) (strength: Z) (PreH1 : (chr < 97)) (PreH2 : (chr < 65)) (PreH3 : (0 <= j)) (PreH4 : (j < n)) (PreH5 : (n = (string_length (str)))) (PreH6 : ((string_length (str)) <= 100)) (PreH7 : (valid_string str )) (PreH8 : (0 <= chr)) (PreH9 : (chr <= 127)) (PreH10 : (chr = (Znth (j) (str) (0)))) (PreH11 : (strength_scan_state_153 str j strength )) ,
   (store_string s_pre str )
 |--
   “ (0 <= (j + 1 )) ” 
@@ -639,22 +621,20 @@ forall (s_pre: Z) (str: (@list Z)) (j: Z) (n: Z) (chr: Z) (strength: Z) (PreH1 :
   &&  “ (valid_string str ) ” 
   &&  “ (0 <= chr) ” 
   &&  “ (chr <= 127) ” 
-  &&  “ (strength_scan_state_153 str (j + 1 ) (strength - 1 ) ) ”
+  &&  “ (strength_scan_state_153 str (j + 1 ) strength ) ”
   &&  (store_string s_pre str )
 ) \/
 (
-forall (str: (@list Z)) (j: Z) (n: Z) (chr: Z) (strength: Z) (PreH1 : (0 <= ((string_length (str)) + 1 ))) (PreH2 : (chr <= 122)) (PreH3 : (chr >= 97)) (PreH4 : (chr > 90)) (PreH5 : (chr >= 65)) (PreH6 : (0 <= j)) (PreH7 : (j < n)) (PreH8 : (n = (string_length (str)))) (PreH9 : ((string_length (str)) <= 100)) (PreH10 : (valid_string str )) (PreH11 : (0 <= chr)) (PreH12 : (chr <= 127)) (PreH13 : (chr = (Znth (j) (str) (0)))) (PreH14 : (strength_scan_state_153 str j strength )) ,
+forall (str: (@list Z)) (j: Z) (n: Z) (chr: Z) (strength: Z) (PreH1 : (0 <= ((string_length (str)) + 1 ))) (PreH2 : (chr < 97)) (PreH3 : (chr < 65)) (PreH4 : (0 <= j)) (PreH5 : (j < n)) (PreH6 : (n = (string_length (str)))) (PreH7 : ((string_length (str)) <= 100)) (PreH8 : (valid_string str )) (PreH9 : (0 <= chr)) (PreH10 : (chr <= 127)) (PreH11 : (chr = (Znth (j) (str) (0)))) (PreH12 : (strength_scan_state_153 str j strength )) ,
   TT && emp 
 |--
-  “ (strength_scan_state_153 str (j + 1 ) (strength - 1 ) ) ”
+  “ (strength_scan_state_153 str (j + 1 ) strength ) ”
   &&  emp
 ).
 
 Definition extension_strength_entail_wit_3_5_split_goal_1 := 
-forall (str: (@list Z)) (j: Z) (n: Z) (chr: Z) (strength: Z) (PreH1 : (0 <= ((string_length (str)) + 1 ))) (PreH2 : (chr <= 122)) (PreH3 : (chr >= 97)) (PreH4 : (chr > 90)) (PreH5 : (chr >= 65)) (PreH6 : (0 <= j)) (PreH7 : (j < n)) (PreH8 : (n = (string_length (str)))) (PreH9 : ((string_length (str)) <= 100)) (PreH10 : (valid_string str )) (PreH11 : (0 <= chr)) (PreH12 : (chr <= 127)) (PreH13 : (chr = (Znth (j) (str) (0)))) (PreH14 : (strength_scan_state_153 str j strength )) ,
-  TT && emp 
-|--
-  “ (strength_scan_state_153 str (j + 1 ) (strength - 1 ) ) ”
+forall (str: (@list Z)) (j: Z) (n: Z) (chr: Z) (strength: Z) (PreH1 : (0 <= ((string_length (str)) + 1 ))) (PreH2 : (chr < 97)) (PreH3 : (chr < 65)) (PreH4 : (0 <= j)) (PreH5 : (j < n)) (PreH6 : (n = (string_length (str)))) (PreH7 : ((string_length (str)) <= 100)) (PreH8 : (valid_string str )) (PreH9 : (0 <= chr)) (PreH10 : (chr <= 127)) (PreH11 : (chr = (Znth (j) (str) (0)))) (PreH12 : (strength_scan_state_153 str j strength )) ,
+  (strength_scan_state_153 str (j + 1 ) strength )
 .
 
 Definition extension_strength_entail_wit_4 := 
@@ -690,9 +670,7 @@ forall (str: (@list Z)) (chr: Z) (strength: Z) (n: Z) (j: Z) (PreH1 : (0 <= ((st
 
 Definition extension_strength_return_wit_1_split_goal_1 := 
 forall (str: (@list Z)) (chr: Z) (strength: Z) (n: Z) (j: Z) (PreH1 : (0 <= ((string_length (str)) + 1 ))) (PreH2 : (j >= n)) (PreH3 : (0 <= j)) (PreH4 : (j <= n)) (PreH5 : (n = (string_length (str)))) (PreH6 : ((string_length (str)) <= 100)) (PreH7 : (valid_string str )) (PreH8 : (strength_scan_state_153 str j strength )) (PreH9 : (0 <= chr)) (PreH10 : (chr <= 127)) ,
-  TT && emp 
-|--
-  “ (strength = (extension_strength_z (str))) ”
+  (strength = (extension_strength_z (str)))
 .
 
 Definition extension_strength_partial_solve_wit_1_pure := 
@@ -730,9 +708,9 @@ forall (extensions_size_pre: Z) (extensions_pre: Z) (class_name_pre: Z) (rows: (
   **  ((( &( "max" ) )) # Int  |->_)
   **  ((( &( "cur" ) )) # Ptr  |->_)
   **  ((( &( "strongest" ) )) # Ptr  |->_)
-  **  ((( &( "extensions_size" ) )) # Int  |-> extensions_size_pre)
-  **  ((( &( "extensions" ) )) # Ptr  |-> extensions_pre)
   **  ((( &( "class_name" ) )) # Ptr  |-> class_name_pre)
+  **  ((( &( "extensions" ) )) # Ptr  |-> extensions_pre)
+  **  ((( &( "extensions_size" ) )) # Int  |-> extensions_size_pre)
   **  (store_string class_name_pre class_l )
   **  (CharPtrArray2.full extensions_pre extensions_size_pre rows )
 |--
@@ -748,9 +726,9 @@ forall (extensions_size_pre: Z) (extensions_pre: Z) (class_name_pre: Z) (rows: (
   **  ((( &( "max" ) )) # Int  |->_)
   **  ((( &( "cur" ) )) # Ptr  |->_)
   **  ((( &( "strongest" ) )) # Ptr  |-> 0)
-  **  ((( &( "extensions_size" ) )) # Int  |-> extensions_size_pre)
-  **  ((( &( "extensions" ) )) # Ptr  |-> extensions_pre)
   **  ((( &( "class_name" ) )) # Ptr  |-> class_name_pre)
+  **  ((( &( "extensions" ) )) # Ptr  |-> extensions_pre)
+  **  ((( &( "extensions_size" ) )) # Int  |-> extensions_size_pre)
   **  (store_string class_name_pre class_l )
   **  (CharPtrArray2.full extensions_pre extensions_size_pre rows )
 |--
@@ -766,9 +744,9 @@ forall (extensions_size_pre: Z) (extensions_pre: Z) (class_name_pre: Z) (rows: (
   **  ((( &( "max" ) )) # Int  |->_)
   **  ((( &( "cur" ) )) # Ptr  |-> 0)
   **  ((( &( "strongest" ) )) # Ptr  |-> 0)
-  **  ((( &( "extensions_size" ) )) # Int  |-> extensions_size_pre)
-  **  ((( &( "extensions" ) )) # Ptr  |-> extensions_pre)
   **  ((( &( "class_name" ) )) # Ptr  |-> class_name_pre)
+  **  ((( &( "extensions" ) )) # Ptr  |-> extensions_pre)
+  **  ((( &( "extensions_size" ) )) # Int  |-> extensions_size_pre)
   **  (store_string class_name_pre class_l )
   **  (CharPtrArray2.full extensions_pre extensions_size_pre rows )
 |--
@@ -784,9 +762,9 @@ forall (extensions_size_pre: Z) (extensions_pre: Z) (class_name_pre: Z) (rows: (
   **  ((( &( "max" ) )) # Int  |-> 0)
   **  ((( &( "cur" ) )) # Ptr  |-> 0)
   **  ((( &( "strongest" ) )) # Ptr  |-> 0)
-  **  ((( &( "extensions_size" ) )) # Int  |-> extensions_size_pre)
-  **  ((( &( "extensions" ) )) # Ptr  |-> extensions_pre)
   **  ((( &( "class_name" ) )) # Ptr  |-> class_name_pre)
+  **  ((( &( "extensions" ) )) # Ptr  |-> extensions_pre)
+  **  ((( &( "extensions_size" ) )) # Int  |-> extensions_size_pre)
   **  (store_string class_name_pre class_l )
   **  (CharPtrArray2.full extensions_pre extensions_size_pre rows )
 |--
@@ -802,9 +780,9 @@ forall (extensions_size_pre: Z) (extensions_pre: Z) (class_name_pre: Z) (rows: (
   **  ((( &( "max" ) )) # Int  |-> 0)
   **  ((( &( "cur" ) )) # Ptr  |-> 0)
   **  ((( &( "strongest" ) )) # Ptr  |-> 0)
-  **  ((( &( "extensions_size" ) )) # Int  |-> extensions_size_pre)
-  **  ((( &( "extensions" ) )) # Ptr  |-> extensions_pre)
   **  ((( &( "class_name" ) )) # Ptr  |-> class_name_pre)
+  **  ((( &( "extensions" ) )) # Ptr  |-> extensions_pre)
+  **  ((( &( "extensions_size" ) )) # Int  |-> extensions_size_pre)
   **  (store_string class_name_pre class_l )
   **  (CharPtrArray2.full extensions_pre extensions_size_pre rows )
 |--
@@ -820,9 +798,9 @@ forall (extensions_size_pre: Z) (extensions_pre: Z) (class_name_pre: Z) (rows: (
   **  ((( &( "max" ) )) # Int  |-> 0)
   **  ((( &( "cur" ) )) # Ptr  |-> 0)
   **  ((( &( "strongest" ) )) # Ptr  |-> 0)
-  **  ((( &( "extensions_size" ) )) # Int  |-> extensions_size_pre)
-  **  ((( &( "extensions" ) )) # Ptr  |-> extensions_pre)
   **  ((( &( "class_name" ) )) # Ptr  |-> class_name_pre)
+  **  ((( &( "extensions" ) )) # Ptr  |-> extensions_pre)
+  **  ((( &( "extensions_size" ) )) # Int  |-> extensions_size_pre)
   **  (store_string class_name_pre class_l )
   **  (CharPtrArray2.full extensions_pre extensions_size_pre rows )
 |--
@@ -842,7 +820,7 @@ forall (extensions_size_pre: Z) (extensions_pre: Z) (class_name_pre: Z) (rows: (
   **  ((( &( "best_idx" ) )) # Int  |-> best_idx)
   **  ((( &( "i" ) )) # Int  |-> i)
   **  (CharPtrArray2.missing_i extensions_pre extensions_size_pre 0 row_ptr rows )
-  **  (((extensions_pre + (0 * sizeof(PTR) ) )) # Ptr  |-> row_ptr)
+  **  (((extensions_pre + (0 * sizeof(PTR)))) # Ptr  |-> row_ptr)
   **  (store_string row_ptr (row_payload_z_153 ((Znth (0) (rows) ((@nil Z))))) )
   **  (store_string class_name_pre class_l )
 |--
@@ -918,7 +896,7 @@ forall (extensions_size_pre: Z) (extensions_pre: Z) (class_name_pre: Z) (rows: (
   **  ((( &( "strength" ) )) # Int  |-> strength)
   **  ((( &( "max" ) )) # Int  |-> max)
   **  (CharPtrArray2.missing_i extensions_pre extensions_size_pre best_idx row_ptr rows )
-  **  (((extensions_pre + (best_idx * sizeof(PTR) ) )) # Ptr  |-> row_ptr)
+  **  (((extensions_pre + (best_idx * sizeof(PTR)))) # Ptr  |-> row_ptr)
   **  (store_string row_ptr (row_payload_z_153 ((Znth (best_idx) (rows) ((@nil Z))))) )
   **  (store_string class_name_pre class_l )
   **  ((( &( "i" ) )) # Int  |-> i_addr_v)
@@ -941,7 +919,7 @@ forall (extensions_size_pre: Z) (extensions_pre: Z) (class_name_pre: Z) (rows: (
   **  ((( &( "strength" ) )) # Int  |-> strength)
   **  ((( &( "max" ) )) # Int  |-> max)
   **  (CharPtrArray2.missing_i extensions_pre extensions_size_pre best_idx row_ptr rows )
-  **  (((extensions_pre + (best_idx * sizeof(PTR) ) )) # Ptr  |-> row_ptr)
+  **  (((extensions_pre + (best_idx * sizeof(PTR)))) # Ptr  |-> row_ptr)
   **  (store_string row_ptr (row_payload_z_153 ((Znth (best_idx) (rows) ((@nil Z))))) )
   **  (store_string class_name_pre class_l )
   **  ((( &( "i" ) )) # Int  |-> i_addr_v)
@@ -964,7 +942,7 @@ forall (extensions_size_pre: Z) (extensions_pre: Z) (class_name_pre: Z) (rows: (
   **  ((( &( "strength" ) )) # Int  |-> strength)
   **  ((( &( "max" ) )) # Int  |-> max)
   **  (CharPtrArray2.missing_i extensions_pre extensions_size_pre best_idx row_ptr rows )
-  **  (((extensions_pre + (best_idx * sizeof(PTR) ) )) # Ptr  |-> row_ptr)
+  **  (((extensions_pre + (best_idx * sizeof(PTR)))) # Ptr  |-> row_ptr)
   **  (store_string row_ptr (row_payload_z_153 ((Znth (best_idx) (rows) ((@nil Z))))) )
   **  (store_string class_name_pre class_l )
   **  ((( &( "i" ) )) # Int  |-> i_addr_v)
@@ -989,7 +967,7 @@ forall (extensions_size_pre: Z) (extensions_pre: Z) (class_name_pre: Z) (rows: (
   **  ((( &( "max" ) )) # Int  |-> max)
   **  ((( &( "n2" ) )) # Int  |-> retval)
   **  (CharPtrArray2.missing_i extensions_pre extensions_size_pre best_idx row_ptr rows )
-  **  (((extensions_pre + (best_idx * sizeof(PTR) ) )) # Ptr  |-> row_ptr)
+  **  (((extensions_pre + (best_idx * sizeof(PTR)))) # Ptr  |-> row_ptr)
   **  ((( &( "i" ) )) # Int  |-> i_addr_v)
 |--
   “ (((n1 + retval ) + 2 ) <= INT_MAX) ” 
@@ -1012,7 +990,7 @@ forall (extensions_size_pre: Z) (extensions_pre: Z) (class_name_pre: Z) (rows: (
   **  ((( &( "max" ) )) # Int  |-> max)
   **  ((( &( "n2" ) )) # Int  |-> retval)
   **  (CharPtrArray2.missing_i extensions_pre extensions_size_pre best_idx row_ptr rows )
-  **  (((extensions_pre + (best_idx * sizeof(PTR) ) )) # Ptr  |-> row_ptr)
+  **  (((extensions_pre + (best_idx * sizeof(PTR)))) # Ptr  |-> row_ptr)
   **  ((( &( "i" ) )) # Int  |-> i_addr_v)
 |--
   “ ((n1 + retval ) <= INT_MAX) ” 
@@ -1035,7 +1013,7 @@ forall (extensions_size_pre: Z) (extensions_pre: Z) (class_name_pre: Z) (rows: (
   **  ((( &( "max" ) )) # Int  |-> max)
   **  ((( &( "n2" ) )) # Int  |-> retval)
   **  (CharPtrArray2.missing_i extensions_pre extensions_size_pre best_idx row_ptr rows )
-  **  (((extensions_pre + (best_idx * sizeof(PTR) ) )) # Ptr  |-> row_ptr)
+  **  (((extensions_pre + (best_idx * sizeof(PTR)))) # Ptr  |-> row_ptr)
   **  ((( &( "i" ) )) # Int  |-> i_addr_v)
 |--
   “ (2 <= INT_MAX) ” 
@@ -1056,7 +1034,7 @@ forall (extensions_size_pre: Z) (extensions_pre: Z) (class_name_pre: Z) (rows: (
   **  ((( &( "strength" ) )) # Int  |-> strength)
   **  ((( &( "max" ) )) # Int  |-> max)
   **  (CharPtrArray2.missing_i extensions_pre extensions_size_pre best_idx row_ptr rows )
-  **  (((extensions_pre + (best_idx * sizeof(PTR) ) )) # Ptr  |-> row_ptr)
+  **  (((extensions_pre + (best_idx * sizeof(PTR)))) # Ptr  |-> row_ptr)
   **  (store_string row_ptr (row_payload_z_153 ((Znth (best_idx) (rows) ((@nil Z))))) )
   **  (store_string class_name_pre class_l )
   **  (CharArray.full out n1 class_l )
@@ -1083,12 +1061,12 @@ forall (extensions_size_pre: Z) (extensions_pre: Z) (class_name_pre: Z) (rows: (
   **  ((( &( "strength" ) )) # Int  |-> strength)
   **  ((( &( "max" ) )) # Int  |-> max)
   **  (CharPtrArray2.missing_i extensions_pre extensions_size_pre best_idx row_ptr rows )
-  **  (((extensions_pre + (best_idx * sizeof(PTR) ) )) # Ptr  |-> row_ptr)
+  **  (((extensions_pre + (best_idx * sizeof(PTR)))) # Ptr  |-> row_ptr)
   **  (CharArray.full row_ptr n2 (row_payload_z_153 ((Znth (best_idx) (rows) ((@nil Z))))) )
   **  (CharArray.seg row_ptr n2 (n2 + 1 ) (cons (0) ((@nil Z))) )
   **  (store_string class_name_pre class_l )
   **  (CharArray.full out (n1 + 1 ) (app (class_l) ((cons (46) ((@nil Z))))) )
-  **  (CharArray.undef_full (out + ((n1 + 1 ) * sizeof(CHAR) ) ) n2 )
+  **  (CharArray.undef_full (out + ((n1 + 1 ) * sizeof(CHAR))) n2 )
   **  (CharArray.undef_seg out ((n1 + n2 ) + 1 ) ((n1 + n2 ) + 2 ) )
   **  ((( &( "i" ) )) # Int  |-> i_addr_v)
 |--
@@ -1109,12 +1087,12 @@ forall (extensions_size_pre: Z) (extensions_pre: Z) (class_name_pre: Z) (rows: (
   **  ((( &( "strength" ) )) # Int  |-> strength)
   **  ((( &( "max" ) )) # Int  |-> max)
   **  (CharPtrArray2.missing_i extensions_pre extensions_size_pre best_idx row_ptr rows )
-  **  (((extensions_pre + (best_idx * sizeof(PTR) ) )) # Ptr  |-> row_ptr)
+  **  (((extensions_pre + (best_idx * sizeof(PTR)))) # Ptr  |-> row_ptr)
   **  (CharArray.full row_ptr n2 (row_payload_z_153 ((Znth (best_idx) (rows) ((@nil Z))))) )
   **  (CharArray.seg row_ptr n2 (n2 + 1 ) (cons (0) ((@nil Z))) )
   **  (store_string class_name_pre class_l )
   **  (CharArray.full out (n1 + 1 ) (app (class_l) ((cons (46) ((@nil Z))))) )
-  **  (CharArray.undef_full (out + ((n1 + 1 ) * sizeof(CHAR) ) ) n2 )
+  **  (CharArray.undef_full (out + ((n1 + 1 ) * sizeof(CHAR))) n2 )
   **  (CharArray.undef_seg out ((n1 + n2 ) + 1 ) ((n1 + n2 ) + 2 ) )
   **  ((( &( "i" ) )) # Int  |-> i_addr_v)
 |--
@@ -1136,12 +1114,12 @@ forall (extensions_size_pre: Z) (extensions_pre: Z) (class_name_pre: Z) (rows: (
   **  ((( &( "strength" ) )) # Int  |-> strength)
   **  ((( &( "max" ) )) # Int  |-> max)
   **  (CharPtrArray2.missing_i extensions_pre extensions_size_pre best_idx row_ptr rows )
-  **  (((extensions_pre + (best_idx * sizeof(PTR) ) )) # Ptr  |-> row_ptr)
+  **  (((extensions_pre + (best_idx * sizeof(PTR)))) # Ptr  |-> row_ptr)
   **  (CharArray.full row_ptr n2 (row_payload_z_153 ((Znth (best_idx) (rows) ((@nil Z))))) )
   **  (CharArray.seg row_ptr n2 (n2 + 1 ) (cons (0) ((@nil Z))) )
   **  (store_string class_name_pre class_l )
   **  (CharArray.full out (n1 + 1 ) (app (class_l) ((cons (46) ((@nil Z))))) )
-  **  (CharArray.undef_full (out + ((n1 + 1 ) * sizeof(CHAR) ) ) n2 )
+  **  (CharArray.undef_full (out + ((n1 + 1 ) * sizeof(CHAR))) n2 )
   **  (CharArray.undef_seg out ((n1 + n2 ) + 1 ) ((n1 + n2 ) + 2 ) )
   **  ((( &( "i" ) )) # Int  |-> i_addr_v)
 |--
@@ -1162,12 +1140,12 @@ forall (extensions_size_pre: Z) (extensions_pre: Z) (class_name_pre: Z) (rows: (
   **  ((( &( "strength" ) )) # Int  |-> strength)
   **  ((( &( "max" ) )) # Int  |-> max)
   **  (CharPtrArray2.missing_i extensions_pre extensions_size_pre best_idx row_ptr rows )
-  **  (((extensions_pre + (best_idx * sizeof(PTR) ) )) # Ptr  |-> row_ptr)
+  **  (((extensions_pre + (best_idx * sizeof(PTR)))) # Ptr  |-> row_ptr)
   **  (CharArray.full row_ptr n2 (row_payload_z_153 ((Znth (best_idx) (rows) ((@nil Z))))) )
   **  (CharArray.seg row_ptr n2 (n2 + 1 ) (cons (0) ((@nil Z))) )
   **  (store_string class_name_pre class_l )
   **  (CharArray.full out (n1 + 1 ) (app (class_l) ((cons (46) ((@nil Z))))) )
-  **  (CharArray.undef_full (out + ((n1 + 1 ) * sizeof(CHAR) ) ) n2 )
+  **  (CharArray.undef_full (out + ((n1 + 1 ) * sizeof(CHAR))) n2 )
   **  (CharArray.undef_seg out ((n1 + n2 ) + 1 ) ((n1 + n2 ) + 2 ) )
   **  ((( &( "i" ) )) # Int  |-> i_addr_v)
 |--
@@ -1188,12 +1166,12 @@ forall (extensions_size_pre: Z) (extensions_pre: Z) (class_name_pre: Z) (rows: (
   **  ((( &( "strength" ) )) # Int  |-> strength)
   **  ((( &( "max" ) )) # Int  |-> max)
   **  (CharPtrArray2.missing_i extensions_pre extensions_size_pre best_idx row_ptr rows )
-  **  (((extensions_pre + (best_idx * sizeof(PTR) ) )) # Ptr  |-> row_ptr)
+  **  (((extensions_pre + (best_idx * sizeof(PTR)))) # Ptr  |-> row_ptr)
   **  (CharArray.full row_ptr n2 (row_payload_z_153 ((Znth (best_idx) (rows) ((@nil Z))))) )
   **  (CharArray.seg row_ptr n2 (n2 + 1 ) (cons (0) ((@nil Z))) )
   **  (store_string class_name_pre class_l )
   **  (CharArray.full out (n1 + 1 ) (app (class_l) ((cons (46) ((@nil Z))))) )
-  **  (CharArray.undef_full (out + ((n1 + 1 ) * sizeof(CHAR) ) ) n2 )
+  **  (CharArray.undef_full (out + ((n1 + 1 ) * sizeof(CHAR))) n2 )
   **  (CharArray.undef_seg out ((n1 + n2 ) + 1 ) ((n1 + n2 ) + 2 ) )
   **  ((( &( "i" ) )) # Int  |-> i_addr_v)
 |--
@@ -1216,7 +1194,7 @@ forall (extensions_size_pre: Z) (extensions_pre: Z) (class_name_pre: Z) (rows: (
   **  ((( &( "strength" ) )) # Int  |-> strength)
   **  ((( &( "max" ) )) # Int  |-> max)
   **  (CharPtrArray2.missing_i extensions_pre extensions_size_pre best_idx row_ptr rows )
-  **  (((extensions_pre + (best_idx * sizeof(PTR) ) )) # Ptr  |-> row_ptr)
+  **  (((extensions_pre + (best_idx * sizeof(PTR)))) # Ptr  |-> row_ptr)
   **  (store_string row_ptr (row_payload_z_153 ((Znth (best_idx) (rows) ((@nil Z))))) )
   **  (store_string class_name_pre class_l )
   **  (CharArray.full out ((n1 + n2 ) + 1 ) (app ((app (class_l) ((cons (46) ((@nil Z)))))) ((row_payload_z_153 ((Znth (best_idx) (rows) ((@nil Z))))))) )
@@ -1240,7 +1218,7 @@ forall (extensions_size_pre: Z) (extensions_pre: Z) (class_name_pre: Z) (rows: (
   **  ((( &( "strength" ) )) # Int  |-> strength)
   **  ((( &( "max" ) )) # Int  |-> max)
   **  (CharPtrArray2.missing_i extensions_pre extensions_size_pre best_idx row_ptr rows )
-  **  (((extensions_pre + (best_idx * sizeof(PTR) ) )) # Ptr  |-> row_ptr)
+  **  (((extensions_pre + (best_idx * sizeof(PTR)))) # Ptr  |-> row_ptr)
   **  (store_string row_ptr (row_payload_z_153 ((Znth (best_idx) (rows) ((@nil Z))))) )
   **  (store_string class_name_pre class_l )
   **  (CharArray.full out ((n1 + n2 ) + 1 ) (app ((app (class_l) ((cons (46) ((@nil Z)))))) ((row_payload_z_153 ((Znth (best_idx) (rows) ((@nil Z))))))) )
@@ -1265,7 +1243,7 @@ forall (extensions_size_pre: Z) (extensions_pre: Z) (class_name_pre: Z) (rows: (
   **  ((( &( "strength" ) )) # Int  |-> strength)
   **  ((( &( "max" ) )) # Int  |-> max)
   **  (CharPtrArray2.missing_i extensions_pre extensions_size_pre best_idx row_ptr rows )
-  **  (((extensions_pre + (best_idx * sizeof(PTR) ) )) # Ptr  |-> row_ptr)
+  **  (((extensions_pre + (best_idx * sizeof(PTR)))) # Ptr  |-> row_ptr)
   **  (store_string row_ptr (row_payload_z_153 ((Znth (best_idx) (rows) ((@nil Z))))) )
   **  (store_string class_name_pre class_l )
   **  (CharArray.full out ((n1 + n2 ) + 1 ) (app ((app (class_l) ((cons (46) ((@nil Z)))))) ((row_payload_z_153 ((Znth (best_idx) (rows) ((@nil Z))))))) )
@@ -1289,7 +1267,7 @@ forall (extensions_size_pre: Z) (extensions_pre: Z) (class_name_pre: Z) (rows: (
   **  ((( &( "strength" ) )) # Int  |-> strength)
   **  ((( &( "max" ) )) # Int  |-> max)
   **  (CharPtrArray2.missing_i extensions_pre extensions_size_pre best_idx row_ptr rows )
-  **  (((extensions_pre + (best_idx * sizeof(PTR) ) )) # Ptr  |-> row_ptr)
+  **  (((extensions_pre + (best_idx * sizeof(PTR)))) # Ptr  |-> row_ptr)
   **  (store_string row_ptr (row_payload_z_153 ((Znth (best_idx) (rows) ((@nil Z))))) )
   **  (store_string class_name_pre class_l )
   **  (CharArray.full out ((n1 + n2 ) + 1 ) (app ((app (class_l) ((cons (46) ((@nil Z)))))) ((row_payload_z_153 ((Znth (best_idx) (rows) ((@nil Z))))))) )
@@ -1314,7 +1292,7 @@ forall (extensions_size_pre: Z) (extensions_pre: Z) (class_name_pre: Z) (rows: (
   **  ((( &( "strength" ) )) # Int  |-> strength)
   **  ((( &( "max" ) )) # Int  |-> max)
   **  (CharPtrArray2.missing_i extensions_pre extensions_size_pre best_idx row_ptr rows )
-  **  (((extensions_pre + (best_idx * sizeof(PTR) ) )) # Ptr  |-> row_ptr)
+  **  (((extensions_pre + (best_idx * sizeof(PTR)))) # Ptr  |-> row_ptr)
   **  (store_string row_ptr (row_payload_z_153 ((Znth (best_idx) (rows) ((@nil Z))))) )
   **  (store_string class_name_pre class_l )
   **  (CharArray.full out ((n1 + n2 ) + 1 ) (app ((app (class_l) ((cons (46) ((@nil Z)))))) ((row_payload_z_153 ((Znth (best_idx) (rows) ((@nil Z))))))) )
@@ -1338,7 +1316,7 @@ forall (extensions_size_pre: Z) (extensions_pre: Z) (class_name_pre: Z) (rows: (
   **  ((( &( "strength" ) )) # Int  |-> strength)
   **  ((( &( "max" ) )) # Int  |-> max)
   **  (CharPtrArray2.missing_i extensions_pre extensions_size_pre best_idx row_ptr rows )
-  **  (((extensions_pre + (best_idx * sizeof(PTR) ) )) # Ptr  |-> row_ptr)
+  **  (((extensions_pre + (best_idx * sizeof(PTR)))) # Ptr  |-> row_ptr)
   **  (store_string row_ptr (row_payload_z_153 ((Znth (best_idx) (rows) ((@nil Z))))) )
   **  (store_string class_name_pre class_l )
   **  (CharArray.full out ((n1 + n2 ) + 1 ) (app ((app (class_l) ((cons (46) ((@nil Z)))))) ((row_payload_z_153 ((Znth (best_idx) (rows) ((@nil Z))))))) )
@@ -1363,7 +1341,7 @@ forall (extensions_size_pre: Z) (extensions_pre: Z) (class_name_pre: Z) (rows: (
   **  ((( &( "strength" ) )) # Int  |-> strength)
   **  ((( &( "max" ) )) # Int  |-> max)
   **  (CharPtrArray2.missing_i extensions_pre extensions_size_pre best_idx row_ptr rows )
-  **  (((extensions_pre + (best_idx * sizeof(PTR) ) )) # Ptr  |-> row_ptr)
+  **  (((extensions_pre + (best_idx * sizeof(PTR)))) # Ptr  |-> row_ptr)
   **  (store_string row_ptr (row_payload_z_153 ((Znth (best_idx) (rows) ((@nil Z))))) )
   **  (store_string class_name_pre class_l )
   **  (CharArray.full out ((n1 + n2 ) + 1 ) (app ((app (class_l) ((cons (46) ((@nil Z)))))) ((row_payload_z_153 ((Znth (best_idx) (rows) ((@nil Z))))))) )
@@ -1387,7 +1365,7 @@ forall (extensions_size_pre: Z) (extensions_pre: Z) (class_name_pre: Z) (rows: (
   **  ((( &( "strength" ) )) # Int  |-> strength)
   **  ((( &( "max" ) )) # Int  |-> max)
   **  (CharPtrArray2.missing_i extensions_pre extensions_size_pre best_idx row_ptr rows )
-  **  (((extensions_pre + (best_idx * sizeof(PTR) ) )) # Ptr  |-> row_ptr)
+  **  (((extensions_pre + (best_idx * sizeof(PTR)))) # Ptr  |-> row_ptr)
   **  (store_string row_ptr (row_payload_z_153 ((Znth (best_idx) (rows) ((@nil Z))))) )
   **  (store_string class_name_pre class_l )
   **  (CharArray.full out ((n1 + n2 ) + 1 ) (app ((app (class_l) ((cons (46) ((@nil Z)))))) ((row_payload_z_153 ((Znth (best_idx) (rows) ((@nil Z))))))) )
@@ -1411,7 +1389,7 @@ forall (extensions_size_pre: Z) (extensions_pre: Z) (class_name_pre: Z) (rows: (
   **  ((( &( "strength" ) )) # Int  |-> strength)
   **  ((( &( "max" ) )) # Int  |-> max)
   **  (CharPtrArray2.missing_i extensions_pre extensions_size_pre best_idx row_ptr rows )
-  **  (((extensions_pre + (best_idx * sizeof(PTR) ) )) # Ptr  |-> row_ptr)
+  **  (((extensions_pre + (best_idx * sizeof(PTR)))) # Ptr  |-> row_ptr)
   **  (store_string row_ptr (row_payload_z_153 ((Znth (best_idx) (rows) ((@nil Z))))) )
   **  (store_string class_name_pre class_l )
   **  (CharArray.full out ((n1 + n2 ) + 1 ) (app ((app (class_l) ((cons (46) ((@nil Z)))))) ((row_payload_z_153 ((Znth (best_idx) (rows) ((@nil Z))))))) )
@@ -1436,7 +1414,7 @@ forall (extensions_size_pre: Z) (extensions_pre: Z) (class_name_pre: Z) (rows: (
   **  ((( &( "strength" ) )) # Int  |-> strength)
   **  ((( &( "max" ) )) # Int  |-> max)
   **  (CharPtrArray2.missing_i extensions_pre extensions_size_pre best_idx row_ptr rows )
-  **  (((extensions_pre + (best_idx * sizeof(PTR) ) )) # Ptr  |-> row_ptr)
+  **  (((extensions_pre + (best_idx * sizeof(PTR)))) # Ptr  |-> row_ptr)
   **  (store_string row_ptr (row_payload_z_153 ((Znth (best_idx) (rows) ((@nil Z))))) )
   **  (store_string class_name_pre class_l )
   **  (CharArray.full out ((n1 + n2 ) + 1 ) (app ((app (class_l) ((cons (46) ((@nil Z)))))) ((row_payload_z_153 ((Znth (best_idx) (rows) ((@nil Z))))))) )
@@ -1471,7 +1449,7 @@ forall (extensions_size_pre: Z) (extensions_pre: Z) (class_name_pre: Z) (rows: (
   &&  “ ((string_length ((row_payload_z_153 ((Znth (0) (rows) ((@nil Z))))))) <= 100) ” 
   &&  “ ((string_length ((row_payload_z_153 ((Znth (0) (rows) ((@nil Z))))))) < INT_MAX) ”
   &&  (CharPtrArray2.missing_i extensions_pre extensions_size_pre 0 row_ptr rows )
-  **  (((extensions_pre + (0 * sizeof(PTR) ) )) # Ptr  |-> row_ptr)
+  **  (((extensions_pre + (0 * sizeof(PTR)))) # Ptr  |-> row_ptr)
   **  (store_string row_ptr (row_payload_z_153 ((Znth (0) (rows) ((@nil Z))))) )
   **  (store_string class_name_pre class_l )
 ) \/
@@ -1516,7 +1494,7 @@ forall (extensions_size_pre: Z) (rows: (@list (@list Z))) (class_l: (@list Z)) (
 Definition Strongest_Extension_entail_wit_2 := 
 forall (extensions_size_pre: Z) (extensions_pre: Z) (class_name_pre: Z) (rows: (@list (@list Z))) (class_l: (@list Z)) (row_ptr: Z) (strongest: Z) (cur: Z) (max: Z) (strength: Z) (best_idx: Z) (i: Z) (PreH1 : (0 < extensions_size_pre)) (PreH2 : (extensions_size_pre <= 100)) (PreH3 : (strongest = 0)) (PreH4 : (cur = 0)) (PreH5 : (max = 0)) (PreH6 : (strength = 0)) (PreH7 : (best_idx = 0)) (PreH8 : (i = 0)) (PreH9 : (valid_string class_l )) (PreH10 : ((string_length (class_l)) <= 100)) (PreH11 : (rows_well_formed_153 rows extensions_size_pre )) (PreH12 : (output_len_safe_153 class_l rows extensions_size_pre )) (PreH13 : (problem_153_pre_z class_l rows )) (PreH14 : (valid_string (row_payload_z_153 ((Znth (0) (rows) ((@nil Z))))) )) (PreH15 : ((string_length ((row_payload_z_153 ((Znth (0) (rows) ((@nil Z))))))) <= 100)) (PreH16 : ((string_length ((row_payload_z_153 ((Znth (0) (rows) ((@nil Z))))))) < INT_MAX)) ,
   (CharPtrArray2.missing_i extensions_pre extensions_size_pre 0 row_ptr rows )
-  **  (((extensions_pre + (0 * sizeof(PTR) ) )) # Ptr  |-> row_ptr)
+  **  (((extensions_pre + (0 * sizeof(PTR)))) # Ptr  |-> row_ptr)
   **  (store_string row_ptr (row_payload_z_153 ((Znth (0) (rows) ((@nil Z))))) )
   **  (store_string class_name_pre class_l )
 |--
@@ -1536,7 +1514,7 @@ forall (extensions_size_pre: Z) (extensions_pre: Z) (class_name_pre: Z) (rows: (
   &&  “ ((string_length ((row_payload_z_153 ((Znth (0) (rows) ((@nil Z))))))) <= 100) ” 
   &&  “ ((string_length ((row_payload_z_153 ((Znth (0) (rows) ((@nil Z))))))) < INT_MAX) ”
   &&  (CharPtrArray2.missing_i extensions_pre extensions_size_pre 0 row_ptr rows )
-  **  (((extensions_pre + (0 * sizeof(PTR) ) )) # Ptr  |-> row_ptr)
+  **  (((extensions_pre + (0 * sizeof(PTR)))) # Ptr  |-> row_ptr)
   **  (store_string row_ptr (row_payload_z_153 ((Znth (0) (rows) ((@nil Z))))) )
   **  (store_string class_name_pre class_l )
 .
@@ -1547,7 +1525,7 @@ forall (extensions_size_pre: Z) (extensions_pre: Z) (class_name_pre: Z) (rows: (
   (store_string row_ptr (row_payload_z_153 ((Znth (0) (rows) ((@nil Z))))) )
   **  (CharArray.full class_name_pre ((string_length (class_l)) + 1 ) (c_string (class_l)) )
   **  (CharPtrArray2.missing_i extensions_pre extensions_size_pre 0 row_ptr rows )
-  **  (((extensions_pre + (0 * sizeof(PTR) ) )) # Ptr  |-> row_ptr)
+  **  (((extensions_pre + (0 * sizeof(PTR)))) # Ptr  |-> row_ptr)
 |--
   “ (0 < extensions_size_pre) ” 
   &&  “ (extensions_size_pre <= 100) ” 
@@ -1568,7 +1546,7 @@ forall (extensions_size_pre: Z) (extensions_pre: Z) (class_name_pre: Z) (rows: (
 forall (extensions_size_pre: Z) (extensions_pre: Z) (rows: (@list (@list Z))) (class_l: (@list Z)) (row_ptr: Z) (cur: Z) (max: Z) (strength: Z) (best_idx: Z) (i: Z) (retval: Z) (PreH1 : (retval = (extension_strength_z ((row_payload_z_153 ((Znth (0) (rows) ((@nil Z))))))))) (PreH2 : (0 <= ((string_length (class_l)) + 1 ))) (PreH3 : (0 <= ((string_length ((row_payload_z_153 ((Znth (0) (rows) ((@nil Z))))))) + 1 ))) (PreH4 : (0 < extensions_size_pre)) (PreH5 : (extensions_size_pre <= 100)) (PreH6 : (cur = 0)) (PreH7 : (max = 0)) (PreH8 : (strength = 0)) (PreH9 : (best_idx = 0)) (PreH10 : (i = 0)) (PreH11 : (valid_string class_l )) (PreH12 : ((string_length (class_l)) <= 100)) (PreH13 : (rows_well_formed_153 rows extensions_size_pre )) (PreH14 : (output_len_safe_153 class_l rows extensions_size_pre )) (PreH15 : (problem_153_pre_z class_l rows )) (PreH16 : (valid_string (row_payload_z_153 ((Znth (0) (rows) ((@nil Z))))) )) (PreH17 : ((string_length ((row_payload_z_153 ((Znth (0) (rows) ((@nil Z))))))) <= 100)) (PreH18 : ((string_length ((row_payload_z_153 ((Znth (0) (rows) ((@nil Z))))))) < INT_MAX)) ,
   (CharArray.full row_ptr ((string_length ((row_payload_z_153 ((Znth (0) (rows) ((@nil Z))))))) + 1 ) (c_string ((row_payload_z_153 ((Znth (0) (rows) ((@nil Z))))))) )
   **  (CharPtrArray2.missing_i extensions_pre extensions_size_pre 0 row_ptr rows )
-  **  (((extensions_pre + (0 * sizeof(PTR) ) )) # Ptr  |-> row_ptr)
+  **  (((extensions_pre + (0 * sizeof(PTR)))) # Ptr  |-> row_ptr)
 |--
   (CharPtrArray2.full extensions_pre extensions_size_pre rows )
 ).
@@ -1577,7 +1555,7 @@ Definition Strongest_Extension_entail_wit_3_split_goal_spatial :=
 forall (extensions_size_pre: Z) (extensions_pre: Z) (rows: (@list (@list Z))) (class_l: (@list Z)) (row_ptr: Z) (cur: Z) (max: Z) (strength: Z) (best_idx: Z) (i: Z) (retval: Z) (PreH1 : (retval = (extension_strength_z ((row_payload_z_153 ((Znth (0) (rows) ((@nil Z))))))))) (PreH2 : (0 <= ((string_length (class_l)) + 1 ))) (PreH3 : (0 <= ((string_length ((row_payload_z_153 ((Znth (0) (rows) ((@nil Z))))))) + 1 ))) (PreH4 : (0 < extensions_size_pre)) (PreH5 : (extensions_size_pre <= 100)) (PreH6 : (cur = 0)) (PreH7 : (max = 0)) (PreH8 : (strength = 0)) (PreH9 : (best_idx = 0)) (PreH10 : (i = 0)) (PreH11 : (valid_string class_l )) (PreH12 : ((string_length (class_l)) <= 100)) (PreH13 : (rows_well_formed_153 rows extensions_size_pre )) (PreH14 : (output_len_safe_153 class_l rows extensions_size_pre )) (PreH15 : (problem_153_pre_z class_l rows )) (PreH16 : (valid_string (row_payload_z_153 ((Znth (0) (rows) ((@nil Z))))) )) (PreH17 : ((string_length ((row_payload_z_153 ((Znth (0) (rows) ((@nil Z))))))) <= 100)) (PreH18 : ((string_length ((row_payload_z_153 ((Znth (0) (rows) ((@nil Z))))))) < INT_MAX)) ,
   (CharArray.full row_ptr ((string_length ((row_payload_z_153 ((Znth (0) (rows) ((@nil Z))))))) + 1 ) (c_string ((row_payload_z_153 ((Znth (0) (rows) ((@nil Z))))))) )
   **  (CharPtrArray2.missing_i extensions_pre extensions_size_pre 0 row_ptr rows )
-  **  (((extensions_pre + (0 * sizeof(PTR) ) )) # Ptr  |-> row_ptr)
+  **  (((extensions_pre + (0 * sizeof(PTR)))) # Ptr  |-> row_ptr)
 |--
   (CharPtrArray2.full extensions_pre extensions_size_pre rows )
 .
@@ -1607,15 +1585,13 @@ forall (extensions_size_pre: Z) (extensions_pre: Z) (class_name_pre: Z) (rows: (
 forall (extensions_size_pre: Z) (rows: (@list (@list Z))) (class_l: (@list Z)) (max: Z) (cur: Z) (strength: Z) (best_idx: Z) (i: Z) (PreH1 : (0 <= ((string_length (class_l)) + 1 ))) (PreH2 : (0 < extensions_size_pre)) (PreH3 : (extensions_size_pre <= 100)) (PreH4 : (max = (extension_strength_z ((row_payload_z_153 ((Znth (0) (rows) ((@nil Z))))))))) (PreH5 : (cur = 0)) (PreH6 : (strength = 0)) (PreH7 : (best_idx = 0)) (PreH8 : (i = 0)) (PreH9 : (valid_string class_l )) (PreH10 : ((string_length (class_l)) <= 100)) (PreH11 : (rows_well_formed_153 rows extensions_size_pre )) (PreH12 : (output_len_safe_153 class_l rows extensions_size_pre )) (PreH13 : (problem_153_pre_z class_l rows )) ,
   TT && emp 
 |--
-  “ (best_prefix_state_153 rows 1 best_idx max ) ”
+  “ (best_prefix_state_153 rows 1 0 max ) ”
   &&  emp
 ).
 
 Definition Strongest_Extension_entail_wit_4_split_goal_1 := 
 forall (extensions_size_pre: Z) (rows: (@list (@list Z))) (class_l: (@list Z)) (max: Z) (cur: Z) (strength: Z) (best_idx: Z) (i: Z) (PreH1 : (0 <= ((string_length (class_l)) + 1 ))) (PreH2 : (0 < extensions_size_pre)) (PreH3 : (extensions_size_pre <= 100)) (PreH4 : (max = (extension_strength_z ((row_payload_z_153 ((Znth (0) (rows) ((@nil Z))))))))) (PreH5 : (cur = 0)) (PreH6 : (strength = 0)) (PreH7 : (best_idx = 0)) (PreH8 : (i = 0)) (PreH9 : (valid_string class_l )) (PreH10 : ((string_length (class_l)) <= 100)) (PreH11 : (rows_well_formed_153 rows extensions_size_pre )) (PreH12 : (output_len_safe_153 class_l rows extensions_size_pre )) (PreH13 : (problem_153_pre_z class_l rows )) ,
-  TT && emp 
-|--
-  “ (best_prefix_state_153 rows 1 best_idx max ) ”
+  (best_prefix_state_153 rows 1 0 max )
 .
 
 Definition Strongest_Extension_entail_wit_5 := 
@@ -1641,7 +1617,7 @@ forall (extensions_size_pre: Z) (extensions_pre: Z) (class_name_pre: Z) (rows: (
   &&  “ ((string_length ((row_payload_z_153 ((Znth (i) (rows) ((@nil Z))))))) <= 100) ” 
   &&  “ ((string_length ((row_payload_z_153 ((Znth (i) (rows) ((@nil Z))))))) < INT_MAX) ”
   &&  (CharPtrArray2.missing_i extensions_pre extensions_size_pre i row_ptr rows )
-  **  (((extensions_pre + (i * sizeof(PTR) ) )) # Ptr  |-> row_ptr)
+  **  (((extensions_pre + (i * sizeof(PTR)))) # Ptr  |-> row_ptr)
   **  (store_string row_ptr (row_payload_z_153 ((Znth (i) (rows) ((@nil Z))))) )
   **  (store_string class_name_pre class_l )
 ) \/
@@ -1686,7 +1662,7 @@ forall (extensions_size_pre: Z) (rows: (@list (@list Z))) (class_l: (@list Z)) (
 Definition Strongest_Extension_entail_wit_6 := 
 forall (extensions_size_pre: Z) (extensions_pre: Z) (class_name_pre: Z) (rows: (@list (@list Z))) (class_l: (@list Z)) (row_ptr: Z) (i: Z) (best_idx: Z) (max: Z) (PreH1 : (1 <= i)) (PreH2 : (i < extensions_size_pre)) (PreH3 : (0 < extensions_size_pre)) (PreH4 : (extensions_size_pre <= 100)) (PreH5 : (0 <= best_idx)) (PreH6 : (best_idx < i)) (PreH7 : (valid_string class_l )) (PreH8 : ((string_length (class_l)) <= 100)) (PreH9 : (rows_well_formed_153 rows extensions_size_pre )) (PreH10 : (output_len_safe_153 class_l rows extensions_size_pre )) (PreH11 : (problem_153_pre_z class_l rows )) (PreH12 : (best_prefix_state_153 rows i best_idx max )) (PreH13 : (valid_string (row_payload_z_153 ((Znth (i) (rows) ((@nil Z))))) )) (PreH14 : ((string_length ((row_payload_z_153 ((Znth (i) (rows) ((@nil Z))))))) <= 100)) (PreH15 : ((string_length ((row_payload_z_153 ((Znth (i) (rows) ((@nil Z))))))) < INT_MAX)) ,
   (CharPtrArray2.missing_i extensions_pre extensions_size_pre i row_ptr rows )
-  **  (((extensions_pre + (i * sizeof(PTR) ) )) # Ptr  |-> row_ptr)
+  **  (((extensions_pre + (i * sizeof(PTR)))) # Ptr  |-> row_ptr)
   **  (store_string row_ptr (row_payload_z_153 ((Znth (i) (rows) ((@nil Z))))) )
   **  (store_string class_name_pre class_l )
 |--
@@ -1706,7 +1682,7 @@ forall (extensions_size_pre: Z) (extensions_pre: Z) (class_name_pre: Z) (rows: (
   &&  “ ((string_length ((row_payload_z_153 ((Znth (i) (rows) ((@nil Z))))))) <= 100) ” 
   &&  “ ((string_length ((row_payload_z_153 ((Znth (i) (rows) ((@nil Z))))))) < INT_MAX) ”
   &&  (CharPtrArray2.missing_i extensions_pre extensions_size_pre i row_ptr rows )
-  **  (((extensions_pre + (i * sizeof(PTR) ) )) # Ptr  |-> row_ptr)
+  **  (((extensions_pre + (i * sizeof(PTR)))) # Ptr  |-> row_ptr)
   **  (store_string row_ptr (row_payload_z_153 ((Znth (i) (rows) ((@nil Z))))) )
   **  (store_string class_name_pre class_l )
 .
@@ -1717,7 +1693,7 @@ forall (extensions_size_pre: Z) (extensions_pre: Z) (class_name_pre: Z) (rows: (
   (store_string row_ptr (row_payload_z_153 ((Znth (i) (rows) ((@nil Z))))) )
   **  (CharArray.full class_name_pre ((string_length (class_l)) + 1 ) (c_string (class_l)) )
   **  (CharPtrArray2.missing_i extensions_pre extensions_size_pre i row_ptr rows )
-  **  (((extensions_pre + (i * sizeof(PTR) ) )) # Ptr  |-> row_ptr)
+  **  (((extensions_pre + (i * sizeof(PTR)))) # Ptr  |-> row_ptr)
 |--
   “ (1 <= i) ” 
   &&  “ (i < extensions_size_pre) ” 
@@ -1739,7 +1715,7 @@ forall (extensions_size_pre: Z) (extensions_pre: Z) (class_name_pre: Z) (rows: (
 forall (extensions_size_pre: Z) (extensions_pre: Z) (rows: (@list (@list Z))) (class_l: (@list Z)) (row_ptr: Z) (i: Z) (best_idx: Z) (max: Z) (retval: Z) (PreH1 : (retval = (extension_strength_z ((row_payload_z_153 ((Znth (i) (rows) ((@nil Z))))))))) (PreH2 : (0 <= ((string_length (class_l)) + 1 ))) (PreH3 : (0 <= ((string_length ((row_payload_z_153 ((Znth (i) (rows) ((@nil Z))))))) + 1 ))) (PreH4 : (1 <= i)) (PreH5 : (i < extensions_size_pre)) (PreH6 : (0 < extensions_size_pre)) (PreH7 : (extensions_size_pre <= 100)) (PreH8 : (0 <= best_idx)) (PreH9 : (best_idx < i)) (PreH10 : (valid_string class_l )) (PreH11 : ((string_length (class_l)) <= 100)) (PreH12 : (rows_well_formed_153 rows extensions_size_pre )) (PreH13 : (output_len_safe_153 class_l rows extensions_size_pre )) (PreH14 : (problem_153_pre_z class_l rows )) (PreH15 : (best_prefix_state_153 rows i best_idx max )) (PreH16 : (valid_string (row_payload_z_153 ((Znth (i) (rows) ((@nil Z))))) )) (PreH17 : ((string_length ((row_payload_z_153 ((Znth (i) (rows) ((@nil Z))))))) <= 100)) (PreH18 : ((string_length ((row_payload_z_153 ((Znth (i) (rows) ((@nil Z))))))) < INT_MAX)) ,
   (CharArray.full row_ptr ((string_length ((row_payload_z_153 ((Znth (i) (rows) ((@nil Z))))))) + 1 ) (c_string ((row_payload_z_153 ((Znth (i) (rows) ((@nil Z))))))) )
   **  (CharPtrArray2.missing_i extensions_pre extensions_size_pre i row_ptr rows )
-  **  (((extensions_pre + (i * sizeof(PTR) ) )) # Ptr  |-> row_ptr)
+  **  (((extensions_pre + (i * sizeof(PTR)))) # Ptr  |-> row_ptr)
 |--
   (CharPtrArray2.full extensions_pre extensions_size_pre rows )
 ).
@@ -1748,48 +1724,12 @@ Definition Strongest_Extension_entail_wit_7_split_goal_spatial :=
 forall (extensions_size_pre: Z) (extensions_pre: Z) (rows: (@list (@list Z))) (class_l: (@list Z)) (row_ptr: Z) (i: Z) (best_idx: Z) (max: Z) (retval: Z) (PreH1 : (retval = (extension_strength_z ((row_payload_z_153 ((Znth (i) (rows) ((@nil Z))))))))) (PreH2 : (0 <= ((string_length (class_l)) + 1 ))) (PreH3 : (0 <= ((string_length ((row_payload_z_153 ((Znth (i) (rows) ((@nil Z))))))) + 1 ))) (PreH4 : (1 <= i)) (PreH5 : (i < extensions_size_pre)) (PreH6 : (0 < extensions_size_pre)) (PreH7 : (extensions_size_pre <= 100)) (PreH8 : (0 <= best_idx)) (PreH9 : (best_idx < i)) (PreH10 : (valid_string class_l )) (PreH11 : ((string_length (class_l)) <= 100)) (PreH12 : (rows_well_formed_153 rows extensions_size_pre )) (PreH13 : (output_len_safe_153 class_l rows extensions_size_pre )) (PreH14 : (problem_153_pre_z class_l rows )) (PreH15 : (best_prefix_state_153 rows i best_idx max )) (PreH16 : (valid_string (row_payload_z_153 ((Znth (i) (rows) ((@nil Z))))) )) (PreH17 : ((string_length ((row_payload_z_153 ((Znth (i) (rows) ((@nil Z))))))) <= 100)) (PreH18 : ((string_length ((row_payload_z_153 ((Znth (i) (rows) ((@nil Z))))))) < INT_MAX)) ,
   (CharArray.full row_ptr ((string_length ((row_payload_z_153 ((Znth (i) (rows) ((@nil Z))))))) + 1 ) (c_string ((row_payload_z_153 ((Znth (i) (rows) ((@nil Z))))))) )
   **  (CharPtrArray2.missing_i extensions_pre extensions_size_pre i row_ptr rows )
-  **  (((extensions_pre + (i * sizeof(PTR) ) )) # Ptr  |-> row_ptr)
+  **  (((extensions_pre + (i * sizeof(PTR)))) # Ptr  |-> row_ptr)
 |--
   (CharPtrArray2.full extensions_pre extensions_size_pre rows )
 .
 
 Definition Strongest_Extension_entail_wit_8_1 := 
-(
-forall (extensions_size_pre: Z) (extensions_pre: Z) (class_name_pre: Z) (rows: (@list (@list Z))) (class_l: (@list Z)) (i: Z) (strength: Z) (best_idx: Z) (max: Z) (PreH1 : (strength <= max)) (PreH2 : (1 <= i)) (PreH3 : (i < extensions_size_pre)) (PreH4 : (0 < extensions_size_pre)) (PreH5 : (extensions_size_pre <= 100)) (PreH6 : (strength = (extension_strength_z ((row_payload_z_153 ((Znth (i) (rows) ((@nil Z))))))))) (PreH7 : (0 <= best_idx)) (PreH8 : (best_idx < i)) (PreH9 : (valid_string class_l )) (PreH10 : ((string_length (class_l)) <= 100)) (PreH11 : (rows_well_formed_153 rows extensions_size_pre )) (PreH12 : (output_len_safe_153 class_l rows extensions_size_pre )) (PreH13 : (problem_153_pre_z class_l rows )) (PreH14 : (best_prefix_state_153 rows i best_idx max )) ,
-  (CharPtrArray2.full extensions_pre extensions_size_pre rows )
-  **  (store_string class_name_pre class_l )
-|--
-  “ (1 <= i) ” 
-  &&  “ (i < extensions_size_pre) ” 
-  &&  “ (0 < extensions_size_pre) ” 
-  &&  “ (extensions_size_pre <= 100) ” 
-  &&  “ (0 <= best_idx) ” 
-  &&  “ (best_idx <= i) ” 
-  &&  “ (valid_string class_l ) ” 
-  &&  “ ((string_length (class_l)) <= 100) ” 
-  &&  “ (rows_well_formed_153 rows extensions_size_pre ) ” 
-  &&  “ (output_len_safe_153 class_l rows extensions_size_pre ) ” 
-  &&  “ (problem_153_pre_z class_l rows ) ” 
-  &&  “ (best_prefix_state_153 rows (i + 1 ) best_idx max ) ”
-  &&  (CharPtrArray2.full extensions_pre extensions_size_pre rows )
-  **  (store_string class_name_pre class_l )
-) \/
-(
-forall (extensions_size_pre: Z) (rows: (@list (@list Z))) (class_l: (@list Z)) (i: Z) (strength: Z) (best_idx: Z) (max: Z) (PreH1 : (0 <= ((string_length (class_l)) + 1 ))) (PreH2 : (strength <= max)) (PreH3 : (1 <= i)) (PreH4 : (i < extensions_size_pre)) (PreH5 : (0 < extensions_size_pre)) (PreH6 : (extensions_size_pre <= 100)) (PreH7 : (strength = (extension_strength_z ((row_payload_z_153 ((Znth (i) (rows) ((@nil Z))))))))) (PreH8 : (0 <= best_idx)) (PreH9 : (best_idx < i)) (PreH10 : (valid_string class_l )) (PreH11 : ((string_length (class_l)) <= 100)) (PreH12 : (rows_well_formed_153 rows extensions_size_pre )) (PreH13 : (output_len_safe_153 class_l rows extensions_size_pre )) (PreH14 : (problem_153_pre_z class_l rows )) (PreH15 : (best_prefix_state_153 rows i best_idx max )) ,
-  TT && emp 
-|--
-  “ (best_prefix_state_153 rows (i + 1 ) best_idx max ) ”
-  &&  emp
-).
-
-Definition Strongest_Extension_entail_wit_8_1_split_goal_1 := 
-forall (extensions_size_pre: Z) (rows: (@list (@list Z))) (class_l: (@list Z)) (i: Z) (strength: Z) (best_idx: Z) (max: Z) (PreH1 : (0 <= ((string_length (class_l)) + 1 ))) (PreH2 : (strength <= max)) (PreH3 : (1 <= i)) (PreH4 : (i < extensions_size_pre)) (PreH5 : (0 < extensions_size_pre)) (PreH6 : (extensions_size_pre <= 100)) (PreH7 : (strength = (extension_strength_z ((row_payload_z_153 ((Znth (i) (rows) ((@nil Z))))))))) (PreH8 : (0 <= best_idx)) (PreH9 : (best_idx < i)) (PreH10 : (valid_string class_l )) (PreH11 : ((string_length (class_l)) <= 100)) (PreH12 : (rows_well_formed_153 rows extensions_size_pre )) (PreH13 : (output_len_safe_153 class_l rows extensions_size_pre )) (PreH14 : (problem_153_pre_z class_l rows )) (PreH15 : (best_prefix_state_153 rows i best_idx max )) ,
-  TT && emp 
-|--
-  “ (best_prefix_state_153 rows (i + 1 ) best_idx max ) ”
-.
-
-Definition Strongest_Extension_entail_wit_8_2 := 
 (
 forall (extensions_size_pre: Z) (extensions_pre: Z) (class_name_pre: Z) (rows: (@list (@list Z))) (class_l: (@list Z)) (i: Z) (strength: Z) (best_idx: Z) (max: Z) (PreH1 : (strength > max)) (PreH2 : (1 <= i)) (PreH3 : (i < extensions_size_pre)) (PreH4 : (0 < extensions_size_pre)) (PreH5 : (extensions_size_pre <= 100)) (PreH6 : (strength = (extension_strength_z ((row_payload_z_153 ((Znth (i) (rows) ((@nil Z))))))))) (PreH7 : (0 <= best_idx)) (PreH8 : (best_idx < i)) (PreH9 : (valid_string class_l )) (PreH10 : ((string_length (class_l)) <= 100)) (PreH11 : (rows_well_formed_153 rows extensions_size_pre )) (PreH12 : (output_len_safe_153 class_l rows extensions_size_pre )) (PreH13 : (problem_153_pre_z class_l rows )) (PreH14 : (best_prefix_state_153 rows i best_idx max )) ,
   (CharPtrArray2.full extensions_pre extensions_size_pre rows )
@@ -1818,11 +1758,43 @@ forall (extensions_size_pre: Z) (rows: (@list (@list Z))) (class_l: (@list Z)) (
   &&  emp
 ).
 
-Definition Strongest_Extension_entail_wit_8_2_split_goal_1 := 
+Definition Strongest_Extension_entail_wit_8_1_split_goal_1 := 
 forall (extensions_size_pre: Z) (rows: (@list (@list Z))) (class_l: (@list Z)) (i: Z) (strength: Z) (best_idx: Z) (max: Z) (PreH1 : (0 <= ((string_length (class_l)) + 1 ))) (PreH2 : (strength > max)) (PreH3 : (1 <= i)) (PreH4 : (i < extensions_size_pre)) (PreH5 : (0 < extensions_size_pre)) (PreH6 : (extensions_size_pre <= 100)) (PreH7 : (strength = (extension_strength_z ((row_payload_z_153 ((Znth (i) (rows) ((@nil Z))))))))) (PreH8 : (0 <= best_idx)) (PreH9 : (best_idx < i)) (PreH10 : (valid_string class_l )) (PreH11 : ((string_length (class_l)) <= 100)) (PreH12 : (rows_well_formed_153 rows extensions_size_pre )) (PreH13 : (output_len_safe_153 class_l rows extensions_size_pre )) (PreH14 : (problem_153_pre_z class_l rows )) (PreH15 : (best_prefix_state_153 rows i best_idx max )) ,
+  (best_prefix_state_153 rows (i + 1 ) i strength )
+.
+
+Definition Strongest_Extension_entail_wit_8_2 := 
+(
+forall (extensions_size_pre: Z) (extensions_pre: Z) (class_name_pre: Z) (rows: (@list (@list Z))) (class_l: (@list Z)) (i: Z) (strength: Z) (best_idx: Z) (max: Z) (PreH1 : (strength <= max)) (PreH2 : (1 <= i)) (PreH3 : (i < extensions_size_pre)) (PreH4 : (0 < extensions_size_pre)) (PreH5 : (extensions_size_pre <= 100)) (PreH6 : (strength = (extension_strength_z ((row_payload_z_153 ((Znth (i) (rows) ((@nil Z))))))))) (PreH7 : (0 <= best_idx)) (PreH8 : (best_idx < i)) (PreH9 : (valid_string class_l )) (PreH10 : ((string_length (class_l)) <= 100)) (PreH11 : (rows_well_formed_153 rows extensions_size_pre )) (PreH12 : (output_len_safe_153 class_l rows extensions_size_pre )) (PreH13 : (problem_153_pre_z class_l rows )) (PreH14 : (best_prefix_state_153 rows i best_idx max )) ,
+  (CharPtrArray2.full extensions_pre extensions_size_pre rows )
+  **  (store_string class_name_pre class_l )
+|--
+  “ (1 <= i) ” 
+  &&  “ (i < extensions_size_pre) ” 
+  &&  “ (0 < extensions_size_pre) ” 
+  &&  “ (extensions_size_pre <= 100) ” 
+  &&  “ (0 <= best_idx) ” 
+  &&  “ (best_idx <= i) ” 
+  &&  “ (valid_string class_l ) ” 
+  &&  “ ((string_length (class_l)) <= 100) ” 
+  &&  “ (rows_well_formed_153 rows extensions_size_pre ) ” 
+  &&  “ (output_len_safe_153 class_l rows extensions_size_pre ) ” 
+  &&  “ (problem_153_pre_z class_l rows ) ” 
+  &&  “ (best_prefix_state_153 rows (i + 1 ) best_idx max ) ”
+  &&  (CharPtrArray2.full extensions_pre extensions_size_pre rows )
+  **  (store_string class_name_pre class_l )
+) \/
+(
+forall (extensions_size_pre: Z) (rows: (@list (@list Z))) (class_l: (@list Z)) (i: Z) (strength: Z) (best_idx: Z) (max: Z) (PreH1 : (0 <= ((string_length (class_l)) + 1 ))) (PreH2 : (strength <= max)) (PreH3 : (1 <= i)) (PreH4 : (i < extensions_size_pre)) (PreH5 : (0 < extensions_size_pre)) (PreH6 : (extensions_size_pre <= 100)) (PreH7 : (strength = (extension_strength_z ((row_payload_z_153 ((Znth (i) (rows) ((@nil Z))))))))) (PreH8 : (0 <= best_idx)) (PreH9 : (best_idx < i)) (PreH10 : (valid_string class_l )) (PreH11 : ((string_length (class_l)) <= 100)) (PreH12 : (rows_well_formed_153 rows extensions_size_pre )) (PreH13 : (output_len_safe_153 class_l rows extensions_size_pre )) (PreH14 : (problem_153_pre_z class_l rows )) (PreH15 : (best_prefix_state_153 rows i best_idx max )) ,
   TT && emp 
 |--
-  “ (best_prefix_state_153 rows (i + 1 ) i strength ) ”
+  “ (best_prefix_state_153 rows (i + 1 ) best_idx max ) ”
+  &&  emp
+).
+
+Definition Strongest_Extension_entail_wit_8_2_split_goal_1 := 
+forall (extensions_size_pre: Z) (rows: (@list (@list Z))) (class_l: (@list Z)) (i: Z) (strength: Z) (best_idx: Z) (max: Z) (PreH1 : (0 <= ((string_length (class_l)) + 1 ))) (PreH2 : (strength <= max)) (PreH3 : (1 <= i)) (PreH4 : (i < extensions_size_pre)) (PreH5 : (0 < extensions_size_pre)) (PreH6 : (extensions_size_pre <= 100)) (PreH7 : (strength = (extension_strength_z ((row_payload_z_153 ((Znth (i) (rows) ((@nil Z))))))))) (PreH8 : (0 <= best_idx)) (PreH9 : (best_idx < i)) (PreH10 : (valid_string class_l )) (PreH11 : ((string_length (class_l)) <= 100)) (PreH12 : (rows_well_formed_153 rows extensions_size_pre )) (PreH13 : (output_len_safe_153 class_l rows extensions_size_pre )) (PreH14 : (problem_153_pre_z class_l rows )) (PreH15 : (best_prefix_state_153 rows i best_idx max )) ,
+  (best_prefix_state_153 rows (i + 1 ) best_idx max )
 .
 
 Definition Strongest_Extension_entail_wit_9 := 
@@ -1865,7 +1837,7 @@ forall (extensions_size_pre: Z) (extensions_pre: Z) (class_name_pre: Z) (rows: (
   &&  “ ((string_length ((row_payload_z_153 ((Znth (best_idx) (rows) ((@nil Z))))))) <= 100) ” 
   &&  “ ((string_length ((row_payload_z_153 ((Znth (best_idx) (rows) ((@nil Z))))))) < INT_MAX) ”
   &&  (CharPtrArray2.missing_i extensions_pre extensions_size_pre best_idx row_ptr rows )
-  **  (((extensions_pre + (best_idx * sizeof(PTR) ) )) # Ptr  |-> row_ptr)
+  **  (((extensions_pre + (best_idx * sizeof(PTR)))) # Ptr  |-> row_ptr)
   **  (store_string row_ptr (row_payload_z_153 ((Znth (best_idx) (rows) ((@nil Z))))) )
   **  (store_string class_name_pre class_l )
 ) \/
@@ -1918,7 +1890,7 @@ forall (extensions_size_pre: Z) (rows: (@list (@list Z))) (class_l: (@list Z)) (
 Definition Strongest_Extension_entail_wit_11 := 
 forall (extensions_size_pre: Z) (extensions_pre: Z) (class_name_pre: Z) (rows: (@list (@list Z))) (class_l: (@list Z)) (row_ptr: Z) (best_idx: Z) (max: Z) (PreH1 : (0 <= best_idx)) (PreH2 : (best_idx < extensions_size_pre)) (PreH3 : (valid_string class_l )) (PreH4 : ((string_length (class_l)) <= 100)) (PreH5 : (rows_well_formed_153 rows extensions_size_pre )) (PreH6 : (output_len_safe_153 class_l rows extensions_size_pre )) (PreH7 : (problem_153_pre_z class_l rows )) (PreH8 : (best_prefix_state_153 rows extensions_size_pre best_idx max )) (PreH9 : (valid_string (row_payload_z_153 ((Znth (best_idx) (rows) ((@nil Z))))) )) (PreH10 : ((string_length ((row_payload_z_153 ((Znth (best_idx) (rows) ((@nil Z))))))) <= 100)) (PreH11 : ((string_length ((row_payload_z_153 ((Znth (best_idx) (rows) ((@nil Z))))))) < INT_MAX)) ,
   (CharPtrArray2.missing_i extensions_pre extensions_size_pre best_idx row_ptr rows )
-  **  (((extensions_pre + (best_idx * sizeof(PTR) ) )) # Ptr  |-> row_ptr)
+  **  (((extensions_pre + (best_idx * sizeof(PTR)))) # Ptr  |-> row_ptr)
   **  (store_string row_ptr (row_payload_z_153 ((Znth (best_idx) (rows) ((@nil Z))))) )
   **  (store_string class_name_pre class_l )
 |--
@@ -1937,7 +1909,7 @@ forall (extensions_size_pre: Z) (extensions_pre: Z) (class_name_pre: Z) (rows: (
   &&  “ ((string_length ((row_payload_z_153 ((Znth (best_idx) (rows) ((@nil Z))))))) <= 100) ” 
   &&  “ ((string_length ((row_payload_z_153 ((Znth (best_idx) (rows) ((@nil Z))))))) < INT_MAX) ”
   &&  (CharPtrArray2.missing_i extensions_pre extensions_size_pre best_idx row_ptr rows )
-  **  (((extensions_pre + (best_idx * sizeof(PTR) ) )) # Ptr  |-> row_ptr)
+  **  (((extensions_pre + (best_idx * sizeof(PTR)))) # Ptr  |-> row_ptr)
   **  (store_string row_ptr (row_payload_z_153 ((Znth (best_idx) (rows) ((@nil Z))))) )
   **  (store_string class_name_pre class_l )
 .
@@ -1947,7 +1919,7 @@ forall (extensions_size_pre: Z) (extensions_pre: Z) (class_name_pre: Z) (rows: (
   (store_string class_name_pre class_l )
   **  (CharArray.full row_ptr ((string_length ((row_payload_z_153 ((Znth (best_idx) (rows) ((@nil Z))))))) + 1 ) (c_string ((row_payload_z_153 ((Znth (best_idx) (rows) ((@nil Z))))))) )
   **  (CharPtrArray2.missing_i extensions_pre extensions_size_pre best_idx row_ptr rows )
-  **  (((extensions_pre + (best_idx * sizeof(PTR) ) )) # Ptr  |-> row_ptr)
+  **  (((extensions_pre + (best_idx * sizeof(PTR)))) # Ptr  |-> row_ptr)
 |--
   “ (0 <= best_idx) ” 
   &&  “ (best_idx < extensions_size_pre) ” 
@@ -1964,7 +1936,7 @@ forall (extensions_size_pre: Z) (extensions_pre: Z) (class_name_pre: Z) (rows: (
   &&  “ ((string_length ((row_payload_z_153 ((Znth (best_idx) (rows) ((@nil Z))))))) <= 100) ” 
   &&  “ ((string_length ((row_payload_z_153 ((Znth (best_idx) (rows) ((@nil Z))))))) < INT_MAX) ”
   &&  (CharPtrArray2.missing_i extensions_pre extensions_size_pre best_idx row_ptr rows )
-  **  (((extensions_pre + (best_idx * sizeof(PTR) ) )) # Ptr  |-> row_ptr)
+  **  (((extensions_pre + (best_idx * sizeof(PTR)))) # Ptr  |-> row_ptr)
   **  (store_string row_ptr (row_payload_z_153 ((Znth (best_idx) (rows) ((@nil Z))))) )
   **  (store_string class_name_pre class_l )
 .
@@ -1976,7 +1948,7 @@ forall (extensions_size_pre: Z) (extensions_pre: Z) (class_name_pre: Z) (rows: (
   **  (CharArray.full row_ptr ((string_length ((row_payload_z_153 ((Znth (best_idx) (rows) ((@nil Z))))))) + 1 ) (c_string ((row_payload_z_153 ((Znth (best_idx) (rows) ((@nil Z))))))) )
   **  (CharArray.full class_name_pre ((string_length (class_l)) + 1 ) (c_string (class_l)) )
   **  (CharPtrArray2.missing_i extensions_pre extensions_size_pre best_idx row_ptr rows )
-  **  (((extensions_pre + (best_idx * sizeof(PTR) ) )) # Ptr  |-> row_ptr)
+  **  (((extensions_pre + (best_idx * sizeof(PTR)))) # Ptr  |-> row_ptr)
 |--
   “ (0 <= best_idx) ” 
   &&  “ (best_idx < extensions_size_pre) ” 
@@ -1995,7 +1967,7 @@ forall (extensions_size_pre: Z) (extensions_pre: Z) (class_name_pre: Z) (rows: (
   &&  “ (problem_153_pre_z class_l rows ) ” 
   &&  “ (best_prefix_state_153 rows extensions_size_pre best_idx max ) ”
   &&  (CharPtrArray2.missing_i extensions_pre extensions_size_pre best_idx row_ptr rows )
-  **  (((extensions_pre + (best_idx * sizeof(PTR) ) )) # Ptr  |-> row_ptr)
+  **  (((extensions_pre + (best_idx * sizeof(PTR)))) # Ptr  |-> row_ptr)
   **  (store_string row_ptr (row_payload_z_153 ((Znth (best_idx) (rows) ((@nil Z))))) )
   **  (CharArray.full class_name_pre n1 class_l )
   **  (CharArray.seg class_name_pre n1 (n1 + 1 ) (cons (0) ((@nil Z))) )
@@ -2067,7 +2039,7 @@ forall (extensions_size_pre: Z) (extensions_pre: Z) (class_name_pre: Z) (rows: (
   **  (CharArray.full class_name_pre n1 class_l )
   **  (CharArray.full row_ptr ((string_length ((row_payload_z_153 ((Znth (best_idx) (rows) ((@nil Z))))))) + 1 ) (c_string ((row_payload_z_153 ((Znth (best_idx) (rows) ((@nil Z))))))) )
   **  (CharPtrArray2.missing_i extensions_pre extensions_size_pre best_idx row_ptr rows )
-  **  (((extensions_pre + (best_idx * sizeof(PTR) ) )) # Ptr  |-> row_ptr)
+  **  (((extensions_pre + (best_idx * sizeof(PTR)))) # Ptr  |-> row_ptr)
   **  (CharArray.seg class_name_pre n1 (n1 + 1 ) (cons (0) ((@nil Z))) )
   **  (CharArray.undef_seg out n1 ((n1 + n2 ) + 2 ) )
 |--
@@ -2084,7 +2056,7 @@ forall (extensions_size_pre: Z) (extensions_pre: Z) (class_name_pre: Z) (rows: (
   &&  “ (problem_153_pre_z class_l rows ) ” 
   &&  “ (best_prefix_state_153 rows extensions_size_pre best_idx max ) ”
   &&  (CharPtrArray2.missing_i extensions_pre extensions_size_pre best_idx row_ptr rows )
-  **  (((extensions_pre + (best_idx * sizeof(PTR) ) )) # Ptr  |-> row_ptr)
+  **  (((extensions_pre + (best_idx * sizeof(PTR)))) # Ptr  |-> row_ptr)
   **  (store_string row_ptr (row_payload_z_153 ((Znth (best_idx) (rows) ((@nil Z))))) )
   **  (store_string class_name_pre class_l )
   **  (CharArray.full out n1 class_l )
@@ -2131,7 +2103,7 @@ forall (extensions_size_pre: Z) (extensions_pre: Z) (class_name_pre: Z) (rows: (
   **  (CharArray.full class_name_pre ((string_length (class_l)) + 1 ) (c_string (class_l)) )
   **  (CharArray.full row_ptr ((string_length ((row_payload_z_153 ((Znth (best_idx) (rows) ((@nil Z))))))) + 1 ) (c_string ((row_payload_z_153 ((Znth (best_idx) (rows) ((@nil Z))))))) )
   **  (CharPtrArray2.missing_i extensions_pre extensions_size_pre best_idx row_ptr rows )
-  **  (((extensions_pre + (best_idx * sizeof(PTR) ) )) # Ptr  |-> row_ptr)
+  **  (((extensions_pre + (best_idx * sizeof(PTR)))) # Ptr  |-> row_ptr)
   **  (CharArray.undef_seg out (n1 + 1 ) ((n1 + n2 ) + 2 ) )
 |--
   “ (0 <= best_idx) ” 
@@ -2150,12 +2122,12 @@ forall (extensions_size_pre: Z) (extensions_pre: Z) (class_name_pre: Z) (rows: (
   &&  “ (problem_153_pre_z class_l rows ) ” 
   &&  “ (best_prefix_state_153 rows extensions_size_pre best_idx max ) ”
   &&  (CharPtrArray2.missing_i extensions_pre extensions_size_pre best_idx row_ptr rows )
-  **  (((extensions_pre + (best_idx * sizeof(PTR) ) )) # Ptr  |-> row_ptr)
+  **  (((extensions_pre + (best_idx * sizeof(PTR)))) # Ptr  |-> row_ptr)
   **  (CharArray.full row_ptr n2 (row_payload_z_153 ((Znth (best_idx) (rows) ((@nil Z))))) )
   **  (CharArray.seg row_ptr n2 (n2 + 1 ) (cons (0) ((@nil Z))) )
   **  (store_string class_name_pre class_l )
   **  (CharArray.full out (n1 + 1 ) (app (class_l) ((cons (46) ((@nil Z))))) )
-  **  (CharArray.undef_full (out + ((n1 + 1 ) * sizeof(CHAR) ) ) n2 )
+  **  (CharArray.undef_full (out + ((n1 + 1 ) * sizeof(CHAR))) n2 )
   **  (CharArray.undef_seg out ((n1 + n2 ) + 1 ) ((n1 + n2 ) + 2 ) )
 ) \/
 (
@@ -2168,7 +2140,7 @@ forall (extensions_size_pre: Z) (rows: (@list (@list Z))) (class_l: (@list Z)) (
   &&  “ (n2 < INT_MAX) ”
   &&  (CharArray.full row_ptr n2 (row_payload_z_153 ((Znth (best_idx) (rows) ((@nil Z))))) )
   **  (CharArray.seg row_ptr n2 (n2 + 1 ) (cons (0) ((@nil Z))) )
-  **  (CharArray.undef_full (out + ((n1 + 1 ) * sizeof(CHAR) ) ) n2 )
+  **  (CharArray.undef_full (out + ((n1 + 1 ) * sizeof(CHAR))) n2 )
   **  (CharArray.undef_seg out ((n1 + n2 ) + 1 ) ((n1 + n2 ) + 2 ) )
 ).
 
@@ -2203,18 +2175,18 @@ forall (extensions_size_pre: Z) (rows: (@list (@list Z))) (class_l: (@list Z)) (
 |--
   (CharArray.full row_ptr n2 (row_payload_z_153 ((Znth (best_idx) (rows) ((@nil Z))))) )
   **  (CharArray.seg row_ptr n2 (n2 + 1 ) (cons (0) ((@nil Z))) )
-  **  (CharArray.undef_full (out + ((n1 + 1 ) * sizeof(CHAR) ) ) n2 )
+  **  (CharArray.undef_full (out + ((n1 + 1 ) * sizeof(CHAR))) n2 )
   **  (CharArray.undef_seg out ((n1 + n2 ) + 1 ) ((n1 + n2 ) + 2 ) )
 .
 
 Definition Strongest_Extension_entail_wit_16 := 
 (
-forall (extensions_size_pre: Z) (extensions_pre: Z) (class_name_pre: Z) (rows: (@list (@list Z))) (class_l: (@list Z)) (row_ptr: Z) (best_idx: Z) (n1: Z) (n2: Z) (out: Z) (max: Z) (retval: Z) (PreH1 : (retval = (out + ((n1 + 1 ) * sizeof(CHAR) ) ))) (PreH2 : (0 <= ((string_length (class_l)) + 1 ))) (PreH3 : (0 <= (n1 + 1 ))) (PreH4 : (0 <= best_idx)) (PreH5 : (best_idx < extensions_size_pre)) (PreH6 : (n1 = (string_length (class_l)))) (PreH7 : (n2 = (row_len_z_153 ((Znth (best_idx) (rows) ((@nil Z))))))) (PreH8 : (0 <= n2)) (PreH9 : (n2 < INT_MAX)) (PreH10 : (out <> 0)) (PreH11 : (valid_string class_l )) (PreH12 : (valid_string (row_payload_z_153 ((Znth (best_idx) (rows) ((@nil Z))))) )) (PreH13 : (all_ascii (row_payload_z_153 ((Znth (best_idx) (rows) ((@nil Z))))) )) (PreH14 : ((Zlength ((row_payload_z_153 ((Znth (best_idx) (rows) ((@nil Z))))))) = n2)) (PreH15 : (rows_well_formed_153 rows extensions_size_pre )) (PreH16 : (output_len_safe_153 class_l rows extensions_size_pre )) (PreH17 : (problem_153_pre_z class_l rows )) (PreH18 : (best_prefix_state_153 rows extensions_size_pre best_idx max )) ,
-  (CharArray.full (out + ((n1 + 1 ) * sizeof(CHAR) ) ) n2 (row_payload_z_153 ((Znth (best_idx) (rows) ((@nil Z))))) )
+forall (extensions_size_pre: Z) (extensions_pre: Z) (class_name_pre: Z) (rows: (@list (@list Z))) (class_l: (@list Z)) (row_ptr: Z) (best_idx: Z) (n1: Z) (n2: Z) (out: Z) (max: Z) (retval: Z) (PreH1 : (retval = (out + ((n1 + 1 ) * sizeof(CHAR))))) (PreH2 : (0 <= ((string_length (class_l)) + 1 ))) (PreH3 : (0 <= (n1 + 1 ))) (PreH4 : (0 <= best_idx)) (PreH5 : (best_idx < extensions_size_pre)) (PreH6 : (n1 = (string_length (class_l)))) (PreH7 : (n2 = (row_len_z_153 ((Znth (best_idx) (rows) ((@nil Z))))))) (PreH8 : (0 <= n2)) (PreH9 : (n2 < INT_MAX)) (PreH10 : (out <> 0)) (PreH11 : (valid_string class_l )) (PreH12 : (valid_string (row_payload_z_153 ((Znth (best_idx) (rows) ((@nil Z))))) )) (PreH13 : (all_ascii (row_payload_z_153 ((Znth (best_idx) (rows) ((@nil Z))))) )) (PreH14 : ((Zlength ((row_payload_z_153 ((Znth (best_idx) (rows) ((@nil Z))))))) = n2)) (PreH15 : (rows_well_formed_153 rows extensions_size_pre )) (PreH16 : (output_len_safe_153 class_l rows extensions_size_pre )) (PreH17 : (problem_153_pre_z class_l rows )) (PreH18 : (best_prefix_state_153 rows extensions_size_pre best_idx max )) ,
+  (CharArray.full (out + ((n1 + 1 ) * sizeof(CHAR))) n2 (row_payload_z_153 ((Znth (best_idx) (rows) ((@nil Z))))) )
   **  (CharArray.full row_ptr n2 (row_payload_z_153 ((Znth (best_idx) (rows) ((@nil Z))))) )
   **  (CharArray.full class_name_pre ((string_length (class_l)) + 1 ) (c_string (class_l)) )
   **  (CharPtrArray2.missing_i extensions_pre extensions_size_pre best_idx row_ptr rows )
-  **  (((extensions_pre + (best_idx * sizeof(PTR) ) )) # Ptr  |-> row_ptr)
+  **  (((extensions_pre + (best_idx * sizeof(PTR)))) # Ptr  |-> row_ptr)
   **  (CharArray.seg row_ptr n2 (n2 + 1 ) (cons (0) ((@nil Z))) )
   **  (CharArray.full out (n1 + 1 ) (app (class_l) ((cons (46) ((@nil Z))))) )
   **  (CharArray.undef_seg out ((n1 + n2 ) + 1 ) ((n1 + n2 ) + 2 ) )
@@ -2231,15 +2203,15 @@ forall (extensions_size_pre: Z) (extensions_pre: Z) (class_name_pre: Z) (rows: (
   &&  “ (problem_153_pre_z class_l rows ) ” 
   &&  “ (best_prefix_state_153 rows extensions_size_pre best_idx max ) ”
   &&  (CharPtrArray2.missing_i extensions_pre extensions_size_pre best_idx row_ptr rows )
-  **  (((extensions_pre + (best_idx * sizeof(PTR) ) )) # Ptr  |-> row_ptr)
+  **  (((extensions_pre + (best_idx * sizeof(PTR)))) # Ptr  |-> row_ptr)
   **  (store_string row_ptr (row_payload_z_153 ((Znth (best_idx) (rows) ((@nil Z))))) )
   **  (store_string class_name_pre class_l )
   **  (CharArray.full out ((n1 + n2 ) + 1 ) (app ((app (class_l) ((cons (46) ((@nil Z)))))) ((row_payload_z_153 ((Znth (best_idx) (rows) ((@nil Z))))))) )
   **  (CharArray.undef_seg out ((n1 + n2 ) + 1 ) ((n1 + n2 ) + 2 ) )
 ) \/
 (
-forall (extensions_size_pre: Z) (rows: (@list (@list Z))) (class_l: (@list Z)) (row_ptr: Z) (best_idx: Z) (n1: Z) (n2: Z) (out: Z) (max: Z) (retval: Z) (PreH1 : (retval = (out + ((n1 + 1 ) * sizeof(CHAR) ) ))) (PreH2 : (0 <= ((string_length (class_l)) + 1 ))) (PreH3 : (0 <= (n1 + 1 ))) (PreH4 : (0 <= best_idx)) (PreH5 : (best_idx < extensions_size_pre)) (PreH6 : (n1 = (string_length (class_l)))) (PreH7 : (n2 = (row_len_z_153 ((Znth (best_idx) (rows) ((@nil Z))))))) (PreH8 : (0 <= n2)) (PreH9 : (n2 < INT_MAX)) (PreH10 : (out <> 0)) (PreH11 : (valid_string class_l )) (PreH12 : (valid_string (row_payload_z_153 ((Znth (best_idx) (rows) ((@nil Z))))) )) (PreH13 : (all_ascii (row_payload_z_153 ((Znth (best_idx) (rows) ((@nil Z))))) )) (PreH14 : ((Zlength ((row_payload_z_153 ((Znth (best_idx) (rows) ((@nil Z))))))) = n2)) (PreH15 : (rows_well_formed_153 rows extensions_size_pre )) (PreH16 : (output_len_safe_153 class_l rows extensions_size_pre )) (PreH17 : (problem_153_pre_z class_l rows )) (PreH18 : (best_prefix_state_153 rows extensions_size_pre best_idx max )) ,
-  (CharArray.full (out + ((n1 + 1 ) * sizeof(CHAR) ) ) n2 (row_payload_z_153 ((Znth (best_idx) (rows) ((@nil Z))))) )
+forall (extensions_size_pre: Z) (rows: (@list (@list Z))) (class_l: (@list Z)) (row_ptr: Z) (best_idx: Z) (n1: Z) (n2: Z) (out: Z) (max: Z) (retval: Z) (PreH1 : (retval = (out + ((n1 + 1 ) * sizeof(CHAR))))) (PreH2 : (0 <= ((string_length (class_l)) + 1 ))) (PreH3 : (0 <= (n1 + 1 ))) (PreH4 : (0 <= best_idx)) (PreH5 : (best_idx < extensions_size_pre)) (PreH6 : (n1 = (string_length (class_l)))) (PreH7 : (n2 = (row_len_z_153 ((Znth (best_idx) (rows) ((@nil Z))))))) (PreH8 : (0 <= n2)) (PreH9 : (n2 < INT_MAX)) (PreH10 : (out <> 0)) (PreH11 : (valid_string class_l )) (PreH12 : (valid_string (row_payload_z_153 ((Znth (best_idx) (rows) ((@nil Z))))) )) (PreH13 : (all_ascii (row_payload_z_153 ((Znth (best_idx) (rows) ((@nil Z))))) )) (PreH14 : ((Zlength ((row_payload_z_153 ((Znth (best_idx) (rows) ((@nil Z))))))) = n2)) (PreH15 : (rows_well_formed_153 rows extensions_size_pre )) (PreH16 : (output_len_safe_153 class_l rows extensions_size_pre )) (PreH17 : (problem_153_pre_z class_l rows )) (PreH18 : (best_prefix_state_153 rows extensions_size_pre best_idx max )) ,
+  (CharArray.full (out + ((n1 + 1 ) * sizeof(CHAR))) n2 (row_payload_z_153 ((Znth (best_idx) (rows) ((@nil Z))))) )
   **  (CharArray.full row_ptr n2 (row_payload_z_153 ((Znth (best_idx) (rows) ((@nil Z))))) )
   **  (CharArray.seg row_ptr n2 (n2 + 1 ) (cons (0) ((@nil Z))) )
   **  (CharArray.full out (n1 + 1 ) (app (class_l) ((cons (46) ((@nil Z))))) )
@@ -2249,8 +2221,8 @@ forall (extensions_size_pre: Z) (rows: (@list (@list Z))) (class_l: (@list Z)) (
 ).
 
 Definition Strongest_Extension_entail_wit_16_split_goal_spatial := 
-forall (extensions_size_pre: Z) (rows: (@list (@list Z))) (class_l: (@list Z)) (row_ptr: Z) (best_idx: Z) (n1: Z) (n2: Z) (out: Z) (max: Z) (retval: Z) (PreH1 : (retval = (out + ((n1 + 1 ) * sizeof(CHAR) ) ))) (PreH2 : (0 <= ((string_length (class_l)) + 1 ))) (PreH3 : (0 <= (n1 + 1 ))) (PreH4 : (0 <= best_idx)) (PreH5 : (best_idx < extensions_size_pre)) (PreH6 : (n1 = (string_length (class_l)))) (PreH7 : (n2 = (row_len_z_153 ((Znth (best_idx) (rows) ((@nil Z))))))) (PreH8 : (0 <= n2)) (PreH9 : (n2 < INT_MAX)) (PreH10 : (out <> 0)) (PreH11 : (valid_string class_l )) (PreH12 : (valid_string (row_payload_z_153 ((Znth (best_idx) (rows) ((@nil Z))))) )) (PreH13 : (all_ascii (row_payload_z_153 ((Znth (best_idx) (rows) ((@nil Z))))) )) (PreH14 : ((Zlength ((row_payload_z_153 ((Znth (best_idx) (rows) ((@nil Z))))))) = n2)) (PreH15 : (rows_well_formed_153 rows extensions_size_pre )) (PreH16 : (output_len_safe_153 class_l rows extensions_size_pre )) (PreH17 : (problem_153_pre_z class_l rows )) (PreH18 : (best_prefix_state_153 rows extensions_size_pre best_idx max )) ,
-  (CharArray.full (out + ((n1 + 1 ) * sizeof(CHAR) ) ) n2 (row_payload_z_153 ((Znth (best_idx) (rows) ((@nil Z))))) )
+forall (extensions_size_pre: Z) (rows: (@list (@list Z))) (class_l: (@list Z)) (row_ptr: Z) (best_idx: Z) (n1: Z) (n2: Z) (out: Z) (max: Z) (retval: Z) (PreH1 : (retval = (out + ((n1 + 1 ) * sizeof(CHAR))))) (PreH2 : (0 <= ((string_length (class_l)) + 1 ))) (PreH3 : (0 <= (n1 + 1 ))) (PreH4 : (0 <= best_idx)) (PreH5 : (best_idx < extensions_size_pre)) (PreH6 : (n1 = (string_length (class_l)))) (PreH7 : (n2 = (row_len_z_153 ((Znth (best_idx) (rows) ((@nil Z))))))) (PreH8 : (0 <= n2)) (PreH9 : (n2 < INT_MAX)) (PreH10 : (out <> 0)) (PreH11 : (valid_string class_l )) (PreH12 : (valid_string (row_payload_z_153 ((Znth (best_idx) (rows) ((@nil Z))))) )) (PreH13 : (all_ascii (row_payload_z_153 ((Znth (best_idx) (rows) ((@nil Z))))) )) (PreH14 : ((Zlength ((row_payload_z_153 ((Znth (best_idx) (rows) ((@nil Z))))))) = n2)) (PreH15 : (rows_well_formed_153 rows extensions_size_pre )) (PreH16 : (output_len_safe_153 class_l rows extensions_size_pre )) (PreH17 : (problem_153_pre_z class_l rows )) (PreH18 : (best_prefix_state_153 rows extensions_size_pre best_idx max )) ,
+  (CharArray.full (out + ((n1 + 1 ) * sizeof(CHAR))) n2 (row_payload_z_153 ((Znth (best_idx) (rows) ((@nil Z))))) )
   **  (CharArray.full row_ptr n2 (row_payload_z_153 ((Znth (best_idx) (rows) ((@nil Z))))) )
   **  (CharArray.seg row_ptr n2 (n2 + 1 ) (cons (0) ((@nil Z))) )
   **  (CharArray.full out (n1 + 1 ) (app (class_l) ((cons (46) ((@nil Z))))) )
@@ -2267,7 +2239,7 @@ forall (extensions_size_pre: Z) (extensions_pre: Z) (class_name_pre: Z) (rows: (
   **  (CharArray.full class_name_pre ((string_length (class_l)) + 1 ) (c_string (class_l)) )
   **  (CharArray.full row_ptr ((string_length ((row_payload_z_153 ((Znth (best_idx) (rows) ((@nil Z))))))) + 1 ) (c_string ((row_payload_z_153 ((Znth (best_idx) (rows) ((@nil Z))))))) )
   **  (CharPtrArray2.missing_i extensions_pre extensions_size_pre best_idx row_ptr rows )
-  **  (((extensions_pre + (best_idx * sizeof(PTR) ) )) # Ptr  |-> row_ptr)
+  **  (((extensions_pre + (best_idx * sizeof(PTR)))) # Ptr  |-> row_ptr)
 |--
   EX (out_l: (@list Z)) ,
   “ (0 <= best_idx) ” 
@@ -2283,7 +2255,7 @@ forall (extensions_size_pre: Z) (extensions_pre: Z) (class_name_pre: Z) (rows: (
   &&  “ (best_prefix_state_153 rows extensions_size_pre best_idx max ) ” 
   &&  “ (problem_153_spec_z class_l rows out_l ) ”
   &&  (CharPtrArray2.missing_i extensions_pre extensions_size_pre best_idx row_ptr rows )
-  **  (((extensions_pre + (best_idx * sizeof(PTR) ) )) # Ptr  |-> row_ptr)
+  **  (((extensions_pre + (best_idx * sizeof(PTR)))) # Ptr  |-> row_ptr)
   **  (store_string row_ptr (row_payload_z_153 ((Znth (best_idx) (rows) ((@nil Z))))) )
   **  (store_string class_name_pre class_l )
   **  (store_string out out_l )
@@ -2314,7 +2286,7 @@ Definition Strongest_Extension_return_wit_1 :=
 (
 forall (extensions_size_pre: Z) (extensions_pre: Z) (class_name_pre: Z) (rows: (@list (@list Z))) (class_l: (@list Z)) (row_ptr: Z) (out_l_2: (@list Z)) (best_idx: Z) (out: Z) (n1: Z) (n2: Z) (max: Z) (PreH1 : (0 <= best_idx)) (PreH2 : (best_idx < extensions_size_pre)) (PreH3 : (out_l_2 = (output_payload_153 (class_l) ((row_payload_z_153 ((Znth (best_idx) (rows) ((@nil Z))))))))) (PreH4 : (out <> 0)) (PreH5 : (n1 = (string_length (class_l)))) (PreH6 : (n2 = (row_len_z_153 ((Znth (best_idx) (rows) ((@nil Z))))))) (PreH7 : (0 <= best_idx)) (PreH8 : (best_idx < extensions_size_pre)) (PreH9 : (rows_well_formed_153 rows extensions_size_pre )) (PreH10 : (problem_153_pre_z class_l rows )) (PreH11 : (best_prefix_state_153 rows extensions_size_pre best_idx max )) (PreH12 : (problem_153_spec_z class_l rows out_l_2 )) ,
   (CharPtrArray2.missing_i extensions_pre extensions_size_pre best_idx row_ptr rows )
-  **  (((extensions_pre + (best_idx * sizeof(PTR) ) )) # Ptr  |-> row_ptr)
+  **  (((extensions_pre + (best_idx * sizeof(PTR)))) # Ptr  |-> row_ptr)
   **  (store_string row_ptr (row_payload_z_153 ((Znth (best_idx) (rows) ((@nil Z))))) )
   **  (store_string class_name_pre class_l )
   **  (store_string out out_l_2 )
@@ -2330,7 +2302,7 @@ forall (extensions_size_pre: Z) (extensions_pre: Z) (rows: (@list (@list Z))) (c
   (CharArray.full out ((string_length (out_l_2)) + 1 ) (c_string (out_l_2)) )
   **  (CharArray.full row_ptr ((string_length ((row_payload_z_153 ((Znth (best_idx) (rows) ((@nil Z))))))) + 1 ) (c_string ((row_payload_z_153 ((Znth (best_idx) (rows) ((@nil Z))))))) )
   **  (CharPtrArray2.missing_i extensions_pre extensions_size_pre best_idx row_ptr rows )
-  **  (((extensions_pre + (best_idx * sizeof(PTR) ) )) # Ptr  |-> row_ptr)
+  **  (((extensions_pre + (best_idx * sizeof(PTR)))) # Ptr  |-> row_ptr)
 |--
   EX (out_l: (@list Z)) ,
   “ (problem_153_spec_z class_l rows out_l ) ”
@@ -2350,7 +2322,7 @@ forall (extensions_size_pre: Z) (extensions_pre: Z) (class_name_pre: Z) (rows: (
   **  ((( &( "best_idx" ) )) # Int  |-> best_idx)
   **  ((( &( "i" ) )) # Int  |-> i)
   **  (CharPtrArray2.missing_i extensions_pre extensions_size_pre 0 row_ptr rows )
-  **  (((extensions_pre + (0 * sizeof(PTR) ) )) # Ptr  |-> row_ptr)
+  **  (((extensions_pre + (0 * sizeof(PTR)))) # Ptr  |-> row_ptr)
   **  (store_string row_ptr (row_payload_z_153 ((Znth (0) (rows) ((@nil Z))))) )
   **  (store_string class_name_pre class_l )
 |--
@@ -2362,7 +2334,7 @@ forall (extensions_size_pre: Z) (extensions_pre: Z) (class_name_pre: Z) (rows: (
 Definition Strongest_Extension_partial_solve_wit_1_aux := 
 forall (extensions_size_pre: Z) (extensions_pre: Z) (class_name_pre: Z) (rows: (@list (@list Z))) (class_l: (@list Z)) (row_ptr: Z) (cur: Z) (max: Z) (strength: Z) (best_idx: Z) (i: Z) (PreH1 : (0 < extensions_size_pre)) (PreH2 : (extensions_size_pre <= 100)) (PreH3 : (cur = 0)) (PreH4 : (max = 0)) (PreH5 : (strength = 0)) (PreH6 : (best_idx = 0)) (PreH7 : (i = 0)) (PreH8 : (valid_string class_l )) (PreH9 : ((string_length (class_l)) <= 100)) (PreH10 : (rows_well_formed_153 rows extensions_size_pre )) (PreH11 : (output_len_safe_153 class_l rows extensions_size_pre )) (PreH12 : (problem_153_pre_z class_l rows )) (PreH13 : (valid_string (row_payload_z_153 ((Znth (0) (rows) ((@nil Z))))) )) (PreH14 : ((string_length ((row_payload_z_153 ((Znth (0) (rows) ((@nil Z))))))) <= 100)) (PreH15 : ((string_length ((row_payload_z_153 ((Znth (0) (rows) ((@nil Z))))))) < INT_MAX)) ,
   (CharPtrArray2.missing_i extensions_pre extensions_size_pre 0 row_ptr rows )
-  **  (((extensions_pre + (0 * sizeof(PTR) ) )) # Ptr  |-> row_ptr)
+  **  (((extensions_pre + (0 * sizeof(PTR)))) # Ptr  |-> row_ptr)
   **  (store_string row_ptr (row_payload_z_153 ((Znth (0) (rows) ((@nil Z))))) )
   **  (store_string class_name_pre class_l )
 |--
@@ -2389,7 +2361,7 @@ forall (extensions_size_pre: Z) (extensions_pre: Z) (class_name_pre: Z) (rows: (
   &&  (store_string row_ptr (row_payload_z_153 ((Znth (0) (rows) ((@nil Z))))) )
   **  (CharArray.full class_name_pre ((string_length (class_l)) + 1 ) (c_string (class_l)) )
   **  (CharPtrArray2.missing_i extensions_pre extensions_size_pre 0 row_ptr rows )
-  **  (((extensions_pre + (0 * sizeof(PTR) ) )) # Ptr  |-> row_ptr)
+  **  (((extensions_pre + (0 * sizeof(PTR)))) # Ptr  |-> row_ptr)
 .
 
 Definition Strongest_Extension_partial_solve_wit_1 := Strongest_Extension_partial_solve_wit_1_pure -> Strongest_Extension_partial_solve_wit_1_aux.
@@ -2406,7 +2378,7 @@ forall (extensions_size_pre: Z) (extensions_pre: Z) (class_name_pre: Z) (rows: (
   **  ((( &( "best_idx" ) )) # Int  |-> best_idx)
   **  ((( &( "max" ) )) # Int  |-> max)
   **  (CharPtrArray2.missing_i extensions_pre extensions_size_pre i row_ptr rows )
-  **  (((extensions_pre + (i * sizeof(PTR) ) )) # Ptr  |-> row_ptr)
+  **  (((extensions_pre + (i * sizeof(PTR)))) # Ptr  |-> row_ptr)
   **  (store_string row_ptr (row_payload_z_153 ((Znth (i) (rows) ((@nil Z))))) )
   **  (store_string class_name_pre class_l )
 |--
@@ -2418,7 +2390,7 @@ forall (extensions_size_pre: Z) (extensions_pre: Z) (class_name_pre: Z) (rows: (
 Definition Strongest_Extension_partial_solve_wit_2_aux := 
 forall (extensions_size_pre: Z) (extensions_pre: Z) (class_name_pre: Z) (rows: (@list (@list Z))) (class_l: (@list Z)) (row_ptr: Z) (i: Z) (best_idx: Z) (max: Z) (PreH1 : (1 <= i)) (PreH2 : (i < extensions_size_pre)) (PreH3 : (0 < extensions_size_pre)) (PreH4 : (extensions_size_pre <= 100)) (PreH5 : (0 <= best_idx)) (PreH6 : (best_idx < i)) (PreH7 : (valid_string class_l )) (PreH8 : ((string_length (class_l)) <= 100)) (PreH9 : (rows_well_formed_153 rows extensions_size_pre )) (PreH10 : (output_len_safe_153 class_l rows extensions_size_pre )) (PreH11 : (problem_153_pre_z class_l rows )) (PreH12 : (best_prefix_state_153 rows i best_idx max )) (PreH13 : (valid_string (row_payload_z_153 ((Znth (i) (rows) ((@nil Z))))) )) (PreH14 : ((string_length ((row_payload_z_153 ((Znth (i) (rows) ((@nil Z))))))) <= 100)) (PreH15 : ((string_length ((row_payload_z_153 ((Znth (i) (rows) ((@nil Z))))))) < INT_MAX)) ,
   (CharPtrArray2.missing_i extensions_pre extensions_size_pre i row_ptr rows )
-  **  (((extensions_pre + (i * sizeof(PTR) ) )) # Ptr  |-> row_ptr)
+  **  (((extensions_pre + (i * sizeof(PTR)))) # Ptr  |-> row_ptr)
   **  (store_string row_ptr (row_payload_z_153 ((Znth (i) (rows) ((@nil Z))))) )
   **  (store_string class_name_pre class_l )
 |--
@@ -2445,7 +2417,7 @@ forall (extensions_size_pre: Z) (extensions_pre: Z) (class_name_pre: Z) (rows: (
   &&  (store_string row_ptr (row_payload_z_153 ((Znth (i) (rows) ((@nil Z))))) )
   **  (CharArray.full class_name_pre ((string_length (class_l)) + 1 ) (c_string (class_l)) )
   **  (CharPtrArray2.missing_i extensions_pre extensions_size_pre i row_ptr rows )
-  **  (((extensions_pre + (i * sizeof(PTR) ) )) # Ptr  |-> row_ptr)
+  **  (((extensions_pre + (i * sizeof(PTR)))) # Ptr  |-> row_ptr)
 .
 
 Definition Strongest_Extension_partial_solve_wit_2 := Strongest_Extension_partial_solve_wit_2_pure -> Strongest_Extension_partial_solve_wit_2_aux.
@@ -2464,7 +2436,7 @@ forall (extensions_size_pre: Z) (extensions_pre: Z) (class_name_pre: Z) (rows: (
   **  ((( &( "n1" ) )) # Int  |-> n1)
   **  ((( &( "n2" ) )) # Int  |-> n2)
   **  (CharPtrArray2.missing_i extensions_pre extensions_size_pre best_idx row_ptr rows )
-  **  (((extensions_pre + (best_idx * sizeof(PTR) ) )) # Ptr  |-> row_ptr)
+  **  (((extensions_pre + (best_idx * sizeof(PTR)))) # Ptr  |-> row_ptr)
   **  (store_string row_ptr (row_payload_z_153 ((Znth (best_idx) (rows) ((@nil Z))))) )
   **  (store_string class_name_pre class_l )
   **  ((( &( "i" ) )) # Int  |-> i_addr_v)
@@ -2476,7 +2448,7 @@ forall (extensions_size_pre: Z) (extensions_pre: Z) (class_name_pre: Z) (rows: (
 Definition Strongest_Extension_partial_solve_wit_3_aux := 
 forall (extensions_size_pre: Z) (extensions_pre: Z) (class_name_pre: Z) (rows: (@list (@list Z))) (class_l: (@list Z)) (row_ptr: Z) (best_idx: Z) (out: Z) (max: Z) (n1: Z) (n2: Z) (PreH1 : (0 <= best_idx)) (PreH2 : (best_idx < extensions_size_pre)) (PreH3 : (out = 0)) (PreH4 : (n1 = 0)) (PreH5 : (n2 = 0)) (PreH6 : (valid_string class_l )) (PreH7 : ((string_length (class_l)) <= 100)) (PreH8 : (rows_well_formed_153 rows extensions_size_pre )) (PreH9 : (output_len_safe_153 class_l rows extensions_size_pre )) (PreH10 : (problem_153_pre_z class_l rows )) (PreH11 : (best_prefix_state_153 rows extensions_size_pre best_idx max )) (PreH12 : (valid_string (row_payload_z_153 ((Znth (best_idx) (rows) ((@nil Z))))) )) (PreH13 : ((string_length ((row_payload_z_153 ((Znth (best_idx) (rows) ((@nil Z))))))) <= 100)) (PreH14 : ((string_length ((row_payload_z_153 ((Znth (best_idx) (rows) ((@nil Z))))))) < INT_MAX)) ,
   (CharPtrArray2.missing_i extensions_pre extensions_size_pre best_idx row_ptr rows )
-  **  (((extensions_pre + (best_idx * sizeof(PTR) ) )) # Ptr  |-> row_ptr)
+  **  (((extensions_pre + (best_idx * sizeof(PTR)))) # Ptr  |-> row_ptr)
   **  (store_string row_ptr (row_payload_z_153 ((Znth (best_idx) (rows) ((@nil Z))))) )
   **  (store_string class_name_pre class_l )
 |--
@@ -2501,7 +2473,7 @@ forall (extensions_size_pre: Z) (extensions_pre: Z) (class_name_pre: Z) (rows: (
   &&  (store_string class_name_pre class_l )
   **  (CharArray.full row_ptr ((string_length ((row_payload_z_153 ((Znth (best_idx) (rows) ((@nil Z))))))) + 1 ) (c_string ((row_payload_z_153 ((Znth (best_idx) (rows) ((@nil Z))))))) )
   **  (CharPtrArray2.missing_i extensions_pre extensions_size_pre best_idx row_ptr rows )
-  **  (((extensions_pre + (best_idx * sizeof(PTR) ) )) # Ptr  |-> row_ptr)
+  **  (((extensions_pre + (best_idx * sizeof(PTR)))) # Ptr  |-> row_ptr)
 .
 
 Definition Strongest_Extension_partial_solve_wit_3 := Strongest_Extension_partial_solve_wit_3_pure -> Strongest_Extension_partial_solve_wit_3_aux.
@@ -2520,7 +2492,7 @@ forall (extensions_size_pre: Z) (extensions_pre: Z) (class_name_pre: Z) (rows: (
   **  ((( &( "max" ) )) # Int  |-> max)
   **  ((( &( "n2" ) )) # Int  |-> n2)
   **  (CharPtrArray2.missing_i extensions_pre extensions_size_pre best_idx row_ptr rows )
-  **  (((extensions_pre + (best_idx * sizeof(PTR) ) )) # Ptr  |-> row_ptr)
+  **  (((extensions_pre + (best_idx * sizeof(PTR)))) # Ptr  |-> row_ptr)
   **  (store_string row_ptr (row_payload_z_153 ((Znth (best_idx) (rows) ((@nil Z))))) )
   **  (store_string class_name_pre class_l )
   **  ((( &( "i" ) )) # Int  |-> i_addr_v)
@@ -2532,7 +2504,7 @@ forall (extensions_size_pre: Z) (extensions_pre: Z) (class_name_pre: Z) (rows: (
 Definition Strongest_Extension_partial_solve_wit_4_aux := 
 forall (extensions_size_pre: Z) (extensions_pre: Z) (class_name_pre: Z) (rows: (@list (@list Z))) (class_l: (@list Z)) (row_ptr: Z) (best_idx: Z) (n1: Z) (out: Z) (max: Z) (n2: Z) (PreH1 : (0 <= best_idx)) (PreH2 : (best_idx < extensions_size_pre)) (PreH3 : (n1 = (string_length (class_l)))) (PreH4 : (out = 0)) (PreH5 : (n2 = 0)) (PreH6 : (valid_string class_l )) (PreH7 : ((string_length (class_l)) <= 100)) (PreH8 : (rows_well_formed_153 rows extensions_size_pre )) (PreH9 : (output_len_safe_153 class_l rows extensions_size_pre )) (PreH10 : (problem_153_pre_z class_l rows )) (PreH11 : (best_prefix_state_153 rows extensions_size_pre best_idx max )) (PreH12 : (valid_string (row_payload_z_153 ((Znth (best_idx) (rows) ((@nil Z))))) )) (PreH13 : ((string_length ((row_payload_z_153 ((Znth (best_idx) (rows) ((@nil Z))))))) <= 100)) (PreH14 : ((string_length ((row_payload_z_153 ((Znth (best_idx) (rows) ((@nil Z))))))) < INT_MAX)) ,
   (CharPtrArray2.missing_i extensions_pre extensions_size_pre best_idx row_ptr rows )
-  **  (((extensions_pre + (best_idx * sizeof(PTR) ) )) # Ptr  |-> row_ptr)
+  **  (((extensions_pre + (best_idx * sizeof(PTR)))) # Ptr  |-> row_ptr)
   **  (store_string row_ptr (row_payload_z_153 ((Znth (best_idx) (rows) ((@nil Z))))) )
   **  (store_string class_name_pre class_l )
 |--
@@ -2557,7 +2529,7 @@ forall (extensions_size_pre: Z) (extensions_pre: Z) (class_name_pre: Z) (rows: (
   &&  (store_string row_ptr (row_payload_z_153 ((Znth (best_idx) (rows) ((@nil Z))))) )
   **  (CharArray.full class_name_pre ((string_length (class_l)) + 1 ) (c_string (class_l)) )
   **  (CharPtrArray2.missing_i extensions_pre extensions_size_pre best_idx row_ptr rows )
-  **  (((extensions_pre + (best_idx * sizeof(PTR) ) )) # Ptr  |-> row_ptr)
+  **  (((extensions_pre + (best_idx * sizeof(PTR)))) # Ptr  |-> row_ptr)
 .
 
 Definition Strongest_Extension_partial_solve_wit_4 := Strongest_Extension_partial_solve_wit_4_pure -> Strongest_Extension_partial_solve_wit_4_aux.
@@ -2579,7 +2551,7 @@ forall (extensions_size_pre: Z) (extensions_pre: Z) (class_name_pre: Z) (rows: (
   **  ((( &( "max" ) )) # Int  |-> max)
   **  ((( &( "n2" ) )) # Int  |-> retval)
   **  (CharPtrArray2.missing_i extensions_pre extensions_size_pre best_idx row_ptr rows )
-  **  (((extensions_pre + (best_idx * sizeof(PTR) ) )) # Ptr  |-> row_ptr)
+  **  (((extensions_pre + (best_idx * sizeof(PTR)))) # Ptr  |-> row_ptr)
   **  ((( &( "i" ) )) # Int  |-> i_addr_v)
 |--
   “ (((n1 + retval ) + 2 ) < INT_MAX) ” 
@@ -2601,7 +2573,7 @@ forall (extensions_size_pre: Z) (extensions_pre: Z) (class_name_pre: Z) (rows: (
   **  ((( &( "max" ) )) # Int  |-> max)
   **  ((( &( "n2" ) )) # Int  |-> retval)
   **  (CharPtrArray2.missing_i extensions_pre extensions_size_pre best_idx row_ptr rows )
-  **  (((extensions_pre + (best_idx * sizeof(PTR) ) )) # Ptr  |-> row_ptr)
+  **  (((extensions_pre + (best_idx * sizeof(PTR)))) # Ptr  |-> row_ptr)
   **  ((( &( "i" ) )) # Int  |-> i_addr_v)
 |--
   “ (((n1 + retval ) + 2 ) > 0) ”
@@ -2623,7 +2595,7 @@ forall (extensions_size_pre: Z) (extensions_pre: Z) (class_name_pre: Z) (rows: (
   **  ((( &( "max" ) )) # Int  |-> max)
   **  ((( &( "n2" ) )) # Int  |-> retval)
   **  (CharPtrArray2.missing_i extensions_pre extensions_size_pre best_idx row_ptr rows )
-  **  (((extensions_pre + (best_idx * sizeof(PTR) ) )) # Ptr  |-> row_ptr)
+  **  (((extensions_pre + (best_idx * sizeof(PTR)))) # Ptr  |-> row_ptr)
   **  ((( &( "i" ) )) # Int  |-> i_addr_v)
 |--
   “ (((n1 + retval ) + 2 ) > 0) ”
@@ -2634,7 +2606,7 @@ forall (extensions_size_pre: Z) (extensions_pre: Z) (class_name_pre: Z) (rows: (
   (store_string row_ptr (row_payload_z_153 ((Znth (best_idx) (rows) ((@nil Z))))) )
   **  (CharArray.full class_name_pre ((string_length (class_l)) + 1 ) (c_string (class_l)) )
   **  (CharPtrArray2.missing_i extensions_pre extensions_size_pre best_idx row_ptr rows )
-  **  (((extensions_pre + (best_idx * sizeof(PTR) ) )) # Ptr  |-> row_ptr)
+  **  (((extensions_pre + (best_idx * sizeof(PTR)))) # Ptr  |-> row_ptr)
 |--
   “ (((n1 + retval ) + 2 ) < INT_MAX) ” 
   &&  “ (((n1 + retval ) + 2 ) > 0) ” 
@@ -2658,7 +2630,7 @@ forall (extensions_size_pre: Z) (extensions_pre: Z) (class_name_pre: Z) (rows: (
   &&  (CharArray.full row_ptr ((string_length ((row_payload_z_153 ((Znth (best_idx) (rows) ((@nil Z))))))) + 1 ) (c_string ((row_payload_z_153 ((Znth (best_idx) (rows) ((@nil Z))))))) )
   **  (CharArray.full class_name_pre ((string_length (class_l)) + 1 ) (c_string (class_l)) )
   **  (CharPtrArray2.missing_i extensions_pre extensions_size_pre best_idx row_ptr rows )
-  **  (((extensions_pre + (best_idx * sizeof(PTR) ) )) # Ptr  |-> row_ptr)
+  **  (((extensions_pre + (best_idx * sizeof(PTR)))) # Ptr  |-> row_ptr)
 .
 
 Definition Strongest_Extension_partial_solve_wit_5 := Strongest_Extension_partial_solve_wit_5_pure -> Strongest_Extension_partial_solve_wit_5_aux.
@@ -2677,7 +2649,7 @@ forall (extensions_size_pre: Z) (extensions_pre: Z) (class_name_pre: Z) (rows: (
   **  ((( &( "strength" ) )) # Int  |-> strength)
   **  ((( &( "max" ) )) # Int  |-> max)
   **  (CharPtrArray2.missing_i extensions_pre extensions_size_pre best_idx row_ptr rows )
-  **  (((extensions_pre + (best_idx * sizeof(PTR) ) )) # Ptr  |-> row_ptr)
+  **  (((extensions_pre + (best_idx * sizeof(PTR)))) # Ptr  |-> row_ptr)
   **  (store_string row_ptr (row_payload_z_153 ((Znth (best_idx) (rows) ((@nil Z))))) )
   **  (CharArray.full class_name_pre n1 class_l )
   **  (CharArray.seg class_name_pre n1 (n1 + 1 ) (cons (0) ((@nil Z))) )
@@ -2694,7 +2666,7 @@ forall (extensions_size_pre: Z) (extensions_pre: Z) (class_name_pre: Z) (rows: (
 Definition Strongest_Extension_partial_solve_wit_6_aux := 
 forall (extensions_size_pre: Z) (extensions_pre: Z) (class_name_pre: Z) (rows: (@list (@list Z))) (class_l: (@list Z)) (row_ptr: Z) (best_idx: Z) (n1: Z) (n2: Z) (out: Z) (max: Z) (PreH1 : (0 <= best_idx)) (PreH2 : (best_idx < extensions_size_pre)) (PreH3 : (n1 = (string_length (class_l)))) (PreH4 : (n2 = (row_len_z_153 ((Znth (best_idx) (rows) ((@nil Z))))))) (PreH5 : (((n1 + n2 ) + 2 ) < INT_MAX)) (PreH6 : (out <> 0)) (PreH7 : (valid_string class_l )) (PreH8 : (all_ascii class_l )) (PreH9 : ((Zlength (class_l)) = n1)) (PreH10 : (0 <= n1)) (PreH11 : (n1 < INT_MAX)) (PreH12 : (valid_string (row_payload_z_153 ((Znth (best_idx) (rows) ((@nil Z))))) )) (PreH13 : (rows_well_formed_153 rows extensions_size_pre )) (PreH14 : (output_len_safe_153 class_l rows extensions_size_pre )) (PreH15 : (problem_153_pre_z class_l rows )) (PreH16 : (best_prefix_state_153 rows extensions_size_pre best_idx max )) ,
   (CharPtrArray2.missing_i extensions_pre extensions_size_pre best_idx row_ptr rows )
-  **  (((extensions_pre + (best_idx * sizeof(PTR) ) )) # Ptr  |-> row_ptr)
+  **  (((extensions_pre + (best_idx * sizeof(PTR)))) # Ptr  |-> row_ptr)
   **  (store_string row_ptr (row_payload_z_153 ((Znth (best_idx) (rows) ((@nil Z))))) )
   **  (CharArray.full class_name_pre n1 class_l )
   **  (CharArray.seg class_name_pre n1 (n1 + 1 ) (cons (0) ((@nil Z))) )
@@ -2726,7 +2698,7 @@ forall (extensions_size_pre: Z) (extensions_pre: Z) (class_name_pre: Z) (rows: (
   **  (CharArray.full class_name_pre n1 class_l )
   **  (CharArray.full row_ptr ((string_length ((row_payload_z_153 ((Znth (best_idx) (rows) ((@nil Z))))))) + 1 ) (c_string ((row_payload_z_153 ((Znth (best_idx) (rows) ((@nil Z))))))) )
   **  (CharPtrArray2.missing_i extensions_pre extensions_size_pre best_idx row_ptr rows )
-  **  (((extensions_pre + (best_idx * sizeof(PTR) ) )) # Ptr  |-> row_ptr)
+  **  (((extensions_pre + (best_idx * sizeof(PTR)))) # Ptr  |-> row_ptr)
   **  (CharArray.seg class_name_pre n1 (n1 + 1 ) (cons (0) ((@nil Z))) )
   **  (CharArray.undef_seg out n1 ((n1 + n2 ) + 2 ) )
 .
@@ -2736,7 +2708,7 @@ Definition Strongest_Extension_partial_solve_wit_6 := Strongest_Extension_partia
 Definition Strongest_Extension_partial_solve_wit_7 := 
 forall (extensions_size_pre: Z) (extensions_pre: Z) (class_name_pre: Z) (rows: (@list (@list Z))) (class_l: (@list Z)) (row_ptr: Z) (best_idx: Z) (n1: Z) (n2: Z) (out: Z) (max: Z) (PreH1 : (0 <= best_idx)) (PreH2 : (best_idx < extensions_size_pre)) (PreH3 : (n1 = (string_length (class_l)))) (PreH4 : (n2 = (row_len_z_153 ((Znth (best_idx) (rows) ((@nil Z))))))) (PreH5 : (0 <= n2)) (PreH6 : (out <> 0)) (PreH7 : (valid_string class_l )) (PreH8 : (valid_string (row_payload_z_153 ((Znth (best_idx) (rows) ((@nil Z))))) )) (PreH9 : (rows_well_formed_153 rows extensions_size_pre )) (PreH10 : (output_len_safe_153 class_l rows extensions_size_pre )) (PreH11 : (problem_153_pre_z class_l rows )) (PreH12 : (best_prefix_state_153 rows extensions_size_pre best_idx max )) ,
   (CharPtrArray2.missing_i extensions_pre extensions_size_pre best_idx row_ptr rows )
-  **  (((extensions_pre + (best_idx * sizeof(PTR) ) )) # Ptr  |-> row_ptr)
+  **  (((extensions_pre + (best_idx * sizeof(PTR)))) # Ptr  |-> row_ptr)
   **  (store_string row_ptr (row_payload_z_153 ((Znth (best_idx) (rows) ((@nil Z))))) )
   **  (store_string class_name_pre class_l )
   **  (CharArray.full out n1 class_l )
@@ -2758,12 +2730,12 @@ forall (extensions_size_pre: Z) (extensions_pre: Z) (class_name_pre: Z) (rows: (
   &&  “ (output_len_safe_153 class_l rows extensions_size_pre ) ” 
   &&  “ (problem_153_pre_z class_l rows ) ” 
   &&  “ (best_prefix_state_153 rows extensions_size_pre best_idx max ) ”
-  &&  (((out + (n1 * sizeof(CHAR) ) )) # Char  |->_)
+  &&  (((out + (n1 * sizeof(CHAR)))) # Char  |->_)
   **  (CharArray.full class_name_pre ((string_length (class_l)) + 1 ) (c_string (class_l)) )
   **  (CharArray.full row_ptr ((string_length ((row_payload_z_153 ((Znth (best_idx) (rows) ((@nil Z))))))) + 1 ) (c_string ((row_payload_z_153 ((Znth (best_idx) (rows) ((@nil Z))))))) )
   **  (CharArray.undef_missing_i out n1 n1 (n1 + 1 ) )
   **  (CharPtrArray2.missing_i extensions_pre extensions_size_pre best_idx row_ptr rows )
-  **  (((extensions_pre + (best_idx * sizeof(PTR) ) )) # Ptr  |-> row_ptr)
+  **  (((extensions_pre + (best_idx * sizeof(PTR)))) # Ptr  |-> row_ptr)
   **  (CharArray.full out n1 class_l )
   **  (CharArray.undef_seg out (n1 + 1 ) ((n1 + n2 ) + 2 ) )
 .
@@ -2782,12 +2754,12 @@ forall (extensions_size_pre: Z) (extensions_pre: Z) (class_name_pre: Z) (rows: (
   **  ((( &( "strength" ) )) # Int  |-> strength)
   **  ((( &( "max" ) )) # Int  |-> max)
   **  (CharPtrArray2.missing_i extensions_pre extensions_size_pre best_idx row_ptr rows )
-  **  (((extensions_pre + (best_idx * sizeof(PTR) ) )) # Ptr  |-> row_ptr)
+  **  (((extensions_pre + (best_idx * sizeof(PTR)))) # Ptr  |-> row_ptr)
   **  (CharArray.full row_ptr n2 (row_payload_z_153 ((Znth (best_idx) (rows) ((@nil Z))))) )
   **  (CharArray.seg row_ptr n2 (n2 + 1 ) (cons (0) ((@nil Z))) )
   **  (store_string class_name_pre class_l )
   **  (CharArray.full out (n1 + 1 ) (app (class_l) ((cons (46) ((@nil Z))))) )
-  **  (CharArray.undef_full (out + ((n1 + 1 ) * sizeof(CHAR) ) ) n2 )
+  **  (CharArray.undef_full (out + ((n1 + 1 ) * sizeof(CHAR))) n2 )
   **  (CharArray.undef_seg out ((n1 + n2 ) + 1 ) ((n1 + n2 ) + 2 ) )
   **  ((( &( "i" ) )) # Int  |-> i_addr_v)
 |--
@@ -2800,12 +2772,12 @@ forall (extensions_size_pre: Z) (extensions_pre: Z) (class_name_pre: Z) (rows: (
 Definition Strongest_Extension_partial_solve_wit_8_aux := 
 forall (extensions_size_pre: Z) (extensions_pre: Z) (class_name_pre: Z) (rows: (@list (@list Z))) (class_l: (@list Z)) (row_ptr: Z) (best_idx: Z) (n1: Z) (n2: Z) (out: Z) (max: Z) (PreH1 : (0 <= best_idx)) (PreH2 : (best_idx < extensions_size_pre)) (PreH3 : (n1 = (string_length (class_l)))) (PreH4 : (n2 = (row_len_z_153 ((Znth (best_idx) (rows) ((@nil Z))))))) (PreH5 : (0 <= n2)) (PreH6 : (n2 < INT_MAX)) (PreH7 : (out <> 0)) (PreH8 : (valid_string class_l )) (PreH9 : (valid_string (row_payload_z_153 ((Znth (best_idx) (rows) ((@nil Z))))) )) (PreH10 : (all_ascii (row_payload_z_153 ((Znth (best_idx) (rows) ((@nil Z))))) )) (PreH11 : ((Zlength ((row_payload_z_153 ((Znth (best_idx) (rows) ((@nil Z))))))) = n2)) (PreH12 : (rows_well_formed_153 rows extensions_size_pre )) (PreH13 : (output_len_safe_153 class_l rows extensions_size_pre )) (PreH14 : (problem_153_pre_z class_l rows )) (PreH15 : (best_prefix_state_153 rows extensions_size_pre best_idx max )) ,
   (CharPtrArray2.missing_i extensions_pre extensions_size_pre best_idx row_ptr rows )
-  **  (((extensions_pre + (best_idx * sizeof(PTR) ) )) # Ptr  |-> row_ptr)
+  **  (((extensions_pre + (best_idx * sizeof(PTR)))) # Ptr  |-> row_ptr)
   **  (CharArray.full row_ptr n2 (row_payload_z_153 ((Znth (best_idx) (rows) ((@nil Z))))) )
   **  (CharArray.seg row_ptr n2 (n2 + 1 ) (cons (0) ((@nil Z))) )
   **  (store_string class_name_pre class_l )
   **  (CharArray.full out (n1 + 1 ) (app (class_l) ((cons (46) ((@nil Z))))) )
-  **  (CharArray.undef_full (out + ((n1 + 1 ) * sizeof(CHAR) ) ) n2 )
+  **  (CharArray.undef_full (out + ((n1 + 1 ) * sizeof(CHAR))) n2 )
   **  (CharArray.undef_seg out ((n1 + n2 ) + 1 ) ((n1 + n2 ) + 2 ) )
 |--
   “ (all_ascii (row_payload_z_153 ((Znth (best_idx) (rows) ((@nil Z))))) ) ” 
@@ -2829,11 +2801,11 @@ forall (extensions_size_pre: Z) (extensions_pre: Z) (class_name_pre: Z) (rows: (
   &&  “ (output_len_safe_153 class_l rows extensions_size_pre ) ” 
   &&  “ (problem_153_pre_z class_l rows ) ” 
   &&  “ (best_prefix_state_153 rows extensions_size_pre best_idx max ) ”
-  &&  (CharArray.undef_full (out + ((n1 + 1 ) * sizeof(CHAR) ) ) n2 )
+  &&  (CharArray.undef_full (out + ((n1 + 1 ) * sizeof(CHAR))) n2 )
   **  (CharArray.full row_ptr n2 (row_payload_z_153 ((Znth (best_idx) (rows) ((@nil Z))))) )
   **  (CharArray.full class_name_pre ((string_length (class_l)) + 1 ) (c_string (class_l)) )
   **  (CharPtrArray2.missing_i extensions_pre extensions_size_pre best_idx row_ptr rows )
-  **  (((extensions_pre + (best_idx * sizeof(PTR) ) )) # Ptr  |-> row_ptr)
+  **  (((extensions_pre + (best_idx * sizeof(PTR)))) # Ptr  |-> row_ptr)
   **  (CharArray.seg row_ptr n2 (n2 + 1 ) (cons (0) ((@nil Z))) )
   **  (CharArray.full out (n1 + 1 ) (app (class_l) ((cons (46) ((@nil Z))))) )
   **  (CharArray.undef_seg out ((n1 + n2 ) + 1 ) ((n1 + n2 ) + 2 ) )
@@ -2844,7 +2816,7 @@ Definition Strongest_Extension_partial_solve_wit_8 := Strongest_Extension_partia
 Definition Strongest_Extension_partial_solve_wit_9 := 
 forall (extensions_size_pre: Z) (extensions_pre: Z) (class_name_pre: Z) (rows: (@list (@list Z))) (class_l: (@list Z)) (row_ptr: Z) (best_idx: Z) (n1: Z) (n2: Z) (out: Z) (max: Z) (PreH1 : (0 <= best_idx)) (PreH2 : (best_idx < extensions_size_pre)) (PreH3 : (n1 = (string_length (class_l)))) (PreH4 : (n2 = (row_len_z_153 ((Znth (best_idx) (rows) ((@nil Z))))))) (PreH5 : (out <> 0)) (PreH6 : (valid_string class_l )) (PreH7 : (valid_string (row_payload_z_153 ((Znth (best_idx) (rows) ((@nil Z))))) )) (PreH8 : (rows_well_formed_153 rows extensions_size_pre )) (PreH9 : (output_len_safe_153 class_l rows extensions_size_pre )) (PreH10 : (problem_153_pre_z class_l rows )) (PreH11 : (best_prefix_state_153 rows extensions_size_pre best_idx max )) ,
   (CharPtrArray2.missing_i extensions_pre extensions_size_pre best_idx row_ptr rows )
-  **  (((extensions_pre + (best_idx * sizeof(PTR) ) )) # Ptr  |-> row_ptr)
+  **  (((extensions_pre + (best_idx * sizeof(PTR)))) # Ptr  |-> row_ptr)
   **  (store_string row_ptr (row_payload_z_153 ((Znth (best_idx) (rows) ((@nil Z))))) )
   **  (store_string class_name_pre class_l )
   **  (CharArray.full out ((n1 + n2 ) + 1 ) (app ((app (class_l) ((cons (46) ((@nil Z)))))) ((row_payload_z_153 ((Znth (best_idx) (rows) ((@nil Z))))))) )
@@ -2864,12 +2836,12 @@ forall (extensions_size_pre: Z) (extensions_pre: Z) (class_name_pre: Z) (rows: (
   &&  “ (output_len_safe_153 class_l rows extensions_size_pre ) ” 
   &&  “ (problem_153_pre_z class_l rows ) ” 
   &&  “ (best_prefix_state_153 rows extensions_size_pre best_idx max ) ”
-  &&  (((out + (((n1 + n2 ) + 1 ) * sizeof(CHAR) ) )) # Char  |->_)
+  &&  (((out + (((n1 + n2 ) + 1 ) * sizeof(CHAR)))) # Char  |->_)
   **  (CharArray.full class_name_pre ((string_length (class_l)) + 1 ) (c_string (class_l)) )
   **  (CharArray.full row_ptr ((string_length ((row_payload_z_153 ((Znth (best_idx) (rows) ((@nil Z))))))) + 1 ) (c_string ((row_payload_z_153 ((Znth (best_idx) (rows) ((@nil Z))))))) )
   **  (CharArray.undef_missing_i out ((n1 + n2 ) + 1 ) ((n1 + n2 ) + 1 ) ((n1 + n2 ) + 2 ) )
   **  (CharPtrArray2.missing_i extensions_pre extensions_size_pre best_idx row_ptr rows )
-  **  (((extensions_pre + (best_idx * sizeof(PTR) ) )) # Ptr  |-> row_ptr)
+  **  (((extensions_pre + (best_idx * sizeof(PTR)))) # Ptr  |-> row_ptr)
   **  (CharArray.full out ((n1 + n2 ) + 1 ) (app ((app (class_l) ((cons (46) ((@nil Z)))))) ((row_payload_z_153 ((Znth (best_idx) (rows) ((@nil Z))))))) )
 .
 

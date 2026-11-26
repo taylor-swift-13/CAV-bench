@@ -1,0 +1,19 @@
+{
+  "ok": true,
+  "workspace": "/home/yangfp/CAV/main/CAV-bench/output/verify_20260721_01012924905_p128_prod_signs",
+  "case": "p128_prod_signs",
+  "inputs": {
+    "input_c": "/home/yangfp/CAV/main/CAV-bench/input/humaneval/p128_prod_signs.c",
+    "input_v": "/home/yangfp/CAV/main/CAV-bench/input/humaneval/p128_prod_signs.v",
+    "annotated_c": "/home/yangfp/CAV/main/CAV-bench/annotated/verify_20260721_01012924905_p128_prod_signs.c"
+  },
+  "summary": {
+    "findings": 0,
+    "errors": 0,
+    "warnings": 0,
+    "groups": {},
+    "categories": {},
+    "ok": true
+  },
+  "findings": []
+}

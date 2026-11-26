@@ -1,0 +1,10 @@
+{
+  "status": "contract_gate_failed",
+  "name": "p113_odd_count",
+  "workspaces": [
+    "/home/yangfp/CAV/DLC/CAV-bench/pipeline_results/codex/gpt-5.4/medium/contract_20260706_230942c_p113_odd_count"
+  ],
+  "generated_input": "/home/yangfp/CAV/DLC/CAV-bench/mid/humaneval/p113_odd_count.c",
+  "generated_input_dir": "/home/yangfp/CAV/DLC/CAV-bench/mid/humaneval",
+  "generated_input_cleanup": "deleted /home/yangfp/CAV/DLC/CAV-bench/mid/humaneval/p113_odd_count.c, /home/yangfp/CAV/DLC/CAV-bench/mid/humaneval/p113_odd_count.v, /home/yangfp/CAV/DLC/CAV-bench/mid/humaneval/p113_odd_count.vo, /home/yangfp/CAV/DLC/CAV-bench/mid/humaneval/p113_odd_count.glob, /home/yangfp/CAV/DLC/CAV-bench/mid/humaneval/p113_odd_count.vok, /home/yangfp/CAV/DLC/CAV-bench/mid/humaneval/p113_odd_count.vos, /home/yangfp/CAV/DLC/CAV-bench/mid/humaneval/.p113_odd_count.aux"
+}

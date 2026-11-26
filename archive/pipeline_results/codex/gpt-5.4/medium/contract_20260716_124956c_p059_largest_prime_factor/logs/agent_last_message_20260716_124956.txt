@@ -1,0 +1,5 @@
+已生成 contract 产物：[p059_largest_prime_factor.c](/home/yangfp/CAV/2.0.4/CAV-bench/mid/humaneval/p059_largest_prime_factor.c:1) 和 [p059_largest_prime_factor.v](/home/yangfp/CAV/2.0.4/CAV-bench/mid/humaneval/p059_largest_prime_factor.v:1)。C 侧只保留函数级 `Require/Ensure`，把“返回输入的最大质因子”封装成 companion `.v` 里的 `LargestPrimeFactor` 定义，符合 contract 阶段不写 loop annotation 的边界。
+
+我把关键的 RTE/UB 约束收进了前置条件：`1 < n`，以及 `n <= 2147302921`，用于保证 `for` 条件里的 `i * i` 不会触发 32 位有符号溢出。日志已写到 [issues.md](/home/yangfp/CAV/2.0.4/CAV-bench/pipeline_results/codex/gpt-5.4/medium/contract_20260716_124956c_p059_largest_prime_factor/logs/issues.md:1) 和 [metrics.md](/home/yangfp/CAV/2.0.4/CAV-bench/pipeline_results/codex/gpt-5.4/medium/contract_20260716_124956c_p059_largest_prime_factor/logs/metrics.md:1)。
+
+验证结果是：`coqc ../mid/humaneval/p059_largest_prime_factor.v` 已通过；`check_spec_wellformed` 在当前环境的 `PATH` 上不存在，所以这个 gate 没法执行，`metrics.md` 里保留为 `Pending`。

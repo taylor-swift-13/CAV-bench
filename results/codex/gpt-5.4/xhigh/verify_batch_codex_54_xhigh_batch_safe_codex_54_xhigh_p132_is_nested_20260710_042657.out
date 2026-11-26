@@ -1,0 +1,4 @@
+[codex-54-xhigh] START p132_is_nested ts=20260710_04265831222
+[codex-54-xhigh] RUN_DONE p132_is_nested rc=0 workspace=output/verify_20260710_04265831222_p132_is_nested
+[codex-54-xhigh] COPIED p132_is_nested -> /home/yangfp/CAV/C/CAV-bench/results/codex/gpt-5.4/xhigh/verify_20260710_04265831222_p132_is_nested
+[codex-54-xhigh] DONE p132_is_nested rc=0 workspace=output/verify_20260710_04265831222_p132_is_nested

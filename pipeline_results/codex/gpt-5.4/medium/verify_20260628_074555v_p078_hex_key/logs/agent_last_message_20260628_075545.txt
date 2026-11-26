@@ -1,0 +1,5 @@
+更新后的 case 已通过完整 runner 顺序：`symexec` 成功，`deps -> goal -> proof_auto -> proof_manual -> goal_check` 全部 `coqc` 通过。
+
+我改了 [verify_20260628_074555v_p078_hex_key.c](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260628_074555v_p078_hex_key/verify_20260628_074555v_p078_hex_key.c) 的 `strlen` 调用绑定和循环不变量，补全了 [p078_hex_key_proof_manual.v](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260628_074555v_p078_hex_key/p078_hex_key_proof_manual.v) 里缺失的 15 个 manual witness，并为了让固定编译边界下的 staged dep 解析稳定，调整了 [p078_hex_key_goal.v](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260628_074555v_p078_hex_key/p078_hex_key_goal.v)。手写 proof 文件里没有残留 `Admitted` 或额外 `Axiom`，`.aux` 已清理，日志已写到 [issues.md](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260628_074555v_p078_hex_key/logs/issues.md) 和 [metrics.md](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260628_074555v_p078_hex_key/logs/metrics.md)。
+
+Final Result: Success

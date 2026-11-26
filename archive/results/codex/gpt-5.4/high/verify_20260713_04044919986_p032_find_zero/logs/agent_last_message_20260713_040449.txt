@@ -1,0 +1,5 @@
+无法继续做 annotation/proof/final-check，因为当前 staged mirror 不是 `p032_find_zero` 的可验证 case。
+
+`[verify_20260713_04044919986_p032_find_zero.c](/home/yangfp/CAV/2.0.4/CAV-bench/QualifiedCProgramming/QCP_examples/CAV/verify_20260713_04044919986_p032_find_zero/verify_20260713_04044919986_p032_find_zero.c)` 只有 13 行，内容只有若干 `#include` 和 `he_external_pow` 的 external declaration，没有目标函数 `p032_find_zero` 的实现或 contract。对应 Coq 目录里也不存在 `p032_find_zero_goal.v`、`p032_find_zero_proof_auto.v`、`p032_find_zero_proof_manual.v`、`p032_find_zero_goal_check.v`。按你给的命令运行 `symexec` 时，首先就报解析错误：`unexpected PT_LESS, expecting PT_STRINGLIT`，位置在该 C 文件第 1 行第 9 列。
+
+我没有伪造程序或证明产物，只把 blocker 写进了 `[issues.md](/home/yangfp/CAV/2.0.4/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260713_04044919986_p032_find_zero/logs/issues.md)` 和 `[metrics.md](/home/yangfp/CAV/2.0.4/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260713_04044919986_p032_find_zero/logs/metrics.md)`。这不是 `contract_program_mismatch_blocker`，而是当前 runner/workspace staging 缺失了目标程序；在不篡改原程序语义的前提下无法继续。

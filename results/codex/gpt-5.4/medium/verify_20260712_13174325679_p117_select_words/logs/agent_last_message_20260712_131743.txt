@@ -1,0 +1,10 @@
+当前 case 还不能交付为 `Final Result: Success`。
+
+已完成的部分是：
+- [verify_20260712_13174325679_p117_select_words.c](/home/yangfp/CAV/DLC/CAV-bench/QualifiedCProgramming/QCP_examples/CAV/verify_20260712_13174325679_p117_select_words/verify_20260712_13174325679_p117_select_words.c) 的 annotation 已修到 `symexec` 成功。
+- [p117_select_words_proof_manual.v](/home/yangfp/CAV/DLC/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260712_13174325679_p117_select_words/p117_select_words_proof_manual.v) 前段 manual proofs 已补上，`is_consonant_char_return_wit_*` 和 `select_words_safety_wit_66/67` 已真实证明。
+- 我还清掉了一个环境级模块歧义：把旧 workspace 里冲突的 `p117_select_words.vo/.glob` 移出了搜索路径，所以按 runner 的依赖顺序重新跑 `deps -> goal -> proof_auto -> proof_manual -> goal_check` 现在能编过。
+
+阻塞点是 final-check 仍失败：
+- [p117_select_words_proof_manual.v](/home/yangfp/CAV/DLC/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260712_13174325679_p117_select_words/p117_select_words_proof_manual.v) 第 269 行以后还残留大量 `Admitted`，例如 `select_words_entail_wit_*` 和 `select_words_partial_solve_wit_*`。
+- 这不是 contract/program mismatch，而是 proof work 尚未完成，所以我不能把它标成成功。

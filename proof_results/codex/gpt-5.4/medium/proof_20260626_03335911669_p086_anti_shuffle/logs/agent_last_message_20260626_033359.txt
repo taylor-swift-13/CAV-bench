@@ -1,0 +1,5 @@
+`p086_anti_shuffle.c` symexec was run exactly once and finished successfully.
+
+I did not complete the proof stage. The current blocker is in `p086_anti_shuffle_proof_manual.v`: the first nontrivial witness proof is still failing during Coq checking, and the repo’s mirror layout also makes direct case compilation awkward because plain `Require Import string_bridge.` is not resolvable from the case root without a case-local workaround.
+
+I changed [p086_anti_shuffle_proof_manual.v](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/proof_20260626_03335911669_p086_anti_shuffle/p086_anti_shuffle_proof_manual.v), but it is not in a verified state yet, and I did not run a successful final-check sequence. I also used `.tmp/p086_check/` for local proof-check scaffolding during debugging.

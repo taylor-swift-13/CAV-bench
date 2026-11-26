@@ -1,0 +1,19 @@
+Implemented and verified the case in the active QCP mirror.
+
+Changed:
+- Added the loop invariant in `verify_20260627_19575812204_p106_f.c`.
+- Proved all six manual obligations in `p106_f_proof_manual.v`.
+- Wrote `logs/issues.md` and `logs/metrics.md`.
+
+Final checks passed:
+- official symexec
+- `coqc` dep
+- `coqc` goal
+- `coqc` proof_auto
+- `coqc` proof_manual
+- `coqc` goal_check
+- manual proof scan: no `Admitted`, `Axiom`, or forbidden top-level helper definitions
+
+Cleanup removed the case `.tmp` scratch and `.aux` files. One `logs/.tmp` sandbox mount remained busy from the execution environment; I recorded that in the logs.
+
+Final Result: Success

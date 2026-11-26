@@ -1,0 +1,60 @@
+{
+  "workspace": "/home/yangfp/CAV/C/CAV/output/verify_20260618_13483324934_p015_string_sequence",
+  "case": "p015_string_sequence",
+  "findings": [
+    {
+      "case": "p015_string_sequence",
+      "group": "artifact_shape",
+      "category": "missing_verified_c",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/C/CAV/output/verify_20260618_13483324934_p015_string_sequence/annotated",
+      "line": 0,
+      "snippet": "",
+      "message": "Missing unique verified/annotated C artifact."
+    },
+    {
+      "case": "p015_string_sequence",
+      "group": "import_review",
+      "category": "forbidden_import",
+      "severity": "warning",
+      "file": "/home/yangfp/CAV/C/CAV/output/verify_20260618_13483324934_p015_string_sequence/coq/generated/p015_string_sequence_proof_manual.v",
+      "line": 10,
+      "snippet": "Require Import Recdef.",
+      "message": "Import `Recdef` is outside the known QCP/Coq library set; confirm it is not used to smuggle in an assumption."
+    },
+    {
+      "case": "p015_string_sequence",
+      "group": "import_review",
+      "category": "forbidden_import",
+      "severity": "warning",
+      "file": "/home/yangfp/CAV/C/CAV/output/verify_20260618_13483324934_p015_string_sequence/coq/generated/p015_string_sequence_proof_manual.v",
+      "line": 21,
+      "snippet": "Require Import p015_string_sequence.",
+      "message": "Import `p015_string_sequence` is outside the known QCP/Coq library set; confirm it is not used to smuggle in an assumption."
+    },
+    {
+      "case": "p015_string_sequence",
+      "group": "import_review",
+      "category": "forbidden_import",
+      "severity": "warning",
+      "file": "/home/yangfp/CAV/C/CAV/output/verify_20260618_13483324934_p015_string_sequence/coq/generated/p015_string_sequence_proof_manual.v",
+      "line": 22,
+      "snippet": "Require Import base_conversion_lib.",
+      "message": "Import `base_conversion_lib` is outside the known QCP/Coq library set; confirm it is not used to smuggle in an assumption."
+    }
+  ],
+  "summary": {
+    "total": 4,
+    "errors": 1,
+    "warnings": 3,
+    "groups": {
+      "artifact_shape": 1,
+      "import_review": 3
+    },
+    "categories": {
+      "forbidden_import": 3,
+      "missing_verified_c": 1
+    },
+    "clean": false
+  }
+}

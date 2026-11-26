@@ -1,0 +1,5 @@
+Judged `p148_bf` under the repo `c-qcp-eval` skill plus the two required QCP spec-quality docs. The result is `Spec verdict: Correct`, `Judge verdict: Pass`, `Final Result: Success`.
+
+I wrote the required outputs to `../output/eval_20260706_233914e_p148_bf/logs/issues.md`, `../output/eval_20260706_233914e_p148_bf/logs/metrics.md`, and `../output/eval_20260706_233914e_p148_bf/logs/final_result.md`.
+
+The key basis was that `../mid/humaneval/p148_bf.c` ties the return value to `planet_between_rows_148`, and `../mid/humaneval/p148_bf.v` gives a definition-only spec that fully covers found, not-found, reversed-order, equal, and adjacent-name cases without collapsing into a C-loop mirror.

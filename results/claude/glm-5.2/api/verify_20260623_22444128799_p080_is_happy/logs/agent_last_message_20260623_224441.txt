@@ -1,0 +1,22 @@
+All verification is complete. The deps source `.v` files are unchanged (timestamps from Jun 6), only compilation artifacts (.vo/.glob) were created which the runner won't copy back.
+
+## Summary
+
+The case `p080_is_happy` has been successfully verified:
+
+1. **Annotation**: Added `Inv Assert` to the for loop with `happy_prefix(i, l)`, `happy_adjacent(i, l)`, range constraints (`2 <= i <= n`, `3 <= n`, `n == len`), and `CharArray::full` resource.
+
+2. **Symexec**: Successfully generated goal.v, proof_auto.v, and proof_manual.v with 7 manual proof obligations.
+
+3. **Manual proofs**: All 7 obligations discharged:
+   - `entail_wit_1`: Loop invariant initialization at i=2
+   - `entail_wit_2`: Loop invariant preservation (i â i+1)  
+   - `return_wit_1`: Return 1 (happy string) â proved via `happy_prefix` specialization
+   - `return_wit_2`: Return 0 (s[i] == s[i-2]) â existential with j=i-2
+   - `return_wit_3`: Return 0 (s[i] == s[i-1]) â existential with j=i-2
+   - `return_wit_4`: Return 0 (s[0] == s[1]) â existential with j=0
+   - `return_wit_5`: Return 0 (n < 3) â direct from `Zlength l < 3`
+
+4. **Final check**: All files compile in dependency order. No `Admitted` or `Axiom` in proof_manual.v.
+
+Final Result: Success

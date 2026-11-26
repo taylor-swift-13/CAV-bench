@@ -1,0 +1,10 @@
+Evaluation is complete. I used `../skills/eval/SKILL.md` plus the two specified QCP spec-quality docs, and only read the task C file and the current workspace.
+
+The verdict is `Spec verdict: Buggy` and `Judge verdict: Fail`. The contract correctly characterizes the returned array as the positive subsequence of the input in source order, but it drops the post-state resource for the output parameter `returnSize`, so `Postcondition strength`, `Parameter coverage`, and `Completeness` fail.
+
+Files written:
+- `../output/eval_20260623_195314e_p030_get_positive/logs/issues.md`
+- `../output/eval_20260623_195314e_p030_get_positive/logs/metrics.md`
+- `../output/eval_20260623_195314e_p030_get_positive/logs/final_result.md`
+
+I did not use `compute_queries` or `vm_compute`.

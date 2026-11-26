@@ -129,9 +129,6 @@ Proof. Admitted.
 Lemma proof_of_separate_paren_groups_safety_wit_36 : separate_paren_groups_safety_wit_36.
 Proof. Admitted. 
 
-Lemma proof_of_separate_paren_groups_return_wit_1 : separate_paren_groups_return_wit_1.
-Proof. Admitted. 
-
 Lemma proof_of_separate_paren_groups_partial_solve_wit_1_pure : separate_paren_groups_partial_solve_wit_1_pure.
 Proof. Admitted. 
 

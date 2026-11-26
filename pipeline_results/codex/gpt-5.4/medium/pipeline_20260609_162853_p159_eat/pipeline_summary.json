@@ -1,0 +1,12 @@
+{
+  "status": "success",
+  "name": "p159_eat",
+  "workspaces": [
+    "/home/yangfp/CAV/C/CAV/pipeline_results/codex/gpt-5.4/medium/contract_20260609_162853c_p159_eat",
+    "/home/yangfp/CAV/C/CAV/pipeline_results/codex/gpt-5.4/medium/eval_20260609_162853e_p159_eat",
+    "/home/yangfp/CAV/C/CAV/pipeline_results/codex/gpt-5.4/medium/verify_20260609_162853v_p159_eat"
+  ],
+  "generated_input": "/home/yangfp/CAV/C/CAV/mid/humaneval/p159_eat.c",
+  "generated_input_dir": "/home/yangfp/CAV/C/CAV/mid/humaneval",
+  "generated_input_cleanup": "deleted /home/yangfp/CAV/C/CAV/mid/humaneval/p159_eat.c, /home/yangfp/CAV/C/CAV/mid/humaneval/p159_eat.v"
+}

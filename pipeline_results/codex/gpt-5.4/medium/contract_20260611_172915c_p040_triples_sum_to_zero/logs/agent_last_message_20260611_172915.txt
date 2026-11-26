@@ -1,0 +1,5 @@
+已生成 contract C 文件 [p040_triples_sum_to_zero.c](/home/yangfp/CAV/C/CAV/mid/humaneval/p040_triples_sum_to_zero.c:1)。它只包含函数级 `Require`/`Ensure`，用 `IntArray::full` 保留输入数组资源，并把语义写成：返回值只能是 `0/1`，`1` 表示存在严格递增下标 `i < j < k` 使三数和为 `0`，`0` 表示不存在这样的三元组。
+
+我还补了 workspace 日志 [issues.md](/home/yangfp/CAV/C/CAV/pipeline_results/codex/gpt-5.4/medium/contract_20260611_172915c_p040_triples_sum_to_zero/logs/issues.md:1) 和 [metrics.md](/home/yangfp/CAV/C/CAV/pipeline_results/codex/gpt-5.4/medium/contract_20260611_172915c_p040_triples_sum_to_zero/logs/metrics.md:1)。其中记录了为排除 C 有符号溢出 UB 而加入的元素范围约束 `-715827882 <= xs[idx] <= 715827882`，以及 `l_size < INT_MAX` 的循环计数安全约束。
+
+验证方面，`gcc -fsyntax-only ../mid/humaneval/p040_triples_sum_to_zero.c` 已通过；但标准 QCP gate `check_spec_wellformed` 在当前环境中不可用，命令直接报 `command not found`，所以这一步没法完成，`metrics.md` 里已如实标成 `Pending (runner unavailable)`。

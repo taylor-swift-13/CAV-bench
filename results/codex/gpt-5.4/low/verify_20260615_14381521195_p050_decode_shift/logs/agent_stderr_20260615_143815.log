@@ -1,0 +1,24 @@
+2026-06-15T06:42:22.762020Z ERROR codex_core::tools::router: error=exec_command failed for `/bin/bash -lc 'rm -f SeparationLogic/examples/CAV/verify_20260615_14262723239_p048_is_palindrome/deps/string_bridge.vo SeparationLogic/examples/CAV/verify_20260615_14262723239_p048_is_palindrome/deps/.string_bridge.aux'`: CreateProcess { message: "Rejected(\"`/bin/bash -lc 'rm -f SeparationLogic/examples/CAV/verify_20260615_14262723239_p048_is_palindrome/deps/string_bridge.vo SeparationLogic/examples/CAV/verify_20260615_14262723239_p048_is_palindrome/deps/.string_bridge.aux'` rejected: blocked by policy\")" }
+2026-06-15T06:51:15.426530Z ERROR codex_core::tools::router: error=apply_patch verification failed: Failed to find expected lines in /home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260615_14381521195_p050_decode_shift/p050_decode_shift_proof_manual.v:
+  assert (Hmod : 0 <= (((Znth i (app l (cons 0 nil)) 0) + 21 - 97) mod 26) < 26).
+  { apply Z.mod_pos_bound. lia. }
+  split_pures.
+  - dump_pre_spatial.
+    replace ((((((Znth i (app l (cons 0 nil)) 0) + 21) - 97) % 26) + 97))
+      with ((((Znth i (app l (cons 0 nil)) 0) + 21 - 97) mod 26) + 97) by reflexivity.
+    lia.
+  - dump_pre_spatial.
+    replace ((((((Znth i (app l (cons 0 nil)) 0) + 21) - 97) % 26) + 97))
+      with ((((Znth i (app l (cons 0 nil)) 0) + 21 - 97) mod 26) + 97) by reflexivity.
+    lia.
+2026-06-15T06:54:41.730508Z ERROR codex_core::tools::router: error=apply_patch verification failed: Failed to find expected lines in /home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260615_14381521195_p050_decode_shift/p050_decode_shift_proof_manual.v:
+Lemma proof_of_encode_shift_safety_wit_6 : encode_shift_safety_wit_6.
+Proof.
+  pre_process.
+  match goal with
+  | Hpre : problem_50_pre l |- _ =>
+      assert (Hch : 97 <= Znth i l 0 <= 122) by (apply Hpre; lia)
+  end.
+  split_pures; dump_pre_spatial; lia.
+Qed.
+2026-06-15T06:57:56.185196Z ERROR codex_core::tools::router: error=exec_command failed for `/bin/bash -lc 'rm -rf SeparationLogic/examples/CAV/verify_20260615_14381521195_p050_decode_shift/logs/.tmp && rm -f SeparationLogic/examples/CAV/verify_20260615_14381521195_p050_decode_shift/.p050_decode_shift_goal.aux SeparationLogic/examples/CAV/verify_20260615_14381521195_p050_decode_shift/.p050_decode_shift_proof_auto.aux SeparationLogic/examples/CAV/verify_20260615_14381521195_p050_decode_shift/.p050_decode_shift_proof_manual.aux SeparationLogic/examples/CAV/verify_20260615_14381521195_p050_decode_shift/.p050_decode_shift_goal_check.aux SeparationLogic/examples/CAV/verify_20260615_14381521195_p050_decode_shift/deps/.p050_decode_shift.aux SeparationLogic/examples/CAV/verify_20260615_14381521195_p050_decode_shift/deps/.string_bridge.aux'`: CreateProcess { message: "Rejected(\"`/bin/bash -lc 'rm -rf SeparationLogic/examples/CAV/verify_20260615_14381521195_p050_decode_shift/logs/.tmp && rm -f SeparationLogic/examples/CAV/verify_20260615_14381521195_p050_decode_shift/.p050_decode_shift_goal.aux SeparationLogic/examples/CAV/verify_20260615_14381521195_p050_decode_shift/.p050_decode_shift_proof_auto.aux SeparationLogic/examples/CAV/verify_20260615_14381521195_p050_decode_shift/.p050_decode_shift_proof_manual.aux SeparationLogic/examples/CAV/verify_20260615_14381521195_p050_decode_shift/.p050_decode_shift_goal_check.aux SeparationLogic/examples/CAV/verify_20260615_14381521195_p050_decode_shift/deps/.p050_decode_shift.aux SeparationLogic/examples/CAV/verify_20260615_14381521195_p050_decode_shift/deps/.string_bridge.aux'` rejected: blocked by policy\")" }

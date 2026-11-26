@@ -1,0 +1,5 @@
+[p014_all_prefixes.c](/home/yangfp/CAV/DLC/CAV/mid/humaneval/p014_all_prefixes.c:1) is now a contract-stage artifact: it keeps only the required external stubs plus `p014_all_prefixes`, removes the extra helper stub, and gives the target function a pure function-level contract that states the exact returned prefixes via `rows` and `CharPtrArray2::full`. The verification-friendly rewrite from `StrArray` return to `char **` plus `out_size` is documented in [issues.md](/home/yangfp/CAV/DLC/CAV/pipeline_results/codex/gpt-5.4/medium/contract_20260629_210843c_p014_all_prefixes/logs/issues.md:1).
+
+I also created [metrics.md](/home/yangfp/CAV/DLC/CAV/pipeline_results/codex/gpt-5.4/medium/contract_20260629_210843c_p014_all_prefixes/logs/metrics.md:1). No companion `.v` was needed.
+
+Verification status: `gcc -fsyntax-only -IQCP_examples/QCP_demos_LLM ../mid/humaneval/p014_all_prefixes.c` passed, with only expected builtin-shadow warnings for `strlen` and `memcpy`. I could not run the required `check_spec_wellformed` gate because that command is not installed in this environment.

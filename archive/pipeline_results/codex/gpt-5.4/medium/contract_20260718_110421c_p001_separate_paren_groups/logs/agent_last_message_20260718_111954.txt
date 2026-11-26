@@ -1,0 +1,9 @@
+The contract outputs already satisfied the retry requirements, so I left [`../mid/humaneval/p001_separate_paren_groups.c`](/home/yangfp/CAV/2.0.4/CAV-bench/mid/humaneval/p001_separate_paren_groups.c) and [`../mid/humaneval/p001_separate_paren_groups.v`](/home/yangfp/CAV/2.0.4/CAV-bench/mid/humaneval/p001_separate_paren_groups.v) unchanged and fixed the task-local run records instead. I updated [`issues.md`](/home/yangfp/CAV/2.0.4/CAV-bench/pipeline_results/codex/gpt-5.4/medium/contract_20260718_110421c_p001_separate_paren_groups/logs/issues.md) and [`metrics.md`](/home/yangfp/CAV/2.0.4/CAV-bench/pipeline_results/codex/gpt-5.4/medium/contract_20260718_110421c_p001_separate_paren_groups/logs/metrics.md) to record the attempt-5 repair, the QCP doc-path mismatch and same-directory equivalents used, and the final success state.
+
+Validation recorded for this run:
+- task-local contract include gate: passed
+- task-local contract annotation gate: passed
+- `coqc ../mid/humaneval/p001_separate_paren_groups.v`: passed
+- `cc -fsyntax-only ../mid/humaneval/p001_separate_paren_groups.c -IQCP_examples/QCP_demos_LLM`: passed
+
+I could not rerun `check_spec_wellformed` directly because that command is not installed in this shell, so the success status relies on the task-local gate logs already present in the workspace.

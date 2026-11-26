@@ -1,0 +1,27 @@
+[codex-54-mini-medium] START p095_check_dict_case ts=20260626_20485832529
+[verify] workspace=/home/yangfp/CAV/DLC/CAV/output/verify_20260626_20485832529_p095_check_dict_case
+[verify] input_c=/home/yangfp/CAV/DLC/CAV/input/humaneval/p095_check_dict_case.c
+[verify] function_name=p095_check_dict_case
+[verify] input_v=/home/yangfp/CAV/DLC/CAV/input/humaneval/p095_check_dict_case.v
+[verify] annotated_c=/home/yangfp/CAV/DLC/CAV/annotated/verify_20260626_20485832529_p095_check_dict_case.c
+[verify] qcp_agent_c=/home/yangfp/CAV/DLC/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260626_20485832529_p095_check_dict_case/verify_20260626_20485832529_p095_check_dict_case.c
+[verify] agent=codex
+[verify] model=gpt-5.4-mini
+[verify] reasoning_effort=medium
+[verify] reasoning_effort_supported=False
+[verify] claude_effort_supported=False
+[verify] agent_exec_start attempt=1 round_timeout_seconds=5399 total_budget_seconds=5400
+[verify] codex_reasoning_effort_mode=config value=medium
+[verify] deps_spec_integrity=passed
+[verify] agent_exec_completed attempt=1 exit_code=0
+[verify] annotated_collection=collected QCP annotated C: /home/yangfp/CAV/DLC/CAV/annotated/verify_20260626_20485832529_p095_check_dict_case.c <- /home/yangfp/CAV/DLC/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260626_20485832529_p095_check_dict_case/verify_20260626_20485832529_p095_check_dict_case.c
+[verify] log_collection count=2
+[verify] artifact_collection count=4
+[verify] verify_incomplete attempt=1 final_result=metrics_missing_final_result detail=verify_audit_failed:/home/yangfp/CAV/DLC/CAV/output/verify_20260626_20485832529_p095_check_dict_case/logs/verify_audit.json:categories=forbidden_import,proof_stub
+[verify] cleaned_compile_artifacts count=0
+[verify] stdout_jsonl=/home/yangfp/CAV/DLC/CAV/output/verify_20260626_20485832529_p095_check_dict_case/logs/agent_stdout_20260626_204858.jsonl
+[verify] stdout_timeline=/home/yangfp/CAV/DLC/CAV/output/verify_20260626_20485832529_p095_check_dict_case/logs/agent_stdout_20260626_204858.jsonl.timeline.tsv
+[verify] stderr_log=/home/yangfp/CAV/DLC/CAV/output/verify_20260626_20485832529_p095_check_dict_case/logs/agent_stderr_20260626_204858.log
+[verify] last_message=/home/yangfp/CAV/DLC/CAV/output/verify_20260626_20485832529_p095_check_dict_case/logs/agent_last_message_20260626_204858.txt
+/home/yangfp/CAV/DLC/CAV/output/verify_20260626_20485832529_p095_check_dict_case
+[codex-54-mini-medium] RUN_DONE p095_check_dict_case rc=1 workspace=output/verify_20260626_20485832529_p095_check_dict_case

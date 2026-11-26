@@ -1,0 +1,11 @@
+I fixed the loop invariant in `[verify_20260717_15282332001_p022_filter_integers.c](/home/yangfp/CAV/2.0.4/CAV-bench/QualifiedCProgramming/QCP_examples/CAV/verify_20260717_15282332001_p022_filter_integers/verify_20260717_15282332001_p022_filter_integers.c)` and reran symexec successfully. The regenerated VCs are now consistent with a bounded-index loop invariant.
+
+I did not finish `p022_filter_integers_proof_manual.v`; the remaining proof obligations are substantial and I did not confirm a contract/program mismatch blocker, so I’m not marking this as a successful completion.
+
+Current state:
+- symexec: passed
+- `goal.v` / `proof_auto.v`: regenerated
+- `proof_manual.v`: still only a wrapper, not yet a valid proof file
+- `logs/issues.md` and `logs/metrics.md`: not written
+
+If you want, I can continue by writing the missing manual Coq proofs in the current VC shape.

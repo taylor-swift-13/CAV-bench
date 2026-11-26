@@ -1,0 +1,7 @@
+Blocked on symexec annotation shape, not on a contract mismatch.
+
+- The active C file is still under the loop/array alias problem in [verify_20260719_16592816893_p123_get_odd_collatz.c](/home/yangfp/CAV/main/CAV-bench/QualifiedCProgramming/QCP_examples/CAV/verify_20260719_16592816893_p123_get_odd_collatz/verify_20260719_16592816893_p123_get_odd_collatz.c).
+- Repeated symexec attempts failed before VC generation. The latest failure was `Assign Exec fail` at line 95 on the initial write `data[0] = 1`.
+- I updated the case logs in [issues.md](/home/yangfp/CAV/main/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260719_16592816893_p123_get_odd_collatz/logs/issues.md) and [metrics.md](/home/yangfp/CAV/main/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260719_16592816893_p123_get_odd_collatz/logs/metrics.md).
+
+No generated `goal.v` / `proof_auto.v` / `proof_manual.v` files were produced successfully yet. If you want me to keep going, the next step is to rework the loop ownership around the allocated array pointer so QCP can see the writable segment across the loop boundary.

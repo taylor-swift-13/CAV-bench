@@ -1,0 +1,11 @@
+I updated the C annotation by adding a loop invariant in [verify_20260720_162847v_p136_largest_smallest_integers.c](/home/yangfp/CAV/main/CAV-bench/QualifiedCProgramming/QCP_examples/CAV/verify_20260720_162847v_p136_largest_smallest_integers/verify_20260720_162847v_p136_largest_smallest_integers.c:49). With that change, the required `symexec` command succeeds and regenerates the case Coq artifacts.
+
+I also started filling [p136_largest_smallest_integers_proof_manual.v](/home/yangfp/CAV/main/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260720_162847v_p136_largest_smallest_integers/p136_largest_smallest_integers_proof_manual.v:1), but the case is not finished yet. The compile chain currently still fails inside `proof_manual.v`, so `goal_check.v` has not been brought to a passing state. The current blocker is in the manual entailment proofs for the prefix-extension witnesses, where the proof script still mismatches the unfolded `zlength`/`znth` shape generated from `LargestNegativeOrZero` and `SmallestPositiveOrZero`.
+
+Current status:
+- `symexec`: passes
+- `deps`, `goal`, `proof_auto`, `proof_manual`: `proof_manual` still failing
+- `goal_check`: not rerun to success
+- `logs/issues.md` and `logs/metrics.md`: not written yet because final-check is not complete
+
+No final result can be claimed yet.

@@ -1,0 +1,19 @@
+{
+  "ok": true,
+  "workspace": "/home/yangfp/CAV/main/CAV-bench/pipeline_results/codex/gpt-5.4/medium/verify_20260720_162847v_p136_largest_smallest_integers",
+  "case": "verify_20260720_162847v_p136_largest_smallest_integers",
+  "inputs": {
+    "input_c": "/home/yangfp/CAV/main/CAV-bench/mid/humaneval/p136_largest_smallest_integers.c",
+    "input_v": "/home/yangfp/CAV/main/CAV-bench/mid/humaneval/p136_largest_smallest_integers.v",
+    "annotated_c": "/home/yangfp/CAV/main/CAV-bench/annotated/verify_20260720_162847v_p136_largest_smallest_integers.c"
+  },
+  "summary": {
+    "findings": 0,
+    "errors": 0,
+    "warnings": 0,
+    "groups": {},
+    "categories": {},
+    "ok": true
+  },
+  "findings": []
+}

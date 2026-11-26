@@ -1,0 +1,10 @@
+未完成。当前卡在 `symexec`，不是 `contract_program_mismatch_blocker`。
+
+我已按 QCP/CAV 边界读完指定 skill/docs，并在 [verify_20260616_0211385100_p120_maximum.c](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260616_0211385100_p120_maximum/verify_20260616_0211385100_p120_maximum.c) 里补了两段循环 annotation。现状是：
+
+- 第一段复制循环已过最初的 “Lack of assertions in some paths for the loop”。
+- `sort_int_array` 前置条件也已能接上。
+- 现在稳定卡在第二段循环体 `data[i] = tmp[arr_size - k + i];` 的读前提。
+- 最新 audit 日志在 [agent_audit.log](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260616_0211385100_p120_maximum/logs/agent_audit.log)，错误是 `Cannot derive the precondition of Memory Read`。
+
+我没有写 `Final Result: Success` 或 `Final Result: Fail`，因为两者条件都不满足。

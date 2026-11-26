@@ -1,0 +1,5 @@
+当前没有完成到 `Final Result: Success`。我把 case 从“symexec 失败”推进到了“manual VC 未证明”：
+
+`strlen` 调用前置条件已经修好，四个扫描循环都补了 invariant，symexec 现在能跑到文件尾；`goal.v` / `proof_auto.v` 也能编译。另一个 compile blocker 是 bare `string_bridge` 冲突，我在当前 case 的 [run_audit.sh](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260616_10542411565_p119_match_parens/run_audit.sh:1) 里加了 sibling compile-artifact cleanup，让 deps/goal 链路能继续。
+
+现在真正剩下的是 [p119_match_parens_proof_manual.v](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260616_10542411565_p119_match_parens/p119_match_parens_proof_manual.v:1) 的 Rocq 证明。`goal_check.v` 失败的直接原因是 `VC_Correctness` 缺少 manual fields。核心证明缺口我已经定位清楚了：需要一套把 `paren_level_upto` / `paren_good_prefix_flag` 连接到 step entailments、整数界、以及 `problem_119_spec` / `is_balanced` 的 helper facts。当前状态和失败点已经写进 [issues.md](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260616_10542411565_p119_match_parens/logs/issues.md:1) 和 [metrics.md](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260616_10542411565_p119_match_parens/logs/metrics.md:1)。

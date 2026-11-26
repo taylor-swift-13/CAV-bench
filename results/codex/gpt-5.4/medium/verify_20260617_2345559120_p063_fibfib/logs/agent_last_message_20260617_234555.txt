@@ -1,0 +1,5 @@
+Added a loop invariant to [verify_20260617_2345559120_p063_fibfib.c](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260617_2345559120_p063_fibfib/verify_20260617_2345559120_p063_fibfib.c) that tracks the fibfib recurrence on `a/b/c/i` and keeps `next` as `undef_data_at(&next)`, which avoids the bad `undef -> concrete value` VC. Then I regenerated the case files and filled the eight manual obligations in [p063_fibfib_proof_manual.v](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260617_2345559120_p063_fibfib/p063_fibfib_proof_manual.v).
+
+The required audit now passes with exit code `0`. I also wrote [issues.md](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260617_2345559120_p063_fibfib/logs/issues.md) and [metrics.md](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260617_2345559120_p063_fibfib/logs/metrics.md), and cleaned the case `.tmp` contents plus `.aux` files.
+
+Final Result: Success

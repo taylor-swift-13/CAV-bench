@@ -1,0 +1,5 @@
+Proof stage did not complete.
+
+`symexec` ran exactly once and generated the case files successfully. The next blocker is in the Coq stage: with the provided final-check compile command, `proof_auto.v` and `proof_manual.v` fail on load-path resolution for `SimpleC.EE.CAV.proof_20260623_19420428781_p033_sort_third.p033_sort_third_goal`. I also started replacing the manual `Admitted`s in [p033_sort_third_proof_manual.v](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/proof_20260623_19420428781_p033_sort_third/p033_sort_third_proof_manual.v), but the witness proofs are not finished yet, so the case is not ready for final-check success.
+
+I did not mark `Final Result: Success`, and I did not mark `Final Result: Fail`, because this is not a confirmed `contract_program_mismatch_blocker`.

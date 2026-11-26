@@ -1,0 +1,10 @@
+2026-07-06T15:48:05.871944Z ERROR codex_core::tools::router: error=apply_patch verification failed: Failed to find expected lines in /home/yangfp/CAV/DLC/CAV-bench/QualifiedCProgramming/QCP_examples/CAV/verify_20260706_231112v_p125_split_words/verify_20260706_231112v_p125_split_words.c:
+               n * sizeof(char *) <= INT_MAX &&
+               Zlength(txt_chars) == n &&
+               (forall (k: Z), (0 <= k && k < n) => (0 < Znth(k, txt_chars, 0) && Znth(k, txt_chars, 0) <= 127)) &&
+               out != 0 &&
+               out->data == 0 &&
+               out->size == 0 &&
+               CharArray::full(txt, n + 1, app(txt_chars, cons(0, nil))) *
+               undef_data_at(&n0) *
+               undef_data_at(&has_whitespace) *

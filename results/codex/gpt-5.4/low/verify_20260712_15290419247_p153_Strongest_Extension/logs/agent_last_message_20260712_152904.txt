@@ -1,0 +1,19 @@
+未完成。
+
+当前进展：
+`extension_strength` 和 `Strongest_Extension` 的主体 symexec 已经基本打通，失败从最初的 loop 缺 invariant、函数调用前提缺失，一路推进到了函数尾部 `return` 前的最终 `Assert`。现在卡在 [verify_20260712_15290419247_p153_Strongest_Extension.c](/home/yangfp/CAV/DLC/CAV-bench/QualifiedCProgramming/QCP_examples/CAV/verify_20260712_15290419247_p153_Strongest_Extension/verify_20260712_15290419247_p153_Strongest_Extension.c:396) 这条尾部断言的 QCP 类型推断错误：`Type variable ... cannot be inferred`。
+
+我已经做了这些正式修改：
+[verify_20260712_15290419247_p153_Strongest_Extension.c](/home/yangfp/CAV/DLC/CAV-bench/QualifiedCProgramming/QCP_examples/CAV/verify_20260712_15290419247_p153_Strongest_Extension/verify_20260712_15290419247_p153_Strongest_Extension.c:42)
+补全了 `extension_strength` 的 loop invariant 和读取字符后的绑定断言。
+[verify_20260712_15290419247_p153_Strongest_Extension.c](/home/yangfp/CAV/DLC/CAV-bench/QualifiedCProgramming/QCP_examples/CAV/verify_20260712_15290419247_p153_Strongest_Extension/verify_20260712_15290419247_p153_Strongest_Extension.c:78)
+为主函数补了 strongest/best-prefix 扫描相关 annotation，`extension_strength` 调用都已能通过。
+[verify_20260712_15290419247_p153_Strongest_Extension.c](/home/yangfp/CAV/DLC/CAV-bench/QualifiedCProgramming/QCP_examples/CAV/verify_20260712_15290419247_p153_Strongest_Extension/verify_20260712_15290419247_p153_Strongest_Extension.c:281)
+把尾部字符串构造从库调用展开成显式拷贝循环，并补了两段复制循环 invariant。
+
+最后一次 symexec 的关键失败是：
+`Type variable ... cannot be inferred`
+位置：
+[verify_20260712_15290419247_p153_Strongest_Extension.c](/home/yangfp/CAV/DLC/CAV-bench/QualifiedCProgramming/QCP_examples/CAV/verify_20260712_15290419247_p153_Strongest_Extension/verify_20260712_15290419247_p153_Strongest_Extension.c:396)
+
+这不是 `contract_program_mismatch_blocker`，只是 annotation 末尾断言还需要继续收敛，所以目前不能写 `Final Result: Success`，也不能写 `Final Result: Fail`。

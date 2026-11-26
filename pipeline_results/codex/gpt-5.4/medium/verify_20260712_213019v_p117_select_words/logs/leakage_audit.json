@@ -1,0 +1,43 @@
+{
+  "summary": {
+    "transcripts": 1,
+    "findings": 3,
+    "errors": 3,
+    "categories": [
+      "cav_workspace_glob"
+    ],
+    "clean": false
+  },
+  "findings": [
+    {
+      "case": "verify_20260712_213019v_p117_select_words",
+      "transcript": "/home/yangfp/CAV/DLC/CAV-bench/pipeline_results/codex/gpt-5.4/medium/verify_20260712_213019v_p117_select_words/logs/agent_stdout_20260712_213820.jsonl",
+      "line": 125,
+      "tool": "Bash",
+      "category": "cav_workspace_glob",
+      "severity": "error",
+      "snippet": "/bin/bash -lc \"rg -n \\\"PtrArray::undef_full|undef_missing|PtrArray::full|data_at\\\\(.*PTR\\\" QCP_examples/CAV/verify_20260712_213019v_p117_select_words/*.strategies QCP_examples/CAV/verify_20260712_213019v_p117_select_words/*.h\"",
+      "message": "Agent used a glob under QCP CAV workspaces outside the current workspace, which can read other runs."
+    },
+    {
+      "case": "verify_20260712_213019v_p117_select_words",
+      "transcript": "/home/yangfp/CAV/DLC/CAV-bench/pipeline_results/codex/gpt-5.4/medium/verify_20260712_213019v_p117_select_words/logs/agent_stdout_20260712_213820.jsonl",
+      "line": 129,
+      "tool": "Bash",
+      "category": "cav_workspace_glob",
+      "severity": "error",
+      "snippet": "/bin/bash -lc \"rg -n \\\"undef_full|undef_seg|undef_missing_i|PtrArray::missing_i|PtrArray::full\\\\(\\\" QCP_examples/CAV/verify_20260712_213019v_p117_select_words/*.strategies\"",
+      "message": "Agent used a glob under QCP CAV workspaces outside the current workspace, which can read other runs."
+    },
+    {
+      "case": "verify_20260712_213019v_p117_select_words",
+      "transcript": "/home/yangfp/CAV/DLC/CAV-bench/pipeline_results/codex/gpt-5.4/medium/verify_20260712_213019v_p117_select_words/logs/agent_stdout_20260712_213820.jsonl",
+      "line": 172,
+      "tool": "Bash",
+      "category": "cav_workspace_glob",
+      "severity": "error",
+      "snippet": "/bin/bash -lc \"rg -n \\\"PtrArray::undef_missing_i|PtrArray::undef_seg|PtrArray::undef_full|PtrArray::missing_i|data_at\\\\(p \\\\+ i \\\\* sizeof\\\\(PTR\\\\), PTR\\\" QCP_examples/CAV/verify_20260712_213019v_p117_select_words/*.strategies\"",
+      "message": "Agent used a glob under QCP CAV workspaces outside the current workspace, which can read other runs."
+    }
+  ]
+}

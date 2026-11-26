@@ -1,0 +1,12 @@
+未完成。当前卡在 `symexec` 的 annotation 阶段，尚未生成可进入 `coqc` 的 `p113_odd_count_goal.v` / `p113_odd_count_proof_manual.v`。
+
+我已完成的有效推进是：
+- 读取了你指定的 repo-level verify skill、QCP 官方 skill 和相关 docs。
+- 修正了 `strlen(cur)` 前的资源暴露问题，把当前 `lst[i]` 拆成 `CharPtrArray2::missing_i + data_at + store_string(...)`，并补了内层计数循环 invariant。
+- 为绕开 `tpl[t]` 的全局字符串读 precondition，我把模板展开逻辑改成了 straight-line 固定字符写入。
+
+当前最新阻塞点是 `symexec` 在第一个
+`memcpy(row_out + k, numbuf, numlen)`
+处仍无法自动导出 precondition。也就是说，接下来还需要继续把 `row_out` 已写前缀/未写后缀资源显式化，或者进一步改写这 4 次 digits 拷贝的构造方式，再反复跑 `symexec`。
+
+本轮我没有写 `logs/issues.md` / `metrics.md`，因为 case 还远未满足你要求的最终成功态，也不是 `contract_program_mismatch_blocker`。

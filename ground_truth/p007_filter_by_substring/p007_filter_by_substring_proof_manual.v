@@ -34,6 +34,7 @@ Local Open Scope list_scope.
 
 
 
+
 Lemma rows_well_formed_7_row : forall rows n k,
   rows_well_formed_7 rows n ->
   0 <= k < n ->
@@ -570,7 +571,7 @@ Proof.
     unfold StorePtrAsElement.storeA in Hmerge.
     change (CharPtrArray2.ElemArray.full row_ptr (Zlength (Znth i rows nil)) (Znth i rows nil))
       with (CharArray.full row_ptr (Zlength (Znth i rows nil)) (Znth i rows nil)) in Hmerge.
-    sep_apply Hmerge; try lia.
+    try (change Arch32.ptr_size_Z with ptr_size_Z in *); sep_apply Hmerge; try lia.
     rewrite replace_Znth_Znth by lia.
     unfold store_string.
     entailer!.
@@ -609,7 +610,7 @@ Proof.
     unfold StorePtrAsElement.storeA in Hmerge.
     change (CharPtrArray2.ElemArray.full row_ptr (Zlength (Znth i rows nil)) (Znth i rows nil))
       with (CharArray.full row_ptr (Zlength (Znth i rows nil)) (Znth i rows nil)) in Hmerge.
-    sep_apply Hmerge; try lia.
+    try (change Arch32.ptr_size_Z with ptr_size_Z in *); sep_apply Hmerge; try lia.
     rewrite replace_Znth_Znth by lia.
     entailer!.
     eapply filter_substring_prefix_7_step_skip; eauto.
@@ -629,4 +630,25 @@ Proof.
     destruct PreH10 as [Hrows_len _].
     rewrite Hrows_len.
     exact PreH14.
+Qed.
+
+Lemma proof_of_filter_by_substring_entail_wit_3 : filter_by_substring_entail_wit_3.
+Proof.
+  pre_process.
+  Exists output_ptrs_2 output_rows_2.
+  entailer!.
+Qed.
+
+Lemma proof_of_filter_by_substring_entail_wit_8_1 : filter_by_substring_entail_wit_8_1.
+Proof.
+  pre_process.
+  Exists output_ptrs_2 output_rows_2.
+  entailer!.
+Qed.
+
+Lemma proof_of_filter_by_substring_entail_wit_8_2 : filter_by_substring_entail_wit_8_2.
+Proof.
+  pre_process.
+  Exists output_ptrs_2 output_rows_2.
+  entailer!.
 Qed.

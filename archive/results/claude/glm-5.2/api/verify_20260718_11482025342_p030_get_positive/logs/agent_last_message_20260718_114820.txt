@@ -1,0 +1,25 @@
+The case is complete. Both log files now end with the bare `Final Result: Success` as the last line.
+
+## Summary
+
+I verified the `p030_get_positive` case using the repo-level CAV verify skill plus QCP official workflow rules.
+
+**What the function does:** filters positive elements of input array `l` into a freshly `malloc`'d buffer (preserving order), stores the count in `out->size`, returns the `IntArray` struct.
+
+**Work performed (all inside the active case workspace):**
+1. **Annotation** — preserved the function-level `Require`/`Ensure` contract and the original C implementation unchanged; added a single loop `Inv Assert` tracking `problem_30_prefix_z(input, i, output_so_far)` (= `output_so_far = filter_positive_30 (firstn (Z.to_nat i) input)`), bounds, `@pre` bridges, and the `seg/undef_seg/full` spatial resources.
+2. **symexec** — ran with the canonical command; succeeded. Freshness re-verified (a fresh run reproduces a byte-identical `goal.v`).
+3. **Manual proofs** — filled `p030_get_positive_proof_manual.v` with 4 real `Qed` proofs:
+   - `entail_wit_1` (loop init, witness `nil`),
+   - `entail_wit_2_1` (positive branch, witness `output_so_far_2 ++ [Znth i input 0]`),
+   - `entail_wit_2_2` (non-positive branch, witness `output_so_far_2`),
+   - `return_wit_1` (exit, `Right` success disjunct).
+   
+   The hard `filter_positive_30`/`firstn` reasoning is discharged via: the definitional bridge `firstn (Z.to_nat k) l = sublist 0 k l` (by `reflexivity`), `sublist_split`/`sublist_single` to extend the prefix, an inline `filter_positive_30_app` lemma (induction), and `filter_positive_30 [v]` case analysis. No top-level helpers, no `Admitted`/`Axiom`, no forbidden lemmas.
+4. **Debugging** — isolated a failing induction-naming step via a `.tmp/probe21.v` (fixed `induction a as [| z a' IHa]`).
+
+**Final-check (clean dependency-ordered rebuild):** deps → goal → proof_auto → proof_manual → goal_check — all compile (exit 0). Build artifacts removed from the formal path.
+
+**Logs:** `logs/issues.md` and `logs/metrics.md` written; the contract was defaulted correct (no `contract_program_mismatch_blocker` — the dead `out->data == 0` branch is contradictory with `malloc_int_array`'s `__return != 0`).
+
+Final Result: Success

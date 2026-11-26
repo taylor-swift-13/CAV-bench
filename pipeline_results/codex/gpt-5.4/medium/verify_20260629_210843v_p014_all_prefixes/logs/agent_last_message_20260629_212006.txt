@@ -1,0 +1,19 @@
+`p014_all_prefixes.c` is now annotated well enough for `symexec` to reach end-of-file, and the generated `goal.v` / `proof_auto.v` compile with the runner’s load-path after switching the Coq import to `Require Import string_lib` and adding loop/assert annotations around the pointer-array/string-copy loop.
+
+The case is not finished. `goal_check.v` still fails because `p014_all_prefixes_proof_manual.v` has unresolved manual witnesses. The remaining work is in spatial proofs, mainly:
+- splitting `PtrArray::undef_full` into the current pointer cell plus the tail `undef_full`
+- rebuilding `CharPtrArray2::full` for the extended prefix
+- one corresponding return witness over the final `CharPtrArray2::full`
+
+Current status:
+- `symexec`: passes
+- `coqc ... p014_all_prefixes_goal.v`: passes
+- `coqc ... p014_all_prefixes_proof_auto.v`: passes
+- `coqc ... p014_all_prefixes_proof_manual.v`: not done
+- `coqc ... p014_all_prefixes_goal_check.v`: fails because manual witnesses are missing
+
+Files changed:
+- [verify_20260629_210843v_p014_all_prefixes.c](/home/yangfp/CAV/DLC/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260629_210843v_p014_all_prefixes/verify_20260629_210843v_p014_all_prefixes.c)
+- [p014_all_prefixes_proof_manual.v](/home/yangfp/CAV/DLC/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260629_210843v_p014_all_prefixes/p014_all_prefixes_proof_manual.v)
+
+I did not write `issues.md` / `metrics.md` yet because the case is not ready for runner acceptance.

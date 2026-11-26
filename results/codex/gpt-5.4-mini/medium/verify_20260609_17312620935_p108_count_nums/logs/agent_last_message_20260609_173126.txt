@@ -1,0 +1,16 @@
+Blocker confirmed: `p108_count_nums_entail_wit_4_3` is false under the current contract, so this case cannot be completed by proof alone.
+
+Counterexample:
+- `input_l = [1]`
+- `n_size_pre = 1`
+- `i = 0`
+- `num = 0`
+- `w = 1`
+- `sum = 0`
+
+Why it breaks:
+- The antecedent of `p108_count_nums_entail_wit_4_3` allows this state, including `digit_scan_state (Zabs (Znth i input_l 0)) w sum`.
+- But `count_nums_impl [1] = 1` because `sum_digits 1 = 1` from [`sum_digits`](//home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260609_17312620935_p108_count_nums/deps/p108_count_nums.v:22), while the postcondition requires `count_nums_prefix (i + 1) input_l num`, i.e. `0 = 1`.
+- The generated entailment is therefore unsound as stated in [`p108_count_nums_goal.v`](//home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260609_17312620935_p108_count_nums/p108_count_nums_goal.v:746).
+
+I stopped here and did not proceed to audit completion, because this is a contract/program mismatch blocker rather than a missing proof.

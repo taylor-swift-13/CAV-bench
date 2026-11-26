@@ -1,0 +1,19 @@
+Verification of `p034_unique` is complete and the QCP mirror is ready for runner acceptance.
+
+## Summary
+
+**Task:** Verify `p034_unique` (returns sorted unique elements of an int array) plus its helper `contains`.
+
+**What I did:**
+1. **Annotation (contracts preserved):** Added exactly two `Inv Assert` loop invariants — one for the `contains` linear-search loop (`list_not_contains x (sublist 0 i l)`) and one for the `p034_unique` dedup loop (`unique_first_loop input_l i seen` + `IntArray::seg`/`undef_seg` prefix building). No executable statement or function contract was changed.
+2. **Symexec:** Generated `goal.v`, `proof_auto.v`, `proof_manual.v`, `goal_check.v`.
+3. **Manual proofs (8 VCs, all genuinely discharged):**
+   - Helper lemmas about the read-only `seen_values` dedup spec: append/snoc unfolding, membership preservation, no-duplicates, plus `Znth_In`/`sublist_extend` bridges.
+   - `contains`: entry/step via `~In` over sublists; return-0 via `sublist_self`; return-1 via `Znth_In`.
+   - `p034_unique` step VCs: `seen_values_snoc` + `in_dec` case split against the `contains` result.
+   - `p034_unique` return VC: `problem_34_spec` proven from the sort's `sorted_int_list_by 1` (Sorted), `seen_values_NoDup`+`Permutation_NoDup` (NoDup), and `seen_values_In`+`Permutation_in` (membership set equality).
+4. **Final-check:** Dependency-ordered `coqc` passes for `deps → goal → proof_auto → proof_manual → goal_check`. `goal_check.v` instantiates `VC_Correct` with proof_auto + proof_manual, so every VC is signature-matched and discharged. No `Admitted`/`admit`/`Abort`/extra `Axiom`.
+
+**Key issues resolved:** a bullet fix in the membership lemma, and the discovery that plain `cancel.` won't close reordered same-atom entailments — switched to explicit per-atom `cancel` (including struct-field terms) for the three p034 VCs. Both documented in `logs/issues.md`; `logs/metrics.md` records the final state.
+
+Final Result: Success

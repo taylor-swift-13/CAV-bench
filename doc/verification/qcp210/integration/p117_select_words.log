@@ -1,0 +1,3 @@
+[verify-ground-truth] p117_select_words
+[verify-ground-truth] p117_select_words Success stage=verified
+{"fail": 0, "selected": 1, "success": 1}

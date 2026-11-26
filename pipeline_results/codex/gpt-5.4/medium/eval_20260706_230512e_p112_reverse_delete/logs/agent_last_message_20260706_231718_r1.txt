@@ -1,0 +1,8 @@
+评测已完成，结论是 `Spec verdict: Correct`、`Judge verdict: Pass`、`Final Result: Success`。
+
+结果文件已写到指定目录：
+- `../output/eval_20260706_230512e_p112_reverse_delete/logs/final_result.md`
+- `../output/eval_20260706_230512e_p112_reverse_delete/logs/metrics.md`
+- `../output/eval_20260706_230512e_p112_reverse_delete/logs/issues.md`
+
+判定依据是：`p112_reverse_delete` 的后置条件同时覆盖了分配失败和成功两条路径，而 companion `../mid/humaneval/p112_reverse_delete.v` 里可见的 `ReverseDeleteRowsSpec` 精确给出了“删去 `c` 中字符后的字符串”以及对应 `"True"` / `"False"` 回传行。按你给定的 stage boundary，我没有运行 `coqc`、`check_spec_wellformed` 或其他 contract-runner gate；`vm_compute` 也未使用。

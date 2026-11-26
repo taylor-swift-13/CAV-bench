@@ -1,0 +1,18 @@
+The case is complete. Here is the summary.
+
+## Result: Success
+
+**Case:** `p115_max_fill` — a 2-D 0/1 grid where each row's bucket trips = `ceil(rowSum/capacity)`; the fixed `Ensure` is the **nat**-level fold `problem_115_spec_z` (`required_trips_impl`), while the loop naturally maintains the **Z**-level deps helpers.
+
+**What I did:**
+- **Annotation** (contract & executable body preserved byte-for-byte): added outer/inner `Inv Assert`, a row-open `Assert`, and a post-inner `Assert`, mirroring the proven spatial template `2DIntPtrArray.c`/`two_d_int_ptr_array_proof_manual.v` for the memory shape and adding the functional invariants `out == trips_prefix_z(rows,i,cap)` and `sum == row_sum_prefix_z(row,j)`.
+- **symexec** succeeded, generating 9 manual VCs.
+- **proof_manual.v** — every witness proved with real proofs (`Qed`), no `Admitted`/`Axiom`, no forbidden lemmas:
+  - safety/spatial VCs (`safety_wit_6/8/9`, `entail_wit_2/5`) via the demo's proven tactics;
+  - the functional step VCs (`entail_wit_1/3/4/6_1/6_2`) via inline `firstn`/`fold_left` identities;
+  - `return_wit_1` via the **nat↔Z fold-homomorphism bridge** — an inline list induction reconciling `Z.to_nat(trips_prefix_z …)` with `required_trips_impl(nat_grid_of_z …)`, all helpers inlined as `assert … by (induction …)` since proof_manual forbids top-level lemmas. Validated first in a throwaway `.tmp/probe.v`.
+- Key traps solved: `unfold Znth` over-unfolding the array arg, `string_scope` capturing `=?`, and needing `entailer!` to extract the pure Prop from the SL return VC.
+
+**Final-check (dependency order, all EXIT 0):** symexec → `deps` → `goal` → `proof_auto` → `proof_manual` → `goal_check`. No `Admitted`/`Axiom`; forbidden-lemma scan clean. Logs (`issues.md`, `metrics.md`) written; temp files cleaned.
+
+Final Result: Success

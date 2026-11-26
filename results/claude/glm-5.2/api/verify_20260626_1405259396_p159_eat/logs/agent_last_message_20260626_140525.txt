@@ -1,0 +1,19 @@
+The case is complete. Summary:
+
+## Final Result: Success
+
+**Case:** `p159_eat` — hungry-rabbit function that allocates an `IntArray` of size 2 and fills `[total_eaten, remaining]` based on the `need` vs `remaining` comparison.
+
+**Work performed (all inside the active QCP mirror):**
+- Read the repo-level CAV verify skill, all six QCP official skills, and the relevant docs.
+- Confirmed the staged annotated C and `deps/p159_eat.v` spec were already predicate-first and correct (no annotation edits needed; no contract/program mismatch).
+- Ran symexec → generated goal/proof files. Five manual obligations were left as `Admitted` in `p159_eat_proof_manual.v`.
+- Discharged all five with real proofs:
+  - `safety_wit_6/10/12`: integer-overflow bounds from `problem_159_pre` via `lia`.
+  - `return_wit_1/2`: instantiated the existential `output_l`/`output_size`/`data`, proved the `problem_159_spec` disjunct matching the branch condition, and reconstructed `IntArray.full p 2 [...]` from the two element stores by `unfold IntArray.full, store_array, store_array_rec` + `entailer!` (cancelling the struct-field stores first).
+- Key fixes during iteration: `Intros_p` is unusable here because `pre_process` already lifts pre-condition pure facts into the context — used `match goal with H : problem_159_pre ...` instead; and `assumption` did not unify `>=`/`<=` notational forms, so `lia` is used for the spec inequality.
+- Final state: `proof_manual.v` has **0 `Admitted`, 5 `Qed`**.
+- Ran the authoritative `run_audit.sh` (source-integrity → symexec → deps → goal → proof_auto → proof_manual → goal_check): `[audit] SUCCESS`, exit 0. My proofs survived the audit's symexec re-run.
+- Wrote `logs/issues.md` and `logs/metrics.md`; cleaned up `.tmp/`, `.vo/.glob/.aux/.vok/.vos` build artifacts.
+
+The mirror is ready for runner acceptance.

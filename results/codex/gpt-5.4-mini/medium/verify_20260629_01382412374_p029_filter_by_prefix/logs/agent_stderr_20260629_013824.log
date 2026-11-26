@@ -1,0 +1,27 @@
+2026-06-28T18:01:07.040964Z ERROR codex_core::tools::router: error=apply_patch verification failed: Failed to find expected lines in /home/yangfp/CAV/DLC/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260629_01382412374_p029_filter_by_prefix/verify_20260629_01382412374_p029_filter_by_prefix.c:
+    */
+    for (int i=0;i<strings_size;i++) {
+        cur = strings[i];
+        /*@ Given row_ptr */
+        /*@ Assert
+            0 <= i && i < strings_size &&
+            prefix == prefix@pre &&
+            plen == string_length(prefix_l) &&
+            0 <= plen && plen < INT_MAX &&
+            cur == row_ptr &&
+            rows_well_formed_29(rows, strings_size) &&
+            valid_string(prefix_l) &&
+            string_length(prefix_l) < INT_MAX &&
+            problem_29_pre_z(rows) &&
+            store_string(cur, row_payload_z_29(Znth(i, rows, nil))) &&
+            store_string(prefix, prefix_l) &&
+            data_at(&(out -> data), data) *
+            data_at(&(out -> size), 0)
+        */
+        if (strncmp(cur, prefix, plen) == 0) {
+            /*@ Assert
+                exists output_ptrs0,
+2026-06-28T18:02:35.252385Z ERROR codex_core::tools::router: error=apply_patch verification failed: Failed to find expected lines in /home/yangfp/CAV/DLC/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260629_01382412374_p029_filter_by_prefix/verify_20260629_01382412374_p029_filter_by_prefix.c:
+          output_size == Zlength(output_rows) &&
+          output_size == Zlength(output_ptrs) &&
+          plen == string_length(prefix_l) &&

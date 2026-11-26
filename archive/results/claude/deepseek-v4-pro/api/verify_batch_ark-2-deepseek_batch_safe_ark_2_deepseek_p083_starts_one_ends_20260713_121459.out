@@ -1,0 +1,4 @@
+[ark-2-deepseek] START p083_starts_one_ends ts=20260713_12145927880
+[ark-2-deepseek] RUN_DONE p083_starts_one_ends rc=1 workspace=output/verify_20260713_12145927880_p083_starts_one_ends
+[ark-2-deepseek] COPIED p083_starts_one_ends -> /home/yangfp/CAV/2.0.4/CAV-bench/results/claude/deepseek-v4-pro/api/verify_20260713_12145927880_p083_starts_one_ends
+[ark-2-deepseek] DONE p083_starts_one_ends rc=1 workspace=output/verify_20260713_12145927880_p083_starts_one_ends

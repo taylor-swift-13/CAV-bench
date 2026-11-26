@@ -1,0 +1,33 @@
+2026-06-26T13:29:24.716423Z ERROR codex_core::tools::router: error=apply_patch verification failed: Failed to find expected lines in /home/yangfp/CAV/DLC/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260626_21223314630_p007_filter_by_substring/verify_20260626_21223314630_p007_filter_by_substring.c:
+    out->data = malloc_char_ptr_array(strings_size);
+    char **data = out->data;
+    int output_size = 0;
+    char *cur = 0;
+    char *hit = 0;
+    
+    for (int i=0;i<strings_size;i++) {
+        
+        cur = strings[i];
+        
+        hit = strstr(cur, substring);
+        if (hit != 0) {
+            
+            data[output_size] = cur;
+            output_size = output_size + 1;
+            
+        } else {
+            
+            
+            
+        }
+    }
+    out->size = output_size;
+    return out;
+}
+2026-06-26T13:40:58.135892Z ERROR codex_core::tools::router: error=Full-history forked agents inherit the parent agent type, model, and reasoning effort; omit agent_type, model, and reasoning_effort, or spawn without a full-history fork.
+2026-06-26T13:41:31.659061Z ERROR codex_core::tools::router: error=apply_patch verification failed: Failed to find expected lines in /home/yangfp/CAV/DLC/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260626_21223314630_p007_filter_by_substring/verify_20260626_21223314630_p007_filter_by_substring.c:
+                store_string(substring@pre, substring_l) *
+                PtrArray::seg(data, 0, output_size, output_ptrs) *
+                PtrArray::undef_seg(data, output_size, strings_size@pre)
+        */
+        hit = strstr(cur, substring) /*@ where str1 = row_payload_z_7(Znth(i, rows, nil)), str2 = substring_l */;

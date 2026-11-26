@@ -1,0 +1,33 @@
+# Verify Metrics
+
+- Stage: `verify`
+- Status: `Fail`
+- Attempts: `1`
+- Last agent exit code: `1`
+- Start time: `2026-07-14 10:03:31 +0800`
+- End time: `2026-07-14 10:55:05 +0800`
+- Wall-clock time (seconds): `3093.83`
+- Agent: `codex`
+- Model: `deepseek-v4-pro`
+- Reasoning effort: `api`
+- Input C: `/home/yangfp/CAV/main/CAV-bench/input/humaneval/p121_solutions.c`
+- Input V: `/home/yangfp/CAV/main/CAV-bench/input/humaneval/p121_solutions.v`
+- Annotated C snapshot: `/home/yangfp/CAV/main/CAV-bench/results/codex/deepseek-v4-pro/api/verify_20260714_10033130711_p121_solutions/annotated/verify_20260714_10033130711_p121_solutions.c`
+- Annotated C global cleanup: `deleted /home/yangfp/CAV/main/CAV-bench/annotated/verify_20260714_10033130711_p121_solutions.c`
+- Prompt file: `/home/yangfp/CAV/main/CAV-bench/results/codex/deepseek-v4-pro/api/verify_20260714_10033130711_p121_solutions/logs/agent_prompt_20260714_100331.txt`
+- Agent stdout: `/home/yangfp/CAV/main/CAV-bench/results/codex/deepseek-v4-pro/api/verify_20260714_10033130711_p121_solutions/logs/agent_stdout_20260714_100331.jsonl`
+- Agent stdout timeline: `/home/yangfp/CAV/main/CAV-bench/results/codex/deepseek-v4-pro/api/verify_20260714_10033130711_p121_solutions/logs/agent_stdout_20260714_100331.jsonl.timeline.tsv`
+- Agent stderr: `/home/yangfp/CAV/main/CAV-bench/results/codex/deepseek-v4-pro/api/verify_20260714_10033130711_p121_solutions/logs/agent_stderr_20260714_100331.log`
+- Agent last message: `/home/yangfp/CAV/main/CAV-bench/results/codex/deepseek-v4-pro/api/verify_20260714_10033130711_p121_solutions/logs/agent_last_message_20260714_100331.txt`
+- Approx prompt tokens: `1086`
+- Approx last-message tokens: `194349`
+- Token recovery: `locally reconstructed from complete Codex JSONL; calibrated against two same-model completed runs; not a provider ledger value`
+- Locally reconstructed input_tokens: `19676154`
+- Locally reconstructed cached_input_tokens: `19109675`
+- Locally reconstructed uncached_input_tokens: `566479`
+- Locally reconstructed output_tokens: `142761`
+- Locally reconstructed reasoning_output_tokens: `72703`
+- Locally reconstructed total_tokens: `19818915`
+- Token recovery confidence: `medium; expected error approximately 5-10%; this run has unusually large tool output`
+- Experience updates: none
+Final Result: Fail

@@ -1,0 +1,10 @@
+2026-07-06T11:32:43.561492Z ERROR rmcp::transport::worker: worker quit with fatal: Transport channel closed, when Client(HttpRequest(HttpRequest("http/request failed: error sending request for url (https://chatgpt.com/backend-api/ps/mcp)")))
+2026-07-06T11:32:43.833834Z ERROR codex_api::endpoint::responses_websocket: failed to connect to websocket: IO error: tls handshake eof, url: wss://chatgpt.com/backend-api/codex/responses
+2026-07-06T11:32:43.934992Z ERROR rmcp::transport::worker: worker quit with fatal: Transport channel closed, when Client(HttpRequest(HttpRequest("http/request failed: error sending request for url (https://chatgpt.com/backend-api/ps/mcp)")))
+2026-07-06T11:32:43.981797Z ERROR codex_api::endpoint::responses_websocket: failed to connect to websocket: IO error: tls handshake eof, url: wss://chatgpt.com/backend-api/codex/responses
+2026-07-06T11:32:44.313734Z ERROR codex_api::endpoint::responses_websocket: failed to connect to websocket: IO error: tls handshake eof, url: wss://chatgpt.com/backend-api/codex/responses
+2026-07-06T11:32:44.897916Z ERROR codex_api::endpoint::responses_websocket: failed to connect to websocket: IO error: tls handshake eof, url: wss://chatgpt.com/backend-api/codex/responses
+2026-07-06T11:32:45.050938Z ERROR rmcp::transport::worker: worker quit with fatal: Transport channel closed, when Client(HttpRequest(HttpRequest("http/request failed: error sending request for url (https://chatgpt.com/backend-api/ps/mcp)")))
+2026-07-06T11:32:45.905591Z ERROR codex_api::endpoint::responses_websocket: failed to connect to websocket: IO error: tls handshake eof, url: wss://chatgpt.com/backend-api/codex/responses
+2026-07-06T11:55:25.779523Z ERROR codex_core::tools::router: error=apply_patch verification failed: Failed to read file to update /home/yangfp/CAV/DLC/CAV-bench/output/contract_20260706_192122c_p012_longest/logs/issues.md: No such file or directory (os error 2)
+Failed to write last message file "/home/yangfp/CAV/DLC/CAV-bench/output/contract_20260706_192122c_p012_longest/logs/agent_last_message_20260706_193242.txt": No such file or directory (os error 2)

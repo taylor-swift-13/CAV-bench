@@ -1,0 +1,28 @@
+The case is complete. Summary of what was done for `verify_20260711_18105421925_p036_fizz_buzz`:
+
+## Result
+All verification checks pass. The `fizz_buzz` function (count digit-7 occurrences in integers `< n` divisible by 11 or 13) is fully verified.
+
+## Work performed (Verify phase — no Contract/program change)
+- The C annotations (function `Require`/`Ensure` + partial `Inv` loop invariants) were already correctly staged, so no annotation edits were needed.
+- Ran **symexec** → generated goal / proof_auto / proof_manual / goal_check.
+- Discharged all **13 manual VCs** in `proof_manual.v` (all `Qed`, no `Admitted`/`Axiom`):
+  - **safety_wit_10/23** — inner `count += 1` no-overflow, using the `i ≤ 46340` boundary (`i·(i+1) ≤ 46340·46341 = 2147441940 < INT_MAX`).
+  - **entail_wit_1** — outer init (`fizzbuzz_upto 0 = 0`).
+  - **entail_wit_2/4** — inner-loop init bound via `count_digit7_le_self`.
+  - **entail_wit_3_1/5_1** and **3_2/5_2** — inner digit-strip step via `count_digit7_step_hit`/`_miss`.
+  - **entail_wit_6_1/6_2/6_3** — outer back-edges via `fizzbuzz_upto_step_div11`/`_div13`/`_nondiv`.
+  - **return_wit_1** — `problem_36_spec_z n_pre count`.
+
+## Key technical points
+- QCP goals use `%` = `Z.rem` and `÷` = `Z.quot`, but the deps lemmas are stated in `Z.modulo`/`Z.div`. Bridged for nonnegative operands with `Z.rem_mod_nonneg` and `Z.quot_div_nonneg` (`assumption` matches the raw `%` hyps → robust to `PreH` index shifts).
+- All deps arithmetic lemmas were pre-supplied and read-only, so every fact was inlined per-witness.
+- No forbidden lemmas (23-name scan clean).
+
+## Verification
+- Clean dependency-ordered `coqc`: deps → goal → proof_auto → proof_manual → goal_check — **all green**.
+- symexec re-run leaves `proof_manual.v` byte-identical and the full chain recompiles.
+- Annotated C and contract preserved; `proof_auto.v` left as QCP-generated output.
+- Logs written to `logs/issues.md` and `logs/metrics.md`.
+
+Final Result: Success

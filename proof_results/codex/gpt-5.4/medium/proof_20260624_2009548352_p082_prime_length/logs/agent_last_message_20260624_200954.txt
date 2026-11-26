@@ -1,0 +1,7 @@
+Completed the proof stage in the active case workspace.
+
+I ran `symexec` exactly once, proved all six manual obligations in [p082_prime_length_proof_manual.v](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/proof_20260624_2009548352_p082_prime_length/p082_prime_length_proof_manual.v), and left the annotated C unchanged. The annotated C hash stayed `1f8219132265485697ed371586aa655d26d015e5004b67fb4a2683b5bd37697e`.
+
+The final-check sequence passed: `deps -> goal -> proof_auto -> proof_manual -> goal_check`. I also removed the temporary audit log and `.aux` files, and wrote the required case logs at [issues.md](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/proof_20260624_2009548352_p082_prime_length/logs/issues.md) and [metrics.md](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/proof_20260624_2009548352_p082_prime_length/logs/metrics.md).
+
+Final Result: Success

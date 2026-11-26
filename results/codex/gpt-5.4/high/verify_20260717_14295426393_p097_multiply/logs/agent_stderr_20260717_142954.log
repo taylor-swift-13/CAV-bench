@@ -1,0 +1,10 @@
+2026-07-17T06:30:00.088262Z ERROR codex_models_manager::manager: failed to refresh available models: timeout waiting for child process to exit
+2026-07-17T06:39:11.674157Z ERROR codex_models_manager::manager: failed to refresh available models: timeout waiting for child process to exit
+2026-07-17T06:44:32.088839Z ERROR codex_core::tools::router: error=apply_patch verification failed: Failed to find expected lines in /home/yangfp/CAV/2.0.4/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260717_14295426393_p097_multiply/p097_multiply_proof_manual.v:
+    replace (retval mod 10) with r1 by exact (eq_sym Hr1).
+    replace (retval_2 mod 10) with r2 by exact (eq_sym Hr2).
+Qed.
+2026-07-17T06:45:20.541070Z ERROR codex_models_manager::manager: failed to refresh available models: timeout waiting for child process to exit
+2026-07-17T06:48:25.543863Z ERROR codex_models_manager::manager: failed to refresh available models: timeout waiting for child process to exit
+2026-07-17T06:51:30.549156Z ERROR codex_models_manager::manager: failed to refresh available models: timeout waiting for child process to exit
+2026-07-17T06:54:35.553431Z ERROR codex_models_manager::manager: failed to refresh available models: timeout waiting for child process to exit

@@ -1,0 +1,45 @@
+{
+  "ok": false,
+  "workspace": "/home/yangfp/CAV/DLC/CAV-bench/pipeline_results/codex/gpt-5.4/medium/verify_20260706_230512v_p112_reverse_delete",
+  "case": "verify_20260706_230512v_p112_reverse_delete",
+  "inputs": {
+    "input_c": "/home/yangfp/CAV/DLC/CAV-bench/mid/humaneval/p112_reverse_delete.c",
+    "input_v": "/home/yangfp/CAV/DLC/CAV-bench/mid/humaneval/p112_reverse_delete.v",
+    "annotated_c": "/home/yangfp/CAV/DLC/CAV-bench/annotated/verify_20260706_230512v_p112_reverse_delete.c"
+  },
+  "summary": {
+    "findings": 2,
+    "errors": 2,
+    "warnings": 0,
+    "groups": {
+      "source_integrity": 2
+    },
+    "categories": {
+      "contract_weakening": 1,
+      "executable_c_changed": 1
+    },
+    "ok": false
+  },
+  "findings": [
+    {
+      "case": "verify_20260706_230512v_p112_reverse_delete",
+      "group": "source_integrity",
+      "category": "contract_weakening",
+      "severity": "error",
+      "file": "verified",
+      "line": 0,
+      "snippet": "Require 0 <= size && size < INT_MAX && emp Ensure store(&(__return->data), char **, data) * store(&(__return->size), int, size)",
+      "message": "Verified file's contract (With/Require/Ensure) differs from the original. Annotations may add Inv/Assert/which-implies but must not alter the contract. original_specs=7 verified_specs=8"
+    },
+    {
+      "case": "verify_20260706_230512v_p112_reverse_delete",
+      "group": "source_integrity",
+      "category": "executable_c_changed",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/DLC/CAV-bench/annotated/verify_20260706_230512v_p112_reverse_delete.c",
+      "line": 0,
+      "snippet": "",
+      "message": "Verified C changes executable code after removing comments/QCP annotations."
+    }
+  ]
+}

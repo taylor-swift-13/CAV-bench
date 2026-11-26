@@ -1,0 +1,5 @@
+2026-06-28T21:35:56.310379Z ERROR codex_core::tools::router: error=apply_patch verification failed: Failed to find expected lines in /home/yangfp/CAV/DLC/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260629_0523093022_p129_minPath/verify_20260629_0523093022_p129_minPath.c:
+        IntPtrArray2::full(grid, n@pre, rows) *
+        IntArray::undef_full(data, k@pre)
+2026-06-28T21:39:43.881538Z ERROR codex_core::tools::router: error=apply_patch verification failed: Failed to find expected lines in /home/yangfp/CAV/DLC/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260629_0523093022_p129_minPath/verify_20260629_0523093022_p129_minPath.c:
+        grid == grid@pre &&

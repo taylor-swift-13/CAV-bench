@@ -1,0 +1,74 @@
+{
+  "summary": {
+    "transcripts": 1,
+    "findings": 6,
+    "errors": 6,
+    "categories": [
+      "cav_parent_scan",
+      "cav_workspace_glob"
+    ],
+    "clean": false
+  },
+  "findings": [
+    {
+      "case": "verify_20260713_1335435880_p057_monotonic",
+      "transcript": "/home/yangfp/CAV/2.0.4/CAV-bench/output/verify_20260713_1335435880_p057_monotonic/logs/agent_stdout_20260713_133543.jsonl",
+      "line": 54,
+      "tool": "Shell",
+      "category": "cav_parent_scan",
+      "severity": "error",
+      "snippet": "command=cd /home/yangfp/CAV/2.0.4/CAV-bench/QualifiedCProgramming && find SeparationLogic/examples/CAV -maxdepth 3 -name 'verification_stdlib.h' 2>/dev/null | head -10 && head -20 SeparationLogic/examples/CAV/*/verification_stdlib.h 2>/dev/null | head -100 timeout=30",
+      "message": "Agent scanned the QCP CAV parent directory instead of the current workspace."
+    },
+    {
+      "case": "verify_20260713_1335435880_p057_monotonic",
+      "transcript": "/home/yangfp/CAV/2.0.4/CAV-bench/output/verify_20260713_1335435880_p057_monotonic/logs/agent_stdout_20260713_133543.jsonl",
+      "line": 56,
+      "tool": "Shell",
+      "category": "cav_parent_scan",
+      "severity": "error",
+      "snippet": "command=cd /home/yangfp/CAV/2.0.4/CAV-bench/QualifiedCProgramming && find QCP_examples/CAV -maxdepth 2 -name 'verification_stdlib.h' | head -10 && for f in QCP_examples/CAV/*/verification_stdlib.h; do echo \"--- $f\"; head -15 \"$f\"; done timeout=30",
+      "message": "Agent scanned the QCP CAV parent directory instead of the current workspace."
+    },
+    {
+      "case": "verify_20260713_1335435880_p057_monotonic",
+      "transcript": "/home/yangfp/CAV/2.0.4/CAV-bench/output/verify_20260713_1335435880_p057_monotonic/logs/agent_stdout_20260713_133543.jsonl",
+      "line": 116,
+      "tool": "Shell",
+      "category": "cav_parent_scan",
+      "severity": "error",
+      "snippet": "command=cd /home/yangfp/CAV/2.0.4/CAV-bench/QualifiedCProgramming && find QCP_examples/CAV -maxdepth 2 -name '*.c' -exec sh -c 'if ! grep -q \"Ensure\" \"$1\"; then echo \"=== $1 ===\"; head -25 \"$1\"; fi' _ {} \\; 2>/dev/null | head -200 timeout=30",
+      "message": "Agent scanned the QCP CAV parent directory instead of the current workspace."
+    },
+    {
+      "case": "verify_20260713_1335435880_p057_monotonic",
+      "transcript": "/home/yangfp/CAV/2.0.4/CAV-bench/output/verify_20260713_1335435880_p057_monotonic/logs/agent_stdout_20260713_133543.jsonl",
+      "line": 147,
+      "tool": "Shell",
+      "category": "cav_parent_scan",
+      "severity": "error",
+      "snippet": "command=cd /home/yangfp/CAV/2.0.4/CAV-bench/QualifiedCProgramming && find QCP_examples/CAV -maxdepth 2 -name '*.c' | while read f; do if grep -q 'float' \"$f\"; then echo \"=== $f ===\"; head -30 \"$f\"; fi; done 2>/dev/null | head -200 timeout=30",
+      "message": "Agent scanned the QCP CAV parent directory instead of the current workspace."
+    },
+    {
+      "case": "verify_20260713_1335435880_p057_monotonic",
+      "transcript": "/home/yangfp/CAV/2.0.4/CAV-bench/output/verify_20260713_1335435880_p057_monotonic/logs/agent_stdout_20260713_133543.jsonl",
+      "line": 149,
+      "tool": "Shell",
+      "category": "cav_workspace_glob",
+      "severity": "error",
+      "snippet": "command=cd /home/yangfp/CAV/2.0.4/CAV-bench/QualifiedCProgramming && find SeparationLogic/examples/CAV -maxdepth 2 -name '*_proof_manual.v' -size +0 2>/dev/null | head -10 && for f in SeparationLogic/examples/CAV/*/*_proof_manual.v; do if [ -s \"$f\" ]; then echo \"--- $f ---\"; head -30 \"$f\"; break; fi; done timeout=30",
+      "message": "Agent used a glob under QCP CAV workspaces outside the current workspace, which can read other runs."
+    },
+    {
+      "case": "verify_20260713_1335435880_p057_monotonic",
+      "transcript": "/home/yangfp/CAV/2.0.4/CAV-bench/output/verify_20260713_1335435880_p057_monotonic/logs/agent_stdout_20260713_133543.jsonl",
+      "line": 149,
+      "tool": "Shell",
+      "category": "cav_parent_scan",
+      "severity": "error",
+      "snippet": "command=cd /home/yangfp/CAV/2.0.4/CAV-bench/QualifiedCProgramming && find SeparationLogic/examples/CAV -maxdepth 2 -name '*_proof_manual.v' -size +0 2>/dev/null | head -10 && for f in SeparationLogic/examples/CAV/*/*_proof_manual.v; do if [ -s \"$f\" ]; then echo \"--- $f ---\"; head -30 \"$f\"; break; fi; done timeout=30",
+      "message": "Agent scanned the QCP CAV parent directory instead of the current workspace."
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+2026-07-09T09:06:12.635599Z ERROR codex_core::tools::router: error=Full-history forked agents inherit the parent agent type, model, and reasoning effort; omit agent_type, model, and reasoning_effort, or spawn without a full-history fork.
+2026-07-09T09:06:30.578185Z ERROR codex_core::tools::router: error=collab spawn failed: no thread with id: 019f461b-459f-7b00-9af8-1babc14e535a
+2026-07-09T09:33:16.679376Z ERROR codex_core::tools::router: error=write_stdin failed: Unknown process id 48778
+2026-07-09T09:49:53.260623Z ERROR codex_core::tools::router: error=write_stdin failed: Unknown process id 62566

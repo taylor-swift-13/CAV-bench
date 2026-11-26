@@ -1,0 +1,22 @@
+Everything is verified and complete. The mirror is ready for runner acceptance.
+
+## Summary
+
+**Case:** `p028_concatenate` — concatenate a vector of C strings into a single malloc'd string.
+
+**Work performed (all inside the active QCP mirror):**
+
+1. **Annotation filling** — The staged annotated C had only function-level `Require`/`Ensure` but no internal annotations, causing symexec to fail (`Cannot derive the precondition of function strlen`). Filled in the full predicate-first annotation set: two `Inv Assert` loop invariants (using `total_prefix_state_28` / `copy_prefix_state_28` from the deps spec), per-iteration `Assert` blocks that split `CharPtrArray2::full` into `missing_i * data_at * store_string` around each `strings[i]` read, `where` clauses binding `strlen`/`memcpy` payloads to `row_payload_z_28(Znth(i, rows, nil))`, and final `out[k]='\0'`/return assertions. **Original C program body unchanged** — only verification annotations added.
+
+2. **symexec** — Re-ran after removing the empty staged `proof_manual.v` that was blocking generation. Successfully produced `goal.v`, `proof_auto.v`, `proof_manual.v`, `goal_check.v`.
+
+3. **Manual proof** — Discharged all 11 manual witness theorems in `proof_manual.v` (entail_wit_1, 2, 4, 5, 7, 8, 10, 11, 13, 14, return_wit_1) with real proofs using separation-logic tactics and the deps lemmas. Found and fixed a forbidden-lemma hit (`derivable1_refl` in entail_wit_14) by replacing it with `entailer!`.
+
+4. **Final-check** — Full coqc sequence (deps → goal → proof_auto → proof_manual → goal_check) all compile with exit 0. `proof_manual.v`: 11 `Qed`, 0 `Admitted`, 0 `Axiom`, 0 `Abort`, 0 forbidden-lemma hits.
+
+**Artifacts written:**
+- Active QCP annotated C (annotations added, program preserved)
+- `p028_concatenate_proof_manual.v` (11 real proofs)
+- `logs/issues.md`, `logs/metrics.md`
+
+Final Result: Success

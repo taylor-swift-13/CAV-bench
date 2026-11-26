@@ -1,0 +1,5 @@
+The eval workflow is complete. I wrote the required artifacts to [logs/issues.md](/home/yangfp/CAV/C/CAV/pipeline_results/codex/gpt-5.4/medium/eval_20260610_034131e_p146_specialFilter/logs/issues.md), [logs/metrics.md](/home/yangfp/CAV/C/CAV/pipeline_results/codex/gpt-5.4/medium/eval_20260610_034131e_p146_specialFilter/logs/metrics.md), and [logs/final_result.md](/home/yangfp/CAV/C/CAV/pipeline_results/codex/gpt-5.4/medium/eval_20260610_034131e_p146_specialFilter/logs/final_result.md).
+
+Result: `Spec verdict: Buggy`, `Judge verdict: Fail`, `Final Result: Fail`.
+
+The decisive issue is an over-strong precondition at [p146_specialFilter.c](/home/yangfp/CAV/C/CAV/mid/humaneval/p146_specialFilter.c:26): `special_filter_int_range(lv)` adds a semantic input restriction that the prompt does not require and the C code does not need for safety. I also recorded that the companion spec at [p146_specialFilter.v](/home/yangfp/CAV/C/CAV/mid/humaneval/p146_specialFilter.v:9) is written as an algorithm mirror per the checklist, although its semantics do match the implementation.

@@ -1,0 +1,5 @@
+`symexec` ran once and succeeded on `2026-06-25` for `QCP_examples/CAV/proof_20260625_08440126229_p116_sort_array/proof_20260625_08440126229_p116_sort_array.c`.
+
+I started replacing `Admitted` in [p116_sort_array_proof_manual.v](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/proof_20260625_08440126229_p116_sort_array/p116_sort_array_proof_manual.v), but the proof stage is not complete yet. Current compilation is still failing inside `proof_of_p116_sort_array_entail_wit_2`, and I have not reached a clean `proof_manual.v` compile or the final `goal_check.v` compile. I therefore did not run the final-check sequence to completion, and I did not write `Final Result: Success` or `Final Result: Fail` to the case logs.
+
+The current failure is a proof-script issue, not a confirmed `contract_program_mismatch_blocker`.

@@ -1,0 +1,10 @@
+Final Result: Fail
+
+Symexec was run exactly once and succeeded, but Coq compilation is blocked before manual proofs can be checked. The generated files require `coins_24`, while the active deps directory only contains `p024_largest_divisor.v`; Coq cannot bind `Require Import coins_24`.
+
+I did not edit the C, contracts, annotations, deps, generated files, or `proof_manual.v`. I wrote the blocker to:
+
+- [issues.md](/home/yangfp/CAV/DLC/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/proof_20260706_02093528773_p024_largest_divisor/logs/issues.md)
+- [metrics.md](/home/yangfp/CAV/DLC/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/proof_20260706_02093528773_p024_largest_divisor/logs/metrics.md)
+
+Cleanup of Coq byproducts was attempted but the deletion command was blocked by policy, so I left them untouched.

@@ -1,0 +1,13 @@
+Implemented the active case annotations and manual proofs.
+
+Current state:
+- Added loop invariants and `string_bridge` import in the active annotated C.
+- Regenerated QCP artifacts with symexec.
+- Proved all 14 manual witnesses in `p018_how_many_times_proof_manual.v`.
+- Wrote [issues.md](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260624_10540323212_p018_how_many_times/logs/issues.md) and [metrics.md](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260624_10540323212_p018_how_many_times/logs/metrics.md).
+
+I did not write `Final Result: Success` because the latest exact QCP compile sequence is currently blocked by an unrelated stale artifact outside this case:
+
+`SeparationLogic/examples/CAV/proof_20260624_11524429944_p065_circular_shift/deps/string_bridge.vo`
+
+Coq sees that and the active case’s `deps/string_bridge.vo` as duplicate bare `string_bridge` libraries. The active case itself compiled through `goal_check.v` under scoped validation, but the exact command cannot pass until that unrelated `.vo` collision is cleared.

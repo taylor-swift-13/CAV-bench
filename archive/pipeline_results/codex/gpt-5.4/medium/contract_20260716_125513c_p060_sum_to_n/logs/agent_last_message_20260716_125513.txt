@@ -1,0 +1,7 @@
+Created the contract in [p060_sum_to_n.c](/home/yangfp/CAV/2.0.4/CAV-bench/mid/humaneval/p060_sum_to_n.c:1). It uses a direct mathematical postcondition `__return == n * (n + 1) / 2` and the precondition `0 <= n && n <= 46340` to rule out all signed-overflow UB in `n + 1` and `n * (n + 1)`.
+
+Updated the run logs in [issues.md](/home/yangfp/CAV/2.0.4/CAV-bench/pipeline_results/codex/gpt-5.4/medium/contract_20260716_125513c_p060_sum_to_n/logs/issues.md:1) and [metrics.md](/home/yangfp/CAV/2.0.4/CAV-bench/pipeline_results/codex/gpt-5.4/medium/contract_20260716_125513c_p060_sum_to_n/logs/metrics.md:1). No companion `.v` file was needed.
+
+I also need to be explicit about two constraints from this workspace:
+- The exact `annotation-filling` doc filenames you listed do not exist here; I used the closest files under `.agents/skills/annotation-filling/docs/` after confirming the requested paths were absent.
+- The official gate could not be run because `check_spec_wellformed` is not installed in this environment, so the result is logged as partial rather than fully gated.

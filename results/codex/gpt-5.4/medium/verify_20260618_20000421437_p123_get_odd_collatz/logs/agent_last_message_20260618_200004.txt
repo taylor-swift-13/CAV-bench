@@ -1,0 +1,10 @@
+I updated the annotation in [verify_20260618_20000421437_p123_get_odd_collatz.c](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260618_20000421437_p123_get_odd_collatz/verify_20260618_20000421437_p123_get_odd_collatz.c) so `symexec` now reaches file end and regenerates the case artifacts. I also started [p123_get_odd_collatz_proof_manual.v](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260618_20000421437_p123_get_odd_collatz/p123_get_odd_collatz_proof_manual.v) and identified the real missing obligations from `goal_check`: `entail_wit_1`, `entail_wit_2_1`, `entail_wit_2_2`, `return_wit_1`, and `partial_solve_wit_5_pure`.
+
+The case is not complete yet. Current status is:
+- `symexec`: passes
+- `deps`, `goal`, `proof_auto`, `proof_manual`: `proof_manual` still fails to compile
+- `goal_check`: fails because manual witness proofs are still incomplete
+
+The immediate blocker is in the manual proof script: the generated goals use C-style `÷` / `%` notation, while the spec-side facts come from Coq `/` / `mod`, so the entail proofs need explicit rem/mod and quot/div bridging before the arithmetic closes. I have not resolved that bridge cleanly yet, and `return_wit_1` still needs a real semantic proof from `odd_collatz_prefix` to `problem_123_spec`.
+
+I did not write `issues.md` / `metrics.md` or mark success/fail, because the runner acceptance conditions are not met.

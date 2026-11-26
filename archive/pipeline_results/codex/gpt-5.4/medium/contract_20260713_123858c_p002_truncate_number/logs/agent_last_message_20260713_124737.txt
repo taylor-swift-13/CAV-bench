@@ -1,0 +1,12 @@
+Updated `../mid/humaneval/p002_truncate_number.c` to remove the direct float equality from `Ensure` and use QCP’s polymorphic `should_be_equal` instead:
+
+```c
+Ensure
+  should_be_equal(floorf(number) + __return, number) &&
+  0.0f <= __return &&
+  __return < 1.0f && emp
+```
+
+I also updated `../output/contract_20260713_123858c_p002_truncate_number/logs/issues.md` and `../output/contract_20260713_123858c_p002_truncate_number/logs/metrics.md` with the retry details and current status. `gcc -fsyntax-only -IQCP_examples/QCP_demos_LLM ../mid/humaneval/p002_truncate_number.c` passes.
+
+What I could not complete here is the required QCP wellformed recheck: the mandated `.agents/skills/...` docs are missing from this checkout, and `check_spec_wellformed` is not available in the current environment/opam switch. So this is a best-effort syntax-oriented retry, not a confirmed QCP wellformed success.

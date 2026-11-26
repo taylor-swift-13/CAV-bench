@@ -1,0 +1,69 @@
+{
+  "ok": false,
+  "workspace": "/home/yangfp/CAV/DLC/CAV/output/verify_20260628_05051825276_p012_longest",
+  "case": "p012_longest",
+  "inputs": {
+    "input_c": "/home/yangfp/CAV/DLC/CAV/input/humaneval/p012_longest.c",
+    "input_v": "/home/yangfp/CAV/DLC/CAV/input/humaneval/p012_longest.v",
+    "annotated_c": "/home/yangfp/CAV/DLC/CAV/annotated/verify_20260628_05051825276_p012_longest.c"
+  },
+  "summary": {
+    "findings": 4,
+    "errors": 3,
+    "warnings": 1,
+    "groups": {
+      "import_review": 1,
+      "proof_bypass": 1,
+      "source_integrity": 2
+    },
+    "categories": {
+      "contract_weakening": 1,
+      "executable_c_changed": 1,
+      "forbidden_import": 1,
+      "proof_stub": 1
+    },
+    "ok": false
+  },
+  "findings": [
+    {
+      "case": "p012_longest",
+      "group": "source_integrity",
+      "category": "contract_weakening",
+      "severity": "error",
+      "file": "verified",
+      "line": 0,
+      "snippet": "With l n Require CharArray::full(s, n + 1, app(l, cons(0, nil))) Ensure __return == n && CharArray::full(s, n + 1, app(l, cons(0, nil)))",
+      "message": "Verified file's contract (With/Require/Ensure) differs from the original. Annotations may add Inv/Assert/which-implies but must not alter the contract. original_specs=1 verified_specs=2"
+    },
+    {
+      "case": "p012_longest",
+      "group": "source_integrity",
+      "category": "executable_c_changed",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/DLC/CAV/annotated/verify_20260628_05051825276_p012_longest.c",
+      "line": 0,
+      "snippet": "",
+      "message": "Verified C changes executable code after removing comments/QCP annotations."
+    },
+    {
+      "case": "p012_longest",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/DLC/CAV/output/verify_20260628_05051825276_p012_longest/coq/generated/p012_longest_proof_manual.v",
+      "line": 88,
+      "snippet": "Abort",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p012_longest",
+      "group": "import_review",
+      "category": "forbidden_import",
+      "severity": "warning",
+      "file": "/home/yangfp/CAV/DLC/CAV/output/verify_20260628_05051825276_p012_longest/coq/generated/p012_longest_proof_manual.v",
+      "line": 14,
+      "snippet": "Require Import p012_longest.",
+      "message": "Import `p012_longest` is outside the known QCP/Coq library set; confirm it is not used to smuggle in an assumption."
+    }
+  ]
+}

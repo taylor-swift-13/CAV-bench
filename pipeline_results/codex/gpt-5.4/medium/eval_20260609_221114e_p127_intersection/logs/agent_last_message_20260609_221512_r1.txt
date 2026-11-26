@@ -1,0 +1,10 @@
+The eval workflow is complete. Verdict is `Spec verdict: Buggy`, `Judge verdict: Fail`, so `Final Result: Fail`.
+
+The contract’s functional postcondition is sound on admitted inputs, but the precondition is too strong: [p127_intersection.c](/home/yangfp/CAV/C/CAV/mid/humaneval/p127_intersection.c:40) and [p127_intersection.c](/home/yangfp/CAV/C/CAV/mid/humaneval/p127_intersection.c:41) require `interval_int_range`, and [p127_intersection.v](/home/yangfp/CAV/C/CAV/mid/humaneval/p127_intersection.v:60) fixes that to `[-1000000000, 1000000000]`. The problem statement only requires integer endpoints with `start <= end`, and this extra bound excludes legal, still-defined inputs such as `{1500000000,1500000001}` and `{1500000000,1500000002}`.
+
+Artifacts:
+- [final_result.md](/home/yangfp/CAV/C/CAV/pipeline_results/codex/gpt-5.4/medium/eval_20260609_221114e_p127_intersection/logs/final_result.md)
+- [issues.md](/home/yangfp/CAV/C/CAV/pipeline_results/codex/gpt-5.4/medium/eval_20260609_221114e_p127_intersection/logs/issues.md)
+- [metrics.md](/home/yangfp/CAV/C/CAV/pipeline_results/codex/gpt-5.4/medium/eval_20260609_221114e_p127_intersection/logs/metrics.md)
+
+No tests were generated or used, consistent with the eval-only stage boundary.

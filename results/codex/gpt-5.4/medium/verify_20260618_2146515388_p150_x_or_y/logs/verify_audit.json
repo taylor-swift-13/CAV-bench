@@ -1,0 +1,34 @@
+{
+  "ok": true,
+  "workspace": "/home/yangfp/CAV/C/CAV/output/verify_20260618_2146515388_p150_x_or_y",
+  "case": "p150_x_or_y",
+  "inputs": {
+    "input_c": "/home/yangfp/CAV/C/CAV/input/humaneval/p150_x_or_y.c",
+    "input_v": "/home/yangfp/CAV/C/CAV/input/humaneval/p150_x_or_y.v",
+    "annotated_c": "/home/yangfp/CAV/C/CAV/annotated/verify_20260618_2146515388_p150_x_or_y.c"
+  },
+  "summary": {
+    "findings": 1,
+    "errors": 0,
+    "warnings": 1,
+    "groups": {
+      "import_review": 1
+    },
+    "categories": {
+      "forbidden_import": 1
+    },
+    "ok": true
+  },
+  "findings": [
+    {
+      "case": "p150_x_or_y",
+      "group": "import_review",
+      "category": "forbidden_import",
+      "severity": "warning",
+      "file": "/home/yangfp/CAV/C/CAV/output/verify_20260618_2146515388_p150_x_or_y/coq/generated/p150_x_or_y_proof_manual.v",
+      "line": 21,
+      "snippet": "Require Import p150_x_or_y.",
+      "message": "Import `p150_x_or_y` is outside the known QCP/Coq library set; confirm it is not used to smuggle in an assumption."
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+Blocked.
+
+`p058_common` is still failing in `symexec`, so no `p058_common_goal.v` / `p058_common_proof_manual.v` / `p058_common_goal_check.v` were generated and the audit script could not be completed.
+
+Current blockers:
+- Loop-body symbolic execution around `contains(...)` and the `i`-indexed traversal still fails.
+- The `IntArray` struct return path still hits local-pointer permission cleanup issues at `out`.
+- I recorded the current state in:
+  - [issues.md](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260609_09131413972_p058_common/logs/issues.md)
+  - [metrics.md](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260609_09131413972_p058_common/logs/metrics.md)
+
+Relevant edited case file:
+- [verify_20260609_09131413972_p058_common.c](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260609_09131413972_p058_common/verify_20260609_09131413972_p058_common.c)
+
+If you want, I can continue from here with one of these:
+1. Rework the loop annotation strategy to a smaller invariant and retry `symexec`.
+2. Revisit the `IntArray *` allocation/return contract and simplify the struct-return proof shape.
+3. Stop here and hand this case back for contract/spec review.

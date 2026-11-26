@@ -1,0 +1,14 @@
+[codex-54-mini-medium-extra] START p126_is_sorted ts=20260609_21030837
+[verify] workspace=/home/yangfp/CAV/C/CAV/output/verify_20260609_21030837_p126_is_sorted
+[verify] input_c=/home/yangfp/CAV/C/CAV/input/humaneval/p126_is_sorted.c
+[verify] function_name=p126_is_sorted
+[verify] input_v=/home/yangfp/CAV/C/CAV/input/humaneval/p126_is_sorted.v
+[verify] annotated_c=/home/yangfp/CAV/C/CAV/annotated/verify_20260609_21030837_p126_is_sorted.c
+[verify] qcp_agent_c=/home/yangfp/CAV/C/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260609_21030837_p126_is_sorted/verify_20260609_21030837_p126_is_sorted.c
+[verify] agent=codex
+[verify] model=gpt-5.4-mini
+[verify] reasoning_effort=medium
+[verify] reasoning_effort_supported=False
+[verify] claude_effort_supported=False
+[verify] agent_exec_start attempt=1 round_timeout_seconds=5399 total_budget_seconds=5400
+[verify] codex_reasoning_effort_mode=config value=medium

@@ -1,0 +1,17 @@
+Implemented and verified the case in the active QCP mirror.
+
+Changed:
+- Added verified annotations in `verify_20260619_20322019673_p044_change_base.c`
+- Generated refreshed Coq targets via symexec
+- Replaced all 12 `Admitted` manual witnesses in `p044_change_base_proof_manual.v` with real proofs
+- Wrote `logs/issues.md` and `logs/metrics.md`
+
+Verified:
+- Final symexec succeeded
+- `coqc` passed in dependency order for both deps, `goal`, `proof_auto`, `proof_manual`, and `goal_check`
+- Manual proof audit found no `Admitted`, no extra `Axiom`, and only witness lemmas
+- `.aux` and case Coq `.tmp` scratch files were cleaned
+
+One runtime-owned `logs/.tmp` bind-mount area remained busy and could not be deleted from inside the sandbox; all agent-created case scratch under the active Coq/C workspaces was removed.
+
+Final Result: Success

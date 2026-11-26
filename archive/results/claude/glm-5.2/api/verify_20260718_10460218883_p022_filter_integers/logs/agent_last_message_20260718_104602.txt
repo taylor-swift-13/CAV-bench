@@ -1,0 +1,20 @@
+The case is complete. All completion requirements are satisfied and verified:
+
+## Summary
+
+**Case:** `p022_filter_integers` — verify a C function that filters a heterogeneous Python-value sequence (tag + integer payload encoding), keeping integer elements in order.
+
+**Work performed (all inside the active case workspace):**
+1. **Annotation** — The staged C had `Require`/`Ensure` but no loop invariant. Added one `Inv Assert` before the filter loop (verification annotation only; original C implementation and function contract preserved unchanged). Modeled on `array_cases.c`'s progressive `seg`/`undef_seg` buffer-build pattern: progress bounds, length facts, `problem_22_prefix_c(tags, values, i, output)` math state, and the `seg`/`undef_seg`/`full`/struct resources.
+2. **symexec** — succeeded first try; generated the 4 target `.v` files.
+3. **Manual proof (`proof_manual.v`)** — discharged all 9 manual obligations with real `Qed` proofs (15 `Qed` total including 6 `_local` helper lemmas, **0** `Admitted`/`Abort`/`Axiom`). Key proof work: filter-preservation lemmas (`firstn_ext_local`, `filter_integer_payloads_app_local`, `problem_22_prefix_step_int/skip_local`, `problem_22_prefix_to_spec_local`) tying `problem_22_prefix_c`/`problem_22_spec_c` to the loop.
+
+**Notable issues resolved** (documented in `logs/issues.md`): a new `split_goal`/disjunction VC encoding with no demo precedent (used `unfold <name>; intros` for split_goals, `Right.` — capital QCP tactic — for the `return_wit_1` `||` to stay in entailment form), `Z_scope` shadowing nat `<` (used `%nat` + `Z2Nat`/`Nat2Z` conversions), `simpl` over-unfolding `firstn` (used `change`), and the `seg_empty` `0=0` side-condition.
+
+**Final-check** (dependency-ordered, sequential, clean rebuild from scratch): `deps → goal → proof_auto → proof_manual → goal_check` — all `coqc` exit 0. `goal_check.v` compiles.
+
+`proof_auto.v` left untouched per the task boundary (its `Admitted` safety/partial-solve witnesses are normal QCP auto output, not manual obligations).
+
+`logs/issues.md` and `logs/metrics.md` written; `metrics.md` ends with the bare:
+
+Final Result: Success

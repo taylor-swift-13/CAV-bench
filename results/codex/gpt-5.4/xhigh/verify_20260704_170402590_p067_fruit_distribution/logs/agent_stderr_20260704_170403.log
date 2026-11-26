@@ -1,0 +1,3 @@
+2026-07-04T09:08:33.080015Z ERROR codex_core::tools::router: error=Full-history forked agents inherit the parent agent type, model, and reasoning effort; omit agent_type, model, and reasoning_effort, or spawn without a full-history fork.
+2026-07-04T09:08:51.739971Z ERROR codex_core::tools::router: error=collab spawn failed: no thread with id: 019f2c5e-f12a-7400-a66d-0780cfca5769
+2026-07-04T09:17:21.987540Z ERROR codex_core::tools::router: error=write_stdin failed: stdin is closed for this session; rerun exec_command with tty=true to keep stdin open

@@ -1,0 +1,7 @@
+判定已完成，结果写入了指定目录下的三份文件：
+
+- `../output/eval_20260611_150552e_p026_remove_duplicates/logs/issues.md`
+- `../output/eval_20260611_150552e_p026_remove_duplicates/logs/metrics.md`
+- `../output/eval_20260611_150552e_p026_remove_duplicates/logs/final_result.md`
+
+最终结论是 `Spec verdict: Correct`，`Judge verdict: Pass`，因此 `Final Result: Success`。核心依据是：`problem_26_spec` 在 companion [../mid/humaneval/p026_remove_duplicates.v] 里有显式定义，语义上等价于“保留输入中恰好出现一次的元素，并保持原顺序”，且这个模型基于出现次数与过滤，不是对 C 实现 `has1`/`has2` 流程的算法镜像。

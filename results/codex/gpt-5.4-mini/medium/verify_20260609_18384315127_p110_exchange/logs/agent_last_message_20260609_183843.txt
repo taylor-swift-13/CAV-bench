@@ -1,0 +1,11 @@
+Audit is still blocked, not successful.
+
+What I fixed:
+- Restored the annotated C executable shape to match the expected normalized source exactly in [`verify_20260609_18384315127_p110_exchange.c`](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260609_18384315127_p110_exchange/verify_20260609_18384315127_p110_exchange.c).
+- Updated [`p110_exchange_proof_manual.v`](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260609_18384315127_p110_exchange/p110_exchange_proof_manual.v) to the same manual witness script shape as the sibling p110_exchange case.
+
+Current blocker:
+- The required audit script fails at the Coq compile stage because `p110_exchange` is ambiguous in the repository-wide `examples` loadpath: the current case and the sibling case `verify_20260609_19000717553_p110_exchange` both provide a `deps/p110_exchange.vo`.
+- The workspace here also does not contain the staged `deps/` directory at the expected path, so I had to test with a temporary symlink and then clean it back out.
+
+If you want me to keep pushing this to completion, the next step is to resolve the loadpath collision so the audit script can compile the current case without seeing the sibling `p110_exchange.vo`.

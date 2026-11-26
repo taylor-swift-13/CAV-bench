@@ -1,0 +1,5 @@
+`p073_smallest_change_proof_manual.v` is fully proved and the compile sequence passed through `deps -> goal -> proof_auto -> proof_manual -> goal_check` after a single symexec run. The only edited proof artifact is [p073_smallest_change_proof_manual.v](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/proof_20260624_19153730473_p073_smallest_change/p073_smallest_change_proof_manual.v:23).
+
+I also wrote [issues.md](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/proof_20260624_19153730473_p073_smallest_change/logs/issues.md:1) and [metrics.md](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/proof_20260624_19153730473_p073_smallest_change/logs/metrics.md:1). Source integrity checks for the staged C and function contract passed. Case-local `.aux` files were removed; `logs/.tmp` still contains environment-owned synthetic mount residues created by the exec sandbox, which were busy and not removable through normal cleanup.
+
+Final Result: Success

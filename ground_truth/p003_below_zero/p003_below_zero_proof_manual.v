@@ -23,6 +23,9 @@ From SimpleC.SL Require Import IntLib.
 Import naive_C_Rules.
 Local Open Scope sac.
 
+Require Import gt_qcp210_compat.
+Ltac pre_process ::= gt_pre_process.
+
 Lemma sum_sublist_snoc : forall l i,
   0 <= i < Zlength l ->
   sum (sublist 0 i l) + Znth i l 0 = sum (sublist 0 (i + 1) l).
@@ -77,7 +80,7 @@ Qed.
 Lemma proof_of_p003_below_zero_return_wit_1 : p003_below_zero_return_wit_1.
 Proof.
   pre_process.
-  rewrite <- derivable1_orp_intros1.
+  try rewrite <- derivable1_orp_intros1.
   entailer!.
   intros k Hk.
   match goal with
@@ -91,7 +94,7 @@ Proof.
   pre_process.
   prop_apply IntArray.full_length.
   Intros.
-  rewrite <- derivable1_orp_intros2.
+  try rewrite <- derivable1_orp_intros2.
   entailer!.
   Exists i.
   entailer!.

@@ -1,0 +1,39 @@
+2026-07-18T02:57:12.458235Z ERROR codex_core::tools::router: error=apply_patch verification failed: Failed to find expected lines in /home/yangfp/CAV/2.0.4/CAV-bench/mid/humaneval/p000_has_close_elements.c:
+#include "verification_stdlib.h"
+#include "verification_list.h"
+#include "float_array_def.h"
+
+int p000_has_close_elements(float *numbers, int numbers_size, float threshold)
+/*@ With l
+    Require
+      0 <= numbers_size &&
+      Zlength(l) == numbers_size &&
+      FloatArray::full(numbers, numbers_size, l) &&
+      fp32_isFinite(threshold) &&
+      fp32_GE(threshold, fp32(0.0)) &&
+      (forall (i : Z), (0 <= i && i < numbers_size) =>
+        fp32_isFinite(l[i])) &&
+      (forall (i : Z) (j : Z),
+        (0 <= i && i < numbers_size &&
+         0 <= j && j < numbers_size) =>
+        fp32_isFinite(fp32_sub(l[i], l[j])))
+    Ensure
+      FloatArray::full(numbers, numbers_size, l) &&
+      0 <= __return && __return <= 1 &&
+      (((__return == 1) &&
+        (exists (i : Z) (j : Z),
+          0 <= i && i < j && j < numbers_size &&
+          (((fp32_GE(l[i], l[j])) &&
+            (fp32_LT(fp32_sub(l[i], l[j]), threshold))) ||
+           ((fp32_GE(l[j], l[i])) &&
+            (fp32_LT(fp32_sub(l[j], l[i]), threshold)))))) ||
+       ((__return == 0) &&
+        (forall (i : Z) (j : Z),
+          (0 <= i && i < j && j < numbers_size) =>
+          (((fp32_GE(l[i], l[j])) &&
+            (fp32_GE(fp32_sub(l[i], l[j]), threshold))) ||
+           ((fp32_GE(l[j], l[i])) &&
+            (fp32_GE(fp32_sub(l[j], l[i]), threshold))))))) &&
+      emp
+  */
+{

@@ -1,0 +1,15 @@
+Blocked before VC generation.
+
+What I changed:
+- Added and iterated annotations in [verify_20260609_03134629309_p033_sort_third.c](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260609_03134629309_p033_sort_third/verify_20260609_03134629309_p033_sort_third.c).
+- Recorded the current failure state in [issues.md](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260609_03134629309_p033_sort_third/logs/issues.md) and [metrics.md](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260609_03134629309_p033_sort_third/logs/metrics.md).
+
+Current blocker:
+- `symexec` still fails at the first loop / `sort_int_array` handoff.
+- The remaining issue is the base-case ownership / `IntArray::undef_seg` bridge for the third buffer and its loop invariant entry. I was not able to get a stable annotation shape that both:
+  - proves the loop body reads safely, and
+  - discharges the sort precondition at loop exit.
+
+State:
+- `p033_sort_third_goal.v`, `p033_sort_third_proof_auto.v`, `p033_sort_third_proof_manual.v`, and `p033_sort_third_goal_check.v` are still zero-length placeholders.
+- I did not reach audit success, so there is no final proof or final check.

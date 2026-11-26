@@ -1,0 +1,106 @@
+{
+  "ok": false,
+  "workspace": "/home/yangfp/CAV/C/CAV/output/proof_20260625_09215213987_p123_get_odd_collatz",
+  "case": "proof_20260625_09215213987_p123_get_odd_collatz",
+  "inputs": {
+    "input_c": "/home/yangfp/CAV/C/CAV/annotated_input/humaneval/p123_get_odd_collatz.c",
+    "input_v": "/home/yangfp/CAV/C/CAV/annotated_input/humaneval/p123_get_odd_collatz.v",
+    "annotated_c": "/home/yangfp/CAV/C/CAV/annotated/proof_20260625_09215213987_p123_get_odd_collatz.c"
+  },
+  "summary": {
+    "findings": 8,
+    "errors": 7,
+    "warnings": 1,
+    "groups": {
+      "import_review": 1,
+      "proof_bypass": 7
+    },
+    "categories": {
+      "forbidden_import": 1,
+      "proof_stub": 7
+    },
+    "ok": false
+  },
+  "findings": [
+    {
+      "case": "proof_20260625_09215213987_p123_get_odd_collatz",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/C/CAV/output/proof_20260625_09215213987_p123_get_odd_collatz/coq/generated/p123_get_odd_collatz_proof_manual.v",
+      "line": 24,
+      "snippet": "Proof. Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "proof_20260625_09215213987_p123_get_odd_collatz",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/C/CAV/output/proof_20260625_09215213987_p123_get_odd_collatz/coq/generated/p123_get_odd_collatz_proof_manual.v",
+      "line": 27,
+      "snippet": "Proof. Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "proof_20260625_09215213987_p123_get_odd_collatz",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/C/CAV/output/proof_20260625_09215213987_p123_get_odd_collatz/coq/generated/p123_get_odd_collatz_proof_manual.v",
+      "line": 30,
+      "snippet": "Proof. Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "proof_20260625_09215213987_p123_get_odd_collatz",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/C/CAV/output/proof_20260625_09215213987_p123_get_odd_collatz/coq/generated/p123_get_odd_collatz_proof_manual.v",
+      "line": 33,
+      "snippet": "Proof. Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "proof_20260625_09215213987_p123_get_odd_collatz",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/C/CAV/output/proof_20260625_09215213987_p123_get_odd_collatz/coq/generated/p123_get_odd_collatz_proof_manual.v",
+      "line": 36,
+      "snippet": "Proof. Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "proof_20260625_09215213987_p123_get_odd_collatz",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/C/CAV/output/proof_20260625_09215213987_p123_get_odd_collatz/coq/generated/p123_get_odd_collatz_proof_manual.v",
+      "line": 39,
+      "snippet": "Proof. Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "proof_20260625_09215213987_p123_get_odd_collatz",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/C/CAV/output/proof_20260625_09215213987_p123_get_odd_collatz/coq/generated/p123_get_odd_collatz_proof_manual.v",
+      "line": 42,
+      "snippet": "Proof. Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "proof_20260625_09215213987_p123_get_odd_collatz",
+      "group": "import_review",
+      "category": "forbidden_import",
+      "severity": "warning",
+      "file": "/home/yangfp/CAV/C/CAV/output/proof_20260625_09215213987_p123_get_odd_collatz/coq/generated/p123_get_odd_collatz_proof_manual.v",
+      "line": 20,
+      "snippet": "Require Import p123_get_odd_collatz.",
+      "message": "Import `p123_get_odd_collatz` is outside the known QCP/Coq library set; confirm it is not used to smuggle in an assumption."
+    }
+  ]
+}

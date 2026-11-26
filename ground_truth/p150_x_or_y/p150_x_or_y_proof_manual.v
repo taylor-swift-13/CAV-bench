@@ -29,6 +29,9 @@ Local Open Scope list_scope.
 
 (* Proof helpers moved from p150_x_or_y.v so public contract files expose definitions only. *)
 
+Require Import gt_qcp210_compat.
+Ltac pre_process ::= gt_pre_process.
+
 Lemma problem_150_spec_prime :
   forall n x y : Z,
   prime n ->
@@ -182,8 +185,9 @@ Qed.
 Lemma proof_of_p150_x_or_y_safety_wit_9 : p150_x_or_y_safety_wit_9.
 Proof.
 	unfold p150_x_or_y_safety_wit_9.
-	intros.
-	Intros.
+	try left; intros.
+	gt_restore_preconditions.
+  Intros.
 	entailer!.
 	assert (Hquot : n_pre ÷ i = n_pre / i) by (apply Z.quot_div_nonneg; lia).
 	rewrite Hquot in H0.
@@ -195,8 +199,9 @@ Qed.
 Lemma proof_of_p150_x_or_y_safety_wit_10 : p150_x_or_y_safety_wit_10.
 Proof.
 	unfold p150_x_or_y_safety_wit_10.
-	intros.
-	Intros.
+	try left; intros.
+	gt_restore_preconditions.
+  Intros.
 	entailer!.
 	assert (Hquot : n_pre ÷ i = n_pre / i) by (apply Z.quot_div_nonneg; lia).
 	rewrite Hquot in H0.
@@ -208,16 +213,18 @@ Qed.
 Lemma proof_of_p150_x_or_y_entail_wit_1 : p150_x_or_y_entail_wit_1.
 Proof.
 	unfold p150_x_or_y_entail_wit_1.
-	intros.
-	Intros.
+	try left; intros.
+	gt_restore_preconditions.
+  Intros.
 	entailer!.
 Qed. 
 
 Lemma proof_of_p150_x_or_y_entail_wit_2_1 : p150_x_or_y_entail_wit_2_1.
 Proof.
 	unfold p150_x_or_y_entail_wit_2_1.
-	intros.
-	Intros.
+	try left; intros.
+	gt_restore_preconditions.
+  Intros.
 	entailer!.
 	Focus 1.
 	intros.
@@ -233,8 +240,9 @@ Qed.
 Lemma proof_of_p150_x_or_y_entail_wit_2_2 : p150_x_or_y_entail_wit_2_2.
 Proof.
 	unfold p150_x_or_y_entail_wit_2_2.
-	intros.
-	Intros.
+	try left; intros.
+	gt_restore_preconditions.
+  Intros.
 	entailer!.
 	Focus 1.
 	intros.
@@ -256,7 +264,8 @@ Qed.
 Lemma proof_of_p150_x_or_y_return_wit_1 : p150_x_or_y_return_wit_1.
 Proof.
   unfold p150_x_or_y_return_wit_1.
-  intros.
+  try left; intros.
+  gt_restore_preconditions.
   Intros.
   entailer!.
   apply problem_150_spec_not_prime; try lia.
@@ -269,7 +278,8 @@ Qed.
 Lemma proof_of_p150_x_or_y_return_wit_2 : p150_x_or_y_return_wit_2.
 Proof.
   unfold p150_x_or_y_return_wit_2.
-  intros.
+  try left; intros.
+  gt_restore_preconditions.
   Intros.
   entailer!.
   apply problem_150_spec_prime; try lia.

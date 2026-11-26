@@ -1,0 +1,9 @@
+I’m blocked before runner-acceptable completion.
+
+Current state:
+- Symexec reaches the end successfully after annotation repairs.
+- Generated deps, goal, proof_auto, and current proof_manual compile up to the manual obligations worked so far.
+- I proved `entail_wit_1`, `entail_wit_2_1`, and `entail_wit_2_2`.
+- Remaining missing witnesses include the semantic bridge `entail_wit_3`, plus `partial_solve_wit_8/10/11_pure` and `return_wit_1`.
+
+The blocker is not a confirmed contract/program mismatch. It is an unfinished proof obligation: the staged read-only spec provides no lemma connecting `anti_shuffle_output` to `problem_86_spec`, so `entail_wit_3` still needs a real direct Rocq proof of that bridge. I did not write `Final Result: Success` or `Final Result: Fail` because neither completion condition is met.

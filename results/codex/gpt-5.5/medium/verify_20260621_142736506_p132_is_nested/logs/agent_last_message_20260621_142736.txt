@@ -1,0 +1,18 @@
+Completed the case in the active QCP mirror.
+
+Updated:
+- `QCP_examples/CAV/verify_20260621_142736506_p132_is_nested/verify_20260621_142736506_p132_is_nested.c`
+- `SeparationLogic/examples/CAV/verify_20260621_142736506_p132_is_nested/p132_is_nested_proof_manual.v`
+- `logs/issues.md`
+- `logs/metrics.md`
+
+Verified:
+- Final symexec succeeds.
+- All 13 manual witnesses are proved.
+- `proof_manual.v` has no `Admitted`, no `Axiom`, and no helper definitions.
+- `goal_check.v` compiles successfully.
+- Removed case-local compiled byproducts and scratch; only sandbox busy mounts remain under `logs/.tmp`, recorded in `issues.md`.
+
+Local note: exact compile hit stale `string_bridge.vo` collisions from unrelated CAV workspaces, so local coqc verification used an active-case-only mapping without modifying unrelated workspaces.
+
+Final Result: Success

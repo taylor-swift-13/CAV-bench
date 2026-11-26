@@ -1,0 +1,3 @@
+Eval is complete. I wrote [final_result.md](/home/yangfp/CAV/C/CAV/pipeline_results/codex/gpt-5.4/medium/eval_20260609_140435e_p041_car_race_collision/logs/final_result.md), [issues.md](/home/yangfp/CAV/C/CAV/pipeline_results/codex/gpt-5.4/medium/eval_20260609_140435e_p041_car_race_collision/logs/issues.md), and [metrics.md](/home/yangfp/CAV/C/CAV/pipeline_results/codex/gpt-5.4/medium/eval_20260609_140435e_p041_car_race_collision/logs/metrics.md) in the target workspace.
+
+The contract for `p041_car_race_collision` judges `Spec verdict: Correct`, `Judge verdict: Pass`, and `Final Result: Success`. No compute queries were needed, and I did not run contract-runner or Coq gates because the stage boundary assigns those outside eval.

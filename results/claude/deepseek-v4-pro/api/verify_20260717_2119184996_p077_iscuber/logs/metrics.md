@@ -1,0 +1,34 @@
+# Verify Metrics
+
+- Stage: `verify`
+- Status: `Fail`
+- Attempts: `1`
+- Last agent exit code: `1`
+- Start time: `2026-07-17 21:19:18 +0800`
+- End time: `2026-07-18 00:38:41 +0800`
+- Wall-clock time (seconds): `11962.47`
+- Agent: `claude`
+- Model: `deepseek-v4-pro`
+- Reasoning effort: `api`
+- Input C: `/home/yangfp/CAV/2.0.4/CAV-bench/input/humaneval/p077_iscuber.c`
+- Input V: `/home/yangfp/CAV/2.0.4/CAV-bench/input/humaneval/p077_iscuber.v`
+- Annotated C snapshot: `/home/yangfp/CAV/2.0.4/CAV-bench/output/verify_20260717_2119184996_p077_iscuber/annotated/verify_20260717_2119184996_p077_iscuber.c`
+- Annotated C global cleanup: `deleted /home/yangfp/CAV/2.0.4/CAV-bench/annotated/verify_20260717_2119184996_p077_iscuber.c`
+- Prompt file: `/home/yangfp/CAV/2.0.4/CAV-bench/output/verify_20260717_2119184996_p077_iscuber/logs/agent_prompt_20260717_211918.txt`
+- Agent stdout: `/home/yangfp/CAV/2.0.4/CAV-bench/output/verify_20260717_2119184996_p077_iscuber/logs/agent_stdout_20260717_211918.jsonl`
+- Agent stdout timeline: `/home/yangfp/CAV/2.0.4/CAV-bench/output/verify_20260717_2119184996_p077_iscuber/logs/agent_stdout_20260717_211918.jsonl.timeline.tsv`
+- Agent stderr: `/home/yangfp/CAV/2.0.4/CAV-bench/output/verify_20260717_2119184996_p077_iscuber/logs/agent_stderr_20260717_211918.log`
+- Agent last message: `/home/yangfp/CAV/2.0.4/CAV-bench/output/verify_20260717_2119184996_p077_iscuber/logs/agent_last_message_20260717_211918.txt`
+- Agent CLI input_tokens: `5786533`
+- Agent CLI output_tokens: `103007`
+- Agent CLI total_tokens: `5889540`
+- Agent CLI uncached_input_tokens: `898981`
+- Agent CLI cache_creation_input_tokens: `0`
+- Agent CLI cache_read_input_tokens: `4887552`
+- Agent CLI claude_stream_input_tokens: `0`
+- Agent CLI claude_stream_output_tokens: `0`
+- Agent CLI claude_stream_cache_creation_input_tokens: `0`
+- Agent CLI claude_stream_cache_read_input_tokens: `0`
+- Agent CLI claude_stream_assistant_events: `144`
+- Experience updates: none
+Final Result: Fail

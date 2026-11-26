@@ -1,0 +1,5 @@
+Final Result: Success
+
+I proved the two manual obligations in [p159_eat_proof_manual.v](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260609_162853v_p159_eat/p159_eat_proof_manual.v:21) using `pre_process`, `IntArray.seg_single`, and `IntArray.seg_merge_to_full`. The required audit script `bash SeparationLogic/examples/CAV/verify_20260609_162853v_p159_eat/run_audit.sh` returned `0`, so symexec, dependency-ordered `coqc`, manual proof, and `goal_check` all passed.
+
+I also wrote the run summary to [issues.md](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260609_162853v_p159_eat/logs/issues.md:1) and [metrics.md](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260609_162853v_p159_eat/logs/metrics.md:1). Case-local `.aux` and the proof probe under the case Coq `.tmp` were removed; the remaining `logs/.tmp` entries are sandbox mount artifacts that were recreated by the execution environment while running commands.

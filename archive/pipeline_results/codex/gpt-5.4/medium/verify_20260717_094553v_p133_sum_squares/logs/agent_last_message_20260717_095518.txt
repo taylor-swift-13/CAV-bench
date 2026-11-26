@@ -1,0 +1,9 @@
+The case is not ready for runner acceptance.
+
+I read the required repo/QCP skill files and worked inside the staged mirror only. I added loop annotations to [verify_20260717_094553v_p133_sum_squares.c](/home/yangfp/CAV/2.0.4/CAV-bench/QualifiedCProgramming/QCP_examples/CAV/verify_20260717_094553v_p133_sum_squares/verify_20260717_094553v_p133_sum_squares.c:1) and exposed `FloatArray::missing_i` in the case-local [float_array_def.h](/home/yangfp/CAV/2.0.4/CAV-bench/QualifiedCProgramming/QCP_examples/CAV/verify_20260717_094553v_p133_sum_squares/float_array_def.h:1). That got `symexec` past the original loop read setup, but it now fails on the original call expression’s implicit `float -> double` conversion at line 68 with:
+
+```text
+fatal error: Unsupported cast from type float to floating-point type
+```
+
+I recorded the exact attempts and blocker in [issues.md](/home/yangfp/CAV/2.0.4/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260717_094553v_p133_sum_squares/logs/issues.md:1) and [metrics.md](/home/yangfp/CAV/2.0.4/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260717_094553v_p133_sum_squares/logs/metrics.md:1). This is not a confirmed `contract_program_mismatch_blocker`; it is a `symexec` frontend limitation on the staged program form, so I did not write `Final Result: Fail`.

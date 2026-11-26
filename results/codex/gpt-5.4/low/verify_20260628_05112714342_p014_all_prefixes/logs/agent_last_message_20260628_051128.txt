@@ -1,0 +1,9 @@
+Current state is not runner-ready.
+
+`symexec` now succeeds to file end for [verify_20260628_05112714342_p014_all_prefixes.c](/home/yangfp/CAV/DLC/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260628_05112714342_p014_all_prefixes/verify_20260628_05112714342_p014_all_prefixes.c), and the generated files in [SeparationLogic/examples/CAV/verify_20260628_05112714342_p014_all_prefixes](/home/yangfp/CAV/DLC/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260628_05112714342_p014_all_prefixes) are refreshed. The annotation work that made `memcpy` and `cur[i+1] = '\0'` pass is in place.
+
+The blocker is manual VC shape, not compilation setup. `goal_check.v` still fails because `proof_manual.v` is incomplete, and the first missing obligation comes from `proof_of_all_prefixes_entail_wit_1`. After `pre_process`, that VC still requires deriving two copies of
+`&(retval_2 # "<anonymous struct>" ->ₛ "data") # Ptr |-> ...`
+from one store cell, which indicates the current generated witness is structurally unhealthy. I also checked `all_prefixes_entail_wit_2`, and it similarly contains duplicated `out->data` stores on the left. That points to an aliasing artifact around `char **data = out->data;` in the current annotation/witness structure, not a finished proof task.
+
+I did not write `Final Result: Success` or `Final Result: Fail`, and I did not complete final-check.

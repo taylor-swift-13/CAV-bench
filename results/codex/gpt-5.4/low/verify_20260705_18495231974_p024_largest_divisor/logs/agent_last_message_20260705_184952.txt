@@ -1,0 +1,15 @@
+Confirmed `contract_program_mismatch_blocker`.
+
+I read the required repo/QCP skill docs, ran the staged `symexec`, and checked the Coq compile boundary. The case fails before any manual VC proof starts because the read-only dep and the active contract interface are inconsistent:
+
+- `deps/p024_largest_divisor.v` exports `problem_24_pre/spec : nat -> ...`
+- the active C contract is staged around `problem_24_pre_z/spec_z : Z -> ...`
+
+I verified the three reachable branches:
+- importing the staged dep with the original `_z` contract makes `goal.v` fail with missing `_z` predicates
+- renaming the contract to `problem_24_pre/spec` makes `goal.v` fail with `Z` vs `nat`
+- trying to bridge with `Z.to_nat(...)` is rejected by the QCP annotation parser during `symexec`
+
+This is not repairable in `proof_manual.v`; it requires Contract-side restaging of the spec/interface. I wrote the blocker report to [issues.md](/home/yangfp/CAV/DLC/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260705_18495231974_p024_largest_divisor/logs/issues.md) and the summary to [metrics.md](/home/yangfp/CAV/DLC/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260705_18495231974_p024_largest_divisor/logs/metrics.md). The active C keeps the non-semantic fixes I could justify: bare `verification_stdlib.h` include and `Require Import p024_largest_divisor`.
+
+Final Result: Fail

@@ -1,0 +1,13 @@
+I did not finish this case.
+
+Current state:
+- The C annotation file still symexecs successfully.
+- `goal.v` and `proof_auto.v` were previously compiling.
+- I made substantial progress in [p158_find_max_proof_manual.v](/home/yangfp/CAV/DLC/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260629_19540619781_p158_find_max/p158_find_max_proof_manual.v), including real proofs for `entail_wit_10_1` / `10_2` structure, but the file is still not compiling.
+- The current blocker is inside `proof_of_find_max_entail_wit_10_1`: a focused subgoal remains in the local prefix-list reasoning, so `Qed` cannot close and downstream proofs are not reachable yet.
+
+Most relevant blocker:
+- The failure is still in the local proof machinery around `pref`, `Hcount_nodup`, and `Hpref_app` in `proof_of_find_max_entail_wit_10_1`.
+- `coqc` currently stops at [p158_find_max_proof_manual.v](/home/yangfp/CAV/DLC/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260629_19540619781_p158_find_max/p158_find_max_proof_manual.v:309) with a focused-proof error, which means an earlier branch in that theorem remains unsolved.
+
+I did not write `issues.md` or `metrics.md`, and I did not run the full final-check sequence because `proof_manual.v` is still failing.

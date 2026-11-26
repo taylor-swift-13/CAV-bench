@@ -1,0 +1,12 @@
+`max_fill_proof_manual.v` was updated, but the proof stage is not complete yet.
+
+Current state:
+- `symexec` was run exactly once with the provided command.
+- `deps/p115_max_fill.v`, `max_fill_goal.v`, and `max_fill_proof_auto.v` compile in this environment with the extra case-local `-Q examples/CAV/proof_20260629_171322_p115_max_fill SimpleC.EE.CAV.proof_20260629_171322_p115_max_fill` load path.
+- `max_fill_proof_manual.v` is partially repaired and now gets past the earlier `entail_wit_4` / `entail_wit_6_1` failures.
+- The manual proof still does not compile through the remaining `6_2` witness cluster, so I did not run the final QCP final-check sequence or claim success.
+
+Latest blocking compile point:
+- [max_fill_proof_manual.v](/home/yangfp/CAV/DLC/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/proof_20260629_171322_p115_max_fill/max_fill_proof_manual.v:541)
+
+I did not return `Final Result: Success`, and I am not marking this as `Final Result: Fail` because this is not a confirmed `contract_program_mismatch_blocker`; it is an unfinished proof.

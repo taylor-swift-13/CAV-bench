@@ -1,0 +1,16 @@
+End-to-end verification passed.
+
+Changes made:
+- Added the missing strategy support file at [string.strategies](/home/yangfp/CAV/DLC/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260626_19361428925_p029_filter_by_prefix/string.strategies).
+- Added the predicate-first annotations to [verify_20260626_19361428925_p029_filter_by_prefix.c](/home/yangfp/CAV/DLC/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260626_19361428925_p029_filter_by_prefix/verify_20260626_19361428925_p029_filter_by_prefix.c).
+- Filled the manual proof in [p029_filter_by_prefix_proof_manual.v](/home/yangfp/CAV/DLC/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260626_19361428925_p029_filter_by_prefix/p029_filter_by_prefix_proof_manual.v).
+- Wrote the run logs in [issues.md](/home/yangfp/CAV/DLC/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260626_19361428925_p029_filter_by_prefix/logs/issues.md) and [metrics.md](/home/yangfp/CAV/DLC/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260626_19361428925_p029_filter_by_prefix/logs/metrics.md).
+
+Checks completed:
+- `symexec` passed.
+- `coqc` passed for dependency, goal, proof_auto, proof_manual, and goal_check.
+- Forbidden lemma scan passed.
+- `Admitted` / extra `Axiom` scan passed for the manual proof and frozen lib.
+- Generated `.aux` / `.glob` / `.vo` / `.vok` / `.vos` artifacts were cleaned from the case mirror.
+
+Final Result: Success

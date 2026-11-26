@@ -1,0 +1,9 @@
+Final Result: Success
+
+The active QCP mirror is ready for runner acceptance. Symexec reaches the end, the generated manual proof file has no obligations, and the full dependency-ordered Coq sequence passed through `goal_check.v`.
+
+I wrote the required logs:
+- `SeparationLogic/examples/CAV/verify_20260713_0220454621_p004_mean_absolute_deviation/logs/issues.md`
+- `SeparationLogic/examples/CAV/verify_20260713_0220454621_p004_mean_absolute_deviation/logs/metrics.md`
+
+I also cleaned Coq side artifacts after compilation.

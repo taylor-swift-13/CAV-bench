@@ -1,0 +1,7 @@
+Patched the contract in [p075_is_multiply_prime.c](/home/yangfp/CAV/2.0.4/CAV-bench/mid/humaneval/p075_is_multiply_prime.c:1) to use the QCP-friendly top-of-file annotation shape and changed the function signature from `_Bool` to `int`, while keeping the boolean behavior as `1`/`0`. I also kept the companion predicate definition-only in [p075_is_multiply_prime.v](/home/yangfp/CAV/2.0.4/CAV-bench/mid/humaneval/p075_is_multiply_prime.v:1) and updated the workspace logs in [issues.md](/home/yangfp/CAV/2.0.4/CAV-bench/pipeline_results/codex/gpt-5.4/medium/contract_20260716_201358c_p075_is_multiply_prime/logs/issues.md:1) and [metrics.md](/home/yangfp/CAV/2.0.4/CAV-bench/pipeline_results/codex/gpt-5.4/medium/contract_20260716_201358c_p075_is_multiply_prime/logs/metrics.md:1).
+
+Verification I could run here:
+- `gcc -fsyntax-only -std=c11 -IQCP_examples/QCP_demos_LLM ../mid/humaneval/p075_is_multiply_prime.c`: passed
+- `coqc ../mid/humaneval/p075_is_multiply_prime.v`: passed
+
+The remaining gap is the official `check_spec_wellformed` gate: I attempted to use the repo’s official workflow, but there is no callable `check_spec_wellformed` entrypoint on `PATH` in this environment, so I could not confirm that gate directly.

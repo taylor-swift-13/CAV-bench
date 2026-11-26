@@ -1,0 +1,21 @@
+2026-06-17T07:10:53.357407Z ERROR codex_core::tools::router: error=apply_patch verification failed: Failed to find expected lines in /home/yangfp/CAV/C/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260617_1502194960_p152_compare/verify_20260617_1502194960_p152_compare.c:
+        n == guess_size &&
+        i <= game_size &&
+        i <= guess_size &&
+        out->data == data &&
+        out->size == n &&
+        0 <= n && n < INT_MAX &&
+        game_size == guess_size &&
+        Zlength(done_l) == i &&
+        compare_prefix(i, game_l, guess_l, done_l) &&
+        compare_int_range(game_l, guess_l) &&
+        store(&game, game) *
+        store(&game_size, game_size) *
+        store(&guess, guess) *
+        store(&guess_size, guess_size) *
+        store(&out, out) *
+        store(&n, n) *
+        store(&data, data) *
+        data_at(&(out->data), data) *
+        data_at(&(out->size), n) *
+        IntArray::full(game, n, game_l) *

@@ -1,0 +1,14 @@
+Implemented and verified the case.
+
+Changed:
+- Added the Fib4 rolling-state loop invariant in `verify_20260619_2145538312_p046_fib4.c`.
+- Proved all 7 manual obligations in `p046_fib4_proof_manual.v`.
+- Added required `logs/issues.md` and `logs/metrics.md`.
+
+Verified:
+- Symexec reaches the end successfully.
+- Dependency-ordered `coqc` passed for `deps/p046_fib4.v`, goal, proof_auto, proof_manual, and goal_check.
+- Formal manual proof has no `Admitted`, no `Axiom`, and no helper/top-level definitions beyond witness lemmas.
+- Case `.tmp` and `.aux` artifacts from this run were cleaned.
+
+Final Result: Success

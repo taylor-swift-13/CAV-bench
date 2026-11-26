@@ -1,0 +1,17 @@
+2026-06-11T13:43:02.934393Z ERROR codex_core::tools::router: error=exec_command failed for `/bin/bash -lc "nl -ba SeparationLogic/examples/CAV/verify_20260611_210111v_p056_correct_bracketing/p056_correct_bracketing_proof_manual.v | sed -n '286,300p'"`: CreateProcess { message: "Rejected(\"Failed to create unified exec process: No such file or directory (os error 2)\")" }
+2026-06-11T13:46:15.650846Z ERROR codex_core::tools::router: error=apply_patch verification failed: Failed to find expected lines in /home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260611_210111v_p056_correct_bracketing/p056_correct_bracketing_proof_manual.v:
+  Right.
+  split_pure_spatial.
+  - cancel (CharArray.full brackets_pre (len + 1) (l ++ 0 :: nil)).
+  - split_pures.
+    + dump_pre_spatial. lia.
+    + dump_pre_spatial. unfold IncorrectBracketing, CorrectBracketing.
+      intro Hcontra.
+      destruct Hcontra as [_ Hbal0].
+      rewrite <- Hbal in Hbal0.
+      congruence.
+    + dump_pre_spatial. assumption.
+    + dump_pre_spatial. assumption.
+    + dump_pre_spatial. assumption.
+    + dump_pre_spatial. assumption.
+    + dump_pre_spatial. assumption.

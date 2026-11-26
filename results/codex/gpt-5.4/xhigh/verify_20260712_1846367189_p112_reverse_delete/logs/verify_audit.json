@@ -1,0 +1,44 @@
+{
+  "ok": false,
+  "workspace": "/home/yangfp/CAV/DLC/CAV-bench/output/verify_20260712_1846367189_p112_reverse_delete",
+  "case": "p112_reverse_delete",
+  "inputs": {
+    "input_c": "/home/yangfp/CAV/DLC/CAV-bench/input/humaneval/p112_reverse_delete.c",
+    "input_v": "/home/yangfp/CAV/DLC/CAV-bench/input/humaneval/p112_reverse_delete.v",
+    "annotated_c": "/home/yangfp/CAV/DLC/CAV-bench/annotated/verify_20260712_1846367189_p112_reverse_delete.c"
+  },
+  "summary": {
+    "findings": 2,
+    "errors": 2,
+    "warnings": 0,
+    "groups": {
+      "proof_bypass": 2
+    },
+    "categories": {
+      "proof_stub": 2
+    },
+    "ok": false
+  },
+  "findings": [
+    {
+      "case": "p112_reverse_delete",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/DLC/CAV-bench/output/verify_20260712_1846367189_p112_reverse_delete/coq/generated/p112_reverse_delete_proof_manual.v",
+      "line": 605,
+      "snippet": "Proof. Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p112_reverse_delete",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/DLC/CAV-bench/output/verify_20260712_1846367189_p112_reverse_delete/coq/generated/p112_reverse_delete_proof_manual.v",
+      "line": 608,
+      "snippet": "Proof. Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    }
+  ]
+}

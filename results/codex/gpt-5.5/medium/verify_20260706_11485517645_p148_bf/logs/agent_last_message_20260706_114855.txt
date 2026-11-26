@@ -1,0 +1,13 @@
+I could not complete this case to runner-acceptable state.
+
+What is done:
+- Updated the active C annotation.
+- Reran symexec successfully to EOF.
+- Regenerated the target Coq files.
+
+Current blocker:
+- `p148_bf_proof_manual.v` still contains generated `Admitted` obligations.
+- The first manual VC requires a nontrivial `GlobalStrings`/`GlobalStrings_missing` split proof. I tested the real proof components in scratch, including `GlobalStrings_split`, `GlobalStrings_missing_split`, literal non-membership side conditions, and the `*_lit_to_store_148` lemmas, but did not reach a compiling complete manual proof.
+- The VC-proving subagent also returned `blocked`.
+
+I did not write `Final Result: Success` because `p148_bf_goal_check.v` cannot pass while manual obligations remain admitted.

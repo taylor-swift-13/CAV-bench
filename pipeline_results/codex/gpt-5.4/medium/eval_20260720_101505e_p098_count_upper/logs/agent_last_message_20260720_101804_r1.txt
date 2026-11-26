@@ -1,0 +1,7 @@
+评估已完成，结果写入：
+
+- `../output/eval_20260720_101505e_p098_count_upper/logs/issues.md`
+- `../output/eval_20260720_101505e_p098_count_upper/logs/metrics.md`
+- `../output/eval_20260720_101505e_p098_count_upper/logs/final_result.md`
+
+最终结论是 `Spec verdict: Buggy`，`Judge verdict: Fail`。核心原因不是前置条件，而是 `p098_count_upper` 的功能后置条件只引用了 `p098_count_upper_spec(l)`，而 companion `../mid/humaneval/p098_count_upper.v` 用 `p098_count_upper_even_aux` 以 `Fixpoint` 方式重放了 C 的扫描逻辑；按 repo eval skill 和 QCP spec-quality / predicate-first 规则，这属于算法镜像，不是合格的数学规格。

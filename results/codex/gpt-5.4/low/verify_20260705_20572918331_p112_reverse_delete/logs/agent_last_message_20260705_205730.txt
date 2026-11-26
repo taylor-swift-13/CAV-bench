@@ -1,0 +1,7 @@
+未完成。
+
+我做了两步实质修复：
+
+在 [verify_20260705_20572918331_p112_reverse_delete.c](/home/yangfp/CAV/DLC/CAV-bench/QualifiedCProgramming/QCP_examples/CAV/verify_20260705_20572918331_p112_reverse_delete/verify_20260705_20572918331_p112_reverse_delete.c:29) 把 `Import Coq` 从裸 `coins_112` 改成了当前 case 的限定逻辑路径，并新增了 [coins_112.v](/home/yangfp/CAV/DLC/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260705_20572918331_p112_reverse_delete/coins_112.v:1) 作为缺失依赖模块。这样当前镜像已经能跑通 `symexec`，`deps/p112_reverse_delete.v`、`p112_reverse_delete_goal.v`、`p112_reverse_delete_proof_auto.v`、`p112_reverse_delete_goal_check.v` 的依赖链也闭合了。
+
+阻塞点现在只剩 [p112_reverse_delete_proof_manual.v](/home/yangfp/CAV/DLC/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260705_20572918331_p112_reverse_delete/p112_reverse_delete_proof_manual.v:1) 的手工证明。这个文件里仍然有大量 `Admitted`，而且我开始替换的第一批 `safety_wit_*` 证明脚本还没有过 `coqc`，当前首个失败在 `line 26`，报错是 `Tactic failure: Cannot find witness.`。所以现在不能写 `Final Result: Success`，也不能写 `Fail`，因为这不是 `contract_program_mismatch_blocker`。

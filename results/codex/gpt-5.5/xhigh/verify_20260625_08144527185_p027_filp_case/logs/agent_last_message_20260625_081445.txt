@@ -1,0 +1,15 @@
+Completed the case in the active QCP mirror.
+
+Updated:
+- [annotated C](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260625_08144527185_p027_filp_case/verify_20260625_08144527185_p027_filp_case.c)
+- [manual proof](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260625_08144527185_p027_filp_case/p027_filp_case_proof_manual.v)
+- [issues.md](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260625_08144527185_p027_filp_case/logs/issues.md)
+- [metrics.md](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260625_08144527185_p027_filp_case/logs/metrics.md)
+
+Final checks passed:
+- `symexec` completed on the current annotated C.
+- Dependency-ordered `coqc` passed for `string_bridge.v`, `p027_filp_case.v`, `goal.v`, `proof_auto.v`, `proof_manual.v`, and `goal_check.v`.
+- `proof_manual.v` has no `Admitted`, no extra `Axiom`, and only the seven witness proof lemmas.
+- Case-root `.tmp`, `.aux`, `.vo`, `.vok`, `.vos`, and `.glob` artifacts were cleaned. The remaining `logs/.tmp` is an environment/runtime lock that pre-existed the workflow.
+
+Final Result: Success

@@ -1,0 +1,14 @@
+2026-06-10T13:59:34.683790Z ERROR codex_api::endpoint::responses_websocket: failed to connect to websocket: IO error: tls handshake eof, url: wss://chatgpt.com/backend-api/codex/responses
+2026-06-10T13:59:35.166792Z ERROR codex_api::endpoint::responses_websocket: failed to connect to websocket: IO error: tls handshake eof, url: wss://chatgpt.com/backend-api/codex/responses
+2026-06-10T13:59:36.017311Z ERROR codex_api::endpoint::responses_websocket: failed to connect to websocket: IO error: tls handshake eof, url: wss://chatgpt.com/backend-api/codex/responses
+2026-06-10T13:59:37.801293Z ERROR codex_api::endpoint::responses_websocket: failed to connect to websocket: IO error: tls handshake eof, url: wss://chatgpt.com/backend-api/codex/responses
+2026-06-10T13:59:41.340295Z ERROR codex_api::endpoint::responses_websocket: failed to connect to websocket: IO error: tls handshake eof, url: wss://chatgpt.com/backend-api/codex/responses
+2026-06-10T14:04:53.112870Z ERROR codex_core::tools::router: error=apply_patch verification failed: Failed to find expected lines in /home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260610_213937v_p008_sum_product/.tmp/probe_return1_progress.v:
+  rewrite H4.
+  rewrite H5.
+  rewrite Hfull.
+  entailer!.
+  Show.
+  Show.
+Abort.
+2026-06-10T14:15:24.093615Z ERROR codex_core::tools::router: error=exec_command failed for `/bin/bash -lc "rm -rf SeparationLogic/examples/CAV/verify_20260610_213937v_p008_sum_product/.tmp && find SeparationLogic/examples/CAV/verify_20260610_213937v_p008_sum_product -name '*.aux' -delete"`: CreateProcess { message: "Rejected(\"`/bin/bash -lc \\\"rm -rf SeparationLogic/examples/CAV/verify_20260610_213937v_p008_sum_product/.tmp && find SeparationLogic/examples/CAV/verify_20260610_213937v_p008_sum_product -name '*.aux' -delete\\\"` rejected: blocked by policy\")" }

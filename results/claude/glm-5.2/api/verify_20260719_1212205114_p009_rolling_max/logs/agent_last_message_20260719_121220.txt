@@ -1,0 +1,19 @@
+The case is complete. Here's a summary of what was done.
+
+## Summary
+
+**Case:** `p009_rolling_max` — computes the rolling maximum of an int vector into a pre-allocated `out` array.
+
+**Annotation work** (C body and function contract preserved; only verification annotations added):
+- Added `prefix_max_at` to the `Extern Coq` preamble (the core mathematical predicate of `problem_9_spec`, defined in the read-only deps).
+- Added one loop `Inv Assert` (predicate-first): tracks the written prefix `l_out` with `forall k < i, prefix_max_at(lv, k, l_out[k])`, ties `max` to `l_out[i-1]` (or `INT_MIN` at `i=0`), carries the `numbers == numbers0`/`out == out0` bridges (needed so symexec substitutes consistently into the return VC), and the segment spatial shape `seg * undef_seg * full`.
+
+**Proof work** (`proof_manual.v`): all 4 manual VCs discharged with real `Qed` proofs (no `Admitted`, no extra `Axiom`):
+- `entail_wit_1` (loop entry), `entail_wit_2_1`/`entail_wit_2_2` (step, `<=`/`>` branches), `return_wit_1` (exit → `problem_9_spec`).
+- 5 small helper lemmas (all `Qed`): `list_int_range_Znth` (nat-`nth`↔`Znth` range bridge) and `prefix_max_at_extend_le/gt`, `prefix_max_at_base_gt/le` — following the same helper pattern as the official reference `array_cases_proof_manual.v`.
+
+**Key issues solved:** the `With`-value bridges for the return VC; `prop_apply full_Zlength` needing explicit args to avoid converting the `seg`; `subst i` picking the wrong `= i` hypothesis (used targeted rewrites); `simpl` not reducing a nested `Znth 0 […]` (used `change`); an `eapply` metavariable issue (used explicit `apply`); and a setoid-rewrite failure fixed by `split_pure_spatial` before rewriting in the post.
+
+**Final-check:** `coqc` in dependency order `deps → goal → proof_auto → proof_manual → goal_check` all exit 0 (Coq 8.20.1, opam `qcp-8.20`). `logs/issues.md` and `logs/metrics.md` written; `.tmp`/`.aux` cleaned.
+
+Final Result: Success

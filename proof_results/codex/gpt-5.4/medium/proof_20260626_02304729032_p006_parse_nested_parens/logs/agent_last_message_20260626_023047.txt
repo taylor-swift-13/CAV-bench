@@ -1,0 +1,3 @@
+Symexec was run exactly once and the baseline generated files compiled through `p006_parse_nested_parens_proof_auto.v`. I started replacing the `Admitted` blocks in [p006_parse_nested_parens_proof_manual.v](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/proof_20260626_02304729032_p006_parse_nested_parens/p006_parse_nested_parens_proof_manual.v), but the manual proof is still incomplete and does not compile yet, so I did not run the final `goal_check`/final-check sequence or write the case logs.
+
+The current blocker is proof engineering in the first manual witness and likely subsequent prefix-step witnesses, not a confirmed `contract_program_mismatch_blocker`.

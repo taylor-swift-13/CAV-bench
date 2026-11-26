@@ -1,0 +1,5 @@
+Updated `../mid/humaneval/p030_get_positive.c` to remove the parser-breaking `#include <...>` lines, keep only function-level `Require`/`Ensure`, and avoid verify-stage annotations. The contract now uses nested single-variable `exists`/`forall` binders, records the zero-result branch with `(__return.size == 0 => __return.data == 0)`, and still specifies that the returned array is exactly the in-order positive subsequence of the input.
+
+Updated `../output/contract_20260623_183558c_p030_get_positive/logs/issues.md` and `../output/contract_20260623_183558c_p030_get_positive/logs/metrics.md` to reflect the retry, with no companion `../mid/humaneval/p030_get_positive.v` needed. Local checks are clean for the restart constraints: no `Inv`/`Assert`/`which implies`, no angle-bracket includes, and `gcc -std=c11 -fsyntax-only ../mid/humaneval/p030_get_positive.c` exits successfully with only implicit-`malloc` warnings.
+
+The remaining gap is the hidden QCP wellformed runner itself: `check_spec_wellformed` is not available on `PATH` in this shell, so I could not directly re-run that gate here.

@@ -1,0 +1,28 @@
+[codex-55-medium] START p011_string_xor ts=20260618_13211124272
+[verify] workspace=/home/yangfp/CAV/C/CAV/output/verify_20260618_13211124272_p011_string_xor
+[verify] input_c=/home/yangfp/CAV/C/CAV/input/humaneval/p011_string_xor.c
+[verify] function_name=p011_string_xor
+[verify] input_v=<not provided>
+[verify] annotated_c=/home/yangfp/CAV/C/CAV/annotated/verify_20260618_13211124272_p011_string_xor.c
+[verify] qcp_agent_c=/home/yangfp/CAV/C/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260618_13211124272_p011_string_xor/verify_20260618_13211124272_p011_string_xor.c
+[verify] agent=codex
+[verify] model=gpt-5.5
+[verify] reasoning_effort=medium
+[verify] reasoning_effort_supported=False
+[verify] claude_effort_supported=False
+[verify] trivial_fast_path_skipped detail=has_control_flow:\bfor\b
+[verify] agent_exec_start attempt=1 round_timeout_seconds=5399 total_budget_seconds=5400
+[verify] codex_reasoning_effort_mode=config value=medium
+[verify] deps_spec_integrity=passed
+[verify] agent_exec_completed attempt=1 exit_code=0
+[verify] annotated_collection=collected QCP annotated C: /home/yangfp/CAV/C/CAV/annotated/verify_20260618_13211124272_p011_string_xor.c <- /home/yangfp/CAV/C/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260618_13211124272_p011_string_xor/verify_20260618_13211124272_p011_string_xor.c
+[verify] log_collection count=2
+[verify] artifact_collection count=4
+[verify] verify_success_claim_rejected attempt=1 detail=source_integrity_success:/home/yangfp/CAV/C/CAV/output/verify_20260618_13211124272_p011_string_xor/logs/source_integrity_gate.log;verify_audit_failed:/home/yangfp/CAV/C/CAV/output/verify_20260618_13211124272_p011_string_xor/logs/verify_audit.json:categories=missing_verified_c
+[verify] cleaned_compile_artifacts count=0
+[verify] stdout_jsonl=/home/yangfp/CAV/C/CAV/output/verify_20260618_13211124272_p011_string_xor/logs/agent_stdout_20260618_132112.jsonl
+[verify] stdout_timeline=/home/yangfp/CAV/C/CAV/output/verify_20260618_13211124272_p011_string_xor/logs/agent_stdout_20260618_132112.jsonl.timeline.tsv
+[verify] stderr_log=/home/yangfp/CAV/C/CAV/output/verify_20260618_13211124272_p011_string_xor/logs/agent_stderr_20260618_132112.log
+[verify] last_message=/home/yangfp/CAV/C/CAV/output/verify_20260618_13211124272_p011_string_xor/logs/agent_last_message_20260618_132112.txt
+/home/yangfp/CAV/C/CAV/output/verify_20260618_13211124272_p011_string_xor
+[codex-55-medium] RUN_DONE p011_string_xor rc=1 workspace=output/verify_20260618_13211124272_p011_string_xor

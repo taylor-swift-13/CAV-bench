@@ -1,0 +1,866 @@
+Require Import Coq.ZArith.ZArith.
+Require Import Coq.Bool.Bool.
+Require Import Coq.Strings.String.
+Require Import Coq.Strings.Ascii.
+Require Import Coq.Lists.List.
+Require Import Coq.Classes.RelationClasses.
+Require Import Coq.Classes.Morphisms.
+Require Import Coq.micromega.Psatz.
+Require Import Coq.Sorting.Permutation.
+From AUXLib Require Import int_auto Axioms Feq Idents ListLib VMap.
+Require Import SetsClass.SetsClass. Import SetsNotation.
+From SimpleC.SL Require Import Mem SeparationLogic.
+Require Import Logic.LogicGenerator.demo932.Interface.
+Local Open Scope Z_scope.
+Local Open Scope sets.
+Local Open Scope string_scope.
+Local Open Scope list.
+Import naive_C_Rules.
+Require Import p163_generate_integers.
+Local Open Scope sac.
+From SimpleC.EE.QCP_demos_LLM Require Import int_array_strategy_goal.
+From SimpleC.EE.QCP_demos_LLM Require Import int_array_strategy_proof.
+From SimpleC.EE.QCP_demos_LLM Require Import uint_array_strategy_goal.
+From SimpleC.EE.QCP_demos_LLM Require Import uint_array_strategy_proof.
+From SimpleC.EE.QCP_demos_LLM Require Import undef_uint_array_strategy_goal.
+From SimpleC.EE.QCP_demos_LLM Require Import undef_uint_array_strategy_proof.
+From SimpleC.EE.QCP_demos_LLM Require Import array_shape_strategy_goal.
+From SimpleC.EE.QCP_demos_LLM Require Import array_shape_strategy_proof.
+
+(*----- Function p163_generate_integers -----*)
+
+Definition p163_generate_integers_safety_wit_1 := 
+forall (b_pre: Z) (a_pre: Z) (b0: Z) (a0: Z) ,
+  “ (a_pre = a0) ” 
+  &&  “ (b_pre = b0) ” 
+  &&  “ (problem_163_pre a0 b0 ) ” 
+  &&  “ (0 < a0) ” 
+  &&  “ (a0 < INT_MAX) ” 
+  &&  “ (0 < b0) ” 
+  &&  “ (b0 < INT_MAX) ”
+  &&  ((( &( "m" ) )) # Int  |->_)
+  **  ((( &( "b" ) )) # Int  |-> b_pre)
+  **  ((( &( "a" ) )) # Int  |-> a_pre)
+|--
+  “ (0 <= INT_MAX) ” 
+  &&  “ ((INT_MIN) <= 0) ”
+.
+
+Definition p163_generate_integers_safety_wit_2 := 
+forall (b_pre: Z) (a_pre: Z) (b0: Z) (a0: Z) (retval: Z) ,
+  “ (retval <> 0) ” 
+  &&  “ (a_pre = a0) ” 
+  &&  “ (b_pre = b0) ” 
+  &&  “ (problem_163_pre a0 b0 ) ” 
+  &&  “ (0 < a0) ” 
+  &&  “ (a0 < INT_MAX) ” 
+  &&  “ (0 < b0) ” 
+  &&  “ (b0 < INT_MAX) ”
+  &&  ((&((retval)  # "<anonymous struct>" ->ₛ "data")) # Ptr  |->_)
+  **  ((&((retval)  # "<anonymous struct>" ->ₛ "size")) # Int  |->_)
+  **  ((( &( "out" ) )) # Ptr  |-> retval)
+  **  ((( &( "m" ) )) # Int  |-> 0)
+  **  ((( &( "b" ) )) # Int  |-> b_pre)
+  **  ((( &( "a" ) )) # Int  |-> a_pre)
+|--
+  “ (0 <= INT_MAX) ” 
+  &&  “ ((INT_MIN) <= 0) ”
+.
+
+Definition p163_generate_integers_safety_wit_3 := 
+forall (b_pre: Z) (a_pre: Z) (b0: Z) (a0: Z) (retval: Z) ,
+  “ (retval <> 0) ” 
+  &&  “ (a_pre = a0) ” 
+  &&  “ (b_pre = b0) ” 
+  &&  “ (problem_163_pre a0 b0 ) ” 
+  &&  “ (0 < a0) ” 
+  &&  “ (a0 < INT_MAX) ” 
+  &&  “ (0 < b0) ” 
+  &&  “ (b0 < INT_MAX) ”
+  &&  ((&((retval)  # "<anonymous struct>" ->ₛ "data")) # Ptr  |-> 0)
+  **  ((&((retval)  # "<anonymous struct>" ->ₛ "size")) # Int  |->_)
+  **  ((( &( "out" ) )) # Ptr  |-> retval)
+  **  ((( &( "m" ) )) # Int  |-> 0)
+  **  ((( &( "b" ) )) # Int  |-> b_pre)
+  **  ((( &( "a" ) )) # Int  |-> a_pre)
+|--
+  “ (0 <= INT_MAX) ” 
+  &&  “ ((INT_MIN) <= 0) ”
+.
+
+Definition p163_generate_integers_safety_wit_4 := 
+forall (b0: Z) (a0: Z) (m: Z) (a: Z) (b: Z) (out: Z) ,
+  “ (m >= 0) ” 
+  &&  “ (a = (z_min (a0) (b0))) ” 
+  &&  “ (b = (z_max (a0) (b0))) ” 
+  &&  “ (0 < a) ” 
+  &&  “ (a < INT_MAX) ” 
+  &&  “ (0 < b) ” 
+  &&  “ (b < INT_MAX) ” 
+  &&  “ (a <= b) ” 
+  &&  “ (out <> 0) ”
+  &&  ((( &( "capacity" ) )) # Int  |->_)
+  **  ((( &( "m" ) )) # Int  |-> m)
+  **  ((( &( "a" ) )) # Int  |-> a)
+  **  ((( &( "b" ) )) # Int  |-> b)
+  **  ((( &( "out" ) )) # Ptr  |-> out)
+  **  ((&((out)  # "<anonymous struct>" ->ₛ "data")) # Ptr  |-> 0)
+  **  ((&((out)  # "<anonymous struct>" ->ₛ "size")) # Int  |-> 0)
+|--
+  “ (10 <= INT_MAX) ” 
+  &&  “ ((INT_MIN) <= 10) ”
+.
+
+Definition p163_generate_integers_safety_wit_5 := 
+forall (b0: Z) (a0: Z) (m: Z) (a: Z) (b: Z) (out: Z) (retval: Z) ,
+  “ (retval <> 0) ” 
+  &&  “ (m >= 0) ” 
+  &&  “ (a = (z_min (a0) (b0))) ” 
+  &&  “ (b = (z_max (a0) (b0))) ” 
+  &&  “ (0 < a) ” 
+  &&  “ (a < INT_MAX) ” 
+  &&  “ (0 < b) ” 
+  &&  “ (b < INT_MAX) ” 
+  &&  “ (a <= b) ” 
+  &&  “ (out <> 0) ”
+  &&  ((( &( "data" ) )) # Ptr  |-> retval)
+  **  (IntArray.undef_full retval 10 )
+  **  ((( &( "capacity" ) )) # Int  |-> 10)
+  **  ((( &( "m" ) )) # Int  |-> m)
+  **  ((( &( "a" ) )) # Int  |-> a)
+  **  ((( &( "b" ) )) # Int  |-> b)
+  **  ((( &( "out" ) )) # Ptr  |-> out)
+  **  ((&((out)  # "<anonymous struct>" ->ₛ "data")) # Ptr  |-> retval)
+  **  ((&((out)  # "<anonymous struct>" ->ₛ "size")) # Int  |-> 0)
+|--
+  “ (0 <= INT_MAX) ” 
+  &&  “ ((INT_MIN) <= 0) ”
+.
+
+Definition p163_generate_integers_safety_wit_6 := 
+forall (b0: Z) (a0: Z) (m: Z) (a: Z) (b: Z) (out: Z) (retval: Z) ,
+  “ (retval = 0) ” 
+  &&  “ (retval <> 0) ” 
+  &&  “ (m >= 0) ” 
+  &&  “ (a = (z_min (a0) (b0))) ” 
+  &&  “ (b = (z_max (a0) (b0))) ” 
+  &&  “ (0 < a) ” 
+  &&  “ (a < INT_MAX) ” 
+  &&  “ (0 < b) ” 
+  &&  “ (b < INT_MAX) ” 
+  &&  “ (a <= b) ” 
+  &&  “ (out <> 0) ”
+  &&  ((( &( "data" ) )) # Ptr  |-> retval)
+  **  (IntArray.undef_full retval 10 )
+  **  ((( &( "capacity" ) )) # Int  |-> 10)
+  **  ((( &( "m" ) )) # Int  |-> m)
+  **  ((( &( "a" ) )) # Int  |-> a)
+  **  ((( &( "b" ) )) # Int  |-> b)
+  **  ((( &( "out" ) )) # Ptr  |-> out)
+  **  ((&((out)  # "<anonymous struct>" ->ₛ "data")) # Ptr  |-> retval)
+  **  ((&((out)  # "<anonymous struct>" ->ₛ "size")) # Int  |-> 0)
+|--
+  “ False ”
+.
+
+Definition p163_generate_integers_safety_wit_7 := 
+forall (b0: Z) (a0: Z) (capacity: Z) (data_ptr: Z) (out: Z) (output_size: Z) (i: Z) (output_l: (@list Z)) (b: Z) (a: Z) (m: Z) ,
+  “ (i <= b) ” 
+  &&  “ (m >= 0) ” 
+  &&  “ (a = (z_min (a0) (b0))) ” 
+  &&  “ (b = (z_max (a0) (b0))) ” 
+  &&  “ (0 < a) ” 
+  &&  “ (a < INT_MAX) ” 
+  &&  “ (0 < b) ” 
+  &&  “ (b < INT_MAX) ” 
+  &&  “ (generate_prefix a i b output_l ) ” 
+  &&  “ (output_size = (Zlength (output_l))) ” 
+  &&  “ (0 <= output_size) ” 
+  &&  “ (output_size <= 4) ” 
+  &&  “ (out <> 0) ” 
+  &&  “ (data_ptr <> 0) ” 
+  &&  “ (capacity = 10) ”
+  &&  ((( &( "m" ) )) # Int  |-> m)
+  **  ((( &( "a" ) )) # Int  |-> a)
+  **  ((( &( "b" ) )) # Int  |-> b)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "output_size" ) )) # Int  |-> output_size)
+  **  ((( &( "out" ) )) # Ptr  |-> out)
+  **  ((( &( "data" ) )) # Ptr  |-> data_ptr)
+  **  ((( &( "capacity" ) )) # Int  |-> capacity)
+  **  ((&((out)  # "<anonymous struct>" ->ₛ "data")) # Ptr  |-> data_ptr)
+  **  ((&((out)  # "<anonymous struct>" ->ₛ "size")) # Int  |-> 0)
+  **  (IntArray.seg data_ptr 0 output_size output_l )
+  **  (IntArray.undef_seg data_ptr output_size 10 )
+|--
+  “ (10 <= INT_MAX) ” 
+  &&  “ ((INT_MIN) <= 10) ”
+.
+
+Definition p163_generate_integers_safety_wit_8 := 
+forall (b0: Z) (a0: Z) (capacity: Z) (data_ptr: Z) (out: Z) (output_size: Z) (i: Z) (output_l: (@list Z)) (b: Z) (a: Z) (m: Z) ,
+  “ (i < 10) ” 
+  &&  “ (i <= b) ” 
+  &&  “ (m >= 0) ” 
+  &&  “ (a = (z_min (a0) (b0))) ” 
+  &&  “ (b = (z_max (a0) (b0))) ” 
+  &&  “ (0 < a) ” 
+  &&  “ (a < INT_MAX) ” 
+  &&  “ (0 < b) ” 
+  &&  “ (b < INT_MAX) ” 
+  &&  “ (generate_prefix a i b output_l ) ” 
+  &&  “ (output_size = (Zlength (output_l))) ” 
+  &&  “ (0 <= output_size) ” 
+  &&  “ (output_size <= 4) ” 
+  &&  “ (out <> 0) ” 
+  &&  “ (data_ptr <> 0) ” 
+  &&  “ (capacity = 10) ”
+  &&  ((( &( "m" ) )) # Int  |-> m)
+  **  ((( &( "a" ) )) # Int  |-> a)
+  **  ((( &( "b" ) )) # Int  |-> b)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "output_size" ) )) # Int  |-> output_size)
+  **  ((( &( "out" ) )) # Ptr  |-> out)
+  **  ((( &( "data" ) )) # Ptr  |-> data_ptr)
+  **  ((( &( "capacity" ) )) # Int  |-> capacity)
+  **  ((&((out)  # "<anonymous struct>" ->ₛ "data")) # Ptr  |-> data_ptr)
+  **  ((&((out)  # "<anonymous struct>" ->ₛ "size")) # Int  |-> 0)
+  **  (IntArray.seg data_ptr 0 output_size output_l )
+  **  (IntArray.undef_seg data_ptr output_size 10 )
+|--
+  “ ((i <> (INT_MIN)) \/ (2 <> (-1))) ” 
+  &&  “ (2 <> 0) ”
+.
+
+Definition p163_generate_integers_safety_wit_9 := 
+forall (b0: Z) (a0: Z) (capacity: Z) (data_ptr: Z) (out: Z) (output_size: Z) (i: Z) (output_l: (@list Z)) (b: Z) (a: Z) (m: Z) ,
+  “ (i < 10) ” 
+  &&  “ (i <= b) ” 
+  &&  “ (m >= 0) ” 
+  &&  “ (a = (z_min (a0) (b0))) ” 
+  &&  “ (b = (z_max (a0) (b0))) ” 
+  &&  “ (0 < a) ” 
+  &&  “ (a < INT_MAX) ” 
+  &&  “ (0 < b) ” 
+  &&  “ (b < INT_MAX) ” 
+  &&  “ (generate_prefix a i b output_l ) ” 
+  &&  “ (output_size = (Zlength (output_l))) ” 
+  &&  “ (0 <= output_size) ” 
+  &&  “ (output_size <= 4) ” 
+  &&  “ (out <> 0) ” 
+  &&  “ (data_ptr <> 0) ” 
+  &&  “ (capacity = 10) ”
+  &&  ((( &( "m" ) )) # Int  |-> m)
+  **  ((( &( "a" ) )) # Int  |-> a)
+  **  ((( &( "b" ) )) # Int  |-> b)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "output_size" ) )) # Int  |-> output_size)
+  **  ((( &( "out" ) )) # Ptr  |-> out)
+  **  ((( &( "data" ) )) # Ptr  |-> data_ptr)
+  **  ((( &( "capacity" ) )) # Int  |-> capacity)
+  **  ((&((out)  # "<anonymous struct>" ->ₛ "data")) # Ptr  |-> data_ptr)
+  **  ((&((out)  # "<anonymous struct>" ->ₛ "size")) # Int  |-> 0)
+  **  (IntArray.seg data_ptr 0 output_size output_l )
+  **  (IntArray.undef_seg data_ptr output_size 10 )
+|--
+  “ (2 <= INT_MAX) ” 
+  &&  “ ((INT_MIN) <= 2) ”
+.
+
+Definition p163_generate_integers_safety_wit_10 := 
+forall (b0: Z) (a0: Z) (capacity: Z) (data_ptr: Z) (out: Z) (output_size: Z) (i: Z) (output_l: (@list Z)) (b: Z) (a: Z) (m: Z) ,
+  “ (i < 10) ” 
+  &&  “ (i <= b) ” 
+  &&  “ (m >= 0) ” 
+  &&  “ (a = (z_min (a0) (b0))) ” 
+  &&  “ (b = (z_max (a0) (b0))) ” 
+  &&  “ (0 < a) ” 
+  &&  “ (a < INT_MAX) ” 
+  &&  “ (0 < b) ” 
+  &&  “ (b < INT_MAX) ” 
+  &&  “ (generate_prefix a i b output_l ) ” 
+  &&  “ (output_size = (Zlength (output_l))) ” 
+  &&  “ (0 <= output_size) ” 
+  &&  “ (output_size <= 4) ” 
+  &&  “ (out <> 0) ” 
+  &&  “ (data_ptr <> 0) ” 
+  &&  “ (capacity = 10) ”
+  &&  ((( &( "m" ) )) # Int  |-> m)
+  **  ((( &( "a" ) )) # Int  |-> a)
+  **  ((( &( "b" ) )) # Int  |-> b)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "output_size" ) )) # Int  |-> output_size)
+  **  ((( &( "out" ) )) # Ptr  |-> out)
+  **  ((( &( "data" ) )) # Ptr  |-> data_ptr)
+  **  ((( &( "capacity" ) )) # Int  |-> capacity)
+  **  ((&((out)  # "<anonymous struct>" ->ₛ "data")) # Ptr  |-> data_ptr)
+  **  ((&((out)  # "<anonymous struct>" ->ₛ "size")) # Int  |-> 0)
+  **  (IntArray.seg data_ptr 0 output_size output_l )
+  **  (IntArray.undef_seg data_ptr output_size 10 )
+|--
+  “ (0 <= INT_MAX) ” 
+  &&  “ ((INT_MIN) <= 0) ”
+.
+
+Definition p163_generate_integers_safety_wit_11 := 
+forall (b0: Z) (a0: Z) (capacity: Z) (data_ptr: Z) (out: Z) (output_size: Z) (i: Z) (output_l: (@list Z)) (b: Z) (a: Z) (m: Z) ,
+  “ ((i % ( 2 ) ) = 0) ” 
+  &&  “ (i < 10) ” 
+  &&  “ (i <= b) ” 
+  &&  “ (m >= 0) ” 
+  &&  “ (a = (z_min (a0) (b0))) ” 
+  &&  “ (b = (z_max (a0) (b0))) ” 
+  &&  “ (0 < a) ” 
+  &&  “ (a < INT_MAX) ” 
+  &&  “ (0 < b) ” 
+  &&  “ (b < INT_MAX) ” 
+  &&  “ (generate_prefix a i b output_l ) ” 
+  &&  “ (output_size = (Zlength (output_l))) ” 
+  &&  “ (0 <= output_size) ” 
+  &&  “ (output_size <= 4) ” 
+  &&  “ (out <> 0) ” 
+  &&  “ (data_ptr <> 0) ” 
+  &&  “ (capacity = 10) ”
+  &&  (IntArray.seg data_ptr 0 (output_size + 1 ) (app (output_l) ((cons (i) (nil)))) )
+  **  (IntArray.undef_seg data_ptr (output_size + 1 ) 10 )
+  **  ((( &( "m" ) )) # Int  |-> m)
+  **  ((( &( "a" ) )) # Int  |-> a)
+  **  ((( &( "b" ) )) # Int  |-> b)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "output_size" ) )) # Int  |-> output_size)
+  **  ((( &( "out" ) )) # Ptr  |-> out)
+  **  ((( &( "data" ) )) # Ptr  |-> data_ptr)
+  **  ((( &( "capacity" ) )) # Int  |-> capacity)
+  **  ((&((out)  # "<anonymous struct>" ->ₛ "data")) # Ptr  |-> data_ptr)
+  **  ((&((out)  # "<anonymous struct>" ->ₛ "size")) # Int  |-> 0)
+|--
+  “ ((output_size + 1 ) <= INT_MAX) ” 
+  &&  “ ((INT_MIN) <= (output_size + 1 )) ”
+.
+
+Definition p163_generate_integers_safety_wit_12 := 
+forall (b0: Z) (a0: Z) (capacity: Z) (data_ptr: Z) (out: Z) (output_size: Z) (i: Z) (output_l: (@list Z)) (b: Z) (a: Z) (m: Z) ,
+  “ ((i % ( 2 ) ) <> 0) ” 
+  &&  “ (i < 10) ” 
+  &&  “ (i <= b) ” 
+  &&  “ (m >= 0) ” 
+  &&  “ (a = (z_min (a0) (b0))) ” 
+  &&  “ (b = (z_max (a0) (b0))) ” 
+  &&  “ (0 < a) ” 
+  &&  “ (a < INT_MAX) ” 
+  &&  “ (0 < b) ” 
+  &&  “ (b < INT_MAX) ” 
+  &&  “ (generate_prefix a i b output_l ) ” 
+  &&  “ (output_size = (Zlength (output_l))) ” 
+  &&  “ (0 <= output_size) ” 
+  &&  “ (output_size <= 4) ” 
+  &&  “ (out <> 0) ” 
+  &&  “ (data_ptr <> 0) ” 
+  &&  “ (capacity = 10) ”
+  &&  ((( &( "m" ) )) # Int  |-> m)
+  **  ((( &( "a" ) )) # Int  |-> a)
+  **  ((( &( "b" ) )) # Int  |-> b)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "output_size" ) )) # Int  |-> output_size)
+  **  ((( &( "out" ) )) # Ptr  |-> out)
+  **  ((( &( "data" ) )) # Ptr  |-> data_ptr)
+  **  ((( &( "capacity" ) )) # Int  |-> capacity)
+  **  ((&((out)  # "<anonymous struct>" ->ₛ "data")) # Ptr  |-> data_ptr)
+  **  ((&((out)  # "<anonymous struct>" ->ₛ "size")) # Int  |-> 0)
+  **  (IntArray.seg data_ptr 0 output_size output_l )
+  **  (IntArray.undef_seg data_ptr output_size 10 )
+|--
+  “ ((i + 1 ) <= INT_MAX) ” 
+  &&  “ ((INT_MIN) <= (i + 1 )) ”
+.
+
+Definition p163_generate_integers_safety_wit_13 := 
+forall (b0: Z) (a0: Z) (capacity: Z) (data_ptr: Z) (out: Z) (output_size: Z) (i: Z) (output_l: (@list Z)) (b: Z) (a: Z) (m: Z) ,
+  “ (i >= 10) ” 
+  &&  “ (i <= b) ” 
+  &&  “ (m >= 0) ” 
+  &&  “ (a = (z_min (a0) (b0))) ” 
+  &&  “ (b = (z_max (a0) (b0))) ” 
+  &&  “ (0 < a) ” 
+  &&  “ (a < INT_MAX) ” 
+  &&  “ (0 < b) ” 
+  &&  “ (b < INT_MAX) ” 
+  &&  “ (generate_prefix a i b output_l ) ” 
+  &&  “ (output_size = (Zlength (output_l))) ” 
+  &&  “ (0 <= output_size) ” 
+  &&  “ (output_size <= 4) ” 
+  &&  “ (out <> 0) ” 
+  &&  “ (data_ptr <> 0) ” 
+  &&  “ (capacity = 10) ”
+  &&  ((( &( "m" ) )) # Int  |-> m)
+  **  ((( &( "a" ) )) # Int  |-> a)
+  **  ((( &( "b" ) )) # Int  |-> b)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "output_size" ) )) # Int  |-> output_size)
+  **  ((( &( "out" ) )) # Ptr  |-> out)
+  **  ((( &( "data" ) )) # Ptr  |-> data_ptr)
+  **  ((( &( "capacity" ) )) # Int  |-> capacity)
+  **  ((&((out)  # "<anonymous struct>" ->ₛ "data")) # Ptr  |-> data_ptr)
+  **  ((&((out)  # "<anonymous struct>" ->ₛ "size")) # Int  |-> 0)
+  **  (IntArray.seg data_ptr 0 output_size output_l )
+  **  (IntArray.undef_seg data_ptr output_size 10 )
+|--
+  “ ((i + 1 ) <= INT_MAX) ” 
+  &&  “ ((INT_MIN) <= (i + 1 )) ”
+.
+
+Definition p163_generate_integers_safety_wit_14 := 
+forall (b0: Z) (a0: Z) (capacity: Z) (data_ptr: Z) (out: Z) (output_size: Z) (i: Z) (output_l: (@list Z)) (b: Z) (a: Z) (m: Z) ,
+  “ ((i % ( 2 ) ) = 0) ” 
+  &&  “ (i < 10) ” 
+  &&  “ (i <= b) ” 
+  &&  “ (m >= 0) ” 
+  &&  “ (a = (z_min (a0) (b0))) ” 
+  &&  “ (b = (z_max (a0) (b0))) ” 
+  &&  “ (0 < a) ” 
+  &&  “ (a < INT_MAX) ” 
+  &&  “ (0 < b) ” 
+  &&  “ (b < INT_MAX) ” 
+  &&  “ (generate_prefix a i b output_l ) ” 
+  &&  “ (output_size = (Zlength (output_l))) ” 
+  &&  “ (0 <= output_size) ” 
+  &&  “ (output_size <= 4) ” 
+  &&  “ (out <> 0) ” 
+  &&  “ (data_ptr <> 0) ” 
+  &&  “ (capacity = 10) ”
+  &&  (IntArray.seg data_ptr 0 (output_size + 1 ) (app (output_l) ((cons (i) (nil)))) )
+  **  (IntArray.undef_seg data_ptr (output_size + 1 ) 10 )
+  **  ((( &( "m" ) )) # Int  |-> m)
+  **  ((( &( "a" ) )) # Int  |-> a)
+  **  ((( &( "b" ) )) # Int  |-> b)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "output_size" ) )) # Int  |-> (output_size + 1 ))
+  **  ((( &( "out" ) )) # Ptr  |-> out)
+  **  ((( &( "data" ) )) # Ptr  |-> data_ptr)
+  **  ((( &( "capacity" ) )) # Int  |-> capacity)
+  **  ((&((out)  # "<anonymous struct>" ->ₛ "data")) # Ptr  |-> data_ptr)
+  **  ((&((out)  # "<anonymous struct>" ->ₛ "size")) # Int  |-> 0)
+|--
+  “ ((i + 1 ) <= INT_MAX) ” 
+  &&  “ ((INT_MIN) <= (i + 1 )) ”
+.
+
+Definition p163_generate_integers_entail_wit_1_1 := 
+forall (b_pre: Z) (a_pre: Z) (b0: Z) (a0: Z) (retval: Z) ,
+  “ (b_pre < a_pre) ” 
+  &&  “ (retval <> 0) ” 
+  &&  “ (a_pre = a0) ” 
+  &&  “ (b_pre = b0) ” 
+  &&  “ (problem_163_pre a0 b0 ) ” 
+  &&  “ (0 < a0) ” 
+  &&  “ (a0 < INT_MAX) ” 
+  &&  “ (0 < b0) ” 
+  &&  “ (b0 < INT_MAX) ”
+  &&  ((&((retval)  # "<anonymous struct>" ->ₛ "data")) # Ptr  |-> 0)
+  **  ((&((retval)  # "<anonymous struct>" ->ₛ "size")) # Int  |-> 0)
+|--
+  “ (a_pre >= 0) ” 
+  &&  “ (b_pre = (z_min (a0) (b0))) ” 
+  &&  “ (a_pre = (z_max (a0) (b0))) ” 
+  &&  “ (0 < b_pre) ” 
+  &&  “ (b_pre < INT_MAX) ” 
+  &&  “ (0 < a_pre) ” 
+  &&  “ (a_pre < INT_MAX) ” 
+  &&  “ (b_pre <= a_pre) ” 
+  &&  “ (retval <> 0) ”
+  &&  ((&((retval)  # "<anonymous struct>" ->ₛ "data")) # Ptr  |-> 0)
+  **  ((&((retval)  # "<anonymous struct>" ->ₛ "size")) # Int  |-> 0)
+.
+
+Definition p163_generate_integers_entail_wit_1_2 := 
+forall (b_pre: Z) (a_pre: Z) (b0: Z) (a0: Z) (retval: Z) ,
+  “ (b_pre >= a_pre) ” 
+  &&  “ (retval <> 0) ” 
+  &&  “ (a_pre = a0) ” 
+  &&  “ (b_pre = b0) ” 
+  &&  “ (problem_163_pre a0 b0 ) ” 
+  &&  “ (0 < a0) ” 
+  &&  “ (a0 < INT_MAX) ” 
+  &&  “ (0 < b0) ” 
+  &&  “ (b0 < INT_MAX) ”
+  &&  ((&((retval)  # "<anonymous struct>" ->ₛ "data")) # Ptr  |-> 0)
+  **  ((&((retval)  # "<anonymous struct>" ->ₛ "size")) # Int  |-> 0)
+|--
+  “ (0 >= 0) ” 
+  &&  “ (a_pre = (z_min (a0) (b0))) ” 
+  &&  “ (b_pre = (z_max (a0) (b0))) ” 
+  &&  “ (0 < a_pre) ” 
+  &&  “ (a_pre < INT_MAX) ” 
+  &&  “ (0 < b_pre) ” 
+  &&  “ (b_pre < INT_MAX) ” 
+  &&  “ (a_pre <= b_pre) ” 
+  &&  “ (retval <> 0) ”
+  &&  ((&((retval)  # "<anonymous struct>" ->ₛ "data")) # Ptr  |-> 0)
+  **  ((&((retval)  # "<anonymous struct>" ->ₛ "size")) # Int  |-> 0)
+.
+
+Definition p163_generate_integers_entail_wit_2 := 
+forall (b0: Z) (a0: Z) (m: Z) (a: Z) (b: Z) (out: Z) (retval: Z) ,
+  “ (retval <> 0) ” 
+  &&  “ (retval <> 0) ” 
+  &&  “ (m >= 0) ” 
+  &&  “ (a = (z_min (a0) (b0))) ” 
+  &&  “ (b = (z_max (a0) (b0))) ” 
+  &&  “ (0 < a) ” 
+  &&  “ (a < INT_MAX) ” 
+  &&  “ (0 < b) ” 
+  &&  “ (b < INT_MAX) ” 
+  &&  “ (a <= b) ” 
+  &&  “ (out <> 0) ”
+  &&  (IntArray.undef_full retval 10 )
+  **  ((&((out)  # "<anonymous struct>" ->ₛ "data")) # Ptr  |-> retval)
+  **  ((&((out)  # "<anonymous struct>" ->ₛ "size")) # Int  |-> 0)
+|--
+  EX (output_l: (@list Z)) ,
+  “ (m >= 0) ” 
+  &&  “ (a = (z_min (a0) (b0))) ” 
+  &&  “ (b = (z_max (a0) (b0))) ” 
+  &&  “ (0 < a) ” 
+  &&  “ (a < INT_MAX) ” 
+  &&  “ (0 < b) ” 
+  &&  “ (b < INT_MAX) ” 
+  &&  “ (generate_prefix a a b output_l ) ” 
+  &&  “ (0 = (Zlength (output_l))) ” 
+  &&  “ (0 <= 0) ” 
+  &&  “ (0 <= 4) ” 
+  &&  “ (out <> 0) ” 
+  &&  “ (retval <> 0) ” 
+  &&  “ (10 = 10) ”
+  &&  ((&((out)  # "<anonymous struct>" ->ₛ "data")) # Ptr  |-> retval)
+  **  ((&((out)  # "<anonymous struct>" ->ₛ "size")) # Int  |-> 0)
+  **  (IntArray.seg retval 0 0 output_l )
+  **  (IntArray.undef_seg retval 0 10 )
+.
+
+Definition p163_generate_integers_entail_wit_3_1 := 
+forall (b0: Z) (a0: Z) (capacity: Z) (data_ptr: Z) (out: Z) (output_size: Z) (i: Z) (output_l_2: (@list Z)) (b: Z) (a: Z) (m: Z) ,
+  “ ((i % ( 2 ) ) = 0) ” 
+  &&  “ (i < 10) ” 
+  &&  “ (i <= b) ” 
+  &&  “ (m >= 0) ” 
+  &&  “ (a = (z_min (a0) (b0))) ” 
+  &&  “ (b = (z_max (a0) (b0))) ” 
+  &&  “ (0 < a) ” 
+  &&  “ (a < INT_MAX) ” 
+  &&  “ (0 < b) ” 
+  &&  “ (b < INT_MAX) ” 
+  &&  “ (generate_prefix a i b output_l_2 ) ” 
+  &&  “ (output_size = (Zlength (output_l_2))) ” 
+  &&  “ (0 <= output_size) ” 
+  &&  “ (output_size <= 4) ” 
+  &&  “ (out <> 0) ” 
+  &&  “ (data_ptr <> 0) ” 
+  &&  “ (capacity = 10) ”
+  &&  (IntArray.seg data_ptr 0 (output_size + 1 ) (app (output_l_2) ((cons (i) (nil)))) )
+  **  (IntArray.undef_seg data_ptr (output_size + 1 ) 10 )
+  **  ((&((out)  # "<anonymous struct>" ->ₛ "data")) # Ptr  |-> data_ptr)
+  **  ((&((out)  # "<anonymous struct>" ->ₛ "size")) # Int  |-> 0)
+|--
+  EX (output_l: (@list Z)) ,
+  “ (m >= 0) ” 
+  &&  “ (a = (z_min (a0) (b0))) ” 
+  &&  “ (b = (z_max (a0) (b0))) ” 
+  &&  “ (0 < a) ” 
+  &&  “ (a < INT_MAX) ” 
+  &&  “ (0 < b) ” 
+  &&  “ (b < INT_MAX) ” 
+  &&  “ (generate_prefix a (i + 1 ) b output_l ) ” 
+  &&  “ ((output_size + 1 ) = (Zlength (output_l))) ” 
+  &&  “ (0 <= (output_size + 1 )) ” 
+  &&  “ ((output_size + 1 ) <= 4) ” 
+  &&  “ (out <> 0) ” 
+  &&  “ (data_ptr <> 0) ” 
+  &&  “ (capacity = 10) ”
+  &&  ((&((out)  # "<anonymous struct>" ->ₛ "data")) # Ptr  |-> data_ptr)
+  **  ((&((out)  # "<anonymous struct>" ->ₛ "size")) # Int  |-> 0)
+  **  (IntArray.seg data_ptr 0 (output_size + 1 ) output_l )
+  **  (IntArray.undef_seg data_ptr (output_size + 1 ) 10 )
+.
+
+Definition p163_generate_integers_entail_wit_3_2 := 
+forall (b0: Z) (a0: Z) (capacity: Z) (data_ptr: Z) (out: Z) (output_size: Z) (i: Z) (output_l_2: (@list Z)) (b: Z) (a: Z) (m: Z) ,
+  “ (i >= 10) ” 
+  &&  “ (i <= b) ” 
+  &&  “ (m >= 0) ” 
+  &&  “ (a = (z_min (a0) (b0))) ” 
+  &&  “ (b = (z_max (a0) (b0))) ” 
+  &&  “ (0 < a) ” 
+  &&  “ (a < INT_MAX) ” 
+  &&  “ (0 < b) ” 
+  &&  “ (b < INT_MAX) ” 
+  &&  “ (generate_prefix a i b output_l_2 ) ” 
+  &&  “ (output_size = (Zlength (output_l_2))) ” 
+  &&  “ (0 <= output_size) ” 
+  &&  “ (output_size <= 4) ” 
+  &&  “ (out <> 0) ” 
+  &&  “ (data_ptr <> 0) ” 
+  &&  “ (capacity = 10) ”
+  &&  ((&((out)  # "<anonymous struct>" ->ₛ "data")) # Ptr  |-> data_ptr)
+  **  ((&((out)  # "<anonymous struct>" ->ₛ "size")) # Int  |-> 0)
+  **  (IntArray.seg data_ptr 0 output_size output_l_2 )
+  **  (IntArray.undef_seg data_ptr output_size 10 )
+|--
+  EX (output_l: (@list Z)) ,
+  “ (m >= 0) ” 
+  &&  “ (a = (z_min (a0) (b0))) ” 
+  &&  “ (b = (z_max (a0) (b0))) ” 
+  &&  “ (0 < a) ” 
+  &&  “ (a < INT_MAX) ” 
+  &&  “ (0 < b) ” 
+  &&  “ (b < INT_MAX) ” 
+  &&  “ (generate_prefix a (i + 1 ) b output_l ) ” 
+  &&  “ (output_size = (Zlength (output_l))) ” 
+  &&  “ (0 <= output_size) ” 
+  &&  “ (output_size <= 4) ” 
+  &&  “ (out <> 0) ” 
+  &&  “ (data_ptr <> 0) ” 
+  &&  “ (capacity = 10) ”
+  &&  ((&((out)  # "<anonymous struct>" ->ₛ "data")) # Ptr  |-> data_ptr)
+  **  ((&((out)  # "<anonymous struct>" ->ₛ "size")) # Int  |-> 0)
+  **  (IntArray.seg data_ptr 0 output_size output_l )
+  **  (IntArray.undef_seg data_ptr output_size 10 )
+.
+
+Definition p163_generate_integers_entail_wit_3_3 := 
+forall (b0: Z) (a0: Z) (capacity: Z) (data_ptr: Z) (out: Z) (output_size: Z) (i: Z) (output_l_2: (@list Z)) (b: Z) (a: Z) (m: Z) ,
+  “ ((i % ( 2 ) ) <> 0) ” 
+  &&  “ (i < 10) ” 
+  &&  “ (i <= b) ” 
+  &&  “ (m >= 0) ” 
+  &&  “ (a = (z_min (a0) (b0))) ” 
+  &&  “ (b = (z_max (a0) (b0))) ” 
+  &&  “ (0 < a) ” 
+  &&  “ (a < INT_MAX) ” 
+  &&  “ (0 < b) ” 
+  &&  “ (b < INT_MAX) ” 
+  &&  “ (generate_prefix a i b output_l_2 ) ” 
+  &&  “ (output_size = (Zlength (output_l_2))) ” 
+  &&  “ (0 <= output_size) ” 
+  &&  “ (output_size <= 4) ” 
+  &&  “ (out <> 0) ” 
+  &&  “ (data_ptr <> 0) ” 
+  &&  “ (capacity = 10) ”
+  &&  ((&((out)  # "<anonymous struct>" ->ₛ "data")) # Ptr  |-> data_ptr)
+  **  ((&((out)  # "<anonymous struct>" ->ₛ "size")) # Int  |-> 0)
+  **  (IntArray.seg data_ptr 0 output_size output_l_2 )
+  **  (IntArray.undef_seg data_ptr output_size 10 )
+|--
+  EX (output_l: (@list Z)) ,
+  “ (m >= 0) ” 
+  &&  “ (a = (z_min (a0) (b0))) ” 
+  &&  “ (b = (z_max (a0) (b0))) ” 
+  &&  “ (0 < a) ” 
+  &&  “ (a < INT_MAX) ” 
+  &&  “ (0 < b) ” 
+  &&  “ (b < INT_MAX) ” 
+  &&  “ (generate_prefix a (i + 1 ) b output_l ) ” 
+  &&  “ (output_size = (Zlength (output_l))) ” 
+  &&  “ (0 <= output_size) ” 
+  &&  “ (output_size <= 4) ” 
+  &&  “ (out <> 0) ” 
+  &&  “ (data_ptr <> 0) ” 
+  &&  “ (capacity = 10) ”
+  &&  ((&((out)  # "<anonymous struct>" ->ₛ "data")) # Ptr  |-> data_ptr)
+  **  ((&((out)  # "<anonymous struct>" ->ₛ "size")) # Int  |-> 0)
+  **  (IntArray.seg data_ptr 0 output_size output_l )
+  **  (IntArray.undef_seg data_ptr output_size 10 )
+.
+
+Definition p163_generate_integers_return_wit_1 := 
+forall (b0: Z) (a0: Z) (capacity_2: Z) (data_ptr: Z) (out: Z) (output_size_2: Z) (i: Z) (output_l_2: (@list Z)) (b: Z) (a: Z) (m: Z) ,
+  “ (i > b) ” 
+  &&  “ (m >= 0) ” 
+  &&  “ (a = (z_min (a0) (b0))) ” 
+  &&  “ (b = (z_max (a0) (b0))) ” 
+  &&  “ (0 < a) ” 
+  &&  “ (a < INT_MAX) ” 
+  &&  “ (0 < b) ” 
+  &&  “ (b < INT_MAX) ” 
+  &&  “ (generate_prefix a i b output_l_2 ) ” 
+  &&  “ (output_size_2 = (Zlength (output_l_2))) ” 
+  &&  “ (0 <= output_size_2) ” 
+  &&  “ (output_size_2 <= 4) ” 
+  &&  “ (out <> 0) ” 
+  &&  “ (data_ptr <> 0) ” 
+  &&  “ (capacity_2 = 10) ”
+  &&  ((&((out)  # "<anonymous struct>" ->ₛ "data")) # Ptr  |-> data_ptr)
+  **  ((&((out)  # "<anonymous struct>" ->ₛ "size")) # Int  |-> output_size_2)
+  **  (IntArray.seg data_ptr 0 output_size_2 output_l_2 )
+  **  (IntArray.undef_seg data_ptr output_size_2 10 )
+|--
+  EX (output_l: (@list Z))  (capacity: Z)  (output_size: Z)  (data: Z) ,
+  “ (out <> 0) ” 
+  &&  “ (data <> 0) ” 
+  &&  “ (0 <= output_size) ” 
+  &&  “ (output_size <= capacity) ” 
+  &&  “ (capacity = 10) ” 
+  &&  “ (problem_163_spec a0 b0 output_l ) ” 
+  &&  “ (output_size = (Zlength (output_l))) ”
+  &&  ((&((out)  # "<anonymous struct>" ->ₛ "data")) # Ptr  |-> data)
+  **  ((&((out)  # "<anonymous struct>" ->ₛ "size")) # Int  |-> output_size)
+  **  (IntArray.seg data 0 output_size output_l )
+  **  (IntArray.undef_seg data output_size 10 )
+.
+
+Definition p163_generate_integers_partial_solve_wit_1 := 
+forall (b_pre: Z) (a_pre: Z) (b0: Z) (a0: Z) ,
+  “ (a_pre = a0) ” 
+  &&  “ (b_pre = b0) ” 
+  &&  “ (problem_163_pre a0 b0 ) ” 
+  &&  “ (0 < a0) ” 
+  &&  “ (a0 < INT_MAX) ” 
+  &&  “ (0 < b0) ” 
+  &&  “ (b0 < INT_MAX) ”
+  &&  emp
+|--
+  “ (a_pre = a0) ” 
+  &&  “ (b_pre = b0) ” 
+  &&  “ (problem_163_pre a0 b0 ) ” 
+  &&  “ (0 < a0) ” 
+  &&  “ (a0 < INT_MAX) ” 
+  &&  “ (0 < b0) ” 
+  &&  “ (b0 < INT_MAX) ”
+  &&  emp
+.
+
+Definition p163_generate_integers_partial_solve_wit_2_pure := 
+forall (b0: Z) (a0: Z) (m: Z) (a: Z) (b: Z) (out: Z) ,
+  “ (m >= 0) ” 
+  &&  “ (a = (z_min (a0) (b0))) ” 
+  &&  “ (b = (z_max (a0) (b0))) ” 
+  &&  “ (0 < a) ” 
+  &&  “ (a < INT_MAX) ” 
+  &&  “ (0 < b) ” 
+  &&  “ (b < INT_MAX) ” 
+  &&  “ (a <= b) ” 
+  &&  “ (out <> 0) ”
+  &&  ((( &( "capacity" ) )) # Int  |-> 10)
+  **  ((( &( "m" ) )) # Int  |-> m)
+  **  ((( &( "a" ) )) # Int  |-> a)
+  **  ((( &( "b" ) )) # Int  |-> b)
+  **  ((( &( "out" ) )) # Ptr  |-> out)
+  **  ((&((out)  # "<anonymous struct>" ->ₛ "data")) # Ptr  |-> 0)
+  **  ((&((out)  # "<anonymous struct>" ->ₛ "size")) # Int  |-> 0)
+|--
+  “ (10 >= 0) ” 
+  &&  “ (10 < INT_MAX) ”
+.
+
+Definition p163_generate_integers_partial_solve_wit_2_aux := 
+forall (b0: Z) (a0: Z) (m: Z) (a: Z) (b: Z) (out: Z) ,
+  “ (m >= 0) ” 
+  &&  “ (a = (z_min (a0) (b0))) ” 
+  &&  “ (b = (z_max (a0) (b0))) ” 
+  &&  “ (0 < a) ” 
+  &&  “ (a < INT_MAX) ” 
+  &&  “ (0 < b) ” 
+  &&  “ (b < INT_MAX) ” 
+  &&  “ (a <= b) ” 
+  &&  “ (out <> 0) ”
+  &&  ((&((out)  # "<anonymous struct>" ->ₛ "data")) # Ptr  |-> 0)
+  **  ((&((out)  # "<anonymous struct>" ->ₛ "size")) # Int  |-> 0)
+|--
+  “ (10 >= 0) ” 
+  &&  “ (10 < INT_MAX) ” 
+  &&  “ (m >= 0) ” 
+  &&  “ (a = (z_min (a0) (b0))) ” 
+  &&  “ (b = (z_max (a0) (b0))) ” 
+  &&  “ (0 < a) ” 
+  &&  “ (a < INT_MAX) ” 
+  &&  “ (0 < b) ” 
+  &&  “ (b < INT_MAX) ” 
+  &&  “ (a <= b) ” 
+  &&  “ (out <> 0) ”
+  &&  ((&((out)  # "<anonymous struct>" ->ₛ "data")) # Ptr  |-> 0)
+  **  ((&((out)  # "<anonymous struct>" ->ₛ "size")) # Int  |-> 0)
+.
+
+Definition p163_generate_integers_partial_solve_wit_2 := p163_generate_integers_partial_solve_wit_2_pure -> p163_generate_integers_partial_solve_wit_2_aux.
+
+Definition p163_generate_integers_partial_solve_wit_3 := 
+forall (b0: Z) (a0: Z) (capacity: Z) (data_ptr: Z) (out: Z) (output_size: Z) (i: Z) (output_l: (@list Z)) (b: Z) (a: Z) (m: Z) ,
+  “ ((i % ( 2 ) ) = 0) ” 
+  &&  “ (i < 10) ” 
+  &&  “ (i <= b) ” 
+  &&  “ (m >= 0) ” 
+  &&  “ (a = (z_min (a0) (b0))) ” 
+  &&  “ (b = (z_max (a0) (b0))) ” 
+  &&  “ (0 < a) ” 
+  &&  “ (a < INT_MAX) ” 
+  &&  “ (0 < b) ” 
+  &&  “ (b < INT_MAX) ” 
+  &&  “ (generate_prefix a i b output_l ) ” 
+  &&  “ (output_size = (Zlength (output_l))) ” 
+  &&  “ (0 <= output_size) ” 
+  &&  “ (output_size <= 4) ” 
+  &&  “ (out <> 0) ” 
+  &&  “ (data_ptr <> 0) ” 
+  &&  “ (capacity = 10) ”
+  &&  ((&((out)  # "<anonymous struct>" ->ₛ "data")) # Ptr  |-> data_ptr)
+  **  ((&((out)  # "<anonymous struct>" ->ₛ "size")) # Int  |-> 0)
+  **  (IntArray.seg data_ptr 0 output_size output_l )
+  **  (IntArray.undef_seg data_ptr output_size 10 )
+|--
+  “ ((i % ( 2 ) ) = 0) ” 
+  &&  “ (i < 10) ” 
+  &&  “ (i <= b) ” 
+  &&  “ (m >= 0) ” 
+  &&  “ (a = (z_min (a0) (b0))) ” 
+  &&  “ (b = (z_max (a0) (b0))) ” 
+  &&  “ (0 < a) ” 
+  &&  “ (a < INT_MAX) ” 
+  &&  “ (0 < b) ” 
+  &&  “ (b < INT_MAX) ” 
+  &&  “ (generate_prefix a i b output_l ) ” 
+  &&  “ (output_size = (Zlength (output_l))) ” 
+  &&  “ (0 <= output_size) ” 
+  &&  “ (output_size <= 4) ” 
+  &&  “ (out <> 0) ” 
+  &&  “ (data_ptr <> 0) ” 
+  &&  “ (capacity = 10) ”
+  &&  (((data_ptr + (output_size * sizeof(INT) ) )) # Int  |->_)
+  **  (IntArray.undef_seg data_ptr (output_size + 1 ) 10 )
+  **  ((&((out)  # "<anonymous struct>" ->ₛ "data")) # Ptr  |-> data_ptr)
+  **  ((&((out)  # "<anonymous struct>" ->ₛ "size")) # Int  |-> 0)
+  **  (IntArray.seg data_ptr 0 output_size output_l )
+.
+
+Module Type VC_Correct.
+
+Include int_array_Strategy_Correct.
+Include uint_array_Strategy_Correct.
+Include undef_uint_array_Strategy_Correct.
+Include array_shape_Strategy_Correct.
+
+Axiom proof_of_p163_generate_integers_safety_wit_1 : p163_generate_integers_safety_wit_1.
+Axiom proof_of_p163_generate_integers_safety_wit_2 : p163_generate_integers_safety_wit_2.
+Axiom proof_of_p163_generate_integers_safety_wit_3 : p163_generate_integers_safety_wit_3.
+Axiom proof_of_p163_generate_integers_safety_wit_4 : p163_generate_integers_safety_wit_4.
+Axiom proof_of_p163_generate_integers_safety_wit_5 : p163_generate_integers_safety_wit_5.
+Axiom proof_of_p163_generate_integers_safety_wit_6 : p163_generate_integers_safety_wit_6.
+Axiom proof_of_p163_generate_integers_safety_wit_7 : p163_generate_integers_safety_wit_7.
+Axiom proof_of_p163_generate_integers_safety_wit_8 : p163_generate_integers_safety_wit_8.
+Axiom proof_of_p163_generate_integers_safety_wit_9 : p163_generate_integers_safety_wit_9.
+Axiom proof_of_p163_generate_integers_safety_wit_10 : p163_generate_integers_safety_wit_10.
+Axiom proof_of_p163_generate_integers_safety_wit_11 : p163_generate_integers_safety_wit_11.
+Axiom proof_of_p163_generate_integers_safety_wit_12 : p163_generate_integers_safety_wit_12.
+Axiom proof_of_p163_generate_integers_safety_wit_13 : p163_generate_integers_safety_wit_13.
+Axiom proof_of_p163_generate_integers_safety_wit_14 : p163_generate_integers_safety_wit_14.
+Axiom proof_of_p163_generate_integers_entail_wit_1_1 : p163_generate_integers_entail_wit_1_1.
+Axiom proof_of_p163_generate_integers_entail_wit_1_2 : p163_generate_integers_entail_wit_1_2.
+Axiom proof_of_p163_generate_integers_entail_wit_2 : p163_generate_integers_entail_wit_2.
+Axiom proof_of_p163_generate_integers_entail_wit_3_1 : p163_generate_integers_entail_wit_3_1.
+Axiom proof_of_p163_generate_integers_entail_wit_3_2 : p163_generate_integers_entail_wit_3_2.
+Axiom proof_of_p163_generate_integers_entail_wit_3_3 : p163_generate_integers_entail_wit_3_3.
+Axiom proof_of_p163_generate_integers_return_wit_1 : p163_generate_integers_return_wit_1.
+Axiom proof_of_p163_generate_integers_partial_solve_wit_1 : p163_generate_integers_partial_solve_wit_1.
+Axiom proof_of_p163_generate_integers_partial_solve_wit_2_pure : p163_generate_integers_partial_solve_wit_2_pure.
+Axiom proof_of_p163_generate_integers_partial_solve_wit_2 : p163_generate_integers_partial_solve_wit_2.
+Axiom proof_of_p163_generate_integers_partial_solve_wit_3 : p163_generate_integers_partial_solve_wit_3.
+
+End VC_Correct.

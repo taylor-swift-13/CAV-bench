@@ -1,0 +1,16 @@
+Blocked in symexec on the first copy loop of `p145_order_by_points`.
+
+What happened:
+- `signed_digit_score` now gets past symexec.
+- Symexec stops in `p145_order_by_points` at the first loop, currently reporting `Cannot derive the precondition of Memory Read` at `verify_20260615_1358557229_p145_order_by_points.c:188`.
+- I tried multiple frame shapes for `out`, `data`, and `score`, but the first copy loop still does not stabilize enough to generate `p145_order_by_points_goal.v`.
+
+What I changed:
+- Added loop invariants for the three loops inside `signed_digit_score`.
+- Added loop invariants for the copy loop and the two bubble-sort loops in `p145_order_by_points`.
+- Recorded the current blocker and attempts in:
+  - [`logs/issues.md`](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260615_1358557229_p145_order_by_points/logs/issues.md)
+  - [`logs/metrics.md`](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260615_1358557229_p145_order_by_points/logs/metrics.md)
+
+Next step:
+1. Simplify the first copy-loop invariant to the smallest `array_auto`-style frame that still preserves `data` and `score`, then rerun symexec.

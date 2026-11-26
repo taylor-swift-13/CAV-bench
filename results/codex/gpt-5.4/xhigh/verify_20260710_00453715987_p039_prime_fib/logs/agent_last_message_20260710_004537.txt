@@ -1,0 +1,5 @@
+Final Result: Success
+
+[ p039_prime_fib_proof_manual.v ](/home/yangfp/CAV/DLC/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260710_00453715987_p039_prime_fib/p039_prime_fib_proof_manual.v:1) now contains complete proofs for all required manual witnesses. I did not need to change the staged C file. The runner-specified sequence succeeded in the current QCP mirror: `symexec`, `deps/p039_prime_fib.v`, `p039_prime_fib_goal.v`, `p039_prime_fib_proof_auto.v`, `p039_prime_fib_proof_manual.v`, and `p039_prime_fib_goal_check.v`.
+
+I also wrote [issues.md](/home/yangfp/CAV/DLC/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260710_00453715987_p039_prime_fib/logs/issues.md:1) and [metrics.md](/home/yangfp/CAV/DLC/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260710_00453715987_p039_prime_fib/logs/metrics.md:1). `Admitted`/`Axiom` and forbidden-lemma scans on `p039_prime_fib_proof_manual.v` had no hits. Case-owned `.tmp` probes and `.aux` files were removed; `logs/.tmp` still has environment-managed busy mount directories created by the sandbox itself.

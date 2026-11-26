@@ -1,0 +1,12 @@
+Final Result: Success
+
+Updated the case annotation and local spec/proof files so the refreshed VC matches the intended contract. The key fixes were carrying `0 <= n <= 46340` through the loop invariants, adding `cur <= i` in the inner loops, and then rebuilding the manual witness proofs against the regenerated goals.
+
+Verification completed in the active QCP mirror:
+- `symexec` passed
+- `p036_fizz_buzz_goal.v` compiled
+- `p036_fizz_buzz_proof_auto.v` compiled
+- `p036_fizz_buzz_proof_manual.v` compiled
+- `p036_fizz_buzz_goal_check.v` compiled
+
+I also wrote [issues.md](/home/yangfp/CAV/DLC/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260706_04075825546_p036_fizz_buzz/logs/issues.md) and [metrics.md](/home/yangfp/CAV/DLC/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260706_04075825546_p036_fizz_buzz/logs/metrics.md). The manual/lib files are clean for `Admitted`, extra `Axiom`, and forbidden lemmas.

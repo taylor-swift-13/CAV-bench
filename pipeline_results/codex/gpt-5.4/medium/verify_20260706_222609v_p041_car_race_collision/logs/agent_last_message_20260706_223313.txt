@@ -1,0 +1,5 @@
+`[p041_car_race_collision_proof_manual.v](/home/yangfp/CAV/DLC/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260706_222609v_p041_car_race_collision/p041_car_race_collision_proof_manual.v)` is now fully proved. The manual obligations reduced to the two split safety goals plus the combined safety witness, and all three discharge with `pre_process`; `goal.v`, `proof_auto.v`, `proof_manual.v`, and `goal_check.v` all compile in the required order.
+
+I also wrote `[issues.md](/home/yangfp/CAV/DLC/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260706_222609v_p041_car_race_collision/logs/issues.md)` and `[metrics.md](/home/yangfp/CAV/DLC/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260706_222609v_p041_car_race_collision/logs/metrics.md)`. One caveat is recorded there: the active Coq dir was missing the staged target `.v` files despite `proof-only` mode, so I had to regenerate them once with the exact case `symexec` command before proving. Forbidden-lemma scan is clean, and the hand-written file has no `Admitted` or extra `Axiom`.
+
+Final Result: Success

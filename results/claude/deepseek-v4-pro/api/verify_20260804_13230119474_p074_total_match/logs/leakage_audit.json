@@ -1,0 +1,23 @@
+{
+  "summary": {
+    "transcripts": 1,
+    "findings": 1,
+    "errors": 1,
+    "categories": [
+      "cav_parent_scan"
+    ],
+    "clean": false
+  },
+  "findings": [
+    {
+      "case": "verify_20260804_13230119474_p074_total_match",
+      "transcript": "/home/yangfp/CAV/2.0.3/CAV-bench/output/verify_20260804_13230119474_p074_total_match/logs/agent_stdout_20260804_132301.jsonl",
+      "line": 24976,
+      "tool": "Bash",
+      "category": "cav_parent_scan",
+      "severity": "error",
+      "snippet": "find /home/yangfp/CAV/2.0.3/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV -name \"*proof_manual.v\" -not -path \"*/verify_20260804_13230119474_p074_total_match/*\" | head -10",
+      "message": "Agent scanned the QCP CAV parent directory instead of the current workspace."
+    }
+  ]
+}

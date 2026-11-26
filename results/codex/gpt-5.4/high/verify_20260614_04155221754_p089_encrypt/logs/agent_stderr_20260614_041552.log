@@ -1,0 +1,12 @@
+2026-06-13T20:17:50.003268Z ERROR codex_core::tools::router: error=Full-history forked agents inherit the parent agent type, model, and reasoning effort; omit agent_type, model, and reasoning_effort, or spawn without a full-history fork.
+2026-06-13T20:17:57.981086Z ERROR codex_core::tools::router: error=collab spawn failed: no thread with id: 019ec2a0-6867-7ba0-97cb-95fb11d1dd4b
+2026-06-13T20:49:23.725254Z ERROR codex_core::tools::router: error=Exit code: 1
+Wall time: 0.5 seconds
+Output:
+Failed to write file /home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260614_04155221754_p089_encrypt/run_audit.sh
+
+2026-06-13T20:49:52.709877Z ERROR codex_core::tools::router: error=Exit code: 1
+Wall time: 0.3 seconds
+Output:
+Failed to write file /home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260614_04155221754_p089_encrypt/run_audit.sh
+

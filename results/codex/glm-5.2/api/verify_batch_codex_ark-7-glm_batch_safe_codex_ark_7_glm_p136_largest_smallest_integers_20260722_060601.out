@@ -1,0 +1,4 @@
+[codex-ark-7-glm] START p136_largest_smallest_integers ts=20260722_06060113003
+[codex-ark-7-glm] RUN_DONE p136_largest_smallest_integers rc=0 workspace=output/verify_20260722_06060113003_p136_largest_smallest_integers
+[codex-ark-7-glm] COPIED p136_largest_smallest_integers -> /home/yangfp/CAV/main/CAV-bench/results/codex/glm-5.2/api/verify_20260722_06060113003_p136_largest_smallest_integers
+[codex-ark-7-glm] DONE p136_largest_smallest_integers rc=0 workspace=output/verify_20260722_06060113003_p136_largest_smallest_integers

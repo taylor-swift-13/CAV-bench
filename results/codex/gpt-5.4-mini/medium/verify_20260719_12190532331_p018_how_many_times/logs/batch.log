@@ -1,0 +1,27 @@
+[codex-54-mini-medium] START p018_how_many_times ts=20260719_12190532331
+[verify] workspace=/home/yangfp/CAV/main/CAV-bench/output/verify_20260719_12190532331_p018_how_many_times
+[verify] input_c=/home/yangfp/CAV/main/CAV-bench/input/humaneval/p018_how_many_times.c
+[verify] function_name=p018_how_many_times
+[verify] input_v=/home/yangfp/CAV/main/CAV-bench/input/humaneval/p018_how_many_times.v
+[verify] annotated_c=/home/yangfp/CAV/main/CAV-bench/annotated/verify_20260719_12190532331_p018_how_many_times.c
+[verify] qcp_agent_c=/home/yangfp/CAV/main/CAV-bench/QualifiedCProgramming/QCP_examples/CAV/verify_20260719_12190532331_p018_how_many_times/verify_20260719_12190532331_p018_how_many_times.c
+[verify] agent=codex
+[verify] model=gpt-5.4-mini
+[verify] reasoning_effort=medium
+[verify] reasoning_effort_supported=False
+[verify] claude_effort_supported=False
+[verify] agent_exec_start attempt=1 round_timeout_seconds=5399 total_budget_seconds=5400
+[verify] codex_reasoning_effort_mode=config value=medium
+[verify] deps_spec_integrity=passed
+[verify] agent_exec_completed attempt=1 exit_code=0
+[verify] annotated_collection=collected QCP annotated C: /home/yangfp/CAV/main/CAV-bench/annotated/verify_20260719_12190532331_p018_how_many_times.c <- /home/yangfp/CAV/main/CAV-bench/QualifiedCProgramming/QCP_examples/CAV/verify_20260719_12190532331_p018_how_many_times/verify_20260719_12190532331_p018_how_many_times.c
+[verify] log_collection count=0
+[verify] artifact_collection count=4
+[verify] verify_incomplete attempt=1 final_result=missing_metrics:/home/yangfp/CAV/main/CAV-bench/output/verify_20260719_12190532331_p018_how_many_times/logs/metrics.md detail=leakage_audit_failed:/home/yangfp/CAV/main/CAV-bench/output/verify_20260719_12190532331_p018_how_many_times/logs/leakage_audit.json:categories=other_cav_workspace_access
+[verify] cleaned_compile_artifacts count=0
+[verify] stdout_jsonl=/home/yangfp/CAV/main/CAV-bench/output/verify_20260719_12190532331_p018_how_many_times/logs/agent_stdout_20260719_121906.jsonl
+[verify] stdout_timeline=/home/yangfp/CAV/main/CAV-bench/output/verify_20260719_12190532331_p018_how_many_times/logs/agent_stdout_20260719_121906.jsonl.timeline.tsv
+[verify] stderr_log=/home/yangfp/CAV/main/CAV-bench/output/verify_20260719_12190532331_p018_how_many_times/logs/agent_stderr_20260719_121906.log
+[verify] last_message=/home/yangfp/CAV/main/CAV-bench/output/verify_20260719_12190532331_p018_how_many_times/logs/agent_last_message_20260719_121906.txt
+/home/yangfp/CAV/main/CAV-bench/output/verify_20260719_12190532331_p018_how_many_times
+[codex-54-mini-medium] RUN_DONE p018_how_many_times rc=1 workspace=output/verify_20260719_12190532331_p018_how_many_times

@@ -1,0 +1,7 @@
+2026-06-17T14:08:21.753358Z ERROR codex_core::tools::router: error=apply_patch verification failed: Failed to find expected lines in /home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260617_2150265717_p027_filp_case/p027_filp_case_proof_manual.v:
+    + dump_pre_spatial. reflexivity.
+    + dump_pre_spatial. exact H8.
+    + dump_pre_spatial. lia.
+    + dump_pre_spatial. lia.
+Qed.
+2026-06-17T14:11:27.192521Z ERROR codex_core::tools::router: error=exec_command failed for `/bin/bash -lc "nl -ba SeparationLogic/examples/CAV/verify_20260617_2150265717_p027_filp_case/p027_filp_case_proof_manual.v | sed -n '54,66p'"`: CreateProcess { message: "Rejected(\"Failed to create unified exec process: No such file or directory (os error 2)\")" }

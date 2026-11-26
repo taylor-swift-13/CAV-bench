@@ -1,0 +1,7 @@
+未完成。当前修改只动了 [verify_20260615_01000824287_p005_intersperse.c](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260615_01000824287_p005_intersperse/verify_20260615_01000824287_p005_intersperse.c)，方向是给 `out` 建前缀/未写后缀数组 annotation，并尝试把 `k` 的局部状态接进循环。
+
+我已经完整读了你指定的 repo-level/QCP skill 与 docs，并按给定命令反复跑了 symexec。当前仍卡在 symexec，尚未进入 proof 阶段：循环入口 invariant 配平时出现 `Partial Solve Invariant Error`，核心症状是 `delimeter` 的 local store 被重复持有，`k`/`delimeter` 的 live-local 资源和 `out` 前缀资源还没找到一个 QCP 能接受的统一写法。`run_audit.sh` 仍然非零，所以我没有写成功结论，也没有生成 `issues.md`/`metrics.md`。
+
+如果你要我继续下一轮，我会从两条线里选一条继续压：
+1. 把当前注解回退成更小的 shape-only invariant，先让 symexec 过，再看生成 VC 是否需要手工补后置资源拼接。
+2. 改成更接近 `array_auto.c` 的 `seg_shape/undef_seg` 风格，并把 `k` 的关系移到局部 `Assert/by local`，避免在 invariant 里持有额外 locals。

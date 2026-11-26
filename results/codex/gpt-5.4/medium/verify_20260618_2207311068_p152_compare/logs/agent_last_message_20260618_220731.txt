@@ -1,0 +1,10 @@
+I read the required repo/QCP skill files and docs, inspected the staged case, and tried to push the case through the `annotation` phase.
+
+Current status: not complete. I restored [`verify_20260618_2207311068_p152_compare.c`](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260618_2207311068_p152_compare/verify_20260618_2207311068_p152_compare.c) to its original staged content after several failed annotation experiments. The case still fails at the first `symexec` gate with:
+
+```text
+Error: Lack of assertions in some paths for the loop!
+... verify_20260618_2207311068_p152_compare.c:82:4
+```
+
+The blocker is annotation-level, not a `contract_program_mismatch_blocker`. I was able to confirm the loop needs a nontrivial invariant, but my attempted invariants for the `for` loop did not survive QCP’s array-read obligations, and without a working invariant the workflow cannot advance to VC generation, proof, or final-check. I did not write `issues.md` / `metrics.md`, because the case is not in a runner-acceptable state, and I did not leave experimental broken annotations in the mirror.

@@ -1,0 +1,19 @@
+{
+  "ok": true,
+  "workspace": "/home/yangfp/CAV/C/CAV-bench/output/verify_20260711_1644029033_p003_below_zero",
+  "case": "p003_below_zero",
+  "inputs": {
+    "input_c": "/home/yangfp/CAV/C/CAV-bench/input/humaneval/p003_below_zero.c",
+    "input_v": "/home/yangfp/CAV/C/CAV-bench/input/humaneval/p003_below_zero.v",
+    "annotated_c": "/home/yangfp/CAV/C/CAV-bench/annotated/verify_20260711_1644029033_p003_below_zero.c"
+  },
+  "summary": {
+    "findings": 0,
+    "errors": 0,
+    "warnings": 0,
+    "groups": {},
+    "categories": {},
+    "ok": true
+  },
+  "findings": []
+}

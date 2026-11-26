@@ -1,0 +1,27 @@
+[codex-54-medium] START p160_do_algebra ts=20260712_14412312753
+[verify] workspace=/home/yangfp/CAV/DLC/CAV-bench/output/verify_20260712_14412312753_p160_do_algebra
+[verify] input_c=/home/yangfp/CAV/DLC/CAV-bench/input/humaneval/p160_do_algebra.c
+[verify] function_name=p160_do_algebra
+[verify] input_v=/home/yangfp/CAV/DLC/CAV-bench/input/humaneval/p160_do_algebra.v
+[verify] annotated_c=/home/yangfp/CAV/DLC/CAV-bench/annotated/verify_20260712_14412312753_p160_do_algebra.c
+[verify] qcp_agent_c=/home/yangfp/CAV/DLC/CAV-bench/QualifiedCProgramming/QCP_examples/CAV/verify_20260712_14412312753_p160_do_algebra/verify_20260712_14412312753_p160_do_algebra.c
+[verify] agent=codex
+[verify] model=gpt-5.4
+[verify] reasoning_effort=medium
+[verify] reasoning_effort_supported=False
+[verify] claude_effort_supported=False
+[verify] agent_exec_start attempt=1 round_timeout_seconds=5399 total_budget_seconds=5400
+[verify] codex_reasoning_effort_mode=config value=medium
+[verify] deps_spec_integrity=passed
+[verify] agent_exec_completed attempt=1 exit_code=0
+[verify] annotated_collection=collected QCP annotated C: /home/yangfp/CAV/DLC/CAV-bench/annotated/verify_20260712_14412312753_p160_do_algebra.c <- /home/yangfp/CAV/DLC/CAV-bench/QualifiedCProgramming/QCP_examples/CAV/verify_20260712_14412312753_p160_do_algebra/verify_20260712_14412312753_p160_do_algebra.c
+[verify] log_collection count=0
+[verify] artifact_collection count=4
+[verify] verify_incomplete attempt=1 final_result=missing_metrics:/home/yangfp/CAV/DLC/CAV-bench/output/verify_20260712_14412312753_p160_do_algebra/logs/metrics.md detail=leakage_audit_failed:/home/yangfp/CAV/DLC/CAV-bench/output/verify_20260712_14412312753_p160_do_algebra/logs/leakage_audit.json:categories=cav_workspace_glob,ground_truth_access
+[verify] cleaned_compile_artifacts count=0
+[verify] stdout_jsonl=/home/yangfp/CAV/DLC/CAV-bench/output/verify_20260712_14412312753_p160_do_algebra/logs/agent_stdout_20260712_144123.jsonl
+[verify] stdout_timeline=/home/yangfp/CAV/DLC/CAV-bench/output/verify_20260712_14412312753_p160_do_algebra/logs/agent_stdout_20260712_144123.jsonl.timeline.tsv
+[verify] stderr_log=/home/yangfp/CAV/DLC/CAV-bench/output/verify_20260712_14412312753_p160_do_algebra/logs/agent_stderr_20260712_144123.log
+[verify] last_message=/home/yangfp/CAV/DLC/CAV-bench/output/verify_20260712_14412312753_p160_do_algebra/logs/agent_last_message_20260712_144123.txt
+/home/yangfp/CAV/DLC/CAV-bench/output/verify_20260712_14412312753_p160_do_algebra
+[codex-54-medium] RUN_DONE p160_do_algebra rc=1 workspace=output/verify_20260712_14412312753_p160_do_algebra

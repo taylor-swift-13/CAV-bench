@@ -1,0 +1,5 @@
+Blocked on a confirmed `contract_program_mismatch_blocker`.
+
+The immutable contract for [verify_20260715_230734v_p035_max_element.c](/home/yangfp/CAV/2.0.4/CAV-bench/QualifiedCProgramming/QCP_examples/CAV/verify_20260715_230734v_p035_max_element/verify_20260715_230734v_p035_max_element.c:1) requires a true maximum over arbitrary `float` array contents, but the program uses IEEE `<` on `float`. Arrays containing `NaN` violate the postcondition: `max` can remain `NaN`, and `xs[j] <= __return` is not valid for `NaN`. In parallel, QCP symexec failed at the very first `l[0]` read under the unchanged contract, even after internal annotation refinements and explicit array-segment exposure, so I could not reach proof generation or final-check.
+
+I recorded the blocker and audit details in [issues.md](/home/yangfp/CAV/2.0.4/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260715_230734v_p035_max_element/logs/issues.md:1) and [metrics.md](/home/yangfp/CAV/2.0.4/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260715_230734v_p035_max_element/logs/metrics.md:1). Final Result: Fail.

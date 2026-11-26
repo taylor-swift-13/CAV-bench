@@ -1,0 +1,7 @@
+未完成。
+
+当前进展是：
+
+`QCP_examples/CAV/verify_20260617_2150265717_p027_filp_case/verify_20260617_2150265717_p027_filp_case.c` 已补上循环 invariant，并把前缀语义改成更贴近实际 `char` 写回的 `signed_last_nbits (flip_char ...) 8`。`symexec` 现在能稳定跑到文件尾，生成了新的 `p027_filp_case_goal.v` / `p027_filp_case_proof_auto.v` / `p027_filp_case_goal_check.v`。我也按规则把多轮旧生成文件备份到了当前 case Coq 目录的 `.tmp/`。
+
+现在卡在 `SeparationLogic/examples/CAV/verify_20260617_2150265717_p027_filp_case/p027_filp_case_proof_manual.v` 的手工 witness 收敛上。`entail_wit_1` 已基本压平，当前正在继续修 `entail_wit_2` 之后的一组 `entail_wit_3_*` / `return_wit_1`。最新状态是 `proof_manual.v` 仍未编过，所以 `goal_check` 和 `run_audit.sh` 还不能通过。

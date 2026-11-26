@@ -1,0 +1,9 @@
+已完成 contract 产物：
+
+- C 合同文件：[p018_how_many_times.c](/home/yangfp/CAV/C/CAV/mid/humaneval/p018_how_many_times.c)
+- Coq 定义文件：[p018_how_many_times.v](/home/yangfp/CAV/C/CAV/mid/humaneval/p018_how_many_times.v)
+- 日志：[issues.md](/home/yangfp/CAV/C/CAV/pipeline_results/codex/gpt-5.4/medium/contract_20260611_111242c_p018_how_many_times/logs/issues.md), [metrics.md](/home/yangfp/CAV/C/CAV/pipeline_results/codex/gpt-5.4/medium/contract_20260611_111242c_p018_how_many_times/logs/metrics.md)
+
+合同用了一个 definition-only 规格 `problem_18_spec`，其语义是“统计 `pattern` 在 `text` 各后缀起点上的匹配次数”，因此是重叠计数，不是算法镜像。`strlen` 也按你给的官方形状保留了显式 stub contract。前置条件里补了字符串长度、终止符、内部非零和越界/溢出相关约束。
+
+验证结果目前是不完整状态：`coqc ../mid/humaneval/p018_how_many_times.v` 已通过，但 `check_spec_wellformed ../mid/humaneval/p018_how_many_times.c` 不能运行，因为当前环境里没有这个命令。另一个需要注意的点是，这个 separation-logic contract 把 `str` 和 `substring` 建模为分离的两个缓冲区，因此不覆盖两者别名或重叠的调用情形。

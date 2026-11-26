@@ -1,0 +1,7 @@
+$ coqc /home/yangfp/CAV/C/CAV/mid/humaneval/p036_fizz_buzz.v
+rc=0
+
+# stdout
+
+# stderr
+

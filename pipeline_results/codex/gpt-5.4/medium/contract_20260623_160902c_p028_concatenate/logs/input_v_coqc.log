@@ -1,0 +1,7 @@
+$ coqc /home/yangfp/CAV/C/CAV/mid/humaneval/p028_concatenate.v
+rc=0
+
+# stdout
+
+# stderr
+

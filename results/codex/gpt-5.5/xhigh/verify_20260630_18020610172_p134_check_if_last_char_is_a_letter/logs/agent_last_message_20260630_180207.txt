@@ -1,0 +1,9 @@
+Final Result: Success
+
+Completed the case in the active QCP mirror. The annotated C now includes the needed post-alpha assertion and `txt@pre` bridge, symexec reaches the end, all nine manual VC witnesses are proved in `p134_check_if_last_char_is_a_letter_proof_manual.v`, and the dependency-ordered `coqc` sequence passed through `p134_check_if_last_char_is_a_letter_goal_check.v`.
+
+I wrote the required logs:
+- `SeparationLogic/examples/CAV/verify_20260630_18020610172_p134_check_if_last_char_is_a_letter/logs/issues.md`
+- `SeparationLogic/examples/CAV/verify_20260630_18020610172_p134_check_if_last_char_is_a_letter/logs/metrics.md`
+
+Final cleanup is done: this round’s case `.tmp` directory and Coq build artifacts were removed.

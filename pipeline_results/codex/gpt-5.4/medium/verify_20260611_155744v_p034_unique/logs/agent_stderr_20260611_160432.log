@@ -1,0 +1,6 @@
+2026-06-11T08:19:42.777818Z ERROR codex_core::tools::router: error=apply_patch verification failed: Failed to find expected lines in /home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260611_155744v_p034_unique/p034_unique_proof_manual.v:
+  pre_process.
+  prop_apply IntArray.full_Zlength.
+  Intros_p Hlen.
+  assert (Hl2len : 0 < Zlength l2).
+  { rewrite <- H1. rewrite Zlength_app. rewrite H2. rewrite Hlen. lia. }

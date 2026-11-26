@@ -1,0 +1,4 @@
+[codex-ark-8-glm] START p056_correct_bracketing ts=20260721_22431926328
+[codex-ark-8-glm] RUN_DONE p056_correct_bracketing rc=0 workspace=output/verify_20260721_22431926328_p056_correct_bracketing
+[codex-ark-8-glm] COPIED p056_correct_bracketing -> /home/yangfp/CAV/main/CAV-bench/results/codex/glm-5.2/api/verify_20260721_22431926328_p056_correct_bracketing
+[codex-ark-8-glm] DONE p056_correct_bracketing rc=0 workspace=output/verify_20260721_22431926328_p056_correct_bracketing

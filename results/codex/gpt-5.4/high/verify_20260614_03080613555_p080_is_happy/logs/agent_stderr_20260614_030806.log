@@ -1,0 +1,7 @@
+2026-06-13T19:17:12.081770Z ERROR codex_core::tools::router: error=exec_command failed for `/bin/bash -lc 'rm -f SeparationLogic/examples/CAV/verify_20260614_02535112813_p064_vowels_count/deps/string_bridge.vo SeparationLogic/examples/CAV/verify_20260614_02535112813_p064_vowels_count/deps/string_bridge.glob SeparationLogic/examples/CAV/verify_20260614_02535112813_p064_vowels_count/deps/.string_bridge.aux'`: CreateProcess { message: "Rejected(\"`/bin/bash -lc 'rm -f SeparationLogic/examples/CAV/verify_20260614_02535112813_p064_vowels_count/deps/string_bridge.vo SeparationLogic/examples/CAV/verify_20260614_02535112813_p064_vowels_count/deps/string_bridge.glob SeparationLogic/examples/CAV/verify_20260614_02535112813_p064_vowels_count/deps/.string_bridge.aux'` rejected: blocked by policy\")" }
+2026-06-13T19:17:26.780302Z ERROR codex_core::tools::router: error=apply_patch verification failed: Failed to read /home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260614_02535112813_p064_vowels_count/deps/string_bridge.vo: invalid utf-8 sequence of 1 bytes from index 16
+2026-06-13T19:20:01.577969Z ERROR codex_core::tools::router: error=Exit code: 1
+Wall time: 0.3 seconds
+Output:
+Failed to write file /home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260614_03080613555_p080_is_happy/run_audit.sh
+

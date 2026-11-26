@@ -1,0 +1,8 @@
+`symexec` ran successfully exactly once and generated the case files. I started proving [p158_find_max_proof_manual.v](/home/yangfp/CAV/DLC/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/proof_20260630_01355715598_p158_find_max/p158_find_max_proof_manual.v), and the first witness block is partially filled, but the manual proof is not complete yet.
+
+Current state:
+- `deps/p158_find_max.v`, `p158_find_max_goal.v`, and `p158_find_max_proof_auto.v` compile.
+- `p158_find_max_proof_manual.v` still fails during witness proving, so I did not run the final `goal_check` / final-check sequence.
+- The latest failing point is around `proof_of_find_max_entail_wit_4_split_goal_spatial`, where the generated `Znth` default mismatch needs explicit reconciliation.
+
+I cannot honestly report `Final Result: Success`, and this is not a confirmed `contract_program_mismatch_blocker`, so I also cannot report `Final Result: Fail`.

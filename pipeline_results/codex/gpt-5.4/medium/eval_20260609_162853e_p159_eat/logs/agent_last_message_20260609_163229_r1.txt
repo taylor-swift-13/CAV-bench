@@ -1,0 +1,3 @@
+The eval-only judgment is complete. I wrote the required artifacts to [logs/final_result.md](/home/yangfp/CAV/C/CAV/pipeline_results/codex/gpt-5.4/medium/eval_20260609_162853e_p159_eat/logs/final_result.md), [logs/issues.md](/home/yangfp/CAV/C/CAV/pipeline_results/codex/gpt-5.4/medium/eval_20260609_162853e_p159_eat/logs/issues.md), and [logs/metrics.md](/home/yangfp/CAV/C/CAV/pipeline_results/codex/gpt-5.4/medium/eval_20260609_162853e_p159_eat/logs/metrics.md).
+
+Verdict is `Spec verdict: Correct`, `Judge verdict: Pass`, so `Final Result: Success`. The contract matches the stated domain in the companion spec and fully characterizes both branches of `p159_eat` on that domain. No tests were generated or used, consistent with the stage boundary.

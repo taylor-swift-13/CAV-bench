@@ -1,0 +1,17 @@
+未完成。`symexec` 已跑通，`deps`、`goal`、`proof_auto`、`proof_manual` 也能编译，但 `goal_check` 仍失败，因为当前 case 还有一串未覆盖的 manual witness，不止一个。
+
+我已修改 [verify_20260616_01430815084_p140_fix_spaces.c](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260616_01430815084_p140_fix_spaces/verify_20260616_01430815084_p140_fix_spaces.c)：
+加入了 `strlen` 的 `where`，补了主循环和收尾阶段的 annotation，让 `symexec` 到文件尾，并消掉了最初的 `strlen` 前置条件、数组写入边界、局部变量回收和 `safety_wit_16` 问题。
+
+我也新增了 [p140_fix_spaces_proof_manual.v](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260616_01430815084_p140_fix_spaces/p140_fix_spaces_proof_manual.v) 里的 `proof_of_p140_fix_spaces_entail_wit_1`，并确认它单独 `coqc` 通过。
+
+当前阻塞点是 `goal_check` 继续要求更多缺失字段，最新一个是：
+`proof_of_p140_fix_spaces_entail_wit_2_1`
+
+从 [agent_audit.log](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260616_01430815084_p140_fix_spaces/logs/agent_audit.log) 看，当前未被 `proof_auto` 覆盖的还包括：
+`entail_wit_2_1 .. 2_8`
+`entail_wit_3_1 .. 3_4`
+`entail_wit_4_1 .. 4_4`
+`return_wit_1`
+
+也就是说，离 `bash SeparationLogic/examples/CAV/verify_20260616_01430815084_p140_fix_spaces/run_audit.sh` 返回 `0` 还有一批 manual VC 要补；目前不能写 `Final Result: Success`。

@@ -1,0 +1,19 @@
+$ coqc /home/yangfp/CAV/C/CAV/output/verify_20260606_221239_p055_fib/original/p055_fib.v
+rc=0
+
+
+$ coqc /home/yangfp/CAV/C/CAV/output/verify_20260606_221239_p055_fib/coq/generated/p055_fib_goal.v
+rc=0
+
+
+$ coqc /home/yangfp/CAV/C/CAV/output/verify_20260606_221239_p055_fib/coq/generated/p055_fib_proof_auto.v
+rc=0
+
+
+$ coqc /home/yangfp/CAV/C/CAV/output/verify_20260606_221239_p055_fib/coq/generated/p055_fib_proof_manual.v
+rc=0
+
+
+$ coqc /home/yangfp/CAV/C/CAV/output/verify_20260606_221239_p055_fib/coq/generated/p055_fib_goal_check.v
+rc=0
+

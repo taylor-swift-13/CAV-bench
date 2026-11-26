@@ -1,0 +1,7 @@
+Created the contract in [p002_truncate_number.c](../mid/humaneval/p002_truncate_number.c) and updated the task logs in [issues.md](../output/contract_20260716_141718c_p002_truncate_number/logs/issues.md) and [metrics.md](../output/contract_20260716_141718c_p002_truncate_number/logs/metrics.md).
+
+The contract is direct and scalar-only: it requires a nonnegative finite `float`, and ensures the result is in `[0, 1)` and equals `number - floorf(number)`. No companion `.v` file was needed.
+
+Verification status: `gcc -fsyntax-only -IQCP_examples/QCP_demos_LLM ../mid/humaneval/p002_truncate_number.c` passed. I did not run the official `check_spec_wellformed` gate because, within the allowed paths you specified, there was no discoverable entry point for it, so the log marks the result as pending that gate.
+
+One constraint mismatch in this checkout: the exact requested QCP doc filenames under `.agents/skills/annotation-filling/docs/` do not exist here, so I used the closest available docs in that same allowed skill area instead.

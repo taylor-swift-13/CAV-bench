@@ -302,3 +302,9 @@ Proof.
   end.
   reflexivity.
 Qed.
+
+Lemma proof_of_p098_count_upper_partial_solve_wit_1_pure : p098_count_upper_partial_solve_wit_1_pure.
+Proof.
+  pre_process.
+  all: try solve [(entailer!; intros; lia) | entailer! | lia | nia | tauto].
+Qed.

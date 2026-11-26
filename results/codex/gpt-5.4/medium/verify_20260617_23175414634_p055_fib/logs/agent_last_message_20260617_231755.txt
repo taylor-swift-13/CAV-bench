@@ -1,0 +1,7 @@
+未完成。
+
+我已经把 annotation 调整到 `symexec` 可通过，并把 invariant 改成两阶段形式，正式改动在 [verify_20260617_23175414634_p055_fib.c](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260617_23175414634_p055_fib/verify_20260617_23175414634_p055_fib.c:1)。当前生成文件已刷新，`deps`、`goal`、`proof_auto` 都能按顺序编过。
+
+卡点在 [p055_fib_proof_manual.v](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260617_23175414634_p055_fib/p055_fib_proof_manual.v:1) 的剩余 manual VC，主要还在 `proof_of_p055_fib_entail_wit_2_2` 附近继续细化 pure subgoals；最新一次 `coqc` 失败位置是该文件第 81 行。当前还没有跑到 `goal_check`，也没有重跑 `run_audit.sh` 到成功。
+
+我另外留下了若干只在当前 case Coq 目录 `.tmp/` 下的调试文件，用来查看 proof state 和库定义，没有写到 `logs/`。

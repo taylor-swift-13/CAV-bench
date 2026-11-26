@@ -1,0 +1,11 @@
+The case is still blocked in [p110_exchange_proof_manual.v](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260609_19000717553_p110_exchange/p110_exchange_proof_manual.v).
+
+What is done:
+- `wit_6` is now on a working proof shape.
+- The audit still fails later in `wit_14`.
+
+Current blocker:
+- `wit_14` needs a proof step that extracts a usable nonnegativity bound for `lst1_size` from the array/resource context.
+- The current generated goal shape is not matching the store-range / `IntArray.full_Zlength` tactics cleanly, so the proof cannot be finished with the current script shape.
+
+I did not write `issues.md` or `metrics.md` because the audit did not pass.

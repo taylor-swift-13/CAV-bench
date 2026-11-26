@@ -1,0 +1,20 @@
+2026-06-27T22:00:37.477126Z ERROR codex_core::tools::router: error=apply_patch verification failed: Failed to find expected lines in /home/yangfp/CAV/DLC/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260628_05483515233_p074_total_match/p074_total_match_proof_manual.v:
+        assert (0 <= row_len_z_74 row) by (unfold row_len_z_74, string_length; apply Zlength_nonneg).
+        lia.
+      - pose proof (IH n) as Hrest.
+        assert (0 <= row_len_z_74 row) by (unfold row_len_z_74, string_length; apply Zlength_nonneg).
+        lia.
+    }
+    assert (Hprefix_le :
+      forall rows n, rows_total_len_z_74 (firstn n rows) <= rows_total_len_z_74 rows).
+    {
+      intros rows.
+      induction rows as [|row rows0 IH]; intros [|n]; simpl.
+      - lia.
+      - lia.
+      - assert (0 <= row_len_z_74 row) by (unfold row_len_z_74, string_length; apply Zlength_nonneg).
+        lia.
+      - pose proof (IH n) as Hprefix_tail.
+        assert (0 <= row_len_z_74 row) by (unfold row_len_z_74, string_length; apply Zlength_nonneg).
+        lia.
+    }

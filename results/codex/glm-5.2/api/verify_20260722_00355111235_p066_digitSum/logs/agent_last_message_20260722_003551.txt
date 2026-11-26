@@ -1,0 +1,18 @@
+Verification complete. Here's the summary:
+
+**Case**: `p066_digitSum` — sum of ASCII codes of uppercase characters in a string.
+
+**What was done**:
+- Added a loop invariant (`Inv Assert`) to the `for` loop in the annotated C file, capturing the key mathematical property `sum == sum_upper_upto(i, l)` plus range, memory, and preserved facts. The spec definitions in `deps/p066_digitSum.v` (predicate-first: `is_upper`, `sum_upper_list`, `sum_upper_upto`) were already correct and required no changes.
+- Ran symexec successfully, generating `goal.v`, `proof_auto.v`, and `proof_manual.v` with 6 manual proof obligations.
+- Proved all 6 manual VCs in `p066_digitSum_proof_manual.v`:
+  - `safety_wit_5`: overflow check via `digit_sum_int_range` + `app_Znth1`
+  - `entail_wit_1`: loop init (`sum_upper_upto 0 l = 0`)
+  - `entail_wit_2_1/2_2/2_3`: loop steps (uppercase and non-uppercase branches) via an inline step lemma proved by induction
+  - `return_wit_1`: loop exit (`sum_upper_upto(Zlength l, l) = sum_upper_list l` via `firstn_all2`)
+- Full final-check sequence passes: symexec → deps → goal → proof_auto → proof_manual → goal_check.
+- `proof_manual.v` contains only witness theorem proofs — no `Admitted`, no helper lemmas, no extra `Axiom`.
+- Cleaned up all `.tmp/`, `.aux`, `.vo`, `.glob` temporary artifacts.
+- Wrote `logs/issues.md` and `logs/metrics.md`.
+
+Final Result: Success

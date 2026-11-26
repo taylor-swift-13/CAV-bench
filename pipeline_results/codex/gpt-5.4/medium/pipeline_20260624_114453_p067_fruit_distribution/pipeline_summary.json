@@ -1,0 +1,11 @@
+{
+  "status": "eval_gate_failed",
+  "name": "p067_fruit_distribution",
+  "workspaces": [
+    "/home/yangfp/CAV/C/CAV/pipeline_results/codex/gpt-5.4/medium/contract_20260624_114453c_p067_fruit_distribution",
+    "/home/yangfp/CAV/C/CAV/pipeline_results/codex/gpt-5.4/medium/eval_20260624_114453e_p067_fruit_distribution"
+  ],
+  "generated_input": "/home/yangfp/CAV/C/CAV/mid/humaneval/p067_fruit_distribution.c",
+  "generated_input_dir": "/home/yangfp/CAV/C/CAV/mid/humaneval",
+  "generated_input_cleanup": "deleted /home/yangfp/CAV/C/CAV/mid/humaneval/p067_fruit_distribution.c, /home/yangfp/CAV/C/CAV/mid/humaneval/p067_fruit_distribution.v"
+}

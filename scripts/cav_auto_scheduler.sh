@@ -120,7 +120,7 @@ count_pipeline_done() {
     if find "$result_dir" -maxdepth 1 -type d -name "pipeline_*_${name}" -print -quit 2>/dev/null | grep -q .; then
       done=$((done + 1))
     fi
-  done < <(find raw/humaneval -maxdepth 1 -type f -name '*.md' -printf '%f\n' | sed 's/\.md$//' | sort)
+  done < <(find input/humaneval -maxdepth 1 -type f -name '*.c' -printf '%f\n' | sed 's/\.c$//' | sort)
   printf '%s/%s\n' "$done" "$total"
 }
 
@@ -178,12 +178,12 @@ launch_task() {
     ark_verify)
       rm -f "$ROOT/output/stop_claude-ark-api.flag"
       log_file="$LOG_DIR/batch_safe_ark_auto_${ts}.out"
-      cmd="cd '$ROOT'; MAX_PROBLEMS=$MAX_PROBLEMS_PER_BATCH QUOTA_SLEEP_SECONDS=$QUOTA_SLEEP_SECONDS FAST_FAIL_SECONDS=$FAST_FAIL_SECONDS scripts/batch_safe_verify.sh claude-ark-api >> '$log_file' 2>&1"
+      cmd="cd '$ROOT'; ARK_PROFILE=ark-2-deepseek ARK_PROFILE_CONFIG='$ROOT/config/ark_api/profiles.json' MAX_PROBLEMS=$MAX_PROBLEMS_PER_BATCH QUOTA_SLEEP_SECONDS=$QUOTA_SLEEP_SECONDS FAST_FAIL_SECONDS=$FAST_FAIL_SECONDS scripts/batch_safe_verify.sh ark-2-deepseek >> '$log_file' 2>&1"
       ;;
     codex54_pipeline)
       rm -f "$ROOT/output/stop_pipeline_codex-54-medium.flag"
       log_file="$LOG_DIR/batch_safe_pipeline_codex54_auto_${ts}.out"
-      cmd="cd '$ROOT'; MAX_PROBLEMS=$MAX_PROBLEMS_PER_BATCH QUOTA_SLEEP_SECONDS=$QUOTA_SLEEP_SECONDS FAST_FAIL_SECONDS=$FAST_FAIL_SECONDS scripts/batch_safe_pipeline.sh codex-54-medium >> '$log_file' 2>&1"
+      cmd="cd '$ROOT'; MAX_PROBLEMS=$MAX_PROBLEMS_PER_BATCH QUOTA_SLEEP_SECONDS=$QUOTA_SLEEP_SECONDS FAST_FAIL_SECONDS=$FAST_FAIL_SECONDS scripts/batch_safe_pipeline.sh codex-54-medium \$(find input/humaneval -maxdepth 1 -type f -name '*.c' -printf '%f\\n' | sed 's/\\.c$//' | sort) >> '$log_file' 2>&1"
       ;;
     codex54_proof)
       rm -f "$ROOT/output/stop_proof_codex-54-medium.flag"

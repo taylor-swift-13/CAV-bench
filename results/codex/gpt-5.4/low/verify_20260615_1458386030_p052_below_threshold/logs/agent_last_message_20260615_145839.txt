@@ -1,0 +1,5 @@
+补全了这个 case 的 loop invariant 和 3 个 manual witnesses，现已通过官方 audit。
+
+改动在 [verify_20260615_1458386030_p052_below_threshold.c](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260615_1458386030_p052_below_threshold/verify_20260615_1458386030_p052_below_threshold.c) 和 [p052_below_threshold_proof_manual.v](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260615_1458386030_p052_below_threshold/p052_below_threshold_proof_manual.v)。C 侧加入了前缀性质 invariant；Coq 侧补了 `entail_wit_2`、`return_wit_1`、`return_wit_2` 的证明。日志已写到 [issues.md](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260615_1458386030_p052_below_threshold/logs/issues.md) 和 [metrics.md](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260615_1458386030_p052_below_threshold/logs/metrics.md)。
+
+验证结果：`symexec` 通过，`deps -> goal -> proof_auto -> proof_manual -> goal_check` 串行编译通过，`bash SeparationLogic/examples/CAV/verify_20260615_1458386030_p052_below_threshold/run_audit.sh` 返回 `0`。Final Result: Success

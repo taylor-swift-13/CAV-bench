@@ -21,19 +21,20 @@ Require Import p013_greatest_common_divisor.
 Local Open Scope sac.
 
 Lemma proof_of_greatest_common_divisor_safety_wit_1 : greatest_common_divisor_safety_wit_1.
-Proof. Admitted.
+Proof. Admitted. 
 
 Lemma proof_of_greatest_common_divisor_safety_wit_2 : greatest_common_divisor_safety_wit_2.
-Proof. Admitted.
+Proof. Admitted. 
 
 Lemma proof_of_greatest_common_divisor_safety_wit_3 : greatest_common_divisor_safety_wit_3.
-Proof. Admitted.
+Proof. Admitted. 
 
 Lemma proof_of_greatest_common_divisor_safety_wit_4 : greatest_common_divisor_safety_wit_4.
-Proof. Admitted.
+Proof. Admitted. 
 
 Lemma proof_of_greatest_common_divisor_safety_wit_5 : greatest_common_divisor_safety_wit_5.
-Proof. Admitted.
+Proof. Admitted. 
 
 Lemma proof_of_greatest_common_divisor_entail_wit_1 : greatest_common_divisor_entail_wit_1.
-Proof. Admitted.
+Proof. Admitted. 
+

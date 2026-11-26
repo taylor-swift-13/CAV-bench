@@ -1,0 +1,21 @@
+All deliverables are verified and in place. The case is complete.
+
+## Summary
+
+**Case:** `verify_20260711_00420926298_p001_separate_paren_groups` (HumanEval p001 — split top-level parenthesis groups). This was a **proof-only** task: the annotated C and contract were already staged, and symexec left 14 manual `entail_wit` obligations as `Proof. Admitted.` in `proof_manual.v`.
+
+**What I did:**
+- Read the repo-level CAV verify skill, all required QCP `.agents/skills/` docs, and the needed library sources (`ArrayLibCore.v`, `string_lib.v`) to learn the `CharArray`/`PtrArray`/`store_string` predicate lemmas.
+- Ran symexec to generate goal/proof_auto/proof_manual/goal_check, then developed all **14 manual VC proofs** in a scratch probe (fast coqc iteration), connecting each loop-step VC to the mathematical step-lemmas already provided in `deps/p001_separate_paren_groups.v` (`paren_scan_state_1_step_*`, `paren_payload_1_step*`, `paren_rows_heap_1_app_single`, `paren_scan_state_1_initial/nonzero_start/level0_start/change_level`, `valid_paren_input_1_space`, etc.).
+- Assembled them into the real `proof_manual.v` (original statements/imports untouched — only the `Admitted` holes filled).
+
+**Notable issues solved** (documented in `logs/issues.md`): a `++` scope collision (`string_scope` vs list) in wit_6's `Exists`; a `naive_C_Rules.c_string` vs annotation `c_string` mismatch handled via conversion; and a `lia`/`Zlength` connection needed in wit_10's loop-exit reasoning.
+
+**Verification (final-check, from clean `.vo` state, dependency-ordered):**
+- deps → goal → proof_auto → proof_manual → goal_check: **all compile**.
+- `proof_manual.v`: 14 `Qed`, **0** `Admitted`/`Axiom`/`admit`; **0** forbidden lemmas.
+- `goal_check.v` builds the `VC_Correctness : VC_Correct` module (includes proof_auto + proof_manual) → every obligation genuinely discharged.
+- Re-ran symexec: regenerated `_goal.v` is byte-identical to the staged one (C↔VC correspondence holds), and symexec **preserves** the existing `proof_manual.v` (safe for runner re-check).
+- Original C program/contract unchanged; only `proof_manual.v`, `logs/issues.md`, `logs/metrics.md` were written.
+
+Final Result: Success

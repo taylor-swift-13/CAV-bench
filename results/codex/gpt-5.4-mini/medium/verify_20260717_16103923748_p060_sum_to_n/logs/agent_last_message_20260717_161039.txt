@@ -1,0 +1,8 @@
+I did not get this case to a compiling state.
+
+Current status:
+- I updated [`p060_sum_to_n_proof_manual.v`](/home/yangfp/CAV/2.0.4/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260717_16103923748_p060_sum_to_n/p060_sum_to_n_proof_manual.v) repeatedly to try to discharge the returned witness proof.
+- The remaining failure is in the quotient-cancellation step around line 70 of that file.
+- The last compile error is still in the manual proof, so I have not run the required final QCP compile/check sequence or written `issues.md` / `metrics.md`.
+
+If you want, I can keep working on the quotient proof next.

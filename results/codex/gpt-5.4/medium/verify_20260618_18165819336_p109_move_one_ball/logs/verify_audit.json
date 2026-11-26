@@ -1,0 +1,46 @@
+{
+  "ok": false,
+  "workspace": "/home/yangfp/CAV/C/CAV/output/verify_20260618_18165819336_p109_move_one_ball",
+  "case": "p109_move_one_ball",
+  "inputs": {
+    "input_c": "/home/yangfp/CAV/C/CAV/input/humaneval/p109_move_one_ball.c",
+    "input_v": "/home/yangfp/CAV/C/CAV/input/humaneval/p109_move_one_ball.v",
+    "annotated_c": "/home/yangfp/CAV/C/CAV/annotated/verify_20260618_18165819336_p109_move_one_ball.c"
+  },
+  "summary": {
+    "findings": 2,
+    "errors": 1,
+    "warnings": 1,
+    "groups": {
+      "import_review": 1,
+      "source_integrity": 1
+    },
+    "categories": {
+      "executable_c_changed": 1,
+      "forbidden_import": 1
+    },
+    "ok": false
+  },
+  "findings": [
+    {
+      "case": "p109_move_one_ball",
+      "group": "source_integrity",
+      "category": "executable_c_changed",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/C/CAV/annotated/verify_20260618_18165819336_p109_move_one_ball.c",
+      "line": 0,
+      "snippet": "",
+      "message": "Verified C changes executable code after removing comments/QCP annotations."
+    },
+    {
+      "case": "p109_move_one_ball",
+      "group": "import_review",
+      "category": "forbidden_import",
+      "severity": "warning",
+      "file": "/home/yangfp/CAV/C/CAV/output/verify_20260618_18165819336_p109_move_one_ball/coq/generated/p109_move_one_ball_proof_manual.v",
+      "line": 21,
+      "snippet": "Require Import p109_move_one_ball.",
+      "message": "Import `p109_move_one_ball` is outside the known QCP/Coq library set; confirm it is not used to smuggle in an assumption."
+    }
+  ]
+}

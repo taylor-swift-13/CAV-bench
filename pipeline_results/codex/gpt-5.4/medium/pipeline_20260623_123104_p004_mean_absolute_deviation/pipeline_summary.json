@@ -1,0 +1,10 @@
+{
+  "status": "contract_gate_failed",
+  "name": "p004_mean_absolute_deviation",
+  "workspaces": [
+    "/home/yangfp/CAV/C/CAV/pipeline_results/codex/gpt-5.4/medium/contract_20260623_123104c_p004_mean_absolute_deviation"
+  ],
+  "generated_input": "/home/yangfp/CAV/C/CAV/mid/humaneval/p004_mean_absolute_deviation.c",
+  "generated_input_dir": "/home/yangfp/CAV/C/CAV/mid/humaneval",
+  "generated_input_cleanup": "deleted /home/yangfp/CAV/C/CAV/mid/humaneval/p004_mean_absolute_deviation.c, /home/yangfp/CAV/C/CAV/mid/humaneval/p004_mean_absolute_deviation.v, /home/yangfp/CAV/C/CAV/mid/humaneval/p004_mean_absolute_deviation.vo, /home/yangfp/CAV/C/CAV/mid/humaneval/p004_mean_absolute_deviation.glob, /home/yangfp/CAV/C/CAV/mid/humaneval/p004_mean_absolute_deviation.vok, /home/yangfp/CAV/C/CAV/mid/humaneval/p004_mean_absolute_deviation.vos, /home/yangfp/CAV/C/CAV/mid/humaneval/.p004_mean_absolute_deviation.aux"
+}

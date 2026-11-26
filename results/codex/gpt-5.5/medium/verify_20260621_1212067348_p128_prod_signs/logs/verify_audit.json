@@ -1,0 +1,19 @@
+{
+  "ok": true,
+  "workspace": "/home/yangfp/CAV/C/CAV/output/verify_20260621_1212067348_p128_prod_signs",
+  "case": "p128_prod_signs",
+  "inputs": {
+    "input_c": "/home/yangfp/CAV/C/CAV/input/humaneval/p128_prod_signs.c",
+    "input_v": "/home/yangfp/CAV/C/CAV/input/humaneval/p128_prod_signs.v",
+    "annotated_c": "/home/yangfp/CAV/C/CAV/annotated/verify_20260621_1212067348_p128_prod_signs.c"
+  },
+  "summary": {
+    "findings": 0,
+    "errors": 0,
+    "warnings": 0,
+    "groups": {},
+    "categories": {},
+    "ok": true
+  },
+  "findings": []
+}

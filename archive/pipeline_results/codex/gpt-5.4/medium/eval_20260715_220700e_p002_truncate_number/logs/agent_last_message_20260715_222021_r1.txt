@@ -1,0 +1,10 @@
+The eval artifacts are written under [logs](../output/eval_20260715_220700e_p002_truncate_number/logs).
+
+Verdict is `Buggy / Fail`. The contract in [p002_truncate_number.c](../mid/humaneval/p002_truncate_number.c) is just `Require emp` / `Ensure emp`, so it does not state the mathematical effect of the function, does not relate `number` to `__return`, and does not protect the `float` to `int` cast from undefined inputs like NaN or out-of-range values.
+
+Files written:
+- [issues.md](../output/eval_20260715_220700e_p002_truncate_number/logs/issues.md)
+- [metrics.md](../output/eval_20260715_220700e_p002_truncate_number/logs/metrics.md)
+- [final_result.md](../output/eval_20260715_220700e_p002_truncate_number/logs/final_result.md)
+
+One constraint issue in the repo: the requested `.agents/skills/annotation-filling/docs/predicate-first-annotation.md` does not exist, so I recorded that and used `.agents/skills/annotation-filling/docs/pure-proposition-predicates.md` from the same allowed docs directory as the closest predicate-first guidance.

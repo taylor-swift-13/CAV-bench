@@ -1,0 +1,16 @@
+Implemented and verified the case end to end.
+
+Changed:
+- Added checked loop annotations in [verify_20260621_02342619133_p108_count_nums.c](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260621_02342619133_p108_count_nums/verify_20260621_02342619133_p108_count_nums.c).
+- Replaced all manual `Admitted` witness proofs in [p108_count_nums_proof_manual.v](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260621_02342619133_p108_count_nums/p108_count_nums_proof_manual.v).
+- Wrote required logs:
+  - [issues.md](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260621_02342619133_p108_count_nums/logs/issues.md)
+  - [metrics.md](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260621_02342619133_p108_count_nums/logs/metrics.md)
+
+Verified:
+- Formal symexec passed.
+- `coqc` passed in order for dep, goal, proof_auto, proof_manual, and goal_check.
+- Manual/deps audit found no `Admitted`, `Axiom`, `admit`, or `Parameter`.
+- Coq byproducts were removed. The only cleanup caveat is that the active sandbox kept `.agents` / `.codex` mount points busy under `logs/.tmp`; no QCP scratch C/Coq/proof backup files remain there.
+
+Final Result: Success

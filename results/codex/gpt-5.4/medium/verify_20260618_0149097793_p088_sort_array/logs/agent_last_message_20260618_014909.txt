@@ -1,0 +1,16 @@
+`p088_sort_array` is not finished. I updated the C annotations in [verify_20260618_0149097793_p088_sort_array.c](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260618_0149097793_p088_sort_array/verify_20260618_0149097793_p088_sort_array.c) to preserve `array_size < INT_MAX` through the reverse loop and to carry `t` in the final loop-body assert, then reran `symexec` twice and refreshed `goal.v`/`proof_auto.v`. I also rebuilt [p088_sort_array_proof_manual.v](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260618_0149097793_p088_sort_array/p088_sort_array_proof_manual.v) so `safety_wit_6` and `safety_wit_21` now compile.
+
+The remaining blocker is new manual entailment work after the annotation changes. `proof_manual.v` still does not compile because `proof_of_p088_sort_array_entail_wit_10` is not discharged; the debug trace shows the open spatial goal is exactly the reconstruction of
+`seg/store/seg/store/seg` into `IntArray.full ... (reverse_step ...)`. I also confirmed `entail_wit_1` needs the standard `IntArray.undef_full_to_undef_seg` proof pattern, which is now in place. `goal_check.v` has therefore not been recompiled successfully yet, and I did not rerun `run_audit.sh` to completion.
+
+Current useful artifacts:
+- Updated case C file: [verify_20260618_0149097793_p088_sort_array.c](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260618_0149097793_p088_sort_array/verify_20260618_0149097793_p088_sort_array.c)
+- Current manual proof draft: [p088_sort_array_proof_manual.v](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260618_0149097793_p088_sort_array/p088_sort_array_proof_manual.v)
+- Debug scratch I used under the allowed case `.tmp/`:
+  - [debug_entail1.v](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260618_0149097793_p088_sort_array/.tmp/debug_entail1.v)
+  - [debug_entail10.v](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260618_0149097793_p088_sort_array/.tmp/debug_entail10.v)
+  - [debug_wit6.v](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260618_0149097793_p088_sort_array/.tmp/debug_wit6.v)
+  - [debug_wit21.v](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260618_0149097793_p088_sort_array/.tmp/debug_wit21.v)
+
+Most relevant unresolved subgoal:
+- `p088_sort_array_entail_wit_10` needs a proof turning the current spatial decomposition of `data` into `IntArray.full data array_size_pre (reverse_step array_size_pre i (reverse_loop ...))`. That is the next place to work.

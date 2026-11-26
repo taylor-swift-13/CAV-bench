@@ -1,0 +1,33 @@
+# Verify Metrics
+
+- Stage: `verify`
+- Status: `Success`
+- Attempts: `1`
+- Last agent exit code: `0`
+- Start time: `2026-06-23 03:13:50 +0800`
+- End time: `2026-06-23 03:40:25 +0800`
+- Wall-clock time (seconds): `1594.60`
+- Agent: `claude`
+- Model: `glm-5.2`
+- Reasoning effort: `api`
+- Input C: `/home/yangfp/CAV/C/CAV/input/humaneval/p048_is_palindrome.c`
+- Input V: `/home/yangfp/CAV/C/CAV/input/humaneval/p048_is_palindrome.v`
+- Annotated C snapshot: `/home/yangfp/CAV/C/CAV/output/verify_20260623_03135026572_p048_is_palindrome/annotated/verify_20260623_03135026572_p048_is_palindrome.c`
+- Annotated C global cleanup: `deleted /home/yangfp/CAV/C/CAV/annotated/verify_20260623_03135026572_p048_is_palindrome.c`
+- Prompt file: `/home/yangfp/CAV/C/CAV/output/verify_20260623_03135026572_p048_is_palindrome/logs/agent_prompt_20260623_031350.txt`
+- Agent stdout: `/home/yangfp/CAV/C/CAV/output/verify_20260623_03135026572_p048_is_palindrome/logs/agent_stdout_20260623_031350.jsonl`
+- Agent stdout timeline: `/home/yangfp/CAV/C/CAV/output/verify_20260623_03135026572_p048_is_palindrome/logs/agent_stdout_20260623_031350.jsonl.timeline.tsv`
+- Agent stderr: `/home/yangfp/CAV/C/CAV/output/verify_20260623_03135026572_p048_is_palindrome/logs/agent_stderr_20260623_031350.log`
+- Agent last message: `/home/yangfp/CAV/C/CAV/output/verify_20260623_03135026572_p048_is_palindrome/logs/agent_last_message_20260623_031350.txt`
+- Agent CLI input_tokens: `7317191`
+- Agent CLI output_tokens: `83194`
+- Agent CLI total_tokens: `7400385`
+- Agent CLI uncached_input_tokens: `164295`
+- Agent CLI cache_creation_input_tokens: `0`
+- Agent CLI cache_read_input_tokens: `7152896`
+- Agent CLI claude_stream_input_tokens: `0`
+- Agent CLI claude_stream_output_tokens: `0`
+- Agent CLI claude_stream_cache_read_input_tokens: `0`
+- Agent CLI claude_stream_assistant_events: `166`
+- Experience updates: none
+Final Result: Success

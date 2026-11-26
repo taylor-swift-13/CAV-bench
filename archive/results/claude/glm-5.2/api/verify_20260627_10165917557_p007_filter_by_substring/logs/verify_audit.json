@@ -1,0 +1,34 @@
+{
+  "ok": true,
+  "workspace": "/home/yangfp/CAV/DLC/CAV/output/verify_20260627_10165917557_p007_filter_by_substring",
+  "case": "p007_filter_by_substring",
+  "inputs": {
+    "input_c": "/home/yangfp/CAV/DLC/CAV/input/humaneval/p007_filter_by_substring.c",
+    "input_v": "/home/yangfp/CAV/DLC/CAV/input/humaneval/p007_filter_by_substring.v",
+    "annotated_c": "/home/yangfp/CAV/DLC/CAV/annotated/verify_20260627_10165917557_p007_filter_by_substring.c"
+  },
+  "summary": {
+    "findings": 1,
+    "errors": 0,
+    "warnings": 1,
+    "groups": {
+      "import_review": 1
+    },
+    "categories": {
+      "forbidden_import": 1
+    },
+    "ok": true
+  },
+  "findings": [
+    {
+      "case": "p007_filter_by_substring",
+      "group": "import_review",
+      "category": "forbidden_import",
+      "severity": "warning",
+      "file": "/home/yangfp/CAV/DLC/CAV/output/verify_20260627_10165917557_p007_filter_by_substring/coq/generated/p007_filter_by_substring_proof_manual.v",
+      "line": 22,
+      "snippet": "Require Import p007_filter_by_substring.",
+      "message": "Import `p007_filter_by_substring` is outside the known QCP/Coq library set; confirm it is not used to smuggle in an assumption."
+    }
+  ]
+}

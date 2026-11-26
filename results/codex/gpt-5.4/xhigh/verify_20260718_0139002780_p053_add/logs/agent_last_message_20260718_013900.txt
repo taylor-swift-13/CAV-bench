@@ -1,0 +1,5 @@
+Filled the only manual VC in [p053_add_proof_manual.v](/home/yangfp/CAV/2.0.4/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260718_0139002780_p053_add/p053_add_proof_manual.v) by replacing the generated `Abort.` / `Admitted.` with real proofs: `proof_of_add_return_wit_1_split_goal_1` is discharged by `pre_process.`, and `proof_of_add_return_wit_1` by `left. pre_process.`. The C file and contract were unchanged.
+
+Ran the prescribed QCP flow in the active mirror: `symexec`, then dependency-ordered `coqc` on `deps/p053_add.v`, `p053_add_goal.v`, `p053_add_proof_auto.v`, `p053_add_proof_manual.v`, and `p053_add_goal_check.v`; all succeeded. Wrote [issues.md](/home/yangfp/CAV/2.0.4/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260718_0139002780_p053_add/logs/issues.md) and [metrics.md](/home/yangfp/CAV/2.0.4/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260718_0139002780_p053_add/logs/metrics.md).
+
+Final Result: Success

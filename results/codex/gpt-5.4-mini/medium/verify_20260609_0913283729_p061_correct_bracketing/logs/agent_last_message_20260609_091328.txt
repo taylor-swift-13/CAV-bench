@@ -1,0 +1,8 @@
+Audit passed.
+
+Updated:
+- [manual proof](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260609_0913283729_p061_correct_bracketing/p061_correct_bracketing_proof_manual.v)
+- [issues.md](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260609_0913283729_p061_correct_bracketing/logs/issues.md)
+- [metrics.md](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260609_0913283729_p061_correct_bracketing/logs/metrics.md)
+
+`goal_check` compiles, and `run_audit.sh` returned 0.

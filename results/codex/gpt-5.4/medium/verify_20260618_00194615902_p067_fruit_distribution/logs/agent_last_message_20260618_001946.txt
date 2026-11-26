@@ -1,0 +1,22 @@
+当前没有完成到 `audit=0`。
+
+已完成的工作：
+- 在 [verify_20260618_00194615902_p067_fruit_distribution.c](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260618_00194615902_p067_fruit_distribution/verify_20260618_00194615902_p067_fruit_distribution.c) 补了循环 `Inv Assert` 和局部 `Assert`，`symexec` 现在能跑通。
+- 在 [p067_fruit_distribution_proof_manual.v](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260618_00194615902_p067_fruit_distribution/p067_fruit_distribution_proof_manual.v) 补了 `proof_of_p067_fruit_distribution_safety_wit_12`，该文件单独编译过一次。
+
+当前阻塞：
+- `run_audit.sh` 仍然失败，失败点已经从 annotation 阶段推进到 manual VC。
+- 现阶段缺的不再是 `symexec`，而是剩余 manual witness，至少包含：
+  - `safety_wit_14`
+  - `safety_wit_65` 到 `safety_wit_68`
+  - `entail_wit_1`
+  - `entail_wit_2`
+  - `entail_wit_3_1` 到 `entail_wit_3_10`
+  - `return_wit_1` 到 `return_wit_8`
+
+主要原因是这批 witness 依赖：
+- `fruit_output_safe` 中带条件分支的 `fruit_final_num*` 展开
+- `fruit_num*_prefix` / `fruit_cur_prefix` 到 `i+1` 状态的语义连接
+- `problem_67_pre` 到 `problem_67_spec` 的最终语义桥接
+
+我没有写 `issues.md` / `metrics.md`，因为按你的规则，`audit` 非零时不应以成功态收尾。

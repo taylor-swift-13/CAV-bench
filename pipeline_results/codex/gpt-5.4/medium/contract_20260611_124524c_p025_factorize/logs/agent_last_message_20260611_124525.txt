@@ -1,0 +1,5 @@
+已完成 contract 阶段产物，主文件是 [p025_factorize.c](/home/yangfp/CAV/C/CAV/mid/humaneval/p025_factorize.c) 和 [p025_factorize.v](/home/yangfp/CAV/C/CAV/mid/humaneval/p025_factorize.v)。
+
+我把 `p025_factorize` 的函数级规格写成了数学性质而不是算法镜像：前置条件要求 `2 <= n && n < INT_MAX`，后置条件返回一个 `IntArray` 头，`size` 对应因子列表长度，前缀段精确保存素因子序列，尾段保留为未初始化资源，以匹配 `malloc_int_array(n)` 的完整分配所有权。companion `.v` 里定义了 `prime_Z`、`list_product`、`nondecreasing` 和 `PrimeFactorization`，没有使用任何 proof-only 假设。
+
+验证方面，`coqc ../mid/humaneval/p025_factorize.v` 已通过，definition-only 检查也通过；`check_spec_wellformed` 在当前环境里不存在，所以这一步没法执行。日志已更新到 [issues.md](/home/yangfp/CAV/C/CAV/pipeline_results/codex/gpt-5.4/medium/contract_20260611_124524c_p025_factorize/logs/issues.md) 和 [metrics.md](/home/yangfp/CAV/C/CAV/pipeline_results/codex/gpt-5.4/medium/contract_20260611_124524c_p025_factorize/logs/metrics.md)。

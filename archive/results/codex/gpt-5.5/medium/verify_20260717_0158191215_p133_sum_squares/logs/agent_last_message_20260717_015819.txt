@@ -1,0 +1,16 @@
+Final Result: Success
+
+Completed the QCP mirror verification for `p133_sum_squares`.
+
+Changed:
+- Added loop annotation in `QCP_examples/CAV/verify_20260717_0158191215_p133_sum_squares/verify_20260717_0158191215_p133_sum_squares.c`
+- Proved all manual obligations in `SeparationLogic/examples/CAV/verify_20260717_0158191215_p133_sum_squares/p133_sum_squares_proof_manual.v`
+- Wrote required logs:
+  - `logs/issues.md`
+  - `logs/metrics.md`
+
+Verified:
+- Exact symexec command succeeds.
+- Ordered Coq sequence succeeds: deps, goal, proof_auto, proof_manual, goal_check.
+- Manual proof has no `Admitted.`, `Abort.`, extra `Axiom`, or forbidden lemma usage.
+- Coq side-product files were cleaned from the active case directory.

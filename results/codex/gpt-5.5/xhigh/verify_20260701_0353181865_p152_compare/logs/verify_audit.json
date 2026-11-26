@@ -1,0 +1,34 @@
+{
+  "ok": true,
+  "workspace": "/home/yangfp/CAV/C/CAV-bench/output/verify_20260701_0353181865_p152_compare",
+  "case": "p152_compare",
+  "inputs": {
+    "input_c": "/home/yangfp/CAV/C/CAV-bench/input/humaneval/p152_compare.c",
+    "input_v": "/home/yangfp/CAV/C/CAV-bench/input/humaneval/p152_compare.v",
+    "annotated_c": "/home/yangfp/CAV/C/CAV-bench/annotated/verify_20260701_0353181865_p152_compare.c"
+  },
+  "summary": {
+    "findings": 1,
+    "errors": 0,
+    "warnings": 1,
+    "groups": {
+      "import_review": 1
+    },
+    "categories": {
+      "forbidden_import": 1
+    },
+    "ok": true
+  },
+  "findings": [
+    {
+      "case": "p152_compare",
+      "group": "import_review",
+      "category": "forbidden_import",
+      "severity": "warning",
+      "file": "/home/yangfp/CAV/C/CAV-bench/output/verify_20260701_0353181865_p152_compare/coq/generated/p152_compare_proof_manual.v",
+      "line": 20,
+      "snippet": "Require Import p152_compare.",
+      "message": "Import `p152_compare` is outside the known QCP/Coq library set; confirm it is not used to smuggle in an assumption."
+    }
+  ]
+}

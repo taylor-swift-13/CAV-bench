@@ -2,13 +2,13 @@
 
 ## Problem
 
-Write a function to find the sum of the largest contiguous sublist in the given list.
+Write a function to find the largest sum of contiguous subarray in the given array.
 
 ## Signature
 
 - Python: `max_sub_array_sum(a: List[int], size: int) -> int`
 - C entrypoint: `mbpp_559_max_sub_array_sum`
-- C translation: `List[int]` parameters are represented as `int *name, int name_size`; `bool` results are represented as `int` where `0` is false and nonzero is true.
+- C translation: scalar Python `int`/`bool` values use C `int`, `float` uses `double`, `List[int]` parameters are represented as `int *name, int name_size`, and non-scalar Python containers use the explicit structs shown in the C code.
 
 ## Tests
 
@@ -18,9 +18,9 @@ Write a function to find the sum of the largest contiguous sublist in the given 
 
 ## Source
 
-- Source: MBPP sanitized task from local MultiPL-E benchmark sources.
+- Source: Google Research full MBPP source from `https://raw.githubusercontent.com/google-research/google-research/master/mbpp/mbpp.jsonl`.
 - Task id: 559.
-- Translation note: Python reference implementation mechanically translated to C for the scalar and `List[int]` input subset.
+- Translation note: C reference generated from the official Python implementation using a signature inferred from official tests.
 
 ## Original Python Implementation
 

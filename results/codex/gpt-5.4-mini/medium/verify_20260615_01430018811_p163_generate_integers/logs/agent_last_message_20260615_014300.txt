@@ -1,0 +1,8 @@
+`p163_generate_integers_proof_manual.v` is still not compiling. The remaining Coq obligation is unresolved at `Qed`, so I did not run the audit script to completion.
+
+Current state:
+- `p163_generate_integers.c` is annotated and symexec-generated files are present.
+- I iterated on `p163_generate_integers_proof_manual.v`, but the manual witness proof for `p163_generate_integers_entail_wit_1_1` is still incomplete.
+- I also created temporary `.tmp` probe files under the case directory; those should be cleaned once the case is resumed or closed.
+
+If you want, I can continue from here and keep drilling into the last proof goal until `coqc` and `run_audit.sh` both pass.

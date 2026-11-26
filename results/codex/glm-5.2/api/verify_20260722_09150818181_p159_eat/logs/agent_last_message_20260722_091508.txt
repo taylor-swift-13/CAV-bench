@@ -1,0 +1,17 @@
+Case `p159_eat` is fully verified.
+
+**What was done**
+- Read the repo-level CAV verify skill, all QCP phase skills, and the case inputs/spec.
+- Ran `symexec` once; it reached the end of `p159_eat` and generated the goal/proof files. No annotation or C changes were needed — the staged contract (`problem_159_pre`/`problem_159_spec`) is a correct mathematical spec, not an algorithm mirror.
+- Proved all 5 manual obligations in `p159_eat_proof_manual.v` with real proofs (5 `Qed`, 0 `Admitted`, 0 extra `Axiom`, no helper lemmas/top-level defs):
+  - `safety_wit_6/10/12`: integer-overflow safety via `problem_159_pre` bounds and `lia`.
+  - `return_wit_1` (`need <= remaining`) and `return_wit_2` (`need > remaining`): return-path correctness with `IntArray.full` reassembled from the two point-stores via `seg_single` + `seg_merge_to_full`, and `problem_159_spec` discharged by the matching disjunct.
+
+**Key issue**: `seg_single` leaves unreduced `lo+1` indices that don't syntactically match `seg_merge_to_full`; fixed with `replace (0+1) with 1 by lia` / `replace (1+1) with 2 by lia`. An `unfold …; simpl` alternative over-reduced store addresses and broke `cancel`, so the lemma-based path was used.
+
+**Final-check**
+- Dependency-ordered coqc chain all green: `deps/p159_eat.v` → `p159_eat_goal.v` → `p159_eat_proof_auto.v` → `p159_eat_proof_manual.v` → `p159_eat_goal_check.v`.
+- `proof_auto.v` left untouched (normal QCP output); contract/C/dep spec preserved.
+- Cleaned `.tmp` scratch, probe files, and `.aux`; wrote `logs/issues.md` and `logs/metrics.md`.
+
+Final Result: Success

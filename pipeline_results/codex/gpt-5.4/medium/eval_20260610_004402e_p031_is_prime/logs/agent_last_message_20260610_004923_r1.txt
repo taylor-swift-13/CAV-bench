@@ -1,0 +1,9 @@
+Evaluation is complete. I followed the requested skill workflow and wrote the required artifacts:
+
+- [issues.md](/home/yangfp/CAV/C/CAV/pipeline_results/codex/gpt-5.4/medium/eval_20260610_004402e_p031_is_prime/logs/issues.md)
+- [metrics.md](/home/yangfp/CAV/C/CAV/pipeline_results/codex/gpt-5.4/medium/eval_20260610_004402e_p031_is_prime/logs/metrics.md)
+- [final_result.md](/home/yangfp/CAV/C/CAV/pipeline_results/codex/gpt-5.4/medium/eval_20260610_004402e_p031_is_prime/logs/final_result.md)
+
+Verdict is `Spec verdict: Buggy`, `Judge verdict: Fail`, so `Final Result: Fail`.
+
+The deciding issue is that the contract’s precondition `n <= 3037000499` is far stronger than needed for overflow safety in `i * i <= n`. Safety only requires excluding values near `3037000499^2`, so the current spec incorrectly rules out many valid inputs and is incomplete for the natural problem domain.

@@ -1,0 +1,34 @@
+{
+  "ok": true,
+  "workspace": "/home/yangfp/CAV/C/CAV/output/verify_20260619_2145538312_p046_fib4",
+  "case": "p046_fib4",
+  "inputs": {
+    "input_c": "/home/yangfp/CAV/C/CAV/input/humaneval/p046_fib4.c",
+    "input_v": "/home/yangfp/CAV/C/CAV/input/humaneval/p046_fib4.v",
+    "annotated_c": "/home/yangfp/CAV/C/CAV/annotated/verify_20260619_2145538312_p046_fib4.c"
+  },
+  "summary": {
+    "findings": 1,
+    "errors": 0,
+    "warnings": 1,
+    "groups": {
+      "import_review": 1
+    },
+    "categories": {
+      "forbidden_import": 1
+    },
+    "ok": true
+  },
+  "findings": [
+    {
+      "case": "p046_fib4",
+      "group": "import_review",
+      "category": "forbidden_import",
+      "severity": "warning",
+      "file": "/home/yangfp/CAV/C/CAV/output/verify_20260619_2145538312_p046_fib4/coq/generated/p046_fib4_proof_manual.v",
+      "line": 20,
+      "snippet": "Require Import p046_fib4.",
+      "message": "Import `p046_fib4` is outside the known QCP/Coq library set; confirm it is not used to smuggle in an assumption."
+    }
+  ]
+}

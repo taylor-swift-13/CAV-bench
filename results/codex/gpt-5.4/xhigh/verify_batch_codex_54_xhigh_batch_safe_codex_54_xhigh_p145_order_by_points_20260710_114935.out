@@ -1,0 +1,4 @@
+[codex-54-xhigh] START p145_order_by_points ts=20260710_11493616430
+[codex-54-xhigh] RUN_DONE p145_order_by_points rc=124 workspace=output/verify_20260710_11493616430_p145_order_by_points
+[codex-54-xhigh] COPIED p145_order_by_points -> /home/yangfp/CAV/C/CAV-bench/results/codex/gpt-5.4/xhigh/verify_20260710_11493616430_p145_order_by_points
+[codex-54-xhigh] DONE p145_order_by_points rc=124 workspace=output/verify_20260710_11493616430_p145_order_by_points

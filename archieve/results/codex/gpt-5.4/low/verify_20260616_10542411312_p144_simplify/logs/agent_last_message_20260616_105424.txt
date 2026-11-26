@@ -1,0 +1,16 @@
+我把当前 case 从无法过 `symexec` 推进到了 `goal_check`，但还没完成。
+
+已经完成的部分：
+- 在 [verify_20260616_10542411312_p144_simplify.c](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260616_10542411312_p144_simplify/verify_20260616_10542411312_p144_simplify.c) 给两个 `strlen` 调用补了 `where` 绑定。
+- 给四个解析循环补了 predicate-first invariants，`symexec` 现在能成功刷新生成文件。
+- 修了 Coq import，`goal.v` 和 `proof_auto.v` 已能编译。
+- 把当前状态记录到了 [issues.md](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260616_10542411312_p144_simplify/logs/issues.md) 和 [metrics.md](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260616_10542411312_p144_simplify/logs/metrics.md)。
+
+当前阻塞：
+- `goal_check.v` 失败，因为 [p144_simplify_proof_manual.v](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260616_10542411312_p144_simplify/p144_simplify_proof_manual.v) 还缺一批 manual witness。
+- 我已经枚举出缺失集合，主要是 `p144_simplify_safety_wit_{7,8,9,15,16,17,23,24,25,31,32,33,37,38,39}`、`p144_simplify_entail_wit_1..8`、`return_wit_1..2` 和两个 `partial_solve` aux witness。
+- 另外，这个仓库有别的 workspace 残留的 bare `string_bridge.vo`，我用了当前 workspace 下的临时 `coqc` wrapper 绕过 loadpath 污染；这不是本 case 语义问题。
+
+结果状态：
+- `run_audit.sh` 仍然非零。
+- 还不能写 `Final Result: Success`。

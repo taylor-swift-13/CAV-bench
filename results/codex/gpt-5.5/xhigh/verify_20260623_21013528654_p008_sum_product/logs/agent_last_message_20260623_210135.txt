@@ -1,0 +1,14 @@
+Implemented and verified the case in the active QCP mirror.
+
+Changed:
+- Added the checked loop invariant in `verify_20260623_21013528654_p008_sum_product.c`.
+- Replaced all five `Admitted` manual witness proofs in `p008_sum_product_proof_manual.v`.
+- Wrote `logs/issues.md` and `logs/metrics.md`.
+
+Final checks passed:
+- symexec completed successfully.
+- `coqc` passed in order for deps, goal, proof_auto, proof_manual, and goal_check.
+- `proof_manual.v` has no `Admitted`, `Axiom`, helper definitions, or helper lemmas.
+- Coq build artifacts and the case `.tmp` scratch tree were cleaned. A live sandbox-created `logs/.tmp` mount tree could not be fully removed while the session was active; this is recorded in `metrics.md`.
+
+Final Result: Success

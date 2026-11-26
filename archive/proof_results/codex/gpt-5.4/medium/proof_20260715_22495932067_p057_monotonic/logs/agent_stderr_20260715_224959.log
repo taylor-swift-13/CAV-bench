@@ -1,0 +1,44 @@
+2026-07-15T14:53:21.405068Z ERROR codex_core::tools::router: error=apply_patch verification failed: Failed to find expected lines in /home/yangfp/CAV/2.0.4/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/proof_20260715_22495932067_p057_monotonic/p057_monotonic_proof_manual.v:
+Lemma proof_of_monotonic_entail_wit_1_split_goal_1 : monotonic_entail_wit_1_split_goal_1.
+Proof. Abort.
+
+Lemma proof_of_monotonic_entail_wit_1 : monotonic_entail_wit_1.
+Proof. Admitted. 
+
+Lemma proof_of_monotonic_entail_wit_2_1_split_goal_1 : monotonic_entail_wit_2_1_split_goal_1.
+Proof. Abort.
+Qed.
+
+Lemma proof_of_monotonic_entail_wit_2_1 : monotonic_entail_wit_2_1.
+Proof. Admitted. 
+
+Lemma proof_of_monotonic_entail_wit_2_2_split_goal_1 : monotonic_entail_wit_2_2_split_goal_1.
+Proof. Abort.
+
+Lemma proof_of_monotonic_entail_wit_2_2 : monotonic_entail_wit_2_2.
+Proof. Admitted. 
+
+Lemma proof_of_monotonic_entail_wit_2_3_split_goal_1 : monotonic_entail_wit_2_3_split_goal_1.
+Proof. Abort.
+
+Lemma proof_of_monotonic_entail_wit_2_3 : monotonic_entail_wit_2_3.
+Proof. Admitted. 
+
+Lemma proof_of_monotonic_return_wit_1_split_goal_1 : monotonic_return_wit_1_split_goal_1.
+Proof. Abort.
+
+Lemma proof_of_monotonic_return_wit_1 : monotonic_return_wit_1.
+Proof. Admitted. 
+
+Lemma proof_of_monotonic_return_wit_2_split_goal_1 : monotonic_return_wit_2_split_goal_1.
+Proof. Abort.
+
+Lemma proof_of_monotonic_return_wit_2 : monotonic_return_wit_2.
+Proof. Admitted. 
+
+Lemma proof_of_monotonic_return_wit_3_split_goal_1 : monotonic_return_wit_3_split_goal_1.
+Proof. Abort.
+
+Lemma proof_of_monotonic_return_wit_3 : monotonic_return_wit_3.
+Proof. Admitted. 
+2026-07-15T14:56:08.813341Z ERROR codex_models_manager::manager: failed to refresh available models: timeout waiting for child process to exit

@@ -1,0 +1,5 @@
+The case now verifies end-to-end in the QCP mirror. I added the missing loop invariants in [verify_20260617_1745046118_p104_unique_digits.c](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260617_1745046118_p104_unique_digits/verify_20260617_1745046118_p104_unique_digits.c) and completed all 11 manual witnesses in [p104_unique_digits_proof_manual.v](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260617_1745046118_p104_unique_digits/p104_unique_digits_proof_manual.v). The final dependency-ordered compile and `bash SeparationLogic/examples/CAV/verify_20260617_1745046118_p104_unique_digits/run_audit.sh` both passed.
+
+I also wrote [issues.md](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260617_1745046118_p104_unique_digits/logs/issues.md) and [metrics.md](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260617_1745046118_p104_unique_digits/logs/metrics.md). The only residual cleanup note is `logs/.tmp/.agents` and `logs/.tmp/.codex`, which are environment-owned busy mount points rather than case artifacts.
+
+Final Result: Success

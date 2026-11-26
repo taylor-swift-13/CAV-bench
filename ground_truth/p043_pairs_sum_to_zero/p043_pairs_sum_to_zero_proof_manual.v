@@ -27,6 +27,9 @@ Local Open Scope list_scope.
 
 (* Proof helpers moved from p043_pairs_sum_to_zero.v so public contract files expose definitions only. *)
 
+Require Import gt_qcp210_compat.
+Ltac pre_process ::= gt_pre_process.
+
 Lemma scanned_i_init :
   forall l n, scanned_i l n 0.
 Proof.
@@ -182,7 +185,7 @@ Lemma proof_of_p043_pairs_sum_to_zero_return_wit_1 : p043_pairs_sum_to_zero_retu
 Proof.
   pre_process.
   prop_apply (IntArray.full_Zlength l_pre). Intros.
-  Left.
+  try Left.
   andp_cancel; auto; try lia.
   apply problem_43_spec_false_of_scanned_i with (n := l_size_pre) (limit := i);
     auto; lia.
@@ -192,7 +195,7 @@ Lemma proof_of_p043_pairs_sum_to_zero_return_wit_2 : p043_pairs_sum_to_zero_retu
 Proof.
   pre_process.
   prop_apply (IntArray.full_Zlength l_pre). Intros.
-  Right.
+  try Right.
   andp_cancel; auto; try lia.
   apply problem_43_spec_true_of_pair with (n := l_size_pre) (i := i) (j := j);
     auto; try lia.

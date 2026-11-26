@@ -1,0 +1,7 @@
+Updated [p071_triangle_area.c](/home/yangfp/CAV/2.0.4/CAV-bench/mid/humaneval/p071_triangle_area.c) and [p071_triangle_area.v](/home/yangfp/CAV/2.0.4/CAV-bench/mid/humaneval/p071_triangle_area.v) to move all float/double semantics out of the C annotation layer and behind companion `Extern Coq` predicates, which is the safest shape against the previous `real`/`Z` and `fp64`/`real` wellformed parse failures. I mirrored the same content into the task workspace input copies and updated [issues.md](/home/yangfp/CAV/2.0.4/CAV-bench/pipeline_results/codex/gpt-5.4/medium/contract_20260716_195626c_p071_triangle_area/logs/issues.md) and [metrics.md](/home/yangfp/CAV/2.0.4/CAV-bench/pipeline_results/codex/gpt-5.4/medium/contract_20260716_195626c_p071_triangle_area/logs/metrics.md).
+
+Verified locally:
+- `coqc ../mid/humaneval/p071_triangle_area.v`
+- `gcc -fsyntax-only ../mid/humaneval/p071_triangle_area.c -I QCP_examples/QCP_demos_LLM`
+
+I could not rerun the actual QCP wellformed gate because `check_spec_wellformed` is not available on this shell’s `PATH`, so the true wellformed pass is still unconfirmed here. Residual risk: the companion predicates are currently minimal definition-only placeholders, so this unblocks syntax-risk reduction but likely still needs a stronger mathematical spec once the runner is available.

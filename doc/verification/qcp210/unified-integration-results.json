@@ -1,0 +1,26 @@
+[
+  {
+    "name": "p088_sort_array",
+    "passed": true,
+    "elapsed_seconds": 39.2,
+    "log": "doc/verification/qcp210/integration/p088_sort_array.log"
+  },
+  {
+    "name": "p114_minSubArraySum",
+    "passed": true,
+    "elapsed_seconds": 46.11,
+    "log": "doc/verification/qcp210/integration/p114_minSubArraySum.log"
+  },
+  {
+    "name": "p117_select_words",
+    "passed": true,
+    "elapsed_seconds": 85.06,
+    "log": "doc/verification/qcp210/integration/p117_select_words.log"
+  },
+  {
+    "name": "p111_histogram",
+    "passed": true,
+    "elapsed_seconds": 61.39,
+    "log": "doc/verification/qcp210/integration/p111_histogram.log"
+  }
+]

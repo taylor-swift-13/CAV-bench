@@ -1,0 +1,10 @@
+Final Result: Success
+
+Symexec now reaches the end of `p045_triangle_area`, and the dependency-ordered QCP final-check sequence passed:
+
+`deps/p045_triangle_area.v` -> `goal.v` -> `proof_auto.v` -> empty `proof_manual.v` -> `goal_check.v`.
+
+I only changed the active staged C to remove unused angle-bracket standard includes that QCP rejected; the function signature and body are unchanged. Wrote the required logs at:
+
+- `SeparationLogic/examples/CAV/verify_20260713_03065716901_p045_triangle_area/logs/issues.md`
+- `SeparationLogic/examples/CAV/verify_20260713_03065716901_p045_triangle_area/logs/metrics.md`

@@ -1,0 +1,4 @@
+[opencode-ark-1-glm] START p050_decode_shift ts=20260720_16115631311
+[opencode-ark-1-glm] RUN_DONE p050_decode_shift rc=0 workspace=output/verify_20260720_16115631311_p050_decode_shift
+[opencode-ark-1-glm] COPIED p050_decode_shift -> /home/yangfp/CAV/main/CAV-bench/results/opencode/glm-5.2/api/verify_20260720_16115631311_p050_decode_shift
+[opencode-ark-1-glm] DONE p050_decode_shift rc=0 workspace=output/verify_20260720_16115631311_p050_decode_shift

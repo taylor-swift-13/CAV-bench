@@ -1,0 +1,43 @@
+2026-07-08T04:38:46.072233Z ERROR codex_core::tools::router: error=apply_patch verification failed: Failed to find expected lines in /home/yangfp/CAV/DLC/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260708_12234512263_p039_prime_fib/p039_prime_fib_proof_manual.v:
+Proof.
+  pre_process.
+  pose proof (pf_state_bounds _ _ _ PreH4) as H.
+  destruct H as [_ [_ [_ [_ Hf2ub]]]].
+  lia.
+Qed.
+2026-07-08T04:45:00.408568Z ERROR codex_core::tools::router: error=apply_patch verification failed: Failed to find expected lines in /home/yangfp/CAV/DLC/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260708_12234512263_p039_prime_fib/p039_prime_fib_proof_manual.v:
+  pre_process.
+  pose proof (pf_state_bounds _ _ _ PreH4) as H.
+  destruct H as [_ [_ [_ [Hnext Hnextub]]]].
+  split_pures.
+  lia.
+Qed.
+2026-07-08T04:45:08.428866Z ERROR codex_core::tools::router: error=apply_patch verification failed: Failed to find expected lines in /home/yangfp/CAV/DLC/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260708_12234512263_p039_prime_fib/p039_prime_fib_proof_manual.v:
+  split_pures.
+2026-07-08T05:15:24.152314Z ERROR codex_core::tools::router: error=failed to parse function arguments: missing field `cmd` at line 1 column 234
+2026-07-08T05:22:35.099920Z ERROR codex_core::tools::router: error=apply_patch verification failed: Failed to find expected lines in /home/yangfp/CAV/DLC/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260708_12234512263_p039_prime_fib/p039_prime_fib_proof_manual.v:
+Lemma proof_of_prime_fib_entail_wit_3 : prime_fib_entail_wit_3.
+Proof.
+  left.
+  intros.
+  pre_process.
+  assert (Hwle : w <= f1_2) by nia.
+  dump_pre_spatial.
+  repeat split; try assumption; try lia.
+  - exact PreH3.
+  - exact PreH4.
+  - lia.
+  - exact PreH6.
+  - exact PreH7.
+  - apply proof_of_prime_fib_entail_wit_3_split_goal_1.
+  - exact PreH10.
+  - exact PreH11.
+  - exact PreH12.
+  - exact PreH13.
+  - exact PreH14.
+  - exact PreH15.
+  - exact PreH16.
+  - exact PreH17.
+  - exact PreH18.
+  - exact Hwle.
+Qed.

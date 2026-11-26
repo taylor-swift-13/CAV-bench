@@ -1,0 +1,27 @@
+[ark-1-glm] START p149_sorted_list_sum ts=20260722_1110028485
+[verify] workspace=/home/yangfp/CAV/2.0.3/CAV-bench/output/verify_20260722_1110028485_p149_sorted_list_sum
+[verify] input_c=/home/yangfp/CAV/2.0.3/CAV-bench/input/humaneval/p149_sorted_list_sum.c
+[verify] function_name=p149_sorted_list_sum
+[verify] input_v=/home/yangfp/CAV/2.0.3/CAV-bench/input/humaneval/p149_sorted_list_sum.v
+[verify] annotated_c=/home/yangfp/CAV/2.0.3/CAV-bench/annotated/verify_20260722_1110028485_p149_sorted_list_sum.c
+[verify] qcp_agent_c=/home/yangfp/CAV/2.0.3/CAV-bench/QualifiedCProgramming/QCP_examples/CAV/verify_20260722_1110028485_p149_sorted_list_sum/verify_20260722_1110028485_p149_sorted_list_sum.c
+[verify] agent=claude
+[verify] model=glm-5.2
+[verify] reasoning_effort=api
+[verify] reasoning_effort_supported=False
+[verify] claude_effort_supported=True
+[verify] agent_exec_start attempt=1 round_timeout_seconds=5399 total_budget_seconds=5400
+[verify] agent_exec_timeout attempt=1 detail=external agent run exceeded remaining timeout budget of 5399 seconds
+[verify] deps_spec_integrity=passed
+[verify] agent_exec_failed attempt=1 exit_code=124
+[verify] annotated_collection=collected QCP annotated C: /home/yangfp/CAV/2.0.3/CAV-bench/annotated/verify_20260722_1110028485_p149_sorted_list_sum.c <- /home/yangfp/CAV/2.0.3/CAV-bench/QualifiedCProgramming/QCP_examples/CAV/verify_20260722_1110028485_p149_sorted_list_sum/verify_20260722_1110028485_p149_sorted_list_sum.c
+[verify] log_collection count=0
+[verify] artifact_collection count=4
+[verify] agent_exec_budget_exhausted_after_attempt
+[verify] cleaned_compile_artifacts count=0
+[verify] stdout_jsonl=/home/yangfp/CAV/2.0.3/CAV-bench/output/verify_20260722_1110028485_p149_sorted_list_sum/logs/agent_stdout_20260722_111003.jsonl
+[verify] stdout_timeline=/home/yangfp/CAV/2.0.3/CAV-bench/output/verify_20260722_1110028485_p149_sorted_list_sum/logs/agent_stdout_20260722_111003.jsonl.timeline.tsv
+[verify] stderr_log=/home/yangfp/CAV/2.0.3/CAV-bench/output/verify_20260722_1110028485_p149_sorted_list_sum/logs/agent_stderr_20260722_111003.log
+[verify] last_message=/home/yangfp/CAV/2.0.3/CAV-bench/output/verify_20260722_1110028485_p149_sorted_list_sum/logs/agent_last_message_20260722_111003.txt
+/home/yangfp/CAV/2.0.3/CAV-bench/output/verify_20260722_1110028485_p149_sorted_list_sum
+[ark-1-glm] RUN_DONE p149_sorted_list_sum rc=124 workspace=output/verify_20260722_1110028485_p149_sorted_list_sum

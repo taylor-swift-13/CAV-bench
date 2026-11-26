@@ -1,0 +1,33 @@
+# Verify Metrics
+
+- Stage: `verify`
+- Status: `Success`
+- Attempts: `1`
+- Last agent exit code: `0`
+- Start time: `2026-06-29 23:49:24 +0800`
+- End time: `2026-06-30 00:21:09 +0800`
+- Wall-clock time (seconds): `1904.64`
+- Agent: `claude`
+- Model: `deepseek-v4-pro`
+- Reasoning effort: `api`
+- Input C: `/home/yangfp/CAV/C/CAV-bench/input/humaneval/p139_special_factorial.c`
+- Input V: `/home/yangfp/CAV/C/CAV-bench/input/humaneval/p139_special_factorial.v`
+- Annotated C snapshot: `/home/yangfp/CAV/C/CAV-bench/output/verify_20260629_23492415031_p139_special_factorial/annotated/verify_20260629_23492415031_p139_special_factorial.c`
+- Annotated C global cleanup: `deleted /home/yangfp/CAV/C/CAV-bench/annotated/verify_20260629_23492415031_p139_special_factorial.c`
+- Prompt file: `/home/yangfp/CAV/C/CAV-bench/output/verify_20260629_23492415031_p139_special_factorial/logs/agent_prompt_20260629_234924.txt`
+- Agent stdout: `/home/yangfp/CAV/C/CAV-bench/output/verify_20260629_23492415031_p139_special_factorial/logs/agent_stdout_20260629_234924.jsonl`
+- Agent stdout timeline: `/home/yangfp/CAV/C/CAV-bench/output/verify_20260629_23492415031_p139_special_factorial/logs/agent_stdout_20260629_234924.jsonl.timeline.tsv`
+- Agent stderr: `/home/yangfp/CAV/C/CAV-bench/output/verify_20260629_23492415031_p139_special_factorial/logs/agent_stderr_20260629_234924.log`
+- Agent last message: `/home/yangfp/CAV/C/CAV-bench/output/verify_20260629_23492415031_p139_special_factorial/logs/agent_last_message_20260629_234924.txt`
+- Agent CLI input_tokens: `11366605`
+- Agent CLI output_tokens: `74770`
+- Agent CLI total_tokens: `11441375`
+- Agent CLI uncached_input_tokens: `521933`
+- Agent CLI cache_creation_input_tokens: `0`
+- Agent CLI cache_read_input_tokens: `10844672`
+- Agent CLI claude_stream_input_tokens: `26143403`
+- Agent CLI claude_stream_output_tokens: `312`
+- Agent CLI claude_stream_cache_read_input_tokens: `0`
+- Agent CLI claude_stream_assistant_events: `312`
+- Experience updates: none
+Final Result: Success

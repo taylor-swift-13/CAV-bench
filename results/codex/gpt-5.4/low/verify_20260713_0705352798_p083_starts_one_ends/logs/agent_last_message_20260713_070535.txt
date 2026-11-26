@@ -1,0 +1,5 @@
+未能把这个 case 推到 runner-acceptable 的 `Success` 状态。当前阻塞不是证明义务，而是工具链约束冲突：
+
+原始源码必须保持 `run_audit.sh` 要求的状态：角括号系统 `#include` 不变，且函数合同为空。但本地 `linux-binary/symexec` 对这份原始源码直接在第 1 行 `#include <stdbool.h>` 处报 parser 错误：`unexpected PT_LESS, expecting PT_STRINGLIT`。我试过把 include/合同改成 QCP 可接受形式后，symexec 可以生成 Coq 文件，但那会立刻违反该 workspace 自带的源码完整性审计，因此不能作为最终结果保留。
+
+我已经把源码恢复到 runner 要求的原始状态，并把阻塞证据写到 [issues.md](/home/yangfp/CAV/2.0.4/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260713_0705352798_p083_starts_one_ends/logs/issues.md) 和 [metrics.md](/home/yangfp/CAV/2.0.4/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260713_0705352798_p083_starts_one_ends/logs/metrics.md)。这不是 `contract_program_mismatch_blocker`；是当前 runner 审计要求与本地 symexec 解析能力不一致。

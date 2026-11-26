@@ -1,0 +1,14 @@
+Final Result: Success
+
+Completed the case in the active QCP mirror:
+
+- Added checked C annotations and required `string_bridge` Coq import.
+- Regenerated QCP Coq artifacts with symexec.
+- Proved all 24 manual obligations in `p118_get_closest_vowel_proof_manual.v`.
+- Ran the exact dependency-ordered final `coqc` sequence successfully.
+- Audited manual proof: no `Admitted`, no extra `Axiom`, no helper lemmas left in manual.
+- Wrote runner logs:
+  - `logs/issues.md`
+  - `logs/metrics.md`
+
+I also cleaned active-case `.tmp` and Coq compile artifacts after final-check.

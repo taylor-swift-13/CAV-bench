@@ -1,0 +1,17 @@
+Final Result: Success
+
+Completed the case in the active QCP mirror. I updated the annotated C invariants and filled `p058_common_proof_manual.v` with the nine required witness proofs. The final sequence passed:
+
+- symexec
+- `coqc` dep
+- `coqc` goal
+- `coqc` proof_auto
+- `coqc` proof_manual
+- `coqc` goal_check
+
+I also wrote:
+
+- `SeparationLogic/examples/CAV/verify_20260620_0124394811_p058_common/logs/issues.md`
+- `SeparationLogic/examples/CAV/verify_20260620_0124394811_p058_common/logs/metrics.md`
+
+Cleanup removed case `.tmp` content and Coq build artifacts. The only cleanup exception is `logs/.tmp/.agents` and `logs/.tmp/.codex`, which are busy sandbox mountpoints and could not be removed from inside this process.

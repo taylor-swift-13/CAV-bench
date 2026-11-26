@@ -1,0 +1,5 @@
+I ran the required single `symexec` pass from `QualifiedCProgramming`; it succeeded and generated `p129_minPath_goal.v`, `p129_minPath_proof_auto.v`, `p129_minPath_proof_manual.v`, and `p129_minPath_goal_check.v`. I also compiled `deps/p129_minPath.v`, `p129_minPath_goal.v`, and `p129_minPath_proof_auto.v` successfully.
+
+The proof stage is not complete. `vc-checking` found no annotation/contract mismatch and grouped the remaining work into scan-state, neighbor-stage, and output-prefix predicate bridges, but neither proof worker produced discharged lemmas in `p129_minPath_proof_manual.v`. I therefore did not edit the manual proof file or run the final-check sequence to completion, because the file still contains `Admitted`/`Abort` placeholders and would fail the required final audit.
+
+If you want, I can continue from here and work the manual Coq proofs directly in the main session.

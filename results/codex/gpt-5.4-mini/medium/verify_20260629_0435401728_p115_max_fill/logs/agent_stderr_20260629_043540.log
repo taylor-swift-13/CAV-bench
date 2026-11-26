@@ -1,0 +1,13 @@
+2026-06-28T21:13:03.490850Z ERROR codex_core::tools::router: error=apply_patch verification failed: Failed to find expected lines in /home/yangfp/CAV/DLC/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260629_0435401728_p115_max_fill/p115_max_fill_proof_manual.v:
+    destruct (Z.eq_dec (nth k (Znth i rows nil) 0) 0) as [Hz | Hz].
+    - left; exact Hz.
+    - destruct (Z.eq_dec (nth k (Znth i rows nil) 1) 1) as [Hone | Hone].
+      + right; exact Hone.
+      + exfalso; lia.
+2026-06-28T21:17:13.963064Z ERROR codex_core::tools::router: error=apply_patch verification failed: Failed to find expected lines in /home/yangfp/CAV/DLC/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260629_0435401728_p115_max_fill/p115_max_fill_proof_manual.v:
+    destruct (Z.eq_dec (nth k (Znth i rows nil) 0) 0) as [Hz | Hz].
+    - left; exact Hz.
+    - remember (nth k (nth (Z.to_nat i) rows __default__List_Z) 0) as x eqn:Hx.
+      assert (Hxbound : 0 <= x <= 1).
+      { rewrite <- Hx; exact Hcell. }
+      destruct x as [|p|p]; try lia.

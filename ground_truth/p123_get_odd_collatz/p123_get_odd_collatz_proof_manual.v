@@ -27,6 +27,9 @@ Local Open Scope list_scope.
 
 (* Proof helpers moved from p123_get_odd_collatz.v so public contract files expose definitions only. *)
 
+Require Import gt_qcp210_compat.
+Ltac pre_process ::= gt_pre_process.
+
 Lemma problem_123_pre_initial : forall n,
   problem_123_pre n ->
   0 < n < INT_MAX /\ odd_collatz_prefix n n [1].
@@ -286,7 +289,7 @@ Proof.
     lia.
 Qed.
 
-Lemma proof_of_p123_get_odd_collatz_entail_wit_5_1 : p123_get_odd_collatz_entail_wit_5_1.
+Lemma gt_legacy_proof_of_p123_get_odd_collatz_entail_wit_5_2 : p123_get_odd_collatz_entail_wit_5_2.
 Proof.
   pre_process.
   Exists output_l_2.
@@ -297,7 +300,7 @@ Proof.
   - apply odd_collatz_even_quot_step; assumption.
 Qed.
 
-Lemma proof_of_p123_get_odd_collatz_entail_wit_6 : p123_get_odd_collatz_entail_wit_6.
+Lemma gt_legacy_proof_of_p123_get_odd_collatz_entail_wit_6 : p123_get_odd_collatz_entail_wit_6.
 Proof.
   pre_process.
   subst n.
@@ -318,4 +321,17 @@ Proof.
   pre_process.
   Exists data_l_2 sorted_l output_size_2 data_2.
   entailer!.
+Qed.
+
+
+
+Lemma proof_of_p123_get_odd_collatz_entail_wit_5_2 : p123_get_odd_collatz_entail_wit_5_2.
+Proof.
+pre_process.
+  Exists output_l_2.
+  pose proof (collatz_step_safe_of_pre n_pre n output_l_2 H3 H15) as [_ [_ [_ Heven_bounds]]].
+  assert (Hmod : n mod 2 = 0) by (apply Z_rem_2_neq_1_to_mod_0; lia).
+  assert (Hdiv : n ÷ 2 = n / 2) by (apply Z.quot_div_nonneg; lia).
+  entailer!.
+  - apply odd_collatz_even_quot_step; assumption.
 Qed.

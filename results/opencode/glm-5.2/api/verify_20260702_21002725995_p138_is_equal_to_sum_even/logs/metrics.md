@@ -1,0 +1,31 @@
+# Verify Metrics
+
+- Stage: `verify`
+- Status: `Success`
+- Attempts: `1`
+- Last agent exit code: `0`
+- Start time: `2026-07-02 21:00:27 +0800`
+- End time: `2026-07-02 21:20:11 +0800`
+- Wall-clock time (seconds): `1183.88`
+- Agent: `opencode`
+- Model: `glm-5.2`
+- Reasoning effort: `api`
+- Input C: `/home/yangfp/CAV/C/CAV-bench/input/humaneval/p138_is_equal_to_sum_even.c`
+- Input V: `/home/yangfp/CAV/C/CAV-bench/input/humaneval/p138_is_equal_to_sum_even.v`
+- Annotated C snapshot: `/home/yangfp/CAV/C/CAV-bench/results/opencode/glm-5.2/api/verify_20260702_21002725995_p138_is_equal_to_sum_even/annotated/verify_20260702_21002725995_p138_is_equal_to_sum_even.c`
+- Annotated C global cleanup: `deleted /home/yangfp/CAV/C/CAV-bench/annotated/verify_20260702_21002725995_p138_is_equal_to_sum_even.c`
+- Prompt file: `/home/yangfp/CAV/C/CAV-bench/results/opencode/glm-5.2/api/verify_20260702_21002725995_p138_is_equal_to_sum_even/logs/agent_prompt_20260702_210027.txt`
+- Agent stdout: `/home/yangfp/CAV/C/CAV-bench/results/opencode/glm-5.2/api/verify_20260702_21002725995_p138_is_equal_to_sum_even/logs/agent_stdout_20260702_210027.jsonl`
+- Agent stdout timeline: `/home/yangfp/CAV/C/CAV-bench/results/opencode/glm-5.2/api/verify_20260702_21002725995_p138_is_equal_to_sum_even/logs/agent_stdout_20260702_210027.jsonl.timeline.tsv`
+- Agent stderr: `/home/yangfp/CAV/C/CAV-bench/results/opencode/glm-5.2/api/verify_20260702_21002725995_p138_is_equal_to_sum_even/logs/agent_stderr_20260702_210027.log`
+- Agent last message: `/home/yangfp/CAV/C/CAV-bench/results/opencode/glm-5.2/api/verify_20260702_21002725995_p138_is_equal_to_sum_even/logs/agent_last_message_20260702_210027.txt`
+- Agent CLI input_tokens: `6142581`
+- Agent CLI output_tokens: `61036`
+- Agent CLI total_tokens: `6247522`
+- Agent CLI reasoning_output_tokens: `43905`
+- Agent CLI uncached_input_tokens: `146357`
+- Agent CLI cached_input_tokens: `5996224`
+- Agent CLI cache_creation_input_tokens: `0`
+- Agent CLI opencode_usage_events: `76`
+- Experience updates: none
+Final Result: Success

@@ -1,0 +1,16 @@
+未完成。当前阻塞点发生在 `symexec` 之前的 QCP 前端建模，而不是 manual VC 或 Coq 证明。
+
+我已按你要求读取 repo/QCP 技能与相关文档，并在当前 case 里补了 float 相关 formal 支撑：
+[verify_20260713_06115724391_p062_derivative.c](/home/yangfp/CAV/2.0.4/CAV-bench/QualifiedCProgramming/QCP_examples/CAV/verify_20260713_06115724391_p062_derivative/verify_20260713_06115724391_p062_derivative.c),
+[float_array.strategies](/home/yangfp/CAV/2.0.4/CAV-bench/QualifiedCProgramming/QCP_examples/CAV/verify_20260713_06115724391_p062_derivative/float_array.strategies),
+[p062_derivative_lib.v](/home/yangfp/CAV/2.0.4/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260713_06115724391_p062_derivative/p062_derivative_lib.v)。同时把过程和现状写进了
+[issues.md](/home/yangfp/CAV/2.0.4/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260713_06115724391_p062_derivative/logs/issues.md)
+和
+[metrics.md](/home/yangfp/CAV/2.0.4/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260713_06115724391_p062_derivative/logs/metrics.md)。
+
+最终 blocker 是这个 case 的“按值返回 `FloatArray`”在当前 QCP 前端下无法顺利过 symexec：
+- 直接 `return out;` 报 `cannot read value of program variable out ... no matching data_at`
+- 结构体字面量返回报语法错误
+- 改成 helper constructor 调用，仍在调用点报 `Cannot derive the precondition ...`，即使 helper spec 已降到 `emp -> emp`
+
+所以目前没有生成 `*_goal.v` / `*_proof_manual.v`，也无法进入 proof/final-check 阶段。这个不是我能通过继续补 annotation/proof 消掉的正常 VC 问题。

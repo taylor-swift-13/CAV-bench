@@ -1,0 +1,2638 @@
+Require Import Coq.ZArith.ZArith.
+Require Import Coq.Bool.Bool.
+Require Import Coq.Strings.String.
+Require Import Coq.Strings.Ascii.
+Require Import Coq.Lists.List.
+Require Import Coq.Classes.RelationClasses.
+Require Import Coq.Classes.Morphisms.
+Require Import Coq.micromega.Psatz.
+Require Import Coq.Sorting.Permutation.
+From AUXLib Require Import int_auto Axioms Feq Idents ListLib VMap.
+Require Import SetsClass.SetsClass. Import SetsNotation.
+From SimpleC.SL Require Import Mem SeparationLogic.
+Require Import Logic.LogicGenerator.demo932.Interface.
+Local Open Scope Z_scope.
+Local Open Scope sets.
+Local Open Scope string_scope.
+Local Open Scope list.
+Import naive_C_Rules.
+Require Import string_bridge.
+Require Import p154_cycpattern_check.
+Local Open Scope sac.
+From SimpleC.EE.QCP_demos_LLM Require Import char_array_strategy_goal.
+From SimpleC.EE.QCP_demos_LLM Require Import char_array_strategy_proof.
+
+(*----- Function rotation_match_at -----*)
+
+Definition rotation_match_at_safety_wit_1 := 
+forall (m_pre: Z) (n_pre: Z) (shift_pre: Z) (pos_pre: Z) (b_pre: Z) (a_pre: Z) (b_l: (@list Z)) (a_l: (@list Z)) ,
+  “ (0 <= n_pre) ” 
+  &&  “ (n_pre < INT_MAX) ” 
+  &&  “ (0 < m_pre) ” 
+  &&  “ (m_pre < (INT_MAX ÷ 2 )) ” 
+  &&  “ ((Zlength (a_l)) = n_pre) ” 
+  &&  “ ((Zlength (b_l)) = m_pre) ” 
+  &&  “ (ascii_range a_l ) ” 
+  &&  “ (ascii_range b_l ) ” 
+  &&  “ forall (k: Z) , (((0 <= k) /\ (k < n_pre)) -> ((Znth (k) (a_l) (0)) <> 0)) ” 
+  &&  “ forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < m_pre)) -> ((Znth (k_2) (b_l) (0)) <> 0)) ” 
+  &&  “ (0 <= pos_pre) ” 
+  &&  “ ((pos_pre + m_pre ) <= n_pre) ” 
+  &&  “ (0 <= shift_pre) ” 
+  &&  “ (shift_pre < m_pre) ”
+  &&  ((( &( "ok" ) )) # Int  |->_)
+  **  ((( &( "m" ) )) # Int  |-> m_pre)
+  **  ((( &( "n" ) )) # Int  |-> n_pre)
+  **  ((( &( "shift" ) )) # Int  |-> shift_pre)
+  **  ((( &( "pos" ) )) # Int  |-> pos_pre)
+  **  ((( &( "b" ) )) # Ptr  |-> b_pre)
+  **  ((( &( "a" ) )) # Ptr  |-> a_pre)
+  **  (CharArray.full a_pre (n_pre + 1 ) (app (a_l) ((cons (0) (nil)))) )
+  **  (CharArray.full b_pre (m_pre + 1 ) (app (b_l) ((cons (0) (nil)))) )
+|--
+  “ (1 <= INT_MAX) ” 
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition rotation_match_at_safety_wit_2 := 
+forall (m_pre: Z) (n_pre: Z) (shift_pre: Z) (pos_pre: Z) (b_pre: Z) (a_pre: Z) (b_l: (@list Z)) (a_l: (@list Z)) ,
+  “ (0 <= n_pre) ” 
+  &&  “ (n_pre < INT_MAX) ” 
+  &&  “ (0 < m_pre) ” 
+  &&  “ (m_pre < (INT_MAX ÷ 2 )) ” 
+  &&  “ ((Zlength (a_l)) = n_pre) ” 
+  &&  “ ((Zlength (b_l)) = m_pre) ” 
+  &&  “ (ascii_range a_l ) ” 
+  &&  “ (ascii_range b_l ) ” 
+  &&  “ forall (k: Z) , (((0 <= k) /\ (k < n_pre)) -> ((Znth (k) (a_l) (0)) <> 0)) ” 
+  &&  “ forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < m_pre)) -> ((Znth (k_2) (b_l) (0)) <> 0)) ” 
+  &&  “ (0 <= pos_pre) ” 
+  &&  “ ((pos_pre + m_pre ) <= n_pre) ” 
+  &&  “ (0 <= shift_pre) ” 
+  &&  “ (shift_pre < m_pre) ”
+  &&  ((( &( "j" ) )) # Int  |->_)
+  **  ((( &( "ok" ) )) # Int  |-> 1)
+  **  ((( &( "m" ) )) # Int  |-> m_pre)
+  **  ((( &( "n" ) )) # Int  |-> n_pre)
+  **  ((( &( "shift" ) )) # Int  |-> shift_pre)
+  **  ((( &( "pos" ) )) # Int  |-> pos_pre)
+  **  ((( &( "b" ) )) # Ptr  |-> b_pre)
+  **  ((( &( "a" ) )) # Ptr  |-> a_pre)
+  **  (CharArray.full a_pre (n_pre + 1 ) (app (a_l) ((cons (0) (nil)))) )
+  **  (CharArray.full b_pre (m_pre + 1 ) (app (b_l) ((cons (0) (nil)))) )
+|--
+  “ (0 <= INT_MAX) ” 
+  &&  “ ((INT_MIN) <= 0) ”
+.
+
+Definition rotation_match_at_safety_wit_3 := 
+forall (m_pre: Z) (n_pre: Z) (shift_pre: Z) (pos_pre: Z) (b_pre: Z) (a_pre: Z) (b_l: (@list Z)) (a_l: (@list Z)) (j: Z) (ok: Z) ,
+  “ (j < m_pre) ” 
+  &&  “ (rotation_match_progress pos_pre shift_pre j ok a_l b_l ) ” 
+  &&  “ (0 <= ok) ” 
+  &&  “ (ok <= 1) ” 
+  &&  “ (0 <= j) ” 
+  &&  “ (j <= m_pre) ” 
+  &&  “ (0 <= pos_pre) ” 
+  &&  “ ((pos_pre + m_pre ) <= n_pre) ” 
+  &&  “ (0 <= shift_pre) ” 
+  &&  “ (shift_pre < m_pre) ” 
+  &&  “ (0 < m_pre) ” 
+  &&  “ (m_pre < (INT_MAX ÷ 2 )) ” 
+  &&  “ (0 <= n_pre) ” 
+  &&  “ (n_pre < INT_MAX) ” 
+  &&  “ ((Zlength (a_l)) = n_pre) ” 
+  &&  “ ((Zlength (b_l)) = m_pre) ” 
+  &&  “ (ascii_range a_l ) ” 
+  &&  “ (ascii_range b_l ) ” 
+  &&  “ forall (k: Z) , (((0 <= k) /\ (k < n_pre)) -> ((Znth (k) (a_l) (0)) <> 0)) ” 
+  &&  “ forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < m_pre)) -> ((Znth (k_2) (b_l) (0)) <> 0)) ”
+  &&  ((( &( "idx" ) )) # Int  |->_)
+  **  ((( &( "ok" ) )) # Int  |-> ok)
+  **  ((( &( "j" ) )) # Int  |-> j)
+  **  ((( &( "shift" ) )) # Int  |-> shift_pre)
+  **  ((( &( "pos" ) )) # Int  |-> pos_pre)
+  **  ((( &( "m" ) )) # Int  |-> m_pre)
+  **  ((( &( "n" ) )) # Int  |-> n_pre)
+  **  ((( &( "a" ) )) # Ptr  |-> a_pre)
+  **  ((( &( "b" ) )) # Ptr  |-> b_pre)
+  **  (CharArray.full a_pre (n_pre + 1 ) (app (a_l) ((cons (0) (nil)))) )
+  **  (CharArray.full b_pre (m_pre + 1 ) (app (b_l) ((cons (0) (nil)))) )
+|--
+  “ ((shift_pre + j ) <= INT_MAX) ” 
+  &&  “ ((INT_MIN) <= (shift_pre + j )) ”
+.
+
+Definition rotation_match_at_safety_wit_4 := 
+forall (m_pre: Z) (n_pre: Z) (shift_pre: Z) (pos_pre: Z) (b_pre: Z) (a_pre: Z) (b_l: (@list Z)) (a_l: (@list Z)) (j: Z) (ok: Z) ,
+  “ ((shift_pre + j ) >= m_pre) ” 
+  &&  “ (j < m_pre) ” 
+  &&  “ (rotation_match_progress pos_pre shift_pre j ok a_l b_l ) ” 
+  &&  “ (0 <= ok) ” 
+  &&  “ (ok <= 1) ” 
+  &&  “ (0 <= j) ” 
+  &&  “ (j <= m_pre) ” 
+  &&  “ (0 <= pos_pre) ” 
+  &&  “ ((pos_pre + m_pre ) <= n_pre) ” 
+  &&  “ (0 <= shift_pre) ” 
+  &&  “ (shift_pre < m_pre) ” 
+  &&  “ (0 < m_pre) ” 
+  &&  “ (m_pre < (INT_MAX ÷ 2 )) ” 
+  &&  “ (0 <= n_pre) ” 
+  &&  “ (n_pre < INT_MAX) ” 
+  &&  “ ((Zlength (a_l)) = n_pre) ” 
+  &&  “ ((Zlength (b_l)) = m_pre) ” 
+  &&  “ (ascii_range a_l ) ” 
+  &&  “ (ascii_range b_l ) ” 
+  &&  “ forall (k: Z) , (((0 <= k) /\ (k < n_pre)) -> ((Znth (k) (a_l) (0)) <> 0)) ” 
+  &&  “ forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < m_pre)) -> ((Znth (k_2) (b_l) (0)) <> 0)) ”
+  &&  ((( &( "idx" ) )) # Int  |-> (shift_pre + j ))
+  **  ((( &( "ok" ) )) # Int  |-> ok)
+  **  ((( &( "j" ) )) # Int  |-> j)
+  **  ((( &( "shift" ) )) # Int  |-> shift_pre)
+  **  ((( &( "pos" ) )) # Int  |-> pos_pre)
+  **  ((( &( "m" ) )) # Int  |-> m_pre)
+  **  ((( &( "n" ) )) # Int  |-> n_pre)
+  **  ((( &( "a" ) )) # Ptr  |-> a_pre)
+  **  ((( &( "b" ) )) # Ptr  |-> b_pre)
+  **  (CharArray.full a_pre (n_pre + 1 ) (app (a_l) ((cons (0) (nil)))) )
+  **  (CharArray.full b_pre (m_pre + 1 ) (app (b_l) ((cons (0) (nil)))) )
+|--
+  “ (((shift_pre + j ) - m_pre ) <= INT_MAX) ” 
+  &&  “ ((INT_MIN) <= ((shift_pre + j ) - m_pre )) ”
+.
+
+Definition rotation_match_at_safety_wit_5 := 
+forall (m_pre: Z) (n_pre: Z) (shift_pre: Z) (pos_pre: Z) (b_pre: Z) (a_pre: Z) (b_l: (@list Z)) (a_l: (@list Z)) (j: Z) (ok: Z) ,
+  “ ((shift_pre + j ) >= m_pre) ” 
+  &&  “ (j < m_pre) ” 
+  &&  “ (rotation_match_progress pos_pre shift_pre j ok a_l b_l ) ” 
+  &&  “ (0 <= ok) ” 
+  &&  “ (ok <= 1) ” 
+  &&  “ (0 <= j) ” 
+  &&  “ (j <= m_pre) ” 
+  &&  “ (0 <= pos_pre) ” 
+  &&  “ ((pos_pre + m_pre ) <= n_pre) ” 
+  &&  “ (0 <= shift_pre) ” 
+  &&  “ (shift_pre < m_pre) ” 
+  &&  “ (0 < m_pre) ” 
+  &&  “ (m_pre < (INT_MAX ÷ 2 )) ” 
+  &&  “ (0 <= n_pre) ” 
+  &&  “ (n_pre < INT_MAX) ” 
+  &&  “ ((Zlength (a_l)) = n_pre) ” 
+  &&  “ ((Zlength (b_l)) = m_pre) ” 
+  &&  “ (ascii_range a_l ) ” 
+  &&  “ (ascii_range b_l ) ” 
+  &&  “ forall (k: Z) , (((0 <= k) /\ (k < n_pre)) -> ((Znth (k) (a_l) (0)) <> 0)) ” 
+  &&  “ forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < m_pre)) -> ((Znth (k_2) (b_l) (0)) <> 0)) ”
+  &&  ((( &( "idx" ) )) # Int  |-> ((shift_pre + j ) - m_pre ))
+  **  ((( &( "ok" ) )) # Int  |-> ok)
+  **  ((( &( "j" ) )) # Int  |-> j)
+  **  ((( &( "shift" ) )) # Int  |-> shift_pre)
+  **  ((( &( "pos" ) )) # Int  |-> pos_pre)
+  **  ((( &( "m" ) )) # Int  |-> m_pre)
+  **  ((( &( "n" ) )) # Int  |-> n_pre)
+  **  ((( &( "a" ) )) # Ptr  |-> a_pre)
+  **  ((( &( "b" ) )) # Ptr  |-> b_pre)
+  **  (CharArray.full a_pre (n_pre + 1 ) (app (a_l) ((cons (0) (nil)))) )
+  **  (CharArray.full b_pre (m_pre + 1 ) (app (b_l) ((cons (0) (nil)))) )
+|--
+  “ ((pos_pre + j ) <= INT_MAX) ” 
+  &&  “ ((INT_MIN) <= (pos_pre + j )) ”
+.
+
+Definition rotation_match_at_safety_wit_6 := 
+forall (m_pre: Z) (n_pre: Z) (shift_pre: Z) (pos_pre: Z) (b_pre: Z) (a_pre: Z) (b_l: (@list Z)) (a_l: (@list Z)) (j: Z) (ok: Z) ,
+  “ ((shift_pre + j ) < m_pre) ” 
+  &&  “ (j < m_pre) ” 
+  &&  “ (rotation_match_progress pos_pre shift_pre j ok a_l b_l ) ” 
+  &&  “ (0 <= ok) ” 
+  &&  “ (ok <= 1) ” 
+  &&  “ (0 <= j) ” 
+  &&  “ (j <= m_pre) ” 
+  &&  “ (0 <= pos_pre) ” 
+  &&  “ ((pos_pre + m_pre ) <= n_pre) ” 
+  &&  “ (0 <= shift_pre) ” 
+  &&  “ (shift_pre < m_pre) ” 
+  &&  “ (0 < m_pre) ” 
+  &&  “ (m_pre < (INT_MAX ÷ 2 )) ” 
+  &&  “ (0 <= n_pre) ” 
+  &&  “ (n_pre < INT_MAX) ” 
+  &&  “ ((Zlength (a_l)) = n_pre) ” 
+  &&  “ ((Zlength (b_l)) = m_pre) ” 
+  &&  “ (ascii_range a_l ) ” 
+  &&  “ (ascii_range b_l ) ” 
+  &&  “ forall (k: Z) , (((0 <= k) /\ (k < n_pre)) -> ((Znth (k) (a_l) (0)) <> 0)) ” 
+  &&  “ forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < m_pre)) -> ((Znth (k_2) (b_l) (0)) <> 0)) ”
+  &&  ((( &( "idx" ) )) # Int  |-> (shift_pre + j ))
+  **  ((( &( "ok" ) )) # Int  |-> ok)
+  **  ((( &( "j" ) )) # Int  |-> j)
+  **  ((( &( "shift" ) )) # Int  |-> shift_pre)
+  **  ((( &( "pos" ) )) # Int  |-> pos_pre)
+  **  ((( &( "m" ) )) # Int  |-> m_pre)
+  **  ((( &( "n" ) )) # Int  |-> n_pre)
+  **  ((( &( "a" ) )) # Ptr  |-> a_pre)
+  **  ((( &( "b" ) )) # Ptr  |-> b_pre)
+  **  (CharArray.full a_pre (n_pre + 1 ) (app (a_l) ((cons (0) (nil)))) )
+  **  (CharArray.full b_pre (m_pre + 1 ) (app (b_l) ((cons (0) (nil)))) )
+|--
+  “ ((pos_pre + j ) <= INT_MAX) ” 
+  &&  “ ((INT_MIN) <= (pos_pre + j )) ”
+.
+
+Definition rotation_match_at_safety_wit_7 := 
+forall (m_pre: Z) (n_pre: Z) (shift_pre: Z) (pos_pre: Z) (b_pre: Z) (a_pre: Z) (b_l: (@list Z)) (a_l: (@list Z)) (j: Z) (ok: Z) ,
+  “ ((Znth (pos_pre + j ) (app (a_l) ((cons (0) (nil)))) 0) <> (Znth ((shift_pre + j ) - m_pre ) (app (b_l) ((cons (0) (nil)))) 0)) ” 
+  &&  “ (0 <= (n_pre + 1 )) ” 
+  &&  “ (0 <= (m_pre + 1 )) ” 
+  &&  “ ((shift_pre + j ) >= m_pre) ” 
+  &&  “ (j < m_pre) ” 
+  &&  “ (rotation_match_progress pos_pre shift_pre j ok a_l b_l ) ” 
+  &&  “ (0 <= ok) ” 
+  &&  “ (ok <= 1) ” 
+  &&  “ (0 <= j) ” 
+  &&  “ (j <= m_pre) ” 
+  &&  “ (0 <= pos_pre) ” 
+  &&  “ ((pos_pre + m_pre ) <= n_pre) ” 
+  &&  “ (0 <= shift_pre) ” 
+  &&  “ (shift_pre < m_pre) ” 
+  &&  “ (0 < m_pre) ” 
+  &&  “ (m_pre < (INT_MAX ÷ 2 )) ” 
+  &&  “ (0 <= n_pre) ” 
+  &&  “ (n_pre < INT_MAX) ” 
+  &&  “ ((Zlength (a_l)) = n_pre) ” 
+  &&  “ ((Zlength (b_l)) = m_pre) ” 
+  &&  “ (ascii_range a_l ) ” 
+  &&  “ (ascii_range b_l ) ” 
+  &&  “ forall (k: Z) , (((0 <= k) /\ (k < n_pre)) -> ((Znth (k) (a_l) (0)) <> 0)) ” 
+  &&  “ forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < m_pre)) -> ((Znth (k_2) (b_l) (0)) <> 0)) ”
+  &&  (CharArray.full b_pre (m_pre + 1 ) (app (b_l) ((cons (0) (nil)))) )
+  **  (CharArray.full a_pre (n_pre + 1 ) (app (a_l) ((cons (0) (nil)))) )
+  **  ((( &( "idx" ) )) # Int  |-> ((shift_pre + j ) - m_pre ))
+  **  ((( &( "ok" ) )) # Int  |-> ok)
+  **  ((( &( "j" ) )) # Int  |-> j)
+  **  ((( &( "shift" ) )) # Int  |-> shift_pre)
+  **  ((( &( "pos" ) )) # Int  |-> pos_pre)
+  **  ((( &( "m" ) )) # Int  |-> m_pre)
+  **  ((( &( "n" ) )) # Int  |-> n_pre)
+  **  ((( &( "a" ) )) # Ptr  |-> a_pre)
+  **  ((( &( "b" ) )) # Ptr  |-> b_pre)
+|--
+  “ (0 <= INT_MAX) ” 
+  &&  “ ((INT_MIN) <= 0) ”
+.
+
+Definition rotation_match_at_safety_wit_8 := 
+forall (m_pre: Z) (n_pre: Z) (shift_pre: Z) (pos_pre: Z) (b_pre: Z) (a_pre: Z) (b_l: (@list Z)) (a_l: (@list Z)) (j: Z) (ok: Z) ,
+  “ ((Znth (pos_pre + j ) (app (a_l) ((cons (0) (nil)))) 0) <> (Znth (shift_pre + j ) (app (b_l) ((cons (0) (nil)))) 0)) ” 
+  &&  “ (0 <= (n_pre + 1 )) ” 
+  &&  “ (0 <= (m_pre + 1 )) ” 
+  &&  “ ((shift_pre + j ) < m_pre) ” 
+  &&  “ (j < m_pre) ” 
+  &&  “ (rotation_match_progress pos_pre shift_pre j ok a_l b_l ) ” 
+  &&  “ (0 <= ok) ” 
+  &&  “ (ok <= 1) ” 
+  &&  “ (0 <= j) ” 
+  &&  “ (j <= m_pre) ” 
+  &&  “ (0 <= pos_pre) ” 
+  &&  “ ((pos_pre + m_pre ) <= n_pre) ” 
+  &&  “ (0 <= shift_pre) ” 
+  &&  “ (shift_pre < m_pre) ” 
+  &&  “ (0 < m_pre) ” 
+  &&  “ (m_pre < (INT_MAX ÷ 2 )) ” 
+  &&  “ (0 <= n_pre) ” 
+  &&  “ (n_pre < INT_MAX) ” 
+  &&  “ ((Zlength (a_l)) = n_pre) ” 
+  &&  “ ((Zlength (b_l)) = m_pre) ” 
+  &&  “ (ascii_range a_l ) ” 
+  &&  “ (ascii_range b_l ) ” 
+  &&  “ forall (k: Z) , (((0 <= k) /\ (k < n_pre)) -> ((Znth (k) (a_l) (0)) <> 0)) ” 
+  &&  “ forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < m_pre)) -> ((Znth (k_2) (b_l) (0)) <> 0)) ”
+  &&  (CharArray.full b_pre (m_pre + 1 ) (app (b_l) ((cons (0) (nil)))) )
+  **  (CharArray.full a_pre (n_pre + 1 ) (app (a_l) ((cons (0) (nil)))) )
+  **  ((( &( "idx" ) )) # Int  |-> (shift_pre + j ))
+  **  ((( &( "ok" ) )) # Int  |-> ok)
+  **  ((( &( "j" ) )) # Int  |-> j)
+  **  ((( &( "shift" ) )) # Int  |-> shift_pre)
+  **  ((( &( "pos" ) )) # Int  |-> pos_pre)
+  **  ((( &( "m" ) )) # Int  |-> m_pre)
+  **  ((( &( "n" ) )) # Int  |-> n_pre)
+  **  ((( &( "a" ) )) # Ptr  |-> a_pre)
+  **  ((( &( "b" ) )) # Ptr  |-> b_pre)
+|--
+  “ (0 <= INT_MAX) ” 
+  &&  “ ((INT_MIN) <= 0) ”
+.
+
+Definition rotation_match_at_safety_wit_9 := 
+forall (m_pre: Z) (n_pre: Z) (shift_pre: Z) (pos_pre: Z) (b_pre: Z) (a_pre: Z) (b_l: (@list Z)) (a_l: (@list Z)) (j: Z) (ok: Z) ,
+  “ ((Znth (pos_pre + j ) (app (a_l) ((cons (0) (nil)))) 0) = (Znth ((shift_pre + j ) - m_pre ) (app (b_l) ((cons (0) (nil)))) 0)) ” 
+  &&  “ (0 <= (n_pre + 1 )) ” 
+  &&  “ (0 <= (m_pre + 1 )) ” 
+  &&  “ ((shift_pre + j ) >= m_pre) ” 
+  &&  “ (j < m_pre) ” 
+  &&  “ (rotation_match_progress pos_pre shift_pre j ok a_l b_l ) ” 
+  &&  “ (0 <= ok) ” 
+  &&  “ (ok <= 1) ” 
+  &&  “ (0 <= j) ” 
+  &&  “ (j <= m_pre) ” 
+  &&  “ (0 <= pos_pre) ” 
+  &&  “ ((pos_pre + m_pre ) <= n_pre) ” 
+  &&  “ (0 <= shift_pre) ” 
+  &&  “ (shift_pre < m_pre) ” 
+  &&  “ (0 < m_pre) ” 
+  &&  “ (m_pre < (INT_MAX ÷ 2 )) ” 
+  &&  “ (0 <= n_pre) ” 
+  &&  “ (n_pre < INT_MAX) ” 
+  &&  “ ((Zlength (a_l)) = n_pre) ” 
+  &&  “ ((Zlength (b_l)) = m_pre) ” 
+  &&  “ (ascii_range a_l ) ” 
+  &&  “ (ascii_range b_l ) ” 
+  &&  “ forall (k: Z) , (((0 <= k) /\ (k < n_pre)) -> ((Znth (k) (a_l) (0)) <> 0)) ” 
+  &&  “ forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < m_pre)) -> ((Znth (k_2) (b_l) (0)) <> 0)) ”
+  &&  (CharArray.full b_pre (m_pre + 1 ) (app (b_l) ((cons (0) (nil)))) )
+  **  (CharArray.full a_pre (n_pre + 1 ) (app (a_l) ((cons (0) (nil)))) )
+  **  ((( &( "ok" ) )) # Int  |-> ok)
+  **  ((( &( "j" ) )) # Int  |-> j)
+  **  ((( &( "shift" ) )) # Int  |-> shift_pre)
+  **  ((( &( "pos" ) )) # Int  |-> pos_pre)
+  **  ((( &( "m" ) )) # Int  |-> m_pre)
+  **  ((( &( "n" ) )) # Int  |-> n_pre)
+  **  ((( &( "a" ) )) # Ptr  |-> a_pre)
+  **  ((( &( "b" ) )) # Ptr  |-> b_pre)
+|--
+  “ ((j + 1 ) <= INT_MAX) ” 
+  &&  “ ((INT_MIN) <= (j + 1 )) ”
+.
+
+Definition rotation_match_at_safety_wit_10 := 
+forall (m_pre: Z) (n_pre: Z) (shift_pre: Z) (pos_pre: Z) (b_pre: Z) (a_pre: Z) (b_l: (@list Z)) (a_l: (@list Z)) (j: Z) (ok: Z) ,
+  “ ((Znth (pos_pre + j ) (app (a_l) ((cons (0) (nil)))) 0) = (Znth (shift_pre + j ) (app (b_l) ((cons (0) (nil)))) 0)) ” 
+  &&  “ (0 <= (n_pre + 1 )) ” 
+  &&  “ (0 <= (m_pre + 1 )) ” 
+  &&  “ ((shift_pre + j ) < m_pre) ” 
+  &&  “ (j < m_pre) ” 
+  &&  “ (rotation_match_progress pos_pre shift_pre j ok a_l b_l ) ” 
+  &&  “ (0 <= ok) ” 
+  &&  “ (ok <= 1) ” 
+  &&  “ (0 <= j) ” 
+  &&  “ (j <= m_pre) ” 
+  &&  “ (0 <= pos_pre) ” 
+  &&  “ ((pos_pre + m_pre ) <= n_pre) ” 
+  &&  “ (0 <= shift_pre) ” 
+  &&  “ (shift_pre < m_pre) ” 
+  &&  “ (0 < m_pre) ” 
+  &&  “ (m_pre < (INT_MAX ÷ 2 )) ” 
+  &&  “ (0 <= n_pre) ” 
+  &&  “ (n_pre < INT_MAX) ” 
+  &&  “ ((Zlength (a_l)) = n_pre) ” 
+  &&  “ ((Zlength (b_l)) = m_pre) ” 
+  &&  “ (ascii_range a_l ) ” 
+  &&  “ (ascii_range b_l ) ” 
+  &&  “ forall (k: Z) , (((0 <= k) /\ (k < n_pre)) -> ((Znth (k) (a_l) (0)) <> 0)) ” 
+  &&  “ forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < m_pre)) -> ((Znth (k_2) (b_l) (0)) <> 0)) ”
+  &&  (CharArray.full b_pre (m_pre + 1 ) (app (b_l) ((cons (0) (nil)))) )
+  **  (CharArray.full a_pre (n_pre + 1 ) (app (a_l) ((cons (0) (nil)))) )
+  **  ((( &( "ok" ) )) # Int  |-> ok)
+  **  ((( &( "j" ) )) # Int  |-> j)
+  **  ((( &( "shift" ) )) # Int  |-> shift_pre)
+  **  ((( &( "pos" ) )) # Int  |-> pos_pre)
+  **  ((( &( "m" ) )) # Int  |-> m_pre)
+  **  ((( &( "n" ) )) # Int  |-> n_pre)
+  **  ((( &( "a" ) )) # Ptr  |-> a_pre)
+  **  ((( &( "b" ) )) # Ptr  |-> b_pre)
+|--
+  “ ((j + 1 ) <= INT_MAX) ” 
+  &&  “ ((INT_MIN) <= (j + 1 )) ”
+.
+
+Definition rotation_match_at_safety_wit_11 := 
+forall (m_pre: Z) (n_pre: Z) (shift_pre: Z) (pos_pre: Z) (b_pre: Z) (a_pre: Z) (b_l: (@list Z)) (a_l: (@list Z)) (j: Z) (ok: Z) ,
+  “ ((Znth (pos_pre + j ) (app (a_l) ((cons (0) (nil)))) 0) <> (Znth (shift_pre + j ) (app (b_l) ((cons (0) (nil)))) 0)) ” 
+  &&  “ (0 <= (n_pre + 1 )) ” 
+  &&  “ (0 <= (m_pre + 1 )) ” 
+  &&  “ ((shift_pre + j ) < m_pre) ” 
+  &&  “ (j < m_pre) ” 
+  &&  “ (rotation_match_progress pos_pre shift_pre j ok a_l b_l ) ” 
+  &&  “ (0 <= ok) ” 
+  &&  “ (ok <= 1) ” 
+  &&  “ (0 <= j) ” 
+  &&  “ (j <= m_pre) ” 
+  &&  “ (0 <= pos_pre) ” 
+  &&  “ ((pos_pre + m_pre ) <= n_pre) ” 
+  &&  “ (0 <= shift_pre) ” 
+  &&  “ (shift_pre < m_pre) ” 
+  &&  “ (0 < m_pre) ” 
+  &&  “ (m_pre < (INT_MAX ÷ 2 )) ” 
+  &&  “ (0 <= n_pre) ” 
+  &&  “ (n_pre < INT_MAX) ” 
+  &&  “ ((Zlength (a_l)) = n_pre) ” 
+  &&  “ ((Zlength (b_l)) = m_pre) ” 
+  &&  “ (ascii_range a_l ) ” 
+  &&  “ (ascii_range b_l ) ” 
+  &&  “ forall (k: Z) , (((0 <= k) /\ (k < n_pre)) -> ((Znth (k) (a_l) (0)) <> 0)) ” 
+  &&  “ forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < m_pre)) -> ((Znth (k_2) (b_l) (0)) <> 0)) ”
+  &&  (CharArray.full b_pre (m_pre + 1 ) (app (b_l) ((cons (0) (nil)))) )
+  **  (CharArray.full a_pre (n_pre + 1 ) (app (a_l) ((cons (0) (nil)))) )
+  **  ((( &( "ok" ) )) # Int  |-> 0)
+  **  ((( &( "j" ) )) # Int  |-> j)
+  **  ((( &( "shift" ) )) # Int  |-> shift_pre)
+  **  ((( &( "pos" ) )) # Int  |-> pos_pre)
+  **  ((( &( "m" ) )) # Int  |-> m_pre)
+  **  ((( &( "n" ) )) # Int  |-> n_pre)
+  **  ((( &( "a" ) )) # Ptr  |-> a_pre)
+  **  ((( &( "b" ) )) # Ptr  |-> b_pre)
+|--
+  “ ((j + 1 ) <= INT_MAX) ” 
+  &&  “ ((INT_MIN) <= (j + 1 )) ”
+.
+
+Definition rotation_match_at_safety_wit_12 := 
+forall (m_pre: Z) (n_pre: Z) (shift_pre: Z) (pos_pre: Z) (b_pre: Z) (a_pre: Z) (b_l: (@list Z)) (a_l: (@list Z)) (j: Z) (ok: Z) ,
+  “ ((Znth (pos_pre + j ) (app (a_l) ((cons (0) (nil)))) 0) <> (Znth ((shift_pre + j ) - m_pre ) (app (b_l) ((cons (0) (nil)))) 0)) ” 
+  &&  “ (0 <= (n_pre + 1 )) ” 
+  &&  “ (0 <= (m_pre + 1 )) ” 
+  &&  “ ((shift_pre + j ) >= m_pre) ” 
+  &&  “ (j < m_pre) ” 
+  &&  “ (rotation_match_progress pos_pre shift_pre j ok a_l b_l ) ” 
+  &&  “ (0 <= ok) ” 
+  &&  “ (ok <= 1) ” 
+  &&  “ (0 <= j) ” 
+  &&  “ (j <= m_pre) ” 
+  &&  “ (0 <= pos_pre) ” 
+  &&  “ ((pos_pre + m_pre ) <= n_pre) ” 
+  &&  “ (0 <= shift_pre) ” 
+  &&  “ (shift_pre < m_pre) ” 
+  &&  “ (0 < m_pre) ” 
+  &&  “ (m_pre < (INT_MAX ÷ 2 )) ” 
+  &&  “ (0 <= n_pre) ” 
+  &&  “ (n_pre < INT_MAX) ” 
+  &&  “ ((Zlength (a_l)) = n_pre) ” 
+  &&  “ ((Zlength (b_l)) = m_pre) ” 
+  &&  “ (ascii_range a_l ) ” 
+  &&  “ (ascii_range b_l ) ” 
+  &&  “ forall (k: Z) , (((0 <= k) /\ (k < n_pre)) -> ((Znth (k) (a_l) (0)) <> 0)) ” 
+  &&  “ forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < m_pre)) -> ((Znth (k_2) (b_l) (0)) <> 0)) ”
+  &&  (CharArray.full b_pre (m_pre + 1 ) (app (b_l) ((cons (0) (nil)))) )
+  **  (CharArray.full a_pre (n_pre + 1 ) (app (a_l) ((cons (0) (nil)))) )
+  **  ((( &( "ok" ) )) # Int  |-> 0)
+  **  ((( &( "j" ) )) # Int  |-> j)
+  **  ((( &( "shift" ) )) # Int  |-> shift_pre)
+  **  ((( &( "pos" ) )) # Int  |-> pos_pre)
+  **  ((( &( "m" ) )) # Int  |-> m_pre)
+  **  ((( &( "n" ) )) # Int  |-> n_pre)
+  **  ((( &( "a" ) )) # Ptr  |-> a_pre)
+  **  ((( &( "b" ) )) # Ptr  |-> b_pre)
+|--
+  “ ((j + 1 ) <= INT_MAX) ” 
+  &&  “ ((INT_MIN) <= (j + 1 )) ”
+.
+
+Definition rotation_match_at_entail_wit_1 := 
+forall (m_pre: Z) (n_pre: Z) (shift_pre: Z) (pos_pre: Z) (b_pre: Z) (a_pre: Z) (b_l: (@list Z)) (a_l: (@list Z)) ,
+  “ (0 <= n_pre) ” 
+  &&  “ (n_pre < INT_MAX) ” 
+  &&  “ (0 < m_pre) ” 
+  &&  “ (m_pre < (INT_MAX ÷ 2 )) ” 
+  &&  “ ((Zlength (a_l)) = n_pre) ” 
+  &&  “ ((Zlength (b_l)) = m_pre) ” 
+  &&  “ (ascii_range a_l ) ” 
+  &&  “ (ascii_range b_l ) ” 
+  &&  “ forall (k_3: Z) , (((0 <= k_3) /\ (k_3 < n_pre)) -> ((Znth (k_3) (a_l) (0)) <> 0)) ” 
+  &&  “ forall (k_4: Z) , (((0 <= k_4) /\ (k_4 < m_pre)) -> ((Znth (k_4) (b_l) (0)) <> 0)) ” 
+  &&  “ (0 <= pos_pre) ” 
+  &&  “ ((pos_pre + m_pre ) <= n_pre) ” 
+  &&  “ (0 <= shift_pre) ” 
+  &&  “ (shift_pre < m_pre) ”
+  &&  (CharArray.full a_pre (n_pre + 1 ) (app (a_l) ((cons (0) (nil)))) )
+  **  (CharArray.full b_pre (m_pre + 1 ) (app (b_l) ((cons (0) (nil)))) )
+|--
+  “ (rotation_match_progress pos_pre shift_pre 0 1 a_l b_l ) ” 
+  &&  “ (0 <= 1) ” 
+  &&  “ (1 <= 1) ” 
+  &&  “ (0 <= 0) ” 
+  &&  “ (0 <= m_pre) ” 
+  &&  “ (0 <= pos_pre) ” 
+  &&  “ ((pos_pre + m_pre ) <= n_pre) ” 
+  &&  “ (0 <= shift_pre) ” 
+  &&  “ (shift_pre < m_pre) ” 
+  &&  “ (0 < m_pre) ” 
+  &&  “ (m_pre < (INT_MAX ÷ 2 )) ” 
+  &&  “ (0 <= n_pre) ” 
+  &&  “ (n_pre < INT_MAX) ” 
+  &&  “ ((Zlength (a_l)) = n_pre) ” 
+  &&  “ ((Zlength (b_l)) = m_pre) ” 
+  &&  “ (ascii_range a_l ) ” 
+  &&  “ (ascii_range b_l ) ” 
+  &&  “ forall (k: Z) , (((0 <= k) /\ (k < n_pre)) -> ((Znth (k) (a_l) (0)) <> 0)) ” 
+  &&  “ forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < m_pre)) -> ((Znth (k_2) (b_l) (0)) <> 0)) ”
+  &&  (CharArray.full a_pre (n_pre + 1 ) (app (a_l) ((cons (0) (nil)))) )
+  **  (CharArray.full b_pre (m_pre + 1 ) (app (b_l) ((cons (0) (nil)))) )
+.
+
+Definition rotation_match_at_entail_wit_2_1 := 
+forall (m_pre: Z) (n_pre: Z) (shift_pre: Z) (pos_pre: Z) (b_pre: Z) (a_pre: Z) (b_l: (@list Z)) (a_l: (@list Z)) (j: Z) (ok: Z) ,
+  “ ((Znth (pos_pre + j ) (app (a_l) ((cons (0) (nil)))) 0) <> (Znth ((shift_pre + j ) - m_pre ) (app (b_l) ((cons (0) (nil)))) 0)) ” 
+  &&  “ (0 <= (n_pre + 1 )) ” 
+  &&  “ (0 <= (m_pre + 1 )) ” 
+  &&  “ ((shift_pre + j ) >= m_pre) ” 
+  &&  “ (j < m_pre) ” 
+  &&  “ (rotation_match_progress pos_pre shift_pre j ok a_l b_l ) ” 
+  &&  “ (0 <= ok) ” 
+  &&  “ (ok <= 1) ” 
+  &&  “ (0 <= j) ” 
+  &&  “ (j <= m_pre) ” 
+  &&  “ (0 <= pos_pre) ” 
+  &&  “ ((pos_pre + m_pre ) <= n_pre) ” 
+  &&  “ (0 <= shift_pre) ” 
+  &&  “ (shift_pre < m_pre) ” 
+  &&  “ (0 < m_pre) ” 
+  &&  “ (m_pre < (INT_MAX ÷ 2 )) ” 
+  &&  “ (0 <= n_pre) ” 
+  &&  “ (n_pre < INT_MAX) ” 
+  &&  “ ((Zlength (a_l)) = n_pre) ” 
+  &&  “ ((Zlength (b_l)) = m_pre) ” 
+  &&  “ (ascii_range a_l ) ” 
+  &&  “ (ascii_range b_l ) ” 
+  &&  “ forall (k: Z) , (((0 <= k) /\ (k < n_pre)) -> ((Znth (k) (a_l) (0)) <> 0)) ” 
+  &&  “ forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < m_pre)) -> ((Znth (k_2) (b_l) (0)) <> 0)) ”
+  &&  (CharArray.full b_pre (m_pre + 1 ) (app (b_l) ((cons (0) (nil)))) )
+  **  (CharArray.full a_pre (n_pre + 1 ) (app (a_l) ((cons (0) (nil)))) )
+|--
+  “ (rotation_match_progress pos_pre shift_pre (j + 1 ) 0 a_l b_l ) ” 
+  &&  “ (0 <= 0) ” 
+  &&  “ (0 <= 1) ” 
+  &&  “ (0 <= (j + 1 )) ” 
+  &&  “ ((j + 1 ) <= m_pre) ” 
+  &&  “ (0 <= pos_pre) ” 
+  &&  “ ((pos_pre + m_pre ) <= n_pre) ” 
+  &&  “ (0 <= shift_pre) ” 
+  &&  “ (shift_pre < m_pre) ” 
+  &&  “ (0 < m_pre) ” 
+  &&  “ (m_pre < (INT_MAX ÷ 2 )) ” 
+  &&  “ (0 <= n_pre) ” 
+  &&  “ (n_pre < INT_MAX) ” 
+  &&  “ ((Zlength (a_l)) = n_pre) ” 
+  &&  “ ((Zlength (b_l)) = m_pre) ” 
+  &&  “ (ascii_range a_l ) ” 
+  &&  “ (ascii_range b_l ) ” 
+  &&  “ forall (k: Z) , (((0 <= k) /\ (k < n_pre)) -> ((Znth (k) (a_l) (0)) <> 0)) ” 
+  &&  “ forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < m_pre)) -> ((Znth (k_2) (b_l) (0)) <> 0)) ”
+  &&  (CharArray.full a_pre (n_pre + 1 ) (app (a_l) ((cons (0) (nil)))) )
+  **  (CharArray.full b_pre (m_pre + 1 ) (app (b_l) ((cons (0) (nil)))) )
+.
+
+Definition rotation_match_at_entail_wit_2_2 := 
+forall (m_pre: Z) (n_pre: Z) (shift_pre: Z) (pos_pre: Z) (b_pre: Z) (a_pre: Z) (b_l: (@list Z)) (a_l: (@list Z)) (j: Z) (ok: Z) ,
+  “ ((Znth (pos_pre + j ) (app (a_l) ((cons (0) (nil)))) 0) <> (Znth (shift_pre + j ) (app (b_l) ((cons (0) (nil)))) 0)) ” 
+  &&  “ (0 <= (n_pre + 1 )) ” 
+  &&  “ (0 <= (m_pre + 1 )) ” 
+  &&  “ ((shift_pre + j ) < m_pre) ” 
+  &&  “ (j < m_pre) ” 
+  &&  “ (rotation_match_progress pos_pre shift_pre j ok a_l b_l ) ” 
+  &&  “ (0 <= ok) ” 
+  &&  “ (ok <= 1) ” 
+  &&  “ (0 <= j) ” 
+  &&  “ (j <= m_pre) ” 
+  &&  “ (0 <= pos_pre) ” 
+  &&  “ ((pos_pre + m_pre ) <= n_pre) ” 
+  &&  “ (0 <= shift_pre) ” 
+  &&  “ (shift_pre < m_pre) ” 
+  &&  “ (0 < m_pre) ” 
+  &&  “ (m_pre < (INT_MAX ÷ 2 )) ” 
+  &&  “ (0 <= n_pre) ” 
+  &&  “ (n_pre < INT_MAX) ” 
+  &&  “ ((Zlength (a_l)) = n_pre) ” 
+  &&  “ ((Zlength (b_l)) = m_pre) ” 
+  &&  “ (ascii_range a_l ) ” 
+  &&  “ (ascii_range b_l ) ” 
+  &&  “ forall (k: Z) , (((0 <= k) /\ (k < n_pre)) -> ((Znth (k) (a_l) (0)) <> 0)) ” 
+  &&  “ forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < m_pre)) -> ((Znth (k_2) (b_l) (0)) <> 0)) ”
+  &&  (CharArray.full b_pre (m_pre + 1 ) (app (b_l) ((cons (0) (nil)))) )
+  **  (CharArray.full a_pre (n_pre + 1 ) (app (a_l) ((cons (0) (nil)))) )
+|--
+  “ (rotation_match_progress pos_pre shift_pre (j + 1 ) 0 a_l b_l ) ” 
+  &&  “ (0 <= 0) ” 
+  &&  “ (0 <= 1) ” 
+  &&  “ (0 <= (j + 1 )) ” 
+  &&  “ ((j + 1 ) <= m_pre) ” 
+  &&  “ (0 <= pos_pre) ” 
+  &&  “ ((pos_pre + m_pre ) <= n_pre) ” 
+  &&  “ (0 <= shift_pre) ” 
+  &&  “ (shift_pre < m_pre) ” 
+  &&  “ (0 < m_pre) ” 
+  &&  “ (m_pre < (INT_MAX ÷ 2 )) ” 
+  &&  “ (0 <= n_pre) ” 
+  &&  “ (n_pre < INT_MAX) ” 
+  &&  “ ((Zlength (a_l)) = n_pre) ” 
+  &&  “ ((Zlength (b_l)) = m_pre) ” 
+  &&  “ (ascii_range a_l ) ” 
+  &&  “ (ascii_range b_l ) ” 
+  &&  “ forall (k: Z) , (((0 <= k) /\ (k < n_pre)) -> ((Znth (k) (a_l) (0)) <> 0)) ” 
+  &&  “ forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < m_pre)) -> ((Znth (k_2) (b_l) (0)) <> 0)) ”
+  &&  (CharArray.full a_pre (n_pre + 1 ) (app (a_l) ((cons (0) (nil)))) )
+  **  (CharArray.full b_pre (m_pre + 1 ) (app (b_l) ((cons (0) (nil)))) )
+.
+
+Definition rotation_match_at_entail_wit_2_3 := 
+forall (m_pre: Z) (n_pre: Z) (shift_pre: Z) (pos_pre: Z) (b_pre: Z) (a_pre: Z) (b_l: (@list Z)) (a_l: (@list Z)) (j: Z) (ok: Z) ,
+  “ ((Znth (pos_pre + j ) (app (a_l) ((cons (0) (nil)))) 0) = (Znth (shift_pre + j ) (app (b_l) ((cons (0) (nil)))) 0)) ” 
+  &&  “ (0 <= (n_pre + 1 )) ” 
+  &&  “ (0 <= (m_pre + 1 )) ” 
+  &&  “ ((shift_pre + j ) < m_pre) ” 
+  &&  “ (j < m_pre) ” 
+  &&  “ (rotation_match_progress pos_pre shift_pre j ok a_l b_l ) ” 
+  &&  “ (0 <= ok) ” 
+  &&  “ (ok <= 1) ” 
+  &&  “ (0 <= j) ” 
+  &&  “ (j <= m_pre) ” 
+  &&  “ (0 <= pos_pre) ” 
+  &&  “ ((pos_pre + m_pre ) <= n_pre) ” 
+  &&  “ (0 <= shift_pre) ” 
+  &&  “ (shift_pre < m_pre) ” 
+  &&  “ (0 < m_pre) ” 
+  &&  “ (m_pre < (INT_MAX ÷ 2 )) ” 
+  &&  “ (0 <= n_pre) ” 
+  &&  “ (n_pre < INT_MAX) ” 
+  &&  “ ((Zlength (a_l)) = n_pre) ” 
+  &&  “ ((Zlength (b_l)) = m_pre) ” 
+  &&  “ (ascii_range a_l ) ” 
+  &&  “ (ascii_range b_l ) ” 
+  &&  “ forall (k: Z) , (((0 <= k) /\ (k < n_pre)) -> ((Znth (k) (a_l) (0)) <> 0)) ” 
+  &&  “ forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < m_pre)) -> ((Znth (k_2) (b_l) (0)) <> 0)) ”
+  &&  (CharArray.full b_pre (m_pre + 1 ) (app (b_l) ((cons (0) (nil)))) )
+  **  (CharArray.full a_pre (n_pre + 1 ) (app (a_l) ((cons (0) (nil)))) )
+|--
+  “ (rotation_match_progress pos_pre shift_pre (j + 1 ) ok a_l b_l ) ” 
+  &&  “ (0 <= ok) ” 
+  &&  “ (ok <= 1) ” 
+  &&  “ (0 <= (j + 1 )) ” 
+  &&  “ ((j + 1 ) <= m_pre) ” 
+  &&  “ (0 <= pos_pre) ” 
+  &&  “ ((pos_pre + m_pre ) <= n_pre) ” 
+  &&  “ (0 <= shift_pre) ” 
+  &&  “ (shift_pre < m_pre) ” 
+  &&  “ (0 < m_pre) ” 
+  &&  “ (m_pre < (INT_MAX ÷ 2 )) ” 
+  &&  “ (0 <= n_pre) ” 
+  &&  “ (n_pre < INT_MAX) ” 
+  &&  “ ((Zlength (a_l)) = n_pre) ” 
+  &&  “ ((Zlength (b_l)) = m_pre) ” 
+  &&  “ (ascii_range a_l ) ” 
+  &&  “ (ascii_range b_l ) ” 
+  &&  “ forall (k: Z) , (((0 <= k) /\ (k < n_pre)) -> ((Znth (k) (a_l) (0)) <> 0)) ” 
+  &&  “ forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < m_pre)) -> ((Znth (k_2) (b_l) (0)) <> 0)) ”
+  &&  (CharArray.full a_pre (n_pre + 1 ) (app (a_l) ((cons (0) (nil)))) )
+  **  (CharArray.full b_pre (m_pre + 1 ) (app (b_l) ((cons (0) (nil)))) )
+.
+
+Definition rotation_match_at_entail_wit_2_4 := 
+forall (m_pre: Z) (n_pre: Z) (shift_pre: Z) (pos_pre: Z) (b_pre: Z) (a_pre: Z) (b_l: (@list Z)) (a_l: (@list Z)) (j: Z) (ok: Z) ,
+  “ ((Znth (pos_pre + j ) (app (a_l) ((cons (0) (nil)))) 0) = (Znth ((shift_pre + j ) - m_pre ) (app (b_l) ((cons (0) (nil)))) 0)) ” 
+  &&  “ (0 <= (n_pre + 1 )) ” 
+  &&  “ (0 <= (m_pre + 1 )) ” 
+  &&  “ ((shift_pre + j ) >= m_pre) ” 
+  &&  “ (j < m_pre) ” 
+  &&  “ (rotation_match_progress pos_pre shift_pre j ok a_l b_l ) ” 
+  &&  “ (0 <= ok) ” 
+  &&  “ (ok <= 1) ” 
+  &&  “ (0 <= j) ” 
+  &&  “ (j <= m_pre) ” 
+  &&  “ (0 <= pos_pre) ” 
+  &&  “ ((pos_pre + m_pre ) <= n_pre) ” 
+  &&  “ (0 <= shift_pre) ” 
+  &&  “ (shift_pre < m_pre) ” 
+  &&  “ (0 < m_pre) ” 
+  &&  “ (m_pre < (INT_MAX ÷ 2 )) ” 
+  &&  “ (0 <= n_pre) ” 
+  &&  “ (n_pre < INT_MAX) ” 
+  &&  “ ((Zlength (a_l)) = n_pre) ” 
+  &&  “ ((Zlength (b_l)) = m_pre) ” 
+  &&  “ (ascii_range a_l ) ” 
+  &&  “ (ascii_range b_l ) ” 
+  &&  “ forall (k: Z) , (((0 <= k) /\ (k < n_pre)) -> ((Znth (k) (a_l) (0)) <> 0)) ” 
+  &&  “ forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < m_pre)) -> ((Znth (k_2) (b_l) (0)) <> 0)) ”
+  &&  (CharArray.full b_pre (m_pre + 1 ) (app (b_l) ((cons (0) (nil)))) )
+  **  (CharArray.full a_pre (n_pre + 1 ) (app (a_l) ((cons (0) (nil)))) )
+|--
+  “ (rotation_match_progress pos_pre shift_pre (j + 1 ) ok a_l b_l ) ” 
+  &&  “ (0 <= ok) ” 
+  &&  “ (ok <= 1) ” 
+  &&  “ (0 <= (j + 1 )) ” 
+  &&  “ ((j + 1 ) <= m_pre) ” 
+  &&  “ (0 <= pos_pre) ” 
+  &&  “ ((pos_pre + m_pre ) <= n_pre) ” 
+  &&  “ (0 <= shift_pre) ” 
+  &&  “ (shift_pre < m_pre) ” 
+  &&  “ (0 < m_pre) ” 
+  &&  “ (m_pre < (INT_MAX ÷ 2 )) ” 
+  &&  “ (0 <= n_pre) ” 
+  &&  “ (n_pre < INT_MAX) ” 
+  &&  “ ((Zlength (a_l)) = n_pre) ” 
+  &&  “ ((Zlength (b_l)) = m_pre) ” 
+  &&  “ (ascii_range a_l ) ” 
+  &&  “ (ascii_range b_l ) ” 
+  &&  “ forall (k: Z) , (((0 <= k) /\ (k < n_pre)) -> ((Znth (k) (a_l) (0)) <> 0)) ” 
+  &&  “ forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < m_pre)) -> ((Znth (k_2) (b_l) (0)) <> 0)) ”
+  &&  (CharArray.full a_pre (n_pre + 1 ) (app (a_l) ((cons (0) (nil)))) )
+  **  (CharArray.full b_pre (m_pre + 1 ) (app (b_l) ((cons (0) (nil)))) )
+.
+
+Definition rotation_match_at_return_wit_1 := 
+forall (m_pre: Z) (n_pre: Z) (shift_pre: Z) (pos_pre: Z) (b_pre: Z) (a_pre: Z) (b_l: (@list Z)) (a_l: (@list Z)) (j: Z) (ok: Z) ,
+  “ (j >= m_pre) ” 
+  &&  “ (rotation_match_progress pos_pre shift_pre j ok a_l b_l ) ” 
+  &&  “ (0 <= ok) ” 
+  &&  “ (ok <= 1) ” 
+  &&  “ (0 <= j) ” 
+  &&  “ (j <= m_pre) ” 
+  &&  “ (0 <= pos_pre) ” 
+  &&  “ ((pos_pre + m_pre ) <= n_pre) ” 
+  &&  “ (0 <= shift_pre) ” 
+  &&  “ (shift_pre < m_pre) ” 
+  &&  “ (0 < m_pre) ” 
+  &&  “ (m_pre < (INT_MAX ÷ 2 )) ” 
+  &&  “ (0 <= n_pre) ” 
+  &&  “ (n_pre < INT_MAX) ” 
+  &&  “ ((Zlength (a_l)) = n_pre) ” 
+  &&  “ ((Zlength (b_l)) = m_pre) ” 
+  &&  “ (ascii_range a_l ) ” 
+  &&  “ (ascii_range b_l ) ” 
+  &&  “ forall (k_3: Z) , (((0 <= k_3) /\ (k_3 < n_pre)) -> ((Znth (k_3) (a_l) (0)) <> 0)) ” 
+  &&  “ forall (k_4: Z) , (((0 <= k_4) /\ (k_4 < m_pre)) -> ((Znth (k_4) (b_l) (0)) <> 0)) ”
+  &&  (CharArray.full a_pre (n_pre + 1 ) (app (a_l) ((cons (0) (nil)))) )
+  **  (CharArray.full b_pre (m_pre + 1 ) (app (b_l) ((cons (0) (nil)))) )
+|--
+  (“ forall (k: Z) , (((0 <= k) /\ (k < n_pre)) -> ((Znth (k) (a_l) (0)) <> 0)) ” 
+  &&  “ forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < m_pre)) -> ((Znth (k_2) (b_l) (0)) <> 0)) ” 
+  &&  “ (ok = 1) ” 
+  &&  “ (rotation_match_at_spec pos_pre shift_pre a_l b_l ) ”
+  &&  (CharArray.full a_pre (n_pre + 1 ) (app (a_l) ((cons (0) (nil)))) )
+  **  (CharArray.full b_pre (m_pre + 1 ) (app (b_l) ((cons (0) (nil)))) ))
+  ||
+  (“ forall (k: Z) , (((0 <= k) /\ (k < n_pre)) -> ((Znth (k) (a_l) (0)) <> 0)) ” 
+  &&  “ forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < m_pre)) -> ((Znth (k_2) (b_l) (0)) <> 0)) ” 
+  &&  “ (ok = 0) ” 
+  &&  “ ~((rotation_match_at_spec pos_pre shift_pre a_l b_l )) ”
+  &&  (CharArray.full a_pre (n_pre + 1 ) (app (a_l) ((cons (0) (nil)))) )
+  **  (CharArray.full b_pre (m_pre + 1 ) (app (b_l) ((cons (0) (nil)))) ))
+.
+
+Definition rotation_match_at_partial_solve_wit_1 := 
+forall (m_pre: Z) (n_pre: Z) (shift_pre: Z) (pos_pre: Z) (b_pre: Z) (a_pre: Z) (b_l: (@list Z)) (a_l: (@list Z)) (j: Z) (ok: Z) ,
+  “ ((shift_pre + j ) < m_pre) ” 
+  &&  “ (j < m_pre) ” 
+  &&  “ (rotation_match_progress pos_pre shift_pre j ok a_l b_l ) ” 
+  &&  “ (0 <= ok) ” 
+  &&  “ (ok <= 1) ” 
+  &&  “ (0 <= j) ” 
+  &&  “ (j <= m_pre) ” 
+  &&  “ (0 <= pos_pre) ” 
+  &&  “ ((pos_pre + m_pre ) <= n_pre) ” 
+  &&  “ (0 <= shift_pre) ” 
+  &&  “ (shift_pre < m_pre) ” 
+  &&  “ (0 < m_pre) ” 
+  &&  “ (m_pre < (INT_MAX ÷ 2 )) ” 
+  &&  “ (0 <= n_pre) ” 
+  &&  “ (n_pre < INT_MAX) ” 
+  &&  “ ((Zlength (a_l)) = n_pre) ” 
+  &&  “ ((Zlength (b_l)) = m_pre) ” 
+  &&  “ (ascii_range a_l ) ” 
+  &&  “ (ascii_range b_l ) ” 
+  &&  “ forall (k: Z) , (((0 <= k) /\ (k < n_pre)) -> ((Znth (k) (a_l) (0)) <> 0)) ” 
+  &&  “ forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < m_pre)) -> ((Znth (k_2) (b_l) (0)) <> 0)) ”
+  &&  (CharArray.full a_pre (n_pre + 1 ) (app (a_l) ((cons (0) (nil)))) )
+  **  (CharArray.full b_pre (m_pre + 1 ) (app (b_l) ((cons (0) (nil)))) )
+|--
+  “ (0 <= (m_pre + 1 )) ” 
+  &&  “ ((shift_pre + j ) < m_pre) ” 
+  &&  “ (j < m_pre) ” 
+  &&  “ (rotation_match_progress pos_pre shift_pre j ok a_l b_l ) ” 
+  &&  “ (0 <= ok) ” 
+  &&  “ (ok <= 1) ” 
+  &&  “ (0 <= j) ” 
+  &&  “ (j <= m_pre) ” 
+  &&  “ (0 <= pos_pre) ” 
+  &&  “ ((pos_pre + m_pre ) <= n_pre) ” 
+  &&  “ (0 <= shift_pre) ” 
+  &&  “ (shift_pre < m_pre) ” 
+  &&  “ (0 < m_pre) ” 
+  &&  “ (m_pre < (INT_MAX ÷ 2 )) ” 
+  &&  “ (0 <= n_pre) ” 
+  &&  “ (n_pre < INT_MAX) ” 
+  &&  “ ((Zlength (a_l)) = n_pre) ” 
+  &&  “ ((Zlength (b_l)) = m_pre) ” 
+  &&  “ (ascii_range a_l ) ” 
+  &&  “ (ascii_range b_l ) ” 
+  &&  “ forall (k: Z) , (((0 <= k) /\ (k < n_pre)) -> ((Znth (k) (a_l) (0)) <> 0)) ” 
+  &&  “ forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < m_pre)) -> ((Znth (k_2) (b_l) (0)) <> 0)) ”
+  &&  (((a_pre + ((pos_pre + j ) * sizeof(CHAR) ) )) # Char  |-> (Znth (pos_pre + j ) (app (a_l) ((cons (0) (nil)))) 0))
+  **  (CharArray.missing_i a_pre (pos_pre + j ) 0 (n_pre + 1 ) (app (a_l) ((cons (0) (nil)))) )
+  **  (CharArray.full b_pre (m_pre + 1 ) (app (b_l) ((cons (0) (nil)))) )
+.
+
+Definition rotation_match_at_partial_solve_wit_2 := 
+forall (m_pre: Z) (n_pre: Z) (shift_pre: Z) (pos_pre: Z) (b_pre: Z) (a_pre: Z) (b_l: (@list Z)) (a_l: (@list Z)) (j: Z) (ok: Z) ,
+  “ ((shift_pre + j ) >= m_pre) ” 
+  &&  “ (j < m_pre) ” 
+  &&  “ (rotation_match_progress pos_pre shift_pre j ok a_l b_l ) ” 
+  &&  “ (0 <= ok) ” 
+  &&  “ (ok <= 1) ” 
+  &&  “ (0 <= j) ” 
+  &&  “ (j <= m_pre) ” 
+  &&  “ (0 <= pos_pre) ” 
+  &&  “ ((pos_pre + m_pre ) <= n_pre) ” 
+  &&  “ (0 <= shift_pre) ” 
+  &&  “ (shift_pre < m_pre) ” 
+  &&  “ (0 < m_pre) ” 
+  &&  “ (m_pre < (INT_MAX ÷ 2 )) ” 
+  &&  “ (0 <= n_pre) ” 
+  &&  “ (n_pre < INT_MAX) ” 
+  &&  “ ((Zlength (a_l)) = n_pre) ” 
+  &&  “ ((Zlength (b_l)) = m_pre) ” 
+  &&  “ (ascii_range a_l ) ” 
+  &&  “ (ascii_range b_l ) ” 
+  &&  “ forall (k: Z) , (((0 <= k) /\ (k < n_pre)) -> ((Znth (k) (a_l) (0)) <> 0)) ” 
+  &&  “ forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < m_pre)) -> ((Znth (k_2) (b_l) (0)) <> 0)) ”
+  &&  (CharArray.full a_pre (n_pre + 1 ) (app (a_l) ((cons (0) (nil)))) )
+  **  (CharArray.full b_pre (m_pre + 1 ) (app (b_l) ((cons (0) (nil)))) )
+|--
+  “ (0 <= (m_pre + 1 )) ” 
+  &&  “ ((shift_pre + j ) >= m_pre) ” 
+  &&  “ (j < m_pre) ” 
+  &&  “ (rotation_match_progress pos_pre shift_pre j ok a_l b_l ) ” 
+  &&  “ (0 <= ok) ” 
+  &&  “ (ok <= 1) ” 
+  &&  “ (0 <= j) ” 
+  &&  “ (j <= m_pre) ” 
+  &&  “ (0 <= pos_pre) ” 
+  &&  “ ((pos_pre + m_pre ) <= n_pre) ” 
+  &&  “ (0 <= shift_pre) ” 
+  &&  “ (shift_pre < m_pre) ” 
+  &&  “ (0 < m_pre) ” 
+  &&  “ (m_pre < (INT_MAX ÷ 2 )) ” 
+  &&  “ (0 <= n_pre) ” 
+  &&  “ (n_pre < INT_MAX) ” 
+  &&  “ ((Zlength (a_l)) = n_pre) ” 
+  &&  “ ((Zlength (b_l)) = m_pre) ” 
+  &&  “ (ascii_range a_l ) ” 
+  &&  “ (ascii_range b_l ) ” 
+  &&  “ forall (k: Z) , (((0 <= k) /\ (k < n_pre)) -> ((Znth (k) (a_l) (0)) <> 0)) ” 
+  &&  “ forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < m_pre)) -> ((Znth (k_2) (b_l) (0)) <> 0)) ”
+  &&  (((a_pre + ((pos_pre + j ) * sizeof(CHAR) ) )) # Char  |-> (Znth (pos_pre + j ) (app (a_l) ((cons (0) (nil)))) 0))
+  **  (CharArray.missing_i a_pre (pos_pre + j ) 0 (n_pre + 1 ) (app (a_l) ((cons (0) (nil)))) )
+  **  (CharArray.full b_pre (m_pre + 1 ) (app (b_l) ((cons (0) (nil)))) )
+.
+
+Definition rotation_match_at_partial_solve_wit_3 := 
+forall (m_pre: Z) (n_pre: Z) (shift_pre: Z) (pos_pre: Z) (b_pre: Z) (a_pre: Z) (b_l: (@list Z)) (a_l: (@list Z)) (j: Z) (ok: Z) ,
+  “ (0 <= (m_pre + 1 )) ” 
+  &&  “ ((shift_pre + j ) < m_pre) ” 
+  &&  “ (j < m_pre) ” 
+  &&  “ (rotation_match_progress pos_pre shift_pre j ok a_l b_l ) ” 
+  &&  “ (0 <= ok) ” 
+  &&  “ (ok <= 1) ” 
+  &&  “ (0 <= j) ” 
+  &&  “ (j <= m_pre) ” 
+  &&  “ (0 <= pos_pre) ” 
+  &&  “ ((pos_pre + m_pre ) <= n_pre) ” 
+  &&  “ (0 <= shift_pre) ” 
+  &&  “ (shift_pre < m_pre) ” 
+  &&  “ (0 < m_pre) ” 
+  &&  “ (m_pre < (INT_MAX ÷ 2 )) ” 
+  &&  “ (0 <= n_pre) ” 
+  &&  “ (n_pre < INT_MAX) ” 
+  &&  “ ((Zlength (a_l)) = n_pre) ” 
+  &&  “ ((Zlength (b_l)) = m_pre) ” 
+  &&  “ (ascii_range a_l ) ” 
+  &&  “ (ascii_range b_l ) ” 
+  &&  “ forall (k: Z) , (((0 <= k) /\ (k < n_pre)) -> ((Znth (k) (a_l) (0)) <> 0)) ” 
+  &&  “ forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < m_pre)) -> ((Znth (k_2) (b_l) (0)) <> 0)) ”
+  &&  (CharArray.full a_pre (n_pre + 1 ) (app (a_l) ((cons (0) (nil)))) )
+  **  (CharArray.full b_pre (m_pre + 1 ) (app (b_l) ((cons (0) (nil)))) )
+|--
+  “ (0 <= (n_pre + 1 )) ” 
+  &&  “ (0 <= (m_pre + 1 )) ” 
+  &&  “ ((shift_pre + j ) < m_pre) ” 
+  &&  “ (j < m_pre) ” 
+  &&  “ (rotation_match_progress pos_pre shift_pre j ok a_l b_l ) ” 
+  &&  “ (0 <= ok) ” 
+  &&  “ (ok <= 1) ” 
+  &&  “ (0 <= j) ” 
+  &&  “ (j <= m_pre) ” 
+  &&  “ (0 <= pos_pre) ” 
+  &&  “ ((pos_pre + m_pre ) <= n_pre) ” 
+  &&  “ (0 <= shift_pre) ” 
+  &&  “ (shift_pre < m_pre) ” 
+  &&  “ (0 < m_pre) ” 
+  &&  “ (m_pre < (INT_MAX ÷ 2 )) ” 
+  &&  “ (0 <= n_pre) ” 
+  &&  “ (n_pre < INT_MAX) ” 
+  &&  “ ((Zlength (a_l)) = n_pre) ” 
+  &&  “ ((Zlength (b_l)) = m_pre) ” 
+  &&  “ (ascii_range a_l ) ” 
+  &&  “ (ascii_range b_l ) ” 
+  &&  “ forall (k: Z) , (((0 <= k) /\ (k < n_pre)) -> ((Znth (k) (a_l) (0)) <> 0)) ” 
+  &&  “ forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < m_pre)) -> ((Znth (k_2) (b_l) (0)) <> 0)) ”
+  &&  (((b_pre + ((shift_pre + j ) * sizeof(CHAR) ) )) # Char  |-> (Znth (shift_pre + j ) (app (b_l) ((cons (0) (nil)))) 0))
+  **  (CharArray.missing_i b_pre (shift_pre + j ) 0 (m_pre + 1 ) (app (b_l) ((cons (0) (nil)))) )
+  **  (CharArray.full a_pre (n_pre + 1 ) (app (a_l) ((cons (0) (nil)))) )
+.
+
+Definition rotation_match_at_partial_solve_wit_4 := 
+forall (m_pre: Z) (n_pre: Z) (shift_pre: Z) (pos_pre: Z) (b_pre: Z) (a_pre: Z) (b_l: (@list Z)) (a_l: (@list Z)) (j: Z) (ok: Z) ,
+  “ (0 <= (m_pre + 1 )) ” 
+  &&  “ ((shift_pre + j ) >= m_pre) ” 
+  &&  “ (j < m_pre) ” 
+  &&  “ (rotation_match_progress pos_pre shift_pre j ok a_l b_l ) ” 
+  &&  “ (0 <= ok) ” 
+  &&  “ (ok <= 1) ” 
+  &&  “ (0 <= j) ” 
+  &&  “ (j <= m_pre) ” 
+  &&  “ (0 <= pos_pre) ” 
+  &&  “ ((pos_pre + m_pre ) <= n_pre) ” 
+  &&  “ (0 <= shift_pre) ” 
+  &&  “ (shift_pre < m_pre) ” 
+  &&  “ (0 < m_pre) ” 
+  &&  “ (m_pre < (INT_MAX ÷ 2 )) ” 
+  &&  “ (0 <= n_pre) ” 
+  &&  “ (n_pre < INT_MAX) ” 
+  &&  “ ((Zlength (a_l)) = n_pre) ” 
+  &&  “ ((Zlength (b_l)) = m_pre) ” 
+  &&  “ (ascii_range a_l ) ” 
+  &&  “ (ascii_range b_l ) ” 
+  &&  “ forall (k: Z) , (((0 <= k) /\ (k < n_pre)) -> ((Znth (k) (a_l) (0)) <> 0)) ” 
+  &&  “ forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < m_pre)) -> ((Znth (k_2) (b_l) (0)) <> 0)) ”
+  &&  (CharArray.full a_pre (n_pre + 1 ) (app (a_l) ((cons (0) (nil)))) )
+  **  (CharArray.full b_pre (m_pre + 1 ) (app (b_l) ((cons (0) (nil)))) )
+|--
+  “ (0 <= (n_pre + 1 )) ” 
+  &&  “ (0 <= (m_pre + 1 )) ” 
+  &&  “ ((shift_pre + j ) >= m_pre) ” 
+  &&  “ (j < m_pre) ” 
+  &&  “ (rotation_match_progress pos_pre shift_pre j ok a_l b_l ) ” 
+  &&  “ (0 <= ok) ” 
+  &&  “ (ok <= 1) ” 
+  &&  “ (0 <= j) ” 
+  &&  “ (j <= m_pre) ” 
+  &&  “ (0 <= pos_pre) ” 
+  &&  “ ((pos_pre + m_pre ) <= n_pre) ” 
+  &&  “ (0 <= shift_pre) ” 
+  &&  “ (shift_pre < m_pre) ” 
+  &&  “ (0 < m_pre) ” 
+  &&  “ (m_pre < (INT_MAX ÷ 2 )) ” 
+  &&  “ (0 <= n_pre) ” 
+  &&  “ (n_pre < INT_MAX) ” 
+  &&  “ ((Zlength (a_l)) = n_pre) ” 
+  &&  “ ((Zlength (b_l)) = m_pre) ” 
+  &&  “ (ascii_range a_l ) ” 
+  &&  “ (ascii_range b_l ) ” 
+  &&  “ forall (k: Z) , (((0 <= k) /\ (k < n_pre)) -> ((Znth (k) (a_l) (0)) <> 0)) ” 
+  &&  “ forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < m_pre)) -> ((Znth (k_2) (b_l) (0)) <> 0)) ”
+  &&  (((b_pre + (((shift_pre + j ) - m_pre ) * sizeof(CHAR) ) )) # Char  |-> (Znth ((shift_pre + j ) - m_pre ) (app (b_l) ((cons (0) (nil)))) 0))
+  **  (CharArray.missing_i b_pre ((shift_pre + j ) - m_pre ) 0 (m_pre + 1 ) (app (b_l) ((cons (0) (nil)))) )
+  **  (CharArray.full a_pre (n_pre + 1 ) (app (a_l) ((cons (0) (nil)))) )
+.
+
+(*----- Function rotation_occurs_at_shift -----*)
+
+Definition rotation_occurs_at_shift_safety_wit_1 := 
+forall (m_pre: Z) (n_pre: Z) (shift_pre: Z) (b_pre: Z) (a_pre: Z) (b_l: (@list Z)) (a_l: (@list Z)) ,
+  “ (0 <= n_pre) ” 
+  &&  “ (n_pre < INT_MAX) ” 
+  &&  “ (0 < m_pre) ” 
+  &&  “ (m_pre <= n_pre) ” 
+  &&  “ (m_pre < (INT_MAX ÷ 2 )) ” 
+  &&  “ ((Zlength (a_l)) = n_pre) ” 
+  &&  “ ((Zlength (b_l)) = m_pre) ” 
+  &&  “ (ascii_range a_l ) ” 
+  &&  “ (ascii_range b_l ) ” 
+  &&  “ forall (k: Z) , (((0 <= k) /\ (k < n_pre)) -> ((Znth (k) (a_l) (0)) <> 0)) ” 
+  &&  “ forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < m_pre)) -> ((Znth (k_2) (b_l) (0)) <> 0)) ” 
+  &&  “ (0 <= shift_pre) ” 
+  &&  “ (shift_pre < m_pre) ”
+  &&  ((( &( "found" ) )) # Int  |->_)
+  **  ((( &( "m" ) )) # Int  |-> m_pre)
+  **  ((( &( "n" ) )) # Int  |-> n_pre)
+  **  ((( &( "shift" ) )) # Int  |-> shift_pre)
+  **  ((( &( "b" ) )) # Ptr  |-> b_pre)
+  **  ((( &( "a" ) )) # Ptr  |-> a_pre)
+  **  (CharArray.full a_pre (n_pre + 1 ) (app (a_l) ((cons (0) (nil)))) )
+  **  (CharArray.full b_pre (m_pre + 1 ) (app (b_l) ((cons (0) (nil)))) )
+|--
+  “ (0 <= INT_MAX) ” 
+  &&  “ ((INT_MIN) <= 0) ”
+.
+
+Definition rotation_occurs_at_shift_safety_wit_2 := 
+forall (m_pre: Z) (n_pre: Z) (shift_pre: Z) (b_pre: Z) (a_pre: Z) (b_l: (@list Z)) (a_l: (@list Z)) ,
+  “ (0 <= n_pre) ” 
+  &&  “ (n_pre < INT_MAX) ” 
+  &&  “ (0 < m_pre) ” 
+  &&  “ (m_pre <= n_pre) ” 
+  &&  “ (m_pre < (INT_MAX ÷ 2 )) ” 
+  &&  “ ((Zlength (a_l)) = n_pre) ” 
+  &&  “ ((Zlength (b_l)) = m_pre) ” 
+  &&  “ (ascii_range a_l ) ” 
+  &&  “ (ascii_range b_l ) ” 
+  &&  “ forall (k: Z) , (((0 <= k) /\ (k < n_pre)) -> ((Znth (k) (a_l) (0)) <> 0)) ” 
+  &&  “ forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < m_pre)) -> ((Znth (k_2) (b_l) (0)) <> 0)) ” 
+  &&  “ (0 <= shift_pre) ” 
+  &&  “ (shift_pre < m_pre) ”
+  &&  ((( &( "pos" ) )) # Int  |->_)
+  **  ((( &( "found" ) )) # Int  |-> 0)
+  **  ((( &( "m" ) )) # Int  |-> m_pre)
+  **  ((( &( "n" ) )) # Int  |-> n_pre)
+  **  ((( &( "shift" ) )) # Int  |-> shift_pre)
+  **  ((( &( "b" ) )) # Ptr  |-> b_pre)
+  **  ((( &( "a" ) )) # Ptr  |-> a_pre)
+  **  (CharArray.full a_pre (n_pre + 1 ) (app (a_l) ((cons (0) (nil)))) )
+  **  (CharArray.full b_pre (m_pre + 1 ) (app (b_l) ((cons (0) (nil)))) )
+|--
+  “ (0 <= INT_MAX) ” 
+  &&  “ ((INT_MIN) <= 0) ”
+.
+
+Definition rotation_occurs_at_shift_safety_wit_3 := 
+forall (m_pre: Z) (n_pre: Z) (shift_pre: Z) (b_pre: Z) (a_pre: Z) (b_l: (@list Z)) (a_l: (@list Z)) (pos: Z) (found: Z) ,
+  “ (rotation_shift_search shift_pre pos found a_l b_l ) ” 
+  &&  “ (0 <= found) ” 
+  &&  “ (found <= 1) ” 
+  &&  “ (0 <= pos) ” 
+  &&  “ (pos <= ((n_pre - m_pre ) + 1 )) ” 
+  &&  “ (0 <= shift_pre) ” 
+  &&  “ (shift_pre < m_pre) ” 
+  &&  “ (0 < m_pre) ” 
+  &&  “ (m_pre <= n_pre) ” 
+  &&  “ (m_pre < (INT_MAX ÷ 2 )) ” 
+  &&  “ (0 <= n_pre) ” 
+  &&  “ (n_pre < INT_MAX) ” 
+  &&  “ ((Zlength (a_l)) = n_pre) ” 
+  &&  “ ((Zlength (b_l)) = m_pre) ” 
+  &&  “ (ascii_range a_l ) ” 
+  &&  “ (ascii_range b_l ) ” 
+  &&  “ forall (k: Z) , (((0 <= k) /\ (k < n_pre)) -> ((Znth (k) (a_l) (0)) <> 0)) ” 
+  &&  “ forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < m_pre)) -> ((Znth (k_2) (b_l) (0)) <> 0)) ”
+  &&  ((( &( "found" ) )) # Int  |-> found)
+  **  ((( &( "pos" ) )) # Int  |-> pos)
+  **  ((( &( "shift" ) )) # Int  |-> shift_pre)
+  **  ((( &( "n" ) )) # Int  |-> n_pre)
+  **  ((( &( "m" ) )) # Int  |-> m_pre)
+  **  ((( &( "a" ) )) # Ptr  |-> a_pre)
+  **  ((( &( "b" ) )) # Ptr  |-> b_pre)
+  **  (CharArray.full a_pre (n_pre + 1 ) (app (a_l) ((cons (0) (nil)))) )
+  **  (CharArray.full b_pre (m_pre + 1 ) (app (b_l) ((cons (0) (nil)))) )
+|--
+  “ ((n_pre - m_pre ) <= INT_MAX) ” 
+  &&  “ ((INT_MIN) <= (n_pre - m_pre )) ”
+.
+
+Definition rotation_occurs_at_shift_safety_wit_4 := 
+forall (m_pre: Z) (n_pre: Z) (shift_pre: Z) (b_pre: Z) (a_pre: Z) (b_l: (@list Z)) (a_l: (@list Z)) (pos: Z) (found: Z) (retval: Z) ,
+  “ forall (k: Z) , (((0 <= k) /\ (k < n_pre)) -> ((Znth (k) (a_l) (0)) <> 0)) ” 
+  &&  “ forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < m_pre)) -> ((Znth (k_2) (b_l) (0)) <> 0)) ” 
+  &&  “ (retval = 0) ” 
+  &&  “ ~((rotation_match_at_spec pos shift_pre a_l b_l )) ” 
+  &&  “ (pos <= (n_pre - m_pre )) ” 
+  &&  “ (rotation_shift_search shift_pre pos found a_l b_l ) ” 
+  &&  “ (0 <= found) ” 
+  &&  “ (found <= 1) ” 
+  &&  “ (0 <= pos) ” 
+  &&  “ (pos <= ((n_pre - m_pre ) + 1 )) ” 
+  &&  “ (0 <= shift_pre) ” 
+  &&  “ (shift_pre < m_pre) ” 
+  &&  “ (0 < m_pre) ” 
+  &&  “ (m_pre <= n_pre) ” 
+  &&  “ (m_pre < (INT_MAX ÷ 2 )) ” 
+  &&  “ (0 <= n_pre) ” 
+  &&  “ (n_pre < INT_MAX) ” 
+  &&  “ ((Zlength (a_l)) = n_pre) ” 
+  &&  “ ((Zlength (b_l)) = m_pre) ” 
+  &&  “ (ascii_range a_l ) ” 
+  &&  “ (ascii_range b_l ) ” 
+  &&  “ forall (k_3: Z) , (((0 <= k_3) /\ (k_3 < n_pre)) -> ((Znth (k_3) (a_l) (0)) <> 0)) ” 
+  &&  “ forall (k_4: Z) , (((0 <= k_4) /\ (k_4 < m_pre)) -> ((Znth (k_4) (b_l) (0)) <> 0)) ”
+  &&  (CharArray.full a_pre (n_pre + 1 ) (app (a_l) ((cons (0) (nil)))) )
+  **  (CharArray.full b_pre (m_pre + 1 ) (app (b_l) ((cons (0) (nil)))) )
+  **  ((( &( "ok" ) )) # Int  |-> retval)
+  **  ((( &( "found" ) )) # Int  |-> found)
+  **  ((( &( "pos" ) )) # Int  |-> pos)
+  **  ((( &( "shift" ) )) # Int  |-> shift_pre)
+  **  ((( &( "n" ) )) # Int  |-> n_pre)
+  **  ((( &( "m" ) )) # Int  |-> m_pre)
+  **  ((( &( "a" ) )) # Ptr  |-> a_pre)
+  **  ((( &( "b" ) )) # Ptr  |-> b_pre)
+|--
+  “ (1 <= INT_MAX) ” 
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition rotation_occurs_at_shift_safety_wit_5 := 
+forall (m_pre: Z) (n_pre: Z) (shift_pre: Z) (b_pre: Z) (a_pre: Z) (b_l: (@list Z)) (a_l: (@list Z)) (pos: Z) (found: Z) (retval: Z) ,
+  “ forall (k: Z) , (((0 <= k) /\ (k < n_pre)) -> ((Znth (k) (a_l) (0)) <> 0)) ” 
+  &&  “ forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < m_pre)) -> ((Znth (k_2) (b_l) (0)) <> 0)) ” 
+  &&  “ (retval = 1) ” 
+  &&  “ (rotation_match_at_spec pos shift_pre a_l b_l ) ” 
+  &&  “ (pos <= (n_pre - m_pre )) ” 
+  &&  “ (rotation_shift_search shift_pre pos found a_l b_l ) ” 
+  &&  “ (0 <= found) ” 
+  &&  “ (found <= 1) ” 
+  &&  “ (0 <= pos) ” 
+  &&  “ (pos <= ((n_pre - m_pre ) + 1 )) ” 
+  &&  “ (0 <= shift_pre) ” 
+  &&  “ (shift_pre < m_pre) ” 
+  &&  “ (0 < m_pre) ” 
+  &&  “ (m_pre <= n_pre) ” 
+  &&  “ (m_pre < (INT_MAX ÷ 2 )) ” 
+  &&  “ (0 <= n_pre) ” 
+  &&  “ (n_pre < INT_MAX) ” 
+  &&  “ ((Zlength (a_l)) = n_pre) ” 
+  &&  “ ((Zlength (b_l)) = m_pre) ” 
+  &&  “ (ascii_range a_l ) ” 
+  &&  “ (ascii_range b_l ) ” 
+  &&  “ forall (k_3: Z) , (((0 <= k_3) /\ (k_3 < n_pre)) -> ((Znth (k_3) (a_l) (0)) <> 0)) ” 
+  &&  “ forall (k_4: Z) , (((0 <= k_4) /\ (k_4 < m_pre)) -> ((Znth (k_4) (b_l) (0)) <> 0)) ”
+  &&  (CharArray.full a_pre (n_pre + 1 ) (app (a_l) ((cons (0) (nil)))) )
+  **  (CharArray.full b_pre (m_pre + 1 ) (app (b_l) ((cons (0) (nil)))) )
+  **  ((( &( "ok" ) )) # Int  |-> retval)
+  **  ((( &( "found" ) )) # Int  |-> found)
+  **  ((( &( "pos" ) )) # Int  |-> pos)
+  **  ((( &( "shift" ) )) # Int  |-> shift_pre)
+  **  ((( &( "n" ) )) # Int  |-> n_pre)
+  **  ((( &( "m" ) )) # Int  |-> m_pre)
+  **  ((( &( "a" ) )) # Ptr  |-> a_pre)
+  **  ((( &( "b" ) )) # Ptr  |-> b_pre)
+|--
+  “ (1 <= INT_MAX) ” 
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition rotation_occurs_at_shift_safety_wit_6 := 
+forall (m_pre: Z) (n_pre: Z) (shift_pre: Z) (b_pre: Z) (a_pre: Z) (b_l: (@list Z)) (a_l: (@list Z)) (pos: Z) (found: Z) (retval: Z) ,
+  “ (retval = 1) ” 
+  &&  “ forall (k: Z) , (((0 <= k) /\ (k < n_pre)) -> ((Znth (k) (a_l) (0)) <> 0)) ” 
+  &&  “ forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < m_pre)) -> ((Znth (k_2) (b_l) (0)) <> 0)) ” 
+  &&  “ (retval = 0) ” 
+  &&  “ ~((rotation_match_at_spec pos shift_pre a_l b_l )) ” 
+  &&  “ (pos <= (n_pre - m_pre )) ” 
+  &&  “ (rotation_shift_search shift_pre pos found a_l b_l ) ” 
+  &&  “ (0 <= found) ” 
+  &&  “ (found <= 1) ” 
+  &&  “ (0 <= pos) ” 
+  &&  “ (pos <= ((n_pre - m_pre ) + 1 )) ” 
+  &&  “ (0 <= shift_pre) ” 
+  &&  “ (shift_pre < m_pre) ” 
+  &&  “ (0 < m_pre) ” 
+  &&  “ (m_pre <= n_pre) ” 
+  &&  “ (m_pre < (INT_MAX ÷ 2 )) ” 
+  &&  “ (0 <= n_pre) ” 
+  &&  “ (n_pre < INT_MAX) ” 
+  &&  “ ((Zlength (a_l)) = n_pre) ” 
+  &&  “ ((Zlength (b_l)) = m_pre) ” 
+  &&  “ (ascii_range a_l ) ” 
+  &&  “ (ascii_range b_l ) ” 
+  &&  “ forall (k_3: Z) , (((0 <= k_3) /\ (k_3 < n_pre)) -> ((Znth (k_3) (a_l) (0)) <> 0)) ” 
+  &&  “ forall (k_4: Z) , (((0 <= k_4) /\ (k_4 < m_pre)) -> ((Znth (k_4) (b_l) (0)) <> 0)) ”
+  &&  (CharArray.full a_pre (n_pre + 1 ) (app (a_l) ((cons (0) (nil)))) )
+  **  (CharArray.full b_pre (m_pre + 1 ) (app (b_l) ((cons (0) (nil)))) )
+  **  ((( &( "ok" ) )) # Int  |-> retval)
+  **  ((( &( "found" ) )) # Int  |-> found)
+  **  ((( &( "pos" ) )) # Int  |-> pos)
+  **  ((( &( "shift" ) )) # Int  |-> shift_pre)
+  **  ((( &( "n" ) )) # Int  |-> n_pre)
+  **  ((( &( "m" ) )) # Int  |-> m_pre)
+  **  ((( &( "a" ) )) # Ptr  |-> a_pre)
+  **  ((( &( "b" ) )) # Ptr  |-> b_pre)
+|--
+  “ False ”
+.
+
+Definition rotation_occurs_at_shift_safety_wit_7 := 
+forall (m_pre: Z) (n_pre: Z) (shift_pre: Z) (b_pre: Z) (a_pre: Z) (b_l: (@list Z)) (a_l: (@list Z)) (pos: Z) (found: Z) (retval: Z) ,
+  “ (retval <> 1) ” 
+  &&  “ forall (k: Z) , (((0 <= k) /\ (k < n_pre)) -> ((Znth (k) (a_l) (0)) <> 0)) ” 
+  &&  “ forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < m_pre)) -> ((Znth (k_2) (b_l) (0)) <> 0)) ” 
+  &&  “ (retval = 1) ” 
+  &&  “ (rotation_match_at_spec pos shift_pre a_l b_l ) ” 
+  &&  “ (pos <= (n_pre - m_pre )) ” 
+  &&  “ (rotation_shift_search shift_pre pos found a_l b_l ) ” 
+  &&  “ (0 <= found) ” 
+  &&  “ (found <= 1) ” 
+  &&  “ (0 <= pos) ” 
+  &&  “ (pos <= ((n_pre - m_pre ) + 1 )) ” 
+  &&  “ (0 <= shift_pre) ” 
+  &&  “ (shift_pre < m_pre) ” 
+  &&  “ (0 < m_pre) ” 
+  &&  “ (m_pre <= n_pre) ” 
+  &&  “ (m_pre < (INT_MAX ÷ 2 )) ” 
+  &&  “ (0 <= n_pre) ” 
+  &&  “ (n_pre < INT_MAX) ” 
+  &&  “ ((Zlength (a_l)) = n_pre) ” 
+  &&  “ ((Zlength (b_l)) = m_pre) ” 
+  &&  “ (ascii_range a_l ) ” 
+  &&  “ (ascii_range b_l ) ” 
+  &&  “ forall (k_3: Z) , (((0 <= k_3) /\ (k_3 < n_pre)) -> ((Znth (k_3) (a_l) (0)) <> 0)) ” 
+  &&  “ forall (k_4: Z) , (((0 <= k_4) /\ (k_4 < m_pre)) -> ((Znth (k_4) (b_l) (0)) <> 0)) ”
+  &&  (CharArray.full a_pre (n_pre + 1 ) (app (a_l) ((cons (0) (nil)))) )
+  **  (CharArray.full b_pre (m_pre + 1 ) (app (b_l) ((cons (0) (nil)))) )
+  **  ((( &( "ok" ) )) # Int  |-> retval)
+  **  ((( &( "found" ) )) # Int  |-> found)
+  **  ((( &( "pos" ) )) # Int  |-> pos)
+  **  ((( &( "shift" ) )) # Int  |-> shift_pre)
+  **  ((( &( "n" ) )) # Int  |-> n_pre)
+  **  ((( &( "m" ) )) # Int  |-> m_pre)
+  **  ((( &( "a" ) )) # Ptr  |-> a_pre)
+  **  ((( &( "b" ) )) # Ptr  |-> b_pre)
+|--
+  “ False ”
+.
+
+Definition rotation_occurs_at_shift_safety_wit_8 := 
+forall (m_pre: Z) (n_pre: Z) (shift_pre: Z) (b_pre: Z) (a_pre: Z) (b_l: (@list Z)) (a_l: (@list Z)) (pos: Z) (found: Z) (retval: Z) ,
+  “ (retval = 1) ” 
+  &&  “ forall (k: Z) , (((0 <= k) /\ (k < n_pre)) -> ((Znth (k) (a_l) (0)) <> 0)) ” 
+  &&  “ forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < m_pre)) -> ((Znth (k_2) (b_l) (0)) <> 0)) ” 
+  &&  “ (retval = 1) ” 
+  &&  “ (rotation_match_at_spec pos shift_pre a_l b_l ) ” 
+  &&  “ (pos <= (n_pre - m_pre )) ” 
+  &&  “ (rotation_shift_search shift_pre pos found a_l b_l ) ” 
+  &&  “ (0 <= found) ” 
+  &&  “ (found <= 1) ” 
+  &&  “ (0 <= pos) ” 
+  &&  “ (pos <= ((n_pre - m_pre ) + 1 )) ” 
+  &&  “ (0 <= shift_pre) ” 
+  &&  “ (shift_pre < m_pre) ” 
+  &&  “ (0 < m_pre) ” 
+  &&  “ (m_pre <= n_pre) ” 
+  &&  “ (m_pre < (INT_MAX ÷ 2 )) ” 
+  &&  “ (0 <= n_pre) ” 
+  &&  “ (n_pre < INT_MAX) ” 
+  &&  “ ((Zlength (a_l)) = n_pre) ” 
+  &&  “ ((Zlength (b_l)) = m_pre) ” 
+  &&  “ (ascii_range a_l ) ” 
+  &&  “ (ascii_range b_l ) ” 
+  &&  “ forall (k_3: Z) , (((0 <= k_3) /\ (k_3 < n_pre)) -> ((Znth (k_3) (a_l) (0)) <> 0)) ” 
+  &&  “ forall (k_4: Z) , (((0 <= k_4) /\ (k_4 < m_pre)) -> ((Znth (k_4) (b_l) (0)) <> 0)) ”
+  &&  (CharArray.full a_pre (n_pre + 1 ) (app (a_l) ((cons (0) (nil)))) )
+  **  (CharArray.full b_pre (m_pre + 1 ) (app (b_l) ((cons (0) (nil)))) )
+  **  ((( &( "ok" ) )) # Int  |-> retval)
+  **  ((( &( "found" ) )) # Int  |-> found)
+  **  ((( &( "pos" ) )) # Int  |-> pos)
+  **  ((( &( "shift" ) )) # Int  |-> shift_pre)
+  **  ((( &( "n" ) )) # Int  |-> n_pre)
+  **  ((( &( "m" ) )) # Int  |-> m_pre)
+  **  ((( &( "a" ) )) # Ptr  |-> a_pre)
+  **  ((( &( "b" ) )) # Ptr  |-> b_pre)
+|--
+  “ (1 <= INT_MAX) ” 
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition rotation_occurs_at_shift_safety_wit_9 := 
+forall (m_pre: Z) (n_pre: Z) (shift_pre: Z) (b_pre: Z) (a_pre: Z) (b_l: (@list Z)) (a_l: (@list Z)) (pos: Z) (found: Z) (retval: Z) ,
+  “ (retval <> 1) ” 
+  &&  “ forall (k: Z) , (((0 <= k) /\ (k < n_pre)) -> ((Znth (k) (a_l) (0)) <> 0)) ” 
+  &&  “ forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < m_pre)) -> ((Znth (k_2) (b_l) (0)) <> 0)) ” 
+  &&  “ (retval = 0) ” 
+  &&  “ ~((rotation_match_at_spec pos shift_pre a_l b_l )) ” 
+  &&  “ (pos <= (n_pre - m_pre )) ” 
+  &&  “ (rotation_shift_search shift_pre pos found a_l b_l ) ” 
+  &&  “ (0 <= found) ” 
+  &&  “ (found <= 1) ” 
+  &&  “ (0 <= pos) ” 
+  &&  “ (pos <= ((n_pre - m_pre ) + 1 )) ” 
+  &&  “ (0 <= shift_pre) ” 
+  &&  “ (shift_pre < m_pre) ” 
+  &&  “ (0 < m_pre) ” 
+  &&  “ (m_pre <= n_pre) ” 
+  &&  “ (m_pre < (INT_MAX ÷ 2 )) ” 
+  &&  “ (0 <= n_pre) ” 
+  &&  “ (n_pre < INT_MAX) ” 
+  &&  “ ((Zlength (a_l)) = n_pre) ” 
+  &&  “ ((Zlength (b_l)) = m_pre) ” 
+  &&  “ (ascii_range a_l ) ” 
+  &&  “ (ascii_range b_l ) ” 
+  &&  “ forall (k_3: Z) , (((0 <= k_3) /\ (k_3 < n_pre)) -> ((Znth (k_3) (a_l) (0)) <> 0)) ” 
+  &&  “ forall (k_4: Z) , (((0 <= k_4) /\ (k_4 < m_pre)) -> ((Znth (k_4) (b_l) (0)) <> 0)) ”
+  &&  (CharArray.full a_pre (n_pre + 1 ) (app (a_l) ((cons (0) (nil)))) )
+  **  (CharArray.full b_pre (m_pre + 1 ) (app (b_l) ((cons (0) (nil)))) )
+  **  ((( &( "found" ) )) # Int  |-> found)
+  **  ((( &( "pos" ) )) # Int  |-> pos)
+  **  ((( &( "shift" ) )) # Int  |-> shift_pre)
+  **  ((( &( "n" ) )) # Int  |-> n_pre)
+  **  ((( &( "m" ) )) # Int  |-> m_pre)
+  **  ((( &( "a" ) )) # Ptr  |-> a_pre)
+  **  ((( &( "b" ) )) # Ptr  |-> b_pre)
+|--
+  “ ((pos + 1 ) <= INT_MAX) ” 
+  &&  “ ((INT_MIN) <= (pos + 1 )) ”
+.
+
+Definition rotation_occurs_at_shift_safety_wit_10 := 
+forall (m_pre: Z) (n_pre: Z) (shift_pre: Z) (b_pre: Z) (a_pre: Z) (b_l: (@list Z)) (a_l: (@list Z)) (pos: Z) (found: Z) (retval: Z) ,
+  “ (retval = 1) ” 
+  &&  “ forall (k: Z) , (((0 <= k) /\ (k < n_pre)) -> ((Znth (k) (a_l) (0)) <> 0)) ” 
+  &&  “ forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < m_pre)) -> ((Znth (k_2) (b_l) (0)) <> 0)) ” 
+  &&  “ (retval = 1) ” 
+  &&  “ (rotation_match_at_spec pos shift_pre a_l b_l ) ” 
+  &&  “ (pos <= (n_pre - m_pre )) ” 
+  &&  “ (rotation_shift_search shift_pre pos found a_l b_l ) ” 
+  &&  “ (0 <= found) ” 
+  &&  “ (found <= 1) ” 
+  &&  “ (0 <= pos) ” 
+  &&  “ (pos <= ((n_pre - m_pre ) + 1 )) ” 
+  &&  “ (0 <= shift_pre) ” 
+  &&  “ (shift_pre < m_pre) ” 
+  &&  “ (0 < m_pre) ” 
+  &&  “ (m_pre <= n_pre) ” 
+  &&  “ (m_pre < (INT_MAX ÷ 2 )) ” 
+  &&  “ (0 <= n_pre) ” 
+  &&  “ (n_pre < INT_MAX) ” 
+  &&  “ ((Zlength (a_l)) = n_pre) ” 
+  &&  “ ((Zlength (b_l)) = m_pre) ” 
+  &&  “ (ascii_range a_l ) ” 
+  &&  “ (ascii_range b_l ) ” 
+  &&  “ forall (k_3: Z) , (((0 <= k_3) /\ (k_3 < n_pre)) -> ((Znth (k_3) (a_l) (0)) <> 0)) ” 
+  &&  “ forall (k_4: Z) , (((0 <= k_4) /\ (k_4 < m_pre)) -> ((Znth (k_4) (b_l) (0)) <> 0)) ”
+  &&  (CharArray.full a_pre (n_pre + 1 ) (app (a_l) ((cons (0) (nil)))) )
+  **  (CharArray.full b_pre (m_pre + 1 ) (app (b_l) ((cons (0) (nil)))) )
+  **  ((( &( "found" ) )) # Int  |-> 1)
+  **  ((( &( "pos" ) )) # Int  |-> pos)
+  **  ((( &( "shift" ) )) # Int  |-> shift_pre)
+  **  ((( &( "n" ) )) # Int  |-> n_pre)
+  **  ((( &( "m" ) )) # Int  |-> m_pre)
+  **  ((( &( "a" ) )) # Ptr  |-> a_pre)
+  **  ((( &( "b" ) )) # Ptr  |-> b_pre)
+|--
+  “ ((pos + 1 ) <= INT_MAX) ” 
+  &&  “ ((INT_MIN) <= (pos + 1 )) ”
+.
+
+Definition rotation_occurs_at_shift_entail_wit_1 := 
+forall (m_pre: Z) (n_pre: Z) (shift_pre: Z) (b_pre: Z) (a_pre: Z) (b_l: (@list Z)) (a_l: (@list Z)) ,
+  “ (0 <= n_pre) ” 
+  &&  “ (n_pre < INT_MAX) ” 
+  &&  “ (0 < m_pre) ” 
+  &&  “ (m_pre <= n_pre) ” 
+  &&  “ (m_pre < (INT_MAX ÷ 2 )) ” 
+  &&  “ ((Zlength (a_l)) = n_pre) ” 
+  &&  “ ((Zlength (b_l)) = m_pre) ” 
+  &&  “ (ascii_range a_l ) ” 
+  &&  “ (ascii_range b_l ) ” 
+  &&  “ forall (k_3: Z) , (((0 <= k_3) /\ (k_3 < n_pre)) -> ((Znth (k_3) (a_l) (0)) <> 0)) ” 
+  &&  “ forall (k_4: Z) , (((0 <= k_4) /\ (k_4 < m_pre)) -> ((Znth (k_4) (b_l) (0)) <> 0)) ” 
+  &&  “ (0 <= shift_pre) ” 
+  &&  “ (shift_pre < m_pre) ”
+  &&  (CharArray.full a_pre (n_pre + 1 ) (app (a_l) ((cons (0) (nil)))) )
+  **  (CharArray.full b_pre (m_pre + 1 ) (app (b_l) ((cons (0) (nil)))) )
+|--
+  “ (rotation_shift_search shift_pre 0 0 a_l b_l ) ” 
+  &&  “ (0 <= 0) ” 
+  &&  “ (0 <= 1) ” 
+  &&  “ (0 <= 0) ” 
+  &&  “ (0 <= ((n_pre - m_pre ) + 1 )) ” 
+  &&  “ (0 <= shift_pre) ” 
+  &&  “ (shift_pre < m_pre) ” 
+  &&  “ (0 < m_pre) ” 
+  &&  “ (m_pre <= n_pre) ” 
+  &&  “ (m_pre < (INT_MAX ÷ 2 )) ” 
+  &&  “ (0 <= n_pre) ” 
+  &&  “ (n_pre < INT_MAX) ” 
+  &&  “ ((Zlength (a_l)) = n_pre) ” 
+  &&  “ ((Zlength (b_l)) = m_pre) ” 
+  &&  “ (ascii_range a_l ) ” 
+  &&  “ (ascii_range b_l ) ” 
+  &&  “ forall (k: Z) , (((0 <= k) /\ (k < n_pre)) -> ((Znth (k) (a_l) (0)) <> 0)) ” 
+  &&  “ forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < m_pre)) -> ((Znth (k_2) (b_l) (0)) <> 0)) ”
+  &&  (CharArray.full a_pre (n_pre + 1 ) (app (a_l) ((cons (0) (nil)))) )
+  **  (CharArray.full b_pre (m_pre + 1 ) (app (b_l) ((cons (0) (nil)))) )
+.
+
+Definition rotation_occurs_at_shift_entail_wit_2_1 := 
+forall (m_pre: Z) (n_pre: Z) (shift_pre: Z) (b_pre: Z) (a_pre: Z) (b_l: (@list Z)) (a_l: (@list Z)) (pos: Z) (found: Z) (retval: Z) ,
+  “ (retval = 1) ” 
+  &&  “ forall (k_3: Z) , (((0 <= k_3) /\ (k_3 < n_pre)) -> ((Znth (k_3) (a_l) (0)) <> 0)) ” 
+  &&  “ forall (k_4: Z) , (((0 <= k_4) /\ (k_4 < m_pre)) -> ((Znth (k_4) (b_l) (0)) <> 0)) ” 
+  &&  “ (retval = 1) ” 
+  &&  “ (rotation_match_at_spec pos shift_pre a_l b_l ) ” 
+  &&  “ (pos <= (n_pre - m_pre )) ” 
+  &&  “ (rotation_shift_search shift_pre pos found a_l b_l ) ” 
+  &&  “ (0 <= found) ” 
+  &&  “ (found <= 1) ” 
+  &&  “ (0 <= pos) ” 
+  &&  “ (pos <= ((n_pre - m_pre ) + 1 )) ” 
+  &&  “ (0 <= shift_pre) ” 
+  &&  “ (shift_pre < m_pre) ” 
+  &&  “ (0 < m_pre) ” 
+  &&  “ (m_pre <= n_pre) ” 
+  &&  “ (m_pre < (INT_MAX ÷ 2 )) ” 
+  &&  “ (0 <= n_pre) ” 
+  &&  “ (n_pre < INT_MAX) ” 
+  &&  “ ((Zlength (a_l)) = n_pre) ” 
+  &&  “ ((Zlength (b_l)) = m_pre) ” 
+  &&  “ (ascii_range a_l ) ” 
+  &&  “ (ascii_range b_l ) ” 
+  &&  “ forall (k: Z) , (((0 <= k) /\ (k < n_pre)) -> ((Znth (k) (a_l) (0)) <> 0)) ” 
+  &&  “ forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < m_pre)) -> ((Znth (k_2) (b_l) (0)) <> 0)) ”
+  &&  (CharArray.full a_pre (n_pre + 1 ) (app (a_l) ((cons (0) (nil)))) )
+  **  (CharArray.full b_pre (m_pre + 1 ) (app (b_l) ((cons (0) (nil)))) )
+|--
+  “ (rotation_shift_search shift_pre (pos + 1 ) 1 a_l b_l ) ” 
+  &&  “ (0 <= 1) ” 
+  &&  “ (1 <= 1) ” 
+  &&  “ (0 <= (pos + 1 )) ” 
+  &&  “ ((pos + 1 ) <= ((n_pre - m_pre ) + 1 )) ” 
+  &&  “ (0 <= shift_pre) ” 
+  &&  “ (shift_pre < m_pre) ” 
+  &&  “ (0 < m_pre) ” 
+  &&  “ (m_pre <= n_pre) ” 
+  &&  “ (m_pre < (INT_MAX ÷ 2 )) ” 
+  &&  “ (0 <= n_pre) ” 
+  &&  “ (n_pre < INT_MAX) ” 
+  &&  “ ((Zlength (a_l)) = n_pre) ” 
+  &&  “ ((Zlength (b_l)) = m_pre) ” 
+  &&  “ (ascii_range a_l ) ” 
+  &&  “ (ascii_range b_l ) ” 
+  &&  “ forall (k: Z) , (((0 <= k) /\ (k < n_pre)) -> ((Znth (k) (a_l) (0)) <> 0)) ” 
+  &&  “ forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < m_pre)) -> ((Znth (k_2) (b_l) (0)) <> 0)) ”
+  &&  (CharArray.full a_pre (n_pre + 1 ) (app (a_l) ((cons (0) (nil)))) )
+  **  (CharArray.full b_pre (m_pre + 1 ) (app (b_l) ((cons (0) (nil)))) )
+.
+
+Definition rotation_occurs_at_shift_entail_wit_2_2 := 
+forall (m_pre: Z) (n_pre: Z) (shift_pre: Z) (b_pre: Z) (a_pre: Z) (b_l: (@list Z)) (a_l: (@list Z)) (pos: Z) (found: Z) (retval: Z) ,
+  “ (retval <> 1) ” 
+  &&  “ forall (k_3: Z) , (((0 <= k_3) /\ (k_3 < n_pre)) -> ((Znth (k_3) (a_l) (0)) <> 0)) ” 
+  &&  “ forall (k_4: Z) , (((0 <= k_4) /\ (k_4 < m_pre)) -> ((Znth (k_4) (b_l) (0)) <> 0)) ” 
+  &&  “ (retval = 0) ” 
+  &&  “ ~((rotation_match_at_spec pos shift_pre a_l b_l )) ” 
+  &&  “ (pos <= (n_pre - m_pre )) ” 
+  &&  “ (rotation_shift_search shift_pre pos found a_l b_l ) ” 
+  &&  “ (0 <= found) ” 
+  &&  “ (found <= 1) ” 
+  &&  “ (0 <= pos) ” 
+  &&  “ (pos <= ((n_pre - m_pre ) + 1 )) ” 
+  &&  “ (0 <= shift_pre) ” 
+  &&  “ (shift_pre < m_pre) ” 
+  &&  “ (0 < m_pre) ” 
+  &&  “ (m_pre <= n_pre) ” 
+  &&  “ (m_pre < (INT_MAX ÷ 2 )) ” 
+  &&  “ (0 <= n_pre) ” 
+  &&  “ (n_pre < INT_MAX) ” 
+  &&  “ ((Zlength (a_l)) = n_pre) ” 
+  &&  “ ((Zlength (b_l)) = m_pre) ” 
+  &&  “ (ascii_range a_l ) ” 
+  &&  “ (ascii_range b_l ) ” 
+  &&  “ forall (k: Z) , (((0 <= k) /\ (k < n_pre)) -> ((Znth (k) (a_l) (0)) <> 0)) ” 
+  &&  “ forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < m_pre)) -> ((Znth (k_2) (b_l) (0)) <> 0)) ”
+  &&  (CharArray.full a_pre (n_pre + 1 ) (app (a_l) ((cons (0) (nil)))) )
+  **  (CharArray.full b_pre (m_pre + 1 ) (app (b_l) ((cons (0) (nil)))) )
+|--
+  “ (rotation_shift_search shift_pre (pos + 1 ) found a_l b_l ) ” 
+  &&  “ (0 <= found) ” 
+  &&  “ (found <= 1) ” 
+  &&  “ (0 <= (pos + 1 )) ” 
+  &&  “ ((pos + 1 ) <= ((n_pre - m_pre ) + 1 )) ” 
+  &&  “ (0 <= shift_pre) ” 
+  &&  “ (shift_pre < m_pre) ” 
+  &&  “ (0 < m_pre) ” 
+  &&  “ (m_pre <= n_pre) ” 
+  &&  “ (m_pre < (INT_MAX ÷ 2 )) ” 
+  &&  “ (0 <= n_pre) ” 
+  &&  “ (n_pre < INT_MAX) ” 
+  &&  “ ((Zlength (a_l)) = n_pre) ” 
+  &&  “ ((Zlength (b_l)) = m_pre) ” 
+  &&  “ (ascii_range a_l ) ” 
+  &&  “ (ascii_range b_l ) ” 
+  &&  “ forall (k: Z) , (((0 <= k) /\ (k < n_pre)) -> ((Znth (k) (a_l) (0)) <> 0)) ” 
+  &&  “ forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < m_pre)) -> ((Znth (k_2) (b_l) (0)) <> 0)) ”
+  &&  (CharArray.full a_pre (n_pre + 1 ) (app (a_l) ((cons (0) (nil)))) )
+  **  (CharArray.full b_pre (m_pre + 1 ) (app (b_l) ((cons (0) (nil)))) )
+.
+
+Definition rotation_occurs_at_shift_return_wit_1 := 
+forall (m_pre: Z) (n_pre: Z) (shift_pre: Z) (b_pre: Z) (a_pre: Z) (b_l: (@list Z)) (a_l: (@list Z)) (pos: Z) (found: Z) ,
+  “ (pos > (n_pre - m_pre )) ” 
+  &&  “ (rotation_shift_search shift_pre pos found a_l b_l ) ” 
+  &&  “ (0 <= found) ” 
+  &&  “ (found <= 1) ” 
+  &&  “ (0 <= pos) ” 
+  &&  “ (pos <= ((n_pre - m_pre ) + 1 )) ” 
+  &&  “ (0 <= shift_pre) ” 
+  &&  “ (shift_pre < m_pre) ” 
+  &&  “ (0 < m_pre) ” 
+  &&  “ (m_pre <= n_pre) ” 
+  &&  “ (m_pre < (INT_MAX ÷ 2 )) ” 
+  &&  “ (0 <= n_pre) ” 
+  &&  “ (n_pre < INT_MAX) ” 
+  &&  “ ((Zlength (a_l)) = n_pre) ” 
+  &&  “ ((Zlength (b_l)) = m_pre) ” 
+  &&  “ (ascii_range a_l ) ” 
+  &&  “ (ascii_range b_l ) ” 
+  &&  “ forall (k_3: Z) , (((0 <= k_3) /\ (k_3 < n_pre)) -> ((Znth (k_3) (a_l) (0)) <> 0)) ” 
+  &&  “ forall (k_4: Z) , (((0 <= k_4) /\ (k_4 < m_pre)) -> ((Znth (k_4) (b_l) (0)) <> 0)) ”
+  &&  (CharArray.full a_pre (n_pre + 1 ) (app (a_l) ((cons (0) (nil)))) )
+  **  (CharArray.full b_pre (m_pre + 1 ) (app (b_l) ((cons (0) (nil)))) )
+|--
+  (“ forall (k: Z) , (((0 <= k) /\ (k < n_pre)) -> ((Znth (k) (a_l) (0)) <> 0)) ” 
+  &&  “ forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < m_pre)) -> ((Znth (k_2) (b_l) (0)) <> 0)) ” 
+  &&  “ (found = 1) ” 
+  &&  “ (rotation_shift_has_match shift_pre a_l b_l ) ”
+  &&  (CharArray.full a_pre (n_pre + 1 ) (app (a_l) ((cons (0) (nil)))) )
+  **  (CharArray.full b_pre (m_pre + 1 ) (app (b_l) ((cons (0) (nil)))) ))
+  ||
+  (“ forall (k: Z) , (((0 <= k) /\ (k < n_pre)) -> ((Znth (k) (a_l) (0)) <> 0)) ” 
+  &&  “ forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < m_pre)) -> ((Znth (k_2) (b_l) (0)) <> 0)) ” 
+  &&  “ (found = 0) ” 
+  &&  “ ~((rotation_shift_has_match shift_pre a_l b_l )) ”
+  &&  (CharArray.full a_pre (n_pre + 1 ) (app (a_l) ((cons (0) (nil)))) )
+  **  (CharArray.full b_pre (m_pre + 1 ) (app (b_l) ((cons (0) (nil)))) ))
+.
+
+Definition rotation_occurs_at_shift_partial_solve_wit_1_pure := 
+forall (m_pre: Z) (n_pre: Z) (shift_pre: Z) (b_pre: Z) (a_pre: Z) (b_l: (@list Z)) (a_l: (@list Z)) (pos: Z) (found: Z) ,
+  “ (pos <= (n_pre - m_pre )) ” 
+  &&  “ (rotation_shift_search shift_pre pos found a_l b_l ) ” 
+  &&  “ (0 <= found) ” 
+  &&  “ (found <= 1) ” 
+  &&  “ (0 <= pos) ” 
+  &&  “ (pos <= ((n_pre - m_pre ) + 1 )) ” 
+  &&  “ (0 <= shift_pre) ” 
+  &&  “ (shift_pre < m_pre) ” 
+  &&  “ (0 < m_pre) ” 
+  &&  “ (m_pre <= n_pre) ” 
+  &&  “ (m_pre < (INT_MAX ÷ 2 )) ” 
+  &&  “ (0 <= n_pre) ” 
+  &&  “ (n_pre < INT_MAX) ” 
+  &&  “ ((Zlength (a_l)) = n_pre) ” 
+  &&  “ ((Zlength (b_l)) = m_pre) ” 
+  &&  “ (ascii_range a_l ) ” 
+  &&  “ (ascii_range b_l ) ” 
+  &&  “ forall (k_3: Z) , (((0 <= k_3) /\ (k_3 < n_pre)) -> ((Znth (k_3) (a_l) (0)) <> 0)) ” 
+  &&  “ forall (k_4: Z) , (((0 <= k_4) /\ (k_4 < m_pre)) -> ((Znth (k_4) (b_l) (0)) <> 0)) ”
+  &&  ((( &( "ok" ) )) # Int  |->_)
+  **  ((( &( "found" ) )) # Int  |-> found)
+  **  ((( &( "pos" ) )) # Int  |-> pos)
+  **  ((( &( "shift" ) )) # Int  |-> shift_pre)
+  **  ((( &( "n" ) )) # Int  |-> n_pre)
+  **  ((( &( "m" ) )) # Int  |-> m_pre)
+  **  ((( &( "a" ) )) # Ptr  |-> a_pre)
+  **  ((( &( "b" ) )) # Ptr  |-> b_pre)
+  **  (CharArray.full a_pre (n_pre + 1 ) (app (a_l) ((cons (0) (nil)))) )
+  **  (CharArray.full b_pre (m_pre + 1 ) (app (b_l) ((cons (0) (nil)))) )
+|--
+  “ (0 <= n_pre) ” 
+  &&  “ (n_pre < INT_MAX) ” 
+  &&  “ (0 < m_pre) ” 
+  &&  “ (m_pre < (INT_MAX ÷ 2 )) ” 
+  &&  “ ((Zlength (a_l)) = n_pre) ” 
+  &&  “ ((Zlength (b_l)) = m_pre) ” 
+  &&  “ (ascii_range a_l ) ” 
+  &&  “ (ascii_range b_l ) ” 
+  &&  “ forall (k: Z) , (((0 <= k) /\ (k < n_pre)) -> ((Znth (k) (a_l) (0)) <> 0)) ” 
+  &&  “ forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < m_pre)) -> ((Znth (k_2) (b_l) (0)) <> 0)) ” 
+  &&  “ (0 <= pos) ” 
+  &&  “ ((pos + m_pre ) <= n_pre) ” 
+  &&  “ (0 <= shift_pre) ” 
+  &&  “ (shift_pre < m_pre) ”
+.
+
+Definition rotation_occurs_at_shift_partial_solve_wit_1_aux := 
+forall (m_pre: Z) (n_pre: Z) (shift_pre: Z) (b_pre: Z) (a_pre: Z) (b_l: (@list Z)) (a_l: (@list Z)) (pos: Z) (found: Z) ,
+  “ (pos <= (n_pre - m_pre )) ” 
+  &&  “ (rotation_shift_search shift_pre pos found a_l b_l ) ” 
+  &&  “ (0 <= found) ” 
+  &&  “ (found <= 1) ” 
+  &&  “ (0 <= pos) ” 
+  &&  “ (pos <= ((n_pre - m_pre ) + 1 )) ” 
+  &&  “ (0 <= shift_pre) ” 
+  &&  “ (shift_pre < m_pre) ” 
+  &&  “ (0 < m_pre) ” 
+  &&  “ (m_pre <= n_pre) ” 
+  &&  “ (m_pre < (INT_MAX ÷ 2 )) ” 
+  &&  “ (0 <= n_pre) ” 
+  &&  “ (n_pre < INT_MAX) ” 
+  &&  “ ((Zlength (a_l)) = n_pre) ” 
+  &&  “ ((Zlength (b_l)) = m_pre) ” 
+  &&  “ (ascii_range a_l ) ” 
+  &&  “ (ascii_range b_l ) ” 
+  &&  “ forall (k_3: Z) , (((0 <= k_3) /\ (k_3 < n_pre)) -> ((Znth (k_3) (a_l) (0)) <> 0)) ” 
+  &&  “ forall (k_4: Z) , (((0 <= k_4) /\ (k_4 < m_pre)) -> ((Znth (k_4) (b_l) (0)) <> 0)) ”
+  &&  (CharArray.full a_pre (n_pre + 1 ) (app (a_l) ((cons (0) (nil)))) )
+  **  (CharArray.full b_pre (m_pre + 1 ) (app (b_l) ((cons (0) (nil)))) )
+|--
+  “ (0 <= n_pre) ” 
+  &&  “ (n_pre < INT_MAX) ” 
+  &&  “ (0 < m_pre) ” 
+  &&  “ (m_pre < (INT_MAX ÷ 2 )) ” 
+  &&  “ ((Zlength (a_l)) = n_pre) ” 
+  &&  “ ((Zlength (b_l)) = m_pre) ” 
+  &&  “ (ascii_range a_l ) ” 
+  &&  “ (ascii_range b_l ) ” 
+  &&  “ forall (k: Z) , (((0 <= k) /\ (k < n_pre)) -> ((Znth (k) (a_l) (0)) <> 0)) ” 
+  &&  “ forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < m_pre)) -> ((Znth (k_2) (b_l) (0)) <> 0)) ” 
+  &&  “ (0 <= pos) ” 
+  &&  “ ((pos + m_pre ) <= n_pre) ” 
+  &&  “ (0 <= shift_pre) ” 
+  &&  “ (shift_pre < m_pre) ” 
+  &&  “ (pos <= (n_pre - m_pre )) ” 
+  &&  “ (rotation_shift_search shift_pre pos found a_l b_l ) ” 
+  &&  “ (0 <= found) ” 
+  &&  “ (found <= 1) ” 
+  &&  “ (0 <= pos) ” 
+  &&  “ (pos <= ((n_pre - m_pre ) + 1 )) ” 
+  &&  “ (0 <= shift_pre) ” 
+  &&  “ (shift_pre < m_pre) ” 
+  &&  “ (0 < m_pre) ” 
+  &&  “ (m_pre <= n_pre) ” 
+  &&  “ (m_pre < (INT_MAX ÷ 2 )) ” 
+  &&  “ (0 <= n_pre) ” 
+  &&  “ (n_pre < INT_MAX) ” 
+  &&  “ ((Zlength (a_l)) = n_pre) ” 
+  &&  “ ((Zlength (b_l)) = m_pre) ” 
+  &&  “ (ascii_range a_l ) ” 
+  &&  “ (ascii_range b_l ) ” 
+  &&  “ forall (k_3: Z) , (((0 <= k_3) /\ (k_3 < n_pre)) -> ((Znth (k_3) (a_l) (0)) <> 0)) ” 
+  &&  “ forall (k_4: Z) , (((0 <= k_4) /\ (k_4 < m_pre)) -> ((Znth (k_4) (b_l) (0)) <> 0)) ”
+  &&  (CharArray.full a_pre (n_pre + 1 ) (app (a_l) ((cons (0) (nil)))) )
+  **  (CharArray.full b_pre (m_pre + 1 ) (app (b_l) ((cons (0) (nil)))) )
+.
+
+Definition rotation_occurs_at_shift_partial_solve_wit_1 := rotation_occurs_at_shift_partial_solve_wit_1_pure -> rotation_occurs_at_shift_partial_solve_wit_1_aux.
+
+(*----- Function p154_cycpattern_check -----*)
+
+Definition p154_cycpattern_check_safety_wit_1 := 
+forall (b_pre: Z) (a_pre: Z) (m: Z) (b_l: (@list Z)) (n: Z) (a_l: (@list Z)) (retval: Z) (retval_2: Z) ,
+  “ (retval_2 = m) ” 
+  &&  “ forall (k: Z) , (((0 <= k) /\ (k < m)) -> ((Znth (k) (b_l) (0)) <> 0)) ” 
+  &&  “ (0 <= (n + 1 )) ” 
+  &&  “ (retval = n) ” 
+  &&  “ forall (k: Z) , (((0 <= k) /\ (k < n)) -> ((Znth (k) (a_l) (0)) <> 0)) ” 
+  &&  “ (0 <= (m + 1 )) ” 
+  &&  “ (0 <= n) ” 
+  &&  “ (n < INT_MAX) ” 
+  &&  “ (0 <= m) ” 
+  &&  “ (m < (INT_MAX ÷ 2 )) ” 
+  &&  “ ((Zlength (a_l)) = n) ” 
+  &&  “ ((Zlength (b_l)) = m) ” 
+  &&  “ (problem_154_pre a_l b_l ) ” 
+  &&  “ (ascii_range a_l ) ” 
+  &&  “ (ascii_range b_l ) ” 
+  &&  “ forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < n)) -> ((Znth (k_2) (a_l) (0)) <> 0)) ” 
+  &&  “ forall (k_3: Z) , (((0 <= k_3) /\ (k_3 < m)) -> ((Znth (k_3) (b_l) (0)) <> 0)) ”
+  &&  (CharArray.full b_pre (m + 1 ) (app (b_l) ((cons (0) (nil)))) )
+  **  ((( &( "m0" ) )) # Int  |-> retval_2)
+  **  (CharArray.full a_pre (n + 1 ) (app (a_l) ((cons (0) (nil)))) )
+  **  ((( &( "n0" ) )) # Int  |-> retval)
+  **  ((( &( "b" ) )) # Ptr  |-> b_pre)
+  **  ((( &( "a" ) )) # Ptr  |-> a_pre)
+|--
+  “ (0 <= INT_MAX) ” 
+  &&  “ ((INT_MIN) <= 0) ”
+.
+
+Definition p154_cycpattern_check_safety_wit_2 := 
+forall (b_pre: Z) (a_pre: Z) (m: Z) (b_l: (@list Z)) (n: Z) (a_l: (@list Z)) (retval: Z) (retval_2: Z) ,
+  “ (retval_2 = 0) ” 
+  &&  “ (retval_2 = m) ” 
+  &&  “ forall (k: Z) , (((0 <= k) /\ (k < m)) -> ((Znth (k) (b_l) (0)) <> 0)) ” 
+  &&  “ (0 <= (n + 1 )) ” 
+  &&  “ (retval = n) ” 
+  &&  “ forall (k: Z) , (((0 <= k) /\ (k < n)) -> ((Znth (k) (a_l) (0)) <> 0)) ” 
+  &&  “ (0 <= (m + 1 )) ” 
+  &&  “ (0 <= n) ” 
+  &&  “ (n < INT_MAX) ” 
+  &&  “ (0 <= m) ” 
+  &&  “ (m < (INT_MAX ÷ 2 )) ” 
+  &&  “ ((Zlength (a_l)) = n) ” 
+  &&  “ ((Zlength (b_l)) = m) ” 
+  &&  “ (problem_154_pre a_l b_l ) ” 
+  &&  “ (ascii_range a_l ) ” 
+  &&  “ (ascii_range b_l ) ” 
+  &&  “ forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < n)) -> ((Znth (k_2) (a_l) (0)) <> 0)) ” 
+  &&  “ forall (k_3: Z) , (((0 <= k_3) /\ (k_3 < m)) -> ((Znth (k_3) (b_l) (0)) <> 0)) ”
+  &&  (CharArray.full b_pre (m + 1 ) (app (b_l) ((cons (0) (nil)))) )
+  **  ((( &( "m0" ) )) # Int  |-> retval_2)
+  **  (CharArray.full a_pre (n + 1 ) (app (a_l) ((cons (0) (nil)))) )
+  **  ((( &( "n0" ) )) # Int  |-> retval)
+  **  ((( &( "b" ) )) # Ptr  |-> b_pre)
+  **  ((( &( "a" ) )) # Ptr  |-> a_pre)
+|--
+  “ (1 <= INT_MAX) ” 
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition p154_cycpattern_check_safety_wit_3 := 
+forall (b_pre: Z) (a_pre: Z) (m: Z) (b_l: (@list Z)) (n: Z) (a_l: (@list Z)) (retval: Z) (retval_2: Z) ,
+  “ (retval_2 > retval) ” 
+  &&  “ (retval_2 <> 0) ” 
+  &&  “ (retval_2 = m) ” 
+  &&  “ forall (k: Z) , (((0 <= k) /\ (k < m)) -> ((Znth (k) (b_l) (0)) <> 0)) ” 
+  &&  “ (0 <= (n + 1 )) ” 
+  &&  “ (retval = n) ” 
+  &&  “ forall (k: Z) , (((0 <= k) /\ (k < n)) -> ((Znth (k) (a_l) (0)) <> 0)) ” 
+  &&  “ (0 <= (m + 1 )) ” 
+  &&  “ (0 <= n) ” 
+  &&  “ (n < INT_MAX) ” 
+  &&  “ (0 <= m) ” 
+  &&  “ (m < (INT_MAX ÷ 2 )) ” 
+  &&  “ ((Zlength (a_l)) = n) ” 
+  &&  “ ((Zlength (b_l)) = m) ” 
+  &&  “ (problem_154_pre a_l b_l ) ” 
+  &&  “ (ascii_range a_l ) ” 
+  &&  “ (ascii_range b_l ) ” 
+  &&  “ forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < n)) -> ((Znth (k_2) (a_l) (0)) <> 0)) ” 
+  &&  “ forall (k_3: Z) , (((0 <= k_3) /\ (k_3 < m)) -> ((Znth (k_3) (b_l) (0)) <> 0)) ”
+  &&  (CharArray.full b_pre (m + 1 ) (app (b_l) ((cons (0) (nil)))) )
+  **  ((( &( "m0" ) )) # Int  |-> retval_2)
+  **  (CharArray.full a_pre (n + 1 ) (app (a_l) ((cons (0) (nil)))) )
+  **  ((( &( "n0" ) )) # Int  |-> retval)
+  **  ((( &( "b" ) )) # Ptr  |-> b_pre)
+  **  ((( &( "a" ) )) # Ptr  |-> a_pre)
+|--
+  “ (0 <= INT_MAX) ” 
+  &&  “ ((INT_MIN) <= 0) ”
+.
+
+Definition p154_cycpattern_check_safety_wit_4 := 
+forall (b_pre: Z) (a_pre: Z) (m: Z) (b_l: (@list Z)) (n: Z) (a_l: (@list Z)) (retval: Z) (retval_2: Z) ,
+  “ (retval_2 <= retval) ” 
+  &&  “ (retval_2 <> 0) ” 
+  &&  “ (retval_2 = m) ” 
+  &&  “ forall (k: Z) , (((0 <= k) /\ (k < m)) -> ((Znth (k) (b_l) (0)) <> 0)) ” 
+  &&  “ (0 <= (n + 1 )) ” 
+  &&  “ (retval = n) ” 
+  &&  “ forall (k: Z) , (((0 <= k) /\ (k < n)) -> ((Znth (k) (a_l) (0)) <> 0)) ” 
+  &&  “ (0 <= (m + 1 )) ” 
+  &&  “ (0 <= n) ” 
+  &&  “ (n < INT_MAX) ” 
+  &&  “ (0 <= m) ” 
+  &&  “ (m < (INT_MAX ÷ 2 )) ” 
+  &&  “ ((Zlength (a_l)) = n) ” 
+  &&  “ ((Zlength (b_l)) = m) ” 
+  &&  “ (problem_154_pre a_l b_l ) ” 
+  &&  “ (ascii_range a_l ) ” 
+  &&  “ (ascii_range b_l ) ” 
+  &&  “ forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < n)) -> ((Znth (k_2) (a_l) (0)) <> 0)) ” 
+  &&  “ forall (k_3: Z) , (((0 <= k_3) /\ (k_3 < m)) -> ((Znth (k_3) (b_l) (0)) <> 0)) ”
+  &&  ((( &( "found" ) )) # Int  |->_)
+  **  (CharArray.full b_pre (m + 1 ) (app (b_l) ((cons (0) (nil)))) )
+  **  ((( &( "m0" ) )) # Int  |-> retval_2)
+  **  (CharArray.full a_pre (n + 1 ) (app (a_l) ((cons (0) (nil)))) )
+  **  ((( &( "n0" ) )) # Int  |-> retval)
+  **  ((( &( "b" ) )) # Ptr  |-> b_pre)
+  **  ((( &( "a" ) )) # Ptr  |-> a_pre)
+|--
+  “ (0 <= INT_MAX) ” 
+  &&  “ ((INT_MIN) <= 0) ”
+.
+
+Definition p154_cycpattern_check_safety_wit_5 := 
+forall (b_pre: Z) (a_pre: Z) (m: Z) (b_l: (@list Z)) (n: Z) (a_l: (@list Z)) (retval: Z) (retval_2: Z) ,
+  “ (retval_2 <= retval) ” 
+  &&  “ (retval_2 <> 0) ” 
+  &&  “ (retval_2 = m) ” 
+  &&  “ forall (k: Z) , (((0 <= k) /\ (k < m)) -> ((Znth (k) (b_l) (0)) <> 0)) ” 
+  &&  “ (0 <= (n + 1 )) ” 
+  &&  “ (retval = n) ” 
+  &&  “ forall (k: Z) , (((0 <= k) /\ (k < n)) -> ((Znth (k) (a_l) (0)) <> 0)) ” 
+  &&  “ (0 <= (m + 1 )) ” 
+  &&  “ (0 <= n) ” 
+  &&  “ (n < INT_MAX) ” 
+  &&  “ (0 <= m) ” 
+  &&  “ (m < (INT_MAX ÷ 2 )) ” 
+  &&  “ ((Zlength (a_l)) = n) ” 
+  &&  “ ((Zlength (b_l)) = m) ” 
+  &&  “ (problem_154_pre a_l b_l ) ” 
+  &&  “ (ascii_range a_l ) ” 
+  &&  “ (ascii_range b_l ) ” 
+  &&  “ forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < n)) -> ((Znth (k_2) (a_l) (0)) <> 0)) ” 
+  &&  “ forall (k_3: Z) , (((0 <= k_3) /\ (k_3 < m)) -> ((Znth (k_3) (b_l) (0)) <> 0)) ”
+  &&  ((( &( "shift" ) )) # Int  |->_)
+  **  ((( &( "found" ) )) # Int  |-> 0)
+  **  (CharArray.full b_pre (m + 1 ) (app (b_l) ((cons (0) (nil)))) )
+  **  ((( &( "m0" ) )) # Int  |-> retval_2)
+  **  (CharArray.full a_pre (n + 1 ) (app (a_l) ((cons (0) (nil)))) )
+  **  ((( &( "n0" ) )) # Int  |-> retval)
+  **  ((( &( "b" ) )) # Ptr  |-> b_pre)
+  **  ((( &( "a" ) )) # Ptr  |-> a_pre)
+|--
+  “ (0 <= INT_MAX) ” 
+  &&  “ ((INT_MIN) <= 0) ”
+.
+
+Definition p154_cycpattern_check_safety_wit_6 := 
+forall (b_pre: Z) (a_pre: Z) (m: Z) (b_l: (@list Z)) (n: Z) (a_l: (@list Z)) (shift: Z) (found: Z) (retval: Z) ,
+  “ forall (k: Z) , (((0 <= k) /\ (k < n)) -> ((Znth (k) (a_l) (0)) <> 0)) ” 
+  &&  “ forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < m)) -> ((Znth (k_2) (b_l) (0)) <> 0)) ” 
+  &&  “ (retval = 0) ” 
+  &&  “ ~((rotation_shift_has_match shift a_l b_l )) ” 
+  &&  “ (shift < m) ” 
+  &&  “ (rotation_any_search shift found a_l b_l ) ” 
+  &&  “ (0 <= found) ” 
+  &&  “ (found <= 1) ” 
+  &&  “ (0 <= shift) ” 
+  &&  “ (shift <= m) ” 
+  &&  “ (0 < m) ” 
+  &&  “ (m <= n) ” 
+  &&  “ (m < (INT_MAX ÷ 2 )) ” 
+  &&  “ (0 <= n) ” 
+  &&  “ (n < INT_MAX) ” 
+  &&  “ ((Zlength (a_l)) = n) ” 
+  &&  “ ((Zlength (b_l)) = m) ” 
+  &&  “ (problem_154_pre a_l b_l ) ” 
+  &&  “ (ascii_range a_l ) ” 
+  &&  “ (ascii_range b_l ) ” 
+  &&  “ forall (k_3: Z) , (((0 <= k_3) /\ (k_3 < n)) -> ((Znth (k_3) (a_l) (0)) <> 0)) ” 
+  &&  “ forall (k_4: Z) , (((0 <= k_4) /\ (k_4 < m)) -> ((Znth (k_4) (b_l) (0)) <> 0)) ”
+  &&  (CharArray.full a_pre (n + 1 ) (app (a_l) ((cons (0) (nil)))) )
+  **  (CharArray.full b_pre (m + 1 ) (app (b_l) ((cons (0) (nil)))) )
+  **  ((( &( "ok" ) )) # Int  |-> retval)
+  **  ((( &( "found" ) )) # Int  |-> found)
+  **  ((( &( "shift" ) )) # Int  |-> shift)
+  **  ((( &( "m0" ) )) # Int  |-> m)
+  **  ((( &( "n0" ) )) # Int  |-> n)
+  **  ((( &( "a" ) )) # Ptr  |-> a_pre)
+  **  ((( &( "b" ) )) # Ptr  |-> b_pre)
+|--
+  “ (1 <= INT_MAX) ” 
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition p154_cycpattern_check_safety_wit_7 := 
+forall (b_pre: Z) (a_pre: Z) (m: Z) (b_l: (@list Z)) (n: Z) (a_l: (@list Z)) (shift: Z) (found: Z) (retval: Z) ,
+  “ forall (k: Z) , (((0 <= k) /\ (k < n)) -> ((Znth (k) (a_l) (0)) <> 0)) ” 
+  &&  “ forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < m)) -> ((Znth (k_2) (b_l) (0)) <> 0)) ” 
+  &&  “ (retval = 1) ” 
+  &&  “ (rotation_shift_has_match shift a_l b_l ) ” 
+  &&  “ (shift < m) ” 
+  &&  “ (rotation_any_search shift found a_l b_l ) ” 
+  &&  “ (0 <= found) ” 
+  &&  “ (found <= 1) ” 
+  &&  “ (0 <= shift) ” 
+  &&  “ (shift <= m) ” 
+  &&  “ (0 < m) ” 
+  &&  “ (m <= n) ” 
+  &&  “ (m < (INT_MAX ÷ 2 )) ” 
+  &&  “ (0 <= n) ” 
+  &&  “ (n < INT_MAX) ” 
+  &&  “ ((Zlength (a_l)) = n) ” 
+  &&  “ ((Zlength (b_l)) = m) ” 
+  &&  “ (problem_154_pre a_l b_l ) ” 
+  &&  “ (ascii_range a_l ) ” 
+  &&  “ (ascii_range b_l ) ” 
+  &&  “ forall (k_3: Z) , (((0 <= k_3) /\ (k_3 < n)) -> ((Znth (k_3) (a_l) (0)) <> 0)) ” 
+  &&  “ forall (k_4: Z) , (((0 <= k_4) /\ (k_4 < m)) -> ((Znth (k_4) (b_l) (0)) <> 0)) ”
+  &&  (CharArray.full a_pre (n + 1 ) (app (a_l) ((cons (0) (nil)))) )
+  **  (CharArray.full b_pre (m + 1 ) (app (b_l) ((cons (0) (nil)))) )
+  **  ((( &( "ok" ) )) # Int  |-> retval)
+  **  ((( &( "found" ) )) # Int  |-> found)
+  **  ((( &( "shift" ) )) # Int  |-> shift)
+  **  ((( &( "m0" ) )) # Int  |-> m)
+  **  ((( &( "n0" ) )) # Int  |-> n)
+  **  ((( &( "a" ) )) # Ptr  |-> a_pre)
+  **  ((( &( "b" ) )) # Ptr  |-> b_pre)
+|--
+  “ (1 <= INT_MAX) ” 
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition p154_cycpattern_check_safety_wit_8 := 
+forall (b_pre: Z) (a_pre: Z) (m: Z) (b_l: (@list Z)) (n: Z) (a_l: (@list Z)) (shift: Z) (found: Z) (retval: Z) ,
+  “ (retval = 1) ” 
+  &&  “ forall (k: Z) , (((0 <= k) /\ (k < n)) -> ((Znth (k) (a_l) (0)) <> 0)) ” 
+  &&  “ forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < m)) -> ((Znth (k_2) (b_l) (0)) <> 0)) ” 
+  &&  “ (retval = 0) ” 
+  &&  “ ~((rotation_shift_has_match shift a_l b_l )) ” 
+  &&  “ (shift < m) ” 
+  &&  “ (rotation_any_search shift found a_l b_l ) ” 
+  &&  “ (0 <= found) ” 
+  &&  “ (found <= 1) ” 
+  &&  “ (0 <= shift) ” 
+  &&  “ (shift <= m) ” 
+  &&  “ (0 < m) ” 
+  &&  “ (m <= n) ” 
+  &&  “ (m < (INT_MAX ÷ 2 )) ” 
+  &&  “ (0 <= n) ” 
+  &&  “ (n < INT_MAX) ” 
+  &&  “ ((Zlength (a_l)) = n) ” 
+  &&  “ ((Zlength (b_l)) = m) ” 
+  &&  “ (problem_154_pre a_l b_l ) ” 
+  &&  “ (ascii_range a_l ) ” 
+  &&  “ (ascii_range b_l ) ” 
+  &&  “ forall (k_3: Z) , (((0 <= k_3) /\ (k_3 < n)) -> ((Znth (k_3) (a_l) (0)) <> 0)) ” 
+  &&  “ forall (k_4: Z) , (((0 <= k_4) /\ (k_4 < m)) -> ((Znth (k_4) (b_l) (0)) <> 0)) ”
+  &&  (CharArray.full a_pre (n + 1 ) (app (a_l) ((cons (0) (nil)))) )
+  **  (CharArray.full b_pre (m + 1 ) (app (b_l) ((cons (0) (nil)))) )
+  **  ((( &( "ok" ) )) # Int  |-> retval)
+  **  ((( &( "found" ) )) # Int  |-> found)
+  **  ((( &( "shift" ) )) # Int  |-> shift)
+  **  ((( &( "m0" ) )) # Int  |-> m)
+  **  ((( &( "n0" ) )) # Int  |-> n)
+  **  ((( &( "a" ) )) # Ptr  |-> a_pre)
+  **  ((( &( "b" ) )) # Ptr  |-> b_pre)
+|--
+  “ False ”
+.
+
+Definition p154_cycpattern_check_safety_wit_9 := 
+forall (b_pre: Z) (a_pre: Z) (m: Z) (b_l: (@list Z)) (n: Z) (a_l: (@list Z)) (shift: Z) (found: Z) (retval: Z) ,
+  “ (retval <> 1) ” 
+  &&  “ forall (k: Z) , (((0 <= k) /\ (k < n)) -> ((Znth (k) (a_l) (0)) <> 0)) ” 
+  &&  “ forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < m)) -> ((Znth (k_2) (b_l) (0)) <> 0)) ” 
+  &&  “ (retval = 1) ” 
+  &&  “ (rotation_shift_has_match shift a_l b_l ) ” 
+  &&  “ (shift < m) ” 
+  &&  “ (rotation_any_search shift found a_l b_l ) ” 
+  &&  “ (0 <= found) ” 
+  &&  “ (found <= 1) ” 
+  &&  “ (0 <= shift) ” 
+  &&  “ (shift <= m) ” 
+  &&  “ (0 < m) ” 
+  &&  “ (m <= n) ” 
+  &&  “ (m < (INT_MAX ÷ 2 )) ” 
+  &&  “ (0 <= n) ” 
+  &&  “ (n < INT_MAX) ” 
+  &&  “ ((Zlength (a_l)) = n) ” 
+  &&  “ ((Zlength (b_l)) = m) ” 
+  &&  “ (problem_154_pre a_l b_l ) ” 
+  &&  “ (ascii_range a_l ) ” 
+  &&  “ (ascii_range b_l ) ” 
+  &&  “ forall (k_3: Z) , (((0 <= k_3) /\ (k_3 < n)) -> ((Znth (k_3) (a_l) (0)) <> 0)) ” 
+  &&  “ forall (k_4: Z) , (((0 <= k_4) /\ (k_4 < m)) -> ((Znth (k_4) (b_l) (0)) <> 0)) ”
+  &&  (CharArray.full a_pre (n + 1 ) (app (a_l) ((cons (0) (nil)))) )
+  **  (CharArray.full b_pre (m + 1 ) (app (b_l) ((cons (0) (nil)))) )
+  **  ((( &( "ok" ) )) # Int  |-> retval)
+  **  ((( &( "found" ) )) # Int  |-> found)
+  **  ((( &( "shift" ) )) # Int  |-> shift)
+  **  ((( &( "m0" ) )) # Int  |-> m)
+  **  ((( &( "n0" ) )) # Int  |-> n)
+  **  ((( &( "a" ) )) # Ptr  |-> a_pre)
+  **  ((( &( "b" ) )) # Ptr  |-> b_pre)
+|--
+  “ False ”
+.
+
+Definition p154_cycpattern_check_safety_wit_10 := 
+forall (b_pre: Z) (a_pre: Z) (m: Z) (b_l: (@list Z)) (n: Z) (a_l: (@list Z)) (shift: Z) (found: Z) (retval: Z) ,
+  “ (retval = 1) ” 
+  &&  “ forall (k: Z) , (((0 <= k) /\ (k < n)) -> ((Znth (k) (a_l) (0)) <> 0)) ” 
+  &&  “ forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < m)) -> ((Znth (k_2) (b_l) (0)) <> 0)) ” 
+  &&  “ (retval = 1) ” 
+  &&  “ (rotation_shift_has_match shift a_l b_l ) ” 
+  &&  “ (shift < m) ” 
+  &&  “ (rotation_any_search shift found a_l b_l ) ” 
+  &&  “ (0 <= found) ” 
+  &&  “ (found <= 1) ” 
+  &&  “ (0 <= shift) ” 
+  &&  “ (shift <= m) ” 
+  &&  “ (0 < m) ” 
+  &&  “ (m <= n) ” 
+  &&  “ (m < (INT_MAX ÷ 2 )) ” 
+  &&  “ (0 <= n) ” 
+  &&  “ (n < INT_MAX) ” 
+  &&  “ ((Zlength (a_l)) = n) ” 
+  &&  “ ((Zlength (b_l)) = m) ” 
+  &&  “ (problem_154_pre a_l b_l ) ” 
+  &&  “ (ascii_range a_l ) ” 
+  &&  “ (ascii_range b_l ) ” 
+  &&  “ forall (k_3: Z) , (((0 <= k_3) /\ (k_3 < n)) -> ((Znth (k_3) (a_l) (0)) <> 0)) ” 
+  &&  “ forall (k_4: Z) , (((0 <= k_4) /\ (k_4 < m)) -> ((Znth (k_4) (b_l) (0)) <> 0)) ”
+  &&  (CharArray.full a_pre (n + 1 ) (app (a_l) ((cons (0) (nil)))) )
+  **  (CharArray.full b_pre (m + 1 ) (app (b_l) ((cons (0) (nil)))) )
+  **  ((( &( "ok" ) )) # Int  |-> retval)
+  **  ((( &( "found" ) )) # Int  |-> found)
+  **  ((( &( "shift" ) )) # Int  |-> shift)
+  **  ((( &( "m0" ) )) # Int  |-> m)
+  **  ((( &( "n0" ) )) # Int  |-> n)
+  **  ((( &( "a" ) )) # Ptr  |-> a_pre)
+  **  ((( &( "b" ) )) # Ptr  |-> b_pre)
+|--
+  “ (1 <= INT_MAX) ” 
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition p154_cycpattern_check_safety_wit_11 := 
+forall (b_pre: Z) (a_pre: Z) (m: Z) (b_l: (@list Z)) (n: Z) (a_l: (@list Z)) (shift: Z) (found: Z) (retval: Z) ,
+  “ (retval <> 1) ” 
+  &&  “ forall (k: Z) , (((0 <= k) /\ (k < n)) -> ((Znth (k) (a_l) (0)) <> 0)) ” 
+  &&  “ forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < m)) -> ((Znth (k_2) (b_l) (0)) <> 0)) ” 
+  &&  “ (retval = 0) ” 
+  &&  “ ~((rotation_shift_has_match shift a_l b_l )) ” 
+  &&  “ (shift < m) ” 
+  &&  “ (rotation_any_search shift found a_l b_l ) ” 
+  &&  “ (0 <= found) ” 
+  &&  “ (found <= 1) ” 
+  &&  “ (0 <= shift) ” 
+  &&  “ (shift <= m) ” 
+  &&  “ (0 < m) ” 
+  &&  “ (m <= n) ” 
+  &&  “ (m < (INT_MAX ÷ 2 )) ” 
+  &&  “ (0 <= n) ” 
+  &&  “ (n < INT_MAX) ” 
+  &&  “ ((Zlength (a_l)) = n) ” 
+  &&  “ ((Zlength (b_l)) = m) ” 
+  &&  “ (problem_154_pre a_l b_l ) ” 
+  &&  “ (ascii_range a_l ) ” 
+  &&  “ (ascii_range b_l ) ” 
+  &&  “ forall (k_3: Z) , (((0 <= k_3) /\ (k_3 < n)) -> ((Znth (k_3) (a_l) (0)) <> 0)) ” 
+  &&  “ forall (k_4: Z) , (((0 <= k_4) /\ (k_4 < m)) -> ((Znth (k_4) (b_l) (0)) <> 0)) ”
+  &&  (CharArray.full a_pre (n + 1 ) (app (a_l) ((cons (0) (nil)))) )
+  **  (CharArray.full b_pre (m + 1 ) (app (b_l) ((cons (0) (nil)))) )
+  **  ((( &( "found" ) )) # Int  |-> found)
+  **  ((( &( "shift" ) )) # Int  |-> shift)
+  **  ((( &( "m0" ) )) # Int  |-> m)
+  **  ((( &( "n0" ) )) # Int  |-> n)
+  **  ((( &( "a" ) )) # Ptr  |-> a_pre)
+  **  ((( &( "b" ) )) # Ptr  |-> b_pre)
+|--
+  “ ((shift + 1 ) <= INT_MAX) ” 
+  &&  “ ((INT_MIN) <= (shift + 1 )) ”
+.
+
+Definition p154_cycpattern_check_safety_wit_12 := 
+forall (b_pre: Z) (a_pre: Z) (m: Z) (b_l: (@list Z)) (n: Z) (a_l: (@list Z)) (shift: Z) (found: Z) (retval: Z) ,
+  “ (retval = 1) ” 
+  &&  “ forall (k: Z) , (((0 <= k) /\ (k < n)) -> ((Znth (k) (a_l) (0)) <> 0)) ” 
+  &&  “ forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < m)) -> ((Znth (k_2) (b_l) (0)) <> 0)) ” 
+  &&  “ (retval = 1) ” 
+  &&  “ (rotation_shift_has_match shift a_l b_l ) ” 
+  &&  “ (shift < m) ” 
+  &&  “ (rotation_any_search shift found a_l b_l ) ” 
+  &&  “ (0 <= found) ” 
+  &&  “ (found <= 1) ” 
+  &&  “ (0 <= shift) ” 
+  &&  “ (shift <= m) ” 
+  &&  “ (0 < m) ” 
+  &&  “ (m <= n) ” 
+  &&  “ (m < (INT_MAX ÷ 2 )) ” 
+  &&  “ (0 <= n) ” 
+  &&  “ (n < INT_MAX) ” 
+  &&  “ ((Zlength (a_l)) = n) ” 
+  &&  “ ((Zlength (b_l)) = m) ” 
+  &&  “ (problem_154_pre a_l b_l ) ” 
+  &&  “ (ascii_range a_l ) ” 
+  &&  “ (ascii_range b_l ) ” 
+  &&  “ forall (k_3: Z) , (((0 <= k_3) /\ (k_3 < n)) -> ((Znth (k_3) (a_l) (0)) <> 0)) ” 
+  &&  “ forall (k_4: Z) , (((0 <= k_4) /\ (k_4 < m)) -> ((Znth (k_4) (b_l) (0)) <> 0)) ”
+  &&  (CharArray.full a_pre (n + 1 ) (app (a_l) ((cons (0) (nil)))) )
+  **  (CharArray.full b_pre (m + 1 ) (app (b_l) ((cons (0) (nil)))) )
+  **  ((( &( "found" ) )) # Int  |-> 1)
+  **  ((( &( "shift" ) )) # Int  |-> shift)
+  **  ((( &( "m0" ) )) # Int  |-> m)
+  **  ((( &( "n0" ) )) # Int  |-> n)
+  **  ((( &( "a" ) )) # Ptr  |-> a_pre)
+  **  ((( &( "b" ) )) # Ptr  |-> b_pre)
+|--
+  “ ((shift + 1 ) <= INT_MAX) ” 
+  &&  “ ((INT_MIN) <= (shift + 1 )) ”
+.
+
+Definition p154_cycpattern_check_entail_wit_1 := 
+forall (b_pre: Z) (a_pre: Z) (m: Z) (b_l: (@list Z)) (n: Z) (a_l: (@list Z)) (retval: Z) (retval_2: Z) ,
+  “ (retval_2 <= retval) ” 
+  &&  “ (retval_2 <> 0) ” 
+  &&  “ (retval_2 = m) ” 
+  &&  “ forall (k_3: Z) , (((0 <= k_3) /\ (k_3 < m)) -> ((Znth (k_3) (b_l) (0)) <> 0)) ” 
+  &&  “ (0 <= (n + 1 )) ” 
+  &&  “ (retval = n) ” 
+  &&  “ forall (k_3: Z) , (((0 <= k_3) /\ (k_3 < n)) -> ((Znth (k_3) (a_l) (0)) <> 0)) ” 
+  &&  “ (0 <= (m + 1 )) ” 
+  &&  “ (0 <= n) ” 
+  &&  “ (n < INT_MAX) ” 
+  &&  “ (0 <= m) ” 
+  &&  “ (m < (INT_MAX ÷ 2 )) ” 
+  &&  “ ((Zlength (a_l)) = n) ” 
+  &&  “ ((Zlength (b_l)) = m) ” 
+  &&  “ (problem_154_pre a_l b_l ) ” 
+  &&  “ (ascii_range a_l ) ” 
+  &&  “ (ascii_range b_l ) ” 
+  &&  “ forall (k_4: Z) , (((0 <= k_4) /\ (k_4 < n)) -> ((Znth (k_4) (a_l) (0)) <> 0)) ” 
+  &&  “ forall (k_5: Z) , (((0 <= k_5) /\ (k_5 < m)) -> ((Znth (k_5) (b_l) (0)) <> 0)) ”
+  &&  (CharArray.full b_pre (m + 1 ) (app (b_l) ((cons (0) (nil)))) )
+  **  ((( &( "m0" ) )) # Int  |-> retval_2)
+  **  (CharArray.full a_pre (n + 1 ) (app (a_l) ((cons (0) (nil)))) )
+  **  ((( &( "n0" ) )) # Int  |-> retval)
+|--
+  “ (rotation_any_search 0 0 a_l b_l ) ” 
+  &&  “ (0 <= 0) ” 
+  &&  “ (0 <= 1) ” 
+  &&  “ (0 <= 0) ” 
+  &&  “ (0 <= m) ” 
+  &&  “ (0 < m) ” 
+  &&  “ (m <= n) ” 
+  &&  “ (m < (INT_MAX ÷ 2 )) ” 
+  &&  “ (0 <= n) ” 
+  &&  “ (n < INT_MAX) ” 
+  &&  “ ((Zlength (a_l)) = n) ” 
+  &&  “ ((Zlength (b_l)) = m) ” 
+  &&  “ (problem_154_pre a_l b_l ) ” 
+  &&  “ (ascii_range a_l ) ” 
+  &&  “ (ascii_range b_l ) ” 
+  &&  “ forall (k: Z) , (((0 <= k) /\ (k < n)) -> ((Znth (k) (a_l) (0)) <> 0)) ” 
+  &&  “ forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < m)) -> ((Znth (k_2) (b_l) (0)) <> 0)) ”
+  &&  ((( &( "m0" ) )) # Int  |-> m)
+  **  ((( &( "n0" ) )) # Int  |-> n)
+  **  (CharArray.full a_pre (n + 1 ) (app (a_l) ((cons (0) (nil)))) )
+  **  (CharArray.full b_pre (m + 1 ) (app (b_l) ((cons (0) (nil)))) )
+.
+
+Definition p154_cycpattern_check_entail_wit_2_1 := 
+forall (b_pre: Z) (a_pre: Z) (m: Z) (b_l: (@list Z)) (n: Z) (a_l: (@list Z)) (shift: Z) (found: Z) (retval: Z) ,
+  “ (retval = 1) ” 
+  &&  “ forall (k_3: Z) , (((0 <= k_3) /\ (k_3 < n)) -> ((Znth (k_3) (a_l) (0)) <> 0)) ” 
+  &&  “ forall (k_4: Z) , (((0 <= k_4) /\ (k_4 < m)) -> ((Znth (k_4) (b_l) (0)) <> 0)) ” 
+  &&  “ (retval = 1) ” 
+  &&  “ (rotation_shift_has_match shift a_l b_l ) ” 
+  &&  “ (shift < m) ” 
+  &&  “ (rotation_any_search shift found a_l b_l ) ” 
+  &&  “ (0 <= found) ” 
+  &&  “ (found <= 1) ” 
+  &&  “ (0 <= shift) ” 
+  &&  “ (shift <= m) ” 
+  &&  “ (0 < m) ” 
+  &&  “ (m <= n) ” 
+  &&  “ (m < (INT_MAX ÷ 2 )) ” 
+  &&  “ (0 <= n) ” 
+  &&  “ (n < INT_MAX) ” 
+  &&  “ ((Zlength (a_l)) = n) ” 
+  &&  “ ((Zlength (b_l)) = m) ” 
+  &&  “ (problem_154_pre a_l b_l ) ” 
+  &&  “ (ascii_range a_l ) ” 
+  &&  “ (ascii_range b_l ) ” 
+  &&  “ forall (k: Z) , (((0 <= k) /\ (k < n)) -> ((Znth (k) (a_l) (0)) <> 0)) ” 
+  &&  “ forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < m)) -> ((Znth (k_2) (b_l) (0)) <> 0)) ”
+  &&  (CharArray.full a_pre (n + 1 ) (app (a_l) ((cons (0) (nil)))) )
+  **  (CharArray.full b_pre (m + 1 ) (app (b_l) ((cons (0) (nil)))) )
+|--
+  “ (rotation_any_search (shift + 1 ) 1 a_l b_l ) ” 
+  &&  “ (0 <= 1) ” 
+  &&  “ (1 <= 1) ” 
+  &&  “ (0 <= (shift + 1 )) ” 
+  &&  “ ((shift + 1 ) <= m) ” 
+  &&  “ (0 < m) ” 
+  &&  “ (m <= n) ” 
+  &&  “ (m < (INT_MAX ÷ 2 )) ” 
+  &&  “ (0 <= n) ” 
+  &&  “ (n < INT_MAX) ” 
+  &&  “ ((Zlength (a_l)) = n) ” 
+  &&  “ ((Zlength (b_l)) = m) ” 
+  &&  “ (problem_154_pre a_l b_l ) ” 
+  &&  “ (ascii_range a_l ) ” 
+  &&  “ (ascii_range b_l ) ” 
+  &&  “ forall (k: Z) , (((0 <= k) /\ (k < n)) -> ((Znth (k) (a_l) (0)) <> 0)) ” 
+  &&  “ forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < m)) -> ((Znth (k_2) (b_l) (0)) <> 0)) ”
+  &&  (CharArray.full a_pre (n + 1 ) (app (a_l) ((cons (0) (nil)))) )
+  **  (CharArray.full b_pre (m + 1 ) (app (b_l) ((cons (0) (nil)))) )
+.
+
+Definition p154_cycpattern_check_entail_wit_2_2 := 
+forall (b_pre: Z) (a_pre: Z) (m: Z) (b_l: (@list Z)) (n: Z) (a_l: (@list Z)) (shift: Z) (found: Z) (retval: Z) ,
+  “ (retval <> 1) ” 
+  &&  “ forall (k_3: Z) , (((0 <= k_3) /\ (k_3 < n)) -> ((Znth (k_3) (a_l) (0)) <> 0)) ” 
+  &&  “ forall (k_4: Z) , (((0 <= k_4) /\ (k_4 < m)) -> ((Znth (k_4) (b_l) (0)) <> 0)) ” 
+  &&  “ (retval = 0) ” 
+  &&  “ ~((rotation_shift_has_match shift a_l b_l )) ” 
+  &&  “ (shift < m) ” 
+  &&  “ (rotation_any_search shift found a_l b_l ) ” 
+  &&  “ (0 <= found) ” 
+  &&  “ (found <= 1) ” 
+  &&  “ (0 <= shift) ” 
+  &&  “ (shift <= m) ” 
+  &&  “ (0 < m) ” 
+  &&  “ (m <= n) ” 
+  &&  “ (m < (INT_MAX ÷ 2 )) ” 
+  &&  “ (0 <= n) ” 
+  &&  “ (n < INT_MAX) ” 
+  &&  “ ((Zlength (a_l)) = n) ” 
+  &&  “ ((Zlength (b_l)) = m) ” 
+  &&  “ (problem_154_pre a_l b_l ) ” 
+  &&  “ (ascii_range a_l ) ” 
+  &&  “ (ascii_range b_l ) ” 
+  &&  “ forall (k: Z) , (((0 <= k) /\ (k < n)) -> ((Znth (k) (a_l) (0)) <> 0)) ” 
+  &&  “ forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < m)) -> ((Znth (k_2) (b_l) (0)) <> 0)) ”
+  &&  (CharArray.full a_pre (n + 1 ) (app (a_l) ((cons (0) (nil)))) )
+  **  (CharArray.full b_pre (m + 1 ) (app (b_l) ((cons (0) (nil)))) )
+|--
+  “ (rotation_any_search (shift + 1 ) found a_l b_l ) ” 
+  &&  “ (0 <= found) ” 
+  &&  “ (found <= 1) ” 
+  &&  “ (0 <= (shift + 1 )) ” 
+  &&  “ ((shift + 1 ) <= m) ” 
+  &&  “ (0 < m) ” 
+  &&  “ (m <= n) ” 
+  &&  “ (m < (INT_MAX ÷ 2 )) ” 
+  &&  “ (0 <= n) ” 
+  &&  “ (n < INT_MAX) ” 
+  &&  “ ((Zlength (a_l)) = n) ” 
+  &&  “ ((Zlength (b_l)) = m) ” 
+  &&  “ (problem_154_pre a_l b_l ) ” 
+  &&  “ (ascii_range a_l ) ” 
+  &&  “ (ascii_range b_l ) ” 
+  &&  “ forall (k: Z) , (((0 <= k) /\ (k < n)) -> ((Znth (k) (a_l) (0)) <> 0)) ” 
+  &&  “ forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < m)) -> ((Znth (k_2) (b_l) (0)) <> 0)) ”
+  &&  (CharArray.full a_pre (n + 1 ) (app (a_l) ((cons (0) (nil)))) )
+  **  (CharArray.full b_pre (m + 1 ) (app (b_l) ((cons (0) (nil)))) )
+.
+
+Definition p154_cycpattern_check_return_wit_1 := 
+forall (b_pre: Z) (a_pre: Z) (m: Z) (b_l: (@list Z)) (n: Z) (a_l: (@list Z)) (shift: Z) (found: Z) ,
+  “ (shift >= m) ” 
+  &&  “ (rotation_any_search shift found a_l b_l ) ” 
+  &&  “ (0 <= found) ” 
+  &&  “ (found <= 1) ” 
+  &&  “ (0 <= shift) ” 
+  &&  “ (shift <= m) ” 
+  &&  “ (0 < m) ” 
+  &&  “ (m <= n) ” 
+  &&  “ (m < (INT_MAX ÷ 2 )) ” 
+  &&  “ (0 <= n) ” 
+  &&  “ (n < INT_MAX) ” 
+  &&  “ ((Zlength (a_l)) = n) ” 
+  &&  “ ((Zlength (b_l)) = m) ” 
+  &&  “ (problem_154_pre a_l b_l ) ” 
+  &&  “ (ascii_range a_l ) ” 
+  &&  “ (ascii_range b_l ) ” 
+  &&  “ forall (k_3: Z) , (((0 <= k_3) /\ (k_3 < n)) -> ((Znth (k_3) (a_l) (0)) <> 0)) ” 
+  &&  “ forall (k_4: Z) , (((0 <= k_4) /\ (k_4 < m)) -> ((Znth (k_4) (b_l) (0)) <> 0)) ”
+  &&  (CharArray.full a_pre (n + 1 ) (app (a_l) ((cons (0) (nil)))) )
+  **  (CharArray.full b_pre (m + 1 ) (app (b_l) ((cons (0) (nil)))) )
+|--
+  “ forall (k: Z) , (((0 <= k) /\ (k < n)) -> ((Znth (k) (a_l) (0)) <> 0)) ” 
+  &&  “ forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < m)) -> ((Znth (k_2) (b_l) (0)) <> 0)) ” 
+  &&  “ (problem_154_spec a_l b_l found ) ”
+  &&  (CharArray.full a_pre (n + 1 ) (app (a_l) ((cons (0) (nil)))) )
+  **  (CharArray.full b_pre (m + 1 ) (app (b_l) ((cons (0) (nil)))) )
+.
+
+Definition p154_cycpattern_check_return_wit_2 := 
+forall (b_pre: Z) (a_pre: Z) (m: Z) (b_l: (@list Z)) (n: Z) (a_l: (@list Z)) (retval: Z) (retval_2: Z) ,
+  “ (retval_2 > retval) ” 
+  &&  “ (retval_2 <> 0) ” 
+  &&  “ (retval_2 = m) ” 
+  &&  “ forall (k_3: Z) , (((0 <= k_3) /\ (k_3 < m)) -> ((Znth (k_3) (b_l) (0)) <> 0)) ” 
+  &&  “ (0 <= (n + 1 )) ” 
+  &&  “ (retval = n) ” 
+  &&  “ forall (k_3: Z) , (((0 <= k_3) /\ (k_3 < n)) -> ((Znth (k_3) (a_l) (0)) <> 0)) ” 
+  &&  “ (0 <= (m + 1 )) ” 
+  &&  “ (0 <= n) ” 
+  &&  “ (n < INT_MAX) ” 
+  &&  “ (0 <= m) ” 
+  &&  “ (m < (INT_MAX ÷ 2 )) ” 
+  &&  “ ((Zlength (a_l)) = n) ” 
+  &&  “ ((Zlength (b_l)) = m) ” 
+  &&  “ (problem_154_pre a_l b_l ) ” 
+  &&  “ (ascii_range a_l ) ” 
+  &&  “ (ascii_range b_l ) ” 
+  &&  “ forall (k_4: Z) , (((0 <= k_4) /\ (k_4 < n)) -> ((Znth (k_4) (a_l) (0)) <> 0)) ” 
+  &&  “ forall (k_5: Z) , (((0 <= k_5) /\ (k_5 < m)) -> ((Znth (k_5) (b_l) (0)) <> 0)) ”
+  &&  (CharArray.full b_pre (m + 1 ) (app (b_l) ((cons (0) (nil)))) )
+  **  (CharArray.full a_pre (n + 1 ) (app (a_l) ((cons (0) (nil)))) )
+|--
+  “ forall (k: Z) , (((0 <= k) /\ (k < n)) -> ((Znth (k) (a_l) (0)) <> 0)) ” 
+  &&  “ forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < m)) -> ((Znth (k_2) (b_l) (0)) <> 0)) ” 
+  &&  “ (problem_154_spec a_l b_l 0 ) ”
+  &&  (CharArray.full a_pre (n + 1 ) (app (a_l) ((cons (0) (nil)))) )
+  **  (CharArray.full b_pre (m + 1 ) (app (b_l) ((cons (0) (nil)))) )
+.
+
+Definition p154_cycpattern_check_return_wit_3 := 
+forall (b_pre: Z) (a_pre: Z) (m: Z) (b_l: (@list Z)) (n: Z) (a_l: (@list Z)) (retval: Z) (retval_2: Z) ,
+  “ (retval_2 = 0) ” 
+  &&  “ (retval_2 = m) ” 
+  &&  “ forall (k_3: Z) , (((0 <= k_3) /\ (k_3 < m)) -> ((Znth (k_3) (b_l) (0)) <> 0)) ” 
+  &&  “ (0 <= (n + 1 )) ” 
+  &&  “ (retval = n) ” 
+  &&  “ forall (k_3: Z) , (((0 <= k_3) /\ (k_3 < n)) -> ((Znth (k_3) (a_l) (0)) <> 0)) ” 
+  &&  “ (0 <= (m + 1 )) ” 
+  &&  “ (0 <= n) ” 
+  &&  “ (n < INT_MAX) ” 
+  &&  “ (0 <= m) ” 
+  &&  “ (m < (INT_MAX ÷ 2 )) ” 
+  &&  “ ((Zlength (a_l)) = n) ” 
+  &&  “ ((Zlength (b_l)) = m) ” 
+  &&  “ (problem_154_pre a_l b_l ) ” 
+  &&  “ (ascii_range a_l ) ” 
+  &&  “ (ascii_range b_l ) ” 
+  &&  “ forall (k_4: Z) , (((0 <= k_4) /\ (k_4 < n)) -> ((Znth (k_4) (a_l) (0)) <> 0)) ” 
+  &&  “ forall (k_5: Z) , (((0 <= k_5) /\ (k_5 < m)) -> ((Znth (k_5) (b_l) (0)) <> 0)) ”
+  &&  (CharArray.full b_pre (m + 1 ) (app (b_l) ((cons (0) (nil)))) )
+  **  (CharArray.full a_pre (n + 1 ) (app (a_l) ((cons (0) (nil)))) )
+|--
+  “ forall (k: Z) , (((0 <= k) /\ (k < n)) -> ((Znth (k) (a_l) (0)) <> 0)) ” 
+  &&  “ forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < m)) -> ((Znth (k_2) (b_l) (0)) <> 0)) ” 
+  &&  “ (problem_154_spec a_l b_l 1 ) ”
+  &&  (CharArray.full a_pre (n + 1 ) (app (a_l) ((cons (0) (nil)))) )
+  **  (CharArray.full b_pre (m + 1 ) (app (b_l) ((cons (0) (nil)))) )
+.
+
+Definition p154_cycpattern_check_partial_solve_wit_1_pure := 
+forall (b_pre: Z) (a_pre: Z) (m: Z) (b_l: (@list Z)) (n: Z) (a_l: (@list Z)) ,
+  “ (0 <= n) ” 
+  &&  “ (n < INT_MAX) ” 
+  &&  “ (0 <= m) ” 
+  &&  “ (m < (INT_MAX ÷ 2 )) ” 
+  &&  “ ((Zlength (a_l)) = n) ” 
+  &&  “ ((Zlength (b_l)) = m) ” 
+  &&  “ (problem_154_pre a_l b_l ) ” 
+  &&  “ (ascii_range a_l ) ” 
+  &&  “ (ascii_range b_l ) ” 
+  &&  “ forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < n)) -> ((Znth (k_2) (a_l) (0)) <> 0)) ” 
+  &&  “ forall (k_3: Z) , (((0 <= k_3) /\ (k_3 < m)) -> ((Znth (k_3) (b_l) (0)) <> 0)) ”
+  &&  ((( &( "n0" ) )) # Int  |->_)
+  **  ((( &( "b" ) )) # Ptr  |-> b_pre)
+  **  ((( &( "a" ) )) # Ptr  |-> a_pre)
+  **  (CharArray.full a_pre (n + 1 ) (app (a_l) ((cons (0) (nil)))) )
+  **  (CharArray.full b_pre (m + 1 ) (app (b_l) ((cons (0) (nil)))) )
+|--
+  “ (0 <= n) ” 
+  &&  “ (n < INT_MAX) ” 
+  &&  “ ((Zlength (a_l)) = n) ” 
+  &&  “ forall (k: Z) , (((0 <= k) /\ (k < n)) -> ((Znth (k) (a_l) (0)) <> 0)) ”
+.
+
+Definition p154_cycpattern_check_partial_solve_wit_1_aux := 
+forall (b_pre: Z) (a_pre: Z) (m: Z) (b_l: (@list Z)) (n: Z) (a_l: (@list Z)) ,
+  “ (0 <= n) ” 
+  &&  “ (n < INT_MAX) ” 
+  &&  “ (0 <= m) ” 
+  &&  “ (m < (INT_MAX ÷ 2 )) ” 
+  &&  “ ((Zlength (a_l)) = n) ” 
+  &&  “ ((Zlength (b_l)) = m) ” 
+  &&  “ (problem_154_pre a_l b_l ) ” 
+  &&  “ (ascii_range a_l ) ” 
+  &&  “ (ascii_range b_l ) ” 
+  &&  “ forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < n)) -> ((Znth (k_2) (a_l) (0)) <> 0)) ” 
+  &&  “ forall (k_3: Z) , (((0 <= k_3) /\ (k_3 < m)) -> ((Znth (k_3) (b_l) (0)) <> 0)) ”
+  &&  (CharArray.full a_pre (n + 1 ) (app (a_l) ((cons (0) (nil)))) )
+  **  (CharArray.full b_pre (m + 1 ) (app (b_l) ((cons (0) (nil)))) )
+|--
+  “ (0 <= n) ” 
+  &&  “ (n < INT_MAX) ” 
+  &&  “ ((Zlength (a_l)) = n) ” 
+  &&  “ forall (k: Z) , (((0 <= k) /\ (k < n)) -> ((Znth (k) (a_l) (0)) <> 0)) ” 
+  &&  “ (0 <= (m + 1 )) ” 
+  &&  “ (0 <= n) ” 
+  &&  “ (n < INT_MAX) ” 
+  &&  “ (0 <= m) ” 
+  &&  “ (m < (INT_MAX ÷ 2 )) ” 
+  &&  “ ((Zlength (a_l)) = n) ” 
+  &&  “ ((Zlength (b_l)) = m) ” 
+  &&  “ (problem_154_pre a_l b_l ) ” 
+  &&  “ (ascii_range a_l ) ” 
+  &&  “ (ascii_range b_l ) ” 
+  &&  “ forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < n)) -> ((Znth (k_2) (a_l) (0)) <> 0)) ” 
+  &&  “ forall (k_3: Z) , (((0 <= k_3) /\ (k_3 < m)) -> ((Znth (k_3) (b_l) (0)) <> 0)) ”
+  &&  (CharArray.full a_pre (n + 1 ) (app (a_l) ((cons (0) (nil)))) )
+  **  (CharArray.full b_pre (m + 1 ) (app (b_l) ((cons (0) (nil)))) )
+.
+
+Definition p154_cycpattern_check_partial_solve_wit_1 := p154_cycpattern_check_partial_solve_wit_1_pure -> p154_cycpattern_check_partial_solve_wit_1_aux.
+
+Definition p154_cycpattern_check_partial_solve_wit_2_pure := 
+forall (b_pre: Z) (a_pre: Z) (m: Z) (b_l: (@list Z)) (n: Z) (a_l: (@list Z)) (retval: Z) ,
+  “ (retval = n) ” 
+  &&  “ forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < n)) -> ((Znth (k_2) (a_l) (0)) <> 0)) ” 
+  &&  “ (0 <= (m + 1 )) ” 
+  &&  “ (0 <= n) ” 
+  &&  “ (n < INT_MAX) ” 
+  &&  “ (0 <= m) ” 
+  &&  “ (m < (INT_MAX ÷ 2 )) ” 
+  &&  “ ((Zlength (a_l)) = n) ” 
+  &&  “ ((Zlength (b_l)) = m) ” 
+  &&  “ (problem_154_pre a_l b_l ) ” 
+  &&  “ (ascii_range a_l ) ” 
+  &&  “ (ascii_range b_l ) ” 
+  &&  “ forall (k_3: Z) , (((0 <= k_3) /\ (k_3 < n)) -> ((Znth (k_3) (a_l) (0)) <> 0)) ” 
+  &&  “ forall (k_4: Z) , (((0 <= k_4) /\ (k_4 < m)) -> ((Znth (k_4) (b_l) (0)) <> 0)) ”
+  &&  ((( &( "m0" ) )) # Int  |->_)
+  **  (CharArray.full a_pre (n + 1 ) (app (a_l) ((cons (0) (nil)))) )
+  **  ((( &( "n0" ) )) # Int  |-> retval)
+  **  ((( &( "b" ) )) # Ptr  |-> b_pre)
+  **  ((( &( "a" ) )) # Ptr  |-> a_pre)
+  **  (CharArray.full b_pre (m + 1 ) (app (b_l) ((cons (0) (nil)))) )
+|--
+  “ (0 <= m) ” 
+  &&  “ ((Zlength (b_l)) = m) ” 
+  &&  “ forall (k: Z) , (((0 <= k) /\ (k < m)) -> ((Znth (k) (b_l) (0)) <> 0)) ” 
+  &&  “ (m < INT_MAX) ”
+.
+
+Definition p154_cycpattern_check_partial_solve_wit_2_aux := 
+forall (b_pre: Z) (a_pre: Z) (m: Z) (b_l: (@list Z)) (n: Z) (a_l: (@list Z)) (retval: Z) ,
+  “ (retval = n) ” 
+  &&  “ forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < n)) -> ((Znth (k_2) (a_l) (0)) <> 0)) ” 
+  &&  “ (0 <= (m + 1 )) ” 
+  &&  “ (0 <= n) ” 
+  &&  “ (n < INT_MAX) ” 
+  &&  “ (0 <= m) ” 
+  &&  “ (m < (INT_MAX ÷ 2 )) ” 
+  &&  “ ((Zlength (a_l)) = n) ” 
+  &&  “ ((Zlength (b_l)) = m) ” 
+  &&  “ (problem_154_pre a_l b_l ) ” 
+  &&  “ (ascii_range a_l ) ” 
+  &&  “ (ascii_range b_l ) ” 
+  &&  “ forall (k_3: Z) , (((0 <= k_3) /\ (k_3 < n)) -> ((Znth (k_3) (a_l) (0)) <> 0)) ” 
+  &&  “ forall (k_4: Z) , (((0 <= k_4) /\ (k_4 < m)) -> ((Znth (k_4) (b_l) (0)) <> 0)) ”
+  &&  (CharArray.full a_pre (n + 1 ) (app (a_l) ((cons (0) (nil)))) )
+  **  (CharArray.full b_pre (m + 1 ) (app (b_l) ((cons (0) (nil)))) )
+|--
+  “ (0 <= m) ” 
+  &&  “ ((Zlength (b_l)) = m) ” 
+  &&  “ forall (k: Z) , (((0 <= k) /\ (k < m)) -> ((Znth (k) (b_l) (0)) <> 0)) ” 
+  &&  “ (m < INT_MAX) ” 
+  &&  “ (0 <= (n + 1 )) ” 
+  &&  “ (retval = n) ” 
+  &&  “ forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < n)) -> ((Znth (k_2) (a_l) (0)) <> 0)) ” 
+  &&  “ (0 <= (m + 1 )) ” 
+  &&  “ (0 <= n) ” 
+  &&  “ (n < INT_MAX) ” 
+  &&  “ (0 <= m) ” 
+  &&  “ (m < (INT_MAX ÷ 2 )) ” 
+  &&  “ ((Zlength (a_l)) = n) ” 
+  &&  “ ((Zlength (b_l)) = m) ” 
+  &&  “ (problem_154_pre a_l b_l ) ” 
+  &&  “ (ascii_range a_l ) ” 
+  &&  “ (ascii_range b_l ) ” 
+  &&  “ forall (k_3: Z) , (((0 <= k_3) /\ (k_3 < n)) -> ((Znth (k_3) (a_l) (0)) <> 0)) ” 
+  &&  “ forall (k_4: Z) , (((0 <= k_4) /\ (k_4 < m)) -> ((Znth (k_4) (b_l) (0)) <> 0)) ”
+  &&  (CharArray.full b_pre (m + 1 ) (app (b_l) ((cons (0) (nil)))) )
+  **  (CharArray.full a_pre (n + 1 ) (app (a_l) ((cons (0) (nil)))) )
+.
+
+Definition p154_cycpattern_check_partial_solve_wit_2 := p154_cycpattern_check_partial_solve_wit_2_pure -> p154_cycpattern_check_partial_solve_wit_2_aux.
+
+Definition p154_cycpattern_check_partial_solve_wit_3_pure := 
+forall (b_pre: Z) (a_pre: Z) (m: Z) (b_l: (@list Z)) (n: Z) (a_l: (@list Z)) (shift: Z) (found: Z) ,
+  “ (shift < m) ” 
+  &&  “ (rotation_any_search shift found a_l b_l ) ” 
+  &&  “ (0 <= found) ” 
+  &&  “ (found <= 1) ” 
+  &&  “ (0 <= shift) ” 
+  &&  “ (shift <= m) ” 
+  &&  “ (0 < m) ” 
+  &&  “ (m <= n) ” 
+  &&  “ (m < (INT_MAX ÷ 2 )) ” 
+  &&  “ (0 <= n) ” 
+  &&  “ (n < INT_MAX) ” 
+  &&  “ ((Zlength (a_l)) = n) ” 
+  &&  “ ((Zlength (b_l)) = m) ” 
+  &&  “ (problem_154_pre a_l b_l ) ” 
+  &&  “ (ascii_range a_l ) ” 
+  &&  “ (ascii_range b_l ) ” 
+  &&  “ forall (k_3: Z) , (((0 <= k_3) /\ (k_3 < n)) -> ((Znth (k_3) (a_l) (0)) <> 0)) ” 
+  &&  “ forall (k_4: Z) , (((0 <= k_4) /\ (k_4 < m)) -> ((Znth (k_4) (b_l) (0)) <> 0)) ”
+  &&  ((( &( "ok" ) )) # Int  |->_)
+  **  ((( &( "found" ) )) # Int  |-> found)
+  **  ((( &( "shift" ) )) # Int  |-> shift)
+  **  ((( &( "m0" ) )) # Int  |-> m)
+  **  ((( &( "n0" ) )) # Int  |-> n)
+  **  ((( &( "a" ) )) # Ptr  |-> a_pre)
+  **  ((( &( "b" ) )) # Ptr  |-> b_pre)
+  **  (CharArray.full a_pre (n + 1 ) (app (a_l) ((cons (0) (nil)))) )
+  **  (CharArray.full b_pre (m + 1 ) (app (b_l) ((cons (0) (nil)))) )
+|--
+  “ (0 <= n) ” 
+  &&  “ (n < INT_MAX) ” 
+  &&  “ (0 < m) ” 
+  &&  “ (m <= n) ” 
+  &&  “ (m < (INT_MAX ÷ 2 )) ” 
+  &&  “ ((Zlength (a_l)) = n) ” 
+  &&  “ ((Zlength (b_l)) = m) ” 
+  &&  “ (ascii_range a_l ) ” 
+  &&  “ (ascii_range b_l ) ” 
+  &&  “ forall (k: Z) , (((0 <= k) /\ (k < n)) -> ((Znth (k) (a_l) (0)) <> 0)) ” 
+  &&  “ forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < m)) -> ((Znth (k_2) (b_l) (0)) <> 0)) ” 
+  &&  “ (0 <= shift) ” 
+  &&  “ (shift < m) ”
+.
+
+Definition p154_cycpattern_check_partial_solve_wit_3_aux := 
+forall (b_pre: Z) (a_pre: Z) (m: Z) (b_l: (@list Z)) (n: Z) (a_l: (@list Z)) (shift: Z) (found: Z) ,
+  “ (shift < m) ” 
+  &&  “ (rotation_any_search shift found a_l b_l ) ” 
+  &&  “ (0 <= found) ” 
+  &&  “ (found <= 1) ” 
+  &&  “ (0 <= shift) ” 
+  &&  “ (shift <= m) ” 
+  &&  “ (0 < m) ” 
+  &&  “ (m <= n) ” 
+  &&  “ (m < (INT_MAX ÷ 2 )) ” 
+  &&  “ (0 <= n) ” 
+  &&  “ (n < INT_MAX) ” 
+  &&  “ ((Zlength (a_l)) = n) ” 
+  &&  “ ((Zlength (b_l)) = m) ” 
+  &&  “ (problem_154_pre a_l b_l ) ” 
+  &&  “ (ascii_range a_l ) ” 
+  &&  “ (ascii_range b_l ) ” 
+  &&  “ forall (k_3: Z) , (((0 <= k_3) /\ (k_3 < n)) -> ((Znth (k_3) (a_l) (0)) <> 0)) ” 
+  &&  “ forall (k_4: Z) , (((0 <= k_4) /\ (k_4 < m)) -> ((Znth (k_4) (b_l) (0)) <> 0)) ”
+  &&  (CharArray.full a_pre (n + 1 ) (app (a_l) ((cons (0) (nil)))) )
+  **  (CharArray.full b_pre (m + 1 ) (app (b_l) ((cons (0) (nil)))) )
+|--
+  “ (0 <= n) ” 
+  &&  “ (n < INT_MAX) ” 
+  &&  “ (0 < m) ” 
+  &&  “ (m <= n) ” 
+  &&  “ (m < (INT_MAX ÷ 2 )) ” 
+  &&  “ ((Zlength (a_l)) = n) ” 
+  &&  “ ((Zlength (b_l)) = m) ” 
+  &&  “ (ascii_range a_l ) ” 
+  &&  “ (ascii_range b_l ) ” 
+  &&  “ forall (k: Z) , (((0 <= k) /\ (k < n)) -> ((Znth (k) (a_l) (0)) <> 0)) ” 
+  &&  “ forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < m)) -> ((Znth (k_2) (b_l) (0)) <> 0)) ” 
+  &&  “ (0 <= shift) ” 
+  &&  “ (shift < m) ” 
+  &&  “ (shift < m) ” 
+  &&  “ (rotation_any_search shift found a_l b_l ) ” 
+  &&  “ (0 <= found) ” 
+  &&  “ (found <= 1) ” 
+  &&  “ (0 <= shift) ” 
+  &&  “ (shift <= m) ” 
+  &&  “ (0 < m) ” 
+  &&  “ (m <= n) ” 
+  &&  “ (m < (INT_MAX ÷ 2 )) ” 
+  &&  “ (0 <= n) ” 
+  &&  “ (n < INT_MAX) ” 
+  &&  “ ((Zlength (a_l)) = n) ” 
+  &&  “ ((Zlength (b_l)) = m) ” 
+  &&  “ (problem_154_pre a_l b_l ) ” 
+  &&  “ (ascii_range a_l ) ” 
+  &&  “ (ascii_range b_l ) ” 
+  &&  “ forall (k_3: Z) , (((0 <= k_3) /\ (k_3 < n)) -> ((Znth (k_3) (a_l) (0)) <> 0)) ” 
+  &&  “ forall (k_4: Z) , (((0 <= k_4) /\ (k_4 < m)) -> ((Znth (k_4) (b_l) (0)) <> 0)) ”
+  &&  (CharArray.full a_pre (n + 1 ) (app (a_l) ((cons (0) (nil)))) )
+  **  (CharArray.full b_pre (m + 1 ) (app (b_l) ((cons (0) (nil)))) )
+.
+
+Definition p154_cycpattern_check_partial_solve_wit_3 := p154_cycpattern_check_partial_solve_wit_3_pure -> p154_cycpattern_check_partial_solve_wit_3_aux.
+
+Module Type VC_Correct.
+
+Include char_array_Strategy_Correct.
+
+Axiom proof_of_rotation_match_at_safety_wit_1 : rotation_match_at_safety_wit_1.
+Axiom proof_of_rotation_match_at_safety_wit_2 : rotation_match_at_safety_wit_2.
+Axiom proof_of_rotation_match_at_safety_wit_3 : rotation_match_at_safety_wit_3.
+Axiom proof_of_rotation_match_at_safety_wit_4 : rotation_match_at_safety_wit_4.
+Axiom proof_of_rotation_match_at_safety_wit_5 : rotation_match_at_safety_wit_5.
+Axiom proof_of_rotation_match_at_safety_wit_6 : rotation_match_at_safety_wit_6.
+Axiom proof_of_rotation_match_at_safety_wit_7 : rotation_match_at_safety_wit_7.
+Axiom proof_of_rotation_match_at_safety_wit_8 : rotation_match_at_safety_wit_8.
+Axiom proof_of_rotation_match_at_safety_wit_9 : rotation_match_at_safety_wit_9.
+Axiom proof_of_rotation_match_at_safety_wit_10 : rotation_match_at_safety_wit_10.
+Axiom proof_of_rotation_match_at_safety_wit_11 : rotation_match_at_safety_wit_11.
+Axiom proof_of_rotation_match_at_safety_wit_12 : rotation_match_at_safety_wit_12.
+Axiom proof_of_rotation_match_at_entail_wit_1 : rotation_match_at_entail_wit_1.
+Axiom proof_of_rotation_match_at_entail_wit_2_1 : rotation_match_at_entail_wit_2_1.
+Axiom proof_of_rotation_match_at_entail_wit_2_2 : rotation_match_at_entail_wit_2_2.
+Axiom proof_of_rotation_match_at_entail_wit_2_3 : rotation_match_at_entail_wit_2_3.
+Axiom proof_of_rotation_match_at_entail_wit_2_4 : rotation_match_at_entail_wit_2_4.
+Axiom proof_of_rotation_match_at_return_wit_1 : rotation_match_at_return_wit_1.
+Axiom proof_of_rotation_match_at_partial_solve_wit_1 : rotation_match_at_partial_solve_wit_1.
+Axiom proof_of_rotation_match_at_partial_solve_wit_2 : rotation_match_at_partial_solve_wit_2.
+Axiom proof_of_rotation_match_at_partial_solve_wit_3 : rotation_match_at_partial_solve_wit_3.
+Axiom proof_of_rotation_match_at_partial_solve_wit_4 : rotation_match_at_partial_solve_wit_4.
+Axiom proof_of_rotation_occurs_at_shift_safety_wit_1 : rotation_occurs_at_shift_safety_wit_1.
+Axiom proof_of_rotation_occurs_at_shift_safety_wit_2 : rotation_occurs_at_shift_safety_wit_2.
+Axiom proof_of_rotation_occurs_at_shift_safety_wit_3 : rotation_occurs_at_shift_safety_wit_3.
+Axiom proof_of_rotation_occurs_at_shift_safety_wit_4 : rotation_occurs_at_shift_safety_wit_4.
+Axiom proof_of_rotation_occurs_at_shift_safety_wit_5 : rotation_occurs_at_shift_safety_wit_5.
+Axiom proof_of_rotation_occurs_at_shift_safety_wit_6 : rotation_occurs_at_shift_safety_wit_6.
+Axiom proof_of_rotation_occurs_at_shift_safety_wit_7 : rotation_occurs_at_shift_safety_wit_7.
+Axiom proof_of_rotation_occurs_at_shift_safety_wit_8 : rotation_occurs_at_shift_safety_wit_8.
+Axiom proof_of_rotation_occurs_at_shift_safety_wit_9 : rotation_occurs_at_shift_safety_wit_9.
+Axiom proof_of_rotation_occurs_at_shift_safety_wit_10 : rotation_occurs_at_shift_safety_wit_10.
+Axiom proof_of_rotation_occurs_at_shift_entail_wit_1 : rotation_occurs_at_shift_entail_wit_1.
+Axiom proof_of_rotation_occurs_at_shift_entail_wit_2_1 : rotation_occurs_at_shift_entail_wit_2_1.
+Axiom proof_of_rotation_occurs_at_shift_entail_wit_2_2 : rotation_occurs_at_shift_entail_wit_2_2.
+Axiom proof_of_rotation_occurs_at_shift_return_wit_1 : rotation_occurs_at_shift_return_wit_1.
+Axiom proof_of_rotation_occurs_at_shift_partial_solve_wit_1_pure : rotation_occurs_at_shift_partial_solve_wit_1_pure.
+Axiom proof_of_rotation_occurs_at_shift_partial_solve_wit_1 : rotation_occurs_at_shift_partial_solve_wit_1.
+Axiom proof_of_p154_cycpattern_check_safety_wit_1 : p154_cycpattern_check_safety_wit_1.
+Axiom proof_of_p154_cycpattern_check_safety_wit_2 : p154_cycpattern_check_safety_wit_2.
+Axiom proof_of_p154_cycpattern_check_safety_wit_3 : p154_cycpattern_check_safety_wit_3.
+Axiom proof_of_p154_cycpattern_check_safety_wit_4 : p154_cycpattern_check_safety_wit_4.
+Axiom proof_of_p154_cycpattern_check_safety_wit_5 : p154_cycpattern_check_safety_wit_5.
+Axiom proof_of_p154_cycpattern_check_safety_wit_6 : p154_cycpattern_check_safety_wit_6.
+Axiom proof_of_p154_cycpattern_check_safety_wit_7 : p154_cycpattern_check_safety_wit_7.
+Axiom proof_of_p154_cycpattern_check_safety_wit_8 : p154_cycpattern_check_safety_wit_8.
+Axiom proof_of_p154_cycpattern_check_safety_wit_9 : p154_cycpattern_check_safety_wit_9.
+Axiom proof_of_p154_cycpattern_check_safety_wit_10 : p154_cycpattern_check_safety_wit_10.
+Axiom proof_of_p154_cycpattern_check_safety_wit_11 : p154_cycpattern_check_safety_wit_11.
+Axiom proof_of_p154_cycpattern_check_safety_wit_12 : p154_cycpattern_check_safety_wit_12.
+Axiom proof_of_p154_cycpattern_check_entail_wit_1 : p154_cycpattern_check_entail_wit_1.
+Axiom proof_of_p154_cycpattern_check_entail_wit_2_1 : p154_cycpattern_check_entail_wit_2_1.
+Axiom proof_of_p154_cycpattern_check_entail_wit_2_2 : p154_cycpattern_check_entail_wit_2_2.
+Axiom proof_of_p154_cycpattern_check_return_wit_1 : p154_cycpattern_check_return_wit_1.
+Axiom proof_of_p154_cycpattern_check_return_wit_2 : p154_cycpattern_check_return_wit_2.
+Axiom proof_of_p154_cycpattern_check_return_wit_3 : p154_cycpattern_check_return_wit_3.
+Axiom proof_of_p154_cycpattern_check_partial_solve_wit_1_pure : p154_cycpattern_check_partial_solve_wit_1_pure.
+Axiom proof_of_p154_cycpattern_check_partial_solve_wit_1 : p154_cycpattern_check_partial_solve_wit_1.
+Axiom proof_of_p154_cycpattern_check_partial_solve_wit_2_pure : p154_cycpattern_check_partial_solve_wit_2_pure.
+Axiom proof_of_p154_cycpattern_check_partial_solve_wit_2 : p154_cycpattern_check_partial_solve_wit_2.
+Axiom proof_of_p154_cycpattern_check_partial_solve_wit_3_pure : p154_cycpattern_check_partial_solve_wit_3_pure.
+Axiom proof_of_p154_cycpattern_check_partial_solve_wit_3 : p154_cycpattern_check_partial_solve_wit_3.
+
+End VC_Correct.

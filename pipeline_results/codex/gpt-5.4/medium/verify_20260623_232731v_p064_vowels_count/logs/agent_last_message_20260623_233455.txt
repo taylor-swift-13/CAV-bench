@@ -1,0 +1,5 @@
+Current state is not runner-ready.
+
+I completed the annotation side and `symexec` now reaches EOF on [verify_20260623_232731v_p064_vowels_count.c](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260623_232731v_p064_vowels_count/verify_20260623_232731v_p064_vowels_count.c:1). I also regenerated the case Coq files and proved the loop-step/manual entailment obligations up through the main body structure in [p064_vowels_count_proof_manual.v](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260623_232731v_p064_vowels_count/p064_vowels_count_proof_manual.v:1).
+
+The remaining blocker is manual proof completion in the return obligations. `coqc` still fails in [p064_vowels_count_proof_manual.v](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260623_232731v_p064_vowels_count/p064_vowels_count_proof_manual.v:615), in the `return_wit_2` region after I got `return_wit_1` mostly structured. I have not written `logs/issues.md` or `logs/metrics.md`, and I did not mark any final result, because the case is not complete and this is not a contract/program mismatch.

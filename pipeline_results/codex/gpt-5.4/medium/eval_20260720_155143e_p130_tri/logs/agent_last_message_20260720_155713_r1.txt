@@ -1,0 +1,9 @@
+Evaluation is complete. I wrote the required verdict files under [logs](../output/eval_20260720_155143e_p130_tri/logs):
+
+- [issues.md](/home/yangfp/CAV/main/CAV-bench/pipeline_results/codex/gpt-5.4/medium/eval_20260720_155143e_p130_tri/logs/issues.md)
+- [metrics.md](/home/yangfp/CAV/main/CAV-bench/pipeline_results/codex/gpt-5.4/medium/eval_20260720_155143e_p130_tri/logs/metrics.md)
+- [final_result.md](/home/yangfp/CAV/main/CAV-bench/pipeline_results/codex/gpt-5.4/medium/eval_20260720_155143e_p130_tri/logs/final_result.md)
+
+Verdict: `Spec verdict: Buggy`, `Judge verdict: Fail`.
+
+The deciding issue is the precondition in [p130_tri.c](/home/yangfp/CAV/main/CAV-bench/mid/humaneval/p130_tri.c:20): `n <= 92677` is over-strong. The implementation is still defined and integer-safe for `n = 92678`; the first signed-int overflow only appears when computing index `92679`, so the contract excludes at least one safe valid input unnecessarily.

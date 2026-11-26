@@ -1,0 +1,3 @@
+- `coqc $(tr '\n' ' ' < _CoqProject) ../mid/humaneval/p119_match_parens.v` passed after fixing one definition typo in `MatchParensReturn`.
+- Official contract gate could not be run in this environment because neither `check_spec_wellformed` nor `check_spec_wellformed.opt` is installed on `PATH`.
+- Fallback sanity check: `gcc -fsyntax-only ../mid/humaneval/p119_match_parens.c` passed with only the expected `strlen` builtin-shadowing warning from the required explicit stub declaration.

@@ -1,0 +1,5 @@
+2026-06-23T06:59:17.208805Z ERROR codex_models_manager::manager: failed to refresh available models: timeout waiting for child process to exit
+2026-06-23T07:02:22.250255Z ERROR codex_models_manager::manager: failed to refresh available models: timeout waiting for child process to exit
+2026-06-23T07:05:27.285564Z ERROR codex_models_manager::manager: failed to refresh available models: timeout waiting for child process to exit
+2026-06-23T07:08:32.332451Z ERROR codex_models_manager::manager: failed to refresh available models: timeout waiting for child process to exit
+2026-06-23T07:09:14.304506Z ERROR codex_core::tools::router: error=apply_patch verification failed: Failed to read /home/yangfp/CAV/C/CAV/output/contract_20260623_143818c_p020_find_closest_elements/logs/issues.md: No such file or directory (os error 2)

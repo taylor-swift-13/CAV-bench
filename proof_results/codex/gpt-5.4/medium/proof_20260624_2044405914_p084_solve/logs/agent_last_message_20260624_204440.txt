@@ -1,0 +1,10 @@
+`symexec` was run exactly once and succeeded. I did not modify the annotated C, deps sources, or generated `goal/auto/check` files.
+
+The proof stage did not complete. I restored [p084_solve_proof_manual.v](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/proof_20260624_2044405914_p084_solve/p084_solve_proof_manual.v) to the symexec-generated state and recorded the blockers in [issues.md](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/proof_20260624_2044405914_p084_solve/logs/issues.md) and [metrics.md](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/proof_20260624_2044405914_p084_solve/logs/metrics.md).
+
+The blockers are:
+- The provided `coqc` final-check command sequence hits a repo-global empty-prefix conflict on `string_bridge.vo` from another case.
+- Even in an isolated compile tree, the generated [p084_solve_goal.v](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/proof_20260624_2044405914_p084_solve/p084_solve_goal.v) does not compile cleanly with the current deps import boundary (`p084_solve` / `binary_count_state` resolution issue).
+- The default `vc-proving` worker pipeline stops on the same import/loadpath problem before producing proof results.
+
+I did not write `Final Result: Success`, and I did not write `Final Result: Fail`, because this is not a confirmed `contract_program_mismatch_blocker`.

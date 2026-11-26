@@ -1,0 +1,4 @@
+[codex-ark-8-glm] START p128_prod_signs ts=20260722_06083627721
+[codex-ark-8-glm] RUN_DONE p128_prod_signs rc=0 workspace=output/verify_20260722_06083627721_p128_prod_signs
+[codex-ark-8-glm] COPIED p128_prod_signs -> /home/yangfp/CAV/main/CAV-bench/results/codex/glm-5.2/api/verify_20260722_06083627721_p128_prod_signs
+[codex-ark-8-glm] DONE p128_prod_signs rc=0 workspace=output/verify_20260722_06083627721_p128_prod_signs

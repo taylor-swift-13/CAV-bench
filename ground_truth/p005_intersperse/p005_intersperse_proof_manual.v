@@ -26,6 +26,9 @@ Local Open Scope list_scope.
 
 (* Proof helpers moved from p005_intersperse.v so public contract files expose definitions only. *)
 
+Require Import gt_qcp210_compat.
+Ltac pre_process ::= gt_pre_process.
+
 Lemma intersperse_list_snoc_nonempty : forall l x d,
   l <> nil ->
   intersperse_list (l ++ [x]) d = intersperse_list l d ++ [d; x].

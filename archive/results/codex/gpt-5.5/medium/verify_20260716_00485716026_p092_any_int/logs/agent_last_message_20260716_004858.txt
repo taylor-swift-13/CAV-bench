@@ -1,0 +1,5 @@
+Completed. Proved all manual obligations in `p092_any_int_proof_manual.v` and wrote the required `issues.md` / `metrics.md`.
+
+Checks passed: symexec, freshness comparison, ordered `coqc` sequence through `p092_any_int_goal_check.v`, no manual `Admitted`/`Abort`/`Axiom`, and no forbidden lemma usage.
+
+Final Result: Success

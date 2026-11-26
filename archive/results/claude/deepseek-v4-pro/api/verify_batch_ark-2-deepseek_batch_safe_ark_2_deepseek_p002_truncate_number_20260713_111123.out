@@ -1,0 +1,4 @@
+[ark-2-deepseek] START p002_truncate_number ts=20260713_11112326996
+[ark-2-deepseek] RUN_DONE p002_truncate_number rc=1 workspace=output/verify_20260713_11112326996_p002_truncate_number
+[ark-2-deepseek] COPIED p002_truncate_number -> /home/yangfp/CAV/2.0.4/CAV-bench/results/claude/deepseek-v4-pro/api/verify_20260713_11112326996_p002_truncate_number
+[ark-2-deepseek] DONE p002_truncate_number rc=1 workspace=output/verify_20260713_11112326996_p002_truncate_number

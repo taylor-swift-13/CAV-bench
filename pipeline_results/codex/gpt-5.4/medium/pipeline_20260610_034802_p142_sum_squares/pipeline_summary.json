@@ -1,0 +1,12 @@
+{
+  "status": "audit_check_failed",
+  "name": "p142_sum_squares",
+  "workspaces": [
+    "/home/yangfp/CAV/C/CAV/pipeline_results/codex/gpt-5.4/medium/contract_20260610_034802c_p142_sum_squares",
+    "/home/yangfp/CAV/C/CAV/pipeline_results/codex/gpt-5.4/medium/eval_20260610_034802e_p142_sum_squares",
+    "/home/yangfp/CAV/C/CAV/pipeline_results/codex/gpt-5.4/medium/verify_20260610_034802v_p142_sum_squares"
+  ],
+  "generated_input": "/home/yangfp/CAV/C/CAV/mid/humaneval/p142_sum_squares.c",
+  "generated_input_dir": "/home/yangfp/CAV/C/CAV/mid/humaneval",
+  "generated_input_cleanup": "deleted /home/yangfp/CAV/C/CAV/mid/humaneval/p142_sum_squares.c, /home/yangfp/CAV/C/CAV/mid/humaneval/p142_sum_squares.v"
+}

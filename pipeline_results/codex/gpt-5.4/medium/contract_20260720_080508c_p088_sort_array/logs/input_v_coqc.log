@@ -1,0 +1,7 @@
+$ coqc /home/yangfp/CAV/main/CAV-bench/mid/humaneval/p088_sort_array.v
+rc=0
+
+# stdout
+
+# stderr
+

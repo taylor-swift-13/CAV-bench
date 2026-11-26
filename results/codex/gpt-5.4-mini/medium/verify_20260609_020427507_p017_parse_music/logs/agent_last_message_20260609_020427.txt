@@ -1,0 +1,9 @@
+Status: blocked.
+
+I updated the active annotation file at [verify_20260609_020427507_p017_parse_music.c](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260609_020427507_p017_parse_music/verify_20260609_020427507_p017_parse_music.c#L83), but the required audit still does not pass. The current blocker is the `strlen` call-site annotation: symexec either fails precondition derivation for `strlen` or segfaults when I try the `where`-selector forms it hints at. The latest audit log is at [/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260609_020427507_p017_parse_music/logs/agent_audit.log](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260609_020427507_p017_parse_music/logs/agent_audit.log).
+
+I did not get to generated `*_goal.v` / `*_proof_*` compilation, so there is no final proof state to report yet.
+
+Next step options:
+1. Continue by resolving the exact call-site `where` grammar for `strlen` in this QCP build.
+2. If you want, I can revert the experimental call-site selector syntax and leave the file in the last non-crashing state for another pass.

@@ -1,0 +1,8 @@
+2026-06-21T03:27:23.925630Z ERROR codex_core::tools::router: error=Full-history forked agents inherit the parent agent type, model, and reasoning effort; omit agent_type, model, and reasoning_effort, or spawn without a full-history fork.
+2026-06-21T03:38:48.576838Z ERROR codex_core::tools::router: error=apply_patch verification failed: Failed to find expected lines in /home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260621_1125197843_p126_is_sorted/.tmp/p126_is_sorted__vc_proving_subagent_tmp_proof_manual.v:
+Proof.
+  pre_process.
+  cancel (IntArray.full lst_pre lst_size_pre lv).
+  split_pures.
+  - dump_pre_spatial. lia.
+2026-06-21T03:44:31.756518Z ERROR codex_core::tools::router: error=exec_command failed for `/bin/bash -lc "rm -rf SeparationLogic/examples/CAV/verify_20260621_1125197843_p126_is_sorted/.tmp SeparationLogic/examples/CAV/verify_20260621_1125197843_p126_is_sorted/logs/.tmp && find SeparationLogic/examples/CAV/verify_20260621_1125197843_p126_is_sorted -maxdepth 2 \\( -name '*.aux' -o -name '*.vo' -o -name '*.vos' -o -name '*.vok' -o -name '*.glob' \\) -delete"`: CreateProcess { message: "Rejected(\"`/bin/bash -lc \\\"rm -rf SeparationLogic/examples/CAV/verify_20260621_1125197843_p126_is_sorted/.tmp SeparationLogic/examples/CAV/verify_20260621_1125197843_p126_is_sorted/logs/.tmp && find SeparationLogic/examples/CAV/verify_20260621_1125197843_p126_is_sorted -maxdepth 2 \\\\\\\\( -name '*.aux' -o -name '*.vo' -o -name '*.vos' -o -name '*.vok' -o -name '*.glob' \\\\\\\\) -delete\\\"` rejected: blocked by policy\")" }

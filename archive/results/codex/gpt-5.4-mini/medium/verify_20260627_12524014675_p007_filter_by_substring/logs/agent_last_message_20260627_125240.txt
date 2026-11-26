@@ -1,0 +1,11 @@
+Success.
+
+- Updated the annotated C file: [verify_20260627_12524014675_p007_filter_by_substring.c](/home/yangfp/CAV/DLC/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260627_12524014675_p007_filter_by_substring/verify_20260627_12524014675_p007_filter_by_substring.c)
+- Ported the historical manual proof into the current case: [p007_filter_by_substring_proof_manual.v](/home/yangfp/CAV/DLC/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260627_12524014675_p007_filter_by_substring/p007_filter_by_substring_proof_manual.v)
+- Regenerated and compiled the QCP artifacts in order: deps, goal, proof_auto, proof_manual, goal_check
+- Wrote the case logs: [issues.md](/home/yangfp/CAV/DLC/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260627_12524014675_p007_filter_by_substring/logs/issues.md) and [metrics.md](/home/yangfp/CAV/DLC/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260627_12524014675_p007_filter_by_substring/logs/metrics.md)
+
+Notes:
+- I fixed the annotation syntax around `strstr` by placing the `where` clause on the statement itself.
+- I added a repo-local path shim for the generated `goal_check` module so the case namespace resolves cleanly under `coqc`.
+- Coq `.aux` files were cleaned from the case directory.

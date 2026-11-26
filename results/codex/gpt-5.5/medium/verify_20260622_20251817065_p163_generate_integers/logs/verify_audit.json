@@ -1,0 +1,19 @@
+{
+  "ok": true,
+  "workspace": "/home/yangfp/CAV/C/CAV/output/verify_20260622_20251817065_p163_generate_integers",
+  "case": "p163_generate_integers",
+  "inputs": {
+    "input_c": "/home/yangfp/CAV/C/CAV/input/humaneval/p163_generate_integers.c",
+    "input_v": "/home/yangfp/CAV/C/CAV/input/humaneval/p163_generate_integers.v",
+    "annotated_c": "/home/yangfp/CAV/C/CAV/annotated/verify_20260622_20251817065_p163_generate_integers.c"
+  },
+  "summary": {
+    "findings": 0,
+    "errors": 0,
+    "warnings": 0,
+    "groups": {},
+    "categories": {},
+    "ok": true
+  },
+  "findings": []
+}

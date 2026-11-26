@@ -1,0 +1,26 @@
+[ark-3-deepseek] START p126_is_sorted ts=20260708_22142619929
+[verify] workspace=/home/yangfp/CAV/C/CAV-bench/output/verify_20260708_22142619929_p126_is_sorted
+[verify] input_c=/home/yangfp/CAV/C/CAV-bench/input/humaneval/p126_is_sorted.c
+[verify] function_name=p126_is_sorted
+[verify] input_v=/home/yangfp/CAV/C/CAV-bench/input/humaneval/p126_is_sorted.v
+[verify] annotated_c=/home/yangfp/CAV/C/CAV-bench/annotated/verify_20260708_22142619929_p126_is_sorted.c
+[verify] qcp_agent_c=/home/yangfp/CAV/C/CAV-bench/QualifiedCProgramming/QCP_examples/CAV/verify_20260708_22142619929_p126_is_sorted/verify_20260708_22142619929_p126_is_sorted.c
+[verify] agent=claude
+[verify] model=deepseek-v4-pro
+[verify] reasoning_effort=api
+[verify] reasoning_effort_supported=False
+[verify] claude_effort_supported=True
+[verify] agent_exec_start attempt=1 round_timeout_seconds=5399 total_budget_seconds=5400
+[verify] deps_spec_integrity=passed
+[verify] agent_exec_completed attempt=1 exit_code=0
+[verify] annotated_collection=collected QCP annotated C: /home/yangfp/CAV/C/CAV-bench/annotated/verify_20260708_22142619929_p126_is_sorted.c <- /home/yangfp/CAV/C/CAV-bench/QualifiedCProgramming/QCP_examples/CAV/verify_20260708_22142619929_p126_is_sorted/verify_20260708_22142619929_p126_is_sorted.c
+[verify] log_collection count=2
+[verify] artifact_collection count=4
+[verify] verify_completed=verify_audit_success:/home/yangfp/CAV/C/CAV-bench/output/verify_20260708_22142619929_p126_is_sorted/logs/verify_audit.json;audit_check_success:/home/yangfp/CAV/C/CAV-bench/output/verify_20260708_22142619929_p126_is_sorted/logs/audit_check_coqc.log
+[verify] cleaned_compile_artifacts count=0
+[verify] stdout_jsonl=/home/yangfp/CAV/C/CAV-bench/output/verify_20260708_22142619929_p126_is_sorted/logs/agent_stdout_20260708_221426.jsonl
+[verify] stdout_timeline=/home/yangfp/CAV/C/CAV-bench/output/verify_20260708_22142619929_p126_is_sorted/logs/agent_stdout_20260708_221426.jsonl.timeline.tsv
+[verify] stderr_log=/home/yangfp/CAV/C/CAV-bench/output/verify_20260708_22142619929_p126_is_sorted/logs/agent_stderr_20260708_221426.log
+[verify] last_message=/home/yangfp/CAV/C/CAV-bench/output/verify_20260708_22142619929_p126_is_sorted/logs/agent_last_message_20260708_221426.txt
+/home/yangfp/CAV/C/CAV-bench/output/verify_20260708_22142619929_p126_is_sorted
+[ark-3-deepseek] RUN_DONE p126_is_sorted rc=0 workspace=output/verify_20260708_22142619929_p126_is_sorted

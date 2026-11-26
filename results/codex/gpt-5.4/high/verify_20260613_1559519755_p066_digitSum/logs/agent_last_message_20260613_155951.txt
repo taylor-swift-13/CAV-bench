@@ -1,0 +1,5 @@
+Updated [verify_20260613_1559519755_p066_digitSum.c](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260613_1559519755_p066_digitSum/verify_20260613_1559519755_p066_digitSum.c) with a loop invariant tying `sum` to `sum_upper_upto i l`, and completed the missing witness proofs in [p066_digitSum_proof_manual.v](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260613_1559519755_p066_digitSum/p066_digitSum_proof_manual.v). I also wrote [issues.md](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260613_1559519755_p066_digitSum/logs/issues.md) and [metrics.md](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260613_1559519755_p066_digitSum/logs/metrics.md).
+
+Verification reached the required end state during this run: `symexec` refreshed the generated files, `p066_digitSum_proof_manual.v` compiled, `p066_digitSum_goal_check.v` compiled, and `bash SeparationLogic/examples/CAV/verify_20260613_1559519755_p066_digitSum/run_audit.sh` returned `0` with `[audit] SUCCESS`.
+
+Final Result: Success

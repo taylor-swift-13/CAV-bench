@@ -36,6 +36,9 @@ Local Open Scope sac.
 
 
 
+
+Require Import gt_qcp210_heap_compat.
+
 Lemma paren_rows_heap_1_nil :
   emp |-- paren_rows_heap_1 nil nil.
 Proof.
@@ -544,7 +547,7 @@ Proof.
   - apply string_length_nonneg.
 Qed.
 
-Lemma proof_of_separate_paren_groups_entail_wit_2_1 : separate_paren_groups_entail_wit_2_1.
+Lemma proof_of_separate_paren_groups_entail_wit_2_2 : separate_paren_groups_entail_wit_2_2.
 Proof.
   constructor; pre_process_default.
   Exists output_ptrs_2 output_rows_2.
@@ -557,7 +560,7 @@ Proof.
   - eapply paren_scan_state_1_nonzero_start; eauto.
 Qed.
 
-Lemma proof_of_separate_paren_groups_entail_wit_2_2 : separate_paren_groups_entail_wit_2_2.
+Lemma proof_of_separate_paren_groups_entail_wit_2_1 : separate_paren_groups_entail_wit_2_1.
 Proof.
   constructor; pre_process_default.
   Exists output_ptrs_2 output_rows_2.
@@ -757,4 +760,10 @@ Proof.
   paren_entailer.
   - rewrite Hrows_done.
     exact Hspec.
+Qed.
+
+Lemma proof_of_separate_paren_groups_return_wit_1 : separate_paren_groups_return_wit_1.
+Proof.
+  pre_process.
+  let rec finish fuel := first [ solve [entailer!; eauto] | lazymatch fuel with S ?next => multimatch goal with witness : ?T |- _ |-- @exp ?T ?P => Exists witness; finish next end end ] in timeout 12 (finish constr:(6%nat)).
 Qed.

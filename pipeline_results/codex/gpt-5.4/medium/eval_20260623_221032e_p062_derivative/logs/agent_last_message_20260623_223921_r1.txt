@@ -1,0 +1,7 @@
+已按限定边界完成 eval，并把结果写到 `../output/eval_20260623_221032e_p062_derivative/logs/` 下的：
+
+- `issues.md`
+- `metrics.md`
+- `final_result.md`
+
+最终判定是 `Spec verdict: Correct`、`Judge verdict: Pass`、`Final Result: Success`。本次判断基于允许读取的 eval skill、两份 QCP spec-quality 文档，以及 `../mid/humaneval/p062_derivative.c` / `../mid/humaneval/p062_derivative.v`；未扩展读取你禁止的 repo-level skill、proof 文件或广搜结果。

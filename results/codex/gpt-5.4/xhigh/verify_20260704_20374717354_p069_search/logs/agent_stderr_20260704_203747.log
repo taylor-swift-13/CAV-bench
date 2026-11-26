@@ -1,0 +1,34 @@
+2026-07-04T12:53:02.913205Z ERROR codex_core::tools::router: error=apply_patch verification failed: Failed to find expected lines in /home/yangfp/CAV/C/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260704_20374717354_p069_search/p069_search_proof_manual.v:
+	- cancel (IntArray.seg vals 0 freq_size vals_l_2).
+	  cancel (IntArray.undef_seg vals freq_size lst_size_pre).
+	  cancel (IntArray.seg cnts 0 freq_size cnts_l_2).
+	  cancel (IntArray.undef_seg cnts freq_size lst_size_pre).
+	- split_pures.
+	  + dump_pre_spatial. exact H.
+	  + dump_pre_spatial. exact H0.
+	  + dump_pre_spatial. exact H1.
+	  + dump_pre_spatial. exact H2.
+	  + dump_pre_spatial. exact H3.
+	  + dump_pre_spatial. exact H4.
+	  + dump_pre_spatial. reflexivity.
+	  + dump_pre_spatial. exact H5.
+	  + dump_pre_spatial. exact H6.
+	  + dump_pre_spatial. lia.
+	  + dump_pre_spatial. lia.
+	  + dump_pre_spatial. exact H8.
+	  + dump_pre_spatial. exact H9.
+	  + dump_pre_spatial. exact H10.
+	  + dump_pre_spatial. lia.
+	  + dump_pre_spatial. exact H12.
+	  + dump_pre_spatial.
+	    match goal with
+	    | Hstate : search_outer_state_69 _ _ _ _ _ |- _ =>
+	        unfold search_outer_state_69 in Hstate
+	    end.
+2026-07-04T13:15:54.118585Z ERROR codex_core::tools::router: error=Full-history forked agents inherit the parent agent type, model, and reasoning effort; omit agent_type, model, and reasoning_effort, or spawn without a full-history fork.
+2026-07-04T13:44:07.880051Z ERROR codex_core::tools::router: error=apply_patch verification failed: Failed to find expected lines in /home/yangfp/CAV/C/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260704_20374717354_p069_search/p069_search_proof_manual.v:
+Lemma proof_of_p069_search_entail_wit_1 : p069_search_entail_wit_1.
+Proof. Admitted. 
+
+Lemma proof_of_p069_search_entail_wit_2 : p069_search_entail_wit_2.
+Proof. Admitted. 

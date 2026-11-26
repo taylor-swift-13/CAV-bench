@@ -1,0 +1,8 @@
+Completed in the active QCP mirror.
+
+Symexec passed, generated `proof_manual.v` has no manual obligations, and the full dependency-ordered Coq sequence passed through `p099_closest_integer_goal_check.v`. I also wrote:
+
+- `SeparationLogic/examples/CAV/verify_20260714_18053910781_p099_closest_integer/logs/issues.md`
+- `SeparationLogic/examples/CAV/verify_20260714_18053910781_p099_closest_integer/logs/metrics.md`
+
+Final Result: Success

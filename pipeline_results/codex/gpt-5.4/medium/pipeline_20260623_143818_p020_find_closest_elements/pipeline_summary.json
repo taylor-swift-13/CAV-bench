@@ -1,0 +1,10 @@
+{
+  "status": "contract_gate_failed",
+  "name": "p020_find_closest_elements",
+  "workspaces": [
+    "/home/yangfp/CAV/C/CAV/pipeline_results/codex/gpt-5.4/medium/contract_20260623_143818c_p020_find_closest_elements"
+  ],
+  "generated_input": "/home/yangfp/CAV/C/CAV/mid/humaneval/p020_find_closest_elements.c",
+  "generated_input_dir": "/home/yangfp/CAV/C/CAV/mid/humaneval",
+  "generated_input_cleanup": "nothing to delete"
+}

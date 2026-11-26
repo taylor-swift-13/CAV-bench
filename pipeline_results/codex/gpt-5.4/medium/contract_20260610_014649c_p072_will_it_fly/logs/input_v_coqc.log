@@ -1,0 +1,7 @@
+$ coqc /home/yangfp/CAV/C/CAV/mid/humaneval/p072_will_it_fly.v
+rc=0
+
+# stdout
+
+# stderr
+

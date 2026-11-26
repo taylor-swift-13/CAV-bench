@@ -1,0 +1,17 @@
+Still not complete.
+
+Current status:
+- Symexec is done and the annotated C file has the extra loop invariants in [`verify_20260720_0316337721_p146_specialFilter.c`](/home/yangfp/CAV/main/CAV-bench/QualifiedCProgramming/QCP_examples/CAV/verify_20260720_0316337721_p146_specialFilter/verify_20260720_0316337721_p146_specialFilter.c).
+- `p146_specialFilter_proof_manual.v` has been heavily repaired and now gets past the earlier `wit_3` issues, but compilation still fails in the `wit_4_2` / `wit_4_3` witness chain.
+- The current failing compile point is in [`p146_specialFilter_proof_manual.v`](/home/yangfp/CAV/main/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260720_0316337721_p146_specialFilter/p146_specialFilter_proof_manual.v) at line 280, with `Cannot find witness`.
+
+What I changed:
+- Added the missing `Coq.ZArith.Zquot` import for `Zrem_Zmod_pos` / `Zrem_lt_pos_pos`.
+- Fixed the `wit_3` quotient step to use `Z.quot_*` correctly.
+- Reworked the `wit_4_1` parity proof to use the actual hypotheses (`H`, `H0`, `H13`, `H14`) and explicit remainder/mod normalization.
+
+What remains:
+- `wit_4_2` and `wit_4_3` still need proof repair.
+- I have not yet rerun the full Coq chain (`proof_auto`, `goal_check`) or final-check.
+
+If you want, I can continue from the current failure and finish the remaining witness cases.

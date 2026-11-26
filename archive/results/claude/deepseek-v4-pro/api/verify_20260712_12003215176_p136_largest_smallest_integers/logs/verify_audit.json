@@ -1,0 +1,64 @@
+{
+  "ok": false,
+  "workspace": "/home/yangfp/CAV/C/CAV-bench/output/verify_20260712_12003215176_p136_largest_smallest_integers",
+  "case": "p136_largest_smallest_integers",
+  "inputs": {
+    "input_c": "/home/yangfp/CAV/C/CAV-bench/input/humaneval/p136_largest_smallest_integers.c",
+    "input_v": "/home/yangfp/CAV/C/CAV-bench/input/humaneval/p136_largest_smallest_integers.v",
+    "annotated_c": "/home/yangfp/CAV/C/CAV-bench/annotated/verify_20260712_12003215176_p136_largest_smallest_integers.c"
+  },
+  "summary": {
+    "findings": 4,
+    "errors": 4,
+    "warnings": 0,
+    "groups": {
+      "artifact_shape": 4
+    },
+    "categories": {
+      "missing_target_generated_artifact": 4
+    },
+    "ok": false
+  },
+  "findings": [
+    {
+      "case": "p136_largest_smallest_integers",
+      "group": "artifact_shape",
+      "category": "missing_target_generated_artifact",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/C/CAV-bench/output/verify_20260712_12003215176_p136_largest_smallest_integers/coq/generated/p136_largest_smallest_integers_goal.v",
+      "line": 0,
+      "snippet": "",
+      "message": "Missing unique target generated artifact for suffix goal."
+    },
+    {
+      "case": "p136_largest_smallest_integers",
+      "group": "artifact_shape",
+      "category": "missing_target_generated_artifact",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/C/CAV-bench/output/verify_20260712_12003215176_p136_largest_smallest_integers/coq/generated/p136_largest_smallest_integers_proof_auto.v",
+      "line": 0,
+      "snippet": "",
+      "message": "Missing unique target generated artifact for suffix proof_auto."
+    },
+    {
+      "case": "p136_largest_smallest_integers",
+      "group": "artifact_shape",
+      "category": "missing_target_generated_artifact",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/C/CAV-bench/output/verify_20260712_12003215176_p136_largest_smallest_integers/coq/generated/p136_largest_smallest_integers_proof_manual.v",
+      "line": 0,
+      "snippet": "",
+      "message": "Missing unique target generated artifact for suffix proof_manual."
+    },
+    {
+      "case": "p136_largest_smallest_integers",
+      "group": "artifact_shape",
+      "category": "missing_target_generated_artifact",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/C/CAV-bench/output/verify_20260712_12003215176_p136_largest_smallest_integers/coq/generated/p136_largest_smallest_integers_goal_check.v",
+      "line": 0,
+      "snippet": "",
+      "message": "Missing unique target generated artifact for suffix goal_check."
+    }
+  ]
+}

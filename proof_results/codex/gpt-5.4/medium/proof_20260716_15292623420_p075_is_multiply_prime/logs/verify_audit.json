@@ -1,0 +1,19 @@
+{
+  "ok": true,
+  "workspace": "/home/yangfp/CAV/2.0.4/CAV-bench/output/proof_20260716_15292623420_p075_is_multiply_prime",
+  "case": "proof_20260716_15292623420_p075_is_multiply_prime",
+  "inputs": {
+    "input_c": "/home/yangfp/CAV/2.0.4/CAV-bench/annotated_input/humaneval/p075_is_multiply_prime.c",
+    "input_v": "/home/yangfp/CAV/2.0.4/CAV-bench/annotated_input/humaneval/p075_is_multiply_prime.v",
+    "annotated_c": "/home/yangfp/CAV/2.0.4/CAV-bench/annotated/proof_20260716_15292623420_p075_is_multiply_prime.c"
+  },
+  "summary": {
+    "findings": 0,
+    "errors": 0,
+    "warnings": 0,
+    "groups": {},
+    "categories": {},
+    "ok": true
+  },
+  "findings": []
+}

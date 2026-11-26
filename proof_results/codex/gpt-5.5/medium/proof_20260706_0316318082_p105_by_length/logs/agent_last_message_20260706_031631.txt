@@ -1,0 +1,15 @@
+Final Result: Success
+
+Completed proof-only run for `p105_by_length`:
+- Ran symexec exactly once.
+- Filled `p105_by_length_proof_manual.v`.
+- Ran the full Coq sequence through `p105_by_length_goal_check.v`; all passed.
+- Scanned editable proof artifacts for `Admitted`, extra `Axiom`, and forbidden lemmas; no hits.
+- Wrote `logs/issues.md` and `logs/metrics.md`.
+
+Edited files:
+- `SeparationLogic/examples/CAV/proof_20260706_0316318082_p105_by_length/p105_by_length_proof_manual.v`
+- `SeparationLogic/examples/CAV/proof_20260706_0316318082_p105_by_length/logs/issues.md`
+- `SeparationLogic/examples/CAV/proof_20260706_0316318082_p105_by_length/logs/metrics.md`
+
+No annotated C, contracts, generated goal/auto/check files, or deps were edited.

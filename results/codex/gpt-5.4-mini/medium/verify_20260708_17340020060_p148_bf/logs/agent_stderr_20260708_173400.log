@@ -1,0 +1,27 @@
+2026-07-08T09:44:38.948696Z ERROR codex_core::tools::router: error=apply_patch verification failed: Failed to find expected lines in /home/yangfp/CAV/DLC/CAV-bench/QualifiedCProgramming/QCP_examples/CAV/verify_20260708_17340020060_p148_bf/verify_20260708_17340020060_p148_bf.c:
+    char *jupiter = "Jupiter";
+    char *saturn = "Saturn";
+    char *uranus = "Uranus";
+    char *neptune = "Neptune";
+    /*@ Assert
+        valid_string(p1) && valid_string(p2) &&
+        string_length(p1) < INT_MAX &&
+        string_length(p2) < INT_MAX &&
+        problem_148_pre_z(p1, p2) &&
+        store_string(planet1, p1) *
+        store_string(planet2, p2) *
+        planet_literals_heap_148(LitMap) &&
+        planet1 == planet1@pre &&
+        planet2 == planet2@pre &&
+        mercury == planet_ptr_148(LitMap, 0) &&
+        venus == planet_ptr_148(LitMap, 1) &&
+        earth == planet_ptr_148(LitMap, 2) &&
+        mars == planet_ptr_148(LitMap, 3) &&
+        jupiter == planet_ptr_148(LitMap, 4) &&
+        saturn == planet_ptr_148(LitMap, 5) &&
+        uranus == planet_ptr_148(LitMap, 6) &&
+        neptune == planet_ptr_148(LitMap, 7)
+    */
+
+    
+    for (m = 0; m < 8; m++) {

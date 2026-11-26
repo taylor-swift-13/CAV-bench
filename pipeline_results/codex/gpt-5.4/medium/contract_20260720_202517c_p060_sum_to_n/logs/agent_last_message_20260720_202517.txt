@@ -1,0 +1,5 @@
+Created [p060_sum_to_n.c](/home/yangfp/CAV/2.0.4/CAV-bench/mid/humaneval/p060_sum_to_n.c) with a function-level contract only, as required. The spec is direct instead of using an external predicate: `Require 0 <= n && n <= 46340` prevents signed `int` overflow in the intermediate `n * (n + 1)`, and `Ensure __return == n * (n + 1) / 2` states the mathematical result.
+
+Updated the required workspace logs at [issues.md](/home/yangfp/CAV/2.0.4/CAV-bench/pipeline_results/codex/gpt-5.4/medium/contract_20260720_202517c_p060_sum_to_n/logs/issues.md) and [metrics.md](/home/yangfp/CAV/2.0.4/CAV-bench/pipeline_results/codex/gpt-5.4/medium/contract_20260720_202517c_p060_sum_to_n/logs/metrics.md). I also recorded that the exact annotation-filling doc paths you specified are missing in this checkout, so I used the closest available docs under that same directory.
+
+Verification status: `cc -fsyntax-only -I QCP_examples/QCP_demos_LLM ../mid/humaneval/p060_sum_to_n.c` passed. `check_spec_wellformed` is not available on `PATH` here, so that required gate could not be run.

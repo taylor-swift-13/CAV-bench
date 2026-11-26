@@ -1,0 +1,5 @@
+Updated [p075_is_multiply_prime.c](../mid/humaneval/p075_is_multiply_prime.c) to use the QCP-accepted top-of-file shape: bare `verification_stdlib.h` include, `Import Coq` before `Extern Coq`, `_Bool` return type, and a function-level-only contract. The companion [p075_is_multiply_prime.v](../mid/humaneval/p075_is_multiply_prime.v) remains definition-only and supplies `multiply_prime3`.
+
+Checks I could run passed: `coqc ../mid/humaneval/p075_is_multiply_prime.v` and `gcc -fsyntax-only -std=c11 -IQCP_examples/QCP_demos_LLM ../mid/humaneval/p075_is_multiply_prime.c`. I also updated [issues.md](../output/contract_20260716_201358c_p075_is_multiply_prime/logs/issues.md) and [metrics.md](../output/contract_20260716_201358c_p075_is_multiply_prime/logs/metrics.md) with the attempt-3 repair and current gate status.
+
+This run is still `Pending`, not `Success`, because the official `check_spec_wellformed` runner is not exposed in this environment, so I could not execute the required wellformed gate.

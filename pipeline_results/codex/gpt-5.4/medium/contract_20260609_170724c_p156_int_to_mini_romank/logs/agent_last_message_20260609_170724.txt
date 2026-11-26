@@ -1,0 +1,18 @@
+Completed the contract workflow for `p156_int_to_mini_romank`.
+
+Artifacts:
+- [p156_int_to_mini_romank.c](/home/yangfp/CAV/C/CAV/mid/humaneval/p156_int_to_mini_romank.c)
+- [p156_int_to_mini_romank.v](/home/yangfp/CAV/C/CAV/mid/humaneval/p156_int_to_mini_romank.v)
+
+I kept the final `mid` C contract free of verify-stage annotations, used bare-name verification headers, and preserved the Roman-conversion semantics with helper function contracts plus a definition-only Coq spec. The first symexec gate timed out on a fully inlined version, so I refactored back to helper functions without `where` annotations; the final gate passed.
+
+Gates passed:
+- `check_spec_wellformed`: `well_formed` with `symexec_exit=0`
+- definition-only `.v` audit: passed
+- `coqc` on `mid/humaneval/p156_int_to_mini_romank.v`: passed
+
+Logs:
+- [issues.md](/home/yangfp/CAV/C/CAV/pipeline_results/codex/gpt-5.4/medium/contract_20260609_170724c_p156_int_to_mini_romank/logs/issues.md)
+- [metrics.md](/home/yangfp/CAV/C/CAV/pipeline_results/codex/gpt-5.4/medium/contract_20260609_170724c_p156_int_to_mini_romank/logs/metrics.md)
+
+Final Result: Success

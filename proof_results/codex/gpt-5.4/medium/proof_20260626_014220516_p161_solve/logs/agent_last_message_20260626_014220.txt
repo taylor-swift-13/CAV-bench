@@ -1,0 +1,5 @@
+Proof stage is not complete.
+
+I ran the required single `symexec` successfully and generated the case files under [SeparationLogic/examples/CAV/proof_20260626_014220516_p161_solve](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/proof_20260626_014220516_p161_solve:1). I also started filling [p161_solve_proof_manual.v](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/proof_20260626_014220516_p161_solve/p161_solve_proof_manual.v:1), but the manual proof does not compile yet.
+
+The immediate blocker is twofold: the proof itself is still incomplete, and this repo has a load-path pollution issue from another CAV workspace under `SeparationLogic/examples/CAV/verify_20260626_00422531237_p054_same_chars`, whose generated `deps/string_bridge.vo` keeps colliding with this case’s bare `Require Import string_bridge`. I worked around it repeatedly to keep debugging, but the final-check sequence still does not pass end-to-end, so I did not emit `Final Result: Success`, and this is not a confirmed `contract_program_mismatch_blocker`, so I also did not emit `Final Result: Fail`.

@@ -1,0 +1,16 @@
+Everything is in order:
+
+1. **Annotated C** — Original program preserved, with `Inv Assert` added to the loop containing the key mathematical invariant `s == sum_odd_at_even_upto(i, lv)`, bounds, `@pre` bridges, and array ownership.
+
+2. **proof_manual.v** — 0 `Admitted`, 0 unwanted `Axiom`. All 5 manual proof obligations discharged with real proofs:
+   - `safety_wit_10`: overflow safety using `sum_odd_at_even_int_range`
+   - `entail_wit_1`: loop initialization (trivial via `pre_process`)
+   - `entail_wit_2_1`: loop step when element is odd (unfolding `sum_odd_at_even_upto(i+1)`)
+   - `entail_wit_2_2`: loop step when element is not odd
+   - `return_wit_1`: postcondition via inline inductive lemma proving sum equality when `2*i >= Zlength(lv)`
+
+3. **Final-check sequence** — All 5 files compile in dependency order (deps → goal → proof_auto → proof_manual → goal_check).
+
+4. **Cleanup** — `.tmp` directory removed, no `.aux` files, logs contain only `issues.md` and `metrics.md`.
+
+Final Result: Success

@@ -1,0 +1,11 @@
+Final Result: Success
+
+Completed the case in the active QCP mirror. Symexec reaches the end, all eight manual witness obligations are proved, and the final dependency-ordered `coqc` sequence passed through `p123_get_odd_collatz_goal_check.v`.
+
+Updated:
+- `QCP_examples/CAV/verify_20260621_09334321205_p123_get_odd_collatz/verify_20260621_09334321205_p123_get_odd_collatz.c`
+- `SeparationLogic/examples/CAV/verify_20260621_09334321205_p123_get_odd_collatz/p123_get_odd_collatz_proof_manual.v`
+- `SeparationLogic/examples/CAV/verify_20260621_09334321205_p123_get_odd_collatz/logs/issues.md`
+- `SeparationLogic/examples/CAV/verify_20260621_09334321205_p123_get_odd_collatz/logs/metrics.md`
+
+Final scans show no `Admitted.` or `Axiom` in the formal manual, and no Coq compile byproducts remain. `logs/.tmp` still has busy sandbox runtime mount entries that could not be deleted from inside this process; this is recorded in `metrics.md`.

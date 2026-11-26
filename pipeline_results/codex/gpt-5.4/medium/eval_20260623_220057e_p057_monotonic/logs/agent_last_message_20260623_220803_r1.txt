@@ -1,0 +1,3 @@
+语义评估已完成，结果已写入 [issues.md](/home/yangfp/CAV/C/CAV/pipeline_results/codex/gpt-5.4/medium/eval_20260623_220057e_p057_monotonic/logs/issues.md), [metrics.md](/home/yangfp/CAV/C/CAV/pipeline_results/codex/gpt-5.4/medium/eval_20260623_220057e_p057_monotonic/logs/metrics.md), [final_result.md](/home/yangfp/CAV/C/CAV/pipeline_results/codex/gpt-5.4/medium/eval_20260623_220057e_p057_monotonic/logs/final_result.md)。
+
+最终结论是 `Spec verdict: Buggy`、`Judge verdict: Fail`。唯一判失败的项是 `Precondition strength`：[`../mid/humaneval/p057_monotonic.c` 第 8 行](/home/yangfp/CAV/C/CAV/mid/humaneval/p057_monotonic.c:8) 的 `l_size < INT_MAX` 比实现真实需要更强，额外排除了 `l_size == INT_MAX`；其余 judge 项都记为 `Pass`。本轮按 stage boundary 只做了语义 judge，没有接管 contract runner 的 wellformed/compile/scan gate。

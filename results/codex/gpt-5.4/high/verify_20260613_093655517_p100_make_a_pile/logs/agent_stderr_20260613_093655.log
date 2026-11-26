@@ -1,0 +1,11 @@
+2026-06-13T02:30:34.425188Z ERROR codex_core::tools::router: error=apply_patch verification failed: Failed to find expected lines in /home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260613_093655517_p100_make_a_pile/p100_make_a_pile_proof_manual.v:
+  - split_pures.
+    + dump_pre_spatial. reflexivity.
+    + dump_pre_spatial. lia.
+    + dump_pre_spatial. lia.
+    + dump_pre_spatial. rewrite H1. exact H4.
+    + dump_pre_spatial. rewrite H1. exact H5.
+    + dump_pre_spatial. lia.
+    + dump_pre_spatial. rewrite H1. lia.
+Qed.
+2026-06-13T03:02:48.338071Z ERROR codex_core::tools::router: error=exec_command failed for `/bin/bash -lc 'cd /home/yangfp/CAV/C/CAV/QualifiedCProgramming && rm -rf SeparationLogic/examples/CAV/verify_20260613_093655517_p100_make_a_pile/.tmp SeparationLogic/examples/CAV/verify_20260613_093655517_p100_make_a_pile/logs/.tmp && rm -f SeparationLogic/examples/CAV/verify_20260613_093655517_p100_make_a_pile/.p100_make_a_pile_goal.aux SeparationLogic/examples/CAV/verify_20260613_093655517_p100_make_a_pile/.p100_make_a_pile_goal_check.aux SeparationLogic/examples/CAV/verify_20260613_093655517_p100_make_a_pile/.p100_make_a_pile_proof_auto.aux SeparationLogic/examples/CAV/verify_20260613_093655517_p100_make_a_pile/.p100_make_a_pile_proof_manual.aux'`: CreateProcess { message: "Rejected(\"`/bin/bash -lc 'cd /home/yangfp/CAV/C/CAV/QualifiedCProgramming && rm -rf SeparationLogic/examples/CAV/verify_20260613_093655517_p100_make_a_pile/.tmp SeparationLogic/examples/CAV/verify_20260613_093655517_p100_make_a_pile/logs/.tmp && rm -f SeparationLogic/examples/CAV/verify_20260613_093655517_p100_make_a_pile/.p100_make_a_pile_goal.aux SeparationLogic/examples/CAV/verify_20260613_093655517_p100_make_a_pile/.p100_make_a_pile_goal_check.aux SeparationLogic/examples/CAV/verify_20260613_093655517_p100_make_a_pile/.p100_make_a_pile_proof_auto.aux SeparationLogic/examples/CAV/verify_20260613_093655517_p100_make_a_pile/.p100_make_a_pile_proof_manual.aux'` rejected: blocked by policy\")" }

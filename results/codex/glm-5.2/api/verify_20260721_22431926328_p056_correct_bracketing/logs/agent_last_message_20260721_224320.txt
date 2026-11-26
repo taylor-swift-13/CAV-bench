@@ -1,0 +1,20 @@
+**Verification Complete**
+
+**Case**: `p056_correct_bracketing` — direct proof for a bracket-balancing checker (`<`/`>` matching).
+
+**What was done**:
+- Added one loop invariant (`Inv Assert`) to `verify_20260721_22431926328_p056_correct_bracketing.c` relating `level` to `angle_level_upto(i, l)` and maintaining `angle_nonnegative_prefix(i, l)`. No changes to executable code or function contract.
+- Symexec succeeded on first run, generating 7 manual VCs (1 init, 3 loop-step, 3 return).
+- All 7 VCs proven in `p056_correct_bracketing_proof_manual.v` with real proof work — no `Admitted`, no `Axiom`, no helper lemmas, no forbidden top-level definitions.
+- Full compilation sequence passes: deps → goal → proof_auto → proof_manual → goal_check (exit 0).
+- Cleaned up `.tmp/` and all `.aux` files. Deps unmodified.
+
+**Key proof techniques**:
+- `angle_level_upto` recurrence (`i+1 = i + angle_delta(Znth i l 0)`) proved inline via `Z2Nat.inj_succ`/`Z2Nat.id`
+- `app_Znth1` to bridge `Znth i (l ++ 0::nil) 0` and `Znth i l 0`
+- `angle_delta` computation by `Z.eqb` destruct
+- `angle_nonnegative_prefix` extension: case-split `k < i \/ k = i`, with k=i case discharged by the `if (level < 0) return 0` guard
+
+**Files written**: annotated C, `proof_manual.v`, `logs/issues.md`, `logs/metrics.md`.
+
+Final Result: Success

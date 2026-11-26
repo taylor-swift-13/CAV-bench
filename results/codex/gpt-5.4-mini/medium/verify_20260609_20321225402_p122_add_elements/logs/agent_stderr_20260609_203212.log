@@ -1,0 +1,14 @@
+2026-06-09T12:34:46.511520Z ERROR codex_core::tools::router: error=exec_command failed for `/bin/bash -lc "sed -n '1,260p' SeparationLogic/examples/CAV/verify_20260609_20321225402_p122_add_elements/logs/agent_audit.log"`: CreateProcess { message: "Rejected(\"Failed to create unified exec process: No such file or directory (os error 2)\")" }
+2026-06-09T12:34:46.511699Z ERROR codex_core::tools::router: error=exec_command failed for `/bin/bash -lc "sed -n '1,220p' SeparationLogic/examples/CAV/verify_20260609_20321225402_p122_add_elements/p122_add_elements_goal_check.v"`: CreateProcess { message: "Rejected(\"Failed to create unified exec process: No such file or directory (os error 2)\")" }
+2026-06-09T12:47:55.305054Z ERROR codex_core::tools::router: error=apply_patch verification failed: Failed to find expected lines in /home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260609_20321225402_p122_add_elements/p122_add_elements_proof_manual.v:
+      assert (Hsub : sublist 0 (Z.of_nat (S n)) lv = sublist 0 (Z.of_nat n) lv ++ [x]).
+      { subst x.
+        rewrite sublist_one_ele' by lia.
+        reflexivity.
+      }
+2026-06-09T12:48:45.795607Z ERROR codex_core::tools::router: error=apply_patch verification failed: Failed to find expected lines in /home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260609_20321225402_p122_add_elements/p122_add_elements_proof_manual.v:
+      assert (Hsub : sublist 0 (Z.of_nat (S n)) lv = sublist 0 (Z.of_nat n) lv ++ cons x nil).
+      { subst x.
+        rewrite sublist_one_ele' by lia.
+        reflexivity.
+      }

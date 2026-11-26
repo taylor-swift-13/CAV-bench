@@ -1,0 +1,15 @@
+Current state is not runner-ready.
+
+I completed the annotation/symexec side in [verify_20260623_135038v_p014_all_prefixes.c](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260623_135038v_p014_all_prefixes/verify_20260623_135038v_p014_all_prefixes.c:1). `symexec` now reaches EOF and regenerates `goal/proof_auto/proof_manual/goal_check`. I also added a local wrapper [p014_all_prefixes.v](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260623_135038v_p014_all_prefixes/p014_all_prefixes.v:1) so [p014_all_prefixes_goal.v](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260623_135038v_p014_all_prefixes/p014_all_prefixes_goal.v:1) compiles.
+
+The remaining blocker is manual proof completion in [p014_all_prefixes_proof_manual.v](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260623_135038v_p014_all_prefixes/p014_all_prefixes_proof_manual.v:1). The first failed obligation already shows the real issue: `copy_prefix_safety_wit_2` needs integer-range facts coming from local `store` resources, not just the explicit pure hypotheses. I started replacing `Admitted` with real proofs, but `coqc` still fails there, so I did not proceed to logs/final-check cleanup.
+
+What I verified:
+- `symexec`: passes
+- `deps/p014_all_prefixes.v`: compiles
+- local wrapper `p014_all_prefixes.v`: compiles
+- `p014_all_prefixes_goal.v`: compiles
+- `p014_all_prefixes_proof_auto.v`: compiles
+- `p014_all_prefixes_proof_manual.v`: fails
+
+The next step is to finish the manual witnesses using the store-validity lemmas for local `Int` stores and the `PtrArray`/`CharArray` split-merge lemmas already present in the environment.

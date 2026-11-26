@@ -1,0 +1,18 @@
+2026-06-14T05:40:11.468970Z ERROR codex_core::tools::router: error=failed to parse function arguments: duplicate field `tty` at line 1 column 246
+2026-06-14T05:47:15.134707Z ERROR codex_core::tools::router: error=apply_patch verification failed: Failed to find expected lines in /home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260614_13385412456_p136_largest_smallest_integers/p136_largest_smallest_integers_proof_manual.v:
+    + dump_pre_spatial. exact H1.
+    + dump_pre_spatial. exact H1.
+    + dump_pre_spatial.
+      rewrite Zsublist_nil by lia.
+      unfold largest_smallest_prefix, largest_negative_state, smallest_positive_state.
+      split.
+2026-06-14T05:47:25.980626Z ERROR codex_core::tools::router: error=apply_patch verification failed: Failed to find expected lines in /home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260614_13385412456_p136_largest_smallest_integers/p136_largest_smallest_integers_proof_manual.v:
+    + dump_pre_spatial. lia.
+    + dump_pre_spatial.
+      rewrite Zsublist_nil by lia.
+      unfold largest_smallest_prefix, largest_negative_state, smallest_positive_state.
+      split.
+2026-06-14T06:02:29.493875Z ERROR codex_core::tools::router: error=exec_command failed for `/bin/bash -lc "sed -n '1,140p' SeparationLogic/examples/CAV/verify_20260614_13385412456_p136_largest_smallest_integers/deps/p136_largest_smallest_integers.v"`: CreateProcess { message: "Rejected(\"Failed to create unified exec process: No such file or directory (os error 2)\")" }
+2026-06-14T06:02:29.506120Z ERROR codex_core::tools::router: error=exec_command failed for `/bin/bash -lc "sed -n '1,220p' SeparationLogic/examples/CAV/verify_20260614_13385412456_p136_largest_smallest_integers/p136_largest_smallest_integers_goal.v"`: CreateProcess { message: "Rejected(\"Failed to create unified exec process: No such file or directory (os error 2)\")" }
+2026-06-14T06:13:33.271769Z ERROR codex_core::tools::router: error=exec_command failed for `/bin/bash -lc "nl -ba SeparationLogic/examples/CAV/verify_20260614_13385412456_p136_largest_smallest_integers/p136_largest_smallest_integers_proof_manual.v | sed -n '86,102p'"`: CreateProcess { message: "Rejected(\"Failed to create unified exec process: No such file or directory (os error 2)\")" }
+2026-06-14T06:20:44.278718Z ERROR codex_core::tools::router: error=failed to parse function arguments: invalid type: null, expected i32 at line 1 column 18

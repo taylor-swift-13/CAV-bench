@@ -1,0 +1,14 @@
+Current state: not finished.
+
+What changed:
+- Added `string_bridge` import and the missing `strlen(brackets) /*@ where l = l, n = len */` instantiation in [verify_20260609_08515427990_p056_correct_bracketing.c](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260609_08515427990_p056_correct_bracketing/verify_20260609_08515427990_p056_correct_bracketing.c).
+- Added `len < INT_MAX` to the loop invariant in the same file, which was the missing safety fact for the upper-bound witness.
+- Began filling [p056_correct_bracketing_proof_manual.v](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260609_08515427990_p056_correct_bracketing/p056_correct_bracketing_proof_manual.v), including `proof_of_p056_correct_bracketing_safety_wit_4` and a first attempt at `proof_of_p056_correct_bracketing_entail_wit_1`.
+
+Current blocker:
+- `run_audit.sh` still fails at `goal_check.v` because `proof_manual.v` is incomplete.
+- The immediate compile failure is in `proof_of_p056_correct_bracketing_entail_wit_1`:
+  - `Proof. pre_process. split_pures; try lia.` leaves open goals.
+- The latest audit got past `symexec`, `goal.v`, `proof_auto.v`, and `proof_manual.v` compilation enough to reach `goal_check.v`, but the manual witness set is still not complete.
+
+If you want, I can continue from here by finishing the remaining manual witnesses in `proof_manual.v` until `goal_check.v` passes.

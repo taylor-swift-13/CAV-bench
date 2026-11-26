@@ -1,0 +1,16 @@
+Final Result: Success
+
+Completed the QCP verification for `p008_sum_product`.
+
+Changed:
+- Added loop invariants in `verify_20260618_11225727303_p008_sum_product.c` for prefix sum/product, array ownership, and `out != 0`.
+- Replaced all `Admitted` manual VCs in `p008_sum_product_proof_manual.v` with compiling proofs.
+- Wrote `logs/issues.md` and `logs/metrics.md`.
+
+Verified:
+- `symexec` succeeded.
+- Ordered `coqc` sequence succeeded: deps, goal, proof_auto, proof_manual, goal_check.
+- Required audit script returned `[audit] SUCCESS`.
+- Manual proof scan found no `Admitted`, `admit`, `Abort`, or extra `Axiom`.
+
+A sandbox-owned `logs/.tmp` mount resisted directory removal, but case scratch files and `.aux` files were cleaned as far as the environment allowed.

@@ -1,0 +1,3 @@
+Final Result: Success
+
+The active QCP mirror is ready for runner acceptance. Symexec completed, the dependency-ordered Coq sequence through `p077_iscuber_goal_check.v` passed, manual proof obligations in `p077_iscuber_proof_manual.v` are discharged, and `logs/issues.md` plus `logs/metrics.md` were written.

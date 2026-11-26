@@ -1,0 +1,10 @@
+2026-07-18T20:55:53.031817Z ERROR codex_core::tools::router: error=apply_patch verification failed: Failed to find expected lines in /home/yangfp/CAV/main/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260719_04163114898_p011_string_xor/p011_string_xor_proof_manual.v:
+  assert (Hl : l = outl ++ outz :: nil).
+  {
+    transitivity (sublist 0 (retval + 1) l).
+    - symmetry. apply sublist_self. lia.
+    - rewrite (sublist_split 0 (retval + 1) retval l) by lia.
+      rewrite (@sublist_single Z 0 retval l) by lia.
+      reflexivity.
+  }
+  rewrite Hl.

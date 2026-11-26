@@ -1,0 +1,12 @@
+Compilation and audit are complete for `p065_circular_shift`.
+
+- `symexec` regenerated the goal/proof artifacts after the annotation/import fixes.
+- Dependency-ordered `coqc` passed for the staged deps, goal, proof_auto, proof_manual, and goal_check.
+- `bash SeparationLogic/examples/CAV/verify_20260609_10081016143_p065_circular_shift/run_audit.sh` returned `0`.
+- Temporary backups and Coq build artifacts for this case were cleaned up.
+
+Logs:
+- [issues.md](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260609_10081016143_p065_circular_shift/logs/issues.md)
+- [metrics.md](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260609_10081016143_p065_circular_shift/logs/metrics.md)
+
+Final Result: Success

@@ -1,0 +1,11 @@
+{
+  "status": "eval_gate_failed",
+  "name": "p054_same_chars",
+  "workspaces": [
+    "/home/yangfp/CAV/C/CAV/pipeline_results/codex/gpt-5.4/medium/contract_20260611_205024c_p054_same_chars",
+    "/home/yangfp/CAV/C/CAV/pipeline_results/codex/gpt-5.4/medium/eval_20260611_205024e_p054_same_chars"
+  ],
+  "generated_input": "/home/yangfp/CAV/C/CAV/mid/humaneval/p054_same_chars.c",
+  "generated_input_dir": "/home/yangfp/CAV/C/CAV/mid/humaneval",
+  "generated_input_cleanup": "deleted /home/yangfp/CAV/C/CAV/mid/humaneval/p054_same_chars.c, /home/yangfp/CAV/C/CAV/mid/humaneval/p054_same_chars.v"
+}

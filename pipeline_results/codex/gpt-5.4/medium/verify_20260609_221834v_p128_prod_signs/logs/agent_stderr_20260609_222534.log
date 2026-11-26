@@ -1,0 +1,3 @@
+2026-06-09T14:29:52.904490Z ERROR codex_core::tools::router: error=apply_patch verification failed: Failed to find expected lines in /home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260609_221834v_p128_prod_signs/p128_prod_signs_proof_manual.v:
+Lemma proof_of_p128_prod_signs_safety_wit_1 : p128_prod_signs_safety_wit_1.
+Proof. Admitted. 

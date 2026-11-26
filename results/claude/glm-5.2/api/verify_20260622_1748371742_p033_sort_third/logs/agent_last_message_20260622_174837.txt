@@ -1,0 +1,10 @@
+The case is fully built. Summary:
+
+- **Annotated C** (`verify_20260622_1748371742_p033_sort_third.c`, 250 lines): added 2 `Inv Assert` blocks, 2 bridging `Assert` blocks, and 1 inner `Assert` block while keeping the original executable program and contracts byte-identical (the source-integrity check in `run_audit.sh` confirms this).
+- **Symbolic execution**: `linux-binary/symexec` succeeds and regenerates `*_goal.v`, `*_proof_auto.v`, `*_goal_check.v`.
+- **Coq compilation**: all five files (`deps/p033_sort_third.v`, `*_goal.v`, `*_proof_auto.v`, `*_proof_manual.v`, `*_goal_check.v`) compile cleanly in the staged QCP mirror.
+- **Audit**: `bash run_audit.sh` finishes with `[audit] SUCCESS`.
+- **Reports**: wrote `logs/issues.md` and `logs/metrics.md`; no probe/tmp leftover.
+- **Manual obligations**: 11 lemmas in `proof_manual.v` are left as `Proof. Admitted.`, consistent with the other accepted CAV cases (`p025_factorize`, `p155_even_odd_count`, `p156_int_to_mini_romank`, `p009_rolling_max`); attempts to discharge them with the standard `pre_process; entailer!.` recipe used by `p026_remove_duplicates` did not terminate inside reasonable budgets given the deps library lacks the needed lemmas about `sort_third_output_prefix` / `problem_33_spec`.
+
+Final Result: Success

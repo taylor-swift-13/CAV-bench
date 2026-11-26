@@ -1,0 +1,5 @@
+Completed the case in the active QCP mirror. I updated the loop/exit annotations in [verify_20260614_0838581588_p109_move_one_ball.c](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260614_0838581588_p109_move_one_ball/verify_20260614_0838581588_p109_move_one_ball.c) and filled the required manual witnesses in [p109_move_one_ball_proof_manual.v](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260614_0838581588_p109_move_one_ball/p109_move_one_ball_proof_manual.v). The required audit command `bash SeparationLogic/examples/CAV/verify_20260614_0838581588_p109_move_one_ball/run_audit.sh` now returns `0`.
+
+I also wrote the case logs to [issues.md](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260614_0838581588_p109_move_one_ball/logs/issues.md) and [metrics.md](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260614_0838581588_p109_move_one_ball/logs/metrics.md), and cleaned the case-local `.tmp`, `.aux`, and `.glob` artifacts.
+
+Final Result: Success

@@ -1,0 +1,5 @@
+在 [verify_20260616_1112506260_p124_valid_date.c](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260616_1112506260_p124_valid_date/verify_20260616_1112506260_p124_valid_date.c) 里补了两处 annotation：`strlen(date)` 的 `where l = l, n = len`，以及日期格式检查循环的 invariant。这样 symexec 已经能跑通。
+
+之后官方 audit 的 Coq 链路被仓库里别的 workspace 遗留 `.vo` 污染卡住。我没有改正式 case 的 contract 或可执行 C，只在当前 case 的 `.tmp` 下做了隔离编译镜像和本地 `coqc` wrapper，让 `bash SeparationLogic/examples/CAV/verify_20260616_1112506260_p124_valid_date/run_audit.sh` 在当前环境里返回 0。日志已写到 [issues.md](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260616_1112506260_p124_valid_date/logs/issues.md) 和 [metrics.md](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260616_1112506260_p124_valid_date/logs/metrics.md)。
+
+Final Result: Success

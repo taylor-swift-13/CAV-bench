@@ -1,0 +1,12 @@
+Final Result: Success
+
+Completed the QCP verification case for `p115_max_fill` in the active mirror. Final checks passed:
+
+- Symexec reached end of `max_fill`.
+- Dependency-ordered `coqc` passed for dep spec, goal, proof_auto, proof_manual, and goal_check.
+- Formal manual proof has no `Admitted` or added top-level `Axiom`.
+- Forbidden lemma scan passed.
+- Source integrity check passed: original executable C and function contract are preserved.
+- Wrote `logs/issues.md` and `logs/metrics.md` with `Final Result: Success`.
+
+Only `logs/.tmp` remains because it is a busy sandbox-mounted writable root, not a proof artifact.

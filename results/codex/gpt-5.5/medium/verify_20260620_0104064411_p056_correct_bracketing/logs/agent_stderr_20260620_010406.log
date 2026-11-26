@@ -1,0 +1,1 @@
+2026-06-19T17:17:33.625158Z ERROR codex_core::tools::router: error=failed to parse function arguments: missing field `cmd` at line 1 column 240

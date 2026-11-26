@@ -31,6 +31,7 @@ Local Open Scope Z_scope.
 
 
 
+
 Lemma triples_k_nonneg_147 : forall n i j fuel,
   0 <= triples_k_aux_147 n i j fuel.
 Proof.
@@ -631,38 +632,60 @@ Ltac solve_safety_147 :=
 Ltac solve_entail_147 :=
   left; pre_process; andp_cancel; auto; try lia; try nia.
 
-Lemma proof_of_get_matrix_triples_safety_wit_10 : get_matrix_triples_safety_wit_10.
-Proof. solve_safety_147. Qed.
+Lemma gt_legacy_proof_of_get_matrix_triples_safety_wit_10 : get_matrix_triples_safety_wit_10.
+Proof.
+  pre_process.
+Qed.
 
-Lemma proof_of_get_matrix_triples_safety_wit_11 : get_matrix_triples_safety_wit_11.
-Proof. solve_safety_147. Qed.
+Lemma gt_legacy_proof_of_get_matrix_triples_safety_wit_11 : get_matrix_triples_safety_wit_11.
+Proof.
+  pre_process.
+Qed.
 
-Lemma proof_of_get_matrix_triples_safety_wit_12 : get_matrix_triples_safety_wit_12.
-Proof. solve_safety_147. Qed.
+Lemma gt_legacy_proof_of_get_matrix_triples_safety_wit_12 : get_matrix_triples_safety_wit_12.
+Proof.
+  pre_process.
+Qed.
 
-Lemma proof_of_get_matrix_triples_safety_wit_13 : get_matrix_triples_safety_wit_13.
-Proof. solve_safety_147. Qed.
+Lemma gt_legacy_proof_of_get_matrix_triples_safety_wit_13 : get_matrix_triples_safety_wit_13.
+Proof.
+  pre_process.
+Qed.
 
-Lemma proof_of_get_matrix_triples_safety_wit_14 : get_matrix_triples_safety_wit_14.
-Proof. solve_safety_147. Qed.
+Lemma gt_legacy_proof_of_get_matrix_triples_safety_wit_14 : get_matrix_triples_safety_wit_14.
+Proof.
+  pre_process.
+Qed.
 
-Lemma proof_of_get_matrix_triples_safety_wit_15 : get_matrix_triples_safety_wit_15.
-Proof. solve_safety_147. Qed.
+Lemma gt_legacy_proof_of_get_matrix_triples_safety_wit_15 : get_matrix_triples_safety_wit_15.
+Proof.
+  pre_process.
+Qed.
 
-Lemma proof_of_get_matrix_triples_safety_wit_16 : get_matrix_triples_safety_wit_16.
-Proof. solve_safety_147. Qed.
+Lemma gt_legacy_proof_of_get_matrix_triples_safety_wit_16 : get_matrix_triples_safety_wit_16.
+Proof.
+  pre_process.
+Qed.
 
-Lemma proof_of_get_matrix_triples_safety_wit_17 : get_matrix_triples_safety_wit_17.
-Proof. solve_safety_147. Qed.
+Lemma gt_legacy_proof_of_get_matrix_triples_safety_wit_17 : get_matrix_triples_safety_wit_17.
+Proof.
+  pre_process.
+Qed.
 
-Lemma proof_of_get_matrix_triples_safety_wit_18 : get_matrix_triples_safety_wit_18.
-Proof. solve_safety_147. Qed.
+Lemma gt_legacy_proof_of_get_matrix_triples_safety_wit_18 : get_matrix_triples_safety_wit_18.
+Proof.
+  pre_process.
+Qed.
 
-Lemma proof_of_get_matrix_triples_safety_wit_19 : get_matrix_triples_safety_wit_19.
-Proof. solve_safety_147. Qed.
+Lemma gt_legacy_proof_of_get_matrix_triples_safety_wit_19 : get_matrix_triples_safety_wit_19.
+Proof.
+  pre_process.
+Qed.
 
-Lemma proof_of_get_matrix_triples_safety_wit_20 : get_matrix_triples_safety_wit_20.
-Proof. solve_safety_147. Qed.
+Lemma gt_legacy_proof_of_get_matrix_triples_safety_wit_20 : get_matrix_triples_safety_wit_20.
+Proof.
+  pre_process.
+Qed.
 
 Lemma proof_of_get_matrix_triples_safety_wit_26 : get_matrix_triples_safety_wit_26.
 Proof.

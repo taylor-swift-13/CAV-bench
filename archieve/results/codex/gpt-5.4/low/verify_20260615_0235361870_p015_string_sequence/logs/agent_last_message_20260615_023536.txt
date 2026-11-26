@@ -1,0 +1,6 @@
+`symexec` now succeeds and the generated `goal.v`, `proof_auto.v`, and `proof_manual.v` compile up to `goal_check`. I updated [verify_20260615_0235361870_p015_string_sequence.c](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260615_0235361870_p015_string_sequence/verify_20260615_0235361870_p015_string_sequence.c) with loop invariants/asserts and added the missing Coq import for `base_conversion_lib`.
+
+The case is not complete yet. `bash SeparationLogic/examples/CAV/verify_20260615_0235361870_p015_string_sequence/run_audit.sh` now fails only at `goal_check` because `proof_manual.v` is still empty and `proof_auto.v` does not provide these required theorems:
+`proof_of_p015_string_sequence_safety_wit_19`, `33`, `34`, `40`, `entail_wit_1` through `entail_wit_13`, and `return_wit_1`.
+
+The remaining work is manual Rocq proof construction in [p015_string_sequence_proof_manual.v](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260615_0235361870_p015_string_sequence/p015_string_sequence_proof_manual.v). I did not reach a successful final audit, so I am not writing `Final Result: Success`.

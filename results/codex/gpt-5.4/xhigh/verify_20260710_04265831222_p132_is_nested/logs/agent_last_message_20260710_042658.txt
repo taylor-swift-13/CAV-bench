@@ -1,0 +1,7 @@
+Final Result: Success
+
+I updated the staged C file [verify_20260710_04265831222_p132_is_nested.c](/home/yangfp/CAV/C/CAV-bench/QualifiedCProgramming/QCP_examples/CAV/verify_20260710_04265831222_p132_is_nested/verify_20260710_04265831222_p132_is_nested.c:55) by adding the loop invariant based on `subseq_state_prefix`, and completed all 12 manual witness proofs in [p132_is_nested_proof_manual.v](/home/yangfp/CAV/C/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260710_04265831222_p132_is_nested/p132_is_nested_proof_manual.v:24).
+
+I reran symexec and then the full serial QCP final-check compile sequence. `deps/string_bridge.v`, `deps/p132_is_nested.v`, `p132_is_nested_goal.v`, `p132_is_nested_proof_auto.v`, `p132_is_nested_proof_manual.v`, and `p132_is_nested_goal_check.v` all compiled successfully. I also wrote [issues.md](/home/yangfp/CAV/C/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260710_04265831222_p132_is_nested/logs/issues.md:1) and [metrics.md](/home/yangfp/CAV/C/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260710_04265831222_p132_is_nested/logs/metrics.md:1).
+
+Case-local `.tmp` and `.aux` artifacts were cleaned. The only leftover temp path is the runtime-managed `logs/.tmp` mount points (`.agents`, `.codex`), which were busy and are documented in `issues.md`; they are environment artifacts, not case proof artifacts.

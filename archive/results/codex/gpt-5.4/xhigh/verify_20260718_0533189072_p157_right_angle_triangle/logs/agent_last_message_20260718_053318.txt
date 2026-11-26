@@ -1,0 +1,5 @@
+Implemented the 4 manual return-witness proofs in [p157_right_angle_triangle_proof_manual.v](/home/yangfp/CAV/2.0.4/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260718_0533189072_p157_right_angle_triangle/p157_right_angle_triangle_proof_manual.v). No annotation or contract changes were needed; `symexec` succeeded on the staged C file as-is. I also wrote the run notes to [issues.md](/home/yangfp/CAV/2.0.4/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260718_0533189072_p157_right_angle_triangle/logs/issues.md) and [metrics.md](/home/yangfp/CAV/2.0.4/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260718_0533189072_p157_right_angle_triangle/logs/metrics.md).
+
+Verification passed in the required order: `symexec`, then `coqc` for `deps/p157_right_angle_triangle.v`, `p157_right_angle_triangle_goal.v`, `p157_right_angle_triangle_proof_auto.v`, `p157_right_angle_triangle_proof_manual.v`, and `p157_right_angle_triangle_goal_check.v`. The final `proof_manual.v` has no remaining `Admitted.` or `Abort.`, and the forbidden-lemma scan was clean.
+
+Final Result: Success

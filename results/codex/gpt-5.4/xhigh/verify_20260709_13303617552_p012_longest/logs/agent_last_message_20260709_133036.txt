@@ -1,0 +1,5 @@
+Completed the active case. I finished [p012_longest_proof_manual.v](/home/yangfp/CAV/DLC/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260709_13303617552_p012_longest/p012_longest_proof_manual.v), proving the remaining `longest_entail_wit_8` obligation, removing the generated split-goal stub lemmas, and rewriting the merge-back spatial proofs to eliminate forbidden lemma usage. I also wrote [issues.md](/home/yangfp/CAV/DLC/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260709_13303617552_p012_longest/logs/issues.md) and [metrics.md](/home/yangfp/CAV/DLC/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260709_13303617552_p012_longest/logs/metrics.md).
+
+The required `symexec` command passed, and the ordered `coqc` sequence passed for `deps/p012_longest.v`, `p012_longest_goal.v`, `p012_longest_proof_auto.v`, `p012_longest_proof_manual.v`, and `p012_longest_goal_check.v`. The active case `.tmp/` backups and case-local `.aux` files were cleaned. The preexisting runner-managed `logs/.tmp` directory was left untouched to stay within the logs write boundary.
+
+Final Result: Success

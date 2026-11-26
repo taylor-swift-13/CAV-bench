@@ -1,0 +1,7 @@
+Final Result: Success
+
+Symexec completed and the full dependency-ordered QCP final-check passed: staged dep, goal, proof_auto, proof_manual, and goal_check. `p077_iscuber_proof_manual.v` is empty, so there were no manual proof obligations.
+
+Wrote the required audit files:
+- `SeparationLogic/examples/CAV/verify_20260713_11350610591_p077_iscuber/logs/issues.md`
+- `SeparationLogic/examples/CAV/verify_20260713_11350610591_p077_iscuber/logs/metrics.md`

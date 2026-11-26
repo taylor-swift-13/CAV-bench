@@ -1,0 +1,10 @@
+Blocked on annotation/symexec for [verify_20260609_1323002575_p079_decimal_to_binary.c](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260609_1323002575_p079_decimal_to_binary/verify_20260609_1323002575_p079_decimal_to_binary.c).
+
+- `linux-binary/symexec` never got past the first allocation/zeroing boundary.
+- The recurring failure is `cannot find the program variable out(363) in assertion`, reported around the first `malloc_char_array` / first write into `out`.
+- I tried several equivalent loop-contract shapes, including the p044-style allocation bridge and a later split of the count copy, but the executor still rejected the `out` resource state before any goal/proof files were generated.
+- Because symexec did not succeed, the generated Rocq files are still missing and I did not move on to dependency compilation or the audit script.
+
+I do not have a confirmed `contract_program_mismatch_blocker`; this is a verification/annotation blockage, not a proven semantic conflict.
+
+If you want, I can keep working the annotation shape from a different angle, but I need a new successful symexec path before final-check is possible.

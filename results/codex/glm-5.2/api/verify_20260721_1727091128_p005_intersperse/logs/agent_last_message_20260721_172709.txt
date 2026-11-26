@@ -1,0 +1,13 @@
+Verification complete.
+
+**Summary**
+
+- **Case**: `p005_intersperse` (direct proof) — writes input array `numbers` interspersed with `delimeter` into output buffer `out` of length `2*numbers_size - 1`.
+- **Contract preserved**: function-level `Require`/`Ensure` left unchanged; original C implementation untouched.
+- **Annotation**: added one predicate-first `Inv Assert` before the loop tracking the written prefix via `IntArray::seg(out, 0, k, outl)` and unwritten suffix via `IntArray::undef_seg(out, k, 2*numbers_size-1)`, with `k == 2*i - 1` and `@pre` bridges. Pattern follows `QCP_demos_LLM/array_cases.c` (`array_concat`/`memset`).
+- **Symexec**: reached end of file; re-run produced byte-identical `goal`/`proof_auto`/`goal_check` and left the filled `proof_manual.v` untouched.
+- **Manual VCs**: all 3 obligations (`entail_wit_1`, `entail_wit_2`, `return_wit_1`) discharged with `Qed` — 0 `Admitted`, 0 `Axiom`. The two debug fixes were a `cancel` syntactic mismatch (`1` vs `0+1`, fixed with `replace ... by lia`) and `subst` ordering (substitute `i` before `k`).
+- **Final-check**: clean dependency-ordered coqc (deps → goal → proof_auto → proof_manual → goal_check) all pass.
+- **Cleanup**: `.tmp` scratch and `.aux` removed; `logs/issues.md` and `logs/metrics.md` written.
+
+Final Result: Success

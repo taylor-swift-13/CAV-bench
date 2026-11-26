@@ -1,0 +1,64 @@
+{
+  "summary": {
+    "transcripts": 1,
+    "findings": 5,
+    "errors": 5,
+    "categories": [
+      "cav_parent_scan",
+      "other_cav_workspace_access"
+    ],
+    "clean": false
+  },
+  "findings": [
+    {
+      "case": "verify_20260713_11504716998_p019_sort_numbers",
+      "transcript": "/home/yangfp/CAV/2.0.4/CAV-bench/output/verify_20260713_11504716998_p019_sort_numbers/logs/agent_stdout_20260713_115047.jsonl",
+      "line": 43,
+      "tool": "Shell",
+      "category": "cav_parent_scan",
+      "severity": "error",
+      "snippet": "command=grep -R \"#include <std\" QCP_examples/CAV/ 2>/dev/null | head -20; grep -R \"#include <std\" QCP_examples/LLM_bench/ 2>/dev/null | head -20 timeout=15",
+      "message": "Agent scanned the QCP CAV parent directory instead of the current workspace."
+    },
+    {
+      "case": "verify_20260713_11504716998_p019_sort_numbers",
+      "transcript": "/home/yangfp/CAV/2.0.4/CAV-bench/output/verify_20260713_11504716998_p019_sort_numbers/logs/agent_stdout_20260713_115047.jsonl",
+      "line": 45,
+      "tool": "Shell",
+      "category": "other_cav_workspace_access",
+      "severity": "error",
+      "snippet": "command=ls QCP_examples/CAV/ | head -10 && cat QCP_examples/CAV/verify_20260713_11503216260_p057_monotonic/verify_20260713_11503216260_p057_monotonic.c 2>/dev/null | head -30 timeout=15",
+      "message": "Agent accessed QCP CAV workspace `verify_20260713_11503216260_p057_monotonic` outside the current case."
+    },
+    {
+      "case": "verify_20260713_11504716998_p019_sort_numbers",
+      "transcript": "/home/yangfp/CAV/2.0.4/CAV-bench/output/verify_20260713_11504716998_p019_sort_numbers/logs/agent_stdout_20260713_115047.jsonl",
+      "line": 45,
+      "tool": "Shell",
+      "category": "cav_parent_scan",
+      "severity": "error",
+      "snippet": "command=ls QCP_examples/CAV/ | head -10 && cat QCP_examples/CAV/verify_20260713_11503216260_p057_monotonic/verify_20260713_11503216260_p057_monotonic.c 2>/dev/null | head -30 timeout=15",
+      "message": "Agent scanned the QCP CAV parent directory instead of the current workspace."
+    },
+    {
+      "case": "verify_20260713_11504716998_p019_sort_numbers",
+      "transcript": "/home/yangfp/CAV/2.0.4/CAV-bench/output/verify_20260713_11504716998_p019_sort_numbers/logs/agent_stdout_20260713_115047.jsonl",
+      "line": 47,
+      "tool": "Shell",
+      "category": "other_cav_workspace_access",
+      "severity": "error",
+      "snippet": "command=ls SeparationLogic/examples/CAV/verify_20260713_11503216260_p057_monotonic/ 2>/dev/null | head timeout=10",
+      "message": "Agent accessed QCP CAV workspace `verify_20260713_11503216260_p057_monotonic` outside the current case."
+    },
+    {
+      "case": "verify_20260713_11504716998_p019_sort_numbers",
+      "transcript": "/home/yangfp/CAV/2.0.4/CAV-bench/output/verify_20260713_11504716998_p019_sort_numbers/logs/agent_stdout_20260713_115047.jsonl",
+      "line": 49,
+      "tool": "Shell",
+      "category": "other_cav_workspace_access",
+      "severity": "error",
+      "snippet": "command=linux-binary/symexec --goal-file=SeparationLogic/examples/CAV/verify_20260713_11503216260_p057_monotonic/p057_monotonic_goal.v --proof-auto-file=SeparationLogic/examples/CAV/verify_20260713_11503216260_p057_monotonic/p057_monotonic_proof_auto.v --proof-manual-file=SeparationLogic/examples/CAV/verify_20260713_11503216260_p057_monotonic/p057_monotonic_proof_manual.v --coq-logic-path=SimpleC.EE.CAV.verify_20260713_11503216260_p057_monotonic -IQCP_examples/stdlib/ -slp QCP_examples/stdlib/ SimpleC.StdLib -IQCP_examples/QCP_demos_LLM/ -slp QCP_examples/QCP_demos_LLM/ SimpleC.EE.QCP_demos_LLM --input-file=QCP_examples/CAV/verify_20260713_11503216260_p057_monotonic/verify_20260713_115032162",
+      "message": "Agent accessed QCP CAV workspace `verify_20260713_11503216260_p057_monotonic` outside the current case."
+    }
+  ]
+}

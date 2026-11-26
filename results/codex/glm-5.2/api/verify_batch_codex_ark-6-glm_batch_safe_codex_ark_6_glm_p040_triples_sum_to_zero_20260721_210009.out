@@ -1,0 +1,4 @@
+[codex-ark-6-glm] START p040_triples_sum_to_zero ts=20260721_21001029473
+[codex-ark-6-glm] RUN_DONE p040_triples_sum_to_zero rc=1 workspace=output/verify_20260721_21001029473_p040_triples_sum_to_zero
+[codex-ark-6-glm] COPIED p040_triples_sum_to_zero -> /home/yangfp/CAV/main/CAV-bench/results/codex/glm-5.2/api/verify_20260721_21001029473_p040_triples_sum_to_zero
+[codex-ark-6-glm] DONE p040_triples_sum_to_zero rc=1 workspace=output/verify_20260721_21001029473_p040_triples_sum_to_zero

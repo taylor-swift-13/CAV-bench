@@ -1,0 +1,19 @@
+{
+  "ok": true,
+  "workspace": "/home/yangfp/CAV/C/CAV/output/verify_20260620_13062513356_p084_solve",
+  "case": "p084_solve",
+  "inputs": {
+    "input_c": "/home/yangfp/CAV/C/CAV/input/humaneval/p084_solve.c",
+    "input_v": "/home/yangfp/CAV/C/CAV/input/humaneval/p084_solve.v",
+    "annotated_c": "/home/yangfp/CAV/C/CAV/annotated/verify_20260620_13062513356_p084_solve.c"
+  },
+  "summary": {
+    "findings": 0,
+    "errors": 0,
+    "warnings": 0,
+    "groups": {},
+    "categories": {},
+    "ok": true
+  },
+  "findings": []
+}

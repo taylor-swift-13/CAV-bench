@@ -1,0 +1,7 @@
+Updated the case so it now passes the full QCP sequence in the active mirror.
+
+I added the missing `strlen` call binding and a predicate-first loop invariant in [verify_20260624_112139v_p066_digitSum.c](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260624_112139v_p066_digitSum/verify_20260624_112139v_p066_digitSum.c), then discharged the required manual witnesses in [p066_digitSum_proof_manual.v](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260624_112139v_p066_digitSum/p066_digitSum_proof_manual.v). `symexec`, `coqc` on `goal`, `proof_auto`, `proof_manual`, and `goal_check` all succeeded.
+
+I also wrote [issues.md](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260624_112139v_p066_digitSum/logs/issues.md) and [metrics.md](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260624_112139v_p066_digitSum/logs/metrics.md). The hand-written proof file has no `Admitted` or extra `Axiom`. `.aux` files were removed; the remaining `logs/.tmp` note in `issues.md` is about tool-managed sandbox mount artifacts, not case proof artifacts.
+
+Final Result: Success

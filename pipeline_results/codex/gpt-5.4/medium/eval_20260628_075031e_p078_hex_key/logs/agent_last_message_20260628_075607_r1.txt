@@ -1,0 +1,5 @@
+Evaluation artifacts are in `../output/eval_20260628_075031e_p078_hex_key/logs/`: `issues.md`, `metrics.md`, and `final_result.md`.
+
+Verdict is `Spec verdict: Correct`, `Judge verdict: Pass`, `Final Result: Success`. The contract for `p078_hex_key` fully characterizes the function on its explicit uppercase-hex-string domain, and the companion `.v` definitions are definition-only mathematical predicates/counts rather than a Rocq mirror of the C loop.
+
+I did not run compile or proof checks, per your stage boundary: this pass was semantic eval only.

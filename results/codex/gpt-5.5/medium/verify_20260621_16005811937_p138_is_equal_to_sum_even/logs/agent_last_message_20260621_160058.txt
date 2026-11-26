@@ -1,0 +1,9 @@
+Final Result: Success
+
+Completed the case in the active QCP mirror. The official `p138_is_equal_to_sum_even_proof_manual.v` now proves all three return witnesses with real proofs, and the full required sequence passed: symexec, dep compile, goal, proof_auto, proof_manual, and goal_check.
+
+Wrote:
+- `logs/issues.md`
+- `logs/metrics.md` with final line `Final Result: Success`
+
+Cleanup removed the case-owned `.tmp` scratch and `.aux` files. One sandbox-created busy mount under `logs/.tmp` could not be removed from inside the environment; this is recorded in `metrics.md`.

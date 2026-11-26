@@ -1,0 +1,15 @@
+Final Result: Success
+
+Implemented the annotations and completed all manual witnesses for `p161_solve`.
+
+Verified:
+- Exact symexec completed to end for `p161_solve`.
+- `p161_solve_proof_manual.v` has all required manual witnesses.
+- No `Admitted`, `Axiom`, or forbidden top-level helper definitions in the manual proof.
+- Active-case isolated `coqc` sequence through `p161_solve_goal_check.v` passed.
+
+Wrote:
+- `SeparationLogic/examples/CAV/verify_20260622_19164312836_p161_solve/logs/issues.md`
+- `SeparationLogic/examples/CAV/verify_20260622_19164312836_p161_solve/logs/metrics.md`
+
+Note: the broad exact `-R examples SimpleC.EE` compile in this shared workspace is contaminated by stale `.vo` files from another CAV mirror; active-case artifacts were cleaned.

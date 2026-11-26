@@ -1,0 +1,7 @@
+完成了。这个 case 现在在当前 QCP mirror 里可过 runner 的检查链。
+
+我做了两类修改。第一，在 [verify_20260705_19261713871_p031_is_prime.c](/home/yangfp/CAV/DLC/CAV-bench/QualifiedCProgramming/QCP_examples/CAV/verify_20260705_19261713871_p031_is_prime/verify_20260705_19261713871_p031_is_prime.c:20) 把 Coq import 改成了当前 case 的逻辑路径；同时新增了 [coins_31.v](/home/yangfp/CAV/DLC/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260705_19261713871_p031_is_prime/coins_31.v:1)，给 `problem_31_spec_z` 提供了 case-local spec bridge，并把 remainder 语义对齐到 VC 使用的 `Z.rem`。第二，在 [p031_is_prime_proof_manual.v](/home/yangfp/CAV/DLC/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260705_19261713871_p031_is_prime/p031_is_prime_proof_manual.v:24) 证明了所有剩余 manual witnesses，去掉了全部 `Admitted`。
+
+验证结果是：`symexec` 成功，`deps/p031_is_prime.v`、`coins_31.v`、`p031_is_prime_goal.v`、`p031_is_prime_proof_auto.v`、`p031_is_prime_proof_manual.v`、`p031_is_prime_goal_check.v` 都已编过；`proof_manual.v` 和 `coins_31.v` 中没有 `Admitted`/额外 `Axiom`，forbidden lemma 扫描无命中。日志已写到 [issues.md](/home/yangfp/CAV/DLC/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260705_19261713871_p031_is_prime/logs/issues.md:1) 和 [metrics.md](/home/yangfp/CAV/DLC/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260705_19261713871_p031_is_prime/logs/metrics.md:1)，并且 `.tmp` / `.aux` 已清理。
+
+Final Result: Success

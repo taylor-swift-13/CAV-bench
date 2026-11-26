@@ -1,0 +1,10 @@
+Final Result: Success
+
+Symexec and the full QCP final-check sequence passed in the active mirror:
+`deps -> goal -> proof_auto -> proof_manual -> goal_check`.
+
+`proof_manual.v` is empty with zero manual obligations. I also wrote the required logs:
+- `logs/issues.md`
+- `logs/metrics.md`
+
+Note: the requested `.agents/skills/` docs were absent in this mirror, so I recorded that in `issues.md` and proceeded with the repo-level CAV verify rules plus case-local artifacts.

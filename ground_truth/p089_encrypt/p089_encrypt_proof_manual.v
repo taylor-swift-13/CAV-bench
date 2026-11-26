@@ -29,6 +29,9 @@ Local Open Scope list_scope.
 
 (* Proof helpers moved from p089_encrypt.v so public contract files expose definitions only. *)
 
+Require Import gt_qcp210_compat.
+Ltac pre_process ::= gt_pre_process.
+
 Lemma nat_of_ascii_ascii_of : forall z,
   0 <= z < 256 ->
   nat_of_ascii (ascii_of z) = Z.to_nat z.
@@ -289,7 +292,7 @@ Proof.
   assert (i = len) by lia.
   subst i.
   Exists out_l_2.
-  rewrite (CharArray.undef_seg_empty out (len + 1)).
+  try rewrite (CharArray.undef_seg_empty out (len + 1)).
   entailer!.
   - match goal with
     | Hlen : Zlength out_l_2 = len |- _ => rewrite Hlen
@@ -313,3 +316,9 @@ Proof.
     unfold lower_char in Hlower.
     lia.
 Qed. 
+
+Lemma proof_of_p089_encrypt_partial_solve_wit_1_pure : p089_encrypt_partial_solve_wit_1_pure.
+Proof.
+  pre_process.
+  all: try solve [(entailer!; intros; lia) | entailer! | lia | nia | tauto].
+Qed.

@@ -1,0 +1,5 @@
+Eval completed. I wrote `issues.md`, `metrics.md`, and `final_result.md` under `../output/eval_20260629_221509e_p029_filter_by_prefix/logs`.
+
+Verdict is `Spec verdict: Buggy` and `Judge verdict: Fail`. The decisive issue is that `p029_filter_by_prefix`’s top-level `Ensure` uses `filter_by_prefix_wrapper_result(__return, ...)`, but `filter_by_prefix_wrapper_result` ignores `_ret` entirely in `../mid/humaneval/p029_filter_by_prefix.v:106`. That leaves `__return.data` and `__return.size` semantically unconstrained, so the wrapper contract does not fully characterize the function’s observable filtering result.
+
+I did not run contract-runner checks such as `coqc`/wellformedness gates, consistent with the eval-only stage boundary you specified.

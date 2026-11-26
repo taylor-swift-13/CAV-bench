@@ -1,0 +1,5 @@
+Updated [p097_multiply_proof_manual.v](/home/yangfp/CAV/2.0.4/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260717_14295426393_p097_multiply/p097_multiply_proof_manual.v) to replace all generated `Abort.`/`Admitted.` stubs with real proofs. The key fixes were: using `Z.rem_bound_pos_pos` for the safety `%` bounds, delegating the combined safety lemma through the proved split goals, and using `Z.rem_mod_nonneg` to bridge the generated `%` terms to the contract’s `mod` terms in the return proof.
+
+The required sequence now passes for this case: `symexec`, `deps/p097_multiply.v`, `p097_multiply_goal.v`, `p097_multiply_proof_auto.v`, `p097_multiply_proof_manual.v`, and `p097_multiply_goal_check.v`. I also wrote the required logs to [issues.md](/home/yangfp/CAV/2.0.4/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260717_14295426393_p097_multiply/logs/issues.md) and [metrics.md](/home/yangfp/CAV/2.0.4/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260717_14295426393_p097_multiply/logs/metrics.md).
+
+Final Result: Success

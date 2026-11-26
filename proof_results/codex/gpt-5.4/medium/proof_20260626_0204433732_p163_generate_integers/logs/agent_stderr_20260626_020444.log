@@ -1,0 +1,3 @@
+2026-06-25T18:15:28.780573Z ERROR codex_core::tools::router: error=apply_patch verification failed: Failed to find expected lines in /home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/proof_20260626_0204433732_p163_generate_integers/p163_generate_integers_proof_manual.v:
+        destruct ((a_pre <=? 4) && (4 <? a_pre)) eqn:H4; simpl.
+2026-06-25T18:24:31.194382Z ERROR codex_core::tools::router: error=apply_patch verification failed: Failed to read file to update /home/yangfp/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/proof_20260626_0204433732_p163_generate_integers/p163_generate_integers_proof_manual.v: No such file or directory (os error 2)

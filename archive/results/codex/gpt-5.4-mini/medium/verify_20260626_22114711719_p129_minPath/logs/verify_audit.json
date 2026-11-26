@@ -1,0 +1,19 @@
+{
+  "ok": true,
+  "workspace": "/home/yangfp/CAV/DLC/CAV/output/verify_20260626_22114711719_p129_minPath",
+  "case": "p129_minPath",
+  "inputs": {
+    "input_c": "/home/yangfp/CAV/DLC/CAV/input/humaneval/p129_minPath.c",
+    "input_v": "/home/yangfp/CAV/DLC/CAV/input/humaneval/p129_minPath.v",
+    "annotated_c": "/home/yangfp/CAV/DLC/CAV/annotated/verify_20260626_22114711719_p129_minPath.c"
+  },
+  "summary": {
+    "findings": 0,
+    "errors": 0,
+    "warnings": 0,
+    "groups": {},
+    "categories": {},
+    "ok": true
+  },
+  "findings": []
+}

@@ -1,0 +1,14 @@
+Blocked before annotation/proof. The supplied symexec command now runs, but QCP rejects the preserved source at line 1:
+
+```text
+fatal error: bison: syntax error, unexpected PT_LESS, expecting PT_STRINGLIT
+```
+
+The failing token is `#include <stdbool.h>`. Changing it to a quoted include would violate the runner’s source-preservation audit, so I did not edit the C or proofs.
+
+I wrote the required logs:
+
+- [issues.md](/home/yangfp/CAV/2.0.4/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260713_0154208221_p000_has_close_elements/logs/issues.md)
+- [metrics.md](/home/yangfp/CAV/2.0.4/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260713_0154208221_p000_has_close_elements/logs/metrics.md)
+
+I did not write `Final Result: Success` because final-check cannot pass. I also did not write `Final Result: Fail` because this is not a confirmed `contract_program_mismatch_blocker`; it is a QCP parser/source-subset blocker.

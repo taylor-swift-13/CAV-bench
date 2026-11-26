@@ -1,0 +1,7 @@
+在读完你指定的 repo/QCP skill 与 docs 后，我先对当前 case 做了基线检查，并按给定命令跑了首轮 `symexec`。结论是这题属于已确认的 `contract_program_mismatch_blocker`，不能在 verify 阶段内靠 annotation/proof 修复。
+
+阻塞点有两个。第一，`symexec` 直接在 [verify_20260713_07493816043_p075_is_multiply_prime.c](/home/yangfp/CAV/2.0.4/CAV-bench/QualifiedCProgramming/QCP_examples/CAV/verify_20260713_07493816043_p075_is_multiply_prime/verify_20260713_07493816043_p075_is_multiply_prime.c:1) 的 `#include <stdbool.h>` 处报 `unexpected PT_LESS, expecting PT_STRINGLIT`，而 runner 又要求可执行 C token stream 不得改写成 QCP 官方示例使用的 quoted include 形式。第二，更关键的是当前 bare spec 为空，[p075_is_multiply_prime.v](/home/yangfp/CAV/2.0.4/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260713_07493816043_p075_is_multiply_prime/deps/p075_is_multiply_prime.v:1) 没有 `Require` 约束，但源码中的 `for (int i = 2; i * i <= a; i++)` 对某些 `int` 输入会触发 signed overflow UB；例如 `a = 2147483647` 时，若前面未找到因子，检查 `i = 46341` 时的 `i * i` 就会溢出。官方同型示例 [test_prime.c](/home/yangfp/CAV/2.0.4/CAV-bench/QualifiedCProgramming/QCP_examples/QCP_demos_LLM/simple_arith/test_prime.c:7) 明确需要边界前提 `0 <= x && x <= 1000000000` 或等价安全设计。
+
+我只写了你允许的日志文件：[issues.md](/home/yangfp/CAV/2.0.4/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260713_07493816043_p075_is_multiply_prime/logs/issues.md:1) 和 [metrics.md](/home/yangfp/CAV/2.0.4/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260713_07493816043_p075_is_multiply_prime/logs/metrics.md:1)，其中已记录命令、报错、相关教程/示例依据，以及为什么这必须返回 Contract/用户决策：要么加安全前提，要么把循环条件改成不做有符号乘法的形式，比如 `i <= a / i`。
+
+Final Result: Fail

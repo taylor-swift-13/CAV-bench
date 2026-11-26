@@ -1,0 +1,17 @@
+The verification is complete and the mirror is ready for runner acceptance.
+
+## Summary
+
+I verified `p027_filp_case` (flips lowercase↔uppercase in a C string) by adding a loop invariant and discharging every generated manual proof obligation.
+
+**Annotation (verification only — contract & program unchanged):** a single `Inv Assert` on the `for` loop using a predicate-first, existential-pointwise representation of the written prefix (`exists pl, ... Zlength(pl)==i && (forall k<i, Znth(k,pl,0)==flip_char(Znth(k,l,0))) && CharArray::full(out,i,pl) * CharArray::undef_seg(out,i,n+1)`), plus the constant facts (`char_range`, `Zlength l = len`, non-zero chars) threaded through since the invariant replaces the pre-loop state. I avoided `List.map` because the annotation DSL doesn't support it.
+
+**Manual proofs (`proof_manual.v`, all genuinely discharged, no `Admitted`/`admit`/`Axiom`):**
+- The substantive work is bridging Z-level `flip_char` to the ascii/nat-level `problem_27_spec` (defined over `string_of_list`/`String.get`/`IsLow`/`Upper`/…). I proved `flip_spec_pointwise` via helper lemmas about `string_of_list` length/indexing and the stdlib `nat_ascii_embedding` ascii↔nat correspondence.
+- 7 obligations: `entail_wit_1` (init), `entail_wit_2_1..2_5` (the 5 symbolic paths through the case-flip `if/else-if`, including the `signed_last_nbits(d,8)=d` cases via `char_range` + `signed_last_nbits_eq`), and `return_wit_1` (instantiate `out_l := pl`).
+
+**Final-check:** `symexec` succeeded, then a clean from-scratch dependency-ordered `coqc` chain (`deps/string_bridge → deps/p027_filp_case → goal → proof_auto → proof_manual → goal_check`) all pass. `goal_check.v` (the `VC_Correct` module bundling proof_auto + proof_manual) compiles, confirming every VC is proved.
+
+Logs written to `.../logs/issues.md` and `.../logs/metrics.md`; temp scratch/`.tmp` and `.aux` cleaned up.
+
+Final Result: Success

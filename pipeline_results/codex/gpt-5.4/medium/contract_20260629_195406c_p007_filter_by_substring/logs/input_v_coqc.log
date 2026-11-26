@@ -1,0 +1,11 @@
+$ coqc /home/yangfp/CAV/DLC/CAV/mid/humaneval/p007_filter_by_substring.v
+rc=1
+
+# stdout
+
+# stderr
+File "/home/yangfp/CAV/DLC/CAV/mid/humaneval/p007_filter_by_substring.v", line 5, characters 15-40:
+Error: Cannot find a physical path bound to logical path
+SimpleC.StdLib.string_lib.
+
+

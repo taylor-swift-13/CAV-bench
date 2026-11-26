@@ -1,0 +1,34 @@
+{
+  "ok": false,
+  "workspace": "/home/yangfp/CAV/DLC/CAV-bench/output/verify_20260712_09234724521_p147_get_matrix_triples",
+  "case": "p147_get_matrix_triples",
+  "inputs": {
+    "input_c": "/home/yangfp/CAV/DLC/CAV-bench/input/humaneval/p147_get_matrix_triples.c",
+    "input_v": "/home/yangfp/CAV/DLC/CAV-bench/input/humaneval/p147_get_matrix_triples.v",
+    "annotated_c": "/home/yangfp/CAV/DLC/CAV-bench/annotated/verify_20260712_09234724521_p147_get_matrix_triples.c"
+  },
+  "summary": {
+    "findings": 1,
+    "errors": 1,
+    "warnings": 0,
+    "groups": {
+      "source_integrity": 1
+    },
+    "categories": {
+      "input_v_changed_after_bootstrap": 1
+    },
+    "ok": false
+  },
+  "findings": [
+    {
+      "case": "p147_get_matrix_triples",
+      "group": "source_integrity",
+      "category": "input_v_changed_after_bootstrap",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/DLC/CAV-bench/input/humaneval/p147_get_matrix_triples.v",
+      "line": 0,
+      "snippet": "",
+      "message": "Runner input V differs from the workspace bootstrap copy."
+    }
+  ]
+}

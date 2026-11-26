@@ -1,0 +1,10 @@
+评估结论已写入 `../output/eval_20260623_135038e_p014_all_prefixes/logs/`。
+
+`p014_all_prefixes` 的合同我判为 `Spec verdict: Correct`、`Judge verdict: Pass`、`Final Result: Success`。依据是：前置条件对 C 字符串域和 `i + 2` 分配安全界限给得精确；后置条件里的 `store_all_prefixes` 配合 companion `../mid/humaneval/p014_all_prefixes.v` 中的 `all_prefixes_model`，完整刻画了“返回按顺序排列的所有非空前缀字符串”，而且该定义是数学模型，不是被 QCP 规则禁止的算法镜像。
+
+已生成：
+- `../output/eval_20260623_135038e_p014_all_prefixes/logs/issues.md`
+- `../output/eval_20260623_135038e_p014_all_prefixes/logs/metrics.md`
+- `../output/eval_20260623_135038e_p014_all_prefixes/logs/final_result.md`
+
+按你的 stage boundary，我没有替代 contract runner 去做 `coqc`、wellformed gate、proof scan 或 forbidden-assumption scan。

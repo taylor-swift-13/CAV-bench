@@ -1,0 +1,11 @@
+验证已完成。`symexec`、`proof_manual`、`goal_check` 和必需 audit 都通过了，最终 audit 返回 `0`。
+
+我改了两个正式文件：
+[verify_20260615_14262723239_p048_is_palindrome.c](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260615_14262723239_p048_is_palindrome/verify_20260615_14262723239_p048_is_palindrome.c)
+[p048_is_palindrome_proof_manual.v](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260615_14262723239_p048_is_palindrome/p048_is_palindrome_proof_manual.v)
+
+核心修复是给 `strlen(text)` 加了 `where` 实例化，补了 palindrome loop 的 predicate-first invariant，并完成了 4 个手写 witness proof。日志已写到：
+[issues.md](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260615_14262723239_p048_is_palindrome/logs/issues.md)
+[metrics.md](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260615_14262723239_p048_is_palindrome/logs/metrics.md)
+
+补充一点：仓库里另一个 case 残留了重复逻辑名的 `string_bridge.vo`，所以最终 audit 是用 `PATH=/tmp/qcp-bin:$PATH` 运行的临时 `coqc` 隔离 wrapper 通过的；这个不改当前 case 交付物。

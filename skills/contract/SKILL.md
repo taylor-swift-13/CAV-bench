@@ -32,8 +32,8 @@ Contract 把原始题意 + C 实现整理成 verify 友好的入口/出口 funct
 - 禁止读取 `../scripts/`、其它 `../skills/`、`../output/` 下其它 workspace、`../pipeline_results/`、git history 或未在 prompt 中列出的 repo-level 文件。
 - Contract 不创建、不写 verify QCP mirror：
   - `QualifiedCProgramming/QCP_examples/CAV/`
-  - `QualifiedCProgramming/SeparationLogic/examples/CAV/`
-  - `QualifiedCProgramming/SeparationLogic/_cav_original/`
+  - `QualifiedCProgramming/Rocq/examples/CAV/`
+  - `QualifiedCProgramming/Rocq/_cav_original/`
 
 公共验证头必须裸名 include 且保持原名：
 

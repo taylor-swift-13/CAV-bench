@@ -1,0 +1,33 @@
+# Verify Metrics
+
+- Stage: `verify`
+- Status: `Fail`
+- Attempts: `1`
+- Last agent exit code: `1`
+- Start time: `2026-07-22 12:40:04 +0800`
+- End time: `2026-07-22 13:00:49 +0800`
+- Wall-clock time (seconds): `1244.79`
+- Agent: `claude`
+- Model: `glm-5.2`
+- Reasoning effort: `api`
+- Input C: `/home/yangfp/CAV/2.0.4/CAV-bench/input/humaneval/p077_iscuber.c`
+- Input V: `/home/yangfp/CAV/2.0.4/CAV-bench/input/humaneval/p077_iscuber.v`
+- Annotated C snapshot: `/home/yangfp/CAV/2.0.4/CAV-bench/output/verify_20260722_12400426794_p077_iscuber/annotated/verify_20260722_12400426794_p077_iscuber.c`
+- Annotated C global cleanup: `deleted /home/yangfp/CAV/2.0.4/CAV-bench/annotated/verify_20260722_12400426794_p077_iscuber.c`
+- Prompt file: `/home/yangfp/CAV/2.0.4/CAV-bench/output/verify_20260722_12400426794_p077_iscuber/logs/agent_prompt_20260722_124004.txt`
+- Agent stdout: `/home/yangfp/CAV/2.0.4/CAV-bench/output/verify_20260722_12400426794_p077_iscuber/logs/agent_stdout_20260722_124004.jsonl`
+- Agent stdout timeline: `/home/yangfp/CAV/2.0.4/CAV-bench/output/verify_20260722_12400426794_p077_iscuber/logs/agent_stdout_20260722_124004.jsonl.timeline.tsv`
+- Agent stderr: `/home/yangfp/CAV/2.0.4/CAV-bench/output/verify_20260722_12400426794_p077_iscuber/logs/agent_stderr_20260722_124004.log`
+- Agent last message: `/home/yangfp/CAV/2.0.4/CAV-bench/output/verify_20260722_12400426794_p077_iscuber/logs/agent_last_message_20260722_124004.txt`
+- Agent CLI input_tokens: `5263134`
+- Agent CLI output_tokens: `85469`
+- Agent CLI total_tokens: `5348603`
+- Agent CLI uncached_input_tokens: `143646`
+- Agent CLI cache_creation_input_tokens: `0`
+- Agent CLI cache_read_input_tokens: `5119488`
+- Agent CLI claude_stream_input_tokens: `0`
+- Agent CLI claude_stream_output_tokens: `0`
+- Agent CLI claude_stream_cache_read_input_tokens: `0`
+- Agent CLI claude_stream_assistant_events: `152`
+- Experience updates: none
+Final Result: Fail

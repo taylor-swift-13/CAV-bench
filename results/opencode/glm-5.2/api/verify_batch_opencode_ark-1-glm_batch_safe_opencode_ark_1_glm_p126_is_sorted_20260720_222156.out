@@ -1,0 +1,4 @@
+[opencode-ark-1-glm] START p126_is_sorted ts=20260720_22215610742
+[opencode-ark-1-glm] RUN_DONE p126_is_sorted rc=1 workspace=output/verify_20260720_22215610742_p126_is_sorted
+[opencode-ark-1-glm] COPIED p126_is_sorted -> /home/yangfp/CAV/main/CAV-bench/results/opencode/glm-5.2/api/verify_20260720_22215610742_p126_is_sorted
+[opencode-ark-1-glm] DONE p126_is_sorted rc=1 workspace=output/verify_20260720_22215610742_p126_is_sorted

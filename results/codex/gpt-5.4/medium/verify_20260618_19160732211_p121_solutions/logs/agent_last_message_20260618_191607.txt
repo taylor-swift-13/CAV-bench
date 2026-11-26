@@ -1,0 +1,5 @@
+Current state is not runner-ready.
+
+I read the required repo/QCP skill docs, updated the annotation in [verify_20260618_19160732211_p121_solutions.c](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260618_19160732211_p121_solutions/verify_20260618_19160732211_p121_solutions.c), and got `symexec` to succeed. That generated the case `.v` files. I also started filling [p121_solutions_proof_manual.v](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260618_19160732211_p121_solutions/p121_solutions_proof_manual.v), but the manual Coq proof is still incomplete.
+
+The current blocker is in `proof_manual.v`: `proof_of_p121_solutions_entail_wit_2_1` is still failing during `coqc`, so I have not reached a successful dependency-ordered final-check sequence and I have not written `logs/issues.md` / `logs/metrics.md`.

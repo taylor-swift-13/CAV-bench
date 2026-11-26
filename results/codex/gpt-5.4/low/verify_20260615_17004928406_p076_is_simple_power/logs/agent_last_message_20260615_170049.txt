@@ -1,0 +1,5 @@
+Added a loop invariant to the staged C file and filled the missing manual witnesses in [p076_is_simple_power_proof_manual.v](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260615_17004928406_p076_is_simple_power/p076_is_simple_power_proof_manual.v). The executable C and function contract stayed unchanged; there were no formal-lib edits.
+
+`bash SeparationLogic/examples/CAV/verify_20260615_17004928406_p076_is_simple_power/run_audit.sh` now succeeds. I also removed the case `.aux` files and wrote the required logs at [issues.md](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260615_17004928406_p076_is_simple_power/logs/issues.md) and [metrics.md](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260615_17004928406_p076_is_simple_power/logs/metrics.md).
+
+Final Result: Success

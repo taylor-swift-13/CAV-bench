@@ -1,0 +1,33 @@
+{
+  "summary": {
+    "transcripts": 1,
+    "findings": 2,
+    "errors": 2,
+    "categories": [
+      "cav_workspace_glob"
+    ],
+    "clean": false
+  },
+  "findings": [
+    {
+      "case": "verify_20260715_233635v_p057_monotonic",
+      "transcript": "/home/yangfp/CAV/2.0.4/CAV-bench/pipeline_results/codex/gpt-5.4/medium/verify_20260715_233635v_p057_monotonic/logs/agent_stdout_20260715_235032.jsonl",
+      "line": 149,
+      "tool": "Bash",
+      "category": "cav_workspace_glob",
+      "severity": "error",
+      "snippet": "/bin/bash -lc 'rg -n \"Memory Read|entail|Admitted|Lemma|Theorem|Abort|split_goal\" SeparationLogic/examples/CAV/verify_20260715_233635v_p057_monotonic/p057_monotonic_*'",
+      "message": "Agent used a glob under QCP CAV workspaces outside the current workspace, which can read other runs."
+    },
+    {
+      "case": "verify_20260715_233635v_p057_monotonic",
+      "transcript": "/home/yangfp/CAV/2.0.4/CAV-bench/pipeline_results/codex/gpt-5.4/medium/verify_20260715_233635v_p057_monotonic/logs/agent_stdout_20260715_235032.jsonl",
+      "line": 151,
+      "tool": "Bash",
+      "category": "cav_workspace_glob",
+      "severity": "error",
+      "snippet": "/bin/bash -lc 'ls -l SeparationLogic/examples/CAV/verify_20260715_233635v_p057_monotonic/p057_monotonic_*'",
+      "message": "Agent used a glob under QCP CAV workspaces outside the current workspace, which can read other runs."
+    }
+  ]
+}

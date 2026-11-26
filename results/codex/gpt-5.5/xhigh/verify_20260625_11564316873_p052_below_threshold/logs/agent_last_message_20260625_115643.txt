@@ -1,0 +1,14 @@
+Completed the case in the active QCP mirror.
+
+Changed:
+- Added the loop invariant in [verify_20260625_11564316873_p052_below_threshold.c](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260625_11564316873_p052_below_threshold/verify_20260625_11564316873_p052_below_threshold.c:28)
+- Replaced all four manual `Admitted` witness proofs in [p052_below_threshold_proof_manual.v](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260625_11564316873_p052_below_threshold/p052_below_threshold_proof_manual.v:23)
+- Wrote [issues.md](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260625_11564316873_p052_below_threshold/logs/issues.md:1) and [metrics.md](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260625_11564316873_p052_below_threshold/logs/metrics.md:1)
+
+Verified:
+- Formal symexec succeeded.
+- Dependency-ordered `coqc` succeeded for dep, goal, proof_auto, proof_manual, and goal_check.
+- `proof_manual.v` has no `Admitted.` or `Axiom` and only contains the four witness proof lemmas.
+- Agent-created `.tmp` scratch/backups and Coq `.aux` files were removed. The only noted residue is a sandbox-managed busy `logs/.tmp` mount, recorded in logs.
+
+Final Result: Success

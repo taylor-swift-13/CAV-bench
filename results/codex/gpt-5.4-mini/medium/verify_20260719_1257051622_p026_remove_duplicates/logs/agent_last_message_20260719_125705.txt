@@ -1,0 +1,8 @@
+Blocked on QCP annotation state, not on a contract mismatch.
+
+- I updated the annotated C file at [verify_20260719_1257051622_p026_remove_duplicates.c](/home/yangfp/CAV/main/CAV-bench/QualifiedCProgramming/QCP_examples/CAV/verify_20260719_1257051622_p026_remove_duplicates/verify_20260719_1257051622_p026_remove_duplicates.c).
+- Symexec now gets past the `contains` loop, but still fails at the first duplicate-tracking loop with `cannot find the program variable out(402) in assertion` at line 127.
+- The current blocker is the loop-state bridge for the output struct and its data pointer, not a proven semantic contradiction.
+- I recorded the failure history and current state in [issues.md](/home/yangfp/CAV/main/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260719_1257051622_p026_remove_duplicates/logs/issues.md) and [metrics.md](/home/yangfp/CAV/main/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260719_1257051622_p026_remove_duplicates/logs/metrics.md).
+
+If you want, I can keep iterating on the loop invariant bridge in a follow-up pass.

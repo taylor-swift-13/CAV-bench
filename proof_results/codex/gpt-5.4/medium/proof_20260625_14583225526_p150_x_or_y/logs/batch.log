@@ -1,0 +1,17 @@
+[codex-54-medium] START_PROOF_ONLY p150_x_or_y ts=20260625_14583225526 annotated=/home/yangfp/CAV/C/CAV/annotated_input/humaneval/p150_x_or_y.c
+[proof] workspace=/home/yangfp/CAV/C/CAV/output/proof_20260625_14583225526_p150_x_or_y
+[proof] input_c=/home/yangfp/CAV/C/CAV/annotated_input/humaneval/p150_x_or_y.c
+[proof] annotated_input_c=/home/yangfp/CAV/C/CAV/annotated_input/humaneval/p150_x_or_y.c
+[proof] function_name=p150_x_or_y
+[proof] qcp_agent_c=/home/yangfp/CAV/C/CAV/QualifiedCProgramming/QCP_examples/CAV/proof_20260625_14583225526_p150_x_or_y/proof_20260625_14583225526_p150_x_or_y.c
+[proof] agent=codex
+[proof] model=gpt-5.4
+[proof] reasoning_effort=medium
+[proof] agent_exec_completed exit_code=0
+[proof] annotated_collection=collected QCP annotated C: /home/yangfp/CAV/C/CAV/annotated/proof_20260625_14583225526_p150_x_or_y.c <- /home/yangfp/CAV/C/CAV/QualifiedCProgramming/QCP_examples/CAV/proof_20260625_14583225526_p150_x_or_y/proof_20260625_14583225526_p150_x_or_y.c
+[proof] log_collection count=2
+[proof] artifact_collection count=4
+[proof] proof_completed=proof_audit_success:/home/yangfp/CAV/C/CAV/output/proof_20260625_14583225526_p150_x_or_y/logs/audit_check_coqc.log;verify_audit_success:/home/yangfp/CAV/C/CAV/output/proof_20260625_14583225526_p150_x_or_y/logs/verify_audit.json;audit_check_success:/home/yangfp/CAV/C/CAV/output/proof_20260625_14583225526_p150_x_or_y/logs/audit_check_coqc.log
+[proof] cleaned_compile_artifacts count=0
+/home/yangfp/CAV/C/CAV/output/proof_20260625_14583225526_p150_x_or_y
+[codex-54-medium] RUN_DONE p150_x_or_y rc=0 workspace=output/proof_20260625_14583225526_p150_x_or_y

@@ -1,0 +1,205 @@
+[
+  {
+    "path": "scripts/agent_config.py",
+    "check": "Python syntax",
+    "passed": true
+  },
+  {
+    "path": "scripts/agent_loop.py",
+    "check": "Python syntax",
+    "passed": true
+  },
+  {
+    "path": "scripts/agent_metrics.py",
+    "check": "Python syntax",
+    "passed": true
+  },
+  {
+    "path": "scripts/ark_profile_env.py",
+    "check": "Python syntax",
+    "passed": true
+  },
+  {
+    "path": "scripts/check_gt_manifest.py",
+    "check": "Python syntax",
+    "passed": true
+  },
+  {
+    "path": "scripts/check_leakage.py",
+    "check": "Python syntax",
+    "passed": true
+  },
+  {
+    "path": "scripts/check_spec_wellformed.py",
+    "check": "Python syntax",
+    "passed": true
+  },
+  {
+    "path": "scripts/check_verify_audit.py",
+    "check": "Python syntax",
+    "passed": true
+  },
+  {
+    "path": "scripts/check_verify_pass.py",
+    "check": "Python syntax",
+    "passed": true
+  },
+  {
+    "path": "scripts/coq_runner.py",
+    "check": "Python syntax",
+    "passed": true
+  },
+  {
+    "path": "scripts/import_multi_dimensional_updates.py",
+    "check": "Python syntax",
+    "passed": true
+  },
+  {
+    "path": "scripts/run_contract.py",
+    "check": "Python syntax",
+    "passed": true
+  },
+  {
+    "path": "scripts/run_eval.py",
+    "check": "Python syntax",
+    "passed": true
+  },
+  {
+    "path": "scripts/run_pipeline.py",
+    "check": "Python syntax",
+    "passed": true
+  },
+  {
+    "path": "scripts/run_proof.py",
+    "check": "Python syntax",
+    "passed": true
+  },
+  {
+    "path": "scripts/run_verify.py",
+    "check": "Python syntax",
+    "passed": true
+  },
+  {
+    "path": "scripts/sanitize_ground_truth_inputs.py",
+    "check": "Python syntax",
+    "passed": true
+  },
+  {
+    "path": "scripts/split_ground_truth_v_proofs.py",
+    "check": "Python syntax",
+    "passed": true
+  },
+  {
+    "path": "scripts/verify_ground_truth.py",
+    "check": "Python syntax",
+    "passed": true
+  },
+  {
+    "path": "scripts/batch_safe_pipeline.sh",
+    "check": "bash -n",
+    "passed": true,
+    "error": ""
+  },
+  {
+    "path": "scripts/batch_safe_proof.sh",
+    "check": "bash -n",
+    "passed": true,
+    "error": ""
+  },
+  {
+    "path": "scripts/batch_safe_verify.sh",
+    "check": "bash -n",
+    "passed": true,
+    "error": ""
+  },
+  {
+    "path": "scripts/cav_auto_scheduler.sh",
+    "check": "bash -n",
+    "passed": true,
+    "error": ""
+  },
+  {
+    "path": "scripts/claude_ark_wrapper.sh",
+    "check": "bash -n",
+    "passed": true,
+    "error": ""
+  },
+  {
+    "path": "scripts/claude_oauth_wrapper.sh",
+    "check": "bash -n",
+    "passed": true,
+    "error": ""
+  },
+  {
+    "path": "scripts/codex_ark_wrapper.sh",
+    "check": "bash -n",
+    "passed": true,
+    "error": ""
+  },
+  {
+    "path": "scripts/opencode_ark_wrapper.sh",
+    "check": "bash -n",
+    "passed": true,
+    "error": ""
+  },
+  {
+    "path": "scripts/run_deepseek_three_harness_rotate.sh",
+    "check": "bash -n",
+    "passed": true,
+    "error": ""
+  },
+  {
+    "path": "scripts/run_glm_deepseek_audit_fill_rotate.sh",
+    "check": "bash -n",
+    "passed": true,
+    "error": ""
+  },
+  {
+    "path": "scripts/run_glm_deepseek_fill_rotate.sh",
+    "check": "bash -n",
+    "passed": true,
+    "error": ""
+  },
+  {
+    "path": "scripts/check_gt_manifest.py",
+    "check": "CLI",
+    "passed": true,
+    "error": ""
+  },
+  {
+    "path": "scripts/verify_ground_truth.py",
+    "check": "CLI",
+    "passed": true,
+    "error": ""
+  },
+  {
+    "path": "scripts/run_verify.py",
+    "check": "CLI",
+    "passed": true,
+    "error": ""
+  },
+  {
+    "path": "scripts/run_proof.py",
+    "check": "CLI",
+    "passed": true,
+    "error": ""
+  },
+  {
+    "path": "scripts/run_pipeline.py",
+    "check": "CLI",
+    "passed": true,
+    "error": ""
+  },
+  {
+    "path": "scripts/run_contract.py",
+    "check": "CLI",
+    "passed": true,
+    "error": ""
+  },
+  {
+    "path": "scripts/run_eval.py",
+    "check": "CLI",
+    "passed": true,
+    "error": ""
+  }
+]

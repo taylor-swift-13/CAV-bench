@@ -1,0 +1,8 @@
+2026-07-09T08:28:16.638868Z ERROR codex_core::tools::router: error=apply_patch verification failed: Failed to find expected lines in /home/yangfp/CAV/C/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260709_1539452821_p108_count_nums/p108_count_nums_proof_manual.v:
+    + dump_pre_spatial. assumption.
+    + dump_pre_spatial. assumption.
+    + dump_pre_spatial. lia.
+    + dump_pre_spatial. lia.
+    + dump_pre_spatial. assumption.
+    + dump_pre_spatial.
+      unfold count_nums_prefix in *.

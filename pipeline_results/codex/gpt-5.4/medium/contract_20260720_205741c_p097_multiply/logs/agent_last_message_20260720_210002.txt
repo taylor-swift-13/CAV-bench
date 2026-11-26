@@ -1,0 +1,3 @@
+修正已经落到 [p097_multiply.c](../mid/humaneval/p097_multiply.c:1)。关键改动是去掉了首行 `#include <stdlib.h>`，并把 `abs(...)` 改成内联条件表达式，因此文件现在只保留函数级 `Require` / `Ensure`，没有 verify-stage annotation，也不再触发上次那个首行 `<...>` 的 QCP 语法错误形态。
+
+我同时更新了本次 contract 日志：[issues.md](../output/contract_20260720_205741c_p097_multiply/logs/issues.md:1) 记录了失败原因和修复动作，[metrics.md](../output/contract_20260720_205741c_p097_multiply/logs/metrics.md:1) 记录了实际读取的规则与示例，并注明了仓库里缺失你点名的几份 `annotation-filling/docs/...` 文档，所以改用了同目录下现存的官方替代文档。基础 C 语法我用 `gcc -fsyntax-only ../mid/humaneval/p097_multiply.c` 验证通过；但 `check_spec_wellformed` 在当前环境里仍然不存在，所以我无法在这里确认 QCP wellformed gate 已实际跑通。

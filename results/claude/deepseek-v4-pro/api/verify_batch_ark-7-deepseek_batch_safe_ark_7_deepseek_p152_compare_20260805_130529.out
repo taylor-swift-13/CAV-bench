@@ -1,0 +1,4 @@
+[ark-7-deepseek] START p152_compare ts=20260805_13053020683
+[ark-7-deepseek] RUN_DONE p152_compare rc=1 workspace=output/verify_20260805_13053020683_p152_compare
+[ark-7-deepseek] COPIED p152_compare -> /home/yangfp/CAV/main/CAV-bench/results/claude/deepseek-v4-pro/api/verify_20260805_13053020683_p152_compare
+[ark-7-deepseek] DONE p152_compare rc=1 workspace=output/verify_20260805_13053020683_p152_compare

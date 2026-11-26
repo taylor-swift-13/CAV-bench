@@ -1,0 +1,1323 @@
+Require Import Coq.ZArith.ZArith.
+Require Import Coq.Bool.Bool.
+Require Import Coq.Strings.String.
+Require Import Coq.Strings.Ascii.
+Require Import Coq.Lists.List.
+Require Import Coq.Classes.RelationClasses.
+Require Import Coq.Classes.Morphisms.
+Require Import Coq.micromega.Psatz.
+Require Import Coq.Sorting.Permutation.
+From AUXLib Require Import int_auto Axioms Feq Idents ListLib VMap.
+Require Import SetsClass.SetsClass. Import SetsNotation.
+From SimpleC.SL Require Import Mem SeparationLogic.
+Require Import Logic.LogicGenerator.demo932.Interface.
+Local Open Scope Z_scope.
+Local Open Scope sets.
+Local Open Scope string_scope.
+Local Open Scope list.
+Import naive_C_Rules.
+Require Import p104_unique_digits.
+Local Open Scope sac.
+From SimpleC.EE.QCP_demos_LLM Require Import int_array_strategy_goal.
+From SimpleC.EE.QCP_demos_LLM Require Import int_array_strategy_proof.
+From SimpleC.EE.QCP_demos_LLM Require Import uint_array_strategy_goal.
+From SimpleC.EE.QCP_demos_LLM Require Import uint_array_strategy_proof.
+From SimpleC.EE.QCP_demos_LLM Require Import undef_uint_array_strategy_goal.
+From SimpleC.EE.QCP_demos_LLM Require Import undef_uint_array_strategy_proof.
+From SimpleC.EE.QCP_demos_LLM Require Import array_shape_strategy_goal.
+From SimpleC.EE.QCP_demos_LLM Require Import array_shape_strategy_proof.
+
+(*----- Function has_only_odd_digits_int -----*)
+
+Definition has_only_odd_digits_int_safety_wit_1 := 
+forall (value_pre: Z) ,
+  “ (0 < value_pre) ” 
+  &&  “ (value_pre < INT_MAX) ”
+  &&  ((( &( "u" ) )) # Int  |->_)
+  **  ((( &( "num" ) )) # Int  |-> value_pre)
+  **  ((( &( "value" ) )) # Int  |-> value_pre)
+|--
+  “ (1 <= INT_MAX) ” 
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition has_only_odd_digits_int_safety_wit_2 := 
+forall (value_pre: Z) ,
+  “ (0 < value_pre) ” 
+  &&  “ (value_pre < INT_MAX) ”
+  &&  ((( &( "u" ) )) # Int  |-> 1)
+  **  ((( &( "num" ) )) # Int  |-> value_pre)
+  **  ((( &( "value" ) )) # Int  |-> value_pre)
+|--
+  “ (0 <= INT_MAX) ” 
+  &&  “ ((INT_MIN) <= 0) ”
+.
+
+Definition has_only_odd_digits_int_safety_wit_3 := 
+forall (value_pre: Z) ,
+  “ (value_pre = 0) ” 
+  &&  “ (0 < value_pre) ” 
+  &&  “ (value_pre < INT_MAX) ”
+  &&  ((( &( "u" ) )) # Int  |-> 1)
+  **  ((( &( "num" ) )) # Int  |-> value_pre)
+  **  ((( &( "value" ) )) # Int  |-> value_pre)
+|--
+  “ False ”
+.
+
+Definition has_only_odd_digits_int_safety_wit_4 := 
+forall (value_pre: Z) (u: Z) (num: Z) ,
+  “ (0 < value_pre) ” 
+  &&  “ (value_pre < INT_MAX) ” 
+  &&  “ (0 <= num) ” 
+  &&  “ (odd_digit_scan_state value_pre num u ) ”
+  &&  ((( &( "value" ) )) # Int  |-> value_pre)
+  **  ((( &( "num" ) )) # Int  |-> num)
+  **  ((( &( "u" ) )) # Int  |-> u)
+|--
+  “ (0 <= INT_MAX) ” 
+  &&  “ ((INT_MIN) <= 0) ”
+.
+
+Definition has_only_odd_digits_int_safety_wit_5 := 
+forall (value_pre: Z) (u: Z) (num: Z) ,
+  “ (u <> 0) ” 
+  &&  “ (num > 0) ” 
+  &&  “ (0 < value_pre) ” 
+  &&  “ (value_pre < INT_MAX) ” 
+  &&  “ (0 <= num) ” 
+  &&  “ (odd_digit_scan_state value_pre num u ) ”
+  &&  ((( &( "value" ) )) # Int  |-> value_pre)
+  **  ((( &( "num" ) )) # Int  |-> num)
+  **  ((( &( "u" ) )) # Int  |-> u)
+|--
+  “ ((num <> (INT_MIN)) \/ (2 <> (-1))) ” 
+  &&  “ (2 <> 0) ”
+.
+
+Definition has_only_odd_digits_int_safety_wit_6 := 
+forall (value_pre: Z) (u: Z) (num: Z) ,
+  “ (u <> 0) ” 
+  &&  “ (num > 0) ” 
+  &&  “ (0 < value_pre) ” 
+  &&  “ (value_pre < INT_MAX) ” 
+  &&  “ (0 <= num) ” 
+  &&  “ (odd_digit_scan_state value_pre num u ) ”
+  &&  ((( &( "value" ) )) # Int  |-> value_pre)
+  **  ((( &( "num" ) )) # Int  |-> num)
+  **  ((( &( "u" ) )) # Int  |-> u)
+|--
+  “ (2 <= INT_MAX) ” 
+  &&  “ ((INT_MIN) <= 2) ”
+.
+
+Definition has_only_odd_digits_int_safety_wit_7 := 
+forall (value_pre: Z) (u: Z) (num: Z) ,
+  “ (u <> 0) ” 
+  &&  “ (num > 0) ” 
+  &&  “ (0 < value_pre) ” 
+  &&  “ (value_pre < INT_MAX) ” 
+  &&  “ (0 <= num) ” 
+  &&  “ (odd_digit_scan_state value_pre num u ) ”
+  &&  ((( &( "value" ) )) # Int  |-> value_pre)
+  **  ((( &( "num" ) )) # Int  |-> num)
+  **  ((( &( "u" ) )) # Int  |-> u)
+|--
+  “ (0 <= INT_MAX) ” 
+  &&  “ ((INT_MIN) <= 0) ”
+.
+
+Definition has_only_odd_digits_int_safety_wit_8 := 
+forall (value_pre: Z) (u: Z) (num: Z) ,
+  “ ((num % ( 2 ) ) = 0) ” 
+  &&  “ (u <> 0) ” 
+  &&  “ (num > 0) ” 
+  &&  “ (0 < value_pre) ” 
+  &&  “ (value_pre < INT_MAX) ” 
+  &&  “ (0 <= num) ” 
+  &&  “ (odd_digit_scan_state value_pre num u ) ”
+  &&  ((( &( "value" ) )) # Int  |-> value_pre)
+  **  ((( &( "num" ) )) # Int  |-> num)
+  **  ((( &( "u" ) )) # Int  |-> u)
+|--
+  “ (0 <= INT_MAX) ” 
+  &&  “ ((INT_MIN) <= 0) ”
+.
+
+Definition has_only_odd_digits_int_safety_wit_9 := 
+forall (value_pre: Z) (u: Z) (num: Z) ,
+  “ ((num % ( 2 ) ) <> 0) ” 
+  &&  “ (u <> 0) ” 
+  &&  “ (num > 0) ” 
+  &&  “ (0 < value_pre) ” 
+  &&  “ (value_pre < INT_MAX) ” 
+  &&  “ (0 <= num) ” 
+  &&  “ (odd_digit_scan_state value_pre num u ) ”
+  &&  ((( &( "value" ) )) # Int  |-> value_pre)
+  **  ((( &( "num" ) )) # Int  |-> num)
+  **  ((( &( "u" ) )) # Int  |-> u)
+|--
+  “ ((num <> (INT_MIN)) \/ (10 <> (-1))) ” 
+  &&  “ (10 <> 0) ”
+.
+
+Definition has_only_odd_digits_int_safety_wit_10 := 
+forall (value_pre: Z) (u: Z) (num: Z) ,
+  “ ((num % ( 2 ) ) <> 0) ” 
+  &&  “ (u <> 0) ” 
+  &&  “ (num > 0) ” 
+  &&  “ (0 < value_pre) ” 
+  &&  “ (value_pre < INT_MAX) ” 
+  &&  “ (0 <= num) ” 
+  &&  “ (odd_digit_scan_state value_pre num u ) ”
+  &&  ((( &( "value" ) )) # Int  |-> value_pre)
+  **  ((( &( "num" ) )) # Int  |-> num)
+  **  ((( &( "u" ) )) # Int  |-> u)
+|--
+  “ (10 <= INT_MAX) ” 
+  &&  “ ((INT_MIN) <= 10) ”
+.
+
+Definition has_only_odd_digits_int_safety_wit_11 := 
+forall (value_pre: Z) (u: Z) (num: Z) ,
+  “ ((num % ( 2 ) ) = 0) ” 
+  &&  “ (u <> 0) ” 
+  &&  “ (num > 0) ” 
+  &&  “ (0 < value_pre) ” 
+  &&  “ (value_pre < INT_MAX) ” 
+  &&  “ (0 <= num) ” 
+  &&  “ (odd_digit_scan_state value_pre num u ) ”
+  &&  ((( &( "value" ) )) # Int  |-> value_pre)
+  **  ((( &( "num" ) )) # Int  |-> num)
+  **  ((( &( "u" ) )) # Int  |-> 0)
+|--
+  “ ((num <> (INT_MIN)) \/ (10 <> (-1))) ” 
+  &&  “ (10 <> 0) ”
+.
+
+Definition has_only_odd_digits_int_safety_wit_12 := 
+forall (value_pre: Z) (u: Z) (num: Z) ,
+  “ ((num % ( 2 ) ) = 0) ” 
+  &&  “ (u <> 0) ” 
+  &&  “ (num > 0) ” 
+  &&  “ (0 < value_pre) ” 
+  &&  “ (value_pre < INT_MAX) ” 
+  &&  “ (0 <= num) ” 
+  &&  “ (odd_digit_scan_state value_pre num u ) ”
+  &&  ((( &( "value" ) )) # Int  |-> value_pre)
+  **  ((( &( "num" ) )) # Int  |-> num)
+  **  ((( &( "u" ) )) # Int  |-> 0)
+|--
+  “ (10 <= INT_MAX) ” 
+  &&  “ ((INT_MIN) <= 10) ”
+.
+
+Definition has_only_odd_digits_int_entail_wit_1 := 
+forall (value_pre: Z) ,
+  “ (value_pre <> 0) ” 
+  &&  “ (0 < value_pre) ” 
+  &&  “ (value_pre < INT_MAX) ”
+  &&  emp
+|--
+  “ (0 < value_pre) ” 
+  &&  “ (value_pre < INT_MAX) ” 
+  &&  “ (0 <= value_pre) ” 
+  &&  “ (odd_digit_scan_state value_pre value_pre 1 ) ”
+  &&  emp
+.
+
+Definition has_only_odd_digits_int_entail_wit_2_1 := 
+forall (value_pre: Z) (u: Z) (num: Z) ,
+  “ ((num % ( 2 ) ) = 0) ” 
+  &&  “ (u <> 0) ” 
+  &&  “ (num > 0) ” 
+  &&  “ (0 < value_pre) ” 
+  &&  “ (value_pre < INT_MAX) ” 
+  &&  “ (0 <= num) ” 
+  &&  “ (odd_digit_scan_state value_pre num u ) ”
+  &&  emp
+|--
+  “ (0 < value_pre) ” 
+  &&  “ (value_pre < INT_MAX) ” 
+  &&  “ (0 <= (num ÷ 10 )) ” 
+  &&  “ (odd_digit_scan_state value_pre (num ÷ 10 ) 0 ) ”
+  &&  emp
+.
+
+Definition has_only_odd_digits_int_entail_wit_2_2 := 
+forall (value_pre: Z) (u: Z) (num: Z) ,
+  “ ((num % ( 2 ) ) <> 0) ” 
+  &&  “ (u <> 0) ” 
+  &&  “ (num > 0) ” 
+  &&  “ (0 < value_pre) ” 
+  &&  “ (value_pre < INT_MAX) ” 
+  &&  “ (0 <= num) ” 
+  &&  “ (odd_digit_scan_state value_pre num u ) ”
+  &&  emp
+|--
+  “ (0 < value_pre) ” 
+  &&  “ (value_pre < INT_MAX) ” 
+  &&  “ (0 <= (num ÷ 10 )) ” 
+  &&  “ (odd_digit_scan_state value_pre (num ÷ 10 ) u ) ”
+  &&  emp
+.
+
+Definition has_only_odd_digits_int_return_wit_1 := 
+forall (value_pre: Z) (u: Z) (num: Z) ,
+  “ (num <= 0) ” 
+  &&  “ (0 < value_pre) ” 
+  &&  “ (value_pre < INT_MAX) ” 
+  &&  “ (0 <= num) ” 
+  &&  “ (odd_digit_scan_state value_pre num u ) ”
+  &&  emp
+|--
+  (“ (u <> 0) ” 
+  &&  “ (only_odd_digits value_pre ) ”
+  &&  emp)
+  ||
+  (“ (u = 0) ” 
+  &&  “ (has_even_digit value_pre ) ”
+  &&  emp)
+.
+
+Definition has_only_odd_digits_int_return_wit_2 := 
+forall (value_pre: Z) (u: Z) (num: Z) ,
+  “ (u = 0) ” 
+  &&  “ (num > 0) ” 
+  &&  “ (0 < value_pre) ” 
+  &&  “ (value_pre < INT_MAX) ” 
+  &&  “ (0 <= num) ” 
+  &&  “ (odd_digit_scan_state value_pre num u ) ”
+  &&  emp
+|--
+  (“ (u <> 0) ” 
+  &&  “ (only_odd_digits value_pre ) ”
+  &&  emp)
+  ||
+  (“ (u = 0) ” 
+  &&  “ (has_even_digit value_pre ) ”
+  &&  emp)
+.
+
+(*----- Function p104_unique_digits -----*)
+
+Definition p104_unique_digits_safety_wit_1 := 
+forall (x_size_pre: Z) (x_pre: Z) (input_l: (@list Z)) (retval: Z) ,
+  “ (retval <> 0) ” 
+  &&  “ (0 <= x_size_pre) ” 
+  &&  “ (x_size_pre < INT_MAX) ” 
+  &&  “ (x_size_pre = (Zlength (input_l))) ” 
+  &&  “ (problem_104_pre input_l ) ”
+  &&  ((&((retval)  # "<anonymous struct>" ->ₛ "data")) # Ptr  |->_)
+  **  ((&((retval)  # "<anonymous struct>" ->ₛ "size")) # Int  |->_)
+  **  ((( &( "out" ) )) # Ptr  |-> retval)
+  **  ((( &( "x_size" ) )) # Int  |-> x_size_pre)
+  **  ((( &( "x" ) )) # Ptr  |-> x_pre)
+  **  (IntArray.full x_pre x_size_pre input_l )
+|--
+  “ (0 <= INT_MAX) ” 
+  &&  “ ((INT_MIN) <= 0) ”
+.
+
+Definition p104_unique_digits_safety_wit_2 := 
+forall (x_size_pre: Z) (x_pre: Z) (input_l: (@list Z)) (retval: Z) (retval_2: Z) ,
+  “ (retval_2 <> 0) ” 
+  &&  “ (retval <> 0) ” 
+  &&  “ (0 <= x_size_pre) ” 
+  &&  “ (x_size_pre < INT_MAX) ” 
+  &&  “ (x_size_pre = (Zlength (input_l))) ” 
+  &&  “ (problem_104_pre input_l ) ”
+  &&  ((( &( "output_size" ) )) # Int  |->_)
+  **  ((( &( "data" ) )) # Ptr  |-> retval_2)
+  **  (IntArray.undef_full retval_2 x_size_pre )
+  **  ((&((retval)  # "<anonymous struct>" ->ₛ "data")) # Ptr  |-> retval_2)
+  **  ((&((retval)  # "<anonymous struct>" ->ₛ "size")) # Int  |-> 0)
+  **  ((( &( "out" ) )) # Ptr  |-> retval)
+  **  ((( &( "x_size" ) )) # Int  |-> x_size_pre)
+  **  ((( &( "x" ) )) # Ptr  |-> x_pre)
+  **  (IntArray.full x_pre x_size_pre input_l )
+|--
+  “ (0 <= INT_MAX) ” 
+  &&  “ ((INT_MIN) <= 0) ”
+.
+
+Definition p104_unique_digits_safety_wit_3 := 
+forall (x_size_pre: Z) (x_pre: Z) (input_l: (@list Z)) (retval: Z) (retval_2: Z) ,
+  “ (retval_2 <> 0) ” 
+  &&  “ (retval <> 0) ” 
+  &&  “ (0 <= x_size_pre) ” 
+  &&  “ (x_size_pre < INT_MAX) ” 
+  &&  “ (x_size_pre = (Zlength (input_l))) ” 
+  &&  “ (problem_104_pre input_l ) ”
+  &&  ((( &( "i" ) )) # Int  |->_)
+  **  ((( &( "output_size" ) )) # Int  |-> 0)
+  **  ((( &( "data" ) )) # Ptr  |-> retval_2)
+  **  (IntArray.undef_full retval_2 x_size_pre )
+  **  ((&((retval)  # "<anonymous struct>" ->ₛ "data")) # Ptr  |-> retval_2)
+  **  ((&((retval)  # "<anonymous struct>" ->ₛ "size")) # Int  |-> 0)
+  **  ((( &( "out" ) )) # Ptr  |-> retval)
+  **  ((( &( "x_size" ) )) # Int  |-> x_size_pre)
+  **  ((( &( "x" ) )) # Ptr  |-> x_pre)
+  **  (IntArray.full x_pre x_size_pre input_l )
+|--
+  “ (0 <= INT_MAX) ” 
+  &&  “ ((INT_MIN) <= 0) ”
+.
+
+Definition p104_unique_digits_safety_wit_4 := 
+forall (x_size_pre: Z) (x_pre: Z) (input_l: (@list Z)) (data: Z) (out: Z) (output_size: Z) (output_l: (@list Z)) (i: Z) (processed_l: (@list Z)) (rest_l: (@list Z)) (retval: Z) ,
+  “ (retval <> 0) ” 
+  &&  “ (only_odd_digits (Znth i input_l 0) ) ” 
+  &&  “ (i < x_size_pre) ” 
+  &&  “ (x_size_pre = (Zlength (input_l))) ” 
+  &&  “ (problem_104_pre input_l ) ” 
+  &&  “ (input_l = (app (processed_l) (rest_l))) ” 
+  &&  “ (i = (Zlength (processed_l))) ” 
+  &&  “ (0 <= i) ” 
+  &&  “ (i <= x_size_pre) ” 
+  &&  “ (unique_digits_prefix input_l i output_l ) ” 
+  &&  “ (output_size = (Zlength (output_l))) ” 
+  &&  “ (0 <= output_size) ” 
+  &&  “ (output_size <= i) ” 
+  &&  “ (out <> 0) ” 
+  &&  “ (data <> 0) ” 
+  &&  “ (retval = 0) ”
+  &&  ((( &( "u" ) )) # Int  |-> retval)
+  **  (IntArray.full x_pre x_size_pre input_l )
+  **  ((( &( "current" ) )) # Int  |-> (Znth i input_l 0))
+  **  ((( &( "x" ) )) # Ptr  |-> x_pre)
+  **  ((( &( "x_size" ) )) # Int  |-> x_size_pre)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "output_size" ) )) # Int  |-> output_size)
+  **  ((( &( "out" ) )) # Ptr  |-> out)
+  **  ((( &( "data" ) )) # Ptr  |-> data)
+  **  ((&((out)  # "<anonymous struct>" ->ₛ "data")) # Ptr  |-> data)
+  **  ((&((out)  # "<anonymous struct>" ->ₛ "size")) # Int  |-> 0)
+  **  (IntArray.seg data 0 output_size output_l )
+  **  (IntArray.undef_seg data output_size x_size_pre )
+|--
+  “ False ”
+.
+
+Definition p104_unique_digits_safety_wit_5 := 
+forall (x_size_pre: Z) (x_pre: Z) (input_l: (@list Z)) (data: Z) (out: Z) (output_size: Z) (output_l: (@list Z)) (i: Z) (processed_l: (@list Z)) (rest_l: (@list Z)) (retval: Z) ,
+  “ (retval = 0) ” 
+  &&  “ (has_even_digit (Znth i input_l 0) ) ” 
+  &&  “ (i < x_size_pre) ” 
+  &&  “ (x_size_pre = (Zlength (input_l))) ” 
+  &&  “ (problem_104_pre input_l ) ” 
+  &&  “ (input_l = (app (processed_l) (rest_l))) ” 
+  &&  “ (i = (Zlength (processed_l))) ” 
+  &&  “ (0 <= i) ” 
+  &&  “ (i <= x_size_pre) ” 
+  &&  “ (unique_digits_prefix input_l i output_l ) ” 
+  &&  “ (output_size = (Zlength (output_l))) ” 
+  &&  “ (0 <= output_size) ” 
+  &&  “ (output_size <= i) ” 
+  &&  “ (out <> 0) ” 
+  &&  “ (data <> 0) ” 
+  &&  “ (retval <> 0) ”
+  &&  ((( &( "u" ) )) # Int  |-> retval)
+  **  (IntArray.full x_pre x_size_pre input_l )
+  **  ((( &( "current" ) )) # Int  |-> (Znth i input_l 0))
+  **  ((( &( "x" ) )) # Ptr  |-> x_pre)
+  **  ((( &( "x_size" ) )) # Int  |-> x_size_pre)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "output_size" ) )) # Int  |-> output_size)
+  **  ((( &( "out" ) )) # Ptr  |-> out)
+  **  ((( &( "data" ) )) # Ptr  |-> data)
+  **  ((&((out)  # "<anonymous struct>" ->ₛ "data")) # Ptr  |-> data)
+  **  ((&((out)  # "<anonymous struct>" ->ₛ "size")) # Int  |-> 0)
+  **  (IntArray.seg data 0 output_size output_l )
+  **  (IntArray.undef_seg data output_size x_size_pre )
+|--
+  “ False ”
+.
+
+Definition p104_unique_digits_safety_wit_6 := 
+forall (x_size_pre: Z) (x_pre: Z) (input_l: (@list Z)) (data: Z) (out: Z) (output_size: Z) (output_l: (@list Z)) (i: Z) (processed_l: (@list Z)) (rest_l: (@list Z)) (retval: Z) ,
+  “ (retval <> 0) ” 
+  &&  “ (only_odd_digits (Znth i input_l 0) ) ” 
+  &&  “ (i < x_size_pre) ” 
+  &&  “ (x_size_pre = (Zlength (input_l))) ” 
+  &&  “ (problem_104_pre input_l ) ” 
+  &&  “ (input_l = (app (processed_l) (rest_l))) ” 
+  &&  “ (i = (Zlength (processed_l))) ” 
+  &&  “ (0 <= i) ” 
+  &&  “ (i <= x_size_pre) ” 
+  &&  “ (unique_digits_prefix input_l i output_l ) ” 
+  &&  “ (output_size = (Zlength (output_l))) ” 
+  &&  “ (0 <= output_size) ” 
+  &&  “ (output_size <= i) ” 
+  &&  “ (out <> 0) ” 
+  &&  “ (data <> 0) ” 
+  &&  “ (retval <> 0) ”
+  &&  (IntArray.seg data 0 (output_size + 1 ) (app (output_l) ((cons ((Znth i input_l 0)) (nil)))) )
+  **  (IntArray.undef_seg data (output_size + 1 ) x_size_pre )
+  **  ((( &( "u" ) )) # Int  |-> retval)
+  **  (IntArray.full x_pre x_size_pre input_l )
+  **  ((( &( "current" ) )) # Int  |-> (Znth i input_l 0))
+  **  ((( &( "x" ) )) # Ptr  |-> x_pre)
+  **  ((( &( "x_size" ) )) # Int  |-> x_size_pre)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "output_size" ) )) # Int  |-> output_size)
+  **  ((( &( "out" ) )) # Ptr  |-> out)
+  **  ((( &( "data" ) )) # Ptr  |-> data)
+  **  ((&((out)  # "<anonymous struct>" ->ₛ "data")) # Ptr  |-> data)
+  **  ((&((out)  # "<anonymous struct>" ->ₛ "size")) # Int  |-> 0)
+|--
+  “ ((output_size + 1 ) <= INT_MAX) ” 
+  &&  “ ((INT_MIN) <= (output_size + 1 )) ”
+.
+
+Definition p104_unique_digits_safety_wit_7 := 
+forall (x_size_pre: Z) (x_pre: Z) (input_l: (@list Z)) (data: Z) (out: Z) (output_size: Z) (output_l: (@list Z)) (i: Z) (processed_l: (@list Z)) (rest_l: (@list Z)) (retval: Z) ,
+  “ (retval <> 0) ” 
+  &&  “ (only_odd_digits (Znth i input_l 0) ) ” 
+  &&  “ (i < x_size_pre) ” 
+  &&  “ (x_size_pre = (Zlength (input_l))) ” 
+  &&  “ (problem_104_pre input_l ) ” 
+  &&  “ (input_l = (app (processed_l) (rest_l))) ” 
+  &&  “ (i = (Zlength (processed_l))) ” 
+  &&  “ (0 <= i) ” 
+  &&  “ (i <= x_size_pre) ” 
+  &&  “ (unique_digits_prefix input_l i output_l ) ” 
+  &&  “ (output_size = (Zlength (output_l))) ” 
+  &&  “ (0 <= output_size) ” 
+  &&  “ (output_size <= i) ” 
+  &&  “ (out <> 0) ” 
+  &&  “ (data <> 0) ” 
+  &&  “ (retval <> 0) ”
+  &&  (IntArray.seg data 0 (output_size + 1 ) (app (output_l) ((cons ((Znth i input_l 0)) (nil)))) )
+  **  (IntArray.undef_seg data (output_size + 1 ) x_size_pre )
+  **  ((( &( "u" ) )) # Int  |-> retval)
+  **  (IntArray.full x_pre x_size_pre input_l )
+  **  ((( &( "current" ) )) # Int  |-> (Znth i input_l 0))
+  **  ((( &( "x" ) )) # Ptr  |-> x_pre)
+  **  ((( &( "x_size" ) )) # Int  |-> x_size_pre)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "output_size" ) )) # Int  |-> output_size)
+  **  ((( &( "out" ) )) # Ptr  |-> out)
+  **  ((( &( "data" ) )) # Ptr  |-> data)
+  **  ((&((out)  # "<anonymous struct>" ->ₛ "data")) # Ptr  |-> data)
+  **  ((&((out)  # "<anonymous struct>" ->ₛ "size")) # Int  |-> 0)
+|--
+  “ (1 <= INT_MAX) ” 
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition p104_unique_digits_safety_wit_8 := 
+forall (x_size_pre: Z) (x_pre: Z) (input_l: (@list Z)) (data: Z) (out: Z) (output_size: Z) (output_l: (@list Z)) (i: Z) (processed_l: (@list Z)) (rest_l: (@list Z)) (retval: Z) ,
+  “ (retval = 0) ” 
+  &&  “ (has_even_digit (Znth i input_l 0) ) ” 
+  &&  “ (i < x_size_pre) ” 
+  &&  “ (x_size_pre = (Zlength (input_l))) ” 
+  &&  “ (problem_104_pre input_l ) ” 
+  &&  “ (input_l = (app (processed_l) (rest_l))) ” 
+  &&  “ (i = (Zlength (processed_l))) ” 
+  &&  “ (0 <= i) ” 
+  &&  “ (i <= x_size_pre) ” 
+  &&  “ (unique_digits_prefix input_l i output_l ) ” 
+  &&  “ (output_size = (Zlength (output_l))) ” 
+  &&  “ (0 <= output_size) ” 
+  &&  “ (output_size <= i) ” 
+  &&  “ (out <> 0) ” 
+  &&  “ (data <> 0) ” 
+  &&  “ (retval = 0) ”
+  &&  (IntArray.full x_pre x_size_pre input_l )
+  **  ((( &( "x" ) )) # Ptr  |-> x_pre)
+  **  ((( &( "x_size" ) )) # Int  |-> x_size_pre)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "output_size" ) )) # Int  |-> output_size)
+  **  ((( &( "out" ) )) # Ptr  |-> out)
+  **  ((( &( "data" ) )) # Ptr  |-> data)
+  **  ((&((out)  # "<anonymous struct>" ->ₛ "data")) # Ptr  |-> data)
+  **  ((&((out)  # "<anonymous struct>" ->ₛ "size")) # Int  |-> 0)
+  **  (IntArray.seg data 0 output_size output_l )
+  **  (IntArray.undef_seg data output_size x_size_pre )
+|--
+  “ ((i + 1 ) <= INT_MAX) ” 
+  &&  “ ((INT_MIN) <= (i + 1 )) ”
+.
+
+Definition p104_unique_digits_safety_wit_9 := 
+forall (x_size_pre: Z) (x_pre: Z) (input_l: (@list Z)) (data: Z) (out: Z) (output_size: Z) (output_l: (@list Z)) (i: Z) (processed_l: (@list Z)) (rest_l: (@list Z)) (retval: Z) ,
+  “ (retval <> 0) ” 
+  &&  “ (only_odd_digits (Znth i input_l 0) ) ” 
+  &&  “ (i < x_size_pre) ” 
+  &&  “ (x_size_pre = (Zlength (input_l))) ” 
+  &&  “ (problem_104_pre input_l ) ” 
+  &&  “ (input_l = (app (processed_l) (rest_l))) ” 
+  &&  “ (i = (Zlength (processed_l))) ” 
+  &&  “ (0 <= i) ” 
+  &&  “ (i <= x_size_pre) ” 
+  &&  “ (unique_digits_prefix input_l i output_l ) ” 
+  &&  “ (output_size = (Zlength (output_l))) ” 
+  &&  “ (0 <= output_size) ” 
+  &&  “ (output_size <= i) ” 
+  &&  “ (out <> 0) ” 
+  &&  “ (data <> 0) ” 
+  &&  “ (retval <> 0) ”
+  &&  (IntArray.seg data 0 (output_size + 1 ) (app (output_l) ((cons ((Znth i input_l 0)) (nil)))) )
+  **  (IntArray.undef_seg data (output_size + 1 ) x_size_pre )
+  **  (IntArray.full x_pre x_size_pre input_l )
+  **  ((( &( "x" ) )) # Ptr  |-> x_pre)
+  **  ((( &( "x_size" ) )) # Int  |-> x_size_pre)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "output_size" ) )) # Int  |-> (output_size + 1 ))
+  **  ((( &( "out" ) )) # Ptr  |-> out)
+  **  ((( &( "data" ) )) # Ptr  |-> data)
+  **  ((&((out)  # "<anonymous struct>" ->ₛ "data")) # Ptr  |-> data)
+  **  ((&((out)  # "<anonymous struct>" ->ₛ "size")) # Int  |-> 0)
+|--
+  “ ((i + 1 ) <= INT_MAX) ” 
+  &&  “ ((INT_MIN) <= (i + 1 )) ”
+.
+
+Definition p104_unique_digits_safety_wit_10 := 
+forall (x_size_pre: Z) (x_pre: Z) (input_l: (@list Z)) (data: Z) (out: Z) (output_size: Z) (output_l: (@list Z)) (i: Z) (processed_l: (@list Z)) (rest_l: (@list Z)) ,
+  “ (i >= x_size_pre) ” 
+  &&  “ (x_size_pre = (Zlength (input_l))) ” 
+  &&  “ (problem_104_pre input_l ) ” 
+  &&  “ (input_l = (app (processed_l) (rest_l))) ” 
+  &&  “ (i = (Zlength (processed_l))) ” 
+  &&  “ (0 <= i) ” 
+  &&  “ (i <= x_size_pre) ” 
+  &&  “ (unique_digits_prefix input_l i output_l ) ” 
+  &&  “ (output_size = (Zlength (output_l))) ” 
+  &&  “ (0 <= output_size) ” 
+  &&  “ (output_size <= i) ” 
+  &&  “ (out <> 0) ” 
+  &&  “ (data <> 0) ”
+  &&  ((( &( "x" ) )) # Ptr  |-> x_pre)
+  **  ((( &( "x_size" ) )) # Int  |-> x_size_pre)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "output_size" ) )) # Int  |-> output_size)
+  **  ((( &( "out" ) )) # Ptr  |-> out)
+  **  ((( &( "data" ) )) # Ptr  |-> data)
+  **  ((&((out)  # "<anonymous struct>" ->ₛ "data")) # Ptr  |-> data)
+  **  ((&((out)  # "<anonymous struct>" ->ₛ "size")) # Int  |-> 0)
+  **  (IntArray.seg data 0 output_size output_l )
+  **  (IntArray.undef_seg data output_size x_size_pre )
+  **  (IntArray.full x_pre x_size_pre input_l )
+|--
+  “ (1 <= INT_MAX) ” 
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition p104_unique_digits_entail_wit_1 := 
+forall (x_size_pre: Z) (x_pre: Z) (input_l: (@list Z)) (retval: Z) (retval_2: Z) ,
+  “ (retval_2 <> 0) ” 
+  &&  “ (retval <> 0) ” 
+  &&  “ (0 <= x_size_pre) ” 
+  &&  “ (x_size_pre < INT_MAX) ” 
+  &&  “ (x_size_pre = (Zlength (input_l))) ” 
+  &&  “ (problem_104_pre input_l ) ”
+  &&  (IntArray.undef_full retval_2 x_size_pre )
+  **  ((&((retval)  # "<anonymous struct>" ->ₛ "data")) # Ptr  |-> retval_2)
+  **  ((&((retval)  # "<anonymous struct>" ->ₛ "size")) # Int  |-> 0)
+  **  (IntArray.full x_pre x_size_pre input_l )
+|--
+  EX (output_l: (@list Z))  (processed_l: (@list Z))  (rest_l: (@list Z)) ,
+  “ (x_size_pre = (Zlength (input_l))) ” 
+  &&  “ (problem_104_pre input_l ) ” 
+  &&  “ (input_l = (app (processed_l) (rest_l))) ” 
+  &&  “ (0 = (Zlength (processed_l))) ” 
+  &&  “ (0 <= 0) ” 
+  &&  “ (0 <= x_size_pre) ” 
+  &&  “ (unique_digits_prefix input_l 0 output_l ) ” 
+  &&  “ (0 = (Zlength (output_l))) ” 
+  &&  “ (0 <= 0) ” 
+  &&  “ (0 <= 0) ” 
+  &&  “ (retval <> 0) ” 
+  &&  “ (retval_2 <> 0) ”
+  &&  ((&((retval)  # "<anonymous struct>" ->ₛ "data")) # Ptr  |-> retval_2)
+  **  ((&((retval)  # "<anonymous struct>" ->ₛ "size")) # Int  |-> 0)
+  **  (IntArray.seg retval_2 0 0 output_l )
+  **  (IntArray.undef_seg retval_2 0 x_size_pre )
+  **  (IntArray.full x_pre x_size_pre input_l )
+.
+
+Definition p104_unique_digits_entail_wit_2_1 := 
+forall (x_size_pre: Z) (x_pre: Z) (input_l: (@list Z)) (data: Z) (out: Z) (output_size: Z) (output_l: (@list Z)) (i: Z) (processed_l: (@list Z)) (rest_l: (@list Z)) (retval: Z) ,
+  “ (retval <> 0) ” 
+  &&  “ (only_odd_digits (Znth i input_l 0) ) ” 
+  &&  “ (i < x_size_pre) ” 
+  &&  “ (x_size_pre = (Zlength (input_l))) ” 
+  &&  “ (problem_104_pre input_l ) ” 
+  &&  “ (input_l = (app (processed_l) (rest_l))) ” 
+  &&  “ (i = (Zlength (processed_l))) ” 
+  &&  “ (0 <= i) ” 
+  &&  “ (i <= x_size_pre) ” 
+  &&  “ (unique_digits_prefix input_l i output_l ) ” 
+  &&  “ (output_size = (Zlength (output_l))) ” 
+  &&  “ (0 <= output_size) ” 
+  &&  “ (output_size <= i) ” 
+  &&  “ (out <> 0) ” 
+  &&  “ (data <> 0) ” 
+  &&  “ (retval = 0) ”
+  &&  (IntArray.full x_pre x_size_pre input_l )
+  **  ((&((out)  # "<anonymous struct>" ->ₛ "data")) # Ptr  |-> data)
+  **  ((&((out)  # "<anonymous struct>" ->ₛ "size")) # Int  |-> 0)
+  **  (IntArray.seg data 0 output_size output_l )
+  **  (IntArray.undef_seg data output_size x_size_pre )
+|--
+  “ (retval = 0) ” 
+  &&  “ (has_even_digit (Znth i input_l 0) ) ” 
+  &&  “ (i < x_size_pre) ” 
+  &&  “ (x_size_pre = (Zlength (input_l))) ” 
+  &&  “ (problem_104_pre input_l ) ” 
+  &&  “ (input_l = (app (processed_l) (rest_l))) ” 
+  &&  “ (i = (Zlength (processed_l))) ” 
+  &&  “ (0 <= i) ” 
+  &&  “ (i <= x_size_pre) ” 
+  &&  “ (unique_digits_prefix input_l i output_l ) ” 
+  &&  “ (output_size = (Zlength (output_l))) ” 
+  &&  “ (0 <= output_size) ” 
+  &&  “ (output_size <= i) ” 
+  &&  “ (out <> 0) ” 
+  &&  “ (data <> 0) ” 
+  &&  “ (retval = 0) ”
+  &&  (IntArray.full x_pre x_size_pre input_l )
+  **  ((&((out)  # "<anonymous struct>" ->ₛ "data")) # Ptr  |-> data)
+  **  ((&((out)  # "<anonymous struct>" ->ₛ "size")) # Int  |-> 0)
+  **  (IntArray.seg data 0 output_size output_l )
+  **  (IntArray.undef_seg data output_size x_size_pre )
+.
+
+Definition p104_unique_digits_entail_wit_2_2 := 
+forall (x_size_pre: Z) (x_pre: Z) (input_l: (@list Z)) (data: Z) (out: Z) (output_size: Z) (output_l: (@list Z)) (i: Z) (processed_l: (@list Z)) (rest_l: (@list Z)) (retval: Z) ,
+  “ (retval = 0) ” 
+  &&  “ (has_even_digit (Znth i input_l 0) ) ” 
+  &&  “ (i < x_size_pre) ” 
+  &&  “ (x_size_pre = (Zlength (input_l))) ” 
+  &&  “ (problem_104_pre input_l ) ” 
+  &&  “ (input_l = (app (processed_l) (rest_l))) ” 
+  &&  “ (i = (Zlength (processed_l))) ” 
+  &&  “ (0 <= i) ” 
+  &&  “ (i <= x_size_pre) ” 
+  &&  “ (unique_digits_prefix input_l i output_l ) ” 
+  &&  “ (output_size = (Zlength (output_l))) ” 
+  &&  “ (0 <= output_size) ” 
+  &&  “ (output_size <= i) ” 
+  &&  “ (out <> 0) ” 
+  &&  “ (data <> 0) ” 
+  &&  “ (retval = 0) ”
+  &&  (IntArray.full x_pre x_size_pre input_l )
+  **  ((&((out)  # "<anonymous struct>" ->ₛ "data")) # Ptr  |-> data)
+  **  ((&((out)  # "<anonymous struct>" ->ₛ "size")) # Int  |-> 0)
+  **  (IntArray.seg data 0 output_size output_l )
+  **  (IntArray.undef_seg data output_size x_size_pre )
+|--
+  “ (retval = 0) ” 
+  &&  “ (has_even_digit (Znth i input_l 0) ) ” 
+  &&  “ (i < x_size_pre) ” 
+  &&  “ (x_size_pre = (Zlength (input_l))) ” 
+  &&  “ (problem_104_pre input_l ) ” 
+  &&  “ (input_l = (app (processed_l) (rest_l))) ” 
+  &&  “ (i = (Zlength (processed_l))) ” 
+  &&  “ (0 <= i) ” 
+  &&  “ (i <= x_size_pre) ” 
+  &&  “ (unique_digits_prefix input_l i output_l ) ” 
+  &&  “ (output_size = (Zlength (output_l))) ” 
+  &&  “ (0 <= output_size) ” 
+  &&  “ (output_size <= i) ” 
+  &&  “ (out <> 0) ” 
+  &&  “ (data <> 0) ” 
+  &&  “ (retval = 0) ”
+  &&  (IntArray.full x_pre x_size_pre input_l )
+  **  ((&((out)  # "<anonymous struct>" ->ₛ "data")) # Ptr  |-> data)
+  **  ((&((out)  # "<anonymous struct>" ->ₛ "size")) # Int  |-> 0)
+  **  (IntArray.seg data 0 output_size output_l )
+  **  (IntArray.undef_seg data output_size x_size_pre )
+.
+
+Definition p104_unique_digits_entail_wit_3_1 := 
+forall (x_size_pre: Z) (x_pre: Z) (input_l: (@list Z)) (data: Z) (out: Z) (output_size: Z) (output_l: (@list Z)) (i: Z) (processed_l: (@list Z)) (rest_l: (@list Z)) (retval: Z) ,
+  “ (retval <> 0) ” 
+  &&  “ (only_odd_digits (Znth i input_l 0) ) ” 
+  &&  “ (i < x_size_pre) ” 
+  &&  “ (x_size_pre = (Zlength (input_l))) ” 
+  &&  “ (problem_104_pre input_l ) ” 
+  &&  “ (input_l = (app (processed_l) (rest_l))) ” 
+  &&  “ (i = (Zlength (processed_l))) ” 
+  &&  “ (0 <= i) ” 
+  &&  “ (i <= x_size_pre) ” 
+  &&  “ (unique_digits_prefix input_l i output_l ) ” 
+  &&  “ (output_size = (Zlength (output_l))) ” 
+  &&  “ (0 <= output_size) ” 
+  &&  “ (output_size <= i) ” 
+  &&  “ (out <> 0) ” 
+  &&  “ (data <> 0) ” 
+  &&  “ (retval <> 0) ”
+  &&  (IntArray.full x_pre x_size_pre input_l )
+  **  ((&((out)  # "<anonymous struct>" ->ₛ "data")) # Ptr  |-> data)
+  **  ((&((out)  # "<anonymous struct>" ->ₛ "size")) # Int  |-> 0)
+  **  (IntArray.seg data 0 output_size output_l )
+  **  (IntArray.undef_seg data output_size x_size_pre )
+|--
+  “ (retval <> 0) ” 
+  &&  “ (only_odd_digits (Znth i input_l 0) ) ” 
+  &&  “ (i < x_size_pre) ” 
+  &&  “ (x_size_pre = (Zlength (input_l))) ” 
+  &&  “ (problem_104_pre input_l ) ” 
+  &&  “ (input_l = (app (processed_l) (rest_l))) ” 
+  &&  “ (i = (Zlength (processed_l))) ” 
+  &&  “ (0 <= i) ” 
+  &&  “ (i <= x_size_pre) ” 
+  &&  “ (unique_digits_prefix input_l i output_l ) ” 
+  &&  “ (output_size = (Zlength (output_l))) ” 
+  &&  “ (0 <= output_size) ” 
+  &&  “ (output_size <= i) ” 
+  &&  “ (out <> 0) ” 
+  &&  “ (data <> 0) ” 
+  &&  “ (retval <> 0) ”
+  &&  (IntArray.full x_pre x_size_pre input_l )
+  **  ((&((out)  # "<anonymous struct>" ->ₛ "data")) # Ptr  |-> data)
+  **  ((&((out)  # "<anonymous struct>" ->ₛ "size")) # Int  |-> 0)
+  **  (IntArray.seg data 0 output_size output_l )
+  **  (IntArray.undef_seg data output_size x_size_pre )
+.
+
+Definition p104_unique_digits_entail_wit_3_2 := 
+forall (x_size_pre: Z) (x_pre: Z) (input_l: (@list Z)) (data: Z) (out: Z) (output_size: Z) (output_l: (@list Z)) (i: Z) (processed_l: (@list Z)) (rest_l: (@list Z)) (retval: Z) ,
+  “ (retval = 0) ” 
+  &&  “ (has_even_digit (Znth i input_l 0) ) ” 
+  &&  “ (i < x_size_pre) ” 
+  &&  “ (x_size_pre = (Zlength (input_l))) ” 
+  &&  “ (problem_104_pre input_l ) ” 
+  &&  “ (input_l = (app (processed_l) (rest_l))) ” 
+  &&  “ (i = (Zlength (processed_l))) ” 
+  &&  “ (0 <= i) ” 
+  &&  “ (i <= x_size_pre) ” 
+  &&  “ (unique_digits_prefix input_l i output_l ) ” 
+  &&  “ (output_size = (Zlength (output_l))) ” 
+  &&  “ (0 <= output_size) ” 
+  &&  “ (output_size <= i) ” 
+  &&  “ (out <> 0) ” 
+  &&  “ (data <> 0) ” 
+  &&  “ (retval <> 0) ”
+  &&  (IntArray.full x_pre x_size_pre input_l )
+  **  ((&((out)  # "<anonymous struct>" ->ₛ "data")) # Ptr  |-> data)
+  **  ((&((out)  # "<anonymous struct>" ->ₛ "size")) # Int  |-> 0)
+  **  (IntArray.seg data 0 output_size output_l )
+  **  (IntArray.undef_seg data output_size x_size_pre )
+|--
+  “ (retval <> 0) ” 
+  &&  “ (only_odd_digits (Znth i input_l 0) ) ” 
+  &&  “ (i < x_size_pre) ” 
+  &&  “ (x_size_pre = (Zlength (input_l))) ” 
+  &&  “ (problem_104_pre input_l ) ” 
+  &&  “ (input_l = (app (processed_l) (rest_l))) ” 
+  &&  “ (i = (Zlength (processed_l))) ” 
+  &&  “ (0 <= i) ” 
+  &&  “ (i <= x_size_pre) ” 
+  &&  “ (unique_digits_prefix input_l i output_l ) ” 
+  &&  “ (output_size = (Zlength (output_l))) ” 
+  &&  “ (0 <= output_size) ” 
+  &&  “ (output_size <= i) ” 
+  &&  “ (out <> 0) ” 
+  &&  “ (data <> 0) ” 
+  &&  “ (retval <> 0) ”
+  &&  (IntArray.full x_pre x_size_pre input_l )
+  **  ((&((out)  # "<anonymous struct>" ->ₛ "data")) # Ptr  |-> data)
+  **  ((&((out)  # "<anonymous struct>" ->ₛ "size")) # Int  |-> 0)
+  **  (IntArray.seg data 0 output_size output_l )
+  **  (IntArray.undef_seg data output_size x_size_pre )
+.
+
+Definition p104_unique_digits_entail_wit_4_1 := 
+forall (x_size_pre: Z) (x_pre: Z) (input_l: (@list Z)) (data: Z) (out: Z) (output_size: Z) (output_l_2: (@list Z)) (i: Z) (processed_l_2: (@list Z)) (rest_l_2: (@list Z)) (retval: Z) ,
+  “ (retval <> 0) ” 
+  &&  “ (only_odd_digits (Znth i input_l 0) ) ” 
+  &&  “ (i < x_size_pre) ” 
+  &&  “ (x_size_pre = (Zlength (input_l))) ” 
+  &&  “ (problem_104_pre input_l ) ” 
+  &&  “ (input_l = (app (processed_l_2) (rest_l_2))) ” 
+  &&  “ (i = (Zlength (processed_l_2))) ” 
+  &&  “ (0 <= i) ” 
+  &&  “ (i <= x_size_pre) ” 
+  &&  “ (unique_digits_prefix input_l i output_l_2 ) ” 
+  &&  “ (output_size = (Zlength (output_l_2))) ” 
+  &&  “ (0 <= output_size) ” 
+  &&  “ (output_size <= i) ” 
+  &&  “ (out <> 0) ” 
+  &&  “ (data <> 0) ” 
+  &&  “ (retval <> 0) ”
+  &&  (IntArray.seg data 0 (output_size + 1 ) (app (output_l_2) ((cons ((Znth i input_l 0)) (nil)))) )
+  **  (IntArray.undef_seg data (output_size + 1 ) x_size_pre )
+  **  (IntArray.full x_pre x_size_pre input_l )
+  **  ((&((out)  # "<anonymous struct>" ->ₛ "data")) # Ptr  |-> data)
+  **  ((&((out)  # "<anonymous struct>" ->ₛ "size")) # Int  |-> 0)
+|--
+  EX (output_l: (@list Z))  (processed_l: (@list Z))  (rest_l: (@list Z)) ,
+  “ (x_size_pre = (Zlength (input_l))) ” 
+  &&  “ (problem_104_pre input_l ) ” 
+  &&  “ (input_l = (app (processed_l) (rest_l))) ” 
+  &&  “ ((i + 1 ) = (Zlength (processed_l))) ” 
+  &&  “ (0 <= (i + 1 )) ” 
+  &&  “ ((i + 1 ) <= x_size_pre) ” 
+  &&  “ (unique_digits_prefix input_l (i + 1 ) output_l ) ” 
+  &&  “ ((output_size + 1 ) = (Zlength (output_l))) ” 
+  &&  “ (0 <= (output_size + 1 )) ” 
+  &&  “ ((output_size + 1 ) <= (i + 1 )) ” 
+  &&  “ (out <> 0) ” 
+  &&  “ (data <> 0) ”
+  &&  ((&((out)  # "<anonymous struct>" ->ₛ "data")) # Ptr  |-> data)
+  **  ((&((out)  # "<anonymous struct>" ->ₛ "size")) # Int  |-> 0)
+  **  (IntArray.seg data 0 (output_size + 1 ) output_l )
+  **  (IntArray.undef_seg data (output_size + 1 ) x_size_pre )
+  **  (IntArray.full x_pre x_size_pre input_l )
+.
+
+Definition p104_unique_digits_entail_wit_4_2 := 
+forall (x_size_pre: Z) (x_pre: Z) (input_l: (@list Z)) (data: Z) (out: Z) (output_size: Z) (output_l_2: (@list Z)) (i: Z) (processed_l_2: (@list Z)) (rest_l_2: (@list Z)) (retval: Z) ,
+  “ (retval = 0) ” 
+  &&  “ (has_even_digit (Znth i input_l 0) ) ” 
+  &&  “ (i < x_size_pre) ” 
+  &&  “ (x_size_pre = (Zlength (input_l))) ” 
+  &&  “ (problem_104_pre input_l ) ” 
+  &&  “ (input_l = (app (processed_l_2) (rest_l_2))) ” 
+  &&  “ (i = (Zlength (processed_l_2))) ” 
+  &&  “ (0 <= i) ” 
+  &&  “ (i <= x_size_pre) ” 
+  &&  “ (unique_digits_prefix input_l i output_l_2 ) ” 
+  &&  “ (output_size = (Zlength (output_l_2))) ” 
+  &&  “ (0 <= output_size) ” 
+  &&  “ (output_size <= i) ” 
+  &&  “ (out <> 0) ” 
+  &&  “ (data <> 0) ” 
+  &&  “ (retval = 0) ”
+  &&  (IntArray.full x_pre x_size_pre input_l )
+  **  ((&((out)  # "<anonymous struct>" ->ₛ "data")) # Ptr  |-> data)
+  **  ((&((out)  # "<anonymous struct>" ->ₛ "size")) # Int  |-> 0)
+  **  (IntArray.seg data 0 output_size output_l_2 )
+  **  (IntArray.undef_seg data output_size x_size_pre )
+|--
+  EX (output_l: (@list Z))  (processed_l: (@list Z))  (rest_l: (@list Z)) ,
+  “ (x_size_pre = (Zlength (input_l))) ” 
+  &&  “ (problem_104_pre input_l ) ” 
+  &&  “ (input_l = (app (processed_l) (rest_l))) ” 
+  &&  “ ((i + 1 ) = (Zlength (processed_l))) ” 
+  &&  “ (0 <= (i + 1 )) ” 
+  &&  “ ((i + 1 ) <= x_size_pre) ” 
+  &&  “ (unique_digits_prefix input_l (i + 1 ) output_l ) ” 
+  &&  “ (output_size = (Zlength (output_l))) ” 
+  &&  “ (0 <= output_size) ” 
+  &&  “ (output_size <= (i + 1 )) ” 
+  &&  “ (out <> 0) ” 
+  &&  “ (data <> 0) ”
+  &&  ((&((out)  # "<anonymous struct>" ->ₛ "data")) # Ptr  |-> data)
+  **  ((&((out)  # "<anonymous struct>" ->ₛ "size")) # Int  |-> 0)
+  **  (IntArray.seg data 0 output_size output_l )
+  **  (IntArray.undef_seg data output_size x_size_pre )
+  **  (IntArray.full x_pre x_size_pre input_l )
+.
+
+Definition p104_unique_digits_return_wit_1 := 
+forall (x_size_pre: Z) (x_pre: Z) (input_l: (@list Z)) (data_2: Z) (out: Z) (output_size_2: Z) (output_l_2: (@list Z)) (i: Z) (processed_l: (@list Z)) (rest_l: (@list Z)) (sorted_full_l: (@list Z)) (sorted_l: (@list Z)) ,
+  “ (output_size_2 = (Zlength (sorted_l))) ” 
+  &&  “ (x_size_pre = (Zlength (sorted_full_l))) ” 
+  &&  “ (0 <= output_size_2) ” 
+  &&  “ (output_size_2 <= x_size_pre) ” 
+  &&  “ (0 <= x_size_pre) ” 
+  &&  “ (x_size_pre < INT_MAX) ” 
+  &&  “ ((sublist (0) (output_size_2) (sorted_full_l)) = sorted_l) ” 
+  &&  “ (sorted_int_list_by 1 sorted_l ) ” 
+  &&  “ (Permutation output_l_2 sorted_l ) ” 
+  &&  “ (i >= x_size_pre) ” 
+  &&  “ (x_size_pre = (Zlength (input_l))) ” 
+  &&  “ (problem_104_pre input_l ) ” 
+  &&  “ (input_l = (app (processed_l) (rest_l))) ” 
+  &&  “ (i = (Zlength (processed_l))) ” 
+  &&  “ (0 <= i) ” 
+  &&  “ (i <= x_size_pre) ” 
+  &&  “ (unique_digits_prefix input_l i output_l_2 ) ” 
+  &&  “ (output_size_2 = (Zlength (output_l_2))) ” 
+  &&  “ (0 <= output_size_2) ” 
+  &&  “ (output_size_2 <= i) ” 
+  &&  “ (out <> 0) ” 
+  &&  “ (data_2 <> 0) ”
+  &&  (IntArray.full data_2 x_size_pre sorted_full_l )
+  **  ((&((out)  # "<anonymous struct>" ->ₛ "data")) # Ptr  |-> data_2)
+  **  ((&((out)  # "<anonymous struct>" ->ₛ "size")) # Int  |-> output_size_2)
+  **  (IntArray.full x_pre x_size_pre input_l )
+|--
+  EX (data_l: (@list Z))  (output_l: (@list Z))  (output_size: Z)  (data: Z) ,
+  “ (out <> 0) ” 
+  &&  “ (data <> 0) ” 
+  &&  “ (0 <= output_size) ” 
+  &&  “ (output_size <= x_size_pre) ” 
+  &&  “ (output_size = (Zlength (output_l))) ” 
+  &&  “ (x_size_pre = (Zlength (data_l))) ” 
+  &&  “ ((sublist (0) (output_size) (data_l)) = output_l) ” 
+  &&  “ (problem_104_spec input_l output_l ) ”
+  &&  ((&((out)  # "<anonymous struct>" ->ₛ "data")) # Ptr  |-> data)
+  **  ((&((out)  # "<anonymous struct>" ->ₛ "size")) # Int  |-> output_size)
+  **  (IntArray.full data x_size_pre data_l )
+  **  (IntArray.full x_pre x_size_pre input_l )
+.
+
+Definition p104_unique_digits_partial_solve_wit_1 := 
+forall (x_size_pre: Z) (x_pre: Z) (input_l: (@list Z)) ,
+  “ (0 <= x_size_pre) ” 
+  &&  “ (x_size_pre < INT_MAX) ” 
+  &&  “ (x_size_pre = (Zlength (input_l))) ” 
+  &&  “ (problem_104_pre input_l ) ”
+  &&  (IntArray.full x_pre x_size_pre input_l )
+|--
+  “ (0 <= x_size_pre) ” 
+  &&  “ (x_size_pre < INT_MAX) ” 
+  &&  “ (x_size_pre = (Zlength (input_l))) ” 
+  &&  “ (problem_104_pre input_l ) ”
+  &&  (IntArray.full x_pre x_size_pre input_l )
+.
+
+Definition p104_unique_digits_partial_solve_wit_2_pure := 
+forall (x_size_pre: Z) (x_pre: Z) (input_l: (@list Z)) (retval: Z) ,
+  “ (retval <> 0) ” 
+  &&  “ (0 <= x_size_pre) ” 
+  &&  “ (x_size_pre < INT_MAX) ” 
+  &&  “ (x_size_pre = (Zlength (input_l))) ” 
+  &&  “ (problem_104_pre input_l ) ”
+  &&  ((&((retval)  # "<anonymous struct>" ->ₛ "data")) # Ptr  |->_)
+  **  ((&((retval)  # "<anonymous struct>" ->ₛ "size")) # Int  |-> 0)
+  **  ((( &( "out" ) )) # Ptr  |-> retval)
+  **  ((( &( "x_size" ) )) # Int  |-> x_size_pre)
+  **  ((( &( "x" ) )) # Ptr  |-> x_pre)
+  **  (IntArray.full x_pre x_size_pre input_l )
+|--
+  “ (x_size_pre >= 0) ” 
+  &&  “ (x_size_pre < INT_MAX) ”
+.
+
+Definition p104_unique_digits_partial_solve_wit_2_aux := 
+forall (x_size_pre: Z) (x_pre: Z) (input_l: (@list Z)) (retval: Z) ,
+  “ (retval <> 0) ” 
+  &&  “ (0 <= x_size_pre) ” 
+  &&  “ (x_size_pre < INT_MAX) ” 
+  &&  “ (x_size_pre = (Zlength (input_l))) ” 
+  &&  “ (problem_104_pre input_l ) ”
+  &&  ((&((retval)  # "<anonymous struct>" ->ₛ "data")) # Ptr  |->_)
+  **  ((&((retval)  # "<anonymous struct>" ->ₛ "size")) # Int  |-> 0)
+  **  (IntArray.full x_pre x_size_pre input_l )
+|--
+  “ (x_size_pre >= 0) ” 
+  &&  “ (x_size_pre < INT_MAX) ” 
+  &&  “ (retval <> 0) ” 
+  &&  “ (0 <= x_size_pre) ” 
+  &&  “ (x_size_pre < INT_MAX) ” 
+  &&  “ (x_size_pre = (Zlength (input_l))) ” 
+  &&  “ (problem_104_pre input_l ) ”
+  &&  ((&((retval)  # "<anonymous struct>" ->ₛ "data")) # Ptr  |->_)
+  **  ((&((retval)  # "<anonymous struct>" ->ₛ "size")) # Int  |-> 0)
+  **  (IntArray.full x_pre x_size_pre input_l )
+.
+
+Definition p104_unique_digits_partial_solve_wit_2 := p104_unique_digits_partial_solve_wit_2_pure -> p104_unique_digits_partial_solve_wit_2_aux.
+
+Definition p104_unique_digits_partial_solve_wit_3 := 
+forall (x_size_pre: Z) (x_pre: Z) (input_l: (@list Z)) (data: Z) (out: Z) (output_size: Z) (output_l: (@list Z)) (i: Z) (processed_l: (@list Z)) (rest_l: (@list Z)) ,
+  “ (i < x_size_pre) ” 
+  &&  “ (x_size_pre = (Zlength (input_l))) ” 
+  &&  “ (problem_104_pre input_l ) ” 
+  &&  “ (input_l = (app (processed_l) (rest_l))) ” 
+  &&  “ (i = (Zlength (processed_l))) ” 
+  &&  “ (0 <= i) ” 
+  &&  “ (i <= x_size_pre) ” 
+  &&  “ (unique_digits_prefix input_l i output_l ) ” 
+  &&  “ (output_size = (Zlength (output_l))) ” 
+  &&  “ (0 <= output_size) ” 
+  &&  “ (output_size <= i) ” 
+  &&  “ (out <> 0) ” 
+  &&  “ (data <> 0) ”
+  &&  ((&((out)  # "<anonymous struct>" ->ₛ "data")) # Ptr  |-> data)
+  **  ((&((out)  # "<anonymous struct>" ->ₛ "size")) # Int  |-> 0)
+  **  (IntArray.seg data 0 output_size output_l )
+  **  (IntArray.undef_seg data output_size x_size_pre )
+  **  (IntArray.full x_pre x_size_pre input_l )
+|--
+  “ (i < x_size_pre) ” 
+  &&  “ (x_size_pre = (Zlength (input_l))) ” 
+  &&  “ (problem_104_pre input_l ) ” 
+  &&  “ (input_l = (app (processed_l) (rest_l))) ” 
+  &&  “ (i = (Zlength (processed_l))) ” 
+  &&  “ (0 <= i) ” 
+  &&  “ (i <= x_size_pre) ” 
+  &&  “ (unique_digits_prefix input_l i output_l ) ” 
+  &&  “ (output_size = (Zlength (output_l))) ” 
+  &&  “ (0 <= output_size) ” 
+  &&  “ (output_size <= i) ” 
+  &&  “ (out <> 0) ” 
+  &&  “ (data <> 0) ”
+  &&  (((x_pre + (i * sizeof(INT) ) )) # Int  |-> (Znth i input_l 0))
+  **  (IntArray.missing_i x_pre i 0 x_size_pre input_l )
+  **  ((&((out)  # "<anonymous struct>" ->ₛ "data")) # Ptr  |-> data)
+  **  ((&((out)  # "<anonymous struct>" ->ₛ "size")) # Int  |-> 0)
+  **  (IntArray.seg data 0 output_size output_l )
+  **  (IntArray.undef_seg data output_size x_size_pre )
+.
+
+Definition p104_unique_digits_partial_solve_wit_4_pure := 
+forall (x_size_pre: Z) (x_pre: Z) (input_l: (@list Z)) (data: Z) (out: Z) (output_size: Z) (output_l: (@list Z)) (i: Z) (processed_l: (@list Z)) (rest_l: (@list Z)) ,
+  “ (i < x_size_pre) ” 
+  &&  “ (x_size_pre = (Zlength (input_l))) ” 
+  &&  “ (problem_104_pre input_l ) ” 
+  &&  “ (input_l = (app (processed_l) (rest_l))) ” 
+  &&  “ (i = (Zlength (processed_l))) ” 
+  &&  “ (0 <= i) ” 
+  &&  “ (i <= x_size_pre) ” 
+  &&  “ (unique_digits_prefix input_l i output_l ) ” 
+  &&  “ (output_size = (Zlength (output_l))) ” 
+  &&  “ (0 <= output_size) ” 
+  &&  “ (output_size <= i) ” 
+  &&  “ (out <> 0) ” 
+  &&  “ (data <> 0) ”
+  &&  ((( &( "u" ) )) # Int  |->_)
+  **  (IntArray.full x_pre x_size_pre input_l )
+  **  ((( &( "current" ) )) # Int  |-> (Znth i input_l 0))
+  **  ((( &( "x" ) )) # Ptr  |-> x_pre)
+  **  ((( &( "x_size" ) )) # Int  |-> x_size_pre)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "output_size" ) )) # Int  |-> output_size)
+  **  ((( &( "out" ) )) # Ptr  |-> out)
+  **  ((( &( "data" ) )) # Ptr  |-> data)
+  **  ((&((out)  # "<anonymous struct>" ->ₛ "data")) # Ptr  |-> data)
+  **  ((&((out)  # "<anonymous struct>" ->ₛ "size")) # Int  |-> 0)
+  **  (IntArray.seg data 0 output_size output_l )
+  **  (IntArray.undef_seg data output_size x_size_pre )
+|--
+  “ ((Znth i input_l 0) < INT_MAX) ” 
+  &&  “ (0 < (Znth i input_l 0)) ”
+.
+
+Definition p104_unique_digits_partial_solve_wit_4_aux := 
+forall (x_size_pre: Z) (x_pre: Z) (input_l: (@list Z)) (data: Z) (out: Z) (output_size: Z) (output_l: (@list Z)) (i: Z) (processed_l: (@list Z)) (rest_l: (@list Z)) ,
+  “ (i < x_size_pre) ” 
+  &&  “ (x_size_pre = (Zlength (input_l))) ” 
+  &&  “ (problem_104_pre input_l ) ” 
+  &&  “ (input_l = (app (processed_l) (rest_l))) ” 
+  &&  “ (i = (Zlength (processed_l))) ” 
+  &&  “ (0 <= i) ” 
+  &&  “ (i <= x_size_pre) ” 
+  &&  “ (unique_digits_prefix input_l i output_l ) ” 
+  &&  “ (output_size = (Zlength (output_l))) ” 
+  &&  “ (0 <= output_size) ” 
+  &&  “ (output_size <= i) ” 
+  &&  “ (out <> 0) ” 
+  &&  “ (data <> 0) ”
+  &&  (IntArray.full x_pre x_size_pre input_l )
+  **  ((&((out)  # "<anonymous struct>" ->ₛ "data")) # Ptr  |-> data)
+  **  ((&((out)  # "<anonymous struct>" ->ₛ "size")) # Int  |-> 0)
+  **  (IntArray.seg data 0 output_size output_l )
+  **  (IntArray.undef_seg data output_size x_size_pre )
+|--
+  “ ((Znth i input_l 0) < INT_MAX) ” 
+  &&  “ (0 < (Znth i input_l 0)) ” 
+  &&  “ (i < x_size_pre) ” 
+  &&  “ (x_size_pre = (Zlength (input_l))) ” 
+  &&  “ (problem_104_pre input_l ) ” 
+  &&  “ (input_l = (app (processed_l) (rest_l))) ” 
+  &&  “ (i = (Zlength (processed_l))) ” 
+  &&  “ (0 <= i) ” 
+  &&  “ (i <= x_size_pre) ” 
+  &&  “ (unique_digits_prefix input_l i output_l ) ” 
+  &&  “ (output_size = (Zlength (output_l))) ” 
+  &&  “ (0 <= output_size) ” 
+  &&  “ (output_size <= i) ” 
+  &&  “ (out <> 0) ” 
+  &&  “ (data <> 0) ”
+  &&  (IntArray.full x_pre x_size_pre input_l )
+  **  ((&((out)  # "<anonymous struct>" ->ₛ "data")) # Ptr  |-> data)
+  **  ((&((out)  # "<anonymous struct>" ->ₛ "size")) # Int  |-> 0)
+  **  (IntArray.seg data 0 output_size output_l )
+  **  (IntArray.undef_seg data output_size x_size_pre )
+.
+
+Definition p104_unique_digits_partial_solve_wit_4 := p104_unique_digits_partial_solve_wit_4_pure -> p104_unique_digits_partial_solve_wit_4_aux.
+
+Definition p104_unique_digits_partial_solve_wit_5 := 
+forall (x_size_pre: Z) (x_pre: Z) (input_l: (@list Z)) (data: Z) (out: Z) (output_size: Z) (output_l: (@list Z)) (i: Z) (processed_l: (@list Z)) (rest_l: (@list Z)) (retval: Z) ,
+  “ (retval <> 0) ” 
+  &&  “ (only_odd_digits (Znth i input_l 0) ) ” 
+  &&  “ (i < x_size_pre) ” 
+  &&  “ (x_size_pre = (Zlength (input_l))) ” 
+  &&  “ (problem_104_pre input_l ) ” 
+  &&  “ (input_l = (app (processed_l) (rest_l))) ” 
+  &&  “ (i = (Zlength (processed_l))) ” 
+  &&  “ (0 <= i) ” 
+  &&  “ (i <= x_size_pre) ” 
+  &&  “ (unique_digits_prefix input_l i output_l ) ” 
+  &&  “ (output_size = (Zlength (output_l))) ” 
+  &&  “ (0 <= output_size) ” 
+  &&  “ (output_size <= i) ” 
+  &&  “ (out <> 0) ” 
+  &&  “ (data <> 0) ” 
+  &&  “ (retval <> 0) ”
+  &&  (IntArray.full x_pre x_size_pre input_l )
+  **  ((&((out)  # "<anonymous struct>" ->ₛ "data")) # Ptr  |-> data)
+  **  ((&((out)  # "<anonymous struct>" ->ₛ "size")) # Int  |-> 0)
+  **  (IntArray.seg data 0 output_size output_l )
+  **  (IntArray.undef_seg data output_size x_size_pre )
+|--
+  “ (retval <> 0) ” 
+  &&  “ (only_odd_digits (Znth i input_l 0) ) ” 
+  &&  “ (i < x_size_pre) ” 
+  &&  “ (x_size_pre = (Zlength (input_l))) ” 
+  &&  “ (problem_104_pre input_l ) ” 
+  &&  “ (input_l = (app (processed_l) (rest_l))) ” 
+  &&  “ (i = (Zlength (processed_l))) ” 
+  &&  “ (0 <= i) ” 
+  &&  “ (i <= x_size_pre) ” 
+  &&  “ (unique_digits_prefix input_l i output_l ) ” 
+  &&  “ (output_size = (Zlength (output_l))) ” 
+  &&  “ (0 <= output_size) ” 
+  &&  “ (output_size <= i) ” 
+  &&  “ (out <> 0) ” 
+  &&  “ (data <> 0) ” 
+  &&  “ (retval <> 0) ”
+  &&  (((data + (output_size * sizeof(INT) ) )) # Int  |->_)
+  **  (IntArray.undef_seg data (output_size + 1 ) x_size_pre )
+  **  (IntArray.full x_pre x_size_pre input_l )
+  **  ((&((out)  # "<anonymous struct>" ->ₛ "data")) # Ptr  |-> data)
+  **  ((&((out)  # "<anonymous struct>" ->ₛ "size")) # Int  |-> 0)
+  **  (IntArray.seg data 0 output_size output_l )
+.
+
+Definition p104_unique_digits_partial_solve_wit_6_pure := 
+forall (x_size_pre: Z) (x_pre: Z) (input_l: (@list Z)) (data: Z) (out: Z) (output_size: Z) (output_l: (@list Z)) (i: Z) (processed_l: (@list Z)) (rest_l: (@list Z)) ,
+  “ (i >= x_size_pre) ” 
+  &&  “ (x_size_pre = (Zlength (input_l))) ” 
+  &&  “ (problem_104_pre input_l ) ” 
+  &&  “ (input_l = (app (processed_l) (rest_l))) ” 
+  &&  “ (i = (Zlength (processed_l))) ” 
+  &&  “ (0 <= i) ” 
+  &&  “ (i <= x_size_pre) ” 
+  &&  “ (unique_digits_prefix input_l i output_l ) ” 
+  &&  “ (output_size = (Zlength (output_l))) ” 
+  &&  “ (0 <= output_size) ” 
+  &&  “ (output_size <= i) ” 
+  &&  “ (out <> 0) ” 
+  &&  “ (data <> 0) ”
+  &&  ((( &( "x" ) )) # Ptr  |-> x_pre)
+  **  ((( &( "x_size" ) )) # Int  |-> x_size_pre)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "output_size" ) )) # Int  |-> output_size)
+  **  ((( &( "out" ) )) # Ptr  |-> out)
+  **  ((( &( "data" ) )) # Ptr  |-> data)
+  **  ((&((out)  # "<anonymous struct>" ->ₛ "data")) # Ptr  |-> data)
+  **  ((&((out)  # "<anonymous struct>" ->ₛ "size")) # Int  |-> 0)
+  **  (IntArray.seg data 0 output_size output_l )
+  **  (IntArray.undef_seg data output_size x_size_pre )
+  **  (IntArray.full x_pre x_size_pre input_l )
+|--
+  “ (data <> 0) ” 
+  &&  “ (output_size = (Zlength (output_l))) ” 
+  &&  “ (0 <= output_size) ” 
+  &&  “ (output_size <= x_size_pre) ” 
+  &&  “ (0 <= x_size_pre) ” 
+  &&  “ (x_size_pre < INT_MAX) ”
+.
+
+Definition p104_unique_digits_partial_solve_wit_6_aux := 
+forall (x_size_pre: Z) (x_pre: Z) (input_l: (@list Z)) (data: Z) (out: Z) (output_size: Z) (output_l: (@list Z)) (i: Z) (processed_l: (@list Z)) (rest_l: (@list Z)) ,
+  “ (i >= x_size_pre) ” 
+  &&  “ (x_size_pre = (Zlength (input_l))) ” 
+  &&  “ (problem_104_pre input_l ) ” 
+  &&  “ (input_l = (app (processed_l) (rest_l))) ” 
+  &&  “ (i = (Zlength (processed_l))) ” 
+  &&  “ (0 <= i) ” 
+  &&  “ (i <= x_size_pre) ” 
+  &&  “ (unique_digits_prefix input_l i output_l ) ” 
+  &&  “ (output_size = (Zlength (output_l))) ” 
+  &&  “ (0 <= output_size) ” 
+  &&  “ (output_size <= i) ” 
+  &&  “ (out <> 0) ” 
+  &&  “ (data <> 0) ”
+  &&  ((&((out)  # "<anonymous struct>" ->ₛ "data")) # Ptr  |-> data)
+  **  ((&((out)  # "<anonymous struct>" ->ₛ "size")) # Int  |-> 0)
+  **  (IntArray.seg data 0 output_size output_l )
+  **  (IntArray.undef_seg data output_size x_size_pre )
+  **  (IntArray.full x_pre x_size_pre input_l )
+|--
+  “ (data <> 0) ” 
+  &&  “ (output_size = (Zlength (output_l))) ” 
+  &&  “ (0 <= output_size) ” 
+  &&  “ (output_size <= x_size_pre) ” 
+  &&  “ (0 <= x_size_pre) ” 
+  &&  “ (x_size_pre < INT_MAX) ” 
+  &&  “ (i >= x_size_pre) ” 
+  &&  “ (x_size_pre = (Zlength (input_l))) ” 
+  &&  “ (problem_104_pre input_l ) ” 
+  &&  “ (input_l = (app (processed_l) (rest_l))) ” 
+  &&  “ (i = (Zlength (processed_l))) ” 
+  &&  “ (0 <= i) ” 
+  &&  “ (i <= x_size_pre) ” 
+  &&  “ (unique_digits_prefix input_l i output_l ) ” 
+  &&  “ (output_size = (Zlength (output_l))) ” 
+  &&  “ (0 <= output_size) ” 
+  &&  “ (output_size <= i) ” 
+  &&  “ (out <> 0) ” 
+  &&  “ (data <> 0) ”
+  &&  (IntArray.seg data 0 output_size output_l )
+  **  (IntArray.undef_seg data output_size x_size_pre )
+  **  ((&((out)  # "<anonymous struct>" ->ₛ "data")) # Ptr  |-> data)
+  **  ((&((out)  # "<anonymous struct>" ->ₛ "size")) # Int  |-> 0)
+  **  (IntArray.full x_pre x_size_pre input_l )
+.
+
+Definition p104_unique_digits_partial_solve_wit_6 := p104_unique_digits_partial_solve_wit_6_pure -> p104_unique_digits_partial_solve_wit_6_aux.
+
+Module Type VC_Correct.
+
+Include int_array_Strategy_Correct.
+Include uint_array_Strategy_Correct.
+Include undef_uint_array_Strategy_Correct.
+Include array_shape_Strategy_Correct.
+
+Axiom proof_of_has_only_odd_digits_int_safety_wit_1 : has_only_odd_digits_int_safety_wit_1.
+Axiom proof_of_has_only_odd_digits_int_safety_wit_2 : has_only_odd_digits_int_safety_wit_2.
+Axiom proof_of_has_only_odd_digits_int_safety_wit_3 : has_only_odd_digits_int_safety_wit_3.
+Axiom proof_of_has_only_odd_digits_int_safety_wit_4 : has_only_odd_digits_int_safety_wit_4.
+Axiom proof_of_has_only_odd_digits_int_safety_wit_5 : has_only_odd_digits_int_safety_wit_5.
+Axiom proof_of_has_only_odd_digits_int_safety_wit_6 : has_only_odd_digits_int_safety_wit_6.
+Axiom proof_of_has_only_odd_digits_int_safety_wit_7 : has_only_odd_digits_int_safety_wit_7.
+Axiom proof_of_has_only_odd_digits_int_safety_wit_8 : has_only_odd_digits_int_safety_wit_8.
+Axiom proof_of_has_only_odd_digits_int_safety_wit_9 : has_only_odd_digits_int_safety_wit_9.
+Axiom proof_of_has_only_odd_digits_int_safety_wit_10 : has_only_odd_digits_int_safety_wit_10.
+Axiom proof_of_has_only_odd_digits_int_safety_wit_11 : has_only_odd_digits_int_safety_wit_11.
+Axiom proof_of_has_only_odd_digits_int_safety_wit_12 : has_only_odd_digits_int_safety_wit_12.
+Axiom proof_of_has_only_odd_digits_int_entail_wit_1 : has_only_odd_digits_int_entail_wit_1.
+Axiom proof_of_has_only_odd_digits_int_entail_wit_2_1 : has_only_odd_digits_int_entail_wit_2_1.
+Axiom proof_of_has_only_odd_digits_int_entail_wit_2_2 : has_only_odd_digits_int_entail_wit_2_2.
+Axiom proof_of_has_only_odd_digits_int_return_wit_1 : has_only_odd_digits_int_return_wit_1.
+Axiom proof_of_has_only_odd_digits_int_return_wit_2 : has_only_odd_digits_int_return_wit_2.
+Axiom proof_of_p104_unique_digits_safety_wit_1 : p104_unique_digits_safety_wit_1.
+Axiom proof_of_p104_unique_digits_safety_wit_2 : p104_unique_digits_safety_wit_2.
+Axiom proof_of_p104_unique_digits_safety_wit_3 : p104_unique_digits_safety_wit_3.
+Axiom proof_of_p104_unique_digits_safety_wit_4 : p104_unique_digits_safety_wit_4.
+Axiom proof_of_p104_unique_digits_safety_wit_5 : p104_unique_digits_safety_wit_5.
+Axiom proof_of_p104_unique_digits_safety_wit_6 : p104_unique_digits_safety_wit_6.
+Axiom proof_of_p104_unique_digits_safety_wit_7 : p104_unique_digits_safety_wit_7.
+Axiom proof_of_p104_unique_digits_safety_wit_8 : p104_unique_digits_safety_wit_8.
+Axiom proof_of_p104_unique_digits_safety_wit_9 : p104_unique_digits_safety_wit_9.
+Axiom proof_of_p104_unique_digits_safety_wit_10 : p104_unique_digits_safety_wit_10.
+Axiom proof_of_p104_unique_digits_entail_wit_1 : p104_unique_digits_entail_wit_1.
+Axiom proof_of_p104_unique_digits_entail_wit_2_1 : p104_unique_digits_entail_wit_2_1.
+Axiom proof_of_p104_unique_digits_entail_wit_2_2 : p104_unique_digits_entail_wit_2_2.
+Axiom proof_of_p104_unique_digits_entail_wit_3_1 : p104_unique_digits_entail_wit_3_1.
+Axiom proof_of_p104_unique_digits_entail_wit_3_2 : p104_unique_digits_entail_wit_3_2.
+Axiom proof_of_p104_unique_digits_entail_wit_4_1 : p104_unique_digits_entail_wit_4_1.
+Axiom proof_of_p104_unique_digits_entail_wit_4_2 : p104_unique_digits_entail_wit_4_2.
+Axiom proof_of_p104_unique_digits_return_wit_1 : p104_unique_digits_return_wit_1.
+Axiom proof_of_p104_unique_digits_partial_solve_wit_1 : p104_unique_digits_partial_solve_wit_1.
+Axiom proof_of_p104_unique_digits_partial_solve_wit_2_pure : p104_unique_digits_partial_solve_wit_2_pure.
+Axiom proof_of_p104_unique_digits_partial_solve_wit_2 : p104_unique_digits_partial_solve_wit_2.
+Axiom proof_of_p104_unique_digits_partial_solve_wit_3 : p104_unique_digits_partial_solve_wit_3.
+Axiom proof_of_p104_unique_digits_partial_solve_wit_4_pure : p104_unique_digits_partial_solve_wit_4_pure.
+Axiom proof_of_p104_unique_digits_partial_solve_wit_4 : p104_unique_digits_partial_solve_wit_4.
+Axiom proof_of_p104_unique_digits_partial_solve_wit_5 : p104_unique_digits_partial_solve_wit_5.
+Axiom proof_of_p104_unique_digits_partial_solve_wit_6_pure : p104_unique_digits_partial_solve_wit_6_pure.
+Axiom proof_of_p104_unique_digits_partial_solve_wit_6 : p104_unique_digits_partial_solve_wit_6.
+
+End VC_Correct.

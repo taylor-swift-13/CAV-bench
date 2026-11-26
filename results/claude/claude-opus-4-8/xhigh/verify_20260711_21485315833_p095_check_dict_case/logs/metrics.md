@@ -1,0 +1,34 @@
+# Verify Metrics
+
+- Stage: `verify`
+- Status: `Fail`
+- Attempts: `1`
+- Last agent exit code: `1`
+- Start time: `2026-07-11 21:48:54 +0800`
+- End time: `2026-07-11 22:39:13 +0800`
+- Wall-clock time (seconds): `3019.38`
+- Agent: `claude`
+- Model: `opus`
+- Reasoning effort: `xhigh`
+- Input C: `/home/yangfp/CAV/DLC/CAV-bench/input/humaneval/p095_check_dict_case.c`
+- Input V: `/home/yangfp/CAV/DLC/CAV-bench/input/humaneval/p095_check_dict_case.v`
+- Annotated C snapshot: `/home/yangfp/CAV/DLC/CAV-bench/output/verify_20260711_21485315833_p095_check_dict_case/annotated/verify_20260711_21485315833_p095_check_dict_case.c`
+- Annotated C global cleanup: `deleted /home/yangfp/CAV/DLC/CAV-bench/annotated/verify_20260711_21485315833_p095_check_dict_case.c`
+- Prompt file: `/home/yangfp/CAV/DLC/CAV-bench/output/verify_20260711_21485315833_p095_check_dict_case/logs/agent_prompt_20260711_214854.txt`
+- Agent stdout: `/home/yangfp/CAV/DLC/CAV-bench/output/verify_20260711_21485315833_p095_check_dict_case/logs/agent_stdout_20260711_214854.jsonl`
+- Agent stdout timeline: `/home/yangfp/CAV/DLC/CAV-bench/output/verify_20260711_21485315833_p095_check_dict_case/logs/agent_stdout_20260711_214854.jsonl.timeline.tsv`
+- Agent stderr: `/home/yangfp/CAV/DLC/CAV-bench/output/verify_20260711_21485315833_p095_check_dict_case/logs/agent_stderr_20260711_214854.log`
+- Agent last message: `/home/yangfp/CAV/DLC/CAV-bench/output/verify_20260711_21485315833_p095_check_dict_case/logs/agent_last_message_20260711_214854.txt`
+- Agent CLI input_tokens: `18893773`
+- Agent CLI output_tokens: `233121`
+- Agent CLI total_tokens: `19126894`
+- Agent CLI uncached_input_tokens: `150`
+- Agent CLI cache_creation_input_tokens: `369268`
+- Agent CLI cache_read_input_tokens: `18524355`
+- Agent CLI claude_stream_input_tokens: `427`
+- Agent CLI claude_stream_output_tokens: `1159`
+- Agent CLI claude_stream_cache_creation_input_tokens: `1222662`
+- Agent CLI claude_stream_cache_read_input_tokens: `48907025`
+- Agent CLI claude_stream_assistant_events: `217`
+- Experience updates: none
+Final Result: Fail

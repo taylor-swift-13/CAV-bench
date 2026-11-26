@@ -1,0 +1,7 @@
+`p130_tri` annotation is repaired enough for `symexec` to reach file end, but the case is not complete: `bash SeparationLogic/examples/CAV/verify_20260612_16002328047_p130_tri/run_audit.sh` still fails at manual proof compilation.
+
+I changed [verify_20260612_16002328047_p130_tri.c](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260612_16002328047_p130_tri/verify_20260612_16002328047_p130_tri.c) so the loop carries a prefix/suffix array invariant; that removed the original `symexec` memory-read failure on `data[i - 1]` / `data[i - 2]`. The remaining blocker is [p130_tri_proof_manual.v](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260612_16002328047_p130_tri/p130_tri_proof_manual.v): `goal_check` still requires the manual witness theorems, and my last attempt to wire them through the generated goal interface does not typecheck.
+
+Current failing stage: `coqc ... examples/CAV/verify_20260612_16002328047_p130_tri/p130_tri_proof_manual.v`.
+
+I did not write `issues.md` / `metrics.md`, because the required audit has not succeeded and this is not a confirmed `contract_program_mismatch_blocker`.

@@ -1,0 +1,13 @@
+The full audit script passed with `[audit] SUCCESS`. All steps completed:
+
+1. **Source integrity** — contract and executable C preserved
+2. **symexec** — symbolic execution passed
+3. **deps coqc** — deps compiled
+4. **goal coqc** — goal compiled
+5. **proof_auto coqc** — auto proofs compiled
+6. **proof_manual coqc** — all 12 manual proof obligations discharged with real proofs
+7. **goal_check coqc** — final check compiled
+
+The `issues.md` and `metrics.md` have been written to the logs directory.
+
+Final Result: Success

@@ -1,0 +1,5 @@
+已按你给的边界完成 eval，并把结果直接写到 `../output/eval_20260628_074555e_p078_hex_key/logs/` 下的 `issues.md`、`metrics.md`、`final_result.md`。
+
+最终结论是 `Spec verdict: Correct`、`Judge verdict: Pass`、`Final Result: Success`。判断依据是：`p078_hex_key` 的契约把输入字符串内容精确关联到逻辑列表，后置条件精确规定返回值等于 prime hex digits 的计数，companion `.v` 中对应外部定义齐全，且是按列表内容给出的数学定义，不是 C 循环的算法镜像。
+
+按 stage boundary，我没有接管 contract runner 的 compile / wellformed / forbidden-assumption 工作，也没有生成测试。

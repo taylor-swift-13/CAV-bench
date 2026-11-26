@@ -1,0 +1,5 @@
+Updated [p000_has_close_elements.c](../mid/humaneval/p000_has_close_elements.c) to a parser-safer contract form: bare verification includes only, no verify-stage annotations, `int` return with `0`/`1` semantics, and a function-level spec that states the existence or nonexistence of a pair whose absolute difference is below `threshold`. No companion `.v` file was needed.
+
+I also rewrote [issues.md](../output/contract_20260718_103730c_p000_has_close_elements/logs/issues.md) and [metrics.md](../output/contract_20260718_103730c_p000_has_close_elements/logs/metrics.md) to remove absolute paths and record the doc-path fallback, repair rationale, and gate outcomes.
+
+Verification: `gcc -fsyntax-only -IQCP_examples/QCP_demos_LLM -I../mid/humaneval ../mid/humaneval/p000_has_close_elements.c` passed. The official `check_spec_wellformed` gate could not be rerun here because `check_spec_wellformed`, `qcp`, `symexec`, and `vcgen` are not available on `PATH`, and `python3 -m check_spec_wellformed` is not installed.

@@ -1,0 +1,10 @@
+2026-07-14T12:58:17.382828Z ERROR codex_core::tools::router: error=apply_patch verification failed: Failed to find expected lines in /home/yangfp/CAV/2.0.4/CAV-bench/QualifiedCProgramming/QCP_examples/CAV/verify_20260714_20502011940_p021_rescale_to_unit/verify_20260714_20502011940_p021_rescale_to_unit.c:
+                  numbers == numbers@pre &&
+                  numbers != 0 &&
+                  numbers_size == numbers_size@pre &&
+                  2 <= numbers_size &&
+                  numbers_size < INT_MAX &&
+                  Zlength(input) == numbers_size &&
+                  0 <= i && i < Zlength(input) &&
+                  problem_21_pre_fp32(input) &&
+                  FloatArray::full(numbers@pre, numbers_size@pre, input) *

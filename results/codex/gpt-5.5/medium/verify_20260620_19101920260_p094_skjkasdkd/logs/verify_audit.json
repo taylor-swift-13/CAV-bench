@@ -1,0 +1,46 @@
+{
+  "ok": false,
+  "workspace": "/home/yangfp/CAV/C/CAV/output/verify_20260620_19101920260_p094_skjkasdkd",
+  "case": "p094_skjkasdkd",
+  "inputs": {
+    "input_c": "/home/yangfp/CAV/C/CAV/input/humaneval/p094_skjkasdkd.c",
+    "input_v": "/home/yangfp/CAV/C/CAV/input/humaneval/p094_skjkasdkd.v",
+    "annotated_c": "/home/yangfp/CAV/C/CAV/annotated/verify_20260620_19101920260_p094_skjkasdkd.c"
+  },
+  "summary": {
+    "findings": 2,
+    "errors": 1,
+    "warnings": 1,
+    "groups": {
+      "import_review": 1,
+      "source_integrity": 1
+    },
+    "categories": {
+      "executable_c_changed": 1,
+      "forbidden_import": 1
+    },
+    "ok": false
+  },
+  "findings": [
+    {
+      "case": "p094_skjkasdkd",
+      "group": "source_integrity",
+      "category": "executable_c_changed",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/C/CAV/annotated/verify_20260620_19101920260_p094_skjkasdkd.c",
+      "line": 0,
+      "snippet": "",
+      "message": "Verified C changes executable code after removing comments/QCP annotations."
+    },
+    {
+      "case": "p094_skjkasdkd",
+      "group": "import_review",
+      "category": "forbidden_import",
+      "severity": "warning",
+      "file": "/home/yangfp/CAV/C/CAV/output/verify_20260620_19101920260_p094_skjkasdkd/coq/generated/p094_skjkasdkd_proof_manual.v",
+      "line": 20,
+      "snippet": "Require Import p094_skjkasdkd.",
+      "message": "Import `p094_skjkasdkd` is outside the known QCP/Coq library set; confirm it is not used to smuggle in an assumption."
+    }
+  ]
+}

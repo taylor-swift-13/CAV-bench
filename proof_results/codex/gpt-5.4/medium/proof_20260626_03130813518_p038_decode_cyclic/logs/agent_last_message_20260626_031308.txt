@@ -1,0 +1,5 @@
+`p038_decode_cyclic_proof_manual.v` is proved and the case audit passed. The edited manual is [p038_decode_cyclic_proof_manual.v](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/proof_20260626_03130813518_p038_decode_cyclic/p038_decode_cyclic_proof_manual.v), and the run notes are in [issues.md](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/proof_20260626_03130813518_p038_decode_cyclic/logs/issues.md) and [metrics.md](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/proof_20260626_03130813518_p038_decode_cyclic/logs/metrics.md).
+
+Validation status: single required `symexec` run succeeded, `proof_manual.v` compiles, `goal_check.v` compiles, `run_audit.sh` reports success, and there are no remaining `.aux` files for this case. The only environment-specific wrinkle was a temporary quarantine of an unrelated workspace’s `string_bridge.vo` during validation because bare `Require Import string_bridge` is ambiguous in the current repo snapshot.
+
+Final Result: Success

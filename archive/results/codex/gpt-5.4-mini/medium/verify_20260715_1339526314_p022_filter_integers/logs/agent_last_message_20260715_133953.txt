@@ -1,0 +1,16 @@
+Final Result: Fail
+
+The case is blocked by a generated-goal mismatch in `filter_integers_return_wit_1`:
+
+- Current manual proof attempt is in [p022_filter_integers_proof_manual.v](/home/yangfp/CAV/2.0.4/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260715_1339526314_p022_filter_integers/p022_filter_integers_proof_manual.v#L161).
+- The generated return witness theorem is in [p022_filter_integers_goal.v](/home/yangfp/CAV/2.0.4/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260715_1339526314_p022_filter_integers/p022_filter_integers_goal.v#L352).
+- After `Exists output_2 output_size data_2. entailer!`, Coq leaves the spatial entailment
+  `IntArray.full types values_size_pre tags ** IntArray.full int_values values_size_pre values |- IntArray.full types_pre values_size_pre tags ** IntArray.full int_values_pre values_size_pre values`.
+- `problem_22_pre_c` only gives length/tag-shape facts, so it does not relate `types` to `types_pre` or `int_values` to `int_values_pre`.
+- That makes the current return witness theorem false as stated, so the manual proof cannot be completed without changing the generated goal or the contract/source that produced it.
+
+I recorded the blocker in:
+- [issues.md](/home/yangfp/CAV/2.0.4/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260715_1339526314_p022_filter_integers/logs/issues.md)
+- [metrics.md](/home/yangfp/CAV/2.0.4/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260715_1339526314_p022_filter_integers/logs/metrics.md)
+
+I did not touch `proof_auto.v`.

@@ -1,0 +1,9 @@
+未完成。
+
+我按你给的边界完整读取了 6 个 QCP 官方 skill，并只在当前 case 的 C/Coq 目录内工作。当前结果是：
+
+- `symexec` 和 `deps/goal/proof_auto` 编译都能过。
+- 我已经把 `append_roman_digit_return_wit_1` 到 `wit_10`、`append_roman_thousand_return_wit_1/2` 大部分手工证明补上到 [p156_int_to_mini_romank_proof_manual.v](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260609_175746v_p156_int_to_mini_romank/p156_int_to_mini_romank_proof_manual.v:23)。
+- 现在卡在主函数的 pure/manual obligations，首先是 [p156_int_to_mini_romank_partial_solve_wit_3_pure](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260609_175746v_p156_int_to_mini_romank/p156_int_to_mini_romank_proof_manual.v:170)。`coqc` 仍在这里报错，所以审计脚本还不能返回 0。
+
+我没有确认到 `contract_program_mismatch_blocker`。当前阻塞是 Rocq 证明脚本还没收敛，不是合同与程序语义冲突。最近一次失败仍是 `proof_manual` 编译未过，因此还不能写 `Final Result: Success`。

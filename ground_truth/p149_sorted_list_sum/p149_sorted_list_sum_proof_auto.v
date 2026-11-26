@@ -57,18 +57,6 @@ Proof. Admitted.
 Lemma proof_of_sorted_list_sum_safety_wit_12 : sorted_list_sum_safety_wit_12.
 Proof. Admitted. 
 
-Lemma proof_of_sorted_list_sum_entail_wit_3 : sorted_list_sum_entail_wit_3.
-Proof. Admitted. 
-
-Lemma proof_of_sorted_list_sum_entail_wit_8_1 : sorted_list_sum_entail_wit_8_1.
-Proof. Admitted. 
-
-Lemma proof_of_sorted_list_sum_entail_wit_8_2 : sorted_list_sum_entail_wit_8_2.
-Proof. Admitted. 
-
-Lemma proof_of_sorted_list_sum_entail_wit_10 : sorted_list_sum_entail_wit_10.
-Proof. Admitted. 
-
 Lemma proof_of_sorted_list_sum_partial_solve_wit_1 : sorted_list_sum_partial_solve_wit_1.
 Proof. Admitted. 
 

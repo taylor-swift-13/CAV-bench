@@ -1,0 +1,5 @@
+Completed the active QCP mirror verification for `p081_numerical_letter_grade`.
+
+Symexec passed, `proof_manual.v` has 0 manual obligations, and the dependency-ordered Coq sequence passed for dep, goal, proof_auto, proof_manual, and goal_check. Wrote `logs/issues.md` and `logs/metrics.md`, and removed Coq side-effect artifacts under the active case directory.
+
+Final Result: Success

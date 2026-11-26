@@ -1,0 +1,44 @@
+{
+  "ok": true,
+  "workspace": "/home/yangfp/CAV/C/CAV-bench/output/verify_20260711_17505324781_p006_parse_nested_parens",
+  "case": "p006_parse_nested_parens",
+  "inputs": {
+    "input_c": "/home/yangfp/CAV/C/CAV-bench/input/humaneval/p006_parse_nested_parens.c",
+    "input_v": "/home/yangfp/CAV/C/CAV-bench/input/humaneval/p006_parse_nested_parens.v",
+    "annotated_c": "/home/yangfp/CAV/C/CAV-bench/annotated/verify_20260711_17505324781_p006_parse_nested_parens.c"
+  },
+  "summary": {
+    "findings": 2,
+    "errors": 0,
+    "warnings": 2,
+    "groups": {
+      "import_review": 2
+    },
+    "categories": {
+      "forbidden_import": 2
+    },
+    "ok": true
+  },
+  "findings": [
+    {
+      "case": "p006_parse_nested_parens",
+      "group": "import_review",
+      "category": "forbidden_import",
+      "severity": "warning",
+      "file": "/home/yangfp/CAV/C/CAV-bench/output/verify_20260711_17505324781_p006_parse_nested_parens/coq/generated/p006_parse_nested_parens_proof_manual.v",
+      "line": 20,
+      "snippet": "Require Import string_bridge.",
+      "message": "Import `string_bridge` is outside the known QCP/Coq library set; confirm it is not used to smuggle in an assumption."
+    },
+    {
+      "case": "p006_parse_nested_parens",
+      "group": "import_review",
+      "category": "forbidden_import",
+      "severity": "warning",
+      "file": "/home/yangfp/CAV/C/CAV-bench/output/verify_20260711_17505324781_p006_parse_nested_parens/coq/generated/p006_parse_nested_parens_proof_manual.v",
+      "line": 21,
+      "snippet": "Require Import p006_parse_nested_parens.",
+      "message": "Import `p006_parse_nested_parens` is outside the known QCP/Coq library set; confirm it is not used to smuggle in an assumption."
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+已按你限定的边界完成 eval，并把结果写到：
+
+- `../output/eval_20260628_033644e_p070_strange_sort_list/logs/issues.md`
+- `../output/eval_20260628_033644e_p070_strange_sort_list/logs/metrics.md`
+- `../output/eval_20260628_033644e_p070_strange_sort_list/logs/final_result.md`
+
+最终结论是 `Spec verdict: Buggy`，`Judge verdict: Fail`。核心问题不在 companion `.v` 的数学谓词；`../mid/humaneval/p070_strange_sort_list.v` 里的定义是 predicate-first、不是算法镜像。失败点在 `../mid/humaneval/p070_strange_sort_list.c:48-55`：后置条件只给了返回数组 `arr` 的资源和字段值相等式，但没有把返回的 `IntArray` 结构体本身的分离逻辑资源交还给调用者，所以 post-state 不完整。

@@ -1,0 +1,19 @@
+**Verification Complete**
+
+The `p152_compare` case is fully verified. Here's what was done:
+
+**Annotation Fix**
+- Added `game_size == Zlength(game_l) && guess_size == Zlength(guess_l)` to the loop invariant in `QCP_examples/CAV/verify_20260722_07563017825_p152_compare/verify_20260722_07563017825_p152_compare.c:89`. These facts were missing, which prevented applying `compare_int_range` (needs `i < Zlength game_l`) in safety witnesses and `compare_prefix_to_spec` (needs `n = Zlength game_l`) in the return witness.
+- Re-ran symexec to regenerate goal/proof_auto/proof_manual files.
+
+**Proof Manual** (`p152_compare_proof_manual.v`)
+- 7 helper lemmas: `Zlength_sublist_0_local`, `compare_list_app_local`, `compare_list_length_local`, `compare_list_nth_local`, `compare_prefix_0_local`, `compare_prefix_step_local`, `compare_prefix_to_spec_local`
+- 7 witness proofs: `abs_return_wit_1`, `abs_return_wit_2`, `safety_wit_5`, `partial_solve_wit_5_pure`, `entail_wit_1`, `entail_wit_2`, `return_wit_1`
+- No `Admitted` or `Axiom`
+
+**Key issues resolved** (detailed in `logs/issues.md`):
+- `by simpl` needed `reflexivity` appended; `Znth_cons_succ` → `Znth_cons`; `simpl in Hrange` didn't reduce `Zlength nil` (used `change`); `split_pure_spatial` fails on pure-only RHS (used `split_pures` directly); `subst i` didn't work in sac scope (used `rewrite Hi in *`); `apply` needed explicit `n` argument.
+
+**Final compilation** — all 5 files pass in dependency order: deps → goal → proof_auto → proof_manual → goal_check.
+
+Final Result: Success

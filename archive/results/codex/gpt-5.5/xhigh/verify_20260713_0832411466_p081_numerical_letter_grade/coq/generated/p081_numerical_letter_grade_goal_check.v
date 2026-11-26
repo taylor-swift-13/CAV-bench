@@ -1,0 +1,6 @@
+From SimpleC.EE.CAV.verify_20260713_0832411466_p081_numerical_letter_grade Require Import p081_numerical_letter_grade_goal p081_numerical_letter_grade_proof_auto p081_numerical_letter_grade_proof_manual.
+
+Module VC_Correctness : VC_Correct.
+  Include p081_numerical_letter_grade_proof_auto.
+  Include p081_numerical_letter_grade_proof_manual.
+End VC_Correctness.

@@ -1,0 +1,7 @@
+Final Result: Success
+
+Symexec now reaches the end, `p021_rescale_to_unit_proof_manual.v` has no manual obligations, and the required ordered Coq sequence passed through `goal_check.v`.
+
+Wrote:
+- `logs/issues.md`
+- `logs/metrics.md`

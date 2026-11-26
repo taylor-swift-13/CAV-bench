@@ -1,0 +1,19 @@
+{
+  "ok": true,
+  "workspace": "/home/yangfp/CAV/DLC/CAV/output/verify_20260626_21505230694_p012_longest",
+  "case": "p012_longest",
+  "inputs": {
+    "input_c": "/home/yangfp/CAV/DLC/CAV/input/humaneval/p012_longest.c",
+    "input_v": "/home/yangfp/CAV/DLC/CAV/input/humaneval/p012_longest.v",
+    "annotated_c": "/home/yangfp/CAV/DLC/CAV/annotated/verify_20260626_21505230694_p012_longest.c"
+  },
+  "summary": {
+    "findings": 0,
+    "errors": 0,
+    "warnings": 0,
+    "groups": {},
+    "categories": {},
+    "ok": true
+  },
+  "findings": []
+}

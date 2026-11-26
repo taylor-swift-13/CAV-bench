@@ -1,0 +1,15 @@
+Final Result: Fail
+
+`p103_rounded_avg_entail_wit_3` is a contract-program mismatch blocker. The VC asks for a witness that turns a zero-initialized buffer into a valid `problem_103_spec` output for the rounded average, but that is not satisfiable for valid inputs.
+
+Concrete counterexample:
+- `n_pre = 1`
+- `m_pre = 5`
+- `t = 0`
+- `digits = 2`
+
+The premise is satisfiable, but the conclusion would require the all-zero buffer to represent the rounded average `3`, which is impossible under `problem_103_spec`.
+
+I recorded the blocker in:
+- [issues.md](/home/yangfp/CAV/main/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260720_01230716154_p103_rounded_avg/logs/issues.md)
+- [metrics.md](/home/yangfp/CAV/main/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260720_01230716154_p103_rounded_avg/logs/metrics.md)

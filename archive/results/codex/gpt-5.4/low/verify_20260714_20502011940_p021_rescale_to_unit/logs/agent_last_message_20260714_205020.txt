@@ -1,0 +1,5 @@
+未完成。
+
+我读取了你指定的 repo/QCP skill 与 docs，并只在当前 case workspace 内工作。`coqc -v` 确认是 `8.20.1`。我为当前 annotated C 增补了循环相关 annotation，但 `symexec` 仍卡在第一个输入扫描循环的数组读，最新失败是 `QCP_examples/CAV/verify_20260714_20502011940_p021_rescale_to_unit/verify_20260714_20502011940_p021_rescale_to_unit.c:124:12`，报错是 `Cannot derive the precondition of Memory Read.`
+
+我还确认了当前 `run_audit.sh` 会检查 executable token stream，所以没有保留任何 executable 改动，只保留 annotation 改动。由于这不是已确认的 `contract_program_mismatch_blocker`，我没有写 `Final Result: Fail`，也没有伪造 `Success`。调试记录已写到 [issues.md](/home/yangfp/CAV/2.0.4/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260714_20502011940_p021_rescale_to_unit/logs/issues.md) 和 [metrics.md](/home/yangfp/CAV/2.0.4/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260714_20502011940_p021_rescale_to_unit/logs/metrics.md)。

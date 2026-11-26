@@ -1,0 +1,57 @@
+2026-07-12T10:59:58.792435Z ERROR codex_core::tools::router: error=apply_patch verification failed: Failed to find expected lines in /home/yangfp/CAV/DLC/CAV-bench/QualifiedCProgramming/QCP_examples/CAV/verify_20260712_18553725673_p149_sorted_list_sum/verify_20260712_18553725673_p149_sorted_list_sum.c:
+StrArray *sorted_list_sum(char** lst, int lst_size)
+/*@ With rows
+    Require
+      0 <= lst_size && lst_size <= 100 &&
+      rows_well_formed_149(rows, lst_size) &&
+      problem_149_pre_z(rows) &&
+      CharPtrArray2::full(lst, lst_size, rows)
+    Ensure exists data output_rows output_ptrs output_size,
+      __return != 0 &&
+      data != 0 &&
+      0 <= output_size && output_size <= lst_size &&
+      output_size == Zlength(output_rows) &&
+      output_size == Zlength(output_ptrs) &&
+      problem_149_spec_z(rows, output_rows) &&
+      data_at(&(__return -> data), data) *
+      data_at(&(__return -> size), output_size) *
+      CharPtrArray2::full(lst, lst_size, rows) *
+      PtrArray::seg(data, 0, output_size, output_ptrs) *
+      PtrArray::undef_seg(data, output_size, lst_size)
+*/
+{
+    StrArray *out = malloc_str_array_struct();
+    out->size = 0;
+    out->data = malloc_char_ptr_array(lst_size);
+    char **data = out->data;
+    int output_size = 0;
+    char *cur = 0;
+    int len = 0;
+
+    for (int i = 0; i < lst_size; i++) {
+        cur = lst[i];
+
+        len = (int)strlen(cur) ;
+        if (len % 2 == 0) {
+            data[output_size] = cur;
+            output_size = output_size + 1;
+
+        } else {
+            /*@ Assert
+              exists output_rows output_ptrs,
+              0 <= i && i < lst_size@pre &&
+2026-07-12T11:07:42.169568Z ERROR codex_core::tools::router: error=apply_patch verification failed: Failed to find expected lines in /home/yangfp/CAV/DLC/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260712_18553725673_p149_sorted_list_sum/p149_sorted_list_sum_proof_manual.v:
+From SimpleC.EE.CAV.verify_20260712_18553725673_p149_sorted_list_sum Require Import p149_sorted_list_sum_goal.
+From SimpleC.EE.CAV.verify_20260712_18553725673_p149_sorted_list_sum Require Import p149_sorted_list_sum_proof_auto.
+Require Import Logic.LogicGenerator.demo932.Interface.
+Local Open Scope Z_scope.
+Local Open Scope sets.
+Local Open Scope string_scope.
+Local Open Scope list.
+2026-07-12T11:17:55.985505Z ERROR codex_core::tools::router: error=apply_patch verification failed: Failed to find expected lines in /home/yangfp/CAV/DLC/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260712_18553725673_p149_sorted_list_sum/p149_sorted_list_sum_proof_manual.v:
+    unfold store_string.
+    rewrite Hrow_eq.
+    rewrite row_payload_c_string_payload_149.
+    rewrite c_string_Zlength_149.
+    entailer!.
+Qed.

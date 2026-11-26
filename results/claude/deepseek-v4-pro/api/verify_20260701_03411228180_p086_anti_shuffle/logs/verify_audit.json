@@ -1,0 +1,66 @@
+{
+  "ok": false,
+  "workspace": "/home/yangfp/CAV/C/CAV-bench/output/verify_20260701_03411228180_p086_anti_shuffle",
+  "case": "p086_anti_shuffle",
+  "inputs": {
+    "input_c": "/home/yangfp/CAV/C/CAV-bench/input/humaneval/p086_anti_shuffle.c",
+    "input_v": "/home/yangfp/CAV/C/CAV-bench/input/humaneval/p086_anti_shuffle.v",
+    "annotated_c": "/home/yangfp/CAV/C/CAV-bench/annotated/verify_20260701_03411228180_p086_anti_shuffle.c"
+  },
+  "summary": {
+    "findings": 4,
+    "errors": 4,
+    "warnings": 0,
+    "groups": {
+      "artifact_shape": 3,
+      "source_integrity": 1
+    },
+    "categories": {
+      "executable_c_changed": 1,
+      "missing_target_generated_artifact": 3
+    },
+    "ok": false
+  },
+  "findings": [
+    {
+      "case": "p086_anti_shuffle",
+      "group": "source_integrity",
+      "category": "executable_c_changed",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/C/CAV-bench/annotated/verify_20260701_03411228180_p086_anti_shuffle.c",
+      "line": 0,
+      "snippet": "",
+      "message": "Verified C changes executable code after removing comments/QCP annotations."
+    },
+    {
+      "case": "p086_anti_shuffle",
+      "group": "artifact_shape",
+      "category": "missing_target_generated_artifact",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/C/CAV-bench/output/verify_20260701_03411228180_p086_anti_shuffle/coq/generated/p086_anti_shuffle_goal.v",
+      "line": 0,
+      "snippet": "",
+      "message": "Missing unique target generated artifact for suffix goal."
+    },
+    {
+      "case": "p086_anti_shuffle",
+      "group": "artifact_shape",
+      "category": "missing_target_generated_artifact",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/C/CAV-bench/output/verify_20260701_03411228180_p086_anti_shuffle/coq/generated/p086_anti_shuffle_proof_auto.v",
+      "line": 0,
+      "snippet": "",
+      "message": "Missing unique target generated artifact for suffix proof_auto."
+    },
+    {
+      "case": "p086_anti_shuffle",
+      "group": "artifact_shape",
+      "category": "missing_target_generated_artifact",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/C/CAV-bench/output/verify_20260701_03411228180_p086_anti_shuffle/coq/generated/p086_anti_shuffle_proof_manual.v",
+      "line": 0,
+      "snippet": "",
+      "message": "Missing unique target generated artifact for suffix proof_manual."
+    }
+  ]
+}

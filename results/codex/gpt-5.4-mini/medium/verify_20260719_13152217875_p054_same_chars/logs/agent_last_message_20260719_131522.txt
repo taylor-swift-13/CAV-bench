@@ -1,0 +1,9 @@
+I’m blocked on the manual proof for `p054_same_chars`, specifically `proof_of_p054_same_chars_entail_wit_2`.
+
+What I confirmed:
+- The annotation changes are in place and symexec reached the generated goal files.
+- The first entailment witness can be discharged.
+- The second witness needs the `Zlength` bridge from `CharArray.full` to rewrite `Znth i (l0 ++ 0 :: nil) 0`, and I was able to surface one `Zlength` fact with `prop_apply CharArray.full_Zlength; Intros`.
+- I could not yet get the second `CharArray.full` length fact into scope cleanly without breaking the proof focus, so the proof file is still incomplete.
+
+I have not written `issues.md` / `metrics.md` yet, and I have not claimed success.

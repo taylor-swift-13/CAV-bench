@@ -1,0 +1,57 @@
+2026-06-27T06:50:17.304386Z ERROR codex_core::tools::router: error=apply_patch verification failed: Failed to find expected lines in /home/yangfp/CAV/DLC/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260627_14405915848_p007_filter_by_substring/verify_20260627_14405915848_p007_filter_by_substring.c:
+    /*@ Inv Assert
+          exists output_rows output_ptrs,
+          0 <= i && i <= strings_size@pre &&
+          0 <= strings_size@pre && strings_size@pre <= 100 &&
+          strings == strings@pre &&
+          strings_size == strings_size@pre &&
+          substring == substring@pre &&
+          cur == cur &&
+          hit == hit &&
+          out != 0 &&
+          data == out->data &&
+          data != 0 &&
+          output_size == Zlength(output_rows) &&
+          output_size == Zlength(output_ptrs) &&
+          0 <= output_size && output_size <= i &&
+          rows_well_formed_7(rows, strings_size@pre) &&
+          valid_string(substring_l) &&
+          string_length(substring_l) < INT_MAX &&
+          problem_7_pre_z(rows) &&
+          filter_substring_state_7(rows, substring_l, i, output_rows) &&
+          data_at(&(out->data), data) *
+          data_at(&(out->size), 0) *
+          CharPtrArray2::full(strings@pre, strings_size@pre, rows) *
+          store_string(substring@pre, substring_l) *
+          PtrArray::seg(data, 0, output_size, output_ptrs) *
+          PtrArray::undef_seg(data, output_size, strings_size@pre)
+    */
+    for (int i=0;i<strings_size;i++) {
+        /*@ Assert
+              exists output_rows output_ptrs row_ptr,
+              0 <= i && i < strings_size@pre &&
+              0 <= strings_size@pre && strings_size@pre <= 100 &&
+              strings == strings@pre &&
+              strings_size == strings_size@pre &&
+              substring == substring@pre &&
+              cur == cur &&
+              hit == hit &&
+              out != 0 &&
+              data == out->data &&
+              data != 0 &&
+              output_size == Zlength(output_rows) &&
+              output_size == Zlength(output_ptrs) &&
+              0 <= output_size && output_size <= i &&
+              rows_well_formed_7(rows, strings_size@pre) &&
+              valid_string(substring_l) &&
+              string_length(substring_l) < INT_MAX &&
+              problem_7_pre_z(rows) &&
+              filter_substring_state_7(rows, substring_l, i, output_rows) &&
+              data_at(&(out->data), data) *
+              data_at(&(out->size), 0) *
+              CharPtrArray2::missing_i(strings@pre, strings_size@pre, i, row_ptr, rows) *
+              data_at(strings@pre + i * sizeof(char *), char *, row_ptr) *
+              CharArray::full(row_ptr, Zlength(Znth(i, rows, nil)), Znth(i, rows, nil)) *
+              store_string(substring@pre, substring_l) *
+              PtrArray::seg(data, 0, output_size, output_ptrs) *
+              PtrArray::undef_seg(data, output_size, strings_size@pre)

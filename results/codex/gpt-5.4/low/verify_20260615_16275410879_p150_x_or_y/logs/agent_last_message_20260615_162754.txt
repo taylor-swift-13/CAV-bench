@@ -1,0 +1,9 @@
+`QCP_examples/CAV/verify_20260615_16275410879_p150_x_or_y/verify_20260615_16275410879_p150_x_or_y.c` now has a loop invariant that makes symexec reach end-of-file. I also isolated stale compiled artifacts from an older same-name workspace that were colliding on bare `Require Import p150_x_or_y`.
+
+The case is not finished yet. Current status is:
+- `symexec` succeeds.
+- `goal.v`, `proof_auto.v`, and `proof_manual.v` compile path got substantially further.
+- `proof_manual.v` is still mid-debug on the generated entailment obligations, so `goal_check.v` and the required audit do not pass yet.
+- I have not written `logs/issues.md` or `logs/metrics.md`, because the runner contract says to keep going until audit is green or a real contract/program mismatch is confirmed, and this is not a contract mismatch.
+
+The main remaining work is in [p150_x_or_y_proof_manual.v](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260615_16275410879_p150_x_or_y/p150_x_or_y_proof_manual.v), specifically the generated entailment/return witness proofs.

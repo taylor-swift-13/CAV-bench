@@ -1,0 +1,3 @@
+Final Result: Success
+
+Symexec reaches the end, `proof_manual.v` is empty, and the full dependency-ordered Coq sequence passes through `goal_check.v`. Required logs are written under `logs/issues.md` and `logs/metrics.md`; Coq compiler byproducts were cleaned.

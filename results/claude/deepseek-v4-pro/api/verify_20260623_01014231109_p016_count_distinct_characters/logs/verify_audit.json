@@ -1,0 +1,176 @@
+{
+  "ok": false,
+  "workspace": "/home/yangfp/CAV/C/CAV/output/verify_20260623_01014231109_p016_count_distinct_characters",
+  "case": "p016_count_distinct_characters",
+  "inputs": {
+    "input_c": "/home/yangfp/CAV/C/CAV/input/humaneval/p016_count_distinct_characters.c",
+    "input_v": "/home/yangfp/CAV/C/CAV/input/humaneval/p016_count_distinct_characters.v",
+    "annotated_c": "/home/yangfp/CAV/C/CAV/annotated/verify_20260623_01014231109_p016_count_distinct_characters.c"
+  },
+  "summary": {
+    "findings": 15,
+    "errors": 13,
+    "warnings": 2,
+    "groups": {
+      "import_review": 2,
+      "proof_bypass": 13
+    },
+    "categories": {
+      "forbidden_import": 2,
+      "proof_stub": 13
+    },
+    "ok": false
+  },
+  "findings": [
+    {
+      "case": "p016_count_distinct_characters",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/C/CAV/output/verify_20260623_01014231109_p016_count_distinct_characters/coq/generated/p016_count_distinct_characters_proof_manual.v",
+      "line": 25,
+      "snippet": "Proof. Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p016_count_distinct_characters",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/C/CAV/output/verify_20260623_01014231109_p016_count_distinct_characters/coq/generated/p016_count_distinct_characters_proof_manual.v",
+      "line": 28,
+      "snippet": "Proof. Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p016_count_distinct_characters",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/C/CAV/output/verify_20260623_01014231109_p016_count_distinct_characters/coq/generated/p016_count_distinct_characters_proof_manual.v",
+      "line": 31,
+      "snippet": "Proof. Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p016_count_distinct_characters",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/C/CAV/output/verify_20260623_01014231109_p016_count_distinct_characters/coq/generated/p016_count_distinct_characters_proof_manual.v",
+      "line": 34,
+      "snippet": "Proof. Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p016_count_distinct_characters",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/C/CAV/output/verify_20260623_01014231109_p016_count_distinct_characters/coq/generated/p016_count_distinct_characters_proof_manual.v",
+      "line": 37,
+      "snippet": "Proof. Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p016_count_distinct_characters",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/C/CAV/output/verify_20260623_01014231109_p016_count_distinct_characters/coq/generated/p016_count_distinct_characters_proof_manual.v",
+      "line": 40,
+      "snippet": "Proof. Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p016_count_distinct_characters",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/C/CAV/output/verify_20260623_01014231109_p016_count_distinct_characters/coq/generated/p016_count_distinct_characters_proof_manual.v",
+      "line": 43,
+      "snippet": "Proof. Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p016_count_distinct_characters",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/C/CAV/output/verify_20260623_01014231109_p016_count_distinct_characters/coq/generated/p016_count_distinct_characters_proof_manual.v",
+      "line": 46,
+      "snippet": "Proof. Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p016_count_distinct_characters",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/C/CAV/output/verify_20260623_01014231109_p016_count_distinct_characters/coq/generated/p016_count_distinct_characters_proof_manual.v",
+      "line": 49,
+      "snippet": "Proof. Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p016_count_distinct_characters",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/C/CAV/output/verify_20260623_01014231109_p016_count_distinct_characters/coq/generated/p016_count_distinct_characters_proof_manual.v",
+      "line": 52,
+      "snippet": "Proof. Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p016_count_distinct_characters",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/C/CAV/output/verify_20260623_01014231109_p016_count_distinct_characters/coq/generated/p016_count_distinct_characters_proof_manual.v",
+      "line": 55,
+      "snippet": "Proof. Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p016_count_distinct_characters",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/C/CAV/output/verify_20260623_01014231109_p016_count_distinct_characters/coq/generated/p016_count_distinct_characters_proof_manual.v",
+      "line": 58,
+      "snippet": "Proof. Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p016_count_distinct_characters",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/C/CAV/output/verify_20260623_01014231109_p016_count_distinct_characters/coq/generated/p016_count_distinct_characters_proof_manual.v",
+      "line": 61,
+      "snippet": "Proof. Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p016_count_distinct_characters",
+      "group": "import_review",
+      "category": "forbidden_import",
+      "severity": "warning",
+      "file": "/home/yangfp/CAV/C/CAV/output/verify_20260623_01014231109_p016_count_distinct_characters/coq/generated/p016_count_distinct_characters_proof_manual.v",
+      "line": 20,
+      "snippet": "Require Import string_bridge.",
+      "message": "Import `string_bridge` is outside the known QCP/Coq library set; confirm it is not used to smuggle in an assumption."
+    },
+    {
+      "case": "p016_count_distinct_characters",
+      "group": "import_review",
+      "category": "forbidden_import",
+      "severity": "warning",
+      "file": "/home/yangfp/CAV/C/CAV/output/verify_20260623_01014231109_p016_count_distinct_characters/coq/generated/p016_count_distinct_characters_proof_manual.v",
+      "line": 21,
+      "snippet": "Require Import p016_count_distinct_characters.",
+      "message": "Import `p016_count_distinct_characters` is outside the known QCP/Coq library set; confirm it is not used to smuggle in an assumption."
+    }
+  ]
+}

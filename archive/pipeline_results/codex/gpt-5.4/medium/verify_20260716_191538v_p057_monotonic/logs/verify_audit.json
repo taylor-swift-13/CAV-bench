@@ -1,0 +1,19 @@
+{
+  "ok": true,
+  "workspace": "/home/yangfp/CAV/2.0.4/CAV-bench/pipeline_results/codex/gpt-5.4/medium/verify_20260716_191538v_p057_monotonic",
+  "case": "verify_20260716_191538v_p057_monotonic",
+  "inputs": {
+    "input_c": "/home/yangfp/CAV/2.0.4/CAV-bench/mid/humaneval/p057_monotonic.c",
+    "input_v": null,
+    "annotated_c": "/home/yangfp/CAV/2.0.4/CAV-bench/annotated/verify_20260716_191538v_p057_monotonic.c"
+  },
+  "summary": {
+    "findings": 0,
+    "errors": 0,
+    "warnings": 0,
+    "groups": {},
+    "categories": {},
+    "ok": true
+  },
+  "findings": []
+}

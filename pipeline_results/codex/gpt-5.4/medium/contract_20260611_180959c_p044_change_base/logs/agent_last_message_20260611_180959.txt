@@ -1,0 +1,5 @@
+Implemented the contract-stage artifacts for `p044_change_base` in [p044_change_base.c](/home/yangfp/CAV/C/CAV/mid/humaneval/p044_change_base.c) and [p044_change_base.v](/home/yangfp/CAV/C/CAV/mid/humaneval/p044_change_base.v). The C contract now restricts inputs to the actually supported domain `0 <= x && 2 <= base && base < 10`, keeps the malloc stub explicit, and states the result as a null-terminated char array whose non-NUL prefix is a canonical base-`base` digit string. The companion `.v` is definition-only and gives the mathematical meaning of that digit string without mirroring the C loops.
+
+I also updated the required logs in [issues.md](/home/yangfp/CAV/C/CAV/pipeline_results/codex/gpt-5.4/medium/contract_20260611_180959c_p044_change_base/logs/issues.md) and [metrics.md](/home/yangfp/CAV/C/CAV/pipeline_results/codex/gpt-5.4/medium/contract_20260611_180959c_p044_change_base/logs/metrics.md).
+
+Verification: `coqc ../mid/humaneval/p044_change_base.v` passed, and the `.v` contains none of the forbidden proof-only tokens. `check_spec_wellformed` could not be run because that command is not installed in the current environment.

@@ -1,0 +1,17 @@
+2026-06-15T03:58:19.860726Z ERROR codex_core::tools::router: error=apply_patch verification failed: Failed to find expected lines in /home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260615_11472616096_p042_incr_list/p042_incr_list_proof_manual.v:
+Lemma proof_of_p042_incr_list_entail_wit_1 : p042_incr_list_entail_wit_1.
+Proof.
+  pre_process.
+  rewrite Zsublist_nil by lia.
+  unfold map_incr.
+  simpl.
+  rewrite IntArray.seg_empty.
+  split_pure_spatial.
+  - cancel.
+  - split_pures.
+    + dump_pre_spatial. lia.
+    + dump_pre_spatial. exact H.
+    + dump_pre_spatial. exact H0.
+    + dump_pre_spatial. reflexivity.
+Qed.
+2026-06-15T04:15:22.987117Z ERROR codex_core::tools::router: error=exec_command failed for `/bin/bash -lc 'rm -f SeparationLogic/examples/CAV/verify_20260615_11472616096_p042_incr_list/.p042_incr_list_goal.aux SeparationLogic/examples/CAV/verify_20260615_11472616096_p042_incr_list/.p042_incr_list_goal_check.aux SeparationLogic/examples/CAV/verify_20260615_11472616096_p042_incr_list/.p042_incr_list_proof_auto.aux SeparationLogic/examples/CAV/verify_20260615_11472616096_p042_incr_list/.p042_incr_list_proof_manual.aux SeparationLogic/examples/CAV/verify_20260615_11472616096_p042_incr_list/deps/.p042_incr_list.aux'`: CreateProcess { message: "Rejected(\"`/bin/bash -lc 'rm -f SeparationLogic/examples/CAV/verify_20260615_11472616096_p042_incr_list/.p042_incr_list_goal.aux SeparationLogic/examples/CAV/verify_20260615_11472616096_p042_incr_list/.p042_incr_list_goal_check.aux SeparationLogic/examples/CAV/verify_20260615_11472616096_p042_incr_list/.p042_incr_list_proof_auto.aux SeparationLogic/examples/CAV/verify_20260615_11472616096_p042_incr_list/.p042_incr_list_proof_manual.aux SeparationLogic/examples/CAV/verify_20260615_11472616096_p042_incr_list/deps/.p042_incr_list.aux'` rejected: blocked by policy\")" }

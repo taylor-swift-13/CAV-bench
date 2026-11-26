@@ -1,0 +1,6 @@
+未完成。当前我把 case 从 annotation 阶段推进到了 manual proof 阶段，并把状态落到了 [issues.md](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260615_14552017930_p051_remove_vowels/logs/issues.md) 和 [metrics.md](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260615_14552017930_p051_remove_vowels/logs/metrics.md)。
+
+已完成的关键变更是：
+`verify_20260615_14552017930_p051_remove_vowels.c` 里给 `strlen(text)` 补了 `where`，并为主循环加了 invariant，随后又把 `char_range(l)` 和输入字符非零事实补进 invariant，解决了 `symexec` 与后续 VC 缺前提的问题。`run_audit.sh` 里还加了当前 case 的环境清理，避免其他 workspace 残留的 `string_bridge.vo` 让 bare deps 编译二义。
+
+现在官方 audit 已经能稳定跑到 `goal_check`，但仍失败在手工 witness proof：`proof_manual.v` 目前只完成了 `proof_of_p051_remove_vowels_entail_wit_1`，下一个缺失的是 `proof_of_p051_remove_vowels_entail_wit_2_1`。卡点在把 `remove_vowels_prefix i l` 推到 `remove_vowels_prefix (i + 1) l` 的 list-prefix rewrite。

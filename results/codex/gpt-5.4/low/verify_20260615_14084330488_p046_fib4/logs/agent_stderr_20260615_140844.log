@@ -1,0 +1,4 @@
+2026-06-15T06:12:56.686569Z ERROR codex_core::tools::router: error=apply_patch verification failed: Failed to find expected lines in /home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260615_14084330488_p046_fib4/p046_fib4_proof_manual.v:
+Local Open Scope sac.
+
+2026-06-15T06:27:58.620467Z ERROR codex_core::tools::router: error=write_stdin failed: stdin is closed for this session; rerun exec_command with tty=true to keep stdin open

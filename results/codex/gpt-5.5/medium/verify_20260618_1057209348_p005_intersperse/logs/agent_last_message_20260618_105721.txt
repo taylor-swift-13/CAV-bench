@@ -1,0 +1,18 @@
+Final Result: Success
+
+Completed the case in the active QCP mirror. Added internal loop/output-shape annotations, removed the unused missing Coq import annotation, generated the Coq artifacts, and proved all manual witnesses in:
+
+- `QCP_examples/CAV/verify_20260618_1057209348_p005_intersperse/verify_20260618_1057209348_p005_intersperse.c`
+- `SeparationLogic/examples/CAV/verify_20260618_1057209348_p005_intersperse/p005_intersperse_proof_manual.v`
+
+Verification passed:
+
+- `run_audit.sh` returned `0`
+- `goal_check.v` compiled
+- `proof_manual.v` has no `Admitted`, `admit`, `Abort`, or `Axiom`
+- case `.tmp` and Coq compile byproducts were cleaned
+
+Wrote required logs:
+
+- `logs/issues.md`
+- `logs/metrics.md`

@@ -1,0 +1,15 @@
+Implemented and validated the active QCP case.
+
+Changed:
+- Proved all 10 manual obligations in [p092_any_int_proof_manual.v](/home/yangfp/CAV/2.0.4/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260716_23202222961_p092_any_int/p092_any_int_proof_manual.v).
+- Removed generated aborted split-goal diagnostic stubs from the manual proof file.
+- Wrote [issues.md](/home/yangfp/CAV/2.0.4/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260716_23202222961_p092_any_int/logs/issues.md) and [metrics.md](/home/yangfp/CAV/2.0.4/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260716_23202222961_p092_any_int/logs/metrics.md).
+
+Validation:
+- Symexec passed and temp freshness regeneration matched generated artifacts.
+- `proof_manual.v` has no `Admitted.`, `Abort.`, `Axiom`, or `_split_goal_`.
+- `goal`, `proof_auto`, `proof_manual`, and `goal_check` compile under active-path validation and broad-path validation with the stale unrelated workspace excluded.
+
+Caveat recorded in logs: the unmodified broad prompt `coqc` command is blocked in this dirty mirror by an unrelated stale `p092_any_int.vo` from another workspace; removal was blocked by execution policy.
+
+Final Result: Success

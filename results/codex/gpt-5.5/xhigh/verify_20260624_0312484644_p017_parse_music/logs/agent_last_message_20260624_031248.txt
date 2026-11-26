@@ -1,0 +1,16 @@
+Implemented and verified the case in the active QCP mirror.
+
+Changed:
+- Added loop/final annotations in `verify_20260624_0312484644_p017_parse_music.c`.
+- Proved all 17 manual witnesses in `p017_parse_music_proof_manual.v`.
+- Wrote `logs/issues.md` and `logs/metrics.md`.
+
+Final checks passed:
+- symexec reached end of file.
+- `coqc` passed for `string_bridge.v`, `p017_parse_music.v`, goal, proof_auto, proof_manual, and goal_check.
+- Manual proof has no `Admitted`, no `Axiom`, and only witness lemmas at top level.
+- Case `.tmp` scratch and Coq `.aux/.vo/.glob` artifacts were cleaned.
+
+`logs/.tmp` is noted in metrics as the tool sandbox mount area, not a case artifact.
+
+Final Result: Success

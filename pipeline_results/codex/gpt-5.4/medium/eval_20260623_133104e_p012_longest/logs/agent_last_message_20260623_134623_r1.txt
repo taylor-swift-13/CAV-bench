@@ -1,0 +1,7 @@
+已完成评估，并把结果写到：
+
+- `../output/eval_20260623_133104e_p012_longest/logs/issues.md`
+- `../output/eval_20260623_133104e_p012_longest/logs/metrics.md`
+- `../output/eval_20260623_133104e_p012_longest/logs/final_result.md`
+
+最终结论是 `Spec verdict: Buggy`，`Judge verdict: Fail`。核心原因是 companion `.v` 里的 `PtrArray::full`、`CharArray::full` 和 `StringBuffers` 没有把抽象 `ptrs/strs` 绑定到真实的 `strings` 数组和字符缓冲区上，导致合同虽然表达了“first longest”的抽象意图，但在具体 C 内存语义上仍然缺少安全性、参数覆盖、soundness 和 completeness。`Precondition strength` 与 `Path coverage` 判为 `Pass`，其余关键 judge 项判为 `Fail`。

@@ -1,0 +1,14 @@
+Implemented and verified the case in the active QCP mirror.
+
+Changed:
+- Added the `p023_strlen` loop invariant in `verify_20260624_12063126404_p023_strlen.c`.
+- Proved both manual obligations in `p023_strlen_proof_manual.v`.
+- Wrote `logs/issues.md` and `logs/metrics.md`.
+
+Validated:
+- Final symexec succeeded.
+- Final ordered `coqc` sequence passed for deps, goal, proof_auto, proof_manual, and goal_check.
+- Scanned manual/spec for forbidden `Admitted`/extra `Axiom`.
+- Cleaned case-owned `.tmp`, `.aux`, and compiled Coq side artifacts. A sandbox-managed busy `logs/.tmp` mount could not be removed from inside the tool process.
+
+Final Result: Success

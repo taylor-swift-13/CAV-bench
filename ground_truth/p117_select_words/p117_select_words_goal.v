@@ -426,258 +426,363 @@ forall (ch_pre: Z) (PreH1 : (ch_pre = 111)) (PreH2 : (ch_pre <> 105)) (PreH3 : (
 .
 
 Definition is_consonant_char_return_wit_1 := 
+(
 forall (ch_pre: Z) (PreH1 : (ch_pre < 97)) (PreH2 : (ch_pre < 65)) (PreH3 : (0 <= ch_pre)) (PreH4 : (ch_pre <= 127)) ,
   TT && emp 
 |--
-  (“ (0 <= 0) ” 
+  “ (0 <= 0) ” 
   &&  “ (0 <= 1) ” 
   &&  “ (0 = 0) ” 
   &&  “ ((is_consonant_z_117 (ch_pre)) = false) ”
-  &&  emp)
-  ||
-  (“ (0 <= 0) ” 
-  &&  “ (0 <= 1) ” 
-  &&  “ (0 = 1) ” 
-  &&  “ ((is_consonant_z_117 (ch_pre)) = true) ”
-  &&  emp)
+  &&  emp
+) \/
+(
+forall (ch_pre: Z) (PreH1 : (ch_pre < 97)) (PreH2 : (ch_pre < 65)) (PreH3 : (0 <= ch_pre)) (PreH4 : (ch_pre <= 127)) ,
+  TT && emp 
+|--
+  “ ((is_consonant_z_117 (ch_pre)) = false) ”
+  &&  emp
+).
+
+Definition is_consonant_char_return_wit_1_split_goal_1 := 
+forall (ch_pre: Z) (PreH1 : (ch_pre < 97)) (PreH2 : (ch_pre < 65)) (PreH3 : (0 <= ch_pre)) (PreH4 : (ch_pre <= 127)) ,
+  ((is_consonant_z_117 (ch_pre)) = false)
 .
 
 Definition is_consonant_char_return_wit_2 := 
+(
 forall (ch_pre: Z) (PreH1 : (ch_pre < 97)) (PreH2 : (ch_pre > 90)) (PreH3 : (ch_pre >= 65)) (PreH4 : (0 <= ch_pre)) (PreH5 : (ch_pre <= 127)) ,
   TT && emp 
 |--
-  (“ (0 <= 0) ” 
+  “ (0 <= 0) ” 
   &&  “ (0 <= 1) ” 
   &&  “ (0 = 0) ” 
   &&  “ ((is_consonant_z_117 (ch_pre)) = false) ”
-  &&  emp)
-  ||
-  (“ (0 <= 0) ” 
-  &&  “ (0 <= 1) ” 
-  &&  “ (0 = 1) ” 
-  &&  “ ((is_consonant_z_117 (ch_pre)) = true) ”
-  &&  emp)
+  &&  emp
+) \/
+(
+forall (ch_pre: Z) (PreH1 : (ch_pre < 97)) (PreH2 : (ch_pre > 90)) (PreH3 : (ch_pre >= 65)) (PreH4 : (0 <= ch_pre)) (PreH5 : (ch_pre <= 127)) ,
+  TT && emp 
+|--
+  “ ((is_consonant_z_117 (ch_pre)) = false) ”
+  &&  emp
+).
+
+Definition is_consonant_char_return_wit_2_split_goal_1 := 
+forall (ch_pre: Z) (PreH1 : (ch_pre < 97)) (PreH2 : (ch_pre > 90)) (PreH3 : (ch_pre >= 65)) (PreH4 : (0 <= ch_pre)) (PreH5 : (ch_pre <= 127)) ,
+  ((is_consonant_z_117 (ch_pre)) = false)
 .
 
 Definition is_consonant_char_return_wit_3 := 
+(
 forall (ch_pre: Z) (PreH1 : (ch_pre > 122)) (PreH2 : (ch_pre >= 97)) (PreH3 : (ch_pre > 90)) (PreH4 : (ch_pre >= 65)) (PreH5 : (0 <= ch_pre)) (PreH6 : (ch_pre <= 127)) ,
   TT && emp 
 |--
-  (“ (0 <= 0) ” 
+  “ (0 <= 0) ” 
   &&  “ (0 <= 1) ” 
   &&  “ (0 = 0) ” 
   &&  “ ((is_consonant_z_117 (ch_pre)) = false) ”
-  &&  emp)
-  ||
-  (“ (0 <= 0) ” 
-  &&  “ (0 <= 1) ” 
-  &&  “ (0 = 1) ” 
-  &&  “ ((is_consonant_z_117 (ch_pre)) = true) ”
-  &&  emp)
+  &&  emp
+) \/
+(
+forall (ch_pre: Z) (PreH1 : (ch_pre > 122)) (PreH2 : (ch_pre >= 97)) (PreH3 : (ch_pre > 90)) (PreH4 : (ch_pre >= 65)) (PreH5 : (0 <= ch_pre)) (PreH6 : (ch_pre <= 127)) ,
+  TT && emp 
+|--
+  “ ((is_consonant_z_117 (ch_pre)) = false) ”
+  &&  emp
+).
+
+Definition is_consonant_char_return_wit_3_split_goal_1 := 
+forall (ch_pre: Z) (PreH1 : (ch_pre > 122)) (PreH2 : (ch_pre >= 97)) (PreH3 : (ch_pre > 90)) (PreH4 : (ch_pre >= 65)) (PreH5 : (0 <= ch_pre)) (PreH6 : (ch_pre <= 127)) ,
+  ((is_consonant_z_117 (ch_pre)) = false)
 .
 
 Definition is_consonant_char_return_wit_4 := 
+(
 forall (ch_pre: Z) (PreH1 : (ch_pre = 117)) (PreH2 : (ch_pre <> 111)) (PreH3 : (ch_pre <> 105)) (PreH4 : (ch_pre <> 101)) (PreH5 : (ch_pre <> 97)) (PreH6 : (ch_pre <> 85)) (PreH7 : (ch_pre <> 79)) (PreH8 : (ch_pre <> 73)) (PreH9 : (ch_pre <> 69)) (PreH10 : (ch_pre <> 65)) (PreH11 : (ch_pre <= 122)) (PreH12 : (ch_pre >= 97)) (PreH13 : (ch_pre > 90)) (PreH14 : (ch_pre >= 65)) (PreH15 : (0 <= ch_pre)) (PreH16 : (ch_pre <= 127)) ,
   TT && emp 
 |--
-  (“ (0 <= 0) ” 
+  “ (0 <= 0) ” 
   &&  “ (0 <= 1) ” 
   &&  “ (0 = 0) ” 
   &&  “ ((is_consonant_z_117 (ch_pre)) = false) ”
-  &&  emp)
-  ||
-  (“ (0 <= 0) ” 
-  &&  “ (0 <= 1) ” 
-  &&  “ (0 = 1) ” 
-  &&  “ ((is_consonant_z_117 (ch_pre)) = true) ”
-  &&  emp)
+  &&  emp
+) \/
+(
+forall (ch_pre: Z) (PreH1 : (ch_pre = 117)) (PreH2 : (ch_pre <> 111)) (PreH3 : (ch_pre <> 105)) (PreH4 : (ch_pre <> 101)) (PreH5 : (ch_pre <> 97)) (PreH6 : (ch_pre <> 85)) (PreH7 : (ch_pre <> 79)) (PreH8 : (ch_pre <> 73)) (PreH9 : (ch_pre <> 69)) (PreH10 : (ch_pre <> 65)) (PreH11 : (ch_pre <= 122)) (PreH12 : (ch_pre >= 97)) (PreH13 : (ch_pre > 90)) (PreH14 : (ch_pre >= 65)) (PreH15 : (0 <= ch_pre)) (PreH16 : (ch_pre <= 127)) ,
+  TT && emp 
+|--
+  “ ((is_consonant_z_117 (117)) = false) ”
+  &&  emp
+).
+
+Definition is_consonant_char_return_wit_4_split_goal_1 := 
+forall (ch_pre: Z) (PreH1 : (ch_pre = 117)) (PreH2 : (ch_pre <> 111)) (PreH3 : (ch_pre <> 105)) (PreH4 : (ch_pre <> 101)) (PreH5 : (ch_pre <> 97)) (PreH6 : (ch_pre <> 85)) (PreH7 : (ch_pre <> 79)) (PreH8 : (ch_pre <> 73)) (PreH9 : (ch_pre <> 69)) (PreH10 : (ch_pre <> 65)) (PreH11 : (ch_pre <= 122)) (PreH12 : (ch_pre >= 97)) (PreH13 : (ch_pre > 90)) (PreH14 : (ch_pre >= 65)) (PreH15 : (0 <= ch_pre)) (PreH16 : (ch_pre <= 127)) ,
+  ((is_consonant_z_117 (117)) = false)
 .
 
 Definition is_consonant_char_return_wit_5 := 
+(
 forall (ch_pre: Z) (PreH1 : (ch_pre = 105)) (PreH2 : (ch_pre <> 101)) (PreH3 : (ch_pre <> 97)) (PreH4 : (ch_pre <> 85)) (PreH5 : (ch_pre <> 79)) (PreH6 : (ch_pre <> 73)) (PreH7 : (ch_pre <> 69)) (PreH8 : (ch_pre <> 65)) (PreH9 : (ch_pre <= 122)) (PreH10 : (ch_pre >= 97)) (PreH11 : (ch_pre > 90)) (PreH12 : (ch_pre >= 65)) (PreH13 : (0 <= ch_pre)) (PreH14 : (ch_pre <= 127)) ,
   TT && emp 
 |--
-  (“ (0 <= 0) ” 
+  “ (0 <= 0) ” 
   &&  “ (0 <= 1) ” 
   &&  “ (0 = 0) ” 
   &&  “ ((is_consonant_z_117 (ch_pre)) = false) ”
-  &&  emp)
-  ||
-  (“ (0 <= 0) ” 
-  &&  “ (0 <= 1) ” 
-  &&  “ (0 = 1) ” 
-  &&  “ ((is_consonant_z_117 (ch_pre)) = true) ”
-  &&  emp)
+  &&  emp
+) \/
+(
+forall (ch_pre: Z) (PreH1 : (ch_pre = 105)) (PreH2 : (ch_pre <> 101)) (PreH3 : (ch_pre <> 97)) (PreH4 : (ch_pre <> 85)) (PreH5 : (ch_pre <> 79)) (PreH6 : (ch_pre <> 73)) (PreH7 : (ch_pre <> 69)) (PreH8 : (ch_pre <> 65)) (PreH9 : (ch_pre <= 122)) (PreH10 : (ch_pre >= 97)) (PreH11 : (ch_pre > 90)) (PreH12 : (ch_pre >= 65)) (PreH13 : (0 <= ch_pre)) (PreH14 : (ch_pre <= 127)) ,
+  TT && emp 
+|--
+  “ ((is_consonant_z_117 (105)) = false) ”
+  &&  emp
+).
+
+Definition is_consonant_char_return_wit_5_split_goal_1 := 
+forall (ch_pre: Z) (PreH1 : (ch_pre = 105)) (PreH2 : (ch_pre <> 101)) (PreH3 : (ch_pre <> 97)) (PreH4 : (ch_pre <> 85)) (PreH5 : (ch_pre <> 79)) (PreH6 : (ch_pre <> 73)) (PreH7 : (ch_pre <> 69)) (PreH8 : (ch_pre <> 65)) (PreH9 : (ch_pre <= 122)) (PreH10 : (ch_pre >= 97)) (PreH11 : (ch_pre > 90)) (PreH12 : (ch_pre >= 65)) (PreH13 : (0 <= ch_pre)) (PreH14 : (ch_pre <= 127)) ,
+  ((is_consonant_z_117 (105)) = false)
 .
 
 Definition is_consonant_char_return_wit_6 := 
+(
 forall (ch_pre: Z) (PreH1 : (ch_pre = 97)) (PreH2 : (ch_pre <> 85)) (PreH3 : (ch_pre <> 79)) (PreH4 : (ch_pre <> 73)) (PreH5 : (ch_pre <> 69)) (PreH6 : (ch_pre <> 65)) (PreH7 : (ch_pre <= 122)) (PreH8 : (ch_pre >= 97)) (PreH9 : (ch_pre > 90)) (PreH10 : (ch_pre >= 65)) (PreH11 : (0 <= ch_pre)) (PreH12 : (ch_pre <= 127)) ,
   TT && emp 
 |--
-  (“ (0 <= 0) ” 
+  “ (0 <= 0) ” 
   &&  “ (0 <= 1) ” 
   &&  “ (0 = 0) ” 
   &&  “ ((is_consonant_z_117 (ch_pre)) = false) ”
-  &&  emp)
-  ||
-  (“ (0 <= 0) ” 
-  &&  “ (0 <= 1) ” 
-  &&  “ (0 = 1) ” 
-  &&  “ ((is_consonant_z_117 (ch_pre)) = true) ”
-  &&  emp)
+  &&  emp
+) \/
+(
+forall (ch_pre: Z) (PreH1 : (ch_pre = 97)) (PreH2 : (ch_pre <> 85)) (PreH3 : (ch_pre <> 79)) (PreH4 : (ch_pre <> 73)) (PreH5 : (ch_pre <> 69)) (PreH6 : (ch_pre <> 65)) (PreH7 : (ch_pre <= 122)) (PreH8 : (ch_pre >= 97)) (PreH9 : (ch_pre > 90)) (PreH10 : (ch_pre >= 65)) (PreH11 : (0 <= ch_pre)) (PreH12 : (ch_pre <= 127)) ,
+  TT && emp 
+|--
+  “ ((is_consonant_z_117 (97)) = false) ”
+  &&  emp
+).
+
+Definition is_consonant_char_return_wit_6_split_goal_1 := 
+forall (ch_pre: Z) (PreH1 : (ch_pre = 97)) (PreH2 : (ch_pre <> 85)) (PreH3 : (ch_pre <> 79)) (PreH4 : (ch_pre <> 73)) (PreH5 : (ch_pre <> 69)) (PreH6 : (ch_pre <> 65)) (PreH7 : (ch_pre <= 122)) (PreH8 : (ch_pre >= 97)) (PreH9 : (ch_pre > 90)) (PreH10 : (ch_pre >= 65)) (PreH11 : (0 <= ch_pre)) (PreH12 : (ch_pre <= 127)) ,
+  ((is_consonant_z_117 (97)) = false)
 .
 
 Definition is_consonant_char_return_wit_7 := 
+(
 forall (ch_pre: Z) (PreH1 : (ch_pre = 79)) (PreH2 : (ch_pre <> 73)) (PreH3 : (ch_pre <> 69)) (PreH4 : (ch_pre <> 65)) (PreH5 : (ch_pre <= 90)) (PreH6 : (ch_pre >= 65)) (PreH7 : (0 <= ch_pre)) (PreH8 : (ch_pre <= 127)) ,
   TT && emp 
 |--
-  (“ (0 <= 0) ” 
+  “ (0 <= 0) ” 
   &&  “ (0 <= 1) ” 
   &&  “ (0 = 0) ” 
   &&  “ ((is_consonant_z_117 (ch_pre)) = false) ”
-  &&  emp)
-  ||
-  (“ (0 <= 0) ” 
-  &&  “ (0 <= 1) ” 
-  &&  “ (0 = 1) ” 
-  &&  “ ((is_consonant_z_117 (ch_pre)) = true) ”
-  &&  emp)
+  &&  emp
+) \/
+(
+forall (ch_pre: Z) (PreH1 : (ch_pre = 79)) (PreH2 : (ch_pre <> 73)) (PreH3 : (ch_pre <> 69)) (PreH4 : (ch_pre <> 65)) (PreH5 : (ch_pre <= 90)) (PreH6 : (ch_pre >= 65)) (PreH7 : (0 <= ch_pre)) (PreH8 : (ch_pre <= 127)) ,
+  TT && emp 
+|--
+  “ ((is_consonant_z_117 (79)) = false) ”
+  &&  emp
+).
+
+Definition is_consonant_char_return_wit_7_split_goal_1 := 
+forall (ch_pre: Z) (PreH1 : (ch_pre = 79)) (PreH2 : (ch_pre <> 73)) (PreH3 : (ch_pre <> 69)) (PreH4 : (ch_pre <> 65)) (PreH5 : (ch_pre <= 90)) (PreH6 : (ch_pre >= 65)) (PreH7 : (0 <= ch_pre)) (PreH8 : (ch_pre <= 127)) ,
+  ((is_consonant_z_117 (79)) = false)
 .
 
 Definition is_consonant_char_return_wit_8 := 
+(
 forall (ch_pre: Z) (PreH1 : (ch_pre = 69)) (PreH2 : (ch_pre <> 65)) (PreH3 : (ch_pre <= 90)) (PreH4 : (ch_pre >= 65)) (PreH5 : (0 <= ch_pre)) (PreH6 : (ch_pre <= 127)) ,
   TT && emp 
 |--
-  (“ (0 <= 0) ” 
+  “ (0 <= 0) ” 
   &&  “ (0 <= 1) ” 
   &&  “ (0 = 0) ” 
   &&  “ ((is_consonant_z_117 (ch_pre)) = false) ”
-  &&  emp)
-  ||
-  (“ (0 <= 0) ” 
-  &&  “ (0 <= 1) ” 
-  &&  “ (0 = 1) ” 
-  &&  “ ((is_consonant_z_117 (ch_pre)) = true) ”
-  &&  emp)
+  &&  emp
+) \/
+(
+forall (ch_pre: Z) (PreH1 : (ch_pre = 69)) (PreH2 : (ch_pre <> 65)) (PreH3 : (ch_pre <= 90)) (PreH4 : (ch_pre >= 65)) (PreH5 : (0 <= ch_pre)) (PreH6 : (ch_pre <= 127)) ,
+  TT && emp 
+|--
+  “ ((is_consonant_z_117 (69)) = false) ”
+  &&  emp
+).
+
+Definition is_consonant_char_return_wit_8_split_goal_1 := 
+forall (ch_pre: Z) (PreH1 : (ch_pre = 69)) (PreH2 : (ch_pre <> 65)) (PreH3 : (ch_pre <= 90)) (PreH4 : (ch_pre >= 65)) (PreH5 : (0 <= ch_pre)) (PreH6 : (ch_pre <= 127)) ,
+  ((is_consonant_z_117 (69)) = false)
 .
 
 Definition is_consonant_char_return_wit_9 := 
+(
 forall (ch_pre: Z) (PreH1 : (ch_pre = 65)) (PreH2 : (ch_pre <= 90)) (PreH3 : (ch_pre >= 65)) (PreH4 : (0 <= ch_pre)) (PreH5 : (ch_pre <= 127)) ,
   TT && emp 
 |--
-  (“ (0 <= 0) ” 
+  “ (0 <= 0) ” 
   &&  “ (0 <= 1) ” 
   &&  “ (0 = 0) ” 
   &&  “ ((is_consonant_z_117 (ch_pre)) = false) ”
-  &&  emp)
-  ||
-  (“ (0 <= 0) ” 
-  &&  “ (0 <= 1) ” 
-  &&  “ (0 = 1) ” 
-  &&  “ ((is_consonant_z_117 (ch_pre)) = true) ”
-  &&  emp)
+  &&  emp
+) \/
+(
+forall (ch_pre: Z) (PreH1 : (ch_pre = 65)) (PreH2 : (ch_pre <= 90)) (PreH3 : (ch_pre >= 65)) (PreH4 : (0 <= ch_pre)) (PreH5 : (ch_pre <= 127)) ,
+  TT && emp 
+|--
+  “ ((is_consonant_z_117 (65)) = false) ”
+  &&  emp
+).
+
+Definition is_consonant_char_return_wit_9_split_goal_1 := 
+forall (ch_pre: Z) (PreH1 : (ch_pre = 65)) (PreH2 : (ch_pre <= 90)) (PreH3 : (ch_pre >= 65)) (PreH4 : (0 <= ch_pre)) (PreH5 : (ch_pre <= 127)) ,
+  ((is_consonant_z_117 (65)) = false)
 .
 
 Definition is_consonant_char_return_wit_10 := 
+(
 forall (ch_pre: Z) (PreH1 : (ch_pre = 73)) (PreH2 : (ch_pre <> 69)) (PreH3 : (ch_pre <> 65)) (PreH4 : (ch_pre <= 90)) (PreH5 : (ch_pre >= 65)) (PreH6 : (0 <= ch_pre)) (PreH7 : (ch_pre <= 127)) ,
   TT && emp 
 |--
-  (“ (0 <= 0) ” 
+  “ (0 <= 0) ” 
   &&  “ (0 <= 1) ” 
   &&  “ (0 = 0) ” 
   &&  “ ((is_consonant_z_117 (ch_pre)) = false) ”
-  &&  emp)
-  ||
-  (“ (0 <= 0) ” 
-  &&  “ (0 <= 1) ” 
-  &&  “ (0 = 1) ” 
-  &&  “ ((is_consonant_z_117 (ch_pre)) = true) ”
-  &&  emp)
+  &&  emp
+) \/
+(
+forall (ch_pre: Z) (PreH1 : (ch_pre = 73)) (PreH2 : (ch_pre <> 69)) (PreH3 : (ch_pre <> 65)) (PreH4 : (ch_pre <= 90)) (PreH5 : (ch_pre >= 65)) (PreH6 : (0 <= ch_pre)) (PreH7 : (ch_pre <= 127)) ,
+  TT && emp 
+|--
+  “ ((is_consonant_z_117 (73)) = false) ”
+  &&  emp
+).
+
+Definition is_consonant_char_return_wit_10_split_goal_1 := 
+forall (ch_pre: Z) (PreH1 : (ch_pre = 73)) (PreH2 : (ch_pre <> 69)) (PreH3 : (ch_pre <> 65)) (PreH4 : (ch_pre <= 90)) (PreH5 : (ch_pre >= 65)) (PreH6 : (0 <= ch_pre)) (PreH7 : (ch_pre <= 127)) ,
+  ((is_consonant_z_117 (73)) = false)
 .
 
 Definition is_consonant_char_return_wit_11 := 
+(
 forall (ch_pre: Z) (PreH1 : (ch_pre = 85)) (PreH2 : (ch_pre <> 79)) (PreH3 : (ch_pre <> 73)) (PreH4 : (ch_pre <> 69)) (PreH5 : (ch_pre <> 65)) (PreH6 : (ch_pre <= 90)) (PreH7 : (ch_pre >= 65)) (PreH8 : (0 <= ch_pre)) (PreH9 : (ch_pre <= 127)) ,
   TT && emp 
 |--
-  (“ (0 <= 0) ” 
+  “ (0 <= 0) ” 
   &&  “ (0 <= 1) ” 
   &&  “ (0 = 0) ” 
   &&  “ ((is_consonant_z_117 (ch_pre)) = false) ”
-  &&  emp)
-  ||
-  (“ (0 <= 0) ” 
-  &&  “ (0 <= 1) ” 
-  &&  “ (0 = 1) ” 
-  &&  “ ((is_consonant_z_117 (ch_pre)) = true) ”
-  &&  emp)
+  &&  emp
+) \/
+(
+forall (ch_pre: Z) (PreH1 : (ch_pre = 85)) (PreH2 : (ch_pre <> 79)) (PreH3 : (ch_pre <> 73)) (PreH4 : (ch_pre <> 69)) (PreH5 : (ch_pre <> 65)) (PreH6 : (ch_pre <= 90)) (PreH7 : (ch_pre >= 65)) (PreH8 : (0 <= ch_pre)) (PreH9 : (ch_pre <= 127)) ,
+  TT && emp 
+|--
+  “ ((is_consonant_z_117 (85)) = false) ”
+  &&  emp
+).
+
+Definition is_consonant_char_return_wit_11_split_goal_1 := 
+forall (ch_pre: Z) (PreH1 : (ch_pre = 85)) (PreH2 : (ch_pre <> 79)) (PreH3 : (ch_pre <> 73)) (PreH4 : (ch_pre <> 69)) (PreH5 : (ch_pre <> 65)) (PreH6 : (ch_pre <= 90)) (PreH7 : (ch_pre >= 65)) (PreH8 : (0 <= ch_pre)) (PreH9 : (ch_pre <= 127)) ,
+  ((is_consonant_z_117 (85)) = false)
 .
 
 Definition is_consonant_char_return_wit_12 := 
+(
 forall (ch_pre: Z) (PreH1 : (ch_pre = 101)) (PreH2 : (ch_pre <> 97)) (PreH3 : (ch_pre <> 85)) (PreH4 : (ch_pre <> 79)) (PreH5 : (ch_pre <> 73)) (PreH6 : (ch_pre <> 69)) (PreH7 : (ch_pre <> 65)) (PreH8 : (ch_pre <= 122)) (PreH9 : (ch_pre >= 97)) (PreH10 : (ch_pre > 90)) (PreH11 : (ch_pre >= 65)) (PreH12 : (0 <= ch_pre)) (PreH13 : (ch_pre <= 127)) ,
   TT && emp 
 |--
-  (“ (0 <= 0) ” 
+  “ (0 <= 0) ” 
   &&  “ (0 <= 1) ” 
   &&  “ (0 = 0) ” 
   &&  “ ((is_consonant_z_117 (ch_pre)) = false) ”
-  &&  emp)
-  ||
-  (“ (0 <= 0) ” 
-  &&  “ (0 <= 1) ” 
-  &&  “ (0 = 1) ” 
-  &&  “ ((is_consonant_z_117 (ch_pre)) = true) ”
-  &&  emp)
+  &&  emp
+) \/
+(
+forall (ch_pre: Z) (PreH1 : (ch_pre = 101)) (PreH2 : (ch_pre <> 97)) (PreH3 : (ch_pre <> 85)) (PreH4 : (ch_pre <> 79)) (PreH5 : (ch_pre <> 73)) (PreH6 : (ch_pre <> 69)) (PreH7 : (ch_pre <> 65)) (PreH8 : (ch_pre <= 122)) (PreH9 : (ch_pre >= 97)) (PreH10 : (ch_pre > 90)) (PreH11 : (ch_pre >= 65)) (PreH12 : (0 <= ch_pre)) (PreH13 : (ch_pre <= 127)) ,
+  TT && emp 
+|--
+  “ ((is_consonant_z_117 (101)) = false) ”
+  &&  emp
+).
+
+Definition is_consonant_char_return_wit_12_split_goal_1 := 
+forall (ch_pre: Z) (PreH1 : (ch_pre = 101)) (PreH2 : (ch_pre <> 97)) (PreH3 : (ch_pre <> 85)) (PreH4 : (ch_pre <> 79)) (PreH5 : (ch_pre <> 73)) (PreH6 : (ch_pre <> 69)) (PreH7 : (ch_pre <> 65)) (PreH8 : (ch_pre <= 122)) (PreH9 : (ch_pre >= 97)) (PreH10 : (ch_pre > 90)) (PreH11 : (ch_pre >= 65)) (PreH12 : (0 <= ch_pre)) (PreH13 : (ch_pre <= 127)) ,
+  ((is_consonant_z_117 (101)) = false)
 .
 
 Definition is_consonant_char_return_wit_13 := 
+(
 forall (ch_pre: Z) (PreH1 : (ch_pre = 111)) (PreH2 : (ch_pre <> 105)) (PreH3 : (ch_pre <> 101)) (PreH4 : (ch_pre <> 97)) (PreH5 : (ch_pre <> 85)) (PreH6 : (ch_pre <> 79)) (PreH7 : (ch_pre <> 73)) (PreH8 : (ch_pre <> 69)) (PreH9 : (ch_pre <> 65)) (PreH10 : (ch_pre <= 122)) (PreH11 : (ch_pre >= 97)) (PreH12 : (ch_pre > 90)) (PreH13 : (ch_pre >= 65)) (PreH14 : (0 <= ch_pre)) (PreH15 : (ch_pre <= 127)) ,
   TT && emp 
 |--
-  (“ (0 <= 0) ” 
+  “ (0 <= 0) ” 
   &&  “ (0 <= 1) ” 
   &&  “ (0 = 0) ” 
   &&  “ ((is_consonant_z_117 (ch_pre)) = false) ”
-  &&  emp)
-  ||
-  (“ (0 <= 0) ” 
-  &&  “ (0 <= 1) ” 
-  &&  “ (0 = 1) ” 
-  &&  “ ((is_consonant_z_117 (ch_pre)) = true) ”
-  &&  emp)
+  &&  emp
+) \/
+(
+forall (ch_pre: Z) (PreH1 : (ch_pre = 111)) (PreH2 : (ch_pre <> 105)) (PreH3 : (ch_pre <> 101)) (PreH4 : (ch_pre <> 97)) (PreH5 : (ch_pre <> 85)) (PreH6 : (ch_pre <> 79)) (PreH7 : (ch_pre <> 73)) (PreH8 : (ch_pre <> 69)) (PreH9 : (ch_pre <> 65)) (PreH10 : (ch_pre <= 122)) (PreH11 : (ch_pre >= 97)) (PreH12 : (ch_pre > 90)) (PreH13 : (ch_pre >= 65)) (PreH14 : (0 <= ch_pre)) (PreH15 : (ch_pre <= 127)) ,
+  TT && emp 
+|--
+  “ ((is_consonant_z_117 (111)) = false) ”
+  &&  emp
+).
+
+Definition is_consonant_char_return_wit_13_split_goal_1 := 
+forall (ch_pre: Z) (PreH1 : (ch_pre = 111)) (PreH2 : (ch_pre <> 105)) (PreH3 : (ch_pre <> 101)) (PreH4 : (ch_pre <> 97)) (PreH5 : (ch_pre <> 85)) (PreH6 : (ch_pre <> 79)) (PreH7 : (ch_pre <> 73)) (PreH8 : (ch_pre <> 69)) (PreH9 : (ch_pre <> 65)) (PreH10 : (ch_pre <= 122)) (PreH11 : (ch_pre >= 97)) (PreH12 : (ch_pre > 90)) (PreH13 : (ch_pre >= 65)) (PreH14 : (0 <= ch_pre)) (PreH15 : (ch_pre <= 127)) ,
+  ((is_consonant_z_117 (111)) = false)
 .
 
 Definition is_consonant_char_return_wit_14 := 
+(
 forall (ch_pre: Z) (PreH1 : (ch_pre <> 117)) (PreH2 : (ch_pre <> 111)) (PreH3 : (ch_pre <> 105)) (PreH4 : (ch_pre <> 101)) (PreH5 : (ch_pre <> 97)) (PreH6 : (ch_pre <> 85)) (PreH7 : (ch_pre <> 79)) (PreH8 : (ch_pre <> 73)) (PreH9 : (ch_pre <> 69)) (PreH10 : (ch_pre <> 65)) (PreH11 : (ch_pre <= 90)) (PreH12 : (ch_pre >= 65)) (PreH13 : (0 <= ch_pre)) (PreH14 : (ch_pre <= 127)) ,
   TT && emp 
 |--
-  (“ (0 <= 1) ” 
-  &&  “ (1 <= 1) ” 
-  &&  “ (1 = 0) ” 
-  &&  “ ((is_consonant_z_117 (ch_pre)) = false) ”
-  &&  emp)
-  ||
-  (“ (0 <= 1) ” 
+  “ (0 <= 1) ” 
   &&  “ (1 <= 1) ” 
   &&  “ (1 = 1) ” 
   &&  “ ((is_consonant_z_117 (ch_pre)) = true) ”
-  &&  emp)
+  &&  emp
+) \/
+(
+forall (ch_pre: Z) (PreH1 : (ch_pre <> 117)) (PreH2 : (ch_pre <> 111)) (PreH3 : (ch_pre <> 105)) (PreH4 : (ch_pre <> 101)) (PreH5 : (ch_pre <> 97)) (PreH6 : (ch_pre <> 85)) (PreH7 : (ch_pre <> 79)) (PreH8 : (ch_pre <> 73)) (PreH9 : (ch_pre <> 69)) (PreH10 : (ch_pre <> 65)) (PreH11 : (ch_pre <= 90)) (PreH12 : (ch_pre >= 65)) (PreH13 : (0 <= ch_pre)) (PreH14 : (ch_pre <= 127)) ,
+  TT && emp 
+|--
+  “ ((is_consonant_z_117 (ch_pre)) = true) ”
+  &&  emp
+).
+
+Definition is_consonant_char_return_wit_14_split_goal_1 := 
+forall (ch_pre: Z) (PreH1 : (ch_pre <> 117)) (PreH2 : (ch_pre <> 111)) (PreH3 : (ch_pre <> 105)) (PreH4 : (ch_pre <> 101)) (PreH5 : (ch_pre <> 97)) (PreH6 : (ch_pre <> 85)) (PreH7 : (ch_pre <> 79)) (PreH8 : (ch_pre <> 73)) (PreH9 : (ch_pre <> 69)) (PreH10 : (ch_pre <> 65)) (PreH11 : (ch_pre <= 90)) (PreH12 : (ch_pre >= 65)) (PreH13 : (0 <= ch_pre)) (PreH14 : (ch_pre <= 127)) ,
+  ((is_consonant_z_117 (ch_pre)) = true)
 .
 
 Definition is_consonant_char_return_wit_15 := 
+(
 forall (ch_pre: Z) (PreH1 : (ch_pre <> 117)) (PreH2 : (ch_pre <> 111)) (PreH3 : (ch_pre <> 105)) (PreH4 : (ch_pre <> 101)) (PreH5 : (ch_pre <> 97)) (PreH6 : (ch_pre <> 85)) (PreH7 : (ch_pre <> 79)) (PreH8 : (ch_pre <> 73)) (PreH9 : (ch_pre <> 69)) (PreH10 : (ch_pre <> 65)) (PreH11 : (ch_pre <= 122)) (PreH12 : (ch_pre >= 97)) (PreH13 : (ch_pre > 90)) (PreH14 : (ch_pre >= 65)) (PreH15 : (0 <= ch_pre)) (PreH16 : (ch_pre <= 127)) ,
   TT && emp 
 |--
-  (“ (0 <= 1) ” 
-  &&  “ (1 <= 1) ” 
-  &&  “ (1 = 0) ” 
-  &&  “ ((is_consonant_z_117 (ch_pre)) = false) ”
-  &&  emp)
-  ||
-  (“ (0 <= 1) ” 
+  “ (0 <= 1) ” 
   &&  “ (1 <= 1) ” 
   &&  “ (1 = 1) ” 
   &&  “ ((is_consonant_z_117 (ch_pre)) = true) ”
-  &&  emp)
+  &&  emp
+) \/
+(
+forall (ch_pre: Z) (PreH1 : (ch_pre <> 117)) (PreH2 : (ch_pre <> 111)) (PreH3 : (ch_pre <> 105)) (PreH4 : (ch_pre <> 101)) (PreH5 : (ch_pre <> 97)) (PreH6 : (ch_pre <> 85)) (PreH7 : (ch_pre <> 79)) (PreH8 : (ch_pre <> 73)) (PreH9 : (ch_pre <> 69)) (PreH10 : (ch_pre <> 65)) (PreH11 : (ch_pre <= 122)) (PreH12 : (ch_pre >= 97)) (PreH13 : (ch_pre > 90)) (PreH14 : (ch_pre >= 65)) (PreH15 : (0 <= ch_pre)) (PreH16 : (ch_pre <= 127)) ,
+  TT && emp 
+|--
+  “ ((is_consonant_z_117 (ch_pre)) = true) ”
+  &&  emp
+).
+
+Definition is_consonant_char_return_wit_15_split_goal_1 := 
+forall (ch_pre: Z) (PreH1 : (ch_pre <> 117)) (PreH2 : (ch_pre <> 111)) (PreH3 : (ch_pre <> 105)) (PreH4 : (ch_pre <> 101)) (PreH5 : (ch_pre <> 97)) (PreH6 : (ch_pre <> 85)) (PreH7 : (ch_pre <> 79)) (PreH8 : (ch_pre <> 73)) (PreH9 : (ch_pre <> 69)) (PreH10 : (ch_pre <> 65)) (PreH11 : (ch_pre <= 122)) (PreH12 : (ch_pre >= 97)) (PreH13 : (ch_pre > 90)) (PreH14 : (ch_pre >= 65)) (PreH15 : (0 <= ch_pre)) (PreH16 : (ch_pre <= 127)) ,
+  ((is_consonant_z_117 (ch_pre)) = true)
 .
 
 (*----- Function select_words -----*)
@@ -685,8 +790,8 @@ forall (ch_pre: Z) (PreH1 : (ch_pre <> 117)) (PreH2 : (ch_pre <> 111)) (PreH3 : 
 Definition select_words_safety_wit_1 := 
 forall (need_pre: Z) (s_pre: Z) (str_l: (@list Z)) (PreH1 : (0 <= need_pre)) (PreH2 : (need_pre < INT_MAX)) (PreH3 : (valid_string str_l )) (PreH4 : (all_ascii str_l )) (PreH5 : (valid_select_words_input_117 str_l )) (PreH6 : (((string_length (str_l)) + 2 ) < INT_MAX)) (PreH7 : (problem_117_pre_z str_l )) ,
   ((( &( "start" ) )) # Int  |->_)
-  **  ((( &( "need" ) )) # Int  |-> need_pre)
   **  ((( &( "s" ) )) # Ptr  |-> s_pre)
+  **  ((( &( "need" ) )) # Int  |-> need_pre)
   **  (store_string s_pre str_l )
 |--
   “ (1 <> (INT_MIN)) ”
@@ -695,8 +800,8 @@ forall (need_pre: Z) (s_pre: Z) (str_l: (@list Z)) (PreH1 : (0 <= need_pre)) (Pr
 Definition select_words_safety_wit_2 := 
 forall (need_pre: Z) (s_pre: Z) (str_l: (@list Z)) (PreH1 : (0 <= need_pre)) (PreH2 : (need_pre < INT_MAX)) (PreH3 : (valid_string str_l )) (PreH4 : (all_ascii str_l )) (PreH5 : (valid_select_words_input_117 str_l )) (PreH6 : (((string_length (str_l)) + 2 ) < INT_MAX)) (PreH7 : (problem_117_pre_z str_l )) ,
   ((( &( "start" ) )) # Int  |->_)
-  **  ((( &( "need" ) )) # Int  |-> need_pre)
   **  ((( &( "s" ) )) # Ptr  |-> s_pre)
+  **  ((( &( "need" ) )) # Int  |-> need_pre)
   **  (store_string s_pre str_l )
 |--
   “ (1 <= INT_MAX) ” 
@@ -707,8 +812,8 @@ Definition select_words_safety_wit_3 :=
 forall (need_pre: Z) (s_pre: Z) (str_l: (@list Z)) (PreH1 : (0 <= need_pre)) (PreH2 : (need_pre < INT_MAX)) (PreH3 : (valid_string str_l )) (PreH4 : (all_ascii str_l )) (PreH5 : (valid_select_words_input_117 str_l )) (PreH6 : (((string_length (str_l)) + 2 ) < INT_MAX)) (PreH7 : (problem_117_pre_z str_l )) ,
   ((( &( "out_size" ) )) # Int  |->_)
   **  ((( &( "start" ) )) # Int  |-> (-1))
-  **  ((( &( "need" ) )) # Int  |-> need_pre)
   **  ((( &( "s" ) )) # Ptr  |-> s_pre)
+  **  ((( &( "need" ) )) # Int  |-> need_pre)
   **  (store_string s_pre str_l )
 |--
   “ (0 <= INT_MAX) ” 
@@ -720,8 +825,8 @@ forall (need_pre: Z) (s_pre: Z) (str_l: (@list Z)) (PreH1 : (0 <= need_pre)) (Pr
   ((( &( "numc" ) )) # Int  |->_)
   **  ((( &( "out_size" ) )) # Int  |-> 0)
   **  ((( &( "start" ) )) # Int  |-> (-1))
-  **  ((( &( "need" ) )) # Int  |-> need_pre)
   **  ((( &( "s" ) )) # Ptr  |-> s_pre)
+  **  ((( &( "need" ) )) # Int  |-> need_pre)
   **  (store_string s_pre str_l )
 |--
   “ (0 <= INT_MAX) ” 
@@ -730,16 +835,16 @@ forall (need_pre: Z) (s_pre: Z) (str_l: (@list Z)) (PreH1 : (0 <= need_pre)) (Pr
 
 Definition select_words_safety_wit_5 := 
 forall (need_pre: Z) (s_pre: Z) (str_l: (@list Z)) (retval: Z) (retval_2: Z) (PreH1 : (retval_2 <> 0)) (PreH2 : (retval = (string_length (str_l)))) (PreH3 : (0 <= ((string_length (str_l)) + 1 ))) (PreH4 : (0 <= need_pre)) (PreH5 : (need_pre < INT_MAX)) (PreH6 : (valid_string str_l )) (PreH7 : (all_ascii str_l )) (PreH8 : (valid_select_words_input_117 str_l )) (PreH9 : (((string_length (str_l)) + 2 ) < INT_MAX)) (PreH10 : (problem_117_pre_z str_l )) ,
-  ((&((retval_2)  # "<anonymous struct>" ->ₛ "data")) # Ptr  |->_)
-  **  ((&((retval_2)  # "<anonymous struct>" ->ₛ "size")) # Int  |->_)
+  ((&((retval_2)  # "anonymous struct 1" ->ₛ "data")) # Ptr  |->_)
+  **  ((&((retval_2)  # "anonymous struct 1" ->ₛ "size")) # Int  |->_)
   **  (CharArray.full s_pre ((string_length (str_l)) + 1 ) (c_string (str_l)) )
   **  ((( &( "out" ) )) # Ptr  |-> retval_2)
   **  ((( &( "n" ) )) # Int  |-> retval)
   **  ((( &( "numc" ) )) # Int  |-> 0)
   **  ((( &( "out_size" ) )) # Int  |-> 0)
   **  ((( &( "start" ) )) # Int  |-> (-1))
-  **  ((( &( "need" ) )) # Int  |-> need_pre)
   **  ((( &( "s" ) )) # Ptr  |-> s_pre)
+  **  ((( &( "need" ) )) # Int  |-> need_pre)
 |--
   “ (0 <= INT_MAX) ” 
   &&  “ ((INT_MIN) <= 0) ”
@@ -747,16 +852,16 @@ forall (need_pre: Z) (s_pre: Z) (str_l: (@list Z)) (retval: Z) (retval_2: Z) (Pr
 
 Definition select_words_safety_wit_6 := 
 forall (need_pre: Z) (s_pre: Z) (str_l: (@list Z)) (retval: Z) (retval_2: Z) (PreH1 : (retval_2 <> 0)) (PreH2 : (retval = (string_length (str_l)))) (PreH3 : (0 <= ((string_length (str_l)) + 1 ))) (PreH4 : (0 <= need_pre)) (PreH5 : (need_pre < INT_MAX)) (PreH6 : (valid_string str_l )) (PreH7 : (all_ascii str_l )) (PreH8 : (valid_select_words_input_117 str_l )) (PreH9 : (((string_length (str_l)) + 2 ) < INT_MAX)) (PreH10 : (problem_117_pre_z str_l )) ,
-  ((&((retval_2)  # "<anonymous struct>" ->ₛ "data")) # Ptr  |->_)
-  **  ((&((retval_2)  # "<anonymous struct>" ->ₛ "size")) # Int  |-> 0)
+  ((&((retval_2)  # "anonymous struct 1" ->ₛ "data")) # Ptr  |->_)
+  **  ((&((retval_2)  # "anonymous struct 1" ->ₛ "size")) # Int  |-> 0)
   **  (CharArray.full s_pre ((string_length (str_l)) + 1 ) (c_string (str_l)) )
   **  ((( &( "out" ) )) # Ptr  |-> retval_2)
   **  ((( &( "n" ) )) # Int  |-> retval)
   **  ((( &( "numc" ) )) # Int  |-> 0)
   **  ((( &( "out_size" ) )) # Int  |-> 0)
   **  ((( &( "start" ) )) # Int  |-> (-1))
-  **  ((( &( "need" ) )) # Int  |-> need_pre)
   **  ((( &( "s" ) )) # Ptr  |-> s_pre)
+  **  ((( &( "need" ) )) # Int  |-> need_pre)
 |--
   “ ((retval + 1 ) <= INT_MAX) ” 
   &&  “ ((INT_MIN) <= (retval + 1 )) ”
@@ -764,16 +869,16 @@ forall (need_pre: Z) (s_pre: Z) (str_l: (@list Z)) (retval: Z) (retval_2: Z) (Pr
 
 Definition select_words_safety_wit_7 := 
 forall (need_pre: Z) (s_pre: Z) (str_l: (@list Z)) (retval: Z) (retval_2: Z) (PreH1 : (retval_2 <> 0)) (PreH2 : (retval = (string_length (str_l)))) (PreH3 : (0 <= ((string_length (str_l)) + 1 ))) (PreH4 : (0 <= need_pre)) (PreH5 : (need_pre < INT_MAX)) (PreH6 : (valid_string str_l )) (PreH7 : (all_ascii str_l )) (PreH8 : (valid_select_words_input_117 str_l )) (PreH9 : (((string_length (str_l)) + 2 ) < INT_MAX)) (PreH10 : (problem_117_pre_z str_l )) ,
-  ((&((retval_2)  # "<anonymous struct>" ->ₛ "data")) # Ptr  |->_)
-  **  ((&((retval_2)  # "<anonymous struct>" ->ₛ "size")) # Int  |-> 0)
+  ((&((retval_2)  # "anonymous struct 1" ->ₛ "data")) # Ptr  |->_)
+  **  ((&((retval_2)  # "anonymous struct 1" ->ₛ "size")) # Int  |-> 0)
   **  (CharArray.full s_pre ((string_length (str_l)) + 1 ) (c_string (str_l)) )
   **  ((( &( "out" ) )) # Ptr  |-> retval_2)
   **  ((( &( "n" ) )) # Int  |-> retval)
   **  ((( &( "numc" ) )) # Int  |-> 0)
   **  ((( &( "out_size" ) )) # Int  |-> 0)
   **  ((( &( "start" ) )) # Int  |-> (-1))
-  **  ((( &( "need" ) )) # Int  |-> need_pre)
   **  ((( &( "s" ) )) # Ptr  |-> s_pre)
+  **  ((( &( "need" ) )) # Int  |-> need_pre)
 |--
   “ (1 <= INT_MAX) ” 
   &&  “ ((INT_MIN) <= 1) ”
@@ -784,16 +889,16 @@ forall (need_pre: Z) (s_pre: Z) (str_l: (@list Z)) (retval: Z) (retval_2: Z) (re
   ((( &( "ch" ) )) # Int  |->_)
   **  ((( &( "data" ) )) # Ptr  |-> retval_3)
   **  (PtrArray.undef_full retval_3 (retval + 1 ) )
-  **  ((&((retval_2)  # "<anonymous struct>" ->ₛ "data")) # Ptr  |-> retval_3)
-  **  ((&((retval_2)  # "<anonymous struct>" ->ₛ "size")) # Int  |-> 0)
+  **  ((&((retval_2)  # "anonymous struct 1" ->ₛ "data")) # Ptr  |-> retval_3)
+  **  ((&((retval_2)  # "anonymous struct 1" ->ₛ "size")) # Int  |-> 0)
   **  (CharArray.full s_pre ((string_length (str_l)) + 1 ) (c_string (str_l)) )
   **  ((( &( "out" ) )) # Ptr  |-> retval_2)
   **  ((( &( "n" ) )) # Int  |-> retval)
   **  ((( &( "numc" ) )) # Int  |-> 0)
   **  ((( &( "out_size" ) )) # Int  |-> 0)
   **  ((( &( "start" ) )) # Int  |-> (-1))
-  **  ((( &( "need" ) )) # Int  |-> need_pre)
   **  ((( &( "s" ) )) # Ptr  |-> s_pre)
+  **  ((( &( "need" ) )) # Int  |-> need_pre)
 |--
   “ (0 <= INT_MAX) ” 
   &&  “ ((INT_MIN) <= 0) ”
@@ -805,16 +910,16 @@ forall (need_pre: Z) (s_pre: Z) (str_l: (@list Z)) (retval: Z) (retval_2: Z) (re
   **  ((( &( "ch" ) )) # Int  |-> 0)
   **  ((( &( "data" ) )) # Ptr  |-> retval_3)
   **  (PtrArray.undef_full retval_3 (retval + 1 ) )
-  **  ((&((retval_2)  # "<anonymous struct>" ->ₛ "data")) # Ptr  |-> retval_3)
-  **  ((&((retval_2)  # "<anonymous struct>" ->ₛ "size")) # Int  |-> 0)
+  **  ((&((retval_2)  # "anonymous struct 1" ->ₛ "data")) # Ptr  |-> retval_3)
+  **  ((&((retval_2)  # "anonymous struct 1" ->ₛ "size")) # Int  |-> 0)
   **  (CharArray.full s_pre ((string_length (str_l)) + 1 ) (c_string (str_l)) )
   **  ((( &( "out" ) )) # Ptr  |-> retval_2)
   **  ((( &( "n" ) )) # Int  |-> retval)
   **  ((( &( "numc" ) )) # Int  |-> 0)
   **  ((( &( "out_size" ) )) # Int  |-> 0)
   **  ((( &( "start" ) )) # Int  |-> (-1))
-  **  ((( &( "need" ) )) # Int  |-> need_pre)
   **  ((( &( "s" ) )) # Ptr  |-> s_pre)
+  **  ((( &( "need" ) )) # Int  |-> need_pre)
 |--
   “ (0 <= INT_MAX) ” 
   &&  “ ((INT_MIN) <= 0) ”
@@ -827,16 +932,16 @@ forall (need_pre: Z) (s_pre: Z) (str_l: (@list Z)) (retval: Z) (retval_2: Z) (re
   **  ((( &( "ch" ) )) # Int  |-> 0)
   **  ((( &( "data" ) )) # Ptr  |-> retval_3)
   **  (PtrArray.undef_full retval_3 (retval + 1 ) )
-  **  ((&((retval_2)  # "<anonymous struct>" ->ₛ "data")) # Ptr  |-> retval_3)
-  **  ((&((retval_2)  # "<anonymous struct>" ->ₛ "size")) # Int  |-> 0)
+  **  ((&((retval_2)  # "anonymous struct 1" ->ₛ "data")) # Ptr  |-> retval_3)
+  **  ((&((retval_2)  # "anonymous struct 1" ->ₛ "size")) # Int  |-> 0)
   **  (CharArray.full s_pre ((string_length (str_l)) + 1 ) (c_string (str_l)) )
   **  ((( &( "out" ) )) # Ptr  |-> retval_2)
   **  ((( &( "n" ) )) # Int  |-> retval)
   **  ((( &( "numc" ) )) # Int  |-> 0)
   **  ((( &( "out_size" ) )) # Int  |-> 0)
   **  ((( &( "start" ) )) # Int  |-> (-1))
-  **  ((( &( "need" ) )) # Int  |-> need_pre)
   **  ((( &( "s" ) )) # Ptr  |-> s_pre)
+  **  ((( &( "need" ) )) # Int  |-> need_pre)
 |--
   “ (0 <= INT_MAX) ” 
   &&  “ ((INT_MIN) <= 0) ”
@@ -850,16 +955,16 @@ forall (need_pre: Z) (s_pre: Z) (str_l: (@list Z)) (retval: Z) (retval_2: Z) (re
   **  ((( &( "ch" ) )) # Int  |-> 0)
   **  ((( &( "data" ) )) # Ptr  |-> retval_3)
   **  (PtrArray.undef_full retval_3 (retval + 1 ) )
-  **  ((&((retval_2)  # "<anonymous struct>" ->ₛ "data")) # Ptr  |-> retval_3)
-  **  ((&((retval_2)  # "<anonymous struct>" ->ₛ "size")) # Int  |-> 0)
+  **  ((&((retval_2)  # "anonymous struct 1" ->ₛ "data")) # Ptr  |-> retval_3)
+  **  ((&((retval_2)  # "anonymous struct 1" ->ₛ "size")) # Int  |-> 0)
   **  (CharArray.full s_pre ((string_length (str_l)) + 1 ) (c_string (str_l)) )
   **  ((( &( "out" ) )) # Ptr  |-> retval_2)
   **  ((( &( "n" ) )) # Int  |-> retval)
   **  ((( &( "numc" ) )) # Int  |-> 0)
   **  ((( &( "out_size" ) )) # Int  |-> 0)
   **  ((( &( "start" ) )) # Int  |-> (-1))
-  **  ((( &( "need" ) )) # Int  |-> need_pre)
   **  ((( &( "s" ) )) # Ptr  |-> s_pre)
+  **  ((( &( "need" ) )) # Int  |-> need_pre)
 |--
   “ (0 <= INT_MAX) ” 
   &&  “ ((INT_MIN) <= 0) ”
@@ -874,16 +979,16 @@ forall (need_pre: Z) (s_pre: Z) (str_l: (@list Z)) (retval: Z) (retval_2: Z) (re
   **  ((( &( "ch" ) )) # Int  |-> 0)
   **  ((( &( "data" ) )) # Ptr  |-> retval_3)
   **  (PtrArray.undef_full retval_3 (retval + 1 ) )
-  **  ((&((retval_2)  # "<anonymous struct>" ->ₛ "data")) # Ptr  |-> retval_3)
-  **  ((&((retval_2)  # "<anonymous struct>" ->ₛ "size")) # Int  |-> 0)
+  **  ((&((retval_2)  # "anonymous struct 1" ->ₛ "data")) # Ptr  |-> retval_3)
+  **  ((&((retval_2)  # "anonymous struct 1" ->ₛ "size")) # Int  |-> 0)
   **  (CharArray.full s_pre ((string_length (str_l)) + 1 ) (c_string (str_l)) )
   **  ((( &( "out" ) )) # Ptr  |-> retval_2)
   **  ((( &( "n" ) )) # Int  |-> retval)
   **  ((( &( "numc" ) )) # Int  |-> 0)
   **  ((( &( "out_size" ) )) # Int  |-> 0)
   **  ((( &( "start" ) )) # Int  |-> (-1))
-  **  ((( &( "need" ) )) # Int  |-> need_pre)
   **  ((( &( "s" ) )) # Ptr  |-> s_pre)
+  **  ((( &( "need" ) )) # Int  |-> need_pre)
 |--
   “ (0 <= INT_MAX) ” 
   &&  “ ((INT_MIN) <= 0) ”
@@ -904,8 +1009,8 @@ forall (need_pre: Z) (s_pre: Z) (str_l: (@list Z)) (addc: Z) (len: Z) (ch: Z) (n
   **  ((( &( "len" ) )) # Int  |-> len)
   **  ((( &( "addc" ) )) # Int  |-> addc)
   **  ((( &( "need" ) )) # Int  |-> need_pre)
-  **  ((&((out)  # "<anonymous struct>" ->ₛ "data")) # Ptr  |-> data)
-  **  ((&((out)  # "<anonymous struct>" ->ₛ "size")) # Int  |-> out_size)
+  **  ((&((out)  # "anonymous struct 1" ->ₛ "data")) # Ptr  |-> data)
+  **  ((&((out)  # "anonymous struct 1" ->ₛ "size")) # Int  |-> out_size)
   **  (store_string s_pre str_l )
   **  (PtrArray.seg data 0 out_size output_ptrs )
   **  (PtrArray.undef_seg data out_size (n + 1 ) )
@@ -930,8 +1035,8 @@ forall (need_pre: Z) (s_pre: Z) (str_l: (@list Z)) (addc: Z) (len: Z) (ch: Z) (n
   **  ((( &( "len" ) )) # Int  |-> len)
   **  ((( &( "addc" ) )) # Int  |-> addc)
   **  ((( &( "need" ) )) # Int  |-> need_pre)
-  **  ((&((out)  # "<anonymous struct>" ->ₛ "data")) # Ptr  |-> data)
-  **  ((&((out)  # "<anonymous struct>" ->ₛ "size")) # Int  |-> out_size)
+  **  ((&((out)  # "anonymous struct 1" ->ₛ "data")) # Ptr  |-> data)
+  **  ((&((out)  # "anonymous struct 1" ->ₛ "size")) # Int  |-> out_size)
   **  (store_string s_pre str_l )
   **  (PtrArray.seg data 0 out_size output_ptrs )
   **  (PtrArray.undef_seg data out_size (n + 1 ) )
@@ -956,8 +1061,8 @@ forall (need_pre: Z) (s_pre: Z) (str_l: (@list Z)) (addc: Z) (len: Z) (ch: Z) (n
   **  ((( &( "len" ) )) # Int  |-> len)
   **  ((( &( "addc" ) )) # Int  |-> addc)
   **  ((( &( "need" ) )) # Int  |-> need_pre)
-  **  ((&((out)  # "<anonymous struct>" ->ₛ "data")) # Ptr  |-> data)
-  **  ((&((out)  # "<anonymous struct>" ->ₛ "size")) # Int  |-> out_size)
+  **  ((&((out)  # "anonymous struct 1" ->ₛ "data")) # Ptr  |-> data)
+  **  ((&((out)  # "anonymous struct 1" ->ₛ "size")) # Int  |-> out_size)
   **  (store_string s_pre str_l )
   **  (PtrArray.seg data 0 out_size output_ptrs )
   **  (PtrArray.undef_seg data out_size (n + 1 ) )
@@ -982,8 +1087,8 @@ forall (need_pre: Z) (s_pre: Z) (str_l: (@list Z)) (addc: Z) (len: Z) (ch: Z) (n
   **  ((( &( "len" ) )) # Int  |-> (i - start ))
   **  ((( &( "addc" ) )) # Int  |-> addc)
   **  ((( &( "need" ) )) # Int  |-> need_pre)
-  **  ((&((out)  # "<anonymous struct>" ->ₛ "data")) # Ptr  |-> data)
-  **  ((&((out)  # "<anonymous struct>" ->ₛ "size")) # Int  |-> out_size)
+  **  ((&((out)  # "anonymous struct 1" ->ₛ "data")) # Ptr  |-> data)
+  **  ((&((out)  # "anonymous struct 1" ->ₛ "size")) # Int  |-> out_size)
   **  (store_string s_pre str_l )
   **  (PtrArray.seg data 0 out_size output_ptrs )
   **  (PtrArray.undef_seg data out_size (n + 1 ) )
@@ -1008,8 +1113,8 @@ forall (need_pre: Z) (s_pre: Z) (str_l: (@list Z)) (addc: Z) (len: Z) (ch: Z) (n
   **  ((( &( "len" ) )) # Int  |-> (i - start ))
   **  ((( &( "addc" ) )) # Int  |-> addc)
   **  ((( &( "need" ) )) # Int  |-> need_pre)
-  **  ((&((out)  # "<anonymous struct>" ->ₛ "data")) # Ptr  |-> data)
-  **  ((&((out)  # "<anonymous struct>" ->ₛ "size")) # Int  |-> out_size)
+  **  ((&((out)  # "anonymous struct 1" ->ₛ "data")) # Ptr  |-> data)
+  **  ((&((out)  # "anonymous struct 1" ->ₛ "size")) # Int  |-> out_size)
   **  (store_string s_pre str_l )
   **  (PtrArray.seg data 0 out_size output_ptrs )
   **  (PtrArray.undef_seg data out_size (n + 1 ) )
@@ -1037,8 +1142,8 @@ forall (need_pre: Z) (s_pre: Z) (str_l: (@list Z)) (addc: Z) (len: Z) (ch: Z) (n
   **  ((( &( "len" ) )) # Int  |-> (i - start ))
   **  ((( &( "addc" ) )) # Int  |-> addc)
   **  ((( &( "need" ) )) # Int  |-> need_pre)
-  **  ((&((out)  # "<anonymous struct>" ->ₛ "data")) # Ptr  |-> data)
-  **  ((&((out)  # "<anonymous struct>" ->ₛ "size")) # Int  |-> out_size)
+  **  ((&((out)  # "anonymous struct 1" ->ₛ "data")) # Ptr  |-> data)
+  **  ((&((out)  # "anonymous struct 1" ->ₛ "size")) # Int  |-> out_size)
   **  (PtrArray.seg data 0 out_size output_ptrs )
   **  (PtrArray.undef_seg data out_size (n + 1 ) )
   **  (select_words_rows_heap_117 output_ptrs output_rows )
@@ -1063,8 +1168,8 @@ forall (need_pre: Z) (s_pre: Z) (str_l: (@list Z)) (addc: Z) (k: Z) (numc: Z) (c
   **  ((( &( "need" ) )) # Int  |-> need_pre)
   **  ((( &( "k" ) )) # Int  |-> k)
   **  ((( &( "addc" ) )) # Int  |-> addc)
-  **  ((&((out)  # "<anonymous struct>" ->ₛ "data")) # Ptr  |-> data)
-  **  ((&((out)  # "<anonymous struct>" ->ₛ "size")) # Int  |-> out_size)
+  **  ((&((out)  # "anonymous struct 1" ->ₛ "data")) # Ptr  |-> data)
+  **  ((&((out)  # "anonymous struct 1" ->ₛ "size")) # Int  |-> out_size)
   **  (store_string s_pre str_l )
   **  (PtrArray.seg data 0 out_size output_ptrs )
   **  (PtrArray.undef_seg data out_size (n + 1 ) )
@@ -1095,8 +1200,8 @@ forall (need_pre: Z) (s_pre: Z) (str_l: (@list Z)) (addc: Z) (k: Z) (numc: Z) (c
   **  ((( &( "need" ) )) # Int  |-> need_pre)
   **  ((( &( "k" ) )) # Int  |-> k)
   **  ((( &( "addc" ) )) # Int  |-> addc)
-  **  ((&((out)  # "<anonymous struct>" ->ₛ "data")) # Ptr  |-> data)
-  **  ((&((out)  # "<anonymous struct>" ->ₛ "size")) # Int  |-> out_size)
+  **  ((&((out)  # "anonymous struct 1" ->ₛ "data")) # Ptr  |-> data)
+  **  ((&((out)  # "anonymous struct 1" ->ₛ "size")) # Int  |-> out_size)
   **  (PtrArray.seg data 0 out_size output_ptrs )
   **  (PtrArray.undef_seg data out_size (n + 1 ) )
   **  (select_words_rows_heap_117 output_ptrs output_rows )
@@ -1120,8 +1225,8 @@ forall (need_pre: Z) (s_pre: Z) (str_l: (@list Z)) (addc: Z) (k: Z) (numc: Z) (c
   **  ((( &( "numc" ) )) # Int  |-> numc)
   **  ((( &( "need" ) )) # Int  |-> need_pre)
   **  ((( &( "addc" ) )) # Int  |-> addc)
-  **  ((&((out)  # "<anonymous struct>" ->ₛ "data")) # Ptr  |-> data)
-  **  ((&((out)  # "<anonymous struct>" ->ₛ "size")) # Int  |-> out_size)
+  **  ((&((out)  # "anonymous struct 1" ->ₛ "data")) # Ptr  |-> data)
+  **  ((&((out)  # "anonymous struct 1" ->ₛ "size")) # Int  |-> out_size)
   **  (store_string s_pre str_l )
   **  (PtrArray.seg data 0 out_size output_ptrs )
   **  (PtrArray.undef_seg data out_size (n + 1 ) )
@@ -1151,8 +1256,8 @@ forall (need_pre: Z) (s_pre: Z) (str_l: (@list Z)) (output_rows: (@list (@list Z
   **  ((( &( "numc" ) )) # Int  |-> numc)
   **  ((( &( "need" ) )) # Int  |-> need_pre)
   **  ((( &( "addc" ) )) # Int  |-> addc)
-  **  ((&((out)  # "<anonymous struct>" ->ₛ "data")) # Ptr  |-> data)
-  **  ((&((out)  # "<anonymous struct>" ->ₛ "size")) # Int  |-> out_size)
+  **  ((&((out)  # "anonymous struct 1" ->ₛ "data")) # Ptr  |-> data)
+  **  ((&((out)  # "anonymous struct 1" ->ₛ "size")) # Int  |-> out_size)
   **  (select_words_rows_heap_117 output_ptrs output_rows )
   **  (CharArray.full w (len + 1 ) (word_row_117 (str_l) (start) (i)) )
 |--
@@ -1178,8 +1283,8 @@ forall (need_pre: Z) (s_pre: Z) (str_l: (@list Z)) (output_rows: (@list (@list Z
   **  ((( &( "numc" ) )) # Int  |-> numc)
   **  ((( &( "need" ) )) # Int  |-> need_pre)
   **  ((( &( "addc" ) )) # Int  |-> addc)
-  **  ((&((out)  # "<anonymous struct>" ->ₛ "data")) # Ptr  |-> data)
-  **  ((&((out)  # "<anonymous struct>" ->ₛ "size")) # Int  |-> (out_size + 1 ))
+  **  ((&((out)  # "anonymous struct 1" ->ₛ "data")) # Ptr  |-> data)
+  **  ((&((out)  # "anonymous struct 1" ->ₛ "size")) # Int  |-> (out_size + 1 ))
   **  (select_words_rows_heap_117 output_ptrs output_rows )
   **  (CharArray.full w (len + 1 ) (word_row_117 (str_l) (start) (i)) )
 |--
@@ -1204,8 +1309,8 @@ forall (need_pre: Z) (s_pre: Z) (str_l: (@list Z)) (output_rows: (@list (@list Z
   **  ((( &( "numc" ) )) # Int  |-> numc)
   **  ((( &( "need" ) )) # Int  |-> need_pre)
   **  ((( &( "addc" ) )) # Int  |-> addc)
-  **  ((&((out)  # "<anonymous struct>" ->ₛ "data")) # Ptr  |-> data)
-  **  ((&((out)  # "<anonymous struct>" ->ₛ "size")) # Int  |-> (out_size + 1 ))
+  **  ((&((out)  # "anonymous struct 1" ->ₛ "data")) # Ptr  |-> data)
+  **  ((&((out)  # "anonymous struct 1" ->ₛ "size")) # Int  |-> (out_size + 1 ))
   **  (select_words_rows_heap_117 output_ptrs output_rows )
   **  (CharArray.full w (len + 1 ) (word_row_117 (str_l) (start) (i)) )
 |--
@@ -1231,8 +1336,8 @@ forall (need_pre: Z) (s_pre: Z) (str_l: (@list Z)) (output_rows: (@list (@list Z
   **  ((( &( "numc" ) )) # Int  |-> numc)
   **  ((( &( "need" ) )) # Int  |-> need_pre)
   **  ((( &( "addc" ) )) # Int  |-> addc)
-  **  ((&((out)  # "<anonymous struct>" ->ₛ "data")) # Ptr  |-> data)
-  **  ((&((out)  # "<anonymous struct>" ->ₛ "size")) # Int  |-> (out_size + 1 ))
+  **  ((&((out)  # "anonymous struct 1" ->ₛ "data")) # Ptr  |-> data)
+  **  ((&((out)  # "anonymous struct 1" ->ₛ "size")) # Int  |-> (out_size + 1 ))
   **  (select_words_rows_heap_117 output_ptrs output_rows )
   **  (CharArray.full w (len + 1 ) (word_row_117 (str_l) (start) (i)) )
 |--
@@ -1255,8 +1360,8 @@ forall (need_pre: Z) (s_pre: Z) (str_l: (@list Z)) (addc: Z) (len: Z) (ch: Z) (n
   **  ((( &( "len" ) )) # Int  |-> len)
   **  ((( &( "addc" ) )) # Int  |-> addc)
   **  ((( &( "need" ) )) # Int  |-> need_pre)
-  **  ((&((out)  # "<anonymous struct>" ->ₛ "data")) # Ptr  |-> data)
-  **  ((&((out)  # "<anonymous struct>" ->ₛ "size")) # Int  |-> out_size)
+  **  ((&((out)  # "anonymous struct 1" ->ₛ "data")) # Ptr  |-> data)
+  **  ((&((out)  # "anonymous struct 1" ->ₛ "size")) # Int  |-> out_size)
   **  (store_string s_pre str_l )
   **  (PtrArray.seg data 0 out_size output_ptrs )
   **  (PtrArray.undef_seg data out_size (n + 1 ) )
@@ -1280,8 +1385,8 @@ forall (need_pre: Z) (s_pre: Z) (str_l: (@list Z)) (addc: Z) (len: Z) (ch: Z) (n
   **  ((( &( "len" ) )) # Int  |-> len)
   **  ((( &( "addc" ) )) # Int  |-> addc)
   **  ((( &( "need" ) )) # Int  |-> need_pre)
-  **  ((&((out)  # "<anonymous struct>" ->ₛ "data")) # Ptr  |-> data)
-  **  ((&((out)  # "<anonymous struct>" ->ₛ "size")) # Int  |-> out_size)
+  **  ((&((out)  # "anonymous struct 1" ->ₛ "data")) # Ptr  |-> data)
+  **  ((&((out)  # "anonymous struct 1" ->ₛ "size")) # Int  |-> out_size)
   **  (store_string s_pre str_l )
   **  (PtrArray.seg data 0 out_size output_ptrs )
   **  (PtrArray.undef_seg data out_size (n + 1 ) )
@@ -1306,8 +1411,8 @@ forall (need_pre: Z) (s_pre: Z) (str_l: (@list Z)) (addc: Z) (len: Z) (ch: Z) (n
   **  ((( &( "len" ) )) # Int  |-> len)
   **  ((( &( "addc" ) )) # Int  |-> addc)
   **  ((( &( "need" ) )) # Int  |-> need_pre)
-  **  ((&((out)  # "<anonymous struct>" ->ₛ "data")) # Ptr  |-> data)
-  **  ((&((out)  # "<anonymous struct>" ->ₛ "size")) # Int  |-> out_size)
+  **  ((&((out)  # "anonymous struct 1" ->ₛ "data")) # Ptr  |-> data)
+  **  ((&((out)  # "anonymous struct 1" ->ₛ "size")) # Int  |-> out_size)
   **  (store_string s_pre str_l )
   **  (PtrArray.seg data 0 out_size output_ptrs )
   **  (PtrArray.undef_seg data out_size (n + 1 ) )
@@ -1332,8 +1437,8 @@ forall (need_pre: Z) (s_pre: Z) (str_l: (@list Z)) (addc: Z) (len: Z) (ch: Z) (n
   **  ((( &( "len" ) )) # Int  |-> len)
   **  ((( &( "addc" ) )) # Int  |-> addc)
   **  ((( &( "need" ) )) # Int  |-> need_pre)
-  **  ((&((out)  # "<anonymous struct>" ->ₛ "data")) # Ptr  |-> data)
-  **  ((&((out)  # "<anonymous struct>" ->ₛ "size")) # Int  |-> out_size)
+  **  ((&((out)  # "anonymous struct 1" ->ₛ "data")) # Ptr  |-> data)
+  **  ((&((out)  # "anonymous struct 1" ->ₛ "size")) # Int  |-> out_size)
   **  (store_string s_pre str_l )
   **  (PtrArray.seg data 0 out_size output_ptrs )
   **  (PtrArray.undef_seg data out_size (n + 1 ) )
@@ -1357,8 +1462,8 @@ forall (need_pre: Z) (s_pre: Z) (str_l: (@list Z)) (addc: Z) (len: Z) (ch: Z) (n
   **  ((( &( "len" ) )) # Int  |-> len)
   **  ((( &( "addc" ) )) # Int  |-> addc)
   **  ((( &( "need" ) )) # Int  |-> need_pre)
-  **  ((&((out)  # "<anonymous struct>" ->ₛ "data")) # Ptr  |-> data)
-  **  ((&((out)  # "<anonymous struct>" ->ₛ "size")) # Int  |-> out_size)
+  **  ((&((out)  # "anonymous struct 1" ->ₛ "data")) # Ptr  |-> data)
+  **  ((&((out)  # "anonymous struct 1" ->ₛ "size")) # Int  |-> out_size)
   **  (store_string s_pre str_l )
   **  (PtrArray.seg data 0 out_size output_ptrs )
   **  (PtrArray.undef_seg data out_size (n + 1 ) )
@@ -1383,8 +1488,8 @@ forall (need_pre: Z) (s_pre: Z) (str_l: (@list Z)) (addc: Z) (len: Z) (ch: Z) (n
   **  ((( &( "len" ) )) # Int  |-> len)
   **  ((( &( "addc" ) )) # Int  |-> addc)
   **  ((( &( "need" ) )) # Int  |-> need_pre)
-  **  ((&((out)  # "<anonymous struct>" ->ₛ "data")) # Ptr  |-> data)
-  **  ((&((out)  # "<anonymous struct>" ->ₛ "size")) # Int  |-> out_size)
+  **  ((&((out)  # "anonymous struct 1" ->ₛ "data")) # Ptr  |-> data)
+  **  ((&((out)  # "anonymous struct 1" ->ₛ "size")) # Int  |-> out_size)
   **  (store_string s_pre str_l )
   **  (PtrArray.seg data 0 out_size output_ptrs )
   **  (PtrArray.undef_seg data out_size (n + 1 ) )
@@ -1409,8 +1514,8 @@ forall (need_pre: Z) (s_pre: Z) (str_l: (@list Z)) (addc: Z) (len: Z) (ch: Z) (n
   **  ((( &( "len" ) )) # Int  |-> len)
   **  ((( &( "addc" ) )) # Int  |-> addc)
   **  ((( &( "need" ) )) # Int  |-> need_pre)
-  **  ((&((out)  # "<anonymous struct>" ->ₛ "data")) # Ptr  |-> data)
-  **  ((&((out)  # "<anonymous struct>" ->ₛ "size")) # Int  |-> out_size)
+  **  ((&((out)  # "anonymous struct 1" ->ₛ "data")) # Ptr  |-> data)
+  **  ((&((out)  # "anonymous struct 1" ->ₛ "size")) # Int  |-> out_size)
   **  (store_string s_pre str_l )
   **  (PtrArray.seg data 0 out_size output_ptrs )
   **  (PtrArray.undef_seg data out_size (n + 1 ) )
@@ -1435,8 +1540,8 @@ forall (need_pre: Z) (s_pre: Z) (str_l: (@list Z)) (addc: Z) (len: Z) (ch: Z) (n
   **  ((( &( "len" ) )) # Int  |-> len)
   **  ((( &( "addc" ) )) # Int  |-> addc)
   **  ((( &( "need" ) )) # Int  |-> need_pre)
-  **  ((&((out)  # "<anonymous struct>" ->ₛ "data")) # Ptr  |-> data)
-  **  ((&((out)  # "<anonymous struct>" ->ₛ "size")) # Int  |-> out_size)
+  **  ((&((out)  # "anonymous struct 1" ->ₛ "data")) # Ptr  |-> data)
+  **  ((&((out)  # "anonymous struct 1" ->ₛ "size")) # Int  |-> out_size)
   **  (store_string s_pre str_l )
   **  (PtrArray.seg data 0 out_size output_ptrs )
   **  (PtrArray.undef_seg data out_size (n + 1 ) )
@@ -1462,8 +1567,8 @@ forall (need_pre: Z) (s_pre: Z) (str_l: (@list Z)) (addc: Z) (len: Z) (ch: Z) (n
   **  ((( &( "len" ) )) # Int  |-> len)
   **  ((( &( "addc" ) )) # Int  |-> retval)
   **  ((( &( "need" ) )) # Int  |-> need_pre)
-  **  ((&((out)  # "<anonymous struct>" ->ₛ "data")) # Ptr  |-> data)
-  **  ((&((out)  # "<anonymous struct>" ->ₛ "size")) # Int  |-> out_size)
+  **  ((&((out)  # "anonymous struct 1" ->ₛ "data")) # Ptr  |-> data)
+  **  ((&((out)  # "anonymous struct 1" ->ₛ "size")) # Int  |-> out_size)
   **  (PtrArray.seg data 0 out_size output_ptrs )
   **  (PtrArray.undef_seg data out_size (n + 1 ) )
   **  (select_words_rows_heap_117 output_ptrs output_rows )
@@ -1488,8 +1593,8 @@ forall (need_pre: Z) (s_pre: Z) (str_l: (@list Z)) (addc: Z) (len: Z) (ch: Z) (n
   **  ((( &( "len" ) )) # Int  |-> len)
   **  ((( &( "addc" ) )) # Int  |-> retval)
   **  ((( &( "need" ) )) # Int  |-> need_pre)
-  **  ((&((out)  # "<anonymous struct>" ->ₛ "data")) # Ptr  |-> data)
-  **  ((&((out)  # "<anonymous struct>" ->ₛ "size")) # Int  |-> out_size)
+  **  ((&((out)  # "anonymous struct 1" ->ₛ "data")) # Ptr  |-> data)
+  **  ((&((out)  # "anonymous struct 1" ->ₛ "size")) # Int  |-> out_size)
   **  (PtrArray.seg data 0 out_size output_ptrs )
   **  (PtrArray.undef_seg data out_size (n + 1 ) )
   **  (select_words_rows_heap_117 output_ptrs output_rows )
@@ -1514,8 +1619,8 @@ forall (need_pre: Z) (s_pre: Z) (str_l: (@list Z)) (addc: Z) (len: Z) (ch: Z) (n
   **  ((( &( "len" ) )) # Int  |-> len)
   **  ((( &( "addc" ) )) # Int  |-> retval)
   **  ((( &( "need" ) )) # Int  |-> need_pre)
-  **  ((&((out)  # "<anonymous struct>" ->ₛ "data")) # Ptr  |-> data)
-  **  ((&((out)  # "<anonymous struct>" ->ₛ "size")) # Int  |-> out_size)
+  **  ((&((out)  # "anonymous struct 1" ->ₛ "data")) # Ptr  |-> data)
+  **  ((&((out)  # "anonymous struct 1" ->ₛ "size")) # Int  |-> out_size)
   **  (PtrArray.seg data 0 out_size output_ptrs )
   **  (PtrArray.undef_seg data out_size (n + 1 ) )
   **  (select_words_rows_heap_117 output_ptrs output_rows )
@@ -1540,8 +1645,8 @@ forall (need_pre: Z) (s_pre: Z) (str_l: (@list Z)) (addc: Z) (len: Z) (ch: Z) (n
   **  ((( &( "len" ) )) # Int  |-> len)
   **  ((( &( "addc" ) )) # Int  |-> retval)
   **  ((( &( "need" ) )) # Int  |-> need_pre)
-  **  ((&((out)  # "<anonymous struct>" ->ₛ "data")) # Ptr  |-> data)
-  **  ((&((out)  # "<anonymous struct>" ->ₛ "size")) # Int  |-> out_size)
+  **  ((&((out)  # "anonymous struct 1" ->ₛ "data")) # Ptr  |-> data)
+  **  ((&((out)  # "anonymous struct 1" ->ₛ "size")) # Int  |-> out_size)
   **  (PtrArray.seg data 0 out_size output_ptrs )
   **  (PtrArray.undef_seg data out_size (n + 1 ) )
   **  (select_words_rows_heap_117 output_ptrs output_rows )
@@ -1566,8 +1671,8 @@ forall (need_pre: Z) (s_pre: Z) (str_l: (@list Z)) (addc: Z) (len: Z) (ch: Z) (n
   **  ((( &( "len" ) )) # Int  |-> len)
   **  ((( &( "addc" ) )) # Int  |-> retval)
   **  ((( &( "need" ) )) # Int  |-> need_pre)
-  **  ((&((out)  # "<anonymous struct>" ->ₛ "data")) # Ptr  |-> data)
-  **  ((&((out)  # "<anonymous struct>" ->ₛ "size")) # Int  |-> out_size)
+  **  ((&((out)  # "anonymous struct 1" ->ₛ "data")) # Ptr  |-> data)
+  **  ((&((out)  # "anonymous struct 1" ->ₛ "size")) # Int  |-> out_size)
   **  (PtrArray.seg data 0 out_size output_ptrs )
   **  (PtrArray.undef_seg data out_size (n + 1 ) )
   **  (select_words_rows_heap_117 output_ptrs output_rows )
@@ -1591,8 +1696,8 @@ forall (need_pre: Z) (s_pre: Z) (str_l: (@list Z)) (addc: Z) (len: Z) (ch: Z) (n
   **  ((( &( "len" ) )) # Int  |-> len)
   **  ((( &( "addc" ) )) # Int  |-> retval)
   **  ((( &( "need" ) )) # Int  |-> need_pre)
-  **  ((&((out)  # "<anonymous struct>" ->ₛ "data")) # Ptr  |-> data)
-  **  ((&((out)  # "<anonymous struct>" ->ₛ "size")) # Int  |-> out_size)
+  **  ((&((out)  # "anonymous struct 1" ->ₛ "data")) # Ptr  |-> data)
+  **  ((&((out)  # "anonymous struct 1" ->ₛ "size")) # Int  |-> out_size)
   **  (PtrArray.seg data 0 out_size output_ptrs )
   **  (PtrArray.undef_seg data out_size (n + 1 ) )
   **  (select_words_rows_heap_117 output_ptrs output_rows )
@@ -1616,8 +1721,8 @@ forall (need_pre: Z) (s_pre: Z) (str_l: (@list Z)) (addc: Z) (len: Z) (ch: Z) (n
   **  ((( &( "len" ) )) # Int  |-> len)
   **  ((( &( "addc" ) )) # Int  |-> retval)
   **  ((( &( "need" ) )) # Int  |-> need_pre)
-  **  ((&((out)  # "<anonymous struct>" ->ₛ "data")) # Ptr  |-> data)
-  **  ((&((out)  # "<anonymous struct>" ->ₛ "size")) # Int  |-> out_size)
+  **  ((&((out)  # "anonymous struct 1" ->ₛ "data")) # Ptr  |-> data)
+  **  ((&((out)  # "anonymous struct 1" ->ₛ "size")) # Int  |-> out_size)
   **  (PtrArray.seg data 0 out_size output_ptrs )
   **  (PtrArray.undef_seg data out_size (n + 1 ) )
   **  (select_words_rows_heap_117 output_ptrs output_rows )
@@ -1641,8 +1746,8 @@ forall (need_pre: Z) (s_pre: Z) (str_l: (@list Z)) (addc: Z) (len: Z) (ch: Z) (n
   **  ((( &( "len" ) )) # Int  |-> len)
   **  ((( &( "addc" ) )) # Int  |-> retval)
   **  ((( &( "need" ) )) # Int  |-> need_pre)
-  **  ((&((out)  # "<anonymous struct>" ->ₛ "data")) # Ptr  |-> data)
-  **  ((&((out)  # "<anonymous struct>" ->ₛ "size")) # Int  |-> out_size)
+  **  ((&((out)  # "anonymous struct 1" ->ₛ "data")) # Ptr  |-> data)
+  **  ((&((out)  # "anonymous struct 1" ->ₛ "size")) # Int  |-> out_size)
   **  (PtrArray.seg data 0 out_size output_ptrs )
   **  (PtrArray.undef_seg data out_size (n + 1 ) )
   **  (select_words_rows_heap_117 output_ptrs output_rows )
@@ -1666,8 +1771,8 @@ forall (need_pre: Z) (s_pre: Z) (str_l: (@list Z)) (addc: Z) (len: Z) (ch: Z) (n
   **  ((( &( "len" ) )) # Int  |-> len)
   **  ((( &( "addc" ) )) # Int  |-> retval)
   **  ((( &( "need" ) )) # Int  |-> need_pre)
-  **  ((&((out)  # "<anonymous struct>" ->ₛ "data")) # Ptr  |-> data)
-  **  ((&((out)  # "<anonymous struct>" ->ₛ "size")) # Int  |-> out_size)
+  **  ((&((out)  # "anonymous struct 1" ->ₛ "data")) # Ptr  |-> data)
+  **  ((&((out)  # "anonymous struct 1" ->ₛ "size")) # Int  |-> out_size)
   **  (PtrArray.seg data 0 out_size output_ptrs )
   **  (PtrArray.undef_seg data out_size (n + 1 ) )
   **  (select_words_rows_heap_117 output_ptrs output_rows )
@@ -1692,8 +1797,8 @@ forall (need_pre: Z) (s_pre: Z) (str_l: (@list Z)) (addc: Z) (len: Z) (ch: Z) (n
   **  ((( &( "len" ) )) # Int  |-> len)
   **  ((( &( "addc" ) )) # Int  |-> retval)
   **  ((( &( "need" ) )) # Int  |-> need_pre)
-  **  ((&((out)  # "<anonymous struct>" ->ₛ "data")) # Ptr  |-> data)
-  **  ((&((out)  # "<anonymous struct>" ->ₛ "size")) # Int  |-> out_size)
+  **  ((&((out)  # "anonymous struct 1" ->ₛ "data")) # Ptr  |-> data)
+  **  ((&((out)  # "anonymous struct 1" ->ₛ "size")) # Int  |-> out_size)
   **  (PtrArray.seg data 0 out_size output_ptrs )
   **  (PtrArray.undef_seg data out_size (n + 1 ) )
   **  (select_words_rows_heap_117 output_ptrs output_rows )
@@ -1717,8 +1822,8 @@ forall (need_pre: Z) (s_pre: Z) (str_l: (@list Z)) (output_rows: (@list (@list Z
   **  ((( &( "len" ) )) # Int  |-> len)
   **  ((( &( "addc" ) )) # Int  |-> addc)
   **  ((( &( "need" ) )) # Int  |-> need_pre)
-  **  ((&((out)  # "<anonymous struct>" ->ₛ "data")) # Ptr  |-> data)
-  **  ((&((out)  # "<anonymous struct>" ->ₛ "size")) # Int  |-> out_size)
+  **  ((&((out)  # "anonymous struct 1" ->ₛ "data")) # Ptr  |-> data)
+  **  ((&((out)  # "anonymous struct 1" ->ₛ "size")) # Int  |-> out_size)
   **  (store_string s_pre str_l )
   **  (PtrArray.seg data 0 out_size output_ptrs )
   **  (PtrArray.undef_seg data out_size (n + 1 ) )
@@ -1743,8 +1848,8 @@ forall (need_pre: Z) (s_pre: Z) (str_l: (@list Z)) (output_rows: (@list (@list Z
   **  ((( &( "len" ) )) # Int  |-> len)
   **  ((( &( "addc" ) )) # Int  |-> addc)
   **  ((( &( "need" ) )) # Int  |-> need_pre)
-  **  ((&((out)  # "<anonymous struct>" ->ₛ "data")) # Ptr  |-> data)
-  **  ((&((out)  # "<anonymous struct>" ->ₛ "size")) # Int  |-> out_size)
+  **  ((&((out)  # "anonymous struct 1" ->ₛ "data")) # Ptr  |-> data)
+  **  ((&((out)  # "anonymous struct 1" ->ₛ "size")) # Int  |-> out_size)
   **  (store_string s_pre str_l )
   **  (PtrArray.seg data 0 out_size output_ptrs )
   **  (PtrArray.undef_seg data out_size (n + 1 ) )
@@ -1769,8 +1874,8 @@ forall (need_pre: Z) (s_pre: Z) (str_l: (@list Z)) (output_rows: (@list (@list Z
   **  ((( &( "len" ) )) # Int  |-> len)
   **  ((( &( "addc" ) )) # Int  |-> addc)
   **  ((( &( "need" ) )) # Int  |-> need_pre)
-  **  ((&((out)  # "<anonymous struct>" ->ₛ "data")) # Ptr  |-> data)
-  **  ((&((out)  # "<anonymous struct>" ->ₛ "size")) # Int  |-> out_size)
+  **  ((&((out)  # "anonymous struct 1" ->ₛ "data")) # Ptr  |-> data)
+  **  ((&((out)  # "anonymous struct 1" ->ₛ "size")) # Int  |-> out_size)
   **  (store_string s_pre str_l )
   **  (PtrArray.seg data 0 out_size output_ptrs )
   **  (PtrArray.undef_seg data out_size (n + 1 ) )
@@ -1795,8 +1900,8 @@ forall (need_pre: Z) (s_pre: Z) (str_l: (@list Z)) (output_rows: (@list (@list Z
   **  ((( &( "need" ) )) # Int  |-> need_pre)
   **  ((( &( "len" ) )) # Int  |-> len)
   **  ((( &( "addc" ) )) # Int  |-> addc)
-  **  ((&((out)  # "<anonymous struct>" ->ₛ "data")) # Ptr  |-> data)
-  **  ((&((out)  # "<anonymous struct>" ->ₛ "size")) # Int  |-> out_size)
+  **  ((&((out)  # "anonymous struct 1" ->ₛ "data")) # Ptr  |-> data)
+  **  ((&((out)  # "anonymous struct 1" ->ₛ "size")) # Int  |-> out_size)
   **  (store_string s_pre str_l )
   **  (PtrArray.seg data 0 out_size output_ptrs )
   **  (PtrArray.undef_seg data out_size (n + 1 ) )
@@ -1820,8 +1925,8 @@ forall (need_pre: Z) (s_pre: Z) (str_l: (@list Z)) (addc: Z) (len: Z) (ch: Z) (n
   **  ((( &( "len" ) )) # Int  |-> len)
   **  ((( &( "addc" ) )) # Int  |-> addc)
   **  ((( &( "need" ) )) # Int  |-> need_pre)
-  **  ((&((out)  # "<anonymous struct>" ->ₛ "data")) # Ptr  |-> data)
-  **  ((&((out)  # "<anonymous struct>" ->ₛ "size")) # Int  |-> out_size)
+  **  ((&((out)  # "anonymous struct 1" ->ₛ "data")) # Ptr  |-> data)
+  **  ((&((out)  # "anonymous struct 1" ->ₛ "size")) # Int  |-> out_size)
   **  (store_string s_pre str_l )
   **  (PtrArray.seg data 0 out_size output_ptrs )
   **  (PtrArray.undef_seg data out_size (n + 1 ) )
@@ -1845,8 +1950,8 @@ forall (need_pre: Z) (s_pre: Z) (str_l: (@list Z)) (addc: Z) (len: Z) (ch: Z) (n
   **  ((( &( "len" ) )) # Int  |-> len)
   **  ((( &( "addc" ) )) # Int  |-> addc)
   **  ((( &( "need" ) )) # Int  |-> need_pre)
-  **  ((&((out)  # "<anonymous struct>" ->ₛ "data")) # Ptr  |-> data)
-  **  ((&((out)  # "<anonymous struct>" ->ₛ "size")) # Int  |-> out_size)
+  **  ((&((out)  # "anonymous struct 1" ->ₛ "data")) # Ptr  |-> data)
+  **  ((&((out)  # "anonymous struct 1" ->ₛ "size")) # Int  |-> out_size)
   **  (store_string s_pre str_l )
   **  (PtrArray.seg data 0 out_size output_ptrs )
   **  (PtrArray.undef_seg data out_size (n + 1 ) )
@@ -1870,8 +1975,8 @@ forall (need_pre: Z) (s_pre: Z) (str_l: (@list Z)) (addc: Z) (len: Z) (ch: Z) (n
   **  ((( &( "len" ) )) # Int  |-> (n - start ))
   **  ((( &( "addc" ) )) # Int  |-> addc)
   **  ((( &( "need" ) )) # Int  |-> need_pre)
-  **  ((&((out)  # "<anonymous struct>" ->ₛ "data")) # Ptr  |-> data)
-  **  ((&((out)  # "<anonymous struct>" ->ₛ "size")) # Int  |-> out_size)
+  **  ((&((out)  # "anonymous struct 1" ->ₛ "data")) # Ptr  |-> data)
+  **  ((&((out)  # "anonymous struct 1" ->ₛ "size")) # Int  |-> out_size)
   **  (store_string s_pre str_l )
   **  (PtrArray.seg data 0 out_size output_ptrs )
   **  (PtrArray.undef_seg data out_size (n + 1 ) )
@@ -1895,8 +2000,8 @@ forall (need_pre: Z) (s_pre: Z) (str_l: (@list Z)) (addc: Z) (len: Z) (ch: Z) (n
   **  ((( &( "len" ) )) # Int  |-> (n - start ))
   **  ((( &( "addc" ) )) # Int  |-> addc)
   **  ((( &( "need" ) )) # Int  |-> need_pre)
-  **  ((&((out)  # "<anonymous struct>" ->ₛ "data")) # Ptr  |-> data)
-  **  ((&((out)  # "<anonymous struct>" ->ₛ "size")) # Int  |-> out_size)
+  **  ((&((out)  # "anonymous struct 1" ->ₛ "data")) # Ptr  |-> data)
+  **  ((&((out)  # "anonymous struct 1" ->ₛ "size")) # Int  |-> out_size)
   **  (store_string s_pre str_l )
   **  (PtrArray.seg data 0 out_size output_ptrs )
   **  (PtrArray.undef_seg data out_size (n + 1 ) )
@@ -1923,8 +2028,8 @@ forall (need_pre: Z) (s_pre: Z) (str_l: (@list Z)) (addc: Z) (len: Z) (ch: Z) (n
   **  ((( &( "len" ) )) # Int  |-> (n - start ))
   **  ((( &( "addc" ) )) # Int  |-> addc)
   **  ((( &( "need" ) )) # Int  |-> need_pre)
-  **  ((&((out)  # "<anonymous struct>" ->ₛ "data")) # Ptr  |-> data)
-  **  ((&((out)  # "<anonymous struct>" ->ₛ "size")) # Int  |-> out_size)
+  **  ((&((out)  # "anonymous struct 1" ->ₛ "data")) # Ptr  |-> data)
+  **  ((&((out)  # "anonymous struct 1" ->ₛ "size")) # Int  |-> out_size)
   **  (PtrArray.seg data 0 out_size output_ptrs )
   **  (PtrArray.undef_seg data out_size (n + 1 ) )
   **  (select_words_rows_heap_117 output_ptrs output_rows )
@@ -1948,8 +2053,8 @@ forall (need_pre: Z) (s_pre: Z) (str_l: (@list Z)) (k: Z) (numc: Z) (len: Z) (st
   **  ((( &( "numc" ) )) # Int  |-> numc)
   **  ((( &( "need" ) )) # Int  |-> need_pre)
   **  ((( &( "k" ) )) # Int  |-> k)
-  **  ((&((out)  # "<anonymous struct>" ->ₛ "data")) # Ptr  |-> data)
-  **  ((&((out)  # "<anonymous struct>" ->ₛ "size")) # Int  |-> out_size)
+  **  ((&((out)  # "anonymous struct 1" ->ₛ "data")) # Ptr  |-> data)
+  **  ((&((out)  # "anonymous struct 1" ->ₛ "size")) # Int  |-> out_size)
   **  (store_string s_pre str_l )
   **  (PtrArray.seg data 0 out_size output_ptrs )
   **  (PtrArray.undef_seg data out_size (n + 1 ) )
@@ -1979,8 +2084,8 @@ forall (need_pre: Z) (s_pre: Z) (str_l: (@list Z)) (k: Z) (numc: Z) (len: Z) (st
   **  ((( &( "numc" ) )) # Int  |-> numc)
   **  ((( &( "need" ) )) # Int  |-> need_pre)
   **  ((( &( "k" ) )) # Int  |-> k)
-  **  ((&((out)  # "<anonymous struct>" ->ₛ "data")) # Ptr  |-> data)
-  **  ((&((out)  # "<anonymous struct>" ->ₛ "size")) # Int  |-> out_size)
+  **  ((&((out)  # "anonymous struct 1" ->ₛ "data")) # Ptr  |-> data)
+  **  ((&((out)  # "anonymous struct 1" ->ₛ "size")) # Int  |-> out_size)
   **  (PtrArray.seg data 0 out_size output_ptrs )
   **  (PtrArray.undef_seg data out_size (n + 1 ) )
   **  (select_words_rows_heap_117 output_ptrs output_rows )
@@ -2003,8 +2108,8 @@ forall (need_pre: Z) (s_pre: Z) (str_l: (@list Z)) (k: Z) (numc: Z) (len: Z) (st
   **  ((( &( "len" ) )) # Int  |-> len)
   **  ((( &( "numc" ) )) # Int  |-> numc)
   **  ((( &( "need" ) )) # Int  |-> need_pre)
-  **  ((&((out)  # "<anonymous struct>" ->ₛ "data")) # Ptr  |-> data)
-  **  ((&((out)  # "<anonymous struct>" ->ₛ "size")) # Int  |-> out_size)
+  **  ((&((out)  # "anonymous struct 1" ->ₛ "data")) # Ptr  |-> data)
+  **  ((&((out)  # "anonymous struct 1" ->ₛ "size")) # Int  |-> out_size)
   **  (store_string s_pre str_l )
   **  (PtrArray.seg data 0 out_size output_ptrs )
   **  (PtrArray.undef_seg data out_size (n + 1 ) )
@@ -2034,8 +2139,8 @@ forall (need_pre: Z) (s_pre: Z) (str_l: (@list Z)) (k: Z) (numc: Z) (len: Z) (st
   **  ((( &( "len" ) )) # Int  |-> len)
   **  ((( &( "numc" ) )) # Int  |-> numc)
   **  ((( &( "need" ) )) # Int  |-> need_pre)
-  **  ((&((out)  # "<anonymous struct>" ->ₛ "data")) # Ptr  |-> data)
-  **  ((&((out)  # "<anonymous struct>" ->ₛ "size")) # Int  |-> out_size)
+  **  ((&((out)  # "anonymous struct 1" ->ₛ "data")) # Ptr  |-> data)
+  **  ((&((out)  # "anonymous struct 1" ->ₛ "size")) # Int  |-> out_size)
   **  (select_words_rows_heap_117 output_ptrs output_rows )
 |--
   “ ((out_size + 1 ) <= INT_MAX) ” 
@@ -2060,8 +2165,8 @@ forall (need_pre: Z) (s_pre: Z) (str_l: (@list Z)) (k: Z) (numc: Z) (len: Z) (st
   **  ((( &( "len" ) )) # Int  |-> len)
   **  ((( &( "numc" ) )) # Int  |-> numc)
   **  ((( &( "need" ) )) # Int  |-> need_pre)
-  **  ((&((out)  # "<anonymous struct>" ->ₛ "data")) # Ptr  |-> data)
-  **  ((&((out)  # "<anonymous struct>" ->ₛ "size")) # Int  |-> (out_size + 1 ))
+  **  ((&((out)  # "anonymous struct 1" ->ₛ "data")) # Ptr  |-> data)
+  **  ((&((out)  # "anonymous struct 1" ->ₛ "size")) # Int  |-> (out_size + 1 ))
   **  (select_words_rows_heap_117 output_ptrs output_rows )
 |--
   “ (1 <> (INT_MIN)) ”
@@ -2085,8 +2190,8 @@ forall (need_pre: Z) (s_pre: Z) (str_l: (@list Z)) (k: Z) (numc: Z) (len: Z) (st
   **  ((( &( "len" ) )) # Int  |-> len)
   **  ((( &( "numc" ) )) # Int  |-> numc)
   **  ((( &( "need" ) )) # Int  |-> need_pre)
-  **  ((&((out)  # "<anonymous struct>" ->ₛ "data")) # Ptr  |-> data)
-  **  ((&((out)  # "<anonymous struct>" ->ₛ "size")) # Int  |-> (out_size + 1 ))
+  **  ((&((out)  # "anonymous struct 1" ->ₛ "data")) # Ptr  |-> data)
+  **  ((&((out)  # "anonymous struct 1" ->ₛ "size")) # Int  |-> (out_size + 1 ))
   **  (select_words_rows_heap_117 output_ptrs output_rows )
 |--
   “ (1 <= INT_MAX) ” 
@@ -2111,8 +2216,8 @@ forall (need_pre: Z) (s_pre: Z) (str_l: (@list Z)) (k: Z) (numc: Z) (len: Z) (st
   **  ((( &( "len" ) )) # Int  |-> len)
   **  ((( &( "numc" ) )) # Int  |-> numc)
   **  ((( &( "need" ) )) # Int  |-> need_pre)
-  **  ((&((out)  # "<anonymous struct>" ->ₛ "data")) # Ptr  |-> data)
-  **  ((&((out)  # "<anonymous struct>" ->ₛ "size")) # Int  |-> (out_size + 1 ))
+  **  ((&((out)  # "anonymous struct 1" ->ₛ "data")) # Ptr  |-> data)
+  **  ((&((out)  # "anonymous struct 1" ->ₛ "size")) # Int  |-> (out_size + 1 ))
   **  (select_words_rows_heap_117 output_ptrs output_rows )
 |--
   “ (0 <= INT_MAX) ” 
@@ -2133,8 +2238,8 @@ forall (need_pre: Z) (s_pre: Z) (str_l: (@list Z)) (addc: Z) (len: Z) (ch: Z) (n
   **  ((( &( "len" ) )) # Int  |-> len)
   **  ((( &( "addc" ) )) # Int  |-> addc)
   **  ((( &( "need" ) )) # Int  |-> need_pre)
-  **  ((&((out)  # "<anonymous struct>" ->ₛ "data")) # Ptr  |-> data)
-  **  ((&((out)  # "<anonymous struct>" ->ₛ "size")) # Int  |-> out_size)
+  **  ((&((out)  # "anonymous struct 1" ->ₛ "data")) # Ptr  |-> data)
+  **  ((&((out)  # "anonymous struct 1" ->ₛ "size")) # Int  |-> out_size)
   **  (store_string s_pre str_l )
   **  (PtrArray.seg data 0 out_size output_ptrs )
   **  (PtrArray.undef_seg data out_size (n + 1 ) )
@@ -2157,8 +2262,8 @@ forall (need_pre: Z) (s_pre: Z) (str_l: (@list Z)) (addc: Z) (len: Z) (ch: Z) (n
   **  ((( &( "len" ) )) # Int  |-> len)
   **  ((( &( "addc" ) )) # Int  |-> addc)
   **  ((( &( "need" ) )) # Int  |-> need_pre)
-  **  ((&((out)  # "<anonymous struct>" ->ₛ "data")) # Ptr  |-> data)
-  **  ((&((out)  # "<anonymous struct>" ->ₛ "size")) # Int  |-> out_size)
+  **  ((&((out)  # "anonymous struct 1" ->ₛ "data")) # Ptr  |-> data)
+  **  ((&((out)  # "anonymous struct 1" ->ₛ "size")) # Int  |-> out_size)
   **  (store_string s_pre str_l )
   **  (PtrArray.seg data 0 out_size output_ptrs )
   **  (PtrArray.undef_seg data out_size (n + 1 ) )
@@ -2182,8 +2287,8 @@ forall (need_pre: Z) (s_pre: Z) (str_l: (@list Z)) (addc: Z) (len: Z) (ch: Z) (n
   **  ((( &( "len" ) )) # Int  |-> len)
   **  ((( &( "addc" ) )) # Int  |-> addc)
   **  ((( &( "need" ) )) # Int  |-> need_pre)
-  **  ((&((out)  # "<anonymous struct>" ->ₛ "data")) # Ptr  |-> data)
-  **  ((&((out)  # "<anonymous struct>" ->ₛ "size")) # Int  |-> out_size)
+  **  ((&((out)  # "anonymous struct 1" ->ₛ "data")) # Ptr  |-> data)
+  **  ((&((out)  # "anonymous struct 1" ->ₛ "size")) # Int  |-> out_size)
   **  (store_string s_pre str_l )
   **  (PtrArray.seg data 0 out_size output_ptrs )
   **  (PtrArray.undef_seg data out_size (n + 1 ) )
@@ -2197,8 +2302,8 @@ Definition select_words_entail_wit_1 :=
 (
 forall (need_pre: Z) (s_pre: Z) (str_l: (@list Z)) (retval: Z) (retval_2: Z) (retval_3: Z) (PreH1 : (retval_3 <> 0)) (PreH2 : (retval_2 <> 0)) (PreH3 : (retval = (string_length (str_l)))) (PreH4 : (0 <= ((string_length (str_l)) + 1 ))) (PreH5 : (0 <= need_pre)) (PreH6 : (need_pre < INT_MAX)) (PreH7 : (valid_string str_l )) (PreH8 : (all_ascii str_l )) (PreH9 : (valid_select_words_input_117 str_l )) (PreH10 : (((string_length (str_l)) + 2 ) < INT_MAX)) (PreH11 : (problem_117_pre_z str_l )) ,
   (PtrArray.undef_full retval_3 (retval + 1 ) )
-  **  ((&((retval_2)  # "<anonymous struct>" ->ₛ "data")) # Ptr  |-> retval_3)
-  **  ((&((retval_2)  # "<anonymous struct>" ->ₛ "size")) # Int  |-> 0)
+  **  ((&((retval_2)  # "anonymous struct 1" ->ₛ "data")) # Ptr  |-> retval_3)
+  **  ((&((retval_2)  # "anonymous struct 1" ->ₛ "size")) # Int  |-> 0)
   **  (CharArray.full s_pre ((string_length (str_l)) + 1 ) (c_string (str_l)) )
 |--
   EX (output_ptrs: (@list Z))  (output_rows: (@list (@list Z))) ,
@@ -2229,8 +2334,8 @@ forall (need_pre: Z) (s_pre: Z) (str_l: (@list Z)) (retval: Z) (retval_2: Z) (re
   &&  “ (((string_length (str_l)) + 2 ) < INT_MAX) ” 
   &&  “ (problem_117_pre_z str_l ) ” 
   &&  “ (select_scan_state_117 str_l 0 (-1) 0 need_pre output_rows ) ”
-  &&  ((&((retval_2)  # "<anonymous struct>" ->ₛ "data")) # Ptr  |-> retval_3)
-  **  ((&((retval_2)  # "<anonymous struct>" ->ₛ "size")) # Int  |-> 0)
+  &&  ((&((retval_2)  # "anonymous struct 1" ->ₛ "data")) # Ptr  |-> retval_3)
+  **  ((&((retval_2)  # "anonymous struct 1" ->ₛ "size")) # Int  |-> 0)
   **  (store_string s_pre str_l )
   **  (PtrArray.seg retval_3 0 0 output_ptrs )
   **  (PtrArray.undef_seg retval_3 0 (retval + 1 ) )
@@ -2276,8 +2381,8 @@ Definition select_words_entail_wit_2 :=
 forall (need_pre: Z) (s_pre: Z) (str_l: (@list Z)) (addc: Z) (len: Z) (ch: Z) (numc: Z) (start: Z) (output_ptrs_2: (@list Z)) (output_rows_2: (@list (@list Z))) (out_size: Z) (data: Z) (out: Z) (n: Z) (i: Z) (retval: Z) (PreH1 : (retval <> 0)) (PreH2 : (0 <= ((string_length (str_l)) + 1 ))) (PreH3 : (numc = need_pre)) (PreH4 : (start >= 0)) (PreH5 : ((Znth i (c_string (str_l)) 0) = 32)) (PreH6 : (i < n)) (PreH7 : (0 <= i)) (PreH8 : (i <= n)) (PreH9 : (n = (string_length (str_l)))) (PreH10 : (out <> 0)) (PreH11 : (data <> 0)) (PreH12 : (0 <= out_size)) (PreH13 : (out_size <= i)) (PreH14 : (out_size = (Zlength (output_rows_2)))) (PreH15 : ((Zlength (output_ptrs_2)) = out_size)) (PreH16 : ((-1) <= start)) (PreH17 : (start < i)) (PreH18 : (0 <= numc)) (PreH19 : (numc <= i)) (PreH20 : (0 <= ch)) (PreH21 : (ch <= 127)) (PreH22 : (0 <= len)) (PreH23 : (len < INT_MAX)) (PreH24 : (0 <= addc)) (PreH25 : (addc <= 1)) (PreH26 : (0 <= need_pre)) (PreH27 : (need_pre < INT_MAX)) (PreH28 : (valid_string str_l )) (PreH29 : (all_ascii str_l )) (PreH30 : (valid_select_words_input_117 str_l )) (PreH31 : (((string_length (str_l)) + 2 ) < INT_MAX)) (PreH32 : (problem_117_pre_z str_l )) (PreH33 : (select_scan_state_117 str_l i start numc need_pre output_rows_2 )) ,
   (CharArray.undef_full retval ((i - start ) + 1 ) )
   **  (CharArray.full s_pre ((string_length (str_l)) + 1 ) (c_string (str_l)) )
-  **  ((&((out)  # "<anonymous struct>" ->ₛ "data")) # Ptr  |-> data)
-  **  ((&((out)  # "<anonymous struct>" ->ₛ "size")) # Int  |-> out_size)
+  **  ((&((out)  # "anonymous struct 1" ->ₛ "data")) # Ptr  |-> data)
+  **  ((&((out)  # "anonymous struct 1" ->ₛ "size")) # Int  |-> out_size)
   **  (PtrArray.seg data 0 out_size output_ptrs_2 )
   **  (PtrArray.undef_seg data out_size (n + 1 ) )
   **  (select_words_rows_heap_117 output_ptrs_2 output_rows_2 )
@@ -2316,8 +2421,8 @@ forall (need_pre: Z) (s_pre: Z) (str_l: (@list Z)) (addc: Z) (len: Z) (ch: Z) (n
   &&  “ (select_scan_state_117 str_l i start numc need_pre output_rows ) ” 
   &&  “ ((select_current_117 (str_l) (i) (need_pre)) = (word_payload_117 (str_l) (start) (i))) ” 
   &&  “ ((Zlength ((word_payload_117 (str_l) (start) (i)))) = (i - start )) ”
-  &&  ((&((out)  # "<anonymous struct>" ->ₛ "data")) # Ptr  |-> data)
-  **  ((&((out)  # "<anonymous struct>" ->ₛ "size")) # Int  |-> out_size)
+  &&  ((&((out)  # "anonymous struct 1" ->ₛ "data")) # Ptr  |-> data)
+  **  ((&((out)  # "anonymous struct 1" ->ₛ "size")) # Int  |-> out_size)
   **  (store_string s_pre str_l )
   **  (PtrArray.seg data 0 out_size output_ptrs )
   **  (PtrArray.undef_seg data out_size (n + 1 ) )
@@ -2327,46 +2432,40 @@ forall (need_pre: Z) (s_pre: Z) (str_l: (@list Z)) (addc: Z) (len: Z) (ch: Z) (n
 ) \/
 (
 forall (need_pre: Z) (str_l: (@list Z)) (addc: Z) (len: Z) (ch: Z) (numc: Z) (start: Z) (output_ptrs_2: (@list Z)) (output_rows_2: (@list (@list Z))) (out_size: Z) (data: Z) (out: Z) (n: Z) (i: Z) (retval: Z) (PreH1 : (retval <> 0)) (PreH2 : (0 <= ((string_length (str_l)) + 1 ))) (PreH3 : (numc = need_pre)) (PreH4 : (start >= 0)) (PreH5 : ((Znth i (c_string (str_l)) 0) = 32)) (PreH6 : (i < n)) (PreH7 : (0 <= i)) (PreH8 : (i <= n)) (PreH9 : (n = (string_length (str_l)))) (PreH10 : (out <> 0)) (PreH11 : (data <> 0)) (PreH12 : (0 <= out_size)) (PreH13 : (out_size <= i)) (PreH14 : (out_size = (Zlength (output_rows_2)))) (PreH15 : ((Zlength (output_ptrs_2)) = out_size)) (PreH16 : ((-1) <= start)) (PreH17 : (start < i)) (PreH18 : (0 <= numc)) (PreH19 : (numc <= i)) (PreH20 : (0 <= ch)) (PreH21 : (ch <= 127)) (PreH22 : (0 <= len)) (PreH23 : (len < INT_MAX)) (PreH24 : (0 <= addc)) (PreH25 : (addc <= 1)) (PreH26 : (0 <= need_pre)) (PreH27 : (need_pre < INT_MAX)) (PreH28 : (valid_string str_l )) (PreH29 : (all_ascii str_l )) (PreH30 : (valid_select_words_input_117 str_l )) (PreH31 : (((string_length (str_l)) + 2 ) < INT_MAX)) (PreH32 : (problem_117_pre_z str_l )) (PreH33 : (select_scan_state_117 str_l i start numc need_pre output_rows_2 )) ,
-  (CharArray.undef_full retval ((i - start ) + 1 ) )
-  **  (select_words_rows_heap_117 output_ptrs_2 output_rows_2 )
+  TT && emp 
 |--
-  EX (output_rows: (@list (@list Z))) ,
-  “ ((word_payload_117 (str_l) (start) ((start + 0 ))) = (@nil Z)) ” 
-  &&  “ (0 <= i) ” 
-  &&  “ (i < n) ” 
-  &&  “ (n = (string_length (str_l))) ” 
-  &&  “ (out <> 0) ” 
-  &&  “ (data <> 0) ” 
-  &&  “ (retval <> 0) ” 
-  &&  “ (0 <= out_size) ” 
-  &&  “ (out_size <= i) ” 
-  &&  “ (out_size = (Zlength (output_rows))) ” 
-  &&  “ ((Zlength (output_ptrs_2)) = out_size) ” 
-  &&  “ (0 <= start) ” 
-  &&  “ (start < i) ” 
-  &&  “ ((Znth i (c_string (str_l)) 0) = (Znth (i) ((c_string (str_l))) (0))) ” 
-  &&  “ ((is_space_z_117 ((Znth i (c_string (str_l)) 0))) = true) ” 
-  &&  “ (numc = need_pre) ” 
-  &&  “ (numc = (count_consonants_z_117 ((word_payload_117 (str_l) (start) (i))))) ” 
-  &&  “ (0 <= (Znth i (c_string (str_l)) 0)) ” 
-  &&  “ ((Znth i (c_string (str_l)) 0) <= 127) ” 
-  &&  “ (0 <= 0) ” 
-  &&  “ (0 <= (i - start )) ” 
-  &&  “ (0 <= addc) ” 
-  &&  “ (addc <= 1) ” 
-  &&  “ (0 <= need_pre) ” 
-  &&  “ (need_pre < INT_MAX) ” 
-  &&  “ (valid_string str_l ) ” 
-  &&  “ (all_ascii str_l ) ” 
-  &&  “ (valid_select_words_input_117 str_l ) ” 
-  &&  “ (((string_length (str_l)) + 2 ) < INT_MAX) ” 
-  &&  “ (problem_117_pre_z str_l ) ” 
-  &&  “ (select_scan_state_117 str_l i start numc need_pre output_rows ) ” 
+  “ ((Zlength ((word_payload_117 (str_l) (start) (i)))) = (i - start )) ” 
   &&  “ ((select_current_117 (str_l) (i) (need_pre)) = (word_payload_117 (str_l) (start) (i))) ” 
-  &&  “ ((Zlength ((word_payload_117 (str_l) (start) (i)))) = (i - start )) ”
-  &&  (CharArray.undef_full retval ((i - start ) + 1 ) )
-  **  (select_words_rows_heap_117 output_ptrs_2 output_rows )
+  &&  “ (need_pre = (count_consonants_z_117 ((word_payload_117 (str_l) (start) (i))))) ” 
+  &&  “ ((is_space_z_117 (32)) = true) ” 
+  &&  “ ((word_payload_117 (str_l) (start) ((start + 0 ))) = (@nil Z)) ”
+  &&  emp
 ).
+
+Definition select_words_entail_wit_2_split_goal_1 := 
+forall (need_pre: Z) (str_l: (@list Z)) (addc: Z) (len: Z) (ch: Z) (numc: Z) (start: Z) (output_ptrs_2: (@list Z)) (output_rows_2: (@list (@list Z))) (out_size: Z) (data: Z) (out: Z) (n: Z) (i: Z) (retval: Z) (PreH1 : (retval <> 0)) (PreH2 : (0 <= ((string_length (str_l)) + 1 ))) (PreH3 : (numc = need_pre)) (PreH4 : (start >= 0)) (PreH5 : ((Znth i (c_string (str_l)) 0) = 32)) (PreH6 : (i < n)) (PreH7 : (0 <= i)) (PreH8 : (i <= n)) (PreH9 : (n = (string_length (str_l)))) (PreH10 : (out <> 0)) (PreH11 : (data <> 0)) (PreH12 : (0 <= out_size)) (PreH13 : (out_size <= i)) (PreH14 : (out_size = (Zlength (output_rows_2)))) (PreH15 : ((Zlength (output_ptrs_2)) = out_size)) (PreH16 : ((-1) <= start)) (PreH17 : (start < i)) (PreH18 : (0 <= numc)) (PreH19 : (numc <= i)) (PreH20 : (0 <= ch)) (PreH21 : (ch <= 127)) (PreH22 : (0 <= len)) (PreH23 : (len < INT_MAX)) (PreH24 : (0 <= addc)) (PreH25 : (addc <= 1)) (PreH26 : (0 <= need_pre)) (PreH27 : (need_pre < INT_MAX)) (PreH28 : (valid_string str_l )) (PreH29 : (all_ascii str_l )) (PreH30 : (valid_select_words_input_117 str_l )) (PreH31 : (((string_length (str_l)) + 2 ) < INT_MAX)) (PreH32 : (problem_117_pre_z str_l )) (PreH33 : (select_scan_state_117 str_l i start numc need_pre output_rows_2 )) ,
+  ((Zlength ((word_payload_117 (str_l) (start) (i)))) = (i - start ))
+.
+
+Definition select_words_entail_wit_2_split_goal_2 := 
+forall (need_pre: Z) (str_l: (@list Z)) (addc: Z) (len: Z) (ch: Z) (numc: Z) (start: Z) (output_ptrs_2: (@list Z)) (output_rows_2: (@list (@list Z))) (out_size: Z) (data: Z) (out: Z) (n: Z) (i: Z) (retval: Z) (PreH1 : (retval <> 0)) (PreH2 : (0 <= ((string_length (str_l)) + 1 ))) (PreH3 : (numc = need_pre)) (PreH4 : (start >= 0)) (PreH5 : ((Znth i (c_string (str_l)) 0) = 32)) (PreH6 : (i < n)) (PreH7 : (0 <= i)) (PreH8 : (i <= n)) (PreH9 : (n = (string_length (str_l)))) (PreH10 : (out <> 0)) (PreH11 : (data <> 0)) (PreH12 : (0 <= out_size)) (PreH13 : (out_size <= i)) (PreH14 : (out_size = (Zlength (output_rows_2)))) (PreH15 : ((Zlength (output_ptrs_2)) = out_size)) (PreH16 : ((-1) <= start)) (PreH17 : (start < i)) (PreH18 : (0 <= numc)) (PreH19 : (numc <= i)) (PreH20 : (0 <= ch)) (PreH21 : (ch <= 127)) (PreH22 : (0 <= len)) (PreH23 : (len < INT_MAX)) (PreH24 : (0 <= addc)) (PreH25 : (addc <= 1)) (PreH26 : (0 <= need_pre)) (PreH27 : (need_pre < INT_MAX)) (PreH28 : (valid_string str_l )) (PreH29 : (all_ascii str_l )) (PreH30 : (valid_select_words_input_117 str_l )) (PreH31 : (((string_length (str_l)) + 2 ) < INT_MAX)) (PreH32 : (problem_117_pre_z str_l )) (PreH33 : (select_scan_state_117 str_l i start numc need_pre output_rows_2 )) ,
+  ((select_current_117 (str_l) (i) (need_pre)) = (word_payload_117 (str_l) (start) (i)))
+.
+
+Definition select_words_entail_wit_2_split_goal_3 := 
+forall (need_pre: Z) (str_l: (@list Z)) (addc: Z) (len: Z) (ch: Z) (numc: Z) (start: Z) (output_ptrs_2: (@list Z)) (output_rows_2: (@list (@list Z))) (out_size: Z) (data: Z) (out: Z) (n: Z) (i: Z) (retval: Z) (PreH1 : (retval <> 0)) (PreH2 : (0 <= ((string_length (str_l)) + 1 ))) (PreH3 : (numc = need_pre)) (PreH4 : (start >= 0)) (PreH5 : ((Znth i (c_string (str_l)) 0) = 32)) (PreH6 : (i < n)) (PreH7 : (0 <= i)) (PreH8 : (i <= n)) (PreH9 : (n = (string_length (str_l)))) (PreH10 : (out <> 0)) (PreH11 : (data <> 0)) (PreH12 : (0 <= out_size)) (PreH13 : (out_size <= i)) (PreH14 : (out_size = (Zlength (output_rows_2)))) (PreH15 : ((Zlength (output_ptrs_2)) = out_size)) (PreH16 : ((-1) <= start)) (PreH17 : (start < i)) (PreH18 : (0 <= numc)) (PreH19 : (numc <= i)) (PreH20 : (0 <= ch)) (PreH21 : (ch <= 127)) (PreH22 : (0 <= len)) (PreH23 : (len < INT_MAX)) (PreH24 : (0 <= addc)) (PreH25 : (addc <= 1)) (PreH26 : (0 <= need_pre)) (PreH27 : (need_pre < INT_MAX)) (PreH28 : (valid_string str_l )) (PreH29 : (all_ascii str_l )) (PreH30 : (valid_select_words_input_117 str_l )) (PreH31 : (((string_length (str_l)) + 2 ) < INT_MAX)) (PreH32 : (problem_117_pre_z str_l )) (PreH33 : (select_scan_state_117 str_l i start numc need_pre output_rows_2 )) ,
+  (need_pre = (count_consonants_z_117 ((word_payload_117 (str_l) (start) (i)))))
+.
+
+Definition select_words_entail_wit_2_split_goal_4 := 
+forall (need_pre: Z) (str_l: (@list Z)) (addc: Z) (len: Z) (ch: Z) (numc: Z) (start: Z) (output_ptrs_2: (@list Z)) (output_rows_2: (@list (@list Z))) (out_size: Z) (data: Z) (out: Z) (n: Z) (i: Z) (retval: Z) (PreH1 : (retval <> 0)) (PreH2 : (0 <= ((string_length (str_l)) + 1 ))) (PreH3 : (numc = need_pre)) (PreH4 : (start >= 0)) (PreH5 : ((Znth i (c_string (str_l)) 0) = 32)) (PreH6 : (i < n)) (PreH7 : (0 <= i)) (PreH8 : (i <= n)) (PreH9 : (n = (string_length (str_l)))) (PreH10 : (out <> 0)) (PreH11 : (data <> 0)) (PreH12 : (0 <= out_size)) (PreH13 : (out_size <= i)) (PreH14 : (out_size = (Zlength (output_rows_2)))) (PreH15 : ((Zlength (output_ptrs_2)) = out_size)) (PreH16 : ((-1) <= start)) (PreH17 : (start < i)) (PreH18 : (0 <= numc)) (PreH19 : (numc <= i)) (PreH20 : (0 <= ch)) (PreH21 : (ch <= 127)) (PreH22 : (0 <= len)) (PreH23 : (len < INT_MAX)) (PreH24 : (0 <= addc)) (PreH25 : (addc <= 1)) (PreH26 : (0 <= need_pre)) (PreH27 : (need_pre < INT_MAX)) (PreH28 : (valid_string str_l )) (PreH29 : (all_ascii str_l )) (PreH30 : (valid_select_words_input_117 str_l )) (PreH31 : (((string_length (str_l)) + 2 ) < INT_MAX)) (PreH32 : (problem_117_pre_z str_l )) (PreH33 : (select_scan_state_117 str_l i start numc need_pre output_rows_2 )) ,
+  ((is_space_z_117 (32)) = true)
+.
+
+Definition select_words_entail_wit_2_split_goal_5 := 
+forall (need_pre: Z) (str_l: (@list Z)) (addc: Z) (len: Z) (ch: Z) (numc: Z) (start: Z) (output_ptrs_2: (@list Z)) (output_rows_2: (@list (@list Z))) (out_size: Z) (data: Z) (out: Z) (n: Z) (i: Z) (retval: Z) (PreH1 : (retval <> 0)) (PreH2 : (0 <= ((string_length (str_l)) + 1 ))) (PreH3 : (numc = need_pre)) (PreH4 : (start >= 0)) (PreH5 : ((Znth i (c_string (str_l)) 0) = 32)) (PreH6 : (i < n)) (PreH7 : (0 <= i)) (PreH8 : (i <= n)) (PreH9 : (n = (string_length (str_l)))) (PreH10 : (out <> 0)) (PreH11 : (data <> 0)) (PreH12 : (0 <= out_size)) (PreH13 : (out_size <= i)) (PreH14 : (out_size = (Zlength (output_rows_2)))) (PreH15 : ((Zlength (output_ptrs_2)) = out_size)) (PreH16 : ((-1) <= start)) (PreH17 : (start < i)) (PreH18 : (0 <= numc)) (PreH19 : (numc <= i)) (PreH20 : (0 <= ch)) (PreH21 : (ch <= 127)) (PreH22 : (0 <= len)) (PreH23 : (len < INT_MAX)) (PreH24 : (0 <= addc)) (PreH25 : (addc <= 1)) (PreH26 : (0 <= need_pre)) (PreH27 : (need_pre < INT_MAX)) (PreH28 : (valid_string str_l )) (PreH29 : (all_ascii str_l )) (PreH30 : (valid_select_words_input_117 str_l )) (PreH31 : (((string_length (str_l)) + 2 ) < INT_MAX)) (PreH32 : (problem_117_pre_z str_l )) (PreH33 : (select_scan_state_117 str_l i start numc need_pre output_rows_2 )) ,
+  ((word_payload_117 (str_l) (start) ((start + 0 ))) = (@nil Z))
+.
 
 Definition select_words_entail_wit_3 := 
 (
@@ -2374,8 +2473,8 @@ forall (need_pre: Z) (s_pre: Z) (str_l: (@list Z)) (addc: Z) (k: Z) (numc: Z) (c
   (CharArray.full w (k + 1 ) (app ((word_payload_117 (str_l) (start) ((start + k )))) ((cons ((Znth (start + k ) (c_string (str_l)) 0)) ((@nil Z))))) )
   **  (CharArray.undef_seg w (k + 1 ) (len + 1 ) )
   **  (CharArray.full s_pre ((string_length (str_l)) + 1 ) (c_string (str_l)) )
-  **  ((&((out)  # "<anonymous struct>" ->ₛ "data")) # Ptr  |-> data)
-  **  ((&((out)  # "<anonymous struct>" ->ₛ "size")) # Int  |-> out_size)
+  **  ((&((out)  # "anonymous struct 1" ->ₛ "data")) # Ptr  |-> data)
+  **  ((&((out)  # "anonymous struct 1" ->ₛ "size")) # Int  |-> out_size)
   **  (PtrArray.seg data 0 out_size output_ptrs_2 )
   **  (PtrArray.undef_seg data out_size (n + 1 ) )
   **  (select_words_rows_heap_117 output_ptrs_2 output_rows_2 )
@@ -2414,8 +2513,8 @@ forall (need_pre: Z) (s_pre: Z) (str_l: (@list Z)) (addc: Z) (k: Z) (numc: Z) (c
   &&  “ (select_scan_state_117 str_l i start numc need_pre output_rows ) ” 
   &&  “ ((select_current_117 (str_l) (i) (need_pre)) = (word_payload_117 (str_l) (start) (i))) ” 
   &&  “ ((Zlength ((word_payload_117 (str_l) (start) (i)))) = len) ”
-  &&  ((&((out)  # "<anonymous struct>" ->ₛ "data")) # Ptr  |-> data)
-  **  ((&((out)  # "<anonymous struct>" ->ₛ "size")) # Int  |-> out_size)
+  &&  ((&((out)  # "anonymous struct 1" ->ₛ "data")) # Ptr  |-> data)
+  **  ((&((out)  # "anonymous struct 1" ->ₛ "size")) # Int  |-> out_size)
   **  (store_string s_pre str_l )
   **  (PtrArray.seg data 0 out_size output_ptrs )
   **  (PtrArray.undef_seg data out_size (n + 1 ) )
@@ -2425,54 +2524,25 @@ forall (need_pre: Z) (s_pre: Z) (str_l: (@list Z)) (addc: Z) (k: Z) (numc: Z) (c
 ) \/
 (
 forall (need_pre: Z) (str_l: (@list Z)) (addc: Z) (k: Z) (numc: Z) (ch: Z) (len: Z) (start: Z) (output_ptrs_2: (@list Z)) (output_rows_2: (@list (@list Z))) (out_size: Z) (w: Z) (data: Z) (out: Z) (n: Z) (i: Z) (PreH1 : (0 <= ((string_length (str_l)) + 1 ))) (PreH2 : (k < len)) (PreH3 : (0 <= i)) (PreH4 : (i < n)) (PreH5 : (n = (string_length (str_l)))) (PreH6 : (out <> 0)) (PreH7 : (data <> 0)) (PreH8 : (w <> 0)) (PreH9 : (0 <= out_size)) (PreH10 : (out_size <= i)) (PreH11 : (out_size = (Zlength (output_rows_2)))) (PreH12 : ((Zlength (output_ptrs_2)) = out_size)) (PreH13 : (0 <= start)) (PreH14 : (start < i)) (PreH15 : (len = (i - start ))) (PreH16 : (ch = (Znth (i) ((c_string (str_l))) (0)))) (PreH17 : ((is_space_z_117 (ch)) = true)) (PreH18 : (numc = need_pre)) (PreH19 : (numc = (count_consonants_z_117 ((word_payload_117 (str_l) (start) (i)))))) (PreH20 : (0 <= ch)) (PreH21 : (ch <= 127)) (PreH22 : (0 <= k)) (PreH23 : (k <= len)) (PreH24 : (0 <= addc)) (PreH25 : (addc <= 1)) (PreH26 : (0 <= need_pre)) (PreH27 : (need_pre < INT_MAX)) (PreH28 : (valid_string str_l )) (PreH29 : (all_ascii str_l )) (PreH30 : (valid_select_words_input_117 str_l )) (PreH31 : (((string_length (str_l)) + 2 ) < INT_MAX)) (PreH32 : (problem_117_pre_z str_l )) (PreH33 : (select_scan_state_117 str_l i start numc need_pre output_rows_2 )) (PreH34 : ((select_current_117 (str_l) (i) (need_pre)) = (word_payload_117 (str_l) (start) (i)))) (PreH35 : ((Zlength ((word_payload_117 (str_l) (start) (i)))) = len)) ,
-  (select_words_rows_heap_117 output_ptrs_2 output_rows_2 )
+  TT && emp 
 |--
-  EX (output_rows: (@list (@list Z))) ,
-  “ ((app ((word_payload_117 (str_l) (start) ((start + k )))) ((cons ((Znth (start + k ) (c_string (str_l)) 0)) ((@nil Z))))) = (word_payload_117 (str_l) (start) ((start + (k + 1 ) )))) ” 
-  &&  “ (0 <= i) ” 
-  &&  “ (i < n) ” 
-  &&  “ (n = (string_length (str_l))) ” 
-  &&  “ (out <> 0) ” 
-  &&  “ (data <> 0) ” 
-  &&  “ (w <> 0) ” 
-  &&  “ (0 <= out_size) ” 
-  &&  “ (out_size <= i) ” 
-  &&  “ (out_size = (Zlength (output_rows))) ” 
-  &&  “ ((Zlength (output_ptrs_2)) = out_size) ” 
-  &&  “ (0 <= start) ” 
-  &&  “ (start < i) ” 
-  &&  “ (len = (i - start )) ” 
-  &&  “ (ch = (Znth (i) ((c_string (str_l))) (0))) ” 
-  &&  “ ((is_space_z_117 (ch)) = true) ” 
-  &&  “ (numc = need_pre) ” 
-  &&  “ (numc = (count_consonants_z_117 ((word_payload_117 (str_l) (start) (i))))) ” 
-  &&  “ (0 <= ch) ” 
-  &&  “ (ch <= 127) ” 
-  &&  “ (0 <= (k + 1 )) ” 
-  &&  “ ((k + 1 ) <= len) ” 
-  &&  “ (0 <= addc) ” 
-  &&  “ (addc <= 1) ” 
-  &&  “ (0 <= need_pre) ” 
-  &&  “ (need_pre < INT_MAX) ” 
-  &&  “ (valid_string str_l ) ” 
-  &&  “ (all_ascii str_l ) ” 
-  &&  “ (valid_select_words_input_117 str_l ) ” 
-  &&  “ (((string_length (str_l)) + 2 ) < INT_MAX) ” 
-  &&  “ (problem_117_pre_z str_l ) ” 
-  &&  “ (select_scan_state_117 str_l i start numc need_pre output_rows ) ” 
-  &&  “ ((select_current_117 (str_l) (i) (need_pre)) = (word_payload_117 (str_l) (start) (i))) ” 
-  &&  “ ((Zlength ((word_payload_117 (str_l) (start) (i)))) = len) ”
-  &&  (select_words_rows_heap_117 output_ptrs_2 output_rows )
+  “ ((app ((word_payload_117 (str_l) (start) ((start + k )))) ((cons ((Znth (start + k ) (c_string (str_l)) 0)) ((@nil Z))))) = (word_payload_117 (str_l) (start) ((start + (k + 1 ) )))) ”
+  &&  emp
 ).
+
+Definition select_words_entail_wit_3_split_goal_1 := 
+forall (need_pre: Z) (str_l: (@list Z)) (addc: Z) (k: Z) (numc: Z) (ch: Z) (len: Z) (start: Z) (output_ptrs_2: (@list Z)) (output_rows_2: (@list (@list Z))) (out_size: Z) (w: Z) (data: Z) (out: Z) (n: Z) (i: Z) (PreH1 : (0 <= ((string_length (str_l)) + 1 ))) (PreH2 : (k < len)) (PreH3 : (0 <= i)) (PreH4 : (i < n)) (PreH5 : (n = (string_length (str_l)))) (PreH6 : (out <> 0)) (PreH7 : (data <> 0)) (PreH8 : (w <> 0)) (PreH9 : (0 <= out_size)) (PreH10 : (out_size <= i)) (PreH11 : (out_size = (Zlength (output_rows_2)))) (PreH12 : ((Zlength (output_ptrs_2)) = out_size)) (PreH13 : (0 <= start)) (PreH14 : (start < i)) (PreH15 : (len = (i - start ))) (PreH16 : (ch = (Znth (i) ((c_string (str_l))) (0)))) (PreH17 : ((is_space_z_117 (ch)) = true)) (PreH18 : (numc = need_pre)) (PreH19 : (numc = (count_consonants_z_117 ((word_payload_117 (str_l) (start) (i)))))) (PreH20 : (0 <= ch)) (PreH21 : (ch <= 127)) (PreH22 : (0 <= k)) (PreH23 : (k <= len)) (PreH24 : (0 <= addc)) (PreH25 : (addc <= 1)) (PreH26 : (0 <= need_pre)) (PreH27 : (need_pre < INT_MAX)) (PreH28 : (valid_string str_l )) (PreH29 : (all_ascii str_l )) (PreH30 : (valid_select_words_input_117 str_l )) (PreH31 : (((string_length (str_l)) + 2 ) < INT_MAX)) (PreH32 : (problem_117_pre_z str_l )) (PreH33 : (select_scan_state_117 str_l i start numc need_pre output_rows_2 )) (PreH34 : ((select_current_117 (str_l) (i) (need_pre)) = (word_payload_117 (str_l) (start) (i)))) (PreH35 : ((Zlength ((word_payload_117 (str_l) (start) (i)))) = len)) ,
+  ((app ((word_payload_117 (str_l) (start) ((start + k )))) ((cons ((Znth (start + k ) (c_string (str_l)) 0)) ((@nil Z))))) = (word_payload_117 (str_l) (start) ((start + (k + 1 ) ))))
+.
 
 Definition select_words_entail_wit_4 := 
 (
 forall (need_pre: Z) (s_pre: Z) (str_l: (@list Z)) (addc: Z) (k: Z) (numc: Z) (ch: Z) (len: Z) (start: Z) (output_ptrs_2: (@list Z)) (output_rows_2: (@list (@list Z))) (out_size: Z) (w: Z) (data: Z) (out: Z) (n: Z) (i: Z) (PreH1 : (0 <= ((string_length (str_l)) + 1 ))) (PreH2 : (k >= len)) (PreH3 : (0 <= i)) (PreH4 : (i < n)) (PreH5 : (n = (string_length (str_l)))) (PreH6 : (out <> 0)) (PreH7 : (data <> 0)) (PreH8 : (w <> 0)) (PreH9 : (0 <= out_size)) (PreH10 : (out_size <= i)) (PreH11 : (out_size = (Zlength (output_rows_2)))) (PreH12 : ((Zlength (output_ptrs_2)) = out_size)) (PreH13 : (0 <= start)) (PreH14 : (start < i)) (PreH15 : (len = (i - start ))) (PreH16 : (ch = (Znth (i) ((c_string (str_l))) (0)))) (PreH17 : ((is_space_z_117 (ch)) = true)) (PreH18 : (numc = need_pre)) (PreH19 : (numc = (count_consonants_z_117 ((word_payload_117 (str_l) (start) (i)))))) (PreH20 : (0 <= ch)) (PreH21 : (ch <= 127)) (PreH22 : (0 <= k)) (PreH23 : (k <= len)) (PreH24 : (0 <= addc)) (PreH25 : (addc <= 1)) (PreH26 : (0 <= need_pre)) (PreH27 : (need_pre < INT_MAX)) (PreH28 : (valid_string str_l )) (PreH29 : (all_ascii str_l )) (PreH30 : (valid_select_words_input_117 str_l )) (PreH31 : (((string_length (str_l)) + 2 ) < INT_MAX)) (PreH32 : (problem_117_pre_z str_l )) (PreH33 : (select_scan_state_117 str_l i start numc need_pre output_rows_2 )) (PreH34 : ((select_current_117 (str_l) (i) (need_pre)) = (word_payload_117 (str_l) (start) (i)))) (PreH35 : ((Zlength ((word_payload_117 (str_l) (start) (i)))) = len)) ,
   (CharArray.full w (k + 1 ) (app ((word_payload_117 (str_l) (start) ((start + k )))) ((cons (0) ((@nil Z))))) )
-  **  (CharArray.undef_seg w (len + 1 ) (len + 1 ) )
+  **  (CharArray.undef_seg w (k + 1 ) (len + 1 ) )
   **  (CharArray.full s_pre ((string_length (str_l)) + 1 ) (c_string (str_l)) )
-  **  ((&((out)  # "<anonymous struct>" ->ₛ "data")) # Ptr  |-> data)
-  **  ((&((out)  # "<anonymous struct>" ->ₛ "size")) # Int  |-> out_size)
+  **  ((&((out)  # "anonymous struct 1" ->ₛ "data")) # Ptr  |-> data)
+  **  ((&((out)  # "anonymous struct 1" ->ₛ "size")) # Int  |-> out_size)
   **  (PtrArray.seg data 0 out_size output_ptrs_2 )
   **  (PtrArray.undef_seg data out_size (n + 1 ) )
   **  (select_words_rows_heap_117 output_ptrs_2 output_rows_2 )
@@ -2507,8 +2577,8 @@ forall (need_pre: Z) (s_pre: Z) (str_l: (@list Z)) (addc: Z) (k: Z) (numc: Z) (c
   &&  “ (problem_117_pre_z str_l ) ” 
   &&  “ (select_scan_state_117 str_l i start numc need_pre output_rows ) ” 
   &&  “ ((select_current_117 (str_l) (i) (need_pre)) = (word_payload_117 (str_l) (start) (i))) ”
-  &&  ((&((out)  # "<anonymous struct>" ->ₛ "data")) # Ptr  |-> data)
-  **  ((&((out)  # "<anonymous struct>" ->ₛ "size")) # Int  |-> out_size)
+  &&  ((&((out)  # "anonymous struct 1" ->ₛ "data")) # Ptr  |-> data)
+  **  ((&((out)  # "anonymous struct 1" ->ₛ "size")) # Int  |-> out_size)
   **  (store_string s_pre str_l )
   **  (PtrArray.seg data 0 out_size output_ptrs )
   **  (PtrArray.undef_seg data out_size (n + 1 ) )
@@ -2560,8 +2630,8 @@ forall (need_pre: Z) (s_pre: Z) (str_l: (@list Z)) (output_rows_2: (@list (@list
   (PtrArray.seg data 0 (out_size + 1 ) (app (output_ptrs_2) ((cons (w) ((@nil Z))))) )
   **  (PtrArray.undef_seg data (out_size + 1 ) (n + 1 ) )
   **  (CharArray.full s_pre ((string_length (str_l)) + 1 ) (c_string (str_l)) )
-  **  ((&((out)  # "<anonymous struct>" ->ₛ "data")) # Ptr  |-> data)
-  **  ((&((out)  # "<anonymous struct>" ->ₛ "size")) # Int  |-> (out_size + 1 ))
+  **  ((&((out)  # "anonymous struct 1" ->ₛ "data")) # Ptr  |-> data)
+  **  ((&((out)  # "anonymous struct 1" ->ₛ "size")) # Int  |-> (out_size + 1 ))
   **  (select_words_rows_heap_117 output_ptrs_2 output_rows_2 )
   **  (CharArray.full w (len + 1 ) (word_row_117 (str_l) (start) (i)) )
 |--
@@ -2593,8 +2663,8 @@ forall (need_pre: Z) (s_pre: Z) (str_l: (@list Z)) (output_rows_2: (@list (@list
   &&  “ (((string_length (str_l)) + 2 ) < INT_MAX) ” 
   &&  “ (problem_117_pre_z str_l ) ” 
   &&  “ (select_scan_state_117 str_l (i + 1 ) (-1) 0 need_pre output_rows ) ”
-  &&  ((&((out)  # "<anonymous struct>" ->ₛ "data")) # Ptr  |-> data)
-  **  ((&((out)  # "<anonymous struct>" ->ₛ "size")) # Int  |-> (out_size + 1 ))
+  &&  ((&((out)  # "anonymous struct 1" ->ₛ "data")) # Ptr  |-> data)
+  **  ((&((out)  # "anonymous struct 1" ->ₛ "size")) # Int  |-> (out_size + 1 ))
   **  (store_string s_pre str_l )
   **  (PtrArray.seg data 0 (out_size + 1 ) output_ptrs )
   **  (PtrArray.undef_seg data (out_size + 1 ) (n + 1 ) )
@@ -2637,8 +2707,8 @@ forall (need_pre: Z) (str_l: (@list Z)) (output_rows_2: (@list (@list Z))) (outp
 Definition select_words_entail_wit_6 := 
 (
 forall (need_pre: Z) (s_pre: Z) (str_l: (@list Z)) (addc: Z) (len: Z) (ch: Z) (numc: Z) (start: Z) (output_ptrs_2: (@list Z)) (output_rows_2: (@list (@list Z))) (out_size: Z) (data: Z) (out: Z) (n: Z) (i: Z) (PreH1 : (numc <> need_pre)) (PreH2 : (start >= 0)) (PreH3 : ((Znth i (c_string (str_l)) 0) = 32)) (PreH4 : (i < n)) (PreH5 : (0 <= i)) (PreH6 : (i <= n)) (PreH7 : (n = (string_length (str_l)))) (PreH8 : (out <> 0)) (PreH9 : (data <> 0)) (PreH10 : (0 <= out_size)) (PreH11 : (out_size <= i)) (PreH12 : (out_size = (Zlength (output_rows_2)))) (PreH13 : ((Zlength (output_ptrs_2)) = out_size)) (PreH14 : ((-1) <= start)) (PreH15 : (start < i)) (PreH16 : (0 <= numc)) (PreH17 : (numc <= i)) (PreH18 : (0 <= ch)) (PreH19 : (ch <= 127)) (PreH20 : (0 <= len)) (PreH21 : (len < INT_MAX)) (PreH22 : (0 <= addc)) (PreH23 : (addc <= 1)) (PreH24 : (0 <= need_pre)) (PreH25 : (need_pre < INT_MAX)) (PreH26 : (valid_string str_l )) (PreH27 : (all_ascii str_l )) (PreH28 : (valid_select_words_input_117 str_l )) (PreH29 : (((string_length (str_l)) + 2 ) < INT_MAX)) (PreH30 : (problem_117_pre_z str_l )) (PreH31 : (select_scan_state_117 str_l i start numc need_pre output_rows_2 )) ,
-  ((&((out)  # "<anonymous struct>" ->ₛ "data")) # Ptr  |-> data)
-  **  ((&((out)  # "<anonymous struct>" ->ₛ "size")) # Int  |-> out_size)
+  ((&((out)  # "anonymous struct 1" ->ₛ "data")) # Ptr  |-> data)
+  **  ((&((out)  # "anonymous struct 1" ->ₛ "size")) # Int  |-> out_size)
   **  (store_string s_pre str_l )
   **  (PtrArray.seg data 0 out_size output_ptrs_2 )
   **  (PtrArray.undef_seg data out_size (n + 1 ) )
@@ -2671,8 +2741,8 @@ forall (need_pre: Z) (s_pre: Z) (str_l: (@list Z)) (addc: Z) (len: Z) (ch: Z) (n
   &&  “ (((string_length (str_l)) + 2 ) < INT_MAX) ” 
   &&  “ (problem_117_pre_z str_l ) ” 
   &&  “ (select_scan_state_117 str_l (i + 1 ) (-1) 0 need_pre output_rows ) ”
-  &&  ((&((out)  # "<anonymous struct>" ->ₛ "data")) # Ptr  |-> data)
-  **  ((&((out)  # "<anonymous struct>" ->ₛ "size")) # Int  |-> out_size)
+  &&  ((&((out)  # "anonymous struct 1" ->ₛ "data")) # Ptr  |-> data)
+  **  ((&((out)  # "anonymous struct 1" ->ₛ "size")) # Int  |-> out_size)
   **  (store_string s_pre str_l )
   **  (PtrArray.seg data 0 out_size output_ptrs )
   **  (PtrArray.undef_seg data out_size (n + 1 ) )
@@ -2680,41 +2750,28 @@ forall (need_pre: Z) (s_pre: Z) (str_l: (@list Z)) (addc: Z) (len: Z) (ch: Z) (n
 ) \/
 (
 forall (need_pre: Z) (str_l: (@list Z)) (addc: Z) (len: Z) (ch: Z) (numc: Z) (start: Z) (output_ptrs_2: (@list Z)) (output_rows_2: (@list (@list Z))) (out_size: Z) (data: Z) (out: Z) (n: Z) (i: Z) (PreH1 : (0 <= ((string_length (str_l)) + 1 ))) (PreH2 : (numc <> need_pre)) (PreH3 : (start >= 0)) (PreH4 : ((Znth i (c_string (str_l)) 0) = 32)) (PreH5 : (i < n)) (PreH6 : (0 <= i)) (PreH7 : (i <= n)) (PreH8 : (n = (string_length (str_l)))) (PreH9 : (out <> 0)) (PreH10 : (data <> 0)) (PreH11 : (0 <= out_size)) (PreH12 : (out_size <= i)) (PreH13 : (out_size = (Zlength (output_rows_2)))) (PreH14 : ((Zlength (output_ptrs_2)) = out_size)) (PreH15 : ((-1) <= start)) (PreH16 : (start < i)) (PreH17 : (0 <= numc)) (PreH18 : (numc <= i)) (PreH19 : (0 <= ch)) (PreH20 : (ch <= 127)) (PreH21 : (0 <= len)) (PreH22 : (len < INT_MAX)) (PreH23 : (0 <= addc)) (PreH24 : (addc <= 1)) (PreH25 : (0 <= need_pre)) (PreH26 : (need_pre < INT_MAX)) (PreH27 : (valid_string str_l )) (PreH28 : (all_ascii str_l )) (PreH29 : (valid_select_words_input_117 str_l )) (PreH30 : (((string_length (str_l)) + 2 ) < INT_MAX)) (PreH31 : (problem_117_pre_z str_l )) (PreH32 : (select_scan_state_117 str_l i start numc need_pre output_rows_2 )) ,
-  (select_words_rows_heap_117 output_ptrs_2 output_rows_2 )
+  TT && emp 
 |--
-  EX (output_rows: (@list (@list Z))) ,
-  “ (0 <= i) ” 
-  &&  “ (i < n) ” 
-  &&  “ (n = (string_length (str_l))) ” 
-  &&  “ (out <> 0) ” 
-  &&  “ (data <> 0) ” 
-  &&  “ (0 <= out_size) ” 
-  &&  “ (out_size <= i) ” 
-  &&  “ (out_size = (Zlength (output_rows))) ” 
-  &&  “ ((Zlength (output_ptrs_2)) = out_size) ” 
-  &&  “ ((is_space_z_117 ((Znth i (c_string (str_l)) 0))) = true) ” 
-  &&  “ (0 <= (Znth i (c_string (str_l)) 0)) ” 
-  &&  “ ((Znth i (c_string (str_l)) 0) <= 127) ” 
-  &&  “ (0 <= len) ” 
-  &&  “ (len < INT_MAX) ” 
-  &&  “ (0 <= addc) ” 
-  &&  “ (addc <= 1) ” 
-  &&  “ (0 <= need_pre) ” 
-  &&  “ (need_pre < INT_MAX) ” 
-  &&  “ (valid_string str_l ) ” 
-  &&  “ (all_ascii str_l ) ” 
-  &&  “ (valid_select_words_input_117 str_l ) ” 
-  &&  “ (((string_length (str_l)) + 2 ) < INT_MAX) ” 
-  &&  “ (problem_117_pre_z str_l ) ” 
-  &&  “ (select_scan_state_117 str_l (i + 1 ) (-1) 0 need_pre output_rows ) ”
-  &&  (select_words_rows_heap_117 output_ptrs_2 output_rows )
+  “ (select_scan_state_117 str_l (i + 1 ) (-1) 0 need_pre output_rows_2 ) ” 
+  &&  “ ((is_space_z_117 (32)) = true) ”
+  &&  emp
 ).
+
+Definition select_words_entail_wit_6_split_goal_1 := 
+forall (need_pre: Z) (str_l: (@list Z)) (addc: Z) (len: Z) (ch: Z) (numc: Z) (start: Z) (output_ptrs_2: (@list Z)) (output_rows_2: (@list (@list Z))) (out_size: Z) (data: Z) (out: Z) (n: Z) (i: Z) (PreH1 : (0 <= ((string_length (str_l)) + 1 ))) (PreH2 : (numc <> need_pre)) (PreH3 : (start >= 0)) (PreH4 : ((Znth i (c_string (str_l)) 0) = 32)) (PreH5 : (i < n)) (PreH6 : (0 <= i)) (PreH7 : (i <= n)) (PreH8 : (n = (string_length (str_l)))) (PreH9 : (out <> 0)) (PreH10 : (data <> 0)) (PreH11 : (0 <= out_size)) (PreH12 : (out_size <= i)) (PreH13 : (out_size = (Zlength (output_rows_2)))) (PreH14 : ((Zlength (output_ptrs_2)) = out_size)) (PreH15 : ((-1) <= start)) (PreH16 : (start < i)) (PreH17 : (0 <= numc)) (PreH18 : (numc <= i)) (PreH19 : (0 <= ch)) (PreH20 : (ch <= 127)) (PreH21 : (0 <= len)) (PreH22 : (len < INT_MAX)) (PreH23 : (0 <= addc)) (PreH24 : (addc <= 1)) (PreH25 : (0 <= need_pre)) (PreH26 : (need_pre < INT_MAX)) (PreH27 : (valid_string str_l )) (PreH28 : (all_ascii str_l )) (PreH29 : (valid_select_words_input_117 str_l )) (PreH30 : (((string_length (str_l)) + 2 ) < INT_MAX)) (PreH31 : (problem_117_pre_z str_l )) (PreH32 : (select_scan_state_117 str_l i start numc need_pre output_rows_2 )) ,
+  (select_scan_state_117 str_l (i + 1 ) (-1) 0 need_pre output_rows_2 )
+.
+
+Definition select_words_entail_wit_6_split_goal_2 := 
+forall (need_pre: Z) (str_l: (@list Z)) (addc: Z) (len: Z) (ch: Z) (numc: Z) (start: Z) (output_ptrs_2: (@list Z)) (output_rows_2: (@list (@list Z))) (out_size: Z) (data: Z) (out: Z) (n: Z) (i: Z) (PreH1 : (0 <= ((string_length (str_l)) + 1 ))) (PreH2 : (numc <> need_pre)) (PreH3 : (start >= 0)) (PreH4 : ((Znth i (c_string (str_l)) 0) = 32)) (PreH5 : (i < n)) (PreH6 : (0 <= i)) (PreH7 : (i <= n)) (PreH8 : (n = (string_length (str_l)))) (PreH9 : (out <> 0)) (PreH10 : (data <> 0)) (PreH11 : (0 <= out_size)) (PreH12 : (out_size <= i)) (PreH13 : (out_size = (Zlength (output_rows_2)))) (PreH14 : ((Zlength (output_ptrs_2)) = out_size)) (PreH15 : ((-1) <= start)) (PreH16 : (start < i)) (PreH17 : (0 <= numc)) (PreH18 : (numc <= i)) (PreH19 : (0 <= ch)) (PreH20 : (ch <= 127)) (PreH21 : (0 <= len)) (PreH22 : (len < INT_MAX)) (PreH23 : (0 <= addc)) (PreH24 : (addc <= 1)) (PreH25 : (0 <= need_pre)) (PreH26 : (need_pre < INT_MAX)) (PreH27 : (valid_string str_l )) (PreH28 : (all_ascii str_l )) (PreH29 : (valid_select_words_input_117 str_l )) (PreH30 : (((string_length (str_l)) + 2 ) < INT_MAX)) (PreH31 : (problem_117_pre_z str_l )) (PreH32 : (select_scan_state_117 str_l i start numc need_pre output_rows_2 )) ,
+  ((is_space_z_117 (32)) = true)
+.
 
 Definition select_words_entail_wit_7 := 
 (
 forall (need_pre: Z) (s_pre: Z) (str_l: (@list Z)) (addc: Z) (len: Z) (ch: Z) (numc: Z) (start: Z) (output_ptrs_2: (@list Z)) (output_rows_2: (@list (@list Z))) (out_size: Z) (data: Z) (out: Z) (n: Z) (i: Z) (PreH1 : (start < 0)) (PreH2 : ((Znth i (c_string (str_l)) 0) = 32)) (PreH3 : (i < n)) (PreH4 : (0 <= i)) (PreH5 : (i <= n)) (PreH6 : (n = (string_length (str_l)))) (PreH7 : (out <> 0)) (PreH8 : (data <> 0)) (PreH9 : (0 <= out_size)) (PreH10 : (out_size <= i)) (PreH11 : (out_size = (Zlength (output_rows_2)))) (PreH12 : ((Zlength (output_ptrs_2)) = out_size)) (PreH13 : ((-1) <= start)) (PreH14 : (start < i)) (PreH15 : (0 <= numc)) (PreH16 : (numc <= i)) (PreH17 : (0 <= ch)) (PreH18 : (ch <= 127)) (PreH19 : (0 <= len)) (PreH20 : (len < INT_MAX)) (PreH21 : (0 <= addc)) (PreH22 : (addc <= 1)) (PreH23 : (0 <= need_pre)) (PreH24 : (need_pre < INT_MAX)) (PreH25 : (valid_string str_l )) (PreH26 : (all_ascii str_l )) (PreH27 : (valid_select_words_input_117 str_l )) (PreH28 : (((string_length (str_l)) + 2 ) < INT_MAX)) (PreH29 : (problem_117_pre_z str_l )) (PreH30 : (select_scan_state_117 str_l i start numc need_pre output_rows_2 )) ,
-  ((&((out)  # "<anonymous struct>" ->ₛ "data")) # Ptr  |-> data)
-  **  ((&((out)  # "<anonymous struct>" ->ₛ "size")) # Int  |-> out_size)
+  ((&((out)  # "anonymous struct 1" ->ₛ "data")) # Ptr  |-> data)
+  **  ((&((out)  # "anonymous struct 1" ->ₛ "size")) # Int  |-> out_size)
   **  (store_string s_pre str_l )
   **  (PtrArray.seg data 0 out_size output_ptrs_2 )
   **  (PtrArray.undef_seg data out_size (n + 1 ) )
@@ -2747,8 +2804,8 @@ forall (need_pre: Z) (s_pre: Z) (str_l: (@list Z)) (addc: Z) (len: Z) (ch: Z) (n
   &&  “ (((string_length (str_l)) + 2 ) < INT_MAX) ” 
   &&  “ (problem_117_pre_z str_l ) ” 
   &&  “ (select_scan_state_117 str_l (i + 1 ) (-1) 0 need_pre output_rows ) ”
-  &&  ((&((out)  # "<anonymous struct>" ->ₛ "data")) # Ptr  |-> data)
-  **  ((&((out)  # "<anonymous struct>" ->ₛ "size")) # Int  |-> out_size)
+  &&  ((&((out)  # "anonymous struct 1" ->ₛ "data")) # Ptr  |-> data)
+  **  ((&((out)  # "anonymous struct 1" ->ₛ "size")) # Int  |-> out_size)
   **  (store_string s_pre str_l )
   **  (PtrArray.seg data 0 out_size output_ptrs )
   **  (PtrArray.undef_seg data out_size (n + 1 ) )
@@ -2756,294 +2813,29 @@ forall (need_pre: Z) (s_pre: Z) (str_l: (@list Z)) (addc: Z) (len: Z) (ch: Z) (n
 ) \/
 (
 forall (need_pre: Z) (str_l: (@list Z)) (addc: Z) (len: Z) (ch: Z) (numc: Z) (start: Z) (output_ptrs_2: (@list Z)) (output_rows_2: (@list (@list Z))) (out_size: Z) (data: Z) (out: Z) (n: Z) (i: Z) (PreH1 : (0 <= ((string_length (str_l)) + 1 ))) (PreH2 : (start < 0)) (PreH3 : ((Znth i (c_string (str_l)) 0) = 32)) (PreH4 : (i < n)) (PreH5 : (0 <= i)) (PreH6 : (i <= n)) (PreH7 : (n = (string_length (str_l)))) (PreH8 : (out <> 0)) (PreH9 : (data <> 0)) (PreH10 : (0 <= out_size)) (PreH11 : (out_size <= i)) (PreH12 : (out_size = (Zlength (output_rows_2)))) (PreH13 : ((Zlength (output_ptrs_2)) = out_size)) (PreH14 : ((-1) <= start)) (PreH15 : (start < i)) (PreH16 : (0 <= numc)) (PreH17 : (numc <= i)) (PreH18 : (0 <= ch)) (PreH19 : (ch <= 127)) (PreH20 : (0 <= len)) (PreH21 : (len < INT_MAX)) (PreH22 : (0 <= addc)) (PreH23 : (addc <= 1)) (PreH24 : (0 <= need_pre)) (PreH25 : (need_pre < INT_MAX)) (PreH26 : (valid_string str_l )) (PreH27 : (all_ascii str_l )) (PreH28 : (valid_select_words_input_117 str_l )) (PreH29 : (((string_length (str_l)) + 2 ) < INT_MAX)) (PreH30 : (problem_117_pre_z str_l )) (PreH31 : (select_scan_state_117 str_l i start numc need_pre output_rows_2 )) ,
-  (select_words_rows_heap_117 output_ptrs_2 output_rows_2 )
+  TT && emp 
 |--
-  EX (output_rows: (@list (@list Z))) ,
-  “ (0 <= i) ” 
-  &&  “ (i < n) ” 
-  &&  “ (n = (string_length (str_l))) ” 
-  &&  “ (out <> 0) ” 
-  &&  “ (data <> 0) ” 
-  &&  “ (0 <= out_size) ” 
-  &&  “ (out_size <= i) ” 
-  &&  “ (out_size = (Zlength (output_rows))) ” 
-  &&  “ ((Zlength (output_ptrs_2)) = out_size) ” 
-  &&  “ ((is_space_z_117 ((Znth i (c_string (str_l)) 0))) = true) ” 
-  &&  “ (0 <= (Znth i (c_string (str_l)) 0)) ” 
-  &&  “ ((Znth i (c_string (str_l)) 0) <= 127) ” 
-  &&  “ (0 <= len) ” 
-  &&  “ (len < INT_MAX) ” 
-  &&  “ (0 <= addc) ” 
-  &&  “ (addc <= 1) ” 
-  &&  “ (0 <= need_pre) ” 
-  &&  “ (need_pre < INT_MAX) ” 
-  &&  “ (valid_string str_l ) ” 
-  &&  “ (all_ascii str_l ) ” 
-  &&  “ (valid_select_words_input_117 str_l ) ” 
-  &&  “ (((string_length (str_l)) + 2 ) < INT_MAX) ” 
-  &&  “ (problem_117_pre_z str_l ) ” 
-  &&  “ (select_scan_state_117 str_l (i + 1 ) (-1) 0 need_pre output_rows ) ”
-  &&  (select_words_rows_heap_117 output_ptrs_2 output_rows )
+  “ (select_scan_state_117 str_l (i + 1 ) (-1) 0 need_pre output_rows_2 ) ” 
+  &&  “ ((is_space_z_117 (32)) = true) ”
+  &&  emp
 ).
+
+Definition select_words_entail_wit_7_split_goal_1 := 
+forall (need_pre: Z) (str_l: (@list Z)) (addc: Z) (len: Z) (ch: Z) (numc: Z) (start: Z) (output_ptrs_2: (@list Z)) (output_rows_2: (@list (@list Z))) (out_size: Z) (data: Z) (out: Z) (n: Z) (i: Z) (PreH1 : (0 <= ((string_length (str_l)) + 1 ))) (PreH2 : (start < 0)) (PreH3 : ((Znth i (c_string (str_l)) 0) = 32)) (PreH4 : (i < n)) (PreH5 : (0 <= i)) (PreH6 : (i <= n)) (PreH7 : (n = (string_length (str_l)))) (PreH8 : (out <> 0)) (PreH9 : (data <> 0)) (PreH10 : (0 <= out_size)) (PreH11 : (out_size <= i)) (PreH12 : (out_size = (Zlength (output_rows_2)))) (PreH13 : ((Zlength (output_ptrs_2)) = out_size)) (PreH14 : ((-1) <= start)) (PreH15 : (start < i)) (PreH16 : (0 <= numc)) (PreH17 : (numc <= i)) (PreH18 : (0 <= ch)) (PreH19 : (ch <= 127)) (PreH20 : (0 <= len)) (PreH21 : (len < INT_MAX)) (PreH22 : (0 <= addc)) (PreH23 : (addc <= 1)) (PreH24 : (0 <= need_pre)) (PreH25 : (need_pre < INT_MAX)) (PreH26 : (valid_string str_l )) (PreH27 : (all_ascii str_l )) (PreH28 : (valid_select_words_input_117 str_l )) (PreH29 : (((string_length (str_l)) + 2 ) < INT_MAX)) (PreH30 : (problem_117_pre_z str_l )) (PreH31 : (select_scan_state_117 str_l i start numc need_pre output_rows_2 )) ,
+  (select_scan_state_117 str_l (i + 1 ) (-1) 0 need_pre output_rows_2 )
+.
+
+Definition select_words_entail_wit_7_split_goal_2 := 
+forall (need_pre: Z) (str_l: (@list Z)) (addc: Z) (len: Z) (ch: Z) (numc: Z) (start: Z) (output_ptrs_2: (@list Z)) (output_rows_2: (@list (@list Z))) (out_size: Z) (data: Z) (out: Z) (n: Z) (i: Z) (PreH1 : (0 <= ((string_length (str_l)) + 1 ))) (PreH2 : (start < 0)) (PreH3 : ((Znth i (c_string (str_l)) 0) = 32)) (PreH4 : (i < n)) (PreH5 : (0 <= i)) (PreH6 : (i <= n)) (PreH7 : (n = (string_length (str_l)))) (PreH8 : (out <> 0)) (PreH9 : (data <> 0)) (PreH10 : (0 <= out_size)) (PreH11 : (out_size <= i)) (PreH12 : (out_size = (Zlength (output_rows_2)))) (PreH13 : ((Zlength (output_ptrs_2)) = out_size)) (PreH14 : ((-1) <= start)) (PreH15 : (start < i)) (PreH16 : (0 <= numc)) (PreH17 : (numc <= i)) (PreH18 : (0 <= ch)) (PreH19 : (ch <= 127)) (PreH20 : (0 <= len)) (PreH21 : (len < INT_MAX)) (PreH22 : (0 <= addc)) (PreH23 : (addc <= 1)) (PreH24 : (0 <= need_pre)) (PreH25 : (need_pre < INT_MAX)) (PreH26 : (valid_string str_l )) (PreH27 : (all_ascii str_l )) (PreH28 : (valid_select_words_input_117 str_l )) (PreH29 : (((string_length (str_l)) + 2 ) < INT_MAX)) (PreH30 : (problem_117_pre_z str_l )) (PreH31 : (select_scan_state_117 str_l i start numc need_pre output_rows_2 )) ,
+  ((is_space_z_117 (32)) = true)
+.
 
 Definition select_words_entail_wit_8_1 := 
 (
-forall (need_pre: Z) (s_pre: Z) (str_l: (@list Z)) (addc: Z) (len: Z) (ch: Z) (numc: Z) (start: Z) (output_ptrs_2: (@list Z)) (output_rows_2: (@list (@list Z))) (out_size: Z) (data: Z) (out: Z) (n: Z) (i: Z) (retval: Z) (PreH1 : (retval = 0)) (PreH2 : (0 <= retval)) (PreH3 : (retval <= 1)) (PreH4 : (retval = 0)) (PreH5 : ((is_consonant_z_117 ((Znth i (c_string (str_l)) 0))) = false)) (PreH6 : (0 <= ((string_length (str_l)) + 1 ))) (PreH7 : (start >= 0)) (PreH8 : ((Znth i (c_string (str_l)) 0) <> 32)) (PreH9 : (i < n)) (PreH10 : (0 <= i)) (PreH11 : (i <= n)) (PreH12 : (n = (string_length (str_l)))) (PreH13 : (out <> 0)) (PreH14 : (data <> 0)) (PreH15 : (0 <= out_size)) (PreH16 : (out_size <= i)) (PreH17 : (out_size = (Zlength (output_rows_2)))) (PreH18 : ((Zlength (output_ptrs_2)) = out_size)) (PreH19 : ((-1) <= start)) (PreH20 : (start < i)) (PreH21 : (0 <= numc)) (PreH22 : (numc <= i)) (PreH23 : (0 <= ch)) (PreH24 : (ch <= 127)) (PreH25 : (0 <= len)) (PreH26 : (len < INT_MAX)) (PreH27 : (0 <= addc)) (PreH28 : (addc <= 1)) (PreH29 : (0 <= need_pre)) (PreH30 : (need_pre < INT_MAX)) (PreH31 : (valid_string str_l )) (PreH32 : (all_ascii str_l )) (PreH33 : (valid_select_words_input_117 str_l )) (PreH34 : (((string_length (str_l)) + 2 ) < INT_MAX)) (PreH35 : (problem_117_pre_z str_l )) (PreH36 : (select_scan_state_117 str_l i start numc need_pre output_rows_2 )) ,
-  (CharArray.full s_pre ((string_length (str_l)) + 1 ) (c_string (str_l)) )
-  **  ((&((out)  # "<anonymous struct>" ->ₛ "data")) # Ptr  |-> data)
-  **  ((&((out)  # "<anonymous struct>" ->ₛ "size")) # Int  |-> out_size)
-  **  (PtrArray.seg data 0 out_size output_ptrs_2 )
-  **  (PtrArray.undef_seg data out_size (n + 1 ) )
-  **  (select_words_rows_heap_117 output_ptrs_2 output_rows_2 )
-|--
-  EX (output_ptrs: (@list Z))  (output_rows: (@list (@list Z))) ,
-  “ (0 <= i) ” 
-  &&  “ (i < n) ” 
-  &&  “ (n = (string_length (str_l))) ” 
-  &&  “ (out <> 0) ” 
-  &&  “ (data <> 0) ” 
-  &&  “ (0 <= out_size) ” 
-  &&  “ (out_size <= i) ” 
-  &&  “ (out_size = (Zlength (output_rows))) ” 
-  &&  “ ((Zlength (output_ptrs)) = out_size) ” 
-  &&  “ (0 <= start) ” 
-  &&  “ (start <= i) ” 
-  &&  “ (0 <= numc) ” 
-  &&  “ (numc <= (i + 1 )) ” 
-  &&  “ ((is_space_z_117 ((Znth i (c_string (str_l)) 0))) = false) ” 
-  &&  “ (numc = (count_consonants_z_117 ((select_current_117 (str_l) ((i + 1 )) (need_pre))))) ” 
-  &&  “ (0 <= (Znth i (c_string (str_l)) 0)) ” 
-  &&  “ ((Znth i (c_string (str_l)) 0) <= 127) ” 
-  &&  “ (0 <= len) ” 
-  &&  “ (len < INT_MAX) ” 
-  &&  “ (0 <= retval) ” 
-  &&  “ (retval <= 1) ” 
-  &&  “ (0 <= need_pre) ” 
-  &&  “ (need_pre < INT_MAX) ” 
-  &&  “ (valid_string str_l ) ” 
-  &&  “ (all_ascii str_l ) ” 
-  &&  “ (valid_select_words_input_117 str_l ) ” 
-  &&  “ (((string_length (str_l)) + 2 ) < INT_MAX) ” 
-  &&  “ (problem_117_pre_z str_l ) ” 
-  &&  “ (select_scan_state_117 str_l (i + 1 ) start numc need_pre output_rows ) ”
-  &&  ((&((out)  # "<anonymous struct>" ->ₛ "data")) # Ptr  |-> data)
-  **  ((&((out)  # "<anonymous struct>" ->ₛ "size")) # Int  |-> out_size)
-  **  (store_string s_pre str_l )
-  **  (PtrArray.seg data 0 out_size output_ptrs )
-  **  (PtrArray.undef_seg data out_size (n + 1 ) )
-  **  (select_words_rows_heap_117 output_ptrs output_rows )
-) \/
-(
-forall (need_pre: Z) (str_l: (@list Z)) (addc: Z) (len: Z) (ch: Z) (numc: Z) (start: Z) (output_ptrs_2: (@list Z)) (output_rows_2: (@list (@list Z))) (out_size: Z) (data: Z) (out: Z) (n: Z) (i: Z) (retval: Z) (PreH1 : (retval = 0)) (PreH2 : (0 <= retval)) (PreH3 : (retval <= 1)) (PreH4 : (retval = 0)) (PreH5 : ((is_consonant_z_117 ((Znth i (c_string (str_l)) 0))) = false)) (PreH6 : (0 <= ((string_length (str_l)) + 1 ))) (PreH7 : (start >= 0)) (PreH8 : ((Znth i (c_string (str_l)) 0) <> 32)) (PreH9 : (i < n)) (PreH10 : (0 <= i)) (PreH11 : (i <= n)) (PreH12 : (n = (string_length (str_l)))) (PreH13 : (out <> 0)) (PreH14 : (data <> 0)) (PreH15 : (0 <= out_size)) (PreH16 : (out_size <= i)) (PreH17 : (out_size = (Zlength (output_rows_2)))) (PreH18 : ((Zlength (output_ptrs_2)) = out_size)) (PreH19 : ((-1) <= start)) (PreH20 : (start < i)) (PreH21 : (0 <= numc)) (PreH22 : (numc <= i)) (PreH23 : (0 <= ch)) (PreH24 : (ch <= 127)) (PreH25 : (0 <= len)) (PreH26 : (len < INT_MAX)) (PreH27 : (0 <= addc)) (PreH28 : (addc <= 1)) (PreH29 : (0 <= need_pre)) (PreH30 : (need_pre < INT_MAX)) (PreH31 : (valid_string str_l )) (PreH32 : (all_ascii str_l )) (PreH33 : (valid_select_words_input_117 str_l )) (PreH34 : (((string_length (str_l)) + 2 ) < INT_MAX)) (PreH35 : (problem_117_pre_z str_l )) (PreH36 : (select_scan_state_117 str_l i start numc need_pre output_rows_2 )) ,
-  (select_words_rows_heap_117 output_ptrs_2 output_rows_2 )
-|--
-  EX (output_rows: (@list (@list Z))) ,
-  “ (0 <= i) ” 
-  &&  “ (i < n) ” 
-  &&  “ (n = (string_length (str_l))) ” 
-  &&  “ (out <> 0) ” 
-  &&  “ (data <> 0) ” 
-  &&  “ (0 <= out_size) ” 
-  &&  “ (out_size <= i) ” 
-  &&  “ (out_size = (Zlength (output_rows))) ” 
-  &&  “ ((Zlength (output_ptrs_2)) = out_size) ” 
-  &&  “ (0 <= start) ” 
-  &&  “ (start <= i) ” 
-  &&  “ (0 <= numc) ” 
-  &&  “ (numc <= (i + 1 )) ” 
-  &&  “ ((is_space_z_117 ((Znth i (c_string (str_l)) 0))) = false) ” 
-  &&  “ (numc = (count_consonants_z_117 ((select_current_117 (str_l) ((i + 1 )) (need_pre))))) ” 
-  &&  “ (0 <= (Znth i (c_string (str_l)) 0)) ” 
-  &&  “ ((Znth i (c_string (str_l)) 0) <= 127) ” 
-  &&  “ (0 <= len) ” 
-  &&  “ (len < INT_MAX) ” 
-  &&  “ (0 <= retval) ” 
-  &&  “ (retval <= 1) ” 
-  &&  “ (0 <= need_pre) ” 
-  &&  “ (need_pre < INT_MAX) ” 
-  &&  “ (valid_string str_l ) ” 
-  &&  “ (all_ascii str_l ) ” 
-  &&  “ (valid_select_words_input_117 str_l ) ” 
-  &&  “ (((string_length (str_l)) + 2 ) < INT_MAX) ” 
-  &&  “ (problem_117_pre_z str_l ) ” 
-  &&  “ (select_scan_state_117 str_l (i + 1 ) start numc need_pre output_rows ) ”
-  &&  (select_words_rows_heap_117 output_ptrs_2 output_rows )
-).
-
-Definition select_words_entail_wit_8_2 := 
-(
-forall (need_pre: Z) (s_pre: Z) (str_l: (@list Z)) (addc: Z) (len: Z) (ch: Z) (numc: Z) (start: Z) (output_ptrs_2: (@list Z)) (output_rows_2: (@list (@list Z))) (out_size: Z) (data: Z) (out: Z) (n: Z) (i: Z) (retval: Z) (PreH1 : (retval = 0)) (PreH2 : (0 <= retval)) (PreH3 : (retval <= 1)) (PreH4 : (retval = 0)) (PreH5 : ((is_consonant_z_117 ((Znth i (c_string (str_l)) 0))) = false)) (PreH6 : (0 <= ((string_length (str_l)) + 1 ))) (PreH7 : (start < 0)) (PreH8 : ((Znth i (c_string (str_l)) 0) <> 32)) (PreH9 : (i < n)) (PreH10 : (0 <= i)) (PreH11 : (i <= n)) (PreH12 : (n = (string_length (str_l)))) (PreH13 : (out <> 0)) (PreH14 : (data <> 0)) (PreH15 : (0 <= out_size)) (PreH16 : (out_size <= i)) (PreH17 : (out_size = (Zlength (output_rows_2)))) (PreH18 : ((Zlength (output_ptrs_2)) = out_size)) (PreH19 : ((-1) <= start)) (PreH20 : (start < i)) (PreH21 : (0 <= numc)) (PreH22 : (numc <= i)) (PreH23 : (0 <= ch)) (PreH24 : (ch <= 127)) (PreH25 : (0 <= len)) (PreH26 : (len < INT_MAX)) (PreH27 : (0 <= addc)) (PreH28 : (addc <= 1)) (PreH29 : (0 <= need_pre)) (PreH30 : (need_pre < INT_MAX)) (PreH31 : (valid_string str_l )) (PreH32 : (all_ascii str_l )) (PreH33 : (valid_select_words_input_117 str_l )) (PreH34 : (((string_length (str_l)) + 2 ) < INT_MAX)) (PreH35 : (problem_117_pre_z str_l )) (PreH36 : (select_scan_state_117 str_l i start numc need_pre output_rows_2 )) ,
-  (CharArray.full s_pre ((string_length (str_l)) + 1 ) (c_string (str_l)) )
-  **  ((&((out)  # "<anonymous struct>" ->ₛ "data")) # Ptr  |-> data)
-  **  ((&((out)  # "<anonymous struct>" ->ₛ "size")) # Int  |-> out_size)
-  **  (PtrArray.seg data 0 out_size output_ptrs_2 )
-  **  (PtrArray.undef_seg data out_size (n + 1 ) )
-  **  (select_words_rows_heap_117 output_ptrs_2 output_rows_2 )
-|--
-  EX (output_ptrs: (@list Z))  (output_rows: (@list (@list Z))) ,
-  “ (0 <= i) ” 
-  &&  “ (i < n) ” 
-  &&  “ (n = (string_length (str_l))) ” 
-  &&  “ (out <> 0) ” 
-  &&  “ (data <> 0) ” 
-  &&  “ (0 <= out_size) ” 
-  &&  “ (out_size <= i) ” 
-  &&  “ (out_size = (Zlength (output_rows))) ” 
-  &&  “ ((Zlength (output_ptrs)) = out_size) ” 
-  &&  “ (0 <= i) ” 
-  &&  “ (i <= i) ” 
-  &&  “ (0 <= 0) ” 
-  &&  “ (0 <= (i + 1 )) ” 
-  &&  “ ((is_space_z_117 ((Znth i (c_string (str_l)) 0))) = false) ” 
-  &&  “ (0 = (count_consonants_z_117 ((select_current_117 (str_l) ((i + 1 )) (need_pre))))) ” 
-  &&  “ (0 <= (Znth i (c_string (str_l)) 0)) ” 
-  &&  “ ((Znth i (c_string (str_l)) 0) <= 127) ” 
-  &&  “ (0 <= len) ” 
-  &&  “ (len < INT_MAX) ” 
-  &&  “ (0 <= retval) ” 
-  &&  “ (retval <= 1) ” 
-  &&  “ (0 <= need_pre) ” 
-  &&  “ (need_pre < INT_MAX) ” 
-  &&  “ (valid_string str_l ) ” 
-  &&  “ (all_ascii str_l ) ” 
-  &&  “ (valid_select_words_input_117 str_l ) ” 
-  &&  “ (((string_length (str_l)) + 2 ) < INT_MAX) ” 
-  &&  “ (problem_117_pre_z str_l ) ” 
-  &&  “ (select_scan_state_117 str_l (i + 1 ) i 0 need_pre output_rows ) ”
-  &&  ((&((out)  # "<anonymous struct>" ->ₛ "data")) # Ptr  |-> data)
-  **  ((&((out)  # "<anonymous struct>" ->ₛ "size")) # Int  |-> out_size)
-  **  (store_string s_pre str_l )
-  **  (PtrArray.seg data 0 out_size output_ptrs )
-  **  (PtrArray.undef_seg data out_size (n + 1 ) )
-  **  (select_words_rows_heap_117 output_ptrs output_rows )
-) \/
-(
-forall (need_pre: Z) (str_l: (@list Z)) (addc: Z) (len: Z) (ch: Z) (numc: Z) (start: Z) (output_ptrs_2: (@list Z)) (output_rows_2: (@list (@list Z))) (out_size: Z) (data: Z) (out: Z) (n: Z) (i: Z) (retval: Z) (PreH1 : (retval = 0)) (PreH2 : (0 <= retval)) (PreH3 : (retval <= 1)) (PreH4 : (retval = 0)) (PreH5 : ((is_consonant_z_117 ((Znth i (c_string (str_l)) 0))) = false)) (PreH6 : (0 <= ((string_length (str_l)) + 1 ))) (PreH7 : (start < 0)) (PreH8 : ((Znth i (c_string (str_l)) 0) <> 32)) (PreH9 : (i < n)) (PreH10 : (0 <= i)) (PreH11 : (i <= n)) (PreH12 : (n = (string_length (str_l)))) (PreH13 : (out <> 0)) (PreH14 : (data <> 0)) (PreH15 : (0 <= out_size)) (PreH16 : (out_size <= i)) (PreH17 : (out_size = (Zlength (output_rows_2)))) (PreH18 : ((Zlength (output_ptrs_2)) = out_size)) (PreH19 : ((-1) <= start)) (PreH20 : (start < i)) (PreH21 : (0 <= numc)) (PreH22 : (numc <= i)) (PreH23 : (0 <= ch)) (PreH24 : (ch <= 127)) (PreH25 : (0 <= len)) (PreH26 : (len < INT_MAX)) (PreH27 : (0 <= addc)) (PreH28 : (addc <= 1)) (PreH29 : (0 <= need_pre)) (PreH30 : (need_pre < INT_MAX)) (PreH31 : (valid_string str_l )) (PreH32 : (all_ascii str_l )) (PreH33 : (valid_select_words_input_117 str_l )) (PreH34 : (((string_length (str_l)) + 2 ) < INT_MAX)) (PreH35 : (problem_117_pre_z str_l )) (PreH36 : (select_scan_state_117 str_l i start numc need_pre output_rows_2 )) ,
-  (select_words_rows_heap_117 output_ptrs_2 output_rows_2 )
-|--
-  EX (output_rows: (@list (@list Z))) ,
-  “ (0 <= i) ” 
-  &&  “ (i < n) ” 
-  &&  “ (n = (string_length (str_l))) ” 
-  &&  “ (out <> 0) ” 
-  &&  “ (data <> 0) ” 
-  &&  “ (0 <= out_size) ” 
-  &&  “ (out_size <= i) ” 
-  &&  “ (out_size = (Zlength (output_rows))) ” 
-  &&  “ ((Zlength (output_ptrs_2)) = out_size) ” 
-  &&  “ (0 <= i) ” 
-  &&  “ (i <= i) ” 
-  &&  “ (0 <= 0) ” 
-  &&  “ (0 <= (i + 1 )) ” 
-  &&  “ ((is_space_z_117 ((Znth i (c_string (str_l)) 0))) = false) ” 
-  &&  “ (0 = (count_consonants_z_117 ((select_current_117 (str_l) ((i + 1 )) (need_pre))))) ” 
-  &&  “ (0 <= (Znth i (c_string (str_l)) 0)) ” 
-  &&  “ ((Znth i (c_string (str_l)) 0) <= 127) ” 
-  &&  “ (0 <= len) ” 
-  &&  “ (len < INT_MAX) ” 
-  &&  “ (0 <= retval) ” 
-  &&  “ (retval <= 1) ” 
-  &&  “ (0 <= need_pre) ” 
-  &&  “ (need_pre < INT_MAX) ” 
-  &&  “ (valid_string str_l ) ” 
-  &&  “ (all_ascii str_l ) ” 
-  &&  “ (valid_select_words_input_117 str_l ) ” 
-  &&  “ (((string_length (str_l)) + 2 ) < INT_MAX) ” 
-  &&  “ (problem_117_pre_z str_l ) ” 
-  &&  “ (select_scan_state_117 str_l (i + 1 ) i 0 need_pre output_rows ) ”
-  &&  (select_words_rows_heap_117 output_ptrs_2 output_rows )
-).
-
-Definition select_words_entail_wit_8_3 := 
-(
-forall (need_pre: Z) (s_pre: Z) (str_l: (@list Z)) (addc: Z) (len: Z) (ch: Z) (numc: Z) (start: Z) (output_ptrs_2: (@list Z)) (output_rows_2: (@list (@list Z))) (out_size: Z) (data: Z) (out: Z) (n: Z) (i: Z) (retval: Z) (PreH1 : (retval <> 0)) (PreH2 : (0 <= retval)) (PreH3 : (retval <= 1)) (PreH4 : (retval = 1)) (PreH5 : ((is_consonant_z_117 ((Znth i (c_string (str_l)) 0))) = true)) (PreH6 : (0 <= ((string_length (str_l)) + 1 ))) (PreH7 : (start >= 0)) (PreH8 : ((Znth i (c_string (str_l)) 0) <> 32)) (PreH9 : (i < n)) (PreH10 : (0 <= i)) (PreH11 : (i <= n)) (PreH12 : (n = (string_length (str_l)))) (PreH13 : (out <> 0)) (PreH14 : (data <> 0)) (PreH15 : (0 <= out_size)) (PreH16 : (out_size <= i)) (PreH17 : (out_size = (Zlength (output_rows_2)))) (PreH18 : ((Zlength (output_ptrs_2)) = out_size)) (PreH19 : ((-1) <= start)) (PreH20 : (start < i)) (PreH21 : (0 <= numc)) (PreH22 : (numc <= i)) (PreH23 : (0 <= ch)) (PreH24 : (ch <= 127)) (PreH25 : (0 <= len)) (PreH26 : (len < INT_MAX)) (PreH27 : (0 <= addc)) (PreH28 : (addc <= 1)) (PreH29 : (0 <= need_pre)) (PreH30 : (need_pre < INT_MAX)) (PreH31 : (valid_string str_l )) (PreH32 : (all_ascii str_l )) (PreH33 : (valid_select_words_input_117 str_l )) (PreH34 : (((string_length (str_l)) + 2 ) < INT_MAX)) (PreH35 : (problem_117_pre_z str_l )) (PreH36 : (select_scan_state_117 str_l i start numc need_pre output_rows_2 )) ,
-  (CharArray.full s_pre ((string_length (str_l)) + 1 ) (c_string (str_l)) )
-  **  ((&((out)  # "<anonymous struct>" ->ₛ "data")) # Ptr  |-> data)
-  **  ((&((out)  # "<anonymous struct>" ->ₛ "size")) # Int  |-> out_size)
-  **  (PtrArray.seg data 0 out_size output_ptrs_2 )
-  **  (PtrArray.undef_seg data out_size (n + 1 ) )
-  **  (select_words_rows_heap_117 output_ptrs_2 output_rows_2 )
-|--
-  EX (output_ptrs: (@list Z))  (output_rows: (@list (@list Z))) ,
-  “ (0 <= i) ” 
-  &&  “ (i < n) ” 
-  &&  “ (n = (string_length (str_l))) ” 
-  &&  “ (out <> 0) ” 
-  &&  “ (data <> 0) ” 
-  &&  “ (0 <= out_size) ” 
-  &&  “ (out_size <= i) ” 
-  &&  “ (out_size = (Zlength (output_rows))) ” 
-  &&  “ ((Zlength (output_ptrs)) = out_size) ” 
-  &&  “ (0 <= start) ” 
-  &&  “ (start <= i) ” 
-  &&  “ (0 <= (numc + 1 )) ” 
-  &&  “ ((numc + 1 ) <= (i + 1 )) ” 
-  &&  “ ((is_space_z_117 ((Znth i (c_string (str_l)) 0))) = false) ” 
-  &&  “ ((numc + 1 ) = (count_consonants_z_117 ((select_current_117 (str_l) ((i + 1 )) (need_pre))))) ” 
-  &&  “ (0 <= (Znth i (c_string (str_l)) 0)) ” 
-  &&  “ ((Znth i (c_string (str_l)) 0) <= 127) ” 
-  &&  “ (0 <= len) ” 
-  &&  “ (len < INT_MAX) ” 
-  &&  “ (0 <= retval) ” 
-  &&  “ (retval <= 1) ” 
-  &&  “ (0 <= need_pre) ” 
-  &&  “ (need_pre < INT_MAX) ” 
-  &&  “ (valid_string str_l ) ” 
-  &&  “ (all_ascii str_l ) ” 
-  &&  “ (valid_select_words_input_117 str_l ) ” 
-  &&  “ (((string_length (str_l)) + 2 ) < INT_MAX) ” 
-  &&  “ (problem_117_pre_z str_l ) ” 
-  &&  “ (select_scan_state_117 str_l (i + 1 ) start (numc + 1 ) need_pre output_rows ) ”
-  &&  ((&((out)  # "<anonymous struct>" ->ₛ "data")) # Ptr  |-> data)
-  **  ((&((out)  # "<anonymous struct>" ->ₛ "size")) # Int  |-> out_size)
-  **  (store_string s_pre str_l )
-  **  (PtrArray.seg data 0 out_size output_ptrs )
-  **  (PtrArray.undef_seg data out_size (n + 1 ) )
-  **  (select_words_rows_heap_117 output_ptrs output_rows )
-) \/
-(
-forall (need_pre: Z) (str_l: (@list Z)) (addc: Z) (len: Z) (ch: Z) (numc: Z) (start: Z) (output_ptrs_2: (@list Z)) (output_rows_2: (@list (@list Z))) (out_size: Z) (data: Z) (out: Z) (n: Z) (i: Z) (retval: Z) (PreH1 : (retval <> 0)) (PreH2 : (0 <= retval)) (PreH3 : (retval <= 1)) (PreH4 : (retval = 1)) (PreH5 : ((is_consonant_z_117 ((Znth i (c_string (str_l)) 0))) = true)) (PreH6 : (0 <= ((string_length (str_l)) + 1 ))) (PreH7 : (start >= 0)) (PreH8 : ((Znth i (c_string (str_l)) 0) <> 32)) (PreH9 : (i < n)) (PreH10 : (0 <= i)) (PreH11 : (i <= n)) (PreH12 : (n = (string_length (str_l)))) (PreH13 : (out <> 0)) (PreH14 : (data <> 0)) (PreH15 : (0 <= out_size)) (PreH16 : (out_size <= i)) (PreH17 : (out_size = (Zlength (output_rows_2)))) (PreH18 : ((Zlength (output_ptrs_2)) = out_size)) (PreH19 : ((-1) <= start)) (PreH20 : (start < i)) (PreH21 : (0 <= numc)) (PreH22 : (numc <= i)) (PreH23 : (0 <= ch)) (PreH24 : (ch <= 127)) (PreH25 : (0 <= len)) (PreH26 : (len < INT_MAX)) (PreH27 : (0 <= addc)) (PreH28 : (addc <= 1)) (PreH29 : (0 <= need_pre)) (PreH30 : (need_pre < INT_MAX)) (PreH31 : (valid_string str_l )) (PreH32 : (all_ascii str_l )) (PreH33 : (valid_select_words_input_117 str_l )) (PreH34 : (((string_length (str_l)) + 2 ) < INT_MAX)) (PreH35 : (problem_117_pre_z str_l )) (PreH36 : (select_scan_state_117 str_l i start numc need_pre output_rows_2 )) ,
-  (select_words_rows_heap_117 output_ptrs_2 output_rows_2 )
-|--
-  EX (output_rows: (@list (@list Z))) ,
-  “ (0 <= i) ” 
-  &&  “ (i < n) ” 
-  &&  “ (n = (string_length (str_l))) ” 
-  &&  “ (out <> 0) ” 
-  &&  “ (data <> 0) ” 
-  &&  “ (0 <= out_size) ” 
-  &&  “ (out_size <= i) ” 
-  &&  “ (out_size = (Zlength (output_rows))) ” 
-  &&  “ ((Zlength (output_ptrs_2)) = out_size) ” 
-  &&  “ (0 <= start) ” 
-  &&  “ (start <= i) ” 
-  &&  “ (0 <= (numc + 1 )) ” 
-  &&  “ ((numc + 1 ) <= (i + 1 )) ” 
-  &&  “ ((is_space_z_117 ((Znth i (c_string (str_l)) 0))) = false) ” 
-  &&  “ ((numc + 1 ) = (count_consonants_z_117 ((select_current_117 (str_l) ((i + 1 )) (need_pre))))) ” 
-  &&  “ (0 <= (Znth i (c_string (str_l)) 0)) ” 
-  &&  “ ((Znth i (c_string (str_l)) 0) <= 127) ” 
-  &&  “ (0 <= len) ” 
-  &&  “ (len < INT_MAX) ” 
-  &&  “ (0 <= retval) ” 
-  &&  “ (retval <= 1) ” 
-  &&  “ (0 <= need_pre) ” 
-  &&  “ (need_pre < INT_MAX) ” 
-  &&  “ (valid_string str_l ) ” 
-  &&  “ (all_ascii str_l ) ” 
-  &&  “ (valid_select_words_input_117 str_l ) ” 
-  &&  “ (((string_length (str_l)) + 2 ) < INT_MAX) ” 
-  &&  “ (problem_117_pre_z str_l ) ” 
-  &&  “ (select_scan_state_117 str_l (i + 1 ) start (numc + 1 ) need_pre output_rows ) ”
-  &&  (select_words_rows_heap_117 output_ptrs_2 output_rows )
-).
-
-Definition select_words_entail_wit_8_4 := 
-(
 forall (need_pre: Z) (s_pre: Z) (str_l: (@list Z)) (addc: Z) (len: Z) (ch: Z) (numc: Z) (start: Z) (output_ptrs_2: (@list Z)) (output_rows_2: (@list (@list Z))) (out_size: Z) (data: Z) (out: Z) (n: Z) (i: Z) (retval: Z) (PreH1 : (retval <> 0)) (PreH2 : (0 <= retval)) (PreH3 : (retval <= 1)) (PreH4 : (retval = 1)) (PreH5 : ((is_consonant_z_117 ((Znth i (c_string (str_l)) 0))) = true)) (PreH6 : (0 <= ((string_length (str_l)) + 1 ))) (PreH7 : (start < 0)) (PreH8 : ((Znth i (c_string (str_l)) 0) <> 32)) (PreH9 : (i < n)) (PreH10 : (0 <= i)) (PreH11 : (i <= n)) (PreH12 : (n = (string_length (str_l)))) (PreH13 : (out <> 0)) (PreH14 : (data <> 0)) (PreH15 : (0 <= out_size)) (PreH16 : (out_size <= i)) (PreH17 : (out_size = (Zlength (output_rows_2)))) (PreH18 : ((Zlength (output_ptrs_2)) = out_size)) (PreH19 : ((-1) <= start)) (PreH20 : (start < i)) (PreH21 : (0 <= numc)) (PreH22 : (numc <= i)) (PreH23 : (0 <= ch)) (PreH24 : (ch <= 127)) (PreH25 : (0 <= len)) (PreH26 : (len < INT_MAX)) (PreH27 : (0 <= addc)) (PreH28 : (addc <= 1)) (PreH29 : (0 <= need_pre)) (PreH30 : (need_pre < INT_MAX)) (PreH31 : (valid_string str_l )) (PreH32 : (all_ascii str_l )) (PreH33 : (valid_select_words_input_117 str_l )) (PreH34 : (((string_length (str_l)) + 2 ) < INT_MAX)) (PreH35 : (problem_117_pre_z str_l )) (PreH36 : (select_scan_state_117 str_l i start numc need_pre output_rows_2 )) ,
   (CharArray.full s_pre ((string_length (str_l)) + 1 ) (c_string (str_l)) )
-  **  ((&((out)  # "<anonymous struct>" ->ₛ "data")) # Ptr  |-> data)
-  **  ((&((out)  # "<anonymous struct>" ->ₛ "size")) # Int  |-> out_size)
+  **  ((&((out)  # "anonymous struct 1" ->ₛ "data")) # Ptr  |-> data)
+  **  ((&((out)  # "anonymous struct 1" ->ₛ "size")) # Int  |-> out_size)
   **  (PtrArray.seg data 0 out_size output_ptrs_2 )
   **  (PtrArray.undef_seg data out_size (n + 1 ) )
   **  (select_words_rows_heap_117 output_ptrs_2 output_rows_2 )
@@ -3078,8 +2870,8 @@ forall (need_pre: Z) (s_pre: Z) (str_l: (@list Z)) (addc: Z) (len: Z) (ch: Z) (n
   &&  “ (((string_length (str_l)) + 2 ) < INT_MAX) ” 
   &&  “ (problem_117_pre_z str_l ) ” 
   &&  “ (select_scan_state_117 str_l (i + 1 ) i (0 + 1 ) need_pre output_rows ) ”
-  &&  ((&((out)  # "<anonymous struct>" ->ₛ "data")) # Ptr  |-> data)
-  **  ((&((out)  # "<anonymous struct>" ->ₛ "size")) # Int  |-> out_size)
+  &&  ((&((out)  # "anonymous struct 1" ->ₛ "data")) # Ptr  |-> data)
+  **  ((&((out)  # "anonymous struct 1" ->ₛ "size")) # Int  |-> out_size)
   **  (store_string s_pre str_l )
   **  (PtrArray.seg data 0 out_size output_ptrs )
   **  (PtrArray.undef_seg data out_size (n + 1 ) )
@@ -3087,9 +2879,52 @@ forall (need_pre: Z) (s_pre: Z) (str_l: (@list Z)) (addc: Z) (len: Z) (ch: Z) (n
 ) \/
 (
 forall (need_pre: Z) (str_l: (@list Z)) (addc: Z) (len: Z) (ch: Z) (numc: Z) (start: Z) (output_ptrs_2: (@list Z)) (output_rows_2: (@list (@list Z))) (out_size: Z) (data: Z) (out: Z) (n: Z) (i: Z) (retval: Z) (PreH1 : (retval <> 0)) (PreH2 : (0 <= retval)) (PreH3 : (retval <= 1)) (PreH4 : (retval = 1)) (PreH5 : ((is_consonant_z_117 ((Znth i (c_string (str_l)) 0))) = true)) (PreH6 : (0 <= ((string_length (str_l)) + 1 ))) (PreH7 : (start < 0)) (PreH8 : ((Znth i (c_string (str_l)) 0) <> 32)) (PreH9 : (i < n)) (PreH10 : (0 <= i)) (PreH11 : (i <= n)) (PreH12 : (n = (string_length (str_l)))) (PreH13 : (out <> 0)) (PreH14 : (data <> 0)) (PreH15 : (0 <= out_size)) (PreH16 : (out_size <= i)) (PreH17 : (out_size = (Zlength (output_rows_2)))) (PreH18 : ((Zlength (output_ptrs_2)) = out_size)) (PreH19 : ((-1) <= start)) (PreH20 : (start < i)) (PreH21 : (0 <= numc)) (PreH22 : (numc <= i)) (PreH23 : (0 <= ch)) (PreH24 : (ch <= 127)) (PreH25 : (0 <= len)) (PreH26 : (len < INT_MAX)) (PreH27 : (0 <= addc)) (PreH28 : (addc <= 1)) (PreH29 : (0 <= need_pre)) (PreH30 : (need_pre < INT_MAX)) (PreH31 : (valid_string str_l )) (PreH32 : (all_ascii str_l )) (PreH33 : (valid_select_words_input_117 str_l )) (PreH34 : (((string_length (str_l)) + 2 ) < INT_MAX)) (PreH35 : (problem_117_pre_z str_l )) (PreH36 : (select_scan_state_117 str_l i start numc need_pre output_rows_2 )) ,
-  (select_words_rows_heap_117 output_ptrs_2 output_rows_2 )
+  TT && emp 
 |--
-  EX (output_rows: (@list (@list Z))) ,
+  “ (select_scan_state_117 str_l (i + 1 ) i (0 + 1 ) need_pre output_rows_2 ) ” 
+  &&  “ ((Znth i (c_string (str_l)) 0) <= 127) ” 
+  &&  “ (0 <= (Znth i (c_string (str_l)) 0)) ” 
+  &&  “ ((0 + 1 ) = (count_consonants_z_117 ((select_current_117 (str_l) ((i + 1 )) (need_pre))))) ” 
+  &&  “ ((is_space_z_117 ((Znth i (c_string (str_l)) 0))) = false) ”
+  &&  emp
+).
+
+Definition select_words_entail_wit_8_1_split_goal_1 := 
+forall (need_pre: Z) (str_l: (@list Z)) (addc: Z) (len: Z) (ch: Z) (numc: Z) (start: Z) (output_ptrs_2: (@list Z)) (output_rows_2: (@list (@list Z))) (out_size: Z) (data: Z) (out: Z) (n: Z) (i: Z) (retval: Z) (PreH1 : (retval <> 0)) (PreH2 : (0 <= retval)) (PreH3 : (retval <= 1)) (PreH4 : (retval = 1)) (PreH5 : ((is_consonant_z_117 ((Znth i (c_string (str_l)) 0))) = true)) (PreH6 : (0 <= ((string_length (str_l)) + 1 ))) (PreH7 : (start < 0)) (PreH8 : ((Znth i (c_string (str_l)) 0) <> 32)) (PreH9 : (i < n)) (PreH10 : (0 <= i)) (PreH11 : (i <= n)) (PreH12 : (n = (string_length (str_l)))) (PreH13 : (out <> 0)) (PreH14 : (data <> 0)) (PreH15 : (0 <= out_size)) (PreH16 : (out_size <= i)) (PreH17 : (out_size = (Zlength (output_rows_2)))) (PreH18 : ((Zlength (output_ptrs_2)) = out_size)) (PreH19 : ((-1) <= start)) (PreH20 : (start < i)) (PreH21 : (0 <= numc)) (PreH22 : (numc <= i)) (PreH23 : (0 <= ch)) (PreH24 : (ch <= 127)) (PreH25 : (0 <= len)) (PreH26 : (len < INT_MAX)) (PreH27 : (0 <= addc)) (PreH28 : (addc <= 1)) (PreH29 : (0 <= need_pre)) (PreH30 : (need_pre < INT_MAX)) (PreH31 : (valid_string str_l )) (PreH32 : (all_ascii str_l )) (PreH33 : (valid_select_words_input_117 str_l )) (PreH34 : (((string_length (str_l)) + 2 ) < INT_MAX)) (PreH35 : (problem_117_pre_z str_l )) (PreH36 : (select_scan_state_117 str_l i start numc need_pre output_rows_2 )) ,
+  (select_scan_state_117 str_l (i + 1 ) i (0 + 1 ) need_pre output_rows_2 )
+.
+
+Definition select_words_entail_wit_8_1_split_goal_2 := 
+forall (need_pre: Z) (str_l: (@list Z)) (addc: Z) (len: Z) (ch: Z) (numc: Z) (start: Z) (output_ptrs_2: (@list Z)) (output_rows_2: (@list (@list Z))) (out_size: Z) (data: Z) (out: Z) (n: Z) (i: Z) (retval: Z) (PreH1 : (retval <> 0)) (PreH2 : (0 <= retval)) (PreH3 : (retval <= 1)) (PreH4 : (retval = 1)) (PreH5 : ((is_consonant_z_117 ((Znth i (c_string (str_l)) 0))) = true)) (PreH6 : (0 <= ((string_length (str_l)) + 1 ))) (PreH7 : (start < 0)) (PreH8 : ((Znth i (c_string (str_l)) 0) <> 32)) (PreH9 : (i < n)) (PreH10 : (0 <= i)) (PreH11 : (i <= n)) (PreH12 : (n = (string_length (str_l)))) (PreH13 : (out <> 0)) (PreH14 : (data <> 0)) (PreH15 : (0 <= out_size)) (PreH16 : (out_size <= i)) (PreH17 : (out_size = (Zlength (output_rows_2)))) (PreH18 : ((Zlength (output_ptrs_2)) = out_size)) (PreH19 : ((-1) <= start)) (PreH20 : (start < i)) (PreH21 : (0 <= numc)) (PreH22 : (numc <= i)) (PreH23 : (0 <= ch)) (PreH24 : (ch <= 127)) (PreH25 : (0 <= len)) (PreH26 : (len < INT_MAX)) (PreH27 : (0 <= addc)) (PreH28 : (addc <= 1)) (PreH29 : (0 <= need_pre)) (PreH30 : (need_pre < INT_MAX)) (PreH31 : (valid_string str_l )) (PreH32 : (all_ascii str_l )) (PreH33 : (valid_select_words_input_117 str_l )) (PreH34 : (((string_length (str_l)) + 2 ) < INT_MAX)) (PreH35 : (problem_117_pre_z str_l )) (PreH36 : (select_scan_state_117 str_l i start numc need_pre output_rows_2 )) ,
+  ((Znth i (c_string (str_l)) 0) <= 127)
+.
+
+Definition select_words_entail_wit_8_1_split_goal_3 := 
+forall (need_pre: Z) (str_l: (@list Z)) (addc: Z) (len: Z) (ch: Z) (numc: Z) (start: Z) (output_ptrs_2: (@list Z)) (output_rows_2: (@list (@list Z))) (out_size: Z) (data: Z) (out: Z) (n: Z) (i: Z) (retval: Z) (PreH1 : (retval <> 0)) (PreH2 : (0 <= retval)) (PreH3 : (retval <= 1)) (PreH4 : (retval = 1)) (PreH5 : ((is_consonant_z_117 ((Znth i (c_string (str_l)) 0))) = true)) (PreH6 : (0 <= ((string_length (str_l)) + 1 ))) (PreH7 : (start < 0)) (PreH8 : ((Znth i (c_string (str_l)) 0) <> 32)) (PreH9 : (i < n)) (PreH10 : (0 <= i)) (PreH11 : (i <= n)) (PreH12 : (n = (string_length (str_l)))) (PreH13 : (out <> 0)) (PreH14 : (data <> 0)) (PreH15 : (0 <= out_size)) (PreH16 : (out_size <= i)) (PreH17 : (out_size = (Zlength (output_rows_2)))) (PreH18 : ((Zlength (output_ptrs_2)) = out_size)) (PreH19 : ((-1) <= start)) (PreH20 : (start < i)) (PreH21 : (0 <= numc)) (PreH22 : (numc <= i)) (PreH23 : (0 <= ch)) (PreH24 : (ch <= 127)) (PreH25 : (0 <= len)) (PreH26 : (len < INT_MAX)) (PreH27 : (0 <= addc)) (PreH28 : (addc <= 1)) (PreH29 : (0 <= need_pre)) (PreH30 : (need_pre < INT_MAX)) (PreH31 : (valid_string str_l )) (PreH32 : (all_ascii str_l )) (PreH33 : (valid_select_words_input_117 str_l )) (PreH34 : (((string_length (str_l)) + 2 ) < INT_MAX)) (PreH35 : (problem_117_pre_z str_l )) (PreH36 : (select_scan_state_117 str_l i start numc need_pre output_rows_2 )) ,
+  (0 <= (Znth i (c_string (str_l)) 0))
+.
+
+Definition select_words_entail_wit_8_1_split_goal_4 := 
+forall (need_pre: Z) (str_l: (@list Z)) (addc: Z) (len: Z) (ch: Z) (numc: Z) (start: Z) (output_ptrs_2: (@list Z)) (output_rows_2: (@list (@list Z))) (out_size: Z) (data: Z) (out: Z) (n: Z) (i: Z) (retval: Z) (PreH1 : (retval <> 0)) (PreH2 : (0 <= retval)) (PreH3 : (retval <= 1)) (PreH4 : (retval = 1)) (PreH5 : ((is_consonant_z_117 ((Znth i (c_string (str_l)) 0))) = true)) (PreH6 : (0 <= ((string_length (str_l)) + 1 ))) (PreH7 : (start < 0)) (PreH8 : ((Znth i (c_string (str_l)) 0) <> 32)) (PreH9 : (i < n)) (PreH10 : (0 <= i)) (PreH11 : (i <= n)) (PreH12 : (n = (string_length (str_l)))) (PreH13 : (out <> 0)) (PreH14 : (data <> 0)) (PreH15 : (0 <= out_size)) (PreH16 : (out_size <= i)) (PreH17 : (out_size = (Zlength (output_rows_2)))) (PreH18 : ((Zlength (output_ptrs_2)) = out_size)) (PreH19 : ((-1) <= start)) (PreH20 : (start < i)) (PreH21 : (0 <= numc)) (PreH22 : (numc <= i)) (PreH23 : (0 <= ch)) (PreH24 : (ch <= 127)) (PreH25 : (0 <= len)) (PreH26 : (len < INT_MAX)) (PreH27 : (0 <= addc)) (PreH28 : (addc <= 1)) (PreH29 : (0 <= need_pre)) (PreH30 : (need_pre < INT_MAX)) (PreH31 : (valid_string str_l )) (PreH32 : (all_ascii str_l )) (PreH33 : (valid_select_words_input_117 str_l )) (PreH34 : (((string_length (str_l)) + 2 ) < INT_MAX)) (PreH35 : (problem_117_pre_z str_l )) (PreH36 : (select_scan_state_117 str_l i start numc need_pre output_rows_2 )) ,
+  ((0 + 1 ) = (count_consonants_z_117 ((select_current_117 (str_l) ((i + 1 )) (need_pre)))))
+.
+
+Definition select_words_entail_wit_8_1_split_goal_5 := 
+forall (need_pre: Z) (str_l: (@list Z)) (addc: Z) (len: Z) (ch: Z) (numc: Z) (start: Z) (output_ptrs_2: (@list Z)) (output_rows_2: (@list (@list Z))) (out_size: Z) (data: Z) (out: Z) (n: Z) (i: Z) (retval: Z) (PreH1 : (retval <> 0)) (PreH2 : (0 <= retval)) (PreH3 : (retval <= 1)) (PreH4 : (retval = 1)) (PreH5 : ((is_consonant_z_117 ((Znth i (c_string (str_l)) 0))) = true)) (PreH6 : (0 <= ((string_length (str_l)) + 1 ))) (PreH7 : (start < 0)) (PreH8 : ((Znth i (c_string (str_l)) 0) <> 32)) (PreH9 : (i < n)) (PreH10 : (0 <= i)) (PreH11 : (i <= n)) (PreH12 : (n = (string_length (str_l)))) (PreH13 : (out <> 0)) (PreH14 : (data <> 0)) (PreH15 : (0 <= out_size)) (PreH16 : (out_size <= i)) (PreH17 : (out_size = (Zlength (output_rows_2)))) (PreH18 : ((Zlength (output_ptrs_2)) = out_size)) (PreH19 : ((-1) <= start)) (PreH20 : (start < i)) (PreH21 : (0 <= numc)) (PreH22 : (numc <= i)) (PreH23 : (0 <= ch)) (PreH24 : (ch <= 127)) (PreH25 : (0 <= len)) (PreH26 : (len < INT_MAX)) (PreH27 : (0 <= addc)) (PreH28 : (addc <= 1)) (PreH29 : (0 <= need_pre)) (PreH30 : (need_pre < INT_MAX)) (PreH31 : (valid_string str_l )) (PreH32 : (all_ascii str_l )) (PreH33 : (valid_select_words_input_117 str_l )) (PreH34 : (((string_length (str_l)) + 2 ) < INT_MAX)) (PreH35 : (problem_117_pre_z str_l )) (PreH36 : (select_scan_state_117 str_l i start numc need_pre output_rows_2 )) ,
+  ((is_space_z_117 ((Znth i (c_string (str_l)) 0))) = false)
+.
+
+Definition select_words_entail_wit_8_2 := 
+(
+forall (need_pre: Z) (s_pre: Z) (str_l: (@list Z)) (addc: Z) (len: Z) (ch: Z) (numc: Z) (start: Z) (output_ptrs_2: (@list Z)) (output_rows_2: (@list (@list Z))) (out_size: Z) (data: Z) (out: Z) (n: Z) (i: Z) (retval: Z) (PreH1 : (retval <> 0)) (PreH2 : (0 <= retval)) (PreH3 : (retval <= 1)) (PreH4 : (retval = 1)) (PreH5 : ((is_consonant_z_117 ((Znth i (c_string (str_l)) 0))) = true)) (PreH6 : (0 <= ((string_length (str_l)) + 1 ))) (PreH7 : (start >= 0)) (PreH8 : ((Znth i (c_string (str_l)) 0) <> 32)) (PreH9 : (i < n)) (PreH10 : (0 <= i)) (PreH11 : (i <= n)) (PreH12 : (n = (string_length (str_l)))) (PreH13 : (out <> 0)) (PreH14 : (data <> 0)) (PreH15 : (0 <= out_size)) (PreH16 : (out_size <= i)) (PreH17 : (out_size = (Zlength (output_rows_2)))) (PreH18 : ((Zlength (output_ptrs_2)) = out_size)) (PreH19 : ((-1) <= start)) (PreH20 : (start < i)) (PreH21 : (0 <= numc)) (PreH22 : (numc <= i)) (PreH23 : (0 <= ch)) (PreH24 : (ch <= 127)) (PreH25 : (0 <= len)) (PreH26 : (len < INT_MAX)) (PreH27 : (0 <= addc)) (PreH28 : (addc <= 1)) (PreH29 : (0 <= need_pre)) (PreH30 : (need_pre < INT_MAX)) (PreH31 : (valid_string str_l )) (PreH32 : (all_ascii str_l )) (PreH33 : (valid_select_words_input_117 str_l )) (PreH34 : (((string_length (str_l)) + 2 ) < INT_MAX)) (PreH35 : (problem_117_pre_z str_l )) (PreH36 : (select_scan_state_117 str_l i start numc need_pre output_rows_2 )) ,
+  (CharArray.full s_pre ((string_length (str_l)) + 1 ) (c_string (str_l)) )
+  **  ((&((out)  # "anonymous struct 1" ->ₛ "data")) # Ptr  |-> data)
+  **  ((&((out)  # "anonymous struct 1" ->ₛ "size")) # Int  |-> out_size)
+  **  (PtrArray.seg data 0 out_size output_ptrs_2 )
+  **  (PtrArray.undef_seg data out_size (n + 1 ) )
+  **  (select_words_rows_heap_117 output_ptrs_2 output_rows_2 )
+|--
+  EX (output_ptrs: (@list Z))  (output_rows: (@list (@list Z))) ,
   “ (0 <= i) ” 
   &&  “ (i < n) ” 
   &&  “ (n = (string_length (str_l))) ” 
@@ -3098,13 +2933,13 @@ forall (need_pre: Z) (str_l: (@list Z)) (addc: Z) (len: Z) (ch: Z) (numc: Z) (st
   &&  “ (0 <= out_size) ” 
   &&  “ (out_size <= i) ” 
   &&  “ (out_size = (Zlength (output_rows))) ” 
-  &&  “ ((Zlength (output_ptrs_2)) = out_size) ” 
-  &&  “ (0 <= i) ” 
-  &&  “ (i <= i) ” 
-  &&  “ (0 <= (0 + 1 )) ” 
-  &&  “ ((0 + 1 ) <= (i + 1 )) ” 
+  &&  “ ((Zlength (output_ptrs)) = out_size) ” 
+  &&  “ (0 <= start) ” 
+  &&  “ (start <= i) ” 
+  &&  “ (0 <= (numc + 1 )) ” 
+  &&  “ ((numc + 1 ) <= (i + 1 )) ” 
   &&  “ ((is_space_z_117 ((Znth i (c_string (str_l)) 0))) = false) ” 
-  &&  “ ((0 + 1 ) = (count_consonants_z_117 ((select_current_117 (str_l) ((i + 1 )) (need_pre))))) ” 
+  &&  “ ((numc + 1 ) = (count_consonants_z_117 ((select_current_117 (str_l) ((i + 1 )) (need_pre))))) ” 
   &&  “ (0 <= (Znth i (c_string (str_l)) 0)) ” 
   &&  “ ((Znth i (c_string (str_l)) 0) <= 127) ” 
   &&  “ (0 <= len) ” 
@@ -3118,14 +2953,223 @@ forall (need_pre: Z) (str_l: (@list Z)) (addc: Z) (len: Z) (ch: Z) (numc: Z) (st
   &&  “ (valid_select_words_input_117 str_l ) ” 
   &&  “ (((string_length (str_l)) + 2 ) < INT_MAX) ” 
   &&  “ (problem_117_pre_z str_l ) ” 
-  &&  “ (select_scan_state_117 str_l (i + 1 ) i (0 + 1 ) need_pre output_rows ) ”
-  &&  (select_words_rows_heap_117 output_ptrs_2 output_rows )
+  &&  “ (select_scan_state_117 str_l (i + 1 ) start (numc + 1 ) need_pre output_rows ) ”
+  &&  ((&((out)  # "anonymous struct 1" ->ₛ "data")) # Ptr  |-> data)
+  **  ((&((out)  # "anonymous struct 1" ->ₛ "size")) # Int  |-> out_size)
+  **  (store_string s_pre str_l )
+  **  (PtrArray.seg data 0 out_size output_ptrs )
+  **  (PtrArray.undef_seg data out_size (n + 1 ) )
+  **  (select_words_rows_heap_117 output_ptrs output_rows )
+) \/
+(
+forall (need_pre: Z) (str_l: (@list Z)) (addc: Z) (len: Z) (ch: Z) (numc: Z) (start: Z) (output_ptrs_2: (@list Z)) (output_rows_2: (@list (@list Z))) (out_size: Z) (data: Z) (out: Z) (n: Z) (i: Z) (retval: Z) (PreH1 : (retval <> 0)) (PreH2 : (0 <= retval)) (PreH3 : (retval <= 1)) (PreH4 : (retval = 1)) (PreH5 : ((is_consonant_z_117 ((Znth i (c_string (str_l)) 0))) = true)) (PreH6 : (0 <= ((string_length (str_l)) + 1 ))) (PreH7 : (start >= 0)) (PreH8 : ((Znth i (c_string (str_l)) 0) <> 32)) (PreH9 : (i < n)) (PreH10 : (0 <= i)) (PreH11 : (i <= n)) (PreH12 : (n = (string_length (str_l)))) (PreH13 : (out <> 0)) (PreH14 : (data <> 0)) (PreH15 : (0 <= out_size)) (PreH16 : (out_size <= i)) (PreH17 : (out_size = (Zlength (output_rows_2)))) (PreH18 : ((Zlength (output_ptrs_2)) = out_size)) (PreH19 : ((-1) <= start)) (PreH20 : (start < i)) (PreH21 : (0 <= numc)) (PreH22 : (numc <= i)) (PreH23 : (0 <= ch)) (PreH24 : (ch <= 127)) (PreH25 : (0 <= len)) (PreH26 : (len < INT_MAX)) (PreH27 : (0 <= addc)) (PreH28 : (addc <= 1)) (PreH29 : (0 <= need_pre)) (PreH30 : (need_pre < INT_MAX)) (PreH31 : (valid_string str_l )) (PreH32 : (all_ascii str_l )) (PreH33 : (valid_select_words_input_117 str_l )) (PreH34 : (((string_length (str_l)) + 2 ) < INT_MAX)) (PreH35 : (problem_117_pre_z str_l )) (PreH36 : (select_scan_state_117 str_l i start numc need_pre output_rows_2 )) ,
+  TT && emp 
+|--
+  “ (select_scan_state_117 str_l (i + 1 ) start (numc + 1 ) need_pre output_rows_2 ) ” 
+  &&  “ ((Znth i (c_string (str_l)) 0) <= 127) ” 
+  &&  “ (0 <= (Znth i (c_string (str_l)) 0)) ” 
+  &&  “ ((numc + 1 ) = (count_consonants_z_117 ((select_current_117 (str_l) ((i + 1 )) (need_pre))))) ” 
+  &&  “ ((is_space_z_117 ((Znth i (c_string (str_l)) 0))) = false) ”
+  &&  emp
 ).
+
+Definition select_words_entail_wit_8_2_split_goal_1 := 
+forall (need_pre: Z) (str_l: (@list Z)) (addc: Z) (len: Z) (ch: Z) (numc: Z) (start: Z) (output_ptrs_2: (@list Z)) (output_rows_2: (@list (@list Z))) (out_size: Z) (data: Z) (out: Z) (n: Z) (i: Z) (retval: Z) (PreH1 : (retval <> 0)) (PreH2 : (0 <= retval)) (PreH3 : (retval <= 1)) (PreH4 : (retval = 1)) (PreH5 : ((is_consonant_z_117 ((Znth i (c_string (str_l)) 0))) = true)) (PreH6 : (0 <= ((string_length (str_l)) + 1 ))) (PreH7 : (start >= 0)) (PreH8 : ((Znth i (c_string (str_l)) 0) <> 32)) (PreH9 : (i < n)) (PreH10 : (0 <= i)) (PreH11 : (i <= n)) (PreH12 : (n = (string_length (str_l)))) (PreH13 : (out <> 0)) (PreH14 : (data <> 0)) (PreH15 : (0 <= out_size)) (PreH16 : (out_size <= i)) (PreH17 : (out_size = (Zlength (output_rows_2)))) (PreH18 : ((Zlength (output_ptrs_2)) = out_size)) (PreH19 : ((-1) <= start)) (PreH20 : (start < i)) (PreH21 : (0 <= numc)) (PreH22 : (numc <= i)) (PreH23 : (0 <= ch)) (PreH24 : (ch <= 127)) (PreH25 : (0 <= len)) (PreH26 : (len < INT_MAX)) (PreH27 : (0 <= addc)) (PreH28 : (addc <= 1)) (PreH29 : (0 <= need_pre)) (PreH30 : (need_pre < INT_MAX)) (PreH31 : (valid_string str_l )) (PreH32 : (all_ascii str_l )) (PreH33 : (valid_select_words_input_117 str_l )) (PreH34 : (((string_length (str_l)) + 2 ) < INT_MAX)) (PreH35 : (problem_117_pre_z str_l )) (PreH36 : (select_scan_state_117 str_l i start numc need_pre output_rows_2 )) ,
+  (select_scan_state_117 str_l (i + 1 ) start (numc + 1 ) need_pre output_rows_2 )
+.
+
+Definition select_words_entail_wit_8_2_split_goal_2 := 
+forall (need_pre: Z) (str_l: (@list Z)) (addc: Z) (len: Z) (ch: Z) (numc: Z) (start: Z) (output_ptrs_2: (@list Z)) (output_rows_2: (@list (@list Z))) (out_size: Z) (data: Z) (out: Z) (n: Z) (i: Z) (retval: Z) (PreH1 : (retval <> 0)) (PreH2 : (0 <= retval)) (PreH3 : (retval <= 1)) (PreH4 : (retval = 1)) (PreH5 : ((is_consonant_z_117 ((Znth i (c_string (str_l)) 0))) = true)) (PreH6 : (0 <= ((string_length (str_l)) + 1 ))) (PreH7 : (start >= 0)) (PreH8 : ((Znth i (c_string (str_l)) 0) <> 32)) (PreH9 : (i < n)) (PreH10 : (0 <= i)) (PreH11 : (i <= n)) (PreH12 : (n = (string_length (str_l)))) (PreH13 : (out <> 0)) (PreH14 : (data <> 0)) (PreH15 : (0 <= out_size)) (PreH16 : (out_size <= i)) (PreH17 : (out_size = (Zlength (output_rows_2)))) (PreH18 : ((Zlength (output_ptrs_2)) = out_size)) (PreH19 : ((-1) <= start)) (PreH20 : (start < i)) (PreH21 : (0 <= numc)) (PreH22 : (numc <= i)) (PreH23 : (0 <= ch)) (PreH24 : (ch <= 127)) (PreH25 : (0 <= len)) (PreH26 : (len < INT_MAX)) (PreH27 : (0 <= addc)) (PreH28 : (addc <= 1)) (PreH29 : (0 <= need_pre)) (PreH30 : (need_pre < INT_MAX)) (PreH31 : (valid_string str_l )) (PreH32 : (all_ascii str_l )) (PreH33 : (valid_select_words_input_117 str_l )) (PreH34 : (((string_length (str_l)) + 2 ) < INT_MAX)) (PreH35 : (problem_117_pre_z str_l )) (PreH36 : (select_scan_state_117 str_l i start numc need_pre output_rows_2 )) ,
+  ((Znth i (c_string (str_l)) 0) <= 127)
+.
+
+Definition select_words_entail_wit_8_2_split_goal_3 := 
+forall (need_pre: Z) (str_l: (@list Z)) (addc: Z) (len: Z) (ch: Z) (numc: Z) (start: Z) (output_ptrs_2: (@list Z)) (output_rows_2: (@list (@list Z))) (out_size: Z) (data: Z) (out: Z) (n: Z) (i: Z) (retval: Z) (PreH1 : (retval <> 0)) (PreH2 : (0 <= retval)) (PreH3 : (retval <= 1)) (PreH4 : (retval = 1)) (PreH5 : ((is_consonant_z_117 ((Znth i (c_string (str_l)) 0))) = true)) (PreH6 : (0 <= ((string_length (str_l)) + 1 ))) (PreH7 : (start >= 0)) (PreH8 : ((Znth i (c_string (str_l)) 0) <> 32)) (PreH9 : (i < n)) (PreH10 : (0 <= i)) (PreH11 : (i <= n)) (PreH12 : (n = (string_length (str_l)))) (PreH13 : (out <> 0)) (PreH14 : (data <> 0)) (PreH15 : (0 <= out_size)) (PreH16 : (out_size <= i)) (PreH17 : (out_size = (Zlength (output_rows_2)))) (PreH18 : ((Zlength (output_ptrs_2)) = out_size)) (PreH19 : ((-1) <= start)) (PreH20 : (start < i)) (PreH21 : (0 <= numc)) (PreH22 : (numc <= i)) (PreH23 : (0 <= ch)) (PreH24 : (ch <= 127)) (PreH25 : (0 <= len)) (PreH26 : (len < INT_MAX)) (PreH27 : (0 <= addc)) (PreH28 : (addc <= 1)) (PreH29 : (0 <= need_pre)) (PreH30 : (need_pre < INT_MAX)) (PreH31 : (valid_string str_l )) (PreH32 : (all_ascii str_l )) (PreH33 : (valid_select_words_input_117 str_l )) (PreH34 : (((string_length (str_l)) + 2 ) < INT_MAX)) (PreH35 : (problem_117_pre_z str_l )) (PreH36 : (select_scan_state_117 str_l i start numc need_pre output_rows_2 )) ,
+  (0 <= (Znth i (c_string (str_l)) 0))
+.
+
+Definition select_words_entail_wit_8_2_split_goal_4 := 
+forall (need_pre: Z) (str_l: (@list Z)) (addc: Z) (len: Z) (ch: Z) (numc: Z) (start: Z) (output_ptrs_2: (@list Z)) (output_rows_2: (@list (@list Z))) (out_size: Z) (data: Z) (out: Z) (n: Z) (i: Z) (retval: Z) (PreH1 : (retval <> 0)) (PreH2 : (0 <= retval)) (PreH3 : (retval <= 1)) (PreH4 : (retval = 1)) (PreH5 : ((is_consonant_z_117 ((Znth i (c_string (str_l)) 0))) = true)) (PreH6 : (0 <= ((string_length (str_l)) + 1 ))) (PreH7 : (start >= 0)) (PreH8 : ((Znth i (c_string (str_l)) 0) <> 32)) (PreH9 : (i < n)) (PreH10 : (0 <= i)) (PreH11 : (i <= n)) (PreH12 : (n = (string_length (str_l)))) (PreH13 : (out <> 0)) (PreH14 : (data <> 0)) (PreH15 : (0 <= out_size)) (PreH16 : (out_size <= i)) (PreH17 : (out_size = (Zlength (output_rows_2)))) (PreH18 : ((Zlength (output_ptrs_2)) = out_size)) (PreH19 : ((-1) <= start)) (PreH20 : (start < i)) (PreH21 : (0 <= numc)) (PreH22 : (numc <= i)) (PreH23 : (0 <= ch)) (PreH24 : (ch <= 127)) (PreH25 : (0 <= len)) (PreH26 : (len < INT_MAX)) (PreH27 : (0 <= addc)) (PreH28 : (addc <= 1)) (PreH29 : (0 <= need_pre)) (PreH30 : (need_pre < INT_MAX)) (PreH31 : (valid_string str_l )) (PreH32 : (all_ascii str_l )) (PreH33 : (valid_select_words_input_117 str_l )) (PreH34 : (((string_length (str_l)) + 2 ) < INT_MAX)) (PreH35 : (problem_117_pre_z str_l )) (PreH36 : (select_scan_state_117 str_l i start numc need_pre output_rows_2 )) ,
+  ((numc + 1 ) = (count_consonants_z_117 ((select_current_117 (str_l) ((i + 1 )) (need_pre)))))
+.
+
+Definition select_words_entail_wit_8_2_split_goal_5 := 
+forall (need_pre: Z) (str_l: (@list Z)) (addc: Z) (len: Z) (ch: Z) (numc: Z) (start: Z) (output_ptrs_2: (@list Z)) (output_rows_2: (@list (@list Z))) (out_size: Z) (data: Z) (out: Z) (n: Z) (i: Z) (retval: Z) (PreH1 : (retval <> 0)) (PreH2 : (0 <= retval)) (PreH3 : (retval <= 1)) (PreH4 : (retval = 1)) (PreH5 : ((is_consonant_z_117 ((Znth i (c_string (str_l)) 0))) = true)) (PreH6 : (0 <= ((string_length (str_l)) + 1 ))) (PreH7 : (start >= 0)) (PreH8 : ((Znth i (c_string (str_l)) 0) <> 32)) (PreH9 : (i < n)) (PreH10 : (0 <= i)) (PreH11 : (i <= n)) (PreH12 : (n = (string_length (str_l)))) (PreH13 : (out <> 0)) (PreH14 : (data <> 0)) (PreH15 : (0 <= out_size)) (PreH16 : (out_size <= i)) (PreH17 : (out_size = (Zlength (output_rows_2)))) (PreH18 : ((Zlength (output_ptrs_2)) = out_size)) (PreH19 : ((-1) <= start)) (PreH20 : (start < i)) (PreH21 : (0 <= numc)) (PreH22 : (numc <= i)) (PreH23 : (0 <= ch)) (PreH24 : (ch <= 127)) (PreH25 : (0 <= len)) (PreH26 : (len < INT_MAX)) (PreH27 : (0 <= addc)) (PreH28 : (addc <= 1)) (PreH29 : (0 <= need_pre)) (PreH30 : (need_pre < INT_MAX)) (PreH31 : (valid_string str_l )) (PreH32 : (all_ascii str_l )) (PreH33 : (valid_select_words_input_117 str_l )) (PreH34 : (((string_length (str_l)) + 2 ) < INT_MAX)) (PreH35 : (problem_117_pre_z str_l )) (PreH36 : (select_scan_state_117 str_l i start numc need_pre output_rows_2 )) ,
+  ((is_space_z_117 ((Znth i (c_string (str_l)) 0))) = false)
+.
+
+Definition select_words_entail_wit_8_3 := 
+(
+forall (need_pre: Z) (s_pre: Z) (str_l: (@list Z)) (addc: Z) (len: Z) (ch: Z) (numc: Z) (start: Z) (output_ptrs_2: (@list Z)) (output_rows_2: (@list (@list Z))) (out_size: Z) (data: Z) (out: Z) (n: Z) (i: Z) (retval: Z) (PreH1 : (retval = 0)) (PreH2 : (0 <= retval)) (PreH3 : (retval <= 1)) (PreH4 : (retval = 0)) (PreH5 : ((is_consonant_z_117 ((Znth i (c_string (str_l)) 0))) = false)) (PreH6 : (0 <= ((string_length (str_l)) + 1 ))) (PreH7 : (start < 0)) (PreH8 : ((Znth i (c_string (str_l)) 0) <> 32)) (PreH9 : (i < n)) (PreH10 : (0 <= i)) (PreH11 : (i <= n)) (PreH12 : (n = (string_length (str_l)))) (PreH13 : (out <> 0)) (PreH14 : (data <> 0)) (PreH15 : (0 <= out_size)) (PreH16 : (out_size <= i)) (PreH17 : (out_size = (Zlength (output_rows_2)))) (PreH18 : ((Zlength (output_ptrs_2)) = out_size)) (PreH19 : ((-1) <= start)) (PreH20 : (start < i)) (PreH21 : (0 <= numc)) (PreH22 : (numc <= i)) (PreH23 : (0 <= ch)) (PreH24 : (ch <= 127)) (PreH25 : (0 <= len)) (PreH26 : (len < INT_MAX)) (PreH27 : (0 <= addc)) (PreH28 : (addc <= 1)) (PreH29 : (0 <= need_pre)) (PreH30 : (need_pre < INT_MAX)) (PreH31 : (valid_string str_l )) (PreH32 : (all_ascii str_l )) (PreH33 : (valid_select_words_input_117 str_l )) (PreH34 : (((string_length (str_l)) + 2 ) < INT_MAX)) (PreH35 : (problem_117_pre_z str_l )) (PreH36 : (select_scan_state_117 str_l i start numc need_pre output_rows_2 )) ,
+  (CharArray.full s_pre ((string_length (str_l)) + 1 ) (c_string (str_l)) )
+  **  ((&((out)  # "anonymous struct 1" ->ₛ "data")) # Ptr  |-> data)
+  **  ((&((out)  # "anonymous struct 1" ->ₛ "size")) # Int  |-> out_size)
+  **  (PtrArray.seg data 0 out_size output_ptrs_2 )
+  **  (PtrArray.undef_seg data out_size (n + 1 ) )
+  **  (select_words_rows_heap_117 output_ptrs_2 output_rows_2 )
+|--
+  EX (output_ptrs: (@list Z))  (output_rows: (@list (@list Z))) ,
+  “ (0 <= i) ” 
+  &&  “ (i < n) ” 
+  &&  “ (n = (string_length (str_l))) ” 
+  &&  “ (out <> 0) ” 
+  &&  “ (data <> 0) ” 
+  &&  “ (0 <= out_size) ” 
+  &&  “ (out_size <= i) ” 
+  &&  “ (out_size = (Zlength (output_rows))) ” 
+  &&  “ ((Zlength (output_ptrs)) = out_size) ” 
+  &&  “ (0 <= i) ” 
+  &&  “ (i <= i) ” 
+  &&  “ (0 <= 0) ” 
+  &&  “ (0 <= (i + 1 )) ” 
+  &&  “ ((is_space_z_117 ((Znth i (c_string (str_l)) 0))) = false) ” 
+  &&  “ (0 = (count_consonants_z_117 ((select_current_117 (str_l) ((i + 1 )) (need_pre))))) ” 
+  &&  “ (0 <= (Znth i (c_string (str_l)) 0)) ” 
+  &&  “ ((Znth i (c_string (str_l)) 0) <= 127) ” 
+  &&  “ (0 <= len) ” 
+  &&  “ (len < INT_MAX) ” 
+  &&  “ (0 <= retval) ” 
+  &&  “ (retval <= 1) ” 
+  &&  “ (0 <= need_pre) ” 
+  &&  “ (need_pre < INT_MAX) ” 
+  &&  “ (valid_string str_l ) ” 
+  &&  “ (all_ascii str_l ) ” 
+  &&  “ (valid_select_words_input_117 str_l ) ” 
+  &&  “ (((string_length (str_l)) + 2 ) < INT_MAX) ” 
+  &&  “ (problem_117_pre_z str_l ) ” 
+  &&  “ (select_scan_state_117 str_l (i + 1 ) i 0 need_pre output_rows ) ”
+  &&  ((&((out)  # "anonymous struct 1" ->ₛ "data")) # Ptr  |-> data)
+  **  ((&((out)  # "anonymous struct 1" ->ₛ "size")) # Int  |-> out_size)
+  **  (store_string s_pre str_l )
+  **  (PtrArray.seg data 0 out_size output_ptrs )
+  **  (PtrArray.undef_seg data out_size (n + 1 ) )
+  **  (select_words_rows_heap_117 output_ptrs output_rows )
+) \/
+(
+forall (need_pre: Z) (str_l: (@list Z)) (addc: Z) (len: Z) (ch: Z) (numc: Z) (start: Z) (output_ptrs_2: (@list Z)) (output_rows_2: (@list (@list Z))) (out_size: Z) (data: Z) (out: Z) (n: Z) (i: Z) (retval: Z) (PreH1 : (retval = 0)) (PreH2 : (0 <= retval)) (PreH3 : (retval <= 1)) (PreH4 : (retval = 0)) (PreH5 : ((is_consonant_z_117 ((Znth i (c_string (str_l)) 0))) = false)) (PreH6 : (0 <= ((string_length (str_l)) + 1 ))) (PreH7 : (start < 0)) (PreH8 : ((Znth i (c_string (str_l)) 0) <> 32)) (PreH9 : (i < n)) (PreH10 : (0 <= i)) (PreH11 : (i <= n)) (PreH12 : (n = (string_length (str_l)))) (PreH13 : (out <> 0)) (PreH14 : (data <> 0)) (PreH15 : (0 <= out_size)) (PreH16 : (out_size <= i)) (PreH17 : (out_size = (Zlength (output_rows_2)))) (PreH18 : ((Zlength (output_ptrs_2)) = out_size)) (PreH19 : ((-1) <= start)) (PreH20 : (start < i)) (PreH21 : (0 <= numc)) (PreH22 : (numc <= i)) (PreH23 : (0 <= ch)) (PreH24 : (ch <= 127)) (PreH25 : (0 <= len)) (PreH26 : (len < INT_MAX)) (PreH27 : (0 <= addc)) (PreH28 : (addc <= 1)) (PreH29 : (0 <= need_pre)) (PreH30 : (need_pre < INT_MAX)) (PreH31 : (valid_string str_l )) (PreH32 : (all_ascii str_l )) (PreH33 : (valid_select_words_input_117 str_l )) (PreH34 : (((string_length (str_l)) + 2 ) < INT_MAX)) (PreH35 : (problem_117_pre_z str_l )) (PreH36 : (select_scan_state_117 str_l i start numc need_pre output_rows_2 )) ,
+  TT && emp 
+|--
+  “ (select_scan_state_117 str_l (i + 1 ) i 0 need_pre output_rows_2 ) ” 
+  &&  “ ((Znth i (c_string (str_l)) 0) <= 127) ” 
+  &&  “ (0 <= (Znth i (c_string (str_l)) 0)) ” 
+  &&  “ (0 = (count_consonants_z_117 ((select_current_117 (str_l) ((i + 1 )) (need_pre))))) ” 
+  &&  “ ((is_space_z_117 ((Znth i (c_string (str_l)) 0))) = false) ”
+  &&  emp
+).
+
+Definition select_words_entail_wit_8_3_split_goal_1 := 
+forall (need_pre: Z) (str_l: (@list Z)) (addc: Z) (len: Z) (ch: Z) (numc: Z) (start: Z) (output_ptrs_2: (@list Z)) (output_rows_2: (@list (@list Z))) (out_size: Z) (data: Z) (out: Z) (n: Z) (i: Z) (retval: Z) (PreH1 : (retval = 0)) (PreH2 : (0 <= retval)) (PreH3 : (retval <= 1)) (PreH4 : (retval = 0)) (PreH5 : ((is_consonant_z_117 ((Znth i (c_string (str_l)) 0))) = false)) (PreH6 : (0 <= ((string_length (str_l)) + 1 ))) (PreH7 : (start < 0)) (PreH8 : ((Znth i (c_string (str_l)) 0) <> 32)) (PreH9 : (i < n)) (PreH10 : (0 <= i)) (PreH11 : (i <= n)) (PreH12 : (n = (string_length (str_l)))) (PreH13 : (out <> 0)) (PreH14 : (data <> 0)) (PreH15 : (0 <= out_size)) (PreH16 : (out_size <= i)) (PreH17 : (out_size = (Zlength (output_rows_2)))) (PreH18 : ((Zlength (output_ptrs_2)) = out_size)) (PreH19 : ((-1) <= start)) (PreH20 : (start < i)) (PreH21 : (0 <= numc)) (PreH22 : (numc <= i)) (PreH23 : (0 <= ch)) (PreH24 : (ch <= 127)) (PreH25 : (0 <= len)) (PreH26 : (len < INT_MAX)) (PreH27 : (0 <= addc)) (PreH28 : (addc <= 1)) (PreH29 : (0 <= need_pre)) (PreH30 : (need_pre < INT_MAX)) (PreH31 : (valid_string str_l )) (PreH32 : (all_ascii str_l )) (PreH33 : (valid_select_words_input_117 str_l )) (PreH34 : (((string_length (str_l)) + 2 ) < INT_MAX)) (PreH35 : (problem_117_pre_z str_l )) (PreH36 : (select_scan_state_117 str_l i start numc need_pre output_rows_2 )) ,
+  (select_scan_state_117 str_l (i + 1 ) i 0 need_pre output_rows_2 )
+.
+
+Definition select_words_entail_wit_8_3_split_goal_2 := 
+forall (need_pre: Z) (str_l: (@list Z)) (addc: Z) (len: Z) (ch: Z) (numc: Z) (start: Z) (output_ptrs_2: (@list Z)) (output_rows_2: (@list (@list Z))) (out_size: Z) (data: Z) (out: Z) (n: Z) (i: Z) (retval: Z) (PreH1 : (retval = 0)) (PreH2 : (0 <= retval)) (PreH3 : (retval <= 1)) (PreH4 : (retval = 0)) (PreH5 : ((is_consonant_z_117 ((Znth i (c_string (str_l)) 0))) = false)) (PreH6 : (0 <= ((string_length (str_l)) + 1 ))) (PreH7 : (start < 0)) (PreH8 : ((Znth i (c_string (str_l)) 0) <> 32)) (PreH9 : (i < n)) (PreH10 : (0 <= i)) (PreH11 : (i <= n)) (PreH12 : (n = (string_length (str_l)))) (PreH13 : (out <> 0)) (PreH14 : (data <> 0)) (PreH15 : (0 <= out_size)) (PreH16 : (out_size <= i)) (PreH17 : (out_size = (Zlength (output_rows_2)))) (PreH18 : ((Zlength (output_ptrs_2)) = out_size)) (PreH19 : ((-1) <= start)) (PreH20 : (start < i)) (PreH21 : (0 <= numc)) (PreH22 : (numc <= i)) (PreH23 : (0 <= ch)) (PreH24 : (ch <= 127)) (PreH25 : (0 <= len)) (PreH26 : (len < INT_MAX)) (PreH27 : (0 <= addc)) (PreH28 : (addc <= 1)) (PreH29 : (0 <= need_pre)) (PreH30 : (need_pre < INT_MAX)) (PreH31 : (valid_string str_l )) (PreH32 : (all_ascii str_l )) (PreH33 : (valid_select_words_input_117 str_l )) (PreH34 : (((string_length (str_l)) + 2 ) < INT_MAX)) (PreH35 : (problem_117_pre_z str_l )) (PreH36 : (select_scan_state_117 str_l i start numc need_pre output_rows_2 )) ,
+  ((Znth i (c_string (str_l)) 0) <= 127)
+.
+
+Definition select_words_entail_wit_8_3_split_goal_3 := 
+forall (need_pre: Z) (str_l: (@list Z)) (addc: Z) (len: Z) (ch: Z) (numc: Z) (start: Z) (output_ptrs_2: (@list Z)) (output_rows_2: (@list (@list Z))) (out_size: Z) (data: Z) (out: Z) (n: Z) (i: Z) (retval: Z) (PreH1 : (retval = 0)) (PreH2 : (0 <= retval)) (PreH3 : (retval <= 1)) (PreH4 : (retval = 0)) (PreH5 : ((is_consonant_z_117 ((Znth i (c_string (str_l)) 0))) = false)) (PreH6 : (0 <= ((string_length (str_l)) + 1 ))) (PreH7 : (start < 0)) (PreH8 : ((Znth i (c_string (str_l)) 0) <> 32)) (PreH9 : (i < n)) (PreH10 : (0 <= i)) (PreH11 : (i <= n)) (PreH12 : (n = (string_length (str_l)))) (PreH13 : (out <> 0)) (PreH14 : (data <> 0)) (PreH15 : (0 <= out_size)) (PreH16 : (out_size <= i)) (PreH17 : (out_size = (Zlength (output_rows_2)))) (PreH18 : ((Zlength (output_ptrs_2)) = out_size)) (PreH19 : ((-1) <= start)) (PreH20 : (start < i)) (PreH21 : (0 <= numc)) (PreH22 : (numc <= i)) (PreH23 : (0 <= ch)) (PreH24 : (ch <= 127)) (PreH25 : (0 <= len)) (PreH26 : (len < INT_MAX)) (PreH27 : (0 <= addc)) (PreH28 : (addc <= 1)) (PreH29 : (0 <= need_pre)) (PreH30 : (need_pre < INT_MAX)) (PreH31 : (valid_string str_l )) (PreH32 : (all_ascii str_l )) (PreH33 : (valid_select_words_input_117 str_l )) (PreH34 : (((string_length (str_l)) + 2 ) < INT_MAX)) (PreH35 : (problem_117_pre_z str_l )) (PreH36 : (select_scan_state_117 str_l i start numc need_pre output_rows_2 )) ,
+  (0 <= (Znth i (c_string (str_l)) 0))
+.
+
+Definition select_words_entail_wit_8_3_split_goal_4 := 
+forall (need_pre: Z) (str_l: (@list Z)) (addc: Z) (len: Z) (ch: Z) (numc: Z) (start: Z) (output_ptrs_2: (@list Z)) (output_rows_2: (@list (@list Z))) (out_size: Z) (data: Z) (out: Z) (n: Z) (i: Z) (retval: Z) (PreH1 : (retval = 0)) (PreH2 : (0 <= retval)) (PreH3 : (retval <= 1)) (PreH4 : (retval = 0)) (PreH5 : ((is_consonant_z_117 ((Znth i (c_string (str_l)) 0))) = false)) (PreH6 : (0 <= ((string_length (str_l)) + 1 ))) (PreH7 : (start < 0)) (PreH8 : ((Znth i (c_string (str_l)) 0) <> 32)) (PreH9 : (i < n)) (PreH10 : (0 <= i)) (PreH11 : (i <= n)) (PreH12 : (n = (string_length (str_l)))) (PreH13 : (out <> 0)) (PreH14 : (data <> 0)) (PreH15 : (0 <= out_size)) (PreH16 : (out_size <= i)) (PreH17 : (out_size = (Zlength (output_rows_2)))) (PreH18 : ((Zlength (output_ptrs_2)) = out_size)) (PreH19 : ((-1) <= start)) (PreH20 : (start < i)) (PreH21 : (0 <= numc)) (PreH22 : (numc <= i)) (PreH23 : (0 <= ch)) (PreH24 : (ch <= 127)) (PreH25 : (0 <= len)) (PreH26 : (len < INT_MAX)) (PreH27 : (0 <= addc)) (PreH28 : (addc <= 1)) (PreH29 : (0 <= need_pre)) (PreH30 : (need_pre < INT_MAX)) (PreH31 : (valid_string str_l )) (PreH32 : (all_ascii str_l )) (PreH33 : (valid_select_words_input_117 str_l )) (PreH34 : (((string_length (str_l)) + 2 ) < INT_MAX)) (PreH35 : (problem_117_pre_z str_l )) (PreH36 : (select_scan_state_117 str_l i start numc need_pre output_rows_2 )) ,
+  (0 = (count_consonants_z_117 ((select_current_117 (str_l) ((i + 1 )) (need_pre)))))
+.
+
+Definition select_words_entail_wit_8_3_split_goal_5 := 
+forall (need_pre: Z) (str_l: (@list Z)) (addc: Z) (len: Z) (ch: Z) (numc: Z) (start: Z) (output_ptrs_2: (@list Z)) (output_rows_2: (@list (@list Z))) (out_size: Z) (data: Z) (out: Z) (n: Z) (i: Z) (retval: Z) (PreH1 : (retval = 0)) (PreH2 : (0 <= retval)) (PreH3 : (retval <= 1)) (PreH4 : (retval = 0)) (PreH5 : ((is_consonant_z_117 ((Znth i (c_string (str_l)) 0))) = false)) (PreH6 : (0 <= ((string_length (str_l)) + 1 ))) (PreH7 : (start < 0)) (PreH8 : ((Znth i (c_string (str_l)) 0) <> 32)) (PreH9 : (i < n)) (PreH10 : (0 <= i)) (PreH11 : (i <= n)) (PreH12 : (n = (string_length (str_l)))) (PreH13 : (out <> 0)) (PreH14 : (data <> 0)) (PreH15 : (0 <= out_size)) (PreH16 : (out_size <= i)) (PreH17 : (out_size = (Zlength (output_rows_2)))) (PreH18 : ((Zlength (output_ptrs_2)) = out_size)) (PreH19 : ((-1) <= start)) (PreH20 : (start < i)) (PreH21 : (0 <= numc)) (PreH22 : (numc <= i)) (PreH23 : (0 <= ch)) (PreH24 : (ch <= 127)) (PreH25 : (0 <= len)) (PreH26 : (len < INT_MAX)) (PreH27 : (0 <= addc)) (PreH28 : (addc <= 1)) (PreH29 : (0 <= need_pre)) (PreH30 : (need_pre < INT_MAX)) (PreH31 : (valid_string str_l )) (PreH32 : (all_ascii str_l )) (PreH33 : (valid_select_words_input_117 str_l )) (PreH34 : (((string_length (str_l)) + 2 ) < INT_MAX)) (PreH35 : (problem_117_pre_z str_l )) (PreH36 : (select_scan_state_117 str_l i start numc need_pre output_rows_2 )) ,
+  ((is_space_z_117 ((Znth i (c_string (str_l)) 0))) = false)
+.
+
+Definition select_words_entail_wit_8_4 := 
+(
+forall (need_pre: Z) (s_pre: Z) (str_l: (@list Z)) (addc: Z) (len: Z) (ch: Z) (numc: Z) (start: Z) (output_ptrs_2: (@list Z)) (output_rows_2: (@list (@list Z))) (out_size: Z) (data: Z) (out: Z) (n: Z) (i: Z) (retval: Z) (PreH1 : (retval = 0)) (PreH2 : (0 <= retval)) (PreH3 : (retval <= 1)) (PreH4 : (retval = 0)) (PreH5 : ((is_consonant_z_117 ((Znth i (c_string (str_l)) 0))) = false)) (PreH6 : (0 <= ((string_length (str_l)) + 1 ))) (PreH7 : (start >= 0)) (PreH8 : ((Znth i (c_string (str_l)) 0) <> 32)) (PreH9 : (i < n)) (PreH10 : (0 <= i)) (PreH11 : (i <= n)) (PreH12 : (n = (string_length (str_l)))) (PreH13 : (out <> 0)) (PreH14 : (data <> 0)) (PreH15 : (0 <= out_size)) (PreH16 : (out_size <= i)) (PreH17 : (out_size = (Zlength (output_rows_2)))) (PreH18 : ((Zlength (output_ptrs_2)) = out_size)) (PreH19 : ((-1) <= start)) (PreH20 : (start < i)) (PreH21 : (0 <= numc)) (PreH22 : (numc <= i)) (PreH23 : (0 <= ch)) (PreH24 : (ch <= 127)) (PreH25 : (0 <= len)) (PreH26 : (len < INT_MAX)) (PreH27 : (0 <= addc)) (PreH28 : (addc <= 1)) (PreH29 : (0 <= need_pre)) (PreH30 : (need_pre < INT_MAX)) (PreH31 : (valid_string str_l )) (PreH32 : (all_ascii str_l )) (PreH33 : (valid_select_words_input_117 str_l )) (PreH34 : (((string_length (str_l)) + 2 ) < INT_MAX)) (PreH35 : (problem_117_pre_z str_l )) (PreH36 : (select_scan_state_117 str_l i start numc need_pre output_rows_2 )) ,
+  (CharArray.full s_pre ((string_length (str_l)) + 1 ) (c_string (str_l)) )
+  **  ((&((out)  # "anonymous struct 1" ->ₛ "data")) # Ptr  |-> data)
+  **  ((&((out)  # "anonymous struct 1" ->ₛ "size")) # Int  |-> out_size)
+  **  (PtrArray.seg data 0 out_size output_ptrs_2 )
+  **  (PtrArray.undef_seg data out_size (n + 1 ) )
+  **  (select_words_rows_heap_117 output_ptrs_2 output_rows_2 )
+|--
+  EX (output_ptrs: (@list Z))  (output_rows: (@list (@list Z))) ,
+  “ (0 <= i) ” 
+  &&  “ (i < n) ” 
+  &&  “ (n = (string_length (str_l))) ” 
+  &&  “ (out <> 0) ” 
+  &&  “ (data <> 0) ” 
+  &&  “ (0 <= out_size) ” 
+  &&  “ (out_size <= i) ” 
+  &&  “ (out_size = (Zlength (output_rows))) ” 
+  &&  “ ((Zlength (output_ptrs)) = out_size) ” 
+  &&  “ (0 <= start) ” 
+  &&  “ (start <= i) ” 
+  &&  “ (0 <= numc) ” 
+  &&  “ (numc <= (i + 1 )) ” 
+  &&  “ ((is_space_z_117 ((Znth i (c_string (str_l)) 0))) = false) ” 
+  &&  “ (numc = (count_consonants_z_117 ((select_current_117 (str_l) ((i + 1 )) (need_pre))))) ” 
+  &&  “ (0 <= (Znth i (c_string (str_l)) 0)) ” 
+  &&  “ ((Znth i (c_string (str_l)) 0) <= 127) ” 
+  &&  “ (0 <= len) ” 
+  &&  “ (len < INT_MAX) ” 
+  &&  “ (0 <= retval) ” 
+  &&  “ (retval <= 1) ” 
+  &&  “ (0 <= need_pre) ” 
+  &&  “ (need_pre < INT_MAX) ” 
+  &&  “ (valid_string str_l ) ” 
+  &&  “ (all_ascii str_l ) ” 
+  &&  “ (valid_select_words_input_117 str_l ) ” 
+  &&  “ (((string_length (str_l)) + 2 ) < INT_MAX) ” 
+  &&  “ (problem_117_pre_z str_l ) ” 
+  &&  “ (select_scan_state_117 str_l (i + 1 ) start numc need_pre output_rows ) ”
+  &&  ((&((out)  # "anonymous struct 1" ->ₛ "data")) # Ptr  |-> data)
+  **  ((&((out)  # "anonymous struct 1" ->ₛ "size")) # Int  |-> out_size)
+  **  (store_string s_pre str_l )
+  **  (PtrArray.seg data 0 out_size output_ptrs )
+  **  (PtrArray.undef_seg data out_size (n + 1 ) )
+  **  (select_words_rows_heap_117 output_ptrs output_rows )
+) \/
+(
+forall (need_pre: Z) (str_l: (@list Z)) (addc: Z) (len: Z) (ch: Z) (numc: Z) (start: Z) (output_ptrs_2: (@list Z)) (output_rows_2: (@list (@list Z))) (out_size: Z) (data: Z) (out: Z) (n: Z) (i: Z) (retval: Z) (PreH1 : (retval = 0)) (PreH2 : (0 <= retval)) (PreH3 : (retval <= 1)) (PreH4 : (retval = 0)) (PreH5 : ((is_consonant_z_117 ((Znth i (c_string (str_l)) 0))) = false)) (PreH6 : (0 <= ((string_length (str_l)) + 1 ))) (PreH7 : (start >= 0)) (PreH8 : ((Znth i (c_string (str_l)) 0) <> 32)) (PreH9 : (i < n)) (PreH10 : (0 <= i)) (PreH11 : (i <= n)) (PreH12 : (n = (string_length (str_l)))) (PreH13 : (out <> 0)) (PreH14 : (data <> 0)) (PreH15 : (0 <= out_size)) (PreH16 : (out_size <= i)) (PreH17 : (out_size = (Zlength (output_rows_2)))) (PreH18 : ((Zlength (output_ptrs_2)) = out_size)) (PreH19 : ((-1) <= start)) (PreH20 : (start < i)) (PreH21 : (0 <= numc)) (PreH22 : (numc <= i)) (PreH23 : (0 <= ch)) (PreH24 : (ch <= 127)) (PreH25 : (0 <= len)) (PreH26 : (len < INT_MAX)) (PreH27 : (0 <= addc)) (PreH28 : (addc <= 1)) (PreH29 : (0 <= need_pre)) (PreH30 : (need_pre < INT_MAX)) (PreH31 : (valid_string str_l )) (PreH32 : (all_ascii str_l )) (PreH33 : (valid_select_words_input_117 str_l )) (PreH34 : (((string_length (str_l)) + 2 ) < INT_MAX)) (PreH35 : (problem_117_pre_z str_l )) (PreH36 : (select_scan_state_117 str_l i start numc need_pre output_rows_2 )) ,
+  TT && emp 
+|--
+  “ (select_scan_state_117 str_l (i + 1 ) start numc need_pre output_rows_2 ) ” 
+  &&  “ ((Znth i (c_string (str_l)) 0) <= 127) ” 
+  &&  “ (0 <= (Znth i (c_string (str_l)) 0)) ” 
+  &&  “ (numc = (count_consonants_z_117 ((select_current_117 (str_l) ((i + 1 )) (need_pre))))) ” 
+  &&  “ ((is_space_z_117 ((Znth i (c_string (str_l)) 0))) = false) ”
+  &&  emp
+).
+
+Definition select_words_entail_wit_8_4_split_goal_1 := 
+forall (need_pre: Z) (str_l: (@list Z)) (addc: Z) (len: Z) (ch: Z) (numc: Z) (start: Z) (output_ptrs_2: (@list Z)) (output_rows_2: (@list (@list Z))) (out_size: Z) (data: Z) (out: Z) (n: Z) (i: Z) (retval: Z) (PreH1 : (retval = 0)) (PreH2 : (0 <= retval)) (PreH3 : (retval <= 1)) (PreH4 : (retval = 0)) (PreH5 : ((is_consonant_z_117 ((Znth i (c_string (str_l)) 0))) = false)) (PreH6 : (0 <= ((string_length (str_l)) + 1 ))) (PreH7 : (start >= 0)) (PreH8 : ((Znth i (c_string (str_l)) 0) <> 32)) (PreH9 : (i < n)) (PreH10 : (0 <= i)) (PreH11 : (i <= n)) (PreH12 : (n = (string_length (str_l)))) (PreH13 : (out <> 0)) (PreH14 : (data <> 0)) (PreH15 : (0 <= out_size)) (PreH16 : (out_size <= i)) (PreH17 : (out_size = (Zlength (output_rows_2)))) (PreH18 : ((Zlength (output_ptrs_2)) = out_size)) (PreH19 : ((-1) <= start)) (PreH20 : (start < i)) (PreH21 : (0 <= numc)) (PreH22 : (numc <= i)) (PreH23 : (0 <= ch)) (PreH24 : (ch <= 127)) (PreH25 : (0 <= len)) (PreH26 : (len < INT_MAX)) (PreH27 : (0 <= addc)) (PreH28 : (addc <= 1)) (PreH29 : (0 <= need_pre)) (PreH30 : (need_pre < INT_MAX)) (PreH31 : (valid_string str_l )) (PreH32 : (all_ascii str_l )) (PreH33 : (valid_select_words_input_117 str_l )) (PreH34 : (((string_length (str_l)) + 2 ) < INT_MAX)) (PreH35 : (problem_117_pre_z str_l )) (PreH36 : (select_scan_state_117 str_l i start numc need_pre output_rows_2 )) ,
+  (select_scan_state_117 str_l (i + 1 ) start numc need_pre output_rows_2 )
+.
+
+Definition select_words_entail_wit_8_4_split_goal_2 := 
+forall (need_pre: Z) (str_l: (@list Z)) (addc: Z) (len: Z) (ch: Z) (numc: Z) (start: Z) (output_ptrs_2: (@list Z)) (output_rows_2: (@list (@list Z))) (out_size: Z) (data: Z) (out: Z) (n: Z) (i: Z) (retval: Z) (PreH1 : (retval = 0)) (PreH2 : (0 <= retval)) (PreH3 : (retval <= 1)) (PreH4 : (retval = 0)) (PreH5 : ((is_consonant_z_117 ((Znth i (c_string (str_l)) 0))) = false)) (PreH6 : (0 <= ((string_length (str_l)) + 1 ))) (PreH7 : (start >= 0)) (PreH8 : ((Znth i (c_string (str_l)) 0) <> 32)) (PreH9 : (i < n)) (PreH10 : (0 <= i)) (PreH11 : (i <= n)) (PreH12 : (n = (string_length (str_l)))) (PreH13 : (out <> 0)) (PreH14 : (data <> 0)) (PreH15 : (0 <= out_size)) (PreH16 : (out_size <= i)) (PreH17 : (out_size = (Zlength (output_rows_2)))) (PreH18 : ((Zlength (output_ptrs_2)) = out_size)) (PreH19 : ((-1) <= start)) (PreH20 : (start < i)) (PreH21 : (0 <= numc)) (PreH22 : (numc <= i)) (PreH23 : (0 <= ch)) (PreH24 : (ch <= 127)) (PreH25 : (0 <= len)) (PreH26 : (len < INT_MAX)) (PreH27 : (0 <= addc)) (PreH28 : (addc <= 1)) (PreH29 : (0 <= need_pre)) (PreH30 : (need_pre < INT_MAX)) (PreH31 : (valid_string str_l )) (PreH32 : (all_ascii str_l )) (PreH33 : (valid_select_words_input_117 str_l )) (PreH34 : (((string_length (str_l)) + 2 ) < INT_MAX)) (PreH35 : (problem_117_pre_z str_l )) (PreH36 : (select_scan_state_117 str_l i start numc need_pre output_rows_2 )) ,
+  ((Znth i (c_string (str_l)) 0) <= 127)
+.
+
+Definition select_words_entail_wit_8_4_split_goal_3 := 
+forall (need_pre: Z) (str_l: (@list Z)) (addc: Z) (len: Z) (ch: Z) (numc: Z) (start: Z) (output_ptrs_2: (@list Z)) (output_rows_2: (@list (@list Z))) (out_size: Z) (data: Z) (out: Z) (n: Z) (i: Z) (retval: Z) (PreH1 : (retval = 0)) (PreH2 : (0 <= retval)) (PreH3 : (retval <= 1)) (PreH4 : (retval = 0)) (PreH5 : ((is_consonant_z_117 ((Znth i (c_string (str_l)) 0))) = false)) (PreH6 : (0 <= ((string_length (str_l)) + 1 ))) (PreH7 : (start >= 0)) (PreH8 : ((Znth i (c_string (str_l)) 0) <> 32)) (PreH9 : (i < n)) (PreH10 : (0 <= i)) (PreH11 : (i <= n)) (PreH12 : (n = (string_length (str_l)))) (PreH13 : (out <> 0)) (PreH14 : (data <> 0)) (PreH15 : (0 <= out_size)) (PreH16 : (out_size <= i)) (PreH17 : (out_size = (Zlength (output_rows_2)))) (PreH18 : ((Zlength (output_ptrs_2)) = out_size)) (PreH19 : ((-1) <= start)) (PreH20 : (start < i)) (PreH21 : (0 <= numc)) (PreH22 : (numc <= i)) (PreH23 : (0 <= ch)) (PreH24 : (ch <= 127)) (PreH25 : (0 <= len)) (PreH26 : (len < INT_MAX)) (PreH27 : (0 <= addc)) (PreH28 : (addc <= 1)) (PreH29 : (0 <= need_pre)) (PreH30 : (need_pre < INT_MAX)) (PreH31 : (valid_string str_l )) (PreH32 : (all_ascii str_l )) (PreH33 : (valid_select_words_input_117 str_l )) (PreH34 : (((string_length (str_l)) + 2 ) < INT_MAX)) (PreH35 : (problem_117_pre_z str_l )) (PreH36 : (select_scan_state_117 str_l i start numc need_pre output_rows_2 )) ,
+  (0 <= (Znth i (c_string (str_l)) 0))
+.
+
+Definition select_words_entail_wit_8_4_split_goal_4 := 
+forall (need_pre: Z) (str_l: (@list Z)) (addc: Z) (len: Z) (ch: Z) (numc: Z) (start: Z) (output_ptrs_2: (@list Z)) (output_rows_2: (@list (@list Z))) (out_size: Z) (data: Z) (out: Z) (n: Z) (i: Z) (retval: Z) (PreH1 : (retval = 0)) (PreH2 : (0 <= retval)) (PreH3 : (retval <= 1)) (PreH4 : (retval = 0)) (PreH5 : ((is_consonant_z_117 ((Znth i (c_string (str_l)) 0))) = false)) (PreH6 : (0 <= ((string_length (str_l)) + 1 ))) (PreH7 : (start >= 0)) (PreH8 : ((Znth i (c_string (str_l)) 0) <> 32)) (PreH9 : (i < n)) (PreH10 : (0 <= i)) (PreH11 : (i <= n)) (PreH12 : (n = (string_length (str_l)))) (PreH13 : (out <> 0)) (PreH14 : (data <> 0)) (PreH15 : (0 <= out_size)) (PreH16 : (out_size <= i)) (PreH17 : (out_size = (Zlength (output_rows_2)))) (PreH18 : ((Zlength (output_ptrs_2)) = out_size)) (PreH19 : ((-1) <= start)) (PreH20 : (start < i)) (PreH21 : (0 <= numc)) (PreH22 : (numc <= i)) (PreH23 : (0 <= ch)) (PreH24 : (ch <= 127)) (PreH25 : (0 <= len)) (PreH26 : (len < INT_MAX)) (PreH27 : (0 <= addc)) (PreH28 : (addc <= 1)) (PreH29 : (0 <= need_pre)) (PreH30 : (need_pre < INT_MAX)) (PreH31 : (valid_string str_l )) (PreH32 : (all_ascii str_l )) (PreH33 : (valid_select_words_input_117 str_l )) (PreH34 : (((string_length (str_l)) + 2 ) < INT_MAX)) (PreH35 : (problem_117_pre_z str_l )) (PreH36 : (select_scan_state_117 str_l i start numc need_pre output_rows_2 )) ,
+  (numc = (count_consonants_z_117 ((select_current_117 (str_l) ((i + 1 )) (need_pre)))))
+.
+
+Definition select_words_entail_wit_8_4_split_goal_5 := 
+forall (need_pre: Z) (str_l: (@list Z)) (addc: Z) (len: Z) (ch: Z) (numc: Z) (start: Z) (output_ptrs_2: (@list Z)) (output_rows_2: (@list (@list Z))) (out_size: Z) (data: Z) (out: Z) (n: Z) (i: Z) (retval: Z) (PreH1 : (retval = 0)) (PreH2 : (0 <= retval)) (PreH3 : (retval <= 1)) (PreH4 : (retval = 0)) (PreH5 : ((is_consonant_z_117 ((Znth i (c_string (str_l)) 0))) = false)) (PreH6 : (0 <= ((string_length (str_l)) + 1 ))) (PreH7 : (start >= 0)) (PreH8 : ((Znth i (c_string (str_l)) 0) <> 32)) (PreH9 : (i < n)) (PreH10 : (0 <= i)) (PreH11 : (i <= n)) (PreH12 : (n = (string_length (str_l)))) (PreH13 : (out <> 0)) (PreH14 : (data <> 0)) (PreH15 : (0 <= out_size)) (PreH16 : (out_size <= i)) (PreH17 : (out_size = (Zlength (output_rows_2)))) (PreH18 : ((Zlength (output_ptrs_2)) = out_size)) (PreH19 : ((-1) <= start)) (PreH20 : (start < i)) (PreH21 : (0 <= numc)) (PreH22 : (numc <= i)) (PreH23 : (0 <= ch)) (PreH24 : (ch <= 127)) (PreH25 : (0 <= len)) (PreH26 : (len < INT_MAX)) (PreH27 : (0 <= addc)) (PreH28 : (addc <= 1)) (PreH29 : (0 <= need_pre)) (PreH30 : (need_pre < INT_MAX)) (PreH31 : (valid_string str_l )) (PreH32 : (all_ascii str_l )) (PreH33 : (valid_select_words_input_117 str_l )) (PreH34 : (((string_length (str_l)) + 2 ) < INT_MAX)) (PreH35 : (problem_117_pre_z str_l )) (PreH36 : (select_scan_state_117 str_l i start numc need_pre output_rows_2 )) ,
+  ((is_space_z_117 ((Znth i (c_string (str_l)) 0))) = false)
+.
 
 Definition select_words_entail_wit_9_1 := 
 forall (need_pre: Z) (s_pre: Z) (str_l: (@list Z)) (output_rows_2: (@list (@list Z))) (output_ptrs_2: (@list Z)) (i: Z) (n: Z) (out: Z) (data: Z) (w: Z) (out_size: Z) (start: Z) (numc: Z) (ch: Z) (len: Z) (addc: Z) (PreH1 : (0 <= i)) (PreH2 : (i < n)) (PreH3 : (n = (string_length (str_l)))) (PreH4 : (out <> 0)) (PreH5 : (data <> 0)) (PreH6 : (w <> 0)) (PreH7 : (0 <= out_size)) (PreH8 : (out_size <= (i + 1 ))) (PreH9 : (out_size = (Zlength (output_rows_2)))) (PreH10 : ((Zlength (output_ptrs_2)) = out_size)) (PreH11 : (start = (-1))) (PreH12 : (numc = 0)) (PreH13 : ((is_space_z_117 (ch)) = true)) (PreH14 : (0 <= ch)) (PreH15 : (ch <= 127)) (PreH16 : (0 <= len)) (PreH17 : (len < INT_MAX)) (PreH18 : (0 <= addc)) (PreH19 : (addc <= 1)) (PreH20 : (0 <= need_pre)) (PreH21 : (need_pre < INT_MAX)) (PreH22 : (valid_string str_l )) (PreH23 : (all_ascii str_l )) (PreH24 : (valid_select_words_input_117 str_l )) (PreH25 : (((string_length (str_l)) + 2 ) < INT_MAX)) (PreH26 : (problem_117_pre_z str_l )) (PreH27 : (select_scan_state_117 str_l (i + 1 ) start numc need_pre output_rows_2 )) ,
-  ((&((out)  # "<anonymous struct>" ->ₛ "data")) # Ptr  |-> data)
-  **  ((&((out)  # "<anonymous struct>" ->ₛ "size")) # Int  |-> out_size)
+  ((&((out)  # "anonymous struct 1" ->ₛ "data")) # Ptr  |-> data)
+  **  ((&((out)  # "anonymous struct 1" ->ₛ "size")) # Int  |-> out_size)
   **  (store_string s_pre str_l )
   **  (PtrArray.seg data 0 out_size output_ptrs_2 )
   **  (PtrArray.undef_seg data out_size (n + 1 ) )
@@ -3159,8 +3203,8 @@ forall (need_pre: Z) (s_pre: Z) (str_l: (@list Z)) (output_rows_2: (@list (@list
   &&  “ (((string_length (str_l)) + 2 ) < INT_MAX) ” 
   &&  “ (problem_117_pre_z str_l ) ” 
   &&  “ (select_scan_state_117 str_l (i + 1 ) start numc need_pre output_rows ) ”
-  &&  ((&((out)  # "<anonymous struct>" ->ₛ "data")) # Ptr  |-> data)
-  **  ((&((out)  # "<anonymous struct>" ->ₛ "size")) # Int  |-> out_size)
+  &&  ((&((out)  # "anonymous struct 1" ->ₛ "data")) # Ptr  |-> data)
+  **  ((&((out)  # "anonymous struct 1" ->ₛ "size")) # Int  |-> out_size)
   **  (store_string s_pre str_l )
   **  (PtrArray.seg data 0 out_size output_ptrs )
   **  (PtrArray.undef_seg data out_size (n + 1 ) )
@@ -3169,8 +3213,8 @@ forall (need_pre: Z) (s_pre: Z) (str_l: (@list Z)) (output_rows_2: (@list (@list
 
 Definition select_words_entail_wit_9_2 := 
 forall (need_pre: Z) (s_pre: Z) (str_l: (@list Z)) (output_rows_2: (@list (@list Z))) (output_ptrs_2: (@list Z)) (i: Z) (n: Z) (out: Z) (data: Z) (out_size: Z) (start: Z) (numc: Z) (ch: Z) (len: Z) (addc: Z) (PreH1 : (0 <= i)) (PreH2 : (i < n)) (PreH3 : (n = (string_length (str_l)))) (PreH4 : (out <> 0)) (PreH5 : (data <> 0)) (PreH6 : (0 <= out_size)) (PreH7 : (out_size <= i)) (PreH8 : (out_size = (Zlength (output_rows_2)))) (PreH9 : ((Zlength (output_ptrs_2)) = out_size)) (PreH10 : (start = (-1))) (PreH11 : (numc = 0)) (PreH12 : ((is_space_z_117 (ch)) = true)) (PreH13 : (0 <= ch)) (PreH14 : (ch <= 127)) (PreH15 : (0 <= len)) (PreH16 : (len < INT_MAX)) (PreH17 : (0 <= addc)) (PreH18 : (addc <= 1)) (PreH19 : (0 <= need_pre)) (PreH20 : (need_pre < INT_MAX)) (PreH21 : (valid_string str_l )) (PreH22 : (all_ascii str_l )) (PreH23 : (valid_select_words_input_117 str_l )) (PreH24 : (((string_length (str_l)) + 2 ) < INT_MAX)) (PreH25 : (problem_117_pre_z str_l )) (PreH26 : (select_scan_state_117 str_l (i + 1 ) start numc need_pre output_rows_2 )) ,
-  ((&((out)  # "<anonymous struct>" ->ₛ "data")) # Ptr  |-> data)
-  **  ((&((out)  # "<anonymous struct>" ->ₛ "size")) # Int  |-> out_size)
+  ((&((out)  # "anonymous struct 1" ->ₛ "data")) # Ptr  |-> data)
+  **  ((&((out)  # "anonymous struct 1" ->ₛ "size")) # Int  |-> out_size)
   **  (store_string s_pre str_l )
   **  (PtrArray.seg data 0 out_size output_ptrs_2 )
   **  (PtrArray.undef_seg data out_size (n + 1 ) )
@@ -3204,8 +3248,8 @@ forall (need_pre: Z) (s_pre: Z) (str_l: (@list Z)) (output_rows_2: (@list (@list
   &&  “ (((string_length (str_l)) + 2 ) < INT_MAX) ” 
   &&  “ (problem_117_pre_z str_l ) ” 
   &&  “ (select_scan_state_117 str_l (i + 1 ) start numc need_pre output_rows ) ”
-  &&  ((&((out)  # "<anonymous struct>" ->ₛ "data")) # Ptr  |-> data)
-  **  ((&((out)  # "<anonymous struct>" ->ₛ "size")) # Int  |-> out_size)
+  &&  ((&((out)  # "anonymous struct 1" ->ₛ "data")) # Ptr  |-> data)
+  **  ((&((out)  # "anonymous struct 1" ->ₛ "size")) # Int  |-> out_size)
   **  (store_string s_pre str_l )
   **  (PtrArray.seg data 0 out_size output_ptrs )
   **  (PtrArray.undef_seg data out_size (n + 1 ) )
@@ -3214,8 +3258,8 @@ forall (need_pre: Z) (s_pre: Z) (str_l: (@list Z)) (output_rows_2: (@list (@list
 
 Definition select_words_entail_wit_9_3 := 
 forall (need_pre: Z) (s_pre: Z) (str_l: (@list Z)) (output_rows_2: (@list (@list Z))) (output_ptrs_2: (@list Z)) (i: Z) (n: Z) (out: Z) (data: Z) (out_size: Z) (start: Z) (numc: Z) (ch: Z) (len: Z) (addc: Z) (PreH1 : (0 <= i)) (PreH2 : (i < n)) (PreH3 : (n = (string_length (str_l)))) (PreH4 : (out <> 0)) (PreH5 : (data <> 0)) (PreH6 : (0 <= out_size)) (PreH7 : (out_size <= i)) (PreH8 : (out_size = (Zlength (output_rows_2)))) (PreH9 : ((Zlength (output_ptrs_2)) = out_size)) (PreH10 : (start = (-1))) (PreH11 : (numc = 0)) (PreH12 : ((is_space_z_117 (ch)) = true)) (PreH13 : (0 <= ch)) (PreH14 : (ch <= 127)) (PreH15 : (0 <= len)) (PreH16 : (len < INT_MAX)) (PreH17 : (0 <= addc)) (PreH18 : (addc <= 1)) (PreH19 : (0 <= need_pre)) (PreH20 : (need_pre < INT_MAX)) (PreH21 : (valid_string str_l )) (PreH22 : (all_ascii str_l )) (PreH23 : (valid_select_words_input_117 str_l )) (PreH24 : (((string_length (str_l)) + 2 ) < INT_MAX)) (PreH25 : (problem_117_pre_z str_l )) (PreH26 : (select_scan_state_117 str_l (i + 1 ) start numc need_pre output_rows_2 )) ,
-  ((&((out)  # "<anonymous struct>" ->ₛ "data")) # Ptr  |-> data)
-  **  ((&((out)  # "<anonymous struct>" ->ₛ "size")) # Int  |-> out_size)
+  ((&((out)  # "anonymous struct 1" ->ₛ "data")) # Ptr  |-> data)
+  **  ((&((out)  # "anonymous struct 1" ->ₛ "size")) # Int  |-> out_size)
   **  (store_string s_pre str_l )
   **  (PtrArray.seg data 0 out_size output_ptrs_2 )
   **  (PtrArray.undef_seg data out_size (n + 1 ) )
@@ -3249,8 +3293,8 @@ forall (need_pre: Z) (s_pre: Z) (str_l: (@list Z)) (output_rows_2: (@list (@list
   &&  “ (((string_length (str_l)) + 2 ) < INT_MAX) ” 
   &&  “ (problem_117_pre_z str_l ) ” 
   &&  “ (select_scan_state_117 str_l (i + 1 ) start numc need_pre output_rows ) ”
-  &&  ((&((out)  # "<anonymous struct>" ->ₛ "data")) # Ptr  |-> data)
-  **  ((&((out)  # "<anonymous struct>" ->ₛ "size")) # Int  |-> out_size)
+  &&  ((&((out)  # "anonymous struct 1" ->ₛ "data")) # Ptr  |-> data)
+  **  ((&((out)  # "anonymous struct 1" ->ₛ "size")) # Int  |-> out_size)
   **  (store_string s_pre str_l )
   **  (PtrArray.seg data 0 out_size output_ptrs )
   **  (PtrArray.undef_seg data out_size (n + 1 ) )
@@ -3259,8 +3303,8 @@ forall (need_pre: Z) (s_pre: Z) (str_l: (@list Z)) (output_rows_2: (@list (@list
 
 Definition select_words_entail_wit_9_4 := 
 forall (need_pre: Z) (s_pre: Z) (str_l: (@list Z)) (output_rows_2: (@list (@list Z))) (output_ptrs_2: (@list Z)) (i: Z) (n: Z) (out: Z) (data: Z) (out_size: Z) (start: Z) (numc: Z) (ch: Z) (len: Z) (addc: Z) (PreH1 : (0 <= i)) (PreH2 : (i < n)) (PreH3 : (n = (string_length (str_l)))) (PreH4 : (out <> 0)) (PreH5 : (data <> 0)) (PreH6 : (0 <= out_size)) (PreH7 : (out_size <= i)) (PreH8 : (out_size = (Zlength (output_rows_2)))) (PreH9 : ((Zlength (output_ptrs_2)) = out_size)) (PreH10 : (0 <= start)) (PreH11 : (start <= i)) (PreH12 : (0 <= numc)) (PreH13 : (numc <= (i + 1 ))) (PreH14 : ((is_space_z_117 (ch)) = false)) (PreH15 : (numc = (count_consonants_z_117 ((select_current_117 (str_l) ((i + 1 )) (need_pre)))))) (PreH16 : (0 <= ch)) (PreH17 : (ch <= 127)) (PreH18 : (0 <= len)) (PreH19 : (len < INT_MAX)) (PreH20 : (0 <= addc)) (PreH21 : (addc <= 1)) (PreH22 : (0 <= need_pre)) (PreH23 : (need_pre < INT_MAX)) (PreH24 : (valid_string str_l )) (PreH25 : (all_ascii str_l )) (PreH26 : (valid_select_words_input_117 str_l )) (PreH27 : (((string_length (str_l)) + 2 ) < INT_MAX)) (PreH28 : (problem_117_pre_z str_l )) (PreH29 : (select_scan_state_117 str_l (i + 1 ) start numc need_pre output_rows_2 )) ,
-  ((&((out)  # "<anonymous struct>" ->ₛ "data")) # Ptr  |-> data)
-  **  ((&((out)  # "<anonymous struct>" ->ₛ "size")) # Int  |-> out_size)
+  ((&((out)  # "anonymous struct 1" ->ₛ "data")) # Ptr  |-> data)
+  **  ((&((out)  # "anonymous struct 1" ->ₛ "size")) # Int  |-> out_size)
   **  (store_string s_pre str_l )
   **  (PtrArray.seg data 0 out_size output_ptrs_2 )
   **  (PtrArray.undef_seg data out_size (n + 1 ) )
@@ -3294,8 +3338,8 @@ forall (need_pre: Z) (s_pre: Z) (str_l: (@list Z)) (output_rows_2: (@list (@list
   &&  “ (((string_length (str_l)) + 2 ) < INT_MAX) ” 
   &&  “ (problem_117_pre_z str_l ) ” 
   &&  “ (select_scan_state_117 str_l (i + 1 ) start numc need_pre output_rows ) ”
-  &&  ((&((out)  # "<anonymous struct>" ->ₛ "data")) # Ptr  |-> data)
-  **  ((&((out)  # "<anonymous struct>" ->ₛ "size")) # Int  |-> out_size)
+  &&  ((&((out)  # "anonymous struct 1" ->ₛ "data")) # Ptr  |-> data)
+  **  ((&((out)  # "anonymous struct 1" ->ₛ "size")) # Int  |-> out_size)
   **  (store_string s_pre str_l )
   **  (PtrArray.seg data 0 out_size output_ptrs )
   **  (PtrArray.undef_seg data out_size (n + 1 ) )
@@ -3307,8 +3351,8 @@ Definition select_words_entail_wit_10 :=
 forall (need_pre: Z) (s_pre: Z) (str_l: (@list Z)) (addc: Z) (len: Z) (ch: Z) (numc: Z) (start: Z) (output_ptrs_2: (@list Z)) (output_rows_2: (@list (@list Z))) (out_size: Z) (data: Z) (out: Z) (n: Z) (i: Z) (retval: Z) (PreH1 : (retval <> 0)) (PreH2 : (0 <= ((string_length (str_l)) + 1 ))) (PreH3 : (numc = need_pre)) (PreH4 : (start >= 0)) (PreH5 : (i >= n)) (PreH6 : (0 <= i)) (PreH7 : (i <= n)) (PreH8 : (n = (string_length (str_l)))) (PreH9 : (out <> 0)) (PreH10 : (data <> 0)) (PreH11 : (0 <= out_size)) (PreH12 : (out_size <= i)) (PreH13 : (out_size = (Zlength (output_rows_2)))) (PreH14 : ((Zlength (output_ptrs_2)) = out_size)) (PreH15 : ((-1) <= start)) (PreH16 : (start < i)) (PreH17 : (0 <= numc)) (PreH18 : (numc <= i)) (PreH19 : (0 <= ch)) (PreH20 : (ch <= 127)) (PreH21 : (0 <= len)) (PreH22 : (len < INT_MAX)) (PreH23 : (0 <= addc)) (PreH24 : (addc <= 1)) (PreH25 : (0 <= need_pre)) (PreH26 : (need_pre < INT_MAX)) (PreH27 : (valid_string str_l )) (PreH28 : (all_ascii str_l )) (PreH29 : (valid_select_words_input_117 str_l )) (PreH30 : (((string_length (str_l)) + 2 ) < INT_MAX)) (PreH31 : (problem_117_pre_z str_l )) (PreH32 : (select_scan_state_117 str_l i start numc need_pre output_rows_2 )) ,
   (CharArray.undef_full retval ((n - start ) + 1 ) )
   **  (CharArray.full s_pre ((string_length (str_l)) + 1 ) (c_string (str_l)) )
-  **  ((&((out)  # "<anonymous struct>" ->ₛ "data")) # Ptr  |-> data)
-  **  ((&((out)  # "<anonymous struct>" ->ₛ "size")) # Int  |-> out_size)
+  **  ((&((out)  # "anonymous struct 1" ->ₛ "data")) # Ptr  |-> data)
+  **  ((&((out)  # "anonymous struct 1" ->ₛ "size")) # Int  |-> out_size)
   **  (PtrArray.seg data 0 out_size output_ptrs_2 )
   **  (PtrArray.undef_seg data out_size (n + 1 ) )
   **  (select_words_rows_heap_117 output_ptrs_2 output_rows_2 )
@@ -3343,8 +3387,8 @@ forall (need_pre: Z) (s_pre: Z) (str_l: (@list Z)) (addc: Z) (len: Z) (ch: Z) (n
   &&  “ (select_scan_state_117 str_l n start numc need_pre output_rows ) ” 
   &&  “ ((select_current_117 (str_l) (n) (need_pre)) = (word_payload_117 (str_l) (start) (n))) ” 
   &&  “ ((Zlength ((word_payload_117 (str_l) (start) (n)))) = (n - start )) ”
-  &&  ((&((out)  # "<anonymous struct>" ->ₛ "data")) # Ptr  |-> data)
-  **  ((&((out)  # "<anonymous struct>" ->ₛ "size")) # Int  |-> out_size)
+  &&  ((&((out)  # "anonymous struct 1" ->ₛ "data")) # Ptr  |-> data)
+  **  ((&((out)  # "anonymous struct 1" ->ₛ "size")) # Int  |-> out_size)
   **  (store_string s_pre str_l )
   **  (PtrArray.seg data 0 out_size output_ptrs )
   **  (PtrArray.undef_seg data out_size (n + 1 ) )
@@ -3354,42 +3398,40 @@ forall (need_pre: Z) (s_pre: Z) (str_l: (@list Z)) (addc: Z) (len: Z) (ch: Z) (n
 ) \/
 (
 forall (need_pre: Z) (str_l: (@list Z)) (addc: Z) (len: Z) (ch: Z) (numc: Z) (start: Z) (output_ptrs_2: (@list Z)) (output_rows_2: (@list (@list Z))) (out_size: Z) (data: Z) (out: Z) (n: Z) (i: Z) (retval: Z) (PreH1 : (retval <> 0)) (PreH2 : (0 <= ((string_length (str_l)) + 1 ))) (PreH3 : (numc = need_pre)) (PreH4 : (start >= 0)) (PreH5 : (i >= n)) (PreH6 : (0 <= i)) (PreH7 : (i <= n)) (PreH8 : (n = (string_length (str_l)))) (PreH9 : (out <> 0)) (PreH10 : (data <> 0)) (PreH11 : (0 <= out_size)) (PreH12 : (out_size <= i)) (PreH13 : (out_size = (Zlength (output_rows_2)))) (PreH14 : ((Zlength (output_ptrs_2)) = out_size)) (PreH15 : ((-1) <= start)) (PreH16 : (start < i)) (PreH17 : (0 <= numc)) (PreH18 : (numc <= i)) (PreH19 : (0 <= ch)) (PreH20 : (ch <= 127)) (PreH21 : (0 <= len)) (PreH22 : (len < INT_MAX)) (PreH23 : (0 <= addc)) (PreH24 : (addc <= 1)) (PreH25 : (0 <= need_pre)) (PreH26 : (need_pre < INT_MAX)) (PreH27 : (valid_string str_l )) (PreH28 : (all_ascii str_l )) (PreH29 : (valid_select_words_input_117 str_l )) (PreH30 : (((string_length (str_l)) + 2 ) < INT_MAX)) (PreH31 : (problem_117_pre_z str_l )) (PreH32 : (select_scan_state_117 str_l i start numc need_pre output_rows_2 )) ,
-  (CharArray.undef_full retval ((n - start ) + 1 ) )
-  **  (select_words_rows_heap_117 output_ptrs_2 output_rows_2 )
+  TT && emp 
 |--
-  EX (output_rows: (@list (@list Z))) ,
-  “ ((word_payload_117 (str_l) (start) ((start + 0 ))) = (@nil Z)) ” 
-  &&  “ (n = (string_length (str_l))) ” 
-  &&  “ (out <> 0) ” 
-  &&  “ (data <> 0) ” 
-  &&  “ (retval <> 0) ” 
-  &&  “ (0 <= ch) ” 
-  &&  “ (ch <= 127) ” 
-  &&  “ (0 <= addc) ” 
-  &&  “ (addc <= 1) ” 
-  &&  “ (0 <= out_size) ” 
-  &&  “ (out_size <= n) ” 
-  &&  “ (out_size = (Zlength (output_rows))) ” 
-  &&  “ ((Zlength (output_ptrs_2)) = out_size) ” 
-  &&  “ (0 <= start) ” 
-  &&  “ (start < n) ” 
-  &&  “ (numc = need_pre) ” 
-  &&  “ (numc = (count_consonants_z_117 ((word_payload_117 (str_l) (start) (n))))) ” 
-  &&  “ (0 <= 0) ” 
-  &&  “ (0 <= (n - start )) ” 
-  &&  “ (0 <= need_pre) ” 
-  &&  “ (need_pre < INT_MAX) ” 
-  &&  “ (valid_string str_l ) ” 
-  &&  “ (all_ascii str_l ) ” 
-  &&  “ (valid_select_words_input_117 str_l ) ” 
-  &&  “ (((string_length (str_l)) + 2 ) < INT_MAX) ” 
-  &&  “ (problem_117_pre_z str_l ) ” 
-  &&  “ (select_scan_state_117 str_l n start numc need_pre output_rows ) ” 
+  “ ((Zlength ((word_payload_117 (str_l) (start) (n)))) = (n - start )) ” 
   &&  “ ((select_current_117 (str_l) (n) (need_pre)) = (word_payload_117 (str_l) (start) (n))) ” 
-  &&  “ ((Zlength ((word_payload_117 (str_l) (start) (n)))) = (n - start )) ”
-  &&  (CharArray.undef_full retval ((n - start ) + 1 ) )
-  **  (select_words_rows_heap_117 output_ptrs_2 output_rows )
+  &&  “ (select_scan_state_117 str_l n start need_pre need_pre output_rows_2 ) ” 
+  &&  “ (need_pre = (count_consonants_z_117 ((word_payload_117 (str_l) (start) (n))))) ” 
+  &&  “ ((word_payload_117 (str_l) (start) ((start + 0 ))) = (@nil Z)) ”
+  &&  emp
 ).
+
+Definition select_words_entail_wit_10_split_goal_1 := 
+forall (need_pre: Z) (str_l: (@list Z)) (addc: Z) (len: Z) (ch: Z) (numc: Z) (start: Z) (output_ptrs_2: (@list Z)) (output_rows_2: (@list (@list Z))) (out_size: Z) (data: Z) (out: Z) (n: Z) (i: Z) (retval: Z) (PreH1 : (retval <> 0)) (PreH2 : (0 <= ((string_length (str_l)) + 1 ))) (PreH3 : (numc = need_pre)) (PreH4 : (start >= 0)) (PreH5 : (i >= n)) (PreH6 : (0 <= i)) (PreH7 : (i <= n)) (PreH8 : (n = (string_length (str_l)))) (PreH9 : (out <> 0)) (PreH10 : (data <> 0)) (PreH11 : (0 <= out_size)) (PreH12 : (out_size <= i)) (PreH13 : (out_size = (Zlength (output_rows_2)))) (PreH14 : ((Zlength (output_ptrs_2)) = out_size)) (PreH15 : ((-1) <= start)) (PreH16 : (start < i)) (PreH17 : (0 <= numc)) (PreH18 : (numc <= i)) (PreH19 : (0 <= ch)) (PreH20 : (ch <= 127)) (PreH21 : (0 <= len)) (PreH22 : (len < INT_MAX)) (PreH23 : (0 <= addc)) (PreH24 : (addc <= 1)) (PreH25 : (0 <= need_pre)) (PreH26 : (need_pre < INT_MAX)) (PreH27 : (valid_string str_l )) (PreH28 : (all_ascii str_l )) (PreH29 : (valid_select_words_input_117 str_l )) (PreH30 : (((string_length (str_l)) + 2 ) < INT_MAX)) (PreH31 : (problem_117_pre_z str_l )) (PreH32 : (select_scan_state_117 str_l i start numc need_pre output_rows_2 )) ,
+  ((Zlength ((word_payload_117 (str_l) (start) (n)))) = (n - start ))
+.
+
+Definition select_words_entail_wit_10_split_goal_2 := 
+forall (need_pre: Z) (str_l: (@list Z)) (addc: Z) (len: Z) (ch: Z) (numc: Z) (start: Z) (output_ptrs_2: (@list Z)) (output_rows_2: (@list (@list Z))) (out_size: Z) (data: Z) (out: Z) (n: Z) (i: Z) (retval: Z) (PreH1 : (retval <> 0)) (PreH2 : (0 <= ((string_length (str_l)) + 1 ))) (PreH3 : (numc = need_pre)) (PreH4 : (start >= 0)) (PreH5 : (i >= n)) (PreH6 : (0 <= i)) (PreH7 : (i <= n)) (PreH8 : (n = (string_length (str_l)))) (PreH9 : (out <> 0)) (PreH10 : (data <> 0)) (PreH11 : (0 <= out_size)) (PreH12 : (out_size <= i)) (PreH13 : (out_size = (Zlength (output_rows_2)))) (PreH14 : ((Zlength (output_ptrs_2)) = out_size)) (PreH15 : ((-1) <= start)) (PreH16 : (start < i)) (PreH17 : (0 <= numc)) (PreH18 : (numc <= i)) (PreH19 : (0 <= ch)) (PreH20 : (ch <= 127)) (PreH21 : (0 <= len)) (PreH22 : (len < INT_MAX)) (PreH23 : (0 <= addc)) (PreH24 : (addc <= 1)) (PreH25 : (0 <= need_pre)) (PreH26 : (need_pre < INT_MAX)) (PreH27 : (valid_string str_l )) (PreH28 : (all_ascii str_l )) (PreH29 : (valid_select_words_input_117 str_l )) (PreH30 : (((string_length (str_l)) + 2 ) < INT_MAX)) (PreH31 : (problem_117_pre_z str_l )) (PreH32 : (select_scan_state_117 str_l i start numc need_pre output_rows_2 )) ,
+  ((select_current_117 (str_l) (n) (need_pre)) = (word_payload_117 (str_l) (start) (n)))
+.
+
+Definition select_words_entail_wit_10_split_goal_3 := 
+forall (need_pre: Z) (str_l: (@list Z)) (addc: Z) (len: Z) (ch: Z) (numc: Z) (start: Z) (output_ptrs_2: (@list Z)) (output_rows_2: (@list (@list Z))) (out_size: Z) (data: Z) (out: Z) (n: Z) (i: Z) (retval: Z) (PreH1 : (retval <> 0)) (PreH2 : (0 <= ((string_length (str_l)) + 1 ))) (PreH3 : (numc = need_pre)) (PreH4 : (start >= 0)) (PreH5 : (i >= n)) (PreH6 : (0 <= i)) (PreH7 : (i <= n)) (PreH8 : (n = (string_length (str_l)))) (PreH9 : (out <> 0)) (PreH10 : (data <> 0)) (PreH11 : (0 <= out_size)) (PreH12 : (out_size <= i)) (PreH13 : (out_size = (Zlength (output_rows_2)))) (PreH14 : ((Zlength (output_ptrs_2)) = out_size)) (PreH15 : ((-1) <= start)) (PreH16 : (start < i)) (PreH17 : (0 <= numc)) (PreH18 : (numc <= i)) (PreH19 : (0 <= ch)) (PreH20 : (ch <= 127)) (PreH21 : (0 <= len)) (PreH22 : (len < INT_MAX)) (PreH23 : (0 <= addc)) (PreH24 : (addc <= 1)) (PreH25 : (0 <= need_pre)) (PreH26 : (need_pre < INT_MAX)) (PreH27 : (valid_string str_l )) (PreH28 : (all_ascii str_l )) (PreH29 : (valid_select_words_input_117 str_l )) (PreH30 : (((string_length (str_l)) + 2 ) < INT_MAX)) (PreH31 : (problem_117_pre_z str_l )) (PreH32 : (select_scan_state_117 str_l i start numc need_pre output_rows_2 )) ,
+  (select_scan_state_117 str_l n start need_pre need_pre output_rows_2 )
+.
+
+Definition select_words_entail_wit_10_split_goal_4 := 
+forall (need_pre: Z) (str_l: (@list Z)) (addc: Z) (len: Z) (ch: Z) (numc: Z) (start: Z) (output_ptrs_2: (@list Z)) (output_rows_2: (@list (@list Z))) (out_size: Z) (data: Z) (out: Z) (n: Z) (i: Z) (retval: Z) (PreH1 : (retval <> 0)) (PreH2 : (0 <= ((string_length (str_l)) + 1 ))) (PreH3 : (numc = need_pre)) (PreH4 : (start >= 0)) (PreH5 : (i >= n)) (PreH6 : (0 <= i)) (PreH7 : (i <= n)) (PreH8 : (n = (string_length (str_l)))) (PreH9 : (out <> 0)) (PreH10 : (data <> 0)) (PreH11 : (0 <= out_size)) (PreH12 : (out_size <= i)) (PreH13 : (out_size = (Zlength (output_rows_2)))) (PreH14 : ((Zlength (output_ptrs_2)) = out_size)) (PreH15 : ((-1) <= start)) (PreH16 : (start < i)) (PreH17 : (0 <= numc)) (PreH18 : (numc <= i)) (PreH19 : (0 <= ch)) (PreH20 : (ch <= 127)) (PreH21 : (0 <= len)) (PreH22 : (len < INT_MAX)) (PreH23 : (0 <= addc)) (PreH24 : (addc <= 1)) (PreH25 : (0 <= need_pre)) (PreH26 : (need_pre < INT_MAX)) (PreH27 : (valid_string str_l )) (PreH28 : (all_ascii str_l )) (PreH29 : (valid_select_words_input_117 str_l )) (PreH30 : (((string_length (str_l)) + 2 ) < INT_MAX)) (PreH31 : (problem_117_pre_z str_l )) (PreH32 : (select_scan_state_117 str_l i start numc need_pre output_rows_2 )) ,
+  (need_pre = (count_consonants_z_117 ((word_payload_117 (str_l) (start) (n)))))
+.
+
+Definition select_words_entail_wit_10_split_goal_5 := 
+forall (need_pre: Z) (str_l: (@list Z)) (addc: Z) (len: Z) (ch: Z) (numc: Z) (start: Z) (output_ptrs_2: (@list Z)) (output_rows_2: (@list (@list Z))) (out_size: Z) (data: Z) (out: Z) (n: Z) (i: Z) (retval: Z) (PreH1 : (retval <> 0)) (PreH2 : (0 <= ((string_length (str_l)) + 1 ))) (PreH3 : (numc = need_pre)) (PreH4 : (start >= 0)) (PreH5 : (i >= n)) (PreH6 : (0 <= i)) (PreH7 : (i <= n)) (PreH8 : (n = (string_length (str_l)))) (PreH9 : (out <> 0)) (PreH10 : (data <> 0)) (PreH11 : (0 <= out_size)) (PreH12 : (out_size <= i)) (PreH13 : (out_size = (Zlength (output_rows_2)))) (PreH14 : ((Zlength (output_ptrs_2)) = out_size)) (PreH15 : ((-1) <= start)) (PreH16 : (start < i)) (PreH17 : (0 <= numc)) (PreH18 : (numc <= i)) (PreH19 : (0 <= ch)) (PreH20 : (ch <= 127)) (PreH21 : (0 <= len)) (PreH22 : (len < INT_MAX)) (PreH23 : (0 <= addc)) (PreH24 : (addc <= 1)) (PreH25 : (0 <= need_pre)) (PreH26 : (need_pre < INT_MAX)) (PreH27 : (valid_string str_l )) (PreH28 : (all_ascii str_l )) (PreH29 : (valid_select_words_input_117 str_l )) (PreH30 : (((string_length (str_l)) + 2 ) < INT_MAX)) (PreH31 : (problem_117_pre_z str_l )) (PreH32 : (select_scan_state_117 str_l i start numc need_pre output_rows_2 )) ,
+  ((word_payload_117 (str_l) (start) ((start + 0 ))) = (@nil Z))
+.
 
 Definition select_words_entail_wit_11 := 
 (
@@ -3397,8 +3439,8 @@ forall (need_pre: Z) (s_pre: Z) (str_l: (@list Z)) (k: Z) (numc: Z) (len: Z) (st
   (CharArray.full w (k + 1 ) (app ((word_payload_117 (str_l) (start) ((start + k )))) ((cons ((Znth (start + k ) (c_string (str_l)) 0)) ((@nil Z))))) )
   **  (CharArray.undef_seg w (k + 1 ) (len + 1 ) )
   **  (CharArray.full s_pre ((string_length (str_l)) + 1 ) (c_string (str_l)) )
-  **  ((&((out)  # "<anonymous struct>" ->ₛ "data")) # Ptr  |-> data)
-  **  ((&((out)  # "<anonymous struct>" ->ₛ "size")) # Int  |-> out_size)
+  **  ((&((out)  # "anonymous struct 1" ->ₛ "data")) # Ptr  |-> data)
+  **  ((&((out)  # "anonymous struct 1" ->ₛ "size")) # Int  |-> out_size)
   **  (PtrArray.seg data 0 out_size output_ptrs_2 )
   **  (PtrArray.undef_seg data out_size (n + 1 ) )
   **  (select_words_rows_heap_117 output_ptrs_2 output_rows_2 )
@@ -3433,8 +3475,8 @@ forall (need_pre: Z) (s_pre: Z) (str_l: (@list Z)) (k: Z) (numc: Z) (len: Z) (st
   &&  “ (select_scan_state_117 str_l n start numc need_pre output_rows ) ” 
   &&  “ ((select_current_117 (str_l) (n) (need_pre)) = (word_payload_117 (str_l) (start) (n))) ” 
   &&  “ ((Zlength ((word_payload_117 (str_l) (start) (n)))) = len) ”
-  &&  ((&((out)  # "<anonymous struct>" ->ₛ "data")) # Ptr  |-> data)
-  **  ((&((out)  # "<anonymous struct>" ->ₛ "size")) # Int  |-> out_size)
+  &&  ((&((out)  # "anonymous struct 1" ->ₛ "data")) # Ptr  |-> data)
+  **  ((&((out)  # "anonymous struct 1" ->ₛ "size")) # Int  |-> out_size)
   **  (store_string s_pre str_l )
   **  (PtrArray.seg data 0 out_size output_ptrs )
   **  (PtrArray.undef_seg data out_size (n + 1 ) )
@@ -3444,50 +3486,26 @@ forall (need_pre: Z) (s_pre: Z) (str_l: (@list Z)) (k: Z) (numc: Z) (len: Z) (st
 ) \/
 (
 forall (need_pre: Z) (str_l: (@list Z)) (k: Z) (numc: Z) (len: Z) (start: Z) (output_ptrs_2: (@list Z)) (output_rows_2: (@list (@list Z))) (out_size: Z) (addc: Z) (ch: Z) (w: Z) (data: Z) (out: Z) (n: Z) (PreH1 : (0 <= ((string_length (str_l)) + 1 ))) (PreH2 : (k < len)) (PreH3 : (n = (string_length (str_l)))) (PreH4 : (out <> 0)) (PreH5 : (data <> 0)) (PreH6 : (w <> 0)) (PreH7 : (0 <= ch)) (PreH8 : (ch <= 127)) (PreH9 : (0 <= addc)) (PreH10 : (addc <= 1)) (PreH11 : (0 <= out_size)) (PreH12 : (out_size <= n)) (PreH13 : (out_size = (Zlength (output_rows_2)))) (PreH14 : ((Zlength (output_ptrs_2)) = out_size)) (PreH15 : (0 <= start)) (PreH16 : (start < n)) (PreH17 : (len = (n - start ))) (PreH18 : (numc = need_pre)) (PreH19 : (numc = (count_consonants_z_117 ((word_payload_117 (str_l) (start) (n)))))) (PreH20 : (0 <= k)) (PreH21 : (k <= len)) (PreH22 : (0 <= need_pre)) (PreH23 : (need_pre < INT_MAX)) (PreH24 : (valid_string str_l )) (PreH25 : (all_ascii str_l )) (PreH26 : (valid_select_words_input_117 str_l )) (PreH27 : (((string_length (str_l)) + 2 ) < INT_MAX)) (PreH28 : (problem_117_pre_z str_l )) (PreH29 : (select_scan_state_117 str_l n start numc need_pre output_rows_2 )) (PreH30 : ((select_current_117 (str_l) (n) (need_pre)) = (word_payload_117 (str_l) (start) (n)))) (PreH31 : ((Zlength ((word_payload_117 (str_l) (start) (n)))) = len)) ,
-  (select_words_rows_heap_117 output_ptrs_2 output_rows_2 )
+  TT && emp 
 |--
-  EX (output_rows: (@list (@list Z))) ,
-  “ ((app ((word_payload_117 (str_l) (start) ((start + k )))) ((cons ((Znth (start + k ) (c_string (str_l)) 0)) ((@nil Z))))) = (word_payload_117 (str_l) (start) ((start + (k + 1 ) )))) ” 
-  &&  “ (n = (string_length (str_l))) ” 
-  &&  “ (out <> 0) ” 
-  &&  “ (data <> 0) ” 
-  &&  “ (w <> 0) ” 
-  &&  “ (0 <= ch) ” 
-  &&  “ (ch <= 127) ” 
-  &&  “ (0 <= addc) ” 
-  &&  “ (addc <= 1) ” 
-  &&  “ (0 <= out_size) ” 
-  &&  “ (out_size <= n) ” 
-  &&  “ (out_size = (Zlength (output_rows))) ” 
-  &&  “ ((Zlength (output_ptrs_2)) = out_size) ” 
-  &&  “ (0 <= start) ” 
-  &&  “ (start < n) ” 
-  &&  “ (len = (n - start )) ” 
-  &&  “ (numc = need_pre) ” 
-  &&  “ (numc = (count_consonants_z_117 ((word_payload_117 (str_l) (start) (n))))) ” 
-  &&  “ (0 <= (k + 1 )) ” 
-  &&  “ ((k + 1 ) <= len) ” 
-  &&  “ (0 <= need_pre) ” 
-  &&  “ (need_pre < INT_MAX) ” 
-  &&  “ (valid_string str_l ) ” 
-  &&  “ (all_ascii str_l ) ” 
-  &&  “ (valid_select_words_input_117 str_l ) ” 
-  &&  “ (((string_length (str_l)) + 2 ) < INT_MAX) ” 
-  &&  “ (problem_117_pre_z str_l ) ” 
-  &&  “ (select_scan_state_117 str_l n start numc need_pre output_rows ) ” 
-  &&  “ ((select_current_117 (str_l) (n) (need_pre)) = (word_payload_117 (str_l) (start) (n))) ” 
-  &&  “ ((Zlength ((word_payload_117 (str_l) (start) (n)))) = len) ”
-  &&  (select_words_rows_heap_117 output_ptrs_2 output_rows )
+  “ ((app ((word_payload_117 (str_l) (start) ((start + k )))) ((cons ((Znth (start + k ) (c_string (str_l)) 0)) ((@nil Z))))) = (word_payload_117 (str_l) (start) ((start + (k + 1 ) )))) ”
+  &&  emp
 ).
+
+Definition select_words_entail_wit_11_split_goal_1 := 
+forall (need_pre: Z) (str_l: (@list Z)) (k: Z) (numc: Z) (len: Z) (start: Z) (output_ptrs_2: (@list Z)) (output_rows_2: (@list (@list Z))) (out_size: Z) (addc: Z) (ch: Z) (w: Z) (data: Z) (out: Z) (n: Z) (PreH1 : (0 <= ((string_length (str_l)) + 1 ))) (PreH2 : (k < len)) (PreH3 : (n = (string_length (str_l)))) (PreH4 : (out <> 0)) (PreH5 : (data <> 0)) (PreH6 : (w <> 0)) (PreH7 : (0 <= ch)) (PreH8 : (ch <= 127)) (PreH9 : (0 <= addc)) (PreH10 : (addc <= 1)) (PreH11 : (0 <= out_size)) (PreH12 : (out_size <= n)) (PreH13 : (out_size = (Zlength (output_rows_2)))) (PreH14 : ((Zlength (output_ptrs_2)) = out_size)) (PreH15 : (0 <= start)) (PreH16 : (start < n)) (PreH17 : (len = (n - start ))) (PreH18 : (numc = need_pre)) (PreH19 : (numc = (count_consonants_z_117 ((word_payload_117 (str_l) (start) (n)))))) (PreH20 : (0 <= k)) (PreH21 : (k <= len)) (PreH22 : (0 <= need_pre)) (PreH23 : (need_pre < INT_MAX)) (PreH24 : (valid_string str_l )) (PreH25 : (all_ascii str_l )) (PreH26 : (valid_select_words_input_117 str_l )) (PreH27 : (((string_length (str_l)) + 2 ) < INT_MAX)) (PreH28 : (problem_117_pre_z str_l )) (PreH29 : (select_scan_state_117 str_l n start numc need_pre output_rows_2 )) (PreH30 : ((select_current_117 (str_l) (n) (need_pre)) = (word_payload_117 (str_l) (start) (n)))) (PreH31 : ((Zlength ((word_payload_117 (str_l) (start) (n)))) = len)) ,
+  ((app ((word_payload_117 (str_l) (start) ((start + k )))) ((cons ((Znth (start + k ) (c_string (str_l)) 0)) ((@nil Z))))) = (word_payload_117 (str_l) (start) ((start + (k + 1 ) ))))
+.
 
 Definition select_words_entail_wit_12_1 := 
 (
-forall (need_pre: Z) (s_pre: Z) (str_l: (@list Z)) (addc: Z) (len: Z) (ch: Z) (numc: Z) (start: Z) (output_ptrs_2: (@list Z)) (output_rows_2: (@list (@list Z))) (out_size: Z) (data: Z) (out: Z) (n: Z) (i: Z) (PreH1 : (start < 0)) (PreH2 : (i >= n)) (PreH3 : (0 <= i)) (PreH4 : (i <= n)) (PreH5 : (n = (string_length (str_l)))) (PreH6 : (out <> 0)) (PreH7 : (data <> 0)) (PreH8 : (0 <= out_size)) (PreH9 : (out_size <= i)) (PreH10 : (out_size = (Zlength (output_rows_2)))) (PreH11 : ((Zlength (output_ptrs_2)) = out_size)) (PreH12 : ((-1) <= start)) (PreH13 : (start < i)) (PreH14 : (0 <= numc)) (PreH15 : (numc <= i)) (PreH16 : (0 <= ch)) (PreH17 : (ch <= 127)) (PreH18 : (0 <= len)) (PreH19 : (len < INT_MAX)) (PreH20 : (0 <= addc)) (PreH21 : (addc <= 1)) (PreH22 : (0 <= need_pre)) (PreH23 : (need_pre < INT_MAX)) (PreH24 : (valid_string str_l )) (PreH25 : (all_ascii str_l )) (PreH26 : (valid_select_words_input_117 str_l )) (PreH27 : (((string_length (str_l)) + 2 ) < INT_MAX)) (PreH28 : (problem_117_pre_z str_l )) (PreH29 : (select_scan_state_117 str_l i start numc need_pre output_rows_2 )) ,
-  ((&((out)  # "<anonymous struct>" ->ₛ "data")) # Ptr  |-> data)
-  **  ((&((out)  # "<anonymous struct>" ->ₛ "size")) # Int  |-> out_size)
-  **  (store_string s_pre str_l )
-  **  (PtrArray.seg data 0 out_size output_ptrs_2 )
-  **  (PtrArray.undef_seg data out_size (n + 1 ) )
+forall (need_pre: Z) (s_pre: Z) (str_l: (@list Z)) (k: Z) (numc: Z) (len: Z) (start: Z) (output_ptrs_2: (@list Z)) (output_rows_2: (@list (@list Z))) (out_size: Z) (addc: Z) (ch: Z) (w: Z) (data: Z) (out: Z) (n: Z) (PreH1 : (0 <= (k + 1 ))) (PreH2 : (0 <= ((string_length (str_l)) + 1 ))) (PreH3 : (k >= len)) (PreH4 : (n = (string_length (str_l)))) (PreH5 : (out <> 0)) (PreH6 : (data <> 0)) (PreH7 : (w <> 0)) (PreH8 : (0 <= ch)) (PreH9 : (ch <= 127)) (PreH10 : (0 <= addc)) (PreH11 : (addc <= 1)) (PreH12 : (0 <= out_size)) (PreH13 : (out_size <= n)) (PreH14 : (out_size = (Zlength (output_rows_2)))) (PreH15 : ((Zlength (output_ptrs_2)) = out_size)) (PreH16 : (0 <= start)) (PreH17 : (start < n)) (PreH18 : (len = (n - start ))) (PreH19 : (numc = need_pre)) (PreH20 : (numc = (count_consonants_z_117 ((word_payload_117 (str_l) (start) (n)))))) (PreH21 : (0 <= k)) (PreH22 : (k <= len)) (PreH23 : (0 <= need_pre)) (PreH24 : (need_pre < INT_MAX)) (PreH25 : (valid_string str_l )) (PreH26 : (all_ascii str_l )) (PreH27 : (valid_select_words_input_117 str_l )) (PreH28 : (((string_length (str_l)) + 2 ) < INT_MAX)) (PreH29 : (problem_117_pre_z str_l )) (PreH30 : (select_scan_state_117 str_l n start numc need_pre output_rows_2 )) (PreH31 : ((select_current_117 (str_l) (n) (need_pre)) = (word_payload_117 (str_l) (start) (n)))) (PreH32 : ((Zlength ((word_payload_117 (str_l) (start) (n)))) = len)) ,
+  (PtrArray.seg data 0 (out_size + 1 ) (app (output_ptrs_2) ((cons (w) ((@nil Z))))) )
+  **  (PtrArray.undef_seg data (out_size + 1 ) (n + 1 ) )
+  **  (CharArray.full w (k + 1 ) (app ((word_payload_117 (str_l) (start) ((start + k )))) ((cons (0) ((@nil Z))))) )
+  **  (CharArray.full s_pre ((string_length (str_l)) + 1 ) (c_string (str_l)) )
+  **  ((&((out)  # "anonymous struct 1" ->ₛ "data")) # Ptr  |-> data)
+  **  ((&((out)  # "anonymous struct 1" ->ₛ "size")) # Int  |-> (out_size + 1 ))
   **  (select_words_rows_heap_117 output_ptrs_2 output_rows_2 )
 |--
   EX (output_ptrs: (@list Z))  (output_rows: (@list (@list Z))) ,
@@ -3502,10 +3520,10 @@ forall (need_pre: Z) (s_pre: Z) (str_l: (@list Z)) (addc: Z) (len: Z) (ch: Z) (n
   &&  “ (addc <= 1) ” 
   &&  “ (0 <= need_pre) ” 
   &&  “ (need_pre < INT_MAX) ” 
-  &&  “ (out_size = (Zlength (output_rows))) ” 
-  &&  “ ((Zlength (output_ptrs)) = out_size) ” 
-  &&  “ (start = (-1)) ” 
-  &&  “ (numc = 0) ” 
+  &&  “ ((out_size + 1 ) = (Zlength (output_rows))) ” 
+  &&  “ ((Zlength (output_ptrs)) = (out_size + 1 )) ” 
+  &&  “ ((-1) = (-1)) ” 
+  &&  “ (0 = 0) ” 
   &&  “ (valid_string str_l ) ” 
   &&  “ (all_ascii str_l ) ” 
   &&  “ (valid_select_words_input_117 str_l ) ” 
@@ -3513,56 +3531,61 @@ forall (need_pre: Z) (s_pre: Z) (str_l: (@list Z)) (addc: Z) (len: Z) (ch: Z) (n
   &&  “ (problem_117_pre_z str_l ) ” 
   &&  “ (output_rows = (select_output_rows_117 (str_l) (need_pre))) ” 
   &&  “ (problem_117_spec_z str_l need_pre output_rows ) ”
-  &&  ((&((out)  # "<anonymous struct>" ->ₛ "data")) # Ptr  |-> data)
-  **  ((&((out)  # "<anonymous struct>" ->ₛ "size")) # Int  |-> out_size)
+  &&  ((&((out)  # "anonymous struct 1" ->ₛ "data")) # Ptr  |-> data)
+  **  ((&((out)  # "anonymous struct 1" ->ₛ "size")) # Int  |-> (out_size + 1 ))
   **  (store_string s_pre str_l )
-  **  (PtrArray.seg data 0 out_size output_ptrs )
-  **  (PtrArray.undef_seg data out_size (n + 1 ) )
+  **  (PtrArray.seg data 0 (out_size + 1 ) output_ptrs )
+  **  (PtrArray.undef_seg data (out_size + 1 ) (n + 1 ) )
   **  (select_words_rows_heap_117 output_ptrs output_rows )
 ) \/
 (
-forall (need_pre: Z) (str_l: (@list Z)) (addc: Z) (len: Z) (ch: Z) (numc: Z) (start: Z) (output_ptrs_2: (@list Z)) (output_rows_2: (@list (@list Z))) (out_size: Z) (data: Z) (out: Z) (n: Z) (i: Z) (PreH1 : (0 <= ((string_length (str_l)) + 1 ))) (PreH2 : (start < 0)) (PreH3 : (i >= n)) (PreH4 : (0 <= i)) (PreH5 : (i <= n)) (PreH6 : (n = (string_length (str_l)))) (PreH7 : (out <> 0)) (PreH8 : (data <> 0)) (PreH9 : (0 <= out_size)) (PreH10 : (out_size <= i)) (PreH11 : (out_size = (Zlength (output_rows_2)))) (PreH12 : ((Zlength (output_ptrs_2)) = out_size)) (PreH13 : ((-1) <= start)) (PreH14 : (start < i)) (PreH15 : (0 <= numc)) (PreH16 : (numc <= i)) (PreH17 : (0 <= ch)) (PreH18 : (ch <= 127)) (PreH19 : (0 <= len)) (PreH20 : (len < INT_MAX)) (PreH21 : (0 <= addc)) (PreH22 : (addc <= 1)) (PreH23 : (0 <= need_pre)) (PreH24 : (need_pre < INT_MAX)) (PreH25 : (valid_string str_l )) (PreH26 : (all_ascii str_l )) (PreH27 : (valid_select_words_input_117 str_l )) (PreH28 : (((string_length (str_l)) + 2 ) < INT_MAX)) (PreH29 : (problem_117_pre_z str_l )) (PreH30 : (select_scan_state_117 str_l i start numc need_pre output_rows_2 )) ,
-  (select_words_rows_heap_117 output_ptrs_2 output_rows_2 )
+forall (need_pre: Z) (str_l: (@list Z)) (k: Z) (numc: Z) (len: Z) (start: Z) (output_ptrs_2: (@list Z)) (output_rows_2: (@list (@list Z))) (out_size: Z) (addc: Z) (ch: Z) (w: Z) (data: Z) (out: Z) (n: Z) (PreH1 : (0 <= (k + 1 ))) (PreH2 : (0 <= ((string_length (str_l)) + 1 ))) (PreH3 : (k >= len)) (PreH4 : (n = (string_length (str_l)))) (PreH5 : (out <> 0)) (PreH6 : (data <> 0)) (PreH7 : (w <> 0)) (PreH8 : (0 <= ch)) (PreH9 : (ch <= 127)) (PreH10 : (0 <= addc)) (PreH11 : (addc <= 1)) (PreH12 : (0 <= out_size)) (PreH13 : (out_size <= n)) (PreH14 : (out_size = (Zlength (output_rows_2)))) (PreH15 : ((Zlength (output_ptrs_2)) = out_size)) (PreH16 : (0 <= start)) (PreH17 : (start < n)) (PreH18 : (len = (n - start ))) (PreH19 : (numc = need_pre)) (PreH20 : (numc = (count_consonants_z_117 ((word_payload_117 (str_l) (start) (n)))))) (PreH21 : (0 <= k)) (PreH22 : (k <= len)) (PreH23 : (0 <= need_pre)) (PreH24 : (need_pre < INT_MAX)) (PreH25 : (valid_string str_l )) (PreH26 : (all_ascii str_l )) (PreH27 : (valid_select_words_input_117 str_l )) (PreH28 : (((string_length (str_l)) + 2 ) < INT_MAX)) (PreH29 : (problem_117_pre_z str_l )) (PreH30 : (select_scan_state_117 str_l n start numc need_pre output_rows_2 )) (PreH31 : ((select_current_117 (str_l) (n) (need_pre)) = (word_payload_117 (str_l) (start) (n)))) (PreH32 : ((Zlength ((word_payload_117 (str_l) (start) (n)))) = len)) ,
+  (CharArray.full w (k + 1 ) (app ((word_payload_117 (str_l) (start) ((start + k )))) ((cons (0) ((@nil Z))))) )
+  **  (select_words_rows_heap_117 output_ptrs_2 output_rows_2 )
 |--
   “ (problem_117_spec_z str_l need_pre (select_output_rows_117 (str_l) (need_pre)) ) ” 
-  &&  “ (numc = 0) ” 
-  &&  “ (out_size = (Zlength ((select_output_rows_117 (str_l) (need_pre))))) ”
-  &&  (select_words_rows_heap_117 output_ptrs_2 (select_output_rows_117 (str_l) (need_pre)) )
+  &&  “ ((Zlength ((app (output_ptrs_2) ((cons (w) ((@nil Z))))))) = (out_size + 1 )) ” 
+  &&  “ ((out_size + 1 ) = (Zlength ((select_output_rows_117 (str_l) (need_pre))))) ”
+  &&  (select_words_rows_heap_117 (app (output_ptrs_2) ((cons (w) ((@nil Z))))) (select_output_rows_117 (str_l) (need_pre)) )
 ).
 
 Definition select_words_entail_wit_12_1_split_goal_1 := 
-forall (need_pre: Z) (str_l: (@list Z)) (addc: Z) (len: Z) (ch: Z) (numc: Z) (start: Z) (output_ptrs_2: (@list Z)) (output_rows_2: (@list (@list Z))) (out_size: Z) (data: Z) (out: Z) (n: Z) (i: Z) (PreH1 : (0 <= ((string_length (str_l)) + 1 ))) (PreH2 : (start < 0)) (PreH3 : (i >= n)) (PreH4 : (0 <= i)) (PreH5 : (i <= n)) (PreH6 : (n = (string_length (str_l)))) (PreH7 : (out <> 0)) (PreH8 : (data <> 0)) (PreH9 : (0 <= out_size)) (PreH10 : (out_size <= i)) (PreH11 : (out_size = (Zlength (output_rows_2)))) (PreH12 : ((Zlength (output_ptrs_2)) = out_size)) (PreH13 : ((-1) <= start)) (PreH14 : (start < i)) (PreH15 : (0 <= numc)) (PreH16 : (numc <= i)) (PreH17 : (0 <= ch)) (PreH18 : (ch <= 127)) (PreH19 : (0 <= len)) (PreH20 : (len < INT_MAX)) (PreH21 : (0 <= addc)) (PreH22 : (addc <= 1)) (PreH23 : (0 <= need_pre)) (PreH24 : (need_pre < INT_MAX)) (PreH25 : (valid_string str_l )) (PreH26 : (all_ascii str_l )) (PreH27 : (valid_select_words_input_117 str_l )) (PreH28 : (((string_length (str_l)) + 2 ) < INT_MAX)) (PreH29 : (problem_117_pre_z str_l )) (PreH30 : (select_scan_state_117 str_l i start numc need_pre output_rows_2 )) ,
-  (select_words_rows_heap_117 output_ptrs_2 output_rows_2 )
+forall (need_pre: Z) (str_l: (@list Z)) (k: Z) (numc: Z) (len: Z) (start: Z) (output_ptrs_2: (@list Z)) (output_rows_2: (@list (@list Z))) (out_size: Z) (addc: Z) (ch: Z) (w: Z) (data: Z) (out: Z) (n: Z) (PreH1 : (0 <= (k + 1 ))) (PreH2 : (0 <= ((string_length (str_l)) + 1 ))) (PreH3 : (k >= len)) (PreH4 : (n = (string_length (str_l)))) (PreH5 : (out <> 0)) (PreH6 : (data <> 0)) (PreH7 : (w <> 0)) (PreH8 : (0 <= ch)) (PreH9 : (ch <= 127)) (PreH10 : (0 <= addc)) (PreH11 : (addc <= 1)) (PreH12 : (0 <= out_size)) (PreH13 : (out_size <= n)) (PreH14 : (out_size = (Zlength (output_rows_2)))) (PreH15 : ((Zlength (output_ptrs_2)) = out_size)) (PreH16 : (0 <= start)) (PreH17 : (start < n)) (PreH18 : (len = (n - start ))) (PreH19 : (numc = need_pre)) (PreH20 : (numc = (count_consonants_z_117 ((word_payload_117 (str_l) (start) (n)))))) (PreH21 : (0 <= k)) (PreH22 : (k <= len)) (PreH23 : (0 <= need_pre)) (PreH24 : (need_pre < INT_MAX)) (PreH25 : (valid_string str_l )) (PreH26 : (all_ascii str_l )) (PreH27 : (valid_select_words_input_117 str_l )) (PreH28 : (((string_length (str_l)) + 2 ) < INT_MAX)) (PreH29 : (problem_117_pre_z str_l )) (PreH30 : (select_scan_state_117 str_l n start numc need_pre output_rows_2 )) (PreH31 : ((select_current_117 (str_l) (n) (need_pre)) = (word_payload_117 (str_l) (start) (n)))) (PreH32 : ((Zlength ((word_payload_117 (str_l) (start) (n)))) = len)) ,
+  (CharArray.full w (k + 1 ) (app ((word_payload_117 (str_l) (start) ((start + k )))) ((cons (0) ((@nil Z))))) )
+  **  (select_words_rows_heap_117 output_ptrs_2 output_rows_2 )
 |--
   “ (problem_117_spec_z str_l need_pre (select_output_rows_117 (str_l) (need_pre)) ) ”
 .
 
 Definition select_words_entail_wit_12_1_split_goal_2 := 
-forall (need_pre: Z) (str_l: (@list Z)) (addc: Z) (len: Z) (ch: Z) (numc: Z) (start: Z) (output_ptrs_2: (@list Z)) (output_rows_2: (@list (@list Z))) (out_size: Z) (data: Z) (out: Z) (n: Z) (i: Z) (PreH1 : (0 <= ((string_length (str_l)) + 1 ))) (PreH2 : (start < 0)) (PreH3 : (i >= n)) (PreH4 : (0 <= i)) (PreH5 : (i <= n)) (PreH6 : (n = (string_length (str_l)))) (PreH7 : (out <> 0)) (PreH8 : (data <> 0)) (PreH9 : (0 <= out_size)) (PreH10 : (out_size <= i)) (PreH11 : (out_size = (Zlength (output_rows_2)))) (PreH12 : ((Zlength (output_ptrs_2)) = out_size)) (PreH13 : ((-1) <= start)) (PreH14 : (start < i)) (PreH15 : (0 <= numc)) (PreH16 : (numc <= i)) (PreH17 : (0 <= ch)) (PreH18 : (ch <= 127)) (PreH19 : (0 <= len)) (PreH20 : (len < INT_MAX)) (PreH21 : (0 <= addc)) (PreH22 : (addc <= 1)) (PreH23 : (0 <= need_pre)) (PreH24 : (need_pre < INT_MAX)) (PreH25 : (valid_string str_l )) (PreH26 : (all_ascii str_l )) (PreH27 : (valid_select_words_input_117 str_l )) (PreH28 : (((string_length (str_l)) + 2 ) < INT_MAX)) (PreH29 : (problem_117_pre_z str_l )) (PreH30 : (select_scan_state_117 str_l i start numc need_pre output_rows_2 )) ,
-  (select_words_rows_heap_117 output_ptrs_2 output_rows_2 )
+forall (need_pre: Z) (str_l: (@list Z)) (k: Z) (numc: Z) (len: Z) (start: Z) (output_ptrs_2: (@list Z)) (output_rows_2: (@list (@list Z))) (out_size: Z) (addc: Z) (ch: Z) (w: Z) (data: Z) (out: Z) (n: Z) (PreH1 : (0 <= (k + 1 ))) (PreH2 : (0 <= ((string_length (str_l)) + 1 ))) (PreH3 : (k >= len)) (PreH4 : (n = (string_length (str_l)))) (PreH5 : (out <> 0)) (PreH6 : (data <> 0)) (PreH7 : (w <> 0)) (PreH8 : (0 <= ch)) (PreH9 : (ch <= 127)) (PreH10 : (0 <= addc)) (PreH11 : (addc <= 1)) (PreH12 : (0 <= out_size)) (PreH13 : (out_size <= n)) (PreH14 : (out_size = (Zlength (output_rows_2)))) (PreH15 : ((Zlength (output_ptrs_2)) = out_size)) (PreH16 : (0 <= start)) (PreH17 : (start < n)) (PreH18 : (len = (n - start ))) (PreH19 : (numc = need_pre)) (PreH20 : (numc = (count_consonants_z_117 ((word_payload_117 (str_l) (start) (n)))))) (PreH21 : (0 <= k)) (PreH22 : (k <= len)) (PreH23 : (0 <= need_pre)) (PreH24 : (need_pre < INT_MAX)) (PreH25 : (valid_string str_l )) (PreH26 : (all_ascii str_l )) (PreH27 : (valid_select_words_input_117 str_l )) (PreH28 : (((string_length (str_l)) + 2 ) < INT_MAX)) (PreH29 : (problem_117_pre_z str_l )) (PreH30 : (select_scan_state_117 str_l n start numc need_pre output_rows_2 )) (PreH31 : ((select_current_117 (str_l) (n) (need_pre)) = (word_payload_117 (str_l) (start) (n)))) (PreH32 : ((Zlength ((word_payload_117 (str_l) (start) (n)))) = len)) ,
+  (CharArray.full w (k + 1 ) (app ((word_payload_117 (str_l) (start) ((start + k )))) ((cons (0) ((@nil Z))))) )
+  **  (select_words_rows_heap_117 output_ptrs_2 output_rows_2 )
 |--
-  “ (numc = 0) ”
+  “ ((Zlength ((app (output_ptrs_2) ((cons (w) ((@nil Z))))))) = (out_size + 1 )) ”
 .
 
 Definition select_words_entail_wit_12_1_split_goal_3 := 
-forall (need_pre: Z) (str_l: (@list Z)) (addc: Z) (len: Z) (ch: Z) (numc: Z) (start: Z) (output_ptrs_2: (@list Z)) (output_rows_2: (@list (@list Z))) (out_size: Z) (data: Z) (out: Z) (n: Z) (i: Z) (PreH1 : (0 <= ((string_length (str_l)) + 1 ))) (PreH2 : (start < 0)) (PreH3 : (i >= n)) (PreH4 : (0 <= i)) (PreH5 : (i <= n)) (PreH6 : (n = (string_length (str_l)))) (PreH7 : (out <> 0)) (PreH8 : (data <> 0)) (PreH9 : (0 <= out_size)) (PreH10 : (out_size <= i)) (PreH11 : (out_size = (Zlength (output_rows_2)))) (PreH12 : ((Zlength (output_ptrs_2)) = out_size)) (PreH13 : ((-1) <= start)) (PreH14 : (start < i)) (PreH15 : (0 <= numc)) (PreH16 : (numc <= i)) (PreH17 : (0 <= ch)) (PreH18 : (ch <= 127)) (PreH19 : (0 <= len)) (PreH20 : (len < INT_MAX)) (PreH21 : (0 <= addc)) (PreH22 : (addc <= 1)) (PreH23 : (0 <= need_pre)) (PreH24 : (need_pre < INT_MAX)) (PreH25 : (valid_string str_l )) (PreH26 : (all_ascii str_l )) (PreH27 : (valid_select_words_input_117 str_l )) (PreH28 : (((string_length (str_l)) + 2 ) < INT_MAX)) (PreH29 : (problem_117_pre_z str_l )) (PreH30 : (select_scan_state_117 str_l i start numc need_pre output_rows_2 )) ,
-  (select_words_rows_heap_117 output_ptrs_2 output_rows_2 )
+forall (need_pre: Z) (str_l: (@list Z)) (k: Z) (numc: Z) (len: Z) (start: Z) (output_ptrs_2: (@list Z)) (output_rows_2: (@list (@list Z))) (out_size: Z) (addc: Z) (ch: Z) (w: Z) (data: Z) (out: Z) (n: Z) (PreH1 : (0 <= (k + 1 ))) (PreH2 : (0 <= ((string_length (str_l)) + 1 ))) (PreH3 : (k >= len)) (PreH4 : (n = (string_length (str_l)))) (PreH5 : (out <> 0)) (PreH6 : (data <> 0)) (PreH7 : (w <> 0)) (PreH8 : (0 <= ch)) (PreH9 : (ch <= 127)) (PreH10 : (0 <= addc)) (PreH11 : (addc <= 1)) (PreH12 : (0 <= out_size)) (PreH13 : (out_size <= n)) (PreH14 : (out_size = (Zlength (output_rows_2)))) (PreH15 : ((Zlength (output_ptrs_2)) = out_size)) (PreH16 : (0 <= start)) (PreH17 : (start < n)) (PreH18 : (len = (n - start ))) (PreH19 : (numc = need_pre)) (PreH20 : (numc = (count_consonants_z_117 ((word_payload_117 (str_l) (start) (n)))))) (PreH21 : (0 <= k)) (PreH22 : (k <= len)) (PreH23 : (0 <= need_pre)) (PreH24 : (need_pre < INT_MAX)) (PreH25 : (valid_string str_l )) (PreH26 : (all_ascii str_l )) (PreH27 : (valid_select_words_input_117 str_l )) (PreH28 : (((string_length (str_l)) + 2 ) < INT_MAX)) (PreH29 : (problem_117_pre_z str_l )) (PreH30 : (select_scan_state_117 str_l n start numc need_pre output_rows_2 )) (PreH31 : ((select_current_117 (str_l) (n) (need_pre)) = (word_payload_117 (str_l) (start) (n)))) (PreH32 : ((Zlength ((word_payload_117 (str_l) (start) (n)))) = len)) ,
+  (CharArray.full w (k + 1 ) (app ((word_payload_117 (str_l) (start) ((start + k )))) ((cons (0) ((@nil Z))))) )
+  **  (select_words_rows_heap_117 output_ptrs_2 output_rows_2 )
 |--
-  “ (out_size = (Zlength ((select_output_rows_117 (str_l) (need_pre))))) ”
+  “ ((out_size + 1 ) = (Zlength ((select_output_rows_117 (str_l) (need_pre))))) ”
 .
 
 Definition select_words_entail_wit_12_1_split_goal_spatial := 
-forall (need_pre: Z) (str_l: (@list Z)) (addc: Z) (len: Z) (ch: Z) (numc: Z) (start: Z) (output_ptrs_2: (@list Z)) (output_rows_2: (@list (@list Z))) (out_size: Z) (data: Z) (out: Z) (n: Z) (i: Z) (PreH1 : (0 <= ((string_length (str_l)) + 1 ))) (PreH2 : (start < 0)) (PreH3 : (i >= n)) (PreH4 : (0 <= i)) (PreH5 : (i <= n)) (PreH6 : (n = (string_length (str_l)))) (PreH7 : (out <> 0)) (PreH8 : (data <> 0)) (PreH9 : (0 <= out_size)) (PreH10 : (out_size <= i)) (PreH11 : (out_size = (Zlength (output_rows_2)))) (PreH12 : ((Zlength (output_ptrs_2)) = out_size)) (PreH13 : ((-1) <= start)) (PreH14 : (start < i)) (PreH15 : (0 <= numc)) (PreH16 : (numc <= i)) (PreH17 : (0 <= ch)) (PreH18 : (ch <= 127)) (PreH19 : (0 <= len)) (PreH20 : (len < INT_MAX)) (PreH21 : (0 <= addc)) (PreH22 : (addc <= 1)) (PreH23 : (0 <= need_pre)) (PreH24 : (need_pre < INT_MAX)) (PreH25 : (valid_string str_l )) (PreH26 : (all_ascii str_l )) (PreH27 : (valid_select_words_input_117 str_l )) (PreH28 : (((string_length (str_l)) + 2 ) < INT_MAX)) (PreH29 : (problem_117_pre_z str_l )) (PreH30 : (select_scan_state_117 str_l i start numc need_pre output_rows_2 )) ,
-  (select_words_rows_heap_117 output_ptrs_2 output_rows_2 )
+forall (need_pre: Z) (str_l: (@list Z)) (k: Z) (numc: Z) (len: Z) (start: Z) (output_ptrs_2: (@list Z)) (output_rows_2: (@list (@list Z))) (out_size: Z) (addc: Z) (ch: Z) (w: Z) (data: Z) (out: Z) (n: Z) (PreH1 : (0 <= (k + 1 ))) (PreH2 : (0 <= ((string_length (str_l)) + 1 ))) (PreH3 : (k >= len)) (PreH4 : (n = (string_length (str_l)))) (PreH5 : (out <> 0)) (PreH6 : (data <> 0)) (PreH7 : (w <> 0)) (PreH8 : (0 <= ch)) (PreH9 : (ch <= 127)) (PreH10 : (0 <= addc)) (PreH11 : (addc <= 1)) (PreH12 : (0 <= out_size)) (PreH13 : (out_size <= n)) (PreH14 : (out_size = (Zlength (output_rows_2)))) (PreH15 : ((Zlength (output_ptrs_2)) = out_size)) (PreH16 : (0 <= start)) (PreH17 : (start < n)) (PreH18 : (len = (n - start ))) (PreH19 : (numc = need_pre)) (PreH20 : (numc = (count_consonants_z_117 ((word_payload_117 (str_l) (start) (n)))))) (PreH21 : (0 <= k)) (PreH22 : (k <= len)) (PreH23 : (0 <= need_pre)) (PreH24 : (need_pre < INT_MAX)) (PreH25 : (valid_string str_l )) (PreH26 : (all_ascii str_l )) (PreH27 : (valid_select_words_input_117 str_l )) (PreH28 : (((string_length (str_l)) + 2 ) < INT_MAX)) (PreH29 : (problem_117_pre_z str_l )) (PreH30 : (select_scan_state_117 str_l n start numc need_pre output_rows_2 )) (PreH31 : ((select_current_117 (str_l) (n) (need_pre)) = (word_payload_117 (str_l) (start) (n)))) (PreH32 : ((Zlength ((word_payload_117 (str_l) (start) (n)))) = len)) ,
+  (CharArray.full w (k + 1 ) (app ((word_payload_117 (str_l) (start) ((start + k )))) ((cons (0) ((@nil Z))))) )
+  **  (select_words_rows_heap_117 output_ptrs_2 output_rows_2 )
 |--
-  (select_words_rows_heap_117 output_ptrs_2 (select_output_rows_117 (str_l) (need_pre)) )
+  (select_words_rows_heap_117 (app (output_ptrs_2) ((cons (w) ((@nil Z))))) (select_output_rows_117 (str_l) (need_pre)) )
 .
 
 Definition select_words_entail_wit_12_2 := 
 (
 forall (need_pre: Z) (s_pre: Z) (str_l: (@list Z)) (addc: Z) (len: Z) (ch: Z) (numc: Z) (start: Z) (output_ptrs_2: (@list Z)) (output_rows_2: (@list (@list Z))) (out_size: Z) (data: Z) (out: Z) (n: Z) (i: Z) (PreH1 : (numc <> need_pre)) (PreH2 : (start >= 0)) (PreH3 : (i >= n)) (PreH4 : (0 <= i)) (PreH5 : (i <= n)) (PreH6 : (n = (string_length (str_l)))) (PreH7 : (out <> 0)) (PreH8 : (data <> 0)) (PreH9 : (0 <= out_size)) (PreH10 : (out_size <= i)) (PreH11 : (out_size = (Zlength (output_rows_2)))) (PreH12 : ((Zlength (output_ptrs_2)) = out_size)) (PreH13 : ((-1) <= start)) (PreH14 : (start < i)) (PreH15 : (0 <= numc)) (PreH16 : (numc <= i)) (PreH17 : (0 <= ch)) (PreH18 : (ch <= 127)) (PreH19 : (0 <= len)) (PreH20 : (len < INT_MAX)) (PreH21 : (0 <= addc)) (PreH22 : (addc <= 1)) (PreH23 : (0 <= need_pre)) (PreH24 : (need_pre < INT_MAX)) (PreH25 : (valid_string str_l )) (PreH26 : (all_ascii str_l )) (PreH27 : (valid_select_words_input_117 str_l )) (PreH28 : (((string_length (str_l)) + 2 ) < INT_MAX)) (PreH29 : (problem_117_pre_z str_l )) (PreH30 : (select_scan_state_117 str_l i start numc need_pre output_rows_2 )) ,
-  ((&((out)  # "<anonymous struct>" ->ₛ "data")) # Ptr  |-> data)
-  **  ((&((out)  # "<anonymous struct>" ->ₛ "size")) # Int  |-> out_size)
+  ((&((out)  # "anonymous struct 1" ->ₛ "data")) # Ptr  |-> data)
+  **  ((&((out)  # "anonymous struct 1" ->ₛ "size")) # Int  |-> out_size)
   **  (store_string s_pre str_l )
   **  (PtrArray.seg data 0 out_size output_ptrs_2 )
   **  (PtrArray.undef_seg data out_size (n + 1 ) )
@@ -3591,8 +3614,8 @@ forall (need_pre: Z) (s_pre: Z) (str_l: (@list Z)) (addc: Z) (len: Z) (ch: Z) (n
   &&  “ (problem_117_pre_z str_l ) ” 
   &&  “ (output_rows = (select_output_rows_117 (str_l) (need_pre))) ” 
   &&  “ (problem_117_spec_z str_l need_pre output_rows ) ”
-  &&  ((&((out)  # "<anonymous struct>" ->ₛ "data")) # Ptr  |-> data)
-  **  ((&((out)  # "<anonymous struct>" ->ₛ "size")) # Int  |-> out_size)
+  &&  ((&((out)  # "anonymous struct 1" ->ₛ "data")) # Ptr  |-> data)
+  **  ((&((out)  # "anonymous struct 1" ->ₛ "size")) # Int  |-> out_size)
   **  (store_string s_pre str_l )
   **  (PtrArray.seg data 0 out_size output_ptrs )
   **  (PtrArray.undef_seg data out_size (n + 1 ) )
@@ -3630,13 +3653,12 @@ forall (need_pre: Z) (str_l: (@list Z)) (addc: Z) (len: Z) (ch: Z) (numc: Z) (st
 
 Definition select_words_entail_wit_12_3 := 
 (
-forall (need_pre: Z) (s_pre: Z) (str_l: (@list Z)) (k: Z) (numc: Z) (len: Z) (start: Z) (output_ptrs_2: (@list Z)) (output_rows_2: (@list (@list Z))) (out_size: Z) (addc: Z) (ch: Z) (w: Z) (data: Z) (out: Z) (n: Z) (PreH1 : (0 <= (k + 1 ))) (PreH2 : (0 <= ((string_length (str_l)) + 1 ))) (PreH3 : (k >= len)) (PreH4 : (n = (string_length (str_l)))) (PreH5 : (out <> 0)) (PreH6 : (data <> 0)) (PreH7 : (w <> 0)) (PreH8 : (0 <= ch)) (PreH9 : (ch <= 127)) (PreH10 : (0 <= addc)) (PreH11 : (addc <= 1)) (PreH12 : (0 <= out_size)) (PreH13 : (out_size <= n)) (PreH14 : (out_size = (Zlength (output_rows_2)))) (PreH15 : ((Zlength (output_ptrs_2)) = out_size)) (PreH16 : (0 <= start)) (PreH17 : (start < n)) (PreH18 : (len = (n - start ))) (PreH19 : (numc = need_pre)) (PreH20 : (numc = (count_consonants_z_117 ((word_payload_117 (str_l) (start) (n)))))) (PreH21 : (0 <= k)) (PreH22 : (k <= len)) (PreH23 : (0 <= need_pre)) (PreH24 : (need_pre < INT_MAX)) (PreH25 : (valid_string str_l )) (PreH26 : (all_ascii str_l )) (PreH27 : (valid_select_words_input_117 str_l )) (PreH28 : (((string_length (str_l)) + 2 ) < INT_MAX)) (PreH29 : (problem_117_pre_z str_l )) (PreH30 : (select_scan_state_117 str_l n start numc need_pre output_rows_2 )) (PreH31 : ((select_current_117 (str_l) (n) (need_pre)) = (word_payload_117 (str_l) (start) (n)))) (PreH32 : ((Zlength ((word_payload_117 (str_l) (start) (n)))) = len)) ,
-  (PtrArray.seg data 0 (out_size + 1 ) (app (output_ptrs_2) ((cons (w) ((@nil Z))))) )
-  **  (PtrArray.undef_seg data (out_size + 1 ) (n + 1 ) )
-  **  (CharArray.full w (k + 1 ) (app ((word_payload_117 (str_l) (start) ((start + k )))) ((cons (0) ((@nil Z))))) )
-  **  (CharArray.full s_pre ((string_length (str_l)) + 1 ) (c_string (str_l)) )
-  **  ((&((out)  # "<anonymous struct>" ->ₛ "data")) # Ptr  |-> data)
-  **  ((&((out)  # "<anonymous struct>" ->ₛ "size")) # Int  |-> (out_size + 1 ))
+forall (need_pre: Z) (s_pre: Z) (str_l: (@list Z)) (addc: Z) (len: Z) (ch: Z) (numc: Z) (start: Z) (output_ptrs_2: (@list Z)) (output_rows_2: (@list (@list Z))) (out_size: Z) (data: Z) (out: Z) (n: Z) (i: Z) (PreH1 : (start < 0)) (PreH2 : (i >= n)) (PreH3 : (0 <= i)) (PreH4 : (i <= n)) (PreH5 : (n = (string_length (str_l)))) (PreH6 : (out <> 0)) (PreH7 : (data <> 0)) (PreH8 : (0 <= out_size)) (PreH9 : (out_size <= i)) (PreH10 : (out_size = (Zlength (output_rows_2)))) (PreH11 : ((Zlength (output_ptrs_2)) = out_size)) (PreH12 : ((-1) <= start)) (PreH13 : (start < i)) (PreH14 : (0 <= numc)) (PreH15 : (numc <= i)) (PreH16 : (0 <= ch)) (PreH17 : (ch <= 127)) (PreH18 : (0 <= len)) (PreH19 : (len < INT_MAX)) (PreH20 : (0 <= addc)) (PreH21 : (addc <= 1)) (PreH22 : (0 <= need_pre)) (PreH23 : (need_pre < INT_MAX)) (PreH24 : (valid_string str_l )) (PreH25 : (all_ascii str_l )) (PreH26 : (valid_select_words_input_117 str_l )) (PreH27 : (((string_length (str_l)) + 2 ) < INT_MAX)) (PreH28 : (problem_117_pre_z str_l )) (PreH29 : (select_scan_state_117 str_l i start numc need_pre output_rows_2 )) ,
+  ((&((out)  # "anonymous struct 1" ->ₛ "data")) # Ptr  |-> data)
+  **  ((&((out)  # "anonymous struct 1" ->ₛ "size")) # Int  |-> out_size)
+  **  (store_string s_pre str_l )
+  **  (PtrArray.seg data 0 out_size output_ptrs_2 )
+  **  (PtrArray.undef_seg data out_size (n + 1 ) )
   **  (select_words_rows_heap_117 output_ptrs_2 output_rows_2 )
 |--
   EX (output_ptrs: (@list Z))  (output_rows: (@list (@list Z))) ,
@@ -3651,10 +3673,10 @@ forall (need_pre: Z) (s_pre: Z) (str_l: (@list Z)) (k: Z) (numc: Z) (len: Z) (st
   &&  “ (addc <= 1) ” 
   &&  “ (0 <= need_pre) ” 
   &&  “ (need_pre < INT_MAX) ” 
-  &&  “ ((out_size + 1 ) = (Zlength (output_rows))) ” 
-  &&  “ ((Zlength (output_ptrs)) = (out_size + 1 )) ” 
-  &&  “ ((-1) = (-1)) ” 
-  &&  “ (0 = 0) ” 
+  &&  “ (out_size = (Zlength (output_rows))) ” 
+  &&  “ ((Zlength (output_ptrs)) = out_size) ” 
+  &&  “ (start = (-1)) ” 
+  &&  “ (numc = 0) ” 
   &&  “ (valid_string str_l ) ” 
   &&  “ (all_ascii str_l ) ” 
   &&  “ (valid_select_words_input_117 str_l ) ” 
@@ -3662,61 +3684,56 @@ forall (need_pre: Z) (s_pre: Z) (str_l: (@list Z)) (k: Z) (numc: Z) (len: Z) (st
   &&  “ (problem_117_pre_z str_l ) ” 
   &&  “ (output_rows = (select_output_rows_117 (str_l) (need_pre))) ” 
   &&  “ (problem_117_spec_z str_l need_pre output_rows ) ”
-  &&  ((&((out)  # "<anonymous struct>" ->ₛ "data")) # Ptr  |-> data)
-  **  ((&((out)  # "<anonymous struct>" ->ₛ "size")) # Int  |-> (out_size + 1 ))
+  &&  ((&((out)  # "anonymous struct 1" ->ₛ "data")) # Ptr  |-> data)
+  **  ((&((out)  # "anonymous struct 1" ->ₛ "size")) # Int  |-> out_size)
   **  (store_string s_pre str_l )
-  **  (PtrArray.seg data 0 (out_size + 1 ) output_ptrs )
-  **  (PtrArray.undef_seg data (out_size + 1 ) (n + 1 ) )
+  **  (PtrArray.seg data 0 out_size output_ptrs )
+  **  (PtrArray.undef_seg data out_size (n + 1 ) )
   **  (select_words_rows_heap_117 output_ptrs output_rows )
 ) \/
 (
-forall (need_pre: Z) (str_l: (@list Z)) (k: Z) (numc: Z) (len: Z) (start: Z) (output_ptrs_2: (@list Z)) (output_rows_2: (@list (@list Z))) (out_size: Z) (addc: Z) (ch: Z) (w: Z) (data: Z) (out: Z) (n: Z) (PreH1 : (0 <= (k + 1 ))) (PreH2 : (0 <= ((string_length (str_l)) + 1 ))) (PreH3 : (k >= len)) (PreH4 : (n = (string_length (str_l)))) (PreH5 : (out <> 0)) (PreH6 : (data <> 0)) (PreH7 : (w <> 0)) (PreH8 : (0 <= ch)) (PreH9 : (ch <= 127)) (PreH10 : (0 <= addc)) (PreH11 : (addc <= 1)) (PreH12 : (0 <= out_size)) (PreH13 : (out_size <= n)) (PreH14 : (out_size = (Zlength (output_rows_2)))) (PreH15 : ((Zlength (output_ptrs_2)) = out_size)) (PreH16 : (0 <= start)) (PreH17 : (start < n)) (PreH18 : (len = (n - start ))) (PreH19 : (numc = need_pre)) (PreH20 : (numc = (count_consonants_z_117 ((word_payload_117 (str_l) (start) (n)))))) (PreH21 : (0 <= k)) (PreH22 : (k <= len)) (PreH23 : (0 <= need_pre)) (PreH24 : (need_pre < INT_MAX)) (PreH25 : (valid_string str_l )) (PreH26 : (all_ascii str_l )) (PreH27 : (valid_select_words_input_117 str_l )) (PreH28 : (((string_length (str_l)) + 2 ) < INT_MAX)) (PreH29 : (problem_117_pre_z str_l )) (PreH30 : (select_scan_state_117 str_l n start numc need_pre output_rows_2 )) (PreH31 : ((select_current_117 (str_l) (n) (need_pre)) = (word_payload_117 (str_l) (start) (n)))) (PreH32 : ((Zlength ((word_payload_117 (str_l) (start) (n)))) = len)) ,
-  (CharArray.full w (k + 1 ) (app ((word_payload_117 (str_l) (start) ((start + k )))) ((cons (0) ((@nil Z))))) )
-  **  (select_words_rows_heap_117 output_ptrs_2 output_rows_2 )
+forall (need_pre: Z) (str_l: (@list Z)) (addc: Z) (len: Z) (ch: Z) (numc: Z) (start: Z) (output_ptrs_2: (@list Z)) (output_rows_2: (@list (@list Z))) (out_size: Z) (data: Z) (out: Z) (n: Z) (i: Z) (PreH1 : (0 <= ((string_length (str_l)) + 1 ))) (PreH2 : (start < 0)) (PreH3 : (i >= n)) (PreH4 : (0 <= i)) (PreH5 : (i <= n)) (PreH6 : (n = (string_length (str_l)))) (PreH7 : (out <> 0)) (PreH8 : (data <> 0)) (PreH9 : (0 <= out_size)) (PreH10 : (out_size <= i)) (PreH11 : (out_size = (Zlength (output_rows_2)))) (PreH12 : ((Zlength (output_ptrs_2)) = out_size)) (PreH13 : ((-1) <= start)) (PreH14 : (start < i)) (PreH15 : (0 <= numc)) (PreH16 : (numc <= i)) (PreH17 : (0 <= ch)) (PreH18 : (ch <= 127)) (PreH19 : (0 <= len)) (PreH20 : (len < INT_MAX)) (PreH21 : (0 <= addc)) (PreH22 : (addc <= 1)) (PreH23 : (0 <= need_pre)) (PreH24 : (need_pre < INT_MAX)) (PreH25 : (valid_string str_l )) (PreH26 : (all_ascii str_l )) (PreH27 : (valid_select_words_input_117 str_l )) (PreH28 : (((string_length (str_l)) + 2 ) < INT_MAX)) (PreH29 : (problem_117_pre_z str_l )) (PreH30 : (select_scan_state_117 str_l i start numc need_pre output_rows_2 )) ,
+  (select_words_rows_heap_117 output_ptrs_2 output_rows_2 )
 |--
   “ (problem_117_spec_z str_l need_pre (select_output_rows_117 (str_l) (need_pre)) ) ” 
-  &&  “ ((Zlength ((app (output_ptrs_2) ((cons (w) ((@nil Z))))))) = (out_size + 1 )) ” 
-  &&  “ ((out_size + 1 ) = (Zlength ((select_output_rows_117 (str_l) (need_pre))))) ”
-  &&  (select_words_rows_heap_117 (app (output_ptrs_2) ((cons (w) ((@nil Z))))) (select_output_rows_117 (str_l) (need_pre)) )
+  &&  “ (numc = 0) ” 
+  &&  “ (out_size = (Zlength ((select_output_rows_117 (str_l) (need_pre))))) ”
+  &&  (select_words_rows_heap_117 output_ptrs_2 (select_output_rows_117 (str_l) (need_pre)) )
 ).
 
 Definition select_words_entail_wit_12_3_split_goal_1 := 
-forall (need_pre: Z) (str_l: (@list Z)) (k: Z) (numc: Z) (len: Z) (start: Z) (output_ptrs_2: (@list Z)) (output_rows_2: (@list (@list Z))) (out_size: Z) (addc: Z) (ch: Z) (w: Z) (data: Z) (out: Z) (n: Z) (PreH1 : (0 <= (k + 1 ))) (PreH2 : (0 <= ((string_length (str_l)) + 1 ))) (PreH3 : (k >= len)) (PreH4 : (n = (string_length (str_l)))) (PreH5 : (out <> 0)) (PreH6 : (data <> 0)) (PreH7 : (w <> 0)) (PreH8 : (0 <= ch)) (PreH9 : (ch <= 127)) (PreH10 : (0 <= addc)) (PreH11 : (addc <= 1)) (PreH12 : (0 <= out_size)) (PreH13 : (out_size <= n)) (PreH14 : (out_size = (Zlength (output_rows_2)))) (PreH15 : ((Zlength (output_ptrs_2)) = out_size)) (PreH16 : (0 <= start)) (PreH17 : (start < n)) (PreH18 : (len = (n - start ))) (PreH19 : (numc = need_pre)) (PreH20 : (numc = (count_consonants_z_117 ((word_payload_117 (str_l) (start) (n)))))) (PreH21 : (0 <= k)) (PreH22 : (k <= len)) (PreH23 : (0 <= need_pre)) (PreH24 : (need_pre < INT_MAX)) (PreH25 : (valid_string str_l )) (PreH26 : (all_ascii str_l )) (PreH27 : (valid_select_words_input_117 str_l )) (PreH28 : (((string_length (str_l)) + 2 ) < INT_MAX)) (PreH29 : (problem_117_pre_z str_l )) (PreH30 : (select_scan_state_117 str_l n start numc need_pre output_rows_2 )) (PreH31 : ((select_current_117 (str_l) (n) (need_pre)) = (word_payload_117 (str_l) (start) (n)))) (PreH32 : ((Zlength ((word_payload_117 (str_l) (start) (n)))) = len)) ,
-  (CharArray.full w (k + 1 ) (app ((word_payload_117 (str_l) (start) ((start + k )))) ((cons (0) ((@nil Z))))) )
-  **  (select_words_rows_heap_117 output_ptrs_2 output_rows_2 )
+forall (need_pre: Z) (str_l: (@list Z)) (addc: Z) (len: Z) (ch: Z) (numc: Z) (start: Z) (output_ptrs_2: (@list Z)) (output_rows_2: (@list (@list Z))) (out_size: Z) (data: Z) (out: Z) (n: Z) (i: Z) (PreH1 : (0 <= ((string_length (str_l)) + 1 ))) (PreH2 : (start < 0)) (PreH3 : (i >= n)) (PreH4 : (0 <= i)) (PreH5 : (i <= n)) (PreH6 : (n = (string_length (str_l)))) (PreH7 : (out <> 0)) (PreH8 : (data <> 0)) (PreH9 : (0 <= out_size)) (PreH10 : (out_size <= i)) (PreH11 : (out_size = (Zlength (output_rows_2)))) (PreH12 : ((Zlength (output_ptrs_2)) = out_size)) (PreH13 : ((-1) <= start)) (PreH14 : (start < i)) (PreH15 : (0 <= numc)) (PreH16 : (numc <= i)) (PreH17 : (0 <= ch)) (PreH18 : (ch <= 127)) (PreH19 : (0 <= len)) (PreH20 : (len < INT_MAX)) (PreH21 : (0 <= addc)) (PreH22 : (addc <= 1)) (PreH23 : (0 <= need_pre)) (PreH24 : (need_pre < INT_MAX)) (PreH25 : (valid_string str_l )) (PreH26 : (all_ascii str_l )) (PreH27 : (valid_select_words_input_117 str_l )) (PreH28 : (((string_length (str_l)) + 2 ) < INT_MAX)) (PreH29 : (problem_117_pre_z str_l )) (PreH30 : (select_scan_state_117 str_l i start numc need_pre output_rows_2 )) ,
+  (select_words_rows_heap_117 output_ptrs_2 output_rows_2 )
 |--
   “ (problem_117_spec_z str_l need_pre (select_output_rows_117 (str_l) (need_pre)) ) ”
 .
 
 Definition select_words_entail_wit_12_3_split_goal_2 := 
-forall (need_pre: Z) (str_l: (@list Z)) (k: Z) (numc: Z) (len: Z) (start: Z) (output_ptrs_2: (@list Z)) (output_rows_2: (@list (@list Z))) (out_size: Z) (addc: Z) (ch: Z) (w: Z) (data: Z) (out: Z) (n: Z) (PreH1 : (0 <= (k + 1 ))) (PreH2 : (0 <= ((string_length (str_l)) + 1 ))) (PreH3 : (k >= len)) (PreH4 : (n = (string_length (str_l)))) (PreH5 : (out <> 0)) (PreH6 : (data <> 0)) (PreH7 : (w <> 0)) (PreH8 : (0 <= ch)) (PreH9 : (ch <= 127)) (PreH10 : (0 <= addc)) (PreH11 : (addc <= 1)) (PreH12 : (0 <= out_size)) (PreH13 : (out_size <= n)) (PreH14 : (out_size = (Zlength (output_rows_2)))) (PreH15 : ((Zlength (output_ptrs_2)) = out_size)) (PreH16 : (0 <= start)) (PreH17 : (start < n)) (PreH18 : (len = (n - start ))) (PreH19 : (numc = need_pre)) (PreH20 : (numc = (count_consonants_z_117 ((word_payload_117 (str_l) (start) (n)))))) (PreH21 : (0 <= k)) (PreH22 : (k <= len)) (PreH23 : (0 <= need_pre)) (PreH24 : (need_pre < INT_MAX)) (PreH25 : (valid_string str_l )) (PreH26 : (all_ascii str_l )) (PreH27 : (valid_select_words_input_117 str_l )) (PreH28 : (((string_length (str_l)) + 2 ) < INT_MAX)) (PreH29 : (problem_117_pre_z str_l )) (PreH30 : (select_scan_state_117 str_l n start numc need_pre output_rows_2 )) (PreH31 : ((select_current_117 (str_l) (n) (need_pre)) = (word_payload_117 (str_l) (start) (n)))) (PreH32 : ((Zlength ((word_payload_117 (str_l) (start) (n)))) = len)) ,
-  (CharArray.full w (k + 1 ) (app ((word_payload_117 (str_l) (start) ((start + k )))) ((cons (0) ((@nil Z))))) )
-  **  (select_words_rows_heap_117 output_ptrs_2 output_rows_2 )
+forall (need_pre: Z) (str_l: (@list Z)) (addc: Z) (len: Z) (ch: Z) (numc: Z) (start: Z) (output_ptrs_2: (@list Z)) (output_rows_2: (@list (@list Z))) (out_size: Z) (data: Z) (out: Z) (n: Z) (i: Z) (PreH1 : (0 <= ((string_length (str_l)) + 1 ))) (PreH2 : (start < 0)) (PreH3 : (i >= n)) (PreH4 : (0 <= i)) (PreH5 : (i <= n)) (PreH6 : (n = (string_length (str_l)))) (PreH7 : (out <> 0)) (PreH8 : (data <> 0)) (PreH9 : (0 <= out_size)) (PreH10 : (out_size <= i)) (PreH11 : (out_size = (Zlength (output_rows_2)))) (PreH12 : ((Zlength (output_ptrs_2)) = out_size)) (PreH13 : ((-1) <= start)) (PreH14 : (start < i)) (PreH15 : (0 <= numc)) (PreH16 : (numc <= i)) (PreH17 : (0 <= ch)) (PreH18 : (ch <= 127)) (PreH19 : (0 <= len)) (PreH20 : (len < INT_MAX)) (PreH21 : (0 <= addc)) (PreH22 : (addc <= 1)) (PreH23 : (0 <= need_pre)) (PreH24 : (need_pre < INT_MAX)) (PreH25 : (valid_string str_l )) (PreH26 : (all_ascii str_l )) (PreH27 : (valid_select_words_input_117 str_l )) (PreH28 : (((string_length (str_l)) + 2 ) < INT_MAX)) (PreH29 : (problem_117_pre_z str_l )) (PreH30 : (select_scan_state_117 str_l i start numc need_pre output_rows_2 )) ,
+  (select_words_rows_heap_117 output_ptrs_2 output_rows_2 )
 |--
-  “ ((Zlength ((app (output_ptrs_2) ((cons (w) ((@nil Z))))))) = (out_size + 1 )) ”
+  “ (numc = 0) ”
 .
 
 Definition select_words_entail_wit_12_3_split_goal_3 := 
-forall (need_pre: Z) (str_l: (@list Z)) (k: Z) (numc: Z) (len: Z) (start: Z) (output_ptrs_2: (@list Z)) (output_rows_2: (@list (@list Z))) (out_size: Z) (addc: Z) (ch: Z) (w: Z) (data: Z) (out: Z) (n: Z) (PreH1 : (0 <= (k + 1 ))) (PreH2 : (0 <= ((string_length (str_l)) + 1 ))) (PreH3 : (k >= len)) (PreH4 : (n = (string_length (str_l)))) (PreH5 : (out <> 0)) (PreH6 : (data <> 0)) (PreH7 : (w <> 0)) (PreH8 : (0 <= ch)) (PreH9 : (ch <= 127)) (PreH10 : (0 <= addc)) (PreH11 : (addc <= 1)) (PreH12 : (0 <= out_size)) (PreH13 : (out_size <= n)) (PreH14 : (out_size = (Zlength (output_rows_2)))) (PreH15 : ((Zlength (output_ptrs_2)) = out_size)) (PreH16 : (0 <= start)) (PreH17 : (start < n)) (PreH18 : (len = (n - start ))) (PreH19 : (numc = need_pre)) (PreH20 : (numc = (count_consonants_z_117 ((word_payload_117 (str_l) (start) (n)))))) (PreH21 : (0 <= k)) (PreH22 : (k <= len)) (PreH23 : (0 <= need_pre)) (PreH24 : (need_pre < INT_MAX)) (PreH25 : (valid_string str_l )) (PreH26 : (all_ascii str_l )) (PreH27 : (valid_select_words_input_117 str_l )) (PreH28 : (((string_length (str_l)) + 2 ) < INT_MAX)) (PreH29 : (problem_117_pre_z str_l )) (PreH30 : (select_scan_state_117 str_l n start numc need_pre output_rows_2 )) (PreH31 : ((select_current_117 (str_l) (n) (need_pre)) = (word_payload_117 (str_l) (start) (n)))) (PreH32 : ((Zlength ((word_payload_117 (str_l) (start) (n)))) = len)) ,
-  (CharArray.full w (k + 1 ) (app ((word_payload_117 (str_l) (start) ((start + k )))) ((cons (0) ((@nil Z))))) )
-  **  (select_words_rows_heap_117 output_ptrs_2 output_rows_2 )
+forall (need_pre: Z) (str_l: (@list Z)) (addc: Z) (len: Z) (ch: Z) (numc: Z) (start: Z) (output_ptrs_2: (@list Z)) (output_rows_2: (@list (@list Z))) (out_size: Z) (data: Z) (out: Z) (n: Z) (i: Z) (PreH1 : (0 <= ((string_length (str_l)) + 1 ))) (PreH2 : (start < 0)) (PreH3 : (i >= n)) (PreH4 : (0 <= i)) (PreH5 : (i <= n)) (PreH6 : (n = (string_length (str_l)))) (PreH7 : (out <> 0)) (PreH8 : (data <> 0)) (PreH9 : (0 <= out_size)) (PreH10 : (out_size <= i)) (PreH11 : (out_size = (Zlength (output_rows_2)))) (PreH12 : ((Zlength (output_ptrs_2)) = out_size)) (PreH13 : ((-1) <= start)) (PreH14 : (start < i)) (PreH15 : (0 <= numc)) (PreH16 : (numc <= i)) (PreH17 : (0 <= ch)) (PreH18 : (ch <= 127)) (PreH19 : (0 <= len)) (PreH20 : (len < INT_MAX)) (PreH21 : (0 <= addc)) (PreH22 : (addc <= 1)) (PreH23 : (0 <= need_pre)) (PreH24 : (need_pre < INT_MAX)) (PreH25 : (valid_string str_l )) (PreH26 : (all_ascii str_l )) (PreH27 : (valid_select_words_input_117 str_l )) (PreH28 : (((string_length (str_l)) + 2 ) < INT_MAX)) (PreH29 : (problem_117_pre_z str_l )) (PreH30 : (select_scan_state_117 str_l i start numc need_pre output_rows_2 )) ,
+  (select_words_rows_heap_117 output_ptrs_2 output_rows_2 )
 |--
-  “ ((out_size + 1 ) = (Zlength ((select_output_rows_117 (str_l) (need_pre))))) ”
+  “ (out_size = (Zlength ((select_output_rows_117 (str_l) (need_pre))))) ”
 .
 
 Definition select_words_entail_wit_12_3_split_goal_spatial := 
-forall (need_pre: Z) (str_l: (@list Z)) (k: Z) (numc: Z) (len: Z) (start: Z) (output_ptrs_2: (@list Z)) (output_rows_2: (@list (@list Z))) (out_size: Z) (addc: Z) (ch: Z) (w: Z) (data: Z) (out: Z) (n: Z) (PreH1 : (0 <= (k + 1 ))) (PreH2 : (0 <= ((string_length (str_l)) + 1 ))) (PreH3 : (k >= len)) (PreH4 : (n = (string_length (str_l)))) (PreH5 : (out <> 0)) (PreH6 : (data <> 0)) (PreH7 : (w <> 0)) (PreH8 : (0 <= ch)) (PreH9 : (ch <= 127)) (PreH10 : (0 <= addc)) (PreH11 : (addc <= 1)) (PreH12 : (0 <= out_size)) (PreH13 : (out_size <= n)) (PreH14 : (out_size = (Zlength (output_rows_2)))) (PreH15 : ((Zlength (output_ptrs_2)) = out_size)) (PreH16 : (0 <= start)) (PreH17 : (start < n)) (PreH18 : (len = (n - start ))) (PreH19 : (numc = need_pre)) (PreH20 : (numc = (count_consonants_z_117 ((word_payload_117 (str_l) (start) (n)))))) (PreH21 : (0 <= k)) (PreH22 : (k <= len)) (PreH23 : (0 <= need_pre)) (PreH24 : (need_pre < INT_MAX)) (PreH25 : (valid_string str_l )) (PreH26 : (all_ascii str_l )) (PreH27 : (valid_select_words_input_117 str_l )) (PreH28 : (((string_length (str_l)) + 2 ) < INT_MAX)) (PreH29 : (problem_117_pre_z str_l )) (PreH30 : (select_scan_state_117 str_l n start numc need_pre output_rows_2 )) (PreH31 : ((select_current_117 (str_l) (n) (need_pre)) = (word_payload_117 (str_l) (start) (n)))) (PreH32 : ((Zlength ((word_payload_117 (str_l) (start) (n)))) = len)) ,
-  (CharArray.full w (k + 1 ) (app ((word_payload_117 (str_l) (start) ((start + k )))) ((cons (0) ((@nil Z))))) )
-  **  (select_words_rows_heap_117 output_ptrs_2 output_rows_2 )
+forall (need_pre: Z) (str_l: (@list Z)) (addc: Z) (len: Z) (ch: Z) (numc: Z) (start: Z) (output_ptrs_2: (@list Z)) (output_rows_2: (@list (@list Z))) (out_size: Z) (data: Z) (out: Z) (n: Z) (i: Z) (PreH1 : (0 <= ((string_length (str_l)) + 1 ))) (PreH2 : (start < 0)) (PreH3 : (i >= n)) (PreH4 : (0 <= i)) (PreH5 : (i <= n)) (PreH6 : (n = (string_length (str_l)))) (PreH7 : (out <> 0)) (PreH8 : (data <> 0)) (PreH9 : (0 <= out_size)) (PreH10 : (out_size <= i)) (PreH11 : (out_size = (Zlength (output_rows_2)))) (PreH12 : ((Zlength (output_ptrs_2)) = out_size)) (PreH13 : ((-1) <= start)) (PreH14 : (start < i)) (PreH15 : (0 <= numc)) (PreH16 : (numc <= i)) (PreH17 : (0 <= ch)) (PreH18 : (ch <= 127)) (PreH19 : (0 <= len)) (PreH20 : (len < INT_MAX)) (PreH21 : (0 <= addc)) (PreH22 : (addc <= 1)) (PreH23 : (0 <= need_pre)) (PreH24 : (need_pre < INT_MAX)) (PreH25 : (valid_string str_l )) (PreH26 : (all_ascii str_l )) (PreH27 : (valid_select_words_input_117 str_l )) (PreH28 : (((string_length (str_l)) + 2 ) < INT_MAX)) (PreH29 : (problem_117_pre_z str_l )) (PreH30 : (select_scan_state_117 str_l i start numc need_pre output_rows_2 )) ,
+  (select_words_rows_heap_117 output_ptrs_2 output_rows_2 )
 |--
-  (select_words_rows_heap_117 (app (output_ptrs_2) ((cons (w) ((@nil Z))))) (select_output_rows_117 (str_l) (need_pre)) )
+  (select_words_rows_heap_117 output_ptrs_2 (select_output_rows_117 (str_l) (need_pre)) )
 .
 
 Definition select_words_return_wit_1 := 
 (
 forall (need_pre: Z) (s_pre: Z) (str_l: (@list Z)) (output_rows_2: (@list (@list Z))) (output_ptrs_2: (@list Z)) (n: Z) (out: Z) (data_2: Z) (ch: Z) (len: Z) (addc: Z) (out_size: Z) (start: Z) (numc: Z) (PreH1 : (n = (string_length (str_l)))) (PreH2 : (out <> 0)) (PreH3 : (data_2 <> 0)) (PreH4 : (0 <= ch)) (PreH5 : (ch <= 127)) (PreH6 : (0 <= len)) (PreH7 : (len < INT_MAX)) (PreH8 : (0 <= addc)) (PreH9 : (addc <= 1)) (PreH10 : (0 <= need_pre)) (PreH11 : (need_pre < INT_MAX)) (PreH12 : (out_size = (Zlength (output_rows_2)))) (PreH13 : ((Zlength (output_ptrs_2)) = out_size)) (PreH14 : (start = (-1))) (PreH15 : (numc = 0)) (PreH16 : (valid_string str_l )) (PreH17 : (all_ascii str_l )) (PreH18 : (valid_select_words_input_117 str_l )) (PreH19 : (((string_length (str_l)) + 2 ) < INT_MAX)) (PreH20 : (problem_117_pre_z str_l )) (PreH21 : (output_rows_2 = (select_output_rows_117 (str_l) (need_pre)))) (PreH22 : (problem_117_spec_z str_l need_pre output_rows_2 )) ,
-  ((&((out)  # "<anonymous struct>" ->ₛ "data")) # Ptr  |-> data_2)
-  **  ((&((out)  # "<anonymous struct>" ->ₛ "size")) # Int  |-> out_size)
+  ((&((out)  # "anonymous struct 1" ->ₛ "data")) # Ptr  |-> data_2)
+  **  ((&((out)  # "anonymous struct 1" ->ₛ "size")) # Int  |-> out_size)
   **  (store_string s_pre str_l )
   **  (PtrArray.seg data_2 0 out_size output_ptrs_2 )
   **  (PtrArray.undef_seg data_2 out_size (n + 1 ) )
@@ -3728,8 +3745,8 @@ forall (need_pre: Z) (s_pre: Z) (str_l: (@list Z)) (output_rows_2: (@list (@list
   &&  “ ((Zlength (output_rows)) <= ((string_length (str_l)) + 1 )) ” 
   &&  “ ((Zlength (output_ptrs)) = (Zlength (output_rows))) ” 
   &&  “ (problem_117_spec_z str_l need_pre output_rows ) ”
-  &&  ((&((out)  # "<anonymous struct>" ->ₛ "data")) # Ptr  |-> data)
-  **  ((&((out)  # "<anonymous struct>" ->ₛ "size")) # Int  |-> (Zlength (output_rows)))
+  &&  ((&((out)  # "anonymous struct 1" ->ₛ "data")) # Ptr  |-> data)
+  **  ((&((out)  # "anonymous struct 1" ->ₛ "size")) # Int  |-> (Zlength (output_rows)))
   **  (store_string s_pre str_l )
   **  (PtrArray.seg data 0 (Zlength (output_rows)) output_ptrs )
   **  (PtrArray.undef_seg data (Zlength (output_rows)) ((string_length (str_l)) + 1 ) )
@@ -3759,8 +3776,8 @@ forall (need_pre: Z) (s_pre: Z) (str_l: (@list Z)) (PreH1 : (0 <= need_pre)) (Pr
   **  ((( &( "numc" ) )) # Int  |-> 0)
   **  ((( &( "out_size" ) )) # Int  |-> 0)
   **  ((( &( "start" ) )) # Int  |-> (-1))
-  **  ((( &( "need" ) )) # Int  |-> need_pre)
   **  ((( &( "s" ) )) # Ptr  |-> s_pre)
+  **  ((( &( "need" ) )) # Int  |-> need_pre)
   **  (store_string s_pre str_l )
 |--
   “ (valid_string str_l ) ” 
@@ -3804,16 +3821,16 @@ forall (need_pre: Z) (s_pre: Z) (str_l: (@list Z)) (retval: Z) (PreH1 : (retval 
 
 Definition select_words_partial_solve_wit_3_pure := 
 forall (need_pre: Z) (s_pre: Z) (str_l: (@list Z)) (retval: Z) (retval_2: Z) (PreH1 : (retval_2 <> 0)) (PreH2 : (retval = (string_length (str_l)))) (PreH3 : (0 <= ((string_length (str_l)) + 1 ))) (PreH4 : (0 <= need_pre)) (PreH5 : (need_pre < INT_MAX)) (PreH6 : (valid_string str_l )) (PreH7 : (all_ascii str_l )) (PreH8 : (valid_select_words_input_117 str_l )) (PreH9 : (((string_length (str_l)) + 2 ) < INT_MAX)) (PreH10 : (problem_117_pre_z str_l )) ,
-  ((&((retval_2)  # "<anonymous struct>" ->ₛ "data")) # Ptr  |->_)
-  **  ((&((retval_2)  # "<anonymous struct>" ->ₛ "size")) # Int  |-> 0)
+  ((&((retval_2)  # "anonymous struct 1" ->ₛ "data")) # Ptr  |->_)
+  **  ((&((retval_2)  # "anonymous struct 1" ->ₛ "size")) # Int  |-> 0)
   **  (CharArray.full s_pre ((string_length (str_l)) + 1 ) (c_string (str_l)) )
   **  ((( &( "out" ) )) # Ptr  |-> retval_2)
   **  ((( &( "n" ) )) # Int  |-> retval)
   **  ((( &( "numc" ) )) # Int  |-> 0)
   **  ((( &( "out_size" ) )) # Int  |-> 0)
   **  ((( &( "start" ) )) # Int  |-> (-1))
-  **  ((( &( "need" ) )) # Int  |-> need_pre)
   **  ((( &( "s" ) )) # Ptr  |-> s_pre)
+  **  ((( &( "need" ) )) # Int  |-> need_pre)
 |--
   “ (0 <= (retval + 1 )) ” 
   &&  “ ((retval + 1 ) < INT_MAX) ”
@@ -3821,8 +3838,8 @@ forall (need_pre: Z) (s_pre: Z) (str_l: (@list Z)) (retval: Z) (retval_2: Z) (Pr
 
 Definition select_words_partial_solve_wit_3_aux := 
 forall (need_pre: Z) (s_pre: Z) (str_l: (@list Z)) (retval: Z) (retval_2: Z) (PreH1 : (retval_2 <> 0)) (PreH2 : (retval = (string_length (str_l)))) (PreH3 : (0 <= ((string_length (str_l)) + 1 ))) (PreH4 : (0 <= need_pre)) (PreH5 : (need_pre < INT_MAX)) (PreH6 : (valid_string str_l )) (PreH7 : (all_ascii str_l )) (PreH8 : (valid_select_words_input_117 str_l )) (PreH9 : (((string_length (str_l)) + 2 ) < INT_MAX)) (PreH10 : (problem_117_pre_z str_l )) ,
-  ((&((retval_2)  # "<anonymous struct>" ->ₛ "data")) # Ptr  |->_)
-  **  ((&((retval_2)  # "<anonymous struct>" ->ₛ "size")) # Int  |-> 0)
+  ((&((retval_2)  # "anonymous struct 1" ->ₛ "data")) # Ptr  |->_)
+  **  ((&((retval_2)  # "anonymous struct 1" ->ₛ "size")) # Int  |-> 0)
   **  (CharArray.full s_pre ((string_length (str_l)) + 1 ) (c_string (str_l)) )
 |--
   “ (0 <= (retval + 1 )) ” 
@@ -3837,8 +3854,8 @@ forall (need_pre: Z) (s_pre: Z) (str_l: (@list Z)) (retval: Z) (retval_2: Z) (Pr
   &&  “ (valid_select_words_input_117 str_l ) ” 
   &&  “ (((string_length (str_l)) + 2 ) < INT_MAX) ” 
   &&  “ (problem_117_pre_z str_l ) ”
-  &&  ((&((retval_2)  # "<anonymous struct>" ->ₛ "data")) # Ptr  |->_)
-  **  ((&((retval_2)  # "<anonymous struct>" ->ₛ "size")) # Int  |-> 0)
+  &&  ((&((retval_2)  # "anonymous struct 1" ->ₛ "data")) # Ptr  |->_)
+  **  ((&((retval_2)  # "anonymous struct 1" ->ₛ "size")) # Int  |-> 0)
   **  (CharArray.full s_pre ((string_length (str_l)) + 1 ) (c_string (str_l)) )
 .
 
@@ -3859,8 +3876,8 @@ forall (need_pre: Z) (s_pre: Z) (str_l: (@list Z)) (addc: Z) (len: Z) (ch: Z) (n
   **  ((( &( "len" ) )) # Int  |-> (i - start ))
   **  ((( &( "addc" ) )) # Int  |-> addc)
   **  ((( &( "need" ) )) # Int  |-> need_pre)
-  **  ((&((out)  # "<anonymous struct>" ->ₛ "data")) # Ptr  |-> data)
-  **  ((&((out)  # "<anonymous struct>" ->ₛ "size")) # Int  |-> out_size)
+  **  ((&((out)  # "anonymous struct 1" ->ₛ "data")) # Ptr  |-> data)
+  **  ((&((out)  # "anonymous struct 1" ->ₛ "size")) # Int  |-> out_size)
   **  (store_string s_pre str_l )
   **  (PtrArray.seg data 0 out_size output_ptrs )
   **  (PtrArray.undef_seg data out_size (n + 1 ) )
@@ -3872,8 +3889,8 @@ forall (need_pre: Z) (s_pre: Z) (str_l: (@list Z)) (addc: Z) (len: Z) (ch: Z) (n
 
 Definition select_words_partial_solve_wit_4_aux := 
 forall (need_pre: Z) (s_pre: Z) (str_l: (@list Z)) (addc: Z) (len: Z) (ch: Z) (numc: Z) (start: Z) (output_ptrs: (@list Z)) (output_rows: (@list (@list Z))) (out_size: Z) (data: Z) (out: Z) (n: Z) (i: Z) (PreH1 : (numc = need_pre)) (PreH2 : (start >= 0)) (PreH3 : ((Znth i (c_string (str_l)) 0) = 32)) (PreH4 : (i < n)) (PreH5 : (0 <= i)) (PreH6 : (i <= n)) (PreH7 : (n = (string_length (str_l)))) (PreH8 : (out <> 0)) (PreH9 : (data <> 0)) (PreH10 : (0 <= out_size)) (PreH11 : (out_size <= i)) (PreH12 : (out_size = (Zlength (output_rows)))) (PreH13 : ((Zlength (output_ptrs)) = out_size)) (PreH14 : ((-1) <= start)) (PreH15 : (start < i)) (PreH16 : (0 <= numc)) (PreH17 : (numc <= i)) (PreH18 : (0 <= ch)) (PreH19 : (ch <= 127)) (PreH20 : (0 <= len)) (PreH21 : (len < INT_MAX)) (PreH22 : (0 <= addc)) (PreH23 : (addc <= 1)) (PreH24 : (0 <= need_pre)) (PreH25 : (need_pre < INT_MAX)) (PreH26 : (valid_string str_l )) (PreH27 : (all_ascii str_l )) (PreH28 : (valid_select_words_input_117 str_l )) (PreH29 : (((string_length (str_l)) + 2 ) < INT_MAX)) (PreH30 : (problem_117_pre_z str_l )) (PreH31 : (select_scan_state_117 str_l i start numc need_pre output_rows )) ,
-  ((&((out)  # "<anonymous struct>" ->ₛ "data")) # Ptr  |-> data)
-  **  ((&((out)  # "<anonymous struct>" ->ₛ "size")) # Int  |-> out_size)
+  ((&((out)  # "anonymous struct 1" ->ₛ "data")) # Ptr  |-> data)
+  **  ((&((out)  # "anonymous struct 1" ->ₛ "size")) # Int  |-> out_size)
   **  (store_string s_pre str_l )
   **  (PtrArray.seg data 0 out_size output_ptrs )
   **  (PtrArray.undef_seg data out_size (n + 1 ) )
@@ -3914,8 +3931,8 @@ forall (need_pre: Z) (s_pre: Z) (str_l: (@list Z)) (addc: Z) (len: Z) (ch: Z) (n
   &&  “ (problem_117_pre_z str_l ) ” 
   &&  “ (select_scan_state_117 str_l i start numc need_pre output_rows ) ”
   &&  (CharArray.full s_pre ((string_length (str_l)) + 1 ) (c_string (str_l)) )
-  **  ((&((out)  # "<anonymous struct>" ->ₛ "data")) # Ptr  |-> data)
-  **  ((&((out)  # "<anonymous struct>" ->ₛ "size")) # Int  |-> out_size)
+  **  ((&((out)  # "anonymous struct 1" ->ₛ "data")) # Ptr  |-> data)
+  **  ((&((out)  # "anonymous struct 1" ->ₛ "size")) # Int  |-> out_size)
   **  (PtrArray.seg data 0 out_size output_ptrs )
   **  (PtrArray.undef_seg data out_size (n + 1 ) )
   **  (select_words_rows_heap_117 output_ptrs output_rows )
@@ -3925,8 +3942,8 @@ Definition select_words_partial_solve_wit_4 := select_words_partial_solve_wit_4_
 
 Definition select_words_partial_solve_wit_5 := 
 forall (need_pre: Z) (s_pre: Z) (str_l: (@list Z)) (addc: Z) (k: Z) (numc: Z) (ch: Z) (len: Z) (start: Z) (output_ptrs: (@list Z)) (output_rows: (@list (@list Z))) (out_size: Z) (w: Z) (data: Z) (out: Z) (n: Z) (i: Z) (PreH1 : (k < len)) (PreH2 : (0 <= i)) (PreH3 : (i < n)) (PreH4 : (n = (string_length (str_l)))) (PreH5 : (out <> 0)) (PreH6 : (data <> 0)) (PreH7 : (w <> 0)) (PreH8 : (0 <= out_size)) (PreH9 : (out_size <= i)) (PreH10 : (out_size = (Zlength (output_rows)))) (PreH11 : ((Zlength (output_ptrs)) = out_size)) (PreH12 : (0 <= start)) (PreH13 : (start < i)) (PreH14 : (len = (i - start ))) (PreH15 : (ch = (Znth (i) ((c_string (str_l))) (0)))) (PreH16 : ((is_space_z_117 (ch)) = true)) (PreH17 : (numc = need_pre)) (PreH18 : (numc = (count_consonants_z_117 ((word_payload_117 (str_l) (start) (i)))))) (PreH19 : (0 <= ch)) (PreH20 : (ch <= 127)) (PreH21 : (0 <= k)) (PreH22 : (k <= len)) (PreH23 : (0 <= addc)) (PreH24 : (addc <= 1)) (PreH25 : (0 <= need_pre)) (PreH26 : (need_pre < INT_MAX)) (PreH27 : (valid_string str_l )) (PreH28 : (all_ascii str_l )) (PreH29 : (valid_select_words_input_117 str_l )) (PreH30 : (((string_length (str_l)) + 2 ) < INT_MAX)) (PreH31 : (problem_117_pre_z str_l )) (PreH32 : (select_scan_state_117 str_l i start numc need_pre output_rows )) (PreH33 : ((select_current_117 (str_l) (i) (need_pre)) = (word_payload_117 (str_l) (start) (i)))) (PreH34 : ((Zlength ((word_payload_117 (str_l) (start) (i)))) = len)) ,
-  ((&((out)  # "<anonymous struct>" ->ₛ "data")) # Ptr  |-> data)
-  **  ((&((out)  # "<anonymous struct>" ->ₛ "size")) # Int  |-> out_size)
+  ((&((out)  # "anonymous struct 1" ->ₛ "data")) # Ptr  |-> data)
+  **  ((&((out)  # "anonymous struct 1" ->ₛ "size")) # Int  |-> out_size)
   **  (store_string s_pre str_l )
   **  (PtrArray.seg data 0 out_size output_ptrs )
   **  (PtrArray.undef_seg data out_size (n + 1 ) )
@@ -3969,11 +3986,11 @@ forall (need_pre: Z) (s_pre: Z) (str_l: (@list Z)) (addc: Z) (k: Z) (numc: Z) (c
   &&  “ (select_scan_state_117 str_l i start numc need_pre output_rows ) ” 
   &&  “ ((select_current_117 (str_l) (i) (need_pre)) = (word_payload_117 (str_l) (start) (i))) ” 
   &&  “ ((Zlength ((word_payload_117 (str_l) (start) (i)))) = len) ”
-  &&  (((w + (k * sizeof(CHAR) ) )) # Char  |->_)
+  &&  (((w + (k * sizeof(CHAR)))) # Char  |->_)
   **  (CharArray.full s_pre ((string_length (str_l)) + 1 ) (c_string (str_l)) )
   **  (CharArray.undef_missing_i w k k (len + 1 ) )
-  **  ((&((out)  # "<anonymous struct>" ->ₛ "data")) # Ptr  |-> data)
-  **  ((&((out)  # "<anonymous struct>" ->ₛ "size")) # Int  |-> out_size)
+  **  ((&((out)  # "anonymous struct 1" ->ₛ "data")) # Ptr  |-> data)
+  **  ((&((out)  # "anonymous struct 1" ->ₛ "size")) # Int  |-> out_size)
   **  (PtrArray.seg data 0 out_size output_ptrs )
   **  (PtrArray.undef_seg data out_size (n + 1 ) )
   **  (select_words_rows_heap_117 output_ptrs output_rows )
@@ -3982,8 +3999,8 @@ forall (need_pre: Z) (s_pre: Z) (str_l: (@list Z)) (addc: Z) (k: Z) (numc: Z) (c
 
 Definition select_words_partial_solve_wit_6 := 
 forall (need_pre: Z) (s_pre: Z) (str_l: (@list Z)) (addc: Z) (k: Z) (numc: Z) (ch: Z) (len: Z) (start: Z) (output_ptrs: (@list Z)) (output_rows: (@list (@list Z))) (out_size: Z) (w: Z) (data: Z) (out: Z) (n: Z) (i: Z) (PreH1 : (k >= len)) (PreH2 : (0 <= i)) (PreH3 : (i < n)) (PreH4 : (n = (string_length (str_l)))) (PreH5 : (out <> 0)) (PreH6 : (data <> 0)) (PreH7 : (w <> 0)) (PreH8 : (0 <= out_size)) (PreH9 : (out_size <= i)) (PreH10 : (out_size = (Zlength (output_rows)))) (PreH11 : ((Zlength (output_ptrs)) = out_size)) (PreH12 : (0 <= start)) (PreH13 : (start < i)) (PreH14 : (len = (i - start ))) (PreH15 : (ch = (Znth (i) ((c_string (str_l))) (0)))) (PreH16 : ((is_space_z_117 (ch)) = true)) (PreH17 : (numc = need_pre)) (PreH18 : (numc = (count_consonants_z_117 ((word_payload_117 (str_l) (start) (i)))))) (PreH19 : (0 <= ch)) (PreH20 : (ch <= 127)) (PreH21 : (0 <= k)) (PreH22 : (k <= len)) (PreH23 : (0 <= addc)) (PreH24 : (addc <= 1)) (PreH25 : (0 <= need_pre)) (PreH26 : (need_pre < INT_MAX)) (PreH27 : (valid_string str_l )) (PreH28 : (all_ascii str_l )) (PreH29 : (valid_select_words_input_117 str_l )) (PreH30 : (((string_length (str_l)) + 2 ) < INT_MAX)) (PreH31 : (problem_117_pre_z str_l )) (PreH32 : (select_scan_state_117 str_l i start numc need_pre output_rows )) (PreH33 : ((select_current_117 (str_l) (i) (need_pre)) = (word_payload_117 (str_l) (start) (i)))) (PreH34 : ((Zlength ((word_payload_117 (str_l) (start) (i)))) = len)) ,
-  ((&((out)  # "<anonymous struct>" ->ₛ "data")) # Ptr  |-> data)
-  **  ((&((out)  # "<anonymous struct>" ->ₛ "size")) # Int  |-> out_size)
+  ((&((out)  # "anonymous struct 1" ->ₛ "data")) # Ptr  |-> data)
+  **  ((&((out)  # "anonymous struct 1" ->ₛ "size")) # Int  |-> out_size)
   **  (store_string s_pre str_l )
   **  (PtrArray.seg data 0 out_size output_ptrs )
   **  (PtrArray.undef_seg data out_size (n + 1 ) )
@@ -4026,11 +4043,11 @@ forall (need_pre: Z) (s_pre: Z) (str_l: (@list Z)) (addc: Z) (k: Z) (numc: Z) (c
   &&  “ (select_scan_state_117 str_l i start numc need_pre output_rows ) ” 
   &&  “ ((select_current_117 (str_l) (i) (need_pre)) = (word_payload_117 (str_l) (start) (i))) ” 
   &&  “ ((Zlength ((word_payload_117 (str_l) (start) (i)))) = len) ”
-  &&  (((w + (len * sizeof(CHAR) ) )) # Char  |->_)
+  &&  (((w + (len * sizeof(CHAR)))) # Char  |->_)
   **  (CharArray.full s_pre ((string_length (str_l)) + 1 ) (c_string (str_l)) )
   **  (CharArray.undef_missing_i w len k (len + 1 ) )
-  **  ((&((out)  # "<anonymous struct>" ->ₛ "data")) # Ptr  |-> data)
-  **  ((&((out)  # "<anonymous struct>" ->ₛ "size")) # Int  |-> out_size)
+  **  ((&((out)  # "anonymous struct 1" ->ₛ "data")) # Ptr  |-> data)
+  **  ((&((out)  # "anonymous struct 1" ->ₛ "size")) # Int  |-> out_size)
   **  (PtrArray.seg data 0 out_size output_ptrs )
   **  (PtrArray.undef_seg data out_size (n + 1 ) )
   **  (select_words_rows_heap_117 output_ptrs output_rows )
@@ -4039,8 +4056,8 @@ forall (need_pre: Z) (s_pre: Z) (str_l: (@list Z)) (addc: Z) (k: Z) (numc: Z) (c
 
 Definition select_words_partial_solve_wit_7 := 
 forall (need_pre: Z) (s_pre: Z) (str_l: (@list Z)) (output_rows: (@list (@list Z))) (output_ptrs: (@list Z)) (i: Z) (n: Z) (out: Z) (data: Z) (w: Z) (out_size: Z) (start: Z) (len: Z) (ch: Z) (numc: Z) (addc: Z) (PreH1 : (0 <= i)) (PreH2 : (i < n)) (PreH3 : (n = (string_length (str_l)))) (PreH4 : (out <> 0)) (PreH5 : (data <> 0)) (PreH6 : (w <> 0)) (PreH7 : (0 <= out_size)) (PreH8 : (out_size <= i)) (PreH9 : (out_size = (Zlength (output_rows)))) (PreH10 : ((Zlength (output_ptrs)) = out_size)) (PreH11 : (0 <= start)) (PreH12 : (start < i)) (PreH13 : (len = (i - start ))) (PreH14 : (ch = (Znth (i) ((c_string (str_l))) (0)))) (PreH15 : ((is_space_z_117 (ch)) = true)) (PreH16 : (numc = need_pre)) (PreH17 : (0 <= ch)) (PreH18 : (ch <= 127)) (PreH19 : (0 <= addc)) (PreH20 : (addc <= 1)) (PreH21 : (0 <= need_pre)) (PreH22 : (need_pre < INT_MAX)) (PreH23 : (valid_string str_l )) (PreH24 : (all_ascii str_l )) (PreH25 : (valid_select_words_input_117 str_l )) (PreH26 : (((string_length (str_l)) + 2 ) < INT_MAX)) (PreH27 : (problem_117_pre_z str_l )) (PreH28 : (select_scan_state_117 str_l i start numc need_pre output_rows )) (PreH29 : ((select_current_117 (str_l) (i) (need_pre)) = (word_payload_117 (str_l) (start) (i)))) ,
-  ((&((out)  # "<anonymous struct>" ->ₛ "data")) # Ptr  |-> data)
-  **  ((&((out)  # "<anonymous struct>" ->ₛ "size")) # Int  |-> out_size)
+  ((&((out)  # "anonymous struct 1" ->ₛ "data")) # Ptr  |-> data)
+  **  ((&((out)  # "anonymous struct 1" ->ₛ "size")) # Int  |-> out_size)
   **  (store_string s_pre str_l )
   **  (PtrArray.seg data 0 out_size output_ptrs )
   **  (PtrArray.undef_seg data out_size (n + 1 ) )
@@ -4078,11 +4095,11 @@ forall (need_pre: Z) (s_pre: Z) (str_l: (@list Z)) (output_rows: (@list (@list Z
   &&  “ (problem_117_pre_z str_l ) ” 
   &&  “ (select_scan_state_117 str_l i start numc need_pre output_rows ) ” 
   &&  “ ((select_current_117 (str_l) (i) (need_pre)) = (word_payload_117 (str_l) (start) (i))) ”
-  &&  (((data + (out_size * sizeof(PTR) ) )) # Ptr  |->_)
+  &&  (((data + (out_size * sizeof(PTR)))) # Ptr  |->_)
   **  (PtrArray.undef_seg data (out_size + 1 ) (n + 1 ) )
   **  (CharArray.full s_pre ((string_length (str_l)) + 1 ) (c_string (str_l)) )
-  **  ((&((out)  # "<anonymous struct>" ->ₛ "data")) # Ptr  |-> data)
-  **  ((&((out)  # "<anonymous struct>" ->ₛ "size")) # Int  |-> out_size)
+  **  ((&((out)  # "anonymous struct 1" ->ₛ "data")) # Ptr  |-> data)
+  **  ((&((out)  # "anonymous struct 1" ->ₛ "size")) # Int  |-> out_size)
   **  (PtrArray.seg data 0 out_size output_ptrs )
   **  (select_words_rows_heap_117 output_ptrs output_rows )
   **  (CharArray.full w (len + 1 ) (word_row_117 (str_l) (start) (i)) )
@@ -4104,8 +4121,8 @@ forall (need_pre: Z) (s_pre: Z) (str_l: (@list Z)) (addc: Z) (len: Z) (ch: Z) (n
   **  ((( &( "len" ) )) # Int  |-> len)
   **  ((( &( "addc" ) )) # Int  |-> addc)
   **  ((( &( "need" ) )) # Int  |-> need_pre)
-  **  ((&((out)  # "<anonymous struct>" ->ₛ "data")) # Ptr  |-> data)
-  **  ((&((out)  # "<anonymous struct>" ->ₛ "size")) # Int  |-> out_size)
+  **  ((&((out)  # "anonymous struct 1" ->ₛ "data")) # Ptr  |-> data)
+  **  ((&((out)  # "anonymous struct 1" ->ₛ "size")) # Int  |-> out_size)
   **  (store_string s_pre str_l )
   **  (PtrArray.seg data 0 out_size output_ptrs )
   **  (PtrArray.undef_seg data out_size (n + 1 ) )
@@ -4130,8 +4147,8 @@ forall (need_pre: Z) (s_pre: Z) (str_l: (@list Z)) (addc: Z) (len: Z) (ch: Z) (n
   **  ((( &( "len" ) )) # Int  |-> len)
   **  ((( &( "addc" ) )) # Int  |-> addc)
   **  ((( &( "need" ) )) # Int  |-> need_pre)
-  **  ((&((out)  # "<anonymous struct>" ->ₛ "data")) # Ptr  |-> data)
-  **  ((&((out)  # "<anonymous struct>" ->ₛ "size")) # Int  |-> out_size)
+  **  ((&((out)  # "anonymous struct 1" ->ₛ "data")) # Ptr  |-> data)
+  **  ((&((out)  # "anonymous struct 1" ->ₛ "size")) # Int  |-> out_size)
   **  (PtrArray.seg data 0 out_size output_ptrs )
   **  (PtrArray.undef_seg data out_size (n + 1 ) )
   **  (select_words_rows_heap_117 output_ptrs output_rows )
@@ -4156,8 +4173,8 @@ forall (need_pre: Z) (s_pre: Z) (str_l: (@list Z)) (addc: Z) (len: Z) (ch: Z) (n
   **  ((( &( "len" ) )) # Int  |-> len)
   **  ((( &( "addc" ) )) # Int  |-> addc)
   **  ((( &( "need" ) )) # Int  |-> need_pre)
-  **  ((&((out)  # "<anonymous struct>" ->ₛ "data")) # Ptr  |-> data)
-  **  ((&((out)  # "<anonymous struct>" ->ₛ "size")) # Int  |-> out_size)
+  **  ((&((out)  # "anonymous struct 1" ->ₛ "data")) # Ptr  |-> data)
+  **  ((&((out)  # "anonymous struct 1" ->ₛ "size")) # Int  |-> out_size)
   **  (PtrArray.seg data 0 out_size output_ptrs )
   **  (PtrArray.undef_seg data out_size (n + 1 ) )
   **  (select_words_rows_heap_117 output_ptrs output_rows )
@@ -4181,8 +4198,8 @@ forall (need_pre: Z) (s_pre: Z) (str_l: (@list Z)) (addc: Z) (len: Z) (ch: Z) (n
   **  ((( &( "len" ) )) # Int  |-> len)
   **  ((( &( "addc" ) )) # Int  |-> addc)
   **  ((( &( "need" ) )) # Int  |-> need_pre)
-  **  ((&((out)  # "<anonymous struct>" ->ₛ "data")) # Ptr  |-> data)
-  **  ((&((out)  # "<anonymous struct>" ->ₛ "size")) # Int  |-> out_size)
+  **  ((&((out)  # "anonymous struct 1" ->ₛ "data")) # Ptr  |-> data)
+  **  ((&((out)  # "anonymous struct 1" ->ₛ "size")) # Int  |-> out_size)
   **  (PtrArray.seg data 0 out_size output_ptrs )
   **  (PtrArray.undef_seg data out_size (n + 1 ) )
   **  (select_words_rows_heap_117 output_ptrs output_rows )
@@ -4192,8 +4209,8 @@ forall (need_pre: Z) (s_pre: Z) (str_l: (@list Z)) (addc: Z) (len: Z) (ch: Z) (n
 
 Definition select_words_partial_solve_wit_8_aux := 
 forall (need_pre: Z) (s_pre: Z) (str_l: (@list Z)) (addc: Z) (len: Z) (ch: Z) (numc: Z) (start: Z) (output_ptrs: (@list Z)) (output_rows: (@list (@list Z))) (out_size: Z) (data: Z) (out: Z) (n: Z) (i: Z) (PreH1 : (start < 0)) (PreH2 : ((Znth i (c_string (str_l)) 0) <> 32)) (PreH3 : (i < n)) (PreH4 : (0 <= i)) (PreH5 : (i <= n)) (PreH6 : (n = (string_length (str_l)))) (PreH7 : (out <> 0)) (PreH8 : (data <> 0)) (PreH9 : (0 <= out_size)) (PreH10 : (out_size <= i)) (PreH11 : (out_size = (Zlength (output_rows)))) (PreH12 : ((Zlength (output_ptrs)) = out_size)) (PreH13 : ((-1) <= start)) (PreH14 : (start < i)) (PreH15 : (0 <= numc)) (PreH16 : (numc <= i)) (PreH17 : (0 <= ch)) (PreH18 : (ch <= 127)) (PreH19 : (0 <= len)) (PreH20 : (len < INT_MAX)) (PreH21 : (0 <= addc)) (PreH22 : (addc <= 1)) (PreH23 : (0 <= need_pre)) (PreH24 : (need_pre < INT_MAX)) (PreH25 : (valid_string str_l )) (PreH26 : (all_ascii str_l )) (PreH27 : (valid_select_words_input_117 str_l )) (PreH28 : (((string_length (str_l)) + 2 ) < INT_MAX)) (PreH29 : (problem_117_pre_z str_l )) (PreH30 : (select_scan_state_117 str_l i start numc need_pre output_rows )) ,
-  ((&((out)  # "<anonymous struct>" ->ₛ "data")) # Ptr  |-> data)
-  **  ((&((out)  # "<anonymous struct>" ->ₛ "size")) # Int  |-> out_size)
+  ((&((out)  # "anonymous struct 1" ->ₛ "data")) # Ptr  |-> data)
+  **  ((&((out)  # "anonymous struct 1" ->ₛ "size")) # Int  |-> out_size)
   **  (store_string s_pre str_l )
   **  (PtrArray.seg data 0 out_size output_ptrs )
   **  (PtrArray.undef_seg data out_size (n + 1 ) )
@@ -4233,8 +4250,8 @@ forall (need_pre: Z) (s_pre: Z) (str_l: (@list Z)) (addc: Z) (len: Z) (ch: Z) (n
   &&  “ (problem_117_pre_z str_l ) ” 
   &&  “ (select_scan_state_117 str_l i start numc need_pre output_rows ) ”
   &&  (CharArray.full s_pre ((string_length (str_l)) + 1 ) (c_string (str_l)) )
-  **  ((&((out)  # "<anonymous struct>" ->ₛ "data")) # Ptr  |-> data)
-  **  ((&((out)  # "<anonymous struct>" ->ₛ "size")) # Int  |-> out_size)
+  **  ((&((out)  # "anonymous struct 1" ->ₛ "data")) # Ptr  |-> data)
+  **  ((&((out)  # "anonymous struct 1" ->ₛ "size")) # Int  |-> out_size)
   **  (PtrArray.seg data 0 out_size output_ptrs )
   **  (PtrArray.undef_seg data out_size (n + 1 ) )
   **  (select_words_rows_heap_117 output_ptrs output_rows )
@@ -4258,8 +4275,8 @@ forall (need_pre: Z) (s_pre: Z) (str_l: (@list Z)) (addc: Z) (len: Z) (ch: Z) (n
   **  ((( &( "len" ) )) # Int  |-> len)
   **  ((( &( "addc" ) )) # Int  |-> addc)
   **  ((( &( "need" ) )) # Int  |-> need_pre)
-  **  ((&((out)  # "<anonymous struct>" ->ₛ "data")) # Ptr  |-> data)
-  **  ((&((out)  # "<anonymous struct>" ->ₛ "size")) # Int  |-> out_size)
+  **  ((&((out)  # "anonymous struct 1" ->ₛ "data")) # Ptr  |-> data)
+  **  ((&((out)  # "anonymous struct 1" ->ₛ "size")) # Int  |-> out_size)
   **  (store_string s_pre str_l )
   **  (PtrArray.seg data 0 out_size output_ptrs )
   **  (PtrArray.undef_seg data out_size (n + 1 ) )
@@ -4284,8 +4301,8 @@ forall (need_pre: Z) (s_pre: Z) (str_l: (@list Z)) (addc: Z) (len: Z) (ch: Z) (n
   **  ((( &( "len" ) )) # Int  |-> len)
   **  ((( &( "addc" ) )) # Int  |-> addc)
   **  ((( &( "need" ) )) # Int  |-> need_pre)
-  **  ((&((out)  # "<anonymous struct>" ->ₛ "data")) # Ptr  |-> data)
-  **  ((&((out)  # "<anonymous struct>" ->ₛ "size")) # Int  |-> out_size)
+  **  ((&((out)  # "anonymous struct 1" ->ₛ "data")) # Ptr  |-> data)
+  **  ((&((out)  # "anonymous struct 1" ->ₛ "size")) # Int  |-> out_size)
   **  (PtrArray.seg data 0 out_size output_ptrs )
   **  (PtrArray.undef_seg data out_size (n + 1 ) )
   **  (select_words_rows_heap_117 output_ptrs output_rows )
@@ -4310,8 +4327,8 @@ forall (need_pre: Z) (s_pre: Z) (str_l: (@list Z)) (addc: Z) (len: Z) (ch: Z) (n
   **  ((( &( "len" ) )) # Int  |-> len)
   **  ((( &( "addc" ) )) # Int  |-> addc)
   **  ((( &( "need" ) )) # Int  |-> need_pre)
-  **  ((&((out)  # "<anonymous struct>" ->ₛ "data")) # Ptr  |-> data)
-  **  ((&((out)  # "<anonymous struct>" ->ₛ "size")) # Int  |-> out_size)
+  **  ((&((out)  # "anonymous struct 1" ->ₛ "data")) # Ptr  |-> data)
+  **  ((&((out)  # "anonymous struct 1" ->ₛ "size")) # Int  |-> out_size)
   **  (PtrArray.seg data 0 out_size output_ptrs )
   **  (PtrArray.undef_seg data out_size (n + 1 ) )
   **  (select_words_rows_heap_117 output_ptrs output_rows )
@@ -4335,8 +4352,8 @@ forall (need_pre: Z) (s_pre: Z) (str_l: (@list Z)) (addc: Z) (len: Z) (ch: Z) (n
   **  ((( &( "len" ) )) # Int  |-> len)
   **  ((( &( "addc" ) )) # Int  |-> addc)
   **  ((( &( "need" ) )) # Int  |-> need_pre)
-  **  ((&((out)  # "<anonymous struct>" ->ₛ "data")) # Ptr  |-> data)
-  **  ((&((out)  # "<anonymous struct>" ->ₛ "size")) # Int  |-> out_size)
+  **  ((&((out)  # "anonymous struct 1" ->ₛ "data")) # Ptr  |-> data)
+  **  ((&((out)  # "anonymous struct 1" ->ₛ "size")) # Int  |-> out_size)
   **  (PtrArray.seg data 0 out_size output_ptrs )
   **  (PtrArray.undef_seg data out_size (n + 1 ) )
   **  (select_words_rows_heap_117 output_ptrs output_rows )
@@ -4346,8 +4363,8 @@ forall (need_pre: Z) (s_pre: Z) (str_l: (@list Z)) (addc: Z) (len: Z) (ch: Z) (n
 
 Definition select_words_partial_solve_wit_9_aux := 
 forall (need_pre: Z) (s_pre: Z) (str_l: (@list Z)) (addc: Z) (len: Z) (ch: Z) (numc: Z) (start: Z) (output_ptrs: (@list Z)) (output_rows: (@list (@list Z))) (out_size: Z) (data: Z) (out: Z) (n: Z) (i: Z) (PreH1 : (start >= 0)) (PreH2 : ((Znth i (c_string (str_l)) 0) <> 32)) (PreH3 : (i < n)) (PreH4 : (0 <= i)) (PreH5 : (i <= n)) (PreH6 : (n = (string_length (str_l)))) (PreH7 : (out <> 0)) (PreH8 : (data <> 0)) (PreH9 : (0 <= out_size)) (PreH10 : (out_size <= i)) (PreH11 : (out_size = (Zlength (output_rows)))) (PreH12 : ((Zlength (output_ptrs)) = out_size)) (PreH13 : ((-1) <= start)) (PreH14 : (start < i)) (PreH15 : (0 <= numc)) (PreH16 : (numc <= i)) (PreH17 : (0 <= ch)) (PreH18 : (ch <= 127)) (PreH19 : (0 <= len)) (PreH20 : (len < INT_MAX)) (PreH21 : (0 <= addc)) (PreH22 : (addc <= 1)) (PreH23 : (0 <= need_pre)) (PreH24 : (need_pre < INT_MAX)) (PreH25 : (valid_string str_l )) (PreH26 : (all_ascii str_l )) (PreH27 : (valid_select_words_input_117 str_l )) (PreH28 : (((string_length (str_l)) + 2 ) < INT_MAX)) (PreH29 : (problem_117_pre_z str_l )) (PreH30 : (select_scan_state_117 str_l i start numc need_pre output_rows )) ,
-  ((&((out)  # "<anonymous struct>" ->ₛ "data")) # Ptr  |-> data)
-  **  ((&((out)  # "<anonymous struct>" ->ₛ "size")) # Int  |-> out_size)
+  ((&((out)  # "anonymous struct 1" ->ₛ "data")) # Ptr  |-> data)
+  **  ((&((out)  # "anonymous struct 1" ->ₛ "size")) # Int  |-> out_size)
   **  (store_string s_pre str_l )
   **  (PtrArray.seg data 0 out_size output_ptrs )
   **  (PtrArray.undef_seg data out_size (n + 1 ) )
@@ -4387,8 +4404,8 @@ forall (need_pre: Z) (s_pre: Z) (str_l: (@list Z)) (addc: Z) (len: Z) (ch: Z) (n
   &&  “ (problem_117_pre_z str_l ) ” 
   &&  “ (select_scan_state_117 str_l i start numc need_pre output_rows ) ”
   &&  (CharArray.full s_pre ((string_length (str_l)) + 1 ) (c_string (str_l)) )
-  **  ((&((out)  # "<anonymous struct>" ->ₛ "data")) # Ptr  |-> data)
-  **  ((&((out)  # "<anonymous struct>" ->ₛ "size")) # Int  |-> out_size)
+  **  ((&((out)  # "anonymous struct 1" ->ₛ "data")) # Ptr  |-> data)
+  **  ((&((out)  # "anonymous struct 1" ->ₛ "size")) # Int  |-> out_size)
   **  (PtrArray.seg data 0 out_size output_ptrs )
   **  (PtrArray.undef_seg data out_size (n + 1 ) )
   **  (select_words_rows_heap_117 output_ptrs output_rows )
@@ -4410,8 +4427,8 @@ forall (need_pre: Z) (s_pre: Z) (str_l: (@list Z)) (addc: Z) (len: Z) (ch: Z) (n
   **  ((( &( "len" ) )) # Int  |-> (n - start ))
   **  ((( &( "addc" ) )) # Int  |-> addc)
   **  ((( &( "need" ) )) # Int  |-> need_pre)
-  **  ((&((out)  # "<anonymous struct>" ->ₛ "data")) # Ptr  |-> data)
-  **  ((&((out)  # "<anonymous struct>" ->ₛ "size")) # Int  |-> out_size)
+  **  ((&((out)  # "anonymous struct 1" ->ₛ "data")) # Ptr  |-> data)
+  **  ((&((out)  # "anonymous struct 1" ->ₛ "size")) # Int  |-> out_size)
   **  (store_string s_pre str_l )
   **  (PtrArray.seg data 0 out_size output_ptrs )
   **  (PtrArray.undef_seg data out_size (n + 1 ) )
@@ -4423,8 +4440,8 @@ forall (need_pre: Z) (s_pre: Z) (str_l: (@list Z)) (addc: Z) (len: Z) (ch: Z) (n
 
 Definition select_words_partial_solve_wit_10_aux := 
 forall (need_pre: Z) (s_pre: Z) (str_l: (@list Z)) (addc: Z) (len: Z) (ch: Z) (numc: Z) (start: Z) (output_ptrs: (@list Z)) (output_rows: (@list (@list Z))) (out_size: Z) (data: Z) (out: Z) (n: Z) (i: Z) (PreH1 : (numc = need_pre)) (PreH2 : (start >= 0)) (PreH3 : (i >= n)) (PreH4 : (0 <= i)) (PreH5 : (i <= n)) (PreH6 : (n = (string_length (str_l)))) (PreH7 : (out <> 0)) (PreH8 : (data <> 0)) (PreH9 : (0 <= out_size)) (PreH10 : (out_size <= i)) (PreH11 : (out_size = (Zlength (output_rows)))) (PreH12 : ((Zlength (output_ptrs)) = out_size)) (PreH13 : ((-1) <= start)) (PreH14 : (start < i)) (PreH15 : (0 <= numc)) (PreH16 : (numc <= i)) (PreH17 : (0 <= ch)) (PreH18 : (ch <= 127)) (PreH19 : (0 <= len)) (PreH20 : (len < INT_MAX)) (PreH21 : (0 <= addc)) (PreH22 : (addc <= 1)) (PreH23 : (0 <= need_pre)) (PreH24 : (need_pre < INT_MAX)) (PreH25 : (valid_string str_l )) (PreH26 : (all_ascii str_l )) (PreH27 : (valid_select_words_input_117 str_l )) (PreH28 : (((string_length (str_l)) + 2 ) < INT_MAX)) (PreH29 : (problem_117_pre_z str_l )) (PreH30 : (select_scan_state_117 str_l i start numc need_pre output_rows )) ,
-  ((&((out)  # "<anonymous struct>" ->ₛ "data")) # Ptr  |-> data)
-  **  ((&((out)  # "<anonymous struct>" ->ₛ "size")) # Int  |-> out_size)
+  ((&((out)  # "anonymous struct 1" ->ₛ "data")) # Ptr  |-> data)
+  **  ((&((out)  # "anonymous struct 1" ->ₛ "size")) # Int  |-> out_size)
   **  (store_string s_pre str_l )
   **  (PtrArray.seg data 0 out_size output_ptrs )
   **  (PtrArray.undef_seg data out_size (n + 1 ) )
@@ -4464,8 +4481,8 @@ forall (need_pre: Z) (s_pre: Z) (str_l: (@list Z)) (addc: Z) (len: Z) (ch: Z) (n
   &&  “ (problem_117_pre_z str_l ) ” 
   &&  “ (select_scan_state_117 str_l i start numc need_pre output_rows ) ”
   &&  (CharArray.full s_pre ((string_length (str_l)) + 1 ) (c_string (str_l)) )
-  **  ((&((out)  # "<anonymous struct>" ->ₛ "data")) # Ptr  |-> data)
-  **  ((&((out)  # "<anonymous struct>" ->ₛ "size")) # Int  |-> out_size)
+  **  ((&((out)  # "anonymous struct 1" ->ₛ "data")) # Ptr  |-> data)
+  **  ((&((out)  # "anonymous struct 1" ->ₛ "size")) # Int  |-> out_size)
   **  (PtrArray.seg data 0 out_size output_ptrs )
   **  (PtrArray.undef_seg data out_size (n + 1 ) )
   **  (select_words_rows_heap_117 output_ptrs output_rows )
@@ -4475,8 +4492,8 @@ Definition select_words_partial_solve_wit_10 := select_words_partial_solve_wit_1
 
 Definition select_words_partial_solve_wit_11 := 
 forall (need_pre: Z) (s_pre: Z) (str_l: (@list Z)) (k: Z) (numc: Z) (len: Z) (start: Z) (output_ptrs: (@list Z)) (output_rows: (@list (@list Z))) (out_size: Z) (addc: Z) (ch: Z) (w: Z) (data: Z) (out: Z) (n: Z) (PreH1 : (k < len)) (PreH2 : (n = (string_length (str_l)))) (PreH3 : (out <> 0)) (PreH4 : (data <> 0)) (PreH5 : (w <> 0)) (PreH6 : (0 <= ch)) (PreH7 : (ch <= 127)) (PreH8 : (0 <= addc)) (PreH9 : (addc <= 1)) (PreH10 : (0 <= out_size)) (PreH11 : (out_size <= n)) (PreH12 : (out_size = (Zlength (output_rows)))) (PreH13 : ((Zlength (output_ptrs)) = out_size)) (PreH14 : (0 <= start)) (PreH15 : (start < n)) (PreH16 : (len = (n - start ))) (PreH17 : (numc = need_pre)) (PreH18 : (numc = (count_consonants_z_117 ((word_payload_117 (str_l) (start) (n)))))) (PreH19 : (0 <= k)) (PreH20 : (k <= len)) (PreH21 : (0 <= need_pre)) (PreH22 : (need_pre < INT_MAX)) (PreH23 : (valid_string str_l )) (PreH24 : (all_ascii str_l )) (PreH25 : (valid_select_words_input_117 str_l )) (PreH26 : (((string_length (str_l)) + 2 ) < INT_MAX)) (PreH27 : (problem_117_pre_z str_l )) (PreH28 : (select_scan_state_117 str_l n start numc need_pre output_rows )) (PreH29 : ((select_current_117 (str_l) (n) (need_pre)) = (word_payload_117 (str_l) (start) (n)))) (PreH30 : ((Zlength ((word_payload_117 (str_l) (start) (n)))) = len)) ,
-  ((&((out)  # "<anonymous struct>" ->ₛ "data")) # Ptr  |-> data)
-  **  ((&((out)  # "<anonymous struct>" ->ₛ "size")) # Int  |-> out_size)
+  ((&((out)  # "anonymous struct 1" ->ₛ "data")) # Ptr  |-> data)
+  **  ((&((out)  # "anonymous struct 1" ->ₛ "size")) # Int  |-> out_size)
   **  (store_string s_pre str_l )
   **  (PtrArray.seg data 0 out_size output_ptrs )
   **  (PtrArray.undef_seg data out_size (n + 1 ) )
@@ -4515,11 +4532,11 @@ forall (need_pre: Z) (s_pre: Z) (str_l: (@list Z)) (k: Z) (numc: Z) (len: Z) (st
   &&  “ (select_scan_state_117 str_l n start numc need_pre output_rows ) ” 
   &&  “ ((select_current_117 (str_l) (n) (need_pre)) = (word_payload_117 (str_l) (start) (n))) ” 
   &&  “ ((Zlength ((word_payload_117 (str_l) (start) (n)))) = len) ”
-  &&  (((w + (k * sizeof(CHAR) ) )) # Char  |->_)
+  &&  (((w + (k * sizeof(CHAR)))) # Char  |->_)
   **  (CharArray.full s_pre ((string_length (str_l)) + 1 ) (c_string (str_l)) )
   **  (CharArray.undef_missing_i w k k (len + 1 ) )
-  **  ((&((out)  # "<anonymous struct>" ->ₛ "data")) # Ptr  |-> data)
-  **  ((&((out)  # "<anonymous struct>" ->ₛ "size")) # Int  |-> out_size)
+  **  ((&((out)  # "anonymous struct 1" ->ₛ "data")) # Ptr  |-> data)
+  **  ((&((out)  # "anonymous struct 1" ->ₛ "size")) # Int  |-> out_size)
   **  (PtrArray.seg data 0 out_size output_ptrs )
   **  (PtrArray.undef_seg data out_size (n + 1 ) )
   **  (select_words_rows_heap_117 output_ptrs output_rows )
@@ -4528,8 +4545,8 @@ forall (need_pre: Z) (s_pre: Z) (str_l: (@list Z)) (k: Z) (numc: Z) (len: Z) (st
 
 Definition select_words_partial_solve_wit_12 := 
 forall (need_pre: Z) (s_pre: Z) (str_l: (@list Z)) (k: Z) (numc: Z) (len: Z) (start: Z) (output_ptrs: (@list Z)) (output_rows: (@list (@list Z))) (out_size: Z) (addc: Z) (ch: Z) (w: Z) (data: Z) (out: Z) (n: Z) (PreH1 : (k >= len)) (PreH2 : (n = (string_length (str_l)))) (PreH3 : (out <> 0)) (PreH4 : (data <> 0)) (PreH5 : (w <> 0)) (PreH6 : (0 <= ch)) (PreH7 : (ch <= 127)) (PreH8 : (0 <= addc)) (PreH9 : (addc <= 1)) (PreH10 : (0 <= out_size)) (PreH11 : (out_size <= n)) (PreH12 : (out_size = (Zlength (output_rows)))) (PreH13 : ((Zlength (output_ptrs)) = out_size)) (PreH14 : (0 <= start)) (PreH15 : (start < n)) (PreH16 : (len = (n - start ))) (PreH17 : (numc = need_pre)) (PreH18 : (numc = (count_consonants_z_117 ((word_payload_117 (str_l) (start) (n)))))) (PreH19 : (0 <= k)) (PreH20 : (k <= len)) (PreH21 : (0 <= need_pre)) (PreH22 : (need_pre < INT_MAX)) (PreH23 : (valid_string str_l )) (PreH24 : (all_ascii str_l )) (PreH25 : (valid_select_words_input_117 str_l )) (PreH26 : (((string_length (str_l)) + 2 ) < INT_MAX)) (PreH27 : (problem_117_pre_z str_l )) (PreH28 : (select_scan_state_117 str_l n start numc need_pre output_rows )) (PreH29 : ((select_current_117 (str_l) (n) (need_pre)) = (word_payload_117 (str_l) (start) (n)))) (PreH30 : ((Zlength ((word_payload_117 (str_l) (start) (n)))) = len)) ,
-  ((&((out)  # "<anonymous struct>" ->ₛ "data")) # Ptr  |-> data)
-  **  ((&((out)  # "<anonymous struct>" ->ₛ "size")) # Int  |-> out_size)
+  ((&((out)  # "anonymous struct 1" ->ₛ "data")) # Ptr  |-> data)
+  **  ((&((out)  # "anonymous struct 1" ->ₛ "size")) # Int  |-> out_size)
   **  (store_string s_pre str_l )
   **  (PtrArray.seg data 0 out_size output_ptrs )
   **  (PtrArray.undef_seg data out_size (n + 1 ) )
@@ -4568,11 +4585,11 @@ forall (need_pre: Z) (s_pre: Z) (str_l: (@list Z)) (k: Z) (numc: Z) (len: Z) (st
   &&  “ (select_scan_state_117 str_l n start numc need_pre output_rows ) ” 
   &&  “ ((select_current_117 (str_l) (n) (need_pre)) = (word_payload_117 (str_l) (start) (n))) ” 
   &&  “ ((Zlength ((word_payload_117 (str_l) (start) (n)))) = len) ”
-  &&  (((w + (len * sizeof(CHAR) ) )) # Char  |->_)
+  &&  (((w + (len * sizeof(CHAR)))) # Char  |->_)
   **  (CharArray.full s_pre ((string_length (str_l)) + 1 ) (c_string (str_l)) )
   **  (CharArray.undef_missing_i w len k (len + 1 ) )
-  **  ((&((out)  # "<anonymous struct>" ->ₛ "data")) # Ptr  |-> data)
-  **  ((&((out)  # "<anonymous struct>" ->ₛ "size")) # Int  |-> out_size)
+  **  ((&((out)  # "anonymous struct 1" ->ₛ "data")) # Ptr  |-> data)
+  **  ((&((out)  # "anonymous struct 1" ->ₛ "size")) # Int  |-> out_size)
   **  (PtrArray.seg data 0 out_size output_ptrs )
   **  (PtrArray.undef_seg data out_size (n + 1 ) )
   **  (select_words_rows_heap_117 output_ptrs output_rows )
@@ -4582,10 +4599,10 @@ forall (need_pre: Z) (s_pre: Z) (str_l: (@list Z)) (k: Z) (numc: Z) (len: Z) (st
 Definition select_words_partial_solve_wit_13 := 
 forall (need_pre: Z) (s_pre: Z) (str_l: (@list Z)) (k: Z) (numc: Z) (len: Z) (start: Z) (output_ptrs: (@list Z)) (output_rows: (@list (@list Z))) (out_size: Z) (addc: Z) (ch: Z) (w: Z) (data: Z) (out: Z) (n: Z) (PreH1 : (0 <= ((string_length (str_l)) + 1 ))) (PreH2 : (k >= len)) (PreH3 : (n = (string_length (str_l)))) (PreH4 : (out <> 0)) (PreH5 : (data <> 0)) (PreH6 : (w <> 0)) (PreH7 : (0 <= ch)) (PreH8 : (ch <= 127)) (PreH9 : (0 <= addc)) (PreH10 : (addc <= 1)) (PreH11 : (0 <= out_size)) (PreH12 : (out_size <= n)) (PreH13 : (out_size = (Zlength (output_rows)))) (PreH14 : ((Zlength (output_ptrs)) = out_size)) (PreH15 : (0 <= start)) (PreH16 : (start < n)) (PreH17 : (len = (n - start ))) (PreH18 : (numc = need_pre)) (PreH19 : (numc = (count_consonants_z_117 ((word_payload_117 (str_l) (start) (n)))))) (PreH20 : (0 <= k)) (PreH21 : (k <= len)) (PreH22 : (0 <= need_pre)) (PreH23 : (need_pre < INT_MAX)) (PreH24 : (valid_string str_l )) (PreH25 : (all_ascii str_l )) (PreH26 : (valid_select_words_input_117 str_l )) (PreH27 : (((string_length (str_l)) + 2 ) < INT_MAX)) (PreH28 : (problem_117_pre_z str_l )) (PreH29 : (select_scan_state_117 str_l n start numc need_pre output_rows )) (PreH30 : ((select_current_117 (str_l) (n) (need_pre)) = (word_payload_117 (str_l) (start) (n)))) (PreH31 : ((Zlength ((word_payload_117 (str_l) (start) (n)))) = len)) ,
   (CharArray.full w (k + 1 ) (app ((word_payload_117 (str_l) (start) ((start + k )))) ((cons (0) ((@nil Z))))) )
-  **  (CharArray.undef_seg w (len + 1 ) (len + 1 ) )
+  **  (CharArray.undef_seg w (k + 1 ) (len + 1 ) )
   **  (CharArray.full s_pre ((string_length (str_l)) + 1 ) (c_string (str_l)) )
-  **  ((&((out)  # "<anonymous struct>" ->ₛ "data")) # Ptr  |-> data)
-  **  ((&((out)  # "<anonymous struct>" ->ₛ "size")) # Int  |-> out_size)
+  **  ((&((out)  # "anonymous struct 1" ->ₛ "data")) # Ptr  |-> data)
+  **  ((&((out)  # "anonymous struct 1" ->ₛ "size")) # Int  |-> out_size)
   **  (PtrArray.seg data 0 out_size output_ptrs )
   **  (PtrArray.undef_seg data out_size (n + 1 ) )
   **  (select_words_rows_heap_117 output_ptrs output_rows )
@@ -4622,12 +4639,12 @@ forall (need_pre: Z) (s_pre: Z) (str_l: (@list Z)) (k: Z) (numc: Z) (len: Z) (st
   &&  “ (select_scan_state_117 str_l n start numc need_pre output_rows ) ” 
   &&  “ ((select_current_117 (str_l) (n) (need_pre)) = (word_payload_117 (str_l) (start) (n))) ” 
   &&  “ ((Zlength ((word_payload_117 (str_l) (start) (n)))) = len) ”
-  &&  (((data + (out_size * sizeof(PTR) ) )) # Ptr  |->_)
+  &&  (((data + (out_size * sizeof(PTR)))) # Ptr  |->_)
   **  (PtrArray.undef_seg data (out_size + 1 ) (n + 1 ) )
   **  (CharArray.full w (k + 1 ) (app ((word_payload_117 (str_l) (start) ((start + k )))) ((cons (0) ((@nil Z))))) )
   **  (CharArray.full s_pre ((string_length (str_l)) + 1 ) (c_string (str_l)) )
-  **  ((&((out)  # "<anonymous struct>" ->ₛ "data")) # Ptr  |-> data)
-  **  ((&((out)  # "<anonymous struct>" ->ₛ "size")) # Int  |-> out_size)
+  **  ((&((out)  # "anonymous struct 1" ->ₛ "data")) # Ptr  |-> data)
+  **  ((&((out)  # "anonymous struct 1" ->ₛ "size")) # Int  |-> out_size)
   **  (PtrArray.seg data 0 out_size output_ptrs )
   **  (select_words_rows_heap_117 output_ptrs output_rows )
 .

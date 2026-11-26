@@ -1,0 +1,5 @@
+`p062_derivative` is ready for runner acceptance.
+
+I read the required repo/QCP skill docs, reran the required `symexec`, generated the missing target files in [SeparationLogic/examples/CAV/verify_20260714_21585224444_p062_derivative](/home/yangfp/CAV/2.0.4/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260714_21585224444_p062_derivative), and then ran the dependency-ordered Coq checks through `goal_check.v`. This case is declaration-only, so the generated [p062_derivative_proof_manual.v](/home/yangfp/CAV/2.0.4/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260714_21585224444_p062_derivative/p062_derivative_proof_manual.v) has no manual obligations. I also cleaned the generated `.vo/.vos/.vok/.glob/.aux` artifacts.
+
+The required logs are written at [issues.md](/home/yangfp/CAV/2.0.4/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260714_21585224444_p062_derivative/logs/issues.md) and [metrics.md](/home/yangfp/CAV/2.0.4/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260714_21585224444_p062_derivative/logs/metrics.md), both ending with `Final Result: Success`.

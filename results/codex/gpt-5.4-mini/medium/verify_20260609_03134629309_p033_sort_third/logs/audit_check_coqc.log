@@ -1,0 +1,290 @@
+acquired QCP mirror lock: /home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/_cav_locks/verify_20260609_03134629309_p033_sort_third
+
+staged annotated C: /home/yangfp/CAV/C/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260609_03134629309_p033_sort_third/verify_20260609_03134629309_p033_sort_third.c <- /home/yangfp/CAV/C/CAV/annotated/verify_20260609_03134629309_p033_sort_third.c
+
+staged input header: /home/yangfp/CAV/C/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260609_03134629309_p033_sort_third/char_array_def.h <- /home/yangfp/CAV/C/CAV/input/humaneval/char_array_def.h
+
+staged input header: /home/yangfp/CAV/C/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260609_03134629309_p033_sort_third/int_array_def.h <- /home/yangfp/CAV/C/CAV/input/humaneval/int_array_def.h
+
+staged input header: /home/yangfp/CAV/C/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260609_03134629309_p033_sort_third/long_array_def.h <- /home/yangfp/CAV/C/CAV/input/humaneval/long_array_def.h
+
+staged input header: /home/yangfp/CAV/C/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260609_03134629309_p033_sort_third/verification_list.h <- /home/yangfp/CAV/C/CAV/input/humaneval/verification_list.h
+
+staged input header: /home/yangfp/CAV/C/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260609_03134629309_p033_sort_third/verification_stdlib.h <- /home/yangfp/CAV/C/CAV/input/humaneval/verification_stdlib.h
+
+staged read-only bare spec dep: /home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260609_03134629309_p033_sort_third/deps/p033_sort_third.v <- /home/yangfp/CAV/C/CAV/input/humaneval/p033_sort_third.v
+
+staged proof_manual: /home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260609_03134629309_p033_sort_third/p033_sort_third_proof_manual.v <- /home/yangfp/CAV/C/CAV/output/verify_20260609_03134629309_p033_sort_third/coq/generated/p033_sort_third_proof_manual.v
+
+$ /home/yangfp/CAV/C/CAV/QualifiedCProgramming/linux-binary/symexec --goal-file=SeparationLogic/examples/CAV/verify_20260609_03134629309_p033_sort_third/p033_sort_third_goal.v --proof-auto-file=SeparationLogic/examples/CAV/verify_20260609_03134629309_p033_sort_third/p033_sort_third_proof_auto.v --proof-manual-file=SeparationLogic/examples/CAV/verify_20260609_03134629309_p033_sort_third/p033_sort_third_proof_manual.v --coq-logic-path=SimpleC.EE.CAV.verify_20260609_03134629309_p033_sort_third -slp QCP_examples/QCP_demos_LLM/ SimpleC.EE.QCP_demos_LLM --input-file=QCP_examples/CAV/verify_20260609_03134629309_p033_sort_third/verify_20260609_03134629309_p033_sort_third.c --no-exec-info
+rc=1
+Start to symbolic execution on program : QCP_examples/CAV/verify_20260609_03134629309_p033_sort_third/verify_20260609_03134629309_p033_sort_third.c
+Start to parse strategies file int_array
+File Path: /home/yangfp/CAV/C/CAV/QualifiedCProgramming/QCP_examples/QCP_demos_LLM/int_array.strategies
+Finish parsing strategies file int_array
+Start to parse strategies file uint_array
+File Path: /home/yangfp/CAV/C/CAV/QualifiedCProgramming/QCP_examples/QCP_demos_LLM/uint_array.strategies
+Finish parsing strategies file uint_array
+Start to parse strategies file undef_uint_array
+File Path: /home/yangfp/CAV/C/CAV/QualifiedCProgramming/QCP_examples/QCP_demos_LLM/undef_uint_array.strategies
+Finish parsing strategies file undef_uint_array
+Start to parse strategies file array_shape
+File Path: /home/yangfp/CAV/C/CAV/QualifiedCProgramming/QCP_examples/QCP_demos_LLM/array_shape.strategies
+Finish parsing strategies file array_shape
+Start to parse function declaration of function malloc_int_array_struct
+Start to parse function declaration of function malloc_int_array
+Start to parse function declaration of function free_int_array
+Start to parse function declaration of function sort_int_array
+Symbolic Execution into function p033_sort_third
+-----------This is the assertion that Partial Solve Failed-----------
+=============================================================================================
+Try to solve entailment with scope: core 
+try to find scope:core
+Get scope :core (0x5c2f923507d0)
+---------------------------------------------------------------------------------------------
+Goal:
+@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@Begin@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+branch name : NULL
+next branch name : NULL
+spec name : NULL
+EX third_415_value third_size_414_value 
+PROP[]
+LOCAL[
+  Temp third third_404_addr;
+  Temp third_size third_size_401_addr ]
+SEP[
+ store ( third_size_401_addr , third_size_414_value , signed int );
+ store ( third_404_addr , third_415_value , signed int* );
+ IntArray.undef_seg (third_415_value,  0 , third_size_414_value) ]
+|--
+branch name : NULL
+next branch name : NULL
+spec name : NULL
+EX third_433_value l_434_value l_size_435_value third_size_436_value third_init_size_437_value 
+PROP[
+  0  <= third_init_size_437_value;
+ third_init_size_437_value < INT_MAX;
+ third_init_size_437_value <= third_size_436_value;
+  0  <= third_size_436_value;
+ third_size_436_value < INT_MAX;
+ third_size_436_value == third_count(l_size_435_value);
+ ( 3  * third_size_436_value) >= l_size_435_value;
+ ( 3  * third_size_436_value) < (l_size_435_value +  3 ) ]
+LOCAL[]
+SEP[
+ store ( third_init_size_410_addr , third_init_size_437_value , signed int );
+ store ( third_size_401_addr , third_size_436_value , signed int );
+ store ( l_size_375_addr , l_size_435_value , signed int );
+ store ( l_378_addr , l_434_value , signed int* );
+ IntArray.full (l_434_value, l_size_435_value, input_l_379_free);
+ store ( third_404_addr , third_433_value , signed int* );
+ IntArray.seg (third_433_value,  0 , third_init_size_437_value, third_values_prefix(third_init_size_437_value, input_l_379_free));
+ IntArray.undef_seg (third_433_value, third_init_size_437_value, third_size_436_value) ]
+@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@End@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+applying rule (builtin/common.strategies, 6)
+applying rule (builtin/common.strategies, 6)
+applying rule (builtin/common.strategies, 3)
+applying rule (builtin/common.strategies, 1)
+applying rule (builtin/common.strategies, 6)
+applying rule (builtin/common.strategies, 3)
+applying rule (builtin/common.strategies, 1)
+applying rule (builtin/common.strategies, 6)
+applying rule (builtin/common.strategies, 1)
+applying rule (builtin/common.strategies, 7)
+applying rule (builtin/common.strategies, 8)
+After applying strategies:
+!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!Begin!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+branch name : NULL
+next branch name : NULL
+spec name : NULL
+EX third_415_value third_size_414_value 
+PROP[
+ should_be_equal_100(Z_1, third_415_value, third_415_value);
+ should_be_equal_100(Z_1, third_size_414_value, third_count(l_size_435_value));
+ should_be_equal_100(Z_1, third_415_value, third_433_value);
+ should_be_equal_100(Z_1, third_size_414_value, third_size_436_value) ]
+LOCAL[
+  Temp third third_404_addr;
+  Temp third_size third_size_401_addr ]
+SEP[
+ IntArray.undef_seg (third_415_value,  0 , third_size_414_value) ]
+|--
+branch name : NULL
+next branch name : NULL
+spec name : NULL
+EX l_434_value l_size_435_value third_init_size_437_value 
+PROP[
+ third_size_414_value == third_count(l_size_435_value);
+ third_size_414_value == third_count(l_size_435_value);
+  0  <= third_init_size_437_value;
+ third_init_size_437_value < INT_MAX;
+ third_init_size_437_value <= third_count(l_size_435_value);
+  0  <= third_count(l_size_435_value);
+ third_count(l_size_435_value) < INT_MAX;
+ ( 3  * third_count(l_size_435_value)) >= l_size_435_value;
+ ( 3  * third_count(l_size_435_value)) < (l_size_435_value +  3 ) ]
+LOCAL[]
+SEP[
+ store ( third_init_size_410_addr , third_init_size_437_value , signed int );
+ store ( l_size_375_addr , l_size_435_value , signed int );
+ store ( l_378_addr , l_434_value , signed int* );
+ IntArray.full (l_434_value, l_size_435_value, input_l_379_free);
+ IntArray.seg (third_415_value,  0 , third_init_size_437_value, third_values_prefix(third_init_size_437_value, input_l_379_free));
+ IntArray.undef_seg (third_415_value, third_init_size_437_value, third_count(l_size_435_value)) ]
+!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!End!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+left_added:
+exist_mapping:
+437 -> NULL
+436 -> third_count(l_size_435_value)
+435 -> NULL
+434 -> NULL
+433 -> third_415_value
+---------------------------------------------------------------------------------------------
+Before unification:
+branch name : NULL
+next branch name : NULL
+spec name : NULL
+EX third_415_value third_size_414_value 
+PROP[
+ should_be_equal_100(Z_1, third_415_value, third_415_value);
+ should_be_equal_100(Z_1, third_size_414_value, third_count(l_size_435_value));
+ should_be_equal_100(Z_1, third_415_value, third_433_value);
+ should_be_equal_100(Z_1, third_size_414_value, third_size_436_value) ]
+LOCAL[
+  Temp third third_404_addr;
+  Temp third_size third_size_401_addr ]
+SEP[
+ IntArray.undef_seg (third_415_value,  0 , third_size_414_value) ]
+|--
+branch name : NULL
+next branch name : NULL
+spec name : NULL
+EX l_434_value l_size_435_value third_init_size_437_value 
+PROP[
+ third_size_414_value == third_count(l_size_435_value);
+ third_size_414_value == third_count(l_size_435_value);
+  0  <= third_init_size_437_value;
+ third_init_size_437_value < INT_MAX;
+ third_init_size_437_value <= third_count(l_size_435_value);
+  0  <= third_count(l_size_435_value);
+ third_count(l_size_435_value) < INT_MAX;
+ ( 3  * third_count(l_size_435_value)) >= l_size_435_value;
+ ( 3  * third_count(l_size_435_value)) < (l_size_435_value +  3 ) ]
+LOCAL[]
+SEP[
+ store ( third_init_size_410_addr , third_init_size_437_value , signed int );
+ store ( l_size_375_addr , l_size_435_value , signed int );
+ store ( l_378_addr , l_434_value , signed int* );
+ IntArray.full (l_434_value, l_size_435_value, input_l_379_free);
+ IntArray.seg (third_415_value,  0 , third_init_size_437_value, third_values_prefix(third_init_size_437_value, input_l_379_free));
+ IntArray.undef_seg (third_415_value, third_init_size_437_value, third_count(l_size_435_value)) ]
+After unification:
+branch name : NULL
+next branch name : NULL
+spec name : NULL
+EX third_415_value third_size_414_value 
+PROP[
+ should_be_equal_100(Z_1, third_415_value, third_415_value);
+ should_be_equal_100(Z_1, third_size_414_value, third_count(l_size_435_value));
+ should_be_equal_100(Z_1, third_415_value, third_433_value);
+ should_be_equal_100(Z_1, third_size_414_value, third_size_436_value) ]
+LOCAL[
+  Temp third third_404_addr;
+  Temp third_size third_size_401_addr ]
+SEP[
+ IntArray.undef_seg (third_415_value,  0 , third_size_414_value) ]
+|--
+branch name : NULL
+next branch name : NULL
+spec name : NULL
+EX l_434_value l_size_435_value third_init_size_437_value 
+PROP[
+ third_size_414_value == third_count(l_size_435_value);
+ third_size_414_value == third_count(l_size_435_value);
+  0  <= third_init_size_437_value;
+ third_init_size_437_value < INT_MAX;
+ third_init_size_437_value <= third_count(l_size_435_value);
+  0  <= third_count(l_size_435_value);
+ third_count(l_size_435_value) < INT_MAX;
+ ( 3  * third_count(l_size_435_value)) >= l_size_435_value;
+ ( 3  * third_count(l_size_435_value)) < (l_size_435_value +  3 ) ]
+LOCAL[]
+SEP[
+ store ( third_init_size_410_addr , third_init_size_437_value , signed int );
+ store ( l_size_375_addr , l_size_435_value , signed int );
+ store ( l_378_addr , l_434_value , signed int* );
+ IntArray.full (l_434_value, l_size_435_value, input_l_379_free);
+ IntArray.seg (third_415_value,  0 , third_init_size_437_value, third_values_prefix(third_init_size_437_value, input_l_379_free));
+ IntArray.undef_seg (third_415_value, third_init_size_437_value, third_count(l_size_435_value)) ]
+branch name : NULL
+next branch name : NULL
+spec name : NULL
+exists third_size_414_value third_415_value ,
+(third_size_414_value == third_count(l_size_435_value)) && 
+(third_size_414_value == third_count(l_size_435_value)) && 
+( 0  <= third_init_size_437_value) && 
+(third_init_size_437_value < INT_MAX) && 
+(third_init_size_437_value <= third_count(l_size_435_value)) && 
+( 0  <= third_count(l_size_435_value)) && 
+(third_count(l_size_435_value) < INT_MAX) && 
+(( 3  * third_count(l_size_435_value)) >= l_size_435_value) && 
+(( 3  * third_count(l_size_435_value)) < (l_size_435_value +  3 )) && 
+data_at ( third_init_size_410_addr , signed int , third_init_size_437_value ) * 
+data_at ( l_size_375_addr , signed int , l_size_435_value ) * 
+data_at ( l_378_addr , signed int* , l_434_value ) * 
+IntArray.full (l_434_value, l_size_435_value, input_l) * 
+IntArray.seg (third_415_value,  0 , third_init_size_437_value, third_values_prefix(third_init_size_437_value, input_l)) * 
+IntArray.undef_seg (third_415_value, third_init_size_437_value, third_count(l_size_435_value))
+437 -> NULL
+435 -> NULL
+434 -> NULL
+---------------------------------------------------------------------------------------------
+-----------------------------------------------------------------------------
+[1;31mfatal error: [0mPartial Solve Invariant Error in QCP_examples/CAV/verify_20260609_03134629309_p033_sort_third/verify_20260609_03134629309_p033_sort_third.c:119:4
+Partial Solve Failed for Partial Invariant
+The left is 
+PROP[NULL]
+LOCAL[
+  Temp third third_404_addr;
+  Temp third_size third_size_401_addr ]
+SEP[
+ store(third_size_401_addr , third_size_414_value , signed int);
+ store(third_404_addr , third_415_value , signed int*);
+ IntArray.undef_seg(third_415_value, (Ez_val 0), third_size_414_value) ]
+The right is 
+PROP[
+ (Ez_val 0) <= third_init_size_418_value;
+ third_init_size_418_value < INT_MAX;
+ third_init_size_418_value <= third_size_419_value;
+ (Ez_val 0) <= third_size_419_value;
+ third_size_419_value < INT_MAX;
+ third_size_419_value == third_count(l_size_420_value);
+ ((Ez_val 3) * third_size_419_value) >= l_size_420_value;
+ ((Ez_val 3) * third_size_419_value) < (l_size_420_value + (Ez_val 3)) ]
+LOCAL[
+  Temp third_init_size third_init_size_410_addr;
+  Temp third third_404_addr;
+  Temp third_size third_size_401_addr;
+  Temp l l_378_addr;
+  Temp l_size l_size_375_addr ]
+SEP[
+ store(third_init_size_410_addr , third_init_size_418_value , signed int);
+ store(third_size_401_addr , third_size_419_value , signed int);
+ store(l_size_375_addr , l_size_420_value , signed int);
+ store(l_378_addr , l_421_value , signed int*);
+ IntArray.full(l_421_value, l_size_420_value, input_l_379_free);
+ store(third_404_addr , third_422_value , signed int*);
+ IntArray.seg(third_422_value, (Ez_val 0), third_init_size_418_value, third_values_prefix(third_init_size_418_value, input_l_379_free));
+ IntArray.undef_seg(third_422_value, third_init_size_418_value, third_size_419_value) ]
+Here are the checked results:
+Sep cannot be fully solved
+The Sep is:
+SEP[
+ store(third_init_size_410_addr , third_init_size_437_value , signed int);
+ store(l_size_375_addr , l_size_435_value , signed int);
+ store(l_378_addr , l_434_value , signed int*);
+ IntArray.full(l_434_value, l_size_435_value, input_l_379_free);
+ IntArray.seg(third_415_value, (Ez_val 0), third_init_size_437_value, third_values_prefix(third_init_size_437_value, input_l_379_free));
+ IntArray.undef_seg(third_415_value, third_init_size_437_value, third_count(l_size_435_value)) ]
+=============================================================================================
+

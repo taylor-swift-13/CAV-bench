@@ -1,0 +1,4 @@
+[ark-2-deepseek] START p004_mean_absolute_deviation ts=20260713_11142118879
+[ark-2-deepseek] RUN_DONE p004_mean_absolute_deviation rc=1 workspace=output/verify_20260713_11142118879_p004_mean_absolute_deviation
+[ark-2-deepseek] COPIED p004_mean_absolute_deviation -> /home/yangfp/CAV/2.0.4/CAV-bench/results/claude/deepseek-v4-pro/api/verify_20260713_11142118879_p004_mean_absolute_deviation
+[ark-2-deepseek] DONE p004_mean_absolute_deviation rc=1 workspace=output/verify_20260713_11142118879_p004_mean_absolute_deviation

@@ -1,0 +1,8 @@
+未完成。当前卡在 `symexec` 的 loop invariant partial-solve 阶段，还没进入生成/证明 `.v` 的阶段。
+
+我已读完指定的 repo/QCP skills 和 docs，并只改了当前 case C 文件 [verify_20260615_1859024309_p066_digitSum.c](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260615_1859024309_p066_digitSum/verify_20260615_1859024309_p066_digitSum.c)。现状是：
+- `strlen` 调用必须保留 `/*@ where l = l, n = len */`，否则前置条件无法导出。
+- `for` 循环必须有 loop-level annotation，否则 `symexec` 直接报 `Lack of assertions in some paths for the loop!`。
+- 目前最接近可行的 invariant 已经把 parser 问题压下去了，但初始化 partial solve 仍失败，核心残留是 `sum` 与前缀求和定义在 `i = 0` 处的连接不能被当前策略自动消化。
+
+最近一次失败是直接运行指定 `symexec` 命令，报在 [verify_20260615_1859024309_p066_digitSum.c](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260615_1859024309_p066_digitSum/verify_20260615_1859024309_p066_digitSum.c:67) 的 `Partial Solve Invariant Error`。现在还不能写 `Final Result: Success`，也不能合理写 `Final Result: Fail`，因为这不是 `contract_program_mismatch_blocker`。

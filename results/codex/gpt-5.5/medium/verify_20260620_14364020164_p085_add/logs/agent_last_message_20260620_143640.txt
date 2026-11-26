@@ -1,0 +1,15 @@
+Implemented and verified the case in the active QCP mirror.
+
+Changed:
+- Added the loop invariant to `verify_20260620_14364020164_p085_add.c`.
+- Replaced all five `Admitted` manual obligations in `p085_add_proof_manual.v` with real proofs.
+- Wrote `logs/issues.md` and `logs/metrics.md` with `Final Result: Success`.
+
+Verified:
+- `symexec` passed after annotation and again during final-check refresh.
+- `coqc` passed in runner order: `deps/p085_add.v`, `p085_add_goal.v`, `p085_add_proof_auto.v`, `p085_add_proof_manual.v`, `p085_add_goal_check.v`.
+- `p085_add_proof_manual.v` has no `Admitted` or `Axiom`; only the five witness lemmas remain top-level.
+
+Cleanup removed case `.tmp` and Coq build artifacts. `logs/.tmp` contains runtime-mounted busy dirs that could not be removed.
+
+Final Result: Success

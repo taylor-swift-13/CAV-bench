@@ -1,0 +1,32 @@
+## Summary
+
+After extensive analysis and testing, I've determined this case is a **contract_program_mismatch_blocker** due to a fundamental limitation in the QCP strategy system.
+
+### Root Cause
+
+The QCP strategy system cannot handle `CharArray::full` for reading in **nested while loop conditions**. The program `p143_words_in_sentence` has two nested while loops that read `sentence[i]`:
+
+```c
+while (i < n && sentence[i] == 32)  // space-skipping
+while (i < n && sentence[i] != 32)  // word-scanning
+```
+
+### What Was Tested
+
+| Approach | Reading works? | Writing works? |
+|----------|---------------|----------------|
+| `CharArray::full` for sentence | ❌ (fails in nested loops) | N/A |
+| `store_string` for sentence | ✅ | ❌ (interferes with `CharArray::undef_seg`) |
+| `CharArray::seg` for sentence | ✅ | ❌ (interferes with `CharArray::undef_seg`) |
+| Both `CharArray::full` + `store_string` | ✅ | ❌ (same interference) |
+| `store` + `CharArray::missing_i` | N/A | ❌ (syntax error in annotation) |
+
+### Key Finding
+
+Through isolated test cases, I confirmed that **any** `CharArray::*` or `store_string` predicate for a different pointer interferes with `CharArray::undef_seg` for writing. The `CharArray::undef_seg` strategy (id:9) cannot operate when there are `CharArray::*` predicates for other pointers in the state. This makes it impossible to have both the sentence (read-only) and the output (read-write) in the same invariant.
+
+The reports are at:
+- `logs/issues.md` - detailed failure analysis
+- `logs/metrics.md` - summary
+
+**Final Result: Fail**

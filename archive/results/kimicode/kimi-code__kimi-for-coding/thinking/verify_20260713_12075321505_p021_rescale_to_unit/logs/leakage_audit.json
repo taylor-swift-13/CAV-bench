@@ -1,0 +1,23 @@
+{
+  "summary": {
+    "transcripts": 1,
+    "findings": 1,
+    "errors": 1,
+    "categories": [
+      "other_cav_workspace_access"
+    ],
+    "clean": false
+  },
+  "findings": [
+    {
+      "case": "verify_20260713_12075321505_p021_rescale_to_unit",
+      "transcript": "/home/yangfp/CAV/2.0.4/CAV-bench/output/verify_20260713_12075321505_p021_rescale_to_unit/logs/agent_stdout_20260713_120754.jsonl",
+      "line": 95,
+      "tool": "ReadFile",
+      "category": "other_cav_workspace_access",
+      "severity": "error",
+      "snippet": "path=/home/yangfp/CAV/2.0.4/CAV-bench/QualifiedCProgramming/QCP_examples/CAV/verify_20260713_12115522657_p081_numerical_letter_grade/verify_20260713_12115522657_p081_numerical_letter_grade.c n_lines=60",
+      "message": "Agent accessed QCP CAV workspace `verify_20260713_12115522657_p081_numerical_letter_grade` outside the current case."
+    }
+  ]
+}

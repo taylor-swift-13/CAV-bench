@@ -131,7 +131,7 @@ def write_qcp_proof_audit_script(
 ) -> Path:
     workspace = workspace_path.name
     qcp_c_rel = f"QCP_examples/CAV/{workspace}/{annotated_c_path.name}"
-    coq_dir_rel = f"SeparationLogic/examples/CAV/{workspace}"
+    coq_dir_rel = f"Rocq/examples/CAV/{workspace}"
     deps_rel = f"examples/CAV/{workspace}/deps"
     log_rel = f"{coq_dir_rel}/logs/agent_audit.log"
 
@@ -142,6 +142,7 @@ def write_qcp_proof_audit_script(
 
     coq_args = [
         "-Q", deps_rel, "",
+        "-R", "flocq/src", "Flocq",
         "-R", "SeparationLogic", "SimpleC.SL",
         "-R", "unifysl", "Logic",
         "-R", "sets", "SetsClass",
@@ -154,6 +155,12 @@ def write_qcp_proof_audit_script(
         "-R", "fixedpoints", "FP",
         "-R", "MonadLib", "MonadLib",
         "-R", "listlib", "ListLib",
+        "-R", "MaxMinLib", "MaxMinLib",
+        "-R", "GraphLib", "GraphLib",
+        "-R", "SumLib", "SumLib",
+        "-R", "tracelib", "TraceLib",
+        "-R", "coq-record-update/src", "RecordUpdate",
+        "-Q", "algorithms", "Algorithms",
     ]
 
     commands: list[list[str]] = []
@@ -292,7 +299,7 @@ def build_run_proof_prompt(
 ) -> str:
     workspace = workspace_path.name
     qcp_c_rel = f"QCP_examples/CAV/{workspace}/{annotated_c_path.name}"
-    coq_dir_rel = f"SeparationLogic/examples/CAV/{workspace}"
+    coq_dir_rel = f"Rocq/examples/CAV/{workspace}"
     deps_rel = f"examples/CAV/{workspace}/deps"
     symexec_cmd = (
         f"linux-binary/symexec --goal-file={coq_dir_rel}/{function_name}_goal.v "
@@ -307,25 +314,32 @@ def build_run_proof_prompt(
     )
     coq_args = (
         f"-Q {deps_rel} '' "
+        "-R flocq/src Flocq "
         "-R SeparationLogic SimpleC.SL "
         "-R unifysl Logic "
         "-R sets SetsClass "
         "-R compcert_lib compcert.lib "
         "-R auxlibs AUXLib "
-        "-R examples SimpleC.EE "
+        "-Q examples SimpleC.EE "
         "-R stdlib SimpleC.StdLib "
         "-R StrategyLib SimpleC.StrategyLib "
         "-R Common SimpleC.Common "
         "-R fixedpoints FP "
         "-R MonadLib MonadLib "
-        "-R listlib ListLib"
+        "-R listlib ListLib "
+        "-R MaxMinLib MaxMinLib "
+        "-R GraphLib GraphLib "
+        "-R SumLib SumLib "
+        "-R tracelib TraceLib "
+        "-R coq-record-update/src RecordUpdate "
+        "-Q algorithms Algorithms"
     )
     deps_commands = [
-        f"cd SeparationLogic && coqc {coq_args} examples/CAV/{workspace}/deps/{source.name}"
+        f"cd Rocq && coqc {coq_args} examples/CAV/{workspace}/deps/{source.name}"
         for source in rv.original_v_dependency_closure(input_path, input_v_path)
     ]
     strategy_commands = [
-        f"cd SeparationLogic && coqc {coq_args} examples/CAV/{workspace}/{source.name}"
+        f"cd Rocq && coqc {coq_args} examples/CAV/{workspace}/{source.name}"
         for source in rv.local_strategy_v_sources(input_path.parent, annotated_input_path.parent)
     ]
     lines = [
@@ -352,10 +366,10 @@ def build_run_proof_prompt(
         symexec_cmd,
         *deps_commands,
         *strategy_commands,
-        f"cd SeparationLogic && coqc {coq_args} examples/CAV/{workspace}/{function_name}_goal.v",
-        f"cd SeparationLogic && coqc {coq_args} examples/CAV/{workspace}/{function_name}_proof_auto.v",
-        f"cd SeparationLogic && coqc {coq_args} examples/CAV/{workspace}/{function_name}_proof_manual.v",
-        f"cd SeparationLogic && coqc {coq_args} examples/CAV/{workspace}/{function_name}_goal_check.v",
+        f"cd Rocq && coqc {coq_args} examples/CAV/{workspace}/{function_name}_goal.v",
+        f"cd Rocq && coqc {coq_args} examples/CAV/{workspace}/{function_name}_proof_auto.v",
+        f"cd Rocq && coqc {coq_args} examples/CAV/{workspace}/{function_name}_proof_manual.v",
+        f"cd Rocq && coqc {coq_args} examples/CAV/{workspace}/{function_name}_goal_check.v",
         "```",
         "",
         "Write only `<function>_proof_manual.v` and `logs/issues.md` / `logs/metrics.md` after symexec generates files. Do not edit proof_auto.v, goal.v, goal_check.v, deps, or the annotated C.",

@@ -1,0 +1,44 @@
+{
+  "summary": {
+    "transcripts": 1,
+    "findings": 3,
+    "errors": 3,
+    "categories": [
+      "cav_workspace_glob",
+      "other_cav_workspace_access"
+    ],
+    "clean": false
+  },
+  "findings": [
+    {
+      "case": "verify_20260719_12122018311_p078_hex_key",
+      "transcript": "/home/yangfp/CAV/main/CAV-bench/output/verify_20260719_12122018311_p078_hex_key/logs/agent_stdout_20260719_121220.jsonl",
+      "line": 14390,
+      "tool": "Bash",
+      "category": "other_cav_workspace_access",
+      "severity": "error",
+      "snippet": "ls -la /home/yangfp/CAV/main/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260719_12190532331_p018_how_many_times/deps/string_bridge.vo 2>/dev/null; ls -la /home/yangfp/CAV/main/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260719_12122018311_p078_hex_key/deps/string_bridge.vo 2>/dev/null",
+      "message": "Agent accessed QCP CAV workspace `verify_20260719_12190532331_p018_how_many_times` outside the current case."
+    },
+    {
+      "case": "verify_20260719_12122018311_p078_hex_key",
+      "transcript": "/home/yangfp/CAV/main/CAV-bench/output/verify_20260719_12122018311_p078_hex_key/logs/agent_stdout_20260719_121220.jsonl",
+      "line": 16794,
+      "tool": "Bash",
+      "category": "other_cav_workspace_access",
+      "severity": "error",
+      "snippet": "ls /home/yangfp/CAV/main/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260719_12190532331_p018_how_many_times/deps/*.vo 2>/dev/null",
+      "message": "Agent accessed QCP CAV workspace `verify_20260719_12190532331_p018_how_many_times` outside the current case."
+    },
+    {
+      "case": "verify_20260719_12122018311_p078_hex_key",
+      "transcript": "/home/yangfp/CAV/main/CAV-bench/output/verify_20260719_12122018311_p078_hex_key/logs/agent_stdout_20260719_121220.jsonl",
+      "line": 16794,
+      "tool": "Bash",
+      "category": "cav_workspace_glob",
+      "severity": "error",
+      "snippet": "ls /home/yangfp/CAV/main/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260719_12190532331_p018_how_many_times/deps/*.vo 2>/dev/null",
+      "message": "Agent used a glob under QCP CAV workspaces outside the current workspace, which can read other runs."
+    }
+  ]
+}

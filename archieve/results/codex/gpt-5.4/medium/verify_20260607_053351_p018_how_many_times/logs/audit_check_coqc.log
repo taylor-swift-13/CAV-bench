@@ -1,0 +1,34 @@
+removed generated non-v entry: /home/yangfp/CAV/C/CAV/output/verify_20260607_053351_p018_how_many_times/coq/generated/p018_how_many_times_proof_auto.vos -> /home/yangfp/CAV/C/CAV/output/verify_20260607_053351_p018_how_many_times/coq/generated/p018_how_many_times_proof_auto.vos
+
+removed generated non-v entry: /home/yangfp/CAV/C/CAV/output/verify_20260607_053351_p018_how_many_times/coq/generated/p018_how_many_times_goal.vo -> /home/yangfp/CAV/C/CAV/output/verify_20260607_053351_p018_how_many_times/coq/generated/p018_how_many_times_goal.vo
+
+removed generated non-v entry: /home/yangfp/CAV/C/CAV/output/verify_20260607_053351_p018_how_many_times/coq/generated/.p018_how_many_times_proof_manual.aux -> /home/yangfp/CAV/C/CAV/output/verify_20260607_053351_p018_how_many_times/coq/generated/.p018_how_many_times_proof_manual.aux
+
+removed generated non-v entry: /home/yangfp/CAV/C/CAV/output/verify_20260607_053351_p018_how_many_times/coq/generated/p018_how_many_times_goal.glob -> /home/yangfp/CAV/C/CAV/output/verify_20260607_053351_p018_how_many_times/coq/generated/p018_how_many_times_goal.glob
+
+removed generated non-v entry: /home/yangfp/CAV/C/CAV/output/verify_20260607_053351_p018_how_many_times/coq/generated/.p018_how_many_times_proof_auto.aux -> /home/yangfp/CAV/C/CAV/output/verify_20260607_053351_p018_how_many_times/coq/generated/.p018_how_many_times_proof_auto.aux
+
+removed generated non-v entry: /home/yangfp/CAV/C/CAV/output/verify_20260607_053351_p018_how_many_times/coq/generated/p018_how_many_times_proof_auto.vo -> /home/yangfp/CAV/C/CAV/output/verify_20260607_053351_p018_how_many_times/coq/generated/p018_how_many_times_proof_auto.vo
+
+removed generated non-v entry: /home/yangfp/CAV/C/CAV/output/verify_20260607_053351_p018_how_many_times/coq/generated/p018_how_many_times_goal.vos -> /home/yangfp/CAV/C/CAV/output/verify_20260607_053351_p018_how_many_times/coq/generated/p018_how_many_times_goal.vos
+
+removed generated non-v entry: /home/yangfp/CAV/C/CAV/output/verify_20260607_053351_p018_how_many_times/coq/generated/p018_how_many_times_goal.vok -> /home/yangfp/CAV/C/CAV/output/verify_20260607_053351_p018_how_many_times/coq/generated/p018_how_many_times_goal.vok
+
+removed generated non-v entry: /home/yangfp/CAV/C/CAV/output/verify_20260607_053351_p018_how_many_times/coq/generated/.nia.cache -> /home/yangfp/CAV/C/CAV/output/verify_20260607_053351_p018_how_many_times/coq/generated/.nia.cache
+
+removed generated non-v entry: /home/yangfp/CAV/C/CAV/output/verify_20260607_053351_p018_how_many_times/coq/generated/.lia.cache -> /home/yangfp/CAV/C/CAV/output/verify_20260607_053351_p018_how_many_times/coq/generated/.lia.cache
+
+removed generated non-v entry: /home/yangfp/CAV/C/CAV/output/verify_20260607_053351_p018_how_many_times/coq/generated/.p018_how_many_times_goal.aux -> /home/yangfp/CAV/C/CAV/output/verify_20260607_053351_p018_how_many_times/coq/generated/.p018_how_many_times_goal.aux
+
+removed generated non-v entry: /home/yangfp/CAV/C/CAV/output/verify_20260607_053351_p018_how_many_times/coq/generated/p018_how_many_times_proof_manual.glob -> /home/yangfp/CAV/C/CAV/output/verify_20260607_053351_p018_how_many_times/coq/generated/p018_how_many_times_proof_manual.glob
+
+removed generated non-v entry: /home/yangfp/CAV/C/CAV/output/verify_20260607_053351_p018_how_many_times/coq/generated/p018_how_many_times_proof_auto.glob -> /home/yangfp/CAV/C/CAV/output/verify_20260607_053351_p018_how_many_times/coq/generated/p018_how_many_times_proof_auto.glob
+
+removed generated non-v entry: /home/yangfp/CAV/C/CAV/output/verify_20260607_053351_p018_how_many_times/coq/generated/p018_how_many_times_proof_auto.vok -> /home/yangfp/CAV/C/CAV/output/verify_20260607_053351_p018_how_many_times/coq/generated/p018_how_many_times_proof_auto.vok
+
+$ coqc /home/yangfp/CAV/C/CAV/output/verify_20260607_053351_p018_how_many_times/original/p018_how_many_times.v
+rc=1
+File "/home/yangfp/CAV/C/CAV/output/verify_20260607_053351_p018_how_many_times/original/p018_how_many_times.v", line 50, characters 15-28:
+Error: Cannot find a physical path bound to logical path string_bridge.
+
+

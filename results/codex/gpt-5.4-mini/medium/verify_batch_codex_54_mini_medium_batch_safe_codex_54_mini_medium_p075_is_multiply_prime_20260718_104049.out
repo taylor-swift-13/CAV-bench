@@ -1,0 +1,4 @@
+[codex-54-mini-medium] START p075_is_multiply_prime ts=20260718_10404912744
+[codex-54-mini-medium] RUN_DONE p075_is_multiply_prime rc=1 workspace=output/verify_20260718_10404912744_p075_is_multiply_prime
+[codex-54-mini-medium] COPIED p075_is_multiply_prime -> /home/yangfp/CAV/2.0.4/CAV-bench/results/codex/gpt-5.4-mini/medium/verify_20260718_10404912744_p075_is_multiply_prime
+[codex-54-mini-medium] DONE p075_is_multiply_prime rc=1 workspace=output/verify_20260718_10404912744_p075_is_multiply_prime

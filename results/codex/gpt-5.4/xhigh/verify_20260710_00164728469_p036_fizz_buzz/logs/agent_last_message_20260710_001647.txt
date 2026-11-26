@@ -1,0 +1,5 @@
+Updated [p036_fizz_buzz_proof_manual.v](/home/yangfp/CAV/DLC/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260710_00164728469_p036_fizz_buzz/p036_fizz_buzz_proof_manual.v:1) to discharge the manual obligations for `p036_fizz_buzz`. The required dependency-ordered QCP compile sequence passed through `p036_fizz_buzz_goal_check.v`, and the manual proof file is clean for `Admitted`, extra `Axiom`, and forbidden lemmas.
+
+Wrote [issues.md](/home/yangfp/CAV/DLC/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260710_00164728469_p036_fizz_buzz/logs/issues.md:1) and [metrics.md](/home/yangfp/CAV/DLC/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260710_00164728469_p036_fizz_buzz/logs/metrics.md:1). I removed the case-local `.aux` files and the proof backup under the active Coq directory; the remaining `logs/.tmp` is runner-owned and was left untouched.
+
+Final Result: Success

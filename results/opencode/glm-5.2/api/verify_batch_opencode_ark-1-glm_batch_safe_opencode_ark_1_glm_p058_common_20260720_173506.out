@@ -1,0 +1,4 @@
+[opencode-ark-1-glm] START p058_common ts=20260720_17350632741
+[opencode-ark-1-glm] RUN_DONE p058_common rc=1 workspace=output/verify_20260720_17350632741_p058_common
+[opencode-ark-1-glm] COPIED p058_common -> /home/yangfp/CAV/main/CAV-bench/results/opencode/glm-5.2/api/verify_20260720_17350632741_p058_common
+[opencode-ark-1-glm] DONE p058_common rc=1 workspace=output/verify_20260720_17350632741_p058_common

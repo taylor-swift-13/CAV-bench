@@ -1,0 +1,12 @@
+{
+  "status": "success",
+  "name": "p138_is_equal_to_sum_even",
+  "workspaces": [
+    "/home/yangfp/CAV/C/CAV/pipeline_results/codex/gpt-5.4/medium/contract_20260609_153918c_p138_is_equal_to_sum_even",
+    "/home/yangfp/CAV/C/CAV/pipeline_results/codex/gpt-5.4/medium/eval_20260609_153918e_p138_is_equal_to_sum_even",
+    "/home/yangfp/CAV/C/CAV/pipeline_results/codex/gpt-5.4/medium/verify_20260609_153918v_p138_is_equal_to_sum_even"
+  ],
+  "generated_input": "/home/yangfp/CAV/C/CAV/mid/humaneval/p138_is_equal_to_sum_even.c",
+  "generated_input_dir": "/home/yangfp/CAV/C/CAV/mid/humaneval",
+  "generated_input_cleanup": "deleted /home/yangfp/CAV/C/CAV/mid/humaneval/p138_is_equal_to_sum_even.c"
+}

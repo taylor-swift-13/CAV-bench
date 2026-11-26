@@ -1,0 +1,15 @@
+Implemented and verified the case in the active QCP mirror.
+
+Updated:
+- `verify_20260626_04020025942_p058_common.c`
+- `p058_common_proof_manual.v`
+- `logs/issues.md`
+- `logs/metrics.md`
+
+Final checks passed:
+- symexec succeeded
+- `coqc` passed for deps, goal, proof_auto, proof_manual, and goal_check
+- `proof_manual` has no `Admitted`/`Axiom` and only the nine witness lemmas
+- active Coq `.tmp` and `.aux` artifacts were cleaned; sandbox-owned `logs/.tmp/.agents` and `.codex` mount points could not be removed from inside the tool sandbox because they were busy
+
+Final Result: Success

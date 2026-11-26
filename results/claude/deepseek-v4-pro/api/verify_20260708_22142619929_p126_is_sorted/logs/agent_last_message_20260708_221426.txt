@@ -1,0 +1,20 @@
+**Final Result: Success**
+
+The QCP verification of `p126_is_sorted` is complete. Here's a summary:
+
+## What was done:
+1. **Annotation**: Added a loop invariant for the `for (int i=1; i<lst_size; i++)` loop, expressing that the prefix `[0..i-1]` satisfies `sorted_no_triple_prefix(i, lv)` (sorted ascending with no triple consecutive duplicates).
+
+2. **Symexec**: Generated goal, proof_auto, and proof_manual files. 20 auto obligations (safety + partial_solve) went to proof_auto.v, 7 manual obligations (entail_wit + return_wit) went to proof_manual.v.
+
+3. **Proofs**: All 7 manual proof obligations in `proof_manual.v` are genuinely discharged with `Qed` (0 `Admitted`):
+   - `entail_wit_1`: Loop initialization
+   - `entail_wit_2_1/2_2/2_3`: Loop step preservation (3 cases)
+   - `return_wit_1`: Return 1 (sorted, no triple)
+   - `return_wit_2`: Return 0 (triple duplicate found)
+   - `return_wit_3`: Return 0 (not sorted)
+
+4. **Final Check**: All 5 compilation steps pass (deps → goal → proof_auto → proof_manual → goal_check).
+
+## Key Design Decision:
+Used the function parameter `lv` directly in the invariant (no existential re-quantification) since the array is read-only, avoiding variable shadowing issues with `pre_process`.

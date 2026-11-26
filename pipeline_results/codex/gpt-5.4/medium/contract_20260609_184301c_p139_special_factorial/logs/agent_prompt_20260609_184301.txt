@@ -1,0 +1,8 @@
+Follow this skill as the complete workflow: /home/yangfp/CAV/C/CAV/skills/contract/SKILL.md
+
+Inputs:
+- Raw markdown: `/home/yangfp/CAV/C/CAV/raw/humaneval/p139_special_factorial.md`
+- Target function: `p139_special_factorial`
+- Workspace: `/home/yangfp/CAV/C/CAV/pipeline_results/codex/gpt-5.4/medium/contract_20260609_184301c_p139_special_factorial`
+- Output C: `/home/yangfp/CAV/C/CAV/mid/humaneval/p139_special_factorial.c`
+- Optional output V: `/home/yangfp/CAV/C/CAV/mid/humaneval/p139_special_factorial.v`

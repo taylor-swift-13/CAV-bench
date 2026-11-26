@@ -1,0 +1,18 @@
+Still not complete.
+
+Current state:
+- `p133_sum_squares_proof_manual.v` is being normalized toward theorem-only proofs, but the manual proof file still does not compile.
+- The remaining failures are in the local prefix-step proofs for the manual entailment witnesses, plus one unresolved rewrite/branching mismatch in the `wit_2_1` / `wit_2_2` blocks.
+- The current proof file also still has the deprecated `firstn_length` warnings, which I have not yet cleaned up.
+
+What I changed:
+- Fixed the C loop invariant so `symexec` succeeds.
+- Reworked `p133_sum_squares_proof_manual.v` to remove top-level helper lemmas and move more proof work into theorem-local assertions.
+- Verified the post-`entailer!` shapes for `safety_wit_3`, `safety_wit_4`, and `safety_wit_8` with temporary scratch files.
+
+What is still failing:
+- `proof_of_sum_squares_entail_wit_2_1`
+- `proof_of_sum_squares_entail_wit_2_2`
+- likely one or more of the `safety_wit_8` / `safety_wit_10` branches until the local prefix-step proof is aligned with the expanded `q + 1` / `q` goals.
+
+If you want, I can keep going and finish the proof normalization and full QCP compile sequence in the next turn.

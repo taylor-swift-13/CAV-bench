@@ -1,0 +1,13 @@
+当前没有达到 `Final Result: Success`。
+
+状态：
+- 已修正 C annotation，并让 symexec 重新生成目标文件。
+- `deps/string_bridge.v`、`deps/p124_valid_date.v`、`p124_valid_date_goal.v`、`p124_valid_date_proof_auto.v` 已能编译。
+- `p124_valid_date_proof_manual.v` 里 `safety_wit_18/19/20/21/27/28/29/30` 和 `entail_wit_1/2_1/2_2/2_3` 已补上并推进到可继续状态。
+- `goal_check.v` 现在首先报缺的是 `proof_of_p124_valid_date_return_wit_1`，说明剩余瓶颈已经集中在 `return_wit_*` 系列。
+
+我这轮实际修改了：
+- [verify_20260618_2000569362_p124_valid_date.c](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260618_2000569362_p124_valid_date/verify_20260618_2000569362_p124_valid_date.c)
+- [p124_valid_date_proof_manual.v](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260618_2000569362_p124_valid_date/p124_valid_date_proof_manual.v)
+
+当前阻塞不是 contract/program mismatch，而是 manual return proofs 尚未补齐，所以我不能写 `Final Result: Success`。

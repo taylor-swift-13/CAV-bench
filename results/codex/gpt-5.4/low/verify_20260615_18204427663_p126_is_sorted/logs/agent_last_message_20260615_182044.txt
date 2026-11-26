@@ -1,0 +1,5 @@
+Added the loop invariant in [verify_20260615_18204427663_p126_is_sorted.c](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260615_18204427663_p126_is_sorted/verify_20260615_18204427663_p126_is_sorted.c) and filled the missing manual witnesses in [p126_is_sorted_proof_manual.v](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260615_18204427663_p126_is_sorted/p126_is_sorted_proof_manual.v). The full required audit now passes with exit code `0`.
+
+I also wrote [issues.md](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260615_18204427663_p126_is_sorted/logs/issues.md) and [metrics.md](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260615_18204427663_p126_is_sorted/logs/metrics.md), both ending with `Final Result: Success`.
+
+One cleanup caveat remains: generated `.aux` files were removed, but `SeparationLogic/examples/CAV/verify_20260615_18204427663_p126_is_sorted/logs/.tmp` still contains tool-owned busy mount artifacts (`codex-bwrap` / `.codex`) that could not be deleted from this session.

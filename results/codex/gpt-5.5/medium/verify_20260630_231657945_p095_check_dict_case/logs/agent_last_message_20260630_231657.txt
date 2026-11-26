@@ -1,0 +1,17 @@
+Implemented and verified the case in the active QCP mirror.
+
+Changed:
+- Added predicate-first C annotations/invariants for `check_dict_case`.
+- Regenerated QCP `goal`, `proof_auto`, `proof_manual`, and `goal_check`.
+- Completed all manual Rocq proof obligations.
+- Wrote required logs:
+  - `logs/issues.md`
+  - `logs/metrics.md`
+
+Verified:
+- `symexec` succeeded.
+- `coqc` passed in dependency order through `p095_check_dict_case_goal_check.v`.
+- `p095_check_dict_case_proof_manual.v` has no `Admitted` or `Axiom`.
+- Forbidden lemma scan passed.
+
+Final Result: Success

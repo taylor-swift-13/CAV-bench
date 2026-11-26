@@ -1,0 +1,20 @@
+未完成。当前已读取你指定的 repo/QCP skill 与 docs，并在 active mirror 上推进到 symexec。
+
+现状是第一轮 annotation 已把字符串字面量资源问题推进过去，`strcmp` 前置条件不再是首个阻塞点；当前卡在第一段扫描循环退出后的 return-check，`symexec` 仍失败，报错核心是：
+
+```text
+ReturnCheckWitTrySolve: This is a non-void function, do not have return command in spec NULL
+```
+
+我已修改 [verify_20260705_21262929644_p148_bf.c](/home/yangfp/CAV/DLC/CAV-bench/QualifiedCProgramming/QCP_examples/CAV/verify_20260705_21262929644_p148_bf/verify_20260705_21262929644_p148_bf.c) 中的 annotation，加入了：
+- 字面量字符串资源显式化
+- 第一段扫描循环的 `planet_scan_state_148` invariant
+- 扫描后汇总断言
+- invalid 分支和第二段循环的初步断言/invariant 骨架
+
+但当前 annotation 还不够精确，尤其是：
+- 第一段循环退出后的 struct-field/state 组织
+- invalid 早退分支的 return witness
+- 第二段输出循环的 `output_state_148` 与 `PtrArray::seg/undef_seg` 对齐
+
+目前没有生成可用的最终 `p148_bf_goal.v` / `p148_bf_proof_manual.v`，所以还不能进入 proof 和 final-check，也不应写 `Final Result: Success` 或 `Fail`。

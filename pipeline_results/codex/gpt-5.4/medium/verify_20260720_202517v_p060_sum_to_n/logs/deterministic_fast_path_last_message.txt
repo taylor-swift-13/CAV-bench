@@ -1,0 +1,1 @@
+Deterministic loop-free fast path completed successfully.

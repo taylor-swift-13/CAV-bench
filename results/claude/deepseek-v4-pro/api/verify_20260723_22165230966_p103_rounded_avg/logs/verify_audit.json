@@ -1,0 +1,46 @@
+{
+  "ok": false,
+  "workspace": "/home/yangfp/CAV/main/CAV-bench/output/verify_20260723_22165230966_p103_rounded_avg",
+  "case": "p103_rounded_avg",
+  "inputs": {
+    "input_c": "/home/yangfp/CAV/main/CAV-bench/input/humaneval/p103_rounded_avg.c",
+    "input_v": "/home/yangfp/CAV/main/CAV-bench/input/humaneval/p103_rounded_avg.v",
+    "annotated_c": "/home/yangfp/CAV/main/CAV-bench/annotated/verify_20260723_22165230966_p103_rounded_avg.c"
+  },
+  "summary": {
+    "findings": 2,
+    "errors": 2,
+    "warnings": 0,
+    "groups": {
+      "import_review": 1,
+      "source_integrity": 1
+    },
+    "categories": {
+      "executable_c_changed": 1,
+      "forbidden_import": 1
+    },
+    "ok": false
+  },
+  "findings": [
+    {
+      "case": "p103_rounded_avg",
+      "group": "source_integrity",
+      "category": "executable_c_changed",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/main/CAV-bench/annotated/verify_20260723_22165230966_p103_rounded_avg.c",
+      "line": 0,
+      "snippet": "",
+      "message": "Verified C changes executable code after removing comments/QCP annotations."
+    },
+    {
+      "case": "p103_rounded_avg",
+      "group": "import_review",
+      "category": "forbidden_import",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/main/CAV-bench/output/verify_20260723_22165230966_p103_rounded_avg/coq/generated/p103_rounded_avg_proof_manual.v",
+      "line": 21,
+      "snippet": "Require Import base_conversion_lib.",
+      "message": "Import `base_conversion_lib` is outside the known QCP/Coq library set; confirm it is not used to smuggle in an assumption."
+    }
+  ]
+}

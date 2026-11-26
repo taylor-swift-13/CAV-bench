@@ -1,0 +1,9 @@
+Blocked before annotation/proof.
+
+The exact required symexec command fails on the original staged source at `#include <stdbool.h>` because QCP expects quoted includes. Preserving the original executable token stream prevents replacing/removing those system includes or adding a real `floorf` prototype.
+
+I left the active C and Coq target files unchanged and wrote:
+- `logs/issues.md`
+- `logs/metrics.md`
+
+Final Result: Fail

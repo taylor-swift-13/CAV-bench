@@ -33,6 +33,9 @@ Local Open Scope list_scope.
 
 (* Proof helpers moved from p018_how_many_times.v so public contract files expose definitions only. *)
 
+Require Import gt_qcp210_compat.
+Ltac pre_process ::= gt_pre_process.
+
 Lemma count_matches_upto_zero : forall input substring,
   count_matches_upto 0 input substring = 0.
 Proof. reflexivity. Qed.
@@ -406,19 +409,9 @@ Proof.
   unfold p018_how_many_times_entail_wit_2.
   intros.
   c18_prep.
-  eapply derivable1_trans; [idtac | apply derivable1_orp_intros1].
+  try (eapply derivable1_trans; [idtac | apply derivable1_orp_intros1]).
   entailer!.
   apply match_progress_init.
-Qed.
-
-Lemma proof_of_p018_how_many_times_entail_wit_3_1 : p018_how_many_times_entail_wit_3_1.
-Proof.
-  unfold p018_how_many_times_entail_wit_3_1.
-  intros.
-  c18_prep.
-  eapply derivable1_trans; [idtac | apply derivable1_orp_intros2].
-  entailer!.
-  apply match_progress_step_new_mismatch; lia.
 Qed.
 
 Lemma proof_of_p018_how_many_times_entail_wit_3_2 : p018_how_many_times_entail_wit_3_2.
@@ -426,7 +419,17 @@ Proof.
   unfold p018_how_many_times_entail_wit_3_2.
   intros.
   c18_prep.
-  eapply derivable1_trans; [idtac | apply derivable1_orp_intros2].
+  try (eapply derivable1_trans; [idtac | apply derivable1_orp_intros2]).
+  entailer!.
+  apply match_progress_step_new_mismatch; lia.
+Qed.
+
+Lemma proof_of_p018_how_many_times_entail_wit_3_1 : p018_how_many_times_entail_wit_3_1.
+Proof.
+  unfold p018_how_many_times_entail_wit_3_1.
+  intros.
+  c18_prep.
+  try (eapply derivable1_trans; [idtac | apply derivable1_orp_intros2]).
   entailer!.
   apply match_progress_step_keep_mismatch; assumption.
 Qed.
@@ -436,7 +439,7 @@ Proof.
   unfold p018_how_many_times_entail_wit_3_3.
   intros.
   c18_prep.
-  eapply derivable1_trans; [idtac | apply derivable1_orp_intros2].
+  try (eapply derivable1_trans; [idtac | apply derivable1_orp_intros2]).
   entailer!.
   apply match_progress_step_keep_mismatch; assumption.
 Qed.
@@ -446,7 +449,7 @@ Proof.
   unfold p018_how_many_times_entail_wit_3_4.
   intros.
   c18_prep.
-  eapply derivable1_trans; [idtac | apply derivable1_orp_intros1].
+  try (eapply derivable1_trans; [idtac | apply derivable1_orp_intros1]).
   entailer!.
   apply match_progress_step_same; try assumption; lia.
 Qed.
@@ -526,4 +529,16 @@ Proof.
   entailer!.
   apply problem_18_spec_zero_empty_input.
   lia.
+Qed.
+
+Lemma proof_of_p018_how_many_times_partial_solve_wit_1_pure : p018_how_many_times_partial_solve_wit_1_pure.
+Proof.
+  pre_process.
+  all: try solve [(entailer!; intros; lia) | entailer! | lia | nia | tauto].
+Qed.
+
+Lemma proof_of_p018_how_many_times_partial_solve_wit_2_pure : p018_how_many_times_partial_solve_wit_2_pure.
+Proof.
+  pre_process.
+  all: try solve [(entailer!; intros; lia) | entailer! | lia | nia | tauto].
 Qed.

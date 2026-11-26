@@ -1,0 +1,44 @@
+{
+  "ok": true,
+  "workspace": "/home/yangfp/CAV/C/CAV/output/proof_20260624_1106415904_p061_correct_bracketing",
+  "case": "proof_20260624_1106415904_p061_correct_bracketing",
+  "inputs": {
+    "input_c": "/home/yangfp/CAV/C/CAV/annotated_input/humaneval/p061_correct_bracketing.c",
+    "input_v": "/home/yangfp/CAV/C/CAV/annotated_input/humaneval/p061_correct_bracketing.v",
+    "annotated_c": "/home/yangfp/CAV/C/CAV/annotated/proof_20260624_1106415904_p061_correct_bracketing.c"
+  },
+  "summary": {
+    "findings": 2,
+    "errors": 0,
+    "warnings": 2,
+    "groups": {
+      "import_review": 2
+    },
+    "categories": {
+      "forbidden_import": 2
+    },
+    "ok": true
+  },
+  "findings": [
+    {
+      "case": "proof_20260624_1106415904_p061_correct_bracketing",
+      "group": "import_review",
+      "category": "forbidden_import",
+      "severity": "warning",
+      "file": "/home/yangfp/CAV/C/CAV/output/proof_20260624_1106415904_p061_correct_bracketing/coq/generated/p061_correct_bracketing_proof_manual.v",
+      "line": 20,
+      "snippet": "Require Import string_bridge.",
+      "message": "Import `string_bridge` is outside the known QCP/Coq library set; confirm it is not used to smuggle in an assumption."
+    },
+    {
+      "case": "proof_20260624_1106415904_p061_correct_bracketing",
+      "group": "import_review",
+      "category": "forbidden_import",
+      "severity": "warning",
+      "file": "/home/yangfp/CAV/C/CAV/output/proof_20260624_1106415904_p061_correct_bracketing/coq/generated/p061_correct_bracketing_proof_manual.v",
+      "line": 21,
+      "snippet": "Require Import p061_correct_bracketing.",
+      "message": "Import `p061_correct_bracketing` is outside the known QCP/Coq library set; confirm it is not used to smuggle in an assumption."
+    }
+  ]
+}

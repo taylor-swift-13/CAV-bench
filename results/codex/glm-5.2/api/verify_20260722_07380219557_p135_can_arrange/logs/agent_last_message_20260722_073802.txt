@@ -1,0 +1,18 @@
+Verification complete. Here's the summary:
+
+**Annotation** — Added a loop invariant to `p135_can_arrange.c` using the existing `can_arrange_prefix` predicate from the spec. The invariant tracks that `max_v` is the largest hit index in `[0, i)` (or -1 if none), along with range/memory/`@pre` bridge facts. No contract changes, no algorithm mirror.
+
+**Symexec** — Succeeded on first run, generating 4 manual VCs:
+- `entail_wit_1` (loop init), `entail_wit_2_1` (step, hit), `entail_wit_2_2` (step, no-hit), `return_wit_1` (exit)
+
+**Proofs** — All 4 VCs discharged with real proof work in `p135_can_arrange_proof_manual.v`:
+- Init: `can_arrange_prefix 0 input_l (-1)` is vacuously true
+- Step (hit): `can_arrange_prefix (i+1) input_l i` — the forall is trivial since `j < i+1 ⟹ j ≤ i`
+- Step (no-hit): `can_arrange_prefix (i+1) input_l max_v` — case-split on `j < i` vs `j = i`; the latter contradicts `Znth i input_l 0 > i`
+- Exit: `problem_135_spec input_l max_v` — case-split on `max_v = -1` vs `max_v ≠ -1`
+
+**Compilation** — Full dependency-ordered sequence passes from clean state: deps → goal → proof_auto → proof_manual → goal_check. No `Admitted`, no `Axiom`, no helper lemmas in proof_manual.v.
+
+**Cleanup** — Removed `.aux` files and `.tmp` directory. Logs written: `logs/issues.md` and `logs/metrics.md`.
+
+Final Result: Success

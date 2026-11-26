@@ -1,0 +1,7 @@
+Updated the case so the generated Coq files compile and all manual obligations are discharged.
+
+I changed the C-side Coq import in [verify_20260706_03425719716_p031_is_prime.c](/home/yangfp/CAV/DLC/CAV-bench/QualifiedCProgramming/QCP_examples/CAV/verify_20260706_03425719716_p031_is_prime/verify_20260706_03425719716_p031_is_prime.c) to use a case-local module, added [coins_31.v](/home/yangfp/CAV/DLC/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260706_03425719716_p031_is_prime/coins_31.v) with `problem_31_spec_z`, and replaced every `Abort`/`Admitted` in [p031_is_prime_proof_manual.v](/home/yangfp/CAV/DLC/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260706_03425719716_p031_is_prime/p031_is_prime_proof_manual.v) with real proofs.
+
+Verification passed with the runner’s sequence: `symexec`, `deps/p031_is_prime.v`, `p031_is_prime_goal.v`, `p031_is_prime_proof_auto.v`, `p031_is_prime_proof_manual.v`, and `p031_is_prime_goal_check.v`. I also wrote [issues.md](/home/yangfp/CAV/DLC/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260706_03425719716_p031_is_prime/logs/issues.md) and [metrics.md](/home/yangfp/CAV/DLC/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260706_03425719716_p031_is_prime/logs/metrics.md), both ending with `Final Result: Success`.
+
+One residual caveat remains: `logs/.tmp` contains tool-managed busy sandbox mount artifacts that this session could not fully remove. Everything else relevant to the case is in the ready state for runner acceptance.

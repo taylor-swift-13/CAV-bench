@@ -1,0 +1,13 @@
+在当前 turn 里没有把这个 case 跑到 `run_audit.sh = 0`。
+
+已完成的部分是：
+- 读完了你指定的 repo-level/QCP skill 和相关 docs。
+- 只在当前 case QCP mirror 内改了 [verify_20260618_015023366_p089_encrypt.c](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260618_015023366_p089_encrypt/verify_20260618_015023366_p089_encrypt.c)，补上了 `for` 循环 invariant。
+- `symexec` 现在能通过，不再报 “Lack of assertions in some paths for the loop!”。
+- 开始填写 [p089_encrypt_proof_manual.v](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260618_015023366_p089_encrypt/p089_encrypt_proof_manual.v)。
+
+当前阻塞点有两个，且都还没完全解掉：
+- 这个 workspace 里存在跨 case 的 Coq load-path/`.vo` 干扰，我做了 case-local `coqc` wrapper 来隔离编译，但还没把整条 final-check 链收敛。
+- 真正的 proof blocker 现在落在 `proof_manual.v` 的前几个 safety witness。最新隔离编译日志里的 first failing point 是 `p089_encrypt_proof_manual.v:28`，报 `No matching clauses for match.`，说明我为 `ascii_range` 写的通用抓取方式还不匹配当前 `pre_process` 后的证明态。
+
+所以目前状态是：annotation 已修通，manual proof 未完成，audit 仍未成功。

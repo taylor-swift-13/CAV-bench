@@ -1,0 +1,7 @@
+From SimpleC.EE.CAV.verify_20260620_10543930423_p018_how_many_times Require Import verify_20260620_10543930423_p018_how_many_times_goal verify_20260620_10543930423_p018_how_many_times_proof_auto verify_20260620_10543930423_p018_how_many_times_proof_manual.
+
+Module VC_Correctness : VC_Correct.
+  Include char_array_strategy_proof.
+  Include verify_20260620_10543930423_p018_how_many_times_proof_auto.
+  Include verify_20260620_10543930423_p018_how_many_times_proof_manual.
+End VC_Correctness.

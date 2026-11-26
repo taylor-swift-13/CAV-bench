@@ -1,0 +1,9 @@
+2026-06-17T17:19:57.977966Z ERROR codex_core::tools::router: error=apply_patch verification failed: Failed to find expected lines in /home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260618_00532110720_p078_hex_key/p078_hex_key_proof_manual.v:
+  rewrite Zlength_app in Hlen.
+  replace (Zlength (cons 0 nil)) with 1 in Hlen by reflexivity.
+  assert (HlenZ : Zlength l = len) by lia.
+  assert (Hi : i = len) by lia.
+  subst i.
+  split_pure_spatial.
+2026-06-17T17:21:26.916334Z ERROR codex_core::tools::router: error=apply_patch verification failed: Failed to find expected lines in /home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260618_00532110720_p078_hex_key/p078_hex_key_proof_manual.v:
+  assert (Hnz : forall k : Z, (0 <= k /\ k < len) -> Znth k l 0 <> 0).

@@ -1,0 +1,15 @@
+Implemented the verification for `p061_correct_bracketing`.
+
+Changed:
+- [annotated C](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260626_04541022347_p061_correct_bracketing/verify_20260626_04541022347_p061_correct_bracketing.c): added predicate-first loop invariants for balance level and nonnegative prefixes.
+- [manual proof](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260626_04541022347_p061_correct_bracketing/p061_correct_bracketing_proof_manual.v): proved all 9 manual witness lemmas.
+- [issues](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260626_04541022347_p061_correct_bracketing/logs/issues.md) and [metrics](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260626_04541022347_p061_correct_bracketing/logs/metrics.md) written.
+
+Verification:
+- `symexec` passed.
+- Ordered `coqc` through `goal_check.v` passed with active deps isolated via `-exclude-dir deps`.
+- Manual/deps scan found no `Admitted.` or extra `Axiom`.
+
+Caveat recorded in logs: the runner-provided exact deps compile command hits unrelated stale bare `string_bridge.vo` artifacts in other CAV workspaces; deletion was blocked by policy. Active case files compile cleanly when the broad `examples` mapping excludes unrelated `deps`.
+
+Final Result: Success

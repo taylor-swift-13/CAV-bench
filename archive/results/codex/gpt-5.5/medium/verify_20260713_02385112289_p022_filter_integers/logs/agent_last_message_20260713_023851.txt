@@ -1,0 +1,6 @@
+Final Result: Success
+
+Symexec passed, the dependency-ordered Coq sequence passed through `p022_filter_integers_goal_check.v`, and `p022_filter_integers_proof_manual.v` is empty with no manual obligations. I also wrote the required QCP logs:
+
+- `SeparationLogic/examples/CAV/verify_20260713_02385112289_p022_filter_integers/logs/issues.md`
+- `SeparationLogic/examples/CAV/verify_20260713_02385112289_p022_filter_integers/logs/metrics.md`

@@ -1,0 +1,4 @@
+[codex-54-xhigh] START p120_maximum ts=20260709_2317271198
+[codex-54-xhigh] RUN_DONE p120_maximum rc=1 workspace=output/verify_20260709_2317271198_p120_maximum
+[codex-54-xhigh] COPIED p120_maximum -> /home/yangfp/CAV/C/CAV-bench/results/codex/gpt-5.4/xhigh/verify_20260709_2317271198_p120_maximum
+[codex-54-xhigh] DONE p120_maximum rc=1 workspace=output/verify_20260709_2317271198_p120_maximum

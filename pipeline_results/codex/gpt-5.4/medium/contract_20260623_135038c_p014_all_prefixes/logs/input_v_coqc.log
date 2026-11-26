@@ -1,0 +1,7 @@
+$ coqc /home/yangfp/CAV/C/CAV/mid/humaneval/p014_all_prefixes.v
+rc=0
+
+# stdout
+
+# stderr
+

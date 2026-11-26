@@ -1,0 +1,27 @@
+The case is complete and the current mirror compiles end to end.
+
+What changed:
+- Added the missing strategy file for the case mirror: [`QCP_examples/CAV/verify_20260626_17561216262_p007_filter_by_substring/string.strategies`](/home/yangfp/CAV/DLC/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260626_17561216262_p007_filter_by_substring/string.strategies)
+- Updated the formal annotation to expose the `strstr` precondition bridge and loop invariant in [`verify_20260626_17561216262_p007_filter_by_substring.c`](/home/yangfp/CAV/DLC/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260626_17561216262_p007_filter_by_substring/verify_20260626_17561216262_p007_filter_by_substring.c)
+- Added the missing root bare spec file required by `Load "../spec/7"`: [`spec/7.v`](/home/yangfp/CAV/DLC/CAV/QualifiedCProgramming/spec/7.v)
+- Filled the manual witness proof in [`p007_filter_by_substring_proof_manual.v`](/home/yangfp/CAV/DLC/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260626_17561216262_p007_filter_by_substring/p007_filter_by_substring_proof_manual.v)
+- Wrote the case logs in [`logs/issues.md`](/home/yangfp/CAV/DLC/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260626_17561216262_p007_filter_by_substring/logs/issues.md) and [`logs/metrics.md`](/home/yangfp/CAV/DLC/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260626_17561216262_p007_filter_by_substring/logs/metrics.md)
+
+Verification status:
+- `symexec`: passed
+- `coqc deps`: passed
+- `coqc goal`: passed
+- `coqc proof_auto`: passed
+- `coqc proof_manual`: passed
+- `coqc goal_check`: passed
+
+Notes:
+- The repo’s `_CoqProject` needed `-R stdlib SimpleC.StdLib` for local Coq verification.
+- I also narrowed the `examples` mapping to the current p007 case and `QCP_demos_LLM` to avoid a module-name collision with the older p007 workspace already in the repo.
+
+Cleanup:
+- Removed the delegated `.tmp` scratch tree
+- Removed transient Coq artifacts from the active case directory
+- Removed the redundant case-local `spec/7.v` mirror after staging the repo-root version
+
+Final Result: Success

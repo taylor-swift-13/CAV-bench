@@ -1,0 +1,19 @@
+Verification of `p085_add` is complete.
+
+**Summary**
+
+- **Function**: `p085_add` — sums even elements at odd indices in an integer array.
+- **Mode**: direct proof.
+
+**Annotation** — Added a loop invariant to `verify_20260722_02145616351_p085_add.c:34-43` with the key property `s == sum_even_at_odd_upto(i, lv)` connecting the running sum to the spec function, plus bounds (`0 <= i`, `i * 2 <= lst_size`) for safety and exit reasoning.
+
+**Manual VCs** — 5 obligations in `p085_add_proof_manual.v`, all proven with real proof work:
+- `safety_wit_14` — overflow check via `add_int_range` instantiation.
+- `entail_wit_1` — initialization, auto-solved by `pre_process`.
+- `entail_wit_2_1` — loop step (even element), proven via `change` + `Z2Nat.inj_succ` + `Z2Nat.id`.
+- `entail_wit_2_2` — loop step (odd element), proven via `destruct (Z.eqb ...)`.
+- `return_wit_1` — loop exit, proven via `Z.div_mod` + `Z.mod_pos_bound` + `lia`.
+
+**Compilation** — Full dependency-ordered chain passes: deps → goal → proof_auto → proof_manual → goal_check. No `Admitted` or extra `Axiom` in `proof_manual.v`. All temporary files cleaned up.
+
+Final Result: Success

@@ -1,0 +1,7 @@
+Created [p037_sort_even.c](/home/yangfp/CAV/C/CAV/mid/humaneval/p037_sort_even.c) as a contract-stage artifact with only function-level `Require/Ensure`. I rewrote the raw `float + qsort + temp buffer` implementation into a verify-friendlier `int + copy + even-index insertion sort` version, and specified the mathematical effect as:
+- odd indices are preserved,
+- the even-index subsequence is nondecreasing,
+- the output even-index subsequence is a permutation of the input even-index subsequence,
+- allocation failure returns `{ data = 0, size = 0 }`.
+
+I also wrote [issues.md](/home/yangfp/CAV/C/CAV/pipeline_results/codex/gpt-5.4/medium/contract_20260623_203409c_p037_sort_even/logs/issues.md) and [metrics.md](/home/yangfp/CAV/C/CAV/pipeline_results/codex/gpt-5.4/medium/contract_20260623_203409c_p037_sort_even/logs/metrics.md). Local `gcc -fsyntax-only` passes, and the file has no `Inv` / `Assert` / `which implies` / `where`. I could not run `check_spec_wellformed` or any QCP runner because those commands were not available in PATH, so QCP annotation-parser acceptance is still unverified. The logs also record the semantic narrowing from the raw `float *` reference to `int *`.

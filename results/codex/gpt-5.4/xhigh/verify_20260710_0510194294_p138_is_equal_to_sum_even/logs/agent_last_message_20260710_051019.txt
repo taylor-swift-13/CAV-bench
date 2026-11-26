@@ -1,0 +1,5 @@
+Proved the 3 manual return witnesses in [p138_is_equal_to_sum_even_proof_manual.v](/home/yangfp/CAV/C/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260710_0510194294_p138_is_equal_to_sum_even/p138_is_equal_to_sum_even_proof_manual.v:23) by unfolding `problem_138_spec` and discharging each branch with pure reasoning; no annotation change and no helper lib change were needed. The official sequence passed on the active mirror: `symexec`, `deps`, `goal`, `proof_auto`, `proof_manual`, and `goal_check`.
+
+Wrote [issues.md](/home/yangfp/CAV/C/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260710_0510194294_p138_is_equal_to_sum_even/logs/issues.md:1) and [metrics.md](/home/yangfp/CAV/C/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260710_0510194294_p138_is_equal_to_sum_even/logs/metrics.md:1). Case-local proving scratch and `.aux` artifacts were cleaned; the remaining `logs/.tmp` tree is runner-managed and was left untouched.
+
+Final Result: Success

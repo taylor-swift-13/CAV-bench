@@ -1,0 +1,11 @@
+Final Result: Success
+
+Implemented the loop invariant in `verify_20260621_01183029960_p106_f.c` and added six real witness proofs in `p106_f_proof_manual.v`.
+
+Verified:
+- Final symexec passed.
+- Ordered `coqc` passed for `deps/p106_f.v`, `p106_f_goal.v`, `p106_f_proof_auto.v`, `p106_f_proof_manual.v`, and `p106_f_goal_check.v`.
+- Manual proof has no `Admitted`, `Axiom`, `Abort`, or `Show`.
+- Wrote `logs/issues.md` and `logs/metrics.md`.
+
+Cleanup removed case scratch and Coq build artifacts. The only remaining temp-like path is environment-owned `logs/.tmp`, which was busy and not removable from inside this sandbox; no case proof scratch or Coq build artifact remains there.

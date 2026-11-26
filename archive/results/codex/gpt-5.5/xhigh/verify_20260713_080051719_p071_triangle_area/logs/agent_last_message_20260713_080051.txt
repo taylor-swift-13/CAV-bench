@@ -1,0 +1,8 @@
+Final Result: Success
+
+The active QCP mirror is ready for runner re-check. I fixed the staged C so QCP can parse it, reran symexec successfully, then ran the exact dependency-ordered Coq sequence through `p071_triangle_area_goal_check.v`; all checks passed.
+
+`p071_triangle_area_proof_manual.v` is empty because QCP generated no manual VC obligations. I also wrote the required logs:
+
+- [issues.md](/home/yangfp/CAV/2.0.4/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260713_080051719_p071_triangle_area/logs/issues.md)
+- [metrics.md](/home/yangfp/CAV/2.0.4/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260713_080051719_p071_triangle_area/logs/metrics.md)

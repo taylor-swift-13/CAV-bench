@@ -1,0 +1,19 @@
+{
+  "ok": true,
+  "workspace": "/home/yangfp/CAV/C/CAV/output/verify_20260622_20304016944_p010_make_palindrome",
+  "case": "p010_make_palindrome",
+  "inputs": {
+    "input_c": "/home/yangfp/CAV/C/CAV/input/humaneval/p010_make_palindrome.c",
+    "input_v": "/home/yangfp/CAV/C/CAV/input/humaneval/p010_make_palindrome.v",
+    "annotated_c": "/home/yangfp/CAV/C/CAV/annotated/verify_20260622_20304016944_p010_make_palindrome.c"
+  },
+  "summary": {
+    "findings": 0,
+    "errors": 0,
+    "warnings": 0,
+    "groups": {},
+    "categories": {},
+    "ok": true
+  },
+  "findings": []
+}

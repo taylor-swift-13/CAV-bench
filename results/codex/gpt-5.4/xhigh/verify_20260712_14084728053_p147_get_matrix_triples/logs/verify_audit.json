@@ -1,0 +1,19 @@
+{
+  "ok": true,
+  "workspace": "/home/yangfp/CAV/DLC/CAV-bench/output/verify_20260712_14084728053_p147_get_matrix_triples",
+  "case": "p147_get_matrix_triples",
+  "inputs": {
+    "input_c": "/home/yangfp/CAV/DLC/CAV-bench/input/humaneval/p147_get_matrix_triples.c",
+    "input_v": "/home/yangfp/CAV/DLC/CAV-bench/input/humaneval/p147_get_matrix_triples.v",
+    "annotated_c": "/home/yangfp/CAV/DLC/CAV-bench/annotated/verify_20260712_14084728053_p147_get_matrix_triples.c"
+  },
+  "summary": {
+    "findings": 0,
+    "errors": 0,
+    "warnings": 0,
+    "groups": {},
+    "categories": {},
+    "ok": true
+  },
+  "findings": []
+}

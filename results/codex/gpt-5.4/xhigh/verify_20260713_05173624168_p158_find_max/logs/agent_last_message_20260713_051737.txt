@@ -1,0 +1,15 @@
+Work is not complete.
+
+[ p158_find_max_proof_manual.v ](/home/yangfp/CAV/DLC/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260713_05173624168_p158_find_max/p158_find_max_proof_manual.v) now has real proofs for `entail_wit_2` through `entail_wit_5` and for `partial_solve_wit_4_pure*` / `partial_solve_wit_7_pure*`. The annotated C file [verify_20260713_05173624168_p158_find_max.c](/home/yangfp/CAV/DLC/CAV-bench/QualifiedCProgramming/QCP_examples/CAV/verify_20260713_05173624168_p158_find_max/verify_20260713_05173624168_p158_find_max.c) already symexecs to the end, and the current `proof_manual.v` and `goal_check.v` both compile.
+
+The blocker is that `proof_manual.v` still contains unresolved `Admitted/Abort` items, so final-check is not satisfied. The remaining unfinished witnesses are:
+- `proof_of_find_max_entail_wit_1`
+- `proof_of_find_max_entail_wit_6` through `proof_of_find_max_entail_wit_14`
+- `proof_of_find_max_return_wit_1`
+- the related remaining `split_goal_*` lemmas in those families
+
+The two main proof gaps are:
+- `entail_wit_1`: finding the SL pattern that turns `IntArray.undef_full` into `EX seen_l, IntArray.full ... seen_l`
+- the later scan / tie-break / return families: they need `count_scan_state_158`, `best_prefix_state_158`, and `char_ptr_array2_missing_two_158` helper reasoning that is not yet in place
+
+I did not write `logs/issues.md` / `metrics.md` or do final cleanup because the case is not yet ready for runner acceptance.

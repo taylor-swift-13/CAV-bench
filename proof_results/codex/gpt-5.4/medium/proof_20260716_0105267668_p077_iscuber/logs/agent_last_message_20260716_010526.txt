@@ -1,0 +1,5 @@
+Updated [p077_iscuber_proof_manual.v](/home/yangfp/CAV/2.0.4/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/proof_20260716_0105267668_p077_iscuber/p077_iscuber_proof_manual.v) to replace all proof placeholders with real proofs and removed the generated `Abort.` split-goal stubs. I also wrote the required logs at [issues.md](/home/yangfp/CAV/2.0.4/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/proof_20260716_0105267668_p077_iscuber/logs/issues.md) and [metrics.md](/home/yangfp/CAV/2.0.4/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/proof_20260716_0105267668_p077_iscuber/logs/metrics.md).
+
+Verification completed as requested: symexec was run exactly once, the ordered `coqc` sequence passed through `p077_iscuber_goal_check.v`, the structural scan for `Admitted.` / `Abort.` / `Axiom` is clean for the edited proof file, and `SeparationLogic/examples/CAV/proof_20260716_0105267668_p077_iscuber/run_audit.sh` finished with `SUCCESS`.
+
+Final Result: Success

@@ -1,0 +1,11 @@
+Updated `../mid/humaneval/p105_by_length.c` to remove the parser blocker from attempt 1: the top-of-file system headers now use quoted includes (`"stddef.h"`, `"stdlib.h"`) instead of angle brackets, and the contract now declares `With (l: list Z) (LitMap: string -> Z)` explicitly. The file still contains only function-level `Require`/`Ensure` plus the companion `Extern Coq` import, with no `Inv`/`Assert`/`which implies`/`where` annotations.
+
+I also refreshed `../output/contract_20260706_224110c_p105_by_length/logs/issues.md` and `../output/contract_20260706_224110c_p105_by_length/logs/metrics.md` to record the retry fix and current gate status.
+
+Local checks passed:
+- `gcc -fsyntax-only -I. ../mid/humaneval/p105_by_length.c`
+- `coqc ../mid/humaneval/p105_by_length.v`
+- definition-only scan on `../mid/humaneval/p105_by_length.v`
+- `cd ../mid/humaneval && coqtop -quiet -Q . ""` with `Require Import p105_by_length.`
+
+The only remaining gap is the official QCP wellformed gate: `check_spec_wellformed` is still not installed in this environment, so I could not run it directly here.

@@ -1,0 +1,31 @@
+# Verify Metrics
+
+- Stage: `verify`
+- Status: `Success`
+- Attempts: `1`
+- Last agent exit code: `0`
+- Start time: `2026-07-20 19:30:37 +0800`
+- End time: `2026-07-20 20:18:31 +0800`
+- Wall-clock time (seconds): `2874.88`
+- Agent: `opencode`
+- Model: `glm-5.2`
+- Reasoning effort: `api`
+- Input C: `/home/yangfp/CAV/main/CAV-bench/input/humaneval/p080_is_happy.c`
+- Input V: `/home/yangfp/CAV/main/CAV-bench/input/humaneval/p080_is_happy.v`
+- Annotated C snapshot: `/home/yangfp/CAV/main/CAV-bench/results/opencode/glm-5.2/api/verify_20260720_19303613645_p080_is_happy/annotated/verify_20260720_19303613645_p080_is_happy.c`
+- Annotated C global cleanup: `deleted /home/yangfp/CAV/main/CAV-bench/annotated/verify_20260720_19303613645_p080_is_happy.c`
+- Prompt file: `/home/yangfp/CAV/main/CAV-bench/results/opencode/glm-5.2/api/verify_20260720_19303613645_p080_is_happy/logs/agent_prompt_20260720_193037.txt`
+- Agent stdout: `/home/yangfp/CAV/main/CAV-bench/results/opencode/glm-5.2/api/verify_20260720_19303613645_p080_is_happy/logs/agent_stdout_20260720_193037.jsonl`
+- Agent stdout timeline: `/home/yangfp/CAV/main/CAV-bench/results/opencode/glm-5.2/api/verify_20260720_19303613645_p080_is_happy/logs/agent_stdout_20260720_193037.jsonl.timeline.tsv`
+- Agent stderr: `/home/yangfp/CAV/main/CAV-bench/results/opencode/glm-5.2/api/verify_20260720_19303613645_p080_is_happy/logs/agent_stderr_20260720_193037.log`
+- Agent last message: `/home/yangfp/CAV/main/CAV-bench/results/opencode/glm-5.2/api/verify_20260720_19303613645_p080_is_happy/logs/agent_last_message_20260720_193037.txt`
+- Agent CLI input_tokens: `18514874`
+- Agent CLI output_tokens: `170900`
+- Agent CLI total_tokens: `18685774`
+- Agent CLI reasoning_output_tokens: `0`
+- Agent CLI uncached_input_tokens: `245946`
+- Agent CLI cached_input_tokens: `18268928`
+- Agent CLI cache_creation_input_tokens: `0`
+- Agent CLI opencode_usage_events: `109`
+- Experience updates: none
+Final Result: Success

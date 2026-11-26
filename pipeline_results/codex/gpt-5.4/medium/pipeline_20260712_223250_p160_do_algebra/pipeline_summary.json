@@ -1,0 +1,11 @@
+{
+  "status": "eval_gate_failed",
+  "name": "p160_do_algebra",
+  "workspaces": [
+    "/home/yangfp/CAV/DLC/CAV-bench/pipeline_results/codex/gpt-5.4/medium/contract_20260712_223250c_p160_do_algebra",
+    "/home/yangfp/CAV/DLC/CAV-bench/pipeline_results/codex/gpt-5.4/medium/eval_20260712_223250e_p160_do_algebra"
+  ],
+  "generated_input": "/home/yangfp/CAV/DLC/CAV-bench/mid/humaneval/p160_do_algebra.c",
+  "generated_input_dir": "/home/yangfp/CAV/DLC/CAV-bench/mid/humaneval",
+  "generated_input_cleanup": "deleted /home/yangfp/CAV/DLC/CAV-bench/mid/humaneval/p160_do_algebra.c, /home/yangfp/CAV/DLC/CAV-bench/mid/humaneval/p160_do_algebra.v"
+}

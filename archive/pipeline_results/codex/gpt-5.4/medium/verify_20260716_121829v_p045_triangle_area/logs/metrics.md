@@ -1,0 +1,33 @@
+# Verify Metrics
+
+- Stage: `verify`
+- Status: `Fail`
+- Attempts: `1`
+- Last agent exit code: `1`
+- Start time: `2026-07-16 12:22:55 +0800`
+- End time: `2026-07-16 12:25:12 +0800`
+- Wall-clock time (seconds): `136.97`
+- Agent: `codex`
+- Model: `gpt-5.4`
+- Reasoning effort: `medium`
+- Input C: `/home/yangfp/CAV/2.0.4/CAV-bench/mid/humaneval/p045_triangle_area.c`
+- Input V: `<not provided>`
+- Annotated C snapshot: `/home/yangfp/CAV/2.0.4/CAV-bench/pipeline_results/codex/gpt-5.4/medium/verify_20260716_121829v_p045_triangle_area/annotated/verify_20260716_121829v_p045_triangle_area.c`
+- Annotated C global cleanup: `deleted /home/yangfp/CAV/2.0.4/CAV-bench/annotated/verify_20260716_121829v_p045_triangle_area.c`
+- Prompt file: `/home/yangfp/CAV/2.0.4/CAV-bench/pipeline_results/codex/gpt-5.4/medium/verify_20260716_121829v_p045_triangle_area/logs/agent_prompt_20260716_122255.txt`
+- Agent stdout: `/home/yangfp/CAV/2.0.4/CAV-bench/pipeline_results/codex/gpt-5.4/medium/verify_20260716_121829v_p045_triangle_area/logs/agent_stdout_20260716_122255.jsonl`
+- Agent stdout timeline: `/home/yangfp/CAV/2.0.4/CAV-bench/pipeline_results/codex/gpt-5.4/medium/verify_20260716_121829v_p045_triangle_area/logs/agent_stdout_20260716_122255.jsonl.timeline.tsv`
+- Agent stderr: `/home/yangfp/CAV/2.0.4/CAV-bench/pipeline_results/codex/gpt-5.4/medium/verify_20260716_121829v_p045_triangle_area/logs/agent_stderr_20260716_122255.log`
+- Agent last message: `/home/yangfp/CAV/2.0.4/CAV-bench/pipeline_results/codex/gpt-5.4/medium/verify_20260716_121829v_p045_triangle_area/logs/agent_last_message_20260716_122255.txt`
+- Agent CLI input_tokens: `405813`
+- Agent CLI output_tokens: `5099`
+- Agent CLI total_tokens: `410912`
+- Agent CLI cached_input_tokens: `355712`
+- Agent CLI reasoning_output_tokens: `1104`
+- Annotation↔proof cycles (symexec runs): `1`
+- Annotation phase time (estimated seconds): `0.9`
+- Proof phase time (estimated seconds): `136.1`
+  - initial annotation (run start → 1st symexec): `0.9s`
+  - cycle 1: symexec, then `136.1s` proving/edit before next
+- Experience updates: none
+Final Result: Fail

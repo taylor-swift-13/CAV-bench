@@ -1,0 +1,19 @@
+$ coqc /home/yangfp/CAV/C/CAV/output/verify_20260607_082527_p139_special_factorial/original/p139_special_factorial.v
+rc=0
+
+
+$ coqc /home/yangfp/CAV/C/CAV/output/verify_20260607_082527_p139_special_factorial/coq/generated/p139_special_factorial_goal.v
+rc=0
+
+
+$ coqc /home/yangfp/CAV/C/CAV/output/verify_20260607_082527_p139_special_factorial/coq/generated/p139_special_factorial_proof_auto.v
+rc=0
+
+
+$ coqc /home/yangfp/CAV/C/CAV/output/verify_20260607_082527_p139_special_factorial/coq/generated/p139_special_factorial_proof_manual.v
+rc=0
+
+
+$ coqc /home/yangfp/CAV/C/CAV/output/verify_20260607_082527_p139_special_factorial/coq/generated/p139_special_factorial_goal_check.v
+rc=0
+

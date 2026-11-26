@@ -1,0 +1,14 @@
+Completed the QCP case in the active mirror.
+
+Changed:
+- Added required C annotations in `verify_20260621_01532123672_p107_even_odd_palindrome.c`.
+- Proved all 12 manual witness lemmas in `p107_even_odd_palindrome_proof_manual.v`.
+- Wrote `logs/issues.md` and `logs/metrics.md`.
+
+Verified:
+- symexec passed.
+- `coqc` passed in order for dep, goal, proof_auto, proof_manual, and goal_check.
+- Manual proof and staged dep scan clean for `Admitted.` / extra `Axiom`.
+- Coq build artifacts and active Coq `.tmp` scratch were cleaned. Two live Codex mountpoints under `logs/.tmp` could not be removed due `Device or resource busy`, and this is recorded in `issues.md`.
+
+Final Result: Success

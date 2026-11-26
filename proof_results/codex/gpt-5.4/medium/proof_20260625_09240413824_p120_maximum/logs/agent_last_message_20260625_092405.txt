@@ -1,0 +1,6 @@
+Updated [p120_maximum_proof_manual.v](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/proof_20260625_09240413824_p120_maximum/p120_maximum_proof_manual.v), discharged the manual obligations, and wrote the required logs at [issues.md](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/proof_20260625_09240413824_p120_maximum/logs/issues.md) and [metrics.md](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/proof_20260625_09240413824_p120_maximum/logs/metrics.md).
+
+I ran symexec exactly once, did not edit the annotated C or generated goal/auto/check files, and the final-check compile sequence passed for:
+`deps/p120_maximum.v`, `p120_maximum_goal.v`, `p120_maximum_proof_auto.v`, `p120_maximum_proof_manual.v`, and `p120_maximum_goal_check.v`.
+
+Final Result: Success

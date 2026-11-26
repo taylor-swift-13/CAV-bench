@@ -1,0 +1,5 @@
+Completed the contract workflow for `p156_int_to_mini_romank`.
+
+I wrote the contract C to [p156_int_to_mini_romank.c](/home/yangfp/CAV/C/CAV/mid/humaneval/p156_int_to_mini_romank.c:1) and the definition-only companion Coq file to [p156_int_to_mini_romank.v](/home/yangfp/CAV/C/CAV/mid/humaneval/p156_int_to_mini_romank.v:1). The C file keeps bare-name verification headers, uses only function-level `Require`/`Ensure`, preserves the string length and nonzero-byte constraints, and leaves the implementation semantics unchanged.
+
+All required gates passed: `check_spec_wellformed` returned `well_formed` with `symexec_exit=0`, the `.v` passed the definition-only audit, and `coqc` succeeded. I recorded the RTE/UB audit and gate results in [issues.md](/home/yangfp/CAV/C/CAV/pipeline_results/codex/gpt-5.4/medium/contract_20260609_175746c_p156_int_to_mini_romank/logs/issues.md:1) and [metrics.md](/home/yangfp/CAV/C/CAV/pipeline_results/codex/gpt-5.4/medium/contract_20260609_175746c_p156_int_to_mini_romank/logs/metrics.md:1). Final Result: Success.

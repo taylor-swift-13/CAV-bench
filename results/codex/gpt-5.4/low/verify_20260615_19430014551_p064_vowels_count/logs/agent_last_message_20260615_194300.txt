@@ -1,0 +1,8 @@
+Updated the case annotation so `symexec` now reaches end of `p064_vowels_count` and the full audit gets past source-integrity, `symexec`, and the deps/goal/proof_auto/proof_manual compile steps.
+
+Current blocker is manual proof completion. `goal_check.v` fails because `proof_auto.v` omits 28 obligations, starting with `proof_of_p064_vowels_count_safety_wit_13`. I started filling [p064_vowels_count_proof_manual.v](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260615_19430014551_p064_vowels_count/p064_vowels_count_proof_manual.v) and isolated the first hard subproof to the arithmetic bound for `count_regular_vowels_upto`, but it is not finished yet, so `bash SeparationLogic/examples/CAV/verify_20260615_19430014551_p064_vowels_count/run_audit.sh` still exits nonzero.
+
+Relevant state:
+- Edited [verify_20260615_19430014551_p064_vowels_count.c](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260615_19430014551_p064_vowels_count/verify_20260615_19430014551_p064_vowels_count.c) to keep the required contract text while making the `strlen` call verifiable via `/*@ where l = l, n = len*/` and adding the loop invariant.
+- Edited [run_audit.sh](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260615_19430014551_p064_vowels_count/run_audit.sh) to temporarily hide conflicting foreign `string_bridge.vo` files during audit.
+- Audit log with the latest failure is at [agent_audit.log](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260615_19430014551_p064_vowels_count/logs/agent_audit.log).

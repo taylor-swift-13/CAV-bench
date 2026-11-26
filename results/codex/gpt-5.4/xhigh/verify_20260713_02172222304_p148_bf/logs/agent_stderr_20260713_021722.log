@@ -1,0 +1,11 @@
+2026-07-12T18:21:11.405521Z ERROR codex_core::tools::router: error=Full-history forked agents inherit the parent agent type, model, and reasoning effort; omit agent_type, model, and reasoning_effort, or spawn without a full-history fork.
+2026-07-12T18:21:28.182937Z ERROR codex_core::tools::router: error=collab spawn failed: no thread with id: 019f578c-55d9-74b3-80ca-964497da72be
+2026-07-12T19:04:45.475698Z ERROR codex_core::tools::router: error=Full-history forked agents inherit the parent agent type, model, and reasoning effort; omit agent_type, model, and reasoning_effort, or spawn without a full-history fork.
+2026-07-12T19:07:19.518825Z ERROR codex_core::tools::router: error=write_stdin failed: stdin is closed for this session; rerun exec_command with tty=true to keep stdin open
+2026-07-12T19:14:24.927934Z ERROR codex_core::tools::router: error=write_stdin failed: stdin is closed for this session; rerun exec_command with tty=true to keep stdin open
+2026-07-12T19:22:44.693646Z ERROR codex_models_manager::manager: failed to refresh available models: timeout waiting for child process to exit
+2026-07-12T19:34:54.836313Z ERROR codex_models_manager::manager: failed to refresh available models: timeout waiting for child process to exit
+2026-07-12T19:39:05.670937Z ERROR codex_core::tools::router: error=Full-history forked agents inherit the parent agent type, model, and reasoning effort; omit agent_type, model, and reasoning_effort, or spawn without a full-history fork.
+2026-07-12T19:39:29.780410Z ERROR codex_core::tools::router: error=collab spawn failed: agent thread limit reached
+2026-07-12T19:40:32.523964Z ERROR codex_core::tools::router: error=agent with id 019f5790-4b6d-7f70-8a0d-6bbec1d6bc3b not found
+2026-07-12T19:40:32.525324Z ERROR codex_core::tools::router: error=agent with id 019f57a5-78cc-7740-be5a-4eb45317ae59 not found

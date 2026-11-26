@@ -1,0 +1,15 @@
+Implemented and verified the case in the active QCP mirror.
+
+Changed:
+- Added the loop invariant in `verify_20260620_09190724443_p072_will_it_fly.c`.
+- Proved all 6 manual VCs in `p072_will_it_fly_proof_manual.v`.
+- Wrote `logs/issues.md` and `logs/metrics.md`.
+
+Validation passed:
+- `symexec` completed to file end.
+- `coqc` passed for dep, goal, proof_auto, proof_manual, and goal_check in dependency order.
+- No `Admitted.` or extra `Axiom` in the manual proof or staged dep spec.
+
+Cleanup note: case `.tmp` and `.aux` files were removed. Live sandbox mount directories under `logs/.tmp` remained busy/recreated by tool execution and are noted in the logs.
+
+Final Result: Success

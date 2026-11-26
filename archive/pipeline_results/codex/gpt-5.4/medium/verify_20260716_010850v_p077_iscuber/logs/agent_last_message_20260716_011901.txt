@@ -1,0 +1,5 @@
+Added the loop invariant in [verify_20260716_010850v_p077_iscuber.c](/home/yangfp/CAV/2.0.4/CAV-bench/QualifiedCProgramming/QCP_examples/CAV/verify_20260716_010850v_p077_iscuber/verify_20260716_010850v_p077_iscuber.c) and filled the six required manual lemmas in [p077_iscuber_proof_manual.v](/home/yangfp/CAV/2.0.4/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260716_010850v_p077_iscuber/p077_iscuber_proof_manual.v). I also wrote the required runner logs in [issues.md](/home/yangfp/CAV/2.0.4/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260716_010850v_p077_iscuber/logs/issues.md) and [metrics.md](/home/yangfp/CAV/2.0.4/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260716_010850v_p077_iscuber/logs/metrics.md).
+
+Verified in the active QCP mirror with the prescribed workflow: `symexec` succeeded, then `p077_iscuber_goal.v`, `p077_iscuber_proof_auto.v`, `p077_iscuber_proof_manual.v`, and `p077_iscuber_goal_check.v` all compiled successfully.
+
+Final Result: Success

@@ -30,13 +30,13 @@ From SimpleC.StdLib Require Import string_strategy_proof.
 
 Definition filter_by_substring_safety_wit_1 := 
 forall (substring_pre: Z) (strings_size_pre: Z) (strings_pre: Z) (substring_l: (@list Z)) (rows: (@list (@list Z))) (retval: Z) (PreH1 : (retval <> 0)) (PreH2 : (0 <= ((string_length (substring_l)) + 1 ))) (PreH3 : (0 <= strings_size_pre)) (PreH4 : (strings_size_pre <= 100)) (PreH5 : (rows_well_formed_7 rows strings_size_pre )) (PreH6 : (valid_string substring_l )) (PreH7 : ((string_length (substring_l)) < INT_MAX)) (PreH8 : (problem_7_pre_z rows )) ,
-  ((&((retval)  # "<anonymous struct>" ->ₛ "data")) # Ptr  |->_)
-  **  ((&((retval)  # "<anonymous struct>" ->ₛ "size")) # Int  |->_)
+  ((&((retval)  # "anonymous struct 1" ->ₛ "data")) # Ptr  |->_)
+  **  ((&((retval)  # "anonymous struct 1" ->ₛ "size")) # Int  |->_)
   **  (CharArray.full substring_pre ((string_length (substring_l)) + 1 ) (c_string (substring_l)) )
   **  ((( &( "out" ) )) # Ptr  |-> retval)
-  **  ((( &( "substring" ) )) # Ptr  |-> substring_pre)
-  **  ((( &( "strings_size" ) )) # Int  |-> strings_size_pre)
   **  ((( &( "strings" ) )) # Ptr  |-> strings_pre)
+  **  ((( &( "strings_size" ) )) # Int  |-> strings_size_pre)
+  **  ((( &( "substring" ) )) # Ptr  |-> substring_pre)
   **  (CharPtrArray2.full strings_pre strings_size_pre rows )
 |--
   “ (0 <= INT_MAX) ” 
@@ -48,13 +48,13 @@ forall (substring_pre: Z) (strings_size_pre: Z) (strings_pre: Z) (substring_l: (
   ((( &( "output_size" ) )) # Int  |->_)
   **  ((( &( "data" ) )) # Ptr  |-> retval_2)
   **  (PtrArray.undef_full retval_2 strings_size_pre )
-  **  ((&((retval)  # "<anonymous struct>" ->ₛ "data")) # Ptr  |-> retval_2)
-  **  ((&((retval)  # "<anonymous struct>" ->ₛ "size")) # Int  |-> 0)
+  **  ((&((retval)  # "anonymous struct 1" ->ₛ "data")) # Ptr  |-> retval_2)
+  **  ((&((retval)  # "anonymous struct 1" ->ₛ "size")) # Int  |-> 0)
   **  (CharArray.full substring_pre ((string_length (substring_l)) + 1 ) (c_string (substring_l)) )
   **  ((( &( "out" ) )) # Ptr  |-> retval)
-  **  ((( &( "substring" ) )) # Ptr  |-> substring_pre)
-  **  ((( &( "strings_size" ) )) # Int  |-> strings_size_pre)
   **  ((( &( "strings" ) )) # Ptr  |-> strings_pre)
+  **  ((( &( "strings_size" ) )) # Int  |-> strings_size_pre)
+  **  ((( &( "substring" ) )) # Ptr  |-> substring_pre)
   **  (CharPtrArray2.full strings_pre strings_size_pre rows )
 |--
   “ (0 <= INT_MAX) ” 
@@ -67,13 +67,13 @@ forall (substring_pre: Z) (strings_size_pre: Z) (strings_pre: Z) (substring_l: (
   **  ((( &( "output_size" ) )) # Int  |-> 0)
   **  ((( &( "data" ) )) # Ptr  |-> retval_2)
   **  (PtrArray.undef_full retval_2 strings_size_pre )
-  **  ((&((retval)  # "<anonymous struct>" ->ₛ "data")) # Ptr  |-> retval_2)
-  **  ((&((retval)  # "<anonymous struct>" ->ₛ "size")) # Int  |-> 0)
+  **  ((&((retval)  # "anonymous struct 1" ->ₛ "data")) # Ptr  |-> retval_2)
+  **  ((&((retval)  # "anonymous struct 1" ->ₛ "size")) # Int  |-> 0)
   **  (CharArray.full substring_pre ((string_length (substring_l)) + 1 ) (c_string (substring_l)) )
   **  ((( &( "out" ) )) # Ptr  |-> retval)
-  **  ((( &( "substring" ) )) # Ptr  |-> substring_pre)
-  **  ((( &( "strings_size" ) )) # Int  |-> strings_size_pre)
   **  ((( &( "strings" ) )) # Ptr  |-> strings_pre)
+  **  ((( &( "strings_size" ) )) # Int  |-> strings_size_pre)
+  **  ((( &( "substring" ) )) # Ptr  |-> substring_pre)
   **  (CharPtrArray2.full strings_pre strings_size_pre rows )
 |--
   “ (0 <= INT_MAX) ” 
@@ -87,13 +87,13 @@ forall (substring_pre: Z) (strings_size_pre: Z) (strings_pre: Z) (substring_l: (
   **  ((( &( "output_size" ) )) # Int  |-> 0)
   **  ((( &( "data" ) )) # Ptr  |-> retval_2)
   **  (PtrArray.undef_full retval_2 strings_size_pre )
-  **  ((&((retval)  # "<anonymous struct>" ->ₛ "data")) # Ptr  |-> retval_2)
-  **  ((&((retval)  # "<anonymous struct>" ->ₛ "size")) # Int  |-> 0)
+  **  ((&((retval)  # "anonymous struct 1" ->ₛ "data")) # Ptr  |-> retval_2)
+  **  ((&((retval)  # "anonymous struct 1" ->ₛ "size")) # Int  |-> 0)
   **  (CharArray.full substring_pre ((string_length (substring_l)) + 1 ) (c_string (substring_l)) )
   **  ((( &( "out" ) )) # Ptr  |-> retval)
-  **  ((( &( "substring" ) )) # Ptr  |-> substring_pre)
-  **  ((( &( "strings_size" ) )) # Int  |-> strings_size_pre)
   **  ((( &( "strings" ) )) # Ptr  |-> strings_pre)
+  **  ((( &( "strings_size" ) )) # Int  |-> strings_size_pre)
+  **  ((( &( "substring" ) )) # Ptr  |-> substring_pre)
   **  (CharPtrArray2.full strings_pre strings_size_pre rows )
 |--
   “ (0 <= INT_MAX) ” 
@@ -108,13 +108,13 @@ forall (substring_pre: Z) (strings_size_pre: Z) (strings_pre: Z) (substring_l: (
   **  ((( &( "output_size" ) )) # Int  |-> 0)
   **  ((( &( "data" ) )) # Ptr  |-> retval_2)
   **  (PtrArray.undef_full retval_2 strings_size_pre )
-  **  ((&((retval)  # "<anonymous struct>" ->ₛ "data")) # Ptr  |-> retval_2)
-  **  ((&((retval)  # "<anonymous struct>" ->ₛ "size")) # Int  |-> 0)
+  **  ((&((retval)  # "anonymous struct 1" ->ₛ "data")) # Ptr  |-> retval_2)
+  **  ((&((retval)  # "anonymous struct 1" ->ₛ "size")) # Int  |-> 0)
   **  (CharArray.full substring_pre ((string_length (substring_l)) + 1 ) (c_string (substring_l)) )
   **  ((( &( "out" ) )) # Ptr  |-> retval)
-  **  ((( &( "substring" ) )) # Ptr  |-> substring_pre)
-  **  ((( &( "strings_size" ) )) # Int  |-> strings_size_pre)
   **  ((( &( "strings" ) )) # Ptr  |-> strings_pre)
+  **  ((( &( "strings_size" ) )) # Int  |-> strings_size_pre)
+  **  ((( &( "substring" ) )) # Ptr  |-> substring_pre)
   **  (CharPtrArray2.full strings_pre strings_size_pre rows )
 |--
   “ (0 <= INT_MAX) ” 
@@ -134,10 +134,10 @@ forall (substring_pre: Z) (strings_size_pre: Z) (strings_pre: Z) (substring_l: (
   **  ((( &( "out" ) )) # Ptr  |-> out)
   **  ((( &( "data" ) )) # Ptr  |-> data)
   **  ((( &( "hit" ) )) # Ptr  |-> retval)
-  **  ((&((out)  # "<anonymous struct>" ->ₛ "data")) # Ptr  |-> data)
-  **  ((&((out)  # "<anonymous struct>" ->ₛ "size")) # Int  |-> 0)
+  **  ((&((out)  # "anonymous struct 1" ->ₛ "data")) # Ptr  |-> data)
+  **  ((&((out)  # "anonymous struct 1" ->ₛ "size")) # Int  |-> 0)
   **  (CharPtrArray2.missing_i strings_pre strings_size_pre i row_ptr rows )
-  **  (((strings_pre + (i * sizeof(PTR) ) )) # Ptr  |-> row_ptr)
+  **  (((strings_pre + (i * sizeof(PTR)))) # Ptr  |-> row_ptr)
   **  (PtrArray.seg data 0 output_size output_ptrs )
   **  (PtrArray.undef_seg data output_size strings_size_pre )
 |--
@@ -159,10 +159,10 @@ forall (substring_pre: Z) (strings_size_pre: Z) (strings_pre: Z) (substring_l: (
   **  ((( &( "hit" ) )) # Ptr  |-> hit)
   **  ((( &( "out" ) )) # Ptr  |-> out)
   **  ((( &( "data" ) )) # Ptr  |-> data)
-  **  ((&((out)  # "<anonymous struct>" ->ₛ "data")) # Ptr  |-> data)
-  **  ((&((out)  # "<anonymous struct>" ->ₛ "size")) # Int  |-> 0)
+  **  ((&((out)  # "anonymous struct 1" ->ₛ "data")) # Ptr  |-> data)
+  **  ((&((out)  # "anonymous struct 1" ->ₛ "size")) # Int  |-> 0)
   **  (CharPtrArray2.missing_i strings_pre strings_size_pre i row_ptr rows )
-  **  (((strings_pre + (i * sizeof(PTR) ) )) # Ptr  |-> row_ptr)
+  **  (((strings_pre + (i * sizeof(PTR)))) # Ptr  |-> row_ptr)
   **  (CharArray.full row_ptr (Zlength ((Znth (i) (rows) ((@nil Z))))) (Znth (i) (rows) ((@nil Z))) )
 |--
   “ ((output_size + 1 ) <= INT_MAX) ” 
@@ -183,10 +183,10 @@ forall (substring_pre: Z) (strings_size_pre: Z) (strings_pre: Z) (substring_l: (
   **  ((( &( "hit" ) )) # Ptr  |-> hit)
   **  ((( &( "out" ) )) # Ptr  |-> out)
   **  ((( &( "data" ) )) # Ptr  |-> data)
-  **  ((&((out)  # "<anonymous struct>" ->ₛ "data")) # Ptr  |-> data)
-  **  ((&((out)  # "<anonymous struct>" ->ₛ "size")) # Int  |-> 0)
+  **  ((&((out)  # "anonymous struct 1" ->ₛ "data")) # Ptr  |-> data)
+  **  ((&((out)  # "anonymous struct 1" ->ₛ "size")) # Int  |-> 0)
   **  (CharPtrArray2.missing_i strings_pre strings_size_pre i row_ptr rows )
-  **  (((strings_pre + (i * sizeof(PTR) ) )) # Ptr  |-> row_ptr)
+  **  (((strings_pre + (i * sizeof(PTR)))) # Ptr  |-> row_ptr)
   **  (CharArray.full row_ptr (Zlength ((Znth (i) (rows) ((@nil Z))))) (Znth (i) (rows) ((@nil Z))) )
 |--
   “ (1 <= INT_MAX) ” 
@@ -204,8 +204,8 @@ forall (substring_pre: Z) (strings_size_pre: Z) (strings_pre: Z) (substring_l: (
   **  ((( &( "data" ) )) # Ptr  |-> data)
   **  ((( &( "cur" ) )) # Ptr  |-> cur)
   **  ((( &( "hit" ) )) # Ptr  |-> hit)
-  **  ((&((out)  # "<anonymous struct>" ->ₛ "data")) # Ptr  |-> data)
-  **  ((&((out)  # "<anonymous struct>" ->ₛ "size")) # Int  |-> 0)
+  **  ((&((out)  # "anonymous struct 1" ->ₛ "data")) # Ptr  |-> data)
+  **  ((&((out)  # "anonymous struct 1" ->ₛ "size")) # Int  |-> 0)
   **  (CharPtrArray2.full strings_pre strings_size_pre rows )
   **  (store_string substring_pre substring_l )
   **  (PtrArray.seg data 0 output_size output_ptrs )
@@ -226,8 +226,8 @@ forall (substring_pre: Z) (strings_size_pre: Z) (strings_pre: Z) (substring_l: (
   **  ((( &( "data" ) )) # Ptr  |-> data)
   **  ((( &( "cur" ) )) # Ptr  |-> cur)
   **  ((( &( "hit" ) )) # Ptr  |-> hit)
-  **  ((&((out)  # "<anonymous struct>" ->ₛ "data")) # Ptr  |-> data)
-  **  ((&((out)  # "<anonymous struct>" ->ₛ "size")) # Int  |-> 0)
+  **  ((&((out)  # "anonymous struct 1" ->ₛ "data")) # Ptr  |-> data)
+  **  ((&((out)  # "anonymous struct 1" ->ₛ "size")) # Int  |-> 0)
   **  (CharPtrArray2.full strings_pre strings_size_pre rows )
   **  (store_string substring_pre substring_l )
   **  (PtrArray.seg data 0 output_size output_ptrs )
@@ -241,8 +241,8 @@ Definition filter_by_substring_entail_wit_1 :=
 (
 forall (substring_pre: Z) (strings_size_pre: Z) (strings_pre: Z) (substring_l: (@list Z)) (rows: (@list (@list Z))) (retval: Z) (retval_2: Z) (PreH1 : (retval_2 <> 0)) (PreH2 : (retval <> 0)) (PreH3 : (0 <= ((string_length (substring_l)) + 1 ))) (PreH4 : (0 <= strings_size_pre)) (PreH5 : (strings_size_pre <= 100)) (PreH6 : (rows_well_formed_7 rows strings_size_pre )) (PreH7 : (valid_string substring_l )) (PreH8 : ((string_length (substring_l)) < INT_MAX)) (PreH9 : (problem_7_pre_z rows )) ,
   (PtrArray.undef_full retval_2 strings_size_pre )
-  **  ((&((retval)  # "<anonymous struct>" ->ₛ "data")) # Ptr  |-> retval_2)
-  **  ((&((retval)  # "<anonymous struct>" ->ₛ "size")) # Int  |-> 0)
+  **  ((&((retval)  # "anonymous struct 1" ->ₛ "data")) # Ptr  |-> retval_2)
+  **  ((&((retval)  # "anonymous struct 1" ->ₛ "size")) # Int  |-> 0)
   **  (CharArray.full substring_pre ((string_length (substring_l)) + 1 ) (c_string (substring_l)) )
   **  (CharPtrArray2.full strings_pre strings_size_pre rows )
 |--
@@ -260,8 +260,8 @@ forall (substring_pre: Z) (strings_size_pre: Z) (strings_pre: Z) (substring_l: (
   &&  “ ((string_length (substring_l)) < INT_MAX) ” 
   &&  “ (problem_7_pre_z rows ) ” 
   &&  “ (filter_substring_state_7 rows substring_l 0 output_rows ) ”
-  &&  ((&((retval)  # "<anonymous struct>" ->ₛ "data")) # Ptr  |-> retval_2)
-  **  ((&((retval)  # "<anonymous struct>" ->ₛ "size")) # Int  |-> 0)
+  &&  ((&((retval)  # "anonymous struct 1" ->ₛ "data")) # Ptr  |-> retval_2)
+  **  ((&((retval)  # "anonymous struct 1" ->ₛ "size")) # Int  |-> 0)
   **  (CharPtrArray2.full strings_pre strings_size_pre rows )
   **  (store_string substring_pre substring_l )
   **  (PtrArray.seg retval_2 0 0 output_ptrs )
@@ -273,17 +273,10 @@ forall (strings_size_pre: Z) (substring_l: (@list Z)) (rows: (@list (@list Z))) 
 |--
   EX (output_rows: (@list (@list Z))) ,
   “ (0 <= 0) ” 
-  &&  “ (0 <= strings_size_pre) ” 
   &&  “ (0 <= 0) ” 
   &&  “ (0 <= 0) ” 
   &&  “ (0 = (Zlength (output_rows))) ” 
   &&  “ (0 = (Zlength ((@nil Z)))) ” 
-  &&  “ (retval <> 0) ” 
-  &&  “ (retval_2 <> 0) ” 
-  &&  “ (rows_well_formed_7 rows strings_size_pre ) ” 
-  &&  “ (valid_string substring_l ) ” 
-  &&  “ ((string_length (substring_l)) < INT_MAX) ” 
-  &&  “ (problem_7_pre_z rows ) ” 
   &&  “ (filter_substring_state_7 rows substring_l 0 output_rows ) ”
   &&  emp
 ).
@@ -291,8 +284,8 @@ forall (strings_size_pre: Z) (substring_l: (@list Z)) (rows: (@list (@list Z))) 
 Definition filter_by_substring_entail_wit_2 := 
 (
 forall (substring_pre: Z) (strings_size_pre: Z) (strings_pre: Z) (substring_l: (@list Z)) (rows: (@list (@list Z))) (data: Z) (out: Z) (output_ptrs_2: (@list Z)) (output_rows_2: (@list (@list Z))) (output_size: Z) (i: Z) (PreH1 : (i < strings_size_pre)) (PreH2 : (0 <= i)) (PreH3 : (i <= strings_size_pre)) (PreH4 : (0 <= output_size)) (PreH5 : (output_size <= i)) (PreH6 : (output_size = (Zlength (output_rows_2)))) (PreH7 : (output_size = (Zlength (output_ptrs_2)))) (PreH8 : (out <> 0)) (PreH9 : (data <> 0)) (PreH10 : (rows_well_formed_7 rows strings_size_pre )) (PreH11 : (valid_string substring_l )) (PreH12 : ((string_length (substring_l)) < INT_MAX)) (PreH13 : (problem_7_pre_z rows )) (PreH14 : (filter_substring_state_7 rows substring_l i output_rows_2 )) ,
-  ((&((out)  # "<anonymous struct>" ->ₛ "data")) # Ptr  |-> data)
-  **  ((&((out)  # "<anonymous struct>" ->ₛ "size")) # Int  |-> 0)
+  ((&((out)  # "anonymous struct 1" ->ₛ "data")) # Ptr  |-> data)
+  **  ((&((out)  # "anonymous struct 1" ->ₛ "size")) # Int  |-> 0)
   **  (CharPtrArray2.full strings_pre strings_size_pre rows )
   **  (store_string substring_pre substring_l )
   **  (PtrArray.seg data 0 output_size output_ptrs_2 )
@@ -315,10 +308,10 @@ forall (substring_pre: Z) (strings_size_pre: Z) (strings_pre: Z) (substring_l: (
   &&  “ (valid_string (row_payload_z_7 ((Znth (i) (rows) ((@nil Z))))) ) ” 
   &&  “ ((string_length ((row_payload_z_7 ((Znth (i) (rows) ((@nil Z))))))) < INT_MAX) ” 
   &&  “ ((Zlength ((Znth (i) (rows) ((@nil Z))))) = ((string_length ((row_payload_z_7 ((Znth (i) (rows) ((@nil Z))))))) + 1 )) ”
-  &&  ((&((out)  # "<anonymous struct>" ->ₛ "data")) # Ptr  |-> data)
-  **  ((&((out)  # "<anonymous struct>" ->ₛ "size")) # Int  |-> 0)
+  &&  ((&((out)  # "anonymous struct 1" ->ₛ "data")) # Ptr  |-> data)
+  **  ((&((out)  # "anonymous struct 1" ->ₛ "size")) # Int  |-> 0)
   **  (CharPtrArray2.missing_i strings_pre strings_size_pre i row_ptr rows )
-  **  (((strings_pre + (i * sizeof(PTR) ) )) # Ptr  |-> row_ptr)
+  **  (((strings_pre + (i * sizeof(PTR)))) # Ptr  |-> row_ptr)
   **  (store_string row_ptr (row_payload_z_7 ((Znth (i) (rows) ((@nil Z))))) )
   **  (store_string substring_pre substring_l )
   **  (PtrArray.seg data 0 output_size output_ptrs )
@@ -349,11 +342,12 @@ forall (strings_size_pre: Z) (substring_l: (@list Z)) (rows: (@list (@list Z))) 
 ).
 
 Definition filter_by_substring_entail_wit_3 := 
+(
 forall (substring_pre: Z) (strings_size_pre: Z) (strings_pre: Z) (substring_l: (@list Z)) (rows: (@list (@list Z))) (row_ptr: Z) (output_rows_2: (@list (@list Z))) (output_ptrs_2: (@list Z)) (i: Z) (output_size: Z) (out: Z) (data: Z) (PreH1 : (0 <= i)) (PreH2 : (i < strings_size_pre)) (PreH3 : (0 <= output_size)) (PreH4 : (output_size <= i)) (PreH5 : (output_size = (Zlength (output_rows_2)))) (PreH6 : (output_size = (Zlength (output_ptrs_2)))) (PreH7 : (out <> 0)) (PreH8 : (data <> 0)) (PreH9 : (rows_well_formed_7 rows strings_size_pre )) (PreH10 : (valid_string substring_l )) (PreH11 : ((string_length (substring_l)) < INT_MAX)) (PreH12 : (problem_7_pre_z rows )) (PreH13 : (filter_substring_state_7 rows substring_l i output_rows_2 )) (PreH14 : (valid_string (row_payload_z_7 ((Znth (i) (rows) ((@nil Z))))) )) (PreH15 : ((string_length ((row_payload_z_7 ((Znth (i) (rows) ((@nil Z))))))) < INT_MAX)) (PreH16 : ((Zlength ((Znth (i) (rows) ((@nil Z))))) = ((string_length ((row_payload_z_7 ((Znth (i) (rows) ((@nil Z))))))) + 1 ))) ,
-  ((&((out)  # "<anonymous struct>" ->ₛ "data")) # Ptr  |-> data)
-  **  ((&((out)  # "<anonymous struct>" ->ₛ "size")) # Int  |-> 0)
+  ((&((out)  # "anonymous struct 1" ->ₛ "data")) # Ptr  |-> data)
+  **  ((&((out)  # "anonymous struct 1" ->ₛ "size")) # Int  |-> 0)
   **  (CharPtrArray2.missing_i strings_pre strings_size_pre i row_ptr rows )
-  **  (((strings_pre + (i * sizeof(PTR) ) )) # Ptr  |-> row_ptr)
+  **  (((strings_pre + (i * sizeof(PTR)))) # Ptr  |-> row_ptr)
   **  (store_string row_ptr (row_payload_z_7 ((Znth (i) (rows) ((@nil Z))))) )
   **  (store_string substring_pre substring_l )
   **  (PtrArray.seg data 0 output_size output_ptrs_2 )
@@ -375,25 +369,34 @@ forall (substring_pre: Z) (strings_size_pre: Z) (strings_pre: Z) (substring_l: (
   &&  “ (filter_substring_state_7 rows substring_l i output_rows ) ” 
   &&  “ (valid_string (row_payload_z_7 ((Znth (i) (rows) ((@nil Z))))) ) ” 
   &&  “ ((string_length ((row_payload_z_7 ((Znth (i) (rows) ((@nil Z))))))) < INT_MAX) ”
-  &&  ((&((out)  # "<anonymous struct>" ->ₛ "data")) # Ptr  |-> data)
-  **  ((&((out)  # "<anonymous struct>" ->ₛ "size")) # Int  |-> 0)
+  &&  ((&((out)  # "anonymous struct 1" ->ₛ "data")) # Ptr  |-> data)
+  **  ((&((out)  # "anonymous struct 1" ->ₛ "size")) # Int  |-> 0)
   **  (CharPtrArray2.missing_i strings_pre strings_size_pre i row_ptr rows )
-  **  (((strings_pre + (i * sizeof(PTR) ) )) # Ptr  |-> row_ptr)
+  **  (((strings_pre + (i * sizeof(PTR)))) # Ptr  |-> row_ptr)
   **  (store_string row_ptr (row_payload_z_7 ((Znth (i) (rows) ((@nil Z))))) )
   **  (store_string substring_pre substring_l )
   **  (PtrArray.seg data 0 output_size output_ptrs )
   **  (PtrArray.undef_seg data output_size strings_size_pre )
-.
+) \/
+(
+forall (strings_size_pre: Z) (substring_l: (@list Z)) (rows: (@list (@list Z))) (output_rows_2: (@list (@list Z))) (output_ptrs_2: (@list Z)) (i: Z) (output_size: Z) (out: Z) (data: Z) (PreH1 : (0 <= ((string_length (substring_l)) + 1 ))) (PreH2 : (0 <= ((string_length ((row_payload_z_7 ((Znth (i) (rows) ((@nil Z))))))) + 1 ))) (PreH3 : (0 <= i)) (PreH4 : (i < strings_size_pre)) (PreH5 : (0 <= output_size)) (PreH6 : (output_size <= i)) (PreH7 : (output_size = (Zlength (output_rows_2)))) (PreH8 : (output_size = (Zlength (output_ptrs_2)))) (PreH9 : (out <> 0)) (PreH10 : (data <> 0)) (PreH11 : (rows_well_formed_7 rows strings_size_pre )) (PreH12 : (valid_string substring_l )) (PreH13 : ((string_length (substring_l)) < INT_MAX)) (PreH14 : (problem_7_pre_z rows )) (PreH15 : (filter_substring_state_7 rows substring_l i output_rows_2 )) (PreH16 : (valid_string (row_payload_z_7 ((Znth (i) (rows) ((@nil Z))))) )) (PreH17 : ((string_length ((row_payload_z_7 ((Znth (i) (rows) ((@nil Z))))))) < INT_MAX)) (PreH18 : ((Zlength ((Znth (i) (rows) ((@nil Z))))) = ((string_length ((row_payload_z_7 ((Znth (i) (rows) ((@nil Z))))))) + 1 ))) ,
+  TT && emp 
+|--
+  EX (output_rows: (@list (@list Z))) ,
+  “ ((Zlength (output_rows_2)) = (Zlength (output_rows))) ” 
+  &&  “ (filter_substring_state_7 rows substring_l i output_rows ) ”
+  &&  emp
+).
 
 Definition filter_by_substring_entail_wit_4 := 
 (
 forall (substring_pre: Z) (strings_size_pre: Z) (strings_pre: Z) (substring_l: (@list Z)) (rows: (@list (@list Z))) (row_ptr: Z) (output_rows_2: (@list (@list Z))) (output_ptrs_2: (@list Z)) (i: Z) (output_size: Z) (out: Z) (data: Z) (retval: Z) (PreH1 : (retval <> 0)) (PreH2 : (strstr_result (row_payload_z_7 ((Znth (i) (rows) ((@nil Z))))) substring_l retval row_ptr )) (PreH3 : (0 <= ((string_length (substring_l)) + 1 ))) (PreH4 : (0 <= ((string_length ((row_payload_z_7 ((Znth (i) (rows) ((@nil Z))))))) + 1 ))) (PreH5 : (0 <= i)) (PreH6 : (i < strings_size_pre)) (PreH7 : (0 <= output_size)) (PreH8 : (output_size <= i)) (PreH9 : (output_size = (Zlength (output_rows_2)))) (PreH10 : (output_size = (Zlength (output_ptrs_2)))) (PreH11 : (out <> 0)) (PreH12 : (data <> 0)) (PreH13 : (rows_well_formed_7 rows strings_size_pre )) (PreH14 : (valid_string substring_l )) (PreH15 : ((string_length (substring_l)) < INT_MAX)) (PreH16 : (problem_7_pre_z rows )) (PreH17 : (filter_substring_state_7 rows substring_l i output_rows_2 )) (PreH18 : (valid_string (row_payload_z_7 ((Znth (i) (rows) ((@nil Z))))) )) (PreH19 : ((string_length ((row_payload_z_7 ((Znth (i) (rows) ((@nil Z))))))) < INT_MAX)) ,
   (store_string row_ptr (row_payload_z_7 ((Znth (i) (rows) ((@nil Z))))) )
   **  (store_string substring_pre substring_l )
-  **  ((&((out)  # "<anonymous struct>" ->ₛ "data")) # Ptr  |-> data)
-  **  ((&((out)  # "<anonymous struct>" ->ₛ "size")) # Int  |-> 0)
+  **  ((&((out)  # "anonymous struct 1" ->ₛ "data")) # Ptr  |-> data)
+  **  ((&((out)  # "anonymous struct 1" ->ₛ "size")) # Int  |-> 0)
   **  (CharPtrArray2.missing_i strings_pre strings_size_pre i row_ptr rows )
-  **  (((strings_pre + (i * sizeof(PTR) ) )) # Ptr  |-> row_ptr)
+  **  (((strings_pre + (i * sizeof(PTR)))) # Ptr  |-> row_ptr)
   **  (PtrArray.seg data 0 output_size output_ptrs_2 )
   **  (PtrArray.undef_seg data output_size strings_size_pre )
 |--
@@ -413,10 +416,10 @@ forall (substring_pre: Z) (strings_size_pre: Z) (strings_pre: Z) (substring_l: (
   &&  “ (problem_7_pre_z rows ) ” 
   &&  “ (filter_substring_state_7 rows substring_l i output_rows ) ” 
   &&  “ (substring_match_z_7 (Znth (i) (rows) ((@nil Z))) substring_l ) ”
-  &&  ((&((out)  # "<anonymous struct>" ->ₛ "data")) # Ptr  |-> data)
-  **  ((&((out)  # "<anonymous struct>" ->ₛ "size")) # Int  |-> 0)
+  &&  ((&((out)  # "anonymous struct 1" ->ₛ "data")) # Ptr  |-> data)
+  **  ((&((out)  # "anonymous struct 1" ->ₛ "size")) # Int  |-> 0)
   **  (CharPtrArray2.missing_i strings_pre strings_size_pre i row_ptr rows )
-  **  (((strings_pre + (i * sizeof(PTR) ) )) # Ptr  |-> row_ptr)
+  **  (((strings_pre + (i * sizeof(PTR)))) # Ptr  |-> row_ptr)
   **  (CharArray.full row_ptr (Zlength ((Znth (i) (rows) ((@nil Z))))) (Znth (i) (rows) ((@nil Z))) )
   **  (store_string substring_pre substring_l )
   **  (PtrArray.seg data 0 output_size output_ptrs )
@@ -451,10 +454,10 @@ forall (substring_pre: Z) (strings_size_pre: Z) (strings_pre: Z) (substring_l: (
   (PtrArray.seg data 0 (output_size + 1 ) (app (output_ptrs_2) ((cons (row_ptr) ((@nil Z))))) )
   **  (PtrArray.undef_seg data (output_size + 1 ) strings_size_pre )
   **  (CharArray.full substring_pre ((string_length (substring_l)) + 1 ) (c_string (substring_l)) )
-  **  ((&((out)  # "<anonymous struct>" ->ₛ "data")) # Ptr  |-> data)
-  **  ((&((out)  # "<anonymous struct>" ->ₛ "size")) # Int  |-> 0)
+  **  ((&((out)  # "anonymous struct 1" ->ₛ "data")) # Ptr  |-> data)
+  **  ((&((out)  # "anonymous struct 1" ->ₛ "size")) # Int  |-> 0)
   **  (CharPtrArray2.missing_i strings_pre strings_size_pre i row_ptr rows )
-  **  (((strings_pre + (i * sizeof(PTR) ) )) # Ptr  |-> row_ptr)
+  **  (((strings_pre + (i * sizeof(PTR)))) # Ptr  |-> row_ptr)
   **  (CharArray.full row_ptr (Zlength ((Znth (i) (rows) ((@nil Z))))) (Znth (i) (rows) ((@nil Z))) )
 |--
   EX (output_ptrs: (@list Z))  (output_rows: (@list (@list Z))) ,
@@ -472,8 +475,8 @@ forall (substring_pre: Z) (strings_size_pre: Z) (strings_pre: Z) (substring_l: (
   &&  “ ((string_length (substring_l)) < INT_MAX) ” 
   &&  “ (problem_7_pre_z rows ) ” 
   &&  “ (filter_substring_state_7 rows substring_l (i + 1 ) output_rows ) ”
-  &&  ((&((out)  # "<anonymous struct>" ->ₛ "data")) # Ptr  |-> data)
-  **  ((&((out)  # "<anonymous struct>" ->ₛ "size")) # Int  |-> 0)
+  &&  ((&((out)  # "anonymous struct 1" ->ₛ "data")) # Ptr  |-> data)
+  **  ((&((out)  # "anonymous struct 1" ->ₛ "size")) # Int  |-> 0)
   **  (CharPtrArray2.full strings_pre strings_size_pre rows )
   **  (store_string substring_pre substring_l )
   **  (PtrArray.seg data 0 (output_size + 1 ) output_ptrs )
@@ -482,7 +485,7 @@ forall (substring_pre: Z) (strings_size_pre: Z) (strings_pre: Z) (substring_l: (
 (
 forall (strings_size_pre: Z) (strings_pre: Z) (substring_l: (@list Z)) (rows: (@list (@list Z))) (row_ptr: Z) (output_rows_2: (@list (@list Z))) (output_ptrs_2: (@list Z)) (i: Z) (output_size: Z) (hit: Z) (out: Z) (data: Z) (PreH1 : (0 <= ((string_length (substring_l)) + 1 ))) (PreH2 : (0 <= (Zlength ((Znth (i) (rows) ((@nil Z))))))) (PreH3 : (0 <= i)) (PreH4 : (i < strings_size_pre)) (PreH5 : (0 <= output_size)) (PreH6 : (output_size <= i)) (PreH7 : (output_size = (Zlength (output_rows_2)))) (PreH8 : (output_size = (Zlength (output_ptrs_2)))) (PreH9 : (hit <> 0)) (PreH10 : (out <> 0)) (PreH11 : (data <> 0)) (PreH12 : (rows_well_formed_7 rows strings_size_pre )) (PreH13 : (valid_string substring_l )) (PreH14 : ((string_length (substring_l)) < INT_MAX)) (PreH15 : (problem_7_pre_z rows )) (PreH16 : (filter_substring_state_7 rows substring_l i output_rows_2 )) (PreH17 : (substring_match_z_7 (Znth (i) (rows) ((@nil Z))) substring_l )) ,
   (CharPtrArray2.missing_i strings_pre strings_size_pre i row_ptr rows )
-  **  (((strings_pre + (i * sizeof(PTR) ) )) # Ptr  |-> row_ptr)
+  **  (((strings_pre + (i * sizeof(PTR)))) # Ptr  |-> row_ptr)
   **  (CharArray.full row_ptr (Zlength ((Znth (i) (rows) ((@nil Z))))) (Znth (i) (rows) ((@nil Z))) )
 |--
   EX (output_rows: (@list (@list Z))) ,
@@ -508,10 +511,10 @@ Definition filter_by_substring_entail_wit_6 :=
 forall (substring_pre: Z) (strings_size_pre: Z) (strings_pre: Z) (substring_l: (@list Z)) (rows: (@list (@list Z))) (row_ptr: Z) (output_rows_2: (@list (@list Z))) (output_ptrs_2: (@list Z)) (i: Z) (output_size: Z) (out: Z) (data: Z) (retval: Z) (PreH1 : (retval = 0)) (PreH2 : (strstr_result (row_payload_z_7 ((Znth (i) (rows) ((@nil Z))))) substring_l retval row_ptr )) (PreH3 : (0 <= ((string_length (substring_l)) + 1 ))) (PreH4 : (0 <= ((string_length ((row_payload_z_7 ((Znth (i) (rows) ((@nil Z))))))) + 1 ))) (PreH5 : (0 <= i)) (PreH6 : (i < strings_size_pre)) (PreH7 : (0 <= output_size)) (PreH8 : (output_size <= i)) (PreH9 : (output_size = (Zlength (output_rows_2)))) (PreH10 : (output_size = (Zlength (output_ptrs_2)))) (PreH11 : (out <> 0)) (PreH12 : (data <> 0)) (PreH13 : (rows_well_formed_7 rows strings_size_pre )) (PreH14 : (valid_string substring_l )) (PreH15 : ((string_length (substring_l)) < INT_MAX)) (PreH16 : (problem_7_pre_z rows )) (PreH17 : (filter_substring_state_7 rows substring_l i output_rows_2 )) (PreH18 : (valid_string (row_payload_z_7 ((Znth (i) (rows) ((@nil Z))))) )) (PreH19 : ((string_length ((row_payload_z_7 ((Znth (i) (rows) ((@nil Z))))))) < INT_MAX)) ,
   (store_string row_ptr (row_payload_z_7 ((Znth (i) (rows) ((@nil Z))))) )
   **  (store_string substring_pre substring_l )
-  **  ((&((out)  # "<anonymous struct>" ->ₛ "data")) # Ptr  |-> data)
-  **  ((&((out)  # "<anonymous struct>" ->ₛ "size")) # Int  |-> 0)
+  **  ((&((out)  # "anonymous struct 1" ->ₛ "data")) # Ptr  |-> data)
+  **  ((&((out)  # "anonymous struct 1" ->ₛ "size")) # Int  |-> 0)
   **  (CharPtrArray2.missing_i strings_pre strings_size_pre i row_ptr rows )
-  **  (((strings_pre + (i * sizeof(PTR) ) )) # Ptr  |-> row_ptr)
+  **  (((strings_pre + (i * sizeof(PTR)))) # Ptr  |-> row_ptr)
   **  (PtrArray.seg data 0 output_size output_ptrs_2 )
   **  (PtrArray.undef_seg data output_size strings_size_pre )
 |--
@@ -531,10 +534,10 @@ forall (substring_pre: Z) (strings_size_pre: Z) (strings_pre: Z) (substring_l: (
   &&  “ (problem_7_pre_z rows ) ” 
   &&  “ (filter_substring_state_7 rows substring_l i output_rows ) ” 
   &&  “ ~((substring_match_z_7 (Znth (i) (rows) ((@nil Z))) substring_l )) ”
-  &&  ((&((out)  # "<anonymous struct>" ->ₛ "data")) # Ptr  |-> data)
-  **  ((&((out)  # "<anonymous struct>" ->ₛ "size")) # Int  |-> 0)
+  &&  ((&((out)  # "anonymous struct 1" ->ₛ "data")) # Ptr  |-> data)
+  **  ((&((out)  # "anonymous struct 1" ->ₛ "size")) # Int  |-> 0)
   **  (CharPtrArray2.missing_i strings_pre strings_size_pre i row_ptr rows )
-  **  (((strings_pre + (i * sizeof(PTR) ) )) # Ptr  |-> row_ptr)
+  **  (((strings_pre + (i * sizeof(PTR)))) # Ptr  |-> row_ptr)
   **  (CharArray.full row_ptr (Zlength ((Znth (i) (rows) ((@nil Z))))) (Znth (i) (rows) ((@nil Z))) )
   **  (store_string substring_pre substring_l )
   **  (PtrArray.seg data 0 output_size output_ptrs )
@@ -566,10 +569,10 @@ forall (strings_size_pre: Z) (substring_l: (@list Z)) (rows: (@list (@list Z))) 
 Definition filter_by_substring_entail_wit_7 := 
 (
 forall (substring_pre: Z) (strings_size_pre: Z) (strings_pre: Z) (substring_l: (@list Z)) (rows: (@list (@list Z))) (row_ptr: Z) (output_rows_2: (@list (@list Z))) (output_ptrs_2: (@list Z)) (i: Z) (output_size: Z) (hit: Z) (out: Z) (data: Z) (PreH1 : (0 <= i)) (PreH2 : (i < strings_size_pre)) (PreH3 : (0 <= output_size)) (PreH4 : (output_size <= i)) (PreH5 : (output_size = (Zlength (output_rows_2)))) (PreH6 : (output_size = (Zlength (output_ptrs_2)))) (PreH7 : (hit = 0)) (PreH8 : (out <> 0)) (PreH9 : (data <> 0)) (PreH10 : (rows_well_formed_7 rows strings_size_pre )) (PreH11 : (valid_string substring_l )) (PreH12 : ((string_length (substring_l)) < INT_MAX)) (PreH13 : (problem_7_pre_z rows )) (PreH14 : (filter_substring_state_7 rows substring_l i output_rows_2 )) (PreH15 : ~((substring_match_z_7 (Znth (i) (rows) ((@nil Z))) substring_l ))) ,
-  ((&((out)  # "<anonymous struct>" ->ₛ "data")) # Ptr  |-> data)
-  **  ((&((out)  # "<anonymous struct>" ->ₛ "size")) # Int  |-> 0)
+  ((&((out)  # "anonymous struct 1" ->ₛ "data")) # Ptr  |-> data)
+  **  ((&((out)  # "anonymous struct 1" ->ₛ "size")) # Int  |-> 0)
   **  (CharPtrArray2.missing_i strings_pre strings_size_pre i row_ptr rows )
-  **  (((strings_pre + (i * sizeof(PTR) ) )) # Ptr  |-> row_ptr)
+  **  (((strings_pre + (i * sizeof(PTR)))) # Ptr  |-> row_ptr)
   **  (CharArray.full row_ptr (Zlength ((Znth (i) (rows) ((@nil Z))))) (Znth (i) (rows) ((@nil Z))) )
   **  (store_string substring_pre substring_l )
   **  (PtrArray.seg data 0 output_size output_ptrs_2 )
@@ -590,8 +593,8 @@ forall (substring_pre: Z) (strings_size_pre: Z) (strings_pre: Z) (substring_l: (
   &&  “ ((string_length (substring_l)) < INT_MAX) ” 
   &&  “ (problem_7_pre_z rows ) ” 
   &&  “ (filter_substring_state_7 rows substring_l (i + 1 ) output_rows ) ”
-  &&  ((&((out)  # "<anonymous struct>" ->ₛ "data")) # Ptr  |-> data)
-  **  ((&((out)  # "<anonymous struct>" ->ₛ "size")) # Int  |-> 0)
+  &&  ((&((out)  # "anonymous struct 1" ->ₛ "data")) # Ptr  |-> data)
+  **  ((&((out)  # "anonymous struct 1" ->ₛ "size")) # Int  |-> 0)
   **  (CharPtrArray2.full strings_pre strings_size_pre rows )
   **  (store_string substring_pre substring_l )
   **  (PtrArray.seg data 0 output_size output_ptrs )
@@ -600,7 +603,7 @@ forall (substring_pre: Z) (strings_size_pre: Z) (strings_pre: Z) (substring_l: (
 (
 forall (strings_size_pre: Z) (strings_pre: Z) (substring_l: (@list Z)) (rows: (@list (@list Z))) (row_ptr: Z) (output_rows_2: (@list (@list Z))) (output_ptrs_2: (@list Z)) (i: Z) (output_size: Z) (hit: Z) (out: Z) (data: Z) (PreH1 : (0 <= ((string_length (substring_l)) + 1 ))) (PreH2 : (0 <= (Zlength ((Znth (i) (rows) ((@nil Z))))))) (PreH3 : (0 <= i)) (PreH4 : (i < strings_size_pre)) (PreH5 : (0 <= output_size)) (PreH6 : (output_size <= i)) (PreH7 : (output_size = (Zlength (output_rows_2)))) (PreH8 : (output_size = (Zlength (output_ptrs_2)))) (PreH9 : (hit = 0)) (PreH10 : (out <> 0)) (PreH11 : (data <> 0)) (PreH12 : (rows_well_formed_7 rows strings_size_pre )) (PreH13 : (valid_string substring_l )) (PreH14 : ((string_length (substring_l)) < INT_MAX)) (PreH15 : (problem_7_pre_z rows )) (PreH16 : (filter_substring_state_7 rows substring_l i output_rows_2 )) (PreH17 : ~((substring_match_z_7 (Znth (i) (rows) ((@nil Z))) substring_l ))) ,
   (CharPtrArray2.missing_i strings_pre strings_size_pre i row_ptr rows )
-  **  (((strings_pre + (i * sizeof(PTR) ) )) # Ptr  |-> row_ptr)
+  **  (((strings_pre + (i * sizeof(PTR)))) # Ptr  |-> row_ptr)
   **  (CharArray.full row_ptr (Zlength ((Znth (i) (rows) ((@nil Z))))) (Znth (i) (rows) ((@nil Z))) )
 |--
   EX (output_rows: (@list (@list Z))) ,
@@ -622,9 +625,10 @@ forall (strings_size_pre: Z) (strings_pre: Z) (substring_l: (@list Z)) (rows: (@
 ).
 
 Definition filter_by_substring_entail_wit_8_1 := 
+(
 forall (substring_pre: Z) (strings_size_pre: Z) (strings_pre: Z) (substring_l: (@list Z)) (rows: (@list (@list Z))) (output_rows_2: (@list (@list Z))) (output_ptrs_2: (@list Z)) (i: Z) (output_size: Z) (out: Z) (data: Z) (hit: Z) (PreH1 : (0 <= i)) (PreH2 : (i < strings_size_pre)) (PreH3 : (0 <= output_size)) (PreH4 : (output_size <= (i + 1 ))) (PreH5 : (output_size = (Zlength (output_rows_2)))) (PreH6 : (output_size = (Zlength (output_ptrs_2)))) (PreH7 : (out <> 0)) (PreH8 : (data <> 0)) (PreH9 : (hit <> 0)) (PreH10 : (rows_well_formed_7 rows strings_size_pre )) (PreH11 : (valid_string substring_l )) (PreH12 : ((string_length (substring_l)) < INT_MAX)) (PreH13 : (problem_7_pre_z rows )) (PreH14 : (filter_substring_state_7 rows substring_l (i + 1 ) output_rows_2 )) ,
-  ((&((out)  # "<anonymous struct>" ->ₛ "data")) # Ptr  |-> data)
-  **  ((&((out)  # "<anonymous struct>" ->ₛ "size")) # Int  |-> 0)
+  ((&((out)  # "anonymous struct 1" ->ₛ "data")) # Ptr  |-> data)
+  **  ((&((out)  # "anonymous struct 1" ->ₛ "size")) # Int  |-> 0)
   **  (CharPtrArray2.full strings_pre strings_size_pre rows )
   **  (store_string substring_pre substring_l )
   **  (PtrArray.seg data 0 output_size output_ptrs_2 )
@@ -644,18 +648,30 @@ forall (substring_pre: Z) (strings_size_pre: Z) (strings_pre: Z) (substring_l: (
   &&  “ ((string_length (substring_l)) < INT_MAX) ” 
   &&  “ (problem_7_pre_z rows ) ” 
   &&  “ (filter_substring_state_7 rows substring_l (i + 1 ) output_rows ) ”
-  &&  ((&((out)  # "<anonymous struct>" ->ₛ "data")) # Ptr  |-> data)
-  **  ((&((out)  # "<anonymous struct>" ->ₛ "size")) # Int  |-> 0)
+  &&  ((&((out)  # "anonymous struct 1" ->ₛ "data")) # Ptr  |-> data)
+  **  ((&((out)  # "anonymous struct 1" ->ₛ "size")) # Int  |-> 0)
   **  (CharPtrArray2.full strings_pre strings_size_pre rows )
   **  (store_string substring_pre substring_l )
   **  (PtrArray.seg data 0 output_size output_ptrs )
   **  (PtrArray.undef_seg data output_size strings_size_pre )
-.
+) \/
+(
+forall (strings_size_pre: Z) (substring_l: (@list Z)) (rows: (@list (@list Z))) (output_rows_2: (@list (@list Z))) (output_ptrs_2: (@list Z)) (i: Z) (output_size: Z) (out: Z) (data: Z) (hit: Z) (PreH1 : (0 <= ((string_length (substring_l)) + 1 ))) (PreH2 : (0 <= i)) (PreH3 : (i < strings_size_pre)) (PreH4 : (0 <= output_size)) (PreH5 : (output_size <= (i + 1 ))) (PreH6 : (output_size = (Zlength (output_rows_2)))) (PreH7 : (output_size = (Zlength (output_ptrs_2)))) (PreH8 : (out <> 0)) (PreH9 : (data <> 0)) (PreH10 : (hit <> 0)) (PreH11 : (rows_well_formed_7 rows strings_size_pre )) (PreH12 : (valid_string substring_l )) (PreH13 : ((string_length (substring_l)) < INT_MAX)) (PreH14 : (problem_7_pre_z rows )) (PreH15 : (filter_substring_state_7 rows substring_l (i + 1 ) output_rows_2 )) ,
+  TT && emp 
+|--
+  EX (output_rows: (@list (@list Z))) ,
+  “ (0 <= (i + 1 )) ” 
+  &&  “ ((i + 1 ) <= strings_size_pre) ” 
+  &&  “ ((Zlength (output_rows_2)) = (Zlength (output_rows))) ” 
+  &&  “ (filter_substring_state_7 rows substring_l (i + 1 ) output_rows ) ”
+  &&  emp
+).
 
 Definition filter_by_substring_entail_wit_8_2 := 
+(
 forall (substring_pre: Z) (strings_size_pre: Z) (strings_pre: Z) (substring_l: (@list Z)) (rows: (@list (@list Z))) (output_rows_2: (@list (@list Z))) (output_ptrs_2: (@list Z)) (i: Z) (output_size: Z) (out: Z) (data: Z) (hit: Z) (PreH1 : (0 <= i)) (PreH2 : (i < strings_size_pre)) (PreH3 : (0 <= output_size)) (PreH4 : (output_size <= (i + 1 ))) (PreH5 : (output_size = (Zlength (output_rows_2)))) (PreH6 : (output_size = (Zlength (output_ptrs_2)))) (PreH7 : (out <> 0)) (PreH8 : (data <> 0)) (PreH9 : (hit = 0)) (PreH10 : (rows_well_formed_7 rows strings_size_pre )) (PreH11 : (valid_string substring_l )) (PreH12 : ((string_length (substring_l)) < INT_MAX)) (PreH13 : (problem_7_pre_z rows )) (PreH14 : (filter_substring_state_7 rows substring_l (i + 1 ) output_rows_2 )) ,
-  ((&((out)  # "<anonymous struct>" ->ₛ "data")) # Ptr  |-> data)
-  **  ((&((out)  # "<anonymous struct>" ->ₛ "size")) # Int  |-> 0)
+  ((&((out)  # "anonymous struct 1" ->ₛ "data")) # Ptr  |-> data)
+  **  ((&((out)  # "anonymous struct 1" ->ₛ "size")) # Int  |-> 0)
   **  (CharPtrArray2.full strings_pre strings_size_pre rows )
   **  (store_string substring_pre substring_l )
   **  (PtrArray.seg data 0 output_size output_ptrs_2 )
@@ -675,19 +691,30 @@ forall (substring_pre: Z) (strings_size_pre: Z) (strings_pre: Z) (substring_l: (
   &&  “ ((string_length (substring_l)) < INT_MAX) ” 
   &&  “ (problem_7_pre_z rows ) ” 
   &&  “ (filter_substring_state_7 rows substring_l (i + 1 ) output_rows ) ”
-  &&  ((&((out)  # "<anonymous struct>" ->ₛ "data")) # Ptr  |-> data)
-  **  ((&((out)  # "<anonymous struct>" ->ₛ "size")) # Int  |-> 0)
+  &&  ((&((out)  # "anonymous struct 1" ->ₛ "data")) # Ptr  |-> data)
+  **  ((&((out)  # "anonymous struct 1" ->ₛ "size")) # Int  |-> 0)
   **  (CharPtrArray2.full strings_pre strings_size_pre rows )
   **  (store_string substring_pre substring_l )
   **  (PtrArray.seg data 0 output_size output_ptrs )
   **  (PtrArray.undef_seg data output_size strings_size_pre )
-.
+) \/
+(
+forall (strings_size_pre: Z) (substring_l: (@list Z)) (rows: (@list (@list Z))) (output_rows_2: (@list (@list Z))) (output_ptrs_2: (@list Z)) (i: Z) (output_size: Z) (out: Z) (data: Z) (hit: Z) (PreH1 : (0 <= ((string_length (substring_l)) + 1 ))) (PreH2 : (0 <= i)) (PreH3 : (i < strings_size_pre)) (PreH4 : (0 <= output_size)) (PreH5 : (output_size <= (i + 1 ))) (PreH6 : (output_size = (Zlength (output_rows_2)))) (PreH7 : (output_size = (Zlength (output_ptrs_2)))) (PreH8 : (out <> 0)) (PreH9 : (data <> 0)) (PreH10 : (hit = 0)) (PreH11 : (rows_well_formed_7 rows strings_size_pre )) (PreH12 : (valid_string substring_l )) (PreH13 : ((string_length (substring_l)) < INT_MAX)) (PreH14 : (problem_7_pre_z rows )) (PreH15 : (filter_substring_state_7 rows substring_l (i + 1 ) output_rows_2 )) ,
+  TT && emp 
+|--
+  EX (output_rows: (@list (@list Z))) ,
+  “ (0 <= (i + 1 )) ” 
+  &&  “ ((i + 1 ) <= strings_size_pre) ” 
+  &&  “ ((Zlength (output_rows_2)) = (Zlength (output_rows))) ” 
+  &&  “ (filter_substring_state_7 rows substring_l (i + 1 ) output_rows ) ”
+  &&  emp
+).
 
 Definition filter_by_substring_return_wit_1 := 
 (
 forall (substring_pre: Z) (strings_size_pre: Z) (strings_pre: Z) (substring_l: (@list Z)) (rows: (@list (@list Z))) (data_2: Z) (out: Z) (output_ptrs_2: (@list Z)) (output_rows_2: (@list (@list Z))) (output_size_2: Z) (i: Z) (PreH1 : (i >= strings_size_pre)) (PreH2 : (0 <= i)) (PreH3 : (i <= strings_size_pre)) (PreH4 : (0 <= output_size_2)) (PreH5 : (output_size_2 <= i)) (PreH6 : (output_size_2 = (Zlength (output_rows_2)))) (PreH7 : (output_size_2 = (Zlength (output_ptrs_2)))) (PreH8 : (out <> 0)) (PreH9 : (data_2 <> 0)) (PreH10 : (rows_well_formed_7 rows strings_size_pre )) (PreH11 : (valid_string substring_l )) (PreH12 : ((string_length (substring_l)) < INT_MAX)) (PreH13 : (problem_7_pre_z rows )) (PreH14 : (filter_substring_state_7 rows substring_l i output_rows_2 )) ,
-  ((&((out)  # "<anonymous struct>" ->ₛ "data")) # Ptr  |-> data_2)
-  **  ((&((out)  # "<anonymous struct>" ->ₛ "size")) # Int  |-> output_size_2)
+  ((&((out)  # "anonymous struct 1" ->ₛ "data")) # Ptr  |-> data_2)
+  **  ((&((out)  # "anonymous struct 1" ->ₛ "size")) # Int  |-> output_size_2)
   **  (CharPtrArray2.full strings_pre strings_size_pre rows )
   **  (store_string substring_pre substring_l )
   **  (PtrArray.seg data_2 0 output_size_2 output_ptrs_2 )
@@ -700,8 +727,8 @@ forall (substring_pre: Z) (strings_size_pre: Z) (strings_pre: Z) (substring_l: (
   &&  “ (output_size = (Zlength (output_rows))) ” 
   &&  “ (output_size = (Zlength (output_ptrs))) ” 
   &&  “ (problem_7_spec_z rows substring_l output_rows ) ”
-  &&  ((&((out)  # "<anonymous struct>" ->ₛ "data")) # Ptr  |-> data)
-  **  ((&((out)  # "<anonymous struct>" ->ₛ "size")) # Int  |-> output_size)
+  &&  ((&((out)  # "anonymous struct 1" ->ₛ "data")) # Ptr  |-> data)
+  **  ((&((out)  # "anonymous struct 1" ->ₛ "size")) # Int  |-> output_size)
   **  (CharPtrArray2.full strings_pre strings_size_pre rows )
   **  (store_string substring_pre substring_l )
   **  (PtrArray.seg data 0 output_size output_ptrs )
@@ -742,13 +769,13 @@ forall (substring_pre: Z) (strings_size_pre: Z) (strings_pre: Z) (substring_l: (
 
 Definition filter_by_substring_partial_solve_wit_2_pure := 
 forall (substring_pre: Z) (strings_size_pre: Z) (strings_pre: Z) (substring_l: (@list Z)) (rows: (@list (@list Z))) (retval: Z) (PreH1 : (retval <> 0)) (PreH2 : (0 <= ((string_length (substring_l)) + 1 ))) (PreH3 : (0 <= strings_size_pre)) (PreH4 : (strings_size_pre <= 100)) (PreH5 : (rows_well_formed_7 rows strings_size_pre )) (PreH6 : (valid_string substring_l )) (PreH7 : ((string_length (substring_l)) < INT_MAX)) (PreH8 : (problem_7_pre_z rows )) ,
-  ((&((retval)  # "<anonymous struct>" ->ₛ "data")) # Ptr  |->_)
-  **  ((&((retval)  # "<anonymous struct>" ->ₛ "size")) # Int  |-> 0)
+  ((&((retval)  # "anonymous struct 1" ->ₛ "data")) # Ptr  |->_)
+  **  ((&((retval)  # "anonymous struct 1" ->ₛ "size")) # Int  |-> 0)
   **  (CharArray.full substring_pre ((string_length (substring_l)) + 1 ) (c_string (substring_l)) )
   **  ((( &( "out" ) )) # Ptr  |-> retval)
-  **  ((( &( "substring" ) )) # Ptr  |-> substring_pre)
-  **  ((( &( "strings_size" ) )) # Int  |-> strings_size_pre)
   **  ((( &( "strings" ) )) # Ptr  |-> strings_pre)
+  **  ((( &( "strings_size" ) )) # Int  |-> strings_size_pre)
+  **  ((( &( "substring" ) )) # Ptr  |-> substring_pre)
   **  (CharPtrArray2.full strings_pre strings_size_pre rows )
 |--
   “ (0 <= strings_size_pre) ” 
@@ -757,8 +784,8 @@ forall (substring_pre: Z) (strings_size_pre: Z) (strings_pre: Z) (substring_l: (
 
 Definition filter_by_substring_partial_solve_wit_2_aux := 
 forall (substring_pre: Z) (strings_size_pre: Z) (strings_pre: Z) (substring_l: (@list Z)) (rows: (@list (@list Z))) (retval: Z) (PreH1 : (retval <> 0)) (PreH2 : (0 <= ((string_length (substring_l)) + 1 ))) (PreH3 : (0 <= strings_size_pre)) (PreH4 : (strings_size_pre <= 100)) (PreH5 : (rows_well_formed_7 rows strings_size_pre )) (PreH6 : (valid_string substring_l )) (PreH7 : ((string_length (substring_l)) < INT_MAX)) (PreH8 : (problem_7_pre_z rows )) ,
-  ((&((retval)  # "<anonymous struct>" ->ₛ "data")) # Ptr  |->_)
-  **  ((&((retval)  # "<anonymous struct>" ->ₛ "size")) # Int  |-> 0)
+  ((&((retval)  # "anonymous struct 1" ->ₛ "data")) # Ptr  |->_)
+  **  ((&((retval)  # "anonymous struct 1" ->ₛ "size")) # Int  |-> 0)
   **  (CharArray.full substring_pre ((string_length (substring_l)) + 1 ) (c_string (substring_l)) )
   **  (CharPtrArray2.full strings_pre strings_size_pre rows )
 |--
@@ -772,8 +799,8 @@ forall (substring_pre: Z) (strings_size_pre: Z) (strings_pre: Z) (substring_l: (
   &&  “ (valid_string substring_l ) ” 
   &&  “ ((string_length (substring_l)) < INT_MAX) ” 
   &&  “ (problem_7_pre_z rows ) ”
-  &&  ((&((retval)  # "<anonymous struct>" ->ₛ "data")) # Ptr  |->_)
-  **  ((&((retval)  # "<anonymous struct>" ->ₛ "size")) # Int  |-> 0)
+  &&  ((&((retval)  # "anonymous struct 1" ->ₛ "data")) # Ptr  |->_)
+  **  ((&((retval)  # "anonymous struct 1" ->ₛ "size")) # Int  |-> 0)
   **  (CharArray.full substring_pre ((string_length (substring_l)) + 1 ) (c_string (substring_l)) )
   **  (CharPtrArray2.full strings_pre strings_size_pre rows )
 .
@@ -791,10 +818,10 @@ forall (substring_pre: Z) (strings_size_pre: Z) (strings_pre: Z) (substring_l: (
   **  ((( &( "out" ) )) # Ptr  |-> out)
   **  ((( &( "data" ) )) # Ptr  |-> data)
   **  ((( &( "hit" ) )) # Ptr  |-> hit)
-  **  ((&((out)  # "<anonymous struct>" ->ₛ "data")) # Ptr  |-> data)
-  **  ((&((out)  # "<anonymous struct>" ->ₛ "size")) # Int  |-> 0)
+  **  ((&((out)  # "anonymous struct 1" ->ₛ "data")) # Ptr  |-> data)
+  **  ((&((out)  # "anonymous struct 1" ->ₛ "size")) # Int  |-> 0)
   **  (CharPtrArray2.missing_i strings_pre strings_size_pre i row_ptr rows )
-  **  (((strings_pre + (i * sizeof(PTR) ) )) # Ptr  |-> row_ptr)
+  **  (((strings_pre + (i * sizeof(PTR)))) # Ptr  |-> row_ptr)
   **  (store_string row_ptr (row_payload_z_7 ((Znth (i) (rows) ((@nil Z))))) )
   **  (store_string substring_pre substring_l )
   **  (PtrArray.seg data 0 output_size output_ptrs )
@@ -808,10 +835,10 @@ forall (substring_pre: Z) (strings_size_pre: Z) (strings_pre: Z) (substring_l: (
 
 Definition filter_by_substring_partial_solve_wit_3_aux := 
 forall (substring_pre: Z) (strings_size_pre: Z) (strings_pre: Z) (substring_l: (@list Z)) (rows: (@list (@list Z))) (row_ptr: Z) (output_rows: (@list (@list Z))) (output_ptrs: (@list Z)) (i: Z) (output_size: Z) (out: Z) (data: Z) (PreH1 : (0 <= i)) (PreH2 : (i < strings_size_pre)) (PreH3 : (0 <= output_size)) (PreH4 : (output_size <= i)) (PreH5 : (output_size = (Zlength (output_rows)))) (PreH6 : (output_size = (Zlength (output_ptrs)))) (PreH7 : (out <> 0)) (PreH8 : (data <> 0)) (PreH9 : (rows_well_formed_7 rows strings_size_pre )) (PreH10 : (valid_string substring_l )) (PreH11 : ((string_length (substring_l)) < INT_MAX)) (PreH12 : (problem_7_pre_z rows )) (PreH13 : (filter_substring_state_7 rows substring_l i output_rows )) (PreH14 : (valid_string (row_payload_z_7 ((Znth (i) (rows) ((@nil Z))))) )) (PreH15 : ((string_length ((row_payload_z_7 ((Znth (i) (rows) ((@nil Z))))))) < INT_MAX)) ,
-  ((&((out)  # "<anonymous struct>" ->ₛ "data")) # Ptr  |-> data)
-  **  ((&((out)  # "<anonymous struct>" ->ₛ "size")) # Int  |-> 0)
+  ((&((out)  # "anonymous struct 1" ->ₛ "data")) # Ptr  |-> data)
+  **  ((&((out)  # "anonymous struct 1" ->ₛ "size")) # Int  |-> 0)
   **  (CharPtrArray2.missing_i strings_pre strings_size_pre i row_ptr rows )
-  **  (((strings_pre + (i * sizeof(PTR) ) )) # Ptr  |-> row_ptr)
+  **  (((strings_pre + (i * sizeof(PTR)))) # Ptr  |-> row_ptr)
   **  (store_string row_ptr (row_payload_z_7 ((Znth (i) (rows) ((@nil Z))))) )
   **  (store_string substring_pre substring_l )
   **  (PtrArray.seg data 0 output_size output_ptrs )
@@ -840,10 +867,10 @@ forall (substring_pre: Z) (strings_size_pre: Z) (strings_pre: Z) (substring_l: (
   &&  “ ((string_length ((row_payload_z_7 ((Znth (i) (rows) ((@nil Z))))))) < INT_MAX) ”
   &&  (store_string row_ptr (row_payload_z_7 ((Znth (i) (rows) ((@nil Z))))) )
   **  (store_string substring_pre substring_l )
-  **  ((&((out)  # "<anonymous struct>" ->ₛ "data")) # Ptr  |-> data)
-  **  ((&((out)  # "<anonymous struct>" ->ₛ "size")) # Int  |-> 0)
+  **  ((&((out)  # "anonymous struct 1" ->ₛ "data")) # Ptr  |-> data)
+  **  ((&((out)  # "anonymous struct 1" ->ₛ "size")) # Int  |-> 0)
   **  (CharPtrArray2.missing_i strings_pre strings_size_pre i row_ptr rows )
-  **  (((strings_pre + (i * sizeof(PTR) ) )) # Ptr  |-> row_ptr)
+  **  (((strings_pre + (i * sizeof(PTR)))) # Ptr  |-> row_ptr)
   **  (PtrArray.seg data 0 output_size output_ptrs )
   **  (PtrArray.undef_seg data output_size strings_size_pre )
 .
@@ -852,10 +879,10 @@ Definition filter_by_substring_partial_solve_wit_3 := filter_by_substring_partia
 
 Definition filter_by_substring_partial_solve_wit_4 := 
 forall (substring_pre: Z) (strings_size_pre: Z) (strings_pre: Z) (substring_l: (@list Z)) (rows: (@list (@list Z))) (row_ptr: Z) (output_rows: (@list (@list Z))) (output_ptrs: (@list Z)) (i: Z) (output_size: Z) (hit: Z) (out: Z) (data: Z) (PreH1 : (0 <= i)) (PreH2 : (i < strings_size_pre)) (PreH3 : (0 <= output_size)) (PreH4 : (output_size <= i)) (PreH5 : (output_size = (Zlength (output_rows)))) (PreH6 : (output_size = (Zlength (output_ptrs)))) (PreH7 : (hit <> 0)) (PreH8 : (out <> 0)) (PreH9 : (data <> 0)) (PreH10 : (rows_well_formed_7 rows strings_size_pre )) (PreH11 : (valid_string substring_l )) (PreH12 : ((string_length (substring_l)) < INT_MAX)) (PreH13 : (problem_7_pre_z rows )) (PreH14 : (filter_substring_state_7 rows substring_l i output_rows )) (PreH15 : (substring_match_z_7 (Znth (i) (rows) ((@nil Z))) substring_l )) ,
-  ((&((out)  # "<anonymous struct>" ->ₛ "data")) # Ptr  |-> data)
-  **  ((&((out)  # "<anonymous struct>" ->ₛ "size")) # Int  |-> 0)
+  ((&((out)  # "anonymous struct 1" ->ₛ "data")) # Ptr  |-> data)
+  **  ((&((out)  # "anonymous struct 1" ->ₛ "size")) # Int  |-> 0)
   **  (CharPtrArray2.missing_i strings_pre strings_size_pre i row_ptr rows )
-  **  (((strings_pre + (i * sizeof(PTR) ) )) # Ptr  |-> row_ptr)
+  **  (((strings_pre + (i * sizeof(PTR)))) # Ptr  |-> row_ptr)
   **  (CharArray.full row_ptr (Zlength ((Znth (i) (rows) ((@nil Z))))) (Znth (i) (rows) ((@nil Z))) )
   **  (store_string substring_pre substring_l )
   **  (PtrArray.seg data 0 output_size output_ptrs )
@@ -878,13 +905,13 @@ forall (substring_pre: Z) (strings_size_pre: Z) (strings_pre: Z) (substring_l: (
   &&  “ (problem_7_pre_z rows ) ” 
   &&  “ (filter_substring_state_7 rows substring_l i output_rows ) ” 
   &&  “ (substring_match_z_7 (Znth (i) (rows) ((@nil Z))) substring_l ) ”
-  &&  (((data + (output_size * sizeof(PTR) ) )) # Ptr  |->_)
+  &&  (((data + (output_size * sizeof(PTR)))) # Ptr  |->_)
   **  (PtrArray.undef_seg data (output_size + 1 ) strings_size_pre )
   **  (CharArray.full substring_pre ((string_length (substring_l)) + 1 ) (c_string (substring_l)) )
-  **  ((&((out)  # "<anonymous struct>" ->ₛ "data")) # Ptr  |-> data)
-  **  ((&((out)  # "<anonymous struct>" ->ₛ "size")) # Int  |-> 0)
+  **  ((&((out)  # "anonymous struct 1" ->ₛ "data")) # Ptr  |-> data)
+  **  ((&((out)  # "anonymous struct 1" ->ₛ "size")) # Int  |-> 0)
   **  (CharPtrArray2.missing_i strings_pre strings_size_pre i row_ptr rows )
-  **  (((strings_pre + (i * sizeof(PTR) ) )) # Ptr  |-> row_ptr)
+  **  (((strings_pre + (i * sizeof(PTR)))) # Ptr  |-> row_ptr)
   **  (CharArray.full row_ptr (Zlength ((Znth (i) (rows) ((@nil Z))))) (Znth (i) (rows) ((@nil Z))) )
   **  (PtrArray.seg data 0 output_size output_ptrs )
 .

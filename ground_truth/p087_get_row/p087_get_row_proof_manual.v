@@ -26,6 +26,9 @@ Local Open Scope list_scope.
 
 (* Helper lemmas moved from the contract file; keep input/annotated_input proof-free. *)
 
+
+Require Import gt_qcp210_heap_compat.
+
 Lemma flatten_coords_87_length : forall coords,
   Zlength (flatten_coords_87 coords) = 2 * Zlength coords.
 Proof.
@@ -662,7 +665,7 @@ Ltac c87_basic :=
   try entailer!;
   try lia; try nia.
 
-Lemma proof_of_get_row_safety_wit_3 : get_row_safety_wit_3.
+Lemma gt_legacy_proof_of_get_row_safety_wit_3 : get_row_safety_wit_3.
 Proof.
   pre_process_default.
   pose proof PreH8 as Hmatch_all.
@@ -676,7 +679,7 @@ Proof.
   entailer!.
 Qed.
 
-Lemma proof_of_get_row_safety_wit_13 : get_row_safety_wit_13.
+Lemma gt_legacy_proof_of_get_row_safety_wit_13 : get_row_safety_wit_13.
 Proof.
   c87_basic.
 Qed.
@@ -735,8 +738,8 @@ Proof.
     pose proof (scan_state_87_start matrix sizes x_pre i output_l_2
       PreH13 ltac:(rewrite PreH11; lia) PreH15).
     entailer!.
-    rewrite sizeof_ptr.
-    cancel.
+    try rewrite sizeof_ptr.
+    try cancel.
     rewrite (Znth_indep matrix i __default__List_Z nil) by lia.
     exact H.
 Qed.
@@ -816,7 +819,7 @@ Proof.
     (Zlength (Znth i matrix nil)) (Znth i matrix nil)) with
     (IntArray.full row_ptr (Zlength (Znth i matrix nil))
       (Znth i matrix nil)) in Hmerge.
-  sep_apply Hmerge; try lia.
+  try (change Arch32.ptr_size_Z with ptr_size_Z in *); sep_apply Hmerge; try lia.
   rewrite replace_Znth_Znth by lia.
   entailer!.
   all: try solve [exact PreH25].

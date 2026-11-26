@@ -1,0 +1,13 @@
+All 5 files compile cleanly from scratch in dependency order. The complete final-check sequence passes:
+
+| Step | File | Status |
+|------|------|--------|
+| 1 | `deps/p002_truncate_number.v` | ✅ |
+| 2 | `p002_truncate_number_goal.v` | ✅ |
+| 3 | `p002_truncate_number_proof_auto.v` | ✅ |
+| 4 | `p002_truncate_number_proof_manual.v` | ✅ |
+| 5 | `p002_truncate_number_goal_check.v` | ✅ |
+
+The `proof_manual.v` contains 2 genuine proofs (`Qed.`) with no `Admitted`, `Abort`, or `Axiom`. The proofs use `Z.rem_mod_nonneg`, `Z.rem_nonneg`, and `Z.rem_bound_pos` to establish the remainder equality and bounds required by `problem_2_spec_z`.
+
+Final Result: Success

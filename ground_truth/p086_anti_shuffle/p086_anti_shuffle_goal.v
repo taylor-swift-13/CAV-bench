@@ -25,17 +25,9 @@ From SimpleC.EE.QCP_demos_LLM Require Import char_array_strategy_proof.
 (*----- Function p086_anti_shuffle -----*)
 
 Definition p086_anti_shuffle_safety_wit_1 := 
-forall (s_pre: Z) (len: Z) (l: (@list Z)) (retval: Z) ,
-  “ (retval = len) ” 
-  &&  “ forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0)) ” 
-  &&  “ (0 <= len) ” 
-  &&  “ (len < INT_MAX) ” 
-  &&  “ ((Zlength (l)) = len) ” 
-  &&  “ (problem_86_pre l ) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < len)) -> ((Znth (k_2) (l) (0)) <> 0)) ”
-  &&  ((( &( "cap" ) )) # Int  |->_)
-  **  (CharArray.full s_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
+forall (s_pre: Z) (len: Z) (l: (@list Z)) (retval: Z) (PreH1 : (retval = len)) (PreH2 : forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0))) (PreH3 : (0 <= len)) (PreH4 : (len < INT_MAX)) (PreH5 : ((Zlength (l)) = len)) (PreH6 : (problem_86_pre l )) (PreH7 : (ascii_range l )) (PreH8 : forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < len)) -> ((Znth (k_2) (l) (0)) <> 0))) ,
+  ((( &( "cap" ) )) # Int  |->_)
+  **  (CharArray.full s_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
   **  ((( &( "n" ) )) # Int  |-> retval)
   **  ((( &( "s" ) )) # Ptr  |-> s_pre)
 |--
@@ -44,17 +36,9 @@ forall (s_pre: Z) (len: Z) (l: (@list Z)) (retval: Z) ,
 .
 
 Definition p086_anti_shuffle_safety_wit_2 := 
-forall (s_pre: Z) (len: Z) (l: (@list Z)) (retval: Z) ,
-  “ (retval = len) ” 
-  &&  “ forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0)) ” 
-  &&  “ (0 <= len) ” 
-  &&  “ (len < INT_MAX) ” 
-  &&  “ ((Zlength (l)) = len) ” 
-  &&  “ (problem_86_pre l ) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < len)) -> ((Znth (k_2) (l) (0)) <> 0)) ”
-  &&  ((( &( "cap" ) )) # Int  |->_)
-  **  (CharArray.full s_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
+forall (s_pre: Z) (len: Z) (l: (@list Z)) (retval: Z) (PreH1 : (retval = len)) (PreH2 : forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0))) (PreH3 : (0 <= len)) (PreH4 : (len < INT_MAX)) (PreH5 : ((Zlength (l)) = len)) (PreH6 : (problem_86_pre l )) (PreH7 : (ascii_range l )) (PreH8 : forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < len)) -> ((Znth (k_2) (l) (0)) <> 0))) ,
+  ((( &( "cap" ) )) # Int  |->_)
+  **  (CharArray.full s_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
   **  ((( &( "n" ) )) # Int  |-> retval)
   **  ((( &( "s" ) )) # Ptr  |-> s_pre)
 |--
@@ -63,25 +47,14 @@ forall (s_pre: Z) (len: Z) (l: (@list Z)) (retval: Z) ,
 .
 
 Definition p086_anti_shuffle_safety_wit_3 := 
-forall (s_pre: Z) (len: Z) (l: (@list Z)) (retval: Z) (retval_2: Z) (retval_3: Z) ,
-  “ (retval_3 <> 0) ” 
-  &&  “ (retval_2 <> 0) ” 
-  &&  “ (0 <= (len + 1 )) ” 
-  &&  “ (retval = len) ” 
-  &&  “ forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0)) ” 
-  &&  “ (0 <= len) ” 
-  &&  “ (len < INT_MAX) ” 
-  &&  “ ((Zlength (l)) = len) ” 
-  &&  “ (problem_86_pre l ) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < len)) -> ((Znth (k_2) (l) (0)) <> 0)) ”
-  &&  ((( &( "out_len" ) )) # Int  |->_)
+forall (s_pre: Z) (len: Z) (l: (@list Z)) (retval: Z) (retval_2: Z) (retval_3: Z) (PreH1 : (retval_3 <> 0)) (PreH2 : (retval_2 <> 0)) (PreH3 : (0 <= (len + 1 ))) (PreH4 : (retval = len)) (PreH5 : forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0))) (PreH6 : (0 <= len)) (PreH7 : (len < INT_MAX)) (PreH8 : ((Zlength (l)) = len)) (PreH9 : (problem_86_pre l )) (PreH10 : (ascii_range l )) (PreH11 : forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < len)) -> ((Znth (k_2) (l) (0)) <> 0))) ,
+  ((( &( "out_len" ) )) # Int  |->_)
   **  (CharArray.undef_full retval_3 (retval + 1 ) )
   **  ((( &( "cur" ) )) # Ptr  |-> retval_3)
   **  (CharArray.undef_full retval_2 (retval + 1 ) )
   **  ((( &( "out" ) )) # Ptr  |-> retval_2)
   **  ((( &( "cap" ) )) # Int  |-> (retval + 1 ))
-  **  (CharArray.full s_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
+  **  (CharArray.full s_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
   **  ((( &( "n" ) )) # Int  |-> retval)
   **  ((( &( "s" ) )) # Ptr  |-> s_pre)
 |--
@@ -90,26 +63,15 @@ forall (s_pre: Z) (len: Z) (l: (@list Z)) (retval: Z) (retval_2: Z) (retval_3: Z
 .
 
 Definition p086_anti_shuffle_safety_wit_4 := 
-forall (s_pre: Z) (len: Z) (l: (@list Z)) (retval: Z) (retval_2: Z) (retval_3: Z) ,
-  “ (retval_3 <> 0) ” 
-  &&  “ (retval_2 <> 0) ” 
-  &&  “ (0 <= (len + 1 )) ” 
-  &&  “ (retval = len) ” 
-  &&  “ forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0)) ” 
-  &&  “ (0 <= len) ” 
-  &&  “ (len < INT_MAX) ” 
-  &&  “ ((Zlength (l)) = len) ” 
-  &&  “ (problem_86_pre l ) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < len)) -> ((Znth (k_2) (l) (0)) <> 0)) ”
-  &&  ((( &( "cur_len" ) )) # Int  |->_)
+forall (s_pre: Z) (len: Z) (l: (@list Z)) (retval: Z) (retval_2: Z) (retval_3: Z) (PreH1 : (retval_3 <> 0)) (PreH2 : (retval_2 <> 0)) (PreH3 : (0 <= (len + 1 ))) (PreH4 : (retval = len)) (PreH5 : forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0))) (PreH6 : (0 <= len)) (PreH7 : (len < INT_MAX)) (PreH8 : ((Zlength (l)) = len)) (PreH9 : (problem_86_pre l )) (PreH10 : (ascii_range l )) (PreH11 : forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < len)) -> ((Znth (k_2) (l) (0)) <> 0))) ,
+  ((( &( "cur_len" ) )) # Int  |->_)
   **  ((( &( "out_len" ) )) # Int  |-> 0)
   **  (CharArray.undef_full retval_3 (retval + 1 ) )
   **  ((( &( "cur" ) )) # Ptr  |-> retval_3)
   **  (CharArray.undef_full retval_2 (retval + 1 ) )
   **  ((( &( "out" ) )) # Ptr  |-> retval_2)
   **  ((( &( "cap" ) )) # Int  |-> (retval + 1 ))
-  **  (CharArray.full s_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
+  **  (CharArray.full s_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
   **  ((( &( "n" ) )) # Int  |-> retval)
   **  ((( &( "s" ) )) # Ptr  |-> s_pre)
 |--
@@ -118,19 +80,8 @@ forall (s_pre: Z) (len: Z) (l: (@list Z)) (retval: Z) (retval_2: Z) (retval_3: Z
 .
 
 Definition p086_anti_shuffle_safety_wit_5 := 
-forall (s_pre: Z) (len: Z) (l: (@list Z)) (retval: Z) (retval_2: Z) (retval_3: Z) ,
-  “ (retval_3 <> 0) ” 
-  &&  “ (retval_2 <> 0) ” 
-  &&  “ (0 <= (len + 1 )) ” 
-  &&  “ (retval = len) ” 
-  &&  “ forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0)) ” 
-  &&  “ (0 <= len) ” 
-  &&  “ (len < INT_MAX) ” 
-  &&  “ ((Zlength (l)) = len) ” 
-  &&  “ (problem_86_pre l ) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < len)) -> ((Znth (k_2) (l) (0)) <> 0)) ”
-  &&  ((( &( "i" ) )) # Int  |->_)
+forall (s_pre: Z) (len: Z) (l: (@list Z)) (retval: Z) (retval_2: Z) (retval_3: Z) (PreH1 : (retval_3 <> 0)) (PreH2 : (retval_2 <> 0)) (PreH3 : (0 <= (len + 1 ))) (PreH4 : (retval = len)) (PreH5 : forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0))) (PreH6 : (0 <= len)) (PreH7 : (len < INT_MAX)) (PreH8 : ((Zlength (l)) = len)) (PreH9 : (problem_86_pre l )) (PreH10 : (ascii_range l )) (PreH11 : forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < len)) -> ((Znth (k_2) (l) (0)) <> 0))) ,
+  ((( &( "i" ) )) # Int  |->_)
   **  ((( &( "cur_len" ) )) # Int  |-> 0)
   **  ((( &( "out_len" ) )) # Int  |-> 0)
   **  (CharArray.undef_full retval_3 (retval + 1 ) )
@@ -138,7 +89,7 @@ forall (s_pre: Z) (len: Z) (l: (@list Z)) (retval: Z) (retval_2: Z) (retval_3: Z
   **  (CharArray.undef_full retval_2 (retval + 1 ) )
   **  ((( &( "out" ) )) # Ptr  |-> retval_2)
   **  ((( &( "cap" ) )) # Int  |-> (retval + 1 ))
-  **  (CharArray.full s_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
+  **  (CharArray.full s_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
   **  ((( &( "n" ) )) # Int  |-> retval)
   **  ((( &( "s" ) )) # Ptr  |-> s_pre)
 |--
@@ -147,27 +98,8 @@ forall (s_pre: Z) (len: Z) (l: (@list Z)) (retval: Z) (retval_2: Z) (retval_3: Z
 .
 
 Definition p086_anti_shuffle_safety_wit_6 := 
-forall (s_pre: Z) (len: Z) (l: (@list Z)) (cur_len: Z) (out_len: Z) (i: Z) (cur: Z) (out: Z) (cap: Z) ,
-  “ (i < len) ” 
-  &&  “ (cap = (len + 1 )) ” 
-  &&  “ (out <> 0) ” 
-  &&  “ (cur <> 0) ” 
-  &&  “ (0 <= len) ” 
-  &&  “ (len < INT_MAX) ” 
-  &&  “ ((Zlength (l)) = len) ” 
-  &&  “ (problem_86_pre l ) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0)) ” 
-  &&  “ (0 <= i) ” 
-  &&  “ (i <= len) ” 
-  &&  “ (out_len = (Zlength ((anti_out_prefix (i) (l))))) ” 
-  &&  “ (cur_len = (Zlength ((anti_cur_prefix (i) (l))))) ” 
-  &&  “ (0 <= out_len) ” 
-  &&  “ (out_len <= len) ” 
-  &&  “ (0 <= cur_len) ” 
-  &&  “ (cur_len <= len) ” 
-  &&  “ ((out_len + cur_len ) <= len) ”
-  &&  (CharArray.full s_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
+forall (s_pre: Z) (len: Z) (l: (@list Z)) (cur_len: Z) (out_len: Z) (i: Z) (cur: Z) (out: Z) (cap: Z) (PreH1 : (i < len)) (PreH2 : (cap = (len + 1 ))) (PreH3 : (out <> 0)) (PreH4 : (cur <> 0)) (PreH5 : (0 <= len)) (PreH6 : (len < INT_MAX)) (PreH7 : ((Zlength (l)) = len)) (PreH8 : (problem_86_pre l )) (PreH9 : (ascii_range l )) (PreH10 : forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0))) (PreH11 : (0 <= i)) (PreH12 : (i <= len)) (PreH13 : (out_len = (Zlength ((anti_out_prefix (i) (l)))))) (PreH14 : (cur_len = (Zlength ((anti_cur_prefix (i) (l)))))) (PreH15 : (0 <= out_len)) (PreH16 : (out_len <= len)) (PreH17 : (0 <= cur_len)) (PreH18 : (cur_len <= len)) (PreH19 : ((out_len + cur_len ) <= len)) ,
+  (CharArray.full s_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
   **  ((( &( "s" ) )) # Ptr  |-> s_pre)
   **  ((( &( "n" ) )) # Int  |-> len)
   **  ((( &( "cap" ) )) # Int  |-> cap)
@@ -186,31 +118,10 @@ forall (s_pre: Z) (len: Z) (l: (@list Z)) (cur_len: Z) (out_len: Z) (i: Z) (cur:
 .
 
 Definition p086_anti_shuffle_safety_wit_7 := 
-forall (s_pre: Z) (len: Z) (l: (@list Z)) (cur_len: Z) (out_len: Z) (i: Z) (cur: Z) (out: Z) (cap: Z) ,
-  “ (0 <= (len + 1 )) ” 
-  &&  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) <> 32) ” 
-  &&  “ (i < len) ” 
-  &&  “ (cap = (len + 1 )) ” 
-  &&  “ (out <> 0) ” 
-  &&  “ (cur <> 0) ” 
-  &&  “ (0 <= len) ” 
-  &&  “ (len < INT_MAX) ” 
-  &&  “ ((Zlength (l)) = len) ” 
-  &&  “ (problem_86_pre l ) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0)) ” 
-  &&  “ (0 <= i) ” 
-  &&  “ (i <= len) ” 
-  &&  “ (out_len = (Zlength ((anti_out_prefix (i) (l))))) ” 
-  &&  “ (cur_len = (Zlength ((anti_cur_prefix (i) (l))))) ” 
-  &&  “ (0 <= out_len) ” 
-  &&  “ (out_len <= len) ” 
-  &&  “ (0 <= cur_len) ” 
-  &&  “ (cur_len <= len) ” 
-  &&  “ ((out_len + cur_len ) <= len) ”
-  &&  (CharArray.full cur (cur_len + 1 ) (app ((anti_cur_prefix (i) (l))) ((cons ((Znth i (app (l) ((cons (0) (nil)))) 0)) (nil)))) )
+forall (s_pre: Z) (len: Z) (l: (@list Z)) (cur_len: Z) (out_len: Z) (i: Z) (cur: Z) (out: Z) (cap: Z) (PreH1 : (0 <= (len + 1 ))) (PreH2 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <> 32)) (PreH3 : (i < len)) (PreH4 : (cap = (len + 1 ))) (PreH5 : (out <> 0)) (PreH6 : (cur <> 0)) (PreH7 : (0 <= len)) (PreH8 : (len < INT_MAX)) (PreH9 : ((Zlength (l)) = len)) (PreH10 : (problem_86_pre l )) (PreH11 : (ascii_range l )) (PreH12 : forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0))) (PreH13 : (0 <= i)) (PreH14 : (i <= len)) (PreH15 : (out_len = (Zlength ((anti_out_prefix (i) (l)))))) (PreH16 : (cur_len = (Zlength ((anti_cur_prefix (i) (l)))))) (PreH17 : (0 <= out_len)) (PreH18 : (out_len <= len)) (PreH19 : (0 <= cur_len)) (PreH20 : (cur_len <= len)) (PreH21 : ((out_len + cur_len ) <= len)) ,
+  (CharArray.full cur (cur_len + 1 ) (app ((anti_cur_prefix (i) (l))) ((cons ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0)) ((@nil Z))))) )
   **  (CharArray.undef_seg cur (cur_len + 1 ) cap )
-  **  (CharArray.full s_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
+  **  (CharArray.full s_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
   **  ((( &( "s" ) )) # Ptr  |-> s_pre)
   **  ((( &( "n" ) )) # Int  |-> len)
   **  ((( &( "cap" ) )) # Int  |-> cap)
@@ -227,31 +138,10 @@ forall (s_pre: Z) (len: Z) (l: (@list Z)) (cur_len: Z) (out_len: Z) (i: Z) (cur:
 .
 
 Definition p086_anti_shuffle_safety_wit_8 := 
-forall (s_pre: Z) (len: Z) (l: (@list Z)) (cur_len: Z) (out_len: Z) (i: Z) (cur: Z) (out: Z) (cap: Z) ,
-  “ (0 <= (len + 1 )) ” 
-  &&  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) <> 32) ” 
-  &&  “ (i < len) ” 
-  &&  “ (cap = (len + 1 )) ” 
-  &&  “ (out <> 0) ” 
-  &&  “ (cur <> 0) ” 
-  &&  “ (0 <= len) ” 
-  &&  “ (len < INT_MAX) ” 
-  &&  “ ((Zlength (l)) = len) ” 
-  &&  “ (problem_86_pre l ) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0)) ” 
-  &&  “ (0 <= i) ” 
-  &&  “ (i <= len) ” 
-  &&  “ (out_len = (Zlength ((anti_out_prefix (i) (l))))) ” 
-  &&  “ (cur_len = (Zlength ((anti_cur_prefix (i) (l))))) ” 
-  &&  “ (0 <= out_len) ” 
-  &&  “ (out_len <= len) ” 
-  &&  “ (0 <= cur_len) ” 
-  &&  “ (cur_len <= len) ” 
-  &&  “ ((out_len + cur_len ) <= len) ”
-  &&  (CharArray.full cur (cur_len + 1 ) (app ((anti_cur_prefix (i) (l))) ((cons ((Znth i (app (l) ((cons (0) (nil)))) 0)) (nil)))) )
+forall (s_pre: Z) (len: Z) (l: (@list Z)) (cur_len: Z) (out_len: Z) (i: Z) (cur: Z) (out: Z) (cap: Z) (PreH1 : (0 <= (len + 1 ))) (PreH2 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <> 32)) (PreH3 : (i < len)) (PreH4 : (cap = (len + 1 ))) (PreH5 : (out <> 0)) (PreH6 : (cur <> 0)) (PreH7 : (0 <= len)) (PreH8 : (len < INT_MAX)) (PreH9 : ((Zlength (l)) = len)) (PreH10 : (problem_86_pre l )) (PreH11 : (ascii_range l )) (PreH12 : forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0))) (PreH13 : (0 <= i)) (PreH14 : (i <= len)) (PreH15 : (out_len = (Zlength ((anti_out_prefix (i) (l)))))) (PreH16 : (cur_len = (Zlength ((anti_cur_prefix (i) (l)))))) (PreH17 : (0 <= out_len)) (PreH18 : (out_len <= len)) (PreH19 : (0 <= cur_len)) (PreH20 : (cur_len <= len)) (PreH21 : ((out_len + cur_len ) <= len)) ,
+  (CharArray.full cur (cur_len + 1 ) (app ((anti_cur_prefix (i) (l))) ((cons ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0)) ((@nil Z))))) )
   **  (CharArray.undef_seg cur (cur_len + 1 ) cap )
-  **  (CharArray.full s_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
+  **  (CharArray.full s_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
   **  ((( &( "s" ) )) # Ptr  |-> s_pre)
   **  ((( &( "n" ) )) # Int  |-> len)
   **  ((( &( "cap" ) )) # Int  |-> cap)
@@ -268,32 +158,11 @@ forall (s_pre: Z) (len: Z) (l: (@list Z)) (cur_len: Z) (out_len: Z) (i: Z) (cur:
 .
 
 Definition p086_anti_shuffle_safety_wit_9 := 
-forall (s_pre: Z) (len: Z) (l: (@list Z)) (cur_len: Z) (out_len: Z) (i: Z) (cur: Z) (out: Z) (cap: Z) ,
-  “ (0 <= (len + 1 )) ” 
-  &&  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) = 32) ” 
-  &&  “ (i < len) ” 
-  &&  “ (cap = (len + 1 )) ” 
-  &&  “ (out <> 0) ” 
-  &&  “ (cur <> 0) ” 
-  &&  “ (0 <= len) ” 
-  &&  “ (len < INT_MAX) ” 
-  &&  “ ((Zlength (l)) = len) ” 
-  &&  “ (problem_86_pre l ) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0)) ” 
-  &&  “ (0 <= i) ” 
-  &&  “ (i <= len) ” 
-  &&  “ (out_len = (Zlength ((anti_out_prefix (i) (l))))) ” 
-  &&  “ (cur_len = (Zlength ((anti_cur_prefix (i) (l))))) ” 
-  &&  “ (0 <= out_len) ” 
-  &&  “ (out_len <= len) ” 
-  &&  “ (0 <= cur_len) ” 
-  &&  “ (cur_len <= len) ” 
-  &&  “ ((out_len + cur_len ) <= len) ”
-  &&  (CharArray.full out (out_len + cur_len ) (app ((anti_out_prefix (i) (l))) ((sort_chars ((anti_cur_prefix (i) (l)))))) )
+forall (s_pre: Z) (len: Z) (l: (@list Z)) (cur_len: Z) (out_len: Z) (i: Z) (cur: Z) (out: Z) (cap: Z) (PreH1 : (0 <= (len + 1 ))) (PreH2 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) = 32)) (PreH3 : (i < len)) (PreH4 : (cap = (len + 1 ))) (PreH5 : (out <> 0)) (PreH6 : (cur <> 0)) (PreH7 : (0 <= len)) (PreH8 : (len < INT_MAX)) (PreH9 : ((Zlength (l)) = len)) (PreH10 : (problem_86_pre l )) (PreH11 : (ascii_range l )) (PreH12 : forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0))) (PreH13 : (0 <= i)) (PreH14 : (i <= len)) (PreH15 : (out_len = (Zlength ((anti_out_prefix (i) (l)))))) (PreH16 : (cur_len = (Zlength ((anti_cur_prefix (i) (l)))))) (PreH17 : (0 <= out_len)) (PreH18 : (out_len <= len)) (PreH19 : (0 <= cur_len)) (PreH20 : (cur_len <= len)) (PreH21 : ((out_len + cur_len ) <= len)) ,
+  (CharArray.full out (out_len + cur_len ) (app ((anti_out_prefix (i) (l))) ((sort_chars ((anti_cur_prefix (i) (l)))))) )
   **  (CharArray.undef_seg out (out_len + cur_len ) cap )
   **  (CharArray.full cur cur_len (sort_chars ((anti_cur_prefix (i) (l)))) )
-  **  (CharArray.full s_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
+  **  (CharArray.full s_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
   **  ((( &( "s" ) )) # Ptr  |-> s_pre)
   **  ((( &( "n" ) )) # Int  |-> len)
   **  ((( &( "cap" ) )) # Int  |-> cap)
@@ -309,32 +178,11 @@ forall (s_pre: Z) (len: Z) (l: (@list Z)) (cur_len: Z) (out_len: Z) (i: Z) (cur:
 .
 
 Definition p086_anti_shuffle_safety_wit_10 := 
-forall (s_pre: Z) (len: Z) (l: (@list Z)) (cur_len: Z) (out_len: Z) (i: Z) (cur: Z) (out: Z) (cap: Z) ,
-  “ (0 <= (len + 1 )) ” 
-  &&  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) = 32) ” 
-  &&  “ (i < len) ” 
-  &&  “ (cap = (len + 1 )) ” 
-  &&  “ (out <> 0) ” 
-  &&  “ (cur <> 0) ” 
-  &&  “ (0 <= len) ” 
-  &&  “ (len < INT_MAX) ” 
-  &&  “ ((Zlength (l)) = len) ” 
-  &&  “ (problem_86_pre l ) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0)) ” 
-  &&  “ (0 <= i) ” 
-  &&  “ (i <= len) ” 
-  &&  “ (out_len = (Zlength ((anti_out_prefix (i) (l))))) ” 
-  &&  “ (cur_len = (Zlength ((anti_cur_prefix (i) (l))))) ” 
-  &&  “ (0 <= out_len) ” 
-  &&  “ (out_len <= len) ” 
-  &&  “ (0 <= cur_len) ” 
-  &&  “ (cur_len <= len) ” 
-  &&  “ ((out_len + cur_len ) <= len) ”
-  &&  (CharArray.full out (out_len + cur_len ) (app ((anti_out_prefix (i) (l))) ((sort_chars ((anti_cur_prefix (i) (l)))))) )
+forall (s_pre: Z) (len: Z) (l: (@list Z)) (cur_len: Z) (out_len: Z) (i: Z) (cur: Z) (out: Z) (cap: Z) (PreH1 : (0 <= (len + 1 ))) (PreH2 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) = 32)) (PreH3 : (i < len)) (PreH4 : (cap = (len + 1 ))) (PreH5 : (out <> 0)) (PreH6 : (cur <> 0)) (PreH7 : (0 <= len)) (PreH8 : (len < INT_MAX)) (PreH9 : ((Zlength (l)) = len)) (PreH10 : (problem_86_pre l )) (PreH11 : (ascii_range l )) (PreH12 : forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0))) (PreH13 : (0 <= i)) (PreH14 : (i <= len)) (PreH15 : (out_len = (Zlength ((anti_out_prefix (i) (l)))))) (PreH16 : (cur_len = (Zlength ((anti_cur_prefix (i) (l)))))) (PreH17 : (0 <= out_len)) (PreH18 : (out_len <= len)) (PreH19 : (0 <= cur_len)) (PreH20 : (cur_len <= len)) (PreH21 : ((out_len + cur_len ) <= len)) ,
+  (CharArray.full out (out_len + cur_len ) (app ((anti_out_prefix (i) (l))) ((sort_chars ((anti_cur_prefix (i) (l)))))) )
   **  (CharArray.undef_seg out (out_len + cur_len ) cap )
   **  (CharArray.full cur cur_len (sort_chars ((anti_cur_prefix (i) (l)))) )
-  **  (CharArray.full s_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
+  **  (CharArray.full s_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
   **  ((( &( "s" ) )) # Ptr  |-> s_pre)
   **  ((( &( "n" ) )) # Int  |-> len)
   **  ((( &( "cap" ) )) # Int  |-> cap)
@@ -350,32 +198,11 @@ forall (s_pre: Z) (len: Z) (l: (@list Z)) (cur_len: Z) (out_len: Z) (i: Z) (cur:
 .
 
 Definition p086_anti_shuffle_safety_wit_11 := 
-forall (s_pre: Z) (len: Z) (l: (@list Z)) (cur_len: Z) (out_len: Z) (i: Z) (cur: Z) (out: Z) (cap: Z) ,
-  “ (0 <= (len + 1 )) ” 
-  &&  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) = 32) ” 
-  &&  “ (i < len) ” 
-  &&  “ (cap = (len + 1 )) ” 
-  &&  “ (out <> 0) ” 
-  &&  “ (cur <> 0) ” 
-  &&  “ (0 <= len) ” 
-  &&  “ (len < INT_MAX) ” 
-  &&  “ ((Zlength (l)) = len) ” 
-  &&  “ (problem_86_pre l ) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0)) ” 
-  &&  “ (0 <= i) ” 
-  &&  “ (i <= len) ” 
-  &&  “ (out_len = (Zlength ((anti_out_prefix (i) (l))))) ” 
-  &&  “ (cur_len = (Zlength ((anti_cur_prefix (i) (l))))) ” 
-  &&  “ (0 <= out_len) ” 
-  &&  “ (out_len <= len) ” 
-  &&  “ (0 <= cur_len) ” 
-  &&  “ (cur_len <= len) ” 
-  &&  “ ((out_len + cur_len ) <= len) ”
-  &&  (CharArray.full out (out_len + cur_len ) (app ((anti_out_prefix (i) (l))) ((sort_chars ((anti_cur_prefix (i) (l)))))) )
+forall (s_pre: Z) (len: Z) (l: (@list Z)) (cur_len: Z) (out_len: Z) (i: Z) (cur: Z) (out: Z) (cap: Z) (PreH1 : (0 <= (len + 1 ))) (PreH2 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) = 32)) (PreH3 : (i < len)) (PreH4 : (cap = (len + 1 ))) (PreH5 : (out <> 0)) (PreH6 : (cur <> 0)) (PreH7 : (0 <= len)) (PreH8 : (len < INT_MAX)) (PreH9 : ((Zlength (l)) = len)) (PreH10 : (problem_86_pre l )) (PreH11 : (ascii_range l )) (PreH12 : forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0))) (PreH13 : (0 <= i)) (PreH14 : (i <= len)) (PreH15 : (out_len = (Zlength ((anti_out_prefix (i) (l)))))) (PreH16 : (cur_len = (Zlength ((anti_cur_prefix (i) (l)))))) (PreH17 : (0 <= out_len)) (PreH18 : (out_len <= len)) (PreH19 : (0 <= cur_len)) (PreH20 : (cur_len <= len)) (PreH21 : ((out_len + cur_len ) <= len)) ,
+  (CharArray.full out (out_len + cur_len ) (app ((anti_out_prefix (i) (l))) ((sort_chars ((anti_cur_prefix (i) (l)))))) )
   **  (CharArray.undef_seg out (out_len + cur_len ) cap )
   **  (CharArray.full cur cur_len (sort_chars ((anti_cur_prefix (i) (l)))) )
-  **  (CharArray.full s_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
+  **  (CharArray.full s_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
   **  ((( &( "s" ) )) # Ptr  |-> s_pre)
   **  ((( &( "n" ) )) # Int  |-> len)
   **  ((( &( "cap" ) )) # Int  |-> cap)
@@ -391,33 +218,11 @@ forall (s_pre: Z) (len: Z) (l: (@list Z)) (cur_len: Z) (out_len: Z) (i: Z) (cur:
 .
 
 Definition p086_anti_shuffle_safety_wit_12 := 
-forall (s_pre: Z) (len: Z) (l: (@list Z)) (cur_len: Z) (out_len: Z) (i: Z) (cur: Z) (out: Z) (cap: Z) ,
-  “ (0 <= (out_len + cur_len )) ” 
-  &&  “ (0 <= (len + 1 )) ” 
-  &&  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) = 32) ” 
-  &&  “ (i < len) ” 
-  &&  “ (cap = (len + 1 )) ” 
-  &&  “ (out <> 0) ” 
-  &&  “ (cur <> 0) ” 
-  &&  “ (0 <= len) ” 
-  &&  “ (len < INT_MAX) ” 
-  &&  “ ((Zlength (l)) = len) ” 
-  &&  “ (problem_86_pre l ) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0)) ” 
-  &&  “ (0 <= i) ” 
-  &&  “ (i <= len) ” 
-  &&  “ (out_len = (Zlength ((anti_out_prefix (i) (l))))) ” 
-  &&  “ (cur_len = (Zlength ((anti_cur_prefix (i) (l))))) ” 
-  &&  “ (0 <= out_len) ” 
-  &&  “ (out_len <= len) ” 
-  &&  “ (0 <= cur_len) ” 
-  &&  “ (cur_len <= len) ” 
-  &&  “ ((out_len + cur_len ) <= len) ”
-  &&  (CharArray.full out ((out_len + cur_len ) + 1 ) (app ((app ((anti_out_prefix (i) (l))) ((sort_chars ((anti_cur_prefix (i) (l))))))) ((cons (32) (nil)))) )
+forall (s_pre: Z) (len: Z) (l: (@list Z)) (cur_len: Z) (out_len: Z) (i: Z) (cur: Z) (out: Z) (cap: Z) (PreH1 : (0 <= (out_len + cur_len ))) (PreH2 : (0 <= (len + 1 ))) (PreH3 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) = 32)) (PreH4 : (i < len)) (PreH5 : (cap = (len + 1 ))) (PreH6 : (out <> 0)) (PreH7 : (cur <> 0)) (PreH8 : (0 <= len)) (PreH9 : (len < INT_MAX)) (PreH10 : ((Zlength (l)) = len)) (PreH11 : (problem_86_pre l )) (PreH12 : (ascii_range l )) (PreH13 : forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0))) (PreH14 : (0 <= i)) (PreH15 : (i <= len)) (PreH16 : (out_len = (Zlength ((anti_out_prefix (i) (l)))))) (PreH17 : (cur_len = (Zlength ((anti_cur_prefix (i) (l)))))) (PreH18 : (0 <= out_len)) (PreH19 : (out_len <= len)) (PreH20 : (0 <= cur_len)) (PreH21 : (cur_len <= len)) (PreH22 : ((out_len + cur_len ) <= len)) ,
+  (CharArray.full out ((out_len + cur_len ) + 1 ) (app ((app ((anti_out_prefix (i) (l))) ((sort_chars ((anti_cur_prefix (i) (l))))))) ((cons (32) ((@nil Z))))) )
   **  (CharArray.undef_seg out ((out_len + cur_len ) + 1 ) cap )
   **  (CharArray.full cur cur_len (sort_chars ((anti_cur_prefix (i) (l)))) )
-  **  (CharArray.full s_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
+  **  (CharArray.full s_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
   **  ((( &( "s" ) )) # Ptr  |-> s_pre)
   **  ((( &( "n" ) )) # Int  |-> len)
   **  ((( &( "cap" ) )) # Int  |-> cap)
@@ -433,33 +238,11 @@ forall (s_pre: Z) (len: Z) (l: (@list Z)) (cur_len: Z) (out_len: Z) (i: Z) (cur:
 .
 
 Definition p086_anti_shuffle_safety_wit_13 := 
-forall (s_pre: Z) (len: Z) (l: (@list Z)) (cur_len: Z) (out_len: Z) (i: Z) (cur: Z) (out: Z) (cap: Z) ,
-  “ (0 <= (out_len + cur_len )) ” 
-  &&  “ (0 <= (len + 1 )) ” 
-  &&  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) = 32) ” 
-  &&  “ (i < len) ” 
-  &&  “ (cap = (len + 1 )) ” 
-  &&  “ (out <> 0) ” 
-  &&  “ (cur <> 0) ” 
-  &&  “ (0 <= len) ” 
-  &&  “ (len < INT_MAX) ” 
-  &&  “ ((Zlength (l)) = len) ” 
-  &&  “ (problem_86_pre l ) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0)) ” 
-  &&  “ (0 <= i) ” 
-  &&  “ (i <= len) ” 
-  &&  “ (out_len = (Zlength ((anti_out_prefix (i) (l))))) ” 
-  &&  “ (cur_len = (Zlength ((anti_cur_prefix (i) (l))))) ” 
-  &&  “ (0 <= out_len) ” 
-  &&  “ (out_len <= len) ” 
-  &&  “ (0 <= cur_len) ” 
-  &&  “ (cur_len <= len) ” 
-  &&  “ ((out_len + cur_len ) <= len) ”
-  &&  (CharArray.full out ((out_len + cur_len ) + 1 ) (app ((app ((anti_out_prefix (i) (l))) ((sort_chars ((anti_cur_prefix (i) (l))))))) ((cons (32) (nil)))) )
+forall (s_pre: Z) (len: Z) (l: (@list Z)) (cur_len: Z) (out_len: Z) (i: Z) (cur: Z) (out: Z) (cap: Z) (PreH1 : (0 <= (out_len + cur_len ))) (PreH2 : (0 <= (len + 1 ))) (PreH3 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) = 32)) (PreH4 : (i < len)) (PreH5 : (cap = (len + 1 ))) (PreH6 : (out <> 0)) (PreH7 : (cur <> 0)) (PreH8 : (0 <= len)) (PreH9 : (len < INT_MAX)) (PreH10 : ((Zlength (l)) = len)) (PreH11 : (problem_86_pre l )) (PreH12 : (ascii_range l )) (PreH13 : forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0))) (PreH14 : (0 <= i)) (PreH15 : (i <= len)) (PreH16 : (out_len = (Zlength ((anti_out_prefix (i) (l)))))) (PreH17 : (cur_len = (Zlength ((anti_cur_prefix (i) (l)))))) (PreH18 : (0 <= out_len)) (PreH19 : (out_len <= len)) (PreH20 : (0 <= cur_len)) (PreH21 : (cur_len <= len)) (PreH22 : ((out_len + cur_len ) <= len)) ,
+  (CharArray.full out ((out_len + cur_len ) + 1 ) (app ((app ((anti_out_prefix (i) (l))) ((sort_chars ((anti_cur_prefix (i) (l))))))) ((cons (32) ((@nil Z))))) )
   **  (CharArray.undef_seg out ((out_len + cur_len ) + 1 ) cap )
   **  (CharArray.full cur cur_len (sort_chars ((anti_cur_prefix (i) (l)))) )
-  **  (CharArray.full s_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
+  **  (CharArray.full s_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
   **  ((( &( "s" ) )) # Ptr  |-> s_pre)
   **  ((( &( "n" ) )) # Int  |-> len)
   **  ((( &( "cap" ) )) # Int  |-> cap)
@@ -475,73 +258,10 @@ forall (s_pre: Z) (len: Z) (l: (@list Z)) (cur_len: Z) (out_len: Z) (i: Z) (cur:
 .
 
 Definition p086_anti_shuffle_safety_wit_14 := 
-forall (s_pre: Z) (len: Z) (l: (@list Z)) (cur_len: Z) (out_len: Z) (i: Z) (cur: Z) (out: Z) (cap: Z) ,
-  “ (0 <= (out_len + cur_len )) ” 
-  &&  “ (0 <= (len + 1 )) ” 
-  &&  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) = 32) ” 
-  &&  “ (i < len) ” 
-  &&  “ (cap = (len + 1 )) ” 
-  &&  “ (out <> 0) ” 
-  &&  “ (cur <> 0) ” 
-  &&  “ (0 <= len) ” 
-  &&  “ (len < INT_MAX) ” 
-  &&  “ ((Zlength (l)) = len) ” 
-  &&  “ (problem_86_pre l ) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0)) ” 
-  &&  “ (0 <= i) ” 
-  &&  “ (i <= len) ” 
-  &&  “ (out_len = (Zlength ((anti_out_prefix (i) (l))))) ” 
-  &&  “ (cur_len = (Zlength ((anti_cur_prefix (i) (l))))) ” 
-  &&  “ (0 <= out_len) ” 
-  &&  “ (out_len <= len) ” 
-  &&  “ (0 <= cur_len) ” 
-  &&  “ (cur_len <= len) ” 
-  &&  “ ((out_len + cur_len ) <= len) ”
-  &&  (CharArray.full out ((out_len + cur_len ) + 1 ) (app ((app ((anti_out_prefix (i) (l))) ((sort_chars ((anti_cur_prefix (i) (l))))))) ((cons (32) (nil)))) )
-  **  (CharArray.undef_seg out ((out_len + cur_len ) + 1 ) cap )
-  **  (CharArray.full cur cur_len (sort_chars ((anti_cur_prefix (i) (l)))) )
-  **  (CharArray.full s_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
-  **  ((( &( "s" ) )) # Ptr  |-> s_pre)
-  **  ((( &( "n" ) )) # Int  |-> len)
-  **  ((( &( "cap" ) )) # Int  |-> cap)
-  **  ((( &( "out" ) )) # Ptr  |-> out)
-  **  ((( &( "cur" ) )) # Ptr  |-> cur)
-  **  ((( &( "i" ) )) # Int  |-> i)
-  **  ((( &( "out_len" ) )) # Int  |-> ((out_len + cur_len ) + 1 ))
-  **  ((( &( "cur_len" ) )) # Int  |-> 0)
-  **  (CharArray.undef_seg cur cur_len cap )
-|--
-  “ ((i + 1 ) <= INT_MAX) ” 
-  &&  “ ((INT_MIN) <= (i + 1 )) ”
-.
-
-Definition p086_anti_shuffle_safety_wit_15 := 
-forall (s_pre: Z) (len: Z) (l: (@list Z)) (cur_len: Z) (out_len: Z) (i: Z) (cur: Z) (out: Z) (cap: Z) ,
-  “ (0 <= (len + 1 )) ” 
-  &&  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) <> 32) ” 
-  &&  “ (i < len) ” 
-  &&  “ (cap = (len + 1 )) ” 
-  &&  “ (out <> 0) ” 
-  &&  “ (cur <> 0) ” 
-  &&  “ (0 <= len) ” 
-  &&  “ (len < INT_MAX) ” 
-  &&  “ ((Zlength (l)) = len) ” 
-  &&  “ (problem_86_pre l ) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0)) ” 
-  &&  “ (0 <= i) ” 
-  &&  “ (i <= len) ” 
-  &&  “ (out_len = (Zlength ((anti_out_prefix (i) (l))))) ” 
-  &&  “ (cur_len = (Zlength ((anti_cur_prefix (i) (l))))) ” 
-  &&  “ (0 <= out_len) ” 
-  &&  “ (out_len <= len) ” 
-  &&  “ (0 <= cur_len) ” 
-  &&  “ (cur_len <= len) ” 
-  &&  “ ((out_len + cur_len ) <= len) ”
-  &&  (CharArray.full cur (cur_len + 1 ) (app ((anti_cur_prefix (i) (l))) ((cons ((Znth i (app (l) ((cons (0) (nil)))) 0)) (nil)))) )
+forall (s_pre: Z) (len: Z) (l: (@list Z)) (cur_len: Z) (out_len: Z) (i: Z) (cur: Z) (out: Z) (cap: Z) (PreH1 : (0 <= (len + 1 ))) (PreH2 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <> 32)) (PreH3 : (i < len)) (PreH4 : (cap = (len + 1 ))) (PreH5 : (out <> 0)) (PreH6 : (cur <> 0)) (PreH7 : (0 <= len)) (PreH8 : (len < INT_MAX)) (PreH9 : ((Zlength (l)) = len)) (PreH10 : (problem_86_pre l )) (PreH11 : (ascii_range l )) (PreH12 : forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0))) (PreH13 : (0 <= i)) (PreH14 : (i <= len)) (PreH15 : (out_len = (Zlength ((anti_out_prefix (i) (l)))))) (PreH16 : (cur_len = (Zlength ((anti_cur_prefix (i) (l)))))) (PreH17 : (0 <= out_len)) (PreH18 : (out_len <= len)) (PreH19 : (0 <= cur_len)) (PreH20 : (cur_len <= len)) (PreH21 : ((out_len + cur_len ) <= len)) ,
+  (CharArray.full cur (cur_len + 1 ) (app ((anti_cur_prefix (i) (l))) ((cons ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0)) ((@nil Z))))) )
   **  (CharArray.undef_seg cur (cur_len + 1 ) cap )
-  **  (CharArray.full s_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
+  **  (CharArray.full s_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
   **  ((( &( "s" ) )) # Ptr  |-> s_pre)
   **  ((( &( "n" ) )) # Int  |-> len)
   **  ((( &( "cap" ) )) # Int  |-> cap)
@@ -557,29 +277,29 @@ forall (s_pre: Z) (len: Z) (l: (@list Z)) (cur_len: Z) (out_len: Z) (i: Z) (cur:
   &&  “ ((INT_MIN) <= (i + 1 )) ”
 .
 
+Definition p086_anti_shuffle_safety_wit_15 := 
+forall (s_pre: Z) (len: Z) (l: (@list Z)) (cur_len: Z) (out_len: Z) (i: Z) (cur: Z) (out: Z) (cap: Z) (PreH1 : (0 <= (out_len + cur_len ))) (PreH2 : (0 <= (len + 1 ))) (PreH3 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) = 32)) (PreH4 : (i < len)) (PreH5 : (cap = (len + 1 ))) (PreH6 : (out <> 0)) (PreH7 : (cur <> 0)) (PreH8 : (0 <= len)) (PreH9 : (len < INT_MAX)) (PreH10 : ((Zlength (l)) = len)) (PreH11 : (problem_86_pre l )) (PreH12 : (ascii_range l )) (PreH13 : forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0))) (PreH14 : (0 <= i)) (PreH15 : (i <= len)) (PreH16 : (out_len = (Zlength ((anti_out_prefix (i) (l)))))) (PreH17 : (cur_len = (Zlength ((anti_cur_prefix (i) (l)))))) (PreH18 : (0 <= out_len)) (PreH19 : (out_len <= len)) (PreH20 : (0 <= cur_len)) (PreH21 : (cur_len <= len)) (PreH22 : ((out_len + cur_len ) <= len)) ,
+  (CharArray.full out ((out_len + cur_len ) + 1 ) (app ((app ((anti_out_prefix (i) (l))) ((sort_chars ((anti_cur_prefix (i) (l))))))) ((cons (32) ((@nil Z))))) )
+  **  (CharArray.undef_seg out ((out_len + cur_len ) + 1 ) cap )
+  **  (CharArray.full cur cur_len (sort_chars ((anti_cur_prefix (i) (l)))) )
+  **  (CharArray.full s_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
+  **  ((( &( "s" ) )) # Ptr  |-> s_pre)
+  **  ((( &( "n" ) )) # Int  |-> len)
+  **  ((( &( "cap" ) )) # Int  |-> cap)
+  **  ((( &( "out" ) )) # Ptr  |-> out)
+  **  ((( &( "cur" ) )) # Ptr  |-> cur)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "out_len" ) )) # Int  |-> ((out_len + cur_len ) + 1 ))
+  **  ((( &( "cur_len" ) )) # Int  |-> 0)
+  **  (CharArray.undef_seg cur cur_len cap )
+|--
+  “ ((i + 1 ) <= INT_MAX) ” 
+  &&  “ ((INT_MIN) <= (i + 1 )) ”
+.
+
 Definition p086_anti_shuffle_safety_wit_16 := 
-forall (s_pre: Z) (len: Z) (l: (@list Z)) (cur_len: Z) (out_len: Z) (i: Z) (cur: Z) (out: Z) (cap: Z) ,
-  “ (0 <= (len + 1 )) ” 
-  &&  “ (i >= len) ” 
-  &&  “ (cap = (len + 1 )) ” 
-  &&  “ (out <> 0) ” 
-  &&  “ (cur <> 0) ” 
-  &&  “ (0 <= len) ” 
-  &&  “ (len < INT_MAX) ” 
-  &&  “ ((Zlength (l)) = len) ” 
-  &&  “ (problem_86_pre l ) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0)) ” 
-  &&  “ (0 <= i) ” 
-  &&  “ (i <= len) ” 
-  &&  “ (out_len = (Zlength ((anti_out_prefix (i) (l))))) ” 
-  &&  “ (cur_len = (Zlength ((anti_cur_prefix (i) (l))))) ” 
-  &&  “ (0 <= out_len) ” 
-  &&  “ (out_len <= len) ” 
-  &&  “ (0 <= cur_len) ” 
-  &&  “ (cur_len <= len) ” 
-  &&  “ ((out_len + cur_len ) <= len) ”
-  &&  (CharArray.full out (out_len + cur_len ) (app ((anti_out_prefix (len) (l))) ((sort_chars ((anti_cur_prefix (len) (l)))))) )
+forall (s_pre: Z) (len: Z) (l: (@list Z)) (cur_len: Z) (out_len: Z) (i: Z) (cur: Z) (out: Z) (cap: Z) (PreH1 : (0 <= (len + 1 ))) (PreH2 : (i >= len)) (PreH3 : (cap = (len + 1 ))) (PreH4 : (out <> 0)) (PreH5 : (cur <> 0)) (PreH6 : (0 <= len)) (PreH7 : (len < INT_MAX)) (PreH8 : ((Zlength (l)) = len)) (PreH9 : (problem_86_pre l )) (PreH10 : (ascii_range l )) (PreH11 : forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0))) (PreH12 : (0 <= i)) (PreH13 : (i <= len)) (PreH14 : (out_len = (Zlength ((anti_out_prefix (i) (l)))))) (PreH15 : (cur_len = (Zlength ((anti_cur_prefix (i) (l)))))) (PreH16 : (0 <= out_len)) (PreH17 : (out_len <= len)) (PreH18 : (0 <= cur_len)) (PreH19 : (cur_len <= len)) (PreH20 : ((out_len + cur_len ) <= len)) ,
+  (CharArray.full out (out_len + cur_len ) (app ((anti_out_prefix (len) (l))) ((sort_chars ((anti_cur_prefix (len) (l)))))) )
   **  (CharArray.undef_seg out (out_len + cur_len ) cap )
   **  (CharArray.full cur cur_len (sort_chars ((anti_cur_prefix (len) (l)))) )
   **  ((( &( "s" ) )) # Ptr  |-> s_pre)
@@ -590,7 +310,7 @@ forall (s_pre: Z) (len: Z) (l: (@list Z)) (cur_len: Z) (out_len: Z) (i: Z) (cur:
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "out_len" ) )) # Int  |-> out_len)
   **  ((( &( "cur_len" ) )) # Int  |-> cur_len)
-  **  (CharArray.full s_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
+  **  (CharArray.full s_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
   **  (CharArray.undef_seg cur cur_len cap )
 |--
   “ ((out_len + cur_len ) <= INT_MAX) ” 
@@ -598,29 +318,8 @@ forall (s_pre: Z) (len: Z) (l: (@list Z)) (cur_len: Z) (out_len: Z) (i: Z) (cur:
 .
 
 Definition p086_anti_shuffle_safety_wit_17 := 
-forall (s_pre: Z) (len: Z) (l: (@list Z)) (cur_len: Z) (out_len: Z) (i: Z) (cur: Z) (out: Z) (cap: Z) ,
-  “ (0 <= (out_len + cur_len )) ” 
-  &&  “ (0 <= (len + 1 )) ” 
-  &&  “ (i >= len) ” 
-  &&  “ (cap = (len + 1 )) ” 
-  &&  “ (out <> 0) ” 
-  &&  “ (cur <> 0) ” 
-  &&  “ (0 <= len) ” 
-  &&  “ (len < INT_MAX) ” 
-  &&  “ ((Zlength (l)) = len) ” 
-  &&  “ (problem_86_pre l ) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0)) ” 
-  &&  “ (0 <= i) ” 
-  &&  “ (i <= len) ” 
-  &&  “ (out_len = (Zlength ((anti_out_prefix (i) (l))))) ” 
-  &&  “ (cur_len = (Zlength ((anti_cur_prefix (i) (l))))) ” 
-  &&  “ (0 <= out_len) ” 
-  &&  “ (out_len <= len) ” 
-  &&  “ (0 <= cur_len) ” 
-  &&  “ (cur_len <= len) ” 
-  &&  “ ((out_len + cur_len ) <= len) ”
-  &&  (CharArray.full out (out_len + cur_len ) (app ((anti_out_prefix (len) (l))) ((sort_chars ((anti_cur_prefix (len) (l)))))) )
+forall (s_pre: Z) (len: Z) (l: (@list Z)) (cur_len: Z) (out_len: Z) (i: Z) (cur: Z) (out: Z) (cap: Z) (PreH1 : (0 <= (out_len + cur_len ))) (PreH2 : (0 <= (len + 1 ))) (PreH3 : (i >= len)) (PreH4 : (cap = (len + 1 ))) (PreH5 : (out <> 0)) (PreH6 : (cur <> 0)) (PreH7 : (0 <= len)) (PreH8 : (len < INT_MAX)) (PreH9 : ((Zlength (l)) = len)) (PreH10 : (problem_86_pre l )) (PreH11 : (ascii_range l )) (PreH12 : forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0))) (PreH13 : (0 <= i)) (PreH14 : (i <= len)) (PreH15 : (out_len = (Zlength ((anti_out_prefix (i) (l)))))) (PreH16 : (cur_len = (Zlength ((anti_cur_prefix (i) (l)))))) (PreH17 : (0 <= out_len)) (PreH18 : (out_len <= len)) (PreH19 : (0 <= cur_len)) (PreH20 : (cur_len <= len)) (PreH21 : ((out_len + cur_len ) <= len)) ,
+  (CharArray.full out (out_len + cur_len ) (app ((anti_out_prefix (len) (l))) ((sort_chars ((anti_cur_prefix (len) (l)))))) )
   **  (CharArray.undef_seg out (out_len + cur_len ) cap )
   **  ((( &( "s" ) )) # Ptr  |-> s_pre)
   **  ((( &( "n" ) )) # Int  |-> len)
@@ -630,36 +329,15 @@ forall (s_pre: Z) (len: Z) (l: (@list Z)) (cur_len: Z) (out_len: Z) (i: Z) (cur:
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "out_len" ) )) # Int  |-> (out_len + cur_len ))
   **  ((( &( "cur_len" ) )) # Int  |-> cur_len)
-  **  (CharArray.full s_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
+  **  (CharArray.full s_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
 |--
   “ (0 <= INT_MAX) ” 
   &&  “ ((INT_MIN) <= 0) ”
 .
 
 Definition p086_anti_shuffle_safety_wit_18 := 
-forall (s_pre: Z) (len: Z) (l: (@list Z)) (cur_len: Z) (out_len: Z) (i: Z) (cur: Z) (out: Z) (cap: Z) ,
-  “ (0 <= (out_len + cur_len )) ” 
-  &&  “ (0 <= (len + 1 )) ” 
-  &&  “ (i >= len) ” 
-  &&  “ (cap = (len + 1 )) ” 
-  &&  “ (out <> 0) ” 
-  &&  “ (cur <> 0) ” 
-  &&  “ (0 <= len) ” 
-  &&  “ (len < INT_MAX) ” 
-  &&  “ ((Zlength (l)) = len) ” 
-  &&  “ (problem_86_pre l ) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0)) ” 
-  &&  “ (0 <= i) ” 
-  &&  “ (i <= len) ” 
-  &&  “ (out_len = (Zlength ((anti_out_prefix (i) (l))))) ” 
-  &&  “ (cur_len = (Zlength ((anti_cur_prefix (i) (l))))) ” 
-  &&  “ (0 <= out_len) ” 
-  &&  “ (out_len <= len) ” 
-  &&  “ (0 <= cur_len) ” 
-  &&  “ (cur_len <= len) ” 
-  &&  “ ((out_len + cur_len ) <= len) ”
-  &&  (CharArray.full out (out_len + cur_len ) (app ((anti_out_prefix (len) (l))) ((sort_chars ((anti_cur_prefix (len) (l)))))) )
+forall (s_pre: Z) (len: Z) (l: (@list Z)) (cur_len: Z) (out_len: Z) (i: Z) (cur: Z) (out: Z) (cap: Z) (PreH1 : (0 <= (out_len + cur_len ))) (PreH2 : (0 <= (len + 1 ))) (PreH3 : (i >= len)) (PreH4 : (cap = (len + 1 ))) (PreH5 : (out <> 0)) (PreH6 : (cur <> 0)) (PreH7 : (0 <= len)) (PreH8 : (len < INT_MAX)) (PreH9 : ((Zlength (l)) = len)) (PreH10 : (problem_86_pre l )) (PreH11 : (ascii_range l )) (PreH12 : forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0))) (PreH13 : (0 <= i)) (PreH14 : (i <= len)) (PreH15 : (out_len = (Zlength ((anti_out_prefix (i) (l)))))) (PreH16 : (cur_len = (Zlength ((anti_cur_prefix (i) (l)))))) (PreH17 : (0 <= out_len)) (PreH18 : (out_len <= len)) (PreH19 : (0 <= cur_len)) (PreH20 : (cur_len <= len)) (PreH21 : ((out_len + cur_len ) <= len)) ,
+  (CharArray.full out (out_len + cur_len ) (app ((anti_out_prefix (len) (l))) ((sort_chars ((anti_cur_prefix (len) (l)))))) )
   **  (CharArray.undef_seg out (out_len + cur_len ) cap )
   **  ((( &( "s" ) )) # Ptr  |-> s_pre)
   **  ((( &( "n" ) )) # Int  |-> len)
@@ -669,28 +347,18 @@ forall (s_pre: Z) (len: Z) (l: (@list Z)) (cur_len: Z) (out_len: Z) (i: Z) (cur:
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "out_len" ) )) # Int  |-> (out_len + cur_len ))
   **  ((( &( "cur_len" ) )) # Int  |-> 0)
-  **  (CharArray.full s_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
+  **  (CharArray.full s_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
 |--
   “ (0 <= INT_MAX) ” 
   &&  “ ((INT_MIN) <= 0) ”
 .
 
 Definition p086_anti_shuffle_entail_wit_1 := 
-forall (s_pre: Z) (len: Z) (l: (@list Z)) (retval: Z) (retval_2: Z) (retval_3: Z) ,
-  “ (retval_3 <> 0) ” 
-  &&  “ (retval_2 <> 0) ” 
-  &&  “ (0 <= (len + 1 )) ” 
-  &&  “ (retval = len) ” 
-  &&  “ forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < len)) -> ((Znth (k_2) (l) (0)) <> 0)) ” 
-  &&  “ (0 <= len) ” 
-  &&  “ (len < INT_MAX) ” 
-  &&  “ ((Zlength (l)) = len) ” 
-  &&  “ (problem_86_pre l ) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ forall (k_3: Z) , (((0 <= k_3) /\ (k_3 < len)) -> ((Znth (k_3) (l) (0)) <> 0)) ”
-  &&  (CharArray.undef_full retval_3 (retval + 1 ) )
+(
+forall (s_pre: Z) (len: Z) (l: (@list Z)) (retval: Z) (retval_2: Z) (retval_3: Z) (PreH1 : (retval_3 <> 0)) (PreH2 : (retval_2 <> 0)) (PreH3 : (0 <= (len + 1 ))) (PreH4 : (retval = len)) (PreH5 : forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < len)) -> ((Znth (k_2) (l) (0)) <> 0))) (PreH6 : (0 <= len)) (PreH7 : (len < INT_MAX)) (PreH8 : ((Zlength (l)) = len)) (PreH9 : (problem_86_pre l )) (PreH10 : (ascii_range l )) (PreH11 : forall (k_3: Z) , (((0 <= k_3) /\ (k_3 < len)) -> ((Znth (k_3) (l) (0)) <> 0))) ,
+  (CharArray.undef_full retval_3 (retval + 1 ) )
   **  (CharArray.undef_full retval_2 (retval + 1 ) )
-  **  (CharArray.full s_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
+  **  (CharArray.full s_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
   **  ((( &( "n" ) )) # Int  |-> retval)
 |--
   “ ((retval + 1 ) = (len + 1 )) ” 
@@ -712,39 +380,55 @@ forall (s_pre: Z) (len: Z) (l: (@list Z)) (retval: Z) (retval_2: Z) (retval_3: Z
   &&  “ (0 <= len) ” 
   &&  “ ((0 + 0 ) <= len) ”
   &&  ((( &( "n" ) )) # Int  |-> len)
-  **  (CharArray.full s_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
+  **  (CharArray.full s_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
   **  (CharArray.full retval_2 0 (anti_out_prefix (0) (l)) )
   **  (CharArray.undef_seg retval_2 0 (retval + 1 ) )
   **  (CharArray.full retval_3 0 (anti_cur_prefix (0) (l)) )
   **  (CharArray.undef_seg retval_3 0 (retval + 1 ) )
+) \/
+(
+forall (len: Z) (l: (@list Z)) (retval: Z) (retval_2: Z) (retval_3: Z) (PreH1 : (retval_3 <> 0)) (PreH2 : (retval_2 <> 0)) (PreH3 : (0 <= (len + 1 ))) (PreH4 : (retval = len)) (PreH5 : forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < len)) -> ((Znth (k_2) (l) (0)) <> 0))) (PreH6 : (0 <= len)) (PreH7 : (len < INT_MAX)) (PreH8 : ((Zlength (l)) = len)) (PreH9 : (problem_86_pre l )) (PreH10 : (ascii_range l )) (PreH11 : forall (k_3: Z) , (((0 <= k_3) /\ (k_3 < len)) -> ((Znth (k_3) (l) (0)) <> 0))) ,
+  TT && emp 
+|--
+  “ (0 = (Zlength ((anti_cur_prefix (0) (l))))) ” 
+  &&  “ (0 = (Zlength ((anti_out_prefix (0) (l))))) ” 
+  &&  “ forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0)) ” 
+  &&  “ ((anti_out_prefix (0) (l)) = (@nil Z)) ” 
+  &&  “ ((anti_cur_prefix (0) (l)) = (@nil Z)) ”
+  &&  emp
+).
+
+Definition p086_anti_shuffle_entail_wit_1_split_goal_1 := 
+forall (len: Z) (l: (@list Z)) (retval: Z) (retval_2: Z) (retval_3: Z) (PreH1 : (retval_3 <> 0)) (PreH2 : (retval_2 <> 0)) (PreH3 : (0 <= (len + 1 ))) (PreH4 : (retval = len)) (PreH5 : forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < len)) -> ((Znth (k_2) (l) (0)) <> 0))) (PreH6 : (0 <= len)) (PreH7 : (len < INT_MAX)) (PreH8 : ((Zlength (l)) = len)) (PreH9 : (problem_86_pre l )) (PreH10 : (ascii_range l )) (PreH11 : forall (k_3: Z) , (((0 <= k_3) /\ (k_3 < len)) -> ((Znth (k_3) (l) (0)) <> 0))) ,
+  (0 = (Zlength ((anti_cur_prefix (0) (l)))))
+.
+
+Definition p086_anti_shuffle_entail_wit_1_split_goal_2 := 
+forall (len: Z) (l: (@list Z)) (retval: Z) (retval_2: Z) (retval_3: Z) (PreH1 : (retval_3 <> 0)) (PreH2 : (retval_2 <> 0)) (PreH3 : (0 <= (len + 1 ))) (PreH4 : (retval = len)) (PreH5 : forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < len)) -> ((Znth (k_2) (l) (0)) <> 0))) (PreH6 : (0 <= len)) (PreH7 : (len < INT_MAX)) (PreH8 : ((Zlength (l)) = len)) (PreH9 : (problem_86_pre l )) (PreH10 : (ascii_range l )) (PreH11 : forall (k_3: Z) , (((0 <= k_3) /\ (k_3 < len)) -> ((Znth (k_3) (l) (0)) <> 0))) ,
+  (0 = (Zlength ((anti_out_prefix (0) (l)))))
+.
+
+Definition p086_anti_shuffle_entail_wit_1_split_goal_3 := 
+forall (len: Z) (l: (@list Z)) (retval: Z) (retval_2: Z) (retval_3: Z) (PreH1 : (retval_3 <> 0)) (PreH2 : (retval_2 <> 0)) (PreH3 : (0 <= (len + 1 ))) (PreH4 : (retval = len)) (PreH5 : forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < len)) -> ((Znth (k_2) (l) (0)) <> 0))) (PreH6 : (0 <= len)) (PreH7 : (len < INT_MAX)) (PreH8 : ((Zlength (l)) = len)) (PreH9 : (problem_86_pre l )) (PreH10 : (ascii_range l )) (PreH11 : forall (k_3: Z) , (((0 <= k_3) /\ (k_3 < len)) -> ((Znth (k_3) (l) (0)) <> 0))) ,
+  forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0))
+.
+
+Definition p086_anti_shuffle_entail_wit_1_split_goal_4 := 
+forall (len: Z) (l: (@list Z)) (retval: Z) (retval_2: Z) (retval_3: Z) (PreH1 : (retval_3 <> 0)) (PreH2 : (retval_2 <> 0)) (PreH3 : (0 <= (len + 1 ))) (PreH4 : (retval = len)) (PreH5 : forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < len)) -> ((Znth (k_2) (l) (0)) <> 0))) (PreH6 : (0 <= len)) (PreH7 : (len < INT_MAX)) (PreH8 : ((Zlength (l)) = len)) (PreH9 : (problem_86_pre l )) (PreH10 : (ascii_range l )) (PreH11 : forall (k_3: Z) , (((0 <= k_3) /\ (k_3 < len)) -> ((Znth (k_3) (l) (0)) <> 0))) ,
+  ((anti_out_prefix (0) (l)) = (@nil Z))
+.
+
+Definition p086_anti_shuffle_entail_wit_1_split_goal_5 := 
+forall (len: Z) (l: (@list Z)) (retval: Z) (retval_2: Z) (retval_3: Z) (PreH1 : (retval_3 <> 0)) (PreH2 : (retval_2 <> 0)) (PreH3 : (0 <= (len + 1 ))) (PreH4 : (retval = len)) (PreH5 : forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < len)) -> ((Znth (k_2) (l) (0)) <> 0))) (PreH6 : (0 <= len)) (PreH7 : (len < INT_MAX)) (PreH8 : ((Zlength (l)) = len)) (PreH9 : (problem_86_pre l )) (PreH10 : (ascii_range l )) (PreH11 : forall (k_3: Z) , (((0 <= k_3) /\ (k_3 < len)) -> ((Znth (k_3) (l) (0)) <> 0))) ,
+  ((anti_cur_prefix (0) (l)) = (@nil Z))
 .
 
 Definition p086_anti_shuffle_entail_wit_2_1 := 
-forall (s_pre: Z) (len: Z) (l: (@list Z)) (cur_len: Z) (out_len: Z) (i: Z) (cur: Z) (out: Z) (cap: Z) ,
-  “ (0 <= (len + 1 )) ” 
-  &&  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) <> 32) ” 
-  &&  “ (i < len) ” 
-  &&  “ (cap = (len + 1 )) ” 
-  &&  “ (out <> 0) ” 
-  &&  “ (cur <> 0) ” 
-  &&  “ (0 <= len) ” 
-  &&  “ (len < INT_MAX) ” 
-  &&  “ ((Zlength (l)) = len) ” 
-  &&  “ (problem_86_pre l ) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0)) ” 
-  &&  “ (0 <= i) ” 
-  &&  “ (i <= len) ” 
-  &&  “ (out_len = (Zlength ((anti_out_prefix (i) (l))))) ” 
-  &&  “ (cur_len = (Zlength ((anti_cur_prefix (i) (l))))) ” 
-  &&  “ (0 <= out_len) ” 
-  &&  “ (out_len <= len) ” 
-  &&  “ (0 <= cur_len) ” 
-  &&  “ (cur_len <= len) ” 
-  &&  “ ((out_len + cur_len ) <= len) ”
-  &&  (CharArray.full cur (cur_len + 1 ) (app ((anti_cur_prefix (i) (l))) ((cons ((Znth i (app (l) ((cons (0) (nil)))) 0)) (nil)))) )
+(
+forall (s_pre: Z) (len: Z) (l: (@list Z)) (cur_len: Z) (out_len: Z) (i: Z) (cur: Z) (out: Z) (cap: Z) (PreH1 : (0 <= (len + 1 ))) (PreH2 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <> 32)) (PreH3 : (i < len)) (PreH4 : (cap = (len + 1 ))) (PreH5 : (out <> 0)) (PreH6 : (cur <> 0)) (PreH7 : (0 <= len)) (PreH8 : (len < INT_MAX)) (PreH9 : ((Zlength (l)) = len)) (PreH10 : (problem_86_pre l )) (PreH11 : (ascii_range l )) (PreH12 : forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0))) (PreH13 : (0 <= i)) (PreH14 : (i <= len)) (PreH15 : (out_len = (Zlength ((anti_out_prefix (i) (l)))))) (PreH16 : (cur_len = (Zlength ((anti_cur_prefix (i) (l)))))) (PreH17 : (0 <= out_len)) (PreH18 : (out_len <= len)) (PreH19 : (0 <= cur_len)) (PreH20 : (cur_len <= len)) (PreH21 : ((out_len + cur_len ) <= len)) ,
+  (CharArray.full cur (cur_len + 1 ) (app ((anti_cur_prefix (i) (l))) ((cons ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0)) ((@nil Z))))) )
   **  (CharArray.undef_seg cur (cur_len + 1 ) cap )
-  **  (CharArray.full s_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
+  **  (CharArray.full s_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
   **  (CharArray.full out out_len (anti_out_prefix (i) (l)) )
   **  (CharArray.undef_seg out out_len cap )
 |--
@@ -766,41 +450,62 @@ forall (s_pre: Z) (len: Z) (l: (@list Z)) (cur_len: Z) (out_len: Z) (i: Z) (cur:
   &&  “ (0 <= (cur_len + 1 )) ” 
   &&  “ ((cur_len + 1 ) <= len) ” 
   &&  “ ((out_len + (cur_len + 1 ) ) <= len) ”
-  &&  (CharArray.full s_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
+  &&  (CharArray.full s_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
   **  (CharArray.full out out_len (anti_out_prefix ((i + 1 )) (l)) )
   **  (CharArray.undef_seg out out_len cap )
   **  (CharArray.full cur (cur_len + 1 ) (anti_cur_prefix ((i + 1 )) (l)) )
   **  (CharArray.undef_seg cur (cur_len + 1 ) cap )
+) \/
+(
+forall (len: Z) (l: (@list Z)) (cur_len: Z) (out_len: Z) (i: Z) (cur: Z) (out: Z) (cap: Z) (PreH1 : (0 <= (len + 1 ))) (PreH2 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <> 32)) (PreH3 : (i < len)) (PreH4 : (cap = (len + 1 ))) (PreH5 : (out <> 0)) (PreH6 : (cur <> 0)) (PreH7 : (0 <= len)) (PreH8 : (len < INT_MAX)) (PreH9 : ((Zlength (l)) = len)) (PreH10 : (problem_86_pre l )) (PreH11 : (ascii_range l )) (PreH12 : forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0))) (PreH13 : (0 <= i)) (PreH14 : (i <= len)) (PreH15 : (out_len = (Zlength ((anti_out_prefix (i) (l)))))) (PreH16 : (cur_len = (Zlength ((anti_cur_prefix (i) (l)))))) (PreH17 : (0 <= out_len)) (PreH18 : (out_len <= len)) (PreH19 : (0 <= cur_len)) (PreH20 : (cur_len <= len)) (PreH21 : ((out_len + cur_len ) <= len)) ,
+  TT && emp 
+|--
+  “ ((out_len + (cur_len + 1 ) ) <= len) ” 
+  &&  “ ((cur_len + 1 ) <= len) ” 
+  &&  “ ((cur_len + 1 ) = (Zlength ((anti_cur_prefix ((i + 1 )) (l))))) ” 
+  &&  “ (out_len = (Zlength ((anti_out_prefix ((i + 1 )) (l))))) ” 
+  &&  “ ((app ((anti_cur_prefix (i) (l))) ((cons ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0)) ((@nil Z))))) = (anti_cur_prefix ((i + 1 )) (l))) ” 
+  &&  “ ((anti_out_prefix (i) (l)) = (anti_out_prefix ((i + 1 )) (l))) ”
+  &&  emp
+).
+
+Definition p086_anti_shuffle_entail_wit_2_1_split_goal_1 := 
+forall (len: Z) (l: (@list Z)) (cur_len: Z) (out_len: Z) (i: Z) (cur: Z) (out: Z) (cap: Z) (PreH1 : (0 <= (len + 1 ))) (PreH2 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <> 32)) (PreH3 : (i < len)) (PreH4 : (cap = (len + 1 ))) (PreH5 : (out <> 0)) (PreH6 : (cur <> 0)) (PreH7 : (0 <= len)) (PreH8 : (len < INT_MAX)) (PreH9 : ((Zlength (l)) = len)) (PreH10 : (problem_86_pre l )) (PreH11 : (ascii_range l )) (PreH12 : forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0))) (PreH13 : (0 <= i)) (PreH14 : (i <= len)) (PreH15 : (out_len = (Zlength ((anti_out_prefix (i) (l)))))) (PreH16 : (cur_len = (Zlength ((anti_cur_prefix (i) (l)))))) (PreH17 : (0 <= out_len)) (PreH18 : (out_len <= len)) (PreH19 : (0 <= cur_len)) (PreH20 : (cur_len <= len)) (PreH21 : ((out_len + cur_len ) <= len)) ,
+  ((out_len + (cur_len + 1 ) ) <= len)
+.
+
+Definition p086_anti_shuffle_entail_wit_2_1_split_goal_2 := 
+forall (len: Z) (l: (@list Z)) (cur_len: Z) (out_len: Z) (i: Z) (cur: Z) (out: Z) (cap: Z) (PreH1 : (0 <= (len + 1 ))) (PreH2 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <> 32)) (PreH3 : (i < len)) (PreH4 : (cap = (len + 1 ))) (PreH5 : (out <> 0)) (PreH6 : (cur <> 0)) (PreH7 : (0 <= len)) (PreH8 : (len < INT_MAX)) (PreH9 : ((Zlength (l)) = len)) (PreH10 : (problem_86_pre l )) (PreH11 : (ascii_range l )) (PreH12 : forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0))) (PreH13 : (0 <= i)) (PreH14 : (i <= len)) (PreH15 : (out_len = (Zlength ((anti_out_prefix (i) (l)))))) (PreH16 : (cur_len = (Zlength ((anti_cur_prefix (i) (l)))))) (PreH17 : (0 <= out_len)) (PreH18 : (out_len <= len)) (PreH19 : (0 <= cur_len)) (PreH20 : (cur_len <= len)) (PreH21 : ((out_len + cur_len ) <= len)) ,
+  ((cur_len + 1 ) <= len)
+.
+
+Definition p086_anti_shuffle_entail_wit_2_1_split_goal_3 := 
+forall (len: Z) (l: (@list Z)) (cur_len: Z) (out_len: Z) (i: Z) (cur: Z) (out: Z) (cap: Z) (PreH1 : (0 <= (len + 1 ))) (PreH2 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <> 32)) (PreH3 : (i < len)) (PreH4 : (cap = (len + 1 ))) (PreH5 : (out <> 0)) (PreH6 : (cur <> 0)) (PreH7 : (0 <= len)) (PreH8 : (len < INT_MAX)) (PreH9 : ((Zlength (l)) = len)) (PreH10 : (problem_86_pre l )) (PreH11 : (ascii_range l )) (PreH12 : forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0))) (PreH13 : (0 <= i)) (PreH14 : (i <= len)) (PreH15 : (out_len = (Zlength ((anti_out_prefix (i) (l)))))) (PreH16 : (cur_len = (Zlength ((anti_cur_prefix (i) (l)))))) (PreH17 : (0 <= out_len)) (PreH18 : (out_len <= len)) (PreH19 : (0 <= cur_len)) (PreH20 : (cur_len <= len)) (PreH21 : ((out_len + cur_len ) <= len)) ,
+  ((cur_len + 1 ) = (Zlength ((anti_cur_prefix ((i + 1 )) (l)))))
+.
+
+Definition p086_anti_shuffle_entail_wit_2_1_split_goal_4 := 
+forall (len: Z) (l: (@list Z)) (cur_len: Z) (out_len: Z) (i: Z) (cur: Z) (out: Z) (cap: Z) (PreH1 : (0 <= (len + 1 ))) (PreH2 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <> 32)) (PreH3 : (i < len)) (PreH4 : (cap = (len + 1 ))) (PreH5 : (out <> 0)) (PreH6 : (cur <> 0)) (PreH7 : (0 <= len)) (PreH8 : (len < INT_MAX)) (PreH9 : ((Zlength (l)) = len)) (PreH10 : (problem_86_pre l )) (PreH11 : (ascii_range l )) (PreH12 : forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0))) (PreH13 : (0 <= i)) (PreH14 : (i <= len)) (PreH15 : (out_len = (Zlength ((anti_out_prefix (i) (l)))))) (PreH16 : (cur_len = (Zlength ((anti_cur_prefix (i) (l)))))) (PreH17 : (0 <= out_len)) (PreH18 : (out_len <= len)) (PreH19 : (0 <= cur_len)) (PreH20 : (cur_len <= len)) (PreH21 : ((out_len + cur_len ) <= len)) ,
+  (out_len = (Zlength ((anti_out_prefix ((i + 1 )) (l)))))
+.
+
+Definition p086_anti_shuffle_entail_wit_2_1_split_goal_5 := 
+forall (len: Z) (l: (@list Z)) (cur_len: Z) (out_len: Z) (i: Z) (cur: Z) (out: Z) (cap: Z) (PreH1 : (0 <= (len + 1 ))) (PreH2 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <> 32)) (PreH3 : (i < len)) (PreH4 : (cap = (len + 1 ))) (PreH5 : (out <> 0)) (PreH6 : (cur <> 0)) (PreH7 : (0 <= len)) (PreH8 : (len < INT_MAX)) (PreH9 : ((Zlength (l)) = len)) (PreH10 : (problem_86_pre l )) (PreH11 : (ascii_range l )) (PreH12 : forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0))) (PreH13 : (0 <= i)) (PreH14 : (i <= len)) (PreH15 : (out_len = (Zlength ((anti_out_prefix (i) (l)))))) (PreH16 : (cur_len = (Zlength ((anti_cur_prefix (i) (l)))))) (PreH17 : (0 <= out_len)) (PreH18 : (out_len <= len)) (PreH19 : (0 <= cur_len)) (PreH20 : (cur_len <= len)) (PreH21 : ((out_len + cur_len ) <= len)) ,
+  ((app ((anti_cur_prefix (i) (l))) ((cons ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0)) ((@nil Z))))) = (anti_cur_prefix ((i + 1 )) (l)))
+.
+
+Definition p086_anti_shuffle_entail_wit_2_1_split_goal_6 := 
+forall (len: Z) (l: (@list Z)) (cur_len: Z) (out_len: Z) (i: Z) (cur: Z) (out: Z) (cap: Z) (PreH1 : (0 <= (len + 1 ))) (PreH2 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <> 32)) (PreH3 : (i < len)) (PreH4 : (cap = (len + 1 ))) (PreH5 : (out <> 0)) (PreH6 : (cur <> 0)) (PreH7 : (0 <= len)) (PreH8 : (len < INT_MAX)) (PreH9 : ((Zlength (l)) = len)) (PreH10 : (problem_86_pre l )) (PreH11 : (ascii_range l )) (PreH12 : forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0))) (PreH13 : (0 <= i)) (PreH14 : (i <= len)) (PreH15 : (out_len = (Zlength ((anti_out_prefix (i) (l)))))) (PreH16 : (cur_len = (Zlength ((anti_cur_prefix (i) (l)))))) (PreH17 : (0 <= out_len)) (PreH18 : (out_len <= len)) (PreH19 : (0 <= cur_len)) (PreH20 : (cur_len <= len)) (PreH21 : ((out_len + cur_len ) <= len)) ,
+  ((anti_out_prefix (i) (l)) = (anti_out_prefix ((i + 1 )) (l)))
 .
 
 Definition p086_anti_shuffle_entail_wit_2_2 := 
-forall (s_pre: Z) (len: Z) (l: (@list Z)) (cur_len: Z) (out_len: Z) (i: Z) (cur: Z) (out: Z) (cap: Z) ,
-  “ (0 <= (out_len + cur_len )) ” 
-  &&  “ (0 <= (len + 1 )) ” 
-  &&  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) = 32) ” 
-  &&  “ (i < len) ” 
-  &&  “ (cap = (len + 1 )) ” 
-  &&  “ (out <> 0) ” 
-  &&  “ (cur <> 0) ” 
-  &&  “ (0 <= len) ” 
-  &&  “ (len < INT_MAX) ” 
-  &&  “ ((Zlength (l)) = len) ” 
-  &&  “ (problem_86_pre l ) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0)) ” 
-  &&  “ (0 <= i) ” 
-  &&  “ (i <= len) ” 
-  &&  “ (out_len = (Zlength ((anti_out_prefix (i) (l))))) ” 
-  &&  “ (cur_len = (Zlength ((anti_cur_prefix (i) (l))))) ” 
-  &&  “ (0 <= out_len) ” 
-  &&  “ (out_len <= len) ” 
-  &&  “ (0 <= cur_len) ” 
-  &&  “ (cur_len <= len) ” 
-  &&  “ ((out_len + cur_len ) <= len) ”
-  &&  (CharArray.full out ((out_len + cur_len ) + 1 ) (app ((app ((anti_out_prefix (i) (l))) ((sort_chars ((anti_cur_prefix (i) (l))))))) ((cons (32) (nil)))) )
+(
+forall (s_pre: Z) (len: Z) (l: (@list Z)) (cur_len: Z) (out_len: Z) (i: Z) (cur: Z) (out: Z) (cap: Z) (PreH1 : (0 <= (out_len + cur_len ))) (PreH2 : (0 <= (len + 1 ))) (PreH3 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) = 32)) (PreH4 : (i < len)) (PreH5 : (cap = (len + 1 ))) (PreH6 : (out <> 0)) (PreH7 : (cur <> 0)) (PreH8 : (0 <= len)) (PreH9 : (len < INT_MAX)) (PreH10 : ((Zlength (l)) = len)) (PreH11 : (problem_86_pre l )) (PreH12 : (ascii_range l )) (PreH13 : forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0))) (PreH14 : (0 <= i)) (PreH15 : (i <= len)) (PreH16 : (out_len = (Zlength ((anti_out_prefix (i) (l)))))) (PreH17 : (cur_len = (Zlength ((anti_cur_prefix (i) (l)))))) (PreH18 : (0 <= out_len)) (PreH19 : (out_len <= len)) (PreH20 : (0 <= cur_len)) (PreH21 : (cur_len <= len)) (PreH22 : ((out_len + cur_len ) <= len)) ,
+  (CharArray.full out ((out_len + cur_len ) + 1 ) (app ((app ((anti_out_prefix (i) (l))) ((sort_chars ((anti_cur_prefix (i) (l))))))) ((cons (32) ((@nil Z))))) )
   **  (CharArray.undef_seg out ((out_len + cur_len ) + 1 ) cap )
   **  (CharArray.full cur cur_len (sort_chars ((anti_cur_prefix (i) (l)))) )
-  **  (CharArray.full s_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
+  **  (CharArray.full s_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
   **  (CharArray.undef_seg cur cur_len cap )
 |--
   “ (cap = (len + 1 )) ” 
@@ -821,39 +526,88 @@ forall (s_pre: Z) (len: Z) (l: (@list Z)) (cur_len: Z) (out_len: Z) (i: Z) (cur:
   &&  “ (0 <= 0) ” 
   &&  “ (0 <= len) ” 
   &&  “ ((((out_len + cur_len ) + 1 ) + 0 ) <= len) ”
-  &&  (CharArray.full s_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
+  &&  (CharArray.full s_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
   **  (CharArray.full out ((out_len + cur_len ) + 1 ) (anti_out_prefix ((i + 1 )) (l)) )
   **  (CharArray.undef_seg out ((out_len + cur_len ) + 1 ) cap )
   **  (CharArray.full cur 0 (anti_cur_prefix ((i + 1 )) (l)) )
   **  (CharArray.undef_seg cur 0 cap )
+) \/
+(
+forall (len: Z) (l: (@list Z)) (cur_len: Z) (out_len: Z) (i: Z) (cur: Z) (out: Z) (cap: Z) (PreH1 : (0 <= (out_len + cur_len ))) (PreH2 : (0 <= (len + 1 ))) (PreH3 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) = 32)) (PreH4 : (i < len)) (PreH5 : (cap = (len + 1 ))) (PreH6 : (out <> 0)) (PreH7 : (cur <> 0)) (PreH8 : (0 <= len)) (PreH9 : (len < INT_MAX)) (PreH10 : ((Zlength (l)) = len)) (PreH11 : (problem_86_pre l )) (PreH12 : (ascii_range l )) (PreH13 : forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0))) (PreH14 : (0 <= i)) (PreH15 : (i <= len)) (PreH16 : (out_len = (Zlength ((anti_out_prefix (i) (l)))))) (PreH17 : (cur_len = (Zlength ((anti_cur_prefix (i) (l)))))) (PreH18 : (0 <= out_len)) (PreH19 : (out_len <= len)) (PreH20 : (0 <= cur_len)) (PreH21 : (cur_len <= len)) (PreH22 : ((out_len + cur_len ) <= len)) ,
+  (CharArray.full cur cur_len (sort_chars ((anti_cur_prefix (i) (l)))) )
+  **  (CharArray.undef_seg cur cur_len cap )
+|--
+  “ ((((out_len + cur_len ) + 1 ) + 0 ) <= len) ” 
+  &&  “ (((out_len + cur_len ) + 1 ) <= len) ” 
+  &&  “ (0 = (Zlength ((anti_cur_prefix ((i + 1 )) (l))))) ” 
+  &&  “ (((out_len + cur_len ) + 1 ) = (Zlength ((anti_out_prefix ((i + 1 )) (l))))) ” 
+  &&  “ ((app ((app ((anti_out_prefix (i) (l))) ((sort_chars ((anti_cur_prefix (i) (l))))))) ((cons (32) ((@nil Z))))) = (anti_out_prefix ((i + 1 )) (l))) ” 
+  &&  “ ((anti_cur_prefix ((i + 1 )) (l)) = (@nil Z)) ”
+  &&  (CharArray.undef_full cur cap )
+).
+
+Definition p086_anti_shuffle_entail_wit_2_2_split_goal_1 := 
+forall (len: Z) (l: (@list Z)) (cur_len: Z) (out_len: Z) (i: Z) (cur: Z) (out: Z) (cap: Z) (PreH1 : (0 <= (out_len + cur_len ))) (PreH2 : (0 <= (len + 1 ))) (PreH3 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) = 32)) (PreH4 : (i < len)) (PreH5 : (cap = (len + 1 ))) (PreH6 : (out <> 0)) (PreH7 : (cur <> 0)) (PreH8 : (0 <= len)) (PreH9 : (len < INT_MAX)) (PreH10 : ((Zlength (l)) = len)) (PreH11 : (problem_86_pre l )) (PreH12 : (ascii_range l )) (PreH13 : forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0))) (PreH14 : (0 <= i)) (PreH15 : (i <= len)) (PreH16 : (out_len = (Zlength ((anti_out_prefix (i) (l)))))) (PreH17 : (cur_len = (Zlength ((anti_cur_prefix (i) (l)))))) (PreH18 : (0 <= out_len)) (PreH19 : (out_len <= len)) (PreH20 : (0 <= cur_len)) (PreH21 : (cur_len <= len)) (PreH22 : ((out_len + cur_len ) <= len)) ,
+  (CharArray.full cur cur_len (sort_chars ((anti_cur_prefix (i) (l)))) )
+  **  (CharArray.undef_seg cur cur_len cap )
+|--
+  “ ((((out_len + cur_len ) + 1 ) + 0 ) <= len) ”
+.
+
+Definition p086_anti_shuffle_entail_wit_2_2_split_goal_2 := 
+forall (len: Z) (l: (@list Z)) (cur_len: Z) (out_len: Z) (i: Z) (cur: Z) (out: Z) (cap: Z) (PreH1 : (0 <= (out_len + cur_len ))) (PreH2 : (0 <= (len + 1 ))) (PreH3 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) = 32)) (PreH4 : (i < len)) (PreH5 : (cap = (len + 1 ))) (PreH6 : (out <> 0)) (PreH7 : (cur <> 0)) (PreH8 : (0 <= len)) (PreH9 : (len < INT_MAX)) (PreH10 : ((Zlength (l)) = len)) (PreH11 : (problem_86_pre l )) (PreH12 : (ascii_range l )) (PreH13 : forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0))) (PreH14 : (0 <= i)) (PreH15 : (i <= len)) (PreH16 : (out_len = (Zlength ((anti_out_prefix (i) (l)))))) (PreH17 : (cur_len = (Zlength ((anti_cur_prefix (i) (l)))))) (PreH18 : (0 <= out_len)) (PreH19 : (out_len <= len)) (PreH20 : (0 <= cur_len)) (PreH21 : (cur_len <= len)) (PreH22 : ((out_len + cur_len ) <= len)) ,
+  (CharArray.full cur cur_len (sort_chars ((anti_cur_prefix (i) (l)))) )
+  **  (CharArray.undef_seg cur cur_len cap )
+|--
+  “ (((out_len + cur_len ) + 1 ) <= len) ”
+.
+
+Definition p086_anti_shuffle_entail_wit_2_2_split_goal_3 := 
+forall (len: Z) (l: (@list Z)) (cur_len: Z) (out_len: Z) (i: Z) (cur: Z) (out: Z) (cap: Z) (PreH1 : (0 <= (out_len + cur_len ))) (PreH2 : (0 <= (len + 1 ))) (PreH3 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) = 32)) (PreH4 : (i < len)) (PreH5 : (cap = (len + 1 ))) (PreH6 : (out <> 0)) (PreH7 : (cur <> 0)) (PreH8 : (0 <= len)) (PreH9 : (len < INT_MAX)) (PreH10 : ((Zlength (l)) = len)) (PreH11 : (problem_86_pre l )) (PreH12 : (ascii_range l )) (PreH13 : forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0))) (PreH14 : (0 <= i)) (PreH15 : (i <= len)) (PreH16 : (out_len = (Zlength ((anti_out_prefix (i) (l)))))) (PreH17 : (cur_len = (Zlength ((anti_cur_prefix (i) (l)))))) (PreH18 : (0 <= out_len)) (PreH19 : (out_len <= len)) (PreH20 : (0 <= cur_len)) (PreH21 : (cur_len <= len)) (PreH22 : ((out_len + cur_len ) <= len)) ,
+  (CharArray.full cur cur_len (sort_chars ((anti_cur_prefix (i) (l)))) )
+  **  (CharArray.undef_seg cur cur_len cap )
+|--
+  “ (0 = (Zlength ((anti_cur_prefix ((i + 1 )) (l))))) ”
+.
+
+Definition p086_anti_shuffle_entail_wit_2_2_split_goal_4 := 
+forall (len: Z) (l: (@list Z)) (cur_len: Z) (out_len: Z) (i: Z) (cur: Z) (out: Z) (cap: Z) (PreH1 : (0 <= (out_len + cur_len ))) (PreH2 : (0 <= (len + 1 ))) (PreH3 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) = 32)) (PreH4 : (i < len)) (PreH5 : (cap = (len + 1 ))) (PreH6 : (out <> 0)) (PreH7 : (cur <> 0)) (PreH8 : (0 <= len)) (PreH9 : (len < INT_MAX)) (PreH10 : ((Zlength (l)) = len)) (PreH11 : (problem_86_pre l )) (PreH12 : (ascii_range l )) (PreH13 : forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0))) (PreH14 : (0 <= i)) (PreH15 : (i <= len)) (PreH16 : (out_len = (Zlength ((anti_out_prefix (i) (l)))))) (PreH17 : (cur_len = (Zlength ((anti_cur_prefix (i) (l)))))) (PreH18 : (0 <= out_len)) (PreH19 : (out_len <= len)) (PreH20 : (0 <= cur_len)) (PreH21 : (cur_len <= len)) (PreH22 : ((out_len + cur_len ) <= len)) ,
+  (CharArray.full cur cur_len (sort_chars ((anti_cur_prefix (i) (l)))) )
+  **  (CharArray.undef_seg cur cur_len cap )
+|--
+  “ (((out_len + cur_len ) + 1 ) = (Zlength ((anti_out_prefix ((i + 1 )) (l))))) ”
+.
+
+Definition p086_anti_shuffle_entail_wit_2_2_split_goal_5 := 
+forall (len: Z) (l: (@list Z)) (cur_len: Z) (out_len: Z) (i: Z) (cur: Z) (out: Z) (cap: Z) (PreH1 : (0 <= (out_len + cur_len ))) (PreH2 : (0 <= (len + 1 ))) (PreH3 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) = 32)) (PreH4 : (i < len)) (PreH5 : (cap = (len + 1 ))) (PreH6 : (out <> 0)) (PreH7 : (cur <> 0)) (PreH8 : (0 <= len)) (PreH9 : (len < INT_MAX)) (PreH10 : ((Zlength (l)) = len)) (PreH11 : (problem_86_pre l )) (PreH12 : (ascii_range l )) (PreH13 : forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0))) (PreH14 : (0 <= i)) (PreH15 : (i <= len)) (PreH16 : (out_len = (Zlength ((anti_out_prefix (i) (l)))))) (PreH17 : (cur_len = (Zlength ((anti_cur_prefix (i) (l)))))) (PreH18 : (0 <= out_len)) (PreH19 : (out_len <= len)) (PreH20 : (0 <= cur_len)) (PreH21 : (cur_len <= len)) (PreH22 : ((out_len + cur_len ) <= len)) ,
+  (CharArray.full cur cur_len (sort_chars ((anti_cur_prefix (i) (l)))) )
+  **  (CharArray.undef_seg cur cur_len cap )
+|--
+  “ ((app ((app ((anti_out_prefix (i) (l))) ((sort_chars ((anti_cur_prefix (i) (l))))))) ((cons (32) ((@nil Z))))) = (anti_out_prefix ((i + 1 )) (l))) ”
+.
+
+Definition p086_anti_shuffle_entail_wit_2_2_split_goal_6 := 
+forall (len: Z) (l: (@list Z)) (cur_len: Z) (out_len: Z) (i: Z) (cur: Z) (out: Z) (cap: Z) (PreH1 : (0 <= (out_len + cur_len ))) (PreH2 : (0 <= (len + 1 ))) (PreH3 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) = 32)) (PreH4 : (i < len)) (PreH5 : (cap = (len + 1 ))) (PreH6 : (out <> 0)) (PreH7 : (cur <> 0)) (PreH8 : (0 <= len)) (PreH9 : (len < INT_MAX)) (PreH10 : ((Zlength (l)) = len)) (PreH11 : (problem_86_pre l )) (PreH12 : (ascii_range l )) (PreH13 : forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0))) (PreH14 : (0 <= i)) (PreH15 : (i <= len)) (PreH16 : (out_len = (Zlength ((anti_out_prefix (i) (l)))))) (PreH17 : (cur_len = (Zlength ((anti_cur_prefix (i) (l)))))) (PreH18 : (0 <= out_len)) (PreH19 : (out_len <= len)) (PreH20 : (0 <= cur_len)) (PreH21 : (cur_len <= len)) (PreH22 : ((out_len + cur_len ) <= len)) ,
+  (CharArray.full cur cur_len (sort_chars ((anti_cur_prefix (i) (l)))) )
+  **  (CharArray.undef_seg cur cur_len cap )
+|--
+  “ ((anti_cur_prefix ((i + 1 )) (l)) = (@nil Z)) ”
+.
+
+Definition p086_anti_shuffle_entail_wit_2_2_split_goal_spatial := 
+forall (len: Z) (l: (@list Z)) (cur_len: Z) (out_len: Z) (i: Z) (cur: Z) (out: Z) (cap: Z) (PreH1 : (0 <= (out_len + cur_len ))) (PreH2 : (0 <= (len + 1 ))) (PreH3 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) = 32)) (PreH4 : (i < len)) (PreH5 : (cap = (len + 1 ))) (PreH6 : (out <> 0)) (PreH7 : (cur <> 0)) (PreH8 : (0 <= len)) (PreH9 : (len < INT_MAX)) (PreH10 : ((Zlength (l)) = len)) (PreH11 : (problem_86_pre l )) (PreH12 : (ascii_range l )) (PreH13 : forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0))) (PreH14 : (0 <= i)) (PreH15 : (i <= len)) (PreH16 : (out_len = (Zlength ((anti_out_prefix (i) (l)))))) (PreH17 : (cur_len = (Zlength ((anti_cur_prefix (i) (l)))))) (PreH18 : (0 <= out_len)) (PreH19 : (out_len <= len)) (PreH20 : (0 <= cur_len)) (PreH21 : (cur_len <= len)) (PreH22 : ((out_len + cur_len ) <= len)) ,
+  (CharArray.full cur cur_len (sort_chars ((anti_cur_prefix (i) (l)))) )
+  **  (CharArray.undef_seg cur cur_len cap )
+|--
+  (CharArray.undef_full cur cap )
 .
 
 Definition p086_anti_shuffle_entail_wit_3 := 
-forall (s_pre: Z) (len: Z) (l: (@list Z)) (cur_len: Z) (out_len: Z) (i: Z) (cur: Z) (out: Z) (cap: Z) ,
-  “ (0 <= (out_len + cur_len )) ” 
-  &&  “ (0 <= (len + 1 )) ” 
-  &&  “ (i >= len) ” 
-  &&  “ (cap = (len + 1 )) ” 
-  &&  “ (out <> 0) ” 
-  &&  “ (cur <> 0) ” 
-  &&  “ (0 <= len) ” 
-  &&  “ (len < INT_MAX) ” 
-  &&  “ ((Zlength (l)) = len) ” 
-  &&  “ (problem_86_pre l ) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < len)) -> ((Znth (k_2) (l) (0)) <> 0)) ” 
-  &&  “ (0 <= i) ” 
-  &&  “ (i <= len) ” 
-  &&  “ (out_len = (Zlength ((anti_out_prefix (i) (l))))) ” 
-  &&  “ (cur_len = (Zlength ((anti_cur_prefix (i) (l))))) ” 
-  &&  “ (0 <= out_len) ” 
-  &&  “ (out_len <= len) ” 
-  &&  “ (0 <= cur_len) ” 
-  &&  “ (cur_len <= len) ” 
-  &&  “ ((out_len + cur_len ) <= len) ”
-  &&  (CharArray.full out ((out_len + cur_len ) + 1 ) (app ((app ((anti_out_prefix (len) (l))) ((sort_chars ((anti_cur_prefix (len) (l))))))) ((cons (0) (nil)))) )
+(
+forall (s_pre: Z) (len: Z) (l: (@list Z)) (cur_len: Z) (out_len: Z) (i: Z) (cur: Z) (out: Z) (cap: Z) (PreH1 : (0 <= (out_len + cur_len ))) (PreH2 : (0 <= (len + 1 ))) (PreH3 : (i >= len)) (PreH4 : (cap = (len + 1 ))) (PreH5 : (out <> 0)) (PreH6 : (cur <> 0)) (PreH7 : (0 <= len)) (PreH8 : (len < INT_MAX)) (PreH9 : ((Zlength (l)) = len)) (PreH10 : (problem_86_pre l )) (PreH11 : (ascii_range l )) (PreH12 : forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < len)) -> ((Znth (k_2) (l) (0)) <> 0))) (PreH13 : (0 <= i)) (PreH14 : (i <= len)) (PreH15 : (out_len = (Zlength ((anti_out_prefix (i) (l)))))) (PreH16 : (cur_len = (Zlength ((anti_cur_prefix (i) (l)))))) (PreH17 : (0 <= out_len)) (PreH18 : (out_len <= len)) (PreH19 : (0 <= cur_len)) (PreH20 : (cur_len <= len)) (PreH21 : ((out_len + cur_len ) <= len)) ,
+  (CharArray.full out ((out_len + cur_len ) + 1 ) (app ((app ((anti_out_prefix (len) (l))) ((sort_chars ((anti_cur_prefix (len) (l))))))) ((cons (0) ((@nil Z))))) )
   **  (CharArray.undef_seg out ((out_len + cur_len ) + 1 ) cap )
-  **  (CharArray.full s_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
+  **  (CharArray.full s_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
 |--
   “ (cap = (len + 1 )) ” 
   &&  “ (out <> 0) ” 
@@ -868,65 +622,100 @@ forall (s_pre: Z) (len: Z) (l: (@list Z)) (cur_len: Z) (out_len: Z) (i: Z) (cur:
   &&  “ ((out_len + cur_len ) = (Zlength ((anti_shuffle_output (l))))) ” 
   &&  “ (0 = 0) ” 
   &&  “ (problem_86_spec l (anti_shuffle_output (l)) ) ”
-  &&  (CharArray.full s_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
-  **  (CharArray.full out ((out_len + cur_len ) + 1 ) (app ((anti_shuffle_output (l))) ((cons (0) (nil)))) )
+  &&  (CharArray.full s_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
+  **  (CharArray.full out ((out_len + cur_len ) + 1 ) (app ((anti_shuffle_output (l))) ((cons (0) ((@nil Z))))) )
   **  (CharArray.undef_seg out ((out_len + cur_len ) + 1 ) cap )
+) \/
+(
+forall (len: Z) (l: (@list Z)) (cur_len: Z) (out_len: Z) (i: Z) (cur: Z) (out: Z) (cap: Z) (PreH1 : (0 <= (out_len + cur_len ))) (PreH2 : (0 <= (len + 1 ))) (PreH3 : (i >= len)) (PreH4 : (cap = (len + 1 ))) (PreH5 : (out <> 0)) (PreH6 : (cur <> 0)) (PreH7 : (0 <= len)) (PreH8 : (len < INT_MAX)) (PreH9 : ((Zlength (l)) = len)) (PreH10 : (problem_86_pre l )) (PreH11 : (ascii_range l )) (PreH12 : forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < len)) -> ((Znth (k_2) (l) (0)) <> 0))) (PreH13 : (0 <= i)) (PreH14 : (i <= len)) (PreH15 : (out_len = (Zlength ((anti_out_prefix (i) (l)))))) (PreH16 : (cur_len = (Zlength ((anti_cur_prefix (i) (l)))))) (PreH17 : (0 <= out_len)) (PreH18 : (out_len <= len)) (PreH19 : (0 <= cur_len)) (PreH20 : (cur_len <= len)) (PreH21 : ((out_len + cur_len ) <= len)) ,
+  TT && emp 
+|--
+  “ (problem_86_spec l (anti_shuffle_output (l)) ) ” 
+  &&  “ ((out_len + cur_len ) = (Zlength ((anti_shuffle_output (l))))) ” 
+  &&  “ forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0)) ” 
+  &&  “ ((app ((app ((anti_out_prefix (len) (l))) ((sort_chars ((anti_cur_prefix (len) (l))))))) ((cons (0) ((@nil Z))))) = (app ((anti_shuffle_output (l))) ((cons (0) ((@nil Z)))))) ”
+  &&  emp
+).
+
+Definition p086_anti_shuffle_entail_wit_3_split_goal_1 := 
+forall (len: Z) (l: (@list Z)) (cur_len: Z) (out_len: Z) (i: Z) (cur: Z) (out: Z) (cap: Z) (PreH1 : (0 <= (out_len + cur_len ))) (PreH2 : (0 <= (len + 1 ))) (PreH3 : (i >= len)) (PreH4 : (cap = (len + 1 ))) (PreH5 : (out <> 0)) (PreH6 : (cur <> 0)) (PreH7 : (0 <= len)) (PreH8 : (len < INT_MAX)) (PreH9 : ((Zlength (l)) = len)) (PreH10 : (problem_86_pre l )) (PreH11 : (ascii_range l )) (PreH12 : forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < len)) -> ((Znth (k_2) (l) (0)) <> 0))) (PreH13 : (0 <= i)) (PreH14 : (i <= len)) (PreH15 : (out_len = (Zlength ((anti_out_prefix (i) (l)))))) (PreH16 : (cur_len = (Zlength ((anti_cur_prefix (i) (l)))))) (PreH17 : (0 <= out_len)) (PreH18 : (out_len <= len)) (PreH19 : (0 <= cur_len)) (PreH20 : (cur_len <= len)) (PreH21 : ((out_len + cur_len ) <= len)) ,
+  (problem_86_spec l (anti_shuffle_output (l)) )
+.
+
+Definition p086_anti_shuffle_entail_wit_3_split_goal_2 := 
+forall (len: Z) (l: (@list Z)) (cur_len: Z) (out_len: Z) (i: Z) (cur: Z) (out: Z) (cap: Z) (PreH1 : (0 <= (out_len + cur_len ))) (PreH2 : (0 <= (len + 1 ))) (PreH3 : (i >= len)) (PreH4 : (cap = (len + 1 ))) (PreH5 : (out <> 0)) (PreH6 : (cur <> 0)) (PreH7 : (0 <= len)) (PreH8 : (len < INT_MAX)) (PreH9 : ((Zlength (l)) = len)) (PreH10 : (problem_86_pre l )) (PreH11 : (ascii_range l )) (PreH12 : forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < len)) -> ((Znth (k_2) (l) (0)) <> 0))) (PreH13 : (0 <= i)) (PreH14 : (i <= len)) (PreH15 : (out_len = (Zlength ((anti_out_prefix (i) (l)))))) (PreH16 : (cur_len = (Zlength ((anti_cur_prefix (i) (l)))))) (PreH17 : (0 <= out_len)) (PreH18 : (out_len <= len)) (PreH19 : (0 <= cur_len)) (PreH20 : (cur_len <= len)) (PreH21 : ((out_len + cur_len ) <= len)) ,
+  ((out_len + cur_len ) = (Zlength ((anti_shuffle_output (l)))))
+.
+
+Definition p086_anti_shuffle_entail_wit_3_split_goal_3 := 
+forall (len: Z) (l: (@list Z)) (cur_len: Z) (out_len: Z) (i: Z) (cur: Z) (out: Z) (cap: Z) (PreH1 : (0 <= (out_len + cur_len ))) (PreH2 : (0 <= (len + 1 ))) (PreH3 : (i >= len)) (PreH4 : (cap = (len + 1 ))) (PreH5 : (out <> 0)) (PreH6 : (cur <> 0)) (PreH7 : (0 <= len)) (PreH8 : (len < INT_MAX)) (PreH9 : ((Zlength (l)) = len)) (PreH10 : (problem_86_pre l )) (PreH11 : (ascii_range l )) (PreH12 : forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < len)) -> ((Znth (k_2) (l) (0)) <> 0))) (PreH13 : (0 <= i)) (PreH14 : (i <= len)) (PreH15 : (out_len = (Zlength ((anti_out_prefix (i) (l)))))) (PreH16 : (cur_len = (Zlength ((anti_cur_prefix (i) (l)))))) (PreH17 : (0 <= out_len)) (PreH18 : (out_len <= len)) (PreH19 : (0 <= cur_len)) (PreH20 : (cur_len <= len)) (PreH21 : ((out_len + cur_len ) <= len)) ,
+  forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0))
+.
+
+Definition p086_anti_shuffle_entail_wit_3_split_goal_4 := 
+forall (len: Z) (l: (@list Z)) (cur_len: Z) (out_len: Z) (i: Z) (cur: Z) (out: Z) (cap: Z) (PreH1 : (0 <= (out_len + cur_len ))) (PreH2 : (0 <= (len + 1 ))) (PreH3 : (i >= len)) (PreH4 : (cap = (len + 1 ))) (PreH5 : (out <> 0)) (PreH6 : (cur <> 0)) (PreH7 : (0 <= len)) (PreH8 : (len < INT_MAX)) (PreH9 : ((Zlength (l)) = len)) (PreH10 : (problem_86_pre l )) (PreH11 : (ascii_range l )) (PreH12 : forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < len)) -> ((Znth (k_2) (l) (0)) <> 0))) (PreH13 : (0 <= i)) (PreH14 : (i <= len)) (PreH15 : (out_len = (Zlength ((anti_out_prefix (i) (l)))))) (PreH16 : (cur_len = (Zlength ((anti_cur_prefix (i) (l)))))) (PreH17 : (0 <= out_len)) (PreH18 : (out_len <= len)) (PreH19 : (0 <= cur_len)) (PreH20 : (cur_len <= len)) (PreH21 : ((out_len + cur_len ) <= len)) ,
+  ((app ((app ((anti_out_prefix (len) (l))) ((sort_chars ((anti_cur_prefix (len) (l))))))) ((cons (0) ((@nil Z))))) = (app ((anti_shuffle_output (l))) ((cons (0) ((@nil Z))))))
 .
 
 Definition p086_anti_shuffle_return_wit_1 := 
-forall (s_pre: Z) (len: Z) (l: (@list Z)) (cap: Z) (out: Z) (cur: Z) (i: Z) (out_len: Z) (cur_len: Z) ,
-  “ (cap = (len + 1 )) ” 
-  &&  “ (out <> 0) ” 
-  &&  “ (cur <> 0) ” 
-  &&  “ (0 <= len) ” 
-  &&  “ (len < INT_MAX) ” 
-  &&  “ ((Zlength (l)) = len) ” 
-  &&  “ (problem_86_pre l ) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ forall (k_3: Z) , (((0 <= k_3) /\ (k_3 < len)) -> ((Znth (k_3) (l) (0)) <> 0)) ” 
-  &&  “ (i = len) ” 
-  &&  “ (out_len = (Zlength ((anti_shuffle_output (l))))) ” 
-  &&  “ (cur_len = 0) ” 
-  &&  “ (problem_86_spec l (anti_shuffle_output (l)) ) ”
-  &&  (CharArray.full s_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
-  **  (CharArray.full out (out_len + 1 ) (app ((anti_shuffle_output (l))) ((cons (0) (nil)))) )
+(
+forall (s_pre: Z) (len: Z) (l: (@list Z)) (cap: Z) (out: Z) (cur: Z) (i: Z) (out_len: Z) (cur_len: Z) (PreH1 : (cap = (len + 1 ))) (PreH2 : (out <> 0)) (PreH3 : (cur <> 0)) (PreH4 : (0 <= len)) (PreH5 : (len < INT_MAX)) (PreH6 : ((Zlength (l)) = len)) (PreH7 : (problem_86_pre l )) (PreH8 : (ascii_range l )) (PreH9 : forall (k_3: Z) , (((0 <= k_3) /\ (k_3 < len)) -> ((Znth (k_3) (l) (0)) <> 0))) (PreH10 : (i = len)) (PreH11 : (out_len = (Zlength ((anti_shuffle_output (l)))))) (PreH12 : (cur_len = 0)) (PreH13 : (problem_86_spec l (anti_shuffle_output (l)) )) ,
+  (CharArray.full s_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
+  **  (CharArray.full out (out_len + 1 ) (app ((anti_shuffle_output (l))) ((cons (0) ((@nil Z))))) )
   **  (CharArray.undef_seg out (out_len + 1 ) cap )
 |--
   EX (out_l: (@list Z)) ,
   “ forall (k: Z) , (((0 <= k) /\ (k < (Zlength (out_l)))) -> ((Znth (k) (out_l) (0)) <> 0)) ” 
   &&  “ forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < len)) -> ((Znth (k_2) (l) (0)) <> 0)) ” 
   &&  “ (problem_86_spec l out_l ) ”
-  &&  (CharArray.full out ((Zlength (out_l)) + 1 ) (app (out_l) ((cons (0) (nil)))) )
-  **  (CharArray.full s_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
-.
+  &&  (CharArray.full out ((Zlength (out_l)) + 1 ) (app (out_l) ((cons (0) ((@nil Z))))) )
+  **  (CharArray.full s_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
+) \/
+(
+forall (len: Z) (l: (@list Z)) (cap: Z) (out: Z) (cur: Z) (i: Z) (out_len: Z) (cur_len: Z) (PreH1 : (0 <= (out_len + 1 ))) (PreH2 : (cap = (len + 1 ))) (PreH3 : (out <> 0)) (PreH4 : (cur <> 0)) (PreH5 : (0 <= len)) (PreH6 : (len < INT_MAX)) (PreH7 : ((Zlength (l)) = len)) (PreH8 : (problem_86_pre l )) (PreH9 : (ascii_range l )) (PreH10 : forall (k_3: Z) , (((0 <= k_3) /\ (k_3 < len)) -> ((Znth (k_3) (l) (0)) <> 0))) (PreH11 : (i = len)) (PreH12 : (out_len = (Zlength ((anti_shuffle_output (l)))))) (PreH13 : (cur_len = 0)) (PreH14 : (problem_86_spec l (anti_shuffle_output (l)) )) ,
+  (CharArray.full out (out_len + 1 ) (app ((anti_shuffle_output (l))) ((cons (0) ((@nil Z))))) )
+  **  (CharArray.undef_seg out (out_len + 1 ) cap )
+|--
+  EX (out_l: (@list Z)) ,
+  “ forall (k: Z) , (((0 <= k) /\ (k < (Zlength (out_l)))) -> ((Znth (k) (out_l) (0)) <> 0)) ” 
+  &&  “ forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < len)) -> ((Znth (k_2) (l) (0)) <> 0)) ” 
+  &&  “ (problem_86_spec l out_l ) ”
+  &&  (CharArray.full out ((Zlength (out_l)) + 1 ) (app (out_l) ((cons (0) ((@nil Z))))) )
+).
 
 Definition p086_anti_shuffle_partial_solve_wit_1_pure := 
-forall (s_pre: Z) (len: Z) (l: (@list Z)) ,
-  “ (0 <= len) ” 
-  &&  “ (len < INT_MAX) ” 
-  &&  “ ((Zlength (l)) = len) ” 
-  &&  “ (problem_86_pre l ) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < len)) -> ((Znth (k_2) (l) (0)) <> 0)) ”
-  &&  ((( &( "n" ) )) # Int  |->_)
+(
+forall (s_pre: Z) (len: Z) (l: (@list Z)) (PreH1 : (0 <= len)) (PreH2 : (len < INT_MAX)) (PreH3 : ((Zlength (l)) = len)) (PreH4 : (problem_86_pre l )) (PreH5 : (ascii_range l )) (PreH6 : forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < len)) -> ((Znth (k_2) (l) (0)) <> 0))) ,
+  ((( &( "n" ) )) # Int  |->_)
   **  ((( &( "s" ) )) # Ptr  |-> s_pre)
-  **  (CharArray.full s_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
+  **  (CharArray.full s_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
 |--
   “ (0 <= len) ” 
   &&  “ (len < INT_MAX) ” 
   &&  “ ((Zlength (l)) = len) ” 
   &&  “ forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0)) ”
+) \/
+(
+forall (s_pre: Z) (len: Z) (l: (@list Z)) (PreH1 : (0 <= (len + 1 ))) (PreH2 : (0 <= len)) (PreH3 : (len < INT_MAX)) (PreH4 : ((Zlength (l)) = len)) (PreH5 : (problem_86_pre l )) (PreH6 : (ascii_range l )) (PreH7 : forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < len)) -> ((Znth (k_2) (l) (0)) <> 0))) ,
+  ((( &( "n" ) )) # Int  |->_)
+  **  ((( &( "s" ) )) # Ptr  |-> s_pre)
+  **  (CharArray.full s_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
+|--
+  “ forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0)) ”
+).
+
+Definition p086_anti_shuffle_partial_solve_wit_1_pure_split_goal_1 := 
+forall (s_pre: Z) (len: Z) (l: (@list Z)) (PreH1 : (0 <= (len + 1 ))) (PreH2 : (0 <= len)) (PreH3 : (len < INT_MAX)) (PreH4 : ((Zlength (l)) = len)) (PreH5 : (problem_86_pre l )) (PreH6 : (ascii_range l )) (PreH7 : forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < len)) -> ((Znth (k_2) (l) (0)) <> 0))) ,
+  ((( &( "n" ) )) # Int  |->_)
+  **  ((( &( "s" ) )) # Ptr  |-> s_pre)
+  **  (CharArray.full s_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
+|--
+  “ forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0)) ”
 .
 
 Definition p086_anti_shuffle_partial_solve_wit_1_aux := 
-forall (s_pre: Z) (len: Z) (l: (@list Z)) ,
-  “ (0 <= len) ” 
-  &&  “ (len < INT_MAX) ” 
-  &&  “ ((Zlength (l)) = len) ” 
-  &&  “ (problem_86_pre l ) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < len)) -> ((Znth (k_2) (l) (0)) <> 0)) ”
-  &&  (CharArray.full s_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
+forall (s_pre: Z) (len: Z) (l: (@list Z)) (PreH1 : (0 <= len)) (PreH2 : (len < INT_MAX)) (PreH3 : ((Zlength (l)) = len)) (PreH4 : (problem_86_pre l )) (PreH5 : (ascii_range l )) (PreH6 : forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < len)) -> ((Znth (k_2) (l) (0)) <> 0))) ,
+  (CharArray.full s_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
 |--
   “ (0 <= len) ” 
   &&  “ (len < INT_MAX) ” 
@@ -938,24 +727,16 @@ forall (s_pre: Z) (len: Z) (l: (@list Z)) ,
   &&  “ (problem_86_pre l ) ” 
   &&  “ (ascii_range l ) ” 
   &&  “ forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < len)) -> ((Znth (k_2) (l) (0)) <> 0)) ”
-  &&  (CharArray.full s_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
+  &&  (CharArray.full s_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
 .
 
 Definition p086_anti_shuffle_partial_solve_wit_1 := p086_anti_shuffle_partial_solve_wit_1_pure -> p086_anti_shuffle_partial_solve_wit_1_aux.
 
 Definition p086_anti_shuffle_partial_solve_wit_2_pure := 
-forall (s_pre: Z) (len: Z) (l: (@list Z)) (retval: Z) ,
-  “ (retval = len) ” 
-  &&  “ forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0)) ” 
-  &&  “ (0 <= len) ” 
-  &&  “ (len < INT_MAX) ” 
-  &&  “ ((Zlength (l)) = len) ” 
-  &&  “ (problem_86_pre l ) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < len)) -> ((Znth (k_2) (l) (0)) <> 0)) ”
-  &&  ((( &( "out" ) )) # Ptr  |->_)
+forall (s_pre: Z) (len: Z) (l: (@list Z)) (retval: Z) (PreH1 : (retval = len)) (PreH2 : forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0))) (PreH3 : (0 <= len)) (PreH4 : (len < INT_MAX)) (PreH5 : ((Zlength (l)) = len)) (PreH6 : (problem_86_pre l )) (PreH7 : (ascii_range l )) (PreH8 : forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < len)) -> ((Znth (k_2) (l) (0)) <> 0))) ,
+  ((( &( "out" ) )) # Ptr  |->_)
   **  ((( &( "cap" ) )) # Int  |-> (retval + 1 ))
-  **  (CharArray.full s_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
+  **  (CharArray.full s_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
   **  ((( &( "n" ) )) # Int  |-> retval)
   **  ((( &( "s" ) )) # Ptr  |-> s_pre)
 |--
@@ -963,16 +744,8 @@ forall (s_pre: Z) (len: Z) (l: (@list Z)) (retval: Z) ,
 .
 
 Definition p086_anti_shuffle_partial_solve_wit_2_aux := 
-forall (s_pre: Z) (len: Z) (l: (@list Z)) (retval: Z) ,
-  “ (retval = len) ” 
-  &&  “ forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0)) ” 
-  &&  “ (0 <= len) ” 
-  &&  “ (len < INT_MAX) ” 
-  &&  “ ((Zlength (l)) = len) ” 
-  &&  “ (problem_86_pre l ) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < len)) -> ((Znth (k_2) (l) (0)) <> 0)) ”
-  &&  (CharArray.full s_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
+forall (s_pre: Z) (len: Z) (l: (@list Z)) (retval: Z) (PreH1 : (retval = len)) (PreH2 : forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0))) (PreH3 : (0 <= len)) (PreH4 : (len < INT_MAX)) (PreH5 : ((Zlength (l)) = len)) (PreH6 : (problem_86_pre l )) (PreH7 : (ascii_range l )) (PreH8 : forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < len)) -> ((Znth (k_2) (l) (0)) <> 0))) ,
+  (CharArray.full s_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
 |--
   “ ((retval + 1 ) > 0) ” 
   &&  “ (0 <= (len + 1 )) ” 
@@ -984,28 +757,18 @@ forall (s_pre: Z) (len: Z) (l: (@list Z)) (retval: Z) ,
   &&  “ (problem_86_pre l ) ” 
   &&  “ (ascii_range l ) ” 
   &&  “ forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < len)) -> ((Znth (k_2) (l) (0)) <> 0)) ”
-  &&  (CharArray.full s_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
+  &&  (CharArray.full s_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
 .
 
 Definition p086_anti_shuffle_partial_solve_wit_2 := p086_anti_shuffle_partial_solve_wit_2_pure -> p086_anti_shuffle_partial_solve_wit_2_aux.
 
 Definition p086_anti_shuffle_partial_solve_wit_3_pure := 
-forall (s_pre: Z) (len: Z) (l: (@list Z)) (retval: Z) (retval_2: Z) ,
-  “ (retval_2 <> 0) ” 
-  &&  “ (0 <= (len + 1 )) ” 
-  &&  “ (retval = len) ” 
-  &&  “ forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0)) ” 
-  &&  “ (0 <= len) ” 
-  &&  “ (len < INT_MAX) ” 
-  &&  “ ((Zlength (l)) = len) ” 
-  &&  “ (problem_86_pre l ) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < len)) -> ((Znth (k_2) (l) (0)) <> 0)) ”
-  &&  ((( &( "cur" ) )) # Ptr  |->_)
+forall (s_pre: Z) (len: Z) (l: (@list Z)) (retval: Z) (retval_2: Z) (PreH1 : (retval_2 <> 0)) (PreH2 : (0 <= (len + 1 ))) (PreH3 : (retval = len)) (PreH4 : forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0))) (PreH5 : (0 <= len)) (PreH6 : (len < INT_MAX)) (PreH7 : ((Zlength (l)) = len)) (PreH8 : (problem_86_pre l )) (PreH9 : (ascii_range l )) (PreH10 : forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < len)) -> ((Znth (k_2) (l) (0)) <> 0))) ,
+  ((( &( "cur" ) )) # Ptr  |->_)
   **  (CharArray.undef_full retval_2 (retval + 1 ) )
   **  ((( &( "out" ) )) # Ptr  |-> retval_2)
   **  ((( &( "cap" ) )) # Int  |-> (retval + 1 ))
-  **  (CharArray.full s_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
+  **  (CharArray.full s_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
   **  ((( &( "n" ) )) # Int  |-> retval)
   **  ((( &( "s" ) )) # Ptr  |-> s_pre)
 |--
@@ -1013,19 +776,9 @@ forall (s_pre: Z) (len: Z) (l: (@list Z)) (retval: Z) (retval_2: Z) ,
 .
 
 Definition p086_anti_shuffle_partial_solve_wit_3_aux := 
-forall (s_pre: Z) (len: Z) (l: (@list Z)) (retval: Z) (retval_2: Z) ,
-  “ (retval_2 <> 0) ” 
-  &&  “ (0 <= (len + 1 )) ” 
-  &&  “ (retval = len) ” 
-  &&  “ forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0)) ” 
-  &&  “ (0 <= len) ” 
-  &&  “ (len < INT_MAX) ” 
-  &&  “ ((Zlength (l)) = len) ” 
-  &&  “ (problem_86_pre l ) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < len)) -> ((Znth (k_2) (l) (0)) <> 0)) ”
-  &&  (CharArray.undef_full retval_2 (retval + 1 ) )
-  **  (CharArray.full s_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
+forall (s_pre: Z) (len: Z) (l: (@list Z)) (retval: Z) (retval_2: Z) (PreH1 : (retval_2 <> 0)) (PreH2 : (0 <= (len + 1 ))) (PreH3 : (retval = len)) (PreH4 : forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0))) (PreH5 : (0 <= len)) (PreH6 : (len < INT_MAX)) (PreH7 : ((Zlength (l)) = len)) (PreH8 : (problem_86_pre l )) (PreH9 : (ascii_range l )) (PreH10 : forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < len)) -> ((Znth (k_2) (l) (0)) <> 0))) ,
+  (CharArray.undef_full retval_2 (retval + 1 ) )
+  **  (CharArray.full s_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
 |--
   “ ((retval + 1 ) > 0) ” 
   &&  “ (retval_2 <> 0) ” 
@@ -1039,33 +792,14 @@ forall (s_pre: Z) (len: Z) (l: (@list Z)) (retval: Z) (retval_2: Z) ,
   &&  “ (ascii_range l ) ” 
   &&  “ forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < len)) -> ((Znth (k_2) (l) (0)) <> 0)) ”
   &&  (CharArray.undef_full retval_2 (retval + 1 ) )
-  **  (CharArray.full s_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
+  **  (CharArray.full s_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
 .
 
 Definition p086_anti_shuffle_partial_solve_wit_3 := p086_anti_shuffle_partial_solve_wit_3_pure -> p086_anti_shuffle_partial_solve_wit_3_aux.
 
 Definition p086_anti_shuffle_partial_solve_wit_4 := 
-forall (s_pre: Z) (len: Z) (l: (@list Z)) (cur_len: Z) (out_len: Z) (i: Z) (cur: Z) (out: Z) (cap: Z) ,
-  “ (i < len) ” 
-  &&  “ (cap = (len + 1 )) ” 
-  &&  “ (out <> 0) ” 
-  &&  “ (cur <> 0) ” 
-  &&  “ (0 <= len) ” 
-  &&  “ (len < INT_MAX) ” 
-  &&  “ ((Zlength (l)) = len) ” 
-  &&  “ (problem_86_pre l ) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0)) ” 
-  &&  “ (0 <= i) ” 
-  &&  “ (i <= len) ” 
-  &&  “ (out_len = (Zlength ((anti_out_prefix (i) (l))))) ” 
-  &&  “ (cur_len = (Zlength ((anti_cur_prefix (i) (l))))) ” 
-  &&  “ (0 <= out_len) ” 
-  &&  “ (out_len <= len) ” 
-  &&  “ (0 <= cur_len) ” 
-  &&  “ (cur_len <= len) ” 
-  &&  “ ((out_len + cur_len ) <= len) ”
-  &&  (CharArray.full s_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
+forall (s_pre: Z) (len: Z) (l: (@list Z)) (cur_len: Z) (out_len: Z) (i: Z) (cur: Z) (out: Z) (cap: Z) (PreH1 : (i < len)) (PreH2 : (cap = (len + 1 ))) (PreH3 : (out <> 0)) (PreH4 : (cur <> 0)) (PreH5 : (0 <= len)) (PreH6 : (len < INT_MAX)) (PreH7 : ((Zlength (l)) = len)) (PreH8 : (problem_86_pre l )) (PreH9 : (ascii_range l )) (PreH10 : forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0))) (PreH11 : (0 <= i)) (PreH12 : (i <= len)) (PreH13 : (out_len = (Zlength ((anti_out_prefix (i) (l)))))) (PreH14 : (cur_len = (Zlength ((anti_cur_prefix (i) (l)))))) (PreH15 : (0 <= out_len)) (PreH16 : (out_len <= len)) (PreH17 : (0 <= cur_len)) (PreH18 : (cur_len <= len)) (PreH19 : ((out_len + cur_len ) <= len)) ,
+  (CharArray.full s_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
   **  (CharArray.full out out_len (anti_out_prefix (i) (l)) )
   **  (CharArray.undef_seg out out_len cap )
   **  (CharArray.full cur cur_len (anti_cur_prefix (i) (l)) )
@@ -1090,8 +824,8 @@ forall (s_pre: Z) (len: Z) (l: (@list Z)) (cur_len: Z) (out_len: Z) (i: Z) (cur:
   &&  “ (0 <= cur_len) ” 
   &&  “ (cur_len <= len) ” 
   &&  “ ((out_len + cur_len ) <= len) ”
-  &&  (((s_pre + (i * sizeof(CHAR) ) )) # Char  |-> (Znth i (app (l) ((cons (0) (nil)))) 0))
-  **  (CharArray.missing_i s_pre i 0 (len + 1 ) (app (l) ((cons (0) (nil)))) )
+  &&  (((s_pre + (i * sizeof(CHAR)))) # Char  |-> (Znth i (app (l) ((cons (0) ((@nil Z))))) 0))
+  **  (CharArray.missing_i s_pre i 0 (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
   **  (CharArray.full out out_len (anti_out_prefix (i) (l)) )
   **  (CharArray.undef_seg out out_len cap )
   **  (CharArray.full cur cur_len (anti_cur_prefix (i) (l)) )
@@ -1099,34 +833,14 @@ forall (s_pre: Z) (len: Z) (l: (@list Z)) (cur_len: Z) (out_len: Z) (i: Z) (cur:
 .
 
 Definition p086_anti_shuffle_partial_solve_wit_5 := 
-forall (s_pre: Z) (len: Z) (l: (@list Z)) (cur_len: Z) (out_len: Z) (i: Z) (cur: Z) (out: Z) (cap: Z) ,
-  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) <> 32) ” 
-  &&  “ (i < len) ” 
-  &&  “ (cap = (len + 1 )) ” 
-  &&  “ (out <> 0) ” 
-  &&  “ (cur <> 0) ” 
-  &&  “ (0 <= len) ” 
-  &&  “ (len < INT_MAX) ” 
-  &&  “ ((Zlength (l)) = len) ” 
-  &&  “ (problem_86_pre l ) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0)) ” 
-  &&  “ (0 <= i) ” 
-  &&  “ (i <= len) ” 
-  &&  “ (out_len = (Zlength ((anti_out_prefix (i) (l))))) ” 
-  &&  “ (cur_len = (Zlength ((anti_cur_prefix (i) (l))))) ” 
-  &&  “ (0 <= out_len) ” 
-  &&  “ (out_len <= len) ” 
-  &&  “ (0 <= cur_len) ” 
-  &&  “ (cur_len <= len) ” 
-  &&  “ ((out_len + cur_len ) <= len) ”
-  &&  (CharArray.full s_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
+forall (s_pre: Z) (len: Z) (l: (@list Z)) (cur_len: Z) (out_len: Z) (i: Z) (cur: Z) (out: Z) (cap: Z) (PreH1 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <> 32)) (PreH2 : (i < len)) (PreH3 : (cap = (len + 1 ))) (PreH4 : (out <> 0)) (PreH5 : (cur <> 0)) (PreH6 : (0 <= len)) (PreH7 : (len < INT_MAX)) (PreH8 : ((Zlength (l)) = len)) (PreH9 : (problem_86_pre l )) (PreH10 : (ascii_range l )) (PreH11 : forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0))) (PreH12 : (0 <= i)) (PreH13 : (i <= len)) (PreH14 : (out_len = (Zlength ((anti_out_prefix (i) (l)))))) (PreH15 : (cur_len = (Zlength ((anti_cur_prefix (i) (l)))))) (PreH16 : (0 <= out_len)) (PreH17 : (out_len <= len)) (PreH18 : (0 <= cur_len)) (PreH19 : (cur_len <= len)) (PreH20 : ((out_len + cur_len ) <= len)) ,
+  (CharArray.full s_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
   **  (CharArray.full out out_len (anti_out_prefix (i) (l)) )
   **  (CharArray.undef_seg out out_len cap )
   **  (CharArray.full cur cur_len (anti_cur_prefix (i) (l)) )
   **  (CharArray.undef_seg cur cur_len cap )
 |--
-  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) <> 32) ” 
+  “ ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <> 32) ” 
   &&  “ (i < len) ” 
   &&  “ (cap = (len + 1 )) ” 
   &&  “ (out <> 0) ” 
@@ -1146,8 +860,8 @@ forall (s_pre: Z) (len: Z) (l: (@list Z)) (cur_len: Z) (out_len: Z) (i: Z) (cur:
   &&  “ (0 <= cur_len) ” 
   &&  “ (cur_len <= len) ” 
   &&  “ ((out_len + cur_len ) <= len) ”
-  &&  (((s_pre + (i * sizeof(CHAR) ) )) # Char  |-> (Znth i (app (l) ((cons (0) (nil)))) 0))
-  **  (CharArray.missing_i s_pre i 0 (len + 1 ) (app (l) ((cons (0) (nil)))) )
+  &&  (((s_pre + (i * sizeof(CHAR)))) # Char  |-> (Znth i (app (l) ((cons (0) ((@nil Z))))) 0))
+  **  (CharArray.missing_i s_pre i 0 (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
   **  (CharArray.full out out_len (anti_out_prefix (i) (l)) )
   **  (CharArray.undef_seg out out_len cap )
   **  (CharArray.full cur cur_len (anti_cur_prefix (i) (l)) )
@@ -1155,35 +869,15 @@ forall (s_pre: Z) (len: Z) (l: (@list Z)) (cur_len: Z) (out_len: Z) (i: Z) (cur:
 .
 
 Definition p086_anti_shuffle_partial_solve_wit_6 := 
-forall (s_pre: Z) (len: Z) (l: (@list Z)) (cur_len: Z) (out_len: Z) (i: Z) (cur: Z) (out: Z) (cap: Z) ,
-  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) <> 32) ” 
-  &&  “ (i < len) ” 
-  &&  “ (cap = (len + 1 )) ” 
-  &&  “ (out <> 0) ” 
-  &&  “ (cur <> 0) ” 
-  &&  “ (0 <= len) ” 
-  &&  “ (len < INT_MAX) ” 
-  &&  “ ((Zlength (l)) = len) ” 
-  &&  “ (problem_86_pre l ) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0)) ” 
-  &&  “ (0 <= i) ” 
-  &&  “ (i <= len) ” 
-  &&  “ (out_len = (Zlength ((anti_out_prefix (i) (l))))) ” 
-  &&  “ (cur_len = (Zlength ((anti_cur_prefix (i) (l))))) ” 
-  &&  “ (0 <= out_len) ” 
-  &&  “ (out_len <= len) ” 
-  &&  “ (0 <= cur_len) ” 
-  &&  “ (cur_len <= len) ” 
-  &&  “ ((out_len + cur_len ) <= len) ”
-  &&  (CharArray.full s_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
+forall (s_pre: Z) (len: Z) (l: (@list Z)) (cur_len: Z) (out_len: Z) (i: Z) (cur: Z) (out: Z) (cap: Z) (PreH1 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <> 32)) (PreH2 : (i < len)) (PreH3 : (cap = (len + 1 ))) (PreH4 : (out <> 0)) (PreH5 : (cur <> 0)) (PreH6 : (0 <= len)) (PreH7 : (len < INT_MAX)) (PreH8 : ((Zlength (l)) = len)) (PreH9 : (problem_86_pre l )) (PreH10 : (ascii_range l )) (PreH11 : forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0))) (PreH12 : (0 <= i)) (PreH13 : (i <= len)) (PreH14 : (out_len = (Zlength ((anti_out_prefix (i) (l)))))) (PreH15 : (cur_len = (Zlength ((anti_cur_prefix (i) (l)))))) (PreH16 : (0 <= out_len)) (PreH17 : (out_len <= len)) (PreH18 : (0 <= cur_len)) (PreH19 : (cur_len <= len)) (PreH20 : ((out_len + cur_len ) <= len)) ,
+  (CharArray.full s_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
   **  (CharArray.full out out_len (anti_out_prefix (i) (l)) )
   **  (CharArray.undef_seg out out_len cap )
   **  (CharArray.full cur cur_len (anti_cur_prefix (i) (l)) )
   **  (CharArray.undef_seg cur cur_len cap )
 |--
   “ (0 <= (len + 1 )) ” 
-  &&  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) <> 32) ” 
+  &&  “ ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <> 32) ” 
   &&  “ (i < len) ” 
   &&  “ (cap = (len + 1 )) ” 
   &&  “ (out <> 0) ” 
@@ -1203,37 +897,17 @@ forall (s_pre: Z) (len: Z) (l: (@list Z)) (cur_len: Z) (out_len: Z) (i: Z) (cur:
   &&  “ (0 <= cur_len) ” 
   &&  “ (cur_len <= len) ” 
   &&  “ ((out_len + cur_len ) <= len) ”
-  &&  (((cur + (cur_len * sizeof(CHAR) ) )) # Char  |->_)
+  &&  (((cur + (cur_len * sizeof(CHAR)))) # Char  |->_)
   **  (CharArray.undef_missing_i cur cur_len cur_len cap )
-  **  (CharArray.full s_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
+  **  (CharArray.full s_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
   **  (CharArray.full out out_len (anti_out_prefix (i) (l)) )
   **  (CharArray.undef_seg out out_len cap )
   **  (CharArray.full cur cur_len (anti_cur_prefix (i) (l)) )
 .
 
 Definition p086_anti_shuffle_partial_solve_wit_7_pure := 
-forall (s_pre: Z) (len: Z) (l: (@list Z)) (cur_len: Z) (out_len: Z) (i: Z) (cur: Z) (out: Z) (cap: Z) ,
-  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) = 32) ” 
-  &&  “ (i < len) ” 
-  &&  “ (cap = (len + 1 )) ” 
-  &&  “ (out <> 0) ” 
-  &&  “ (cur <> 0) ” 
-  &&  “ (0 <= len) ” 
-  &&  “ (len < INT_MAX) ” 
-  &&  “ ((Zlength (l)) = len) ” 
-  &&  “ (problem_86_pre l ) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0)) ” 
-  &&  “ (0 <= i) ” 
-  &&  “ (i <= len) ” 
-  &&  “ (out_len = (Zlength ((anti_out_prefix (i) (l))))) ” 
-  &&  “ (cur_len = (Zlength ((anti_cur_prefix (i) (l))))) ” 
-  &&  “ (0 <= out_len) ” 
-  &&  “ (out_len <= len) ” 
-  &&  “ (0 <= cur_len) ” 
-  &&  “ (cur_len <= len) ” 
-  &&  “ ((out_len + cur_len ) <= len) ”
-  &&  (CharArray.full s_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
+forall (s_pre: Z) (len: Z) (l: (@list Z)) (cur_len: Z) (out_len: Z) (i: Z) (cur: Z) (out: Z) (cap: Z) (PreH1 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) = 32)) (PreH2 : (i < len)) (PreH3 : (cap = (len + 1 ))) (PreH4 : (out <> 0)) (PreH5 : (cur <> 0)) (PreH6 : (0 <= len)) (PreH7 : (len < INT_MAX)) (PreH8 : ((Zlength (l)) = len)) (PreH9 : (problem_86_pre l )) (PreH10 : (ascii_range l )) (PreH11 : forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0))) (PreH12 : (0 <= i)) (PreH13 : (i <= len)) (PreH14 : (out_len = (Zlength ((anti_out_prefix (i) (l)))))) (PreH15 : (cur_len = (Zlength ((anti_cur_prefix (i) (l)))))) (PreH16 : (0 <= out_len)) (PreH17 : (out_len <= len)) (PreH18 : (0 <= cur_len)) (PreH19 : (cur_len <= len)) (PreH20 : ((out_len + cur_len ) <= len)) ,
+  (CharArray.full s_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
   **  ((( &( "s" ) )) # Ptr  |-> s_pre)
   **  ((( &( "n" ) )) # Int  |-> len)
   **  ((( &( "cap" ) )) # Int  |-> cap)
@@ -1252,28 +926,8 @@ forall (s_pre: Z) (len: Z) (l: (@list Z)) (cur_len: Z) (out_len: Z) (i: Z) (cur:
 .
 
 Definition p086_anti_shuffle_partial_solve_wit_7_aux := 
-forall (s_pre: Z) (len: Z) (l: (@list Z)) (cur_len: Z) (out_len: Z) (i: Z) (cur: Z) (out: Z) (cap: Z) ,
-  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) = 32) ” 
-  &&  “ (i < len) ” 
-  &&  “ (cap = (len + 1 )) ” 
-  &&  “ (out <> 0) ” 
-  &&  “ (cur <> 0) ” 
-  &&  “ (0 <= len) ” 
-  &&  “ (len < INT_MAX) ” 
-  &&  “ ((Zlength (l)) = len) ” 
-  &&  “ (problem_86_pre l ) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0)) ” 
-  &&  “ (0 <= i) ” 
-  &&  “ (i <= len) ” 
-  &&  “ (out_len = (Zlength ((anti_out_prefix (i) (l))))) ” 
-  &&  “ (cur_len = (Zlength ((anti_cur_prefix (i) (l))))) ” 
-  &&  “ (0 <= out_len) ” 
-  &&  “ (out_len <= len) ” 
-  &&  “ (0 <= cur_len) ” 
-  &&  “ (cur_len <= len) ” 
-  &&  “ ((out_len + cur_len ) <= len) ”
-  &&  (CharArray.full s_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
+forall (s_pre: Z) (len: Z) (l: (@list Z)) (cur_len: Z) (out_len: Z) (i: Z) (cur: Z) (out: Z) (cap: Z) (PreH1 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) = 32)) (PreH2 : (i < len)) (PreH3 : (cap = (len + 1 ))) (PreH4 : (out <> 0)) (PreH5 : (cur <> 0)) (PreH6 : (0 <= len)) (PreH7 : (len < INT_MAX)) (PreH8 : ((Zlength (l)) = len)) (PreH9 : (problem_86_pre l )) (PreH10 : (ascii_range l )) (PreH11 : forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0))) (PreH12 : (0 <= i)) (PreH13 : (i <= len)) (PreH14 : (out_len = (Zlength ((anti_out_prefix (i) (l)))))) (PreH15 : (cur_len = (Zlength ((anti_cur_prefix (i) (l)))))) (PreH16 : (0 <= out_len)) (PreH17 : (out_len <= len)) (PreH18 : (0 <= cur_len)) (PreH19 : (cur_len <= len)) (PreH20 : ((out_len + cur_len ) <= len)) ,
+  (CharArray.full s_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
   **  (CharArray.full out out_len (anti_out_prefix (i) (l)) )
   **  (CharArray.undef_seg out out_len cap )
   **  (CharArray.full cur cur_len (anti_cur_prefix (i) (l)) )
@@ -1282,7 +936,7 @@ forall (s_pre: Z) (len: Z) (l: (@list Z)) (cur_len: Z) (out_len: Z) (i: Z) (cur:
   “ (0 <= cur_len) ” 
   &&  “ ((Zlength ((anti_cur_prefix (i) (l)))) = cur_len) ” 
   &&  “ (0 <= (len + 1 )) ” 
-  &&  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) = 32) ” 
+  &&  “ ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) = 32) ” 
   &&  “ (i < len) ” 
   &&  “ (cap = (len + 1 )) ” 
   &&  “ (out <> 0) ” 
@@ -1303,7 +957,7 @@ forall (s_pre: Z) (len: Z) (l: (@list Z)) (cur_len: Z) (out_len: Z) (i: Z) (cur:
   &&  “ (cur_len <= len) ” 
   &&  “ ((out_len + cur_len ) <= len) ”
   &&  (CharArray.full cur cur_len (anti_cur_prefix (i) (l)) )
-  **  (CharArray.full s_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
+  **  (CharArray.full s_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
   **  (CharArray.full out out_len (anti_out_prefix (i) (l)) )
   **  (CharArray.undef_seg out out_len cap )
   **  (CharArray.undef_seg cur cur_len cap )
@@ -1312,30 +966,10 @@ forall (s_pre: Z) (len: Z) (l: (@list Z)) (cur_len: Z) (out_len: Z) (i: Z) (cur:
 Definition p086_anti_shuffle_partial_solve_wit_7 := p086_anti_shuffle_partial_solve_wit_7_pure -> p086_anti_shuffle_partial_solve_wit_7_aux.
 
 Definition p086_anti_shuffle_partial_solve_wit_8_pure := 
-forall (s_pre: Z) (len: Z) (l: (@list Z)) (cur_len: Z) (out_len: Z) (i: Z) (cur: Z) (out: Z) (cap: Z) ,
-  “ (0 <= (len + 1 )) ” 
-  &&  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) = 32) ” 
-  &&  “ (i < len) ” 
-  &&  “ (cap = (len + 1 )) ” 
-  &&  “ (out <> 0) ” 
-  &&  “ (cur <> 0) ” 
-  &&  “ (0 <= len) ” 
-  &&  “ (len < INT_MAX) ” 
-  &&  “ ((Zlength (l)) = len) ” 
-  &&  “ (problem_86_pre l ) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0)) ” 
-  &&  “ (0 <= i) ” 
-  &&  “ (i <= len) ” 
-  &&  “ (out_len = (Zlength ((anti_out_prefix (i) (l))))) ” 
-  &&  “ (cur_len = (Zlength ((anti_cur_prefix (i) (l))))) ” 
-  &&  “ (0 <= out_len) ” 
-  &&  “ (out_len <= len) ” 
-  &&  “ (0 <= cur_len) ” 
-  &&  “ (cur_len <= len) ” 
-  &&  “ ((out_len + cur_len ) <= len) ”
-  &&  (CharArray.full cur cur_len (sort_chars ((anti_cur_prefix (i) (l)))) )
-  **  (CharArray.full s_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
+(
+forall (s_pre: Z) (len: Z) (l: (@list Z)) (cur_len: Z) (out_len: Z) (i: Z) (cur: Z) (out: Z) (cap: Z) (PreH1 : (0 <= (len + 1 ))) (PreH2 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) = 32)) (PreH3 : (i < len)) (PreH4 : (cap = (len + 1 ))) (PreH5 : (out <> 0)) (PreH6 : (cur <> 0)) (PreH7 : (0 <= len)) (PreH8 : (len < INT_MAX)) (PreH9 : ((Zlength (l)) = len)) (PreH10 : (problem_86_pre l )) (PreH11 : (ascii_range l )) (PreH12 : forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0))) (PreH13 : (0 <= i)) (PreH14 : (i <= len)) (PreH15 : (out_len = (Zlength ((anti_out_prefix (i) (l)))))) (PreH16 : (cur_len = (Zlength ((anti_cur_prefix (i) (l)))))) (PreH17 : (0 <= out_len)) (PreH18 : (out_len <= len)) (PreH19 : (0 <= cur_len)) (PreH20 : (cur_len <= len)) (PreH21 : ((out_len + cur_len ) <= len)) ,
+  (CharArray.full cur cur_len (sort_chars ((anti_cur_prefix (i) (l)))) )
+  **  (CharArray.full s_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
   **  ((( &( "s" ) )) # Ptr  |-> s_pre)
   **  ((( &( "n" ) )) # Int  |-> len)
   **  ((( &( "cap" ) )) # Int  |-> cap)
@@ -1353,33 +987,49 @@ forall (s_pre: Z) (len: Z) (l: (@list Z)) (cur_len: Z) (out_len: Z) (i: Z) (cur:
   &&  “ ((out_len + cur_len ) <= cap) ” 
   &&  “ ((Zlength ((anti_out_prefix (i) (l)))) = out_len) ” 
   &&  “ ((Zlength ((sort_chars ((anti_cur_prefix (i) (l)))))) = cur_len) ”
+) \/
+(
+forall (s_pre: Z) (len: Z) (l: (@list Z)) (cur_len: Z) (out_len: Z) (i: Z) (cur: Z) (out: Z) (cap: Z) (PreH1 : (cur_len <= INT_MAX)) (PreH2 : (out_len <= INT_MAX)) (PreH3 : (i <= INT_MAX)) (PreH4 : (cap <= INT_MAX)) (PreH5 : (len <= INT_MAX)) (PreH6 : (cur_len >= INT_MIN)) (PreH7 : (out_len >= INT_MIN)) (PreH8 : (i >= INT_MIN)) (PreH9 : (cap >= INT_MIN)) (PreH10 : (len >= INT_MIN)) (PreH11 : (0 <= (len + 1 ))) (PreH12 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) = 32)) (PreH13 : (i < len)) (PreH14 : (cap = (len + 1 ))) (PreH15 : (out <> 0)) (PreH16 : (cur <> 0)) (PreH17 : (0 <= len)) (PreH18 : (len < INT_MAX)) (PreH19 : ((Zlength (l)) = len)) (PreH20 : (problem_86_pre l )) (PreH21 : (ascii_range l )) (PreH22 : forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0))) (PreH23 : (0 <= i)) (PreH24 : (i <= len)) (PreH25 : (out_len = (Zlength ((anti_out_prefix (i) (l)))))) (PreH26 : (cur_len = (Zlength ((anti_cur_prefix (i) (l)))))) (PreH27 : (0 <= out_len)) (PreH28 : (out_len <= len)) (PreH29 : (0 <= cur_len)) (PreH30 : (cur_len <= len)) (PreH31 : ((out_len + cur_len ) <= len)) ,
+  (CharArray.full cur cur_len (sort_chars ((anti_cur_prefix (i) (l)))) )
+  **  (CharArray.full s_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
+  **  ((( &( "s" ) )) # Ptr  |-> s_pre)
+  **  ((( &( "n" ) )) # Int  |-> len)
+  **  ((( &( "cap" ) )) # Int  |-> cap)
+  **  ((( &( "out" ) )) # Ptr  |-> out)
+  **  ((( &( "cur" ) )) # Ptr  |-> cur)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "out_len" ) )) # Int  |-> out_len)
+  **  ((( &( "cur_len" ) )) # Int  |-> cur_len)
+  **  (CharArray.full out out_len (anti_out_prefix (i) (l)) )
+  **  (CharArray.undef_seg out out_len cap )
+  **  (CharArray.undef_seg cur cur_len cap )
+|--
+  “ ((Zlength ((sort_chars ((anti_cur_prefix (i) (l)))))) = cur_len) ”
+).
+
+Definition p086_anti_shuffle_partial_solve_wit_8_pure_split_goal_1 := 
+forall (s_pre: Z) (len: Z) (l: (@list Z)) (cur_len: Z) (out_len: Z) (i: Z) (cur: Z) (out: Z) (cap: Z) (PreH1 : (cur_len <= INT_MAX)) (PreH2 : (out_len <= INT_MAX)) (PreH3 : (i <= INT_MAX)) (PreH4 : (cap <= INT_MAX)) (PreH5 : (len <= INT_MAX)) (PreH6 : (cur_len >= INT_MIN)) (PreH7 : (out_len >= INT_MIN)) (PreH8 : (i >= INT_MIN)) (PreH9 : (cap >= INT_MIN)) (PreH10 : (len >= INT_MIN)) (PreH11 : (0 <= (len + 1 ))) (PreH12 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) = 32)) (PreH13 : (i < len)) (PreH14 : (cap = (len + 1 ))) (PreH15 : (out <> 0)) (PreH16 : (cur <> 0)) (PreH17 : (0 <= len)) (PreH18 : (len < INT_MAX)) (PreH19 : ((Zlength (l)) = len)) (PreH20 : (problem_86_pre l )) (PreH21 : (ascii_range l )) (PreH22 : forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0))) (PreH23 : (0 <= i)) (PreH24 : (i <= len)) (PreH25 : (out_len = (Zlength ((anti_out_prefix (i) (l)))))) (PreH26 : (cur_len = (Zlength ((anti_cur_prefix (i) (l)))))) (PreH27 : (0 <= out_len)) (PreH28 : (out_len <= len)) (PreH29 : (0 <= cur_len)) (PreH30 : (cur_len <= len)) (PreH31 : ((out_len + cur_len ) <= len)) ,
+  (CharArray.full cur cur_len (sort_chars ((anti_cur_prefix (i) (l)))) )
+  **  (CharArray.full s_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
+  **  ((( &( "s" ) )) # Ptr  |-> s_pre)
+  **  ((( &( "n" ) )) # Int  |-> len)
+  **  ((( &( "cap" ) )) # Int  |-> cap)
+  **  ((( &( "out" ) )) # Ptr  |-> out)
+  **  ((( &( "cur" ) )) # Ptr  |-> cur)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "out_len" ) )) # Int  |-> out_len)
+  **  ((( &( "cur_len" ) )) # Int  |-> cur_len)
+  **  (CharArray.full out out_len (anti_out_prefix (i) (l)) )
+  **  (CharArray.undef_seg out out_len cap )
+  **  (CharArray.undef_seg cur cur_len cap )
+|--
+  “ ((Zlength ((sort_chars ((anti_cur_prefix (i) (l)))))) = cur_len) ”
 .
 
 Definition p086_anti_shuffle_partial_solve_wit_8_aux := 
-forall (s_pre: Z) (len: Z) (l: (@list Z)) (cur_len: Z) (out_len: Z) (i: Z) (cur: Z) (out: Z) (cap: Z) ,
-  “ (0 <= (len + 1 )) ” 
-  &&  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) = 32) ” 
-  &&  “ (i < len) ” 
-  &&  “ (cap = (len + 1 )) ” 
-  &&  “ (out <> 0) ” 
-  &&  “ (cur <> 0) ” 
-  &&  “ (0 <= len) ” 
-  &&  “ (len < INT_MAX) ” 
-  &&  “ ((Zlength (l)) = len) ” 
-  &&  “ (problem_86_pre l ) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0)) ” 
-  &&  “ (0 <= i) ” 
-  &&  “ (i <= len) ” 
-  &&  “ (out_len = (Zlength ((anti_out_prefix (i) (l))))) ” 
-  &&  “ (cur_len = (Zlength ((anti_cur_prefix (i) (l))))) ” 
-  &&  “ (0 <= out_len) ” 
-  &&  “ (out_len <= len) ” 
-  &&  “ (0 <= cur_len) ” 
-  &&  “ (cur_len <= len) ” 
-  &&  “ ((out_len + cur_len ) <= len) ”
-  &&  (CharArray.full cur cur_len (sort_chars ((anti_cur_prefix (i) (l)))) )
-  **  (CharArray.full s_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
+forall (s_pre: Z) (len: Z) (l: (@list Z)) (cur_len: Z) (out_len: Z) (i: Z) (cur: Z) (out: Z) (cap: Z) (PreH1 : (0 <= (len + 1 ))) (PreH2 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) = 32)) (PreH3 : (i < len)) (PreH4 : (cap = (len + 1 ))) (PreH5 : (out <> 0)) (PreH6 : (cur <> 0)) (PreH7 : (0 <= len)) (PreH8 : (len < INT_MAX)) (PreH9 : ((Zlength (l)) = len)) (PreH10 : (problem_86_pre l )) (PreH11 : (ascii_range l )) (PreH12 : forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0))) (PreH13 : (0 <= i)) (PreH14 : (i <= len)) (PreH15 : (out_len = (Zlength ((anti_out_prefix (i) (l)))))) (PreH16 : (cur_len = (Zlength ((anti_cur_prefix (i) (l)))))) (PreH17 : (0 <= out_len)) (PreH18 : (out_len <= len)) (PreH19 : (0 <= cur_len)) (PreH20 : (cur_len <= len)) (PreH21 : ((out_len + cur_len ) <= len)) ,
+  (CharArray.full cur cur_len (sort_chars ((anti_cur_prefix (i) (l)))) )
+  **  (CharArray.full s_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
   **  (CharArray.full out out_len (anti_out_prefix (i) (l)) )
   **  (CharArray.undef_seg out out_len cap )
   **  (CharArray.undef_seg cur cur_len cap )
@@ -1390,7 +1040,7 @@ forall (s_pre: Z) (len: Z) (l: (@list Z)) (cur_len: Z) (out_len: Z) (i: Z) (cur:
   &&  “ ((Zlength ((anti_out_prefix (i) (l)))) = out_len) ” 
   &&  “ ((Zlength ((sort_chars ((anti_cur_prefix (i) (l)))))) = cur_len) ” 
   &&  “ (0 <= (len + 1 )) ” 
-  &&  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) = 32) ” 
+  &&  “ ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) = 32) ” 
   &&  “ (i < len) ” 
   &&  “ (cap = (len + 1 )) ” 
   &&  “ (out <> 0) ” 
@@ -1413,44 +1063,23 @@ forall (s_pre: Z) (len: Z) (l: (@list Z)) (cur_len: Z) (out_len: Z) (i: Z) (cur:
   &&  (CharArray.full out out_len (anti_out_prefix (i) (l)) )
   **  (CharArray.undef_seg out out_len cap )
   **  (CharArray.full cur cur_len (sort_chars ((anti_cur_prefix (i) (l)))) )
-  **  (CharArray.full s_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
+  **  (CharArray.full s_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
   **  (CharArray.undef_seg cur cur_len cap )
 .
 
 Definition p086_anti_shuffle_partial_solve_wit_8 := p086_anti_shuffle_partial_solve_wit_8_pure -> p086_anti_shuffle_partial_solve_wit_8_aux.
 
 Definition p086_anti_shuffle_partial_solve_wit_9 := 
-forall (s_pre: Z) (len: Z) (l: (@list Z)) (cur_len: Z) (out_len: Z) (i: Z) (cur: Z) (out: Z) (cap: Z) ,
-  “ (0 <= (len + 1 )) ” 
-  &&  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) = 32) ” 
-  &&  “ (i < len) ” 
-  &&  “ (cap = (len + 1 )) ” 
-  &&  “ (out <> 0) ” 
-  &&  “ (cur <> 0) ” 
-  &&  “ (0 <= len) ” 
-  &&  “ (len < INT_MAX) ” 
-  &&  “ ((Zlength (l)) = len) ” 
-  &&  “ (problem_86_pre l ) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0)) ” 
-  &&  “ (0 <= i) ” 
-  &&  “ (i <= len) ” 
-  &&  “ (out_len = (Zlength ((anti_out_prefix (i) (l))))) ” 
-  &&  “ (cur_len = (Zlength ((anti_cur_prefix (i) (l))))) ” 
-  &&  “ (0 <= out_len) ” 
-  &&  “ (out_len <= len) ” 
-  &&  “ (0 <= cur_len) ” 
-  &&  “ (cur_len <= len) ” 
-  &&  “ ((out_len + cur_len ) <= len) ”
-  &&  (CharArray.full out (out_len + cur_len ) (app ((anti_out_prefix (i) (l))) ((sort_chars ((anti_cur_prefix (i) (l)))))) )
+forall (s_pre: Z) (len: Z) (l: (@list Z)) (cur_len: Z) (out_len: Z) (i: Z) (cur: Z) (out: Z) (cap: Z) (PreH1 : (0 <= (len + 1 ))) (PreH2 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) = 32)) (PreH3 : (i < len)) (PreH4 : (cap = (len + 1 ))) (PreH5 : (out <> 0)) (PreH6 : (cur <> 0)) (PreH7 : (0 <= len)) (PreH8 : (len < INT_MAX)) (PreH9 : ((Zlength (l)) = len)) (PreH10 : (problem_86_pre l )) (PreH11 : (ascii_range l )) (PreH12 : forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0))) (PreH13 : (0 <= i)) (PreH14 : (i <= len)) (PreH15 : (out_len = (Zlength ((anti_out_prefix (i) (l)))))) (PreH16 : (cur_len = (Zlength ((anti_cur_prefix (i) (l)))))) (PreH17 : (0 <= out_len)) (PreH18 : (out_len <= len)) (PreH19 : (0 <= cur_len)) (PreH20 : (cur_len <= len)) (PreH21 : ((out_len + cur_len ) <= len)) ,
+  (CharArray.full out (out_len + cur_len ) (app ((anti_out_prefix (i) (l))) ((sort_chars ((anti_cur_prefix (i) (l)))))) )
   **  (CharArray.undef_seg out (out_len + cur_len ) cap )
   **  (CharArray.full cur cur_len (sort_chars ((anti_cur_prefix (i) (l)))) )
-  **  (CharArray.full s_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
+  **  (CharArray.full s_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
   **  (CharArray.undef_seg cur cur_len cap )
 |--
   “ (0 <= (out_len + cur_len )) ” 
   &&  “ (0 <= (len + 1 )) ” 
-  &&  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) = 32) ” 
+  &&  “ ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) = 32) ” 
   &&  “ (i < len) ” 
   &&  “ (cap = (len + 1 )) ” 
   &&  “ (out <> 0) ” 
@@ -1470,36 +1099,18 @@ forall (s_pre: Z) (len: Z) (l: (@list Z)) (cur_len: Z) (out_len: Z) (i: Z) (cur:
   &&  “ (0 <= cur_len) ” 
   &&  “ (cur_len <= len) ” 
   &&  “ ((out_len + cur_len ) <= len) ”
-  &&  (((out + ((out_len + cur_len ) * sizeof(CHAR) ) )) # Char  |->_)
+  &&  (((out + ((out_len + cur_len ) * sizeof(CHAR)))) # Char  |->_)
   **  (CharArray.undef_missing_i out (out_len + cur_len ) (out_len + cur_len ) cap )
   **  (CharArray.full out (out_len + cur_len ) (app ((anti_out_prefix (i) (l))) ((sort_chars ((anti_cur_prefix (i) (l)))))) )
   **  (CharArray.full cur cur_len (sort_chars ((anti_cur_prefix (i) (l)))) )
-  **  (CharArray.full s_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
+  **  (CharArray.full s_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
   **  (CharArray.undef_seg cur cur_len cap )
 .
 
 Definition p086_anti_shuffle_partial_solve_wit_10_pure := 
-forall (s_pre: Z) (len: Z) (l: (@list Z)) (cur_len: Z) (out_len: Z) (i: Z) (cur: Z) (out: Z) (cap: Z) ,
-  “ (i >= len) ” 
-  &&  “ (cap = (len + 1 )) ” 
-  &&  “ (out <> 0) ” 
-  &&  “ (cur <> 0) ” 
-  &&  “ (0 <= len) ” 
-  &&  “ (len < INT_MAX) ” 
-  &&  “ ((Zlength (l)) = len) ” 
-  &&  “ (problem_86_pre l ) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0)) ” 
-  &&  “ (0 <= i) ” 
-  &&  “ (i <= len) ” 
-  &&  “ (out_len = (Zlength ((anti_out_prefix (i) (l))))) ” 
-  &&  “ (cur_len = (Zlength ((anti_cur_prefix (i) (l))))) ” 
-  &&  “ (0 <= out_len) ” 
-  &&  “ (out_len <= len) ” 
-  &&  “ (0 <= cur_len) ” 
-  &&  “ (cur_len <= len) ” 
-  &&  “ ((out_len + cur_len ) <= len) ”
-  &&  ((( &( "s" ) )) # Ptr  |-> s_pre)
+(
+forall (s_pre: Z) (len: Z) (l: (@list Z)) (cur_len: Z) (out_len: Z) (i: Z) (cur: Z) (out: Z) (cap: Z) (PreH1 : (i >= len)) (PreH2 : (cap = (len + 1 ))) (PreH3 : (out <> 0)) (PreH4 : (cur <> 0)) (PreH5 : (0 <= len)) (PreH6 : (len < INT_MAX)) (PreH7 : ((Zlength (l)) = len)) (PreH8 : (problem_86_pre l )) (PreH9 : (ascii_range l )) (PreH10 : forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0))) (PreH11 : (0 <= i)) (PreH12 : (i <= len)) (PreH13 : (out_len = (Zlength ((anti_out_prefix (i) (l)))))) (PreH14 : (cur_len = (Zlength ((anti_cur_prefix (i) (l)))))) (PreH15 : (0 <= out_len)) (PreH16 : (out_len <= len)) (PreH17 : (0 <= cur_len)) (PreH18 : (cur_len <= len)) (PreH19 : ((out_len + cur_len ) <= len)) ,
+  ((( &( "s" ) )) # Ptr  |-> s_pre)
   **  ((( &( "n" ) )) # Int  |-> len)
   **  ((( &( "cap" ) )) # Int  |-> cap)
   **  ((( &( "out" ) )) # Ptr  |-> out)
@@ -1507,7 +1118,7 @@ forall (s_pre: Z) (len: Z) (l: (@list Z)) (cur_len: Z) (out_len: Z) (i: Z) (cur:
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "out_len" ) )) # Int  |-> out_len)
   **  ((( &( "cur_len" ) )) # Int  |-> cur_len)
-  **  (CharArray.full s_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
+  **  (CharArray.full s_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
   **  (CharArray.full out out_len (anti_out_prefix (i) (l)) )
   **  (CharArray.undef_seg out out_len cap )
   **  (CharArray.full cur cur_len (anti_cur_prefix (i) (l)) )
@@ -1516,30 +1127,68 @@ forall (s_pre: Z) (len: Z) (l: (@list Z)) (cur_len: Z) (out_len: Z) (i: Z) (cur:
   “ (0 <= cur_len) ” 
   &&  “ ((Zlength ((anti_cur_prefix (len) (l)))) = cur_len) ” 
   &&  “ ((anti_cur_prefix (i) (l)) = (anti_cur_prefix (len) (l))) ”
+) \/
+(
+forall (s_pre: Z) (len: Z) (l: (@list Z)) (cur_len: Z) (out_len: Z) (i: Z) (cur: Z) (out: Z) (cap: Z) (PreH1 : (cur_len <= INT_MAX)) (PreH2 : (out_len <= INT_MAX)) (PreH3 : (i <= INT_MAX)) (PreH4 : (cap <= INT_MAX)) (PreH5 : (len <= INT_MAX)) (PreH6 : (cur_len >= INT_MIN)) (PreH7 : (out_len >= INT_MIN)) (PreH8 : (i >= INT_MIN)) (PreH9 : (cap >= INT_MIN)) (PreH10 : (len >= INT_MIN)) (PreH11 : (0 <= (len + 1 ))) (PreH12 : (i >= len)) (PreH13 : (cap = (len + 1 ))) (PreH14 : (out <> 0)) (PreH15 : (cur <> 0)) (PreH16 : (0 <= len)) (PreH17 : (len < INT_MAX)) (PreH18 : ((Zlength (l)) = len)) (PreH19 : (problem_86_pre l )) (PreH20 : (ascii_range l )) (PreH21 : forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0))) (PreH22 : (0 <= i)) (PreH23 : (i <= len)) (PreH24 : (out_len = (Zlength ((anti_out_prefix (i) (l)))))) (PreH25 : (cur_len = (Zlength ((anti_cur_prefix (i) (l)))))) (PreH26 : (0 <= out_len)) (PreH27 : (out_len <= len)) (PreH28 : (0 <= cur_len)) (PreH29 : (cur_len <= len)) (PreH30 : ((out_len + cur_len ) <= len)) ,
+  ((( &( "s" ) )) # Ptr  |-> s_pre)
+  **  ((( &( "n" ) )) # Int  |-> len)
+  **  ((( &( "cap" ) )) # Int  |-> cap)
+  **  ((( &( "out" ) )) # Ptr  |-> out)
+  **  ((( &( "cur" ) )) # Ptr  |-> cur)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "out_len" ) )) # Int  |-> out_len)
+  **  ((( &( "cur_len" ) )) # Int  |-> cur_len)
+  **  (CharArray.full s_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
+  **  (CharArray.full out out_len (anti_out_prefix (i) (l)) )
+  **  (CharArray.undef_seg out out_len cap )
+  **  (CharArray.full cur cur_len (anti_cur_prefix (i) (l)) )
+  **  (CharArray.undef_seg cur cur_len cap )
+|--
+  “ ((anti_cur_prefix (i) (l)) = (anti_cur_prefix (len) (l))) ” 
+  &&  “ ((Zlength ((anti_cur_prefix (len) (l)))) = cur_len) ”
+).
+
+Definition p086_anti_shuffle_partial_solve_wit_10_pure_split_goal_1 := 
+forall (s_pre: Z) (len: Z) (l: (@list Z)) (cur_len: Z) (out_len: Z) (i: Z) (cur: Z) (out: Z) (cap: Z) (PreH1 : (cur_len <= INT_MAX)) (PreH2 : (out_len <= INT_MAX)) (PreH3 : (i <= INT_MAX)) (PreH4 : (cap <= INT_MAX)) (PreH5 : (len <= INT_MAX)) (PreH6 : (cur_len >= INT_MIN)) (PreH7 : (out_len >= INT_MIN)) (PreH8 : (i >= INT_MIN)) (PreH9 : (cap >= INT_MIN)) (PreH10 : (len >= INT_MIN)) (PreH11 : (0 <= (len + 1 ))) (PreH12 : (i >= len)) (PreH13 : (cap = (len + 1 ))) (PreH14 : (out <> 0)) (PreH15 : (cur <> 0)) (PreH16 : (0 <= len)) (PreH17 : (len < INT_MAX)) (PreH18 : ((Zlength (l)) = len)) (PreH19 : (problem_86_pre l )) (PreH20 : (ascii_range l )) (PreH21 : forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0))) (PreH22 : (0 <= i)) (PreH23 : (i <= len)) (PreH24 : (out_len = (Zlength ((anti_out_prefix (i) (l)))))) (PreH25 : (cur_len = (Zlength ((anti_cur_prefix (i) (l)))))) (PreH26 : (0 <= out_len)) (PreH27 : (out_len <= len)) (PreH28 : (0 <= cur_len)) (PreH29 : (cur_len <= len)) (PreH30 : ((out_len + cur_len ) <= len)) ,
+  ((( &( "s" ) )) # Ptr  |-> s_pre)
+  **  ((( &( "n" ) )) # Int  |-> len)
+  **  ((( &( "cap" ) )) # Int  |-> cap)
+  **  ((( &( "out" ) )) # Ptr  |-> out)
+  **  ((( &( "cur" ) )) # Ptr  |-> cur)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "out_len" ) )) # Int  |-> out_len)
+  **  ((( &( "cur_len" ) )) # Int  |-> cur_len)
+  **  (CharArray.full s_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
+  **  (CharArray.full out out_len (anti_out_prefix (i) (l)) )
+  **  (CharArray.undef_seg out out_len cap )
+  **  (CharArray.full cur cur_len (anti_cur_prefix (i) (l)) )
+  **  (CharArray.undef_seg cur cur_len cap )
+|--
+  “ ((anti_cur_prefix (i) (l)) = (anti_cur_prefix (len) (l))) ”
+.
+
+Definition p086_anti_shuffle_partial_solve_wit_10_pure_split_goal_2 := 
+forall (s_pre: Z) (len: Z) (l: (@list Z)) (cur_len: Z) (out_len: Z) (i: Z) (cur: Z) (out: Z) (cap: Z) (PreH1 : (cur_len <= INT_MAX)) (PreH2 : (out_len <= INT_MAX)) (PreH3 : (i <= INT_MAX)) (PreH4 : (cap <= INT_MAX)) (PreH5 : (len <= INT_MAX)) (PreH6 : (cur_len >= INT_MIN)) (PreH7 : (out_len >= INT_MIN)) (PreH8 : (i >= INT_MIN)) (PreH9 : (cap >= INT_MIN)) (PreH10 : (len >= INT_MIN)) (PreH11 : (0 <= (len + 1 ))) (PreH12 : (i >= len)) (PreH13 : (cap = (len + 1 ))) (PreH14 : (out <> 0)) (PreH15 : (cur <> 0)) (PreH16 : (0 <= len)) (PreH17 : (len < INT_MAX)) (PreH18 : ((Zlength (l)) = len)) (PreH19 : (problem_86_pre l )) (PreH20 : (ascii_range l )) (PreH21 : forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0))) (PreH22 : (0 <= i)) (PreH23 : (i <= len)) (PreH24 : (out_len = (Zlength ((anti_out_prefix (i) (l)))))) (PreH25 : (cur_len = (Zlength ((anti_cur_prefix (i) (l)))))) (PreH26 : (0 <= out_len)) (PreH27 : (out_len <= len)) (PreH28 : (0 <= cur_len)) (PreH29 : (cur_len <= len)) (PreH30 : ((out_len + cur_len ) <= len)) ,
+  ((( &( "s" ) )) # Ptr  |-> s_pre)
+  **  ((( &( "n" ) )) # Int  |-> len)
+  **  ((( &( "cap" ) )) # Int  |-> cap)
+  **  ((( &( "out" ) )) # Ptr  |-> out)
+  **  ((( &( "cur" ) )) # Ptr  |-> cur)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "out_len" ) )) # Int  |-> out_len)
+  **  ((( &( "cur_len" ) )) # Int  |-> cur_len)
+  **  (CharArray.full s_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
+  **  (CharArray.full out out_len (anti_out_prefix (i) (l)) )
+  **  (CharArray.undef_seg out out_len cap )
+  **  (CharArray.full cur cur_len (anti_cur_prefix (i) (l)) )
+  **  (CharArray.undef_seg cur cur_len cap )
+|--
+  “ ((Zlength ((anti_cur_prefix (len) (l)))) = cur_len) ”
 .
 
 Definition p086_anti_shuffle_partial_solve_wit_10_aux := 
-forall (s_pre: Z) (len: Z) (l: (@list Z)) (cur_len: Z) (out_len: Z) (i: Z) (cur: Z) (out: Z) (cap: Z) ,
-  “ (i >= len) ” 
-  &&  “ (cap = (len + 1 )) ” 
-  &&  “ (out <> 0) ” 
-  &&  “ (cur <> 0) ” 
-  &&  “ (0 <= len) ” 
-  &&  “ (len < INT_MAX) ” 
-  &&  “ ((Zlength (l)) = len) ” 
-  &&  “ (problem_86_pre l ) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0)) ” 
-  &&  “ (0 <= i) ” 
-  &&  “ (i <= len) ” 
-  &&  “ (out_len = (Zlength ((anti_out_prefix (i) (l))))) ” 
-  &&  “ (cur_len = (Zlength ((anti_cur_prefix (i) (l))))) ” 
-  &&  “ (0 <= out_len) ” 
-  &&  “ (out_len <= len) ” 
-  &&  “ (0 <= cur_len) ” 
-  &&  “ (cur_len <= len) ” 
-  &&  “ ((out_len + cur_len ) <= len) ”
-  &&  (CharArray.full s_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
+forall (s_pre: Z) (len: Z) (l: (@list Z)) (cur_len: Z) (out_len: Z) (i: Z) (cur: Z) (out: Z) (cap: Z) (PreH1 : (i >= len)) (PreH2 : (cap = (len + 1 ))) (PreH3 : (out <> 0)) (PreH4 : (cur <> 0)) (PreH5 : (0 <= len)) (PreH6 : (len < INT_MAX)) (PreH7 : ((Zlength (l)) = len)) (PreH8 : (problem_86_pre l )) (PreH9 : (ascii_range l )) (PreH10 : forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0))) (PreH11 : (0 <= i)) (PreH12 : (i <= len)) (PreH13 : (out_len = (Zlength ((anti_out_prefix (i) (l)))))) (PreH14 : (cur_len = (Zlength ((anti_cur_prefix (i) (l)))))) (PreH15 : (0 <= out_len)) (PreH16 : (out_len <= len)) (PreH17 : (0 <= cur_len)) (PreH18 : (cur_len <= len)) (PreH19 : ((out_len + cur_len ) <= len)) ,
+  (CharArray.full s_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
   **  (CharArray.full out out_len (anti_out_prefix (i) (l)) )
   **  (CharArray.undef_seg out out_len cap )
   **  (CharArray.full cur cur_len (anti_cur_prefix (i) (l)) )
@@ -1569,7 +1218,7 @@ forall (s_pre: Z) (len: Z) (l: (@list Z)) (cur_len: Z) (out_len: Z) (i: Z) (cur:
   &&  “ (cur_len <= len) ” 
   &&  “ ((out_len + cur_len ) <= len) ”
   &&  (CharArray.full cur cur_len (anti_cur_prefix (len) (l)) )
-  **  (CharArray.full s_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
+  **  (CharArray.full s_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
   **  (CharArray.full out out_len (anti_out_prefix (i) (l)) )
   **  (CharArray.undef_seg out out_len cap )
   **  (CharArray.undef_seg cur cur_len cap )
@@ -1578,28 +1227,9 @@ forall (s_pre: Z) (len: Z) (l: (@list Z)) (cur_len: Z) (out_len: Z) (i: Z) (cur:
 Definition p086_anti_shuffle_partial_solve_wit_10 := p086_anti_shuffle_partial_solve_wit_10_pure -> p086_anti_shuffle_partial_solve_wit_10_aux.
 
 Definition p086_anti_shuffle_partial_solve_wit_11_pure := 
-forall (s_pre: Z) (len: Z) (l: (@list Z)) (cur_len: Z) (out_len: Z) (i: Z) (cur: Z) (out: Z) (cap: Z) ,
-  “ (0 <= (len + 1 )) ” 
-  &&  “ (i >= len) ” 
-  &&  “ (cap = (len + 1 )) ” 
-  &&  “ (out <> 0) ” 
-  &&  “ (cur <> 0) ” 
-  &&  “ (0 <= len) ” 
-  &&  “ (len < INT_MAX) ” 
-  &&  “ ((Zlength (l)) = len) ” 
-  &&  “ (problem_86_pre l ) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0)) ” 
-  &&  “ (0 <= i) ” 
-  &&  “ (i <= len) ” 
-  &&  “ (out_len = (Zlength ((anti_out_prefix (i) (l))))) ” 
-  &&  “ (cur_len = (Zlength ((anti_cur_prefix (i) (l))))) ” 
-  &&  “ (0 <= out_len) ” 
-  &&  “ (out_len <= len) ” 
-  &&  “ (0 <= cur_len) ” 
-  &&  “ (cur_len <= len) ” 
-  &&  “ ((out_len + cur_len ) <= len) ”
-  &&  (CharArray.full cur cur_len (sort_chars ((anti_cur_prefix (len) (l)))) )
+(
+forall (s_pre: Z) (len: Z) (l: (@list Z)) (cur_len: Z) (out_len: Z) (i: Z) (cur: Z) (out: Z) (cap: Z) (PreH1 : (0 <= (len + 1 ))) (PreH2 : (i >= len)) (PreH3 : (cap = (len + 1 ))) (PreH4 : (out <> 0)) (PreH5 : (cur <> 0)) (PreH6 : (0 <= len)) (PreH7 : (len < INT_MAX)) (PreH8 : ((Zlength (l)) = len)) (PreH9 : (problem_86_pre l )) (PreH10 : (ascii_range l )) (PreH11 : forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0))) (PreH12 : (0 <= i)) (PreH13 : (i <= len)) (PreH14 : (out_len = (Zlength ((anti_out_prefix (i) (l)))))) (PreH15 : (cur_len = (Zlength ((anti_cur_prefix (i) (l)))))) (PreH16 : (0 <= out_len)) (PreH17 : (out_len <= len)) (PreH18 : (0 <= cur_len)) (PreH19 : (cur_len <= len)) (PreH20 : ((out_len + cur_len ) <= len)) ,
+  (CharArray.full cur cur_len (sort_chars ((anti_cur_prefix (len) (l)))) )
   **  ((( &( "s" ) )) # Ptr  |-> s_pre)
   **  ((( &( "n" ) )) # Int  |-> len)
   **  ((( &( "cap" ) )) # Int  |-> cap)
@@ -1608,7 +1238,7 @@ forall (s_pre: Z) (len: Z) (l: (@list Z)) (cur_len: Z) (out_len: Z) (i: Z) (cur:
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "out_len" ) )) # Int  |-> out_len)
   **  ((( &( "cur_len" ) )) # Int  |-> cur_len)
-  **  (CharArray.full s_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
+  **  (CharArray.full s_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
   **  (CharArray.full out out_len (anti_out_prefix (i) (l)) )
   **  (CharArray.undef_seg out out_len cap )
   **  (CharArray.undef_seg cur cur_len cap )
@@ -1619,32 +1249,89 @@ forall (s_pre: Z) (len: Z) (l: (@list Z)) (cur_len: Z) (out_len: Z) (i: Z) (cur:
   &&  “ ((Zlength ((sort_chars ((anti_cur_prefix (len) (l)))))) = cur_len) ” 
   &&  “ ((Zlength ((anti_out_prefix (len) (l)))) = out_len) ” 
   &&  “ ((anti_out_prefix (i) (l)) = (anti_out_prefix (len) (l))) ”
+) \/
+(
+forall (s_pre: Z) (len: Z) (l: (@list Z)) (cur_len: Z) (out_len: Z) (i: Z) (cur: Z) (out: Z) (cap: Z) (PreH1 : (cur_len <= INT_MAX)) (PreH2 : (out_len <= INT_MAX)) (PreH3 : (i <= INT_MAX)) (PreH4 : (cap <= INT_MAX)) (PreH5 : (len <= INT_MAX)) (PreH6 : (cur_len >= INT_MIN)) (PreH7 : (out_len >= INT_MIN)) (PreH8 : (i >= INT_MIN)) (PreH9 : (cap >= INT_MIN)) (PreH10 : (len >= INT_MIN)) (PreH11 : (0 <= (len + 1 ))) (PreH12 : (i >= len)) (PreH13 : (cap = (len + 1 ))) (PreH14 : (out <> 0)) (PreH15 : (cur <> 0)) (PreH16 : (0 <= len)) (PreH17 : (len < INT_MAX)) (PreH18 : ((Zlength (l)) = len)) (PreH19 : (problem_86_pre l )) (PreH20 : (ascii_range l )) (PreH21 : forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0))) (PreH22 : (0 <= i)) (PreH23 : (i <= len)) (PreH24 : (out_len = (Zlength ((anti_out_prefix (i) (l)))))) (PreH25 : (cur_len = (Zlength ((anti_cur_prefix (i) (l)))))) (PreH26 : (0 <= out_len)) (PreH27 : (out_len <= len)) (PreH28 : (0 <= cur_len)) (PreH29 : (cur_len <= len)) (PreH30 : ((out_len + cur_len ) <= len)) ,
+  (CharArray.full cur cur_len (sort_chars ((anti_cur_prefix (len) (l)))) )
+  **  ((( &( "s" ) )) # Ptr  |-> s_pre)
+  **  ((( &( "n" ) )) # Int  |-> len)
+  **  ((( &( "cap" ) )) # Int  |-> cap)
+  **  ((( &( "out" ) )) # Ptr  |-> out)
+  **  ((( &( "cur" ) )) # Ptr  |-> cur)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "out_len" ) )) # Int  |-> out_len)
+  **  ((( &( "cur_len" ) )) # Int  |-> cur_len)
+  **  (CharArray.full s_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
+  **  (CharArray.full out out_len (anti_out_prefix (i) (l)) )
+  **  (CharArray.undef_seg out out_len cap )
+  **  (CharArray.undef_seg cur cur_len cap )
+|--
+  “ ((anti_out_prefix (i) (l)) = (anti_out_prefix (len) (l))) ” 
+  &&  “ ((Zlength ((anti_out_prefix (len) (l)))) = out_len) ” 
+  &&  “ ((Zlength ((sort_chars ((anti_cur_prefix (len) (l)))))) = cur_len) ”
+).
+
+Definition p086_anti_shuffle_partial_solve_wit_11_pure_split_goal_1 := 
+forall (s_pre: Z) (len: Z) (l: (@list Z)) (cur_len: Z) (out_len: Z) (i: Z) (cur: Z) (out: Z) (cap: Z) (PreH1 : (cur_len <= INT_MAX)) (PreH2 : (out_len <= INT_MAX)) (PreH3 : (i <= INT_MAX)) (PreH4 : (cap <= INT_MAX)) (PreH5 : (len <= INT_MAX)) (PreH6 : (cur_len >= INT_MIN)) (PreH7 : (out_len >= INT_MIN)) (PreH8 : (i >= INT_MIN)) (PreH9 : (cap >= INT_MIN)) (PreH10 : (len >= INT_MIN)) (PreH11 : (0 <= (len + 1 ))) (PreH12 : (i >= len)) (PreH13 : (cap = (len + 1 ))) (PreH14 : (out <> 0)) (PreH15 : (cur <> 0)) (PreH16 : (0 <= len)) (PreH17 : (len < INT_MAX)) (PreH18 : ((Zlength (l)) = len)) (PreH19 : (problem_86_pre l )) (PreH20 : (ascii_range l )) (PreH21 : forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0))) (PreH22 : (0 <= i)) (PreH23 : (i <= len)) (PreH24 : (out_len = (Zlength ((anti_out_prefix (i) (l)))))) (PreH25 : (cur_len = (Zlength ((anti_cur_prefix (i) (l)))))) (PreH26 : (0 <= out_len)) (PreH27 : (out_len <= len)) (PreH28 : (0 <= cur_len)) (PreH29 : (cur_len <= len)) (PreH30 : ((out_len + cur_len ) <= len)) ,
+  (CharArray.full cur cur_len (sort_chars ((anti_cur_prefix (len) (l)))) )
+  **  ((( &( "s" ) )) # Ptr  |-> s_pre)
+  **  ((( &( "n" ) )) # Int  |-> len)
+  **  ((( &( "cap" ) )) # Int  |-> cap)
+  **  ((( &( "out" ) )) # Ptr  |-> out)
+  **  ((( &( "cur" ) )) # Ptr  |-> cur)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "out_len" ) )) # Int  |-> out_len)
+  **  ((( &( "cur_len" ) )) # Int  |-> cur_len)
+  **  (CharArray.full s_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
+  **  (CharArray.full out out_len (anti_out_prefix (i) (l)) )
+  **  (CharArray.undef_seg out out_len cap )
+  **  (CharArray.undef_seg cur cur_len cap )
+|--
+  “ ((anti_out_prefix (i) (l)) = (anti_out_prefix (len) (l))) ”
+.
+
+Definition p086_anti_shuffle_partial_solve_wit_11_pure_split_goal_2 := 
+forall (s_pre: Z) (len: Z) (l: (@list Z)) (cur_len: Z) (out_len: Z) (i: Z) (cur: Z) (out: Z) (cap: Z) (PreH1 : (cur_len <= INT_MAX)) (PreH2 : (out_len <= INT_MAX)) (PreH3 : (i <= INT_MAX)) (PreH4 : (cap <= INT_MAX)) (PreH5 : (len <= INT_MAX)) (PreH6 : (cur_len >= INT_MIN)) (PreH7 : (out_len >= INT_MIN)) (PreH8 : (i >= INT_MIN)) (PreH9 : (cap >= INT_MIN)) (PreH10 : (len >= INT_MIN)) (PreH11 : (0 <= (len + 1 ))) (PreH12 : (i >= len)) (PreH13 : (cap = (len + 1 ))) (PreH14 : (out <> 0)) (PreH15 : (cur <> 0)) (PreH16 : (0 <= len)) (PreH17 : (len < INT_MAX)) (PreH18 : ((Zlength (l)) = len)) (PreH19 : (problem_86_pre l )) (PreH20 : (ascii_range l )) (PreH21 : forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0))) (PreH22 : (0 <= i)) (PreH23 : (i <= len)) (PreH24 : (out_len = (Zlength ((anti_out_prefix (i) (l)))))) (PreH25 : (cur_len = (Zlength ((anti_cur_prefix (i) (l)))))) (PreH26 : (0 <= out_len)) (PreH27 : (out_len <= len)) (PreH28 : (0 <= cur_len)) (PreH29 : (cur_len <= len)) (PreH30 : ((out_len + cur_len ) <= len)) ,
+  (CharArray.full cur cur_len (sort_chars ((anti_cur_prefix (len) (l)))) )
+  **  ((( &( "s" ) )) # Ptr  |-> s_pre)
+  **  ((( &( "n" ) )) # Int  |-> len)
+  **  ((( &( "cap" ) )) # Int  |-> cap)
+  **  ((( &( "out" ) )) # Ptr  |-> out)
+  **  ((( &( "cur" ) )) # Ptr  |-> cur)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "out_len" ) )) # Int  |-> out_len)
+  **  ((( &( "cur_len" ) )) # Int  |-> cur_len)
+  **  (CharArray.full s_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
+  **  (CharArray.full out out_len (anti_out_prefix (i) (l)) )
+  **  (CharArray.undef_seg out out_len cap )
+  **  (CharArray.undef_seg cur cur_len cap )
+|--
+  “ ((Zlength ((anti_out_prefix (len) (l)))) = out_len) ”
+.
+
+Definition p086_anti_shuffle_partial_solve_wit_11_pure_split_goal_3 := 
+forall (s_pre: Z) (len: Z) (l: (@list Z)) (cur_len: Z) (out_len: Z) (i: Z) (cur: Z) (out: Z) (cap: Z) (PreH1 : (cur_len <= INT_MAX)) (PreH2 : (out_len <= INT_MAX)) (PreH3 : (i <= INT_MAX)) (PreH4 : (cap <= INT_MAX)) (PreH5 : (len <= INT_MAX)) (PreH6 : (cur_len >= INT_MIN)) (PreH7 : (out_len >= INT_MIN)) (PreH8 : (i >= INT_MIN)) (PreH9 : (cap >= INT_MIN)) (PreH10 : (len >= INT_MIN)) (PreH11 : (0 <= (len + 1 ))) (PreH12 : (i >= len)) (PreH13 : (cap = (len + 1 ))) (PreH14 : (out <> 0)) (PreH15 : (cur <> 0)) (PreH16 : (0 <= len)) (PreH17 : (len < INT_MAX)) (PreH18 : ((Zlength (l)) = len)) (PreH19 : (problem_86_pre l )) (PreH20 : (ascii_range l )) (PreH21 : forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0))) (PreH22 : (0 <= i)) (PreH23 : (i <= len)) (PreH24 : (out_len = (Zlength ((anti_out_prefix (i) (l)))))) (PreH25 : (cur_len = (Zlength ((anti_cur_prefix (i) (l)))))) (PreH26 : (0 <= out_len)) (PreH27 : (out_len <= len)) (PreH28 : (0 <= cur_len)) (PreH29 : (cur_len <= len)) (PreH30 : ((out_len + cur_len ) <= len)) ,
+  (CharArray.full cur cur_len (sort_chars ((anti_cur_prefix (len) (l)))) )
+  **  ((( &( "s" ) )) # Ptr  |-> s_pre)
+  **  ((( &( "n" ) )) # Int  |-> len)
+  **  ((( &( "cap" ) )) # Int  |-> cap)
+  **  ((( &( "out" ) )) # Ptr  |-> out)
+  **  ((( &( "cur" ) )) # Ptr  |-> cur)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "out_len" ) )) # Int  |-> out_len)
+  **  ((( &( "cur_len" ) )) # Int  |-> cur_len)
+  **  (CharArray.full s_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
+  **  (CharArray.full out out_len (anti_out_prefix (i) (l)) )
+  **  (CharArray.undef_seg out out_len cap )
+  **  (CharArray.undef_seg cur cur_len cap )
+|--
+  “ ((Zlength ((sort_chars ((anti_cur_prefix (len) (l)))))) = cur_len) ”
 .
 
 Definition p086_anti_shuffle_partial_solve_wit_11_aux := 
-forall (s_pre: Z) (len: Z) (l: (@list Z)) (cur_len: Z) (out_len: Z) (i: Z) (cur: Z) (out: Z) (cap: Z) ,
-  “ (0 <= (len + 1 )) ” 
-  &&  “ (i >= len) ” 
-  &&  “ (cap = (len + 1 )) ” 
-  &&  “ (out <> 0) ” 
-  &&  “ (cur <> 0) ” 
-  &&  “ (0 <= len) ” 
-  &&  “ (len < INT_MAX) ” 
-  &&  “ ((Zlength (l)) = len) ” 
-  &&  “ (problem_86_pre l ) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0)) ” 
-  &&  “ (0 <= i) ” 
-  &&  “ (i <= len) ” 
-  &&  “ (out_len = (Zlength ((anti_out_prefix (i) (l))))) ” 
-  &&  “ (cur_len = (Zlength ((anti_cur_prefix (i) (l))))) ” 
-  &&  “ (0 <= out_len) ” 
-  &&  “ (out_len <= len) ” 
-  &&  “ (0 <= cur_len) ” 
-  &&  “ (cur_len <= len) ” 
-  &&  “ ((out_len + cur_len ) <= len) ”
-  &&  (CharArray.full cur cur_len (sort_chars ((anti_cur_prefix (len) (l)))) )
-  **  (CharArray.full s_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
+forall (s_pre: Z) (len: Z) (l: (@list Z)) (cur_len: Z) (out_len: Z) (i: Z) (cur: Z) (out: Z) (cap: Z) (PreH1 : (0 <= (len + 1 ))) (PreH2 : (i >= len)) (PreH3 : (cap = (len + 1 ))) (PreH4 : (out <> 0)) (PreH5 : (cur <> 0)) (PreH6 : (0 <= len)) (PreH7 : (len < INT_MAX)) (PreH8 : ((Zlength (l)) = len)) (PreH9 : (problem_86_pre l )) (PreH10 : (ascii_range l )) (PreH11 : forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0))) (PreH12 : (0 <= i)) (PreH13 : (i <= len)) (PreH14 : (out_len = (Zlength ((anti_out_prefix (i) (l)))))) (PreH15 : (cur_len = (Zlength ((anti_cur_prefix (i) (l)))))) (PreH16 : (0 <= out_len)) (PreH17 : (out_len <= len)) (PreH18 : (0 <= cur_len)) (PreH19 : (cur_len <= len)) (PreH20 : ((out_len + cur_len ) <= len)) ,
+  (CharArray.full cur cur_len (sort_chars ((anti_cur_prefix (len) (l)))) )
+  **  (CharArray.full s_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
   **  (CharArray.full out out_len (anti_out_prefix (i) (l)) )
   **  (CharArray.undef_seg out out_len cap )
   **  (CharArray.undef_seg cur cur_len cap )
@@ -1678,35 +1365,16 @@ forall (s_pre: Z) (len: Z) (l: (@list Z)) (cur_len: Z) (out_len: Z) (i: Z) (cur:
   &&  (CharArray.full out out_len (anti_out_prefix (len) (l)) )
   **  (CharArray.undef_seg out out_len cap )
   **  (CharArray.full cur cur_len (sort_chars ((anti_cur_prefix (len) (l)))) )
-  **  (CharArray.full s_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
+  **  (CharArray.full s_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
   **  (CharArray.undef_seg cur cur_len cap )
 .
 
 Definition p086_anti_shuffle_partial_solve_wit_11 := p086_anti_shuffle_partial_solve_wit_11_pure -> p086_anti_shuffle_partial_solve_wit_11_aux.
 
 Definition p086_anti_shuffle_partial_solve_wit_12_pure := 
-forall (s_pre: Z) (len: Z) (l: (@list Z)) (cur_len: Z) (out_len: Z) (i: Z) (cur: Z) (out: Z) (cap: Z) ,
-  “ (0 <= (len + 1 )) ” 
-  &&  “ (i >= len) ” 
-  &&  “ (cap = (len + 1 )) ” 
-  &&  “ (out <> 0) ” 
-  &&  “ (cur <> 0) ” 
-  &&  “ (0 <= len) ” 
-  &&  “ (len < INT_MAX) ” 
-  &&  “ ((Zlength (l)) = len) ” 
-  &&  “ (problem_86_pre l ) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0)) ” 
-  &&  “ (0 <= i) ” 
-  &&  “ (i <= len) ” 
-  &&  “ (out_len = (Zlength ((anti_out_prefix (i) (l))))) ” 
-  &&  “ (cur_len = (Zlength ((anti_cur_prefix (i) (l))))) ” 
-  &&  “ (0 <= out_len) ” 
-  &&  “ (out_len <= len) ” 
-  &&  “ (0 <= cur_len) ” 
-  &&  “ (cur_len <= len) ” 
-  &&  “ ((out_len + cur_len ) <= len) ”
-  &&  (CharArray.full out (out_len + cur_len ) (app ((anti_out_prefix (len) (l))) ((sort_chars ((anti_cur_prefix (len) (l)))))) )
+(
+forall (s_pre: Z) (len: Z) (l: (@list Z)) (cur_len: Z) (out_len: Z) (i: Z) (cur: Z) (out: Z) (cap: Z) (PreH1 : (0 <= (len + 1 ))) (PreH2 : (i >= len)) (PreH3 : (cap = (len + 1 ))) (PreH4 : (out <> 0)) (PreH5 : (cur <> 0)) (PreH6 : (0 <= len)) (PreH7 : (len < INT_MAX)) (PreH8 : ((Zlength (l)) = len)) (PreH9 : (problem_86_pre l )) (PreH10 : (ascii_range l )) (PreH11 : forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0))) (PreH12 : (0 <= i)) (PreH13 : (i <= len)) (PreH14 : (out_len = (Zlength ((anti_out_prefix (i) (l)))))) (PreH15 : (cur_len = (Zlength ((anti_cur_prefix (i) (l)))))) (PreH16 : (0 <= out_len)) (PreH17 : (out_len <= len)) (PreH18 : (0 <= cur_len)) (PreH19 : (cur_len <= len)) (PreH20 : ((out_len + cur_len ) <= len)) ,
+  (CharArray.full out (out_len + cur_len ) (app ((anti_out_prefix (len) (l))) ((sort_chars ((anti_cur_prefix (len) (l)))))) )
   **  (CharArray.undef_seg out (out_len + cur_len ) cap )
   **  (CharArray.full cur cur_len (sort_chars ((anti_cur_prefix (len) (l)))) )
   **  ((( &( "s" ) )) # Ptr  |-> s_pre)
@@ -1717,7 +1385,7 @@ forall (s_pre: Z) (len: Z) (l: (@list Z)) (cur_len: Z) (out_len: Z) (i: Z) (cur:
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "out_len" ) )) # Int  |-> (out_len + cur_len ))
   **  ((( &( "cur_len" ) )) # Int  |-> cur_len)
-  **  (CharArray.full s_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
+  **  (CharArray.full s_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
   **  (CharArray.undef_seg cur cur_len cap )
 |--
   “ (cur <> 0) ” 
@@ -1725,34 +1393,51 @@ forall (s_pre: Z) (len: Z) (l: (@list Z)) (cur_len: Z) (out_len: Z) (i: Z) (cur:
   &&  “ (cur_len <= cap) ” 
   &&  “ (0 <= cap) ” 
   &&  “ ((Zlength ((sort_chars ((anti_cur_prefix (len) (l)))))) = cur_len) ”
+) \/
+(
+forall (s_pre: Z) (len: Z) (l: (@list Z)) (cur_len: Z) (out_len: Z) (i: Z) (cur: Z) (out: Z) (cap: Z) (PreH1 : (cur_len <= INT_MAX)) (PreH2 : ((out_len + cur_len ) <= INT_MAX)) (PreH3 : (i <= INT_MAX)) (PreH4 : (cap <= INT_MAX)) (PreH5 : (len <= INT_MAX)) (PreH6 : (cur_len >= INT_MIN)) (PreH7 : ((out_len + cur_len ) >= INT_MIN)) (PreH8 : (i >= INT_MIN)) (PreH9 : (cap >= INT_MIN)) (PreH10 : (len >= INT_MIN)) (PreH11 : (0 <= (out_len + cur_len ))) (PreH12 : (0 <= (len + 1 ))) (PreH13 : (i >= len)) (PreH14 : (cap = (len + 1 ))) (PreH15 : (out <> 0)) (PreH16 : (cur <> 0)) (PreH17 : (0 <= len)) (PreH18 : (len < INT_MAX)) (PreH19 : ((Zlength (l)) = len)) (PreH20 : (problem_86_pre l )) (PreH21 : (ascii_range l )) (PreH22 : forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0))) (PreH23 : (0 <= i)) (PreH24 : (i <= len)) (PreH25 : (out_len = (Zlength ((anti_out_prefix (i) (l)))))) (PreH26 : (cur_len = (Zlength ((anti_cur_prefix (i) (l)))))) (PreH27 : (0 <= out_len)) (PreH28 : (out_len <= len)) (PreH29 : (0 <= cur_len)) (PreH30 : (cur_len <= len)) (PreH31 : ((out_len + cur_len ) <= len)) ,
+  (CharArray.full out (out_len + cur_len ) (app ((anti_out_prefix (len) (l))) ((sort_chars ((anti_cur_prefix (len) (l)))))) )
+  **  (CharArray.undef_seg out (out_len + cur_len ) cap )
+  **  (CharArray.full cur cur_len (sort_chars ((anti_cur_prefix (len) (l)))) )
+  **  ((( &( "s" ) )) # Ptr  |-> s_pre)
+  **  ((( &( "n" ) )) # Int  |-> len)
+  **  ((( &( "cap" ) )) # Int  |-> cap)
+  **  ((( &( "out" ) )) # Ptr  |-> out)
+  **  ((( &( "cur" ) )) # Ptr  |-> cur)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "out_len" ) )) # Int  |-> (out_len + cur_len ))
+  **  ((( &( "cur_len" ) )) # Int  |-> cur_len)
+  **  (CharArray.full s_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
+  **  (CharArray.undef_seg cur cur_len cap )
+|--
+  “ ((Zlength ((sort_chars ((anti_cur_prefix (len) (l)))))) = cur_len) ”
+).
+
+Definition p086_anti_shuffle_partial_solve_wit_12_pure_split_goal_1 := 
+forall (s_pre: Z) (len: Z) (l: (@list Z)) (cur_len: Z) (out_len: Z) (i: Z) (cur: Z) (out: Z) (cap: Z) (PreH1 : (cur_len <= INT_MAX)) (PreH2 : ((out_len + cur_len ) <= INT_MAX)) (PreH3 : (i <= INT_MAX)) (PreH4 : (cap <= INT_MAX)) (PreH5 : (len <= INT_MAX)) (PreH6 : (cur_len >= INT_MIN)) (PreH7 : ((out_len + cur_len ) >= INT_MIN)) (PreH8 : (i >= INT_MIN)) (PreH9 : (cap >= INT_MIN)) (PreH10 : (len >= INT_MIN)) (PreH11 : (0 <= (out_len + cur_len ))) (PreH12 : (0 <= (len + 1 ))) (PreH13 : (i >= len)) (PreH14 : (cap = (len + 1 ))) (PreH15 : (out <> 0)) (PreH16 : (cur <> 0)) (PreH17 : (0 <= len)) (PreH18 : (len < INT_MAX)) (PreH19 : ((Zlength (l)) = len)) (PreH20 : (problem_86_pre l )) (PreH21 : (ascii_range l )) (PreH22 : forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0))) (PreH23 : (0 <= i)) (PreH24 : (i <= len)) (PreH25 : (out_len = (Zlength ((anti_out_prefix (i) (l)))))) (PreH26 : (cur_len = (Zlength ((anti_cur_prefix (i) (l)))))) (PreH27 : (0 <= out_len)) (PreH28 : (out_len <= len)) (PreH29 : (0 <= cur_len)) (PreH30 : (cur_len <= len)) (PreH31 : ((out_len + cur_len ) <= len)) ,
+  (CharArray.full out (out_len + cur_len ) (app ((anti_out_prefix (len) (l))) ((sort_chars ((anti_cur_prefix (len) (l)))))) )
+  **  (CharArray.undef_seg out (out_len + cur_len ) cap )
+  **  (CharArray.full cur cur_len (sort_chars ((anti_cur_prefix (len) (l)))) )
+  **  ((( &( "s" ) )) # Ptr  |-> s_pre)
+  **  ((( &( "n" ) )) # Int  |-> len)
+  **  ((( &( "cap" ) )) # Int  |-> cap)
+  **  ((( &( "out" ) )) # Ptr  |-> out)
+  **  ((( &( "cur" ) )) # Ptr  |-> cur)
+  **  ((( &( "i" ) )) # Int  |-> i)
+  **  ((( &( "out_len" ) )) # Int  |-> (out_len + cur_len ))
+  **  ((( &( "cur_len" ) )) # Int  |-> cur_len)
+  **  (CharArray.full s_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
+  **  (CharArray.undef_seg cur cur_len cap )
+|--
+  “ ((Zlength ((sort_chars ((anti_cur_prefix (len) (l)))))) = cur_len) ”
 .
 
 Definition p086_anti_shuffle_partial_solve_wit_12_aux := 
-forall (s_pre: Z) (len: Z) (l: (@list Z)) (cur_len: Z) (out_len: Z) (i: Z) (cur: Z) (out: Z) (cap: Z) ,
-  “ (0 <= (len + 1 )) ” 
-  &&  “ (i >= len) ” 
-  &&  “ (cap = (len + 1 )) ” 
-  &&  “ (out <> 0) ” 
-  &&  “ (cur <> 0) ” 
-  &&  “ (0 <= len) ” 
-  &&  “ (len < INT_MAX) ” 
-  &&  “ ((Zlength (l)) = len) ” 
-  &&  “ (problem_86_pre l ) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0)) ” 
-  &&  “ (0 <= i) ” 
-  &&  “ (i <= len) ” 
-  &&  “ (out_len = (Zlength ((anti_out_prefix (i) (l))))) ” 
-  &&  “ (cur_len = (Zlength ((anti_cur_prefix (i) (l))))) ” 
-  &&  “ (0 <= out_len) ” 
-  &&  “ (out_len <= len) ” 
-  &&  “ (0 <= cur_len) ” 
-  &&  “ (cur_len <= len) ” 
-  &&  “ ((out_len + cur_len ) <= len) ”
-  &&  (CharArray.full out (out_len + cur_len ) (app ((anti_out_prefix (len) (l))) ((sort_chars ((anti_cur_prefix (len) (l)))))) )
+forall (s_pre: Z) (len: Z) (l: (@list Z)) (cur_len: Z) (out_len: Z) (i: Z) (cur: Z) (out: Z) (cap: Z) (PreH1 : (0 <= (len + 1 ))) (PreH2 : (i >= len)) (PreH3 : (cap = (len + 1 ))) (PreH4 : (out <> 0)) (PreH5 : (cur <> 0)) (PreH6 : (0 <= len)) (PreH7 : (len < INT_MAX)) (PreH8 : ((Zlength (l)) = len)) (PreH9 : (problem_86_pre l )) (PreH10 : (ascii_range l )) (PreH11 : forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0))) (PreH12 : (0 <= i)) (PreH13 : (i <= len)) (PreH14 : (out_len = (Zlength ((anti_out_prefix (i) (l)))))) (PreH15 : (cur_len = (Zlength ((anti_cur_prefix (i) (l)))))) (PreH16 : (0 <= out_len)) (PreH17 : (out_len <= len)) (PreH18 : (0 <= cur_len)) (PreH19 : (cur_len <= len)) (PreH20 : ((out_len + cur_len ) <= len)) ,
+  (CharArray.full out (out_len + cur_len ) (app ((anti_out_prefix (len) (l))) ((sort_chars ((anti_cur_prefix (len) (l)))))) )
   **  (CharArray.undef_seg out (out_len + cur_len ) cap )
   **  (CharArray.full cur cur_len (sort_chars ((anti_cur_prefix (len) (l)))) )
-  **  (CharArray.full s_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
+  **  (CharArray.full s_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
   **  (CharArray.undef_seg cur cur_len cap )
 |--
   “ (cur <> 0) ” 
@@ -1785,37 +1470,16 @@ forall (s_pre: Z) (len: Z) (l: (@list Z)) (cur_len: Z) (out_len: Z) (i: Z) (cur:
   **  (CharArray.undef_seg cur cur_len cap )
   **  (CharArray.full out (out_len + cur_len ) (app ((anti_out_prefix (len) (l))) ((sort_chars ((anti_cur_prefix (len) (l)))))) )
   **  (CharArray.undef_seg out (out_len + cur_len ) cap )
-  **  (CharArray.full s_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
+  **  (CharArray.full s_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
 .
 
 Definition p086_anti_shuffle_partial_solve_wit_12 := p086_anti_shuffle_partial_solve_wit_12_pure -> p086_anti_shuffle_partial_solve_wit_12_aux.
 
 Definition p086_anti_shuffle_partial_solve_wit_13 := 
-forall (s_pre: Z) (len: Z) (l: (@list Z)) (cur_len: Z) (out_len: Z) (i: Z) (cur: Z) (out: Z) (cap: Z) ,
-  “ (0 <= (out_len + cur_len )) ” 
-  &&  “ (0 <= (len + 1 )) ” 
-  &&  “ (i >= len) ” 
-  &&  “ (cap = (len + 1 )) ” 
-  &&  “ (out <> 0) ” 
-  &&  “ (cur <> 0) ” 
-  &&  “ (0 <= len) ” 
-  &&  “ (len < INT_MAX) ” 
-  &&  “ ((Zlength (l)) = len) ” 
-  &&  “ (problem_86_pre l ) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0)) ” 
-  &&  “ (0 <= i) ” 
-  &&  “ (i <= len) ” 
-  &&  “ (out_len = (Zlength ((anti_out_prefix (i) (l))))) ” 
-  &&  “ (cur_len = (Zlength ((anti_cur_prefix (i) (l))))) ” 
-  &&  “ (0 <= out_len) ” 
-  &&  “ (out_len <= len) ” 
-  &&  “ (0 <= cur_len) ” 
-  &&  “ (cur_len <= len) ” 
-  &&  “ ((out_len + cur_len ) <= len) ”
-  &&  (CharArray.full out (out_len + cur_len ) (app ((anti_out_prefix (len) (l))) ((sort_chars ((anti_cur_prefix (len) (l)))))) )
+forall (s_pre: Z) (len: Z) (l: (@list Z)) (cur_len: Z) (out_len: Z) (i: Z) (cur: Z) (out: Z) (cap: Z) (PreH1 : (0 <= (out_len + cur_len ))) (PreH2 : (0 <= (len + 1 ))) (PreH3 : (i >= len)) (PreH4 : (cap = (len + 1 ))) (PreH5 : (out <> 0)) (PreH6 : (cur <> 0)) (PreH7 : (0 <= len)) (PreH8 : (len < INT_MAX)) (PreH9 : ((Zlength (l)) = len)) (PreH10 : (problem_86_pre l )) (PreH11 : (ascii_range l )) (PreH12 : forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0))) (PreH13 : (0 <= i)) (PreH14 : (i <= len)) (PreH15 : (out_len = (Zlength ((anti_out_prefix (i) (l)))))) (PreH16 : (cur_len = (Zlength ((anti_cur_prefix (i) (l)))))) (PreH17 : (0 <= out_len)) (PreH18 : (out_len <= len)) (PreH19 : (0 <= cur_len)) (PreH20 : (cur_len <= len)) (PreH21 : ((out_len + cur_len ) <= len)) ,
+  (CharArray.full out (out_len + cur_len ) (app ((anti_out_prefix (len) (l))) ((sort_chars ((anti_cur_prefix (len) (l)))))) )
   **  (CharArray.undef_seg out (out_len + cur_len ) cap )
-  **  (CharArray.full s_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
+  **  (CharArray.full s_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
 |--
   “ (0 <= (out_len + cur_len )) ” 
   &&  “ (0 <= (len + 1 )) ” 
@@ -1838,10 +1502,10 @@ forall (s_pre: Z) (len: Z) (l: (@list Z)) (cur_len: Z) (out_len: Z) (i: Z) (cur:
   &&  “ (0 <= cur_len) ” 
   &&  “ (cur_len <= len) ” 
   &&  “ ((out_len + cur_len ) <= len) ”
-  &&  (((out + ((out_len + cur_len ) * sizeof(CHAR) ) )) # Char  |->_)
+  &&  (((out + ((out_len + cur_len ) * sizeof(CHAR)))) # Char  |->_)
   **  (CharArray.undef_missing_i out (out_len + cur_len ) (out_len + cur_len ) cap )
   **  (CharArray.full out (out_len + cur_len ) (app ((anti_out_prefix (len) (l))) ((sort_chars ((anti_cur_prefix (len) (l)))))) )
-  **  (CharArray.full s_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
+  **  (CharArray.full s_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
 .
 
 Module Type VC_Correct.

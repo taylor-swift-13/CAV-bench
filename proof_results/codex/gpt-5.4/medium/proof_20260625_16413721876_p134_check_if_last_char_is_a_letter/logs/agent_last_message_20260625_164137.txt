@@ -1,0 +1,5 @@
+Final Result: Success
+
+Manual proofs are complete in [p134_check_if_last_char_is_a_letter_proof_manual.v](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/proof_20260625_16413721876_p134_check_if_last_char_is_a_letter/p134_check_if_last_char_is_a_letter_proof_manual.v). I ran `symexec` exactly once, then discharged the generated manual witnesses and recompiled `goal`, `proof_auto`, `proof_manual`, and `goal_check`.
+
+One workspace caveat was recorded in [issues.md](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/proof_20260625_16413721876_p134_check_if_last_char_is_a_letter/logs/issues.md): the active case `deps/` directory disappeared before final compilation, so the final compile used the read-only bare spec source from `ground_truth_p124_valid_date` with the same unqualified module name. Final metrics are in [metrics.md](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/proof_20260625_16413721876_p134_check_if_last_char_is_a_letter/logs/metrics.md).

@@ -1,0 +1,7 @@
+$ coqc /home/yangfp/CAV/DLC/CAV/mid/humaneval/p029_filter_by_prefix.v
+rc=0
+
+# stdout
+
+# stderr
+

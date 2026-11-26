@@ -1,0 +1,17 @@
+All five coqc steps compile cleanly with no errors. The mirror is ready for runner acceptance.
+
+## Summary
+
+I verified the `p012_longest` case (longest string in a `const char**` vector) using the QCP verify workflow.
+
+**Annotation work** (contract + executable preserved Ã¢ audit source-integrity passes):
+- Added a loop `Inv Assert` over the mathematical predicate `longest_prefix_z_12 rows i best_idx best` (from the staged deps spec), with range/`@pre` facts and existential framing of scratch locals `cur`/`len`.
+- Added pre/post-read `Assert`s splitting `CharPtrArray2::full` and binding `cur == row_ptr`.
+- Added a `where str = row_payload_z_12(Znth(i, rows, nil))` on the `strlen(cur)` call, expressing the row as `store_string` with `valid_string`/`< INT_MAX` facts to bridge `store_string`Ã¢`CharArray.full`.
+- Added a pre-return `Assert` in split form so the universally-quantified return value links to the stored array element (this fixed an otherwise-unprovable `return_wit_1`).
+
+**Proof work** (`proof_manual.v`, no `Admitted`/`Axiom`, no forbidden lemmas): discharged `wit_1`Ã¢`wit_5` and `return_wit_2` with real proofs using the deps lemmas (`longest_prefix_z_12_initial/step_update/step_keep/nonempty_bounds/final_spec`, `rows_well_formed_12_row`, `problem_12_spec_none_z_intro`) and the `CharPtrArray2` split/merge strategy lemmas. `return_wit_1` is auto-dischargeable and lives only in `proof_auto` (symexec emitted it in both files; removed the duplicate from `proof_manual` since `proof_auto` is read-only, matching the `two_d_char_ptr_array` pattern).
+
+**Final-check**: symexec succeeds; the full coqc chain (deps Ã¢ goal Ã¢ proof_auto Ã¢ proof_manual Ã¢ goal_check) compiles. `issues.md` and `metrics.md` written to the active logs directory.
+
+Final Result: Success

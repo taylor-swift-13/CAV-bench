@@ -1,0 +1,11 @@
+Work stopped at a toolchain boundary, not a proof boundary.
+
+The active C file was restored to the original executable form at [verify_20260713_0637461234_p097_multiply.c](/home/yangfp/CAV/2.0.4/CAV-bench/QualifiedCProgramming/QCP_examples/CAV/verify_20260713_0637461234_p097_multiply/verify_20260713_0637461234_p097_multiply.c). I confirmed that the required `symexec` command fails immediately on line 1 with:
+
+```text
+fatal error: bison: syntax error, unexpected PT_LESS, expecting PT_STRINGLIT ... :1:9
+```
+
+The blocker is that `symexec` rejects the original `#include <stdbool.h>` form, while the runner’s [run_audit.sh](/home/yangfp/CAV/2.0.4/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260713_0637461234_p097_multiply/run_audit.sh) requires the executable token stream to remain identical and also requires `expected_contracts = []`, so changing includes or adding function contracts is rejected by the runner boundary.
+
+I wrote the evidence and audit notes to [issues.md](/home/yangfp/CAV/2.0.4/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260713_0637461234_p097_multiply/logs/issues.md) and [metrics.md](/home/yangfp/CAV/2.0.4/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260713_0637461234_p097_multiply/logs/metrics.md). No Coq proof work was possible because VC generation never started.

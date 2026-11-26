@@ -1,0 +1,282 @@
+acquired QCP mirror lock: /home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/_cav_locks/verify_20260615_1859024309_p066_digitSum
+
+staged annotated C: /home/yangfp/CAV/C/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260615_1859024309_p066_digitSum/verify_20260615_1859024309_p066_digitSum.c <- /home/yangfp/CAV/C/CAV/annotated/verify_20260615_1859024309_p066_digitSum.c
+
+staged input header: /home/yangfp/CAV/C/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260615_1859024309_p066_digitSum/char_array_def.h <- /home/yangfp/CAV/C/CAV/input/humaneval/char_array_def.h
+
+staged input header: /home/yangfp/CAV/C/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260615_1859024309_p066_digitSum/int_array_def.h <- /home/yangfp/CAV/C/CAV/input/humaneval/int_array_def.h
+
+staged input header: /home/yangfp/CAV/C/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260615_1859024309_p066_digitSum/long_array_def.h <- /home/yangfp/CAV/C/CAV/input/humaneval/long_array_def.h
+
+staged input header: /home/yangfp/CAV/C/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260615_1859024309_p066_digitSum/verification_list.h <- /home/yangfp/CAV/C/CAV/input/humaneval/verification_list.h
+
+staged input header: /home/yangfp/CAV/C/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260615_1859024309_p066_digitSum/verification_stdlib.h <- /home/yangfp/CAV/C/CAV/input/humaneval/verification_stdlib.h
+
+staged read-only bare spec dep: /home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260615_1859024309_p066_digitSum/deps/string_bridge.v <- /home/yangfp/CAV/C/CAV/input/humaneval/string_bridge.v
+
+staged read-only bare spec dep: /home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260615_1859024309_p066_digitSum/deps/p066_digitSum.v <- /home/yangfp/CAV/C/CAV/input/humaneval/p066_digitSum.v
+
+staged proof_manual: /home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260615_1859024309_p066_digitSum/p066_digitSum_proof_manual.v <- /home/yangfp/CAV/C/CAV/output/verify_20260615_1859024309_p066_digitSum/coq/generated/p066_digitSum_proof_manual.v
+
+$ /home/yangfp/CAV/C/CAV/QualifiedCProgramming/linux-binary/symexec --goal-file=SeparationLogic/examples/CAV/verify_20260615_1859024309_p066_digitSum/p066_digitSum_goal.v --proof-auto-file=SeparationLogic/examples/CAV/verify_20260615_1859024309_p066_digitSum/p066_digitSum_proof_auto.v --proof-manual-file=SeparationLogic/examples/CAV/verify_20260615_1859024309_p066_digitSum/p066_digitSum_proof_manual.v --coq-logic-path=SimpleC.EE.CAV.verify_20260615_1859024309_p066_digitSum -slp QCP_examples/QCP_demos_LLM/ SimpleC.EE.QCP_demos_LLM --input-file=QCP_examples/CAV/verify_20260615_1859024309_p066_digitSum/verify_20260615_1859024309_p066_digitSum.c --no-exec-info
+rc=1
+Start to symbolic execution on program : QCP_examples/CAV/verify_20260615_1859024309_p066_digitSum/verify_20260615_1859024309_p066_digitSum.c
+Start to parse strategies file char_array
+File Path: /home/yangfp/CAV/C/CAV/QualifiedCProgramming/QCP_examples/QCP_demos_LLM/char_array.strategies
+Finish parsing strategies file char_array
+Start to parse function declaration of function strlen
+Symbolic Execution into function p066_digitSum
+-----------This is the assertion that Partial Solve Failed-----------
+=============================================================================================
+Try to solve entailment with scope: core 
+try to find scope:core
+Get scope :core (0x57ec6f942030)
+---------------------------------------------------------------------------------------------
+Goal:
+@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@Begin@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+branch name : NULL
+next branch name : NULL
+spec name : NULL
+EX i_357_addr retval_354 n_349_addr sum_346_addr 
+PROP[
+ retval_354 == len_335_free;
+ forall 326 ,  0  <= k_326 && k_326 < len_335_free -> Znth(Z_1, k_326, l_336_free,  0 ) !=  0 ;
+  0  <= len_335_free;
+ len_335_free < INT_MAX;
+ Zlength(Z_1, l_336_free) == len_335_free;
+ problem_66_pre_314(l_336_free);
+ ascii_range_316(l_336_free);
+ digit_sum_int_range_319(l_336_free);
+ forall 337 ,  0  <= k_337 && k_337 < len_335_free -> Znth(Z_1, k_337, l_336_free,  0 ) !=  0  ]
+LOCAL[
+  Temp i i_357_addr;
+  Temp n n_349_addr;
+  Temp sum sum_346_addr;
+  Temp s s_334_addr ]
+SEP[
+ store ( i_357_addr ,  0  , signed int );
+ CharArray.full (s_333_pre, (len_335_free +  1 ), app(Z_1, l_336_free, cons(Z_1,  0 , nil(Z_1))));
+ store ( n_349_addr , retval_354 , signed int );
+ store ( sum_346_addr ,  0  , signed int );
+ store ( s_334_addr , s_333_pre , signed I8* ) ]
+|--
+branch name : NULL
+next branch name : NULL
+spec name : NULL
+EX sum_366_value i_367_value 
+PROP[
+  0  <= i_367_value;
+ i_367_value <= Zlength(Z_1, l_336_free);
+ i_367_value ==  0  -> sum_366_value ==  0 ;
+  0  < i_367_value -> sum_366_value == sum_upper_list(sublist(Z_1,  0 , i_367_value, l_336_free)) ]
+LOCAL[]
+SEP[
+ store ( i_357_addr , i_367_value , signed int );
+ store ( s_334_addr , s_333_pre , signed I8* );
+ store ( sum_346_addr , sum_366_value , signed int );
+ store ( n_349_addr , Zlength(Z_1, l_336_free) , signed int );
+ CharArray.full (s_333_pre, (Zlength(Z_1, l_336_free) +  1 ), app(Z_1, l_336_free, cons(Z_1,  0 , nil(Z_1)))) ]
+@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@End@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+applying rule (builtin/common.strategies, 6)
+applying rule (builtin/common.strategies, 6)
+applying rule (builtin/common.strategies, 6)
+applying rule (builtin/common.strategies, 6)
+applying rule (builtin/common.strategies, 1)
+applying rule (char_array, 6)
+applying rule (builtin/common.strategies, 3)
+applying rule (builtin/common.strategies, 1)
+applying rule (builtin/common.strategies, 6)
+applying rule (builtin/common.strategies, 1)
+applying rule (builtin/common.strategies, 3)
+applying rule (builtin/common.strategies, 1)
+applying rule (builtin/common.strategies, 7)
+applying rule (builtin/common.strategies, 7)
+applying rule (builtin/common.strategies, 7)
+applying rule (builtin/common.strategies, 8)
+After applying strategies:
+!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!Begin!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+branch name : NULL
+next branch name : NULL
+spec name : NULL
+EX i_357_addr retval_354 n_349_addr sum_346_addr 
+PROP[
+ should_be_equal_100(Z_1,  0 ,  0 );
+  0  <= (len_335_free +  1 );
+ should_be_equal_100(Z_1, s_333_pre, s_333_pre);
+ should_be_equal_100(Z_1,  0 , sum_366_value);
+ should_be_equal_100(Z_1, retval_354, Zlength(Z_1, l_336_free));
+ should_be_equal_100(Z_1,  0 , i_367_value);
+ retval_354 == len_335_free;
+ forall 326 ,  0  <= k_326 && k_326 < len_335_free -> Znth(Z_1, k_326, l_336_free,  0 ) !=  0 ;
+  0  <= len_335_free;
+ len_335_free < INT_MAX;
+ Zlength(Z_1, l_336_free) == len_335_free;
+ problem_66_pre_314(l_336_free);
+ ascii_range_316(l_336_free);
+ digit_sum_int_range_319(l_336_free);
+ forall 337 ,  0  <= k_337 && k_337 < len_335_free -> Znth(Z_1, k_337, l_336_free,  0 ) !=  0  ]
+LOCAL[
+  Temp i i_357_addr;
+  Temp n n_349_addr;
+  Temp sum sum_346_addr;
+  Temp s s_334_addr ]
+SEP[
+ CharArray.full (s_333_pre, (len_335_free +  1 ), app(Z_1, l_336_free, cons(Z_1,  0 , nil(Z_1)))) ]
+|--
+branch name : NULL
+next branch name : NULL
+spec name : NULL
+PROP[
+ retval_354 == Zlength(Z_1, l_336_free);
+  0  <=  0 ;
+  0  <= Zlength(Z_1, l_336_free);
+  0  ==  0  ->  0  ==  0 ;
+  0  <  0  ->  0  == sum_upper_list(sublist(Z_1,  0 ,  0 , l_336_free)) ]
+LOCAL[]
+SEP[
+ CharArray.full (s_333_pre, (Zlength(Z_1, l_336_free) +  1 ), app(Z_1, l_336_free, cons(Z_1,  0 , nil(Z_1)))) ]
+!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!End!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+left_added:
+exist_mapping:
+367 ->  0 
+366 ->  0 
+---------------------------------------------------------------------------------------------
+Before unification:
+branch name : NULL
+next branch name : NULL
+spec name : NULL
+EX i_357_addr retval_354 n_349_addr sum_346_addr 
+PROP[
+ should_be_equal_100(Z_1,  0 ,  0 );
+  0  <= (len_335_free +  1 );
+ should_be_equal_100(Z_1, s_333_pre, s_333_pre);
+ should_be_equal_100(Z_1,  0 , sum_366_value);
+ should_be_equal_100(Z_1, retval_354, Zlength(Z_1, l_336_free));
+ should_be_equal_100(Z_1,  0 , i_367_value);
+ retval_354 == len_335_free;
+ forall 326 ,  0  <= k_326 && k_326 < len_335_free -> Znth(Z_1, k_326, l_336_free,  0 ) !=  0 ;
+  0  <= len_335_free;
+ len_335_free < INT_MAX;
+ Zlength(Z_1, l_336_free) == len_335_free;
+ problem_66_pre_314(l_336_free);
+ ascii_range_316(l_336_free);
+ digit_sum_int_range_319(l_336_free);
+ forall 337 ,  0  <= k_337 && k_337 < len_335_free -> Znth(Z_1, k_337, l_336_free,  0 ) !=  0  ]
+LOCAL[
+  Temp i i_357_addr;
+  Temp n n_349_addr;
+  Temp sum sum_346_addr;
+  Temp s s_334_addr ]
+SEP[
+ CharArray.full (s_333_pre, (len_335_free +  1 ), app(Z_1, l_336_free, cons(Z_1,  0 , nil(Z_1)))) ]
+|--
+branch name : NULL
+next branch name : NULL
+spec name : NULL
+PROP[
+ retval_354 == Zlength(Z_1, l_336_free);
+  0  <=  0 ;
+  0  <= Zlength(Z_1, l_336_free);
+  0  ==  0  ->  0  ==  0 ;
+  0  <  0  ->  0  == sum_upper_list(sublist(Z_1,  0 ,  0 , l_336_free)) ]
+LOCAL[]
+SEP[
+ CharArray.full (s_333_pre, (Zlength(Z_1, l_336_free) +  1 ), app(Z_1, l_336_free, cons(Z_1,  0 , nil(Z_1)))) ]
+After unification:
+branch name : NULL
+next branch name : NULL
+spec name : NULL
+EX i_357_addr retval_354 n_349_addr sum_346_addr 
+PROP[
+ should_be_equal_100(Z_1,  0 ,  0 );
+  0  <= (len_335_free +  1 );
+ should_be_equal_100(Z_1, s_333_pre, s_333_pre);
+ should_be_equal_100(Z_1,  0 , sum_366_value);
+ should_be_equal_100(Z_1, retval_354, Zlength(Z_1, l_336_free));
+ should_be_equal_100(Z_1,  0 , i_367_value);
+ retval_354 == len_335_free;
+ forall 326 ,  0  <= k_326 && k_326 < len_335_free -> Znth(Z_1, k_326, l_336_free,  0 ) !=  0 ;
+  0  <= len_335_free;
+ len_335_free < INT_MAX;
+ Zlength(Z_1, l_336_free) == len_335_free;
+ problem_66_pre_314(l_336_free);
+ ascii_range_316(l_336_free);
+ digit_sum_int_range_319(l_336_free);
+ forall 337 ,  0  <= k_337 && k_337 < len_335_free -> Znth(Z_1, k_337, l_336_free,  0 ) !=  0  ]
+LOCAL[
+  Temp i i_357_addr;
+  Temp n n_349_addr;
+  Temp sum sum_346_addr;
+  Temp s s_334_addr ]
+SEP[
+ CharArray.full (s_333_pre, (len_335_free +  1 ), app(Z_1, l_336_free, cons(Z_1,  0 , nil(Z_1)))) ]
+|--
+branch name : NULL
+next branch name : NULL
+spec name : NULL
+PROP[
+ Zlength(Z_1, l_336_free) == Zlength(Z_1, l_336_free);
+  0  <=  0 ;
+  0  <= Zlength(Z_1, l_336_free);
+  0  ==  0  ->  0  ==  0 ;
+  0  <  0  ->  0  == sum_upper_list(sublist(Z_1,  0 ,  0 , l_336_free)) ]
+LOCAL[]
+SEP[
+ CharArray.full (s_333_pre, (Zlength(Z_1, l_336_free) +  1 ), app(Z_1, l_336_free, cons(Z_1,  0 , nil(Z_1)))) ]
+branch name : NULL
+next branch name : NULL
+spec name : NULL
+(Zlength(l) == Zlength(l)) && 
+( 0  <= Zlength(l)) && 
+(( 0  <  0 ) => ( 0  == sum_upper_list(sublist( 0 ,  0 , l)))) && 
+CharArray.full (s@pre, (Zlength(l) +  1 ), app(l, cons( 0 , nil())))
+---------------------------------------------------------------------------------------------
+-----------------------------------------------------------------------------
+[1;31mfatal error: [0mPartial Solve Invariant Error in QCP_examples/CAV/verify_20260615_1859024309_p066_digitSum/verify_20260615_1859024309_p066_digitSum.c:67:4
+Partial Solve Failed for Partial Invariant
+The left is 
+PROP[
+ retval_354 == len_335_free;
+ forall 326, (Ez_val 0) <= k_326 && k_326 < len_335_free -> Znth(Z, k_326, l_336_free, (Ez_val 0)) != (Ez_val 0);
+ (Ez_val 0) <= len_335_free;
+ len_335_free < INT_MAX;
+ Zlength(Z, l_336_free) == len_335_free;
+ problem_66_pre(l_336_free);
+ ascii_range(l_336_free);
+ digit_sum_int_range(l_336_free);
+ forall 337, (Ez_val 0) <= k_337 && k_337 < len_335_free -> Znth(Z, k_337, l_336_free, (Ez_val 0)) != (Ez_val 0) ]
+LOCAL[
+  Temp i i_357_addr;
+  Temp n n_349_addr;
+  Temp sum sum_346_addr;
+  Temp s s_334_addr ]
+SEP[
+ store(i_357_addr , (Ez_val 0) , signed int);
+ CharArray.full(s_333_pre, (len_335_free + (Ez_val 1)), app(Z, l_336_free, cons(Z, (Ez_val 0), nil(Z))));
+ store(n_349_addr , retval_354 , signed int);
+ store(sum_346_addr , (Ez_val 0) , signed int);
+ store(s_334_addr , s_333_pre , signed I8*) ]
+The right is 
+PROP[
+ (Ez_val 0) <= i_358_value;
+ i_358_value <= Zlength(Z, l_336_free);
+ i_358_value == (Ez_val 0) -> sum_360_value == (Ez_val 0);
+ (Ez_val 0) < i_358_value -> sum_360_value == sum_upper_list(sublist(Z, (Ez_val 0), i_358_value, l_336_free)) ]
+LOCAL[
+  Temp i i_357_addr;
+  Temp n n_349_addr;
+  Temp sum sum_346_addr;
+  Temp s s_334_addr ]
+SEP[
+ store(i_357_addr , i_358_value , signed int);
+ store(s_334_addr , s_333_pre , signed I8*);
+ store(sum_346_addr , sum_360_value , signed int);
+ store(n_349_addr , Zlength(Z, l_336_free) , signed int);
+ CharArray.full(s_333_pre, (Zlength(Z, l_336_free) + (Ez_val 1)), app(Z, l_336_free, cons(Z, (Ez_val 0), nil(Z)))) ]
+Here are the checked results:
+Sep cannot be fully solved
+The Sep is:
+SEP[
+ CharArray.full(s_333_pre, (Zlength(Z, l_336_free) + (Ez_val 1)), app(Z, l_336_free, cons(Z, (Ez_val 0), nil(Z)))) ]
+=============================================================================================
+

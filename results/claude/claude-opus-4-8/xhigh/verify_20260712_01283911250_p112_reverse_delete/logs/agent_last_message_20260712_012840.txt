@@ -1,0 +1,18 @@
+The case is complete and verified. Summary of what was accomplished:
+
+## Result
+
+This was a **proof-only** task: the annotations were already complete and `symexec` succeeded on the first run, generating `goal.v`/`proof_auto.v`/`proof_manual.v`/`goal_check.v`. My job was to discharge the **23 `Admitted` manual proof obligations** in `p112_reverse_delete_proof_manual.v` and make `goal_check.v` compile.
+
+**All 23 witness lemmas are now proven with `Qed`** (no `Admitted`/`Abort`/`Axiom`, no forbidden lemmas):
+- **safety** (20,21,22,23,28,29): loop integer bounds via a shared `Ltac` (`filter_prefix_state_112_length_le` + `Z.quot_le_upper_bound` + `lia`)
+- **entail** (1,2,3,5,6,7_1,7_2,8_1,8_2,8_3,8_4,13_1,13_2): filter-loop steps, palindrome-scan steps, `data[0]=filtered` write-back fold, and final-output construction — all built on the pre-proven math lemmas staged in the read-only `deps/`
+- **return** (1,2) and **partial_solve** (2_pure, 5_pure)
+
+The whole chain (`deps → goal → proof_auto → proof_manual → goal_check`) **compiles cleanly**, and `goal_check.v` (the final acceptance gate) compiles under the exact runner command. `proof_auto.v` and the annotated C were left untouched.
+
+Key diagnostic wins (recorded to memory): the dual `c_string`/`string_length` constants (string_lib vs naive_C_Rules) causing `lia` atom mismatches; `aggressive_pre_process` to pick the simpler RIGHT branch; the `PtrArray` element-write fold pattern; and building `signed_last_nbits_eq`'s range premise explicitly.
+
+One environmental caveat is documented in `logs/issues.md`: a concurrent sibling `ground_truth_p112_reverse_delete/p112_reverse_delete.vo` on the broad `-R examples SimpleC.EE` path makes the *unqualified* `Require Import p112_reverse_delete` in the symexec-generated files ambiguous on a from-scratch recompile — this is external to the mirror (out of scope to modify) and does not affect the correctness of this case's files, proven by a clean full-chain build with a clash-free load path.
+
+Final Result: Success

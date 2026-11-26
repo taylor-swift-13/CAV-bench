@@ -1,0 +1,5 @@
+Completed the QCP mirror verification for `p157_right_angle_triangle`.
+
+Symexec passed, all four manual return witnesses are proved, `goal_check.v` compiles, and the required logs are written under the active QCP logs directory. No contract/program mismatch was found.
+
+Final Result: Success

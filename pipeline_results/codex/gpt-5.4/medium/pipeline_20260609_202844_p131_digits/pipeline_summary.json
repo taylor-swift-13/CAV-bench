@@ -1,0 +1,12 @@
+{
+  "status": "audit_check_failed",
+  "name": "p131_digits",
+  "workspaces": [
+    "/home/yangfp/CAV/C/CAV/pipeline_results/codex/gpt-5.4/medium/contract_20260609_202844c_p131_digits",
+    "/home/yangfp/CAV/C/CAV/pipeline_results/codex/gpt-5.4/medium/eval_20260609_202844e_p131_digits",
+    "/home/yangfp/CAV/C/CAV/pipeline_results/codex/gpt-5.4/medium/verify_20260609_202844v_p131_digits"
+  ],
+  "generated_input": "/home/yangfp/CAV/C/CAV/mid/humaneval/p131_digits.c",
+  "generated_input_dir": "/home/yangfp/CAV/C/CAV/mid/humaneval",
+  "generated_input_cleanup": "deleted /home/yangfp/CAV/C/CAV/mid/humaneval/p131_digits.c, /home/yangfp/CAV/C/CAV/mid/humaneval/p131_digits.v"
+}

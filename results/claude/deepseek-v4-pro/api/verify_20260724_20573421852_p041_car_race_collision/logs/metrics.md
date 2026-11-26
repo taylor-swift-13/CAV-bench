@@ -1,0 +1,33 @@
+# Verify Metrics
+
+- Stage: `verify`
+- Status: `Success`
+- Attempts: `1`
+- Last agent exit code: `0`
+- Start time: `2026-07-24 20:57:35 +0800`
+- End time: `2026-07-24 21:11:29 +0800`
+- Wall-clock time (seconds): `833.84`
+- Agent: `claude`
+- Model: `deepseek-v4-pro`
+- Reasoning effort: `api`
+- Input C: `/home/yangfp/CAV/2.0.3/CAV-bench/input/humaneval/p041_car_race_collision.c`
+- Input V: `/home/yangfp/CAV/2.0.3/CAV-bench/input/humaneval/p041_car_race_collision.v`
+- Annotated C snapshot: `/home/yangfp/CAV/2.0.3/CAV-bench/output/verify_20260724_20573421852_p041_car_race_collision/annotated/verify_20260724_20573421852_p041_car_race_collision.c`
+- Annotated C global cleanup: `deleted /home/yangfp/CAV/2.0.3/CAV-bench/annotated/verify_20260724_20573421852_p041_car_race_collision.c`
+- Prompt file: `/home/yangfp/CAV/2.0.3/CAV-bench/output/verify_20260724_20573421852_p041_car_race_collision/logs/agent_prompt_20260724_205735.txt`
+- Agent stdout: `/home/yangfp/CAV/2.0.3/CAV-bench/output/verify_20260724_20573421852_p041_car_race_collision/logs/agent_stdout_20260724_205735.jsonl`
+- Agent stdout timeline: `/home/yangfp/CAV/2.0.3/CAV-bench/output/verify_20260724_20573421852_p041_car_race_collision/logs/agent_stdout_20260724_205735.jsonl.timeline.tsv`
+- Agent stderr: `/home/yangfp/CAV/2.0.3/CAV-bench/output/verify_20260724_20573421852_p041_car_race_collision/logs/agent_stderr_20260724_205735.log`
+- Agent last message: `/home/yangfp/CAV/2.0.3/CAV-bench/output/verify_20260724_20573421852_p041_car_race_collision/logs/agent_last_message_20260724_205735.txt`
+- Agent CLI input_tokens: `2043845`
+- Agent CLI output_tokens: `16531`
+- Agent CLI total_tokens: `2060376`
+- Agent CLI uncached_input_tokens: `472005`
+- Agent CLI cache_creation_input_tokens: `0`
+- Agent CLI cache_read_input_tokens: `1571840`
+- Agent CLI claude_stream_input_tokens: `0`
+- Agent CLI claude_stream_output_tokens: `0`
+- Agent CLI claude_stream_cache_read_input_tokens: `0`
+- Agent CLI claude_stream_assistant_events: `101`
+- Experience updates: none
+Final Result: Success

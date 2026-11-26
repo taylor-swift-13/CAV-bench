@@ -1,0 +1,8 @@
+2026-06-29T16:36:36.614335Z ERROR codex_models_manager::manager: failed to refresh available models: timeout waiting for child process to exit
+2026-06-29T16:39:26.810757Z ERROR codex_core::tools::router: error=write_stdin failed: stdin is closed for this session; rerun exec_command with tty=true to keep stdin open
+2026-06-29T16:50:06.042008Z ERROR codex_core::tools::router: error=apply_patch verification failed: Failed to find expected lines in /home/yangfp/CAV/DLC/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/proof_20260630_00332915654_p074_total_match/p074_total_match_proof_manual.v:
+  {
+    induction rows as [|row rows IH]; simpl.
+    - lia.
+    - unfold row_len_z_74, string_length in *; lia.
+  }

@@ -1,0 +1,1 @@
+{"type": "runner_timeout", "timeout_seconds": 5400, "message": "agent process timed out; opencode produced no JSON stdout before timeout"}

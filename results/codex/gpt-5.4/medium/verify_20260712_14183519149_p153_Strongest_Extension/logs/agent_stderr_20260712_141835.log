@@ -1,0 +1,12 @@
+2026-07-12T06:30:26.216746Z ERROR codex_core::tools::router: error=apply_patch verification failed: Failed to find expected lines in /home/yangfp/CAV/DLC/CAV-bench/QualifiedCProgramming/QCP_examples/CAV/verify_20260712_14183519149_p153_Strongest_Extension/verify_20260712_14183519149_p153_Strongest_Extension.c:
+            ext_row == Znth(best_idx, rows, nil) &&
+            ext_l == row_payload_z_153(ext_row) &&
+            ext_row == c_string(ext_l) &&
+            valid_string(ext_l) &&
+            string_length(ext_l) <= 100 &&
+            string_length(ext_l) < INT_MAX &&
+            store_string(class_name, class_l) *
+            CharPtrArray2::full(extensions, extensions_size, rows) *
+            store_string(strongest, ext_l)
+    */
+    while (k < n1) {

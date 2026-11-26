@@ -1,0 +1,3 @@
+审计完成后，我没有改 `../mid/humaneval/p006_parse_nested_parens.c` 或 `.v`，因为现有 contract 已符合这轮 CAV/QCP 规则：C 侧只含函数级 `Require`/`Ensure`，`problem_6_pre` 和 `problem_6_spec` 在 companion `.v` 里有 definition-only 数学定义，不是无定义的 opaque stub。新增的是当前 task workspace 的日志：[issues.md](/home/yangfp/CAV/C/CAV/pipeline_results/codex/gpt-5.4/medium/contract_20260610_213114c_p006_parse_nested_parens/logs/issues.md) 和 [metrics.md](/home/yangfp/CAV/C/CAV/pipeline_results/codex/gpt-5.4/medium/contract_20260610_213114c_p006_parse_nested_parens/logs/metrics.md)。
+
+验证方面，`coqc $(tr '\n' ' ' < _CoqProject) ../mid/humaneval/p006_parse_nested_parens.v` 已通过。`check_spec_wellformed ../mid/humaneval/p006_parse_nested_parens.c` 这一步没法在当前环境执行，因为 `check_spec_wellformed` 不在 `PATH` 里；我已把这个环境缺口记进日志。

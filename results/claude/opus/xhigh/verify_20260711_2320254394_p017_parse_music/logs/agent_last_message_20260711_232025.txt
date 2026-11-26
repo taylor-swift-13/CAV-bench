@@ -1,0 +1,17 @@
+The verification is complete and the QCP mirror is ready for runner acceptance.
+
+## Summary
+
+**Case:** `p017_parse_music` — HumanEval #17 music-note parser (a DFA-style scan that emits beat counts). Direct proof.
+
+**What I did (contract and program preserved):**
+- The staged C had the function contract + predicate imports but **no loop invariant**. I added a single predicate-first `/*@ Inv Assert */` to the `for` loop, tracking that after `i` chars the output array holds `music_prefix_output(i,l)`, `state == music_prefix_state(i,l)`, with the `IntArray::seg(...) * IntArray::undef_seg(...)` "written-prefix + undef-suffix" shape and `0 <= cur_size <= i`. I also carried `out != 0` (needed by the `Ensure`). No change to `Require`/`Ensure` or the executable body.
+- Ran `symexec` → generated goal / proof_auto / proof_manual / goal_check.
+- **Proved all 17 manual obligations** (`entail_wit_1`, `entail_wit_2_1..2_12`, `return_wit_1..4`) in `proof_manual.v` with real proofs backed by genuine math lemmas about the scan (`music_scan_aux_app`, `music_prefix_step`, `music_output_eq`, per-branch DFA-step lemmas) — proved by induction / `reflexivity` / `Z.eqb` reductions. **No `Admitted`/`admit`/`Axiom`/`Abort`.**
+- Left `proof_auto.v` untouched (its `Admitted.` placeholders are the normal QCP-generated form, confirmed against reference cases).
+
+**Final check (dependency-ordered `coqc`, clean rebuild from scratch, no parallelism):** all six steps `deps/string_bridge → deps/p017_parse_music → goal → proof_auto → proof_manual → goal_check` return **rc=0**. `goal_check.v` (the `VC_Correct` module check) compiles.
+
+Logs written to `logs/issues.md` and `logs/metrics.md`.
+
+Final Result: Success

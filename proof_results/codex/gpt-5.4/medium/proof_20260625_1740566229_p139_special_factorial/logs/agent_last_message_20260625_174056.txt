@@ -1,0 +1,8 @@
+Completed the proof-only run for `p139_special_factorial`.
+
+I ran `symexec` exactly once, proved all five generated manual witnesses in [p139_special_factorial_proof_manual.v](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/proof_20260625_1740566229_p139_special_factorial/p139_special_factorial_proof_manual.v), and then passed the final compile sequence for:
+`deps/p139_special_factorial.v`, `p139_special_factorial_goal.v`, `p139_special_factorial_proof_auto.v`, `p139_special_factorial_proof_manual.v`, and `p139_special_factorial_goal_check.v`.
+
+I did not modify the staged C, contracts, annotations, `goal.v`, `proof_auto.v`, `goal_check.v`, or `deps`. I also wrote [issues.md](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/proof_20260625_1740566229_p139_special_factorial/logs/issues.md) and [metrics.md](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/proof_20260625_1740566229_p139_special_factorial/logs/metrics.md). Case-local `.aux` files and the proof scratch were cleaned; the remaining `logs/.tmp` note in `issues.md` is about sandbox synthetic mount directories created by the tool environment.
+
+Final Result: Success

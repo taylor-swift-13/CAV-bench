@@ -1,0 +1,6 @@
+2026-06-13T04:52:23.111468Z ERROR codex_core::tools::router: error=Exit code: 1
+Wall time: 0.3 seconds
+Output:
+Failed to write file /home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260613_12364925409_p102_choose_num/run_audit.sh
+
+2026-06-13T05:06:28.759340Z ERROR codex_core::tools::router: error=exec_command failed for `/bin/bash -lc 'rm -rf SeparationLogic/examples/CAV/verify_20260613_12364925409_p102_choose_num/.tmp/audit_coq SeparationLogic/examples/CAV/verify_20260613_12364925409_p102_choose_num/logs/.tmp/* && rm -f SeparationLogic/examples/CAV/verify_20260613_12364925409_p102_choose_num/.p102_choose_num_goal.aux SeparationLogic/examples/CAV/verify_20260613_12364925409_p102_choose_num/deps/.p102_choose_num.aux'`: CreateProcess { message: "Rejected(\"`/bin/bash -lc 'rm -rf SeparationLogic/examples/CAV/verify_20260613_12364925409_p102_choose_num/.tmp/audit_coq SeparationLogic/examples/CAV/verify_20260613_12364925409_p102_choose_num/logs/.tmp/* && rm -f SeparationLogic/examples/CAV/verify_20260613_12364925409_p102_choose_num/.p102_choose_num_goal.aux SeparationLogic/examples/CAV/verify_20260613_12364925409_p102_choose_num/deps/.p102_choose_num.aux'` rejected: blocked by policy\")" }

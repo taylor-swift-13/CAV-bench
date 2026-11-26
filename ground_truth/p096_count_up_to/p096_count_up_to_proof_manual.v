@@ -29,6 +29,9 @@ Local Open Scope list_scope.
 
 (* Proof helpers moved from p096_count_up_to.v so public contract files expose definitions only. *)
 
+Require Import gt_qcp210_compat.
+Ltac pre_process ::= gt_pre_process.
+
 Lemma count_up_to_state_init :
   count_up_to_state 2 [].
 Proof.
@@ -545,7 +548,7 @@ Qed.
 Lemma proof_of_p096_count_up_to_entail_wit_1 : p096_count_up_to_entail_wit_1.
 Proof.
   pre_process.
-  Left.
+  try Left.
   Exists (@nil Z).
   sep_apply IntArray.undef_full_to_undef_seg.
   rewrite IntArray.seg_empty.
@@ -630,7 +633,7 @@ Proof.
   pre_process.
   subst output_size.
   subst output_l_2.
-  Right.
+  try Right.
   Exists (i :: nil).
   simpl.
   entailer!.
@@ -640,10 +643,10 @@ Proof.
   apply count_up_to_state_after_two.
 Qed. 
 
-Lemma proof_of_p096_count_up_to_entail_wit_6_2 : p096_count_up_to_entail_wit_6_2.
+Lemma proof_of_p096_count_up_to_entail_wit_6_3 : p096_count_up_to_entail_wit_6_3.
 Proof.
   pre_process.
-  Right.
+  try Right.
   Exists (output_l_2 ++ i :: nil).
   entailer!.
   - apply count_up_to_state_append_prime; auto.
@@ -659,10 +662,10 @@ Proof.
   - rewrite Zlength_app, Zlength_cons, Zlength_nil. lia.
 Qed. 
 
-Lemma proof_of_p096_count_up_to_entail_wit_6_3 : p096_count_up_to_entail_wit_6_3.
+Lemma proof_of_p096_count_up_to_entail_wit_6_2 : p096_count_up_to_entail_wit_6_2.
 Proof.
   pre_process.
-  Right.
+  try Right.
   Exists (output_l_2 ++ i :: nil).
   entailer!.
   - apply count_up_to_state_append_prime; auto.
@@ -674,21 +677,10 @@ Proof.
   - rewrite Zlength_app, Zlength_cons, Zlength_nil. lia.
 Qed. 
 
-Lemma proof_of_p096_count_up_to_entail_wit_6_4 : p096_count_up_to_entail_wit_6_4.
-Proof.
-  pre_process.
-  Right.
-  Exists output_l_2.
-  entailer!.
-  apply count_up_to_state_skip_not_prime; auto.
-  subst isp.
-  eapply prime_test_state_zero_not_prime; eauto.
-Qed. 
-
 Lemma proof_of_p096_count_up_to_entail_wit_6_5 : p096_count_up_to_entail_wit_6_5.
 Proof.
   pre_process.
-  Right.
+  try Right.
   Exists output_l_2.
   entailer!.
   apply count_up_to_state_skip_not_prime; auto.
@@ -696,7 +688,18 @@ Proof.
   eapply prime_test_state_zero_not_prime; eauto.
 Qed. 
 
-Lemma proof_of_p096_count_up_to_return_wit_1 : p096_count_up_to_return_wit_1.
+Lemma proof_of_p096_count_up_to_entail_wit_6_4 : p096_count_up_to_entail_wit_6_4.
+Proof.
+  pre_process.
+  try Left.
+  Exists output_l_2.
+  entailer!.
+  apply count_up_to_state_skip_not_prime; auto.
+  subst isp.
+  eapply prime_test_state_zero_not_prime; eauto.
+Qed. 
+
+Lemma proof_of_p096_count_up_to_return_wit_3 : p096_count_up_to_return_wit_3.
 Proof.
   pre_process.
   Exists retval_2 (@nil Z) 0.
@@ -707,7 +710,7 @@ Proof.
   lia.
 Qed. 
 
-Lemma proof_of_p096_count_up_to_return_wit_2 : p096_count_up_to_return_wit_2.
+Lemma proof_of_p096_count_up_to_return_wit_1 : p096_count_up_to_return_wit_1.
 Proof.
   pre_process.
   Exists data_2 output_l_2 output_size_2.
@@ -717,7 +720,7 @@ Proof.
   exact H10.
 Qed. 
 
-Lemma proof_of_p096_count_up_to_return_wit_3 : p096_count_up_to_return_wit_3.
+Lemma proof_of_p096_count_up_to_return_wit_2 : p096_count_up_to_return_wit_2.
 Proof.
   pre_process.
   Exists data_2 output_l_2 output_size_2.

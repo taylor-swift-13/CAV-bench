@@ -1,0 +1,16 @@
+Completed the case in the active QCP mirror.
+
+Changed:
+- `verify_20260705_20561732424_p039_prime_fib.c`: fixed Coq import to the case-local lib.
+- `p039_prime_fib_lib.v`: added bounded mathematical bridge specs and reachable `pf_state`.
+- `p039_prime_fib_proof_manual.v`: discharged all manual witnesses.
+- Wrote `logs/issues.md` and `logs/metrics.md`.
+
+Verified:
+- Final symexec passed.
+- `coqc` passed in order: dep, lib, goal, proof_auto, proof_manual, goal_check.
+- Formal manual/lib scan has no `Admitted`, extra `Axiom`, `Abort.`, or forbidden lemma use.
+
+Cleanup note: active Coq `.tmp` and `.aux` files were removed. `logs/.tmp` remains because it contains busy environment-mounted `.agents` / `.codex` entries that the OS refused to delete.
+
+Final Result: Success

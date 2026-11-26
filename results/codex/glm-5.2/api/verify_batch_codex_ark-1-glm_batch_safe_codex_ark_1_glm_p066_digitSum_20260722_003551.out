@@ -1,0 +1,4 @@
+[codex-ark-1-glm] START p066_digitSum ts=20260722_00355111235
+[codex-ark-1-glm] RUN_DONE p066_digitSum rc=1 workspace=output/verify_20260722_00355111235_p066_digitSum
+[codex-ark-1-glm] COPIED p066_digitSum -> /home/yangfp/CAV/main/CAV-bench/results/codex/glm-5.2/api/verify_20260722_00355111235_p066_digitSum
+[codex-ark-1-glm] DONE p066_digitSum rc=1 workspace=output/verify_20260722_00355111235_p066_digitSum

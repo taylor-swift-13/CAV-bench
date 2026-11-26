@@ -1,0 +1,12 @@
+{
+  "status": "audit_check_failed",
+  "name": "p050_decode_shift",
+  "workspaces": [
+    "/home/yangfp/CAV/C/CAV/pipeline_results/codex/gpt-5.4/medium/contract_20260611_191358c_p050_decode_shift",
+    "/home/yangfp/CAV/C/CAV/pipeline_results/codex/gpt-5.4/medium/eval_20260611_191358e_p050_decode_shift",
+    "/home/yangfp/CAV/C/CAV/pipeline_results/codex/gpt-5.4/medium/verify_20260611_191358v_p050_decode_shift"
+  ],
+  "generated_input": "/home/yangfp/CAV/C/CAV/mid/humaneval/p050_decode_shift.c",
+  "generated_input_dir": "/home/yangfp/CAV/C/CAV/mid/humaneval",
+  "generated_input_cleanup": "deleted /home/yangfp/CAV/C/CAV/mid/humaneval/p050_decode_shift.c"
+}

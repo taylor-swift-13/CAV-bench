@@ -1,0 +1,8 @@
+Follow this skill as the complete workflow: /home/yangfp/CAV/C/CAV/skills/contract/SKILL.md
+
+Inputs:
+- Raw markdown: `/home/yangfp/CAV/C/CAV/raw/humaneval/p060_sum_to_n.md`
+- Target function: `p060_sum_to_n`
+- Workspace: `/home/yangfp/CAV/C/CAV/pipeline_results/codex/gpt-5.4/medium/contract_20260609_142332c_p060_sum_to_n`
+- Output C: `/home/yangfp/CAV/C/CAV/mid/humaneval/p060_sum_to_n.c`
+- Optional output V: `/home/yangfp/CAV/C/CAV/mid/humaneval/p060_sum_to_n.v`

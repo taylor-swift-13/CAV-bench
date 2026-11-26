@@ -1,0 +1,8 @@
+Updated the flat-input contract in both [p022_filter_integers.c](/home/yangfp/CAV/2.0.4/CAV-bench/mid/humaneval/p022_filter_integers.c:26) and its workspace copy [p022_filter_integers.c](/home/yangfp/CAV/2.0.4/CAV-bench/pipeline_results/codex/gpt-5.4/medium/contract_20260716_111027c_p022_filter_integers/input/p022_filter_integers.c:26). The key fix is replacing `IntArray::full(&values[0].type, ...)` with `IntArray::full(values, 2 * values_size, flat)` at [line 34](/home/yangfp/CAV/2.0.4/CAV-bench/mid/humaneval/p022_filter_integers.c:34), which matches the allowed flat-struct examples and directly targets the previous `Cannot take the address of an rvalue` failure.
+
+I also updated [issues.md](/home/yangfp/CAV/2.0.4/CAV-bench/pipeline_results/codex/gpt-5.4/medium/contract_20260716_111027c_p022_filter_integers/logs/issues.md:1) and [metrics.md](/home/yangfp/CAV/2.0.4/CAV-bench/pipeline_results/codex/gpt-5.4/medium/contract_20260716_111027c_p022_filter_integers/logs/metrics.md:1) to reflect the actual repair and the current repo-doc situation. Local checks passed:
+- `gcc -fsyntax-only -I QCP_examples/QCP_demos_LLM ../mid/humaneval/p022_filter_integers.c`
+- `coqc ../mid/humaneval/p022_filter_integers.v`
+- same two checks also passed on the workspace `input/` copies
+
+I could not rerun the exact QCP `check_spec_wellformed` gate in this shell because no callable `check_spec_wellformed`/`symexec` wrapper is exposed here, so I left the workspace result as `Partial` rather than claiming success. The requested annotation-filling doc filenames also do not exist in this repo revision; I used the current replacements in the same directory and recorded that in the logs.

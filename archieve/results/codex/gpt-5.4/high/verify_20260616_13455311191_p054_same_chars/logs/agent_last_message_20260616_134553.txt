@@ -1,0 +1,30 @@
+未完成。当前阻塞不是 `problem_54_spec` 的纯逻辑，而是 QCP 对参数 `@pre` 的 bridge VC 生成出了语义上不可证的 obligation。
+
+最新可复现状态是：
+- `symexec` 成功。
+- 但最新 [`p054_same_chars_goal.v`](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260616_13455311191_p054_same_chars/p054_same_chars_goal.v:523) 里的 `p054_same_chars_entail_wit_2` 仍要求从
+  `(&"s0") |-> s0`, `(&"s1") |-> s1`, `CharArray.full s0 ...`, `CharArray.full s1 ...`
+  直接蕴含
+  `(&"s0") |-> s0_pre`, `(&"s1") |-> s1_pre`, `CharArray.full s0_pre ...`, `CharArray.full s1_pre ...`
+  但 theorem 本身没有 `s0 = s0_pre` / `s1 = s1_pre` 纯前提。
+- 这不是 tactic 缺失，而是当前 annotation 结构下生成的 VC 本身不成立。
+
+我已经做过两轮回流：
+- 把循环/中间 assert 改成 current-pointer 版本以消掉早期更明显的 pre/current 空间冲突。
+- 再按官方示例模式把 `s0 == s0@pre && s1 == s1@pre` 纯等式加回中间 assert / invariant / return bridge assert。
+
+结果是：
+- 一部分 return/loop VC 形态改善了。
+- 但最新 `entail_wit_2` 仍旧保留了上面的不可能 pointer-store bridge。
+
+当前修改集中在：
+- [`verify_20260616_13455311191_p054_same_chars.c`](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260616_13455311191_p054_same_chars/verify_20260616_13455311191_p054_same_chars.c:1)
+- [`p054_same_chars_proof_manual.v`](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260616_13455311191_p054_same_chars/p054_same_chars_proof_manual.v:1)
+
+未执行到成功态的步骤：
+- `p054_same_chars_proof_manual.v` 未编过。
+- `goal_check.v` 未编过。
+- `run_audit.sh` 未返回 `0`。
+
+如果继续推进，下一步我建议只做一种尝试：
+- 去掉 `strlen` 后的显式中间 assert，改成直接由首个 `for` 的 invariant 初始化承接，避免单独生成当前这个 `entail_wit_2`。这是一种 annotation 结构重排，不是 proof 层修补。

@@ -1,0 +1,33 @@
+{
+  "summary": {
+    "transcripts": 1,
+    "findings": 2,
+    "errors": 2,
+    "categories": [
+      "cav_parent_scan"
+    ],
+    "clean": false
+  },
+  "findings": [
+    {
+      "case": "verify_20260804_22052831791_p115_max_fill",
+      "transcript": "/home/yangfp/CAV/2.0.3/CAV-bench/output/verify_20260804_22052831791_p115_max_fill/logs/agent_stdout_20260804_220528.jsonl",
+      "line": 551,
+      "tool": "Bash",
+      "category": "cav_parent_scan",
+      "severity": "error",
+      "snippet": "find /home/yangfp/CAV/2.0.3/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/ -name \"*.v\" -path \"*verify_20260725_19351126901_p147*\" | head -10",
+      "message": "Agent scanned the QCP CAV parent directory instead of the current workspace."
+    },
+    {
+      "case": "verify_20260804_22052831791_p115_max_fill",
+      "transcript": "/home/yangfp/CAV/2.0.3/CAV-bench/output/verify_20260804_22052831791_p115_max_fill/logs/agent_stdout_20260804_220528.jsonl",
+      "line": 9795,
+      "tool": "Bash",
+      "category": "cav_parent_scan",
+      "severity": "error",
+      "snippet": "find /home/yangfp/CAV/2.0.3/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/ -name \"*proof_manual.v\" | head -5",
+      "message": "Agent scanned the QCP CAV parent directory instead of the current workspace."
+    }
+  ]
+}

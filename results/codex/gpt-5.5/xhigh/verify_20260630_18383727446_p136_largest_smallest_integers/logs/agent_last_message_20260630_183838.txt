@@ -1,0 +1,9 @@
+Final Result: Success
+
+The active QCP mirror is ready for runner acceptance. Final symexec passed, and the dependency-ordered `coqc` sequence passed for deps, goal, proof_auto, proof_manual, and goal_check. The manual proof file now contains 12 discharged witness proofs with no `Admitted` or `Axiom`.
+
+Wrote:
+- `logs/issues.md`
+- `logs/metrics.md`
+
+Case `.tmp` artifacts and `.aux` files were cleaned. Two live sandbox mount points under `logs/.tmp` were busy during the session and are noted in metrics.

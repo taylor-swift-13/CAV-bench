@@ -1,0 +1,25 @@
+# symexec
+Start to symbolic execution on program : /home/yangfp/CAV/C/CAV/annotated/verify_20260609_165843v_p134_check_if_last_char_is_a_letter.c
+Start to parse strategies file int_array
+File Path: /home/yangfp/CAV/C/CAV/QualifiedCProgramming/QCP_examples/QCP_demos_LLM/int_array.strategies
+Finish parsing strategies file int_array
+Start to parse strategies file uint_array
+File Path: /home/yangfp/CAV/C/CAV/QualifiedCProgramming/QCP_examples/QCP_demos_LLM/uint_array.strategies
+Finish parsing strategies file uint_array
+Start to parse strategies file undef_uint_array
+File Path: /home/yangfp/CAV/C/CAV/QualifiedCProgramming/QCP_examples/QCP_demos_LLM/undef_uint_array.strategies
+Finish parsing strategies file undef_uint_array
+Start to parse strategies file array_shape
+File Path: /home/yangfp/CAV/C/CAV/QualifiedCProgramming/QCP_examples/QCP_demos_LLM/array_shape.strategies
+Finish parsing strategies file array_shape
+Start to parse strategies file char_array
+File Path: /home/yangfp/CAV/C/CAV/QualifiedCProgramming/QCP_examples/QCP_demos_LLM/char_array.strategies
+Finish parsing strategies file char_array
+Start to parse function declaration of function strlen
+Start to parse function declaration of function p134_check_if_last_char_is_a_letter
+Symbolic Execution into function p134_check_if_last_char_is_a_letter
+End of symbolic execution of function p134_check_if_last_char_is_a_letter
+Successfully finished symbolic execution
+
+# audit
+Skipping pre-audit coqc replay; verify_audit_check owns the single authoritative compile pass for this deterministic fast path.

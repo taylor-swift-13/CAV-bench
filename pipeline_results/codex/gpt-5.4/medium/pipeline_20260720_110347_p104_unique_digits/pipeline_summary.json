@@ -1,0 +1,10 @@
+{
+  "status": "contract_gate_failed",
+  "name": "p104_unique_digits",
+  "workspaces": [
+    "/home/yangfp/CAV/main/CAV-bench/pipeline_results/codex/gpt-5.4/medium/contract_20260720_110347c_p104_unique_digits"
+  ],
+  "generated_input": "/home/yangfp/CAV/main/CAV-bench/mid/humaneval/p104_unique_digits.c",
+  "generated_input_dir": "/home/yangfp/CAV/main/CAV-bench/mid/humaneval",
+  "generated_input_cleanup": "nothing to delete"
+}

@@ -1,0 +1,13 @@
+Current state is not complete.
+
+I read the required QCP skills, kept edits inside the active case mirror, and fixed the annotation side enough to get past the original symexec failure. The active C file now has a loop invariant that carries:
+- `problem_131_pre(n@pre)`
+- bounds for `n`, `prod`, `has`
+- `digits_state(n, prod, has) <= INT_MAX`
+- the residual equality to `digits_state(n@pre, 1, 0)`
+
+With that, `symexec` now succeeds and regenerates the case artifacts correctly.
+
+I also started replacing the generated `Admitted` obligations in [p131_digits_proof_manual.v](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260609_202844v_p131_digits/p131_digits_proof_manual.v), and `proof_of_p131_digits_safety_wit_12` is substantially developed. But the manual proof file still does not compile cleanly, so the required audit script still does not return `0`.
+
+The current failing area is the remaining manual witness work in [p131_digits_proof_manual.v](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260609_202844v_p131_digits/p131_digits_proof_manual.v), especially the `entail_wit_1` branch and then the downstream entail/return witnesses. I did not reach a state where I can honestly report `Final Result: Success`, and there is no confirmed `contract_program_mismatch_blocker` either.

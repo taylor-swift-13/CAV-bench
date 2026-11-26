@@ -1,0 +1,34 @@
+# Verify Metrics
+
+- Stage: `verify`
+- Status: `Fail`
+- Attempts: `1`
+- Last agent exit code: `1`
+- Start time: `2026-07-17 21:19:15 +0800`
+- End time: `2026-07-17 21:39:16 +0800`
+- Wall-clock time (seconds): `1200.97`
+- Agent: `claude`
+- Model: `deepseek-v4-pro`
+- Reasoning effort: `api`
+- Input C: `/home/yangfp/CAV/2.0.4/CAV-bench/input/humaneval/p075_is_multiply_prime.c`
+- Input V: `/home/yangfp/CAV/2.0.4/CAV-bench/input/humaneval/p075_is_multiply_prime.v`
+- Annotated C snapshot: `/home/yangfp/CAV/2.0.4/CAV-bench/output/verify_20260717_21191523259_p075_is_multiply_prime/annotated/verify_20260717_21191523259_p075_is_multiply_prime.c`
+- Annotated C global cleanup: `deleted /home/yangfp/CAV/2.0.4/CAV-bench/annotated/verify_20260717_21191523259_p075_is_multiply_prime.c`
+- Prompt file: `/home/yangfp/CAV/2.0.4/CAV-bench/output/verify_20260717_21191523259_p075_is_multiply_prime/logs/agent_prompt_20260717_211915.txt`
+- Agent stdout: `/home/yangfp/CAV/2.0.4/CAV-bench/output/verify_20260717_21191523259_p075_is_multiply_prime/logs/agent_stdout_20260717_211915.jsonl`
+- Agent stdout timeline: `/home/yangfp/CAV/2.0.4/CAV-bench/output/verify_20260717_21191523259_p075_is_multiply_prime/logs/agent_stdout_20260717_211915.jsonl.timeline.tsv`
+- Agent stderr: `/home/yangfp/CAV/2.0.4/CAV-bench/output/verify_20260717_21191523259_p075_is_multiply_prime/logs/agent_stderr_20260717_211915.log`
+- Agent last message: `/home/yangfp/CAV/2.0.4/CAV-bench/output/verify_20260717_21191523259_p075_is_multiply_prime/logs/agent_last_message_20260717_211915.txt`
+- Agent CLI input_tokens: `2815414`
+- Agent CLI output_tokens: `34304`
+- Agent CLI total_tokens: `2849718`
+- Agent CLI uncached_input_tokens: `608694`
+- Agent CLI cache_creation_input_tokens: `0`
+- Agent CLI cache_read_input_tokens: `2206720`
+- Agent CLI claude_stream_input_tokens: `620202`
+- Agent CLI claude_stream_output_tokens: `117`
+- Agent CLI claude_stream_cache_creation_input_tokens: `0`
+- Agent CLI claude_stream_cache_read_input_tokens: `1928896`
+- Agent CLI claude_stream_assistant_events: `223`
+- Experience updates: none
+Final Result: Fail

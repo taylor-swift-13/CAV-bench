@@ -1,0 +1,19 @@
+{
+  "ok": true,
+  "workspace": "/home/yangfp/CAV/C/CAV-bench/output/verify_20260712_07155616290_p038_decode_cyclic",
+  "case": "p038_decode_cyclic",
+  "inputs": {
+    "input_c": "/home/yangfp/CAV/C/CAV-bench/input/humaneval/p038_decode_cyclic.c",
+    "input_v": "/home/yangfp/CAV/C/CAV-bench/input/humaneval/p038_decode_cyclic.v",
+    "annotated_c": "/home/yangfp/CAV/C/CAV-bench/annotated/verify_20260712_07155616290_p038_decode_cyclic.c"
+  },
+  "summary": {
+    "findings": 0,
+    "errors": 0,
+    "warnings": 0,
+    "groups": {},
+    "categories": {},
+    "ok": true
+  },
+  "findings": []
+}

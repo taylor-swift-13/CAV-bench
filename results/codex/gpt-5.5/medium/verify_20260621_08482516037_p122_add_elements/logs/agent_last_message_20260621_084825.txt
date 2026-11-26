@@ -1,0 +1,14 @@
+Final Result: Success
+
+Implemented and verified `p122_add_elements` in the active QCP mirror.
+
+Changed:
+- Added the loop invariant in [verify_20260621_08482516037_p122_add_elements.c](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260621_08482516037_p122_add_elements/verify_20260621_08482516037_p122_add_elements.c).
+- Added six manual witness proofs in [p122_add_elements_proof_manual.v](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260621_08482516037_p122_add_elements/p122_add_elements_proof_manual.v).
+- Wrote [issues.md](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260621_08482516037_p122_add_elements/logs/issues.md) and [metrics.md](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260621_08482516037_p122_add_elements/logs/metrics.md).
+
+Verified:
+- Official symexec passed.
+- Dependency-ordered `coqc` passed through `p122_add_elements_goal_check.v`.
+- `proof_manual.v` and `deps/p122_add_elements.v` have no `Admitted` or `Axiom`.
+- Compile byproducts were cleaned; only a tool-owned busy `logs/.tmp` mount could not be removed with `rmdir`.

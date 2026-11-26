@@ -1,0 +1,4 @@
+[opencode-ark-6-glm] START p104_unique_digits ts=20260720_2137554148
+[opencode-ark-6-glm] RUN_DONE p104_unique_digits rc=124 workspace=output/verify_20260720_2137554148_p104_unique_digits
+[opencode-ark-6-glm] COPIED p104_unique_digits -> /home/yangfp/CAV/main/CAV-bench/results/opencode/glm-5.2/api/verify_20260720_2137554148_p104_unique_digits
+[opencode-ark-6-glm] DONE p104_unique_digits rc=124 workspace=output/verify_20260720_2137554148_p104_unique_digits

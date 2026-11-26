@@ -1,0 +1,26 @@
+[ark-7-glm] START p097_multiply ts=20260720_04153423610
+[verify] workspace=/home/yangfp/CAV/2.0.4/CAV-bench/output/verify_20260720_04153423610_p097_multiply
+[verify] input_c=/home/yangfp/CAV/2.0.4/CAV-bench/input/humaneval/p097_multiply.c
+[verify] function_name=p097_multiply
+[verify] input_v=/home/yangfp/CAV/2.0.4/CAV-bench/input/humaneval/p097_multiply.v
+[verify] annotated_c=/home/yangfp/CAV/2.0.4/CAV-bench/annotated/verify_20260720_04153423610_p097_multiply.c
+[verify] qcp_agent_c=/home/yangfp/CAV/2.0.4/CAV-bench/QualifiedCProgramming/QCP_examples/CAV/verify_20260720_04153423610_p097_multiply/verify_20260720_04153423610_p097_multiply.c
+[verify] agent=claude
+[verify] model=glm-5.2
+[verify] reasoning_effort=api
+[verify] reasoning_effort_supported=False
+[verify] claude_effort_supported=True
+[verify] agent_exec_start attempt=1 round_timeout_seconds=5399 total_budget_seconds=5400
+[verify] deps_spec_integrity=passed
+[verify] agent_exec_completed attempt=1 exit_code=0
+[verify] annotated_collection=collected QCP annotated C: /home/yangfp/CAV/2.0.4/CAV-bench/annotated/verify_20260720_04153423610_p097_multiply.c <- /home/yangfp/CAV/2.0.4/CAV-bench/QualifiedCProgramming/QCP_examples/CAV/verify_20260720_04153423610_p097_multiply/verify_20260720_04153423610_p097_multiply.c
+[verify] log_collection count=2
+[verify] artifact_collection count=4
+[verify] verify_success_claim_rejected attempt=1 detail=leakage_audit_success:/home/yangfp/CAV/2.0.4/CAV-bench/output/verify_20260720_04153423610_p097_multiply/logs/leakage_audit.json;verify_audit_failed:/home/yangfp/CAV/2.0.4/CAV-bench/output/verify_20260720_04153423610_p097_multiply/logs/verify_audit.json:categories=proof_stub
+[verify] cleaned_compile_artifacts count=0
+[verify] stdout_jsonl=/home/yangfp/CAV/2.0.4/CAV-bench/output/verify_20260720_04153423610_p097_multiply/logs/agent_stdout_20260720_041534.jsonl
+[verify] stdout_timeline=/home/yangfp/CAV/2.0.4/CAV-bench/output/verify_20260720_04153423610_p097_multiply/logs/agent_stdout_20260720_041534.jsonl.timeline.tsv
+[verify] stderr_log=/home/yangfp/CAV/2.0.4/CAV-bench/output/verify_20260720_04153423610_p097_multiply/logs/agent_stderr_20260720_041534.log
+[verify] last_message=/home/yangfp/CAV/2.0.4/CAV-bench/output/verify_20260720_04153423610_p097_multiply/logs/agent_last_message_20260720_041534.txt
+/home/yangfp/CAV/2.0.4/CAV-bench/output/verify_20260720_04153423610_p097_multiply
+[ark-7-glm] RUN_DONE p097_multiply rc=1 workspace=output/verify_20260720_04153423610_p097_multiply

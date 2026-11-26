@@ -1,0 +1,10 @@
+Evaluation completed.
+
+Verdict is `Spec verdict: Buggy`, `Judge verdict: Fail`, so `Final Result: Fail`.
+
+Primary reason: the contract for `p160_do_algebra` delegates semantics to `do_algebra_defined` / `do_algebra_result`, and the companion `../mid/humaneval/p160_do_algebra.v` defines those via `eval_power_chain_fuel` / `eval_term_fuel` / `eval_expr_fuel`, which is an algorithm mirror rather than a predicate-first mathematical spec. I also flagged the nonnegative-operand precondition as over-strong on the visible materials, and noted path-coverage opacity around operator handling.
+
+Artifacts written:
+- `../output/eval_20260712_223250e_p160_do_algebra/logs/issues.md`
+- `../output/eval_20260712_223250e_p160_do_algebra/logs/metrics.md`
+- `../output/eval_20260712_223250e_p160_do_algebra/logs/final_result.md`

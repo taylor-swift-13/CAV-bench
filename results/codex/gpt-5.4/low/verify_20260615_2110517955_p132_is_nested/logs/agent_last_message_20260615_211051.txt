@@ -1,0 +1,7 @@
+未完成。当前已经把 annotation 修到 `symexec` 通过，并补上了 `proof_of_p132_is_nested_entail_wit_1` 和 `proof_of_p132_is_nested_entail_wit_2_1`；完整 audit 现在卡在后续缺失 manual witness，从 `goal_check` 的最新报错看，下一个是 `proof_of_p132_is_nested_entail_wit_2_2`。
+
+已修改的正式文件是 [verify_20260615_2110517955_p132_is_nested.c](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260615_2110517955_p132_is_nested/verify_20260615_2110517955_p132_is_nested.c) 和 [p132_is_nested_proof_manual.v](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260615_2110517955_p132_is_nested/p132_is_nested_proof_manual.v)。当前状态下：
+- `symexec` 通过。
+- `p132_is_nested_proof_manual.v` 单独 `coqc` 通过。
+- `goal_check` 仍失败，因为还缺 `entail_wit_2_2` 及其后的 manual witness。
+- 还没有写 `issues.md` / `metrics.md`，因为 audit 还没到成功态。

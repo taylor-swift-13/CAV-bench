@@ -1,0 +1,8 @@
+1. `Postcondition strength` / `Completeness` / `Soundness` fail at `../mid/humaneval/p160_do_algebra.c:66-70` and `../mid/humaneval/p160_do_algebra.v:75-179`.
+   The contract's semantic payload is entirely delegated to `do_algebra_defined` and `do_algebra_result`, but those predicates are defined by the recursive evaluator `eval_power_chain_fuel` / `eval_term_fuel` / `eval_expr_fuel`. This is an algorithm mirror of the implementation, not a predicate-first mathematical specification of the expression language. Under the official QCP spec-quality rules, such a mirror does not adequately state the mathematical effect.
+
+2. `Path coverage` fail at `../mid/humaneval/p160_do_algebra.v:122-155`.
+   The companion spec only accepts `+`/`-` at the additive layer and returns `None` for any other token there, while the C code treats every non-`*`/`//` operator as an additive separator and then sets subtraction unless `same_op(op, "+")` holds (`../mid/humaneval/p160_do_algebra.c:83-105`). Because the accepted operator-language behavior is not stated directly as a mathematical contract and is partially encoded in the evaluator control flow, path intent is not fully or transparently covered.
+
+3. `Precondition strength` fail at `../mid/humaneval/p160_do_algebra.c:60-66`.
+   The contract requires every operand to satisfy `0 <= vals[i] <= INT_MAX`. No visible problem statement constraint in the provided inputs justifies excluding negative operands wholesale, and this restriction is stronger than the mathematical behavior stated by the function name alone. The precondition therefore narrows the apparent input domain without an explicit task-level basis in the allowed materials.

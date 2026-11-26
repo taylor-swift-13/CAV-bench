@@ -256,3 +256,9 @@ Proof.
   apply problem_80_spec_short.
   lia.
 Qed.
+
+Lemma proof_of_p080_is_happy_partial_solve_wit_1_pure : p080_is_happy_partial_solve_wit_1_pure.
+Proof.
+  pre_process.
+  all: try solve [(entailer!; intros; lia) | entailer! | lia | nia | tauto].
+Qed.

@@ -1,0 +1,29 @@
+2026-06-26T11:24:20.480505Z ERROR codex_core::tools::router: error=exec_command failed for `/bin/bash -lc 'rm -f SeparationLogic/examples/CAV/verify_20260623_dlc_p095_check_dict_case/deps/.p095_check_dict_case.aux SeparationLogic/examples/CAV/verify_20260623_dlc_p095_check_dict_case/deps/p095_check_dict_case.glob SeparationLogic/examples/CAV/verify_20260623_dlc_p095_check_dict_case/deps/p095_check_dict_case.vo'`: CreateProcess { message: "Rejected(\"`/bin/bash -lc 'rm -f SeparationLogic/examples/CAV/verify_20260623_dlc_p095_check_dict_case/deps/.p095_check_dict_case.aux SeparationLogic/examples/CAV/verify_20260623_dlc_p095_check_dict_case/deps/p095_check_dict_case.glob SeparationLogic/examples/CAV/verify_20260623_dlc_p095_check_dict_case/deps/p095_check_dict_case.vo'` rejected: blocked by policy\")" }
+2026-06-26T11:24:26.876064Z ERROR codex_core::tools::router: error=apply_patch verification failed: Failed to read /home/yangfp/CAV/DLC/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260623_dlc_p095_check_dict_case/deps/p095_check_dict_case.vo: invalid utf-8 sequence of 1 bytes from index 14
+2026-06-26T11:29:08.012381Z ERROR codex_core::tools::router: error=apply_patch verification failed: Failed to find expected lines in /home/yangfp/CAV/DLC/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260626_19175421581_p095_check_dict_case/verify_20260626_19175421581_p095_check_dict_case.c:
+            if (key[i] >= 65 && key[i] <= 90) isupper = 1;
+            if (key[i] >= 97 && key[i] <= 122) islower = 1;
+            if (isupper + islower == 2) {
+                /*@ Assert
+                      exists row_ptr, exists prev_lower, exists prev_upper,
+                      0 <= k && k < dict_size@pre &&
+                      0 <= i && i < Zlength(Znth(k, rows, nil)) - 1 &&
+                      dict_size == dict_size@pre &&
+                      0 <= dict_size@pre && dict_size@pre <= 100 &&
+                      dict_size@pre != 0 &&
+                      keys == keys@pre &&
+                      key == row_ptr &&
+                      scan_state_z(rows, k, i, prev_lower, prev_upper) &&
+                      islower == 1 &&
+                      isupper == 1 &&
+                      rows_well_formed_z(rows, dict_size@pre) &&
+                      problem_95_pre_z(rows) &&
+                      mixed_case_seen_z(rows, k, i + 1) &&
+                      problem_95_spec_z(rows, 0) &&
+                      CharPtrArray2::missing_i(keys@pre, dict_size@pre, k, row_ptr, rows) *
+                      data_at(keys@pre + (k * sizeof(char *)), char *, row_ptr) *
+                      CharArray::full(row_ptr, Zlength(Znth(k, rows, nil)), Znth(k, rows, nil))
+                */
+                return 0;
+            }
+2026-06-26T11:49:36.512648Z ERROR codex_core::tools::router: error=exec_command failed for `/bin/bash -lc 'rm -f SeparationLogic/examples/CAV/verify_20260623_dlc_p095_check_dict_case/deps/p095_check_dict_case.vos'`: CreateProcess { message: "Rejected(\"`/bin/bash -lc 'rm -f SeparationLogic/examples/CAV/verify_20260623_dlc_p095_check_dict_case/deps/p095_check_dict_case.vos'` rejected: blocked by policy\")" }

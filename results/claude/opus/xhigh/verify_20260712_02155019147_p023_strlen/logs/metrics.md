@@ -1,0 +1,34 @@
+# Verify Metrics
+
+- Stage: `verify`
+- Status: `Success`
+- Attempts: `1`
+- Last agent exit code: `0`
+- Start time: `2026-07-12 02:15:50 +0800`
+- End time: `2026-07-12 02:32:39 +0800`
+- Wall-clock time (seconds): `1008.94`
+- Agent: `claude`
+- Model: `opus`
+- Reasoning effort: `xhigh`
+- Input C: `/home/yangfp/CAV/C/CAV-bench/input/humaneval/p023_strlen.c`
+- Input V: `/home/yangfp/CAV/C/CAV-bench/input/humaneval/p023_strlen.v`
+- Annotated C snapshot: `/home/yangfp/CAV/C/CAV-bench/results/claude/opus/xhigh/verify_20260712_02155019147_p023_strlen/annotated/verify_20260712_02155019147_p023_strlen.c`
+- Annotated C global cleanup: `deleted /home/yangfp/CAV/C/CAV-bench/annotated/verify_20260712_02155019147_p023_strlen.c`
+- Prompt file: `/home/yangfp/CAV/C/CAV-bench/results/claude/opus/xhigh/verify_20260712_02155019147_p023_strlen/logs/agent_prompt_20260712_021550.txt`
+- Agent stdout: `/home/yangfp/CAV/C/CAV-bench/results/claude/opus/xhigh/verify_20260712_02155019147_p023_strlen/logs/agent_stdout_20260712_021550.jsonl`
+- Agent stdout timeline: `/home/yangfp/CAV/C/CAV-bench/results/claude/opus/xhigh/verify_20260712_02155019147_p023_strlen/logs/agent_stdout_20260712_021550.jsonl.timeline.tsv`
+- Agent stderr: `/home/yangfp/CAV/C/CAV-bench/results/claude/opus/xhigh/verify_20260712_02155019147_p023_strlen/logs/agent_stderr_20260712_021550.log`
+- Agent last message: `/home/yangfp/CAV/C/CAV-bench/results/claude/opus/xhigh/verify_20260712_02155019147_p023_strlen/logs/agent_last_message_20260712_021550.txt`
+- Agent CLI input_tokens: `5431494`
+- Agent CLI output_tokens: `48355`
+- Agent CLI total_tokens: `5479849`
+- Agent CLI uncached_input_tokens: `88`
+- Agent CLI cache_creation_input_tokens: `135794`
+- Agent CLI cache_read_input_tokens: `5295612`
+- Agent CLI claude_stream_input_tokens: `239`
+- Agent CLI claude_stream_output_tokens: `1161`
+- Agent CLI claude_stream_cache_creation_input_tokens: `474164`
+- Agent CLI claude_stream_cache_read_input_tokens: `13463485`
+- Agent CLI claude_stream_assistant_events: `124`
+- Experience updates: none
+Final Result: Success

@@ -1,0 +1,12 @@
+Updated [p001_separate_paren_groups.c](/home/yangfp/CAV/2.0.4/CAV-bench/mid/humaneval/p001_separate_paren_groups.c:1) to remove the repeated QCP parser blocker by rewriting the interface from a struct return to the standard pointer-plus-`returnSize` pattern:
+`char **p001_separate_paren_groups(const char *paren_string, int *returnSize)`.
+The contract stays function-level only, keeps bare QCP headers, preserves the string side conditions, and still allows partial-prefix results on allocation failure. The companion [p001_separate_paren_groups.v](/home/yangfp/CAV/2.0.4/CAV-bench/mid/humaneval/p001_separate_paren_groups.v:1) remains definition-only.
+
+I also corrected the task-local audit in [issues.md](/home/yangfp/CAV/2.0.4/CAV-bench/pipeline_results/codex/gpt-5.4/medium/contract_20260718_110421c_p001_separate_paren_groups/logs/issues.md:1) and [metrics.md](/home/yangfp/CAV/2.0.4/CAV-bench/pipeline_results/codex/gpt-5.4/medium/contract_20260718_110421c_p001_separate_paren_groups/logs/metrics.md:1) so they reflect retry 7 instead of the stale struct-return attempt.
+
+Verified locally:
+- `cc -fsyntax-only ../mid/humaneval/p001_separate_paren_groups.c -IQCP_examples/QCP_demos_LLM`
+- `coqc ../mid/humaneval/p001_separate_paren_groups.v`
+- task-local `contract_include_gate.log` and `contract_annotation_gate.log`
+
+I could not truthfully claim the official QCP wellformed gate passed, because `check_spec_wellformed` is not available in this shell. The source has been rewritten specifically to eliminate the prior `Cannot take the address of an rvalue` failure, but this run still needs that exact gate rerun in an environment where `check_spec_wellformed` is installed.

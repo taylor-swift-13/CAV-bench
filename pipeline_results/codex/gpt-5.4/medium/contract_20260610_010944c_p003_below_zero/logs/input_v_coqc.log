@@ -1,0 +1,7 @@
+$ coqc /home/yangfp/CAV/C/CAV/mid/humaneval/p003_below_zero.v
+rc=0
+
+# stdout
+
+# stderr
+

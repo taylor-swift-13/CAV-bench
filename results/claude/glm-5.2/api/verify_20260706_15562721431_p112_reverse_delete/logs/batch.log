@@ -1,0 +1,27 @@
+[ark-4-glm] START p112_reverse_delete ts=20260706_15562721431
+[verify] workspace=/home/yangfp/CAV/DLC/CAV-bench/output/verify_20260706_15562721431_p112_reverse_delete
+[verify] input_c=/home/yangfp/CAV/DLC/CAV-bench/input/humaneval/p112_reverse_delete.c
+[verify] function_name=p112_reverse_delete
+[verify] input_v=/home/yangfp/CAV/DLC/CAV-bench/input/humaneval/p112_reverse_delete.v
+[verify] annotated_c=/home/yangfp/CAV/DLC/CAV-bench/annotated/verify_20260706_15562721431_p112_reverse_delete.c
+[verify] qcp_agent_c=/home/yangfp/CAV/DLC/CAV-bench/QualifiedCProgramming/QCP_examples/CAV/verify_20260706_15562721431_p112_reverse_delete/verify_20260706_15562721431_p112_reverse_delete.c
+[verify] agent=claude
+[verify] model=glm-5.2
+[verify] reasoning_effort=api
+[verify] reasoning_effort_supported=False
+[verify] claude_effort_supported=True
+[verify] agent_exec_start attempt=1 round_timeout_seconds=5399 total_budget_seconds=5400
+[verify] agent_exec_timeout attempt=1 detail=external agent run exceeded remaining timeout budget of 5399 seconds
+[verify] deps_spec_integrity=passed
+[verify] agent_exec_failed attempt=1 exit_code=124
+[verify] annotated_collection=collected QCP annotated C: /home/yangfp/CAV/DLC/CAV-bench/annotated/verify_20260706_15562721431_p112_reverse_delete.c <- /home/yangfp/CAV/DLC/CAV-bench/QualifiedCProgramming/QCP_examples/CAV/verify_20260706_15562721431_p112_reverse_delete/verify_20260706_15562721431_p112_reverse_delete.c
+[verify] log_collection count=0
+[verify] artifact_collection count=4
+[verify] agent_exec_budget_exhausted_after_attempt
+[verify] cleaned_compile_artifacts count=0
+[verify] stdout_jsonl=/home/yangfp/CAV/DLC/CAV-bench/output/verify_20260706_15562721431_p112_reverse_delete/logs/agent_stdout_20260706_155627.jsonl
+[verify] stdout_timeline=/home/yangfp/CAV/DLC/CAV-bench/output/verify_20260706_15562721431_p112_reverse_delete/logs/agent_stdout_20260706_155627.jsonl.timeline.tsv
+[verify] stderr_log=/home/yangfp/CAV/DLC/CAV-bench/output/verify_20260706_15562721431_p112_reverse_delete/logs/agent_stderr_20260706_155627.log
+[verify] last_message=/home/yangfp/CAV/DLC/CAV-bench/output/verify_20260706_15562721431_p112_reverse_delete/logs/agent_last_message_20260706_155627.txt
+/home/yangfp/CAV/DLC/CAV-bench/output/verify_20260706_15562721431_p112_reverse_delete
+[ark-4-glm] RUN_DONE p112_reverse_delete rc=124 workspace=output/verify_20260706_15562721431_p112_reverse_delete

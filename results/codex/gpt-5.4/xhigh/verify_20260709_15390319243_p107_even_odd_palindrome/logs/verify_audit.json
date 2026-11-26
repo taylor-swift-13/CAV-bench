@@ -1,0 +1,19 @@
+{
+  "ok": true,
+  "workspace": "/home/yangfp/CAV/C/CAV-bench/output/verify_20260709_15390319243_p107_even_odd_palindrome",
+  "case": "p107_even_odd_palindrome",
+  "inputs": {
+    "input_c": "/home/yangfp/CAV/C/CAV-bench/input/humaneval/p107_even_odd_palindrome.c",
+    "input_v": "/home/yangfp/CAV/C/CAV-bench/input/humaneval/p107_even_odd_palindrome.v",
+    "annotated_c": "/home/yangfp/CAV/C/CAV-bench/annotated/verify_20260709_15390319243_p107_even_odd_palindrome.c"
+  },
+  "summary": {
+    "findings": 0,
+    "errors": 0,
+    "warnings": 0,
+    "groups": {},
+    "categories": {},
+    "ok": true
+  },
+  "findings": []
+}

@@ -1,0 +1,17 @@
+[codex-54-medium] START_PROOF_ONLY p030_get_positive ts=20260715_2223467176 annotated=/home/yangfp/CAV/2.0.4/CAV-bench/annotated_input/humaneval/p030_get_positive.c
+[proof] workspace=/home/yangfp/CAV/2.0.4/CAV-bench/output/proof_20260715_2223467176_p030_get_positive
+[proof] input_c=/home/yangfp/CAV/2.0.4/CAV-bench/annotated_input/humaneval/p030_get_positive.c
+[proof] annotated_input_c=/home/yangfp/CAV/2.0.4/CAV-bench/annotated_input/humaneval/p030_get_positive.c
+[proof] function_name=p030_get_positive
+[proof] qcp_agent_c=/home/yangfp/CAV/2.0.4/CAV-bench/QualifiedCProgramming/QCP_examples/CAV/proof_20260715_2223467176_p030_get_positive/proof_20260715_2223467176_p030_get_positive.c
+[proof] agent=codex
+[proof] model=gpt-5.4
+[proof] reasoning_effort=medium
+[proof] agent_exec_completed exit_code=0
+[proof] annotated_collection=collected QCP annotated C: /home/yangfp/CAV/2.0.4/CAV-bench/annotated/proof_20260715_2223467176_p030_get_positive.c <- /home/yangfp/CAV/2.0.4/CAV-bench/QualifiedCProgramming/QCP_examples/CAV/proof_20260715_2223467176_p030_get_positive/proof_20260715_2223467176_p030_get_positive.c
+[proof] log_collection count=2
+[proof] artifact_collection count=4
+[proof] proof_incomplete detail=leakage_audit_failed:/home/yangfp/CAV/2.0.4/CAV-bench/output/proof_20260715_2223467176_p030_get_positive/logs/leakage_audit.json:categories=cav_parent_scan,ground_truth_access,other_cav_workspace_access
+[proof] cleaned_compile_artifacts count=0
+/home/yangfp/CAV/2.0.4/CAV-bench/output/proof_20260715_2223467176_p030_get_positive
+[codex-54-medium] RUN_DONE p030_get_positive rc=1 workspace=output/proof_20260715_2223467176_p030_get_positive

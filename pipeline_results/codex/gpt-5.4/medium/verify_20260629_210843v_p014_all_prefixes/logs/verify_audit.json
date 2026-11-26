@@ -1,0 +1,156 @@
+{
+  "ok": false,
+  "workspace": "/home/yangfp/CAV/DLC/CAV/pipeline_results/codex/gpt-5.4/medium/verify_20260629_210843v_p014_all_prefixes",
+  "case": "verify_20260629_210843v_p014_all_prefixes",
+  "inputs": {
+    "input_c": "/home/yangfp/CAV/DLC/CAV/mid/humaneval/p014_all_prefixes.c",
+    "input_v": null,
+    "annotated_c": "/home/yangfp/CAV/DLC/CAV/annotated/verify_20260629_210843v_p014_all_prefixes.c"
+  },
+  "summary": {
+    "findings": 13,
+    "errors": 12,
+    "warnings": 1,
+    "groups": {
+      "import_review": 1,
+      "proof_bypass": 12
+    },
+    "categories": {
+      "forbidden_import": 1,
+      "proof_stub": 12
+    },
+    "ok": false
+  },
+  "findings": [
+    {
+      "case": "verify_20260629_210843v_p014_all_prefixes",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/DLC/CAV/pipeline_results/codex/gpt-5.4/medium/verify_20260629_210843v_p014_all_prefixes/coq/generated/p014_all_prefixes_proof_manual.v",
+      "line": 43,
+      "snippet": "Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "verify_20260629_210843v_p014_all_prefixes",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/DLC/CAV/pipeline_results/codex/gpt-5.4/medium/verify_20260629_210843v_p014_all_prefixes/coq/generated/p014_all_prefixes_proof_manual.v",
+      "line": 48,
+      "snippet": "Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "verify_20260629_210843v_p014_all_prefixes",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/DLC/CAV/pipeline_results/codex/gpt-5.4/medium/verify_20260629_210843v_p014_all_prefixes/coq/generated/p014_all_prefixes_proof_manual.v",
+      "line": 53,
+      "snippet": "Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "verify_20260629_210843v_p014_all_prefixes",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/DLC/CAV/pipeline_results/codex/gpt-5.4/medium/verify_20260629_210843v_p014_all_prefixes/coq/generated/p014_all_prefixes_proof_manual.v",
+      "line": 67,
+      "snippet": "Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "verify_20260629_210843v_p014_all_prefixes",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/DLC/CAV/pipeline_results/codex/gpt-5.4/medium/verify_20260629_210843v_p014_all_prefixes/coq/generated/p014_all_prefixes_proof_manual.v",
+      "line": 82,
+      "snippet": "Proof. Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "verify_20260629_210843v_p014_all_prefixes",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/DLC/CAV/pipeline_results/codex/gpt-5.4/medium/verify_20260629_210843v_p014_all_prefixes/coq/generated/p014_all_prefixes_proof_manual.v",
+      "line": 87,
+      "snippet": "Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "verify_20260629_210843v_p014_all_prefixes",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/DLC/CAV/pipeline_results/codex/gpt-5.4/medium/verify_20260629_210843v_p014_all_prefixes/coq/generated/p014_all_prefixes_proof_manual.v",
+      "line": 102,
+      "snippet": "Proof. Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "verify_20260629_210843v_p014_all_prefixes",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/DLC/CAV/pipeline_results/codex/gpt-5.4/medium/verify_20260629_210843v_p014_all_prefixes/coq/generated/p014_all_prefixes_proof_manual.v",
+      "line": 107,
+      "snippet": "Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "verify_20260629_210843v_p014_all_prefixes",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/DLC/CAV/pipeline_results/codex/gpt-5.4/medium/verify_20260629_210843v_p014_all_prefixes/coq/generated/p014_all_prefixes_proof_manual.v",
+      "line": 125,
+      "snippet": "Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "verify_20260629_210843v_p014_all_prefixes",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/DLC/CAV/pipeline_results/codex/gpt-5.4/medium/verify_20260629_210843v_p014_all_prefixes/coq/generated/p014_all_prefixes_proof_manual.v",
+      "line": 128,
+      "snippet": "Proof. Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "verify_20260629_210843v_p014_all_prefixes",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/DLC/CAV/pipeline_results/codex/gpt-5.4/medium/verify_20260629_210843v_p014_all_prefixes/coq/generated/p014_all_prefixes_proof_manual.v",
+      "line": 133,
+      "snippet": "Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "verify_20260629_210843v_p014_all_prefixes",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/DLC/CAV/pipeline_results/codex/gpt-5.4/medium/verify_20260629_210843v_p014_all_prefixes/coq/generated/p014_all_prefixes_proof_manual.v",
+      "line": 146,
+      "snippet": "Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "verify_20260629_210843v_p014_all_prefixes",
+      "group": "import_review",
+      "category": "forbidden_import",
+      "severity": "warning",
+      "file": "/home/yangfp/CAV/DLC/CAV/pipeline_results/codex/gpt-5.4/medium/verify_20260629_210843v_p014_all_prefixes/coq/generated/p014_all_prefixes_proof_manual.v",
+      "line": 21,
+      "snippet": "Require Import string_lib.",
+      "message": "Import `string_lib` is outside the known QCP/Coq library set; confirm it is not used to smuggle in an assumption."
+    }
+  ]
+}

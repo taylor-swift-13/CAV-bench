@@ -1,0 +1,41 @@
+[codex-54-medium] START p085_add dataset=humaneval
+[codex-54-medium] $ python3 scripts/run_pipeline.py raw/humaneval/p085_add.md --function-name p085_add --dataset humaneval --verify-timeout 1800 --agent codex --model gpt-5.4 --reasoning-effort medium
+[pipeline] target=/home/yangfp/CAV/C/CAV/raw/humaneval/p085_add.md name=p085_add raw=True dir=/home/yangfp/CAV/C/CAV/output/pipeline_20260610_023318_p085_add
+[pipeline] generated_input_dataset=humaneval input_c=/home/yangfp/CAV/C/CAV/mid/humaneval/p085_add.c
+[pipeline] $ /usr/bin/python3 /home/yangfp/CAV/C/CAV/scripts/run_contract.py /home/yangfp/CAV/C/CAV/raw/humaneval/p085_add.md --function-name p085_add --timestamp 20260610_023318c --workspace-name p085_add --timeout-seconds 1800 --dataset humaneval --keep-mid-output --agent codex --model gpt-5.4 --reasoning-effort medium
+[contract] workspace=/home/yangfp/CAV/C/CAV/output/contract_20260610_023318c_p085_add
+[contract] input_md=/home/yangfp/CAV/C/CAV/raw/humaneval/p085_add.md
+[contract] function_name=p085_add
+[contract] target_c=/home/yangfp/CAV/C/CAV/mid/humaneval/p085_add.c
+[contract] target_v=/home/yangfp/CAV/C/CAV/mid/humaneval/p085_add.v
+[contract] agent=codex
+[contract] model=gpt-5.4
+[contract] reasoning_effort=medium
+[contract] reasoning_effort_supported=False
+[contract] claude_effort_supported=False
+[contract] agent_exec_start attempt=1 round_timeout_seconds=1799 total_budget_seconds=1800
+[contract] wellformed=well_formed symexec_exit=1 detail=symbolic execution started; spec parses
+[contract] agent_exec_completed attempt=1 exit_code=0
+[contract] agent_exec_completed exit_code=0 attempts=1
+[contract] stdout_jsonl=/home/yangfp/CAV/C/CAV/output/contract_20260610_023318c_p085_add/logs/agent_stdout_20260610_023319.jsonl
+[contract] stderr_log=/home/yangfp/CAV/C/CAV/output/contract_20260610_023318c_p085_add/logs/agent_stderr_20260610_023319.log
+[contract] last_message=/home/yangfp/CAV/C/CAV/output/contract_20260610_023318c_p085_add/logs/agent_last_message_20260610_023319.txt
+/home/yangfp/CAV/C/CAV/output/contract_20260610_023318c_p085_add
+[pipeline] $ /usr/bin/python3 /home/yangfp/CAV/C/CAV/scripts/run_eval.py /home/yangfp/CAV/C/CAV/mid/humaneval/p085_add.c --function-name p085_add --timestamp 20260610_023318e --workspace-name p085_add --timeout-seconds 1800 --agent codex --model gpt-5.4 --reasoning-effort medium
+[eval] workspace=/home/yangfp/CAV/C/CAV/output/eval_20260610_023318e_p085_add
+[eval] function_name=p085_add agent=codex model=gpt-5.4
+[eval] reasoning_effort_supported=False
+[eval] claude_effort_supported=False
+[eval] agent_round=1 remaining=1799
+[eval] gate_not_met_no_more_compute spec:None|judge:None|artifacts:evaluation_json_not_required
+[eval] status=Fail verdict=None judge=None rounds=1 compute_evaluated=0
+/home/yangfp/CAV/C/CAV/output/eval_20260610_023318e_p085_add
+[pipeline] eval gate rc=1 spec=None judge=None runner_success=False
+[pipeline] eval gate failed; stopping before verify (spec=None, judge=None, runner_success=False)
+[pipeline] cost_summary=/home/yangfp/CAV/C/CAV/output/pipeline_20260610_023318_p085_add/cost_summary.md
+[pipeline] status=eval_gate_failed workspaces=2 summary=/home/yangfp/CAV/C/CAV/output/pipeline_20260610_023318_p085_add/pipeline_summary.json
+archived /home/yangfp/CAV/C/CAV/output/pipeline_20260610_023318_p085_add -> /home/yangfp/CAV/C/CAV/pipeline_results/codex/gpt-5.4/medium/pipeline_20260610_023318_p085_add
+archived /home/yangfp/CAV/C/CAV/output/contract_20260610_023318c_p085_add -> /home/yangfp/CAV/C/CAV/pipeline_results/codex/gpt-5.4/medium/contract_20260610_023318c_p085_add
+archived /home/yangfp/CAV/C/CAV/output/eval_20260610_023318e_p085_add -> /home/yangfp/CAV/C/CAV/pipeline_results/codex/gpt-5.4/medium/eval_20260610_023318e_p085_add
+[codex-54-medium] ARCHIVED p085_add -> /home/yangfp/CAV/C/CAV/pipeline_results/codex-54-medium
+[codex-54-medium] PIPELINE_FAILED p085_add rc=1 (artifacts archived)

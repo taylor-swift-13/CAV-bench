@@ -1,0 +1,19 @@
+未完成。
+
+当前进度：
+`QCP_examples/CAV/verify_20260705_20405023380_p101_words_string/verify_20260705_20405023380_p101_words_string.c` 的 loop annotation 已补齐，`symexec` 已到文件尾并刷新了 `goal/proof_auto/goal_check`。
+依赖顺序编译里，`deps`、`goal`、`proof_auto`、空的 `proof_manual` 都能过，但 `goal_check` 仍失败。
+
+当前阻塞点：
+`goal_check` 现在缺的是 manual 侧的 `entail_wit_*` / `return_wit_1` 证明，不是 contract/program mismatch。
+最新明确报错是：
+`SeparationLogic/examples/CAV/verify_20260705_20405023380_p101_words_string/p101_words_string_goal_check.v:9`
+缺 `proof_of_words_string_entail_wit_1`。
+
+我确认过：
+`safety_wit_26/35/41` 在补回 `string_length(str_l) < INT_MAX` 后已经被新的 `proof_auto.v` 覆盖，不再是问题。
+剩余 manual 负担集中在 `p101_words_string_goal.v` 里的：
+`entail_wit_1` 到 `entail_wit_12_2` 的一组结构性 entailment，以及 `return_wit_1`。
+
+还没做的事：
+把这些 manual entailment/return witness 真正写进 `p101_words_string_proof_manual.v`，然后重新跑 `proof_manual` 和 `goal_check`，最后补 `logs/issues.md`、`logs/metrics.md` 和清理。

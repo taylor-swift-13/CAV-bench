@@ -1,0 +1,11 @@
+Not finished.
+
+Current state:
+- `p124_valid_date_proof_manual.v` has been partially repaired.
+- The proof now gets past the earlier safety witnesses and the separator-extension witnesses.
+- The remaining failure is in `proof_of_p124_valid_date_entail_wit_2_3` at line 402, where Coq still reports `Cannot find witness` after the digit-bound branch normalization.
+
+Latest failing location:
+- [p124_valid_date_proof_manual.v](/home/yangfp/CAV/main/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260720_01525514791_p124_valid_date/p124_valid_date_proof_manual.v#L402)
+
+I did not reach a clean compile of `p124_valid_date_proof_manual.v`, so the case is not complete yet.

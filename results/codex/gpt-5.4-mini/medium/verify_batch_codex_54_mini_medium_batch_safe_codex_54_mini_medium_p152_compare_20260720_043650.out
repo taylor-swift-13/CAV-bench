@@ -1,0 +1,4 @@
+[codex-54-mini-medium] START p152_compare ts=20260720_04365130488
+[codex-54-mini-medium] RUN_DONE p152_compare rc=1 workspace=output/verify_20260720_04365130488_p152_compare
+[codex-54-mini-medium] COPIED p152_compare -> /home/yangfp/CAV/main/CAV-bench/results/codex/gpt-5.4-mini/medium/verify_20260720_04365130488_p152_compare
+[codex-54-mini-medium] DONE p152_compare rc=1 workspace=output/verify_20260720_04365130488_p152_compare

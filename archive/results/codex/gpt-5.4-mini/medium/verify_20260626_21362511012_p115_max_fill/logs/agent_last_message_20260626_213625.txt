@@ -1,0 +1,13 @@
+Blocked on `p115_max_fill_proof_manual.v`: `proof_of_max_fill_entail_wit_2` is still incomplete, and my last refactor introduced a Ltac syntax error in the compressed prefix-bound proof. I have not yet reached a compiling state for the manual proof file, so I can’t honestly report success.
+
+Current state:
+- `symexec` succeeded after the annotation fixes.
+- `proof_of_max_fill_safety_wit_8` was brought much closer and the arithmetic shape is understood.
+- The remaining blocker is `proof_of_max_fill_entail_wit_2`, specifically the proof-script structure around the prefix-bound argument and final `out` bounds.
+
+Next step I’d take:
+1. Revert the compressed `assert ... by (...)` block in `proof_of_max_fill_entail_wit_2` to the earlier focused version.
+2. Keep the proof in smaller nested blocks, which Coq handled syntactically before.
+3. Re-run `coqc` on `p115_max_fill_proof_manual.v`, then `goal_check.v`.
+
+If you want, I can continue from the current file and unwind just that proof.

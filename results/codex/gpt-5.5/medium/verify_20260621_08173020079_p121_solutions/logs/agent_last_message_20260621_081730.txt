@@ -1,0 +1,15 @@
+Implemented and verified the case in the active QCP mirror.
+
+Changed:
+- Added the checked loop invariant in `verify_20260621_08173020079_p121_solutions.c`.
+- Generated current QCP target files with symexec.
+- Replaced all five manual `Admitted` obligations in `p121_solutions_proof_manual.v` with real proofs.
+- Wrote `logs/issues.md` and `logs/metrics.md`.
+
+Verified:
+- `symexec` passed.
+- `coqc` passed in order for `deps/p121_solutions.v`, `p121_solutions_goal.v`, `p121_solutions_proof_auto.v`, `p121_solutions_proof_manual.v`, and `p121_solutions_goal_check.v`.
+- Final manual audit found no `Admitted`, no extra `Axiom`, and no forbidden top-level definitions.
+- Removed case scratch and Coq build side files; only active-session busy runtime mounts remain under `logs/.tmp`.
+
+Final Result: Success

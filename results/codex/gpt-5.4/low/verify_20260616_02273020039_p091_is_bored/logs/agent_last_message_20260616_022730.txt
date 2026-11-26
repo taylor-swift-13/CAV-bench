@@ -1,0 +1,11 @@
+修改了当前 case 的 C annotation，两点是关键：
+
+`strlen(S)` 现在显式加了 `/*@ where l = l, n = len */`，并给主循环补了 prefix-style `Inv Assert`，把 `sum/isstart/isi` 绑定到 `bored_*_prefix`。另外补了 `/*@ Import Coq Require Import string_bridge */`，解决了 `ascii_range` 在生成 `goal.v` 中不可见的问题。修改都在 [verify_20260616_02273020039_p091_is_bored.c](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260616_02273020039_p091_is_bored/verify_20260616_02273020039_p091_is_bored.c:1)。
+
+现在 `symexec` 已经通过，`deps/string_bridge.v`、`deps/p091_is_bored.v`、`goal.v`、`proof_auto.v`、空的 `proof_manual.v` 都能编译；`run_audit.sh` 继续失败在 `goal_check.v`，原因是 `proof_manual.v` 还缺 9 个 manual witness：
+`proof_of_p091_is_bored_entail_wit_1`,
+`proof_of_p091_is_bored_entail_wit_2_1` 到 `2_8`,
+以及 `proof_of_p091_is_bored_return_wit_1`。
+其中前 8 个是循环步进 entail，最后一个需要把 `bored_sum_prefix len l` 连接到 `problem_91_spec l sum`。另外我为清掉 Coq loadpath 冲突，临时把另一个 case 的旧编译产物 `...p079_decimal_to_binary/deps/string_bridge.vo` 挪到了 `/tmp/string_bridge_verify_20260616_02053422620_p079_decimal_to_binary.vo`。
+
+这一轮没有把 `proof_manual.v` 补完，所以 `Final Result: Success` 还不能给。

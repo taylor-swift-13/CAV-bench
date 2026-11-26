@@ -1,0 +1,27 @@
+2026-06-15T17:23:49.559036Z ERROR codex_core::tools::router: error=apply_patch verification failed: Failed to find expected lines in /home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260616_0112156905_p152_compare/p152_compare_proof_manual.v:
+  - cancel ((&((retval)  # "<anonymous struct>" ->ₛ "data")) # Ptr  |-> retval_2).
+    cancel ((&((retval)  # "<anonymous struct>" ->ₛ "size")) # Int  |-> guess_size_pre).
+    cancel (IntArray.full game_pre game_size_pre game_l).
+    cancel (IntArray.full guess_pre guess_size_pre guess_l).
+  - split_pures; dump_pre_spatial.
+    + lia.
+    + lia.
+    + unfold compare_prefix, compare_prefix_list.
+      simpl.
+      reflexivity.
+Qed.
+2026-06-15T17:25:36.420117Z ERROR codex_core::tools::router: error=apply_patch verification failed: Failed to find expected lines in /home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260616_0112156905_p152_compare/p152_compare_proof_manual.v:
+  - cancel ((&((retval)  # "<anonymous struct>" ->ₛ "size")) # Int  |-> guess_size_pre).
+    cancel (IntArray.full game_pre game_size_pre game_l).
+    cancel (IntArray.full guess_pre guess_size_pre guess_l).
+  - repeat split_pures.
+    all: dump_pre_spatial;
+      unfold compare_prefix, compare_prefix_list, problem_152_pre in *;
+      simpl in *; try lia; try assumption; try tauto; reflexivity.
+Qed.
+2026-06-15T17:26:26.956277Z ERROR codex_core::tools::router: error=apply_patch verification failed: Failed to find expected lines in /home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260616_0112156905_p152_compare/p152_compare_proof_manual.v:
+  - cancel ((&((retval)  # "<anonymous struct>" ->ₛ "size")) # Int  |-> guess_size_pre).
+    cancel (IntArray.full game_pre game_size_pre game_l).
+    cancel (IntArray.full guess_pre guess_size_pre guess_l).
+  - Show.
+Abort.

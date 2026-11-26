@@ -1,0 +1,6 @@
+2026-06-16T03:50:37.593415Z ERROR codex_core::tools::router: error=exec_command failed for `/bin/bash -lc 'rm -f SeparationLogic/examples/CAV/verify_20260616_11361115962_p086_anti_shuffle/deps/string_bridge.vo'`: CreateProcess { message: "Rejected(\"`/bin/bash -lc 'rm -f SeparationLogic/examples/CAV/verify_20260616_11361115962_p086_anti_shuffle/deps/string_bridge.vo'` rejected: blocked by policy\")" }
+2026-06-16T03:50:56.341236Z ERROR codex_core::tools::router: error=Exit code: 1
+Wall time: 0.2 seconds
+Output:
+Failed to write file /home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260616_11385826954_p141_file_name_check/run_audit.sh
+

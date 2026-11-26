@@ -1,0 +1,39 @@
+acquired QCP mirror lock: /home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/_cav_locks/verify_20260610_190814v_p005_intersperse
+
+staged annotated C: /home/yangfp/CAV/C/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260610_190814v_p005_intersperse/verify_20260610_190814v_p005_intersperse.c <- /home/yangfp/CAV/C/CAV/annotated/verify_20260610_190814v_p005_intersperse.c
+
+staged input header: /home/yangfp/CAV/C/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260610_190814v_p005_intersperse/char_array_def.h <- /home/yangfp/CAV/C/CAV/mid/humaneval/char_array_def.h
+
+staged input header: /home/yangfp/CAV/C/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260610_190814v_p005_intersperse/int_array_def.h <- /home/yangfp/CAV/C/CAV/mid/humaneval/int_array_def.h
+
+staged input header: /home/yangfp/CAV/C/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260610_190814v_p005_intersperse/long_array_def.h <- /home/yangfp/CAV/C/CAV/mid/humaneval/long_array_def.h
+
+staged input header: /home/yangfp/CAV/C/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260610_190814v_p005_intersperse/verification_list.h <- /home/yangfp/CAV/C/CAV/mid/humaneval/verification_list.h
+
+staged input header: /home/yangfp/CAV/C/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260610_190814v_p005_intersperse/verification_stdlib.h <- /home/yangfp/CAV/C/CAV/mid/humaneval/verification_stdlib.h
+
+staged read-only bare spec dep: /home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260610_190814v_p005_intersperse/deps/p005_intersperse.v <- /home/yangfp/CAV/C/CAV/mid/humaneval/p005_intersperse.v
+
+staged proof_manual: /home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260610_190814v_p005_intersperse/p005_intersperse_proof_manual.v <- /home/yangfp/CAV/C/CAV/pipeline_results/codex/gpt-5.4/medium/verify_20260610_190814v_p005_intersperse/coq/generated/p005_intersperse_proof_manual.v
+
+$ /home/yangfp/CAV/C/CAV/QualifiedCProgramming/linux-binary/symexec --goal-file=SeparationLogic/examples/CAV/verify_20260610_190814v_p005_intersperse/p005_intersperse_goal.v --proof-auto-file=SeparationLogic/examples/CAV/verify_20260610_190814v_p005_intersperse/p005_intersperse_proof_auto.v --proof-manual-file=SeparationLogic/examples/CAV/verify_20260610_190814v_p005_intersperse/p005_intersperse_proof_manual.v --coq-logic-path=SimpleC.EE.CAV.verify_20260610_190814v_p005_intersperse -slp QCP_examples/QCP_demos_LLM/ SimpleC.EE.QCP_demos_LLM --input-file=QCP_examples/CAV/verify_20260610_190814v_p005_intersperse/verify_20260610_190814v_p005_intersperse.c --no-exec-info
+rc=1
+Start to symbolic execution on program : QCP_examples/CAV/verify_20260610_190814v_p005_intersperse/verify_20260610_190814v_p005_intersperse.c
+Start to parse strategies file int_array
+File Path: /home/yangfp/CAV/C/CAV/QualifiedCProgramming/QCP_examples/QCP_demos_LLM/int_array.strategies
+Finish parsing strategies file int_array
+Start to parse strategies file uint_array
+File Path: /home/yangfp/CAV/C/CAV/QualifiedCProgramming/QCP_examples/QCP_demos_LLM/uint_array.strategies
+Finish parsing strategies file uint_array
+Start to parse strategies file undef_uint_array
+File Path: /home/yangfp/CAV/C/CAV/QualifiedCProgramming/QCP_examples/QCP_demos_LLM/undef_uint_array.strategies
+Finish parsing strategies file undef_uint_array
+Start to parse strategies file array_shape
+File Path: /home/yangfp/CAV/C/CAV/QualifiedCProgramming/QCP_examples/QCP_demos_LLM/array_shape.strategies
+Finish parsing strategies file array_shape
+Start to parse strategies file char_array
+File Path: /home/yangfp/CAV/C/CAV/QualifiedCProgramming/QCP_examples/QCP_demos_LLM/char_array.strategies
+Finish parsing strategies file char_array
+Symbolic Execution into function p005_intersperse
+[1;31mfatal error: [0mAssign Exec fail in QCP_examples/CAV/verify_20260610_190814v_p005_intersperse/verify_20260610_190814v_p005_intersperse.c:40:4
+

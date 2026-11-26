@@ -1,0 +1,5 @@
+Completed the contract workflow for `p083_starts_one_ends`.
+
+Artifacts are [p083_starts_one_ends.c](/home/yangfp/CAV/C/CAV/mid/humaneval/p083_starts_one_ends.c:1), [p083_starts_one_ends.v](/home/yangfp/CAV/C/CAV/mid/humaneval/p083_starts_one_ends.v:1), [issues.md](/home/yangfp/CAV/C/CAV/pipeline_results/codex/gpt-5.4/medium/contract_20260609_231754c_p083_starts_one_ends/logs/issues.md:1), and [metrics.md](/home/yangfp/CAV/C/CAV/pipeline_results/codex/gpt-5.4/medium/contract_20260609_231754c_p083_starts_one_ends/logs/metrics.md:1).
+
+The contract uses the problem domain `1 <= n <= 10` to exclude signed overflow from repeated `* 10`, and the postcondition specifies the exact count `1` for `n = 1` and `18 * 10^(n - 2)` otherwise. Gates passed: `check_spec_wellformed`, definition-only audit on `.v`, and Coq compilation under the repo’s QCP load path.

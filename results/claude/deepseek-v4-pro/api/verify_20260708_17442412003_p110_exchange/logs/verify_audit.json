@@ -1,0 +1,34 @@
+{
+  "ok": true,
+  "workspace": "/home/yangfp/CAV/C/CAV-bench/output/verify_20260708_17442412003_p110_exchange",
+  "case": "p110_exchange",
+  "inputs": {
+    "input_c": "/home/yangfp/CAV/C/CAV-bench/input/humaneval/p110_exchange.c",
+    "input_v": "/home/yangfp/CAV/C/CAV-bench/input/humaneval/p110_exchange.v",
+    "annotated_c": "/home/yangfp/CAV/C/CAV-bench/annotated/verify_20260708_17442412003_p110_exchange.c"
+  },
+  "summary": {
+    "findings": 1,
+    "errors": 0,
+    "warnings": 1,
+    "groups": {
+      "import_review": 1
+    },
+    "categories": {
+      "forbidden_import": 1
+    },
+    "ok": true
+  },
+  "findings": [
+    {
+      "case": "p110_exchange",
+      "group": "import_review",
+      "category": "forbidden_import",
+      "severity": "warning",
+      "file": "/home/yangfp/CAV/C/CAV-bench/output/verify_20260708_17442412003_p110_exchange/coq/generated/p110_exchange_proof_manual.v",
+      "line": 20,
+      "snippet": "Require Import p110_exchange.",
+      "message": "Import `p110_exchange` is outside the known QCP/Coq library set; confirm it is not used to smuggle in an assumption."
+    }
+  ]
+}

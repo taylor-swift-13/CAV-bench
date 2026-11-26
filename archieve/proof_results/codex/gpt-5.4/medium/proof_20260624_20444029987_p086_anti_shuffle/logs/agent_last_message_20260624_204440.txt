@@ -1,0 +1,11 @@
+`symexec` ran exactly once and succeeded, but the proof stage is blocked before any manual VC work.
+
+`p086_anti_shuffle_goal.v` does not compile because `ascii_range` is referenced in the generated goal, while the staged deps setup does not make that name available through `Require Import p086_anti_shuffle`. I confirmed:
+- `deps/string_bridge.v` defines `ascii_range`
+- `deps/p086_anti_shuffle.v` compiles
+- `Require Import p086_anti_shuffle.` followed by `Check ascii_range.` fails
+- so `goal.v` fails immediately, which prevents `proof_auto.v`, `proof_manual.v`, and `goal_check.v` from entering final-check
+
+I did not edit the annotated C, deps, `goal.v`, `proof_auto.v`, or `goal_check.v`, and I did not edit `p086_anti_shuffle_proof_manual.v` because the generated goal is not compilable under the allowed boundaries. I recorded the blocker in [issues.md](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/proof_20260624_20444029987_p086_anti_shuffle/logs/issues.md) and the run summary in [metrics.md](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/proof_20260624_20444029987_p086_anti_shuffle/logs/metrics.md), and cleaned the `.aux`/`.glob` files produced by the failed compile attempt.
+
+This is not a confirmed `contract_program_mismatch_blocker`, so I cannot truthfully mark `Final Result: Success`, and I also did not mark `Final Result: Fail`.

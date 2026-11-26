@@ -1,0 +1,3 @@
+更新已完成。`p022_filter_integers` 的 annotation、symexec、manual proof 和最终 `goal_check.v` 编译都已通过，日志已写入 [issues.md](/home/yangfp/CAV/2.0.4/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260714_20405520674_p022_filter_integers/logs/issues.md) 和 [metrics.md](/home/yangfp/CAV/2.0.4/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260714_20405520674_p022_filter_integers/logs/metrics.md)。
+
+关键修复是补强 `for` 循环不变式，保留输出前缀语义、`data != 0`、已初始化/未初始化分段所有权，并在 symexec 重新生成后按顺序重编 `goal.v`、`proof_auto.v`、`proof_manual.v`、`goal_check.v` 以消除 stale `.vo` 影响。Final Result: Success

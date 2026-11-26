@@ -1,0 +1,30 @@
+All verification checks pass:
+- logs/ contains only `issues.md` and `metrics.md`
+- .tmp/ is empty (no probe files)
+- proof_manual.v has 0 `Admitted`
+
+The complete QCP final-check sequence succeeded:
+1. **deps/p052_below_threshold.v** — compiled
+2. **p052_below_threshold_goal.v** — compiled
+3. **p052_below_threshold_proof_auto.v** — compiled
+4. **p052_below_threshold_proof_manual.v** — compiled (4 real proofs, no Admitted)
+5. **p052_below_threshold_goal_check.v** — compiled
+
+**Summary of work done:**
+
+- **Annotation**: Added one `Inv Assert` loop invariant to the `for` loop in `p052_below_threshold`. The invariant captures:
+  - Variable range (`0 <= i && i <= l_size`)
+  - `@pre` bridges (`l == l@pre`, `l_size == l_size@pre`, `t == t@pre`)
+  - Integer safety and length fact (`l_size == Zlength(input_l)`)
+  - Core logical property: all processed elements are below threshold (`forall k, 0 <= k && k < i => input_l[k] < t`)
+  - Memory resource (`IntArray::full(l, l_size, input_l)`)
+
+- **Proofs**: All 4 manual proof obligations discharged:
+  - `entail_wit_1` (loop init): Vacuous forall + Zlength from IntArray.full
+  - `entail_wit_2` (loop step): Forall extension via case split on `k < i` vs `k = i`
+  - `return_wit_1` (return 1): `i = Zlength(input_l)` bridges invariant to `problem_52_spec true`
+  - `return_wit_2` (return 0): Counterexample at index `i` proves `~forall` for `problem_52_spec false`
+
+- **Original program and contract preserved**: Only verification annotation added; no changes to executable C or function contract.
+
+Final Result: Success

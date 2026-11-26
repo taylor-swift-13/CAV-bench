@@ -1,0 +1,5 @@
+`p108_count_nums` is not complete.
+
+I ran the required single `symexec` pass from `QualifiedCProgramming` and kept the staged C unchanged. The generated Coq chain compiles sequentially through `goal_check.v`, but only because [`p108_count_nums_proof_manual.v`](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/proof_20260625_08385710532_p108_count_nums/p108_count_nums_proof_manual.v) is still at the symexec baseline with `Admitted`. I did not leave the case in a broken intermediate proof state.
+
+I recorded the blocker in [issues.md](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/proof_20260625_08385710532_p108_count_nums/logs/issues.md) and the run status in [metrics.md](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/proof_20260625_08385710532_p108_count_nums/logs/metrics.md). The remaining proof work is in the manual witnesses around `digit_scan_state` and the `%` / `÷` to `mod` / `/` bridge, so QCP final-check does not pass yet.

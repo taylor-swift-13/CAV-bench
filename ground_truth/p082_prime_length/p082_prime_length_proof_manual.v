@@ -117,7 +117,7 @@ Ltac prime82_pre :=
   entailer!;
   try nia.
 
-Lemma proof_of_p082_prime_length_safety_wit_4 : p082_prime_length_safety_wit_4.
+Lemma gt_legacy_proof_of_p082_prime_length_safety_wit_4 : p082_prime_length_safety_wit_4.
 Proof.
   unfold p082_prime_length_safety_wit_4.
   intros.
@@ -177,3 +177,9 @@ Proof.
   apply prime_len_false_small.
   lia.
 Qed. 
+
+Lemma proof_of_p082_prime_length_partial_solve_wit_1_pure : p082_prime_length_partial_solve_wit_1_pure.
+Proof.
+  pre_process.
+  all: try solve [(entailer!; intros; lia) | entailer! | lia | nia | tauto].
+Qed.

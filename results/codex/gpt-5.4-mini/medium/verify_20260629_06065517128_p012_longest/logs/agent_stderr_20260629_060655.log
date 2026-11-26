@@ -1,0 +1,22 @@
+2026-06-28T22:32:15.269735Z ERROR codex_core::tools::router: error=apply_patch verification failed: Failed to find expected lines in /home/yangfp/CAV/DLC/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260629_06065517128_p012_longest/p012_longest_proof_manual.v:
+    Intros row_ptr.
+    Exists row_ptr.
+    unfold StorePtrAsElement.storeA.
+    rewrite sizeof_ptr.
+    rewrite (Znth_indep rows i nil __default__List_Z) by lia.
+    change (CharPtrArray2.ElemArray.full row_ptr
+      (Zlength (Znth i rows __default__List_Z)) (Znth i rows __default__List_Z)) with
+      (CharArray.full row_ptr (Zlength (Znth i rows __default__List_Z))
+        (Znth i rows __default__List_Z)).
+    entailer!.
+Qed.
+2026-06-28T22:44:18.035540Z ERROR codex_core::tools::router: error=apply_patch verification failed: Failed to find expected lines in /home/yangfp/CAV/DLC/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260629_06065517128_p012_longest/p012_longest_proof_manual.v:
+      split; [lia|].
+      split; [lia|].
+      split; [exact PreH4|].
+      split; [rewrite Hbestlen_eq; apply string_length_nonneg|].
+      split; [lia|].
+      split; [lia|].
+      split; [exact Hvalid|].
+      split; [exact Hbound|].
+      reflexivity. }

@@ -1,0 +1,20 @@
+The verification is complete and the QCP mirror is ready for runner acceptance.
+
+## Summary
+
+**Case:** `p024_largest_divisor` — returns the largest proper divisor of `n` (scans `i=2..√n`, returns `n/i` at first divisor, else `1` for primes).
+
+**Approach:** No annotation or contract changes were needed — the staged contract and loop invariant were already sufficient. symexec generated 4 manual proof obligations in `proof_manual.v`, which I genuinely discharged:
+
+- **`safety_wit_2`** — `i*i` integer-overflow safety; discharged by QCP's `pre_process` arithmetic automation.
+- **`entail_wit_2`** — loop-invariant preservation. The tight bound `i+1 ≤ 46340` required proving `i ≠ 46340`: if `i=46340` then `i*i = 2147395600 = n`, forcing `n % i = 0`, contradicting the "no divisor yet" hypothesis.
+- **`return_wit_1`** (return `1`, n prime) and **`return_wit_2`** (return `n/i`) — the substantive number theory, via an inline `Hdiv` fact (every divisor ≥ 2 is ≥ `i`) plus the divisor-pairing argument.
+
+**Key technical hurdle:** bridging QCP's `%` = `Z.rem` / `÷` = `Z.quot` hypotheses with the deps spec's `nat mod`. Solved with `Z.rem_divide`, `Z.quot_exact`, `Z.rem_mul`, and nat↔Z transfer (`Nat.Div0.mod_divides`, `Nat2Z.inj_mul`, `Z2Nat.id`), letting `lia`/`nia` (with zify) close all conversions and divide-by-positive arithmetic.
+
+**Verification result:** The full dependency-ordered final-check sequence compiles cleanly:
+`symexec → deps → goal → proof_auto → proof_manual → goal_check`, all exit 0. `proof_manual.v` has no `Admitted`/`admit`/extra `Axiom`; `proof_auto.v` (QCP-generated, trivial safety VCs) was left untouched per instructions; the original C program and contract are preserved verbatim.
+
+Logs written to `logs/issues.md` and `logs/metrics.md`; probe `.tmp` cleaned up.
+
+Final Result: Success

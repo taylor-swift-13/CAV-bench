@@ -1,0 +1,7 @@
+$ coqc /home/yangfp/CAV/C/CAV/mid/humaneval/p083_starts_one_ends.v
+rc=0
+
+# stdout
+
+# stderr
+

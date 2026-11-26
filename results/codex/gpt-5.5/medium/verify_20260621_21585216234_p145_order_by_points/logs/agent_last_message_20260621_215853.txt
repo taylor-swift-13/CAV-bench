@@ -1,0 +1,9 @@
+I could not complete runner-ready verification.
+
+Current state:
+- Annotation was updated in the active C file.
+- Symexec now succeeds to file end and regenerates the target `.v` files.
+- Coq compilation is not final-check clean because `p145_order_by_points_proof_manual.v` still contains unresolved manual witnesses.
+- The first hard blocker is `signed_digit_score_entail_wit_4_1`, proving the bridge from `first_digit_state_145` into `highest_power10_state`.
+
+This is not a confirmed `contract_program_mismatch_blocker`; it is an unfinished proof/annotation proof-structure blocker. Therefore I am not writing `Final Result: Success` or `Final Result: Fail`.

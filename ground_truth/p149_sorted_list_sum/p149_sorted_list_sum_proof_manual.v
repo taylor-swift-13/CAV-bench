@@ -36,6 +36,9 @@ Local Open Scope sac.
 
 
 
+
+Require Import gt_qcp210_heap_compat.
+
 Lemma string_length_string_of_list_z_149 : forall l,
   String.length (string_of_list_z_149 l) = List.length l.
 Proof.
@@ -368,7 +371,7 @@ Proof.
   unfold StorePtrAsElement.storeA.
   sepcon_lift (CharArray.full row_ptr (Zlength row) row).
   sepcon_lift (((x + i * 4)) # Ptr |-> row_ptr).
-  sep_apply Hmerge.
+  try (change Arch32.ptr_size_Z with ptr_size_Z in *); try rewrite sizeof_ptr in *; cbn [ptr_size_Z Arch32.ptr_size_Z Arch32.ptr_size] in *; sep_apply Hmerge.
   apply derivable1_refl.
 Qed.
 
@@ -445,9 +448,10 @@ Proof.
   unfold StorePtrAsElement.storeA in Hmerge.
   rewrite <- c_string_Zlength_149.
   rewrite (row_payload_c_string_149 rows lst_size_pre i PreH11 ltac:(lia)).
+  try rewrite sizeof_ptr in *; cbn [ptr_size_Z Arch32.ptr_size_Z Arch32.ptr_size] in *.
   sepcon_lift (CharPtrArray2.missing_i lst_pre lst_size_pre i row_ptr rows).
   sepcon_lift (((lst_pre + i * 4)) # Ptr |-> row_ptr).
-  sep_apply_l_atomic Hmerge; try lia.
+  try (change Arch32.ptr_size_Z with ptr_size_Z in *); try rewrite sizeof_ptr in *; cbn [ptr_size_Z Arch32.ptr_size_Z Arch32.ptr_size] in *; sep_apply Hmerge; try lia.
   rewrite replace_Znth_Znth by lia.
   destruct PreH14 as [Hnext_eq Hnext_state].
   entailer!.
@@ -490,9 +494,12 @@ Proof.
   unfold store_string.
   rewrite <- c_string_Zlength_149.
   rewrite (row_payload_c_string_149 rows lst_size_pre i PreH10 ltac:(lia)).
+  try rewrite sizeof_ptr in *; cbn [ptr_size_Z Arch32.ptr_size_Z Arch32.ptr_size] in *.
+  try (replace ptr_size_Z with 4 in Hmerge by reflexivity).
+  try (replace Arch32.ptr_size_Z with 4 by reflexivity).
   sepcon_lift (CharPtrArray2.missing_i lst_pre lst_size_pre i row_ptr rows).
   sepcon_lift (((lst_pre + i * 4)) # Ptr |-> row_ptr).
-  sep_apply_l_atomic Hmerge; try lia.
+  sep_apply Hmerge; try lia.
   rewrite replace_Znth_Znth by lia.
   entailer!.
 Qed.
@@ -578,4 +585,32 @@ Proof.
   }
   entailer!.
   all: try exact Hsize_lt; try exact Hrows_len; try exact Hptrs_len.
+Qed.
+
+Lemma proof_of_sorted_list_sum_entail_wit_3 : sorted_list_sum_entail_wit_3.
+Proof.
+  unfold sorted_list_sum_entail_wit_3; left; intros.
+  Exists output_ptrs_2 output_rows_2.
+  entailer!.
+Qed.
+
+Lemma proof_of_sorted_list_sum_entail_wit_8_1 : sorted_list_sum_entail_wit_8_1.
+Proof.
+  unfold sorted_list_sum_entail_wit_8_1; left; intros.
+  Exists output_ptrs_2 output_rows_2.
+  entailer!.
+Qed.
+
+Lemma proof_of_sorted_list_sum_entail_wit_8_2 : sorted_list_sum_entail_wit_8_2.
+Proof.
+  unfold sorted_list_sum_entail_wit_8_2; left; intros.
+  Exists output_ptrs_2 output_rows_2.
+  entailer!.
+Qed.
+
+Lemma proof_of_sorted_list_sum_entail_wit_10 : sorted_list_sum_entail_wit_10.
+Proof.
+  unfold sorted_list_sum_entail_wit_10; left; intros.
+  Exists sorted_ptrs_2 sorted_rows_2 filtered_rows_2.
+  entailer!.
 Qed.

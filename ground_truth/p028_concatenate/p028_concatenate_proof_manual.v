@@ -33,6 +33,9 @@ Local Open Scope list_scope.
 
 
 
+
+Require Import gt_qcp210_heap_compat.
+
 Lemma String_length_string_of_list_z_28 : forall l,
   String.length (string_of_list_z_28 l) = List.length l.
 Proof.
@@ -397,7 +400,7 @@ Proof.
       (Zlength (Znth i rows nil)) (Znth i rows nil))
       with (CharArray.full row_ptr (Zlength (Znth i rows nil)) (Znth i rows nil)) in Hmerge.
     rewrite sizeof_ptr.
-    sep_apply Hmerge; try lia.
+    try (change Arch32.ptr_size_Z with ptr_size_Z in *); sep_apply Hmerge; try lia.
     rewrite replace_Znth_Znth by lia.
     entailer!.
   - unfold total_prefix_state_28, concat_prefix_len_28 in PreH16.
@@ -527,12 +530,12 @@ Proof.
       (Zlength (Znth i rows nil)) (Znth i rows nil))
       with (CharArray.full row_ptr (Zlength (Znth i rows nil))
         (Znth i rows nil)) in Hmerge.
-    sep_apply Hmerge; try lia.
+    try (change Arch32.ptr_size_Z with ptr_size_Z in *); sep_apply Hmerge; try lia.
     rewrite replace_Znth_Znth by lia.
     pose proof (CharArray.full_merge_to_full out k (k + len)
       out_l_2 (row_payload_z_28 (Znth i rows nil))) as Houtmerge.
     replace (k + len - k) with len in Houtmerge by lia.
-    sep_apply Houtmerge; try lia.
+    try (change Arch32.ptr_size_Z with ptr_size_Z in *); sep_apply Houtmerge; try lia.
     entailer!.
     - replace (k + len) with
         (k + Zlength (row_payload_z_28 (Znth i rows nil))) by lia.
@@ -589,4 +592,28 @@ Proof.
   }
   rewrite <- Hout_len.
   entailer!.
+Qed.
+
+Lemma proof_of_concatenate_entail_wit_3 : concatenate_entail_wit_3.
+Proof.
+  pre_process.
+  all: try solve [(entailer!; intros; lia) | entailer! | lia | nia | tauto].
+Qed.
+
+Lemma proof_of_concatenate_entail_wit_6 : concatenate_entail_wit_6.
+Proof.
+  pre_process.
+  all: try solve [(entailer!; intros; lia) | entailer! | lia | nia | tauto].
+Qed.
+
+Lemma proof_of_concatenate_entail_wit_9 : concatenate_entail_wit_9.
+Proof.
+  pre_process.
+  let rec finish fuel := first [ solve [entailer!; eauto] | lazymatch fuel with S ?next => multimatch goal with witness : ?T |- _ |-- @exp ?T ?P => Exists witness; finish next end end ] in timeout 12 (finish constr:(6%nat)).
+Qed.
+
+Lemma proof_of_concatenate_entail_wit_12 : concatenate_entail_wit_12.
+Proof.
+  pre_process.
+  let rec finish fuel := first [ solve [entailer!; eauto] | lazymatch fuel with S ?next => multimatch goal with witness : ?T |- _ |-- @exp ?T ?P => Exists witness; finish next end end ] in timeout 12 (finish constr:(6%nat)).
 Qed.

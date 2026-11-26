@@ -1,0 +1,11 @@
+Work is not complete.
+
+`p090_next_smallest.c` now symexecs successfully in the staged mirror. I fixed the staged Coq import to use the local dep, added a specialized derived `call_spec` for the `sort_int_array` call so QCP can pass the call site, and added a loop invariant that carries the sorted output list and the scanned-prefix equality property. The current generated files are in place under [SeparationLogic/examples/CAV/verify_20260720_082727v_p090_next_smallest](/home/yangfp/CAV/main/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260720_082727v_p090_next_smallest), with backups preserved in that case’s `.tmp/`.
+
+I also verified:
+- `coqc -v` is `8.20.1`
+- the staged dep compiles
+- `p090_next_smallest_goal.v` compiles
+- `p090_next_smallest_proof_auto.v` compiles after regenerating with the local dep import
+
+The remaining work is in [p090_next_smallest_proof_manual.v](/home/yangfp/CAV/main/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260720_082727v_p090_next_smallest/p090_next_smallest_proof_manual.v): the manual return obligations and the `sort_int_array_derive_call_spec_by_low_level_spec` proof are still unproved, so I did not run the final `proof_manual.v` / `goal_check.v` compile or write `Final Result: Success` / `Fail` logs.

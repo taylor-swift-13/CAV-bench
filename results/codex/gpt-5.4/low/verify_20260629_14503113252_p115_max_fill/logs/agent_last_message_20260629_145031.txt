@@ -1,0 +1,17 @@
+未完成，当前还不能写 `Final Result: Success`。
+
+我已经把 case 推进到这些状态：
+- C annotation 已补完，`symexec` 用你给定的命令可以成功跑到尾并刷新 `goal/proof_auto/proof_manual/goal_check`。
+- `proof_manual.v` 里已经完成并可复用的证明有 `safety_wit_6/8/9`，以及较直接的 `entail_wit_1/2/3` 思路基本打通。
+- 当前主卡点在剩余 entail/return 证明，尤其是 `entail_wit_4` 开始出现的 `row_sum_prefix_z` / `firstn` 前缀和代数步骤；我还没有把这些证明收敛到可编译状态。
+- 文件里目前还留有一个调试中的 `Admitted`（`proof_of_max_fill_return_wit_1`），因此仓库状态不满足 final-check 要求。
+
+已修改的文件是：
+- [verify_20260629_14503113252_p115_max_fill.c](/home/yangfp/CAV/DLC/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260629_14503113252_p115_max_fill/verify_20260629_14503113252_p115_max_fill.c)
+- [p115_max_fill_proof_manual.v](/home/yangfp/CAV/DLC/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260629_14503113252_p115_max_fill/p115_max_fill_proof_manual.v)
+
+下一步最直接的工作是：
+1. 先把 `proof_manual.v` 里的 `Admitted` 去掉。
+2. 补出一个关于 `row_sum_prefix_z` 的前缀步进引理证明模式，清掉 `entail_wit_4/5`。
+3. 再处理 `trips_prefix_z` 的一步扩展，清掉 `entail_wit_6_1/6_2` 和 `return_wit_1`。
+4. 最后按你给定顺序重跑 `coqc` 到 `goal_check.v`。

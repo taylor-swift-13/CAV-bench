@@ -1,0 +1,44 @@
+{
+  "ok": true,
+  "workspace": "/home/yangfp/CAV/DLC/CAV-bench/output/verify_20260707_2333324133_p115_max_fill",
+  "case": "p115_max_fill",
+  "inputs": {
+    "input_c": "/home/yangfp/CAV/DLC/CAV-bench/input/humaneval/p115_max_fill.c",
+    "input_v": "/home/yangfp/CAV/DLC/CAV-bench/input/humaneval/p115_max_fill.v",
+    "annotated_c": "/home/yangfp/CAV/DLC/CAV-bench/annotated/verify_20260707_2333324133_p115_max_fill.c"
+  },
+  "summary": {
+    "findings": 2,
+    "errors": 0,
+    "warnings": 2,
+    "groups": {
+      "import_review": 2
+    },
+    "categories": {
+      "forbidden_import": 2
+    },
+    "ok": true
+  },
+  "findings": [
+    {
+      "case": "p115_max_fill",
+      "group": "import_review",
+      "category": "forbidden_import",
+      "severity": "warning",
+      "file": "/home/yangfp/CAV/DLC/CAV-bench/output/verify_20260707_2333324133_p115_max_fill/coq/generated/p115_max_fill_proof_manual.v",
+      "line": 21,
+      "snippet": "Require Import p115_max_fill.",
+      "message": "Import `p115_max_fill` is outside the known QCP/Coq library set; confirm it is not used to smuggle in an assumption."
+    },
+    {
+      "case": "p115_max_fill",
+      "group": "import_review",
+      "category": "forbidden_import",
+      "severity": "warning",
+      "file": "/home/yangfp/CAV/DLC/CAV-bench/output/verify_20260707_2333324133_p115_max_fill/coq/generated/p115_max_fill_proof_manual.v",
+      "line": 22,
+      "snippet": "Require Import p115_max_fill_lib.",
+      "message": "Import `p115_max_fill_lib` is outside the known QCP/Coq library set; confirm it is not used to smuggle in an assumption."
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+2026-06-25T06:58:37.815989Z ERROR codex_models_manager::manager: failed to refresh available models: timeout waiting for child process to exit
+2026-06-25T06:58:46.048512Z ERROR rmcp::transport::worker: worker quit with fatal: Client error: HTTP request failed: http/request failed: error sending request for url (https://chatgpt.com/backend-api/ps/mcp), when send initialized notification
+2026-06-25T07:01:31.228959Z ERROR codex_core::tools::router: error=Full-history forked agents inherit the parent agent type, model, and reasoning effort; omit agent_type, model, and reasoning_effort, or spawn without a full-history fork.
+2026-06-25T07:01:42.859397Z ERROR codex_models_manager::manager: failed to refresh available models: timeout waiting for child process to exit
+2026-06-25T07:01:51.397665Z ERROR rmcp::transport::worker: worker quit with fatal: Transport channel closed, when Client(HttpRequest(HttpRequest("http/request failed: error sending request for url (https://chatgpt.com/backend-api/ps/mcp)")))
+2026-06-25T07:01:54.857574Z ERROR rmcp::transport::worker: worker quit with fatal: Transport channel closed, when Client(HttpRequest(HttpRequest("http/request failed: error sending request for url (https://chatgpt.com/backend-api/ps/mcp)")))
+2026-06-25T07:04:20.510758Z ERROR rmcp::transport::worker: worker quit with fatal: Client error: HTTP request failed: http/request failed: error sending request for url (https://chatgpt.com/backend-api/ps/mcp), when send initialized notification
+2026-06-25T07:04:25.770857Z ERROR rmcp::transport::worker: worker quit with fatal: Transport channel closed, when Client(HttpRequest(HttpRequest("http/request failed: error sending request for url (https://chatgpt.com/backend-api/ps/mcp)")))
+2026-06-25T07:04:31.793568Z ERROR rmcp::transport::worker: worker quit with fatal: Transport channel closed, when Client(HttpRequest(HttpRequest("http/request failed: error sending request for url (https://chatgpt.com/backend-api/ps/mcp)")))
+2026-06-25T07:10:56.292013Z ERROR codex_models_manager::manager: failed to refresh available models: timeout waiting for child process to exit
+2026-06-25T07:14:01.358153Z ERROR codex_models_manager::manager: failed to refresh available models: timeout waiting for child process to exit
+2026-06-25T07:16:20.459687Z ERROR codex_core::tools::router: error=apply_patch verification failed: Failed to find expected lines in /home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/proof_20260625_14583225526_p150_x_or_y/p150_x_or_y_proof_manual.v:
+    assert (HiSq : i * i <= n_pre).
+    {
+      destruct (Z_lt_ge_dec n_pre (i * i)) as [Hlt | Hge].
+      - pose proof (Z.div_lt_upper_bound n_pre i i) as Hdiv.
+        specialize (Hdiv H1 Hlt).
+        lia.
+      - exact Hge.
+    }
+2026-06-25T07:17:06.400805Z ERROR codex_models_manager::manager: failed to refresh available models: timeout waiting for child process to exit
+2026-06-25T07:20:11.446563Z ERROR codex_models_manager::manager: failed to refresh available models: timeout waiting for child process to exit
+2026-06-25T07:23:16.487128Z ERROR codex_models_manager::manager: failed to refresh available models: timeout waiting for child process to exit
+2026-06-25T07:25:27.285244Z ERROR codex_core::tools::router: error=exec_command failed for `/bin/bash -lc 'rm -f SeparationLogic/examples/CAV/proof_20260625_14583225526_p150_x_or_y/.p150_x_or_y_*.aux SeparationLogic/examples/CAV/proof_20260625_14583225526_p150_x_or_y/p150_x_or_y_*.glob SeparationLogic/examples/CAV/proof_20260625_14583225526_p150_x_or_y/p150_x_or_y_*.vo SeparationLogic/examples/CAV/proof_20260625_14583225526_p150_x_or_y/p150_x_or_y_*.vok SeparationLogic/examples/CAV/proof_20260625_14583225526_p150_x_or_y/p150_x_or_y_*.vos && rm -rf .tmp/p150_backup'`: CreateProcess { message: "Rejected(\"`/bin/bash -lc 'rm -f SeparationLogic/examples/CAV/proof_20260625_14583225526_p150_x_or_y/.p150_x_or_y_*.aux SeparationLogic/examples/CAV/proof_20260625_14583225526_p150_x_or_y/p150_x_or_y_*.glob SeparationLogic/examples/CAV/proof_20260625_14583225526_p150_x_or_y/p150_x_or_y_*.vo SeparationLogic/examples/CAV/proof_20260625_14583225526_p150_x_or_y/p150_x_or_y_*.vok SeparationLogic/examples/CAV/proof_20260625_14583225526_p150_x_or_y/p150_x_or_y_*.vos && rm -rf .tmp/p150_backup'` rejected: blocked by policy\")" }
+2026-06-25T07:26:02.994310Z ERROR codex_core::tools::router: error=apply_patch verification failed: Failed to read /home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/proof_20260625_14583225526_p150_x_or_y/p150_x_or_y_goal.vo: invalid utf-8 sequence of 1 bytes from index 15
+2026-06-25T07:26:21.536328Z ERROR codex_models_manager::manager: failed to refresh available models: timeout waiting for child process to exit

@@ -1,0 +1,10 @@
+Wrote the eval outputs under [logs](</home/yangfp/CAV/2.0.4/CAV-bench/pipeline_results/codex/gpt-5.4/medium/eval_20260716_002216e_p062_derivative/logs>).
+
+The judgment is `Spec verdict: Buggy`, `Judge verdict: Fail`, `Final Result: Fail`. The core defect is that the contract introduces a ghost `deriv` and `DerivativeCoeffs(coeffs, deriv)`, but never connects that logical list to the returned `FloatArray`, its `size`, its `data`, or the allocation-failure path. That breaks postcondition strength, soundness, parameter coverage, path coverage, and completeness.
+
+Files:
+- [issues.md](/home/yangfp/CAV/2.0.4/CAV-bench/pipeline_results/codex/gpt-5.4/medium/eval_20260716_002216e_p062_derivative/logs/issues.md)
+- [metrics.md](/home/yangfp/CAV/2.0.4/CAV-bench/pipeline_results/codex/gpt-5.4/medium/eval_20260716_002216e_p062_derivative/logs/metrics.md)
+- [final_result.md](/home/yangfp/CAV/2.0.4/CAV-bench/pipeline_results/codex/gpt-5.4/medium/eval_20260716_002216e_p062_derivative/logs/final_result.md)
+
+One note: the requested file `.agents/skills/annotation-filling/docs/predicate-first-annotation.md` was not present, so I used the closest in-repo replacements from the same docs area and recorded that in `metrics.md`.

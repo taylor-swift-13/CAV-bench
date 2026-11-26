@@ -1,0 +1,27 @@
+[opencode-ark-7-glm] START p152_compare ts=20260721_01193731465
+[verify] workspace=/home/yangfp/CAV/main/CAV-bench/output/verify_20260721_01193731465_p152_compare
+[verify] input_c=/home/yangfp/CAV/main/CAV-bench/input/humaneval/p152_compare.c
+[verify] function_name=p152_compare
+[verify] input_v=/home/yangfp/CAV/main/CAV-bench/input/humaneval/p152_compare.v
+[verify] annotated_c=/home/yangfp/CAV/main/CAV-bench/annotated/verify_20260721_01193731465_p152_compare.c
+[verify] qcp_agent_c=/home/yangfp/CAV/main/CAV-bench/QualifiedCProgramming/QCP_examples/CAV/verify_20260721_01193731465_p152_compare/verify_20260721_01193731465_p152_compare.c
+[verify] agent=opencode
+[verify] model=glm-5.2
+[verify] reasoning_effort=api
+[verify] reasoning_effort_supported=False
+[verify] claude_effort_supported=False
+[verify] agent_exec_start attempt=1 round_timeout_seconds=5399 total_budget_seconds=5400
+[verify] opencode_runtime_artifacts_removed=5
+[verify] deps_spec_integrity=passed
+[verify] agent_exec_completed attempt=1 exit_code=0
+[verify] annotated_collection=collected QCP annotated C: /home/yangfp/CAV/main/CAV-bench/annotated/verify_20260721_01193731465_p152_compare.c <- /home/yangfp/CAV/main/CAV-bench/QualifiedCProgramming/QCP_examples/CAV/verify_20260721_01193731465_p152_compare/verify_20260721_01193731465_p152_compare.c
+[verify] log_collection count=2
+[verify] artifact_collection count=4
+[verify] verify_completed=leakage_audit_success:/home/yangfp/CAV/main/CAV-bench/output/verify_20260721_01193731465_p152_compare/logs/leakage_audit.json;verify_audit_success:/home/yangfp/CAV/main/CAV-bench/output/verify_20260721_01193731465_p152_compare/logs/verify_audit.json;audit_check_success:/home/yangfp/CAV/main/CAV-bench/output/verify_20260721_01193731465_p152_compare/logs/audit_check_coqc.log
+[verify] cleaned_compile_artifacts count=0
+[verify] stdout_jsonl=/home/yangfp/CAV/main/CAV-bench/output/verify_20260721_01193731465_p152_compare/logs/agent_stdout_20260721_011937.jsonl
+[verify] stdout_timeline=/home/yangfp/CAV/main/CAV-bench/output/verify_20260721_01193731465_p152_compare/logs/agent_stdout_20260721_011937.jsonl.timeline.tsv
+[verify] stderr_log=/home/yangfp/CAV/main/CAV-bench/output/verify_20260721_01193731465_p152_compare/logs/agent_stderr_20260721_011937.log
+[verify] last_message=/home/yangfp/CAV/main/CAV-bench/output/verify_20260721_01193731465_p152_compare/logs/agent_last_message_20260721_011937.txt
+/home/yangfp/CAV/main/CAV-bench/output/verify_20260721_01193731465_p152_compare
+[opencode-ark-7-glm] RUN_DONE p152_compare rc=0 workspace=output/verify_20260721_01193731465_p152_compare

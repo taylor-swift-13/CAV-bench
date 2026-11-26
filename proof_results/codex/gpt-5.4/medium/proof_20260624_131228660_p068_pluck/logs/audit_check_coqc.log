@@ -1,0 +1,32 @@
+[audit] source integrity passed
+[audit] bash -lc cd SeparationLogic && coqc -Q examples/CAV/proof_20260624_131228660_p068_pluck/deps '' -R SeparationLogic SimpleC.SL -R unifysl Logic -R sets SetsClass -R compcert_lib compcert.lib -R auxlibs AUXLib -R examples SimpleC.EE -R StrategyLib SimpleC.StrategyLib -R Common SimpleC.Common -R fixedpoints FP -R MonadLib MonadLib -R listlib ListLib examples/CAV/proof_20260624_131228660_p068_pluck/deps/p068_pluck.v
+[audit] bash -lc cd SeparationLogic && coqc -Q examples/CAV/proof_20260624_131228660_p068_pluck/deps '' -R SeparationLogic SimpleC.SL -R unifysl Logic -R sets SetsClass -R compcert_lib compcert.lib -R auxlibs AUXLib -R examples SimpleC.EE -R StrategyLib SimpleC.StrategyLib -R Common SimpleC.Common -R fixedpoints FP -R MonadLib MonadLib -R listlib ListLib examples/CAV/proof_20260624_131228660_p068_pluck/p068_pluck_goal.v
+[audit] bash -lc cd SeparationLogic && coqc -Q examples/CAV/proof_20260624_131228660_p068_pluck/deps '' -R SeparationLogic SimpleC.SL -R unifysl Logic -R sets SetsClass -R compcert_lib compcert.lib -R auxlibs AUXLib -R examples SimpleC.EE -R StrategyLib SimpleC.StrategyLib -R Common SimpleC.Common -R fixedpoints FP -R MonadLib MonadLib -R listlib ListLib examples/CAV/proof_20260624_131228660_p068_pluck/p068_pluck_proof_auto.v
+[audit] bash -lc cd SeparationLogic && coqc -Q examples/CAV/proof_20260624_131228660_p068_pluck/deps '' -R SeparationLogic SimpleC.SL -R unifysl Logic -R sets SetsClass -R compcert_lib compcert.lib -R auxlibs AUXLib -R examples SimpleC.EE -R StrategyLib SimpleC.StrategyLib -R Common SimpleC.Common -R fixedpoints FP -R MonadLib MonadLib -R listlib ListLib examples/CAV/proof_20260624_131228660_p068_pluck/p068_pluck_proof_manual.v
+File "./examples/CAV/proof_20260624_131228660_p068_pluck/p068_pluck_proof_manual.v", line 88, characters 4-20:
+Error: Unable to unify "?M19477 |-- “ ?M19478 ”" with
+ "(data + 1 * sizeof ( INT )) # Int |-> i **
+  ((data + 0 * sizeof ( INT )) # Int |-> Znth i input_l 0 **
+   (IntArray.full arr_pre arr_size_pre input_l **
+    (&( out # "<anonymous struct>" ->ₛ "data") # Ptr |-> data **
+     &( out # "<anonymous struct>" ->ₛ "size") # Int |-> 2)))
+  |-- “ out <> 0 ” && “ data <> 0 ” && “ 0 <= arr_size_pre ” &&
+      “ arr_size_pre < 2147483647 ” && “ arr_size_pre = Zlength input_l ” &&
+      “ 0 <= i + 1 ” && “ i + 1 <= arr_size_pre ” && 
+      “ 0 <= 2 ” && “ 2 <= 2 ” && “ 2 = 2 ” &&
+      “ 2 = Zlength (Znth i input_l 0 :: i :: nil) ” &&
+      “ list_nonnegative input_l ” &&
+      “ pluck_loop_state input_l (i + 1) (Znth i input_l 0 :: i :: nil) ” &&
+      “ 2 = 2 ” &&
+      “ Znth i input_l 0 :: i :: nil = Znth i input_l 0 :: i :: nil ”" as
+ "(“ out <> 0 ” && “ data <> 0 ” && “ 0 <= arr_size_pre ” &&
+   “ arr_size_pre < 2147483647 ” && “ arr_size_pre = Zlength input_l ” &&
+   “ 0 <= i + 1 ” && “ i + 1 <= arr_size_pre ” && 
+   “ 0 <= 2 ” && “ 2 <= 2 ” && “ 2 = 2 ” &&
+   “ 2 = Zlength (Znth i input_l 0 :: i :: nil) ” &&
+   “ list_nonnegative input_l ” &&
+   “ pluck_loop_state input_l (i + 1) (Znth i input_l 0 :: i :: nil) ” &&
+   “ 2 = 2 ”) m /\
+  (“ Znth i input_l 0 :: i :: nil = Znth i input_l 0 :: i :: nil ”) m" contains local variables.
+
+[audit] FAIL: command failed: bash -lc cd SeparationLogic && coqc -Q examples/CAV/proof_20260624_131228660_p068_pluck/deps '' -R SeparationLogic SimpleC.SL -R unifysl Logic -R sets SetsClass -R compcert_lib compcert.lib -R auxlibs AUXLib -R examples SimpleC.EE -R StrategyLib SimpleC.StrategyLib -R Common SimpleC.Common -R fixedpoints FP -R MonadLib MonadLib -R listlib ListLib examples/CAV/proof_20260624_131228660_p068_pluck/p068_pluck_proof_manual.v

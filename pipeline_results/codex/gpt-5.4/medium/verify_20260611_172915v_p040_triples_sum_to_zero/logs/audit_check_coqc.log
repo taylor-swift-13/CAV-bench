@@ -1,0 +1,39 @@
+acquired QCP mirror lock: /home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/_cav_locks/verify_20260611_172915v_p040_triples_sum_to_zero
+
+staged annotated C: /home/yangfp/CAV/C/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260611_172915v_p040_triples_sum_to_zero/verify_20260611_172915v_p040_triples_sum_to_zero.c <- /home/yangfp/CAV/C/CAV/annotated/verify_20260611_172915v_p040_triples_sum_to_zero.c
+
+staged input header: /home/yangfp/CAV/C/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260611_172915v_p040_triples_sum_to_zero/char_array_def.h <- /home/yangfp/CAV/C/CAV/mid/humaneval/char_array_def.h
+
+staged input header: /home/yangfp/CAV/C/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260611_172915v_p040_triples_sum_to_zero/int_array_def.h <- /home/yangfp/CAV/C/CAV/mid/humaneval/int_array_def.h
+
+staged input header: /home/yangfp/CAV/C/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260611_172915v_p040_triples_sum_to_zero/long_array_def.h <- /home/yangfp/CAV/C/CAV/mid/humaneval/long_array_def.h
+
+staged input header: /home/yangfp/CAV/C/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260611_172915v_p040_triples_sum_to_zero/verification_list.h <- /home/yangfp/CAV/C/CAV/mid/humaneval/verification_list.h
+
+staged input header: /home/yangfp/CAV/C/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260611_172915v_p040_triples_sum_to_zero/verification_stdlib.h <- /home/yangfp/CAV/C/CAV/mid/humaneval/verification_stdlib.h
+
+staged proof_manual: /home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260611_172915v_p040_triples_sum_to_zero/p040_triples_sum_to_zero_proof_manual.v <- /home/yangfp/CAV/C/CAV/pipeline_results/codex/gpt-5.4/medium/verify_20260611_172915v_p040_triples_sum_to_zero/coq/generated/p040_triples_sum_to_zero_proof_manual.v
+
+$ /home/yangfp/CAV/C/CAV/QualifiedCProgramming/linux-binary/symexec --goal-file=SeparationLogic/examples/CAV/verify_20260611_172915v_p040_triples_sum_to_zero/p040_triples_sum_to_zero_goal.v --proof-auto-file=SeparationLogic/examples/CAV/verify_20260611_172915v_p040_triples_sum_to_zero/p040_triples_sum_to_zero_proof_auto.v --proof-manual-file=SeparationLogic/examples/CAV/verify_20260611_172915v_p040_triples_sum_to_zero/p040_triples_sum_to_zero_proof_manual.v --coq-logic-path=SimpleC.EE.CAV.verify_20260611_172915v_p040_triples_sum_to_zero -slp QCP_examples/QCP_demos_LLM/ SimpleC.EE.QCP_demos_LLM --input-file=QCP_examples/CAV/verify_20260611_172915v_p040_triples_sum_to_zero/verify_20260611_172915v_p040_triples_sum_to_zero.c --no-exec-info
+rc=1
+Start to symbolic execution on program : QCP_examples/CAV/verify_20260611_172915v_p040_triples_sum_to_zero/verify_20260611_172915v_p040_triples_sum_to_zero.c
+Start to parse strategies file int_array
+File Path: /home/yangfp/CAV/C/CAV/QualifiedCProgramming/QCP_examples/QCP_demos_LLM/int_array.strategies
+Finish parsing strategies file int_array
+Start to parse strategies file uint_array
+File Path: /home/yangfp/CAV/C/CAV/QualifiedCProgramming/QCP_examples/QCP_demos_LLM/uint_array.strategies
+Finish parsing strategies file uint_array
+Start to parse strategies file undef_uint_array
+File Path: /home/yangfp/CAV/C/CAV/QualifiedCProgramming/QCP_examples/QCP_demos_LLM/undef_uint_array.strategies
+Finish parsing strategies file undef_uint_array
+Start to parse strategies file array_shape
+File Path: /home/yangfp/CAV/C/CAV/QualifiedCProgramming/QCP_examples/QCP_demos_LLM/array_shape.strategies
+Finish parsing strategies file array_shape
+Start to parse strategies file char_array
+File Path: /home/yangfp/CAV/C/CAV/QualifiedCProgramming/QCP_examples/QCP_demos_LLM/char_array.strategies
+Finish parsing strategies file char_array
+Symbolic Execution into function p040_triples_sum_to_zero
+End of symbolic execution of function p040_triples_sum_to_zero
+The array k_331 of Znth is not a list type.
+The type is Z
+

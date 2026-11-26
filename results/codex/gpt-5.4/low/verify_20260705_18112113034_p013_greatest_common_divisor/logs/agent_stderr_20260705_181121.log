@@ -1,0 +1,22 @@
+2026-07-05T10:29:10.537807Z ERROR codex_core::tools::router: error=apply_patch verification failed: Failed to find expected lines in /home/yangfp/CAV/DLC/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260705_18112113034_p013_greatest_common_divisor/p013_greatest_common_divisor_proof_manual.v:
+Lemma proof_of_greatest_common_divisor_entail_wit_2_1 : greatest_common_divisor_entail_wit_2_1.
+Proof.
+  pre_process.
+  assert (Hpos : (b % ( a )) > 0).
+  {
+    assert (0 <= Z.rem b a < a) by (apply Z.rem_bound_pos; lia).
+    assert (0 <> b % ( a ) /\ 0 <= b % ( a )).
+    { split.
+      - intro Heq. apply PreH1. lia.
+      - lia. }
+    lia.
+  }
+  assert (Hgcd : Zgcd (b % ( a )) a = Zgcd a_pre b_pre).
+  {
+    transitivity (Zgcd a b).
+    - exact (Z.gcd_rem b a ltac:(lia)).
+    - exact PreH3.
+  }
+  sep_apply store_int_undef_store_int.
+  entailer!.
+Qed.

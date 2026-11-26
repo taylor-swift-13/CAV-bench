@@ -1,0 +1,5 @@
+Wrote the eval outputs to [issues.md](/home/yangfp/CAV/C/CAV/pipeline_results/codex/gpt-5.4/medium/eval_20260623_160902e_p028_concatenate/logs/issues.md), [metrics.md](/home/yangfp/CAV/C/CAV/pipeline_results/codex/gpt-5.4/medium/eval_20260623_160902e_p028_concatenate/logs/metrics.md), and [final_result.md](/home/yangfp/CAV/C/CAV/pipeline_results/codex/gpt-5.4/medium/eval_20260623_160902e_p028_concatenate/logs/final_result.md).
+
+Verdict: `Spec verdict: Buggy`, `Judge verdict: Fail`. The two decisive issues are: the precondition at [p028_concatenate.c](/home/yangfp/CAV/C/CAV/mid/humaneval/p028_concatenate.c:36) is off by one for `total = 1 + ...` before the call at line 61, so it does not fully justify `malloc_char_array(total)`; and `StringPool` in [p028_concatenate.v](/home/yangfp/CAV/C/CAV/mid/humaneval/p028_concatenate.v:23) forces pairwise-disjoint input strings, which is stronger than the natural read-only semantics of concatenation and excludes legal aliased/overlapping inputs.
+
+I did not run compile, wellformedness, verify-annotation, or forbidden-assumption checks, since your stage boundary assigns those to the contract runner.

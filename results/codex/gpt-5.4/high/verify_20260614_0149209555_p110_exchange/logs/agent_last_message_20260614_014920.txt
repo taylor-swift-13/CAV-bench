@@ -1,0 +1,7 @@
+`p110_exchange` is closed.
+
+I updated the annotation in [verify_20260614_0149209555_p110_exchange.c](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260614_0149209555_p110_exchange/verify_20260614_0149209555_p110_exchange.c) and completed all required manual witnesses in [p110_exchange_proof_manual.v](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260614_0149209555_p110_exchange/p110_exchange_proof_manual.v). The required audit script `bash SeparationLogic/examples/CAV/verify_20260614_0149209555_p110_exchange/run_audit.sh` returned `0`, so the full symexec plus dependency-ordered `coqc` chain passed through `p110_exchange_goal_check.v`.
+
+I also wrote [issues.md](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260614_0149209555_p110_exchange/logs/issues.md) and [metrics.md](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260614_0149209555_p110_exchange/logs/metrics.md), verified `p110_exchange_proof_manual.v` has no `Admitted/admit/Abort/Axiom`, and cleaned this round’s `.tmp` and `.aux` files.
+
+Final Result: Success

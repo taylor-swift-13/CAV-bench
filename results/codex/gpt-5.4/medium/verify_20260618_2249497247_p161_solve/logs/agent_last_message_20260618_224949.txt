@@ -1,0 +1,7 @@
+未完成。当前状态是：
+
+`QCP_examples/CAV/verify_20260618_2249497247_p161_solve/verify_20260618_2249497247_p161_solve.c` 已补上三个循环 invariant，`symexec` 已成功生成当前 case 的 `goal/proof_auto/proof_manual/goal_check`。
+
+卡点在 `SeparationLogic/examples/CAV/verify_20260618_2249497247_p161_solve/p161_solve_proof_manual.v` 的手工 VC。已经开始把若干数组前缀类 witness 改成正式证明，但 manual 仍未编译通过，所以我没有写 `logs/issues.md` / `logs/metrics.md`，也没有做最终 cleanup。当前最近的失败仍在 `proof_of_p161_solve_entail_wit_4_*` 一组里，主要是 `flip_char` 分支下的纯 Coq 证明脚本和焦点管理还没收敛；`goal_check.v` 因而还没通过。
+
+如果你要我继续，我会从 `p161_solve_proof_manual.v` 当前这组 `entail_wit_4_*` 先收敛，再处理更难的 `contains_letter_prefix` / `return_wit_*` 义务，然后重跑完整 final-check 序列。

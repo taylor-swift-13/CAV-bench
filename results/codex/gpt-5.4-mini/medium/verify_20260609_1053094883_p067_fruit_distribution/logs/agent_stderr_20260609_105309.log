@@ -1,0 +1,1 @@
+2026-06-09T03:02:40.471878Z ERROR codex_core::tools::router: error=exec_command failed for `/bin/bash -lc 'bash SeparationLogic/examples/CAV/verify_20260609_1053094883_p067_fruit_distribution/run_audit.sh'`: CreateProcess { message: "Rejected(\"Failed to create unified exec process: No such file or directory (os error 2)\")" }

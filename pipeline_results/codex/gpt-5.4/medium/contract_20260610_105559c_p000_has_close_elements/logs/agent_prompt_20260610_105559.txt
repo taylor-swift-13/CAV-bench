@@ -1,0 +1,8 @@
+Follow this skill as the complete workflow: /home/yangfp/CAV/C/CAV/skills/contract/SKILL.md
+
+Inputs:
+- Raw markdown: `/home/yangfp/CAV/C/CAV/raw/humaneval/p000_has_close_elements.md`
+- Target function: `p000_has_close_elements`
+- Workspace: `/home/yangfp/CAV/C/CAV/pipeline_results/codex/gpt-5.4/medium/contract_20260610_105559c_p000_has_close_elements`
+- Output C: `/home/yangfp/CAV/C/CAV/mid/humaneval/p000_has_close_elements.c`
+- Optional output V: `/home/yangfp/CAV/C/CAV/mid/humaneval/p000_has_close_elements.v`

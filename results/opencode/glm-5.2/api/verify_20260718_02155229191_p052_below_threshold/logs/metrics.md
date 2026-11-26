@@ -1,0 +1,31 @@
+# Verify Metrics
+
+- Stage: `verify`
+- Status: `Fail`
+- Attempts: `1`
+- Last agent exit code: `124`
+- Start time: `2026-07-18 02:15:52 +0800`
+- End time: `2026-07-18 03:54:55 +0800`
+- Wall-clock time (seconds): `5942.39`
+- Agent: `opencode`
+- Model: `glm-5.2`
+- Reasoning effort: `api`
+- Input C: `/home/yangfp/CAV/main/CAV-bench/input/humaneval/p052_below_threshold.c`
+- Input V: `/home/yangfp/CAV/main/CAV-bench/input/humaneval/p052_below_threshold.v`
+- Annotated C snapshot: `/home/yangfp/CAV/main/CAV-bench/results/opencode/glm-5.2/api/verify_20260718_02155229191_p052_below_threshold/annotated/verify_20260718_02155229191_p052_below_threshold.c`
+- Annotated C global cleanup: `deleted /home/yangfp/CAV/main/CAV-bench/annotated/verify_20260718_02155229191_p052_below_threshold.c`
+- Prompt file: `/home/yangfp/CAV/main/CAV-bench/results/opencode/glm-5.2/api/verify_20260718_02155229191_p052_below_threshold/logs/agent_prompt_20260718_021552.txt`
+- Agent stdout: `/home/yangfp/CAV/main/CAV-bench/results/opencode/glm-5.2/api/verify_20260718_02155229191_p052_below_threshold/logs/agent_stdout_20260718_021552.jsonl`
+- Agent stdout timeline: `/home/yangfp/CAV/main/CAV-bench/results/opencode/glm-5.2/api/verify_20260718_02155229191_p052_below_threshold/logs/agent_stdout_20260718_021552.jsonl.timeline.tsv`
+- Agent stderr: `/home/yangfp/CAV/main/CAV-bench/results/opencode/glm-5.2/api/verify_20260718_02155229191_p052_below_threshold/logs/agent_stderr_20260718_021552.log`
+- Agent last message: `/home/yangfp/CAV/main/CAV-bench/results/opencode/glm-5.2/api/verify_20260718_02155229191_p052_below_threshold/logs/agent_last_message_20260718_021552.txt`
+- Agent CLI input_tokens: `609705`
+- Agent CLI output_tokens: `11028`
+- Agent CLI total_tokens: `620733`
+- Agent CLI reasoning_output_tokens: `0`
+- Agent CLI uncached_input_tokens: `68585`
+- Agent CLI cached_input_tokens: `541120`
+- Agent CLI cache_creation_input_tokens: `0`
+- Agent CLI opencode_usage_events: `12`
+- Experience updates: none
+Final Result: Fail

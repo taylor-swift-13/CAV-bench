@@ -1,0 +1,25 @@
+The case is fully verified. Summary:
+
+## Result
+
+**`p031_is_prime` — verified.** The runner-staged annotation (function contract + loop `Inv`) was already sufficient; symexec passed with no annotation changes needed. The entire manual proof burden was in `proof_manual.v`, where I replaced all 5 `Admitted` holes with genuine proofs:
+
+| Witness | What it proves | Key technique |
+|---|---|---|
+| `safety_wit_4` | `i*i` no overflow | `entailer!; nia` (46340² = 2147395600 ≤ INT_MAX) |
+| `entail_wit_2` | loop back-edge invariant | RIGHT `\/` disjunct; `i=46340` boundary via `Z.rem_mul` |
+| `return_wit_1` | return 1 ⟹ `IsPrime(Z.to_nat n)` | **√-trial-division primality**: min-factor `< √n` argument |
+| `return_wit_2` | found divisor ⟹ `¬IsPrime` | `i \| n`, `2 ≤ i < n` contradicts primality |
+| `return_wit_3` | `n<2` ⟹ `¬IsPrime` | `Z.to_nat n ≤ 1` contradicts `1 < m` |
+
+The core difficulty was bridging the program's **Z arithmetic** (`n % i` = `Z.rem`, `i*i ≤ n`) to the deps spec's **nat-based `IsPrime`** (`n mod d`, `Nat.divide`), using `Z.rem_divide`, `Nat.Lcm0.mod_divide`, and the `Z2Nat`/`Nat2Z` injection lemmas — all inlined via `assert` since the deps lib is read-only.
+
+**Verification evidence:**
+- symexec: `Successfully finished symbolic execution` (and it correctly did not overwrite my `proof_manual.v`).
+- Full dependency-ordered coqc sequence (deps → goal → proof_auto → proof_manual → goal_check): **all exit 0**, run from a clean state and re-confirmed against freshly regenerated symexec output.
+- `proof_manual.v`: 0 `Admitted`, 0 `Axiom` declarations, 0 forbidden lemmas, 5 `Qed`; the `_split_goal_*` scaffolds kept as `Abort`.
+- Original C program + contract preserved; `proof_auto.v` untouched; deps untouched.
+
+Logs written to `logs/issues.md` and `logs/metrics.md`; scratch (`.tmp/`) and `.aux` cleaned.
+
+Final Result: Success

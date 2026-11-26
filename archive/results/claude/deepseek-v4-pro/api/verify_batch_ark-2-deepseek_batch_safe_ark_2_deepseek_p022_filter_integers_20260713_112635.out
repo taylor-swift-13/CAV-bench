@@ -1,0 +1,4 @@
+[ark-2-deepseek] START p022_filter_integers ts=20260713_11263518256
+[ark-2-deepseek] RUN_DONE p022_filter_integers rc=1 workspace=output/verify_20260713_11263518256_p022_filter_integers
+[ark-2-deepseek] COPIED p022_filter_integers -> /home/yangfp/CAV/2.0.4/CAV-bench/results/claude/deepseek-v4-pro/api/verify_20260713_11263518256_p022_filter_integers
+[ark-2-deepseek] DONE p022_filter_integers rc=1 workspace=output/verify_20260713_11263518256_p022_filter_integers

@@ -1,0 +1,5 @@
+`p052_below_threshold_proof_manual.v` is fully proved at [p052_below_threshold_proof_manual.v](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/proof_20260623_23533813071_p052_below_threshold/p052_below_threshold_proof_manual.v:23). I ran `symexec` exactly once, then completed the three manual obligations, and the final compile chain passed in order: `deps -> goal -> proof_auto -> proof_manual -> goal_check`.
+
+I did not modify the annotated C, its contracts, deps, or generated goal/auto/check files. I wrote the required logs at [issues.md](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/proof_20260623_23533813071_p052_below_threshold/logs/issues.md:1) and [metrics.md](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/proof_20260623_23533813071_p052_below_threshold/logs/metrics.md:1). `.aux` files were removed. The only leftover cleanup limitation is the live sandbox mount entries under `logs/.tmp`, which were busy and not removable from inside the active Codex session; I recorded that in the logs.
+
+Final Result: Success

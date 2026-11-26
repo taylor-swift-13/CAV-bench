@@ -1,0 +1,18 @@
+Final Result: Success
+
+Completed the QCP mirror verification for `p090_next_smallest`.
+
+Changed:
+- Updated the active annotated C with scratch-validated assertions/invariants.
+- Completed all manual witness proofs in `p090_next_smallest_proof_manual.v`.
+- Wrote required logs:
+  - `logs/issues.md`
+  - `logs/metrics.md`
+
+Verified:
+- Final symexec passed.
+- `coqc` passed in order for deps, goal, proof_auto, proof_manual, and goal_check.
+- `proof_manual.v` has no `Admitted`, no `Axiom`, and no helper lemmas/forbidden top-level definitions.
+- Case `.tmp` scratch and `.aux` files were removed.
+
+Only note: busy sandbox mount placeholders remain under `logs/.tmp`; they could not be deleted because the tool runtime reports them as busy.

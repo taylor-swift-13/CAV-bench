@@ -1,0 +1,33 @@
+# Verify Metrics
+
+- Stage: `verify`
+- Status: `Fail`
+- Attempts: `1`
+- Last agent exit code: `1`
+- Start time: `2026-08-03 23:31:51 +0800`
+- End time: `2026-08-04 00:20:04 +0800`
+- Wall-clock time (seconds): `2893.12`
+- Agent: `claude`
+- Model: `deepseek-v4-pro`
+- Reasoning effort: `api`
+- Input C: `/home/yangfp/CAV/2.0.3/CAV-bench/input/humaneval/p001_separate_paren_groups.c`
+- Input V: `/home/yangfp/CAV/2.0.3/CAV-bench/input/humaneval/p001_separate_paren_groups.v`
+- Annotated C snapshot: `/home/yangfp/CAV/2.0.3/CAV-bench/output/verify_20260803_23315020223_p001_separate_paren_groups/annotated/verify_20260803_23315020223_p001_separate_paren_groups.c`
+- Annotated C global cleanup: `deleted /home/yangfp/CAV/2.0.3/CAV-bench/annotated/verify_20260803_23315020223_p001_separate_paren_groups.c`
+- Prompt file: `/home/yangfp/CAV/2.0.3/CAV-bench/output/verify_20260803_23315020223_p001_separate_paren_groups/logs/agent_prompt_20260803_233151.txt`
+- Agent stdout: `/home/yangfp/CAV/2.0.3/CAV-bench/output/verify_20260803_23315020223_p001_separate_paren_groups/logs/agent_stdout_20260803_233151.jsonl`
+- Agent stdout timeline: `/home/yangfp/CAV/2.0.3/CAV-bench/output/verify_20260803_23315020223_p001_separate_paren_groups/logs/agent_stdout_20260803_233151.jsonl.timeline.tsv`
+- Agent stderr: `/home/yangfp/CAV/2.0.3/CAV-bench/output/verify_20260803_23315020223_p001_separate_paren_groups/logs/agent_stderr_20260803_233151.log`
+- Agent last message: `/home/yangfp/CAV/2.0.3/CAV-bench/output/verify_20260803_23315020223_p001_separate_paren_groups/logs/agent_last_message_20260803_233151.txt`
+- Agent CLI input_tokens: `18768856`
+- Agent CLI output_tokens: `123248`
+- Agent CLI total_tokens: `18892104`
+- Agent CLI uncached_input_tokens: `3023832`
+- Agent CLI cache_creation_input_tokens: `0`
+- Agent CLI cache_read_input_tokens: `15745024`
+- Agent CLI claude_stream_input_tokens: `0`
+- Agent CLI claude_stream_output_tokens: `0`
+- Agent CLI claude_stream_cache_read_input_tokens: `0`
+- Agent CLI claude_stream_assistant_events: `313`
+- Experience updates: none
+Final Result: Fail

@@ -1,0 +1,8 @@
+From SimpleC.EE.CAV.verify_20260629_210843v_p014_all_prefixes Require Import p014_all_prefixes_goal p014_all_prefixes_proof_auto p014_all_prefixes_proof_manual.
+
+Module VC_Correctness : VC_Correct.
+  Include char_array_strategy_proof.
+  Include ptr_array2_strategy_proof.
+  Include p014_all_prefixes_proof_auto.
+  Include p014_all_prefixes_proof_manual.
+End VC_Correctness.

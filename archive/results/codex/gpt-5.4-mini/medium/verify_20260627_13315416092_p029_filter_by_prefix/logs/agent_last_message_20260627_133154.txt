@@ -1,0 +1,7 @@
+Blocked on `filter_by_prefix_entail_wit_7`.
+
+I regenerated the case after cleaning up the C annotation, but the current VC still exposes a separate spatial branch with the live `cur` store:
+`&(cur) # Ptr |->_ ** ... |-- ...`
+That branch does not discharge with the available separation-logic lemmas and the old proof shape no longer closes it.
+
+I did not mark this as success, and I do not have a confirmed contract-program mismatch blocker yet.

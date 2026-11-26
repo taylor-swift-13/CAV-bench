@@ -34,6 +34,9 @@ Local Open Scope list_scope.
 
 
 
+
+Require Import gt_qcp210_heap_compat.
+
 Lemma String_length_string_of_list_z_74 : forall l,
   String.length (string_of_list_z_74 l) = List.length l.
 Proof.
@@ -278,7 +281,7 @@ Ltac c74_merge_row arr n idx row_ptr rows :=
     (Zlength (Znth idx rows nil)) (Znth idx rows nil))
     with (CharArray.full row_ptr
       (Zlength (Znth idx rows nil)) (Znth idx rows nil)) in Hmerge;
-  sep_apply Hmerge; try lia;
+  try (change Arch32.ptr_size_Z with ptr_size_Z in *); sep_apply Hmerge; try lia;
   rewrite replace_Znth_Znth by lia.
 
 Lemma proof_of_total_match_safety_wit_6 : total_match_safety_wit_6.
@@ -418,8 +421,8 @@ Proof.
       “ data = lst1_pre ” &&
       “ output_size = lst1_size_pre ” &&
       “ output_rows = rows1 ” &&
-      ((&((retval)  # "<anonymous struct>" ->ₛ "data")) # Ptr  |-> data) **
-      ((&((retval)  # "<anonymous struct>" ->ₛ "size")) # Int  |-> output_size) **
+      ((&((retval)  # "anonymous struct 1" ->ₛ "data")) # Ptr  |-> data) **
+      ((&((retval)  # "anonymous struct 1" ->ₛ "size")) # Int  |-> output_size) **
       CharPtrArray2.full lst1_pre lst1_size_pre rows1 **
       CharPtrArray2.full lst2_pre lst2_size_pre rows2).
   - Exists lst1_pre rows1 lst1_size_pre.
@@ -434,7 +437,7 @@ Proof.
       apply problem_74_spec_z_rows1. lia.
     + destruct PreH9 as [_ [Hsize_bounds _]]. lia.
     + destruct PreH9 as [_ [Hsize_bounds _]]. lia.
-  - apply derivable1_orp_intros1.
+  - first [solve [apply derivable1_refl] | apply derivable1_orp_intros1].
 Qed.
 
 Lemma proof_of_total_match_return_wit_2 : total_match_return_wit_2.
@@ -449,8 +452,8 @@ Proof.
       “ data = lst2_pre ” &&
       “ output_size = lst2_size_pre ” &&
       “ output_rows = rows2 ” &&
-      ((&((retval)  # "<anonymous struct>" ->ₛ "data")) # Ptr  |-> data) **
-      ((&((retval)  # "<anonymous struct>" ->ₛ "size")) # Int  |-> output_size) **
+      ((&((retval)  # "anonymous struct 1" ->ₛ "data")) # Ptr  |-> data) **
+      ((&((retval)  # "anonymous struct 1" ->ₛ "size")) # Int  |-> output_size) **
       CharPtrArray2.full lst1_pre lst1_size_pre rows1 **
       CharPtrArray2.full lst2_pre lst2_size_pre rows2).
   - Exists lst2_pre rows2 lst2_size_pre.
@@ -464,5 +467,5 @@ Proof.
       subst num1 num2.
       apply problem_74_spec_z_rows2. lia.
     + destruct PreH10 as [_ [Hsize_bounds _]]. lia.
-  - apply derivable1_orp_intros2.
+  - first [solve [apply derivable1_refl] | apply derivable1_orp_intros2].
 Qed.

@@ -1,0 +1,12 @@
+Final Result: Fail
+
+The restored original C fails canonical QCP symexec before VC generation:
+
+`bison: syntax error, unexpected PT_LESS, expecting PT_STRINGLIT ... verify_20260713_03081328583_p037_sort_even.c:1:9`
+
+The active audit requires the executable token stream to remain unchanged after stripping annotations, so the angle-bracket includes cannot be converted to QCP-compatible quoted includes. No valid manual VC was generated.
+
+I wrote the required logs:
+
+- [issues.md](/home/yangfp/CAV/2.0.4/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260713_03081328583_p037_sort_even/logs/issues.md)
+- [metrics.md](/home/yangfp/CAV/2.0.4/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260713_03081328583_p037_sort_even/logs/metrics.md)

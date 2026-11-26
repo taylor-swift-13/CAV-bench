@@ -35,6 +35,9 @@ Local Open Scope sac.
 
 
 
+
+Require Import gt_qcp210_heap_compat.
+
 Lemma select_words_rows_heap_117_nil :
   emp |-- select_words_rows_heap_117 nil nil.
 Proof.
@@ -1447,7 +1450,8 @@ Proof.
   Exists output_ptrs_2 output_rows_2.
   select_entailer.
   rewrite word_payload_117_step_offset_c_string by (unfold string_length in *; lia).
-  reflexivity.
+  try reflexivity.
+  all: try (rewrite CharArray.undef_seg_empty; entailer!).
 Qed.
 
 Lemma proof_of_select_words_entail_wit_4 : select_words_entail_wit_4.
@@ -1455,12 +1459,13 @@ Proof.
   constructor; pre_process_default.
   Exists output_ptrs_2 output_rows_2.
   unfold store_string.
-  rewrite CharArray.undef_seg_empty.
+  try rewrite CharArray.undef_seg_empty.
   select_entailer.
   rewrite word_row_117_unfold.
   replace (start + k) with i by lia.
   replace (k + 1) with (len + 1) by lia.
-  reflexivity.
+  try reflexivity.
+  all: try (rewrite CharArray.undef_seg_empty; entailer!).
 Qed.
 
 Lemma proof_of_select_words_entail_wit_5 : select_words_entail_wit_5.
@@ -1541,7 +1546,7 @@ Proof.
     + exact PreH2.
 Qed.
 
-Lemma proof_of_select_words_entail_wit_8_1 : select_words_entail_wit_8_1.
+Lemma proof_of_select_words_entail_wit_8_4 : select_words_entail_wit_8_4.
 Proof.
   constructor; pre_process_default.
   Exists output_ptrs_2 output_rows_2.
@@ -1621,7 +1626,7 @@ Proof.
   exact Hcnt_next.
 Qed.
 
-Lemma proof_of_select_words_entail_wit_8_2 : select_words_entail_wit_8_2.
+Lemma proof_of_select_words_entail_wit_8_3 : select_words_entail_wit_8_3.
 Proof.
   constructor; pre_process_default.
   Exists output_ptrs_2 output_rows_2.
@@ -1721,7 +1726,7 @@ Proof.
   exact Hcnt_next.
 Qed.
 
-Lemma proof_of_select_words_entail_wit_8_3 : select_words_entail_wit_8_3.
+Lemma proof_of_select_words_entail_wit_8_2 : select_words_entail_wit_8_2.
 Proof.
   constructor; pre_process_default.
   Exists output_ptrs_2 output_rows_2.
@@ -1803,7 +1808,7 @@ Proof.
   exact Hcnt_next.
 Qed.
 
-Lemma proof_of_select_words_entail_wit_8_4 : select_words_entail_wit_8_4.
+Lemma proof_of_select_words_entail_wit_8_1 : select_words_entail_wit_8_1.
 Proof.
   constructor; pre_process_default.
   Exists output_ptrs_2 output_rows_2.
@@ -1921,10 +1926,11 @@ Proof.
   Exists output_ptrs_2 output_rows_2.
   select_entailer.
   rewrite word_payload_117_step_offset_c_string by (unfold string_length, naive_C_Rules.string_length in *; lia).
-  reflexivity.
+  try reflexivity.
+  all: try (rewrite CharArray.undef_seg_empty; entailer!).
 Qed.
 
-Lemma proof_of_select_words_entail_wit_12_1 : select_words_entail_wit_12_1.
+Lemma proof_of_select_words_entail_wit_12_3 : select_words_entail_wit_12_3.
 Proof.
   constructor; pre_process_default.
   assert (Hi_n : i = n) by lia.
@@ -1980,7 +1986,7 @@ Proof.
   rewrite <- Hfinal; lia.
 Qed.
 
-Lemma proof_of_select_words_entail_wit_12_3 : select_words_entail_wit_12_3.
+Lemma proof_of_select_words_entail_wit_12_1 : select_words_entail_wit_12_1.
 Proof.
   constructor; pre_process_default.
   assert (Hrow : word_payload_117 str_l start (start + k) = word_payload_117 str_l start n).

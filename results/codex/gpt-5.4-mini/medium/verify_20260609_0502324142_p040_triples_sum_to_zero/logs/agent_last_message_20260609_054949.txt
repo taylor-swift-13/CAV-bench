@@ -1,0 +1,7 @@
+Blocked on QCP annotation parsing, not on Coq proof.
+
+- `run_audit.sh` still fails at `symexec` with `cannot find the program variable j in assertion` at [`QCP_examples/CAV/verify_20260609_0502324142_p040_triples_sum_to_zero/verify_20260609_0502324142_p040_triples_sum_to_zero.c:50`](./QCP_examples/CAV/verify_20260609_0502324142_p040_triples_sum_to_zero/verify_20260609_0502324142_p040_triples_sum_to_zero.c).
+- I tried loop invariants before the loop, inside the loop body, and temporary `Given j` / `Given k` hints. The `Given` form is rejected by QCP in this position, and the nested `for (j = ...)` still does not parse cleanly with the current executable C unchanged.
+- I wrote the blocker record to [`logs/issues.md`](./SeparationLogic/examples/CAV/verify_20260609_0502324142_p040_triples_sum_to_zero/logs/issues.md) and [`logs/metrics.md`](./SeparationLogic/examples/CAV/verify_20260609_0502324142_p040_triples_sum_to_zero/logs/metrics.md).
+
+I did not produce `goal/proof` files, so there is no valid final audit success yet.

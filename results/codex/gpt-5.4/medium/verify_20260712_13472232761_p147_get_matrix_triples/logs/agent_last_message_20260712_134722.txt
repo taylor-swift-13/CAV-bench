@@ -1,0 +1,8 @@
+`QCP_examples/CAV/verify_20260712_13472232761_p147_get_matrix_triples/verify_20260712_13472232761_p147_get_matrix_triples.c` now has loop invariants, and `symexec` reaches the end successfully. Sequential `coqc` also passes for `deps`, `goal`, and `proof_auto`.
+
+The case is not finished. `goal_check.v` still fails because `proof_manual.v` needs the missing manual fields, and the current sticking point is the recursive `triples_k_147` step proofs plus the final `return_wit_1` proof to discharge `problem_147_spec_z`. I started filling [p147_get_matrix_triples_proof_manual.v](/home/yangfp/CAV/DLC/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260712_13472232761_p147_get_matrix_triples/p147_get_matrix_triples_proof_manual.v), but it does not compile yet.
+
+Current failing compile point:
+`SeparationLogic/examples/CAV/verify_20260712_13472232761_p147_get_matrix_triples/p147_get_matrix_triples_proof_manual.v:117`
+
+So the mirror is improved but not yet ready for runner acceptance.

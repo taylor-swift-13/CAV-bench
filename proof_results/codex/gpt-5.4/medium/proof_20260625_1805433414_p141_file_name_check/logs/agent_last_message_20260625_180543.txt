@@ -1,0 +1,10 @@
+未完成。
+
+我按要求先读了 repo/QCP skills 和文档，只跑了 1 次 `symexec`。这一步成功，正式 annotated C 没改，生成了新的 `p141_file_name_check_goal.v`、`p141_file_name_check_proof_auto.v`、`p141_file_name_check_proof_manual.v`、`p141_file_name_check_goal_check.v`。
+
+后续卡在 proof 阶段，原因有两层：
+
+1. 官方 `coqc` 路径先暴露了 `deps/string_bridge` 的 loadpath 冲突。
+2. 我用 `.tmp` overlay 规避该编译路径问题后，开始回填正式 [p141_file_name_check_proof_manual.v](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/proof_20260625_1805433414_p141_file_name_check/p141_file_name_check_proof_manual.v)，但第一批 witness 证明还没收敛，当前最早未解决点是 `proof_of_p141_file_name_check_entail_wit_1_1` 的剩余 separation-logic/spatial discharge。
+
+我已把现状写到 [issues.md](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/proof_20260625_1805433414_p141_file_name_check/logs/issues.md) 和 [metrics.md](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/proof_20260625_1805433414_p141_file_name_check/logs/metrics.md)。目前没有证据表明这是 `contract_program_mismatch_blocker`，所以我没有写 `Final Result: Fail`。

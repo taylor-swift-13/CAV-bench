@@ -1,0 +1,7 @@
+$ coqc /home/yangfp/CAV/DLC/CAV-bench/mid/humaneval/p129_minPath.v
+rc=0
+
+# stdout
+
+# stderr
+

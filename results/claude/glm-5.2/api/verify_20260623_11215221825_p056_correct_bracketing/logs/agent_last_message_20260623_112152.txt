@@ -1,0 +1,8 @@
+All required artifacts are present:
+- Annotated C with proper loop invariant
+- Generated `_goal.v`, `_proof_auto.v`, `_proof_manual.v`, `_goal_check.v` all compile
+- Manual proof file discharges all 7 manual obligations (entail_wit_1, entail_wit_2_1/2/3, return_wit_1/2/3)
+- `run_audit.sh` reports `[audit] SUCCESS`
+- `logs/issues.md` and `logs/metrics.md` written
+
+Final Result: Success

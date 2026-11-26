@@ -1,0 +1,123 @@
+2026-06-09T00:02:41.703822Z ERROR codex_core::tools::router: error=exec_command failed for `/bin/bash -lc "sed -n '1,220p' SeparationLogic/examples/CAV/verify_20260609_08014330063_p052_below_threshold/run_audit.sh"`: CreateProcess { message: "Rejected(\"Failed to create unified exec process: No such file or directory (os error 2)\")" }
+2026-06-09T00:02:41.754446Z ERROR codex_core::tools::router: error=exec_command failed for `/bin/bash -lc 'find SeparationLogic/examples/CAV/verify_20260609_08014330063_p052_below_threshold -maxdepth 1 -type f | sort'`: CreateProcess { message: "Rejected(\"Failed to create unified exec process: No such file or directory (os error 2)\")" }
+2026-06-09T00:06:55.628581Z ERROR codex_core::tools::router: error=apply_patch verification failed: Failed to find expected lines in /home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260609_08014330063_p052_below_threshold/p052_below_threshold_proof_manual.v:
+Lemma proof_of_p052_below_threshold_safety_wit_1 : p052_below_threshold_safety_wit_1.
+Proof. Admitted. 
+
+Lemma proof_of_p052_below_threshold_safety_wit_2 : p052_below_threshold_safety_wit_2.
+Proof. Admitted. 
+
+Lemma proof_of_p052_below_threshold_safety_wit_3 : p052_below_threshold_safety_wit_3.
+Proof. Admitted. 
+
+Lemma proof_of_p052_below_threshold_safety_wit_4 : p052_below_threshold_safety_wit_4.
+Proof. Admitted. 
+
+Lemma proof_of_p052_below_threshold_entail_wit_1 : p052_below_threshold_entail_wit_1.
+Proof. Admitted. 
+
+Lemma proof_of_p052_below_threshold_partial_solve_wit_1 : p052_below_threshold_partial_solve_wit_1.
+Proof. Admitted. 
+2026-06-09T00:17:58.827798Z ERROR codex_core::tools::router: error=apply_patch verification failed: Failed to find expected lines in /home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260609_08014330063_p052_below_threshold/p052_below_threshold_proof_manual.v:
+    + split_pures.
+      * dump_pre_spatial. lia.
+      * dump_pre_spatial. lia.
+      * dump_pre_spatial. lia.
+      * dump_pre_spatial. lia.
+      * dump_pre_spatial. lia.
+      * dump_pre_spatial. exact H5.
+Qed.
+
+Lemma proof_of_p052_below_threshold_partial_solve_wit_1 : p052_below_threshold_partial_solve_wit_1.
+Proof.
+  pre_process.
+  sep_apply_l_atomic (IntArray.full_split_to_missing_i l_pre i l_size_pre input_l 0).
+  - dump_pre_spatial. lia.
+  - split_pure_spatial.
+    + cancel.
+    + split_pures.
+      * dump_pre_spatial. lia.
+      * dump_pre_spatial. lia.
+      * dump_pre_spatial. lia.
+      * dump_pre_spatial. lia.
+      * dump_pre_spatial. lia.
+      * dump_pre_spatial. exact H5.
+Qed.
+2026-06-09T00:20:03.863048Z ERROR codex_core::tools::router: error=apply_patch verification failed: Failed to find expected lines in /tmp/p052_probe.v:
+Lemma probe : p052_below_threshold_partial_solve_wit_1.
+Proof.
+  pre_process.
+  sep_apply_l_atomic (IntArray.full_split_to_missing_i l_pre i l_size_pre input_l 0).
+  - dump_pre_spatial. lia.
+  - split_pure_spatial.
+    - cancel.
+    - split_pures.
+    Show.
+Abort.
+2026-06-09T00:27:16.652372Z ERROR codex_core::tools::router: error=apply_patch verification failed: Failed to find expected lines in /tmp/p052_probe.v:
+  prop_apply IntArray.full_Zlength.
+  Intros_p Hlen.
+  right.
+  normalize.
+  repeat (split_pure_spatial || split_pures).
+  Show.
+Abort.
+2026-06-09T00:28:58.443152Z ERROR codex_core::tools::router: error=apply_patch verification failed: Failed to find expected lines in /tmp/p052_probe.v:
+  prop_apply IntArray.full_Zlength.
+  Intros_p Hlen.
+  split_pure_spatial.
+  - cancel.
+  - right.
+  Show.
+Abort.
+2026-06-09T00:29:54.097626Z ERROR codex_core::tools::router: error=apply_patch verification failed: Failed to find expected lines in /tmp/p052_probe.v:
+Lemma probe : p052_below_threshold_return_wit_1.
+Proof.
+  pre_process.
+  prop_apply IntArray.full_Zlength.
+  Intros_p Hlen.
+  right.
+  repeat split.
+  - lia.
+  - intros _ i0 Hi0.
+    rewrite Hlen in Hi0.
+    apply H5.
+    lia.
+  - cancel.
+Abort.
+2026-06-09T00:30:43.282930Z ERROR codex_core::tools::router: error=apply_patch verification failed: Failed to find expected lines in /home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260609_08014330063_p052_below_threshold/p052_below_threshold_proof_manual.v:
+Lemma proof_of_p052_below_threshold_return_wit_1 : p052_below_threshold_return_wit_1.
+Proof.
+  pre_process.
+  prop_apply IntArray.full_Zlength.
+  Intros_p Hlen.
+  right.
+  repeat split.
+  - lia.
+  - intros _ i0 Hi0.
+    rewrite Hlen in Hi0.
+    apply H5.
+    lia.
+  - cancel.
+Qed.
+
+Lemma proof_of_p052_below_threshold_return_wit_2 : p052_below_threshold_return_wit_2.
+Proof.
+  pre_process.
+  prop_apply IntArray.full_Zlength.
+  Intros_p Hlen.
+  left.
+  repeat split.
+  - intro Hall.
+      pose proof (Hall i) as Hi.
+      assert (0 <= i < Zlength input_l) by (rewrite Hlen; lia).
+      apply Hi in H.
+      lia.
+  - intros _.
+      intro Hfalse.
+      contradiction.
+  - cancel.
+Qed.
+2026-06-09T00:35:56.227877Z ERROR codex_core::tools::router: error=exec_command failed for `/bin/bash -lc 'rm -f /tmp/p052_probe.v SeparationLogic/examples/CAV/verify_20260609_08014330063_p052_below_threshold/.p052_below_threshold_goal.aux SeparationLogic/examples/CAV/verify_20260609_08014330063_p052_below_threshold/.p052_below_threshold_goal_check.aux SeparationLogic/examples/CAV/verify_20260609_08014330063_p052_below_threshold/.p052_below_threshold_proof_auto.aux SeparationLogic/examples/CAV/verify_20260609_08014330063_p052_below_threshold/.p052_below_threshold_proof_manual.aux SeparationLogic/examples/CAV/verify_20260609_08014330063_p052_below_threshold/p052_below_threshold_goal.glob SeparationLogic/examples/CAV/verify_20260609_08014330063_p052_below_threshold/p052_below_threshold_goal_check.glob SeparationLogic/examples/CAV/verify_20260609_08014330063_p052_below_threshold/p052_below_threshold_proof_auto.glob SeparationLogic/examples/CAV/verify_20260609_08014330063_p052_below_threshold/p052_below_threshold_proof_manual.glob SeparationLogic/examples/CAV/verify_20260609_08014330063_p052_below_threshold/deps/.p052_below_threshold.aux SeparationLogic/examples/CAV/verify_20260609_08014330063_p052_below_threshold/deps/p052_below_threshold.glob'`: CreateProcess { message: "Rejected(\"`/bin/bash -lc 'rm -f /tmp/p052_probe.v SeparationLogic/examples/CAV/verify_20260609_08014330063_p052_below_threshold/.p052_below_threshold_goal.aux SeparationLogic/examples/CAV/verify_20260609_08014330063_p052_below_threshold/.p052_below_threshold_goal_check.aux SeparationLogic/examples/CAV/verify_20260609_08014330063_p052_below_threshold/.p052_below_threshold_proof_auto.aux SeparationLogic/examples/CAV/verify_20260609_08014330063_p052_below_threshold/.p052_below_threshold_proof_manual.aux SeparationLogic/examples/CAV/verify_20260609_08014330063_p052_below_threshold/p052_below_threshold_goal.glob SeparationLogic/examples/CAV/verify_20260609_08014330063_p052_below_threshold/p052_below_threshold_goal_check.glob SeparationLogic/examples/CAV/verify_20260609_08014330063_p052_below_threshold/p052_below_threshold_proof_auto.glob SeparationLogic/examples/CAV/verify_20260609_08014330063_p052_below_threshold/p052_below_threshold_proof_manual.glob SeparationLogic/examples/CAV/verify_20260609_08014330063_p052_below_threshold/deps/.p052_below_threshold.aux SeparationLogic/examples/CAV/verify_20260609_08014330063_p052_below_threshold/deps/p052_below_threshold.glob'` rejected: blocked by policy\")" }
+2026-06-09T00:36:06.639434Z ERROR codex_core::tools::router: error=exec_command failed for `/bin/bash -lc 'rm -f .p052_below_threshold_goal.aux .p052_below_threshold_goal_check.aux .p052_below_threshold_proof_auto.aux .p052_below_threshold_proof_manual.aux p052_below_threshold_goal.glob p052_below_threshold_goal_check.glob p052_below_threshold_proof_auto.glob p052_below_threshold_proof_manual.glob deps/.p052_below_threshold.aux deps/p052_below_threshold.glob'`: CreateProcess { message: "Rejected(\"`/bin/bash -lc 'rm -f .p052_below_threshold_goal.aux .p052_below_threshold_goal_check.aux .p052_below_threshold_proof_auto.aux .p052_below_threshold_proof_manual.aux p052_below_threshold_goal.glob p052_below_threshold_goal_check.glob p052_below_threshold_proof_auto.glob p052_below_threshold_proof_manual.glob deps/.p052_below_threshold.aux deps/p052_below_threshold.glob'` rejected: blocked by policy\")" }
+2026-06-09T00:36:06.650406Z ERROR codex_core::tools::router: error=exec_command failed for `/bin/bash -lc 'rm -f /tmp/p052_probe.v'`: CreateProcess { message: "Rejected(\"`/bin/bash -lc 'rm -f /tmp/p052_probe.v'` rejected: blocked by policy\")" }

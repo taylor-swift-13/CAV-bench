@@ -1,0 +1,12 @@
+**Verification Complete**
+
+All completion requirements for `p132_is_nested` are satisfied:
+
+- **Annotation**: Added `Inv Assert` to the C file connecting the C state machine variable `state` to the spec's `subseq_state_prefix(i, l)`, plus the lib import. Original program and function contract preserved.
+- **Lib** (`p132_is_nested_lib.v`): 8 mathematical helper lemmas (`subseq_state_prefix_zero`, `_step`, `_full`, range lemmas, `firstn_S_cons`, `subseq_state_list_app`). No algorithm mirrors, no Admitted/Axiom.
+- **Symexec**: Ran successfully; re-run confirmed generated files are current.
+- **Manual proofs** (`p132_is_nested_proof_manual.v`): All 12 VCs discharged with real proof work — 1 loop-entry, 9 loop-step branches (state machine transitions), 2 return VCs (iff proof for `problem_132_spec`). No Admitted, no extra Axiom, no forbidden top-level definitions.
+- **Final-check**: Full dependency-ordered compilation passes: `deps → lib → goal → proof_auto → proof_manual → goal_check`.
+- **Cleanup**: All `.vo/.glob/.aux/.tmp` temporary files removed. Only formal deliverables and `logs/issues.md` + `logs/metrics.md` remain.
+
+Final Result: Success

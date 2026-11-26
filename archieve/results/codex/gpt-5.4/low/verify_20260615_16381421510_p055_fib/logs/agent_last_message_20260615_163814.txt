@@ -1,0 +1,14 @@
+未完成。
+
+我已完成两部分实质修改：
+
+`[verify_20260615_16381421510_p055_fib.c](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260615_16381421510_p055_fib/verify_20260615_16381421510_p055_fib.c)` 现在补上了循环 `Inv Assert`，并已重新跑通 `symexec`。当前 invariant 采用和同题型 working case 对齐的版本：保留 `problem_55_pre(n)`、`fib_step_int_range(n)`、`a/b` 的 Fibonacci 语义，以及 `has_permission(&c)`。
+
+`[p055_fib_proof_manual.v](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260615_16381421510_p055_fib/p055_fib_proof_manual.v)` 我开始回填 manual witness proof，并确认当前 case 的 `goal.v` 已和一份历史 working `p055_fib` case 的关键 witness 片段对齐。
+
+阻塞点在 proof 收尾，不是 contract mismatch。主要问题有两个：
+
+1. 当前环境里 `coqc` 原地编译会和另一个旧 workspace 的 bare `Require Import p055_fib` 冲突，所以正式 audit 需要在当前 case `.tmp` 里做隔离编译。
+2. 我在把历史 working proof 迁到当前 case 时，`proof_of_p055_fib_safety_wit_4` / `proof_of_p055_fib_entail_wit_2` 的 tactic 行为还没有完全稳定，导致 `proof_manual.v` 目前仍未通过完整 `goal_check` 编译。
+
+我没有写 `issues.md` / `metrics.md`，因为按你的规则这不是可退出点；但这次也还没达到可写 `Final Result: Success` 的状态。

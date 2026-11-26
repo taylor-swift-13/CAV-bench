@@ -1,0 +1,54 @@
+{
+  "ok": true,
+  "workspace": "/home/yangfp/CAV/C/CAV/output/verify_20260622_1938516320_p038_decode_cyclic",
+  "case": "p038_decode_cyclic",
+  "inputs": {
+    "input_c": "/home/yangfp/CAV/C/CAV/input/humaneval/p038_decode_cyclic.c",
+    "input_v": "/home/yangfp/CAV/C/CAV/input/humaneval/p038_decode_cyclic.v",
+    "annotated_c": "/home/yangfp/CAV/C/CAV/annotated/verify_20260622_1938516320_p038_decode_cyclic.c"
+  },
+  "summary": {
+    "findings": 3,
+    "errors": 0,
+    "warnings": 3,
+    "groups": {
+      "import_review": 3
+    },
+    "categories": {
+      "forbidden_import": 3
+    },
+    "ok": true
+  },
+  "findings": [
+    {
+      "case": "p038_decode_cyclic",
+      "group": "import_review",
+      "category": "forbidden_import",
+      "severity": "warning",
+      "file": "/home/yangfp/CAV/C/CAV/output/verify_20260622_1938516320_p038_decode_cyclic/coq/generated/p038_decode_cyclic_proof_manual.v",
+      "line": 21,
+      "snippet": "Require Import p038_decode_cyclic.",
+      "message": "Import `p038_decode_cyclic` is outside the known QCP/Coq library set; confirm it is not used to smuggle in an assumption."
+    },
+    {
+      "case": "p038_decode_cyclic",
+      "group": "import_review",
+      "category": "forbidden_import",
+      "severity": "warning",
+      "file": "/home/yangfp/CAV/C/CAV/output/verify_20260622_1938516320_p038_decode_cyclic/coq/generated/p038_decode_cyclic_proof_manual.v",
+      "line": 22,
+      "snippet": "Require Import p038_decode_cyclic_lib.",
+      "message": "Import `p038_decode_cyclic_lib` is outside the known QCP/Coq library set; confirm it is not used to smuggle in an assumption."
+    },
+    {
+      "case": "p038_decode_cyclic",
+      "group": "import_review",
+      "category": "forbidden_import",
+      "severity": "warning",
+      "file": "/home/yangfp/CAV/C/CAV/output/verify_20260622_1938516320_p038_decode_cyclic/coq/generated/p038_decode_cyclic_proof_manual.v",
+      "line": 23,
+      "snippet": "Require Import string_bridge.",
+      "message": "Import `string_bridge` is outside the known QCP/Coq library set; confirm it is not used to smuggle in an assumption."
+    }
+  ]
+}

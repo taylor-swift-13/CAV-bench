@@ -1,0 +1,10 @@
+The case is not complete yet.
+
+I did stabilize the annotations in [verify_20260614_05245815251_p096_count_up_to.c](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260614_05245815251_p096_count_up_to/verify_20260614_05245815251_p096_count_up_to.c), and `symexec` now runs to the end successfully against the active QCP mirror. I also regenerated the active case artifacts in [SeparationLogic/examples/CAV/verify_20260614_05245815251_p096_count_up_to](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260614_05245815251_p096_count_up_to), keeping prior versions under the case-local `.tmp/` as required before each annotation-driven rerun.
+
+What remains is manual VC proof work in [p096_count_up_to_proof_manual.v](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260614_05245815251_p096_count_up_to/p096_count_up_to_proof_manual.v). I started probing the generated obligations, but the remaining witnesses still need real Rocq proofs; I reverted the partial attempts so the file is back to the regenerated admitted skeleton rather than a broken intermediate proof script. Because of that, I did not run the final dependency-ordered `coqc` chain to completion, did not run `run_audit.sh` to a passing result, and did not write `logs/issues.md` or `logs/metrics.md`.
+
+The key current status is:
+- Latest annotation/symexec state is in place.
+- No contract/program mismatch blocker was identified.
+- Completion is blocked only on finishing the manual proofs and then rerunning final-check plus audit.

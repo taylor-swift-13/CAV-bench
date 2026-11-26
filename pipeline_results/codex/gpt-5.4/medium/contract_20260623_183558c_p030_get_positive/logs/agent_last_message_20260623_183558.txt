@@ -1,0 +1,5 @@
+Created [p030_get_positive.c](/home/yangfp/CAV/C/CAV/mid/humaneval/p030_get_positive.c) with a function-level contract only. The postcondition states the result array is exactly the in-order positive subsequence of the input via an index witness list, and I did not add a companion `.v` because the spec is fully expanded in C.
+
+I also updated [issues.md](/home/yangfp/CAV/C/CAV/pipeline_results/codex/gpt-5.4/medium/contract_20260623_183558c_p030_get_positive/logs/issues.md) and [metrics.md](/home/yangfp/CAV/C/CAV/pipeline_results/codex/gpt-5.4/medium/contract_20260623_183558c_p030_get_positive/logs/metrics.md). The main normalization is that I switched the raw reference’s `float` storage to `int` storage and rewrote the body to a two-pass exact-allocation form, because the allowed QCP materials only expose integer array predicates and the task examples are integer-valued.
+
+Validation: `gcc -std=c11 -fsyntax-only ../mid/humaneval/p030_get_positive.c` passed. I could not run `check_spec_wellformed` because that command is not available in this environment, so the QCP-specific annotation syntax is still unverified here.

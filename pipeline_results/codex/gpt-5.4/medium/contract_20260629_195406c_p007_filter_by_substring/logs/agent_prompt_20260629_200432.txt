@@ -1,0 +1,152 @@
+Use the repo-level CAV contract skill plus QCP official workflow rules.
+First read exactly this repo-level skill file, and no other repo-level skill files:
+- `../skills/contract/SKILL.md`
+Do not read `../skills/COMMON.md`, `../skills/eval/`, `../skills/verify/`, `../scripts/`, git history, or unrelated workspaces.
+Do not read your harness transcript or prompt artifacts: `logs/agent_stdout_*.jsonl`, `logs/agent_prompt_*`, `logs/agent_stderr_*`, or `logs/agent_last_message_*`.
+Do not run broad repository searches such as `rg .`, `rg ..`, `find .`, `find ..`, or `ls ..`; every search must name a specific allowed QCP doc/example directory or the current task file.
+
+Before editing, read these QCP docs:
+- `.agents/skills/annotation-checking/docs/spec-quality-checklist.md` — spec-quality criteria; external Rocq predicates must have definitions and function contracts must state the mathematical effect.
+- `.agents/skills/annotation-filling/docs/annotation-rules.md` — syntax and placement rules for C annotations.
+- `.agents/skills/annotation-filling/docs/predicate-first-annotation.md` — how to define mathematical predicates instead of mirroring the C algorithm.
+- `.agents/skills/annotation-filling/docs/array-predicate-selection.md` — how to choose array/list predicates and spatial resources.
+- `.agents/skills/annotation-filling/docs/reference-cases.md` — known reference patterns to consult by task shape.
+- `.agents/skills/annotation-filling/docs/common-annotation-errors.md` — common annotation mistakes and fixes.
+- `.agents/skills/annotation-filling/docs/builtin-array-string-support.md` — built-in array/string predicate support and required side conditions.
+
+Use paths exactly as relative paths from the current QCP root. Do not use absolute paths in commands, logs, or generated documentation.
+
+Inputs:
+- Raw markdown: `../raw/humaneval/p007_filter_by_substring.md`
+- Target function: `p007_filter_by_substring`
+- Workspace: `../output/contract_20260629_195406c_p007_filter_by_substring`
+- Output C: `../mid/humaneval/p007_filter_by_substring.c`
+- Optional output V: `../mid/humaneval/p007_filter_by_substring.v`
+
+Attempt: 2 (retry — the previous contract attempt failed its syntax check).
+
+Restart feedback (must be addressed before finishing this contract run):
+# Continue Log
+
+## retry-after-attempt-1 @ 2026-06-29 20:04:32 +0800
+
+Contract attempt 1 failed.
+
+- Agent exit code: `30`
+- Syntax check wellformed gate: `ill_formed`
+- Symexec exit: `1`
+- Detail: `symexec did not start: [1;31mfatal error: [0mCannot take the address of an rvalue in /tmp/wf_qnbc5kjs/p007_filter_by_substring.c:94:1 Start to symbolic execution on program : /tmp/wf_qnbc5kjs/p007_filter_by_substring.c Start to parse strategies file int_array File Path: /home/yangfp/CAV/DLC/CAV/QualifiedCProgramming/QCP`
+
+Generated C from the failed attempt:
+
+```c
+/*
+Filter an input vector of strings only for ones that contain given substring.
+Examples:
+p007_filter_by_substring({}, 0, "a") -> {}.
+p007_filter_by_substring({"abc", "bacd", "cde", "vector"}, 4, "a")
+  -> {"abc", "bacd", "vector"}.
+*/
+
+#include "verification_stdlib.h"
+#include "verification_list.h"
+#include "int_array_def.h"
+#include "char_array_def.h"
+#include "ptr_array2_def.h"
+
+/*@ Import Coq Require Import SimpleC.StdLib.string_lib */
+/*@ Import Coq Require Import p007_filter_by_substring */
+
+/*@ Extern Coq (store_string : Z -> list Z -> Assertion)
+               (valid_string : list Z -> Prop)
+               (c_string : list Z -> list Z)
+               (string_length : list Z -> Z)
+               (strstr_result : list Z -> list Z -> Z -> Z -> Prop)
+               (rows_well_formed_7 : list (list Z) -> Z -> Prop)
+               (filtered_rows_spec_z_7 : list (list Z) -> list Z -> list (list Z) -> Prop)
+*/
+
+typedef struct {
+    char **data;
+    int size;
+} StrArray;
+
+int strlen(char *s)
+/*@ With str0
+    Require valid_string(str0) &&
+            string_length(str0) < INT_MAX &&
+            store_string(s, str0)
+    Ensure __return == string_length(str0) &&
+           store_string(s, str0)
+*/
+;
+
+char **malloc_char_ptr_array(int size)
+/*@ Require 0 <= size && size < INT_MAX && emp
+    Ensure __return != 0 && PtrArray::undef_full(__return, size)
+*/
+;
+
+char *malloc_char_array(int n)
+/*@ Require n > 0 && n < INT_MAX && emp
+    Ensure __return != 0 && CharArray::undef_full(__return, n)
+*/
+;
+
+char *strcpy(char *dest, char *src)
+/*@ With src_str
+    Require valid_string(src_str) &&
+            string_length(src_str) < INT_MAX &&
+            CharArray::undef_full(dest, string_length(src_str) + 1) *
+            store_string(src, src_str)
+    Ensure __return == dest &&
+           store_string(dest, src_str) *
+           store_string(src, src_str)
+*/
+;
+
+char *strstr(char *s1, char *s2)
+/*@ With str1 str2
+    Require valid_string(str1) && valid_string(str2) &&
+            string_length(str1) < INT_MAX &&
+            string_length(str2) < INT_MAX &&
+            store_string(s1, str1) * store_string(s2, str2)
+    Ensure strstr_result(str1, str2, __return, s1) &&
+           store_string(s1, str1) * store_string(s2, str2)
+*/
+;
+
+StrArray p007_filter_by_substring(char **strings, int strings_size, const char *substring)
+/*@ With rows sub0 out_rows
+    Require 0 <= strings_size && strings_size < INT_MAX &&
+            rows_well_formed_7(rows, strings_size) &&
+            valid_string(sub0) &&
+            string_length(sub0) < INT_MAX &&
+            CharPtrArray2::full(strings, strings_size, rows) *
+            store_string(substring, sub0)
+    Ensure __return.data != 0 &&
+           0 <= __return.size && __return.size <= strings_size &&
+           Zlength(out_rows) == __return.size &&
+           filtered_rows_spec_z_7(rows, sub0, out_rows) &&
+           CharPtrArray2::full(strings, strings_size, rows) *
+           CharPtrArray2::full(__return.data, __return.size, out_rows) *
+           PtrArray::undef_seg(__return.data, __return.size, strings_size) *
+           store_string(substring, sub0)
+*/
+{
+    StrArray out;
+    out.size = 0;
+    out.data = malloc_char_ptr_array(strings_size);
+    for (int i = 0; i < strings_size; i++) {
+        if (strstr(strings[i], (char *)substring) != 0) {
+            int len = strlen(strings[i]);
+            char *copy = malloc_char_array(len + 1);
+            strcpy(copy, strings[i]);
+            out.data[out.size++] = copy;
+        }
+    }
+    return out;
+}
+```
+
+Required next action: regenerate or edit the contract so mid C has no verify-stage Inv/Assert/which-implies annotations, root headers use bare includes, optional mid V contains definitions only, and the QCP wellformed gate passes before eval or verify starts.

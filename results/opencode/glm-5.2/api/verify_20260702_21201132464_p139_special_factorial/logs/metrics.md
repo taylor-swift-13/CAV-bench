@@ -1,0 +1,31 @@
+# Verify Metrics
+
+- Stage: `verify`
+- Status: `Fail`
+- Attempts: `1`
+- Last agent exit code: `1`
+- Start time: `2026-07-02 21:20:12 +0800`
+- End time: `2026-07-02 21:36:51 +0800`
+- Wall-clock time (seconds): `999.64`
+- Agent: `opencode`
+- Model: `glm-5.2`
+- Reasoning effort: `api`
+- Input C: `/home/yangfp/CAV/C/CAV-bench/input/humaneval/p139_special_factorial.c`
+- Input V: `/home/yangfp/CAV/C/CAV-bench/input/humaneval/p139_special_factorial.v`
+- Annotated C snapshot: `/home/yangfp/CAV/C/CAV-bench/results/opencode/glm-5.2/api/verify_20260702_21201132464_p139_special_factorial/annotated/verify_20260702_21201132464_p139_special_factorial.c`
+- Annotated C global cleanup: `deleted /home/yangfp/CAV/C/CAV-bench/annotated/verify_20260702_21201132464_p139_special_factorial.c`
+- Prompt file: `/home/yangfp/CAV/C/CAV-bench/results/opencode/glm-5.2/api/verify_20260702_21201132464_p139_special_factorial/logs/agent_prompt_20260702_212012.txt`
+- Agent stdout: `/home/yangfp/CAV/C/CAV-bench/results/opencode/glm-5.2/api/verify_20260702_21201132464_p139_special_factorial/logs/agent_stdout_20260702_212012.jsonl`
+- Agent stdout timeline: `/home/yangfp/CAV/C/CAV-bench/results/opencode/glm-5.2/api/verify_20260702_21201132464_p139_special_factorial/logs/agent_stdout_20260702_212012.jsonl.timeline.tsv`
+- Agent stderr: `/home/yangfp/CAV/C/CAV-bench/results/opencode/glm-5.2/api/verify_20260702_21201132464_p139_special_factorial/logs/agent_stderr_20260702_212012.log`
+- Agent last message: `/home/yangfp/CAV/C/CAV-bench/results/opencode/glm-5.2/api/verify_20260702_21201132464_p139_special_factorial/logs/agent_last_message_20260702_212012.txt`
+- Agent CLI input_tokens: `1257708`
+- Agent CLI output_tokens: `63583`
+- Agent CLI total_tokens: `1382964`
+- Agent CLI reasoning_output_tokens: `61673`
+- Agent CLI uncached_input_tokens: `100076`
+- Agent CLI cached_input_tokens: `1157632`
+- Agent CLI cache_creation_input_tokens: `0`
+- Agent CLI opencode_usage_events: `17`
+- Experience updates: none
+Final Result: Fail

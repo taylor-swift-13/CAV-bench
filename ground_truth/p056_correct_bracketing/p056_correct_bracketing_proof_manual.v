@@ -27,6 +27,9 @@ Local Open Scope list_scope.
 
 (* Proof helpers moved from p056_correct_bracketing.v so public contract files expose definitions only. *)
 
+Require Import gt_qcp210_compat.
+Ltac pre_process ::= gt_pre_process.
+
 Lemma Znth_In_range_56 : forall (l : list Z) k d,
   0 <= k < Zlength l ->
   In (Znth k l d) l.
@@ -175,9 +178,9 @@ Proof.
   apply angle_nonnegative_prefix_0.
 Qed.
 
-Lemma proof_of_p056_correct_bracketing_entail_wit_2_1 : p056_correct_bracketing_entail_wit_2_1.
+Lemma proof_of_p056_correct_bracketing_entail_wit_2_3 : p056_correct_bracketing_entail_wit_2_3.
 Proof.
-  unfold p056_correct_bracketing_entail_wit_2_1.
+  unfold p056_correct_bracketing_entail_wit_2_3.
   intros.
   c56_pre.
   match goal with
@@ -198,9 +201,9 @@ Proof.
   eapply angle_nonnegative_prefix_step; eauto; lia.
 Qed.
 
-Lemma proof_of_p056_correct_bracketing_entail_wit_2_3 : p056_correct_bracketing_entail_wit_2_3.
+Lemma proof_of_p056_correct_bracketing_entail_wit_2_1 : p056_correct_bracketing_entail_wit_2_1.
 Proof.
-  unfold p056_correct_bracketing_entail_wit_2_3.
+  unfold p056_correct_bracketing_entail_wit_2_1.
   intros.
   c56_pre.
   assert (Hstep : angle_level_upto (i + 1) l = level + 1).
@@ -259,4 +262,10 @@ Proof.
   eapply problem_56_spec_false_negative with (i := i); eauto; try lia.
   rewrite angle_level_upto_step_close by lia.
   lia.
+Qed.
+
+Lemma proof_of_p056_correct_bracketing_partial_solve_wit_1_pure : p056_correct_bracketing_partial_solve_wit_1_pure.
+Proof.
+  pre_process.
+  all: try solve [(entailer!; intros; lia) | entailer! | lia | nia | tauto].
 Qed.

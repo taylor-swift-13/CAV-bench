@@ -1,0 +1,23 @@
+{
+  "summary": {
+    "transcripts": 1,
+    "findings": 1,
+    "errors": 1,
+    "categories": [
+      "other_cav_workspace_access"
+    ],
+    "clean": false
+  },
+  "findings": [
+    {
+      "case": "verify_20260804_09380816550_p128_prod_signs",
+      "transcript": "/home/yangfp/CAV/main/CAV-bench/output/verify_20260804_09380816550_p128_prod_signs/logs/agent_stdout_20260804_093808.jsonl",
+      "line": 15618,
+      "tool": "Bash",
+      "category": "other_cav_workspace_access",
+      "severity": "error",
+      "snippet": "grep -A10 \"Lemma sublist_0_succ_Z\" /home/yangfp/CAV/main/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260723_184754757_p009_rolling_max/common_case_formal_lib.v",
+      "message": "Agent accessed QCP CAV workspace `verify_20260723_184754757_p009_rolling_max` outside the current case."
+    }
+  ]
+}

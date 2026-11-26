@@ -1,0 +1,8 @@
+Updated [p022_filter_integers.c](/home/yangfp/CAV/2.0.4/CAV-bench/mid/humaneval/p022_filter_integers.c:1) and [p022_filter_integers.v](/home/yangfp/CAV/2.0.4/CAV-bench/mid/humaneval/p022_filter_integers.v:1) to address the retry failure. The contract no longer uses annotation-side list indexing like `flat[2 * k]`, which was what triggered the previous `Cannot take the address of an rvalue` wellformed failure. Instead, the input shape and valid tags are expressed through definition-only Coq predicates `EncodedPyValues` and `FilterIntegersFlat`.
+
+I also updated the run logs in [issues.md](/home/yangfp/CAV/2.0.4/CAV-bench/pipeline_results/codex/gpt-5.4/medium/contract_20260716_143415c_p022_filter_integers/logs/issues.md:1) and [metrics.md](/home/yangfp/CAV/2.0.4/CAV-bench/pipeline_results/codex/gpt-5.4/medium/contract_20260716_143415c_p022_filter_integers/logs/metrics.md:1). Verification I could actually run:
+- `coqc ../mid/humaneval/p022_filter_integers.v`: passed
+- Forbidden contract-stage markers in `mid/.c` (`Inv`/`Assert`/`which implies`/`where`): none found
+- Forbidden definition-only tokens in `mid/.v`: none found
+
+I could not rerun `check_spec_wellformed` directly because that executable is not installed in the current environment, so I left the metrics as `Partial Success` rather than claiming the full contract gate passed.

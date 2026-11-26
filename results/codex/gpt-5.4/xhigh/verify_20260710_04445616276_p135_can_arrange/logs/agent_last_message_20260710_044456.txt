@@ -1,0 +1,5 @@
+Updated [verify_20260710_04445616276_p135_can_arrange.c](/home/yangfp/CAV/C/CAV-bench/QualifiedCProgramming/QCP_examples/CAV/verify_20260710_04445616276_p135_can_arrange/verify_20260710_04445616276_p135_can_arrange.c) and [p135_can_arrange_proof_manual.v](/home/yangfp/CAV/C/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260710_04445616276_p135_can_arrange/p135_can_arrange_proof_manual.v). The C side now has a loop invariant based on `can_arrange_prefix`, and the manual Coq file now contains real proofs for all four witness lemmas. No case lib update was needed.
+
+I ran the required `symexec`, then compiled `deps`, `goal`, `proof_auto`, `proof_manual`, and `goal_check` successfully. I also cleaned case-local `.tmp`/`.aux` artifacts and wrote [issues.md](/home/yangfp/CAV/C/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260710_04445616276_p135_can_arrange/logs/issues.md) and [metrics.md](/home/yangfp/CAV/C/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260710_04445616276_p135_can_arrange/logs/metrics.md).
+
+Final Result: Success

@@ -1,0 +1,20 @@
+2026-07-12T11:59:05.584847Z ERROR codex_core::tools::router: error=apply_patch verification failed: Failed to find expected lines in /home/yangfp/CAV/DLC/CAV-bench/QualifiedCProgramming/QCP_examples/CAV/verify_20260712_19523620565_p160_do_algebra/verify_20260712_19523620565_p160_do_algebra.c:
+      CharPtrArray2::full(operato@pre, operato_size@pre, rows) *
+      IntArray::full(operand@pre, operand_size@pre, operands) *
+      IntArray::seg(ops, 0, i, ops_l) *
+      IntArray::undef_seg(ops, i, operato_size@pre)
+    */
+
+        cur_op = operato[i];
+        /*@ Assert
+          exists ops_l row_ptr,
+2026-07-12T11:59:30.389826Z ERROR codex_core::tools::router: error=apply_patch verification failed: Failed to find expected lines in /home/yangfp/CAV/DLC/CAV-bench/QualifiedCProgramming/QCP_examples/CAV/verify_20260712_19523620565_p160_do_algebra/verify_20260712_19523620565_p160_do_algebra.c:
+    */
+
+    free_int_array(ops, operato_size);
+2026-07-12T12:00:48.386975Z ERROR codex_core::tools::router: error=apply_patch verification failed: Failed to find expected lines in /home/yangfp/CAV/DLC/CAV-bench/QualifiedCProgramming/QCP_examples/CAV/verify_20260712_19523620565_p160_do_algebra/verify_20260712_19523620565_p160_do_algebra.c:
+    */
+
+    int ans = eval_range(ops, operato_size, operand, operand_size, 0, operand_size - 1)
+2026-07-12T12:07:54.120673Z ERROR codex_core::tools::router: error=exec_command failed for `/bin/bash -lc "find SeparationLogic/examples/CAV/verify_20260712_19523620565_p160_do_algebra -name '*.aux' -o -name '*.vo' -o -name '*.glob' | xargs -r rm -f && rm -rf SeparationLogic/examples/CAV/verify_20260712_19523620565_p160_do_algebra/logs/.tmp"`: CreateProcess { message: "Rejected(\"`/bin/bash -lc \\\"find SeparationLogic/examples/CAV/verify_20260712_19523620565_p160_do_algebra -name '*.aux' -o -name '*.vo' -o -name '*.glob' | xargs -r rm -f && rm -rf SeparationLogic/examples/CAV/verify_20260712_19523620565_p160_do_algebra/logs/.tmp\\\"` rejected: blocked by policy\")" }
+2026-07-12T12:08:01.943142Z ERROR codex_core::tools::router: error=exec_command failed for `/bin/bash -lc 'rm -rf SeparationLogic/examples/CAV/verify_20260712_19523620565_p160_do_algebra/logs/.tmp'`: CreateProcess { message: "Rejected(\"`/bin/bash -lc 'rm -rf SeparationLogic/examples/CAV/verify_20260712_19523620565_p160_do_algebra/logs/.tmp'` rejected: blocked by policy\")" }

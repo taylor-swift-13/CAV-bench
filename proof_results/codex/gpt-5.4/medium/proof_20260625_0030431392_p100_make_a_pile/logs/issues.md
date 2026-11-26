@@ -1,0 +1,37 @@
+## Issues
+
+- Symexec: succeeded on the first and only run with the staged annotated C. No contract/program mismatch was observed.
+- Manual proof: filled 5 obligations in `p100_make_a_pile_proof_manual.v`.
+  - `proof_of_p100_make_a_pile_safety_wit_3`
+  - `proof_of_p100_make_a_pile_safety_wit_4`
+  - `proof_of_p100_make_a_pile_entail_wit_1`
+  - `proof_of_p100_make_a_pile_entail_wit_2`
+  - `proof_of_p100_make_a_pile_return_wit_1`
+- Final-check compile sequence: succeeded in order `deps -> goal -> proof_auto -> proof_manual -> goal_check`.
+- Review:
+  - `p100_make_a_pile_proof_manual.v`: no `Admitted.` and no `Axiom` hits.
+  - No `common_case_formal_lib` exists for this case, so frozen-prefix/helper-suffix review was `n/a`.
+- Cleanup:
+  - Removed generated `.aux` files for this case.
+  - Removed case-local files under `logs/.tmp/codex-bwrap-synthetic-mount-targets-1000/`.
+  - Residual `logs/.tmp/.agents` and `logs/.tmp/.codex` are busy exec-mount directories owned by the live Codex runtime, not QCP proof artifacts.
+
+- References read for this run:
+  - `../skills/verify/SKILL.md`
+  - `.agents/skills/verification-orchestrator/SKILL.md`
+  - `.agents/skills/annotation-filling/SKILL.md`
+  - `.agents/skills/annotation-checking/SKILL.md`
+  - `.agents/skills/vc-checking/SKILL.md`
+  - `.agents/skills/vc-proving/SKILL.md`
+  - `.agents/skills/final-check/SKILL.md`
+  - `.agents/skills/annotation-checking/docs/spec-quality-checklist.md`
+  - `.agents/skills/annotation-filling/docs/annotation-rules.md`
+  - `.agents/skills/annotation-filling/docs/predicate-first-annotation.md`
+  - `.agents/skills/annotation-filling/docs/common-annotation-errors.md`
+  - `.agents/skills/vc-proving/docs/use-notes.md`
+  - `.agents/skills/vc-proving/docs/separation-logic-whole-proof-tactics.md`
+  - `.agents/skills/vc-proving/docs/reference-cases.md`
+  - `.agents/skills/final-check/docs/use-notes.md`
+  - `.agents/skills/final-check/docs/coq-compilation.md`
+  - `.agents/skills/final-check/docs/admitted-review-and-cleanup.md`
+  - `.agents/skills/final-check/docs/symexec-refresh.md`

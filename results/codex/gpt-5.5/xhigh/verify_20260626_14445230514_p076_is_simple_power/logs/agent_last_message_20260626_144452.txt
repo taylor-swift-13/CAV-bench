@@ -1,0 +1,14 @@
+Implemented and verified the case.
+
+Changed:
+- Added the loop `Inv Assert` in [verify_20260626_14445230514_p076_is_simple_power.c](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260626_14445230514_p076_is_simple_power/verify_20260626_14445230514_p076_is_simple_power.c).
+- Filled all six manual witness proofs in [p076_is_simple_power_proof_manual.v](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260626_14445230514_p076_is_simple_power/p076_is_simple_power_proof_manual.v).
+- Wrote [issues.md](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260626_14445230514_p076_is_simple_power/logs/issues.md) and [metrics.md](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260626_14445230514_p076_is_simple_power/logs/metrics.md).
+
+Validated:
+- Final symexec passed.
+- Sequential `coqc` passed for dep, goal, proof_auto, proof_manual, and goal_check.
+- `proof_manual.v` and the read-only dep spec have no `Admitted` or `Axiom`.
+- Coq build byproducts and case `.tmp` scratch were cleaned. `logs/.tmp` only has busy sandbox mount points noted in metrics.
+
+Final Result: Success

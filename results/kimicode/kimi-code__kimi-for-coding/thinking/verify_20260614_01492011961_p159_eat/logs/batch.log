@@ -1,0 +1,26 @@
+[kimi-thinking] START p159_eat ts=20260614_01492011961
+[verify] workspace=/home/yangfp/CAV/C/CAV/output/verify_20260614_01492011961_p159_eat
+[verify] input_c=/home/yangfp/CAV/C/CAV/input/humaneval/p159_eat.c
+[verify] function_name=p159_eat
+[verify] input_v=/home/yangfp/CAV/C/CAV/input/humaneval/p159_eat.v
+[verify] annotated_c=/home/yangfp/CAV/C/CAV/annotated/verify_20260614_01492011961_p159_eat.c
+[verify] qcp_agent_c=/home/yangfp/CAV/C/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260614_01492011961_p159_eat/verify_20260614_01492011961_p159_eat.c
+[verify] agent=kimicode
+[verify] model=kimi-code/kimi-for-coding
+[verify] reasoning_effort=thinking
+[verify] reasoning_effort_supported=False
+[verify] claude_effort_supported=False
+[verify] agent_exec_start attempt=1 round_timeout_seconds=5399 total_budget_seconds=5400
+[verify] deps_spec_integrity=passed
+[verify] agent_exec_completed attempt=1 exit_code=0
+[verify] annotated_collection=collected QCP annotated C: /home/yangfp/CAV/C/CAV/annotated/verify_20260614_01492011961_p159_eat.c <- /home/yangfp/CAV/C/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260614_01492011961_p159_eat/verify_20260614_01492011961_p159_eat.c
+[verify] log_collection count=2
+[verify] artifact_collection count=4
+[verify] verify_completed=source_integrity_success:/home/yangfp/CAV/C/CAV/output/verify_20260614_01492011961_p159_eat/logs/source_integrity_gate.log;audit_check_success:/home/yangfp/CAV/C/CAV/output/verify_20260614_01492011961_p159_eat/logs/audit_check_coqc.log
+[verify] cleaned_compile_artifacts count=0
+[verify] stdout_jsonl=/home/yangfp/CAV/C/CAV/output/verify_20260614_01492011961_p159_eat/logs/agent_stdout_20260614_014920.jsonl
+[verify] stdout_timeline=/home/yangfp/CAV/C/CAV/output/verify_20260614_01492011961_p159_eat/logs/agent_stdout_20260614_014920.jsonl.timeline.tsv
+[verify] stderr_log=/home/yangfp/CAV/C/CAV/output/verify_20260614_01492011961_p159_eat/logs/agent_stderr_20260614_014920.log
+[verify] last_message=/home/yangfp/CAV/C/CAV/output/verify_20260614_01492011961_p159_eat/logs/agent_last_message_20260614_014920.txt
+/home/yangfp/CAV/C/CAV/output/verify_20260614_01492011961_p159_eat
+[kimi-thinking] RUN_DONE p159_eat rc=0 workspace=output/verify_20260614_01492011961_p159_eat

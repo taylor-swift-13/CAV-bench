@@ -1,0 +1,34 @@
+# Verify Metrics
+
+- Stage: `verify`
+- Status: `Fail`
+- Attempts: `1`
+- Last agent exit code: `1`
+- Start time: `2026-08-04 15:52:34 +0800`
+- End time: `2026-08-04 16:34:12 +0800`
+- Wall-clock time (seconds): `2498.18`
+- Agent: `claude`
+- Model: `deepseek-v4-pro`
+- Reasoning effort: `api`
+- Input C: `/home/yangfp/CAV/2.0.3/CAV-bench/input/humaneval/p087_get_row.c`
+- Input V: `/home/yangfp/CAV/2.0.3/CAV-bench/input/humaneval/p087_get_row.v`
+- Annotated C snapshot: `/home/yangfp/CAV/2.0.3/CAV-bench/output/verify_20260804_15523326825_p087_get_row/annotated/verify_20260804_15523326825_p087_get_row.c`
+- Annotated C global cleanup: `deleted /home/yangfp/CAV/2.0.3/CAV-bench/annotated/verify_20260804_15523326825_p087_get_row.c`
+- Prompt file: `/home/yangfp/CAV/2.0.3/CAV-bench/output/verify_20260804_15523326825_p087_get_row/logs/agent_prompt_20260804_155234.txt`
+- Agent stdout: `/home/yangfp/CAV/2.0.3/CAV-bench/output/verify_20260804_15523326825_p087_get_row/logs/agent_stdout_20260804_155234.jsonl`
+- Agent stdout timeline: `/home/yangfp/CAV/2.0.3/CAV-bench/output/verify_20260804_15523326825_p087_get_row/logs/agent_stdout_20260804_155234.jsonl.timeline.tsv`
+- Agent stderr: `/home/yangfp/CAV/2.0.3/CAV-bench/output/verify_20260804_15523326825_p087_get_row/logs/agent_stderr_20260804_155234.log`
+- Agent last message: `/home/yangfp/CAV/2.0.3/CAV-bench/output/verify_20260804_15523326825_p087_get_row/logs/agent_last_message_20260804_155234.txt`
+- Agent CLI input_tokens: `13049090`
+- Agent CLI output_tokens: `101803`
+- Agent CLI total_tokens: `13150893`
+- Agent CLI uncached_input_tokens: `1852674`
+- Agent CLI cache_creation_input_tokens: `0`
+- Agent CLI cache_read_input_tokens: `11196416`
+- Agent CLI claude_stream_input_tokens: `0`
+- Agent CLI claude_stream_output_tokens: `0`
+- Agent CLI claude_stream_cache_creation_input_tokens: `0`
+- Agent CLI claude_stream_cache_read_input_tokens: `0`
+- Agent CLI claude_stream_assistant_events: `238`
+- Experience updates: none
+Final Result: Fail

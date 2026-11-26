@@ -1,0 +1,13 @@
+Current state is not runner-ready.
+
+`verify_20260628_12344315353_p095_check_dict_case.c` stays annotation-clean and the provided `symexec` command succeeds. In `p095_check_dict_case_proof_manual.v`, I fully closed `entail_wit_1`, `entail_wit_2`, `entail_wit_3`, `entail_wit_5`, `entail_wit_8_1`, `entail_wit_8_2`, `entail_wit_10`, `entail_wit_11`, and related supporting scan-state proofs. The manual file currently compiles, but only because `Admitted` still remain.
+
+The unresolved obligations are the semantic branches that require bridging row-level numeric character facts to the string-level `problem_95_spec_z`:
+- `proof_of_check_dict_case_entail_wit_6_1`
+- `proof_of_check_dict_case_entail_wit_6_2`
+- `proof_of_check_dict_case_entail_wit_6_3`
+- `proof_of_check_dict_case_entail_wit_7_1`
+- `proof_of_check_dict_case_entail_wit_7_2`
+- `proof_of_check_dict_case_entail_wit_12`
+
+No `contract_program_mismatch_blocker` was identified. The blocker is proof completion, not a contract/program conflict.

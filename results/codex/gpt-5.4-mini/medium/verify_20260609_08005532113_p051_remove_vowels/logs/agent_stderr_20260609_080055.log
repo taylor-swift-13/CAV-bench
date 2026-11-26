@@ -1,0 +1,26 @@
+2026-06-09T00:01:29.643657Z ERROR codex_core::tools::router: error=exec_command failed for `/bin/bash -lc "sed -n '1,240p' SeparationLogic/examples/CAV/verify_20260609_08005532113_p051_remove_vowels/run_audit.sh"`: CreateProcess { message: "Rejected(\"Failed to create unified exec process: No such file or directory (os error 2)\")" }
+2026-06-09T00:01:39.273984Z ERROR codex_core::tools::router: error=exec_command failed for `/bin/bash -lc "sed -n '1,260p' SeparationLogic/examples/CAV/verify_20260609_08005532113_p051_remove_vowels/p051_remove_vowels_goal_check.v"`: CreateProcess { message: "Rejected(\"Failed to create unified exec process: No such file or directory (os error 2)\")" }
+2026-06-09T00:04:35.605714Z ERROR codex_core::tools::router: error=exec_command failed for `/bin/bash -lc 'rm -f SeparationLogic/examples/CAV/verify_20260609_07320017878_p050_decode_shift/deps/string_bridge.vo SeparationLogic/examples/CAV/verify_20260609_07320017878_p050_decode_shift/deps/string_bridge.glob'`: CreateProcess { message: "Rejected(\"`/bin/bash -lc 'rm -f SeparationLogic/examples/CAV/verify_20260609_07320017878_p050_decode_shift/deps/string_bridge.vo SeparationLogic/examples/CAV/verify_20260609_07320017878_p050_decode_shift/deps/string_bridge.glob'` rejected: blocked by policy\")" }
+2026-06-09T00:04:43.490689Z ERROR codex_core::tools::router: error=apply_patch verification failed: Failed to read /home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260609_07320017878_p050_decode_shift/deps/string_bridge.vo: invalid utf-8 sequence of 1 bytes from index 16
+2026-06-09T00:05:14.383626Z ERROR codex_core::tools::router: error=exec_command failed for `/bin/bash -lc "bash -lc 'cd SeparationLogic && coqc -Q examples/CAV/verify_20260609_08005532113_p051_remove_vowels/deps \"\" -R SeparationLogic SimpleC.SL -R unifysl Logic -R sets SetsClass -R compcert_lib compcert.lib -R auxlibs AUXLib -R examples SimpleC.EE -R StrategyLib SimpleC.StrategyLib -R Common SimpleC.Common -R fixedpoints FP -R MonadLib MonadLib -R listlib ListLib examples/CAV/verify_20260609_08005532113_p051_remove_vowels/p051_remove_vowels_goal.v'"`: CreateProcess { message: "Rejected(\"Failed to create unified exec process: No such file or directory (os error 2)\")" }
+2026-06-09T00:14:01.448400Z ERROR codex_core::tools::router: error=write_stdin failed: stdin is closed for this session; rerun exec_command with tty=true to keep stdin open
+2026-06-09T00:24:28.831668Z ERROR codex_core::tools::router: error=apply_patch verification failed: Failed to find expected lines in /home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260609_08005532113_p051_remove_vowels/p051_remove_vowels_proof_manual.v:
+Lemma proof_of_p051_remove_vowels_entail_wit_1 : p051_remove_vowels_entail_wit_1.
+Proof.
+  pre_process.
+  subst retval_2.
+  entailer!.
+  exists (@nil Z).
+  rewrite CharArray.full_empty.
+  split_pures.
+  - lia.
+  - lia.
+  - lia.
+  - lia.
+  - reflexivity.
+  - intros k [Hk0 Hk1].
+    lia.
+  - exact H6.
+  - lia.
+  - apply CharArray.undef_full_to_undef_seg.
+Qed.

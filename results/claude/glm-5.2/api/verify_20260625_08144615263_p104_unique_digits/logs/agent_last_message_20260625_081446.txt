@@ -1,0 +1,26 @@
+All artifacts are in place. Let me summarize the completed work:
+
+## Summary
+
+**Case**: `p104_unique_digits` — verify a function that filters positive integers with only odd digits and sorts the result.
+
+### Work completed:
+
+1. **Annotation filling**: Added `Inv Assert` to both loops:
+   - **While loop** in `has_only_odd_digits_int`: tracks `odd_digit_scan_state(value, num, u)`, `u ∈ {0,1}`, `0 ≤ num`, bridged to `@pre`.
+   - **For loop** in `p104_unique_digits`: tracks `unique_digits_prefix(input_l, i, output_l)`, array segments (`seg` + `undef_seg`), struct fields, loop bounds, and `0 <= x_size && x_size < INT_MAX` (needed for sort precondition).
+
+2. **Symexec**: Ran successfully after fixing annotation issues (missing invariants, `input_l@pre` syntax error, array write bounds, missing `x_size < INT_MAX`).
+
+3. **Manual proofs**: All 11 manual proof obligations in `proof_manual.v` discharged with real proofs using:
+   - `odd_scan_init`, `odd_scan_even_quot`, `odd_scan_odd_quot` for the digit-scanning loop.
+   - `has_even_digit_done`, `only_odd_digits_done` for the return witnesses.
+   - `unique_digits_prefix_add_step`, `unique_digits_prefix_skip_step` for the filter loop.
+   - `problem_104_spec_of_sorted` for the final return after sort.
+   - `problem_104_pre_Znth` for the function call precondition.
+
+4. **Final check**: Full audit script (`run_audit.sh`) passed — source integrity, symexec, and all 5 coqc compilations (deps → goal → proof_auto → proof_manual → goal_check) succeeded.
+
+5. **Logs**: `issues.md` and `metrics.md` written to the active QCP logs directory.
+
+Final Result: Success

@@ -420,3 +420,9 @@ Proof.
   unfold problem_6_spec.
   reflexivity.
 Qed.
+
+Lemma proof_of_p006_parse_nested_parens_partial_solve_wit_2_pure : p006_parse_nested_parens_partial_solve_wit_2_pure.
+Proof.
+  pre_process.
+  all: try solve [(entailer!; intros; lia) | entailer! | lia | nia | tauto].
+Qed.

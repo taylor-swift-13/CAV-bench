@@ -1,0 +1,26 @@
+[ark-7-glm] START p077_iscuber ts=20260722_12400426794
+[verify] workspace=/home/yangfp/CAV/2.0.4/CAV-bench/output/verify_20260722_12400426794_p077_iscuber
+[verify] input_c=/home/yangfp/CAV/2.0.4/CAV-bench/input/humaneval/p077_iscuber.c
+[verify] function_name=p077_iscuber
+[verify] input_v=/home/yangfp/CAV/2.0.4/CAV-bench/input/humaneval/p077_iscuber.v
+[verify] annotated_c=/home/yangfp/CAV/2.0.4/CAV-bench/annotated/verify_20260722_12400426794_p077_iscuber.c
+[verify] qcp_agent_c=/home/yangfp/CAV/2.0.4/CAV-bench/QualifiedCProgramming/QCP_examples/CAV/verify_20260722_12400426794_p077_iscuber/verify_20260722_12400426794_p077_iscuber.c
+[verify] agent=claude
+[verify] model=glm-5.2
+[verify] reasoning_effort=api
+[verify] reasoning_effort_supported=False
+[verify] claude_effort_supported=True
+[verify] agent_exec_start attempt=1 round_timeout_seconds=5399 total_budget_seconds=5400
+[verify] deps_spec_integrity=passed
+[verify] agent_exec_completed attempt=1 exit_code=0
+[verify] annotated_collection=collected QCP annotated C: /home/yangfp/CAV/2.0.4/CAV-bench/annotated/verify_20260722_12400426794_p077_iscuber.c <- /home/yangfp/CAV/2.0.4/CAV-bench/QualifiedCProgramming/QCP_examples/CAV/verify_20260722_12400426794_p077_iscuber/verify_20260722_12400426794_p077_iscuber.c
+[verify] log_collection count=2
+[verify] artifact_collection count=4
+[verify] verify_success_claim_rejected attempt=1 detail=leakage_audit_success:/home/yangfp/CAV/2.0.4/CAV-bench/output/verify_20260722_12400426794_p077_iscuber/logs/leakage_audit.json;verify_audit_failed:/home/yangfp/CAV/2.0.4/CAV-bench/output/verify_20260722_12400426794_p077_iscuber/logs/verify_audit.json:categories=proof_stub
+[verify] cleaned_compile_artifacts count=0
+[verify] stdout_jsonl=/home/yangfp/CAV/2.0.4/CAV-bench/output/verify_20260722_12400426794_p077_iscuber/logs/agent_stdout_20260722_124004.jsonl
+[verify] stdout_timeline=/home/yangfp/CAV/2.0.4/CAV-bench/output/verify_20260722_12400426794_p077_iscuber/logs/agent_stdout_20260722_124004.jsonl.timeline.tsv
+[verify] stderr_log=/home/yangfp/CAV/2.0.4/CAV-bench/output/verify_20260722_12400426794_p077_iscuber/logs/agent_stderr_20260722_124004.log
+[verify] last_message=/home/yangfp/CAV/2.0.4/CAV-bench/output/verify_20260722_12400426794_p077_iscuber/logs/agent_last_message_20260722_124004.txt
+/home/yangfp/CAV/2.0.4/CAV-bench/output/verify_20260722_12400426794_p077_iscuber
+[ark-7-glm] RUN_DONE p077_iscuber rc=1 workspace=output/verify_20260722_12400426794_p077_iscuber

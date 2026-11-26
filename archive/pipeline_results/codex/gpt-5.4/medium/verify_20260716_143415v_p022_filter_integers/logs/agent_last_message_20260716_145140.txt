@@ -1,0 +1,3 @@
+更新了当前 annotated C，把 `malloc` 外部规格补上、`Import Coq` 改到当前 `deps/p022_filter_integers.v`，并把主循环改成了 `j += 2` 的等价扫描形式，附带显式的 loop invariant 和分支前边界 assertions。[verify_20260716_143415v_p022_filter_integers.c](/home/yangfp/CAV/2.0.4/CAV-bench/QualifiedCProgramming/QCP_examples/CAV/verify_20260716_143415v_p022_filter_integers/verify_20260716_143415v_p022_filter_integers.c:1)
+
+当前状态是：`symexec` 已经能跑到文件尾，但验证还没完成。新的 generated VCs 里仍有一组手工义务没有证明，主要是 `safety_wit_10/13/16/18`、`entail_wit_1/2/3/4_1/4_2`、`return_wit_1/3` 和 `partial_solve_wit_1_aux`；我也按规则把旧 `.v` 备份到了当前 case 的 `.tmp/`。`goal_check.v` 还没有通过，所以我没有写 `Final Result: Success/Fail`，也没有生成最终 `issues.md` / `metrics.md`。

@@ -1,0 +1,19 @@
+All steps complete. Here's the summary:
+
+**Case**: `car_race_collision(int n)` returns `n*n`, with spec `problem_41_spec_z(n, r)` meaning `Z.to_nat r = Z.to_nat n * Z.to_nat n`.
+
+**What was done**:
+- No annotation changes needed — the staged C annotation was already correct
+- Symexec generated 5 manual VCs (2 safety split, 1 safety combined, 1 return split, 1 return combined)
+- All 5 proved with `Qed` in `p041_car_race_collision_proof_manual.v`:
+  - Safety: `dump_pre_spatial` + `assumption`/`lia` (from `0 <= n` and `n*n <= INT_MAX`)
+  - Return: `Z2Nat.inj_mul` (since `0 <= n` gives `Z.to_nat (n*n) = Z.to_nat n * Z.to_nat n`)
+- Combined return witness needed `split_pure_spatial` (spatial goal first via `entailer!`, then pure goal)
+
+**Final-check passed**:
+- No `Admitted`/`Axiom`, no forbidden lemmas, no top-level definitions
+- Full compilation sequence (deps → goal → proof_auto → proof_manual → goal_check) all exit code 0
+- `.aux` files cleaned
+- `issues.md` and `metrics.md` written to logs
+
+Final Result: Success

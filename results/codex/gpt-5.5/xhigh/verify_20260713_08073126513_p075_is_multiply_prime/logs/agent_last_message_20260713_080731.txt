@@ -1,0 +1,12 @@
+Completed the active QCP mirror verification.
+
+Symexec passed, then the dependency-ordered Coq sequence passed:
+
+`deps/p075_is_multiply_prime.v -> goal.v -> proof_auto.v -> proof_manual.v -> goal_check.v`
+
+I also wrote:
+
+- `logs/issues.md`
+- `logs/metrics.md`
+
+Final Result: Success

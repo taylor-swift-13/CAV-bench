@@ -1,0 +1,15 @@
+I got the case into a valid compile state for the first manual witness and fixed the proof-file loadpath issue, but I have not finished the remaining witness proofs yet.
+
+What’s done:
+- `p161_solve_proof_manual.v` now proves `proof_of_p161_solve_entail_wit_1`.
+- The manual proof file compiles again after that change.
+- The annotated C and symexec setup from earlier are still in place.
+
+What’s still open:
+- The remaining manual witness lemmas in `p161_solve_proof_manual.v` are still `Admitted`.
+- I have not run the required audit script to a passing state yet.
+
+Current blocker:
+- The next witnesses need a nontrivial prefix/list proof around `contains_letter_prefix` and `firstn`/`sublist` reasoning, so this needs another proof pass before final-check can succeed.
+
+If you want, I can continue from here and finish the remaining witnesses in the same file.

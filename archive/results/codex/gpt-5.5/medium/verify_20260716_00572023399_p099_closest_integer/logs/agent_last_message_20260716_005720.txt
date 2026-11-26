@@ -1,0 +1,5 @@
+Completed the case in the active QCP mirror.
+
+Symexec passed, the dependency-ordered Coq sequence passed through `goal_check.v`, all 11 manual witnesses are proved, and `proof_manual.v` has no `Admitted.`, `Abort.`, or `Axiom`. Logs were written under the active logs directory and build byproducts were cleaned.
+
+Final Result: Success

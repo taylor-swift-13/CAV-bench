@@ -1,0 +1,11 @@
+[audit] source integrity passed
+[audit] bash -lc cd SeparationLogic && coqc -Q examples/CAV/proof_20260624_11064127361_p064_vowels_count/deps '' -R SeparationLogic SimpleC.SL -R unifysl Logic -R sets SetsClass -R compcert_lib compcert.lib -R auxlibs AUXLib -R examples SimpleC.EE -R StrategyLib SimpleC.StrategyLib -R Common SimpleC.Common -R fixedpoints FP -R MonadLib MonadLib -R listlib ListLib examples/CAV/proof_20260624_11064127361_p064_vowels_count/deps/string_bridge.v
+[audit] bash -lc cd SeparationLogic && coqc -Q examples/CAV/proof_20260624_11064127361_p064_vowels_count/deps '' -R SeparationLogic SimpleC.SL -R unifysl Logic -R sets SetsClass -R compcert_lib compcert.lib -R auxlibs AUXLib -R examples SimpleC.EE -R StrategyLib SimpleC.StrategyLib -R Common SimpleC.Common -R fixedpoints FP -R MonadLib MonadLib -R listlib ListLib examples/CAV/proof_20260624_11064127361_p064_vowels_count/deps/p064_vowels_count.v
+File "./examples/CAV/proof_20260624_11064127361_p064_vowels_count/deps/p064_vowels_count.v", line 21, characters 0-29:
+Error: Required library string_bridge matches several files in path (found
+/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/proof_20260624_11064127361_p064_vowels_count/deps/string_bridge.vo,
+/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/proof_20260624_1106415904_p061_correct_bracketing/deps/string_bridge.vo,
+/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/proof_20260624_1134016367_p061_correct_bracketing/deps/string_bridge.vo and
+/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260624_10540323212_p018_how_many_times/deps/string_bridge.vo).
+
+[audit] FAIL: command failed: bash -lc cd SeparationLogic && coqc -Q examples/CAV/proof_20260624_11064127361_p064_vowels_count/deps '' -R SeparationLogic SimpleC.SL -R unifysl Logic -R sets SetsClass -R compcert_lib compcert.lib -R auxlibs AUXLib -R examples SimpleC.EE -R StrategyLib SimpleC.StrategyLib -R Common SimpleC.Common -R fixedpoints FP -R MonadLib MonadLib -R listlib ListLib examples/CAV/proof_20260624_11064127361_p064_vowels_count/deps/p064_vowels_count.v

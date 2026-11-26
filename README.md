@@ -41,7 +41,7 @@ CAV-bench/
 └── paper/                     # TeX, PDFs, figures, audited statistics, rebuttal
 ```
 
-Individual experiment branches contain different task cohorts and historical artifacts. The paper consolidates its audited cohort across `main`, `2.0.3`, and `2.0.4`.
+This unified branch contains all **140 active references**, migrated and replayed with **QCP-v2.1.0**. It retains the histories and useful local material of `main`, `2.0.3` and `2.0.4`. See [migration evidence and archived material](doc/verification/qcp210/README.md).
 
 ## Requirements and setup
 
@@ -51,7 +51,7 @@ Individual experiment branches contain different task cohorts and historical art
 - A LaTeX installation with BibTeX to rebuild the paper PDFs.
 
 ```bash
-git clone --recurse-submodules https://github.com/taylor-swift-13/CAV-bench.git
+git clone --branch qcp-2.1.0 --recurse-submodules https://github.com/taylor-swift-13/CAV-bench.git
 cd CAV-bench
 git submodule update --init --recursive
 ```
@@ -105,3 +105,12 @@ For the paper, success requires an audited completion within **5,400 seconds**. 
 - [Coins](https://github.com/taylor-swift-13/Coins): Rocq specifications and specification-evaluation research used as a source in the benchmark construction. The paper details the adaptation of contracts and required memory/safety conditions.
 
 See [`paper/references.bib`](paper/references.bib) for the cited works and upstream resource attribution. Third-party components retain their upstream licensing.
+
+## QCP 2.1.0 reference replay
+
+```bash
+python3 scripts/check_gt_manifest.py
+python3 scripts/verify_ground_truth.py --keep-workspace --timeout 300
+```
+
+The QCP submodule is pinned to `8ed089eb91746e14ab04ad99eb97e29effa4ecc6`. Provide local API credentials using the sanitized configuration examples; credentials and compiler caches are excluded.

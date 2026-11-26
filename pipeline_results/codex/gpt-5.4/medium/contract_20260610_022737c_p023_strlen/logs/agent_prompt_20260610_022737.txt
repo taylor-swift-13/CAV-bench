@@ -1,0 +1,8 @@
+Follow this skill as the complete workflow: /home/yangfp/CAV/C/CAV/skills/contract/SKILL.md
+
+Inputs:
+- Raw markdown: `/home/yangfp/CAV/C/CAV/raw/humaneval/p023_strlen.md`
+- Target function: `p023_strlen`
+- Workspace: `/home/yangfp/CAV/C/CAV/pipeline_results/codex/gpt-5.4/medium/contract_20260610_022737c_p023_strlen`
+- Output C: `/home/yangfp/CAV/C/CAV/mid/humaneval/p023_strlen.c`
+- Optional output V: `/home/yangfp/CAV/C/CAV/mid/humaneval/p023_strlen.v`

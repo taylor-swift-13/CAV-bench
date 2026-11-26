@@ -1,0 +1,41 @@
+# Issues
+
+- Symexec succeeded on the first and only permitted run for this case, generating `p135_can_arrange_goal.v`, `p135_can_arrange_proof_auto.v`, `p135_can_arrange_proof_manual.v`, and `p135_can_arrange_goal_check.v`.
+- The only compile issue during proof setup was an initial dependency-order miss when `goal`/`proof_auto` were compiled in parallel before `deps/p135_can_arrange.v` had finished. Rerunning the compile sequence in the required order (`deps -> goal -> proof_auto -> proof_manual -> goal_check`) resolved it.
+- Manual proof work discharged four real obligations in `p135_can_arrange_proof_manual.v`:
+  - `proof_of_p135_can_arrange_entail_wit_1`
+  - `proof_of_p135_can_arrange_entail_wit_2_1`
+  - `proof_of_p135_can_arrange_entail_wit_2_2`
+  - `proof_of_p135_can_arrange_return_wit_1`
+- Proof shape used:
+  - `entail_wit_1`: establish the empty-prefix invariant `can_arrange_prefix 0 input_l (-1)`.
+  - `entail_wit_2_1`: update the loop invariant when `Znth i input_l 0 <= i`, making the new witness index `i`.
+  - `entail_wit_2_2`: preserve the loop invariant when `Znth i input_l 0 > i`, keeping the previous witness index `max`.
+  - `return_wit_1`: convert the final loop invariant at `i = Zlength input_l` into `problem_135_spec input_l max`.
+- Final-check audit notes:
+  - `p135_can_arrange_proof_manual.v` contains no `Admitted.` and no `Axiom`.
+  - No case-local `.tmp` residue existed.
+  - Case-local `.aux` files were removed after compilation.
+- Reference proofs/documents actually consulted during this run:
+  - `../skills/verify/SKILL.md`
+  - `.agents/skills/verification-orchestrator/SKILL.md`
+  - `.agents/skills/annotation-filling/SKILL.md`
+  - `.agents/skills/annotation-checking/SKILL.md`
+  - `.agents/skills/vc-checking/SKILL.md`
+  - `.agents/skills/vc-proving/SKILL.md`
+  - `.agents/skills/final-check/SKILL.md`
+  - `.agents/skills/annotation-checking/docs/spec-quality-checklist.md`
+  - `.agents/skills/annotation-filling/docs/annotation-rules.md`
+  - `.agents/skills/annotation-filling/docs/predicate-first-annotation.md`
+  - `.agents/skills/annotation-filling/docs/common-annotation-errors.md`
+  - `.agents/skills/vc-proving/docs/use-notes.md`
+  - `.agents/skills/vc-proving/docs/separation-logic-whole-proof-tactics.md`
+  - `.agents/skills/vc-proving/docs/reference-cases.md`
+  - `.agents/skills/final-check/docs/use-notes.md`
+  - `.agents/skills/final-check/docs/coq-compilation.md`
+  - `.agents/skills/final-check/docs/symexec-refresh.md`
+  - `.agents/skills/final-check/docs/admitted-review-and-cleanup.md`
+  - `SeparationLogic/examples/QCP_demos_LLM/sum_proof_manual.v`
+  - `SeparationLogic/examples/QCP_demos_LLM/functional_queue_proof_manual.v`
+
+Final Result: Success

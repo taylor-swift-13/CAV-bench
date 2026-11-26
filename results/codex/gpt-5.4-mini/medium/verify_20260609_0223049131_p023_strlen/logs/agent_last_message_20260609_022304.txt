@@ -1,0 +1,10 @@
+Blocked.
+
+I completed the annotation rerun and audit, but the case is not finished because `p023_strlen_proof_manual.v` still has unresolved manual VC work. The remaining proof obligations are in `[p023_strlen_proof_manual.v](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260609_0223049131_p023_strlen/p023_strlen_proof_manual.v)`, and the current proof script is not yet closed without `Admitted`.
+
+What I verified:
+- `symexec` now succeeds on `[verify_20260609_0223049131_p023_strlen.c](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260609_0223049131_p023_strlen/verify_20260609_0223049131_p023_strlen.c)`.
+- The required audit script `[run_audit.sh](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260609_0223049131_p023_strlen/run_audit.sh)` returns 0.
+- The generated witness shape was improved by strengthening the loop invariant in the C annotation, but the manual proof still needs either a more precise proof structure or an additional helper lemma.
+
+If you want, I can keep going on the proof side and focus only on closing the two remaining witness lemmas in `p023_strlen_proof_manual.v`.

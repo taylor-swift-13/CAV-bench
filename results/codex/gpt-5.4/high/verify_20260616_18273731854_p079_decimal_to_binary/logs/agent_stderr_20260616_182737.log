@@ -1,0 +1,7 @@
+2026-06-16T10:30:46.681029Z ERROR codex_core::tools::router: error=Full-history forked agents inherit the parent agent type, model, and reasoning effort; omit agent_type, model, and reasoning_effort, or spawn without a full-history fork.
+2026-06-16T10:31:01.744913Z ERROR codex_core::tools::router: error=collab spawn failed: no thread with id: 019ecff8-ec5e-7dd2-afb3-14ebbb310e4a
+2026-06-16T10:51:09.360591Z ERROR codex_core::tools::router: error=apply_patch verification failed: Failed to find expected lines in /home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260616_18273731854_p079_decimal_to_binary/.tmp/p079_decimal_to_binary__annotation_subagent_tmp.c:
+#include "verification_stdlib.h"
+#include "verification_list.h"
+#include "char_array_def.h"
+2026-06-16T10:53:52.009356Z ERROR codex_core::tools::router: error=exec_command failed for `/bin/bash -lc 'rm -f SeparationLogic/examples/CAV/verify_20260616_18273731854_p079_decimal_to_binary/.tmp/p079_decimal_to_binary__annotation_subagent_tmp.c SeparationLogic/examples/CAV/verify_20260616_18273731854_p079_decimal_to_binary/.tmp/p079_decimal_to_binary__annotation_subagent_tmp_lib.v'`: CreateProcess { message: "Rejected(\"`/bin/bash -lc 'rm -f SeparationLogic/examples/CAV/verify_20260616_18273731854_p079_decimal_to_binary/.tmp/p079_decimal_to_binary__annotation_subagent_tmp.c SeparationLogic/examples/CAV/verify_20260616_18273731854_p079_decimal_to_binary/.tmp/p079_decimal_to_binary__annotation_subagent_tmp_lib.v'` rejected: blocked by policy\")" }

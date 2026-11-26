@@ -1,0 +1,2 @@
+2026-07-12T19:49:42.177693Z ERROR codex_core::tools::router: error=apply_patch verification failed: Failed to find expected lines in /home/yangfp/CAV/2.0.4/CAV-bench/QualifiedCProgramming/QCP_examples/CAV/verify_20260713_03391921214_p004_mean_absolute_deviation/float_array.strategies:
+left : FiniteFloatArray::full(?p, ?n, ?l) at 0

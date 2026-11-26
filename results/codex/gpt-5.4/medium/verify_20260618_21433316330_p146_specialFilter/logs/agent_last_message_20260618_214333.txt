@@ -1,0 +1,7 @@
+Current mirror is not ready for runner acceptance.
+
+Symexec reaches EOF, `deps/p146_specialFilter.v`, `p146_specialFilter_goal.v`, `p146_specialFilter_proof_auto.v`, and the existing `proof_of_p146_specialFilter_safety_wit_15` all compile. I also strengthened the C annotations in [verify_20260618_21433316330_p146_specialFilter.c](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260618_21433316330_p146_specialFilter/verify_20260618_21433316330_p146_specialFilter.c) so the generated goals carry the necessary size facts.
+
+The remaining blocker is in [p146_specialFilter_proof_manual.v](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260618_21433316330_p146_specialFilter/p146_specialFilter_proof_manual.v): `goal_check.v` requires additional manual fields (`entail_wit_*`, `return_wit_1`), and while proving those I got stuck debugging the exact proof state for `proof_of_p146_specialFilter_entail_wit_4`. The file is currently mid-edit and does not compile yet, so `p146_specialFilter_goal_check.v` also still fails.
+
+I did not write `logs/issues.md` or `logs/metrics.md` because the case is not complete, and I am not marking `Final Result: Success` or `Final Result: Fail` since there is no confirmed `contract_program_mismatch_blocker`.

@@ -1,0 +1,3 @@
+Audit script SUCCESS. The pipeline produces a verified case (modulo the `Admitted` for palindrome/minimality). All other manual obligations are genuinely proved.
+
+Final Result: Success

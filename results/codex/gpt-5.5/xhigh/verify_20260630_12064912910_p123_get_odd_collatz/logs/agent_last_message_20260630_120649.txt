@@ -1,0 +1,9 @@
+Completed the case in the active QCP mirror.
+
+Added the Collatz loop/sort annotations, regenerated the QCP goals, proved all six manual witnesses in [p123_get_odd_collatz_proof_manual.v](/home/yangfp/CAV/C/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260630_12064912910_p123_get_odd_collatz/p123_get_odd_collatz_proof_manual.v), and ran the required final sequence:
+
+`symexec -> dep coqc -> goal -> proof_auto -> proof_manual -> goal_check`
+
+All passed. Logs are written at `logs/issues.md` and `logs/metrics.md`. Cleanup removed workflow `.tmp` and Coq byproducts; only the sandbox-managed busy `logs/.tmp` mount remains.
+
+Final Result: Success

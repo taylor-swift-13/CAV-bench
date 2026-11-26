@@ -1,0 +1,11 @@
+Final Result: Fail
+
+I could not complete runner-acceptable verification in this mirror.
+
+Blocking issue: the required read-only staged dependency [p147_get_matrix_triples.v](/home/yangfp/CAV/DLC/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260712_09234724521_p147_get_matrix_triples/deps/p147_get_matrix_triples.v:1) fails the first final-check `coqc` gate with:
+
+```text
+Syntax Error: Lexer: Unterminated comment
+```
+
+I did not edit `deps/` because the prompt marks it read-only. I also ran the exact symexec command; it fails on missing loop invariants at the active C file line 51. I recorded the details in [issues.md](/home/yangfp/CAV/DLC/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260712_09234724521_p147_get_matrix_triples/logs/issues.md:1) and [metrics.md](/home/yangfp/CAV/DLC/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260712_09234724521_p147_get_matrix_triples/logs/metrics.md:1).

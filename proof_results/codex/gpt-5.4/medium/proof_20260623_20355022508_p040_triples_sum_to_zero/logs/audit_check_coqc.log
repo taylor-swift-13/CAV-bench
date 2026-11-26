@@ -1,0 +1,10 @@
+[audit] source integrity passed
+[audit] bash -lc cd SeparationLogic && coqc -Q examples/CAV/proof_20260623_20355022508_p040_triples_sum_to_zero/deps '' -R SeparationLogic SimpleC.SL -R unifysl Logic -R sets SetsClass -R compcert_lib compcert.lib -R auxlibs AUXLib -R examples SimpleC.EE -R StrategyLib SimpleC.StrategyLib -R Common SimpleC.Common -R fixedpoints FP -R MonadLib MonadLib -R listlib ListLib examples/CAV/proof_20260623_20355022508_p040_triples_sum_to_zero/deps/p040_triples_sum_to_zero.v
+[audit] bash -lc cd SeparationLogic && coqc -Q examples/CAV/proof_20260623_20355022508_p040_triples_sum_to_zero/deps '' -R SeparationLogic SimpleC.SL -R unifysl Logic -R sets SetsClass -R compcert_lib compcert.lib -R auxlibs AUXLib -R examples SimpleC.EE -R StrategyLib SimpleC.StrategyLib -R Common SimpleC.Common -R fixedpoints FP -R MonadLib MonadLib -R listlib ListLib examples/CAV/proof_20260623_20355022508_p040_triples_sum_to_zero/p040_triples_sum_to_zero_goal.v
+File "./examples/CAV/proof_20260623_20355022508_p040_triples_sum_to_zero/p040_triples_sum_to_zero_goal.v", line 19, characters 0-40:
+Error: Required library p040_triples_sum_to_zero matches several files in
+path (found
+/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/proof_20260623_20355022508_p040_triples_sum_to_zero/deps/p040_triples_sum_to_zero.vo and
+/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260623_20223318648_p040_triples_sum_to_zero/deps/p040_triples_sum_to_zero.vo).
+
+[audit] FAIL: command failed: bash -lc cd SeparationLogic && coqc -Q examples/CAV/proof_20260623_20355022508_p040_triples_sum_to_zero/deps '' -R SeparationLogic SimpleC.SL -R unifysl Logic -R sets SetsClass -R compcert_lib compcert.lib -R auxlibs AUXLib -R examples SimpleC.EE -R StrategyLib SimpleC.StrategyLib -R Common SimpleC.Common -R fixedpoints FP -R MonadLib MonadLib -R listlib ListLib examples/CAV/proof_20260623_20355022508_p040_triples_sum_to_zero/p040_triples_sum_to_zero_goal.v

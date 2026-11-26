@@ -1,0 +1,26 @@
+目前没有达到 `Final Result: Success`。
+
+我已经把 case 推到这些状态：
+- 当前 C annotation 可通过 `symexec` 到文件尾。
+- `goal.v / proof_auto.v / goal_check.v` 都能按给定命令编译。
+- 我修正了 staged spec 导入边界：C 现在导入当前 case 的逻辑路径模块，新增了 [coins_36.v](/home/yangfp/CAV/DLC/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260705_1945109748_p036_fizz_buzz/coins_36.v) 作为当前 case 的 `Z` 规格包装模块。
+
+但还卡在真正的 manual proof 收尾：
+- [p036_fizz_buzz_proof_manual.v](/home/yangfp/CAV/DLC/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260705_1945109748_p036_fizz_buzz/p036_fizz_buzz_proof_manual.v) 仍有 `Abort` / `Admitted`。
+- 我在为 `count_digit7` 构造可用于 VC 的递推 helper lemma 时，发现当前 wrapper 模块的递归定义方案还没稳定下来；这一步必须先完成，后面的 `entail_wit_*` / `return_wit_*` 才能真实证明完。
+- 我没有用额外 `Axiom`/伪证明去绕过这个 gate，所以 final-check 还不能过。
+
+已经修改的文件：
+- [verify_20260705_1945109748_p036_fizz_buzz.c](/home/yangfp/CAV/DLC/CAV-bench/QualifiedCProgramming/QCP_examples/CAV/verify_20260705_1945109748_p036_fizz_buzz/verify_20260705_1945109748_p036_fizz_buzz.c)
+- [coins_36.v](/home/yangfp/CAV/DLC/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260705_1945109748_p036_fizz_buzz/coins_36.v)
+- [p036_fizz_buzz_proof_manual.v](/home/yangfp/CAV/DLC/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260705_1945109748_p036_fizz_buzz/p036_fizz_buzz_proof_manual.v)
+
+已验证通过的命令：
+- 给定 `symexec` 命令
+- `deps/p036_fizz_buzz.v`
+- `p036_fizz_buzz_goal.v`
+- `p036_fizz_buzz_proof_auto.v`
+- `p036_fizz_buzz_proof_manual.v`
+- `p036_fizz_buzz_goal_check.v`
+
+最后两项目前只是因为 `proof_manual.v` 里还留有 `Admitted`，不满足最终交付标准。

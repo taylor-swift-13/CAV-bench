@@ -1,0 +1,1 @@
+2026-06-10T16:43:45.759080Z ERROR codex_core::tools::router: error=write_stdin failed: stdin is closed for this session; rerun exec_command with tty=true to keep stdin open

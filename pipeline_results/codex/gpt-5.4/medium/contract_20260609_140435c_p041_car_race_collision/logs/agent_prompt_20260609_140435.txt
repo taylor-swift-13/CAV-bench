@@ -1,0 +1,8 @@
+Follow this skill as the complete workflow: /home/yangfp/CAV/C/CAV/skills/contract/SKILL.md
+
+Inputs:
+- Raw markdown: `/home/yangfp/CAV/C/CAV/raw/humaneval/p041_car_race_collision.md`
+- Target function: `p041_car_race_collision`
+- Workspace: `/home/yangfp/CAV/C/CAV/pipeline_results/codex/gpt-5.4/medium/contract_20260609_140435c_p041_car_race_collision`
+- Output C: `/home/yangfp/CAV/C/CAV/mid/humaneval/p041_car_race_collision.c`
+- Optional output V: `/home/yangfp/CAV/C/CAV/mid/humaneval/p041_car_race_collision.v`

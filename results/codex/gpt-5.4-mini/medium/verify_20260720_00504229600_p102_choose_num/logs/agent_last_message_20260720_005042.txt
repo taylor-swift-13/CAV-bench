@@ -1,0 +1,13 @@
+Still blocked in `p102_choose_num_proof_manual.v`.
+
+Latest compile failure:
+- `SeparationLogic/examples/CAV/verify_20260720_00504229600_p102_choose_num/p102_choose_num_proof_manual.v:77`
+- The remaining issue is the second singleton witness branch. The proof is down to the `z = y_pre` step after rewriting the bound, but `lia` still isn’t closing it in this context.
+
+What is already done:
+- `symexec` succeeded and generated `p102_choose_num_goal.v`, `p102_choose_num_proof_auto.v`, and `p102_choose_num_proof_manual.v`.
+- `p102_choose_num_goal.v` and `p102_choose_num_proof_auto.v` compile.
+- `p102_choose_num_proof_manual.v` is partially repaired, but not yet compiling cleanly.
+- I did not write final `issues.md` / `metrics.md` yet because the case is not complete.
+
+If you want, I can keep going on the remaining singleton-branch proof until `p102_choose_num_proof_manual.v` compiles and then finish the final-check sequence.

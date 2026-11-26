@@ -1,0 +1,5 @@
+Final Result: Success
+
+- `run_audit.sh` returned `0`.
+- Wrote [issues.md](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260609_0248584585_p027_filp_case/logs/issues.md) and [metrics.md](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260609_0248584585_p027_filp_case/logs/metrics.md).
+- Cleaned generated `.aux` / `.glob` / `.vos` / `.vo` artifacts under the case directory.

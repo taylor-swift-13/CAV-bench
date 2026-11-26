@@ -1,0 +1,10 @@
+Final Result: Fail
+
+Blocker: `p003_below_zero_return_wit_2` is false as generated, not just hard to prove.
+
+- In [p003_below_zero_goal.v](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260608_2303296470_p003_below_zero/p003_below_zero_goal.v#L250), the theorem quantifies `operations_size_pre` and `operations_pre` independently of the antecedent.
+- Its conclusion requires `IntArray.full operations_pre operations_size_pre l`, but the antecedent only gives `IntArray.full operations operations_size l`.
+- By [ArrayLibCore.v](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/SeparationLogic/ArrayLibCore.v#L84), `store_array_length` shows `IntArray.full ... n l` implies `length l = n`, so the conclusion forces `length l = operations_size_pre` even though the premise only fixes `length l = operations_size`.
+- That makes the witness theorem unprovable unless the generated VC is changed.
+
+I stopped here because this is a contract/VC mismatch, not a proof scripting issue.

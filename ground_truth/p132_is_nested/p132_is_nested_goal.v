@@ -25,32 +25,18 @@ From SimpleC.EE.QCP_demos_LLM Require Import char_array_strategy_proof.
 (*----- Function p132_is_nested -----*)
 
 Definition p132_is_nested_safety_wit_1 := 
-forall (str_pre: Z) (len: Z) (l: (@list Z)) ,
-  “ (0 <= len) ” 
-  &&  “ (len < INT_MAX) ” 
-  &&  “ ((Zlength (l)) = len) ” 
-  &&  “ (problem_132_pre l ) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0)) ”
-  &&  ((( &( "state" ) )) # Int  |->_)
+forall (str_pre: Z) (len: Z) (l: (@list Z)) (PreH1 : (0 <= len)) (PreH2 : (len < INT_MAX)) (PreH3 : ((Zlength (l)) = len)) (PreH4 : (problem_132_pre l )) (PreH5 : (ascii_range l )) (PreH6 : forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0))) ,
+  ((( &( "state" ) )) # Int  |->_)
   **  ((( &( "str" ) )) # Ptr  |-> str_pre)
-  **  (CharArray.full str_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
+  **  (CharArray.full str_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
 |--
   “ (0 <= INT_MAX) ” 
   &&  “ ((INT_MIN) <= 0) ”
 .
 
 Definition p132_is_nested_safety_wit_2 := 
-forall (str_pre: Z) (len: Z) (l: (@list Z)) (retval: Z) ,
-  “ (retval = len) ” 
-  &&  “ forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0)) ” 
-  &&  “ (0 <= len) ” 
-  &&  “ (len < INT_MAX) ” 
-  &&  “ ((Zlength (l)) = len) ” 
-  &&  “ (problem_132_pre l ) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < len)) -> ((Znth (k_2) (l) (0)) <> 0)) ”
-  &&  (CharArray.full str_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
+forall (str_pre: Z) (len: Z) (l: (@list Z)) (retval: Z) (PreH1 : (retval = len)) (PreH2 : forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0))) (PreH3 : (0 <= len)) (PreH4 : (len < INT_MAX)) (PreH5 : ((Zlength (l)) = len)) (PreH6 : (problem_132_pre l )) (PreH7 : (ascii_range l )) (PreH8 : forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < len)) -> ((Znth (k_2) (l) (0)) <> 0))) ,
+  (CharArray.full str_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
   **  ((( &( "n" ) )) # Int  |-> retval)
   **  ((( &( "i" ) )) # Int  |->_)
   **  ((( &( "state" ) )) # Int  |-> 0)
@@ -61,19 +47,9 @@ forall (str_pre: Z) (len: Z) (l: (@list Z)) (retval: Z) ,
 .
 
 Definition p132_is_nested_safety_wit_3 := 
-forall (str_pre: Z) (len: Z) (l: (@list Z)) (state: Z) (i: Z) ,
-  “ (i < len) ” 
-  &&  “ ((Zlength (l)) = len) ” 
-  &&  “ (problem_132_pre l ) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0)) ” 
-  &&  “ (0 <= i) ” 
-  &&  “ (i <= len) ” 
-  &&  “ (state = (subseq_state_prefix (i) (l))) ” 
-  &&  “ (0 <= state) ” 
-  &&  “ (state <= 4) ”
-  &&  (CharArray.full str_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
-  **  ((( &( "chr" ) )) # Int  |-> (Znth i (app (l) ((cons (0) (nil)))) 0))
+forall (str_pre: Z) (len: Z) (l: (@list Z)) (state: Z) (i: Z) (PreH1 : (i < len)) (PreH2 : ((Zlength (l)) = len)) (PreH3 : (problem_132_pre l )) (PreH4 : (ascii_range l )) (PreH5 : forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0))) (PreH6 : (0 <= i)) (PreH7 : (i <= len)) (PreH8 : (state = (subseq_state_prefix (i) (l)))) (PreH9 : (0 <= state)) (PreH10 : (state <= 4)) ,
+  (CharArray.full str_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
+  **  ((( &( "chr" ) )) # Int  |-> (Znth i (app (l) ((cons (0) ((@nil Z))))) 0))
   **  ((( &( "str" ) )) # Ptr  |-> str_pre)
   **  ((( &( "n" ) )) # Int  |-> len)
   **  ((( &( "i" ) )) # Int  |-> i)
@@ -84,20 +60,9 @@ forall (str_pre: Z) (len: Z) (l: (@list Z)) (state: Z) (i: Z) ,
 .
 
 Definition p132_is_nested_safety_wit_4 := 
-forall (str_pre: Z) (len: Z) (l: (@list Z)) (state: Z) (i: Z) ,
-  “ (state = 0) ” 
-  &&  “ (i < len) ” 
-  &&  “ ((Zlength (l)) = len) ” 
-  &&  “ (problem_132_pre l ) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0)) ” 
-  &&  “ (0 <= i) ” 
-  &&  “ (i <= len) ” 
-  &&  “ (state = (subseq_state_prefix (i) (l))) ” 
-  &&  “ (0 <= state) ” 
-  &&  “ (state <= 4) ”
-  &&  (CharArray.full str_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
-  **  ((( &( "chr" ) )) # Int  |-> (Znth i (app (l) ((cons (0) (nil)))) 0))
+forall (str_pre: Z) (len: Z) (l: (@list Z)) (state: Z) (i: Z) (PreH1 : (state = 0)) (PreH2 : (i < len)) (PreH3 : ((Zlength (l)) = len)) (PreH4 : (problem_132_pre l )) (PreH5 : (ascii_range l )) (PreH6 : forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0))) (PreH7 : (0 <= i)) (PreH8 : (i <= len)) (PreH9 : (state = (subseq_state_prefix (i) (l)))) (PreH10 : (0 <= state)) (PreH11 : (state <= 4)) ,
+  (CharArray.full str_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
+  **  ((( &( "chr" ) )) # Int  |-> (Znth i (app (l) ((cons (0) ((@nil Z))))) 0))
   **  ((( &( "str" ) )) # Ptr  |-> str_pre)
   **  ((( &( "n" ) )) # Int  |-> len)
   **  ((( &( "i" ) )) # Int  |-> i)
@@ -108,21 +73,9 @@ forall (str_pre: Z) (len: Z) (l: (@list Z)) (state: Z) (i: Z) ,
 .
 
 Definition p132_is_nested_safety_wit_5 := 
-forall (str_pre: Z) (len: Z) (l: (@list Z)) (state: Z) (i: Z) ,
-  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) = 91) ” 
-  &&  “ (state = 0) ” 
-  &&  “ (i < len) ” 
-  &&  “ ((Zlength (l)) = len) ” 
-  &&  “ (problem_132_pre l ) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0)) ” 
-  &&  “ (0 <= i) ” 
-  &&  “ (i <= len) ” 
-  &&  “ (state = (subseq_state_prefix (i) (l))) ” 
-  &&  “ (0 <= state) ” 
-  &&  “ (state <= 4) ”
-  &&  (CharArray.full str_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
-  **  ((( &( "chr" ) )) # Int  |-> (Znth i (app (l) ((cons (0) (nil)))) 0))
+forall (str_pre: Z) (len: Z) (l: (@list Z)) (state: Z) (i: Z) (PreH1 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) = 91)) (PreH2 : (state = 0)) (PreH3 : (i < len)) (PreH4 : ((Zlength (l)) = len)) (PreH5 : (problem_132_pre l )) (PreH6 : (ascii_range l )) (PreH7 : forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0))) (PreH8 : (0 <= i)) (PreH9 : (i <= len)) (PreH10 : (state = (subseq_state_prefix (i) (l)))) (PreH11 : (0 <= state)) (PreH12 : (state <= 4)) ,
+  (CharArray.full str_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
+  **  ((( &( "chr" ) )) # Int  |-> (Znth i (app (l) ((cons (0) ((@nil Z))))) 0))
   **  ((( &( "str" ) )) # Ptr  |-> str_pre)
   **  ((( &( "n" ) )) # Int  |-> len)
   **  ((( &( "i" ) )) # Int  |-> i)
@@ -133,20 +86,9 @@ forall (str_pre: Z) (len: Z) (l: (@list Z)) (state: Z) (i: Z) ,
 .
 
 Definition p132_is_nested_safety_wit_6 := 
-forall (str_pre: Z) (len: Z) (l: (@list Z)) (state: Z) (i: Z) ,
-  “ (state <> 0) ” 
-  &&  “ (i < len) ” 
-  &&  “ ((Zlength (l)) = len) ” 
-  &&  “ (problem_132_pre l ) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0)) ” 
-  &&  “ (0 <= i) ” 
-  &&  “ (i <= len) ” 
-  &&  “ (state = (subseq_state_prefix (i) (l))) ” 
-  &&  “ (0 <= state) ” 
-  &&  “ (state <= 4) ”
-  &&  (CharArray.full str_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
-  **  ((( &( "chr" ) )) # Int  |-> (Znth i (app (l) ((cons (0) (nil)))) 0))
+forall (str_pre: Z) (len: Z) (l: (@list Z)) (state: Z) (i: Z) (PreH1 : (state <> 0)) (PreH2 : (i < len)) (PreH3 : ((Zlength (l)) = len)) (PreH4 : (problem_132_pre l )) (PreH5 : (ascii_range l )) (PreH6 : forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0))) (PreH7 : (0 <= i)) (PreH8 : (i <= len)) (PreH9 : (state = (subseq_state_prefix (i) (l)))) (PreH10 : (0 <= state)) (PreH11 : (state <= 4)) ,
+  (CharArray.full str_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
+  **  ((( &( "chr" ) )) # Int  |-> (Znth i (app (l) ((cons (0) ((@nil Z))))) 0))
   **  ((( &( "str" ) )) # Ptr  |-> str_pre)
   **  ((( &( "n" ) )) # Int  |-> len)
   **  ((( &( "i" ) )) # Int  |-> i)
@@ -157,21 +99,9 @@ forall (str_pre: Z) (len: Z) (l: (@list Z)) (state: Z) (i: Z) ,
 .
 
 Definition p132_is_nested_safety_wit_7 := 
-forall (str_pre: Z) (len: Z) (l: (@list Z)) (state: Z) (i: Z) ,
-  “ (state = 1) ” 
-  &&  “ (state <> 0) ” 
-  &&  “ (i < len) ” 
-  &&  “ ((Zlength (l)) = len) ” 
-  &&  “ (problem_132_pre l ) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0)) ” 
-  &&  “ (0 <= i) ” 
-  &&  “ (i <= len) ” 
-  &&  “ (state = (subseq_state_prefix (i) (l))) ” 
-  &&  “ (0 <= state) ” 
-  &&  “ (state <= 4) ”
-  &&  (CharArray.full str_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
-  **  ((( &( "chr" ) )) # Int  |-> (Znth i (app (l) ((cons (0) (nil)))) 0))
+forall (str_pre: Z) (len: Z) (l: (@list Z)) (state: Z) (i: Z) (PreH1 : (state = 1)) (PreH2 : (state <> 0)) (PreH3 : (i < len)) (PreH4 : ((Zlength (l)) = len)) (PreH5 : (problem_132_pre l )) (PreH6 : (ascii_range l )) (PreH7 : forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0))) (PreH8 : (0 <= i)) (PreH9 : (i <= len)) (PreH10 : (state = (subseq_state_prefix (i) (l)))) (PreH11 : (0 <= state)) (PreH12 : (state <= 4)) ,
+  (CharArray.full str_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
+  **  ((( &( "chr" ) )) # Int  |-> (Znth i (app (l) ((cons (0) ((@nil Z))))) 0))
   **  ((( &( "str" ) )) # Ptr  |-> str_pre)
   **  ((( &( "n" ) )) # Int  |-> len)
   **  ((( &( "i" ) )) # Int  |-> i)
@@ -182,22 +112,9 @@ forall (str_pre: Z) (len: Z) (l: (@list Z)) (state: Z) (i: Z) ,
 .
 
 Definition p132_is_nested_safety_wit_8 := 
-forall (str_pre: Z) (len: Z) (l: (@list Z)) (state: Z) (i: Z) ,
-  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) = 91) ” 
-  &&  “ (state = 1) ” 
-  &&  “ (state <> 0) ” 
-  &&  “ (i < len) ” 
-  &&  “ ((Zlength (l)) = len) ” 
-  &&  “ (problem_132_pre l ) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0)) ” 
-  &&  “ (0 <= i) ” 
-  &&  “ (i <= len) ” 
-  &&  “ (state = (subseq_state_prefix (i) (l))) ” 
-  &&  “ (0 <= state) ” 
-  &&  “ (state <= 4) ”
-  &&  (CharArray.full str_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
-  **  ((( &( "chr" ) )) # Int  |-> (Znth i (app (l) ((cons (0) (nil)))) 0))
+forall (str_pre: Z) (len: Z) (l: (@list Z)) (state: Z) (i: Z) (PreH1 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) = 91)) (PreH2 : (state = 1)) (PreH3 : (state <> 0)) (PreH4 : (i < len)) (PreH5 : ((Zlength (l)) = len)) (PreH6 : (problem_132_pre l )) (PreH7 : (ascii_range l )) (PreH8 : forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0))) (PreH9 : (0 <= i)) (PreH10 : (i <= len)) (PreH11 : (state = (subseq_state_prefix (i) (l)))) (PreH12 : (0 <= state)) (PreH13 : (state <= 4)) ,
+  (CharArray.full str_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
+  **  ((( &( "chr" ) )) # Int  |-> (Znth i (app (l) ((cons (0) ((@nil Z))))) 0))
   **  ((( &( "str" ) )) # Ptr  |-> str_pre)
   **  ((( &( "n" ) )) # Int  |-> len)
   **  ((( &( "i" ) )) # Int  |-> i)
@@ -208,21 +125,9 @@ forall (str_pre: Z) (len: Z) (l: (@list Z)) (state: Z) (i: Z) ,
 .
 
 Definition p132_is_nested_safety_wit_9 := 
-forall (str_pre: Z) (len: Z) (l: (@list Z)) (state: Z) (i: Z) ,
-  “ (state <> 1) ” 
-  &&  “ (state <> 0) ” 
-  &&  “ (i < len) ” 
-  &&  “ ((Zlength (l)) = len) ” 
-  &&  “ (problem_132_pre l ) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0)) ” 
-  &&  “ (0 <= i) ” 
-  &&  “ (i <= len) ” 
-  &&  “ (state = (subseq_state_prefix (i) (l))) ” 
-  &&  “ (0 <= state) ” 
-  &&  “ (state <= 4) ”
-  &&  (CharArray.full str_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
-  **  ((( &( "chr" ) )) # Int  |-> (Znth i (app (l) ((cons (0) (nil)))) 0))
+forall (str_pre: Z) (len: Z) (l: (@list Z)) (state: Z) (i: Z) (PreH1 : (state <> 1)) (PreH2 : (state <> 0)) (PreH3 : (i < len)) (PreH4 : ((Zlength (l)) = len)) (PreH5 : (problem_132_pre l )) (PreH6 : (ascii_range l )) (PreH7 : forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0))) (PreH8 : (0 <= i)) (PreH9 : (i <= len)) (PreH10 : (state = (subseq_state_prefix (i) (l)))) (PreH11 : (0 <= state)) (PreH12 : (state <= 4)) ,
+  (CharArray.full str_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
+  **  ((( &( "chr" ) )) # Int  |-> (Znth i (app (l) ((cons (0) ((@nil Z))))) 0))
   **  ((( &( "str" ) )) # Ptr  |-> str_pre)
   **  ((( &( "n" ) )) # Int  |-> len)
   **  ((( &( "i" ) )) # Int  |-> i)
@@ -233,22 +138,9 @@ forall (str_pre: Z) (len: Z) (l: (@list Z)) (state: Z) (i: Z) ,
 .
 
 Definition p132_is_nested_safety_wit_10 := 
-forall (str_pre: Z) (len: Z) (l: (@list Z)) (state: Z) (i: Z) ,
-  “ (state = 2) ” 
-  &&  “ (state <> 1) ” 
-  &&  “ (state <> 0) ” 
-  &&  “ (i < len) ” 
-  &&  “ ((Zlength (l)) = len) ” 
-  &&  “ (problem_132_pre l ) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0)) ” 
-  &&  “ (0 <= i) ” 
-  &&  “ (i <= len) ” 
-  &&  “ (state = (subseq_state_prefix (i) (l))) ” 
-  &&  “ (0 <= state) ” 
-  &&  “ (state <= 4) ”
-  &&  (CharArray.full str_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
-  **  ((( &( "chr" ) )) # Int  |-> (Znth i (app (l) ((cons (0) (nil)))) 0))
+forall (str_pre: Z) (len: Z) (l: (@list Z)) (state: Z) (i: Z) (PreH1 : (state = 2)) (PreH2 : (state <> 1)) (PreH3 : (state <> 0)) (PreH4 : (i < len)) (PreH5 : ((Zlength (l)) = len)) (PreH6 : (problem_132_pre l )) (PreH7 : (ascii_range l )) (PreH8 : forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0))) (PreH9 : (0 <= i)) (PreH10 : (i <= len)) (PreH11 : (state = (subseq_state_prefix (i) (l)))) (PreH12 : (0 <= state)) (PreH13 : (state <= 4)) ,
+  (CharArray.full str_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
+  **  ((( &( "chr" ) )) # Int  |-> (Znth i (app (l) ((cons (0) ((@nil Z))))) 0))
   **  ((( &( "str" ) )) # Ptr  |-> str_pre)
   **  ((( &( "n" ) )) # Int  |-> len)
   **  ((( &( "i" ) )) # Int  |-> i)
@@ -259,23 +151,9 @@ forall (str_pre: Z) (len: Z) (l: (@list Z)) (state: Z) (i: Z) ,
 .
 
 Definition p132_is_nested_safety_wit_11 := 
-forall (str_pre: Z) (len: Z) (l: (@list Z)) (state: Z) (i: Z) ,
-  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) = 93) ” 
-  &&  “ (state = 2) ” 
-  &&  “ (state <> 1) ” 
-  &&  “ (state <> 0) ” 
-  &&  “ (i < len) ” 
-  &&  “ ((Zlength (l)) = len) ” 
-  &&  “ (problem_132_pre l ) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0)) ” 
-  &&  “ (0 <= i) ” 
-  &&  “ (i <= len) ” 
-  &&  “ (state = (subseq_state_prefix (i) (l))) ” 
-  &&  “ (0 <= state) ” 
-  &&  “ (state <= 4) ”
-  &&  (CharArray.full str_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
-  **  ((( &( "chr" ) )) # Int  |-> (Znth i (app (l) ((cons (0) (nil)))) 0))
+forall (str_pre: Z) (len: Z) (l: (@list Z)) (state: Z) (i: Z) (PreH1 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) = 93)) (PreH2 : (state = 2)) (PreH3 : (state <> 1)) (PreH4 : (state <> 0)) (PreH5 : (i < len)) (PreH6 : ((Zlength (l)) = len)) (PreH7 : (problem_132_pre l )) (PreH8 : (ascii_range l )) (PreH9 : forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0))) (PreH10 : (0 <= i)) (PreH11 : (i <= len)) (PreH12 : (state = (subseq_state_prefix (i) (l)))) (PreH13 : (0 <= state)) (PreH14 : (state <= 4)) ,
+  (CharArray.full str_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
+  **  ((( &( "chr" ) )) # Int  |-> (Znth i (app (l) ((cons (0) ((@nil Z))))) 0))
   **  ((( &( "str" ) )) # Ptr  |-> str_pre)
   **  ((( &( "n" ) )) # Int  |-> len)
   **  ((( &( "i" ) )) # Int  |-> i)
@@ -286,22 +164,9 @@ forall (str_pre: Z) (len: Z) (l: (@list Z)) (state: Z) (i: Z) ,
 .
 
 Definition p132_is_nested_safety_wit_12 := 
-forall (str_pre: Z) (len: Z) (l: (@list Z)) (state: Z) (i: Z) ,
-  “ (state <> 2) ” 
-  &&  “ (state <> 1) ” 
-  &&  “ (state <> 0) ” 
-  &&  “ (i < len) ” 
-  &&  “ ((Zlength (l)) = len) ” 
-  &&  “ (problem_132_pre l ) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0)) ” 
-  &&  “ (0 <= i) ” 
-  &&  “ (i <= len) ” 
-  &&  “ (state = (subseq_state_prefix (i) (l))) ” 
-  &&  “ (0 <= state) ” 
-  &&  “ (state <= 4) ”
-  &&  (CharArray.full str_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
-  **  ((( &( "chr" ) )) # Int  |-> (Znth i (app (l) ((cons (0) (nil)))) 0))
+forall (str_pre: Z) (len: Z) (l: (@list Z)) (state: Z) (i: Z) (PreH1 : (state <> 2)) (PreH2 : (state <> 1)) (PreH3 : (state <> 0)) (PreH4 : (i < len)) (PreH5 : ((Zlength (l)) = len)) (PreH6 : (problem_132_pre l )) (PreH7 : (ascii_range l )) (PreH8 : forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0))) (PreH9 : (0 <= i)) (PreH10 : (i <= len)) (PreH11 : (state = (subseq_state_prefix (i) (l)))) (PreH12 : (0 <= state)) (PreH13 : (state <= 4)) ,
+  (CharArray.full str_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
+  **  ((( &( "chr" ) )) # Int  |-> (Znth i (app (l) ((cons (0) ((@nil Z))))) 0))
   **  ((( &( "str" ) )) # Ptr  |-> str_pre)
   **  ((( &( "n" ) )) # Int  |-> len)
   **  ((( &( "i" ) )) # Int  |-> i)
@@ -312,23 +177,9 @@ forall (str_pre: Z) (len: Z) (l: (@list Z)) (state: Z) (i: Z) ,
 .
 
 Definition p132_is_nested_safety_wit_13 := 
-forall (str_pre: Z) (len: Z) (l: (@list Z)) (state: Z) (i: Z) ,
-  “ (state = 3) ” 
-  &&  “ (state <> 2) ” 
-  &&  “ (state <> 1) ” 
-  &&  “ (state <> 0) ” 
-  &&  “ (i < len) ” 
-  &&  “ ((Zlength (l)) = len) ” 
-  &&  “ (problem_132_pre l ) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0)) ” 
-  &&  “ (0 <= i) ” 
-  &&  “ (i <= len) ” 
-  &&  “ (state = (subseq_state_prefix (i) (l))) ” 
-  &&  “ (0 <= state) ” 
-  &&  “ (state <= 4) ”
-  &&  (CharArray.full str_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
-  **  ((( &( "chr" ) )) # Int  |-> (Znth i (app (l) ((cons (0) (nil)))) 0))
+forall (str_pre: Z) (len: Z) (l: (@list Z)) (state: Z) (i: Z) (PreH1 : (state = 3)) (PreH2 : (state <> 2)) (PreH3 : (state <> 1)) (PreH4 : (state <> 0)) (PreH5 : (i < len)) (PreH6 : ((Zlength (l)) = len)) (PreH7 : (problem_132_pre l )) (PreH8 : (ascii_range l )) (PreH9 : forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0))) (PreH10 : (0 <= i)) (PreH11 : (i <= len)) (PreH12 : (state = (subseq_state_prefix (i) (l)))) (PreH13 : (0 <= state)) (PreH14 : (state <= 4)) ,
+  (CharArray.full str_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
+  **  ((( &( "chr" ) )) # Int  |-> (Znth i (app (l) ((cons (0) ((@nil Z))))) 0))
   **  ((( &( "str" ) )) # Ptr  |-> str_pre)
   **  ((( &( "n" ) )) # Int  |-> len)
   **  ((( &( "i" ) )) # Int  |-> i)
@@ -339,24 +190,9 @@ forall (str_pre: Z) (len: Z) (l: (@list Z)) (state: Z) (i: Z) ,
 .
 
 Definition p132_is_nested_safety_wit_14 := 
-forall (str_pre: Z) (len: Z) (l: (@list Z)) (state: Z) (i: Z) ,
-  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) = 93) ” 
-  &&  “ (state = 3) ” 
-  &&  “ (state <> 2) ” 
-  &&  “ (state <> 1) ” 
-  &&  “ (state <> 0) ” 
-  &&  “ (i < len) ” 
-  &&  “ ((Zlength (l)) = len) ” 
-  &&  “ (problem_132_pre l ) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0)) ” 
-  &&  “ (0 <= i) ” 
-  &&  “ (i <= len) ” 
-  &&  “ (state = (subseq_state_prefix (i) (l))) ” 
-  &&  “ (0 <= state) ” 
-  &&  “ (state <= 4) ”
-  &&  (CharArray.full str_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
-  **  ((( &( "chr" ) )) # Int  |-> (Znth i (app (l) ((cons (0) (nil)))) 0))
+forall (str_pre: Z) (len: Z) (l: (@list Z)) (state: Z) (i: Z) (PreH1 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) = 93)) (PreH2 : (state = 3)) (PreH3 : (state <> 2)) (PreH4 : (state <> 1)) (PreH5 : (state <> 0)) (PreH6 : (i < len)) (PreH7 : ((Zlength (l)) = len)) (PreH8 : (problem_132_pre l )) (PreH9 : (ascii_range l )) (PreH10 : forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0))) (PreH11 : (0 <= i)) (PreH12 : (i <= len)) (PreH13 : (state = (subseq_state_prefix (i) (l)))) (PreH14 : (0 <= state)) (PreH15 : (state <= 4)) ,
+  (CharArray.full str_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
+  **  ((( &( "chr" ) )) # Int  |-> (Znth i (app (l) ((cons (0) ((@nil Z))))) 0))
   **  ((( &( "str" ) )) # Ptr  |-> str_pre)
   **  ((( &( "n" ) )) # Int  |-> len)
   **  ((( &( "i" ) )) # Int  |-> i)
@@ -367,49 +203,20 @@ forall (str_pre: Z) (len: Z) (l: (@list Z)) (state: Z) (i: Z) ,
 .
 
 Definition p132_is_nested_safety_wit_15 := 
-forall (str_pre: Z) (len: Z) (l: (@list Z)) (state: Z) (i: Z) ,
-  “ (state <> 3) ” 
-  &&  “ (state <> 2) ” 
-  &&  “ (state <> 1) ” 
-  &&  “ (state <> 0) ” 
-  &&  “ (i < len) ” 
-  &&  “ ((Zlength (l)) = len) ” 
-  &&  “ (problem_132_pre l ) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0)) ” 
-  &&  “ (0 <= i) ” 
-  &&  “ (i <= len) ” 
-  &&  “ (state = (subseq_state_prefix (i) (l))) ” 
-  &&  “ (0 <= state) ” 
-  &&  “ (state <= 4) ”
-  &&  (CharArray.full str_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
+forall (str_pre: Z) (len: Z) (l: (@list Z)) (state: Z) (i: Z) (PreH1 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) = 91)) (PreH2 : (state = 0)) (PreH3 : (i < len)) (PreH4 : ((Zlength (l)) = len)) (PreH5 : (problem_132_pre l )) (PreH6 : (ascii_range l )) (PreH7 : forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0))) (PreH8 : (0 <= i)) (PreH9 : (i <= len)) (PreH10 : (state = (subseq_state_prefix (i) (l)))) (PreH11 : (0 <= state)) (PreH12 : (state <= 4)) ,
+  (CharArray.full str_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
   **  ((( &( "str" ) )) # Ptr  |-> str_pre)
   **  ((( &( "n" ) )) # Int  |-> len)
   **  ((( &( "i" ) )) # Int  |-> i)
-  **  ((( &( "state" ) )) # Int  |-> state)
+  **  ((( &( "state" ) )) # Int  |-> 1)
 |--
   “ ((i + 1 ) <= INT_MAX) ” 
   &&  “ ((INT_MIN) <= (i + 1 )) ”
 .
 
 Definition p132_is_nested_safety_wit_16 := 
-forall (str_pre: Z) (len: Z) (l: (@list Z)) (state: Z) (i: Z) ,
-  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) <> 93) ” 
-  &&  “ (state = 3) ” 
-  &&  “ (state <> 2) ” 
-  &&  “ (state <> 1) ” 
-  &&  “ (state <> 0) ” 
-  &&  “ (i < len) ” 
-  &&  “ ((Zlength (l)) = len) ” 
-  &&  “ (problem_132_pre l ) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0)) ” 
-  &&  “ (0 <= i) ” 
-  &&  “ (i <= len) ” 
-  &&  “ (state = (subseq_state_prefix (i) (l))) ” 
-  &&  “ (0 <= state) ” 
-  &&  “ (state <= 4) ”
-  &&  (CharArray.full str_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
+forall (str_pre: Z) (len: Z) (l: (@list Z)) (state: Z) (i: Z) (PreH1 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <> 91)) (PreH2 : (state = 0)) (PreH3 : (i < len)) (PreH4 : ((Zlength (l)) = len)) (PreH5 : (problem_132_pre l )) (PreH6 : (ascii_range l )) (PreH7 : forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0))) (PreH8 : (0 <= i)) (PreH9 : (i <= len)) (PreH10 : (state = (subseq_state_prefix (i) (l)))) (PreH11 : (0 <= state)) (PreH12 : (state <= 4)) ,
+  (CharArray.full str_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
   **  ((( &( "str" ) )) # Ptr  |-> str_pre)
   **  ((( &( "n" ) )) # Int  |-> len)
   **  ((( &( "i" ) )) # Int  |-> i)
@@ -420,49 +227,20 @@ forall (str_pre: Z) (len: Z) (l: (@list Z)) (state: Z) (i: Z) ,
 .
 
 Definition p132_is_nested_safety_wit_17 := 
-forall (str_pre: Z) (len: Z) (l: (@list Z)) (state: Z) (i: Z) ,
-  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) = 93) ” 
-  &&  “ (state = 3) ” 
-  &&  “ (state <> 2) ” 
-  &&  “ (state <> 1) ” 
-  &&  “ (state <> 0) ” 
-  &&  “ (i < len) ” 
-  &&  “ ((Zlength (l)) = len) ” 
-  &&  “ (problem_132_pre l ) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0)) ” 
-  &&  “ (0 <= i) ” 
-  &&  “ (i <= len) ” 
-  &&  “ (state = (subseq_state_prefix (i) (l))) ” 
-  &&  “ (0 <= state) ” 
-  &&  “ (state <= 4) ”
-  &&  (CharArray.full str_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
+forall (str_pre: Z) (len: Z) (l: (@list Z)) (state: Z) (i: Z) (PreH1 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) = 91)) (PreH2 : (state = 1)) (PreH3 : (state <> 0)) (PreH4 : (i < len)) (PreH5 : ((Zlength (l)) = len)) (PreH6 : (problem_132_pre l )) (PreH7 : (ascii_range l )) (PreH8 : forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0))) (PreH9 : (0 <= i)) (PreH10 : (i <= len)) (PreH11 : (state = (subseq_state_prefix (i) (l)))) (PreH12 : (0 <= state)) (PreH13 : (state <= 4)) ,
+  (CharArray.full str_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
   **  ((( &( "str" ) )) # Ptr  |-> str_pre)
   **  ((( &( "n" ) )) # Int  |-> len)
   **  ((( &( "i" ) )) # Int  |-> i)
-  **  ((( &( "state" ) )) # Int  |-> 4)
+  **  ((( &( "state" ) )) # Int  |-> 2)
 |--
   “ ((i + 1 ) <= INT_MAX) ” 
   &&  “ ((INT_MIN) <= (i + 1 )) ”
 .
 
 Definition p132_is_nested_safety_wit_18 := 
-forall (str_pre: Z) (len: Z) (l: (@list Z)) (state: Z) (i: Z) ,
-  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) <> 93) ” 
-  &&  “ (state = 2) ” 
-  &&  “ (state <> 1) ” 
-  &&  “ (state <> 0) ” 
-  &&  “ (i < len) ” 
-  &&  “ ((Zlength (l)) = len) ” 
-  &&  “ (problem_132_pre l ) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0)) ” 
-  &&  “ (0 <= i) ” 
-  &&  “ (i <= len) ” 
-  &&  “ (state = (subseq_state_prefix (i) (l))) ” 
-  &&  “ (0 <= state) ” 
-  &&  “ (state <= 4) ”
-  &&  (CharArray.full str_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
+forall (str_pre: Z) (len: Z) (l: (@list Z)) (state: Z) (i: Z) (PreH1 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <> 91)) (PreH2 : (state = 1)) (PreH3 : (state <> 0)) (PreH4 : (i < len)) (PreH5 : ((Zlength (l)) = len)) (PreH6 : (problem_132_pre l )) (PreH7 : (ascii_range l )) (PreH8 : forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0))) (PreH9 : (0 <= i)) (PreH10 : (i <= len)) (PreH11 : (state = (subseq_state_prefix (i) (l)))) (PreH12 : (0 <= state)) (PreH13 : (state <= 4)) ,
+  (CharArray.full str_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
   **  ((( &( "str" ) )) # Ptr  |-> str_pre)
   **  ((( &( "n" ) )) # Int  |-> len)
   **  ((( &( "i" ) )) # Int  |-> i)
@@ -473,22 +251,8 @@ forall (str_pre: Z) (len: Z) (l: (@list Z)) (state: Z) (i: Z) ,
 .
 
 Definition p132_is_nested_safety_wit_19 := 
-forall (str_pre: Z) (len: Z) (l: (@list Z)) (state: Z) (i: Z) ,
-  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) = 93) ” 
-  &&  “ (state = 2) ” 
-  &&  “ (state <> 1) ” 
-  &&  “ (state <> 0) ” 
-  &&  “ (i < len) ” 
-  &&  “ ((Zlength (l)) = len) ” 
-  &&  “ (problem_132_pre l ) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0)) ” 
-  &&  “ (0 <= i) ” 
-  &&  “ (i <= len) ” 
-  &&  “ (state = (subseq_state_prefix (i) (l))) ” 
-  &&  “ (0 <= state) ” 
-  &&  “ (state <= 4) ”
-  &&  (CharArray.full str_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
+forall (str_pre: Z) (len: Z) (l: (@list Z)) (state: Z) (i: Z) (PreH1 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) = 93)) (PreH2 : (state = 2)) (PreH3 : (state <> 1)) (PreH4 : (state <> 0)) (PreH5 : (i < len)) (PreH6 : ((Zlength (l)) = len)) (PreH7 : (problem_132_pre l )) (PreH8 : (ascii_range l )) (PreH9 : forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0))) (PreH10 : (0 <= i)) (PreH11 : (i <= len)) (PreH12 : (state = (subseq_state_prefix (i) (l)))) (PreH13 : (0 <= state)) (PreH14 : (state <= 4)) ,
+  (CharArray.full str_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
   **  ((( &( "str" ) )) # Ptr  |-> str_pre)
   **  ((( &( "n" ) )) # Int  |-> len)
   **  ((( &( "i" ) )) # Int  |-> i)
@@ -499,21 +263,8 @@ forall (str_pre: Z) (len: Z) (l: (@list Z)) (state: Z) (i: Z) ,
 .
 
 Definition p132_is_nested_safety_wit_20 := 
-forall (str_pre: Z) (len: Z) (l: (@list Z)) (state: Z) (i: Z) ,
-  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) <> 91) ” 
-  &&  “ (state = 1) ” 
-  &&  “ (state <> 0) ” 
-  &&  “ (i < len) ” 
-  &&  “ ((Zlength (l)) = len) ” 
-  &&  “ (problem_132_pre l ) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0)) ” 
-  &&  “ (0 <= i) ” 
-  &&  “ (i <= len) ” 
-  &&  “ (state = (subseq_state_prefix (i) (l))) ” 
-  &&  “ (0 <= state) ” 
-  &&  “ (state <= 4) ”
-  &&  (CharArray.full str_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
+forall (str_pre: Z) (len: Z) (l: (@list Z)) (state: Z) (i: Z) (PreH1 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <> 93)) (PreH2 : (state = 2)) (PreH3 : (state <> 1)) (PreH4 : (state <> 0)) (PreH5 : (i < len)) (PreH6 : ((Zlength (l)) = len)) (PreH7 : (problem_132_pre l )) (PreH8 : (ascii_range l )) (PreH9 : forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0))) (PreH10 : (0 <= i)) (PreH11 : (i <= len)) (PreH12 : (state = (subseq_state_prefix (i) (l)))) (PreH13 : (0 <= state)) (PreH14 : (state <= 4)) ,
+  (CharArray.full str_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
   **  ((( &( "str" ) )) # Ptr  |-> str_pre)
   **  ((( &( "n" ) )) # Int  |-> len)
   **  ((( &( "i" ) )) # Int  |-> i)
@@ -524,45 +275,20 @@ forall (str_pre: Z) (len: Z) (l: (@list Z)) (state: Z) (i: Z) ,
 .
 
 Definition p132_is_nested_safety_wit_21 := 
-forall (str_pre: Z) (len: Z) (l: (@list Z)) (state: Z) (i: Z) ,
-  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) = 91) ” 
-  &&  “ (state = 1) ” 
-  &&  “ (state <> 0) ” 
-  &&  “ (i < len) ” 
-  &&  “ ((Zlength (l)) = len) ” 
-  &&  “ (problem_132_pre l ) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0)) ” 
-  &&  “ (0 <= i) ” 
-  &&  “ (i <= len) ” 
-  &&  “ (state = (subseq_state_prefix (i) (l))) ” 
-  &&  “ (0 <= state) ” 
-  &&  “ (state <= 4) ”
-  &&  (CharArray.full str_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
+forall (str_pre: Z) (len: Z) (l: (@list Z)) (state: Z) (i: Z) (PreH1 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) = 93)) (PreH2 : (state = 3)) (PreH3 : (state <> 2)) (PreH4 : (state <> 1)) (PreH5 : (state <> 0)) (PreH6 : (i < len)) (PreH7 : ((Zlength (l)) = len)) (PreH8 : (problem_132_pre l )) (PreH9 : (ascii_range l )) (PreH10 : forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0))) (PreH11 : (0 <= i)) (PreH12 : (i <= len)) (PreH13 : (state = (subseq_state_prefix (i) (l)))) (PreH14 : (0 <= state)) (PreH15 : (state <= 4)) ,
+  (CharArray.full str_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
   **  ((( &( "str" ) )) # Ptr  |-> str_pre)
   **  ((( &( "n" ) )) # Int  |-> len)
   **  ((( &( "i" ) )) # Int  |-> i)
-  **  ((( &( "state" ) )) # Int  |-> 2)
+  **  ((( &( "state" ) )) # Int  |-> 4)
 |--
   “ ((i + 1 ) <= INT_MAX) ” 
   &&  “ ((INT_MIN) <= (i + 1 )) ”
 .
 
 Definition p132_is_nested_safety_wit_22 := 
-forall (str_pre: Z) (len: Z) (l: (@list Z)) (state: Z) (i: Z) ,
-  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) <> 91) ” 
-  &&  “ (state = 0) ” 
-  &&  “ (i < len) ” 
-  &&  “ ((Zlength (l)) = len) ” 
-  &&  “ (problem_132_pre l ) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0)) ” 
-  &&  “ (0 <= i) ” 
-  &&  “ (i <= len) ” 
-  &&  “ (state = (subseq_state_prefix (i) (l))) ” 
-  &&  “ (0 <= state) ” 
-  &&  “ (state <= 4) ”
-  &&  (CharArray.full str_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
+forall (str_pre: Z) (len: Z) (l: (@list Z)) (state: Z) (i: Z) (PreH1 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <> 93)) (PreH2 : (state = 3)) (PreH3 : (state <> 2)) (PreH4 : (state <> 1)) (PreH5 : (state <> 0)) (PreH6 : (i < len)) (PreH7 : ((Zlength (l)) = len)) (PreH8 : (problem_132_pre l )) (PreH9 : (ascii_range l )) (PreH10 : forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0))) (PreH11 : (0 <= i)) (PreH12 : (i <= len)) (PreH13 : (state = (subseq_state_prefix (i) (l)))) (PreH14 : (0 <= state)) (PreH15 : (state <= 4)) ,
+  (CharArray.full str_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
   **  ((( &( "str" ) )) # Ptr  |-> str_pre)
   **  ((( &( "n" ) )) # Int  |-> len)
   **  ((( &( "i" ) )) # Int  |-> i)
@@ -573,108 +299,57 @@ forall (str_pre: Z) (len: Z) (l: (@list Z)) (state: Z) (i: Z) ,
 .
 
 Definition p132_is_nested_safety_wit_23 := 
-forall (str_pre: Z) (len: Z) (l: (@list Z)) (state: Z) (i: Z) ,
-  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) = 91) ” 
-  &&  “ (state = 0) ” 
-  &&  “ (i < len) ” 
-  &&  “ ((Zlength (l)) = len) ” 
-  &&  “ (problem_132_pre l ) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0)) ” 
-  &&  “ (0 <= i) ” 
-  &&  “ (i <= len) ” 
-  &&  “ (state = (subseq_state_prefix (i) (l))) ” 
-  &&  “ (0 <= state) ” 
-  &&  “ (state <= 4) ”
-  &&  (CharArray.full str_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
+forall (str_pre: Z) (len: Z) (l: (@list Z)) (state: Z) (i: Z) (PreH1 : (state <> 3)) (PreH2 : (state <> 2)) (PreH3 : (state <> 1)) (PreH4 : (state <> 0)) (PreH5 : (i < len)) (PreH6 : ((Zlength (l)) = len)) (PreH7 : (problem_132_pre l )) (PreH8 : (ascii_range l )) (PreH9 : forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0))) (PreH10 : (0 <= i)) (PreH11 : (i <= len)) (PreH12 : (state = (subseq_state_prefix (i) (l)))) (PreH13 : (0 <= state)) (PreH14 : (state <= 4)) ,
+  (CharArray.full str_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
   **  ((( &( "str" ) )) # Ptr  |-> str_pre)
   **  ((( &( "n" ) )) # Int  |-> len)
   **  ((( &( "i" ) )) # Int  |-> i)
-  **  ((( &( "state" ) )) # Int  |-> 1)
+  **  ((( &( "state" ) )) # Int  |-> state)
 |--
   “ ((i + 1 ) <= INT_MAX) ” 
   &&  “ ((INT_MIN) <= (i + 1 )) ”
 .
 
 Definition p132_is_nested_safety_wit_24 := 
-forall (str_pre: Z) (len: Z) (l: (@list Z)) (state: Z) (i: Z) ,
-  “ (i >= len) ” 
-  &&  “ ((Zlength (l)) = len) ” 
-  &&  “ (problem_132_pre l ) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0)) ” 
-  &&  “ (0 <= i) ” 
-  &&  “ (i <= len) ” 
-  &&  “ (state = (subseq_state_prefix (i) (l))) ” 
-  &&  “ (0 <= state) ” 
-  &&  “ (state <= 4) ”
-  &&  ((( &( "str" ) )) # Ptr  |-> str_pre)
+forall (str_pre: Z) (len: Z) (l: (@list Z)) (state: Z) (i: Z) (PreH1 : (i >= len)) (PreH2 : ((Zlength (l)) = len)) (PreH3 : (problem_132_pre l )) (PreH4 : (ascii_range l )) (PreH5 : forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0))) (PreH6 : (0 <= i)) (PreH7 : (i <= len)) (PreH8 : (state = (subseq_state_prefix (i) (l)))) (PreH9 : (0 <= state)) (PreH10 : (state <= 4)) ,
+  ((( &( "str" ) )) # Ptr  |-> str_pre)
   **  ((( &( "n" ) )) # Int  |-> len)
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "state" ) )) # Int  |-> state)
-  **  (CharArray.full str_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
+  **  (CharArray.full str_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
 |--
   “ (4 <= INT_MAX) ” 
   &&  “ ((INT_MIN) <= 4) ”
 .
 
 Definition p132_is_nested_safety_wit_25 := 
-forall (str_pre: Z) (len: Z) (l: (@list Z)) (state: Z) (i: Z) ,
-  “ (state = 4) ” 
-  &&  “ (i >= len) ” 
-  &&  “ ((Zlength (l)) = len) ” 
-  &&  “ (problem_132_pre l ) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0)) ” 
-  &&  “ (0 <= i) ” 
-  &&  “ (i <= len) ” 
-  &&  “ (state = (subseq_state_prefix (i) (l))) ” 
-  &&  “ (0 <= state) ” 
-  &&  “ (state <= 4) ”
-  &&  ((( &( "str" ) )) # Ptr  |-> str_pre)
+forall (str_pre: Z) (len: Z) (l: (@list Z)) (state: Z) (i: Z) (PreH1 : (state = 4)) (PreH2 : (i >= len)) (PreH3 : ((Zlength (l)) = len)) (PreH4 : (problem_132_pre l )) (PreH5 : (ascii_range l )) (PreH6 : forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0))) (PreH7 : (0 <= i)) (PreH8 : (i <= len)) (PreH9 : (state = (subseq_state_prefix (i) (l)))) (PreH10 : (0 <= state)) (PreH11 : (state <= 4)) ,
+  ((( &( "str" ) )) # Ptr  |-> str_pre)
   **  ((( &( "n" ) )) # Int  |-> len)
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "state" ) )) # Int  |-> state)
-  **  (CharArray.full str_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
+  **  (CharArray.full str_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
 |--
   “ (1 <= INT_MAX) ” 
   &&  “ ((INT_MIN) <= 1) ”
 .
 
 Definition p132_is_nested_safety_wit_26 := 
-forall (str_pre: Z) (len: Z) (l: (@list Z)) (state: Z) (i: Z) ,
-  “ (state <> 4) ” 
-  &&  “ (i >= len) ” 
-  &&  “ ((Zlength (l)) = len) ” 
-  &&  “ (problem_132_pre l ) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0)) ” 
-  &&  “ (0 <= i) ” 
-  &&  “ (i <= len) ” 
-  &&  “ (state = (subseq_state_prefix (i) (l))) ” 
-  &&  “ (0 <= state) ” 
-  &&  “ (state <= 4) ”
-  &&  ((( &( "str" ) )) # Ptr  |-> str_pre)
+forall (str_pre: Z) (len: Z) (l: (@list Z)) (state: Z) (i: Z) (PreH1 : (state <> 4)) (PreH2 : (i >= len)) (PreH3 : ((Zlength (l)) = len)) (PreH4 : (problem_132_pre l )) (PreH5 : (ascii_range l )) (PreH6 : forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0))) (PreH7 : (0 <= i)) (PreH8 : (i <= len)) (PreH9 : (state = (subseq_state_prefix (i) (l)))) (PreH10 : (0 <= state)) (PreH11 : (state <= 4)) ,
+  ((( &( "str" ) )) # Ptr  |-> str_pre)
   **  ((( &( "n" ) )) # Int  |-> len)
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "state" ) )) # Int  |-> state)
-  **  (CharArray.full str_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
+  **  (CharArray.full str_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
 |--
   “ (0 <= INT_MAX) ” 
   &&  “ ((INT_MIN) <= 0) ”
 .
 
 Definition p132_is_nested_entail_wit_1 := 
-forall (str_pre: Z) (len: Z) (l: (@list Z)) (retval: Z) ,
-  “ (retval = len) ” 
-  &&  “ forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < len)) -> ((Znth (k_2) (l) (0)) <> 0)) ” 
-  &&  “ (0 <= len) ” 
-  &&  “ (len < INT_MAX) ” 
-  &&  “ ((Zlength (l)) = len) ” 
-  &&  “ (problem_132_pre l ) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ forall (k_3: Z) , (((0 <= k_3) /\ (k_3 < len)) -> ((Znth (k_3) (l) (0)) <> 0)) ”
-  &&  (CharArray.full str_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
+(
+forall (str_pre: Z) (len: Z) (l: (@list Z)) (retval: Z) (PreH1 : (retval = len)) (PreH2 : forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < len)) -> ((Znth (k_2) (l) (0)) <> 0))) (PreH3 : (0 <= len)) (PreH4 : (len < INT_MAX)) (PreH5 : ((Zlength (l)) = len)) (PreH6 : (problem_132_pre l )) (PreH7 : (ascii_range l )) (PreH8 : forall (k_3: Z) , (((0 <= k_3) /\ (k_3 < len)) -> ((Znth (k_3) (l) (0)) <> 0))) ,
+  (CharArray.full str_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
   **  ((( &( "n" ) )) # Int  |-> retval)
 |--
   “ ((Zlength (l)) = len) ” 
@@ -687,24 +362,31 @@ forall (str_pre: Z) (len: Z) (l: (@list Z)) (retval: Z) ,
   &&  “ (0 <= 0) ” 
   &&  “ (0 <= 4) ”
   &&  ((( &( "n" ) )) # Int  |-> len)
-  **  (CharArray.full str_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
+  **  (CharArray.full str_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
+) \/
+(
+forall (len: Z) (l: (@list Z)) (retval: Z) (PreH1 : (retval = len)) (PreH2 : forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < len)) -> ((Znth (k_2) (l) (0)) <> 0))) (PreH3 : (0 <= len)) (PreH4 : (len < INT_MAX)) (PreH5 : ((Zlength (l)) = len)) (PreH6 : (problem_132_pre l )) (PreH7 : (ascii_range l )) (PreH8 : forall (k_3: Z) , (((0 <= k_3) /\ (k_3 < len)) -> ((Znth (k_3) (l) (0)) <> 0))) ,
+  TT && emp 
+|--
+  “ (0 = (subseq_state_prefix (0) (l))) ” 
+  &&  “ forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0)) ”
+  &&  emp
+).
+
+Definition p132_is_nested_entail_wit_1_split_goal_1 := 
+forall (len: Z) (l: (@list Z)) (retval: Z) (PreH1 : (retval = len)) (PreH2 : forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < len)) -> ((Znth (k_2) (l) (0)) <> 0))) (PreH3 : (0 <= len)) (PreH4 : (len < INT_MAX)) (PreH5 : ((Zlength (l)) = len)) (PreH6 : (problem_132_pre l )) (PreH7 : (ascii_range l )) (PreH8 : forall (k_3: Z) , (((0 <= k_3) /\ (k_3 < len)) -> ((Znth (k_3) (l) (0)) <> 0))) ,
+  (0 = (subseq_state_prefix (0) (l)))
+.
+
+Definition p132_is_nested_entail_wit_1_split_goal_2 := 
+forall (len: Z) (l: (@list Z)) (retval: Z) (PreH1 : (retval = len)) (PreH2 : forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < len)) -> ((Znth (k_2) (l) (0)) <> 0))) (PreH3 : (0 <= len)) (PreH4 : (len < INT_MAX)) (PreH5 : ((Zlength (l)) = len)) (PreH6 : (problem_132_pre l )) (PreH7 : (ascii_range l )) (PreH8 : forall (k_3: Z) , (((0 <= k_3) /\ (k_3 < len)) -> ((Znth (k_3) (l) (0)) <> 0))) ,
+  forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0))
 .
 
 Definition p132_is_nested_entail_wit_2_1 := 
-forall (str_pre: Z) (len: Z) (l: (@list Z)) (state: Z) (i: Z) ,
-  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) = 91) ” 
-  &&  “ (state = 0) ” 
-  &&  “ (i < len) ” 
-  &&  “ ((Zlength (l)) = len) ” 
-  &&  “ (problem_132_pre l ) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0)) ” 
-  &&  “ (0 <= i) ” 
-  &&  “ (i <= len) ” 
-  &&  “ (state = (subseq_state_prefix (i) (l))) ” 
-  &&  “ (0 <= state) ” 
-  &&  “ (state <= 4) ”
-  &&  (CharArray.full str_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
+(
+forall (str_pre: Z) (len: Z) (l: (@list Z)) (state: Z) (i: Z) (PreH1 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) = 91)) (PreH2 : (state = 0)) (PreH3 : (i < len)) (PreH4 : ((Zlength (l)) = len)) (PreH5 : (problem_132_pre l )) (PreH6 : (ascii_range l )) (PreH7 : forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0))) (PreH8 : (0 <= i)) (PreH9 : (i <= len)) (PreH10 : (state = (subseq_state_prefix (i) (l)))) (PreH11 : (0 <= state)) (PreH12 : (state <= 4)) ,
+  (CharArray.full str_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
 |--
   “ ((Zlength (l)) = len) ” 
   &&  “ (problem_132_pre l ) ” 
@@ -715,24 +397,25 @@ forall (str_pre: Z) (len: Z) (l: (@list Z)) (state: Z) (i: Z) ,
   &&  “ (1 = (subseq_state_prefix ((i + 1 )) (l))) ” 
   &&  “ (0 <= 1) ” 
   &&  “ (1 <= 4) ”
-  &&  (CharArray.full str_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
+  &&  (CharArray.full str_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
+) \/
+(
+forall (len: Z) (l: (@list Z)) (state: Z) (i: Z) (PreH1 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) = 91)) (PreH2 : (state = 0)) (PreH3 : (i < len)) (PreH4 : ((Zlength (l)) = len)) (PreH5 : (problem_132_pre l )) (PreH6 : (ascii_range l )) (PreH7 : forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0))) (PreH8 : (0 <= i)) (PreH9 : (i <= len)) (PreH10 : (state = (subseq_state_prefix (i) (l)))) (PreH11 : (0 <= state)) (PreH12 : (state <= 4)) ,
+  TT && emp 
+|--
+  “ (1 = (subseq_state_prefix ((i + 1 )) (l))) ”
+  &&  emp
+).
+
+Definition p132_is_nested_entail_wit_2_1_split_goal_1 := 
+forall (len: Z) (l: (@list Z)) (state: Z) (i: Z) (PreH1 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) = 91)) (PreH2 : (state = 0)) (PreH3 : (i < len)) (PreH4 : ((Zlength (l)) = len)) (PreH5 : (problem_132_pre l )) (PreH6 : (ascii_range l )) (PreH7 : forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0))) (PreH8 : (0 <= i)) (PreH9 : (i <= len)) (PreH10 : (state = (subseq_state_prefix (i) (l)))) (PreH11 : (0 <= state)) (PreH12 : (state <= 4)) ,
+  (1 = (subseq_state_prefix ((i + 1 )) (l)))
 .
 
 Definition p132_is_nested_entail_wit_2_2 := 
-forall (str_pre: Z) (len: Z) (l: (@list Z)) (state: Z) (i: Z) ,
-  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) <> 91) ” 
-  &&  “ (state = 0) ” 
-  &&  “ (i < len) ” 
-  &&  “ ((Zlength (l)) = len) ” 
-  &&  “ (problem_132_pre l ) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0)) ” 
-  &&  “ (0 <= i) ” 
-  &&  “ (i <= len) ” 
-  &&  “ (state = (subseq_state_prefix (i) (l))) ” 
-  &&  “ (0 <= state) ” 
-  &&  “ (state <= 4) ”
-  &&  (CharArray.full str_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
+(
+forall (str_pre: Z) (len: Z) (l: (@list Z)) (state: Z) (i: Z) (PreH1 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <> 91)) (PreH2 : (state = 0)) (PreH3 : (i < len)) (PreH4 : ((Zlength (l)) = len)) (PreH5 : (problem_132_pre l )) (PreH6 : (ascii_range l )) (PreH7 : forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0))) (PreH8 : (0 <= i)) (PreH9 : (i <= len)) (PreH10 : (state = (subseq_state_prefix (i) (l)))) (PreH11 : (0 <= state)) (PreH12 : (state <= 4)) ,
+  (CharArray.full str_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
 |--
   “ ((Zlength (l)) = len) ” 
   &&  “ (problem_132_pre l ) ” 
@@ -743,25 +426,25 @@ forall (str_pre: Z) (len: Z) (l: (@list Z)) (state: Z) (i: Z) ,
   &&  “ (state = (subseq_state_prefix ((i + 1 )) (l))) ” 
   &&  “ (0 <= state) ” 
   &&  “ (state <= 4) ”
-  &&  (CharArray.full str_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
+  &&  (CharArray.full str_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
+) \/
+(
+forall (len: Z) (l: (@list Z)) (state: Z) (i: Z) (PreH1 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <> 91)) (PreH2 : (state = 0)) (PreH3 : (i < len)) (PreH4 : ((Zlength (l)) = len)) (PreH5 : (problem_132_pre l )) (PreH6 : (ascii_range l )) (PreH7 : forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0))) (PreH8 : (0 <= i)) (PreH9 : (i <= len)) (PreH10 : (state = (subseq_state_prefix (i) (l)))) (PreH11 : (0 <= state)) (PreH12 : (state <= 4)) ,
+  TT && emp 
+|--
+  “ (0 = (subseq_state_prefix ((i + 1 )) (l))) ”
+  &&  emp
+).
+
+Definition p132_is_nested_entail_wit_2_2_split_goal_1 := 
+forall (len: Z) (l: (@list Z)) (state: Z) (i: Z) (PreH1 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <> 91)) (PreH2 : (state = 0)) (PreH3 : (i < len)) (PreH4 : ((Zlength (l)) = len)) (PreH5 : (problem_132_pre l )) (PreH6 : (ascii_range l )) (PreH7 : forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0))) (PreH8 : (0 <= i)) (PreH9 : (i <= len)) (PreH10 : (state = (subseq_state_prefix (i) (l)))) (PreH11 : (0 <= state)) (PreH12 : (state <= 4)) ,
+  (0 = (subseq_state_prefix ((i + 1 )) (l)))
 .
 
 Definition p132_is_nested_entail_wit_2_3 := 
-forall (str_pre: Z) (len: Z) (l: (@list Z)) (state: Z) (i: Z) ,
-  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) = 91) ” 
-  &&  “ (state = 1) ” 
-  &&  “ (state <> 0) ” 
-  &&  “ (i < len) ” 
-  &&  “ ((Zlength (l)) = len) ” 
-  &&  “ (problem_132_pre l ) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0)) ” 
-  &&  “ (0 <= i) ” 
-  &&  “ (i <= len) ” 
-  &&  “ (state = (subseq_state_prefix (i) (l))) ” 
-  &&  “ (0 <= state) ” 
-  &&  “ (state <= 4) ”
-  &&  (CharArray.full str_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
+(
+forall (str_pre: Z) (len: Z) (l: (@list Z)) (state: Z) (i: Z) (PreH1 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) = 91)) (PreH2 : (state = 1)) (PreH3 : (state <> 0)) (PreH4 : (i < len)) (PreH5 : ((Zlength (l)) = len)) (PreH6 : (problem_132_pre l )) (PreH7 : (ascii_range l )) (PreH8 : forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0))) (PreH9 : (0 <= i)) (PreH10 : (i <= len)) (PreH11 : (state = (subseq_state_prefix (i) (l)))) (PreH12 : (0 <= state)) (PreH13 : (state <= 4)) ,
+  (CharArray.full str_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
 |--
   “ ((Zlength (l)) = len) ” 
   &&  “ (problem_132_pre l ) ” 
@@ -772,25 +455,25 @@ forall (str_pre: Z) (len: Z) (l: (@list Z)) (state: Z) (i: Z) ,
   &&  “ (2 = (subseq_state_prefix ((i + 1 )) (l))) ” 
   &&  “ (0 <= 2) ” 
   &&  “ (2 <= 4) ”
-  &&  (CharArray.full str_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
+  &&  (CharArray.full str_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
+) \/
+(
+forall (len: Z) (l: (@list Z)) (state: Z) (i: Z) (PreH1 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) = 91)) (PreH2 : (state = 1)) (PreH3 : (state <> 0)) (PreH4 : (i < len)) (PreH5 : ((Zlength (l)) = len)) (PreH6 : (problem_132_pre l )) (PreH7 : (ascii_range l )) (PreH8 : forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0))) (PreH9 : (0 <= i)) (PreH10 : (i <= len)) (PreH11 : (state = (subseq_state_prefix (i) (l)))) (PreH12 : (0 <= state)) (PreH13 : (state <= 4)) ,
+  TT && emp 
+|--
+  “ (2 = (subseq_state_prefix ((i + 1 )) (l))) ”
+  &&  emp
+).
+
+Definition p132_is_nested_entail_wit_2_3_split_goal_1 := 
+forall (len: Z) (l: (@list Z)) (state: Z) (i: Z) (PreH1 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) = 91)) (PreH2 : (state = 1)) (PreH3 : (state <> 0)) (PreH4 : (i < len)) (PreH5 : ((Zlength (l)) = len)) (PreH6 : (problem_132_pre l )) (PreH7 : (ascii_range l )) (PreH8 : forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0))) (PreH9 : (0 <= i)) (PreH10 : (i <= len)) (PreH11 : (state = (subseq_state_prefix (i) (l)))) (PreH12 : (0 <= state)) (PreH13 : (state <= 4)) ,
+  (2 = (subseq_state_prefix ((i + 1 )) (l)))
 .
 
 Definition p132_is_nested_entail_wit_2_4 := 
-forall (str_pre: Z) (len: Z) (l: (@list Z)) (state: Z) (i: Z) ,
-  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) <> 91) ” 
-  &&  “ (state = 1) ” 
-  &&  “ (state <> 0) ” 
-  &&  “ (i < len) ” 
-  &&  “ ((Zlength (l)) = len) ” 
-  &&  “ (problem_132_pre l ) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0)) ” 
-  &&  “ (0 <= i) ” 
-  &&  “ (i <= len) ” 
-  &&  “ (state = (subseq_state_prefix (i) (l))) ” 
-  &&  “ (0 <= state) ” 
-  &&  “ (state <= 4) ”
-  &&  (CharArray.full str_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
+(
+forall (str_pre: Z) (len: Z) (l: (@list Z)) (state: Z) (i: Z) (PreH1 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <> 91)) (PreH2 : (state = 1)) (PreH3 : (state <> 0)) (PreH4 : (i < len)) (PreH5 : ((Zlength (l)) = len)) (PreH6 : (problem_132_pre l )) (PreH7 : (ascii_range l )) (PreH8 : forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0))) (PreH9 : (0 <= i)) (PreH10 : (i <= len)) (PreH11 : (state = (subseq_state_prefix (i) (l)))) (PreH12 : (0 <= state)) (PreH13 : (state <= 4)) ,
+  (CharArray.full str_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
 |--
   “ ((Zlength (l)) = len) ” 
   &&  “ (problem_132_pre l ) ” 
@@ -801,26 +484,25 @@ forall (str_pre: Z) (len: Z) (l: (@list Z)) (state: Z) (i: Z) ,
   &&  “ (state = (subseq_state_prefix ((i + 1 )) (l))) ” 
   &&  “ (0 <= state) ” 
   &&  “ (state <= 4) ”
-  &&  (CharArray.full str_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
+  &&  (CharArray.full str_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
+) \/
+(
+forall (len: Z) (l: (@list Z)) (state: Z) (i: Z) (PreH1 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <> 91)) (PreH2 : (state = 1)) (PreH3 : (state <> 0)) (PreH4 : (i < len)) (PreH5 : ((Zlength (l)) = len)) (PreH6 : (problem_132_pre l )) (PreH7 : (ascii_range l )) (PreH8 : forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0))) (PreH9 : (0 <= i)) (PreH10 : (i <= len)) (PreH11 : (state = (subseq_state_prefix (i) (l)))) (PreH12 : (0 <= state)) (PreH13 : (state <= 4)) ,
+  TT && emp 
+|--
+  “ (1 = (subseq_state_prefix ((i + 1 )) (l))) ”
+  &&  emp
+).
+
+Definition p132_is_nested_entail_wit_2_4_split_goal_1 := 
+forall (len: Z) (l: (@list Z)) (state: Z) (i: Z) (PreH1 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <> 91)) (PreH2 : (state = 1)) (PreH3 : (state <> 0)) (PreH4 : (i < len)) (PreH5 : ((Zlength (l)) = len)) (PreH6 : (problem_132_pre l )) (PreH7 : (ascii_range l )) (PreH8 : forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0))) (PreH9 : (0 <= i)) (PreH10 : (i <= len)) (PreH11 : (state = (subseq_state_prefix (i) (l)))) (PreH12 : (0 <= state)) (PreH13 : (state <= 4)) ,
+  (1 = (subseq_state_prefix ((i + 1 )) (l)))
 .
 
 Definition p132_is_nested_entail_wit_2_5 := 
-forall (str_pre: Z) (len: Z) (l: (@list Z)) (state: Z) (i: Z) ,
-  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) = 93) ” 
-  &&  “ (state = 2) ” 
-  &&  “ (state <> 1) ” 
-  &&  “ (state <> 0) ” 
-  &&  “ (i < len) ” 
-  &&  “ ((Zlength (l)) = len) ” 
-  &&  “ (problem_132_pre l ) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0)) ” 
-  &&  “ (0 <= i) ” 
-  &&  “ (i <= len) ” 
-  &&  “ (state = (subseq_state_prefix (i) (l))) ” 
-  &&  “ (0 <= state) ” 
-  &&  “ (state <= 4) ”
-  &&  (CharArray.full str_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
+(
+forall (str_pre: Z) (len: Z) (l: (@list Z)) (state: Z) (i: Z) (PreH1 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) = 93)) (PreH2 : (state = 2)) (PreH3 : (state <> 1)) (PreH4 : (state <> 0)) (PreH5 : (i < len)) (PreH6 : ((Zlength (l)) = len)) (PreH7 : (problem_132_pre l )) (PreH8 : (ascii_range l )) (PreH9 : forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0))) (PreH10 : (0 <= i)) (PreH11 : (i <= len)) (PreH12 : (state = (subseq_state_prefix (i) (l)))) (PreH13 : (0 <= state)) (PreH14 : (state <= 4)) ,
+  (CharArray.full str_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
 |--
   “ ((Zlength (l)) = len) ” 
   &&  “ (problem_132_pre l ) ” 
@@ -831,26 +513,25 @@ forall (str_pre: Z) (len: Z) (l: (@list Z)) (state: Z) (i: Z) ,
   &&  “ (3 = (subseq_state_prefix ((i + 1 )) (l))) ” 
   &&  “ (0 <= 3) ” 
   &&  “ (3 <= 4) ”
-  &&  (CharArray.full str_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
+  &&  (CharArray.full str_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
+) \/
+(
+forall (len: Z) (l: (@list Z)) (state: Z) (i: Z) (PreH1 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) = 93)) (PreH2 : (state = 2)) (PreH3 : (state <> 1)) (PreH4 : (state <> 0)) (PreH5 : (i < len)) (PreH6 : ((Zlength (l)) = len)) (PreH7 : (problem_132_pre l )) (PreH8 : (ascii_range l )) (PreH9 : forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0))) (PreH10 : (0 <= i)) (PreH11 : (i <= len)) (PreH12 : (state = (subseq_state_prefix (i) (l)))) (PreH13 : (0 <= state)) (PreH14 : (state <= 4)) ,
+  TT && emp 
+|--
+  “ (3 = (subseq_state_prefix ((i + 1 )) (l))) ”
+  &&  emp
+).
+
+Definition p132_is_nested_entail_wit_2_5_split_goal_1 := 
+forall (len: Z) (l: (@list Z)) (state: Z) (i: Z) (PreH1 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) = 93)) (PreH2 : (state = 2)) (PreH3 : (state <> 1)) (PreH4 : (state <> 0)) (PreH5 : (i < len)) (PreH6 : ((Zlength (l)) = len)) (PreH7 : (problem_132_pre l )) (PreH8 : (ascii_range l )) (PreH9 : forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0))) (PreH10 : (0 <= i)) (PreH11 : (i <= len)) (PreH12 : (state = (subseq_state_prefix (i) (l)))) (PreH13 : (0 <= state)) (PreH14 : (state <= 4)) ,
+  (3 = (subseq_state_prefix ((i + 1 )) (l)))
 .
 
 Definition p132_is_nested_entail_wit_2_6 := 
-forall (str_pre: Z) (len: Z) (l: (@list Z)) (state: Z) (i: Z) ,
-  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) <> 93) ” 
-  &&  “ (state = 2) ” 
-  &&  “ (state <> 1) ” 
-  &&  “ (state <> 0) ” 
-  &&  “ (i < len) ” 
-  &&  “ ((Zlength (l)) = len) ” 
-  &&  “ (problem_132_pre l ) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0)) ” 
-  &&  “ (0 <= i) ” 
-  &&  “ (i <= len) ” 
-  &&  “ (state = (subseq_state_prefix (i) (l))) ” 
-  &&  “ (0 <= state) ” 
-  &&  “ (state <= 4) ”
-  &&  (CharArray.full str_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
+(
+forall (str_pre: Z) (len: Z) (l: (@list Z)) (state: Z) (i: Z) (PreH1 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <> 93)) (PreH2 : (state = 2)) (PreH3 : (state <> 1)) (PreH4 : (state <> 0)) (PreH5 : (i < len)) (PreH6 : ((Zlength (l)) = len)) (PreH7 : (problem_132_pre l )) (PreH8 : (ascii_range l )) (PreH9 : forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0))) (PreH10 : (0 <= i)) (PreH11 : (i <= len)) (PreH12 : (state = (subseq_state_prefix (i) (l)))) (PreH13 : (0 <= state)) (PreH14 : (state <= 4)) ,
+  (CharArray.full str_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
 |--
   “ ((Zlength (l)) = len) ” 
   &&  “ (problem_132_pre l ) ” 
@@ -861,27 +542,25 @@ forall (str_pre: Z) (len: Z) (l: (@list Z)) (state: Z) (i: Z) ,
   &&  “ (state = (subseq_state_prefix ((i + 1 )) (l))) ” 
   &&  “ (0 <= state) ” 
   &&  “ (state <= 4) ”
-  &&  (CharArray.full str_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
+  &&  (CharArray.full str_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
+) \/
+(
+forall (len: Z) (l: (@list Z)) (state: Z) (i: Z) (PreH1 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <> 93)) (PreH2 : (state = 2)) (PreH3 : (state <> 1)) (PreH4 : (state <> 0)) (PreH5 : (i < len)) (PreH6 : ((Zlength (l)) = len)) (PreH7 : (problem_132_pre l )) (PreH8 : (ascii_range l )) (PreH9 : forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0))) (PreH10 : (0 <= i)) (PreH11 : (i <= len)) (PreH12 : (state = (subseq_state_prefix (i) (l)))) (PreH13 : (0 <= state)) (PreH14 : (state <= 4)) ,
+  TT && emp 
+|--
+  “ (2 = (subseq_state_prefix ((i + 1 )) (l))) ”
+  &&  emp
+).
+
+Definition p132_is_nested_entail_wit_2_6_split_goal_1 := 
+forall (len: Z) (l: (@list Z)) (state: Z) (i: Z) (PreH1 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <> 93)) (PreH2 : (state = 2)) (PreH3 : (state <> 1)) (PreH4 : (state <> 0)) (PreH5 : (i < len)) (PreH6 : ((Zlength (l)) = len)) (PreH7 : (problem_132_pre l )) (PreH8 : (ascii_range l )) (PreH9 : forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0))) (PreH10 : (0 <= i)) (PreH11 : (i <= len)) (PreH12 : (state = (subseq_state_prefix (i) (l)))) (PreH13 : (0 <= state)) (PreH14 : (state <= 4)) ,
+  (2 = (subseq_state_prefix ((i + 1 )) (l)))
 .
 
 Definition p132_is_nested_entail_wit_2_7 := 
-forall (str_pre: Z) (len: Z) (l: (@list Z)) (state: Z) (i: Z) ,
-  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) = 93) ” 
-  &&  “ (state = 3) ” 
-  &&  “ (state <> 2) ” 
-  &&  “ (state <> 1) ” 
-  &&  “ (state <> 0) ” 
-  &&  “ (i < len) ” 
-  &&  “ ((Zlength (l)) = len) ” 
-  &&  “ (problem_132_pre l ) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0)) ” 
-  &&  “ (0 <= i) ” 
-  &&  “ (i <= len) ” 
-  &&  “ (state = (subseq_state_prefix (i) (l))) ” 
-  &&  “ (0 <= state) ” 
-  &&  “ (state <= 4) ”
-  &&  (CharArray.full str_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
+(
+forall (str_pre: Z) (len: Z) (l: (@list Z)) (state: Z) (i: Z) (PreH1 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) = 93)) (PreH2 : (state = 3)) (PreH3 : (state <> 2)) (PreH4 : (state <> 1)) (PreH5 : (state <> 0)) (PreH6 : (i < len)) (PreH7 : ((Zlength (l)) = len)) (PreH8 : (problem_132_pre l )) (PreH9 : (ascii_range l )) (PreH10 : forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0))) (PreH11 : (0 <= i)) (PreH12 : (i <= len)) (PreH13 : (state = (subseq_state_prefix (i) (l)))) (PreH14 : (0 <= state)) (PreH15 : (state <= 4)) ,
+  (CharArray.full str_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
 |--
   “ ((Zlength (l)) = len) ” 
   &&  “ (problem_132_pre l ) ” 
@@ -892,27 +571,25 @@ forall (str_pre: Z) (len: Z) (l: (@list Z)) (state: Z) (i: Z) ,
   &&  “ (4 = (subseq_state_prefix ((i + 1 )) (l))) ” 
   &&  “ (0 <= 4) ” 
   &&  “ (4 <= 4) ”
-  &&  (CharArray.full str_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
+  &&  (CharArray.full str_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
+) \/
+(
+forall (len: Z) (l: (@list Z)) (state: Z) (i: Z) (PreH1 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) = 93)) (PreH2 : (state = 3)) (PreH3 : (state <> 2)) (PreH4 : (state <> 1)) (PreH5 : (state <> 0)) (PreH6 : (i < len)) (PreH7 : ((Zlength (l)) = len)) (PreH8 : (problem_132_pre l )) (PreH9 : (ascii_range l )) (PreH10 : forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0))) (PreH11 : (0 <= i)) (PreH12 : (i <= len)) (PreH13 : (state = (subseq_state_prefix (i) (l)))) (PreH14 : (0 <= state)) (PreH15 : (state <= 4)) ,
+  TT && emp 
+|--
+  “ (4 = (subseq_state_prefix ((i + 1 )) (l))) ”
+  &&  emp
+).
+
+Definition p132_is_nested_entail_wit_2_7_split_goal_1 := 
+forall (len: Z) (l: (@list Z)) (state: Z) (i: Z) (PreH1 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) = 93)) (PreH2 : (state = 3)) (PreH3 : (state <> 2)) (PreH4 : (state <> 1)) (PreH5 : (state <> 0)) (PreH6 : (i < len)) (PreH7 : ((Zlength (l)) = len)) (PreH8 : (problem_132_pre l )) (PreH9 : (ascii_range l )) (PreH10 : forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0))) (PreH11 : (0 <= i)) (PreH12 : (i <= len)) (PreH13 : (state = (subseq_state_prefix (i) (l)))) (PreH14 : (0 <= state)) (PreH15 : (state <= 4)) ,
+  (4 = (subseq_state_prefix ((i + 1 )) (l)))
 .
 
 Definition p132_is_nested_entail_wit_2_8 := 
-forall (str_pre: Z) (len: Z) (l: (@list Z)) (state: Z) (i: Z) ,
-  “ ((Znth i (app (l) ((cons (0) (nil)))) 0) <> 93) ” 
-  &&  “ (state = 3) ” 
-  &&  “ (state <> 2) ” 
-  &&  “ (state <> 1) ” 
-  &&  “ (state <> 0) ” 
-  &&  “ (i < len) ” 
-  &&  “ ((Zlength (l)) = len) ” 
-  &&  “ (problem_132_pre l ) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0)) ” 
-  &&  “ (0 <= i) ” 
-  &&  “ (i <= len) ” 
-  &&  “ (state = (subseq_state_prefix (i) (l))) ” 
-  &&  “ (0 <= state) ” 
-  &&  “ (state <= 4) ”
-  &&  (CharArray.full str_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
+(
+forall (str_pre: Z) (len: Z) (l: (@list Z)) (state: Z) (i: Z) (PreH1 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <> 93)) (PreH2 : (state = 3)) (PreH3 : (state <> 2)) (PreH4 : (state <> 1)) (PreH5 : (state <> 0)) (PreH6 : (i < len)) (PreH7 : ((Zlength (l)) = len)) (PreH8 : (problem_132_pre l )) (PreH9 : (ascii_range l )) (PreH10 : forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0))) (PreH11 : (0 <= i)) (PreH12 : (i <= len)) (PreH13 : (state = (subseq_state_prefix (i) (l)))) (PreH14 : (0 <= state)) (PreH15 : (state <= 4)) ,
+  (CharArray.full str_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
 |--
   “ ((Zlength (l)) = len) ” 
   &&  “ (problem_132_pre l ) ” 
@@ -923,26 +600,25 @@ forall (str_pre: Z) (len: Z) (l: (@list Z)) (state: Z) (i: Z) ,
   &&  “ (state = (subseq_state_prefix ((i + 1 )) (l))) ” 
   &&  “ (0 <= state) ” 
   &&  “ (state <= 4) ”
-  &&  (CharArray.full str_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
+  &&  (CharArray.full str_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
+) \/
+(
+forall (len: Z) (l: (@list Z)) (state: Z) (i: Z) (PreH1 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <> 93)) (PreH2 : (state = 3)) (PreH3 : (state <> 2)) (PreH4 : (state <> 1)) (PreH5 : (state <> 0)) (PreH6 : (i < len)) (PreH7 : ((Zlength (l)) = len)) (PreH8 : (problem_132_pre l )) (PreH9 : (ascii_range l )) (PreH10 : forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0))) (PreH11 : (0 <= i)) (PreH12 : (i <= len)) (PreH13 : (state = (subseq_state_prefix (i) (l)))) (PreH14 : (0 <= state)) (PreH15 : (state <= 4)) ,
+  TT && emp 
+|--
+  “ (3 = (subseq_state_prefix ((i + 1 )) (l))) ”
+  &&  emp
+).
+
+Definition p132_is_nested_entail_wit_2_8_split_goal_1 := 
+forall (len: Z) (l: (@list Z)) (state: Z) (i: Z) (PreH1 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <> 93)) (PreH2 : (state = 3)) (PreH3 : (state <> 2)) (PreH4 : (state <> 1)) (PreH5 : (state <> 0)) (PreH6 : (i < len)) (PreH7 : ((Zlength (l)) = len)) (PreH8 : (problem_132_pre l )) (PreH9 : (ascii_range l )) (PreH10 : forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0))) (PreH11 : (0 <= i)) (PreH12 : (i <= len)) (PreH13 : (state = (subseq_state_prefix (i) (l)))) (PreH14 : (0 <= state)) (PreH15 : (state <= 4)) ,
+  (3 = (subseq_state_prefix ((i + 1 )) (l)))
 .
 
 Definition p132_is_nested_entail_wit_2_9 := 
-forall (str_pre: Z) (len: Z) (l: (@list Z)) (state: Z) (i: Z) ,
-  “ (state <> 3) ” 
-  &&  “ (state <> 2) ” 
-  &&  “ (state <> 1) ” 
-  &&  “ (state <> 0) ” 
-  &&  “ (i < len) ” 
-  &&  “ ((Zlength (l)) = len) ” 
-  &&  “ (problem_132_pre l ) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0)) ” 
-  &&  “ (0 <= i) ” 
-  &&  “ (i <= len) ” 
-  &&  “ (state = (subseq_state_prefix (i) (l))) ” 
-  &&  “ (0 <= state) ” 
-  &&  “ (state <= 4) ”
-  &&  (CharArray.full str_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
+(
+forall (str_pre: Z) (len: Z) (l: (@list Z)) (state: Z) (i: Z) (PreH1 : (state <> 3)) (PreH2 : (state <> 2)) (PreH3 : (state <> 1)) (PreH4 : (state <> 0)) (PreH5 : (i < len)) (PreH6 : ((Zlength (l)) = len)) (PreH7 : (problem_132_pre l )) (PreH8 : (ascii_range l )) (PreH9 : forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0))) (PreH10 : (0 <= i)) (PreH11 : (i <= len)) (PreH12 : (state = (subseq_state_prefix (i) (l)))) (PreH13 : (0 <= state)) (PreH14 : (state <= 4)) ,
+  (CharArray.full str_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
 |--
   “ ((Zlength (l)) = len) ” 
   &&  “ (problem_132_pre l ) ” 
@@ -953,78 +629,116 @@ forall (str_pre: Z) (len: Z) (l: (@list Z)) (state: Z) (i: Z) ,
   &&  “ (state = (subseq_state_prefix ((i + 1 )) (l))) ” 
   &&  “ (0 <= state) ” 
   &&  “ (state <= 4) ”
-  &&  (CharArray.full str_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
+  &&  (CharArray.full str_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
+) \/
+(
+forall (len: Z) (l: (@list Z)) (state: Z) (i: Z) (PreH1 : (state <> 3)) (PreH2 : (state <> 2)) (PreH3 : (state <> 1)) (PreH4 : (state <> 0)) (PreH5 : (i < len)) (PreH6 : ((Zlength (l)) = len)) (PreH7 : (problem_132_pre l )) (PreH8 : (ascii_range l )) (PreH9 : forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0))) (PreH10 : (0 <= i)) (PreH11 : (i <= len)) (PreH12 : (state = (subseq_state_prefix (i) (l)))) (PreH13 : (0 <= state)) (PreH14 : (state <= 4)) ,
+  TT && emp 
+|--
+  “ (state = (subseq_state_prefix ((i + 1 )) (l))) ”
+  &&  emp
+).
+
+Definition p132_is_nested_entail_wit_2_9_split_goal_1 := 
+forall (len: Z) (l: (@list Z)) (state: Z) (i: Z) (PreH1 : (state <> 3)) (PreH2 : (state <> 2)) (PreH3 : (state <> 1)) (PreH4 : (state <> 0)) (PreH5 : (i < len)) (PreH6 : ((Zlength (l)) = len)) (PreH7 : (problem_132_pre l )) (PreH8 : (ascii_range l )) (PreH9 : forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0))) (PreH10 : (0 <= i)) (PreH11 : (i <= len)) (PreH12 : (state = (subseq_state_prefix (i) (l)))) (PreH13 : (0 <= state)) (PreH14 : (state <= 4)) ,
+  (state = (subseq_state_prefix ((i + 1 )) (l)))
 .
 
 Definition p132_is_nested_return_wit_1 := 
-forall (str_pre: Z) (len: Z) (l: (@list Z)) (state: Z) (i: Z) ,
-  “ (state <> 4) ” 
-  &&  “ (i >= len) ” 
-  &&  “ ((Zlength (l)) = len) ” 
-  &&  “ (problem_132_pre l ) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < len)) -> ((Znth (k_2) (l) (0)) <> 0)) ” 
-  &&  “ (0 <= i) ” 
-  &&  “ (i <= len) ” 
-  &&  “ (state = (subseq_state_prefix (i) (l))) ” 
-  &&  “ (0 <= state) ” 
-  &&  “ (state <= 4) ”
-  &&  (CharArray.full str_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
+(
+forall (str_pre: Z) (len: Z) (l: (@list Z)) (state: Z) (i: Z) (PreH1 : (state <> 4)) (PreH2 : (i >= len)) (PreH3 : ((Zlength (l)) = len)) (PreH4 : (problem_132_pre l )) (PreH5 : (ascii_range l )) (PreH6 : forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < len)) -> ((Znth (k_2) (l) (0)) <> 0))) (PreH7 : (0 <= i)) (PreH8 : (i <= len)) (PreH9 : (state = (subseq_state_prefix (i) (l)))) (PreH10 : (0 <= state)) (PreH11 : (state <= 4)) ,
+  (CharArray.full str_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
 |--
   “ forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0)) ” 
   &&  “ (problem_132_spec l 0 ) ”
-  &&  (CharArray.full str_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
+  &&  (CharArray.full str_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
+) \/
+(
+forall (len: Z) (l: (@list Z)) (state: Z) (i: Z) (PreH1 : (state <> 4)) (PreH2 : (i >= len)) (PreH3 : ((Zlength (l)) = len)) (PreH4 : (problem_132_pre l )) (PreH5 : (ascii_range l )) (PreH6 : forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < len)) -> ((Znth (k_2) (l) (0)) <> 0))) (PreH7 : (0 <= i)) (PreH8 : (i <= len)) (PreH9 : (state = (subseq_state_prefix (i) (l)))) (PreH10 : (0 <= state)) (PreH11 : (state <= 4)) ,
+  TT && emp 
+|--
+  “ (problem_132_spec l 0 ) ” 
+  &&  “ forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0)) ”
+  &&  emp
+).
+
+Definition p132_is_nested_return_wit_1_split_goal_1 := 
+forall (len: Z) (l: (@list Z)) (state: Z) (i: Z) (PreH1 : (state <> 4)) (PreH2 : (i >= len)) (PreH3 : ((Zlength (l)) = len)) (PreH4 : (problem_132_pre l )) (PreH5 : (ascii_range l )) (PreH6 : forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < len)) -> ((Znth (k_2) (l) (0)) <> 0))) (PreH7 : (0 <= i)) (PreH8 : (i <= len)) (PreH9 : (state = (subseq_state_prefix (i) (l)))) (PreH10 : (0 <= state)) (PreH11 : (state <= 4)) ,
+  (problem_132_spec l 0 )
+.
+
+Definition p132_is_nested_return_wit_1_split_goal_2 := 
+forall (len: Z) (l: (@list Z)) (state: Z) (i: Z) (PreH1 : (state <> 4)) (PreH2 : (i >= len)) (PreH3 : ((Zlength (l)) = len)) (PreH4 : (problem_132_pre l )) (PreH5 : (ascii_range l )) (PreH6 : forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < len)) -> ((Znth (k_2) (l) (0)) <> 0))) (PreH7 : (0 <= i)) (PreH8 : (i <= len)) (PreH9 : (state = (subseq_state_prefix (i) (l)))) (PreH10 : (0 <= state)) (PreH11 : (state <= 4)) ,
+  forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0))
 .
 
 Definition p132_is_nested_return_wit_2 := 
-forall (str_pre: Z) (len: Z) (l: (@list Z)) (state: Z) (i: Z) ,
-  “ (state = 4) ” 
-  &&  “ (i >= len) ” 
-  &&  “ ((Zlength (l)) = len) ” 
-  &&  “ (problem_132_pre l ) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < len)) -> ((Znth (k_2) (l) (0)) <> 0)) ” 
-  &&  “ (0 <= i) ” 
-  &&  “ (i <= len) ” 
-  &&  “ (state = (subseq_state_prefix (i) (l))) ” 
-  &&  “ (0 <= state) ” 
-  &&  “ (state <= 4) ”
-  &&  (CharArray.full str_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
+(
+forall (str_pre: Z) (len: Z) (l: (@list Z)) (state: Z) (i: Z) (PreH1 : (state = 4)) (PreH2 : (i >= len)) (PreH3 : ((Zlength (l)) = len)) (PreH4 : (problem_132_pre l )) (PreH5 : (ascii_range l )) (PreH6 : forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < len)) -> ((Znth (k_2) (l) (0)) <> 0))) (PreH7 : (0 <= i)) (PreH8 : (i <= len)) (PreH9 : (state = (subseq_state_prefix (i) (l)))) (PreH10 : (0 <= state)) (PreH11 : (state <= 4)) ,
+  (CharArray.full str_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
 |--
   “ forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0)) ” 
   &&  “ (problem_132_spec l 1 ) ”
-  &&  (CharArray.full str_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
+  &&  (CharArray.full str_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
+) \/
+(
+forall (len: Z) (l: (@list Z)) (state: Z) (i: Z) (PreH1 : (state = 4)) (PreH2 : (i >= len)) (PreH3 : ((Zlength (l)) = len)) (PreH4 : (problem_132_pre l )) (PreH5 : (ascii_range l )) (PreH6 : forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < len)) -> ((Znth (k_2) (l) (0)) <> 0))) (PreH7 : (0 <= i)) (PreH8 : (i <= len)) (PreH9 : (state = (subseq_state_prefix (i) (l)))) (PreH10 : (0 <= state)) (PreH11 : (state <= 4)) ,
+  TT && emp 
+|--
+  “ (problem_132_spec l 1 ) ” 
+  &&  “ forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0)) ”
+  &&  emp
+).
+
+Definition p132_is_nested_return_wit_2_split_goal_1 := 
+forall (len: Z) (l: (@list Z)) (state: Z) (i: Z) (PreH1 : (state = 4)) (PreH2 : (i >= len)) (PreH3 : ((Zlength (l)) = len)) (PreH4 : (problem_132_pre l )) (PreH5 : (ascii_range l )) (PreH6 : forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < len)) -> ((Znth (k_2) (l) (0)) <> 0))) (PreH7 : (0 <= i)) (PreH8 : (i <= len)) (PreH9 : (state = (subseq_state_prefix (i) (l)))) (PreH10 : (0 <= state)) (PreH11 : (state <= 4)) ,
+  (problem_132_spec l 1 )
+.
+
+Definition p132_is_nested_return_wit_2_split_goal_2 := 
+forall (len: Z) (l: (@list Z)) (state: Z) (i: Z) (PreH1 : (state = 4)) (PreH2 : (i >= len)) (PreH3 : ((Zlength (l)) = len)) (PreH4 : (problem_132_pre l )) (PreH5 : (ascii_range l )) (PreH6 : forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < len)) -> ((Znth (k_2) (l) (0)) <> 0))) (PreH7 : (0 <= i)) (PreH8 : (i <= len)) (PreH9 : (state = (subseq_state_prefix (i) (l)))) (PreH10 : (0 <= state)) (PreH11 : (state <= 4)) ,
+  forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0))
 .
 
 Definition p132_is_nested_partial_solve_wit_1_pure := 
-forall (str_pre: Z) (len: Z) (l: (@list Z)) ,
-  “ (0 <= len) ” 
-  &&  “ (len < INT_MAX) ” 
-  &&  “ ((Zlength (l)) = len) ” 
-  &&  “ (problem_132_pre l ) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < len)) -> ((Znth (k_2) (l) (0)) <> 0)) ”
-  &&  ((( &( "n" ) )) # Int  |->_)
+(
+forall (str_pre: Z) (len: Z) (l: (@list Z)) (PreH1 : (0 <= len)) (PreH2 : (len < INT_MAX)) (PreH3 : ((Zlength (l)) = len)) (PreH4 : (problem_132_pre l )) (PreH5 : (ascii_range l )) (PreH6 : forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < len)) -> ((Znth (k_2) (l) (0)) <> 0))) ,
+  ((( &( "n" ) )) # Int  |->_)
   **  ((( &( "i" ) )) # Int  |->_)
   **  ((( &( "state" ) )) # Int  |-> 0)
   **  ((( &( "str" ) )) # Ptr  |-> str_pre)
-  **  (CharArray.full str_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
+  **  (CharArray.full str_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
 |--
   “ (0 <= len) ” 
   &&  “ (len < INT_MAX) ” 
   &&  “ ((Zlength (l)) = len) ” 
   &&  “ forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0)) ”
+) \/
+(
+forall (str_pre: Z) (len: Z) (l: (@list Z)) (PreH1 : (0 <= INT_MAX)) (PreH2 : (0 >= INT_MIN)) (PreH3 : (0 <= (len + 1 ))) (PreH4 : (0 <= len)) (PreH5 : (len < INT_MAX)) (PreH6 : ((Zlength (l)) = len)) (PreH7 : (problem_132_pre l )) (PreH8 : (ascii_range l )) (PreH9 : forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < len)) -> ((Znth (k_2) (l) (0)) <> 0))) ,
+  ((( &( "n" ) )) # Int  |->_)
+  **  ((( &( "i" ) )) # Int  |->_)
+  **  ((( &( "state" ) )) # Int  |-> 0)
+  **  ((( &( "str" ) )) # Ptr  |-> str_pre)
+  **  (CharArray.full str_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
+|--
+  “ forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0)) ”
+).
+
+Definition p132_is_nested_partial_solve_wit_1_pure_split_goal_1 := 
+forall (str_pre: Z) (len: Z) (l: (@list Z)) (PreH1 : (0 <= INT_MAX)) (PreH2 : (0 >= INT_MIN)) (PreH3 : (0 <= (len + 1 ))) (PreH4 : (0 <= len)) (PreH5 : (len < INT_MAX)) (PreH6 : ((Zlength (l)) = len)) (PreH7 : (problem_132_pre l )) (PreH8 : (ascii_range l )) (PreH9 : forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < len)) -> ((Znth (k_2) (l) (0)) <> 0))) ,
+  ((( &( "n" ) )) # Int  |->_)
+  **  ((( &( "i" ) )) # Int  |->_)
+  **  ((( &( "state" ) )) # Int  |-> 0)
+  **  ((( &( "str" ) )) # Ptr  |-> str_pre)
+  **  (CharArray.full str_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
+|--
+  “ forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0)) ”
 .
 
 Definition p132_is_nested_partial_solve_wit_1_aux := 
-forall (str_pre: Z) (len: Z) (l: (@list Z)) ,
-  “ (0 <= len) ” 
-  &&  “ (len < INT_MAX) ” 
-  &&  “ ((Zlength (l)) = len) ” 
-  &&  “ (problem_132_pre l ) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < len)) -> ((Znth (k_2) (l) (0)) <> 0)) ”
-  &&  (CharArray.full str_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
+forall (str_pre: Z) (len: Z) (l: (@list Z)) (PreH1 : (0 <= len)) (PreH2 : (len < INT_MAX)) (PreH3 : ((Zlength (l)) = len)) (PreH4 : (problem_132_pre l )) (PreH5 : (ascii_range l )) (PreH6 : forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < len)) -> ((Znth (k_2) (l) (0)) <> 0))) ,
+  (CharArray.full str_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
 |--
   “ (0 <= len) ” 
   &&  “ (len < INT_MAX) ” 
@@ -1036,24 +750,14 @@ forall (str_pre: Z) (len: Z) (l: (@list Z)) ,
   &&  “ (problem_132_pre l ) ” 
   &&  “ (ascii_range l ) ” 
   &&  “ forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < len)) -> ((Znth (k_2) (l) (0)) <> 0)) ”
-  &&  (CharArray.full str_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
+  &&  (CharArray.full str_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
 .
 
 Definition p132_is_nested_partial_solve_wit_1 := p132_is_nested_partial_solve_wit_1_pure -> p132_is_nested_partial_solve_wit_1_aux.
 
 Definition p132_is_nested_partial_solve_wit_2 := 
-forall (str_pre: Z) (len: Z) (l: (@list Z)) (state: Z) (i: Z) ,
-  “ (i < len) ” 
-  &&  “ ((Zlength (l)) = len) ” 
-  &&  “ (problem_132_pre l ) ” 
-  &&  “ (ascii_range l ) ” 
-  &&  “ forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0)) ” 
-  &&  “ (0 <= i) ” 
-  &&  “ (i <= len) ” 
-  &&  “ (state = (subseq_state_prefix (i) (l))) ” 
-  &&  “ (0 <= state) ” 
-  &&  “ (state <= 4) ”
-  &&  (CharArray.full str_pre (len + 1 ) (app (l) ((cons (0) (nil)))) )
+forall (str_pre: Z) (len: Z) (l: (@list Z)) (state: Z) (i: Z) (PreH1 : (i < len)) (PreH2 : ((Zlength (l)) = len)) (PreH3 : (problem_132_pre l )) (PreH4 : (ascii_range l )) (PreH5 : forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0))) (PreH6 : (0 <= i)) (PreH7 : (i <= len)) (PreH8 : (state = (subseq_state_prefix (i) (l)))) (PreH9 : (0 <= state)) (PreH10 : (state <= 4)) ,
+  (CharArray.full str_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
 |--
   “ (i < len) ” 
   &&  “ ((Zlength (l)) = len) ” 
@@ -1065,8 +769,8 @@ forall (str_pre: Z) (len: Z) (l: (@list Z)) (state: Z) (i: Z) ,
   &&  “ (state = (subseq_state_prefix (i) (l))) ” 
   &&  “ (0 <= state) ” 
   &&  “ (state <= 4) ”
-  &&  (((str_pre + (i * sizeof(CHAR) ) )) # Char  |-> (Znth i (app (l) ((cons (0) (nil)))) 0))
-  **  (CharArray.missing_i str_pre i 0 (len + 1 ) (app (l) ((cons (0) (nil)))) )
+  &&  (((str_pre + (i * sizeof(CHAR)))) # Char  |-> (Znth i (app (l) ((cons (0) ((@nil Z))))) 0))
+  **  (CharArray.missing_i str_pre i 0 (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
 .
 
 Module Type VC_Correct.

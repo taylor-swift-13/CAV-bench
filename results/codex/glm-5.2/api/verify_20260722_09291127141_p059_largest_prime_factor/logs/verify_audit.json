@@ -1,0 +1,54 @@
+{
+  "ok": false,
+  "workspace": "/home/yangfp/CAV/2.0.4/CAV-bench/output/verify_20260722_09291127141_p059_largest_prime_factor",
+  "case": "p059_largest_prime_factor",
+  "inputs": {
+    "input_c": "/home/yangfp/CAV/2.0.4/CAV-bench/input/humaneval/p059_largest_prime_factor.c",
+    "input_v": "/home/yangfp/CAV/2.0.4/CAV-bench/input/humaneval/p059_largest_prime_factor.v",
+    "annotated_c": "/home/yangfp/CAV/2.0.4/CAV-bench/annotated/verify_20260722_09291127141_p059_largest_prime_factor.c"
+  },
+  "summary": {
+    "findings": 3,
+    "errors": 3,
+    "warnings": 0,
+    "groups": {
+      "proof_bypass": 3
+    },
+    "categories": {
+      "proof_stub": 3
+    },
+    "ok": false
+  },
+  "findings": [
+    {
+      "case": "p059_largest_prime_factor",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/2.0.4/CAV-bench/output/verify_20260722_09291127141_p059_largest_prime_factor/coq/generated/p059_largest_prime_factor_test.v",
+      "line": 33,
+      "snippet": "Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p059_largest_prime_factor",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/2.0.4/CAV-bench/output/verify_20260722_09291127141_p059_largest_prime_factor/coq/generated/p059_largest_prime_factor_test.v",
+      "line": 53,
+      "snippet": "Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p059_largest_prime_factor",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/2.0.4/CAV-bench/output/verify_20260722_09291127141_p059_largest_prime_factor/coq/generated/p059_largest_prime_factor_test.v",
+      "line": 65,
+      "snippet": "Abort.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    }
+  ]
+}

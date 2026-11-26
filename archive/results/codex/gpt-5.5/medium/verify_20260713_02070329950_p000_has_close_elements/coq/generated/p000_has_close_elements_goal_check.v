@@ -1,0 +1,6 @@
+From SimpleC.EE.CAV.verify_20260713_02070329950_p000_has_close_elements Require Import p000_has_close_elements_goal p000_has_close_elements_proof_auto p000_has_close_elements_proof_manual.
+
+Module VC_Correctness : VC_Correct.
+  Include p000_has_close_elements_proof_auto.
+  Include p000_has_close_elements_proof_manual.
+End VC_Correctness.

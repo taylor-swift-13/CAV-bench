@@ -1,0 +1,22 @@
+未完成。
+
+我已经把当前 case 的 annotation 补到 symexec 可跑通，正式生成了：
+- `p087_get_row_goal.v`
+- `p087_get_row_proof_auto.v`
+- `p087_get_row_proof_manual.v`
+- `p087_get_row_goal_check.v`
+
+修改过的核心文件是：
+- [verify_20260627_16155818952_p087_get_row.c](/home/yangfp/CAV/DLC/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260627_16155818952_p087_get_row/verify_20260627_16155818952_p087_get_row.c)
+
+当前状态：
+- `deps/p087_get_row.v` 编译通过
+- `p087_get_row_goal.v` 编译通过
+- `p087_get_row_proof_auto.v` 编译通过
+- `p087_get_row_goal_check.v` 之前因空 `proof_manual.v` 失败，之后已重新生成 manual skeleton
+- `p087_get_row_proof_manual.v` 仍有大量未完成证明，且我开始替换 `Admitted` 时发现首批 safety obligations 并非纯 `lia`，需要显式证明 `total_cells_prefix_87` 的前缀单调与 `scan_state_87/prefix_state_87` 连接
+
+目前最关键的未完成文件是：
+- [p087_get_row_proof_manual.v](/home/yangfp/CAV/DLC/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260627_16155818952_p087_get_row/p087_get_row_proof_manual.v)
+
+我没有写 `issues.md` / `metrics.md`，因为 case 还没达到可交付的 final-check 状态。

@@ -1,0 +1,5 @@
+`symexec` was run exactly once and succeeded. I also verified the deps and generated `goal`/`proof_auto` files compile under the provided loadpath.
+
+The proof stage is not complete. The generated manual obligations remain unproved, and I did not run the final-check sequence because `p017_parse_music_proof_manual.v` has no real discharged witness proofs yet. To avoid leaving the case in a broken state, I restored [p017_parse_music_proof_manual.v](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/proof_20260622_23360719452_p017_parse_music/p017_parse_music_proof_manual.v) to its generated `Admitted` skeleton and recorded the concrete blockers in [issues.md](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/proof_20260622_23360719452_p017_parse_music/logs/issues.md) and [metrics.md](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/proof_20260622_23360719452_p017_parse_music/logs/metrics.md).
+
+The main blocker is manual proof work for the prefix-step obligations around `music_prefix_output (i + 1)` / `music_prefix_state (i + 1)`. No confirmed `contract_program_mismatch_blocker` was found.

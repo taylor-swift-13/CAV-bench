@@ -1,0 +1,67 @@
+2026-06-17T14:53:19.989429Z ERROR codex_core::tools::router: error=exec_command failed for `/bin/bash -lc "rm -f SeparationLogic/examples/CAV/verify_20260617_2248185920_p050_decode_shift/deps/string_bridge.vo SeparationLogic/examples/CAV/verify_20260617_2248185920_p050_decode_shift/deps/string_bridge.glob SeparationLogic/examples/CAV/verify_20260617_2248185920_p050_decode_shift/deps/p050_decode_shift.vo SeparationLogic/examples/CAV/verify_20260617_2248185920_p050_decode_shift/deps/p050_decode_shift.glob && cd SeparationLogic && coqc -Q examples/CAV/verify_20260617_2248185920_p050_decode_shift/deps '' -exclude-dir deps -R SeparationLogic SimpleC.SL -R unifysl Logic -R sets SetsClass -R compcert_lib compcert.lib -R auxlibs AUXLib -R examples SimpleC.EE -R StrategyLib SimpleC.StrategyLib -R Common SimpleC.Common -R fixedpoints FP -R MonadLib MonadLib -R listlib ListLib examples/CAV/verify_20260617_2248185920_p050_decode_shift/deps/string_bridge.v"`: CreateProcess { message: "Rejected(\"`/bin/bash -lc \\\"rm -f SeparationLogic/examples/CAV/verify_20260617_2248185920_p050_decode_shift/deps/string_bridge.vo SeparationLogic/examples/CAV/verify_20260617_2248185920_p050_decode_shift/deps/string_bridge.glob SeparationLogic/examples/CAV/verify_20260617_2248185920_p050_decode_shift/deps/p050_decode_shift.vo SeparationLogic/examples/CAV/verify_20260617_2248185920_p050_decode_shift/deps/p050_decode_shift.glob && cd SeparationLogic && coqc -Q examples/CAV/verify_20260617_2248185920_p050_decode_shift/deps '' -exclude-dir deps -R SeparationLogic SimpleC.SL -R unifysl Logic -R sets SetsClass -R compcert_lib compcert.lib -R auxlibs AUXLib -R examples SimpleC.EE -R StrategyLib SimpleC.StrategyLib -R Common SimpleC.Common -R fixedpoints FP -R MonadLib MonadLib -R listlib ListLib examples/CAV/verify_20260617_2248185920_p050_decode_shift/deps/string_bridge.v\\\"` rejected: blocked by policy\")" }
+2026-06-17T14:53:26.854898Z ERROR codex_core::tools::router: error=exec_command failed for `/bin/bash -lc 'rm -f SeparationLogic/examples/CAV/verify_20260617_2248185920_p050_decode_shift/deps/string_bridge.vo SeparationLogic/examples/CAV/verify_20260617_2248185920_p050_decode_shift/deps/string_bridge.glob'`: CreateProcess { message: "Rejected(\"`/bin/bash -lc 'rm -f SeparationLogic/examples/CAV/verify_20260617_2248185920_p050_decode_shift/deps/string_bridge.vo SeparationLogic/examples/CAV/verify_20260617_2248185920_p050_decode_shift/deps/string_bridge.glob'` rejected: blocked by policy\")" }
+2026-06-17T14:53:26.886227Z ERROR codex_core::tools::router: error=exec_command failed for `/bin/bash -lc 'rm -f SeparationLogic/examples/CAV/verify_20260617_2248185920_p050_decode_shift/deps/p050_decode_shift.vo SeparationLogic/examples/CAV/verify_20260617_2248185920_p050_decode_shift/deps/p050_decode_shift.glob'`: CreateProcess { message: "Rejected(\"`/bin/bash -lc 'rm -f SeparationLogic/examples/CAV/verify_20260617_2248185920_p050_decode_shift/deps/p050_decode_shift.vo SeparationLogic/examples/CAV/verify_20260617_2248185920_p050_decode_shift/deps/p050_decode_shift.glob'` rejected: blocked by policy\")" }
+2026-06-17T14:54:35.477369Z ERROR codex_core::tools::router: error=Exit code: 1
+Wall time: 0.4 seconds
+Output:
+Failed to write file /home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260617_2248185920_p050_decode_shift/run_audit.sh
+
+2026-06-17T14:54:48.786960Z ERROR codex_core::tools::router: error=Exit code: 1
+Wall time: 0.4 seconds
+Output:
+Failed to write file /home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260617_2248185920_p050_decode_shift/run_audit.sh
+
+2026-06-17T15:08:33.167833Z ERROR codex_core::tools::router: error=apply_patch verification failed: Failed to find expected lines in /home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260617_2248185920_p050_decode_shift/p050_decode_shift_proof_manual.v:
+Proof.
+  pre_process.
+  Exists (app out_l_2 (cons (signed_last_nbits ((((((Znth i (app l (cons 0 nil)) 0) + 5) - 97) % 26) + 97)) 8) nil)).
+  split_pure_spatial.
+  - cancel (CharArray.full s_pre (len + 1) (app l (cons 0 nil))).
+    cancel (CharArray.full out (i + 1) (app out_l_2 (cons (signed_last_nbits ((((((Znth i (app l (cons 0 nil)) 0) + 5) - 97) % 26) + 97)) 8) nil))).
+    cancel (CharArray.undef_seg out (i + 1) (len + 1)).
+  - split_pures.
+    + dump_pre_spatial. lia.
+    + dump_pre_spatial. lia.
+    + dump_pre_spatial. exact H3.
+    + dump_pre_spatial. exact H4.
+    + dump_pre_spatial. exact H5.
+    + dump_pre_spatial. exact H6.
+    + dump_pre_spatial. exact H7.
+    + rewrite Zlength_app, Zlength_cons, Zlength_nil. lia.
+    + intros k Hk.
+      destruct (Z_lt_ge_dec k i).
+      * rewrite app_Znth1 by (rewrite H8; lia). apply H10. lia.
+      * assert (k = i) by lia. subst k.
+        rewrite app_Znth2 by (rewrite H8; lia).
+        simpl.
+        assert (Hchar : 97 <= Znth i l 0 <= 122).
+        {
+          unfold problem_50_pre, lower_char in H6.
+          apply H6; lia.
+        }
+        assert (Hrem : 0 <= ((((Znth i l 0) + 5) - 97) % 26) < 26).
+        {
+          apply Z.rem_bound_pos; lia.
+        }
+        rewrite signed_last_nbits_eq by lia.
+        unfold encode_shift_char.
+        reflexivity.
+    + intros k Hk.
+      destruct (Z_lt_ge_dec k i).
+      * rewrite app_Znth1 by (rewrite H8; lia). apply H11. lia.
+      * assert (k = i) by lia. subst k.
+        rewrite app_Znth2 by (rewrite H8; lia).
+        simpl.
+        assert (Hchar : 97 <= Znth i l 0 <= 122).
+        {
+          unfold problem_50_pre, lower_char in H6.
+          apply H6; lia.
+        }
+        assert (Hrem : 0 <= ((((Znth i l 0) + 5) - 97) % 26) < 26).
+        {
+          apply Z.rem_bound_pos; lia.
+        }
+        rewrite signed_last_nbits_eq by lia.
+        unfold encode_shift_char.
+        reflexivity.
+Qed.

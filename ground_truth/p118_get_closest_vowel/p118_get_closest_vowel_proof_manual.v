@@ -31,6 +31,9 @@ Local Open Scope list_scope.
 
 (* Proof helpers moved from p118_get_closest_vowel.v so public contract files expose definitions only. *)
 
+Require Import gt_qcp210_compat.
+Ltac pre_process ::= gt_pre_process.
+
 Lemma no_candidate_after_step : forall i l,
   ~ closest_vowel_candidate l i ->
   no_candidate_after i l ->
@@ -272,4 +275,10 @@ Proof.
   unfold no_candidate_after, closest_vowel_candidate.
     intros j Hj Hcand.
     lia.
+Qed.
+
+Lemma proof_of_p118_get_closest_vowel_partial_solve_wit_1_pure : p118_get_closest_vowel_partial_solve_wit_1_pure.
+Proof.
+  pre_process.
+  all: try solve [(entailer!; intros; lia) | entailer! | lia | nia | tauto].
 Qed.

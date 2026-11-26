@@ -1,0 +1,8 @@
+`Spec verdict: Buggy`, `Judge verdict: Fail`, `Final Result: Fail`.
+
+I wrote the required outputs to:
+- `../output/eval_20260623_150818e_p021_rescale_to_unit/logs/issues.md`
+- `../output/eval_20260623_150818e_p021_rescale_to_unit/logs/metrics.md`
+- `../output/eval_20260623_150818e_p021_rescale_to_unit/logs/final_result.md`
+
+The key issue is not algorithm-mirroring: the companion `.v` gives a reasonable mathematical rescaling predicate. The failure is that the C contract never binds that predicate to the concrete input array, returned buffer, or returned `FloatArray`: `input_model` ignores the input address, `result_model` ignores the output address, and the top-level `Ensure` omits `__return.data` and `__return.size`. That makes precondition safety, postcondition strength, soundness, parameter coverage, path coverage, and completeness fail; `Precondition strength` was left `Inconclusive` because the original task-domain statement was not visible in the allowed inputs.

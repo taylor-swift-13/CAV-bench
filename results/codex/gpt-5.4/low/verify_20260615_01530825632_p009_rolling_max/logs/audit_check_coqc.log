@@ -1,0 +1,98 @@
+acquired QCP mirror lock: /home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/_cav_locks/verify_20260615_01530825632_p009_rolling_max
+
+staged annotated C: /home/yangfp/CAV/C/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260615_01530825632_p009_rolling_max/verify_20260615_01530825632_p009_rolling_max.c <- /home/yangfp/CAV/C/CAV/annotated/verify_20260615_01530825632_p009_rolling_max.c
+
+staged input header: /home/yangfp/CAV/C/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260615_01530825632_p009_rolling_max/char_array_def.h <- /home/yangfp/CAV/C/CAV/input/humaneval/char_array_def.h
+
+staged input header: /home/yangfp/CAV/C/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260615_01530825632_p009_rolling_max/int_array_def.h <- /home/yangfp/CAV/C/CAV/input/humaneval/int_array_def.h
+
+staged input header: /home/yangfp/CAV/C/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260615_01530825632_p009_rolling_max/long_array_def.h <- /home/yangfp/CAV/C/CAV/input/humaneval/long_array_def.h
+
+staged input header: /home/yangfp/CAV/C/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260615_01530825632_p009_rolling_max/verification_list.h <- /home/yangfp/CAV/C/CAV/input/humaneval/verification_list.h
+
+staged input header: /home/yangfp/CAV/C/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260615_01530825632_p009_rolling_max/verification_stdlib.h <- /home/yangfp/CAV/C/CAV/input/humaneval/verification_stdlib.h
+
+staged read-only bare spec dep: /home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260615_01530825632_p009_rolling_max/deps/p009_rolling_max.v <- /home/yangfp/CAV/C/CAV/input/humaneval/p009_rolling_max.v
+
+staged proof_manual: /home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260615_01530825632_p009_rolling_max/p009_rolling_max_proof_manual.v <- /home/yangfp/CAV/C/CAV/output/verify_20260615_01530825632_p009_rolling_max/coq/generated/p009_rolling_max_proof_manual.v
+
+$ /home/yangfp/CAV/C/CAV/QualifiedCProgramming/linux-binary/symexec --goal-file=SeparationLogic/examples/CAV/verify_20260615_01530825632_p009_rolling_max/p009_rolling_max_goal.v --proof-auto-file=SeparationLogic/examples/CAV/verify_20260615_01530825632_p009_rolling_max/p009_rolling_max_proof_auto.v --proof-manual-file=SeparationLogic/examples/CAV/verify_20260615_01530825632_p009_rolling_max/p009_rolling_max_proof_manual.v --coq-logic-path=SimpleC.EE.CAV.verify_20260615_01530825632_p009_rolling_max -slp QCP_examples/QCP_demos_LLM/ SimpleC.EE.QCP_demos_LLM --input-file=QCP_examples/CAV/verify_20260615_01530825632_p009_rolling_max/verify_20260615_01530825632_p009_rolling_max.c --no-exec-info
+rc=0
+Start to symbolic execution on program : QCP_examples/CAV/verify_20260615_01530825632_p009_rolling_max/verify_20260615_01530825632_p009_rolling_max.c
+Start to parse strategies file int_array
+File Path: /home/yangfp/CAV/C/CAV/QualifiedCProgramming/QCP_examples/QCP_demos_LLM/int_array.strategies
+Finish parsing strategies file int_array
+Start to parse strategies file uint_array
+File Path: /home/yangfp/CAV/C/CAV/QualifiedCProgramming/QCP_examples/QCP_demos_LLM/uint_array.strategies
+Finish parsing strategies file uint_array
+Start to parse strategies file undef_uint_array
+File Path: /home/yangfp/CAV/C/CAV/QualifiedCProgramming/QCP_examples/QCP_demos_LLM/undef_uint_array.strategies
+Finish parsing strategies file undef_uint_array
+Start to parse strategies file array_shape
+File Path: /home/yangfp/CAV/C/CAV/QualifiedCProgramming/QCP_examples/QCP_demos_LLM/array_shape.strategies
+Finish parsing strategies file array_shape
+Symbolic Execution into function p009_rolling_max
+End of symbolic execution of function p009_rolling_max
+Warning: manual proof file not updated. file open failed or file already exists.
+Successfully finished symbolic execution
+
+
+$ coqc /home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260615_01530825632_p009_rolling_max/deps/p009_rolling_max.v
+rc=0
+Warning:
+/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260615_01530825632_p009_rolling_max/deps
+was previously bound to
+SimpleC.EE.CAV.verify_20260615_01530825632_p009_rolling_max.deps; it is
+remapped to <> [overriding-logical-loadpath,filesystem,default]
+
+
+$ coqc /home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260615_01530825632_p009_rolling_max/p009_rolling_max_goal.v
+rc=0
+Warning:
+/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260615_01530825632_p009_rolling_max/deps
+was previously bound to
+SimpleC.EE.CAV.verify_20260615_01530825632_p009_rolling_max.deps; it is
+remapped to <> [overriding-logical-loadpath,filesystem,default]
+
+
+$ coqc /home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260615_01530825632_p009_rolling_max/p009_rolling_max_proof_auto.v
+rc=0
+Warning:
+/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260615_01530825632_p009_rolling_max/deps
+was previously bound to
+SimpleC.EE.CAV.verify_20260615_01530825632_p009_rolling_max.deps; it is
+remapped to <> [overriding-logical-loadpath,filesystem,default]
+
+
+$ coqc /home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260615_01530825632_p009_rolling_max/p009_rolling_max_proof_manual.v
+rc=1
+Warning:
+/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260615_01530825632_p009_rolling_max/deps
+was previously bound to
+SimpleC.EE.CAV.verify_20260615_01530825632_p009_rolling_max.deps; it is
+remapped to <> [overriding-logical-loadpath,filesystem,default]
+File "/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260615_01530825632_p009_rolling_max/p009_rolling_max_proof_manual.v", line 50, characters 6-22:
+Error:
+In environment
+out_size_pre, out_pre, numbers_size_pre, numbers_pre : Z
+lv : list Z
+max : Z
+prefix_out_2 : list Z
+i : Z
+H : Znth i lv 0 <= max
+H0 : i < numbers_size_pre
+H1 : 0 <= numbers_size_pre
+H2 : numbers_size_pre < 2147483647
+H3 : out_size_pre = numbers_size_pre
+H4 : problem_9_pre
+H5 : list_int_range lv
+H6 : 0 <= i
+H7 : i <= numbers_size_pre
+H8 : Zlength prefix_out_2 = i
+H9 : forall k : Z, 0 <= k < i -> prefix_max_at lv k (Znth k prefix_out_2 0)
+H10 : 0 < i
+H11 : prefix_max_at lv (i - 1) max
+Unable to unify "forall m : model, ?M18445 m -> (“ ?M18446 ”) m" with
+ "Zlength (prefix_out_2 ++ max :: nil) = i + 1".
+
+

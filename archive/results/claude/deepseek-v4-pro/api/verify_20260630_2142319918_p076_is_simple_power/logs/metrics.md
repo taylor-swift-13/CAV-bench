@@ -1,0 +1,34 @@
+# Verify Metrics
+
+- Stage: `verify`
+- Status: `Fail`
+- Attempts: `1`
+- Last agent exit code: `1`
+- Start time: `2026-06-30 21:42:32 +0800`
+- End time: `2026-06-30 22:37:16 +0800`
+- Wall-clock time (seconds): `3284.10`
+- Agent: `claude`
+- Model: `deepseek-v4-pro`
+- Reasoning effort: `api`
+- Input C: `/home/yangfp/CAV/C/CAV-bench/input/humaneval/p076_is_simple_power.c`
+- Input V: `/home/yangfp/CAV/C/CAV-bench/input/humaneval/p076_is_simple_power.v`
+- Annotated C snapshot: `/home/yangfp/CAV/C/CAV-bench/output/verify_20260630_2142319918_p076_is_simple_power/annotated/verify_20260630_2142319918_p076_is_simple_power.c`
+- Annotated C global cleanup: `deleted /home/yangfp/CAV/C/CAV-bench/annotated/verify_20260630_2142319918_p076_is_simple_power.c`
+- Prompt file: `/home/yangfp/CAV/C/CAV-bench/output/verify_20260630_2142319918_p076_is_simple_power/logs/agent_prompt_20260630_214232.txt`
+- Agent stdout: `/home/yangfp/CAV/C/CAV-bench/output/verify_20260630_2142319918_p076_is_simple_power/logs/agent_stdout_20260630_214232.jsonl`
+- Agent stdout timeline: `/home/yangfp/CAV/C/CAV-bench/output/verify_20260630_2142319918_p076_is_simple_power/logs/agent_stdout_20260630_214232.jsonl.timeline.tsv`
+- Agent stderr: `/home/yangfp/CAV/C/CAV-bench/output/verify_20260630_2142319918_p076_is_simple_power/logs/agent_stderr_20260630_214232.log`
+- Agent last message: `/home/yangfp/CAV/C/CAV-bench/output/verify_20260630_2142319918_p076_is_simple_power/logs/agent_last_message_20260630_214232.txt`
+- Agent CLI input_tokens: `20606039`
+- Agent CLI output_tokens: `109625`
+- Agent CLI total_tokens: `20715664`
+- Agent CLI uncached_input_tokens: `622423`
+- Agent CLI cache_creation_input_tokens: `0`
+- Agent CLI cache_read_input_tokens: `19983616`
+- Agent CLI claude_stream_input_tokens: `40356502`
+- Agent CLI claude_stream_output_tokens: `756`
+- Agent CLI claude_stream_cache_creation_input_tokens: `0`
+- Agent CLI claude_stream_cache_read_input_tokens: `0`
+- Agent CLI claude_stream_assistant_events: `358`
+- Experience updates: none
+Final Result: Fail

@@ -1,0 +1,4 @@
+[ark-2-deepseek] START p077_iscuber ts=20260713_1208577533
+[ark-2-deepseek] RUN_DONE p077_iscuber rc=1 workspace=output/verify_20260713_1208577533_p077_iscuber
+[ark-2-deepseek] COPIED p077_iscuber -> /home/yangfp/CAV/2.0.4/CAV-bench/results/claude/deepseek-v4-pro/api/verify_20260713_1208577533_p077_iscuber
+[ark-2-deepseek] DONE p077_iscuber rc=1 workspace=output/verify_20260713_1208577533_p077_iscuber

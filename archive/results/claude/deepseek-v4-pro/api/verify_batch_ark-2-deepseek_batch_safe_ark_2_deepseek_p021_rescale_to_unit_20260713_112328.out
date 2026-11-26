@@ -1,0 +1,4 @@
+[ark-2-deepseek] START p021_rescale_to_unit ts=20260713_11232820534
+[ark-2-deepseek] RUN_DONE p021_rescale_to_unit rc=1 workspace=output/verify_20260713_11232820534_p021_rescale_to_unit
+[ark-2-deepseek] COPIED p021_rescale_to_unit -> /home/yangfp/CAV/2.0.4/CAV-bench/results/claude/deepseek-v4-pro/api/verify_20260713_11232820534_p021_rescale_to_unit
+[ark-2-deepseek] DONE p021_rescale_to_unit rc=1 workspace=output/verify_20260713_11232820534_p021_rescale_to_unit

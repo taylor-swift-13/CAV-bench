@@ -1,0 +1,5 @@
+Proof stage completed in [p071_triangle_area_proof_manual.v](/home/yangfp/CAV/2.0.4/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/proof_20260716_001913651_p071_triangle_area/p071_triangle_area_proof_manual.v). I ran symexec exactly once from `QualifiedCProgramming/`, proved the generated manual obligations, and left the staged C unchanged.
+
+The final check sequence succeeded in the required order: `deps/p071_triangle_area.v`, `p071_triangle_area_goal.v`, `p071_triangle_area_proof_auto.v`, `p071_triangle_area_proof_manual.v`, and `p071_triangle_area_goal_check.v`. I also wrote the required logs to [issues.md](/home/yangfp/CAV/2.0.4/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/proof_20260716_001913651_p071_triangle_area/logs/issues.md) and [metrics.md](/home/yangfp/CAV/2.0.4/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/proof_20260716_001913651_p071_triangle_area/logs/metrics.md).
+
+Final Result: Success

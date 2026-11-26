@@ -1,0 +1,7 @@
+$ coqc /home/yangfp/CAV/C/CAV/mid/humaneval/p031_is_prime.v
+rc=0
+
+# stdout
+
+# stderr
+

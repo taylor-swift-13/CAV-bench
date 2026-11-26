@@ -1,0 +1,4 @@
+- Rewrote the raw `realloc`-based implementation into a two-pass, verify-friendly version that uses abstract allocation helpers. This preserves the benchmark's successful-allocation behavior but intentionally abstracts away the raw code's partial-on-allocation-failure behavior.
+- Dropped the input parameter's `const` qualifier in the mid-stage C signature so the function can use the existing local `string.h` contract surface (`store_string` and `strlen`) without adding a parallel `const char *` string API.
+- Plain C syntax checking passed with `cc -fno-builtin -fsyntax-only -I../mid/humaneval ../mid/humaneval/p001_separate_paren_groups.c`. Using `cc` without `-fno-builtin` only reports expected warnings because the local verification `string.h` intentionally redeclares C library string functions with QCP contracts.
+- `check_spec_wellformed` is not available in the current environment `PATH`, so the requested wellformed gate could not be executed here.

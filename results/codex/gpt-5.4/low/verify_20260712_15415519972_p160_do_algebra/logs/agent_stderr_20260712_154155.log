@@ -1,0 +1,6 @@
+2026-07-12T07:49:43.558909Z ERROR codex_core::tools::router: error=write_stdin failed: stdin is closed for this session; rerun exec_command with tty=true to keep stdin open
+2026-07-12T07:54:17.555563Z ERROR codex_core::tools::router: error=apply_patch verification failed: Failed to find expected lines in /home/yangfp/CAV/DLC/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260712_15415519972_p160_do_algebra/p160_do_algebra_proof_manual.v:
+  - subst payload; simpl in *; contradiction.
+  - subst payload; simpl in *; contradiction.
+  - subst payload; simpl in *; contradiction.
+  - subst payload; simpl in *; contradiction.

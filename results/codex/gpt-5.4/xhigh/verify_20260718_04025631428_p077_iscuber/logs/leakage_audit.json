@@ -1,0 +1,23 @@
+{
+  "summary": {
+    "transcripts": 1,
+    "findings": 1,
+    "errors": 1,
+    "categories": [
+      "cav_parent_scan"
+    ],
+    "clean": false
+  },
+  "findings": [
+    {
+      "case": "verify_20260718_04025631428_p077_iscuber",
+      "transcript": "/home/yangfp/CAV/2.0.4/CAV-bench/output/verify_20260718_04025631428_p077_iscuber/logs/agent_stdout_20260718_040256.jsonl",
+      "line": 47,
+      "tool": "Bash",
+      "category": "cav_parent_scan",
+      "severity": "error",
+      "snippet": "/bin/bash -lc \"printf 'case C dir files:\\\\n'; rg --files QCP_examples/CAV/verify_20260718_04025631428_p077_iscuber; printf '\\\\n=====\\\\ncase Coq path candidates:\\\\n'; ls SeparationLogic/examples/CAV | rg '\"'^verify_20260718_04025631428_p077'\"' || true; printf '\\\\n=====\\\\nif exact dir exists, list it:\\\\n'; rg --files SeparationLogic/examples/CAV/verify_20260718_04025631428_p077_iscuber || true\"",
+      "message": "Agent scanned the QCP CAV parent directory instead of the current workspace."
+    }
+  ]
+}

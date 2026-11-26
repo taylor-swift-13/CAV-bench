@@ -1,0 +1,8 @@
+Follow this skill as the complete workflow: /home/yangfp/CAV/C/CAV/skills/contract/SKILL.md
+
+Inputs:
+- Raw markdown: `/home/yangfp/CAV/C/CAV/raw/humaneval/p138_is_equal_to_sum_even.md`
+- Target function: `p138_is_equal_to_sum_even`
+- Workspace: `/home/yangfp/CAV/C/CAV/pipeline_results/codex/gpt-5.4/medium/contract_20260609_153918c_p138_is_equal_to_sum_even`
+- Output C: `/home/yangfp/CAV/C/CAV/mid/humaneval/p138_is_equal_to_sum_even.c`
+- Optional output V: `/home/yangfp/CAV/C/CAV/mid/humaneval/p138_is_equal_to_sum_even.v`

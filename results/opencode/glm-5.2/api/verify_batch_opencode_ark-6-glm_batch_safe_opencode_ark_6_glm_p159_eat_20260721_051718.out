@@ -1,0 +1,4 @@
+[opencode-ark-6-glm] START p159_eat ts=20260721_05171918315
+[opencode-ark-6-glm] RUN_DONE p159_eat rc=0 workspace=output/verify_20260721_05171918315_p159_eat
+[opencode-ark-6-glm] COPIED p159_eat -> /home/yangfp/CAV/main/CAV-bench/results/opencode/glm-5.2/api/verify_20260721_05171918315_p159_eat
+[opencode-ark-6-glm] DONE p159_eat rc=0 workspace=output/verify_20260721_05171918315_p159_eat

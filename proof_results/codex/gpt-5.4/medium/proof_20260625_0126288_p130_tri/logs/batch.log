@@ -1,0 +1,16 @@
+[codex-54-medium] START_PROOF_ONLY p130_tri ts=20260625_0126288 annotated=/home/yangfp/CAV/C/CAV/annotated_input/humaneval/p130_tri.c
+[proof] workspace=/home/yangfp/CAV/C/CAV/output/proof_20260625_0126288_p130_tri
+[proof] input_c=/home/yangfp/CAV/C/CAV/annotated_input/humaneval/p130_tri.c
+[proof] annotated_input_c=/home/yangfp/CAV/C/CAV/annotated_input/humaneval/p130_tri.c
+[proof] function_name=p130_tri
+[proof] qcp_agent_c=/home/yangfp/CAV/C/CAV/QualifiedCProgramming/QCP_examples/CAV/proof_20260625_0126288_p130_tri/proof_20260625_0126288_p130_tri.c
+[proof] agent=codex
+[proof] model=gpt-5.4
+[proof] reasoning_effort=medium
+[proof] agent_exec_failed exit_code=1
+[proof] annotated_collection=collected QCP annotated C: /home/yangfp/CAV/C/CAV/annotated/proof_20260625_0126288_p130_tri.c <- /home/yangfp/CAV/C/CAV/QualifiedCProgramming/QCP_examples/CAV/proof_20260625_0126288_p130_tri/proof_20260625_0126288_p130_tri.c
+[proof] log_collection count=0
+[proof] artifact_collection count=0
+[proof] cleaned_compile_artifacts count=0
+/home/yangfp/CAV/C/CAV/output/proof_20260625_0126288_p130_tri
+[codex-54-medium] RUN_DONE p130_tri rc=1 workspace=output/proof_20260625_0126288_p130_tri

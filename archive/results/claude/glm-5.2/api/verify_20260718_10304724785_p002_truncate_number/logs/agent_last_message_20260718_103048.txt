@@ -1,0 +1,19 @@
+The case is complete. Summary:
+
+## What was done
+
+**Case:** `p002_truncate_number` — `int truncate_number(int n, int d) { return n % d; }` with contract requiring `0 <= n < INT_MAX`, `0 < d < INT_MAX` and ensuring `problem_2_spec_z(n, d, __return)` where the staged spec is `output = Z.modulo n d /\ 0 <= output < d`.
+
+**Workflow followed** (repo-level CAV verify skill + QCP orchestrator phases):
+1. **Annotation/symexec** — annotated C and contract were already sound, so no annotation edits. Ran `symexec` (canonical `-I`/`-slp` flags) → generated the four target `.v` files cleanly.
+2. **VC diagnosis** — the key issue: symexec emits C's `%` as `Z.rem` (truncated remainder, via `sac`-scope notation `x % y := Z.rem x y`), but the spec uses `Z.modulo` (Euclidean). They differ in general, but coincide under the contract precondition. Not a `contract_program_mismatch_blocker`.
+3. **Manual proof** (`proof_manual.v` only — `goal`/`proof_auto`/`goal_check` left as symexec-generated, `proof_auto` not edited per rules):
+   - `proof_of_..._return_wit_1_split_goal_1` (was `Abort`): `Z.rem_mod_nonneg` gives `Z.rem = Z.modulo`; `Z.mod_pos_bound` gives `0 <= o < d`.
+   - `proof_of_..._return_wit_1` (was `Admitted`): `pre_process; entailer!` cancels `emp |-- emp` and reduces to the pure fact, closed by `apply <split_goal>; assumption`.
+   - No `Admitted`/`Abort`/`Axiom`/`admit` remaining.
+4. **Final-check** — dependency-ordered `coqc` (deps → goal → proof_auto → proof_manual → goal_check), all exit 0. `goal_check.v` compiles.
+5. **Logs** — wrote `logs/issues.md` and `logs/metrics.md`; cleaned the `.tmp/` probe directory.
+
+**Completion requirements:** original C/contract preserved; both manual obligations discharged with real proof work from case facts (`PreH1: 0<=n`, `PreH3: 0<d`) + stdlib lemmas; all work inside the active case workspace; no prior-answer/external artifacts used.
+
+Final Result: Success

@@ -1,0 +1,8 @@
+Final Result: Success
+
+Implemented the checked annotations, regenerated QCP goals, completed the manual witness proofs, and ran the final compile boundary successfully. Required logs were written:
+
+- `SeparationLogic/examples/CAV/verify_20260620_12173632050_p080_is_happy/logs/issues.md`
+- `SeparationLogic/examples/CAV/verify_20260620_12173632050_p080_is_happy/logs/metrics.md`
+
+Note: `logs/.tmp/.agents` and `logs/.tmp/.codex` are busy sandbox mounts, so they could not be removed from inside this runner, but case-owned scratch and Coq build artifacts were cleaned.

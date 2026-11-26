@@ -1,0 +1,5 @@
+Final Result: Success
+
+在 [verify_20260613_14474525303_p126_is_sorted.c](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260613_14474525303_p126_is_sorted/verify_20260613_14474525303_p126_is_sorted.c) 里补了循环 `Inv Assert`，使 `symexec` 能完整刷新生成 `goal/proof_auto/proof_manual/goal_check`。随后在 [p126_is_sorted_proof_manual.v](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260613_14474525303_p126_is_sorted/p126_is_sorted_proof_manual.v) 中完成了 7 个必需的 manual witness proofs，没有引入 `Admitted`、`Abort` 或 `Axiom`。
+
+我已写好 [issues.md](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260613_14474525303_p126_is_sorted/logs/issues.md) 和 [metrics.md](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260613_14474525303_p126_is_sorted/logs/metrics.md)，并按要求重跑 `bash SeparationLogic/examples/CAV/verify_20260613_14474525303_p126_is_sorted/run_audit.sh`，结果为 `SUCCESS`。case 相关 `.tmp` 文件和 `.aux` 残留也已清理。

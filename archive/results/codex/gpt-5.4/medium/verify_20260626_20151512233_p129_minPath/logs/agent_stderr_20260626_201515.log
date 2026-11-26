@@ -1,0 +1,4 @@
+2026-06-26T12:31:58.480640Z ERROR codex_core::tools::router: error=apply_patch verification failed: Failed to find expected lines in /home/yangfp/CAV/DLC/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260626_20151512233_p129_minPath/verify_20260626_20151512233_p129_minPath.c:
+        data == out->data &&
+        out->size == k &&
+        2 <= n && n <= 100 &&

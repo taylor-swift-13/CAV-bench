@@ -1,0 +1,13 @@
+2026-06-25T01:27:12.247279Z ERROR codex_models_manager::manager: failed to refresh available models: timeout waiting for child process to exit
+2026-06-25T01:32:37.332513Z ERROR codex_core::tools::router: error=apply_patch verification failed: Failed to find expected lines in /home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/proof_20260625_09240413824_p120_maximum/p120_maximum_proof_manual.v:
+    + dump_pre_spatial.
+      unfold copy_prefix, sublist.
+      simpl.
+      reflexivity.
+Qed.
+2026-06-25T01:46:38.428859Z ERROR codex_models_manager::manager: failed to refresh available models: timeout waiting for child process to exit
+2026-06-25T01:49:43.460535Z ERROR codex_models_manager::manager: failed to refresh available models: timeout waiting for child process to exit
+2026-06-25T02:10:54.217113Z ERROR codex_models_manager::manager: failed to refresh available models: timeout waiting for child process to exit
+2026-06-25T02:24:17.189620Z ERROR codex_models_manager::manager: failed to refresh available models: timeout waiting for child process to exit
+2026-06-25T02:30:23.564751Z ERROR codex_models_manager::manager: failed to refresh available models: timeout waiting for child process to exit
+2026-06-25T02:34:58.811722Z ERROR codex_core::tools::router: error=exec_command failed for `/bin/bash -lc "find SeparationLogic/examples/CAV/proof_20260625_09240413824_p120_maximum -type f -name '*.aux' -delete && rm -rf SeparationLogic/examples/CAV/proof_20260625_09240413824_p120_maximum/logs/.tmp"`: CreateProcess { message: "Rejected(\"`/bin/bash -lc \\\"find SeparationLogic/examples/CAV/proof_20260625_09240413824_p120_maximum -type f -name '*.aux' -delete && rm -rf SeparationLogic/examples/CAV/proof_20260625_09240413824_p120_maximum/logs/.tmp\\\"` rejected: blocked by policy\")" }

@@ -1,0 +1,1 @@
+- `../mid/humaneval/p073_smallest_change.c:22` — The precondition requires `arr_size < INT_MAX`. The prompt does not impose this bound, and the visible loop/index arithmetic still appears integer-safe at `arr_size == INT_MAX`, so this excludes a prompt-legal input without a demonstrated safety need.

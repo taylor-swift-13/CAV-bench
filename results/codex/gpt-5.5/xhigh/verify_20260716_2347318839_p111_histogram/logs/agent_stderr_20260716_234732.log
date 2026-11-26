@@ -1,0 +1,5 @@
+2026-07-16T15:57:50.875051Z ERROR codex_core::tools::router: error=failed to parse function arguments: missing field `cmd` at line 1 column 132
+2026-07-16T15:59:47.976960Z ERROR codex_models_manager::manager: failed to refresh available models: timeout waiting for child process to exit
+2026-07-16T16:07:45.656748Z ERROR codex_core::tools::router: error=apply_patch verification failed: Failed to find expected lines in /home/yangfp/CAV/2.0.4/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260716_2347318839_p111_histogram/.tmp/probe_search.v:
+Search (firstn _ _ ++ _ :: nil = firstn _ _).
+2026-07-16T16:14:59.408362Z ERROR codex_models_manager::manager: failed to refresh available models: timeout waiting for child process to exit

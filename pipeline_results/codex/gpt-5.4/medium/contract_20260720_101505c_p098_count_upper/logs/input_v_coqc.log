@@ -1,0 +1,7 @@
+$ coqc /home/yangfp/CAV/main/CAV-bench/mid/humaneval/p098_count_upper.v
+rc=0
+
+# stdout
+
+# stderr
+

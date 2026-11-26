@@ -1,0 +1,74 @@
+{
+  "ok": true,
+  "workspace": "/home/yangfp/CAV/C/CAV-bench/output/verify_20260711_2139396611_p015_string_sequence",
+  "case": "p015_string_sequence",
+  "inputs": {
+    "input_c": "/home/yangfp/CAV/C/CAV-bench/input/humaneval/p015_string_sequence.c",
+    "input_v": "/home/yangfp/CAV/C/CAV-bench/input/humaneval/p015_string_sequence.v",
+    "annotated_c": "/home/yangfp/CAV/C/CAV-bench/annotated/verify_20260711_2139396611_p015_string_sequence.c"
+  },
+  "summary": {
+    "findings": 5,
+    "errors": 0,
+    "warnings": 5,
+    "groups": {
+      "import_review": 5
+    },
+    "categories": {
+      "forbidden_import": 5
+    },
+    "ok": true
+  },
+  "findings": [
+    {
+      "case": "p015_string_sequence",
+      "group": "import_review",
+      "category": "forbidden_import",
+      "severity": "warning",
+      "file": "/home/yangfp/CAV/C/CAV-bench/output/verify_20260711_2139396611_p015_string_sequence/coq/generated/p015_string_sequence_proof_manual.v",
+      "line": 10,
+      "snippet": "Require Import FunInd.",
+      "message": "Import `FunInd` is outside the known QCP/Coq library set; confirm it is not used to smuggle in an assumption."
+    },
+    {
+      "case": "p015_string_sequence",
+      "group": "import_review",
+      "category": "forbidden_import",
+      "severity": "warning",
+      "file": "/home/yangfp/CAV/C/CAV-bench/output/verify_20260711_2139396611_p015_string_sequence/coq/generated/p015_string_sequence_proof_manual.v",
+      "line": 11,
+      "snippet": "Require Import Recdef.",
+      "message": "Import `Recdef` is outside the known QCP/Coq library set; confirm it is not used to smuggle in an assumption."
+    },
+    {
+      "case": "p015_string_sequence",
+      "group": "import_review",
+      "category": "forbidden_import",
+      "severity": "warning",
+      "file": "/home/yangfp/CAV/C/CAV-bench/output/verify_20260711_2139396611_p015_string_sequence/coq/generated/p015_string_sequence_proof_manual.v",
+      "line": 22,
+      "snippet": "Require Import p015_string_sequence.",
+      "message": "Import `p015_string_sequence` is outside the known QCP/Coq library set; confirm it is not used to smuggle in an assumption."
+    },
+    {
+      "case": "p015_string_sequence",
+      "group": "import_review",
+      "category": "forbidden_import",
+      "severity": "warning",
+      "file": "/home/yangfp/CAV/C/CAV-bench/output/verify_20260711_2139396611_p015_string_sequence/coq/generated/p015_string_sequence_proof_manual.v",
+      "line": 23,
+      "snippet": "Require Import p015_string_sequence.",
+      "message": "Import `p015_string_sequence` is outside the known QCP/Coq library set; confirm it is not used to smuggle in an assumption."
+    },
+    {
+      "case": "p015_string_sequence",
+      "group": "import_review",
+      "category": "forbidden_import",
+      "severity": "warning",
+      "file": "/home/yangfp/CAV/C/CAV-bench/output/verify_20260711_2139396611_p015_string_sequence/coq/generated/p015_string_sequence_proof_manual.v",
+      "line": 24,
+      "snippet": "Require Import base_conversion_lib.",
+      "message": "Import `base_conversion_lib` is outside the known QCP/Coq library set; confirm it is not used to smuggle in an assumption."
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+Updated [p111_histogram.c](/home/yangfp/CAV/2.0.4/CAV-bench/mid/humaneval/p111_histogram.c) to remove the `p111_histogram_pre` / `p111_histogram_spec` predicate applications that caused the previous `Assertion` vs `Prop` failure. The contract now keeps the bare includes, states the input character restriction directly, and ties the successful return value to the definition-only helpers `histogram_keys` / `histogram_values` from [p111_histogram.v](/home/yangfp/CAV/2.0.4/CAV-bench/mid/humaneval/p111_histogram.v).
+
+I also refreshed the task logs in [issues.md](/home/yangfp/CAV/2.0.4/CAV-bench/pipeline_results/codex/gpt-5.4/medium/contract_20260717_095716c_p111_histogram/logs/issues.md) and [metrics.md](/home/yangfp/CAV/2.0.4/CAV-bench/pipeline_results/codex/gpt-5.4/medium/contract_20260717_095716c_p111_histogram/logs/metrics.md) to record the retry, the missing requested doc filenames, and the exact files actually read.
+
+Verification: `coqc ../mid/humaneval/p111_histogram.v` passed. I could not verify `check_spec_wellformed` locally because `check_spec_wellformed` is not installed on PATH in this environment, so I cannot truthfully claim that gate passed here.

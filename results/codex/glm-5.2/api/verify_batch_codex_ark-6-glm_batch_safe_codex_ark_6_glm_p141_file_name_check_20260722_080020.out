@@ -1,0 +1,4 @@
+[codex-ark-6-glm] START p141_file_name_check ts=20260722_08002029633
+[codex-ark-6-glm] RUN_DONE p141_file_name_check rc=1 workspace=output/verify_20260722_08002029633_p141_file_name_check
+[codex-ark-6-glm] COPIED p141_file_name_check -> /home/yangfp/CAV/main/CAV-bench/results/codex/glm-5.2/api/verify_20260722_08002029633_p141_file_name_check
+[codex-ark-6-glm] DONE p141_file_name_check rc=1 workspace=output/verify_20260722_08002029633_p141_file_name_check

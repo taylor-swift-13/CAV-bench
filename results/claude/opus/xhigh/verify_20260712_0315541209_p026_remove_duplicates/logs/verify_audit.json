@@ -1,0 +1,34 @@
+{
+  "ok": true,
+  "workspace": "/home/yangfp/CAV/C/CAV-bench/output/verify_20260712_0315541209_p026_remove_duplicates",
+  "case": "p026_remove_duplicates",
+  "inputs": {
+    "input_c": "/home/yangfp/CAV/C/CAV-bench/input/humaneval/p026_remove_duplicates.c",
+    "input_v": "/home/yangfp/CAV/C/CAV-bench/input/humaneval/p026_remove_duplicates.v",
+    "annotated_c": "/home/yangfp/CAV/C/CAV-bench/annotated/verify_20260712_0315541209_p026_remove_duplicates.c"
+  },
+  "summary": {
+    "findings": 1,
+    "errors": 0,
+    "warnings": 1,
+    "groups": {
+      "import_review": 1
+    },
+    "categories": {
+      "forbidden_import": 1
+    },
+    "ok": true
+  },
+  "findings": [
+    {
+      "case": "p026_remove_duplicates",
+      "group": "import_review",
+      "category": "forbidden_import",
+      "severity": "warning",
+      "file": "/home/yangfp/CAV/C/CAV-bench/output/verify_20260712_0315541209_p026_remove_duplicates/coq/generated/p026_remove_duplicates_proof_manual.v",
+      "line": 20,
+      "snippet": "Require Import p026_remove_duplicates.",
+      "message": "Import `p026_remove_duplicates` is outside the known QCP/Coq library set; confirm it is not used to smuggle in an assumption."
+    }
+  ]
+}

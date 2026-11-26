@@ -1,0 +1,10 @@
+Verdict is `Correct/Pass` for `p064_vowels_count`.
+
+I used only the requested eval skill file plus the two QCP spec-quality docs, then read `../mid/humaneval/p064_vowels_count.c` and `../mid/humaneval/p064_vowels_count.v`. The contract is semantically adequate because `__return` is fixed exactly by the defined mathematical spec `vowels_count_spec(l)`, the companion `.v` provides real definition-only semantics rather than an algorithm-mirror loop model, and the precondition is limited to the null-terminated string/safety domain needed by `strlen` and the loop.
+
+I wrote the required outputs to:
+- `../output/eval_20260623_232731e_p064_vowels_count/logs/issues.md`
+- `../output/eval_20260623_232731e_p064_vowels_count/logs/metrics.md`
+- `../output/eval_20260623_232731e_p064_vowels_count/logs/final_result.md`
+
+I did not run contract-runner gates such as `coqc`, `check_spec_wellformed`, or forbidden-assumption scans, since your stage boundary assigns those outside eval.

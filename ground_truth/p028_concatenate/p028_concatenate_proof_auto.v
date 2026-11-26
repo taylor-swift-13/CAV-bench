@@ -60,18 +60,6 @@ Proof. Admitted.
 Lemma proof_of_concatenate_safety_wit_13 : concatenate_safety_wit_13.
 Proof. Admitted. 
 
-Lemma proof_of_concatenate_entail_wit_3 : concatenate_entail_wit_3.
-Proof. Admitted. 
-
-Lemma proof_of_concatenate_entail_wit_6 : concatenate_entail_wit_6.
-Proof. Admitted. 
-
-Lemma proof_of_concatenate_entail_wit_9 : concatenate_entail_wit_9.
-Proof. Admitted. 
-
-Lemma proof_of_concatenate_entail_wit_12 : concatenate_entail_wit_12.
-Proof. Admitted. 
-
 Lemma proof_of_concatenate_partial_solve_wit_1_pure : concatenate_partial_solve_wit_1_pure.
 Proof. Admitted. 
 

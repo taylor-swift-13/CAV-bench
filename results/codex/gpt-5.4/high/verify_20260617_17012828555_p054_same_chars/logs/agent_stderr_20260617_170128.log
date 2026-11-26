@@ -1,0 +1,11 @@
+2026-06-17T09:08:03.936434Z ERROR codex_core::tools::router: error=Exit code: 1
+Wall time: 0.4 seconds
+Output:
+Failed to write file /home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260617_17012828555_p054_same_chars/run_audit.sh
+
+2026-06-17T09:08:21.746348Z ERROR codex_core::tools::router: error=Exit code: 1
+Wall time: 0.4 seconds
+Output:
+Failed to write file /home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260617_17012828555_p054_same_chars/run_audit.sh
+
+2026-06-17T09:43:50.427515Z ERROR codex_core::tools::router: error=exec_command failed for `/bin/bash -lc "find SeparationLogic/examples/CAV/verify_20260617_17012828555_p054_same_chars -type f -name '*.aux' -delete && rm -rf SeparationLogic/examples/CAV/verify_20260617_17012828555_p054_same_chars/.tmp SeparationLogic/examples/CAV/verify_20260617_17012828555_p054_same_chars/logs/.tmp"`: CreateProcess { message: "Rejected(\"`/bin/bash -lc \\\"find SeparationLogic/examples/CAV/verify_20260617_17012828555_p054_same_chars -type f -name '*.aux' -delete && rm -rf SeparationLogic/examples/CAV/verify_20260617_17012828555_p054_same_chars/.tmp SeparationLogic/examples/CAV/verify_20260617_17012828555_p054_same_chars/logs/.tmp\\\"` rejected: blocked by policy\")" }

@@ -1,0 +1,5 @@
+Updated the contract in [p062_derivative.c](/home/yangfp/CAV/2.0.4/CAV-bench/mid/humaneval/p062_derivative.c) to remove `IntArray::full(__return.data, ...)` from `Ensure`. That pattern is the likely source of the earlier QCP wellformed failure because `__return` is a struct rvalue; the new postcondition keeps the input array/resource facts, the overflow preconditions, and the return-branch facts that are still expressible without verify-stage annotations.
+
+I also updated [issues.md](/home/yangfp/CAV/2.0.4/CAV-bench/pipeline_results/codex/gpt-5.4/medium/contract_20260716_170229c_p062_derivative/logs/issues.md) and [metrics.md](/home/yangfp/CAV/2.0.4/CAV-bench/pipeline_results/codex/gpt-5.4/medium/contract_20260716_170229c_p062_derivative/logs/metrics.md) for retry attempt 3, including the doc-path mismatch note and the rvalue-parser diagnosis.
+
+Verification status: `check_spec_wellformed` is still unavailable in this shell on July 16, 2026 (`command not found`), so I could not locally confirm that the repaired contract now passes the official wellformed gate.

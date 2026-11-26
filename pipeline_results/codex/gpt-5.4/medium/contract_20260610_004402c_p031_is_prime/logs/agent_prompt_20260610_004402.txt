@@ -1,0 +1,8 @@
+Follow this skill as the complete workflow: /home/yangfp/CAV/C/CAV/skills/contract/SKILL.md
+
+Inputs:
+- Raw markdown: `/home/yangfp/CAV/C/CAV/raw/humaneval/p031_is_prime.md`
+- Target function: `p031_is_prime`
+- Workspace: `/home/yangfp/CAV/C/CAV/pipeline_results/codex/gpt-5.4/medium/contract_20260610_004402c_p031_is_prime`
+- Output C: `/home/yangfp/CAV/C/CAV/mid/humaneval/p031_is_prime.c`
+- Optional output V: `/home/yangfp/CAV/C/CAV/mid/humaneval/p031_is_prime.v`

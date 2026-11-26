@@ -1,0 +1,5 @@
+已完成 contract 产物与日志更新。
+
+`[p071_triangle_area.c](/home/yangfp/CAV/2.0.4/CAV-bench/mid/humaneval/p071_triangle_area.c)` 现在保留了 `he_external_pow` stub，并把主函数规约写成 `triangle_area_spec`。`[p071_triangle_area.v](/home/yangfp/CAV/2.0.4/CAV-bench/mid/humaneval/p071_triangle_area.v)` 提供了 definition-only 的 `triangle_valid`、Heron radicand、`he_pow_spec` 和 `triangle_area_spec` 定义。日志也已写到 `[issues.md](/home/yangfp/CAV/2.0.4/CAV-bench/pipeline_results/codex/gpt-5.4/medium/contract_20260716_173231c_p071_triangle_area/logs/issues.md)` 和 `[metrics.md](/home/yangfp/CAV/2.0.4/CAV-bench/pipeline_results/codex/gpt-5.4/medium/contract_20260716_173231c_p071_triangle_area/logs/metrics.md)`。
+
+验证上，`coqc ../mid/humaneval/p071_triangle_area.v` 已通过。`check_spec_wellformed` 和 QCP runner 相关命令在当前环境里不在 `PATH`，所以这部分官方 gate 我无法实际执行，已在日志中明确记录。

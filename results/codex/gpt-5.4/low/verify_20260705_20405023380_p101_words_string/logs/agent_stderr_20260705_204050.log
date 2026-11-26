@@ -1,0 +1,5 @@
+2026-07-05T12:44:53.955197Z ERROR codex_core::tools::router: error=apply_patch verification failed: Failed to find expected lines in /home/yangfp/CAV/DLC/CAV-bench/QualifiedCProgramming/QCP_examples/CAV/verify_20260705_20405023380_p101_words_string/verify_20260705_20405023380_p101_words_string.c:
+                      len == i - start &&
+                      0 <= out_size && out_size <= i &&
+                      ch == ch &&
+2026-07-05T12:48:14.566757Z ERROR codex_core::tools::router: error=write_stdin failed: stdin is closed for this session; rerun exec_command with tty=true to keep stdin open

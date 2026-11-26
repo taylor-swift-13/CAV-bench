@@ -29,6 +29,9 @@ Local Open Scope list_scope.
 
 (* Proof helpers moved from p154_cycpattern_check.v so public contract files expose definitions only. *)
 
+Require Import gt_qcp210_compat.
+Ltac pre_process ::= gt_pre_process.
+
 Lemma list_ascii_of_string_string_of_list_154 : forall l,
   list_ascii_of_string (string_of_list l) = map ascii_of l.
 Proof.
@@ -843,16 +846,16 @@ Ltac c154_prep :=
   subst;
   repeat rewrite app_Znth1 in * by lia.
 
-Lemma proof_of_rotation_match_at_safety_wit_3 : rotation_match_at_safety_wit_3.
+Lemma gt_legacy_proof_of_rotation_match_at_safety_wit_3 : rotation_match_at_safety_wit_3.
 Proof. unfold rotation_match_at_safety_wit_3; intros; c154_prep; entailer!; change (Z.quot 2147483647 2) with 1073741823 in *; lia. Qed. 
 
-Lemma proof_of_rotation_match_at_safety_wit_4 : rotation_match_at_safety_wit_4.
+Lemma gt_legacy_proof_of_rotation_match_at_safety_wit_4 : rotation_match_at_safety_wit_4.
 Proof. unfold rotation_match_at_safety_wit_4; intros; c154_prep; entailer!; change (Z.quot 2147483647 2) with 1073741823 in *; lia. Qed. 
 
 Lemma proof_of_rotation_match_at_entail_wit_1 : rotation_match_at_entail_wit_1.
 Proof.
   unfold rotation_match_at_entail_wit_1; intros; c154_prep.
-  eapply derivable1_trans; [idtac | apply derivable1_orp_intros2].
+  try (eapply derivable1_trans; [idtac | apply derivable1_orp_intros2]).
   entailer!.
   apply rotation_match_progress_init.
 Qed. 
@@ -860,7 +863,7 @@ Qed.
 Lemma proof_of_rotation_match_at_entail_wit_2_1 : rotation_match_at_entail_wit_2_1.
 Proof.
   unfold rotation_match_at_entail_wit_2_1; intros; c154_prep.
-  eapply derivable1_trans; [idtac | apply derivable1_orp_intros2].
+  try (eapply derivable1_trans; [idtac | apply derivable1_orp_intros2]).
   unfold rot_index.
   destruct (Z.ltb_spec (shift_pre + j) (Zlength b_l)) as [Hlt | Hge].
   - lia.
@@ -870,27 +873,27 @@ Qed.
 Lemma proof_of_rotation_match_at_entail_wit_2_2 : rotation_match_at_entail_wit_2_2.
 Proof.
   unfold rotation_match_at_entail_wit_2_2; intros; c154_prep.
-  eapply derivable1_trans; [idtac | apply derivable1_orp_intros1].
+  try (eapply derivable1_trans; [idtac | apply derivable1_orp_intros1]).
   unfold rot_index.
   destruct (Z.ltb_spec (shift_pre + j) (Zlength b_l)) as [Hlt | Hge].
   - lia.
   - entailer!.
-Qed. 
-
-Lemma proof_of_rotation_match_at_entail_wit_2_3 : rotation_match_at_entail_wit_2_3.
-Proof.
-  unfold rotation_match_at_entail_wit_2_3; intros; c154_prep.
-  eapply derivable1_trans; [idtac | apply derivable1_orp_intros1].
-  unfold rot_index.
-  destruct (Z.ltb_spec (shift_pre + j) (Zlength b_l)) as [Hlt | Hge].
-  - entailer!.
-  - lia.
 Qed. 
 
 Lemma proof_of_rotation_match_at_entail_wit_2_4 : rotation_match_at_entail_wit_2_4.
 Proof.
   unfold rotation_match_at_entail_wit_2_4; intros; c154_prep.
-  eapply derivable1_trans; [idtac | apply derivable1_orp_intros2].
+  try (eapply derivable1_trans; [idtac | apply derivable1_orp_intros1]).
+  unfold rot_index.
+  destruct (Z.ltb_spec (shift_pre + j) (Zlength b_l)) as [Hlt | Hge].
+  - entailer!.
+  - lia.
+Qed. 
+
+Lemma proof_of_rotation_match_at_entail_wit_2_3 : rotation_match_at_entail_wit_2_3.
+Proof.
+  unfold rotation_match_at_entail_wit_2_3; intros; c154_prep.
+  try (eapply derivable1_trans; [idtac | apply derivable1_orp_intros2]).
   unfold rot_index.
   destruct (Z.ltb_spec (shift_pre + j) (Zlength b_l)) as [Hlt | Hge].
   - entailer!.
@@ -900,7 +903,7 @@ Qed.
 Lemma proof_of_rotation_match_at_entail_wit_3_1 : rotation_match_at_entail_wit_3_1.
 Proof.
   unfold rotation_match_at_entail_wit_3_1; intros; c154_prep.
-  eapply derivable1_trans; [idtac | apply derivable1_orp_intros1].
+  try (eapply derivable1_trans; [idtac | apply derivable1_orp_intros1]).
   entailer!.
   apply rotation_match_progress_step_new_mismatch; [lia | exact H].
 Qed. 
@@ -908,15 +911,7 @@ Qed.
 Lemma proof_of_rotation_match_at_entail_wit_3_2 : rotation_match_at_entail_wit_3_2.
 Proof.
   unfold rotation_match_at_entail_wit_3_2; intros; c154_prep.
-  eapply derivable1_trans; [idtac | apply derivable1_orp_intros1].
-  entailer!.
-  apply rotation_match_progress_step_keep_mismatch; [lia | assumption].
-Qed. 
-
-Lemma proof_of_rotation_match_at_entail_wit_3_3 : rotation_match_at_entail_wit_3_3.
-Proof.
-  unfold rotation_match_at_entail_wit_3_3; intros; c154_prep.
-  eapply derivable1_trans; [idtac | apply derivable1_orp_intros1].
+  try (eapply derivable1_trans; [idtac | apply derivable1_orp_intros1]).
   entailer!.
   apply rotation_match_progress_step_keep_mismatch; [lia | assumption].
 Qed. 
@@ -924,20 +919,17 @@ Qed.
 Lemma proof_of_rotation_match_at_entail_wit_3_4 : rotation_match_at_entail_wit_3_4.
 Proof.
   unfold rotation_match_at_entail_wit_3_4; intros; c154_prep.
-  eapply derivable1_trans; [idtac | apply derivable1_orp_intros2].
+  try (eapply derivable1_trans; [idtac | apply derivable1_orp_intros1]).
   entailer!.
-  apply rotation_match_progress_step_same; try assumption; try lia.
+  apply rotation_match_progress_step_keep_mismatch; [lia | assumption].
 Qed. 
 
-Lemma proof_of_rotation_match_at_return_wit_1 : rotation_match_at_return_wit_1.
+Lemma proof_of_rotation_match_at_entail_wit_3_3 : rotation_match_at_entail_wit_3_3.
 Proof.
-  unfold rotation_match_at_return_wit_1; intros; c154_prep.
-  assert (j = Zlength b_l) by lia.
-  subst j.
-  eapply derivable1_trans; [idtac | apply derivable1_orp_intros2].
+  unfold rotation_match_at_entail_wit_3_3; intros; c154_prep.
+  try (eapply derivable1_trans; [idtac | apply derivable1_orp_intros2]).
   entailer!.
-  eapply not_rotation_match_at_from_progress; eauto.
-  all: try solve [eapply not_rotation_match_at_from_progress; eauto | eauto | lia].
+  apply rotation_match_progress_step_same; try assumption; try lia.
 Qed. 
 
 Lemma proof_of_rotation_match_at_return_wit_2 : rotation_match_at_return_wit_2.
@@ -945,7 +937,18 @@ Proof.
   unfold rotation_match_at_return_wit_2; intros; c154_prep.
   assert (j = Zlength b_l) by lia.
   subst j.
-  eapply derivable1_trans; [idtac | apply derivable1_orp_intros1].
+  try (eapply derivable1_trans; [idtac | apply derivable1_orp_intros2]).
+  entailer!.
+  eapply not_rotation_match_at_from_progress; eauto.
+  all: try solve [eapply not_rotation_match_at_from_progress; eauto | eauto | lia].
+Qed. 
+
+Lemma proof_of_rotation_match_at_return_wit_1 : rotation_match_at_return_wit_1.
+Proof.
+  unfold rotation_match_at_return_wit_1; intros; c154_prep.
+  assert (j = Zlength b_l) by lia.
+  subst j.
+  try (eapply derivable1_trans; [idtac | apply derivable1_orp_intros1]).
   entailer!.
   eapply rotation_match_at_from_progress; eauto; lia.
 Qed. 
@@ -953,7 +956,7 @@ Qed.
 Lemma proof_of_rotation_occurs_at_shift_entail_wit_1 : rotation_occurs_at_shift_entail_wit_1.
 Proof.
   unfold rotation_occurs_at_shift_entail_wit_1; intros; c154_prep.
-  eapply derivable1_trans; [idtac | apply derivable1_orp_intros1].
+  try (eapply derivable1_trans; [idtac | apply derivable1_orp_intros1]).
   entailer!.
   apply rotation_shift_search_init.
 Qed. 
@@ -961,7 +964,7 @@ Qed.
 Lemma proof_of_rotation_occurs_at_shift_entail_wit_2_1 : rotation_occurs_at_shift_entail_wit_2_1.
 Proof.
   unfold rotation_occurs_at_shift_entail_wit_2_1; intros; c154_prep.
-  eapply derivable1_trans; [idtac | apply derivable1_orp_intros2].
+  try (eapply derivable1_trans; [idtac | apply derivable1_orp_intros2]).
   entailer!.
   eapply rotation_shift_search_step_hit; eauto; lia.
 Qed. 
@@ -969,40 +972,40 @@ Qed.
 Lemma proof_of_rotation_occurs_at_shift_entail_wit_2_2 : rotation_occurs_at_shift_entail_wit_2_2.
 Proof.
   unfold rotation_occurs_at_shift_entail_wit_2_2; intros; c154_prep.
-  eapply derivable1_trans; [idtac | apply derivable1_orp_intros2].
+  try (eapply derivable1_trans; [idtac | apply derivable1_orp_intros2]).
   entailer!.
   eapply rotation_shift_search_step_hit; eauto; lia.
-Qed. 
-
-Lemma proof_of_rotation_occurs_at_shift_entail_wit_2_3 : rotation_occurs_at_shift_entail_wit_2_3.
-Proof.
-  unfold rotation_occurs_at_shift_entail_wit_2_3; intros; c154_prep.
-  eapply derivable1_trans; [idtac | apply derivable1_orp_intros1].
-  entailer!.
-  eapply rotation_shift_search_step_miss_zero; eauto; lia.
 Qed. 
 
 Lemma proof_of_rotation_occurs_at_shift_entail_wit_2_4 : rotation_occurs_at_shift_entail_wit_2_4.
 Proof.
   unfold rotation_occurs_at_shift_entail_wit_2_4; intros; c154_prep.
-  eapply derivable1_trans; [idtac | apply derivable1_orp_intros2].
+  try (eapply derivable1_trans; [idtac | apply derivable1_orp_intros1]).
   entailer!.
-  eapply rotation_shift_search_step_miss_one; eauto; lia.
+  eapply rotation_shift_search_step_miss_zero; eauto; lia.
 Qed. 
 
-Lemma proof_of_rotation_occurs_at_shift_return_wit_1 : rotation_occurs_at_shift_return_wit_1.
+Lemma proof_of_rotation_occurs_at_shift_entail_wit_2_3 : rotation_occurs_at_shift_entail_wit_2_3.
 Proof.
-  unfold rotation_occurs_at_shift_return_wit_1; intros; c154_prep.
-  assert (pos = Zlength a_l - Zlength b_l + 1) by lia.
-  eapply derivable1_trans; [idtac | apply derivable1_orp_intros2].
+  unfold rotation_occurs_at_shift_entail_wit_2_3; intros; c154_prep.
+  try (eapply derivable1_trans; [idtac | apply derivable1_orp_intros2]).
   entailer!.
-  eapply rotation_shift_search_final_miss; eauto.
+  eapply rotation_shift_search_step_miss_one; eauto; lia.
 Qed. 
 
 Lemma proof_of_rotation_occurs_at_shift_return_wit_2 : rotation_occurs_at_shift_return_wit_2.
 Proof.
   unfold rotation_occurs_at_shift_return_wit_2; intros; c154_prep.
-  eapply derivable1_trans; [idtac | apply derivable1_orp_intros1].
+  assert (pos = Zlength a_l - Zlength b_l + 1) by lia.
+  try (eapply derivable1_trans; [idtac | apply derivable1_orp_intros2]).
+  entailer!.
+  eapply rotation_shift_search_final_miss; eauto.
+Qed. 
+
+Lemma proof_of_rotation_occurs_at_shift_return_wit_1 : rotation_occurs_at_shift_return_wit_1.
+Proof.
+  unfold rotation_occurs_at_shift_return_wit_1; intros; c154_prep.
+  try (eapply derivable1_trans; [idtac | apply derivable1_orp_intros1]).
   entailer!.
   apply rotation_shift_search_final_hit with (pos := pos); assumption.
 Qed. 
@@ -1010,7 +1013,7 @@ Qed.
 Lemma proof_of_p154_cycpattern_check_entail_wit_1 : p154_cycpattern_check_entail_wit_1.
 Proof.
   unfold p154_cycpattern_check_entail_wit_1; intros; c154_prep.
-  eapply derivable1_trans; [idtac | apply derivable1_orp_intros1].
+  try (eapply derivable1_trans; [idtac | apply derivable1_orp_intros1]).
   entailer!.
   apply rotation_any_search_init.
 Qed. 
@@ -1018,7 +1021,7 @@ Qed.
 Lemma proof_of_p154_cycpattern_check_entail_wit_2_1 : p154_cycpattern_check_entail_wit_2_1.
 Proof.
   unfold p154_cycpattern_check_entail_wit_2_1; intros; c154_prep.
-  eapply derivable1_trans; [idtac | apply derivable1_orp_intros2].
+  try (eapply derivable1_trans; [idtac | apply derivable1_orp_intros2]).
   entailer!.
   eapply rotation_any_search_step_hit; eauto; lia.
 Qed. 
@@ -1026,30 +1029,30 @@ Qed.
 Lemma proof_of_p154_cycpattern_check_entail_wit_2_2 : p154_cycpattern_check_entail_wit_2_2.
 Proof.
   unfold p154_cycpattern_check_entail_wit_2_2; intros; c154_prep.
-  eapply derivable1_trans; [idtac | apply derivable1_orp_intros2].
+  try (eapply derivable1_trans; [idtac | apply derivable1_orp_intros2]).
   entailer!.
   eapply rotation_any_search_step_hit; eauto; lia.
-Qed. 
-
-Lemma proof_of_p154_cycpattern_check_entail_wit_2_3 : p154_cycpattern_check_entail_wit_2_3.
-Proof.
-  unfold p154_cycpattern_check_entail_wit_2_3; intros; c154_prep.
-  eapply derivable1_trans; [idtac | apply derivable1_orp_intros1].
-  entailer!.
-  eapply rotation_any_search_step_miss_zero; eauto; lia.
 Qed. 
 
 Lemma proof_of_p154_cycpattern_check_entail_wit_2_4 : p154_cycpattern_check_entail_wit_2_4.
 Proof.
   unfold p154_cycpattern_check_entail_wit_2_4; intros; c154_prep.
-  eapply derivable1_trans; [idtac | apply derivable1_orp_intros2].
+  try (eapply derivable1_trans; [idtac | apply derivable1_orp_intros1]).
+  entailer!.
+  eapply rotation_any_search_step_miss_zero; eauto; lia.
+Qed. 
+
+Lemma proof_of_p154_cycpattern_check_entail_wit_2_3 : p154_cycpattern_check_entail_wit_2_3.
+Proof.
+  unfold p154_cycpattern_check_entail_wit_2_3; intros; c154_prep.
+  try (eapply derivable1_trans; [idtac | apply derivable1_orp_intros2]).
   entailer!.
   eapply rotation_any_search_step_miss_one; eauto; lia.
 Qed. 
 
-Lemma proof_of_p154_cycpattern_check_return_wit_1 : p154_cycpattern_check_return_wit_1.
+Lemma proof_of_p154_cycpattern_check_return_wit_2 : p154_cycpattern_check_return_wit_2.
 Proof.
-  unfold p154_cycpattern_check_return_wit_1; intros; c154_prep.
+  unfold p154_cycpattern_check_return_wit_2; intros; c154_prep.
   assert (shift = Zlength b_l) by lia.
   subst shift.
   entailer!.
@@ -1057,9 +1060,9 @@ Proof.
   eapply rotation_any_search_final_miss; eauto; lia.
 Qed. 
 
-Lemma proof_of_p154_cycpattern_check_return_wit_2 : p154_cycpattern_check_return_wit_2.
+Lemma proof_of_p154_cycpattern_check_return_wit_1 : p154_cycpattern_check_return_wit_1.
 Proof.
-  unfold p154_cycpattern_check_return_wit_2; intros; c154_prep.
+  unfold p154_cycpattern_check_return_wit_1; intros; c154_prep.
   entailer!.
   apply problem_154_spec_true_of_any_match.
   apply rotation_any_search_final_hit with (shift := shift).
@@ -1089,4 +1092,34 @@ Proof.
   entailer!.
   change (Z.quot 2147483647 2) with 1073741823 in *.
   lia.
+Qed.
+
+Lemma proof_of_rotation_occurs_at_shift_partial_solve_wit_1_pure : rotation_occurs_at_shift_partial_solve_wit_1_pure.
+Proof.
+  pre_process.
+  all: try solve [(entailer!; intros; lia) | entailer! | lia | nia | tauto].
+Qed.
+
+Lemma proof_of_rotation_occurs_at_shift_partial_solve_wit_2_pure : rotation_occurs_at_shift_partial_solve_wit_2_pure.
+Proof.
+  pre_process.
+  all: try solve [(entailer!; intros; lia) | entailer! | lia | nia | tauto].
+Qed.
+
+Lemma proof_of_p154_cycpattern_check_partial_solve_wit_1_pure : p154_cycpattern_check_partial_solve_wit_1_pure.
+Proof.
+  pre_process.
+  all: try solve [(entailer!; intros; lia) | entailer! | lia | nia | tauto].
+Qed.
+
+Lemma proof_of_p154_cycpattern_check_partial_solve_wit_3_pure : p154_cycpattern_check_partial_solve_wit_3_pure.
+Proof.
+  pre_process.
+  all: try solve [(entailer!; intros; lia) | entailer! | lia | nia | tauto].
+Qed.
+
+Lemma proof_of_p154_cycpattern_check_partial_solve_wit_4_pure : p154_cycpattern_check_partial_solve_wit_4_pure.
+Proof.
+  pre_process.
+  all: try solve [(entailer!; intros; lia) | entailer! | lia | nia | tauto].
 Qed.

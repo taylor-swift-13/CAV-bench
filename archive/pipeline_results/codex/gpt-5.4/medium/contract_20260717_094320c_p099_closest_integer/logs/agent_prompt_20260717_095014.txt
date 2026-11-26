@@ -1,0 +1,83 @@
+Use the repo-level CAV contract skill plus QCP official workflow rules.
+First read exactly this repo-level skill file, and no other repo-level skill files:
+- `../skills/contract/SKILL.md`
+Do not read `../skills/COMMON.md`, `../skills/eval/`, `../skills/verify/`, `../scripts/`, git history, or unrelated workspaces.
+Do not read your harness transcript or prompt artifacts: `logs/agent_stdout_*.jsonl`, `logs/agent_prompt_*`, `logs/agent_stderr_*`, or `logs/agent_last_message_*`.
+Do not run broad repository searches such as `rg .`, `rg ..`, `find .`, `find ..`, or `ls ..`; every search must name a specific allowed QCP doc/example directory or the current task file.
+
+Before editing, read these QCP docs:
+- `.agents/skills/annotation-checking/docs/spec-quality-checklist.md` — spec-quality criteria; external Rocq predicates must have definitions and function contracts must state the mathematical effect.
+- `.agents/skills/annotation-filling/docs/annotation-rules.md` — syntax and placement rules for C annotations.
+- `.agents/skills/annotation-filling/docs/predicate-first-annotation.md` — how to define mathematical predicates instead of mirroring the C algorithm.
+- `.agents/skills/annotation-filling/docs/array-predicate-selection.md` — how to choose array/list predicates and spatial resources.
+- `.agents/skills/annotation-filling/docs/reference-cases.md` — known reference patterns to consult by task shape.
+- `.agents/skills/annotation-filling/docs/common-annotation-errors.md` — common annotation mistakes and fixes.
+- `.agents/skills/annotation-filling/docs/builtin-array-string-support.md` — built-in array/string predicate support and required side conditions.
+
+Use paths exactly as relative paths from the current QCP root. Do not use absolute paths in commands, logs, or generated documentation.
+
+Inputs:
+- Raw markdown: `../raw/humaneval/p099_closest_integer.md`
+- Target function: `p099_closest_integer`
+- Workspace: `../output/contract_20260717_094320c_p099_closest_integer`
+- Output C: `../mid/humaneval/p099_closest_integer.c`
+- Optional output V: `../mid/humaneval/p099_closest_integer.v`
+
+Attempt: 2 (retry — the previous contract attempt failed its syntax check).
+
+Restart feedback (must be addressed before finishing this contract run):
+# Continue Log
+
+## retry-after-attempt-1 @ 2026-07-17 09:50:14 +0800
+
+Contract attempt 1 failed.
+
+- Agent exit code: `30`
+- Syntax check wellformed gate: `ill_formed`
+- Symexec exit: `1`
+- Detail: `symexec did not start: [1;31mfatal error: [0mbison: syntax error, unexpected PT_FLOAT, expecting PT_LPAREN or PT_LBRACE or PT_TIDENT or PT_IDENT in /tmp/wf_s48e_42f/p099_closest_integer.c:5:23 Start to symbolic execution on program : /tmp/wf_s48e_42f/p099_closest_integer.c Start to parse strategies file char_array File `
+
+Generated C from the failed attempt:
+
+```c
+#include "verification_stdlib.h"
+#include "char_array_def.h"
+
+/*@ Extern Coq
+      (he_round_spec : float -> Z -> Prop)
+      (he_strtod_spec : list Z -> float -> Prop)
+      (p099_closest_integer_spec : list Z -> Z -> Prop)
+ */
+/*@ Import Coq Require Import humaneval.p099_closest_integer */
+
+int he_external_round(double x)
+/*@ Require emp
+    Ensure he_round_spec(x, __return)
+*/;
+
+double he_external_strtod(const char *s)
+/*@ With l n
+    Require 0 <= n && n < INT_MAX &&
+            Zlength(l) == n &&
+            (forall (k: Z), (0 <= k && k < n) => Znth(k, l, 0) != 0) &&
+            CharArray::full(s, n + 1, app(l, cons(0, nil)))
+    Ensure CharArray::full(s, n + 1, app(l, cons(0, nil))) &&
+           he_strtod_spec(l, __return)
+*/;
+
+int p099_closest_integer(const char *value)
+/*@ With l n
+    Require 0 <= n && n < INT_MAX &&
+            Zlength(l) == n &&
+            (forall (k: Z), (0 <= k && k < n) => Znth(k, l, 0) != 0) &&
+            CharArray::full(value, n + 1, app(l, cons(0, nil)))
+    Ensure CharArray::full(value, n + 1, app(l, cons(0, nil))) &&
+           p099_closest_integer_spec(l, __return)
+*/
+{
+  double w = he_external_strtod(value) /*@ where l = l, n = n */;
+  return he_external_round(w);
+}
+```
+
+Required next action: regenerate or edit the contract so mid C has no verify-stage Inv/Assert/which-implies annotations, root headers use bare includes, optional mid V contains definitions only, and the QCP wellformed gate passes before eval or verify starts.

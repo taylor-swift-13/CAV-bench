@@ -1,0 +1,10 @@
+Final Result: Success
+
+Completed the case in the QCP mirror:
+- [`p049_modp_proof_manual.v`](/home/yangfp/CAV/DLC/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260708_13333319630_p049_modp/p049_modp_proof_manual.v) compiles and discharges the manual VC obligations.
+- `symexec`, `p049_modp_goal.v`, `p049_modp_proof_auto.v`, `p049_modp_proof_manual.v`, and `p049_modp_goal_check.v` all compiled successfully in the required order.
+- Logs written to [`issues.md`](/home/yangfp/CAV/DLC/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260708_13333319630_p049_modp/logs/issues.md) and [`metrics.md`](/home/yangfp/CAV/DLC/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260708_13333319630_p049_modp/logs/metrics.md).
+
+Cleanup:
+- Removed generated Coq build artifacts and `.aux` files from the case mirror.
+- A sandbox-managed `logs/.tmp` mount tree remains present but busy and could not be removed from this session.

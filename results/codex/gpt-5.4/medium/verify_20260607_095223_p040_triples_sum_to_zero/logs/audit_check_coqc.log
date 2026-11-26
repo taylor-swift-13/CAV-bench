@@ -1,0 +1,51 @@
+$ coqc /home/yangfp/CAV/C/CAV/output/verify_20260607_095223_p040_triples_sum_to_zero/coq/deps/array_shape_strategy_goal.v
+rc=0
+
+
+$ coqc /home/yangfp/CAV/C/CAV/output/verify_20260607_095223_p040_triples_sum_to_zero/coq/deps/int_array_strategy_goal.v
+rc=0
+
+
+$ coqc /home/yangfp/CAV/C/CAV/output/verify_20260607_095223_p040_triples_sum_to_zero/coq/deps/uint_array_strategy_goal.v
+rc=0
+
+
+$ coqc /home/yangfp/CAV/C/CAV/output/verify_20260607_095223_p040_triples_sum_to_zero/coq/deps/undef_uint_array_strategy_goal.v
+rc=0
+
+
+$ coqc /home/yangfp/CAV/C/CAV/output/verify_20260607_095223_p040_triples_sum_to_zero/coq/deps/array_shape_strategy_proof.v
+rc=0
+
+
+$ coqc /home/yangfp/CAV/C/CAV/output/verify_20260607_095223_p040_triples_sum_to_zero/coq/deps/int_array_strategy_proof.v
+rc=0
+
+
+$ coqc /home/yangfp/CAV/C/CAV/output/verify_20260607_095223_p040_triples_sum_to_zero/coq/deps/uint_array_strategy_proof.v
+rc=0
+
+
+$ coqc /home/yangfp/CAV/C/CAV/output/verify_20260607_095223_p040_triples_sum_to_zero/coq/deps/undef_uint_array_strategy_proof.v
+rc=0
+
+
+$ coqc /home/yangfp/CAV/C/CAV/output/verify_20260607_095223_p040_triples_sum_to_zero/original/p040_triples_sum_to_zero.v
+rc=0
+
+
+$ coqc /home/yangfp/CAV/C/CAV/output/verify_20260607_095223_p040_triples_sum_to_zero/coq/generated/p040_triples_sum_to_zero_goal.v
+rc=0
+
+
+$ coqc /home/yangfp/CAV/C/CAV/output/verify_20260607_095223_p040_triples_sum_to_zero/coq/generated/p040_triples_sum_to_zero_proof_auto.v
+rc=0
+
+
+$ coqc /home/yangfp/CAV/C/CAV/output/verify_20260607_095223_p040_triples_sum_to_zero/coq/generated/p040_triples_sum_to_zero_proof_manual.v
+rc=0
+
+
+$ coqc /home/yangfp/CAV/C/CAV/output/verify_20260607_095223_p040_triples_sum_to_zero/coq/generated/p040_triples_sum_to_zero_goal_check.v
+rc=0
+

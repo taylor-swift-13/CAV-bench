@@ -1,0 +1,43 @@
+removed generated non-v entry: /home/yangfp/CAV/C/CAV/output/verify_20260607_142033_p009_rolling_max/coq/generated/.p009_rolling_max_proof_auto.aux -> /home/yangfp/CAV/C/CAV/output/verify_20260607_142033_p009_rolling_max/coq/generated/.p009_rolling_max_proof_auto.aux
+
+removed generated non-v entry: /home/yangfp/CAV/C/CAV/output/verify_20260607_142033_p009_rolling_max/coq/generated/p009_rolling_max_proof_manual.glob -> /home/yangfp/CAV/C/CAV/output/verify_20260607_142033_p009_rolling_max/coq/generated/p009_rolling_max_proof_manual.glob
+
+removed generated non-v entry: /home/yangfp/CAV/C/CAV/output/verify_20260607_142033_p009_rolling_max/coq/generated/p009_rolling_max_goal.vo -> /home/yangfp/CAV/C/CAV/output/verify_20260607_142033_p009_rolling_max/coq/generated/p009_rolling_max_goal.vo
+
+removed generated non-v entry: /home/yangfp/CAV/C/CAV/output/verify_20260607_142033_p009_rolling_max/coq/generated/.p009_rolling_max_proof_manual.aux -> /home/yangfp/CAV/C/CAV/output/verify_20260607_142033_p009_rolling_max/coq/generated/.p009_rolling_max_proof_manual.aux
+
+removed generated non-v entry: /home/yangfp/CAV/C/CAV/output/verify_20260607_142033_p009_rolling_max/coq/generated/.p009_rolling_max_goal.aux -> /home/yangfp/CAV/C/CAV/output/verify_20260607_142033_p009_rolling_max/coq/generated/.p009_rolling_max_goal.aux
+
+removed generated non-v entry: /home/yangfp/CAV/C/CAV/output/verify_20260607_142033_p009_rolling_max/coq/generated/p009_rolling_max_goal.vos -> /home/yangfp/CAV/C/CAV/output/verify_20260607_142033_p009_rolling_max/coq/generated/p009_rolling_max_goal.vos
+
+removed generated non-v entry: /home/yangfp/CAV/C/CAV/output/verify_20260607_142033_p009_rolling_max/coq/generated/p009_rolling_max_proof_auto.vos -> /home/yangfp/CAV/C/CAV/output/verify_20260607_142033_p009_rolling_max/coq/generated/p009_rolling_max_proof_auto.vos
+
+removed generated non-v entry: /home/yangfp/CAV/C/CAV/output/verify_20260607_142033_p009_rolling_max/coq/generated/p009_rolling_max_goal.vok -> /home/yangfp/CAV/C/CAV/output/verify_20260607_142033_p009_rolling_max/coq/generated/p009_rolling_max_goal.vok
+
+removed generated non-v entry: /home/yangfp/CAV/C/CAV/output/verify_20260607_142033_p009_rolling_max/coq/generated/p009_rolling_max_proof_auto.glob -> /home/yangfp/CAV/C/CAV/output/verify_20260607_142033_p009_rolling_max/coq/generated/p009_rolling_max_proof_auto.glob
+
+removed generated non-v entry: /home/yangfp/CAV/C/CAV/output/verify_20260607_142033_p009_rolling_max/coq/generated/p009_rolling_max_goal.glob -> /home/yangfp/CAV/C/CAV/output/verify_20260607_142033_p009_rolling_max/coq/generated/p009_rolling_max_goal.glob
+
+removed generated non-v entry: /home/yangfp/CAV/C/CAV/output/verify_20260607_142033_p009_rolling_max/coq/generated/p009_rolling_max_proof_auto.vo -> /home/yangfp/CAV/C/CAV/output/verify_20260607_142033_p009_rolling_max/coq/generated/p009_rolling_max_proof_auto.vo
+
+removed generated non-v entry: /home/yangfp/CAV/C/CAV/output/verify_20260607_142033_p009_rolling_max/coq/generated/p009_rolling_max_proof_auto.vok -> /home/yangfp/CAV/C/CAV/output/verify_20260607_142033_p009_rolling_max/coq/generated/p009_rolling_max_proof_auto.vok
+
+$ coqc /home/yangfp/CAV/C/CAV/output/verify_20260607_142033_p009_rolling_max/original/p009_rolling_max.v
+rc=0
+
+
+$ coqc /home/yangfp/CAV/C/CAV/output/verify_20260607_142033_p009_rolling_max/coq/generated/p009_rolling_max_goal.v
+rc=0
+
+
+$ coqc /home/yangfp/CAV/C/CAV/output/verify_20260607_142033_p009_rolling_max/coq/generated/p009_rolling_max_proof_auto.v
+rc=0
+
+
+$ coqc /home/yangfp/CAV/C/CAV/output/verify_20260607_142033_p009_rolling_max/coq/generated/p009_rolling_max_proof_manual.v
+rc=1
+File "/home/yangfp/CAV/C/CAV/output/verify_20260607_142033_p009_rolling_max/coq/generated/p009_rolling_max_proof_manual.v", line 383, characters 4-51:
+Error:
+Tactic failure: cancel: failed to find the specified predicate on either side; no cancellation was performed. (level 1).
+
+

@@ -1,0 +1,11 @@
+Current state is not complete.
+
+I updated the annotation in [verify_20260720_060934v_p079_decimal_to_binary.c](/home/yangfp/CAV/main/CAV-bench/QualifiedCProgramming/QCP_examples/CAV/verify_20260720_060934v_p079_decimal_to_binary/verify_20260720_060934v_p079_decimal_to_binary.c) so `symexec` now reaches the end of `p079_decimal_to_binary`, and I fixed the deps import so [p079_decimal_to_binary_goal.v](/home/yangfp/CAV/main/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260720_060934v_p079_decimal_to_binary/p079_decimal_to_binary_goal.v) and `proof_auto.v` compile. I also preserved regenerated artifacts under the case `.tmp/` before re-running `symexec`.
+
+The remaining blocker is manual proof work. [p079_decimal_to_binary_proof_manual.v](/home/yangfp/CAV/main/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260720_060934v_p079_decimal_to_binary/p079_decimal_to_binary_proof_manual.v) is currently empty again so it compiles, but `goal_check.v` still fails because required witness proofs are missing, starting with `proof_of_p079_decimal_to_binary_safety_wit_23`. The current missing set is:
+`proof_of_p079_decimal_to_binary_safety_wit_23`, `27`, `34`, `39`, `42`, `45`, `48`, `58`,
+`proof_of_p079_decimal_to_binary_entail_wit_2`, `3`, `6`-`13`,
+`proof_of_p079_decimal_to_binary_return_wit_1`, `2`,
+and `proof_of_p079_decimal_to_binary_partial_solve_wit_8_pure`.
+
+So the case is improved but not finished: annotation/symexec are in a good state, final proof obligations remain.

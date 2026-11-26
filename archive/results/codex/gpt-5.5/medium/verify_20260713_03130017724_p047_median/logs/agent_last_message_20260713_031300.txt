@@ -1,0 +1,11 @@
+Canonical symexec failed before verification could start:
+
+`fatal error: bison: syntax error, unexpected PT_LESS, expecting PT_STRINGLIT ... c:1:9`
+
+The active C uses standard angle includes (`#include <stdbool.h>`), and a diagnostic stream with those removed then failed at the `qsort(... (size_t) ...)` call. Fixing that would require changing executable C constructs, which violates the source-preservation boundary.
+
+I wrote the required logs:
+- [issues.md](/home/yangfp/CAV/2.0.4/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260713_03130017724_p047_median/logs/issues.md)
+- [metrics.md](/home/yangfp/CAV/2.0.4/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260713_03130017724_p047_median/logs/metrics.md)
+
+No Coq byproducts remain. The generated target `.v` files are empty because symexec failed, so this mirror is not runner-acceptance ready.

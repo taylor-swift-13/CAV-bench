@@ -1,0 +1,5 @@
+Created the contract artifact at [p091_is_bored.c](/home/yangfp/CAV/main/CAV-bench/mid/humaneval/p091_is_bored.c) and the definition-only companion spec at [p091_is_bored.v](/home/yangfp/CAV/main/CAV-bench/mid/humaneval/p091_is_bored.v). The C contract keeps the required `strlen` stub and specifies `p091_is_bored` as returning `bored_count(s)` over the input C string while preserving the buffer resource.
+
+I also wrote the required workspace logs at [issues.md](/home/yangfp/CAV/main/CAV-bench/pipeline_results/codex/gpt-5.4/medium/contract_20260720_085033c_p091_is_bored/logs/issues.md) and [metrics.md](/home/yangfp/CAV/main/CAV-bench/pipeline_results/codex/gpt-5.4/medium/contract_20260720_085033c_p091_is_bored/logs/metrics.md). `coqc ../mid/humaneval/p091_is_bored.v` passed. `check_spec_wellformed` was not available on `PATH`, so that gate was not run.
+
+One semantic note is recorded in `issues.md`: the provided implementation counts only sentence starts where `I` is immediately followed by a space, so the contract follows that actual implementation behavior rather than a broader “word I before punctuation/end” interpretation.

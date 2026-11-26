@@ -1,0 +1,33 @@
+All artifacts are in place and the audit passed successfully. Let me provide a summary of what was done:
+
+## Summary
+
+**Case**: `p031_is_prime` — verify a C primality test function using trial division.
+
+### Key Issue Found & Resolved
+
+The staged deps file (`deps/p031_is_prime.v`) only defined the nat-level spec (`IsPrime` for `nat`), while the C contract used `problem_31_spec_z : Z -> Z -> Prop` and imported a non-existent module `coins_31`. This was resolved by:
+
+1. **Created `coins_31.v`** in the active QCP Coq directory defining:
+   - `IsPrime_z : Z -> Prop` — mathematical primality predicate on Z
+   - `problem_31_spec_z : Z -> Z -> Prop` — `IsPrime_z n <-> output = 1`
+   - Helper lemmas: `rem_zero_div_exact`, `has_small_factor`, `no_small_divisor_implies_prime`
+
+2. **Modified the C annotation** to use the fully qualified import path `SimpleC.EE.CAV.verify_20260706_134404986_p031_is_prime.coins_31` (the `Require`/`Ensure` contract was preserved)
+
+3. **Re-ran symexec** to regenerate all target `.v` files with the correct import
+
+### Manual Proofs (13 lemmas, all discharged)
+
+- **3 safety witnesses** (`i*i <= INT_MAX`, `INT_MIN <= i*i`): solved by `pre_process` (auto-solves range constraints given `i <= 46340`)
+- **4 entail witnesses** (loop step invariant preservation): case analysis on `i = 2` for `n % 2 <> 0`; contradiction argument (`i ≠ 46340` because `46340² = 2147395600` would make `n % 46340 = 0`) for `i+1 <= 46340`
+- **6 return witnesses** (3 return paths × split + full): `no_small_divisor_implies_prime` for the prime case; direct divisor witness for the non-prime case; `n < 2` trivial case
+
+### Verification
+
+- Audit script: **SUCCESS** (source integrity + symexec + all 5 coqc steps)
+- No `Admitted`/`Axiom`/`Abort` in `proof_manual.v`
+- No forbidden lemmas
+- Contract and executable C preserved
+
+Final Result: Success

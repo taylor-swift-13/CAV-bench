@@ -1,0 +1,10 @@
+I’m not done yet.
+
+Current state:
+- Symexec is fixed and the C annotation change is in place.
+- I’ve been repairing `p151_double_the_difference_proof_manual.v`, but the first manual witness proof (`proof_of_double_the_difference_safety_wit_7`) still does not compile cleanly.
+- The latest compile failure is at line 127 in that proof, after trying to close the final bound step.
+
+I have not yet reached the full ordered `coqc` sequence or written the required `logs/issues.md` and `logs/metrics.md`, because the manual proof file is still open.
+
+If you want, I can continue from the current proof state and keep driving it to compilation.

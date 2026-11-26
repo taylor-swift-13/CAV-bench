@@ -1,0 +1,10 @@
+I got the case to a clean `symexec` state and generated the active Coq artifacts. The staged C annotation now verifies symbolically, and the ordered Coq compile reaches `proof_manual.v`.
+
+What is still incomplete is the manual proof phase. I fixed the generated `goal.v` import omission for the staged dep module and confirmed the remaining missing witnesses are:
+
+- `proof_of_p028_concatenate_safety_wit_4`
+- `proof_of_p028_concatenate_entail_wit_1` through `proof_of_p028_concatenate_entail_wit_12`
+- `proof_of_p028_concatenate_return_wit_1`
+- `proof_of_p028_concatenate_partial_solve_wit_2_pure`
+
+Current blocker: the first manual witness is not solved yet. The proof state shows the arithmetic facts are present, but the entailment tactic path I tried (`pre_process_default`, `entailer!`, `split_pures`) still fails with `Cannot find witness` in [p028_concatenate_proof_manual.v](/home/yangfp/CAV/DLC/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260706_213629v_p028_concatenate/p028_concatenate_proof_manual.v). I did not finish the manual proofs or the final `goal_check.v` compile, so this case is not ready for runner acceptance.

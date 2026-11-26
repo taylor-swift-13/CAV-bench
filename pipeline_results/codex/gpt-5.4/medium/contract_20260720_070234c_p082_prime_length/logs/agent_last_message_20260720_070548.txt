@@ -1,0 +1,9 @@
+Adjusted the contract in [p082_prime_length.c](/home/yangfp/CAV/main/CAV-bench/mid/humaneval/p082_prime_length.c) to remove the QCP syntax blocker from attempt 1. The key fixes were replacing `exists d: Z, ...` with `exists d, ...` inside `Ensure`, and removing the forbidden verify-stage `where` clause from the `strlen` call. The contract still uses only function-level `Require`/`Ensure`, keeps the bare verification headers, and does not require a companion `.v`.
+
+I also updated [issues.md](/home/yangfp/CAV/main/CAV-bench/pipeline_results/codex/gpt-5.4/medium/contract_20260720_070234c_p082_prime_length/logs/issues.md) and [metrics.md](/home/yangfp/CAV/main/CAV-bench/pipeline_results/codex/gpt-5.4/medium/contract_20260720_070234c_p082_prime_length/logs/metrics.md) to record the retry-2 fix and the gate status.
+
+Verification I could run:
+- `gcc -fsyntax-only ../mid/humaneval/p082_prime_length.c`: passed
+- `check_spec_wellformed`: still not runnable here; `which check_spec_wellformed`, `opam exec -- which check_spec_wellformed`, and `opam exec -- check_spec_wellformed ../mid/humaneval/p082_prime_length.c` all failed because the runner binary is not installed on this environment
+
+So the contract syntax issue from the failed attempt has been corrected, but I could not prove `check_spec_wellformed == well_formed` locally because the required runner is unavailable.

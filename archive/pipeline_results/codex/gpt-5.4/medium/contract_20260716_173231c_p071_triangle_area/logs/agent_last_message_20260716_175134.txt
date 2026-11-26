@@ -1,0 +1,5 @@
+Updated [p071_triangle_area.c](../mid/humaneval/p071_triangle_area.c) and added [p071_triangle_area.v](../mid/humaneval/p071_triangle_area.v). The C contract now uses float literals consistently (`2.0f`, `0.0f`, `-1.0f`) so it no longer mixes `Z` with `fp32`, which was the retry-3 parse failure. I kept `he_external_pow` as an explicit stub with `Ensure emp` to avoid the earlier `fp64`/`real` unification failure, and put the mathematical definitions in the companion `.v` as definition-only content.
+
+I also rewrote [issues.md](../output/contract_20260716_173231c_p071_triangle_area/logs/issues.md) and [metrics.md](../output/contract_20260716_173231c_p071_triangle_area/logs/metrics.md) to match this retry and to record that the requested annotation-filling doc filenames are not present in this checkout, so I used the existing same-directory replacements instead.
+
+Verification: `coqc ../mid/humaneval/p071_triangle_area.v` passed. I could not run `check_spec_wellformed` or QCP symexec here because those commands are not available in this environment.

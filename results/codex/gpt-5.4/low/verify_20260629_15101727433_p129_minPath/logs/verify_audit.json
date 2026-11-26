@@ -1,0 +1,34 @@
+{
+  "ok": true,
+  "workspace": "/home/yangfp/CAV/DLC/CAV/output/verify_20260629_15101727433_p129_minPath",
+  "case": "p129_minPath",
+  "inputs": {
+    "input_c": "/home/yangfp/CAV/DLC/CAV/input/humaneval/p129_minPath.c",
+    "input_v": "/home/yangfp/CAV/DLC/CAV/input/humaneval/p129_minPath.v",
+    "annotated_c": "/home/yangfp/CAV/DLC/CAV/annotated/verify_20260629_15101727433_p129_minPath.c"
+  },
+  "summary": {
+    "findings": 1,
+    "errors": 0,
+    "warnings": 1,
+    "groups": {
+      "import_review": 1
+    },
+    "categories": {
+      "forbidden_import": 1
+    },
+    "ok": true
+  },
+  "findings": [
+    {
+      "case": "p129_minPath",
+      "group": "import_review",
+      "category": "forbidden_import",
+      "severity": "warning",
+      "file": "/home/yangfp/CAV/DLC/CAV/output/verify_20260629_15101727433_p129_minPath/coq/generated/p129_minPath_proof_manual.v",
+      "line": 7,
+      "snippet": "Require Import p129_minPath.",
+      "message": "Import `p129_minPath` is outside the known QCP/Coq library set; confirm it is not used to smuggle in an assumption."
+    }
+  ]
+}

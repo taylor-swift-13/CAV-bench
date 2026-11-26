@@ -1,0 +1,9 @@
+[audit] source integrity passed
+[audit] bash -lc cd SeparationLogic && coqc -Q examples/CAV/proof_20260623_18512526283_p027_filp_case/deps '' -R SeparationLogic SimpleC.SL -R unifysl Logic -R sets SetsClass -R compcert_lib compcert.lib -R auxlibs AUXLib -R examples SimpleC.EE -R StrategyLib SimpleC.StrategyLib -R Common SimpleC.Common -R fixedpoints FP -R MonadLib MonadLib -R listlib ListLib examples/CAV/proof_20260623_18512526283_p027_filp_case/deps/string_bridge.v
+[audit] bash -lc cd SeparationLogic && coqc -Q examples/CAV/proof_20260623_18512526283_p027_filp_case/deps '' -R SeparationLogic SimpleC.SL -R unifysl Logic -R sets SetsClass -R compcert_lib compcert.lib -R auxlibs AUXLib -R examples SimpleC.EE -R StrategyLib SimpleC.StrategyLib -R Common SimpleC.Common -R fixedpoints FP -R MonadLib MonadLib -R listlib ListLib examples/CAV/proof_20260623_18512526283_p027_filp_case/deps/p027_filp_case.v
+File "./examples/CAV/proof_20260623_18512526283_p027_filp_case/deps/p027_filp_case.v", line 44, characters 0-29:
+Error: Required library string_bridge matches several files in path (found
+/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/proof_20260623_18512526283_p027_filp_case/deps/string_bridge.vo and
+/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260623_185232335_p038_decode_cyclic/deps/string_bridge.vo).
+
+[audit] FAIL: command failed: bash -lc cd SeparationLogic && coqc -Q examples/CAV/proof_20260623_18512526283_p027_filp_case/deps '' -R SeparationLogic SimpleC.SL -R unifysl Logic -R sets SetsClass -R compcert_lib compcert.lib -R auxlibs AUXLib -R examples SimpleC.EE -R StrategyLib SimpleC.StrategyLib -R Common SimpleC.Common -R fixedpoints FP -R MonadLib MonadLib -R listlib ListLib examples/CAV/proof_20260623_18512526283_p027_filp_case/deps/p027_filp_case.v

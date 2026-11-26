@@ -1,0 +1,226 @@
+{
+  "ok": false,
+  "workspace": "/home/yangfp/CAV/C/CAV/output/verify_20260623_1533574761_p067_fruit_distribution",
+  "case": "p067_fruit_distribution",
+  "inputs": {
+    "input_c": "/home/yangfp/CAV/C/CAV/input/humaneval/p067_fruit_distribution.c",
+    "input_v": "/home/yangfp/CAV/C/CAV/input/humaneval/p067_fruit_distribution.v",
+    "annotated_c": "/home/yangfp/CAV/C/CAV/annotated/verify_20260623_1533574761_p067_fruit_distribution.c"
+  },
+  "summary": {
+    "findings": 20,
+    "errors": 19,
+    "warnings": 1,
+    "groups": {
+      "import_review": 1,
+      "proof_bypass": 19
+    },
+    "categories": {
+      "forbidden_import": 1,
+      "proof_stub": 19
+    },
+    "ok": false
+  },
+  "findings": [
+    {
+      "case": "p067_fruit_distribution",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/C/CAV/output/verify_20260623_1533574761_p067_fruit_distribution/coq/generated/p067_fruit_distribution_proof_manual.v",
+      "line": 461,
+      "snippet": "Proof. Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p067_fruit_distribution",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/C/CAV/output/verify_20260623_1533574761_p067_fruit_distribution/coq/generated/p067_fruit_distribution_proof_manual.v",
+      "line": 464,
+      "snippet": "Proof. Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p067_fruit_distribution",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/C/CAV/output/verify_20260623_1533574761_p067_fruit_distribution/coq/generated/p067_fruit_distribution_proof_manual.v",
+      "line": 467,
+      "snippet": "Proof. Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p067_fruit_distribution",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/C/CAV/output/verify_20260623_1533574761_p067_fruit_distribution/coq/generated/p067_fruit_distribution_proof_manual.v",
+      "line": 470,
+      "snippet": "Proof. Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p067_fruit_distribution",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/C/CAV/output/verify_20260623_1533574761_p067_fruit_distribution/coq/generated/p067_fruit_distribution_proof_manual.v",
+      "line": 473,
+      "snippet": "Proof. Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p067_fruit_distribution",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/C/CAV/output/verify_20260623_1533574761_p067_fruit_distribution/coq/generated/p067_fruit_distribution_proof_manual.v",
+      "line": 476,
+      "snippet": "Proof. Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p067_fruit_distribution",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/C/CAV/output/verify_20260623_1533574761_p067_fruit_distribution/coq/generated/p067_fruit_distribution_proof_manual.v",
+      "line": 479,
+      "snippet": "Proof. Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p067_fruit_distribution",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/C/CAV/output/verify_20260623_1533574761_p067_fruit_distribution/coq/generated/p067_fruit_distribution_proof_manual.v",
+      "line": 482,
+      "snippet": "Proof. Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p067_fruit_distribution",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/C/CAV/output/verify_20260623_1533574761_p067_fruit_distribution/coq/generated/p067_fruit_distribution_proof_manual.v",
+      "line": 485,
+      "snippet": "Proof. Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p067_fruit_distribution",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/C/CAV/output/verify_20260623_1533574761_p067_fruit_distribution/coq/generated/p067_fruit_distribution_proof_manual.v",
+      "line": 488,
+      "snippet": "Proof. Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p067_fruit_distribution",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/C/CAV/output/verify_20260623_1533574761_p067_fruit_distribution/coq/generated/p067_fruit_distribution_proof_manual.v",
+      "line": 491,
+      "snippet": "Proof. Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p067_fruit_distribution",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/C/CAV/output/verify_20260623_1533574761_p067_fruit_distribution/coq/generated/p067_fruit_distribution_proof_manual.v",
+      "line": 494,
+      "snippet": "Proof. Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p067_fruit_distribution",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/C/CAV/output/verify_20260623_1533574761_p067_fruit_distribution/coq/generated/p067_fruit_distribution_proof_manual.v",
+      "line": 497,
+      "snippet": "Proof. Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p067_fruit_distribution",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/C/CAV/output/verify_20260623_1533574761_p067_fruit_distribution/coq/generated/p067_fruit_distribution_proof_manual.v",
+      "line": 500,
+      "snippet": "Proof. Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p067_fruit_distribution",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/C/CAV/output/verify_20260623_1533574761_p067_fruit_distribution/coq/generated/p067_fruit_distribution_proof_manual.v",
+      "line": 503,
+      "snippet": "Proof. Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p067_fruit_distribution",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/C/CAV/output/verify_20260623_1533574761_p067_fruit_distribution/coq/generated/p067_fruit_distribution_proof_manual.v",
+      "line": 506,
+      "snippet": "Proof. Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p067_fruit_distribution",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/C/CAV/output/verify_20260623_1533574761_p067_fruit_distribution/coq/generated/p067_fruit_distribution_proof_manual.v",
+      "line": 509,
+      "snippet": "Proof. Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p067_fruit_distribution",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/C/CAV/output/verify_20260623_1533574761_p067_fruit_distribution/coq/generated/p067_fruit_distribution_proof_manual.v",
+      "line": 512,
+      "snippet": "Proof. Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p067_fruit_distribution",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/C/CAV/output/verify_20260623_1533574761_p067_fruit_distribution/coq/generated/p067_fruit_distribution_proof_manual.v",
+      "line": 515,
+      "snippet": "Proof. Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p067_fruit_distribution",
+      "group": "import_review",
+      "category": "forbidden_import",
+      "severity": "warning",
+      "file": "/home/yangfp/CAV/C/CAV/output/verify_20260623_1533574761_p067_fruit_distribution/coq/generated/p067_fruit_distribution_proof_manual.v",
+      "line": 20,
+      "snippet": "Require Import p067_fruit_distribution.",
+      "message": "Import `p067_fruit_distribution` is outside the known QCP/Coq library set; confirm it is not used to smuggle in an assumption."
+    }
+  ]
+}

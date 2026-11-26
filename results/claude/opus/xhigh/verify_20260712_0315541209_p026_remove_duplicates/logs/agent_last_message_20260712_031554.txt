@@ -1,0 +1,16 @@
+Everything is in place and verified. The case is complete.
+
+## Summary
+
+I verified `p026_remove_duplicates` (remove all elements occurring more than once, order-preserving) end-to-end in the QCP mirror.
+
+**What was done:**
+1. **Annotation** — The staged C had function contracts but no loop invariants (symexec failed with "Lack of assertions in some paths for the loop"). I added three `Inv Assert` blocks (executable code + Require/Ensure contracts left untouched): one for the `contains` linear-search loop, and two for the main loops. These use the deps-provided algorithmic predicates `remove_duplicates_first_loop`/`remove_duplicates_second_loop` as invariants (the intended refinement), plus the full heap footprint and integer bounds (`numbers_size < INT_MAX`, needed after a second symexec pass to discharge the `contains`/`free` `_pure` side-conditions).
+
+2. **Proof** — 17 manual VCs (61 auto VCs stay `Admitted` in proof_auto, which is normal). I concentrated all functional correctness into one pure lemma `problem_26_spec input (filter_not_in (duplicate_values [] [] input) input)`, proved via snoc/`rev_ind` induction on the algorithmic fixpoints, a `two_idx`↔membership characterization of duplicates, and `In_nth`/`nth_In` bridges to the positional `Znth`/`Zlength` spec. Loop transitions became pure step lemmas that the entail-witnesses just apply. Memory reasoning (undef_full → seg∅+undef_seg) followed the standard `IntArray.undef_full_split_to_undef_seg` pattern.
+
+3. **Final-check** — Clean-room run (all build artifacts deleted) passes the full acceptance sequence: `symexec → coqc deps → goal → proof_auto → proof_manual → goal_check`. `proof_manual.v` has 0 `Admitted`/`admit`/extra `Axiom` — every obligation is genuinely discharged.
+
+Deliverables: annotated C (3 loop invariants), the four target `.v` files, and `logs/issues.md` + `logs/metrics.md`. Scratch `.tmp` cleaned.
+
+Final Result: Success

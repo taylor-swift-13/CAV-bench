@@ -1,0 +1,17 @@
+[codex-54-medium] START_PROOF_ONLY p123_get_odd_collatz ts=20260625_09215213987 annotated=/home/yangfp/CAV/C/CAV/annotated_input/humaneval/p123_get_odd_collatz.c
+[proof] workspace=/home/yangfp/CAV/C/CAV/output/proof_20260625_09215213987_p123_get_odd_collatz
+[proof] input_c=/home/yangfp/CAV/C/CAV/annotated_input/humaneval/p123_get_odd_collatz.c
+[proof] annotated_input_c=/home/yangfp/CAV/C/CAV/annotated_input/humaneval/p123_get_odd_collatz.c
+[proof] function_name=p123_get_odd_collatz
+[proof] qcp_agent_c=/home/yangfp/CAV/C/CAV/QualifiedCProgramming/QCP_examples/CAV/proof_20260625_09215213987_p123_get_odd_collatz/proof_20260625_09215213987_p123_get_odd_collatz.c
+[proof] agent=codex
+[proof] model=gpt-5.4
+[proof] reasoning_effort=medium
+[proof] agent_exec_completed exit_code=0
+[proof] annotated_collection=collected QCP annotated C: /home/yangfp/CAV/C/CAV/annotated/proof_20260625_09215213987_p123_get_odd_collatz.c <- /home/yangfp/CAV/C/CAV/QualifiedCProgramming/QCP_examples/CAV/proof_20260625_09215213987_p123_get_odd_collatz/proof_20260625_09215213987_p123_get_odd_collatz.c
+[proof] log_collection count=2
+[proof] artifact_collection count=4
+[proof] proof_incomplete detail=verify_audit_failed:/home/yangfp/CAV/C/CAV/output/proof_20260625_09215213987_p123_get_odd_collatz/logs/verify_audit.json:categories=forbidden_import,proof_stub
+[proof] cleaned_compile_artifacts count=0
+/home/yangfp/CAV/C/CAV/output/proof_20260625_09215213987_p123_get_odd_collatz
+[codex-54-medium] RUN_DONE p123_get_odd_collatz rc=1 workspace=output/proof_20260625_09215213987_p123_get_odd_collatz

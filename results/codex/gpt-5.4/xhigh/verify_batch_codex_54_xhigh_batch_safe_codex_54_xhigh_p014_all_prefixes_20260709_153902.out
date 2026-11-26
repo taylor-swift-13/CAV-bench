@@ -1,0 +1,5 @@
+[codex-54-xhigh] removing stale lock at output/.codex-54-xhigh.lock
+[codex-54-xhigh] START p014_all_prefixes ts=20260709_15390217434
+[codex-54-xhigh] RUN_DONE p014_all_prefixes rc=124 workspace=output/verify_20260709_15390217434_p014_all_prefixes
+[codex-54-xhigh] COPIED p014_all_prefixes -> /home/yangfp/CAV/DLC/CAV-bench/results/codex/gpt-5.4/xhigh/verify_20260709_15390217434_p014_all_prefixes
+[codex-54-xhigh] DONE p014_all_prefixes rc=124 workspace=output/verify_20260709_15390217434_p014_all_prefixes

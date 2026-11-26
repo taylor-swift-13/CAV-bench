@@ -1,0 +1,5 @@
+Final Result: Fail
+
+`rotation_match_at_entail_wit_3_2` is false as stated, so this case is blocked by a contract/spec mismatch rather than a missing proof. I proved `rotation_match_at_entail_wit_3_1`, but `wit_3_2` has a concrete counterexample: `m_pre = 1`, `n_pre = 1`, `shift_pre = 0`, `pos_pre = 0`, `ok = 1`, `j = 0`, `a_l = [1]`, `b_l = [1]`.
+
+Recorded in [issues.md](/home/yangfp/CAV/main/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260720_05011622664_p154_cycpattern_check/logs/issues.md) and [metrics.md](/home/yangfp/CAV/main/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260720_05011622664_p154_cycpattern_check/logs/metrics.md).

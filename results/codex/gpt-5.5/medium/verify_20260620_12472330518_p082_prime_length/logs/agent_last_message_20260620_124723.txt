@@ -1,0 +1,9 @@
+Final Result: Success
+
+Completed the QCP verification for `p082_prime_length` in the active mirror. I updated the annotated C, generated the QCP targets with symexec, proved all seven manual VC obligations in `p082_prime_length_proof_manual.v`, and ran the dependency-ordered `coqc` sequence through `p082_prime_length_goal_check.v`.
+
+Wrote the required logs:
+- `SeparationLogic/examples/CAV/verify_20260620_12472330518_p082_prime_length/logs/issues.md`
+- `SeparationLogic/examples/CAV/verify_20260620_12472330518_p082_prime_length/logs/metrics.md`
+
+Final checks passed: no `Admitted` or extra `Axiom` in the formal manual proof, no Coq build byproducts left. The only cleanup caveat is sandbox-managed busy mount points under `logs/.tmp/.agents` and `logs/.tmp/.codex`, which could not be deleted from inside the running sandbox.

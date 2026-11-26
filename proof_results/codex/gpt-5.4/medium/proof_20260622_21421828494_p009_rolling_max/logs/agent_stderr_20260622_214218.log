@@ -1,0 +1,8 @@
+2026-06-22T14:02:33.525994Z ERROR codex_core::tools::router: error=apply_patch verification failed: Failed to find expected lines in /home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/proof_20260622_21421828494_p009_rolling_max/p009_rolling_max_proof_manual.v:
+  {
+    rewrite Hsingle.
+    rewrite H5.
+    rewrite H5 in H.
+    assert (Haux : forall mx l x,
+      x <= running_max_val mx l ->
+      running_max_val mx l = running_max_val mx (l ++ x :: nil)).

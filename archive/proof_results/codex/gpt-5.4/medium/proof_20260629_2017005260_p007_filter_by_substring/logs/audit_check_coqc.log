@@ -1,0 +1,7 @@
+[audit] source integrity passed
+[audit] bash -lc cd SeparationLogic && coqc -Q examples/CAV/proof_20260629_2017005260_p007_filter_by_substring/deps '' -R SeparationLogic SimpleC.SL -R unifysl Logic -R sets SetsClass -R compcert_lib compcert.lib -R auxlibs AUXLib -R examples SimpleC.EE -R StrategyLib SimpleC.StrategyLib -R Common SimpleC.Common -R fixedpoints FP -R MonadLib MonadLib -R listlib ListLib examples/CAV/proof_20260629_2017005260_p007_filter_by_substring/deps/p007_filter_by_substring.v
+File "./examples/CAV/proof_20260629_2017005260_p007_filter_by_substring/deps/p007_filter_by_substring.v", line 49, characters 15-40:
+Error: Cannot find a physical path bound to logical path
+SimpleC.StdLib.string_lib.
+
+[audit] FAIL: command failed: bash -lc cd SeparationLogic && coqc -Q examples/CAV/proof_20260629_2017005260_p007_filter_by_substring/deps '' -R SeparationLogic SimpleC.SL -R unifysl Logic -R sets SetsClass -R compcert_lib compcert.lib -R auxlibs AUXLib -R examples SimpleC.EE -R StrategyLib SimpleC.StrategyLib -R Common SimpleC.Common -R fixedpoints FP -R MonadLib MonadLib -R listlib ListLib examples/CAV/proof_20260629_2017005260_p007_filter_by_substring/deps/p007_filter_by_substring.v

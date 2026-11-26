@@ -1,0 +1,6 @@
+在当前 case workspace 内完成了 symexec 和 manual proof。`[p045_triangle_area_proof_manual.v](/home/yangfp/CAV/2.0.4/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260714_21134722757_p045_triangle_area/p045_triangle_area_proof_manual.v)` 现在只包含两个已完成的 witness proofs，没有 `Admitted.`；C annotation 没有改动，因为原 contract 与程序一致，VC 只需要展开 `problem_45_spec_twice_z` 并完成一个极小 entailment。
+
+按你要求的顺序已通过：
+`deps/p045_triangle_area.v`、`p045_triangle_area_goal.v`、`p045_triangle_area_proof_auto.v`、`p045_triangle_area_proof_manual.v`、`p045_triangle_area_goal_check.v`。日志已写到 [issues.md](/home/yangfp/CAV/2.0.4/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260714_21134722757_p045_triangle_area/logs/issues.md) 和 [metrics.md](/home/yangfp/CAV/2.0.4/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260714_21134722757_p045_triangle_area/logs/metrics.md)。
+
+Final Result: Success

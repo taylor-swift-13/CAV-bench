@@ -1,0 +1,10 @@
+{
+  "status": "contract_gate_failed",
+  "name": "p101_words_string",
+  "workspaces": [
+    "/home/yangfp/CAV/DLC/CAV-bench/pipeline_results/codex/gpt-5.4/medium/contract_20260706_223940c_p101_words_string"
+  ],
+  "generated_input": "/home/yangfp/CAV/DLC/CAV-bench/mid/humaneval/p101_words_string.c",
+  "generated_input_dir": "/home/yangfp/CAV/DLC/CAV-bench/mid/humaneval",
+  "generated_input_cleanup": "deleted /home/yangfp/CAV/DLC/CAV-bench/mid/humaneval/p101_words_string.c, /home/yangfp/CAV/DLC/CAV-bench/mid/humaneval/p101_words_string.v, /home/yangfp/CAV/DLC/CAV-bench/mid/humaneval/p101_words_string.vo, /home/yangfp/CAV/DLC/CAV-bench/mid/humaneval/p101_words_string.glob, /home/yangfp/CAV/DLC/CAV-bench/mid/humaneval/p101_words_string.vok, /home/yangfp/CAV/DLC/CAV-bench/mid/humaneval/p101_words_string.vos, /home/yangfp/CAV/DLC/CAV-bench/mid/humaneval/.p101_words_string.aux"
+}

@@ -1,0 +1,14 @@
+Final Result: Success
+
+Completed the case in the active QCP mirror.
+
+Changed:
+- Added the loop invariant in `verify_20260620_05222130005_p066_digitSum.c`.
+- Replaced all six manual `Admitted.` proofs in `p066_digitSum_proof_manual.v` with real proofs.
+- Wrote `logs/issues.md` and `logs/metrics.md`.
+
+Validated:
+- Final symexec passed.
+- Ordered `coqc` passed for `string_bridge.v`, `p066_digitSum.v`, `goal`, `proof_auto`, `proof_manual`, and `goal_check`.
+- Manual proof scan found no `Admitted`, `Axiom`, or `admit`.
+- Case `.tmp` and `.aux` cleanup completed; only sandbox-owned busy mount entries under `logs/.tmp` could not be removed.

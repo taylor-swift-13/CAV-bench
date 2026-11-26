@@ -1,0 +1,7 @@
+未完成。
+
+我已经完成了两处关键修正：
+
+[verify_20260623_224745v_p063_fibfib.c](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260623_224745v_p063_fibfib/verify_20260623_224745v_p063_fibfib.c) 现在有可通过 `symexec` 的 loop invariant，并且把 Coq import 改成了 runner 期望的裸 `deps` 路径 `Require Import p063_fibfib`。`symexec` 已成功，`deps/p063_fibfib.v`、`p063_fibfib_goal.v`、`p063_fibfib_proof_auto.v`、`p063_fibfib_proof_manual.v` 都能单独编到 `proof_manual.v` 之前。
+
+当前剩余问题在 [p063_fibfib_proof_manual.v](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260623_224745v_p063_fibfib/p063_fibfib_proof_manual.v)：`goal_check` 暴露缺少 `proof_of_p063_fibfib_safety_wit_11` 等 manual witnesses。我已经开始补这些 witness，但当前版本的纯算术枚举证明编译非常慢，尚未收敛到可通过 `goal_check` 的状态。所以这不是 `contract_program_mismatch_blocker`，只是 proof 还没做完。

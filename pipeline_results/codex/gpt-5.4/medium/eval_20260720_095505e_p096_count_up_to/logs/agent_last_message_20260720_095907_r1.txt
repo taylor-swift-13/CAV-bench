@@ -1,0 +1,9 @@
+Evaluation is complete.
+
+Verdict is `Correct / Pass / Success`. I wrote the required files under `../output/eval_20260720_095505e_p096_count_up_to/logs`:
+
+- `issues.md`
+- `metrics.md`
+- `final_result.md`
+
+Basis in brief: the C contract at `../mid/humaneval/p096_count_up_to.c` specifies the returned array extensionally via `p096_prime_list_below(n, primes)`, and the companion definition in `../mid/humaneval/p096_count_up_to.v` is a definition-only mathematical predicate stating strict increase, prime/range soundness, and completeness over all primes below `n`, not an algorithm mirror.

@@ -1,0 +1,7 @@
+评估已完成，结论是 `Correct/Pass`，并且按要求把三个文件直接写到了 `../output/eval_20260720_162847e_p136_largest_smallest_integers/logs/`：
+
+- [issues.md](../output/eval_20260720_162847e_p136_largest_smallest_integers/logs/issues.md)
+- [metrics.md](../output/eval_20260720_162847e_p136_largest_smallest_integers/logs/metrics.md)
+- [final_result.md](../output/eval_20260720_162847e_p136_largest_smallest_integers/logs/final_result.md)
+
+判断依据是：`p136_largest_smallest_integers` 的 `Ensure` 直接把输出两项绑定到 `LargestNegativeOrZero` / `SmallestPositiveOrZero`，而 companion `.v` 中这两个谓词都是 definition-only 的数学极值性质，不是算法镜像；同时前置条件没有排除题面合法输入，只要求必要的数组资源、长度一致性和基本安全边界。

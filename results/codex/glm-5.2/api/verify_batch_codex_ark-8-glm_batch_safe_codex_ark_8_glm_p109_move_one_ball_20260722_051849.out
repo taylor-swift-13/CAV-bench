@@ -1,0 +1,4 @@
+[codex-ark-8-glm] START p109_move_one_ball ts=20260722_05184922865
+[codex-ark-8-glm] RUN_DONE p109_move_one_ball rc=0 workspace=output/verify_20260722_05184922865_p109_move_one_ball
+[codex-ark-8-glm] COPIED p109_move_one_ball -> /home/yangfp/CAV/main/CAV-bench/results/codex/glm-5.2/api/verify_20260722_05184922865_p109_move_one_ball
+[codex-ark-8-glm] DONE p109_move_one_ball rc=0 workspace=output/verify_20260722_05184922865_p109_move_one_ball

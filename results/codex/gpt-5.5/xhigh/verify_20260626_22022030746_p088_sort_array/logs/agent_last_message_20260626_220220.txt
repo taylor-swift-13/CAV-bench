@@ -1,0 +1,13 @@
+Completed the QCP case in the active mirror.
+
+Symexec passed to end of `p088_sort_array`, and the serial final-check compile sequence passed for:
+
+- `deps/p088_sort_array.v`
+- `p088_sort_array_goal.v`
+- `p088_sort_array_proof_auto.v`
+- `p088_sort_array_proof_manual.v`
+- `p088_sort_array_goal_check.v`
+
+Wrote the required logs at `logs/issues.md` and `logs/metrics.md`. Manual/spec audit found no `Admitted` or extra top-level `Axiom`.
+
+Final Result: Success

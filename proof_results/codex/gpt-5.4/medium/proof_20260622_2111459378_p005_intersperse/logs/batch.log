@@ -1,0 +1,17 @@
+[codex-54-medium] START_PROOF_ONLY p005_intersperse ts=20260622_2111459378 annotated=/home/yangfp/CAV/C/CAV/annotated_input/humaneval/p005_intersperse.c
+[proof] workspace=/home/yangfp/CAV/C/CAV/output/proof_20260622_2111459378_p005_intersperse
+[proof] input_c=/home/yangfp/CAV/C/CAV/annotated_input/humaneval/p005_intersperse.c
+[proof] annotated_input_c=/home/yangfp/CAV/C/CAV/annotated_input/humaneval/p005_intersperse.c
+[proof] function_name=p005_intersperse
+[proof] qcp_agent_c=/home/yangfp/CAV/C/CAV/QualifiedCProgramming/QCP_examples/CAV/proof_20260622_2111459378_p005_intersperse/proof_20260622_2111459378_p005_intersperse.c
+[proof] agent=codex
+[proof] model=gpt-5.4
+[proof] reasoning_effort=medium
+[proof] agent_exec_completed exit_code=0
+[proof] annotated_collection=collected QCP annotated C: /home/yangfp/CAV/C/CAV/annotated/proof_20260622_2111459378_p005_intersperse.c <- /home/yangfp/CAV/C/CAV/QualifiedCProgramming/QCP_examples/CAV/proof_20260622_2111459378_p005_intersperse/proof_20260622_2111459378_p005_intersperse.c
+[proof] log_collection count=2
+[proof] artifact_collection count=4
+[proof] proof_completed=proof_audit_success:/home/yangfp/CAV/C/CAV/output/proof_20260622_2111459378_p005_intersperse/logs/audit_check_coqc.log;verify_audit_success:/home/yangfp/CAV/C/CAV/output/proof_20260622_2111459378_p005_intersperse/logs/verify_audit.json;audit_check_success:/home/yangfp/CAV/C/CAV/output/proof_20260622_2111459378_p005_intersperse/logs/audit_check_coqc.log
+[proof] cleaned_compile_artifacts count=0
+/home/yangfp/CAV/C/CAV/output/proof_20260622_2111459378_p005_intersperse
+[codex-54-medium] RUN_DONE p005_intersperse rc=0 workspace=output/proof_20260622_2111459378_p005_intersperse

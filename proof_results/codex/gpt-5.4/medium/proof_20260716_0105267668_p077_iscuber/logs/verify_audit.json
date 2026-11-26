@@ -1,0 +1,19 @@
+{
+  "ok": true,
+  "workspace": "/home/yangfp/CAV/2.0.4/CAV-bench/output/proof_20260716_0105267668_p077_iscuber",
+  "case": "proof_20260716_0105267668_p077_iscuber",
+  "inputs": {
+    "input_c": "/home/yangfp/CAV/2.0.4/CAV-bench/annotated_input/humaneval/p077_iscuber.c",
+    "input_v": "/home/yangfp/CAV/2.0.4/CAV-bench/annotated_input/humaneval/p077_iscuber.v",
+    "annotated_c": "/home/yangfp/CAV/2.0.4/CAV-bench/annotated/proof_20260716_0105267668_p077_iscuber.c"
+  },
+  "summary": {
+    "findings": 0,
+    "errors": 0,
+    "warnings": 0,
+    "groups": {},
+    "categories": {},
+    "ok": true
+  },
+  "findings": []
+}

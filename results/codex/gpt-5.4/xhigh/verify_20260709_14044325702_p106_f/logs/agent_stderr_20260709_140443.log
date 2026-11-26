@@ -1,0 +1,14 @@
+2026-07-09T06:18:11.028112Z ERROR codex_core::tools::router: error=exec_command failed for `/bin/bash -lc 'cd SeparationLogic && rm -f examples/CAV/verify_20260709_14044325702_p106_f/p106_f_goal.vo examples/CAV/verify_20260709_14044325702_p106_f/p106_f_goal.vok examples/CAV/verify_20260709_14044325702_p106_f/p106_f_goal.vos examples/CAV/verify_20260709_14044325702_p106_f/p106_f_proof_auto.vo examples/CAV/verify_20260709_14044325702_p106_f/p106_f_proof_auto.vok examples/CAV/verify_20260709_14044325702_p106_f/p106_f_proof_auto.vos'`: CreateProcess { message: "Rejected(\"`/bin/bash -lc 'cd SeparationLogic && rm -f examples/CAV/verify_20260709_14044325702_p106_f/p106_f_goal.vo examples/CAV/verify_20260709_14044325702_p106_f/p106_f_goal.vok examples/CAV/verify_20260709_14044325702_p106_f/p106_f_goal.vos examples/CAV/verify_20260709_14044325702_p106_f/p106_f_proof_auto.vo examples/CAV/verify_20260709_14044325702_p106_f/p106_f_proof_auto.vok examples/CAV/verify_20260709_14044325702_p106_f/p106_f_proof_auto.vos'` rejected: blocked by policy\")" }
+2026-07-09T06:37:39.817764Z ERROR codex_core::tools::router: error=apply_patch verification failed: Failed to find expected lines in /home/yangfp/CAV/C/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260709_14044325702_p106_f/p106_f_proof_manual.v:
+  assert (Hrange : 1 <= i + 1 <= n0) by lia.
+  assert (Hsnext : s + (i + 1) = triangular (i + 1)).
+  {
+    rewrite H9.
+    rewrite triangular_succ by lia.
+  }
+  assert (Hfac_step : factorial (i + 1) = (i + 1) * factorial i)
+    by (apply factorial_succ; lia).
+  assert (Hpnext : p * (i + 1) = factorial (i + 1)).
+  {
+    rewrite H10.
+2026-07-09T06:39:57.724933Z ERROR codex_core::tools::router: error=exec_command failed for `/bin/bash -lc 'rm -rf SeparationLogic/examples/CAV/verify_20260709_14044325702_p106_f/.tmp SeparationLogic/examples/CAV/verify_20260709_14044325702_p106_f/logs/.tmp'`: CreateProcess { message: "Rejected(\"`/bin/bash -lc 'rm -rf SeparationLogic/examples/CAV/verify_20260709_14044325702_p106_f/.tmp SeparationLogic/examples/CAV/verify_20260709_14044325702_p106_f/logs/.tmp'` rejected: blocked by policy\")" }

@@ -1,0 +1,16 @@
+Completed the case in the active QCP mirror.
+
+Updated:
+- [annotated C](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260625_19513924847_p043_pairs_sum_to_zero/verify_20260625_19513924847_p043_pairs_sum_to_zero.c)
+- [proof manual](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260625_19513924847_p043_pairs_sum_to_zero/p043_pairs_sum_to_zero_proof_manual.v)
+- [issues.md](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260625_19513924847_p043_pairs_sum_to_zero/logs/issues.md)
+- [metrics.md](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260625_19513924847_p043_pairs_sum_to_zero/logs/metrics.md)
+
+Final checks passed:
+- symexec reached end of function
+- `coqc` passed for dep, goal, proof_auto, proof_manual, and goal_check
+- `proof_manual.v` has no `Admitted`, `Axiom`, helper declarations, or forbidden top-level definitions
+
+Cleanup removed active case `.tmp` and `.aux` artifacts. Only environment-managed busy mounts remain under `logs/.tmp`, recorded in `metrics.md`.
+
+Final Result: Success

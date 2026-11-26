@@ -1,0 +1,34 @@
+# Verify Metrics
+
+- Stage: `verify`
+- Status: `Fail`
+- Attempts: `1`
+- Last agent exit code: `1`
+- Start time: `2026-07-11 23:25:58 +0800`
+- End time: `2026-07-12 00:19:34 +0800`
+- Wall-clock time (seconds): `3215.60`
+- Agent: `claude`
+- Model: `opus`
+- Reasoning effort: `xhigh`
+- Input C: `/home/yangfp/CAV/DLC/CAV-bench/input/humaneval/p105_by_length.c`
+- Input V: `/home/yangfp/CAV/DLC/CAV-bench/input/humaneval/p105_by_length.v`
+- Annotated C snapshot: `/home/yangfp/CAV/DLC/CAV-bench/output/verify_20260711_2325584472_p105_by_length/annotated/verify_20260711_2325584472_p105_by_length.c`
+- Annotated C global cleanup: `deleted /home/yangfp/CAV/DLC/CAV-bench/annotated/verify_20260711_2325584472_p105_by_length.c`
+- Prompt file: `/home/yangfp/CAV/DLC/CAV-bench/output/verify_20260711_2325584472_p105_by_length/logs/agent_prompt_20260711_232558.txt`
+- Agent stdout: `/home/yangfp/CAV/DLC/CAV-bench/output/verify_20260711_2325584472_p105_by_length/logs/agent_stdout_20260711_232558.jsonl`
+- Agent stdout timeline: `/home/yangfp/CAV/DLC/CAV-bench/output/verify_20260711_2325584472_p105_by_length/logs/agent_stdout_20260711_232558.jsonl.timeline.tsv`
+- Agent stderr: `/home/yangfp/CAV/DLC/CAV-bench/output/verify_20260711_2325584472_p105_by_length/logs/agent_stderr_20260711_232558.log`
+- Agent last message: `/home/yangfp/CAV/DLC/CAV-bench/output/verify_20260711_2325584472_p105_by_length/logs/agent_last_message_20260711_232558.txt`
+- Agent CLI input_tokens: `38548253`
+- Agent CLI output_tokens: `210207`
+- Agent CLI total_tokens: `38758460`
+- Agent CLI uncached_input_tokens: `284`
+- Agent CLI cache_creation_input_tokens: `413287`
+- Agent CLI cache_read_input_tokens: `38134682`
+- Agent CLI claude_stream_input_tokens: `766`
+- Agent CLI claude_stream_output_tokens: `1998`
+- Agent CLI claude_stream_cache_creation_input_tokens: `1252053`
+- Agent CLI claude_stream_cache_read_input_tokens: `99595811`
+- Agent CLI claude_stream_assistant_events: `386`
+- Experience updates: none
+Final Result: Fail

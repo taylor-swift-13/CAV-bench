@@ -1,0 +1,8 @@
+Follow this skill as the complete workflow: /home/yangfp/CAV/C/CAV/skills/contract/SKILL.md
+
+Inputs:
+- Raw markdown: `/home/yangfp/CAV/C/CAV/raw/humaneval/p059_largest_prime_factor.md`
+- Target function: `p059_largest_prime_factor`
+- Workspace: `/home/yangfp/CAV/C/CAV/pipeline_results/codex/gpt-5.4/medium/contract_20260610_005206c_p059_largest_prime_factor`
+- Output C: `/home/yangfp/CAV/C/CAV/mid/humaneval/p059_largest_prime_factor.c`
+- Optional output V: `/home/yangfp/CAV/C/CAV/mid/humaneval/p059_largest_prime_factor.v`

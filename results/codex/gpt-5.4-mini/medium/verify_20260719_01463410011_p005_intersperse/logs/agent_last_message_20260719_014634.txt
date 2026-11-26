@@ -1,0 +1,8 @@
+I got `entail_wit_1` and `entail_wit_2` into a compiling shape, but `p005_intersperse_proof_manual.v` is still blocked on the return witness.
+
+Current blocker:
+- The return proof’s local `Hshape_full` induction gets stuck in the merge step.
+- The current failing unification is around `IntArray.full x 1 (a :: nil) ** IntArray.full (x + sizeof(INT)) ...` versus the normalized form expected by `full_merge_to_full`.
+- I have not yet finished the recursive shape-to-full proof, so the file does not compile end-to-end.
+
+If you want, I can keep going from here and finish the return witness proof, then run the full QCP compile sequence and write the required `issues.md` / `metrics.md`.

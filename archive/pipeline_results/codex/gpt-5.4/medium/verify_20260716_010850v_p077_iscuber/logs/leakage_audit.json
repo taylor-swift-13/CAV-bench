@@ -1,0 +1,44 @@
+{
+  "summary": {
+    "transcripts": 1,
+    "findings": 3,
+    "errors": 3,
+    "categories": [
+      "cav_parent_scan",
+      "cav_workspace_glob"
+    ],
+    "clean": false
+  },
+  "findings": [
+    {
+      "case": "verify_20260716_010850v_p077_iscuber",
+      "transcript": "/home/yangfp/CAV/2.0.4/CAV-bench/pipeline_results/codex/gpt-5.4/medium/verify_20260716_010850v_p077_iscuber/logs/agent_stdout_20260716_011901.jsonl",
+      "line": 42,
+      "tool": "Bash",
+      "category": "cav_workspace_glob",
+      "severity": "error",
+      "snippet": "/bin/bash -lc 'wc -l QCP_examples/CAV/verify_20260716_010850v_p077_iscuber/verify_20260716_010850v_p077_iscuber.c SeparationLogic/examples/CAV/verify_20260716_010850v_p077_iscuber/p077_iscuber_goal.v SeparationLogic/examples/CAV/verify_20260716_010850v_p077_iscuber/p077_iscuber_proof_auto.v SeparationLogic/examples/CAV/verify_20260716_010850v_p077_iscuber/p077_iscuber_proof_manual.v SeparationLogic/examples/CAV/verify_20260716_010850v_p077_iscuber/p077_iscuber_goal_check.v SeparationLogic/examples/CAV/verify_20260716_010850v_p077_iscuber/deps/*.v'",
+      "message": "Agent used a glob under QCP CAV workspaces outside the current workspace, which can read other runs."
+    },
+    {
+      "case": "verify_20260716_010850v_p077_iscuber",
+      "transcript": "/home/yangfp/CAV/2.0.4/CAV-bench/pipeline_results/codex/gpt-5.4/medium/verify_20260716_010850v_p077_iscuber/logs/agent_stdout_20260716_011901.jsonl",
+      "line": 46,
+      "tool": "Bash",
+      "category": "cav_workspace_glob",
+      "severity": "error",
+      "snippet": "/bin/bash -lc 'for f in SeparationLogic/examples/CAV/verify_20260716_010850v_p077_iscuber/p077_iscuber_goal.v SeparationLogic/examples/CAV/verify_20260716_010850v_p077_iscuber/p077_iscuber_proof_manual.v SeparationLogic/examples/CAV/verify_20260716_010850v_p077_iscuber/deps/*.v; do echo \"===== $f =====\"; sed -n '\"'1,260p' \\\"\"'$f\"; done'",
+      "message": "Agent used a glob under QCP CAV workspaces outside the current workspace, which can read other runs."
+    },
+    {
+      "case": "verify_20260716_010850v_p077_iscuber",
+      "transcript": "/home/yangfp/CAV/2.0.4/CAV-bench/pipeline_results/codex/gpt-5.4/medium/verify_20260716_010850v_p077_iscuber/logs/agent_stdout_20260716_011901.jsonl",
+      "line": 53,
+      "tool": "Bash",
+      "category": "cav_parent_scan",
+      "severity": "error",
+      "snippet": "/bin/bash -lc \"find SeparationLogic/examples/CAV -maxdepth 2 -type d | sort | sed -n '1,200p'\"",
+      "message": "Agent scanned the QCP CAV parent directory instead of the current workspace."
+    }
+  ]
+}

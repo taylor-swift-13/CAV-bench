@@ -1,0 +1,23 @@
+{
+  "summary": {
+    "transcripts": 1,
+    "findings": 1,
+    "errors": 1,
+    "categories": [
+      "cav_parent_scan"
+    ],
+    "clean": false
+  },
+  "findings": [
+    {
+      "case": "verify_20260718_10013522745_p071_triangle_area",
+      "transcript": "/home/yangfp/CAV/2.0.4/CAV-bench/output/verify_20260718_10013522745_p071_triangle_area/logs/agent_stdout_20260718_100136.jsonl",
+      "line": 101,
+      "tool": "Bash",
+      "category": "cav_parent_scan",
+      "severity": "error",
+      "snippet": "/bin/bash -lc \"rg -n \\\"triangle_area\\\" SeparationLogic/examples/CAV -g '*_proof_manual.v'\"",
+      "message": "Agent scanned the QCP CAV parent directory instead of the current workspace."
+    }
+  ]
+}

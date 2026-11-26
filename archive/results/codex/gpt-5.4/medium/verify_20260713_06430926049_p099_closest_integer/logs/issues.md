@@ -1,0 +1,24 @@
+# Issues
+
+- Symexec parser blocker on the runner-staged C file.
+  - Path: `QCP_examples/CAV/verify_20260713_06430926049_p099_closest_integer/verify_20260713_06430926049_p099_closest_integer.c`
+  - Integrity constraint from `SeparationLogic/examples/CAV/verify_20260713_06430926049_p099_closest_integer/run_audit.sh` requires the executable token stream to keep:
+    - `#include <stdbool.h>`
+    - `#include <stddef.h>`
+    - `#include <stdlib.h>`
+    - `#include <math.h>`
+    - `#include <string.h>`
+    - `#include <stdio.h>`
+  - Exact failing command:
+    - `linux-binary/symexec --goal-file=SeparationLogic/examples/CAV/verify_20260713_06430926049_p099_closest_integer/p099_closest_integer_goal.v --proof-auto-file=SeparationLogic/examples/CAV/verify_20260713_06430926049_p099_closest_integer/p099_closest_integer_proof_auto.v --proof-manual-file=SeparationLogic/examples/CAV/verify_20260713_06430926049_p099_closest_integer/p099_closest_integer_proof_manual.v --coq-logic-path=SimpleC.EE.CAV.verify_20260713_06430926049_p099_closest_integer -IQCP_examples/stdlib/ -slp QCP_examples/stdlib/ SimpleC.StdLib -IQCP_examples/QCP_demos_LLM/ -slp QCP_examples/QCP_demos_LLM/ SimpleC.EE.QCP_demos_LLM --input-file=QCP_examples/CAV/verify_20260713_06430926049_p099_closest_integer/verify_20260713_06430926049_p099_closest_integer.c --no-exec-info`
+  - Exact error:
+    - `fatal error: bison: syntax error, unexpected PT_LESS, expecting PT_STRINGLIT in QCP_examples/CAV/verify_20260713_06430926049_p099_closest_integer/verify_20260713_06430926049_p099_closest_integer.c:1:9`
+  - Reproduction:
+    - Direct `symexec` run fails immediately at line 1.
+    - `bash SeparationLogic/examples/CAV/verify_20260713_06430926049_p099_closest_integer/run_audit.sh` also fails after `source integrity passed`, with the same parser error recorded in `logs/agent_audit.log`.
+  - Why this blocks normal verification:
+    - The case has no generated `*_goal.v`, `*_proof_auto.v`, `*_proof_manual.v`, or `*_goal_check.v` yet.
+    - Because `symexec` cannot parse the staged source, there is no reachable annotation/proof workflow to continue inside the allowed workspace.
+    - Changing the system-header includes from angle brackets to string literals would violate the runner's source-integrity audit for this case.
+  - Conclusion:
+    - This is a runner-staged parser/integrity mismatch blocker, not a proof or contract-program mismatch discovered from VC/proof work.

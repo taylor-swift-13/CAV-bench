@@ -1,0 +1,5 @@
+写好了 contract 产物：[p022_filter_integers.c](/home/yangfp/CAV/2.0.4/CAV-bench/mid/humaneval/p022_filter_integers.c) 和 [p022_filter_integers.v](/home/yangfp/CAV/2.0.4/CAV-bench/mid/humaneval/p022_filter_integers.v)，并补了 [issues.md](/home/yangfp/CAV/2.0.4/CAV-bench/pipeline_results/codex/gpt-5.4/medium/contract_20260716_111027c_p022_filter_integers/logs/issues.md) 与 [metrics.md](/home/yangfp/CAV/2.0.4/CAV-bench/pipeline_results/codex/gpt-5.4/medium/contract_20260716_111027c_p022_filter_integers/logs/metrics.md)。
+
+这版 contract 的核心是把 `PyValue` 精简成函数实际读取的两个槽位 `type` 和 `i`，然后用扁平的 `IntArray::full((int*)values, 2 * values_size, flat)` 建模输入；companion `.v` 里定义 `FilterIntegersFlat` 来表达“按 tag 过滤整数”的数学效果。这样避免了为未使用的 `double` / `char *` 字段引入无关的 memory model，同时保留了函数的可观察行为。
+
+验证方面，`coqc ../mid/humaneval/p022_filter_integers.v` 通过，`gcc -fsyntax-only -I QCP_examples/QCP_demos_LLM ../mid/humaneval/p022_filter_integers.c` 也通过。`check_spec_wellformed` 这一步没法完成，因为当前环境里没有这个命令。

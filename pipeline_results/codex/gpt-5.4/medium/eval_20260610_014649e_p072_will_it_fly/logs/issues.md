@@ -1,0 +1,3 @@
+# Eval Issues
+
+- `Precondition strength` failed at [p072_will_it_fly.c](/home/yangfp/CAV/C/CAV/mid/humaneval/p072_will_it_fly.c:14): the contract requires `will_it_fly_prefix_safe(input_l)` from [p072_will_it_fly.v](/home/yangfp/CAV/C/CAV/mid/humaneval/p072_will_it_fly.v:15), which demands every prefix sum stay within `INT_MIN..INT_MAX`. The benchmark problem states no such input restriction. This excludes legal inputs that the implementation handles safely by returning before later additions execute, for example any non-palindromic array that mismatches at the first comparison but has an overflowing later total/prefix sum.

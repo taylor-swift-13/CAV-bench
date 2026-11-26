@@ -1,0 +1,34 @@
+# Verify Metrics
+
+- Stage: `verify`
+- Status: `Fail`
+- Attempts: `1`
+- Last agent exit code: `1`
+- Start time: `2026-06-30 06:21:26 +0800`
+- End time: `2026-06-30 07:20:10 +0800`
+- Wall-clock time (seconds): `3524.57`
+- Agent: `claude`
+- Model: `deepseek-v4-pro`
+- Reasoning effort: `api`
+- Input C: `/home/yangfp/CAV/C/CAV-bench/input/humaneval/p066_digitSum.c`
+- Input V: `/home/yangfp/CAV/C/CAV-bench/input/humaneval/p066_digitSum.v`
+- Annotated C snapshot: `/home/yangfp/CAV/C/CAV-bench/output/verify_20260630_06212521113_p066_digitSum/annotated/verify_20260630_06212521113_p066_digitSum.c`
+- Annotated C global cleanup: `deleted /home/yangfp/CAV/C/CAV-bench/annotated/verify_20260630_06212521113_p066_digitSum.c`
+- Prompt file: `/home/yangfp/CAV/C/CAV-bench/output/verify_20260630_06212521113_p066_digitSum/logs/agent_prompt_20260630_062126.txt`
+- Agent stdout: `/home/yangfp/CAV/C/CAV-bench/output/verify_20260630_06212521113_p066_digitSum/logs/agent_stdout_20260630_062126.jsonl`
+- Agent stdout timeline: `/home/yangfp/CAV/C/CAV-bench/output/verify_20260630_06212521113_p066_digitSum/logs/agent_stdout_20260630_062126.jsonl.timeline.tsv`
+- Agent stderr: `/home/yangfp/CAV/C/CAV-bench/output/verify_20260630_06212521113_p066_digitSum/logs/agent_stderr_20260630_062126.log`
+- Agent last message: `/home/yangfp/CAV/C/CAV-bench/output/verify_20260630_06212521113_p066_digitSum/logs/agent_last_message_20260630_062126.txt`
+- Agent CLI input_tokens: `28140893`
+- Agent CLI output_tokens: `116620`
+- Agent CLI total_tokens: `28257513`
+- Agent CLI uncached_input_tokens: `594525`
+- Agent CLI cache_creation_input_tokens: `0`
+- Agent CLI cache_read_input_tokens: `27546368`
+- Agent CLI claude_stream_input_tokens: `56841836`
+- Agent CLI claude_stream_output_tokens: `861`
+- Agent CLI claude_stream_cache_creation_input_tokens: `0`
+- Agent CLI claude_stream_cache_read_input_tokens: `0`
+- Agent CLI claude_stream_assistant_events: `499`
+- Experience updates: none
+Final Result: Fail

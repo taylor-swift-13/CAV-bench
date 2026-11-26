@@ -1,0 +1,5 @@
+[p034_unique_proof_manual.v](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/proof_20260623_19495712408_p034_unique/p034_unique_proof_manual.v) is fully proved, and [issues.md](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/proof_20260623_19495712408_p034_unique/logs/issues.md) plus [metrics.md](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/proof_20260623_19495712408_p034_unique/logs/metrics.md) were added.
+
+I ran symexec exactly once, then completed the manual VC proofs and passed the final-check compile chain for `deps -> goal -> proof_auto -> proof_manual -> goal_check`. I also cleared the `.aux` files and the temporary namespaced deps scratch used to satisfy the mixed bare/namespaced Coq loadpaths for this case.
+
+Final Result: Success

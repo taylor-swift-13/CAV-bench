@@ -1,0 +1,12 @@
+Final Result: Fail
+
+The case is blocked by a contract/program mismatch in the regenerated witness set:
+
+- The current generated theorem for witness 6_1 requires `size = size + 1`, which is not provable from the available preconditions.
+- The prior solved workspace for the same case used the aligned `out_size + 1` form instead, so the current `p111_histogram_goal.v` is not consistent with the previously solved contract shape.
+
+I recorded the blocker here:
+- [/home/yangfp/CAV/2.0.4/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260718_05092817755_p111_histogram/logs/issues.md](/home/yangfp/CAV/2.0.4/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260718_05092817755_p111_histogram/logs/issues.md)
+- [/home/yangfp/CAV/2.0.4/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260718_05092817755_p111_histogram/logs/metrics.md](/home/yangfp/CAV/2.0.4/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260718_05092817755_p111_histogram/logs/metrics.md)
+
+Witness 5 was repaired successfully in `p111_histogram_proof_manual.v`, but `goal_check` cannot pass until the witness 6_1 obligation is regenerated or the contract is reviewed.

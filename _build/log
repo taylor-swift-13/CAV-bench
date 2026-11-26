@@ -1,0 +1,17 @@
+# dune exec --root .. -- check_spec_wellformed QualifiedCProgramming/../mid/humaneval/p049_modp.c
+# OCAMLPARAM: unset
+# Shared cache: enabled-except-user-rules
+# Shared cache location:
+# /home/yangfp/CAV/DLC/CAV-bench/output/contract_20260706_222909c_p049_modp/logs/.agent_cache/dune/db
+# Workspace root: /home/yangfp/CAV/DLC/CAV-bench
+# Auto-detected concurrency: 32
+# Dune context:
+#  { name = "default"
+#  ; kind = "default"
+#  ; profile = Dev
+#  ; merlin = true
+#  ; fdo_target_exe = None
+#  ; build_dir = In_build_dir "default"
+#  ; instrument_with = []
+#  }
+$ /home/yangfp/.opam/qcp-8.20/bin/ocamlc.opt -config > /home/yangfp/CAV/DLC/CAV-bench/output/contract_20260706_222909c_p049_modp/logs/.tmp/dune_91aaf0_output

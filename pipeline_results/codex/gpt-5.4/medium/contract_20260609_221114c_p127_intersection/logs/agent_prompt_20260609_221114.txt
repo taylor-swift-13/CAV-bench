@@ -1,0 +1,8 @@
+Follow this skill as the complete workflow: /home/yangfp/CAV/C/CAV/skills/contract/SKILL.md
+
+Inputs:
+- Raw markdown: `/home/yangfp/CAV/C/CAV/raw/humaneval/p127_intersection.md`
+- Target function: `p127_intersection`
+- Workspace: `/home/yangfp/CAV/C/CAV/pipeline_results/codex/gpt-5.4/medium/contract_20260609_221114c_p127_intersection`
+- Output C: `/home/yangfp/CAV/C/CAV/mid/humaneval/p127_intersection.c`
+- Optional output V: `/home/yangfp/CAV/C/CAV/mid/humaneval/p127_intersection.v`

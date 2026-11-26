@@ -1,0 +1,2 @@
+2026-06-24T12:44:46.104877Z ERROR codex_models_manager::manager: failed to refresh available models: timeout waiting for child process to exit
+2026-06-24T12:56:14.222844Z ERROR codex_core::tools::router: error=exec_command failed for `/bin/bash -lc 'rm -rf .tmp/p084_iso .tmp/SeparationLogic/examples/CAV/proof_20260624_2044405914_p084_solve'`: CreateProcess { message: "Rejected(\"`/bin/bash -lc 'rm -rf .tmp/p084_iso .tmp/SeparationLogic/examples/CAV/proof_20260624_2044405914_p084_solve'` rejected: blocked by policy\")" }

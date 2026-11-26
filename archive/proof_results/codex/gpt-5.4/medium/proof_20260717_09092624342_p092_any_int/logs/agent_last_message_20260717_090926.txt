@@ -1,0 +1,5 @@
+Updated [p092_any_int_proof_manual.v](/home/yangfp/CAV/2.0.4/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/proof_20260717_09092624342_p092_any_int/p092_any_int_proof_manual.v) to replace all remaining manual proof holes with real proofs. I also wrote the required case logs at [issues.md](/home/yangfp/CAV/2.0.4/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/proof_20260717_09092624342_p092_any_int/logs/issues.md) and [metrics.md](/home/yangfp/CAV/2.0.4/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/proof_20260717_09092624342_p092_any_int/logs/metrics.md).
+
+Validation succeeded after the single required symexec pass. The manual proof and `goal_check` compile cleanly in an isolated scratch tree using the case-local theory mapping. I had to validate that way because the raw repo-local `coqc` path is polluted by an older sibling `p092_any_int` case that exposes another bare-import `deps/p092_any_int.vo`; that caveat is recorded in the logs. The active mirror is ready for runner acceptance.
+
+Final Result: Success

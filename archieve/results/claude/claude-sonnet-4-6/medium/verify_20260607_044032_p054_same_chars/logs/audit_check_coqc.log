@@ -1,0 +1,14 @@
+$ coqc /home/yangfp/CAV/C/CAV/output/verify_20260607_044032_p054_same_chars/coq/deps/char_array_strategy_goal.v
+rc=0
+
+
+$ coqc /home/yangfp/CAV/C/CAV/output/verify_20260607_044032_p054_same_chars/coq/deps/char_array_strategy_proof.v
+rc=0
+
+
+$ coqc /home/yangfp/CAV/C/CAV/output/verify_20260607_044032_p054_same_chars/original/p054_same_chars.v
+rc=1
+File "/home/yangfp/CAV/C/CAV/output/verify_20260607_044032_p054_same_chars/original/p054_same_chars.v", line 30, characters 15-28:
+Error: Cannot find a physical path bound to logical path string_bridge.
+
+

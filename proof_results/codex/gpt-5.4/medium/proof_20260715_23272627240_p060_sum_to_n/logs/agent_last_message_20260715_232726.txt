@@ -1,0 +1,3 @@
+`p060_sum_to_n_proof_manual.v` is proved and the full required chain passed: single symexec run, `deps -> goal -> proof_auto -> proof_manual -> goal_check`, and `run_audit.sh`. I only edited [p060_sum_to_n_proof_manual.v](/home/yangfp/CAV/2.0.4/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/proof_20260715_23272627240_p060_sum_to_n/p060_sum_to_n_proof_manual.v) plus the required logs [issues.md](/home/yangfp/CAV/2.0.4/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/proof_20260715_23272627240_p060_sum_to_n/logs/issues.md) and [metrics.md](/home/yangfp/CAV/2.0.4/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/proof_20260715_23272627240_p060_sum_to_n/logs/metrics.md).
+
+Final Result: Success

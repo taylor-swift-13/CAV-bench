@@ -30,6 +30,9 @@ Local Open Scope list_scope.
 
 (* Proof helpers moved from p143_words_in_sentence.v so public contract files expose definitions only. *)
 
+Require Import gt_qcp210_compat.
+Ltac pre_process ::= gt_pre_process.
+
 Lemma split_words_z_aux_app_space : forall cur rest,
   split_words_z_aux cur (rest ++ [32]) =
   split_words_z_aux cur rest.
@@ -776,7 +779,7 @@ Proof.
   intros.
   pre_process.
   assert (len_pre = 0 \/ len_pre = 1) as [-> | ->] by lia;
-    unfold prime_len_flag, is_prime_bool; simpl; entailer!.
+    unfold prime_len_flag, is_prime_bool; simpl; entailer_with ltac:(lia).
 Qed.
 
 Lemma proof_of_p143_words_in_sentence_entail_wit_1 : p143_words_in_sentence_entail_wit_1.
@@ -909,9 +912,9 @@ Proof.
   - apply scan_ready_at_space; assumption.
 Qed. 
 
-Lemma proof_of_p143_words_in_sentence_entail_wit_8_4 : p143_words_in_sentence_entail_wit_8_4.
+Lemma proof_of_p143_words_in_sentence_entail_wit_8_1 : p143_words_in_sentence_entail_wit_8_1.
 Proof.
-  unfold p143_words_in_sentence_entail_wit_8_4.
+  unfold p143_words_in_sentence_entail_wit_8_1.
   intros.
   pre_process; subst.
   assert (k = i - start) as Hk by lia.
@@ -939,4 +942,23 @@ Proof.
     entailer!.
     - rewrite <- Hpref. lia.
     - apply Zlength_nonneg.
+Qed.
+
+Lemma proof_of_p143_words_in_sentence_entail_wit_2 : p143_words_in_sentence_entail_wit_2.
+Proof.
+  pre_process.
+  Exists out_l_2.
+  entailer!.
+Qed.
+
+Lemma proof_of_p143_words_in_sentence_entail_wit_8_4 : p143_words_in_sentence_entail_wit_8_4.
+Proof.
+  pre_process.
+  let rec finish fuel := first [ solve [entailer!; eauto] | lazymatch fuel with S ?next => multimatch goal with witness : ?T |- _ |-- @exp ?T ?P => Exists witness; finish next end end ] in timeout 12 (finish constr:(6%nat)).
+Qed.
+
+Lemma proof_of_p143_words_in_sentence_partial_solve_wit_1_pure : p143_words_in_sentence_partial_solve_wit_1_pure.
+Proof.
+  pre_process.
+  all: try solve [(entailer!; intros; lia) | entailer! | lia | nia | tauto].
 Qed.

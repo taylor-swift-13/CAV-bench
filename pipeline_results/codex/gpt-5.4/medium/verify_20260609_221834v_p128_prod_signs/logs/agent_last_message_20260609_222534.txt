@@ -1,0 +1,17 @@
+Current status: not complete.
+
+I followed the QCP workflow constraints, read the required 6 official skills, kept edits inside the active QCP mirror, and iterated on the annotated C until `symexec` succeeds again under the audit script. The active C now has a stronger loop invariant in [verify_20260609_221834v_p128_prod_signs.c](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260609_221834v_p128_prod_signs/verify_20260609_221834v_p128_prod_signs.c) that QCP accepts and that materially simplifies the generated VCs.
+
+I also started filling [p128_prod_signs_proof_manual.v](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260609_221834v_p128_prod_signs/p128_prod_signs_proof_manual.v), but the case is still blocked in manual proof completion. The required audit script still returns nonzero because `goal_check.v` cannot finish until the remaining manual lemmas compile. The next failing point is inside `proof_manual.v`; I got past the original missing-witness state and was iterating theorem-by-theorem, but did not finish all witness proofs in this turn.
+
+What is already true now:
+- `bash SeparationLogic/examples/CAV/verify_20260609_221834v_p128_prod_signs/run_audit.sh` gets through source-integrity and `symexec`.
+- The generated `goal.v` reflects the stronger invariant, including useful pure facts for `next_abs`, `prods` bounds, and `size0 <> 0`.
+- The remaining work is in `proof_manual.v`, not in the C contract or executable C.
+
+What remains:
+- Finish the manual proofs in `p128_prod_signs_proof_manual.v`.
+- Rerun the full audit script until it returns `0`.
+- Then write/update `issues.md` and `metrics.md` in the active logs dir and do the final cleanup/check pass.
+
+I did not reach `Final Result: Success`, and this is not yet a confirmed `contract_program_mismatch_blocker`.

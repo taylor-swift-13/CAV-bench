@@ -1,0 +1,4 @@
+[ark-8-deepseek] START p154_cycpattern_check ts=20260806_021214966
+[ark-8-deepseek] RUN_DONE p154_cycpattern_check rc=1 workspace=output/verify_20260806_021214966_p154_cycpattern_check
+[ark-8-deepseek] COPIED p154_cycpattern_check -> /home/yangfp/CAV/main/CAV-bench/results/claude/deepseek-v4-pro/api/verify_20260806_021214966_p154_cycpattern_check
+[ark-8-deepseek] DONE p154_cycpattern_check rc=1 workspace=output/verify_20260806_021214966_p154_cycpattern_check

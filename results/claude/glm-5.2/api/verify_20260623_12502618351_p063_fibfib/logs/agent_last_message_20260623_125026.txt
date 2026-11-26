@@ -1,0 +1,10 @@
+Verification complete. The case `verify_20260623_12502618351_p063_fibfib` is fully verified:
+
+- Added a loop invariant capturing `a == fibfib(i-3)`, `b == fibfib(i-2)`, `c == fibfib(i-1)` with bounds `3 <= i <= n+1`, plus carrying `problem_63_pre(n)` and `fibfib_step_int_range(n)`.
+- `symexec` succeeded; auto-discharged most witnesses, leaving 7 manual obligations.
+- `p063_fibfib_proof_manual.v` discharges all 7 obligations using `fibfib_0/1/2`, `fibfib_step`, `fibfib_step_int_range` (for safety/overflow), and `problem_63_spec_base_0/1/2` plus `problem_63_spec_of_fibfib` for the return cases.
+- Key trick: `sep_apply store_int_undef_store_int` to convert `next |-> v` into `next |->_` in `entail_wit_2`.
+- All QCP final-check coqc stages compile (deps → goal → proof_auto → proof_manual → goal_check). `Print Assumptions` shows only standard QCP base axioms; no `Admitted`.
+- `logs/issues.md` and `logs/metrics.md` written; metrics ends with `Final Result: Success`.
+
+Final Result: Success

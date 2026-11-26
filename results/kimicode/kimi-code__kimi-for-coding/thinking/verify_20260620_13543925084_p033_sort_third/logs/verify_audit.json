@@ -1,0 +1,888 @@
+{
+  "ok": false,
+  "workspace": "/home/yangfp/CAV/C/CAV/output/verify_20260620_13543925084_p033_sort_third",
+  "case": "p033_sort_third",
+  "inputs": {
+    "input_c": "/home/yangfp/CAV/C/CAV/input/humaneval/p033_sort_third.c",
+    "input_v": "/home/yangfp/CAV/C/CAV/input/humaneval/p033_sort_third.v",
+    "annotated_c": "/home/yangfp/CAV/C/CAV/annotated/verify_20260620_13543925084_p033_sort_third.c"
+  },
+  "summary": {
+    "findings": 86,
+    "errors": 85,
+    "warnings": 1,
+    "groups": {
+      "import_review": 1,
+      "proof_bypass": 84,
+      "source_integrity": 1
+    },
+    "categories": {
+      "executable_c_changed": 1,
+      "forbidden_import": 1,
+      "proof_stub": 84
+    },
+    "ok": false
+  },
+  "findings": [
+    {
+      "case": "p033_sort_third",
+      "group": "source_integrity",
+      "category": "executable_c_changed",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/C/CAV/annotated/verify_20260620_13543925084_p033_sort_third.c",
+      "line": 0,
+      "snippet": "",
+      "message": "Verified C changes executable code after removing comments/QCP annotations."
+    },
+    {
+      "case": "p033_sort_third",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/C/CAV/output/verify_20260620_13543925084_p033_sort_third/coq/generated/p033_sort_third_proof_manual.v",
+      "line": 25,
+      "snippet": "all: admit.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p033_sort_third",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/C/CAV/output/verify_20260620_13543925084_p033_sort_third/coq/generated/p033_sort_third_proof_manual.v",
+      "line": 26,
+      "snippet": "Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p033_sort_third",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/C/CAV/output/verify_20260620_13543925084_p033_sort_third/coq/generated/p033_sort_third_proof_manual.v",
+      "line": 32,
+      "snippet": "all: admit.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p033_sort_third",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/C/CAV/output/verify_20260620_13543925084_p033_sort_third/coq/generated/p033_sort_third_proof_manual.v",
+      "line": 33,
+      "snippet": "Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p033_sort_third",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/C/CAV/output/verify_20260620_13543925084_p033_sort_third/coq/generated/p033_sort_third_proof_manual.v",
+      "line": 39,
+      "snippet": "all: admit.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p033_sort_third",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/C/CAV/output/verify_20260620_13543925084_p033_sort_third/coq/generated/p033_sort_third_proof_manual.v",
+      "line": 40,
+      "snippet": "Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p033_sort_third",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/C/CAV/output/verify_20260620_13543925084_p033_sort_third/coq/generated/p033_sort_third_proof_manual.v",
+      "line": 46,
+      "snippet": "all: admit.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p033_sort_third",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/C/CAV/output/verify_20260620_13543925084_p033_sort_third/coq/generated/p033_sort_third_proof_manual.v",
+      "line": 47,
+      "snippet": "Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p033_sort_third",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/C/CAV/output/verify_20260620_13543925084_p033_sort_third/coq/generated/p033_sort_third_proof_manual.v",
+      "line": 53,
+      "snippet": "all: admit.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p033_sort_third",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/C/CAV/output/verify_20260620_13543925084_p033_sort_third/coq/generated/p033_sort_third_proof_manual.v",
+      "line": 54,
+      "snippet": "Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p033_sort_third",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/C/CAV/output/verify_20260620_13543925084_p033_sort_third/coq/generated/p033_sort_third_proof_manual.v",
+      "line": 60,
+      "snippet": "all: admit.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p033_sort_third",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/C/CAV/output/verify_20260620_13543925084_p033_sort_third/coq/generated/p033_sort_third_proof_manual.v",
+      "line": 61,
+      "snippet": "Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p033_sort_third",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/C/CAV/output/verify_20260620_13543925084_p033_sort_third/coq/generated/p033_sort_third_proof_manual.v",
+      "line": 88,
+      "snippet": "all: admit.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p033_sort_third",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/C/CAV/output/verify_20260620_13543925084_p033_sort_third/coq/generated/p033_sort_third_proof_manual.v",
+      "line": 89,
+      "snippet": "Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p033_sort_third",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/C/CAV/output/verify_20260620_13543925084_p033_sort_third/coq/generated/p033_sort_third_proof_manual.v",
+      "line": 95,
+      "snippet": "all: admit.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p033_sort_third",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/C/CAV/output/verify_20260620_13543925084_p033_sort_third/coq/generated/p033_sort_third_proof_manual.v",
+      "line": 96,
+      "snippet": "Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p033_sort_third",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/C/CAV/output/verify_20260620_13543925084_p033_sort_third/coq/generated/p033_sort_third_proof_manual.v",
+      "line": 102,
+      "snippet": "all: admit.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p033_sort_third",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/C/CAV/output/verify_20260620_13543925084_p033_sort_third/coq/generated/p033_sort_third_proof_manual.v",
+      "line": 103,
+      "snippet": "Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p033_sort_third",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/C/CAV/output/verify_20260620_13543925084_p033_sort_third/coq/generated/p033_sort_third_proof_manual.v",
+      "line": 109,
+      "snippet": "all: admit.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p033_sort_third",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/C/CAV/output/verify_20260620_13543925084_p033_sort_third/coq/generated/p033_sort_third_proof_manual.v",
+      "line": 110,
+      "snippet": "Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p033_sort_third",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/C/CAV/output/verify_20260620_13543925084_p033_sort_third/coq/generated/p033_sort_third_proof_manual.v",
+      "line": 116,
+      "snippet": "all: admit.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p033_sort_third",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/C/CAV/output/verify_20260620_13543925084_p033_sort_third/coq/generated/p033_sort_third_proof_manual.v",
+      "line": 117,
+      "snippet": "Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p033_sort_third",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/C/CAV/output/verify_20260620_13543925084_p033_sort_third/coq/generated/p033_sort_third_proof_manual.v",
+      "line": 123,
+      "snippet": "all: admit.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p033_sort_third",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/C/CAV/output/verify_20260620_13543925084_p033_sort_third/coq/generated/p033_sort_third_proof_manual.v",
+      "line": 124,
+      "snippet": "Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p033_sort_third",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/C/CAV/output/verify_20260620_13543925084_p033_sort_third/coq/generated/p033_sort_third_proof_manual.v",
+      "line": 130,
+      "snippet": "all: admit.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p033_sort_third",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/C/CAV/output/verify_20260620_13543925084_p033_sort_third/coq/generated/p033_sort_third_proof_manual.v",
+      "line": 131,
+      "snippet": "Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p033_sort_third",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/C/CAV/output/verify_20260620_13543925084_p033_sort_third/coq/generated/p033_sort_third_proof_manual.v",
+      "line": 137,
+      "snippet": "all: admit.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p033_sort_third",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/C/CAV/output/verify_20260620_13543925084_p033_sort_third/coq/generated/p033_sort_third_proof_manual.v",
+      "line": 138,
+      "snippet": "Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p033_sort_third",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/C/CAV/output/verify_20260620_13543925084_p033_sort_third/coq/generated/p033_sort_third_proof_manual.v",
+      "line": 144,
+      "snippet": "all: admit.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p033_sort_third",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/C/CAV/output/verify_20260620_13543925084_p033_sort_third/coq/generated/p033_sort_third_proof_manual.v",
+      "line": 145,
+      "snippet": "Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p033_sort_third",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/C/CAV/output/verify_20260620_13543925084_p033_sort_third/coq/generated/p033_sort_third_proof_manual.v",
+      "line": 151,
+      "snippet": "all: admit.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p033_sort_third",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/C/CAV/output/verify_20260620_13543925084_p033_sort_third/coq/generated/p033_sort_third_proof_manual.v",
+      "line": 152,
+      "snippet": "Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p033_sort_third",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/C/CAV/output/verify_20260620_13543925084_p033_sort_third/coq/generated/p033_sort_third_proof_manual.v",
+      "line": 158,
+      "snippet": "all: admit.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p033_sort_third",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/C/CAV/output/verify_20260620_13543925084_p033_sort_third/coq/generated/p033_sort_third_proof_manual.v",
+      "line": 159,
+      "snippet": "Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p033_sort_third",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/C/CAV/output/verify_20260620_13543925084_p033_sort_third/coq/generated/p033_sort_third_proof_manual.v",
+      "line": 165,
+      "snippet": "all: admit.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p033_sort_third",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/C/CAV/output/verify_20260620_13543925084_p033_sort_third/coq/generated/p033_sort_third_proof_manual.v",
+      "line": 166,
+      "snippet": "Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p033_sort_third",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/C/CAV/output/verify_20260620_13543925084_p033_sort_third/coq/generated/p033_sort_third_proof_manual.v",
+      "line": 172,
+      "snippet": "all: admit.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p033_sort_third",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/C/CAV/output/verify_20260620_13543925084_p033_sort_third/coq/generated/p033_sort_third_proof_manual.v",
+      "line": 173,
+      "snippet": "Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p033_sort_third",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/C/CAV/output/verify_20260620_13543925084_p033_sort_third/coq/generated/p033_sort_third_proof_manual.v",
+      "line": 179,
+      "snippet": "all: admit.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p033_sort_third",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/C/CAV/output/verify_20260620_13543925084_p033_sort_third/coq/generated/p033_sort_third_proof_manual.v",
+      "line": 180,
+      "snippet": "Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p033_sort_third",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/C/CAV/output/verify_20260620_13543925084_p033_sort_third/coq/generated/p033_sort_third_proof_manual.v",
+      "line": 186,
+      "snippet": "all: admit.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p033_sort_third",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/C/CAV/output/verify_20260620_13543925084_p033_sort_third/coq/generated/p033_sort_third_proof_manual.v",
+      "line": 187,
+      "snippet": "Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p033_sort_third",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/C/CAV/output/verify_20260620_13543925084_p033_sort_third/coq/generated/p033_sort_third_proof_manual.v",
+      "line": 193,
+      "snippet": "all: admit.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p033_sort_third",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/C/CAV/output/verify_20260620_13543925084_p033_sort_third/coq/generated/p033_sort_third_proof_manual.v",
+      "line": 194,
+      "snippet": "Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p033_sort_third",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/C/CAV/output/verify_20260620_13543925084_p033_sort_third/coq/generated/p033_sort_third_proof_manual.v",
+      "line": 200,
+      "snippet": "all: admit.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p033_sort_third",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/C/CAV/output/verify_20260620_13543925084_p033_sort_third/coq/generated/p033_sort_third_proof_manual.v",
+      "line": 201,
+      "snippet": "Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p033_sort_third",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/C/CAV/output/verify_20260620_13543925084_p033_sort_third/coq/generated/p033_sort_third_proof_manual.v",
+      "line": 207,
+      "snippet": "all: admit.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p033_sort_third",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/C/CAV/output/verify_20260620_13543925084_p033_sort_third/coq/generated/p033_sort_third_proof_manual.v",
+      "line": 208,
+      "snippet": "Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p033_sort_third",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/C/CAV/output/verify_20260620_13543925084_p033_sort_third/coq/generated/p033_sort_third_proof_manual.v",
+      "line": 214,
+      "snippet": "all: admit.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p033_sort_third",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/C/CAV/output/verify_20260620_13543925084_p033_sort_third/coq/generated/p033_sort_third_proof_manual.v",
+      "line": 215,
+      "snippet": "Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p033_sort_third",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/C/CAV/output/verify_20260620_13543925084_p033_sort_third/coq/generated/p033_sort_third_proof_manual.v",
+      "line": 221,
+      "snippet": "all: admit.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p033_sort_third",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/C/CAV/output/verify_20260620_13543925084_p033_sort_third/coq/generated/p033_sort_third_proof_manual.v",
+      "line": 222,
+      "snippet": "Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p033_sort_third",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/C/CAV/output/verify_20260620_13543925084_p033_sort_third/coq/generated/p033_sort_third_proof_manual.v",
+      "line": 228,
+      "snippet": "all: admit.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p033_sort_third",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/C/CAV/output/verify_20260620_13543925084_p033_sort_third/coq/generated/p033_sort_third_proof_manual.v",
+      "line": 229,
+      "snippet": "Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p033_sort_third",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/C/CAV/output/verify_20260620_13543925084_p033_sort_third/coq/generated/p033_sort_third_proof_manual.v",
+      "line": 235,
+      "snippet": "all: admit.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p033_sort_third",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/C/CAV/output/verify_20260620_13543925084_p033_sort_third/coq/generated/p033_sort_third_proof_manual.v",
+      "line": 236,
+      "snippet": "Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p033_sort_third",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/C/CAV/output/verify_20260620_13543925084_p033_sort_third/coq/generated/p033_sort_third_proof_manual.v",
+      "line": 243,
+      "snippet": "all: admit.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p033_sort_third",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/C/CAV/output/verify_20260620_13543925084_p033_sort_third/coq/generated/p033_sort_third_proof_manual.v",
+      "line": 244,
+      "snippet": "Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p033_sort_third",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/C/CAV/output/verify_20260620_13543925084_p033_sort_third/coq/generated/p033_sort_third_proof_manual.v",
+      "line": 250,
+      "snippet": "all: admit.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p033_sort_third",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/C/CAV/output/verify_20260620_13543925084_p033_sort_third/coq/generated/p033_sort_third_proof_manual.v",
+      "line": 251,
+      "snippet": "Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p033_sort_third",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/C/CAV/output/verify_20260620_13543925084_p033_sort_third/coq/generated/p033_sort_third_proof_manual.v",
+      "line": 258,
+      "snippet": "all: admit.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p033_sort_third",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/C/CAV/output/verify_20260620_13543925084_p033_sort_third/coq/generated/p033_sort_third_proof_manual.v",
+      "line": 259,
+      "snippet": "Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p033_sort_third",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/C/CAV/output/verify_20260620_13543925084_p033_sort_third/coq/generated/p033_sort_third_proof_manual.v",
+      "line": 265,
+      "snippet": "all: admit.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p033_sort_third",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/C/CAV/output/verify_20260620_13543925084_p033_sort_third/coq/generated/p033_sort_third_proof_manual.v",
+      "line": 266,
+      "snippet": "Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p033_sort_third",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/C/CAV/output/verify_20260620_13543925084_p033_sort_third/coq/generated/p033_sort_third_proof_manual.v",
+      "line": 272,
+      "snippet": "all: admit.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p033_sort_third",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/C/CAV/output/verify_20260620_13543925084_p033_sort_third/coq/generated/p033_sort_third_proof_manual.v",
+      "line": 273,
+      "snippet": "Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p033_sort_third",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/C/CAV/output/verify_20260620_13543925084_p033_sort_third/coq/generated/p033_sort_third_proof_manual.v",
+      "line": 279,
+      "snippet": "all: admit.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p033_sort_third",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/C/CAV/output/verify_20260620_13543925084_p033_sort_third/coq/generated/p033_sort_third_proof_manual.v",
+      "line": 280,
+      "snippet": "Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p033_sort_third",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/C/CAV/output/verify_20260620_13543925084_p033_sort_third/coq/generated/p033_sort_third_proof_manual.v",
+      "line": 287,
+      "snippet": "all: admit.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p033_sort_third",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/C/CAV/output/verify_20260620_13543925084_p033_sort_third/coq/generated/p033_sort_third_proof_manual.v",
+      "line": 288,
+      "snippet": "Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p033_sort_third",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/C/CAV/output/verify_20260620_13543925084_p033_sort_third/coq/generated/p033_sort_third_proof_manual.v",
+      "line": 294,
+      "snippet": "all: admit.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p033_sort_third",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/C/CAV/output/verify_20260620_13543925084_p033_sort_third/coq/generated/p033_sort_third_proof_manual.v",
+      "line": 295,
+      "snippet": "Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p033_sort_third",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/C/CAV/output/verify_20260620_13543925084_p033_sort_third/coq/generated/p033_sort_third_proof_manual.v",
+      "line": 301,
+      "snippet": "all: admit.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p033_sort_third",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/C/CAV/output/verify_20260620_13543925084_p033_sort_third/coq/generated/p033_sort_third_proof_manual.v",
+      "line": 302,
+      "snippet": "Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p033_sort_third",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/C/CAV/output/verify_20260620_13543925084_p033_sort_third/coq/generated/p033_sort_third_proof_manual.v",
+      "line": 308,
+      "snippet": "all: admit.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p033_sort_third",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/C/CAV/output/verify_20260620_13543925084_p033_sort_third/coq/generated/p033_sort_third_proof_manual.v",
+      "line": 309,
+      "snippet": "Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p033_sort_third",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/C/CAV/output/verify_20260620_13543925084_p033_sort_third/coq/generated/p033_sort_third_proof_manual.v",
+      "line": 315,
+      "snippet": "all: admit.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p033_sort_third",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/C/CAV/output/verify_20260620_13543925084_p033_sort_third/coq/generated/p033_sort_third_proof_manual.v",
+      "line": 316,
+      "snippet": "Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p033_sort_third",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/C/CAV/output/verify_20260620_13543925084_p033_sort_third/coq/generated/p033_sort_third_proof_manual.v",
+      "line": 322,
+      "snippet": "all: admit.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p033_sort_third",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/C/CAV/output/verify_20260620_13543925084_p033_sort_third/coq/generated/p033_sort_third_proof_manual.v",
+      "line": 323,
+      "snippet": "Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p033_sort_third",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/C/CAV/output/verify_20260620_13543925084_p033_sort_third/coq/generated/p033_sort_third_proof_manual.v",
+      "line": 330,
+      "snippet": "all: admit.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p033_sort_third",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/C/CAV/output/verify_20260620_13543925084_p033_sort_third/coq/generated/p033_sort_third_proof_manual.v",
+      "line": 331,
+      "snippet": "Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p033_sort_third",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/C/CAV/output/verify_20260620_13543925084_p033_sort_third/coq/generated/p033_sort_third_proof_manual.v",
+      "line": 337,
+      "snippet": "all: admit.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p033_sort_third",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/C/CAV/output/verify_20260620_13543925084_p033_sort_third/coq/generated/p033_sort_third_proof_manual.v",
+      "line": 338,
+      "snippet": "Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p033_sort_third",
+      "group": "import_review",
+      "category": "forbidden_import",
+      "severity": "warning",
+      "file": "/home/yangfp/CAV/C/CAV/output/verify_20260620_13543925084_p033_sort_third/coq/generated/p033_sort_third_proof_manual.v",
+      "line": 19,
+      "snippet": "Require Import p033_sort_third.",
+      "message": "Import `p033_sort_third` is outside the known QCP/Coq library set; confirm it is not used to smuggle in an assumption."
+    }
+  ]
+}

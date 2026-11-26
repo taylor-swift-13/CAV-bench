@@ -1,0 +1,34 @@
+# Verify Metrics
+
+- Stage: `verify`
+- Status: `Fail`
+- Attempts: `1`
+- Last agent exit code: `1`
+- Start time: `2026-07-12 01:28:40 +0800`
+- End time: `2026-07-12 02:40:56 +0800`
+- Wall-clock time (seconds): `4336.14`
+- Agent: `claude`
+- Model: `opus`
+- Reasoning effort: `xhigh`
+- Input C: `/home/yangfp/CAV/DLC/CAV-bench/input/humaneval/p112_reverse_delete.c`
+- Input V: `/home/yangfp/CAV/DLC/CAV-bench/input/humaneval/p112_reverse_delete.v`
+- Annotated C snapshot: `/home/yangfp/CAV/DLC/CAV-bench/output/verify_20260712_01283911250_p112_reverse_delete/annotated/verify_20260712_01283911250_p112_reverse_delete.c`
+- Annotated C global cleanup: `deleted /home/yangfp/CAV/DLC/CAV-bench/annotated/verify_20260712_01283911250_p112_reverse_delete.c`
+- Prompt file: `/home/yangfp/CAV/DLC/CAV-bench/output/verify_20260712_01283911250_p112_reverse_delete/logs/agent_prompt_20260712_012840.txt`
+- Agent stdout: `/home/yangfp/CAV/DLC/CAV-bench/output/verify_20260712_01283911250_p112_reverse_delete/logs/agent_stdout_20260712_012840.jsonl`
+- Agent stdout timeline: `/home/yangfp/CAV/DLC/CAV-bench/output/verify_20260712_01283911250_p112_reverse_delete/logs/agent_stdout_20260712_012840.jsonl.timeline.tsv`
+- Agent stderr: `/home/yangfp/CAV/DLC/CAV-bench/output/verify_20260712_01283911250_p112_reverse_delete/logs/agent_stderr_20260712_012840.log`
+- Agent last message: `/home/yangfp/CAV/DLC/CAV-bench/output/verify_20260712_01283911250_p112_reverse_delete/logs/agent_last_message_20260712_012840.txt`
+- Agent CLI input_tokens: `54110245`
+- Agent CLI output_tokens: `314401`
+- Agent CLI total_tokens: `54424646`
+- Agent CLI uncached_input_tokens: `285`
+- Agent CLI cache_creation_input_tokens: `553738`
+- Agent CLI cache_read_input_tokens: `53556222`
+- Agent CLI claude_stream_input_tokens: `692`
+- Agent CLI claude_stream_output_tokens: `3256`
+- Agent CLI claude_stream_cache_creation_input_tokens: `1414495`
+- Agent CLI claude_stream_cache_read_input_tokens: `124190518`
+- Agent CLI claude_stream_assistant_events: `375`
+- Experience updates: none
+Final Result: Fail

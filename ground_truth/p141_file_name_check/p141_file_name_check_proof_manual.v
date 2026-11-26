@@ -30,6 +30,9 @@ Local Open Scope list_scope.
 
 (* Proof helpers moved from p141_file_name_check.v so public contract files expose definitions only. *)
 
+Require Import gt_qcp210_compat.
+Ltac pre_process ::= gt_pre_process.
+
 Lemma problem_141_spec_yes : forall l,
   file_name_checks l ->
   problem_141_spec l 1.
@@ -231,7 +234,7 @@ Ltac c141_prep :=
   repeat rewrite app_Znth1 in * by lia.
 
 Ltac c141_left :=
-  eapply derivable1_trans; [idtac | apply derivable1_orp_intros1];
+  try (eapply derivable1_trans; [idtac | apply derivable1_orp_intros1]);
   c141_prep;
   entailer!;
   try (unfold is_alpha in *; lia);
@@ -239,7 +242,7 @@ Ltac c141_left :=
        intro Hs; tauto || lia).
 
 Ltac c141_right :=
-  eapply derivable1_trans; [idtac | apply derivable1_orp_intros2];
+  try (eapply derivable1_trans; [idtac | apply derivable1_orp_intros2]);
   c141_prep;
   entailer!;
   try (unfold is_alpha in *; lia);
@@ -272,15 +275,6 @@ Proof. unfold p141_file_name_check_entail_wit_2_2; intros; c141_or. Qed.
 Lemma proof_of_p141_file_name_check_entail_wit_2_3 : p141_file_name_check_entail_wit_2_3.
 Proof. unfold p141_file_name_check_entail_wit_2_3; intros; c141_or. Qed.
 
-Lemma proof_of_p141_file_name_check_entail_wit_2_4 : p141_file_name_check_entail_wit_2_4.
-Proof. unfold p141_file_name_check_entail_wit_2_4; intros; c141_or. Qed.
-
-Lemma proof_of_p141_file_name_check_entail_wit_2_5 : p141_file_name_check_entail_wit_2_5.
-Proof. unfold p141_file_name_check_entail_wit_2_5; intros; c141_or. Qed.
-
-Lemma proof_of_p141_file_name_check_entail_wit_2_6 : p141_file_name_check_entail_wit_2_6.
-Proof. unfold p141_file_name_check_entail_wit_2_6; intros; c141_or. Qed.
-
 Lemma proof_of_p141_file_name_check_entail_wit_2_7 : p141_file_name_check_entail_wit_2_7.
 Proof. unfold p141_file_name_check_entail_wit_2_7; intros; c141_or. Qed.
 
@@ -292,6 +286,15 @@ Proof. unfold p141_file_name_check_entail_wit_2_9; intros; c141_or. Qed.
 
 Lemma proof_of_p141_file_name_check_entail_wit_2_10 : p141_file_name_check_entail_wit_2_10.
 Proof. unfold p141_file_name_check_entail_wit_2_10; intros; c141_or. Qed.
+
+Lemma proof_of_p141_file_name_check_entail_wit_2_6 : p141_file_name_check_entail_wit_2_6.
+Proof. unfold p141_file_name_check_entail_wit_2_6; intros; c141_or. Qed.
+
+Lemma proof_of_p141_file_name_check_entail_wit_2_5 : p141_file_name_check_entail_wit_2_5.
+Proof. unfold p141_file_name_check_entail_wit_2_5; intros; c141_or. Qed.
+
+Lemma proof_of_p141_file_name_check_entail_wit_2_4 : p141_file_name_check_entail_wit_2_4.
+Proof. unfold p141_file_name_check_entail_wit_2_4; intros; c141_or. Qed.
 
 Lemma proof_of_p141_file_name_check_entail_wit_2_11 : p141_file_name_check_entail_wit_2_11.
 Proof. unfold p141_file_name_check_entail_wit_2_11; intros; c141_or. Qed.
@@ -316,9 +319,9 @@ Proof.
   entailer!.
 Qed.
 
-Lemma proof_of_p141_file_name_check_entail_wit_5_2 : p141_file_name_check_entail_wit_5_2.
+Lemma proof_of_p141_file_name_check_entail_wit_5_4 : p141_file_name_check_entail_wit_5_4.
 Proof.
-  unfold p141_file_name_check_entail_wit_5_2.
+  unfold p141_file_name_check_entail_wit_5_4.
   intros.
   c141_prep.
   rewrite digit_count_upto_step_miss by (unfold is_digit; lia).
@@ -336,9 +339,9 @@ Proof.
   entailer!.
 Qed.
 
-Lemma proof_of_p141_file_name_check_entail_wit_5_4 : p141_file_name_check_entail_wit_5_4.
+Lemma proof_of_p141_file_name_check_entail_wit_5_2 : p141_file_name_check_entail_wit_5_2.
 Proof.
-  unfold p141_file_name_check_entail_wit_5_4.
+  unfold p141_file_name_check_entail_wit_5_2.
   intros.
   c141_prep.
   rewrite digit_count_upto_step_hit by (unfold is_digit; lia).
@@ -419,4 +422,16 @@ Proof.
   entailer!.
   apply problem_141_spec_no_len_lt.
   lia.
+Qed.
+
+Lemma proof_of_p141_file_name_check_entail_wit_3 : p141_file_name_check_entail_wit_3.
+Proof.
+  pre_process.
+  all: try solve [(entailer!; intros; lia) | entailer! | lia | nia | tauto].
+Qed.
+
+Lemma proof_of_p141_file_name_check_partial_solve_wit_1_pure : p141_file_name_check_partial_solve_wit_1_pure.
+Proof.
+  pre_process.
+  all: try solve [(entailer!; intros; lia) | entailer! | lia | nia | tauto].
 Qed.

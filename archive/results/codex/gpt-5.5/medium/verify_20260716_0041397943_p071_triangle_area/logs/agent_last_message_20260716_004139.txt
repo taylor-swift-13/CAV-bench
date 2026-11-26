@@ -1,0 +1,8 @@
+Final Result: Success
+
+Completed the QCP mirror verification for `p071_triangle_area`:
+- Ran symexec successfully.
+- Proved all manual obligations in `p071_triangle_area_proof_manual.v`.
+- Ran the full dependency-ordered Coq final sequence through `p071_triangle_area_goal_check.v`.
+- Scanned clean for `Admitted.`, `Abort.`, extra `Axiom`, and forbidden lemmas.
+- Wrote `logs/issues.md` and `logs/metrics.md` with `Final Result: Success`.

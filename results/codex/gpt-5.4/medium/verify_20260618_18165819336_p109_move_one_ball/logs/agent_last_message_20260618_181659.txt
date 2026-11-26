@@ -1,0 +1,14 @@
+当前还没到可交付状态。
+
+我已经把 case 推进到这里：
+- 修好了 C 侧 annotation，`symexec` 现在能完整跑通。
+- 重新整理了 loop 变量作用域，去掉了先前不自然的 `i`-store witness。
+- `deps`、`goal`、`proof_auto` 都能编。
+- `proof_manual.v` 还差两条由 `count_descents_prefix_nat` 递归展开产生的 step-proof 义务没有收掉，所以 `goal_check.v` 还没通过。
+- 因为还没通过 final-check，我没有写 `Final Result: Success`。
+
+我改动的正式文件是：
+- [verify_20260618_18165819336_p109_move_one_ball.c](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260618_18165819336_p109_move_one_ball/verify_20260618_18165819336_p109_move_one_ball.c:20)
+- [p109_move_one_ball_proof_manual.v](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260618_18165819336_p109_move_one_ball/p109_move_one_ball_proof_manual.v:1)
+
+阻塞点在 `proof_of_p109_move_one_ball_entail_wit_3_1` / `3_2` 的 nat-step proof，和 `count_descents_prefix_nat` 对 `1` / `S n` 分支的化简对齐。当前的 probe 和 compile 日志都在当前 case 的 `.tmp/` 下，可直接继续从那里收尾。

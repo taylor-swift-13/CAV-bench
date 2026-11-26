@@ -1,0 +1,5 @@
+Final Result: Success
+
+`proof_manual.v` now compiles cleanly and the required audit passed end-to-end. I updated the manual proof file, added a case-local helper module in the active Coq directory, and wrote the required logs at [issues.md](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260609_172902v_p156_int_to_mini_romank/logs/issues.md) and [metrics.md](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260609_172902v_p156_int_to_mini_romank/logs/metrics.md).
+
+Verification: `bash SeparationLogic/examples/CAV/verify_20260609_172902v_p156_int_to_mini_romank/run_audit.sh` returned `0`, including `symexec`, dependency-ordered `coqc`, and `p156_int_to_mini_romank_goal_check.v`.

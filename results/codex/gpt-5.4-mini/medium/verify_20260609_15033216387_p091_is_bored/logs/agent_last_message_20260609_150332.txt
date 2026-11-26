@@ -1,0 +1,8 @@
+I’m blocked in the return witness proof for `p091_is_bored`: the manual entail witness is fixed, but the `problem_91_spec l sum` bridge still needs a nontrivial list-fold lemma, and the current Coq script is failing in that bridge step.
+
+Current status:
+- `proof_of_p091_is_bored_entail_wit_1` is repaired.
+- `proof_of_p091_is_bored_return_wit_1` is still incomplete.
+- `run_audit.sh` is still failing because of `p091_is_bored_proof_manual.v`.
+
+If you want, I can keep going and finish the bridge lemma in the manual proof, but I don’t have a passing audit yet.

@@ -1,0 +1,5 @@
+`p132_is_nested_proof_manual.v` now has a compiling proof for `proof_of_p132_is_nested_entail_wit_2_1`, and the C annotation/symexec boundary is still intact.
+
+I have not finished the remaining witness proofs (`2_2` through `2_9` plus the return witnesses), so the required audit still does not pass. The current blocker is the repeated branch-proof pattern, which needs to be completed and then rerun through `run_audit.sh`.
+
+If you want, I can continue from the current manual proof file and finish the remaining witnesses in the same style.

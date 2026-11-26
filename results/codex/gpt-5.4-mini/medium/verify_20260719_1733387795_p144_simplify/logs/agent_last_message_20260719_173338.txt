@@ -1,0 +1,9 @@
+Final Result: Fail
+
+`p144_simplify_proof_manual.v` is blocked on `proof_of_p144_simplify_safety_wit_12` and `proof_of_p144_simplify_safety_wit_13`. The generated VC requires `i + 1 <= INT_MAX`, but the visible premises only give signed-range facts for `i`/`lenx` and `i <= lenx`; that is not enough to derive the strict successor bound.
+
+I wrote the blocker notes here:
+- [issues.md](/home/yangfp/CAV/main/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260719_1733387795_p144_simplify/logs/issues.md)
+- [metrics.md](/home/yangfp/CAV/main/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260719_1733387795_p144_simplify/logs/metrics.md)
+
+If you want, I can next help trace whether this comes from the contract, the annotation, or the generated witness split.

@@ -1,0 +1,19 @@
+Final Result: Success
+
+Completed the case in the active QCP mirror.
+
+Changed:
+- Added the checked loop invariant in `verify_20260621_15370312532_p136_largest_smallest_integers.c`.
+- Regenerated current QCP goal/auto/manual/check files.
+- Proved all 9 manual witness obligations in `p136_largest_smallest_integers_proof_manual.v`.
+- Wrote `logs/issues.md` and `logs/metrics.md`.
+
+Verified:
+- Final symexec passed.
+- Dependency-ordered `coqc` passed for deps, goal, proof_auto, proof_manual, and goal_check.
+- No `Admitted.` or extra `Axiom` in the formal manual or staged spec dep.
+- Manual proof file contains only the case witness lemmas.
+
+Cleanup:
+- Case Coq `.tmp` and `.aux` artifacts were removed.
+- `logs/.tmp` sandbox mount entries are recreated by the execution environment during shell commands; no verification probe/proof artifacts were left there.

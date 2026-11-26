@@ -1,0 +1,12 @@
+{
+  "status": "audit_check_failed",
+  "name": "p006_parse_nested_parens",
+  "workspaces": [
+    "/home/yangfp/CAV/2.0.4/CAV-bench/pipeline_results/codex/gpt-5.4/medium/contract_20260718_121441c_p006_parse_nested_parens",
+    "/home/yangfp/CAV/2.0.4/CAV-bench/pipeline_results/codex/gpt-5.4/medium/eval_20260718_121441e_p006_parse_nested_parens",
+    "/home/yangfp/CAV/2.0.4/CAV-bench/pipeline_results/codex/gpt-5.4/medium/verify_20260718_121441v_p006_parse_nested_parens"
+  ],
+  "generated_input": "/home/yangfp/CAV/2.0.4/CAV-bench/mid/humaneval/p006_parse_nested_parens.c",
+  "generated_input_dir": "/home/yangfp/CAV/2.0.4/CAV-bench/mid/humaneval",
+  "generated_input_cleanup": "deleted /home/yangfp/CAV/2.0.4/CAV-bench/mid/humaneval/p006_parse_nested_parens.c, /home/yangfp/CAV/2.0.4/CAV-bench/mid/humaneval/p006_parse_nested_parens.v"
+}

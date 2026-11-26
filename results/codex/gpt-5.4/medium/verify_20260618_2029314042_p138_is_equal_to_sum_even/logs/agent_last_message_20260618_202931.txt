@@ -1,0 +1,5 @@
+Completed in the active QCP mirror.
+
+I proved the three manual return witnesses in [p138_is_equal_to_sum_even_proof_manual.v](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260618_2029314042_p138_is_equal_to_sum_even/p138_is_equal_to_sum_even_proof_manual.v), reran the required QCP sequence, and `symexec`, `deps`, `goal`, `proof_auto`, `proof_manual`, and `goal_check` all passed. I also wrote [issues.md](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260618_2029314042_p138_is_equal_to_sum_even/logs/issues.md) and [metrics.md](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260618_2029314042_p138_is_equal_to_sum_even/logs/metrics.md).
+
+One cleanup caveat remains: `SeparationLogic/examples/CAV/verify_20260618_2029314042_p138_is_equal_to_sum_even/logs/.tmp` is an environment-managed busy `.codex` mount, so I could remove the case-local `.aux` files but not that directory. The logs record that explicitly. Final Result: Success

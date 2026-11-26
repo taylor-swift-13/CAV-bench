@@ -1,0 +1,8 @@
+Final Result: Fail
+
+Blocker: `p130_tri_goal.v:373` through `p130_tri_goal.v:391` contain `proof_of_p130_tri_safety_wit_18`, but that VC is not provable from the listed assumptions alone. It is missing the `tri_seq_int_range n_pre` strength needed to bound the odd-branch tribonacci sum, and the obligation is false for large odd `i` under the current preconditions.
+
+Concrete mismatch:
+- The generated goal only assumes `i % 2 <> 0`, `i <= n_pre`, `1 <= n_pre`, `n_pre < INT_MAX`, `2 <= i`, and `i <= n_pre + 1`.
+- The conclusion bounds a tribonacci recurrence term that grows quadratically with `i`, so for values near `INT_MAX` it exceeds `INT_MAX`.
+- That means the generated VC does not match the intended contract semantics. This needs contract/user-side correction rather than more proof editing.

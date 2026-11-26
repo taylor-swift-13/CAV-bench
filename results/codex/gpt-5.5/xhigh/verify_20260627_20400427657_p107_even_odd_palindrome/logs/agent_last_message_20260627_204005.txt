@@ -1,0 +1,17 @@
+Completed the case in the active QCP mirror.
+
+Updated:
+- [annotated C](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260627_20400427657_p107_even_odd_palindrome/verify_20260627_20400427657_p107_even_odd_palindrome.c)
+- [proof_manual.v](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260627_20400427657_p107_even_odd_palindrome/p107_even_odd_palindrome_proof_manual.v)
+- [issues.md](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260627_20400427657_p107_even_odd_palindrome/logs/issues.md)
+- [metrics.md](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260627_20400427657_p107_even_odd_palindrome/logs/metrics.md)
+
+Final checks passed:
+- `symexec` reached end of both functions.
+- `coqc` passed in order for deps, goal, proof_auto, proof_manual, and goal_check.
+- `proof_manual.v` has 15 witness lemmas, no `Admitted`, no `Axiom`, and no helper definitions.
+- Logs include `Final Result: Success`.
+
+Cleanup removed case scratch and `.aux` files. The only remaining `.tmp` marker is `logs/.tmp`, which the sandbox reports as busy tool-managed `.agents` / `.codex` mounts; no case scratch or proof backup remains there.
+
+Final Result: Success

@@ -1,0 +1,17 @@
+Completed the case in the QCP mirror.
+
+What changed:
+- Replaced the admitted/manual placeholder in [p045_triangle_area_proof_manual.v](/home/yangfp/CAV/2.0.4/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260717_15544912367_p045_triangle_area/p045_triangle_area_proof_manual.v) with a real proof.
+- Regenerated the generated Coq artifacts with the case’s canonical `symexec` command.
+- Compiled the required sequence successfully:
+  - `deps/p045_triangle_area.v`
+  - `p045_triangle_area_goal.v`
+  - `p045_triangle_area_proof_auto.v`
+  - `p045_triangle_area_proof_manual.v`
+  - `p045_triangle_area_goal_check.v`
+- Wrote the run logs in:
+  - [issues.md](/home/yangfp/CAV/2.0.4/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260717_15544912367_p045_triangle_area/logs/issues.md)
+  - [metrics.md](/home/yangfp/CAV/2.0.4/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260717_15544912367_p045_triangle_area/logs/metrics.md)
+- Cleaned the temporary Coq build artifacts from the formal mirror.
+
+Final Result: Success

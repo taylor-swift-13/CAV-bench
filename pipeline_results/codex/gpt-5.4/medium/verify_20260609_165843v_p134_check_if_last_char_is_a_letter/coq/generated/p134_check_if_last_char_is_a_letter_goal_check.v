@@ -1,0 +1,11 @@
+From SimpleC.EE.CAV.verify_20260609_165843v_p134_check_if_last_char_is_a_letter Require Import p134_check_if_last_char_is_a_letter_goal p134_check_if_last_char_is_a_letter_proof_auto p134_check_if_last_char_is_a_letter_proof_manual.
+
+Module VC_Correctness : VC_Correct.
+  Include int_array_strategy_proof.
+  Include uint_array_strategy_proof.
+  Include undef_uint_array_strategy_proof.
+  Include array_shape_strategy_proof.
+  Include char_array_strategy_proof.
+  Include p134_check_if_last_char_is_a_letter_proof_auto.
+  Include p134_check_if_last_char_is_a_letter_proof_manual.
+End VC_Correctness.

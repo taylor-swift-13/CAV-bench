@@ -1,0 +1,11 @@
+{
+  "status": "eval_gate_failed",
+  "name": "p035_max_element",
+  "workspaces": [
+    "/home/yangfp/CAV/C/CAV/pipeline_results/codex/gpt-5.4/medium/contract_20260610_023849c_p035_max_element",
+    "/home/yangfp/CAV/C/CAV/pipeline_results/codex/gpt-5.4/medium/eval_20260610_023849e_p035_max_element"
+  ],
+  "generated_input": "/home/yangfp/CAV/C/CAV/mid/humaneval/p035_max_element.c",
+  "generated_input_dir": "/home/yangfp/CAV/C/CAV/mid/humaneval",
+  "generated_input_cleanup": "deleted /home/yangfp/CAV/C/CAV/mid/humaneval/p035_max_element.c"
+}

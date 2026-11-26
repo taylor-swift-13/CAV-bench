@@ -1,0 +1,4 @@
+[opencode-ark-7-glm] START p152_compare ts=20260721_01193731465
+[opencode-ark-7-glm] RUN_DONE p152_compare rc=0 workspace=output/verify_20260721_01193731465_p152_compare
+[opencode-ark-7-glm] COPIED p152_compare -> /home/yangfp/CAV/main/CAV-bench/results/opencode/glm-5.2/api/verify_20260721_01193731465_p152_compare
+[opencode-ark-7-glm] DONE p152_compare rc=0 workspace=output/verify_20260721_01193731465_p152_compare

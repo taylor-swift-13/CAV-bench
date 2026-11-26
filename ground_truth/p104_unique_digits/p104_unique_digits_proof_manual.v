@@ -29,6 +29,9 @@ Local Open Scope list_scope.
 
 (* Proof helpers moved from p104_unique_digits.v so public contract files expose definitions only. *)
 
+Require Import gt_qcp210_compat.
+Ltac pre_process ::= gt_pre_process.
+
 Lemma zero_list_nat_length : forall n,
   length (zero_list_nat n) = n.
 Proof.
@@ -395,7 +398,7 @@ Qed.
 Lemma proof_of_has_only_odd_digits_int_entail_wit_1 : has_only_odd_digits_int_entail_wit_1.
 Proof.
   pre_process.
-  Left.
+  try Left.
   entailer!.
   constructor.
   lia.
@@ -405,7 +408,7 @@ Lemma proof_of_has_only_odd_digits_int_entail_wit_4_1 : has_only_odd_digits_int_
 Proof.
   pre_process.
   subst u.
-  Right.
+  try Right.
   assert (0 <= num ÷ 10 <= value_pre).
   {
     assert (Hq : num ÷ 10 = num / 10) by (apply Z.quot_div_nonneg; lia).
@@ -425,7 +428,7 @@ Lemma proof_of_has_only_odd_digits_int_entail_wit_4_2 : has_only_odd_digits_int_
 Proof.
   pre_process.
   subst u.
-  Left.
+  try Left.
   assert (0 <= num ÷ 10 <= value_pre).
   {
     assert (Hq : num ÷ 10 = num / 10) by (apply Z.quot_div_nonneg; lia).
@@ -441,18 +444,18 @@ Proof.
   apply odd_scan_odd_quot; try assumption; lia.
 Qed. 
 
-Lemma proof_of_has_only_odd_digits_int_return_wit_1 : has_only_odd_digits_int_return_wit_1.
+Lemma proof_of_has_only_odd_digits_int_return_wit_2 : has_only_odd_digits_int_return_wit_2.
 Proof.
   pre_process.
-  Right.
+  try Right.
   entailer!.
   apply has_even_digit_done with (num := num) (u := u); assumption.
 Qed. 
 
-Lemma proof_of_has_only_odd_digits_int_return_wit_2 : has_only_odd_digits_int_return_wit_2.
+Lemma proof_of_has_only_odd_digits_int_return_wit_1 : has_only_odd_digits_int_return_wit_1.
 Proof.
   pre_process.
-  Left.
+  try Left.
   entailer!.
   apply only_odd_digits_done with (num := num) (u := u); try assumption; lia.
 Qed. 
@@ -460,7 +463,7 @@ Qed.
 Lemma proof_of_has_only_odd_digits_int_return_wit_3 : has_only_odd_digits_int_return_wit_3.
 Proof.
   pre_process.
-  Right.
+  try Right.
   entailer!.
   apply has_even_digit_done with (num := num) (u := u); assumption.
 Qed. 

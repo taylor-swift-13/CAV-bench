@@ -1,0 +1,6 @@
+Created the contract artifact at [p023_strlen.c](/home/yangfp/CAV/C/CAV/mid/humaneval/p023_strlen.c). I used a built-in string contract with `store_string(str, l)` plus explicit length and no-internal-NUL constraints, so no companion `.v` file was needed.
+
+The required logs are in [issues.md](/home/yangfp/CAV/C/CAV/pipeline_results/codex/gpt-5.4/medium/contract_20260610_022737c_p023_strlen/logs/issues.md) and [metrics.md](/home/yangfp/CAV/C/CAV/pipeline_results/codex/gpt-5.4/medium/contract_20260610_022737c_p023_strlen/logs/metrics.md). The gate run succeeded at the contract stage:
+`check_spec_wellformed` -> `well_formed (symexec_exit=1) symbolic execution started; spec parses`
+
+No `mid/humaneval/p023_strlen.v` was created because the contract does not require extra Coq definitions.

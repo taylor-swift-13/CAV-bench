@@ -1,0 +1,7 @@
+Blocked on symexec. The first copy loop in [`verify_20260720_02551426531_p145_order_by_points.c`](/home/yangfp/CAV/main/CAV-bench/QualifiedCProgramming/QCP_examples/CAV/verify_20260720_02551426531_p145_order_by_points/verify_20260720_02551426531_p145_order_by_points.c) still fails with `cannot find the program variable out(442) in assertion` at the loop head/body around line 163, so the case is not yet at goal/proof compilation.
+
+I recorded the run state in:
+- [`issues.md`](/home/yangfp/CAV/main/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260720_02551426531_p145_order_by_points/logs/issues.md)
+- [`metrics.md`](/home/yangfp/CAV/main/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260720_02551426531_p145_order_by_points/logs/metrics.md)
+
+The blocker is annotation shape, not a contract mismatch.

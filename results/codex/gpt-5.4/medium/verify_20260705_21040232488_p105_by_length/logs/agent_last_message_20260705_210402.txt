@@ -1,0 +1,10 @@
+Symexec succeeded and generated the active Coq artifacts in `SeparationLogic/examples/CAV/verify_20260705_21040232488_p105_by_length/`. I also compiled the staged dep, `p105_by_length_goal.v`, and `p105_by_length_proof_auto.v`.
+
+`p105_by_length_proof_manual.v` is only partially advanced. I now have real proofs for:
+- `proof_of_by_length_entail_wit_1_split_goal_1` through `_10`
+- `proof_of_by_length_entail_wit_2_split_goal_1`
+- `proof_of_by_length_entail_wit_2_split_goal_2`
+- `proof_of_by_length_entail_wit_2_split_goal_spatial`
+- `proof_of_by_length_entail_wit_2`
+
+The case is not ready for final acceptance. Remaining work is the rest of the manual witness chain starting at `proof_of_by_length_entail_wit_1_split_goal_spatial` / `proof_of_by_length_entail_wit_1`, then `wit_3` onward through `return_wit_1`. I have not written `logs/issues.md` or `logs/metrics.md`, and I am not claiming `Final Result: Success` or `Final Result: Fail`.

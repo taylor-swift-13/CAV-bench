@@ -1,0 +1,12 @@
+Final Result: Fail
+
+`run_audit.sh` is blocked on a contract/witness mismatch, not a local proof bug.
+
+Findings:
+- `p108_count_nums_proof_manual.v` stops at [`proof_of_p108_count_nums_safety_wit_4`](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260609_1825028177_p108_count_nums/p108_count_nums_proof_manual.v#L80).
+- The extracted witness context only exposes `i < n_size_pre`, `0 <= i`, `i <= n_size_pre`, `n_size_pre = Zlength input_l`, `problem_108_pre input_l`, `count_nums_int_range input_l`, and `count_nums_prefix i input_l num`.
+- That context is not strong enough to prove the required overflow bound `num + 1 <= INT_MAX` / `i + 1 <= INT_MAX`.
+- I wrote the blocker notes to [`issues.md`](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260609_1825028177_p108_count_nums/logs/issues.md) and [`metrics.md`](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260609_1825028177_p108_count_nums/logs/metrics.md).
+
+Conclusion:
+- This case needs a contract/user decision before proof can continue.

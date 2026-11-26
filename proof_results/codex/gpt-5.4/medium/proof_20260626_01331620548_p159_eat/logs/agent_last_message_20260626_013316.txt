@@ -1,0 +1,5 @@
+Filled the five manual witnesses in [p159_eat_proof_manual.v](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/proof_20260626_01331620548_p159_eat/p159_eat_proof_manual.v). The proof uses pure arithmetic for the safety obligations and `IntArray.seg_single` plus `IntArray.seg_merge_to_full` for the two return witnesses.
+
+I ran the required sequence in order: one `symexec`, then `coqc` on `deps/p159_eat.v`, `p159_eat_goal.v`, `p159_eat_proof_auto.v`, `p159_eat_proof_manual.v`, and `p159_eat_goal_check.v`. All passed. I also wrote [issues.md](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/proof_20260626_01331620548_p159_eat/logs/issues.md) and [metrics.md](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/proof_20260626_01331620548_p159_eat/logs/metrics.md), and removed the case `.aux` files.
+
+Final Result: Success

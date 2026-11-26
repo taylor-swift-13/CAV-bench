@@ -1,0 +1,5 @@
+Final Result: Success
+
+Updated [verify_20260702_03405330721_p009_rolling_max.c](/home/yangfp/CAV/C/CAV-bench/QualifiedCProgramming/QCP_examples/CAV/verify_20260702_03405330721_p009_rolling_max/verify_20260702_03405330721_p009_rolling_max.c) to the QCP-official `@pre`/`__return` pointer-return style, and updated [p009_rolling_max_proof_manual.v](/home/yangfp/CAV/C/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260702_03405330721_p009_rolling_max/p009_rolling_max_proof_manual.v) to prove the 4 manual witness lemmas.
+
+The required sequence passed: symexec, `deps/p009_rolling_max.v`, `p009_rolling_max_goal.v`, `p009_rolling_max_proof_auto.v`, `p009_rolling_max_proof_manual.v`, and `p009_rolling_max_goal_check.v`. I also wrote [issues.md](/home/yangfp/CAV/C/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260702_03405330721_p009_rolling_max/logs/issues.md) and [metrics.md](/home/yangfp/CAV/C/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260702_03405330721_p009_rolling_max/logs/metrics.md). No `Admitted`/manual `Axiom` remain, and the case `.tmp` / `.aux` artifacts were cleaned.

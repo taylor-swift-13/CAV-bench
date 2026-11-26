@@ -1,0 +1,4 @@
+[ark-8-deepseek] START p129_minPath ts=20260806_1712138369
+[ark-8-deepseek] RUN_DONE p129_minPath rc=1 workspace=output/verify_20260806_1712138369_p129_minPath
+[ark-8-deepseek] COPIED p129_minPath -> /home/yangfp/CAV/2.0.3/CAV-bench/results/claude/deepseek-v4-pro/api/verify_20260806_1712138369_p129_minPath
+[ark-8-deepseek] DONE p129_minPath rc=1 workspace=output/verify_20260806_1712138369_p129_minPath

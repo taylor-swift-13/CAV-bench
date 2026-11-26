@@ -1,0 +1,7 @@
+Completed the proof-only run for `p157_right_angle_triangle` without changing the annotated C, contracts, or generated non-manual Coq files.
+
+I proved the four manual return witnesses in [p157_right_angle_triangle_proof_manual.v](/home/yangfp/CAV/2.0.4/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/proof_20260717_09350332005_p157_right_angle_triangle/p157_right_angle_triangle_proof_manual.v), ran symexec exactly once, then ran the required Coq chain in order through `goal_check.v`. I also ran the case audit script, which finished with `[audit] SUCCESS`.
+
+The runner-facing logs are in [issues.md](/home/yangfp/CAV/2.0.4/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/proof_20260717_09350332005_p157_right_angle_triangle/logs/issues.md) and [metrics.md](/home/yangfp/CAV/2.0.4/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/proof_20260717_09350332005_p157_right_angle_triangle/logs/metrics.md).
+
+Final Result: Success

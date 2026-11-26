@@ -1,0 +1,16 @@
+2026-06-16T12:29:07.969915Z ERROR codex_core::tools::router: error=apply_patch verification failed: Failed to find expected lines in /home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260616_20081410197_p025_factorize/p025_factorize_proof_manual.v:
+      - apply Hnosmall.
+        lia.
+      * assert (d = i) by lia.
+        subst d.
+        rewrite Z.rem_mod_nonneg; [| lia ..].
+        exact H.
+2026-06-16T12:41:03.396924Z ERROR codex_core::tools::router: error=write_stdin failed: stdin is closed for this session; rerun exec_command with tty=true to keep stdin open
+2026-06-16T13:02:06.480963Z ERROR codex_core::tools::router: error=apply_patch verification failed: Failed to find expected lines in /home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260616_20081410197_p025_factorize/p025_factorize_proof_manual.v:
+      assert (Hi_div_n : (i | n)%Z).
+      {
+        apply Z.mod_divide.
+        - lia.
+        - exact H.
+      }
+2026-06-16T13:07:58.587686Z ERROR codex_core::tools::router: error=write_stdin failed: stdin is closed for this session; rerun exec_command with tty=true to keep stdin open

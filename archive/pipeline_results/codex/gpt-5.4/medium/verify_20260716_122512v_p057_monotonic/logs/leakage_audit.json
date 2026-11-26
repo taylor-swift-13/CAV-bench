@@ -1,0 +1,23 @@
+{
+  "summary": {
+    "transcripts": 1,
+    "findings": 1,
+    "errors": 1,
+    "categories": [
+      "other_cav_workspace_access"
+    ],
+    "clean": false
+  },
+  "findings": [
+    {
+      "case": "verify_20260716_122512v_p057_monotonic",
+      "transcript": "/home/yangfp/CAV/2.0.4/CAV-bench/pipeline_results/codex/gpt-5.4/medium/verify_20260716_122512v_p057_monotonic/logs/agent_stdout_20260716_123710.jsonl",
+      "line": 125,
+      "tool": "Bash",
+      "category": "other_cav_workspace_access",
+      "severity": "error",
+      "snippet": "/bin/bash -lc \"sed -n '1,160p' QCP_examples/CAV/verify_20260716_12402514855_p083_starts_one_ends/float_array_def.h\"",
+      "message": "Agent accessed QCP CAV workspace `verify_20260716_12402514855_p083_starts_one_ends` outside the current case."
+    }
+  ]
+}

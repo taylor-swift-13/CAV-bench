@@ -1,0 +1,10 @@
+{
+  "status": "contract_gate_failed",
+  "name": "p107_even_odd_palindrome",
+  "workspaces": [
+    "/home/yangfp/CAV/main/CAV-bench/pipeline_results/codex/gpt-5.4/medium/contract_20260720_120348c_p107_even_odd_palindrome"
+  ],
+  "generated_input": "/home/yangfp/CAV/main/CAV-bench/mid/humaneval/p107_even_odd_palindrome.c",
+  "generated_input_dir": "/home/yangfp/CAV/main/CAV-bench/mid/humaneval",
+  "generated_input_cleanup": "nothing to delete"
+}

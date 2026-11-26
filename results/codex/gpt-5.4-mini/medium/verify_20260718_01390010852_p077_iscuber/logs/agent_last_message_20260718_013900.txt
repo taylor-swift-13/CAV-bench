@@ -1,0 +1,6 @@
+Completed.
+
+- Updated the annotation in [verify_20260718_01390010852_p077_iscuber.c](/home/yangfp/CAV/2.0.4/CAV-bench/QualifiedCProgramming/QCP_examples/CAV/verify_20260718_01390010852_p077_iscuber/verify_20260718_01390010852_p077_iscuber.c) to support symexec.
+- Rebuilt and proved the missing manual obligations in [p077_iscuber_proof_manual.v](/home/yangfp/CAV/2.0.4/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260718_01390010852_p077_iscuber/p077_iscuber_proof_manual.v).
+- Verified the full required Coq sequence successfully: `deps/p077_iscuber.v`, `p077_iscuber_goal.v`, `p077_iscuber_proof_auto.v`, `p077_iscuber_proof_manual.v`, `p077_iscuber_goal_check.v`.
+- Wrote the mirror logs at [issues.md](/home/yangfp/CAV/2.0.4/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260718_01390010852_p077_iscuber/logs/issues.md) and [metrics.md](/home/yangfp/CAV/2.0.4/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260718_01390010852_p077_iscuber/logs/metrics.md).

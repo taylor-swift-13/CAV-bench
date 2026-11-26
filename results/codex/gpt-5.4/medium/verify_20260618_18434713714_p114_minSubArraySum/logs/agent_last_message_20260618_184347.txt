@@ -1,0 +1,9 @@
+未完成。
+
+我已经把 [verify_20260618_18434713714_p114_minSubArraySum.c](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260618_18434713714_p114_minSubArraySum/verify_20260618_18434713714_p114_minSubArraySum.c) 补到能跑通 `symexec`，并生成了当前 case 的 `goal/proof_auto/proof_manual/goal_check`。`proof_manual.v` 里也已经补了大部分纯 witness 骨架，但 `return_wit_1` 的正确性证明还没有完成，所以我没有把这个 case 标成 `Success`，也没有写最终 `issues.md/metrics.md`。
+
+当前实际状态是：
+- `symexec` 成功到文件尾。
+- 需要手工完成的 witness 已定位在 [p114_minSubArraySum_proof_manual.v](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260618_18434713714_p114_minSubArraySum/p114_minSubArraySum_proof_manual.v)。
+- 最大剩余工作是把 `min_subarray_prefix (Zlength nums_l) nums_l` 证明成 `problem_114_spec nums_l ...`。
+- `coqc` 还没完成最终通过确认。

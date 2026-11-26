@@ -1,0 +1,40 @@
+2026-06-16T03:11:05.164757Z ERROR codex_core::tools::router: error=Exit code: 1
+Wall time: 0.3 seconds
+Output:
+Failed to write file /home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260616_11083021002_p156_int_to_mini_romank/run_audit.sh
+
+2026-06-16T03:25:28.126502Z ERROR codex_core::tools::router: error=apply_patch verification failed: Failed to find expected lines in /home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260616_11083021002_p156_int_to_mini_romank/.tmp/probe_manual.v:
+Lemma proof_of_append_roman_digit_return_wit_1 : append_roman_digit_return_wit_1.
+Proof.
+  pre_process.
+  Exists (cons one_pre (cons ten_pre nil)).
+  split_pure_spatial.
+  - rewrite <- app_assoc.
+    replace (pos_pre + 1 + 1) with (pos_pre + 2) by lia.
+    simpl.
+    cancel.
+  - split_pures; dump_pre_spatial; unfold roman_digit; simpl; lia.
+Qed.
+2026-06-16T03:27:06.933341Z ERROR codex_core::tools::router: error=apply_patch verification failed: Failed to find expected lines in /home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260616_11083021002_p156_int_to_mini_romank/.tmp/probe_manual.v:
+Lemma proof_of_append_roman_digit_return_wit_1 : append_roman_digit_return_wit_1.
+Proof.
+  pre_process.
+  Exists (cons one_pre (cons ten_pre nil)).
+  split_pure_spatial.
+  - rewrite <- app_assoc.
+    replace (pos_pre + 1 + 1) with (pos_pre + 2) by lia.
+    simpl.
+    cancel.
+  - split_pures; dump_pre_spatial; unfold roman_digit; simpl; lia.
+Qed.
+2026-06-16T03:28:31.947484Z ERROR codex_core::tools::router: error=apply_patch verification failed: Failed to find expected lines in /home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260616_11083021002_p156_int_to_mini_romank/p156_int_to_mini_romank_proof_manual.v:
+Proof.
+  pre_process.
+  Exists (cons one_pre (cons ten_pre nil)).
+  split_pure_spatial.
+  - rewrite <- app_assoc.
+    replace (pos_pre + 1 + 1) with (pos_pre + 2) by lia.
+    simpl.
+    cancel.
+  - split_pures; dump_pre_spatial; unfold roman_digit; simpl; lia.
+Qed.

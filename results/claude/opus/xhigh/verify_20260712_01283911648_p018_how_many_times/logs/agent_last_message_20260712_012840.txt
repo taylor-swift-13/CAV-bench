@@ -1,0 +1,1 @@
+I'll stop polling and wait for the background task-completion notification, which will re-invoke me automatically when the `proof_manual.v` (slow) and `goal_check.v` compilation steps finish.

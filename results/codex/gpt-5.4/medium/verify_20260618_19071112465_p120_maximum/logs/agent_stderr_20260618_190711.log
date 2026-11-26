@@ -1,0 +1,30 @@
+2026-06-18T11:09:28.112258Z ERROR codex_core::tools::router: error=Full-history forked agents inherit the parent agent type, model, and reasoning effort; omit agent_type, model, and reasoning_effort, or spawn without a full-history fork.
+2026-06-18T11:21:07.495506Z ERROR codex_models_manager::manager: failed to renew cache TTL: EOF while parsing a value at line 1 column 0
+2026-06-18T11:29:02.270874Z ERROR codex_core::tools::router: error=apply_patch verification failed: Failed to find expected lines in /home/yangfp/CAV/C/CAV/QualifiedCProgramming/.tmp/QCP_examples/CAV/verify_20260618_19071112465_p120_maximum/p120_maximum__annotation_subagent_tmp.c:
+    /*@ Assert
+        exists sorted_l,
+        arr == arr@pre &&
+        arr_size == arr_size@pre &&
+        k == k@pre &&
+        out != 0 &&
+        tmp != 0 &&
+        data != 0 &&
+        top != 0 &&
+        top == tmp + (arr_size - k) * sizeof(int) &&
+        1 <= arr_size && arr_size <= 1000 &&
+        0 < k && k <= arr_size &&
+        i == k &&
+        arr_size == Zlength(input_l) &&
+        arr_size == Zlength(sorted_l) &&
+        problem_120_pre(input_l, k) &&
+        Permutation(input_l, sorted_l) &&
+        (forall (j: Z), (0 <= j && j < arr_size) => -1000 <= sorted_l[j] && sorted_l[j] <= 1000) &&
+        data_at(&(out -> data), data) *
+        data_at(&(out -> size), k) *
+        IntArray::full(arr, arr_size, input_l) *
+        IntArray::full(tmp, arr_size, sorted_l) *
+        IntArray::full(data, k, maximum_output_prefix(sorted_l, arr_size, k, k))
+    */
+    free_int_array(tmp, arr_size);
+    return out;
+}

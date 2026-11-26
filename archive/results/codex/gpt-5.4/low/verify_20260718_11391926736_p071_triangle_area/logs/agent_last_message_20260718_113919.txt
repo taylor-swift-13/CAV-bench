@@ -1,0 +1,12 @@
+I’m not finished with this case.
+
+Current state:
+- I read the required repo/QCP skill files and docs first, then worked only in the staged QCP mirror.
+- `symexec` succeeded for `QCP_examples/CAV/verify_20260718_11391926736_p071_triangle_area/verify_20260718_11391926736_p071_triangle_area.c`.
+- I filled the manual proofs in [p071_triangle_area_proof_manual.v](/home/yangfp/CAV/2.0.4/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260718_11391926736_p071_triangle_area/p071_triangle_area_proof_manual.v), and iterated on the generated arithmetic witnesses.
+- `goal.v` and `proof_auto.v` compile under the repo-root equivalent load-path invocation, but `proof_manual.v` still fails. The current blocker is in `proof_of_triangle_area_safety_wit_29` around the staged product-bound shape:
+  `Hprod_hi` is still a bound on `heron_radicand_71_z ...`, while the current goal expects the triple-product prefix form, so it needs the same normalization/rewrite treatment used for `wit_28`.
+
+Notably, I have not confirmed a `contract_program_mismatch_blocker`. This is still a proof-repair issue, not a semantic conflict between contract and program.
+
+I did not write `logs/issues.md` or `logs/metrics.md`, because the case is not complete yet and those files are only supposed to be finalized once the required end-to-end checks pass.

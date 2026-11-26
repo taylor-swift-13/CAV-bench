@@ -1,0 +1,19 @@
+Verification complete. Summary of what was done:
+
+## Result
+
+The case **`p013_greatest_common_divisor`** (Euclidean GCD) is fully verified. The staged C annotation was already complete and correct, so **no annotation or C changes were needed** — the original executable program and contract are preserved exactly.
+
+**What I did:**
+1. Read the repo CAV skill + all required QCP skills/docs.
+2. Ran `symexec` on the unchanged annotated C — succeeded.
+3. Discharged the **4 manual VC obligations** in `proof_manual.v` with genuine proofs (`Qed`, no admit/axiom/abort):
+   - `entail_wit_2_1` / `entail_wit_2_2` — loop-invariant preservation (both branches). Chose the pure `TT && emp` disjunct via `right`, used `Z.gcd_rem` + `Z.gcd_comm` for gcd-preservation and `Z.rem_bound_pos_pos` for positivity.
+   - `return_wit_1` / `return_wit_2` — postcondition. Showed the returned value `= Z.gcd a_pre b_pre` (via `Z.gcd_rem`/`Z.gcd_0_l`/`Z.abs_eq`), then applied the helper `problem_13_spec_gcd`.
+   - Two fully-proved helper lemmas (`Zgcd_pos_l`, `problem_13_spec_gcd`).
+
+**Key findings** (recorded to memory + issues.md): `%` = `Z.rem`, `Zgcd`/`Zabs` are notations in `SimpleC.SL`'s `IntLib.v` (not from bare `ZArith`); `entailer!` emits multi-conjunct pure subgoals in reversed order (that was the one compile fix).
+
+**Final-check** — dependency-ordered `coqc` (deps → goal → proof_auto → proof_manual → goal_check) all **EXIT 0**, confirmed with a clean rebuild after deleting all `.vo`/`.glob`. `proof_auto.v` was left untouched (normal QCP `Admitted`-style output, matching the reference demo). Logs written to `logs/issues.md` and `logs/metrics.md`; temp probes cleaned.
+
+Final Result: Success

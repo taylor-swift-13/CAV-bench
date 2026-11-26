@@ -1,0 +1,7 @@
+$ coqc /home/yangfp/CAV/C/CAV/mid/humaneval/p097_multiply.v
+rc=0
+
+# stdout
+
+# stderr
+

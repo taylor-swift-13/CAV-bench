@@ -1,0 +1,22 @@
+Everything is in order. Let me summarize the completed verification:
+
+## Summary
+
+**Case**: `p126_is_sorted` — checks whether a list of non-negative integers is sorted ascending with no triple of consecutive equal elements.
+
+**What was done**:
+
+1. **Annotation**: Added a loop invariant (`Inv Assert`) expressing that the prefix `[0, i)` satisfies `sorted_no_triple_prefix(i, lv)`, plus range facts, `@pre` bridges, and the `IntArray::full` spatial resource. The function contract (Require/Ensure) and executable C were preserved unchanged.
+
+2. **Symexec**: Generated 7 manual proof obligations (4 entail witnesses for loop init/step + 3 return witnesses).
+
+3. **Proofs** (all in `proof_manual.v`, no Admitted/Axiom/helper definitions):
+   - `entail_wit_1`: Loop init — `sorted_no_triple_prefix 1 lv` is vacuously true
+   - `entail_wit_2_1/2_2/2_3`: Loop step — extends `sorted_no_triple_prefix` from `i` to `i+1` using case split on `j = i` vs `j < i`, with the specific no-triple condition for each branch
+   - `return_wit_1`: Return 1 — `i = Zlength(lv)`, so invariant gives full sortedness
+   - `return_wit_2`: Return 0 (triple) — triple at index `i` contradicts `sorted_no_triple_prefix` for the full list
+   - `return_wit_3`: Return 0 (unsorted) — inversion at index `i` contradicts sortedness
+
+4. **Final check**: Full audit script passes — source integrity, symexec, and all 5 coqc compilation steps (deps → goal → proof_auto → proof_manual → goal_check) succeed.
+
+Final Result: Success

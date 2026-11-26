@@ -1,0 +1,14 @@
+Implemented and verified `p131_digits`.
+
+Changed:
+- Added loop and branch annotations in `verify_20260621_13522122982_p131_digits.c`.
+- Proved all 7 manual witnesses in `p131_digits_proof_manual.v`.
+- Wrote `logs/issues.md` and `logs/metrics.md`.
+
+Final checks passed:
+- Official symexec succeeded.
+- `coqc` passed in dependency order for `deps/p131_digits.v`, `p131_digits_goal.v`, `p131_digits_proof_auto.v`, `p131_digits_proof_manual.v`, and `p131_digits_goal_check.v`.
+- Manual proof scan found no `Admitted.` and no extra `Axiom`.
+- Active Coq scratch `.tmp` and `.aux` files were cleaned. Only sandbox runtime mount entries under `logs/.tmp` remained busy/recreated by the tool environment.
+
+Final Result: Success

@@ -1,0 +1,31 @@
+staged strategy dep: /home/yangfp/CAV/C/CAV/output/verify_20260607_110321_p082_prime_length/coq/deps/char_array_strategy_goal.v
+
+staged strategy dep: /home/yangfp/CAV/C/CAV/output/verify_20260607_110321_p082_prime_length/coq/deps/char_array_strategy_proof.v
+
+$ coqc /home/yangfp/CAV/C/CAV/output/verify_20260607_110321_p082_prime_length/coq/deps/char_array_strategy_goal.v
+rc=0
+
+
+$ coqc /home/yangfp/CAV/C/CAV/output/verify_20260607_110321_p082_prime_length/coq/deps/char_array_strategy_proof.v
+rc=0
+
+
+$ coqc /home/yangfp/CAV/C/CAV/output/verify_20260607_110321_p082_prime_length/original/p082_prime_length.v
+rc=0
+
+
+$ coqc /home/yangfp/CAV/C/CAV/output/verify_20260607_110321_p082_prime_length/coq/generated/p082_prime_length_goal.v
+rc=0
+
+
+$ coqc /home/yangfp/CAV/C/CAV/output/verify_20260607_110321_p082_prime_length/coq/generated/p082_prime_length_proof_auto.v
+rc=0
+
+
+$ coqc /home/yangfp/CAV/C/CAV/output/verify_20260607_110321_p082_prime_length/coq/generated/p082_prime_length_proof_manual.v
+rc=0
+
+
+$ coqc /home/yangfp/CAV/C/CAV/output/verify_20260607_110321_p082_prime_length/coq/generated/p082_prime_length_goal_check.v
+rc=0
+

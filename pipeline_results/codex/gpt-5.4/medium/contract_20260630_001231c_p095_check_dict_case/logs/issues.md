@@ -1,0 +1,4 @@
+- RTE/UB audit: the contract requires `0 <= dict_size && dict_size < INT_MAX` and `rows_well_formed_95(rows, dict_size)`. Together these guarantee that the pointer array length matches `dict_size`, every key is a valid NUL-terminated C string, every interior character is nonzero, and every per-key scan index stays below `INT_MAX`.
+- Arithmetic audit: `islower` and `isupper` are only assigned `0` or `1`, so `isupper + islower` stays in `[0, 2]` and cannot overflow.
+- Gate note: `coqc` passed for `../mid/humaneval/p095_check_dict_case.v` when run with the repository `_CoqProject` loadpath flags.
+- Gate note: `check_spec_wellformed` could not be executed in this environment. Direct invocation reported `command not found`, and `command -v check_spec_wellformed` returned no path.

@@ -1,0 +1,10 @@
+2026-07-12T22:11:50.678693Z ERROR codex_core::tools::router: error=Exit code: 1
+Wall time: 0.6 seconds
+Output:
+Failed to write file /home/yangfp/CAV/2.0.4/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260713_06003325306_p060_sum_to_n/run_audit.sh
+
+2026-07-12T22:12:09.831423Z ERROR codex_core::tools::router: error=Exit code: 1
+Wall time: 0.6 seconds
+Output:
+Failed to write file /home/yangfp/CAV/2.0.4/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260713_06003325306_p060_sum_to_n/run_audit.sh
+

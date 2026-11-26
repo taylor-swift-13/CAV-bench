@@ -1,0 +1,15 @@
+Not ready yet.
+
+I got the float case much farther, but `linux-binary/symexec` still stops on the first read from `numbers[0]` at `/home/yangfp/CAV/2.0.4/CAV-bench/QualifiedCProgramming/QCP_examples/CAV/verify_20260713_0635074445_p020_find_closest_elements/verify_20260713_0635074445_p020_find_closest_elements.c:42`, with:
+
+- `Cannot derive the precondition of Memory Read.`
+
+What I changed:
+- Updated the case C annotation in [`verify_20260713_0635074445_p020_find_closest_elements.c`]( /home/yangfp/CAV/2.0.4/CAV-bench/QualifiedCProgramming/QCP_examples/CAV/verify_20260713_0635074445_p020_find_closest_elements/verify_20260713_0635074445_p020_find_closest_elements.c )
+- Added a float wrapper in [`p020_find_closest_elements_lib.v`]( /home/yangfp/CAV/2.0.4/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260713_0635074445_p020_find_closest_elements/p020_find_closest_elements_lib.v )
+- Iterated on [`float_array_def.h`]( /home/yangfp/CAV/2.0.4/CAV-bench/QualifiedCProgramming/QCP_examples/CAV/verify_20260713_0635074445_p020_find_closest_elements/float_array_def.h ) and [`float_array.strategies`]( /home/yangfp/CAV/2.0.4/CAV-bench/QualifiedCProgramming/QCP_examples/CAV/verify_20260713_0635074445_p020_find_closest_elements/float_array.strategies )
+
+Current blocker:
+- The float array strategy still does not open the input read cleanly, even after adding `full_shape` and `undef_full` rules and switching the contract to shape-only input.
+
+If you want me to continue, the next step is to finish resolving the float strategy encoding for the memory read path, then rerun the Coq compile chain.

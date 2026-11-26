@@ -1,0 +1,15 @@
+$ coqc /home/yangfp/CAV/C/CAV/output/verify_20260606_174757_p005_intersperse/coq/generated/p005_intersperse_goal.v
+rc=0
+
+
+$ coqc /home/yangfp/CAV/C/CAV/output/verify_20260606_174757_p005_intersperse/coq/generated/p005_intersperse_proof_auto.v
+rc=0
+
+
+$ coqc /home/yangfp/CAV/C/CAV/output/verify_20260606_174757_p005_intersperse/coq/generated/p005_intersperse_proof_manual.v
+rc=0
+
+
+$ coqc /home/yangfp/CAV/C/CAV/output/verify_20260606_174757_p005_intersperse/coq/generated/p005_intersperse_goal_check.v
+rc=0
+

@@ -1,0 +1,5 @@
+[codex-54-medium] removing stale lock at output/.proof_only_codex-54-medium.lock
+[codex-54-medium] START_PROOF_ONLY p117_select_words ts=20260713_01511019749 annotated=/home/yangfp/CAV/DLC/CAV-bench/annotated_input/humaneval/p117_select_words.c
+[codex-54-medium] RUN_DONE p117_select_words rc=1 workspace=output/proof_20260713_01511019749_p117_select_words
+[codex-54-medium] COPIED p117_select_words -> /home/yangfp/CAV/DLC/CAV-bench/proof_results/codex/gpt-5.4/medium/proof_20260713_01511019749_p117_select_words
+[codex-54-medium] DONE p117_select_words rc=1 workspace=output/proof_20260713_01511019749_p117_select_words

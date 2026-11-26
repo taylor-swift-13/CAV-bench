@@ -1,0 +1,5 @@
+1. `Precondition strength` fails at `../mid/humaneval/p143_words_in_sentence.c:55`.
+The contract requires `n <= 100`, but the visible safety obligations only need a valid null-terminated buffer and integer bounds large enough for `strlen`, allocation of `n + 2`, indexing, and `out_len` growth. From the provided artifacts, there is no stated semantic reason that sentences longer than 100 characters should be excluded, so this shrinks the legal input domain beyond what the task behavior itself appears to require.
+
+2. Minor spec-quality note on `../mid/humaneval/p143_words_in_sentence.v:12-27`.
+`PrimeLenResult` is defined through the executable boolean `primeb` / `no_divisor_from` decision procedure rather than a direct mathematical primality predicate. This does not by itself make the overall postcondition inadequate here, because the exported post-state for `p143_words_in_sentence` still fully determines the output string, but it is less abstract than the preferred predicate-first style.

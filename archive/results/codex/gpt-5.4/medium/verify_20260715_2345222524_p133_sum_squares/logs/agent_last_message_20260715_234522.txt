@@ -1,0 +1,5 @@
+The case is not complete yet.
+
+I added the loop invariant in [verify_20260715_2345222524_p133_sum_squares.c](/home/yangfp/CAV/2.0.4/CAV-bench/QualifiedCProgramming/QCP_examples/CAV/verify_20260715_2345222524_p133_sum_squares/verify_20260715_2345222524_p133_sum_squares.c:22), and `symexec` now succeeds. The generated Coq files are present, and `deps`, `goal`, and `proof_auto` compile.
+
+The remaining failure is in [p133_sum_squares_proof_manual.v](/home/yangfp/CAV/2.0.4/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260715_2345222524_p133_sum_squares/p133_sum_squares_proof_manual.v:173). I started replacing the generated `Abort`/`Admitted` skeleton with real proofs, but the manual file still does not compile because the safety/prefix proofs need a cleaner normalization of the `firstn`-based prefix facts into the arithmetic form expected by the generated obligations. `goal_check.v` therefore still fails, and I did not write `Final Result: Success` or `Final Result: Fail`.

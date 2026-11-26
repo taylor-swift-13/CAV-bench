@@ -1,0 +1,17 @@
+Final Result: Success
+
+Completed the QCP verification case for `p098_count_upper`.
+
+Changed:
+- Added the loop invariant to the active annotated C.
+- Added the missing `s == s@pre` bridge after VC checking found the return VC pointer mismatch.
+- Replaced all nine `Admitted` manual witness proofs with real proofs in `p098_count_upper_proof_manual.v`.
+- Wrote `logs/issues.md` and `logs/metrics.md`.
+
+Verified:
+- Official symexec completed successfully.
+- Dependency-ordered `coqc` passed for `string_bridge.v`, `p098_count_upper.v`, goal, proof_auto, proof_manual, and goal_check.
+- Manual proof scan has no `Admitted`, no `Axiom`, and no top-level helper definitions.
+- Active case build artifacts and scratch files were cleaned.
+
+One stale unrelated `string_bridge.vo` from another CAV workspace was quarantined to `/tmp` because it blocked the exact QCP load path for this case.

@@ -1,0 +1,10 @@
+Final Result: Success
+
+Completed the case in the active QCP mirror. Final symexec passed, then the ordered Coq sequence passed for:
+
+- `p011_string_xor_goal.v`
+- `p011_string_xor_proof_auto.v`
+- `p011_string_xor_proof_manual.v`
+- `p011_string_xor_goal_check.v`
+
+I also wrote `logs/issues.md` and `logs/metrics.md`, with `metrics.md` ending in `Final Result: Success`. Manual proof scan is clean: no `Admitted`, no extra `Axiom`, and no forbidden top-level definitions. Cleanup removed case `.tmp` scratch and `.aux` files.

@@ -1,0 +1,26 @@
+[ark-7-deepseek] START p156_int_to_mini_romank ts=20260804_11020122066
+[verify] workspace=/home/yangfp/CAV/main/CAV-bench/output/verify_20260804_11020122066_p156_int_to_mini_romank
+[verify] input_c=/home/yangfp/CAV/main/CAV-bench/input/humaneval/p156_int_to_mini_romank.c
+[verify] function_name=p156_int_to_mini_romank
+[verify] input_v=/home/yangfp/CAV/main/CAV-bench/input/humaneval/p156_int_to_mini_romank.v
+[verify] annotated_c=/home/yangfp/CAV/main/CAV-bench/annotated/verify_20260804_11020122066_p156_int_to_mini_romank.c
+[verify] qcp_agent_c=/home/yangfp/CAV/main/CAV-bench/QualifiedCProgramming/QCP_examples/CAV/verify_20260804_11020122066_p156_int_to_mini_romank/verify_20260804_11020122066_p156_int_to_mini_romank.c
+[verify] agent=claude
+[verify] model=deepseek-v4-pro
+[verify] reasoning_effort=api
+[verify] reasoning_effort_supported=False
+[verify] claude_effort_supported=True
+[verify] agent_exec_start attempt=1 round_timeout_seconds=5399 total_budget_seconds=5400
+[verify] deps_spec_integrity=passed
+[verify] agent_exec_completed attempt=1 exit_code=0
+[verify] annotated_collection=collected QCP annotated C: /home/yangfp/CAV/main/CAV-bench/annotated/verify_20260804_11020122066_p156_int_to_mini_romank.c <- /home/yangfp/CAV/main/CAV-bench/QualifiedCProgramming/QCP_examples/CAV/verify_20260804_11020122066_p156_int_to_mini_romank/verify_20260804_11020122066_p156_int_to_mini_romank.c
+[verify] log_collection count=2
+[verify] artifact_collection count=4
+[verify] verify_agent_declared_fail detail=leakage_audit_failed:/home/yangfp/CAV/main/CAV-bench/output/verify_20260804_11020122066_p156_int_to_mini_romank/logs/leakage_audit.json:categories=cav_parent_scan,other_cav_workspace_access
+[verify] cleaned_compile_artifacts count=0
+[verify] stdout_jsonl=/home/yangfp/CAV/main/CAV-bench/output/verify_20260804_11020122066_p156_int_to_mini_romank/logs/agent_stdout_20260804_110201.jsonl
+[verify] stdout_timeline=/home/yangfp/CAV/main/CAV-bench/output/verify_20260804_11020122066_p156_int_to_mini_romank/logs/agent_stdout_20260804_110201.jsonl.timeline.tsv
+[verify] stderr_log=/home/yangfp/CAV/main/CAV-bench/output/verify_20260804_11020122066_p156_int_to_mini_romank/logs/agent_stderr_20260804_110201.log
+[verify] last_message=/home/yangfp/CAV/main/CAV-bench/output/verify_20260804_11020122066_p156_int_to_mini_romank/logs/agent_last_message_20260804_110201.txt
+/home/yangfp/CAV/main/CAV-bench/output/verify_20260804_11020122066_p156_int_to_mini_romank
+[ark-7-deepseek] RUN_DONE p156_int_to_mini_romank rc=1 workspace=output/verify_20260804_11020122066_p156_int_to_mini_romank

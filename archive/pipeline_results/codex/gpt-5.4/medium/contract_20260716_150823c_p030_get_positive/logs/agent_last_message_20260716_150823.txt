@@ -1,0 +1,5 @@
+已生成 contract 文件 [p030_get_positive.c](/home/yangfp/CAV/2.0.4/CAV-bench/mid/humaneval/p030_get_positive.c) 和 companion 定义文件 [p030_get_positive.v](/home/yangfp/CAV/2.0.4/CAV-bench/mid/humaneval/p030_get_positive.v)。C 侧给了完整函数级 `Require`/`Ensure`，把结果语义写成 `.v` 里的 `keep_positive` / `get_positive_result`，并覆盖了分配失败分支。
+
+日志已写到 [issues.md](/home/yangfp/CAV/2.0.4/CAV-bench/pipeline_results/codex/gpt-5.4/medium/contract_20260716_150823c_p030_get_positive/logs/issues.md) 和 [metrics.md](/home/yangfp/CAV/2.0.4/CAV-bench/pipeline_results/codex/gpt-5.4/medium/contract_20260716_150823c_p030_get_positive/logs/metrics.md)。其中明确记录了一个实质限制：题面原始实现是 `float*`，但当前允许读取的 QCP 头文件和示例里没有可用的 float-array 语义，因此 contract 采用了 `int` 数组模型来表达同样的“保留正数”行为。
+
+验证方面，`coqc ../mid/humaneval/p030_get_positive.v` 已通过。`check_spec_wellformed` 在这台环境里不在 PATH，无法执行；普通 `gcc` 语法检查也因为验证头文件不在默认 include path 上而不能作为有效 gate。

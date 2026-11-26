@@ -1,0 +1,12 @@
+I’m not able to honestly mark this case as `Final Result: Success`.
+
+Current state:
+- Added loop annotations to the active C file.
+- `symexec` now reaches the end successfully.
+- Generated Coq files exist.
+- Dependency, goal, proof_auto, and empty proof_manual compile initially.
+- `goal_check.v` exposed manual obligations.
+- I started filling `p116_sort_array_proof_manual.v`; several early witnesses now compile, but proof is not complete.
+- The current blocker is `proof_of_p116_sort_array_entail_wit_5`, proving preservation of the bit-count invariant through the `while (n > 0)` body. I interrupted a long-running `coqc` proof attempt rather than leave a process running.
+
+I did not write `Final Result: Success` or `Final Result: Fail`, because this is not a confirmed contract/program mismatch; it is an unfinished proof.

@@ -31,6 +31,9 @@ Local Open Scope list_scope.
 
 (* Proof helpers moved from p131_digits.v so public contract files expose definitions only. *)
 
+Require Import gt_qcp210_compat.
+Ltac pre_process ::= gt_pre_process.
+
 Lemma Z_to_nat_nz_pos (n : Z) :
   0 <= n -> Z.to_nat n <> 0%nat -> n > 0.
 Proof.
@@ -348,7 +351,7 @@ Ltac solve_p131_pure :=
 Lemma proof_of_p131_digits_entail_wit_1 : p131_digits_entail_wit_1.
 Proof.
   pre_process.
-  Right.
+  try Right.
   Exists n_pre.
   split_pure_spatial.
   - cancel emp.
@@ -358,7 +361,7 @@ Qed.
 Lemma proof_of_p131_digits_entail_wit_2_1 : p131_digits_entail_wit_2_1.
 Proof.
   pre_process.
-  Left.
+  try Left.
   Exists n_pre.
   split_pure_spatial.
   - cancel emp.
@@ -380,7 +383,7 @@ Qed.
 Lemma proof_of_p131_digits_entail_wit_2_2 : p131_digits_entail_wit_2_2.
 Proof.
   pre_process.
-  Left.
+  try Left.
   Exists n_pre.
   split_pure_spatial.
   - cancel emp.
@@ -402,7 +405,7 @@ Qed.
 Lemma proof_of_p131_digits_entail_wit_2_3 : p131_digits_entail_wit_2_3.
 Proof.
   pre_process.
-  Left.
+  try Left.
   Exists n_pre.
   split_pure_spatial.
   - cancel emp.
@@ -412,7 +415,7 @@ Qed.
 Lemma proof_of_p131_digits_entail_wit_2_4 : p131_digits_entail_wit_2_4.
 Proof.
   pre_process.
-  Right.
+  try Right.
   Exists n_pre.
   split_pure_spatial.
   - cancel emp.

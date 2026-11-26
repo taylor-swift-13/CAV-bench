@@ -1,0 +1,29 @@
+#include "verification_stdlib.h"
+
+/*@ Import Coq Require Import SimpleC.EE.humaneval.p075_is_multiply_prime */
+
+/*@ Extern Coq (multiply_prime3 : Z -> Prop)
+ */
+
+int p075_is_multiply_prime(int a)
+/*@ Require
+      a < 100 && emp
+    Ensure
+      ((__return == 1 && multiply_prime3(a)) ||
+       (__return == 0 && ! multiply_prime3(a))) && emp
+ */
+{
+    int num = 0;
+
+    for (int i = 2; i * i <= a; i++)
+        while (a % i == 0 && a > i) {
+            a = a / i;
+            num += 1;
+        }
+
+    if (num == 2) {
+        return 1;
+    }
+
+    return 0;
+}

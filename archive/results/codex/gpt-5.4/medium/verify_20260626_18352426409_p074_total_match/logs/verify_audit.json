@@ -1,0 +1,56 @@
+{
+  "ok": false,
+  "workspace": "/home/yangfp/CAV/DLC/CAV/output/verify_20260626_18352426409_p074_total_match",
+  "case": "p074_total_match",
+  "inputs": {
+    "input_c": "/home/yangfp/CAV/DLC/CAV/input/humaneval/p074_total_match.c",
+    "input_v": "/home/yangfp/CAV/DLC/CAV/input/humaneval/p074_total_match.v",
+    "annotated_c": "/home/yangfp/CAV/DLC/CAV/annotated/verify_20260626_18352426409_p074_total_match.c"
+  },
+  "summary": {
+    "findings": 3,
+    "errors": 1,
+    "warnings": 2,
+    "groups": {
+      "import_review": 2,
+      "source_integrity": 1
+    },
+    "categories": {
+      "executable_c_changed": 1,
+      "forbidden_import": 2
+    },
+    "ok": false
+  },
+  "findings": [
+    {
+      "case": "p074_total_match",
+      "group": "source_integrity",
+      "category": "executable_c_changed",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/DLC/CAV/annotated/verify_20260626_18352426409_p074_total_match.c",
+      "line": 0,
+      "snippet": "",
+      "message": "Verified C changes executable code after removing comments/QCP annotations."
+    },
+    {
+      "case": "p074_total_match",
+      "group": "import_review",
+      "category": "forbidden_import",
+      "severity": "warning",
+      "file": "/home/yangfp/CAV/DLC/CAV/output/verify_20260626_18352426409_p074_total_match/coq/generated/p074_total_match_proof_manual.v",
+      "line": 9,
+      "snippet": "Require Import Lia.",
+      "message": "Import `Lia` is outside the known QCP/Coq library set; confirm it is not used to smuggle in an assumption."
+    },
+    {
+      "case": "p074_total_match",
+      "group": "import_review",
+      "category": "forbidden_import",
+      "severity": "warning",
+      "file": "/home/yangfp/CAV/DLC/CAV/output/verify_20260626_18352426409_p074_total_match/coq/generated/p074_total_match_proof_manual.v",
+      "line": 21,
+      "snippet": "Require Import string_lib.",
+      "message": "Import `string_lib` is outside the known QCP/Coq library set; confirm it is not used to smuggle in an assumption."
+    }
+  ]
+}

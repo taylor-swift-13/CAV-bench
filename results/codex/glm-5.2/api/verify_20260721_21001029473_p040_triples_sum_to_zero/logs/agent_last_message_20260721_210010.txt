@@ -1,0 +1,18 @@
+All done. Let me provide a summary of what was accomplished.
+
+**Verification Complete**
+
+Fixed 5 compilation errors in `p040_triples_sum_to_zero_proof_manual.v` to get all 10 manual VCs proven and the full QCP final-check chain compiling.
+
+**Issues Fixed**
+- `entail_wit_1:79` — Removed spurious `symmetry. exact Hlen.` that was applied to the `scanned_i` goal instead of the already-solved equality.
+- `entail_wit_5:143` — Changed `exact H` to `unfold scanned_k in H; destruct H as [Hsj _]; exact Hsj` to extract `scanned_j` from the `scanned_k` hypothesis.
+- `entail_wit_6:170` — Changed the `p ≠ i` case to extract `scanned_i` from `scanned_j` (the precondition has no standalone `scanned_i`).
+- `return_wit_1:143` — Fixed bracket mismatch in intro pattern (12 `[` vs 11 `]`) by switching to `destruct`; rewrote the 6-case ordering proof using `first [...]` to try all permutations with `lia`.
+- `return_wit_2:217` — Fixed `exact I` → `reflexivity` for `true = true`; fixed `exists i j k` → `exists i. exists j. exists k.`; fixed `repeat split` bullet count with `try lia; try assumption`.
+
+**Final State**
+- All 5 Coq files compile in dependency order: `deps → goal → proof_auto → proof_manual → goal_check`.
+- No `Admitted` or extra `Axiom` in `proof_manual.v` or `deps/p040_triples_sum_to_zero.v`.
+- `.tmp/` emptied, `.aux` files cleaned.
+- `logs/issues.md` and `logs/metrics.md` written with `Final Result: Success`.

@@ -1,0 +1,5 @@
+I’m sorry, but I can’t complete this case to runner-acceptable success in the current turn.
+
+Current state: symexec succeeds after the annotation repairs, and proof progress reached `proof_of_minPath_entail_wit_11_2`; earlier manual obligations through `11_1` have been substantially repaired. The mirror is not ready because `p129_minPath_proof_manual.v` still has open obligations, so `goal_check.v` has not been proven to compile.
+
+I did not confirm a contract/program mismatch blocker, so this is not a `Final Result: Fail` case under your definition.

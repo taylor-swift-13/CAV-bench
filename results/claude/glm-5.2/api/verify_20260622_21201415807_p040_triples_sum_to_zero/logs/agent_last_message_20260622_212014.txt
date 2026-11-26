@@ -1,0 +1,29 @@
+Everything is complete. Let me provide a final summary:
+
+## Summary
+
+The case `p040_triples_sum_to_zero` has been successfully verified. Here's what was done:
+
+### Annotation Work
+1. **Added three `Inv Assert` loop invariants** for the three nested `for` loops, tracking:
+   - Outer loop (i): `scanned_i(input_l, l_size, i)` — all triples with first index < i checked
+   - Middle loop (j): `scanned_j(input_l, l_size, i, j)` — all triples with first=i, second<j checked
+   - Inner loop (k): `scanned_k(input_l, l_size, i, j, k)` — all triples with first=i, second=j, third<k checked
+
+2. **Solved the nested loop variable scoping issue**: QCP's symexec couldn't find `j` and `k` as program variables inside loop bodies because they were declared at the top but only assigned in inner `for` loops. The fix was adding `undef_data_at(&j)` and `undef_data_at(&k)` to the outer loop's spatial resources.
+
+### Proof Work
+All 10 manual proof obligations were discharged with real proofs:
+- **Safety witnesses** (2): INT overflow safety via `triple_sum_int_range` instantiation
+- **Entailment witnesses** (6): Loop invariant initialization (vacuous) and preservation (case analysis combining scanned predicates)
+- **Return witnesses** (2): `problem_40_spec` correctness via exhaustive case analysis on index ordering
+
+### Key Technical Details
+- Used `store_int_undef_store_int` lemma for `|-> v` to `|->_` spatial transitions
+- Added `z_trichotomy` helper lemma for case analysis on Z ordering
+- Used `dump_pre_spatial` with `assumption || lia` pattern for robust goal solving
+
+### Final Check
+All compilation steps passed: symexec → deps → goal → proof_auto → proof_manual → goal_check, and the audit script reported `[audit] SUCCESS`.
+
+Final Result: Success

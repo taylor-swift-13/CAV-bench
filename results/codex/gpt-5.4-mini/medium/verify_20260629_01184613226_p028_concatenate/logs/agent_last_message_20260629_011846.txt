@@ -1,0 +1,9 @@
+Status: blocked.
+
+- `symexec` still fails at `memcpy(out + k, cur, len)` in [verify_20260629_01184613226_p028_concatenate.c](/home/yangfp/CAV/DLC/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260629_01184613226_p028_concatenate/verify_20260629_01184613226_p028_concatenate.c#L172), with QCP unable to derive the `memcpy` precondition.
+- I recorded the case notes in [issues.md](/home/yangfp/CAV/DLC/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260629_01184613226_p028_concatenate/logs/issues.md) and [metrics.md](/home/yangfp/CAV/DLC/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260629_01184613226_p028_concatenate/logs/metrics.md).
+- The generated Coq files exist but are zero-byte placeholders, so they are not ready for compile or final-check.
+
+Next steps:
+1. Strengthen the second-loop annotation around the `memcpy` call, likely with a more precise prefix-shape predicate for the destination/source buffers.
+2. If you want, I can continue iterating on the annotation until `symexec` produces non-empty `goal/proof` files.

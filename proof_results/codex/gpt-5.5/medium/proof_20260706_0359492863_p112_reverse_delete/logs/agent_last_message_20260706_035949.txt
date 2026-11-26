@@ -1,0 +1,10 @@
+Blocked before proof work.
+
+Symexec was run exactly once and succeeded. The required Coq compile then failed at `p112_reverse_delete_goal.v` because the generated files import `coins_112`, but no `coins_112.v` exists in the active `deps/` directory or approved shared paths.
+
+I did not edit the C file, generated files, deps, or contracts. I only wrote:
+
+- [issues.md](/home/yangfp/CAV/DLC/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/proof_20260706_0359492863_p112_reverse_delete/logs/issues.md)
+- [metrics.md](/home/yangfp/CAV/DLC/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/proof_20260706_0359492863_p112_reverse_delete/logs/metrics.md)
+
+I also removed ordinary Coq build byproducts from the failed compile attempt. Final-check was not reached, so I am not reporting `Final Result: Success`.

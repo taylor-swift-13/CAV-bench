@@ -1,0 +1,44 @@
+{
+  "ok": true,
+  "workspace": "/home/yangfp/CAV/C/CAV/output/verify_20260624_13411019242_p093_encode",
+  "case": "p093_encode",
+  "inputs": {
+    "input_c": "/home/yangfp/CAV/C/CAV/input/humaneval/p093_encode.c",
+    "input_v": "/home/yangfp/CAV/C/CAV/input/humaneval/p093_encode.v",
+    "annotated_c": "/home/yangfp/CAV/C/CAV/annotated/verify_20260624_13411019242_p093_encode.c"
+  },
+  "summary": {
+    "findings": 2,
+    "errors": 0,
+    "warnings": 2,
+    "groups": {
+      "import_review": 2
+    },
+    "categories": {
+      "forbidden_import": 2
+    },
+    "ok": true
+  },
+  "findings": [
+    {
+      "case": "p093_encode",
+      "group": "import_review",
+      "category": "forbidden_import",
+      "severity": "warning",
+      "file": "/home/yangfp/CAV/C/CAV/output/verify_20260624_13411019242_p093_encode/coq/generated/p093_encode_proof_manual.v",
+      "line": 20,
+      "snippet": "Require Import p093_encode.",
+      "message": "Import `p093_encode` is outside the known QCP/Coq library set; confirm it is not used to smuggle in an assumption."
+    },
+    {
+      "case": "p093_encode",
+      "group": "import_review",
+      "category": "forbidden_import",
+      "severity": "warning",
+      "file": "/home/yangfp/CAV/C/CAV/output/verify_20260624_13411019242_p093_encode/coq/generated/p093_encode_proof_manual.v",
+      "line": 21,
+      "snippet": "Require Import string_bridge.",
+      "message": "Import `string_bridge` is outside the known QCP/Coq library set; confirm it is not used to smuggle in an assumption."
+    }
+  ]
+}

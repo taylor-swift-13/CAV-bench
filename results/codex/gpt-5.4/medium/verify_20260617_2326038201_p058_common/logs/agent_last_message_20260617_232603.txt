@@ -1,0 +1,16 @@
+当前没有完成到 `audit=0`。
+
+我已经把 annotation 修到能跑通 symexec：
+- `contains` 补了前缀不命中 invariant。
+- `p058_common` 主循环补了资源形状和调用前 `Assert`，`linux-binary/symexec ...` 现在成功到文件尾。
+
+目前卡在手工 VC：
+- `goal_check` 原先缺 `proof_of_contains_entail_wit_1` 等 manual proofs。
+- 我已开始填写 [p058_common_proof_manual.v](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260617_2326038201_p058_common/p058_common_proof_manual.v:1)，`contains` 的 4 个 witness 和部分 `p058_common` entail/pure witness 已在推进。
+- 当前最新失败点是 `proof_of_p058_common_partial_solve_wit_5_pure` 仍有未关目标，所以 `coqc ... p058_common_proof_manual.v` 还没过，`run_audit.sh` 也还没过。
+
+已修改文件：
+- [verify_20260617_2326038201_p058_common.c](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260617_2326038201_p058_common/verify_20260617_2326038201_p058_common.c:39)
+- [p058_common_proof_manual.v](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260617_2326038201_p058_common/p058_common_proof_manual.v:1)
+
+没有写 `Final Result: Success`，因为审计尚未通过。

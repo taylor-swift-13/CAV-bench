@@ -1,0 +1,19 @@
+The verification is complete and the QCP mirror is ready for runner acceptance.
+
+## Summary
+
+**Case:** `p029_filter_by_prefix` — filter an array of C strings, keeping only those matching a given prefix (returns a `StrArray` of the matched string pointers).
+
+**What I did (contract & program preserved — only verification annotations + manual proofs added):**
+
+1. **Annotations** (in the active QCP annotated C):
+   - One `Inv Assert` loop invariant carrying the hidden state `filter_prefix_state_29 rows prefix_l i output_rows` (the output equals `filter_prefix_prefix_29 rows prefix_l i`), the output-array layout `PtrArray::seg * PtrArray::undef_seg`, the unchanged `CharPtrArray2::full` rows and `store_string` prefix, plus `out != 0`, `@pre` equalities, and the `cur`/`cmp` local stores.
+   - Three `which implies` blocks: peel a row into `store_string` for `strncmp`, reglue it back into `CharPtrArray2::full`, and expose one uninitialized slot for the `data[output_size]=cur` write.
+
+2. **Manual proofs** (`proof_manual.v`, all `Qed`, no `Admitted`/`Axiom`, no forbidden lemmas): all 7 aggregate obligations discharged, backed by hand-proved helper lemmas — most notably the `strncmp_result ⇔ String.prefix` bridge (ascii-injectivity + `c_string`/`no_inner_nul` reasoning) and the declarative spec `problem_29_spec_z rows prefix (filter_prefix_rows_29 rows prefix)` (via `is_subsequence`/membership-iff over the filtered projection).
+
+3. **Final check** (exact runner sequence, clean dependency-ordered rebuild): symexec succeeds and preserves the hand-written manual; `deps → goal → proof_auto → proof_manual → goal_check` all compile; `goal_check.v`'s `VC_Correct` module ascription confirms every VC is genuinely proven.
+
+Logs (`issues.md`, `metrics.md`) written; scratch (`.tmp`) and build `.aux` cleaned.
+
+Final Result: Success

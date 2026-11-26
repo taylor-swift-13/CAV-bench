@@ -1,0 +1,4 @@
+2026-06-14T18:14:03.736195Z ERROR codex_core::tools::router: error=apply_patch verification failed: Failed to find expected lines in /home/yangfp/CAV/C/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260615_02112211024_p010_make_palindrome/verify_20260615_02112211024_p010_make_palindrome.c:
+            str == str@pre &&
+            n == n@pre &&
+            str == str@pre &&

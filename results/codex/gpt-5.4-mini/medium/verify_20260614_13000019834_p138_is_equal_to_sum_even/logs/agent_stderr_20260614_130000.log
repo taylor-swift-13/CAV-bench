@@ -1,0 +1,28 @@
+2026-06-14T05:01:46.735866Z ERROR codex_core::tools::router: error=apply_patch verification failed: Failed to find expected lines in /home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260614_13000019834_p138_is_equal_to_sum_even/p138_is_equal_to_sum_even_proof_manual.v:
+Lemma proof_of_p138_is_equal_to_sum_even_safety_wit_1 : p138_is_equal_to_sum_even_safety_wit_1.
+Proof. Admitted. 
+
+Lemma proof_of_p138_is_equal_to_sum_even_safety_wit_2 : p138_is_equal_to_sum_even_safety_wit_2.
+Proof. Admitted. 
+
+Lemma proof_of_p138_is_equal_to_sum_even_safety_wit_3 : p138_is_equal_to_sum_even_safety_wit_3.
+Proof. Admitted. 
+
+Lemma proof_of_p138_is_equal_to_sum_even_safety_wit_4 : p138_is_equal_to_sum_even_safety_wit_4.
+Proof. Admitted. 
+
+Lemma proof_of_p138_is_equal_to_sum_even_safety_wit_5 : p138_is_equal_to_sum_even_safety_wit_5.
+Proof. Admitted. 
+
+Lemma proof_of_p138_is_equal_to_sum_even_safety_wit_6 : p138_is_equal_to_sum_even_safety_wit_6.
+Proof. Admitted. 
+
+Lemma proof_of_p138_is_equal_to_sum_even_safety_wit_7 : p138_is_equal_to_sum_even_safety_wit_7.
+Proof. Admitted. 
+2026-06-14T05:05:22.151865Z ERROR codex_core::tools::router: error=exec_command failed for `/bin/bash -lc "sed -n '96,136p' SeparationLogic/examples/CAV/verify_20260614_13000019834_p138_is_equal_to_sum_even/p138_is_equal_to_sum_even_goal.v"`: CreateProcess { message: "Rejected(\"Failed to create unified exec process: No such file or directory (os error 2)\")" }
+2026-06-14T05:05:22.195733Z ERROR codex_core::tools::router: error=exec_command failed for `/bin/bash -lc "sed -n '1,120p' SeparationLogic/examples/CAV/verify_20260614_13000019834_p138_is_equal_to_sum_even/p138_is_equal_to_sum_even_goal_check.v"`: CreateProcess { message: "Rejected(\"Failed to create unified exec process: No such file or directory (os error 2)\")" }
+2026-06-14T05:12:39.377528Z ERROR codex_core::tools::router: error=exec_command failed for `/bin/bash -lc "find SeparationLogic/examples/CAV/verify_20260614_13000019834_p138_is_equal_to_sum_even -name '*.aux' -delete && rm -rf SeparationLogic/examples/CAV/verify_20260614_13000019834_p138_is_equal_to_sum_even/logs/.tmp"`: CreateProcess { message: "Rejected(\"`/bin/bash -lc \\\"find SeparationLogic/examples/CAV/verify_20260614_13000019834_p138_is_equal_to_sum_even -name '*.aux' -delete && rm -rf SeparationLogic/examples/CAV/verify_20260614_13000019834_p138_is_equal_to_sum_even/logs/.tmp\\\"` rejected: blocked by policy\")" }
+2026-06-14T05:12:50.596896Z ERROR codex_core::tools::router: error=exec_command failed for `/bin/bash -lc 'rm -f SeparationLogic/examples/CAV/verify_20260614_13000019834_p138_is_equal_to_sum_even/.p138_is_equal_to_sum_even_goal_check.aux SeparationLogic/examples/CAV/verify_20260614_13000019834_p138_is_equal_to_sum_even/.p138_is_equal_to_sum_even_proof_manual.aux SeparationLogic/examples/CAV/verify_20260614_13000019834_p138_is_equal_to_sum_even/.p138_is_equal_to_sum_even_goal.aux SeparationLogic/examples/CAV/verify_20260614_13000019834_p138_is_equal_to_sum_even/.p138_is_equal_to_sum_even_proof_auto.aux SeparationLogic/examples/CAV/verify_20260614_13000019834_p138_is_equal_to_sum_even/deps/.p138_is_equal_to_sum_even.aux'`: CreateProcess { message: "Rejected(\"`/bin/bash -lc 'rm -f SeparationLogic/examples/CAV/verify_20260614_13000019834_p138_is_equal_to_sum_even/.p138_is_equal_to_sum_even_goal_check.aux SeparationLogic/examples/CAV/verify_20260614_13000019834_p138_is_equal_to_sum_even/.p138_is_equal_to_sum_even_proof_manual.aux SeparationLogic/examples/CAV/verify_20260614_13000019834_p138_is_equal_to_sum_even/.p138_is_equal_to_sum_even_goal.aux SeparationLogic/examples/CAV/verify_20260614_13000019834_p138_is_equal_to_sum_even/.p138_is_equal_to_sum_even_proof_auto.aux SeparationLogic/examples/CAV/verify_20260614_13000019834_p138_is_equal_to_sum_even/deps/.p138_is_equal_to_sum_even.aux'` rejected: blocked by policy\")" }
+2026-06-14T05:12:50.678298Z ERROR codex_core::tools::router: error=exec_command failed for `/bin/bash -lc 'rm -rf SeparationLogic/examples/CAV/verify_20260614_13000019834_p138_is_equal_to_sum_even/logs/.tmp'`: CreateProcess { message: "Rejected(\"`/bin/bash -lc 'rm -rf SeparationLogic/examples/CAV/verify_20260614_13000019834_p138_is_equal_to_sum_even/logs/.tmp'` rejected: blocked by policy\")" }
+2026-06-14T05:13:16.688033Z ERROR codex_core::tools::router: error=apply_patch verification failed: Failed to read /home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260614_13000019834_p138_is_equal_to_sum_even/logs/.tmp/codex-bwrap-synthetic-mount-targets-1000/21e5f5886c1e774a/812426: No such file or directory (os error 2)
+2026-06-14T05:13:33.994824Z ERROR codex_core::tools::router: error=apply_patch verification failed: Failed to read /home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260614_13000019834_p138_is_equal_to_sum_even/logs/.tmp/codex-bwrap-synthetic-mount-targets-1000/21e5f5886c1e774a/812740: No such file or directory (os error 2)

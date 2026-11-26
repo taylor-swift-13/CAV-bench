@@ -1,0 +1,5 @@
+Proof stage is blocked before any valid manual-proof integration step.
+
+I ran the required single `symexec` from `QualifiedCProgramming/`; it succeeded and generated the case `.v` files. I then ran the case final-check audit sequence, and it failed at [p089_encrypt_goal.v](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/proof_20260625_00003414340_p089_encrypt/p089_encrypt_goal.v): the generated goal references `ascii_range` but does not import `string_bridge`, even though `ascii_range` is defined in `deps/string_bridge.v`. Because your constraints forbid editing `goal.v`, `proof_auto.v`, `goal_check.v`, `deps/`, or the annotated C, this cannot be repaired within the allowed write set.
+
+I did not modify the staged C, annotations, deps, or generated proof files. I only wrote [issues.md](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/proof_20260625_00003414340_p089_encrypt/logs/issues.md) and [metrics.md](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/proof_20260625_00003414340_p089_encrypt/logs/metrics.md) with the blocker details and audit evidence.

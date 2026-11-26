@@ -1,0 +1,14 @@
+Implemented and verified the case in the active QCP mirror.
+
+Changed:
+- Added the loop invariant to the annotated C file.
+- Added real manual proofs for the missing witnesses in `p109_move_one_ball_proof_manual.v`.
+- Wrote `logs/issues.md` and `logs/metrics.md`.
+
+Verified:
+- Final symexec passed.
+- Final coqc sequence passed: deps, goal, proof_auto, proof_manual, goal_check.
+- `proof_manual.v` and staged spec dep scan clean for `Admitted` / `Axiom`.
+- Removed ordinary `.aux`, `.vo`, `.vos`, `.vok`, `.glob`, and case `.tmp` artifacts. `logs/.tmp` has environment-managed busy mount scaffolding that could not be deleted.
+
+Final Result: Success

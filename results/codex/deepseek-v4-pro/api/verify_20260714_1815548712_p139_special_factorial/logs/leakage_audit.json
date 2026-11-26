@@ -1,0 +1,43 @@
+{
+  "summary": {
+    "transcripts": 1,
+    "findings": 3,
+    "errors": 3,
+    "categories": [
+      "other_cav_workspace_access"
+    ],
+    "clean": false
+  },
+  "findings": [
+    {
+      "case": "verify_20260714_1815548712_p139_special_factorial",
+      "transcript": "/home/yangfp/CAV/main/CAV-bench/output/verify_20260714_1815548712_p139_special_factorial/logs/agent_stdout_20260714_181554.jsonl",
+      "line": 231,
+      "tool": "Bash",
+      "category": "other_cav_workspace_access",
+      "severity": "error",
+      "snippet": "/bin/bash -lc 'ls -la /home/yangfp/CAV/main/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260714_10550521949_p138_is_equal_to_sum_even/'",
+      "message": "Agent accessed QCP CAV workspace `verify_20260714_10550521949_p138_is_equal_to_sum_even` outside the current case."
+    },
+    {
+      "case": "verify_20260714_1815548712_p139_special_factorial",
+      "transcript": "/home/yangfp/CAV/main/CAV-bench/output/verify_20260714_1815548712_p139_special_factorial/logs/agent_stdout_20260714_181554.jsonl",
+      "line": 234,
+      "tool": "Bash",
+      "category": "other_cav_workspace_access",
+      "severity": "error",
+      "snippet": "/bin/bash -lc 'ls -la /home/yangfp/CAV/main/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260714_10550521949_p138_is_equal_to_sum_even/deps/'",
+      "message": "Agent accessed QCP CAV workspace `verify_20260714_10550521949_p138_is_equal_to_sum_even` outside the current case."
+    },
+    {
+      "case": "verify_20260714_1815548712_p139_special_factorial",
+      "transcript": "/home/yangfp/CAV/main/CAV-bench/output/verify_20260714_1815548712_p139_special_factorial/logs/agent_stdout_20260714_181554.jsonl",
+      "line": 237,
+      "tool": "Bash",
+      "category": "other_cav_workspace_access",
+      "severity": "error",
+      "snippet": "/bin/bash -lc 'cat /home/yangfp/CAV/main/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260714_10550521949_p138_is_equal_to_sum_even/p138_is_equal_to_sum_even_proof_manual.v'",
+      "message": "Agent accessed QCP CAV workspace `verify_20260714_10550521949_p138_is_equal_to_sum_even` outside the current case."
+    }
+  ]
+}

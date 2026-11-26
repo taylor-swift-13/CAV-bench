@@ -1,0 +1,9 @@
+Not complete.
+
+I finished the required skill/doc review, fixed the active case so `symexec` succeeds again, and resolved the generated-file load-path issue enough for the exact compile sequence to reach `proof_manual.v`:
+- `deps/p001_separate_paren_groups.v` compiles
+- `p001_separate_paren_groups_goal.v` compiles
+- `p001_separate_paren_groups_proof_auto.v` compiles
+- `p001_separate_paren_groups_proof_manual.v` still has unfinished witness proofs
+
+I started discharging `proof_of_separate_paren_groups_entail_wit_1` in [p001_separate_paren_groups_proof_manual.v](/home/yangfp/CAV/DLC/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260705_1804547631_p001_separate_paren_groups/p001_separate_paren_groups_proof_manual.v:25), but it still leaves open goals, and the remaining 13 manual entailment witnesses are still `Admitted`. I did not write `logs/issues.md` or `logs/metrics.md`, and this is not in a runner-acceptable state yet.

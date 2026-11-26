@@ -1,0 +1,5 @@
+`p114_minSubArraySum` is back in a passing state. I kept the active annotated C and proof artifacts in the QCP mirror, recompiled the case-local strategy deps needed by the generated bare `Require Import`, reran the dependency-ordered `coqc` chain, and `bash SeparationLogic/examples/CAV/verify_20260616_1515572969_p114_minSubArraySum/run_audit.sh` returned `0`.
+
+I also wrote [issues.md](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260616_1515572969_p114_minSubArraySum/logs/issues.md) and [metrics.md](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260616_1515572969_p114_minSubArraySum/logs/metrics.md). `.aux` files were removed. The only residual cleanup gap is `logs/.tmp` mount/synthetic directories created by the Codex sandbox itself; they were busy and could not be deleted from inside the session.
+
+Final Result: Success

@@ -1,0 +1,16 @@
+Completed the case in the active QCP mirror.
+
+Updated:
+- Annotated C loop/return assertions
+- `p056_correct_bracketing_proof_manual.v`
+- `logs/issues.md`
+- `logs/metrics.md`
+
+Verified:
+- Symexec succeeded to end of `p056_correct_bracketing`
+- `string_bridge.v`, contract dep, goal, proof_auto, proof_manual, and goal_check all compiled in order
+- Manual proof has no `Admitted`, no `Axiom`, and only witness lemmas
+
+Note: ordinary `.tmp` and `.aux` cleanup was done; `logs/.tmp` remains because it contains active sandbox mount entries that cannot be removed from this process.
+
+Final Result: Success

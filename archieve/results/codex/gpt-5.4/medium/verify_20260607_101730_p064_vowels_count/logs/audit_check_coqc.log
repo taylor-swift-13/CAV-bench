@@ -1,0 +1,22 @@
+removed generated non-v entry: /home/yangfp/CAV/C/CAV/output/verify_20260607_101730_p064_vowels_count/coq/generated/p064_vowels_count_goal.glob -> /home/yangfp/CAV/C/CAV/output/verify_20260607_101730_p064_vowels_count/coq/generated/p064_vowels_count_goal.glob
+
+removed generated non-v entry: /home/yangfp/CAV/C/CAV/output/verify_20260607_101730_p064_vowels_count/coq/generated/.p064_vowels_count_goal.aux -> /home/yangfp/CAV/C/CAV/output/verify_20260607_101730_p064_vowels_count/coq/generated/.p064_vowels_count_goal.aux
+
+$ coqc /home/yangfp/CAV/C/CAV/output/verify_20260607_101730_p064_vowels_count/coq/deps/char_array_strategy_goal.v
+rc=0
+
+
+$ coqc /home/yangfp/CAV/C/CAV/output/verify_20260607_101730_p064_vowels_count/coq/deps/char_array_strategy_proof.v
+rc=0
+
+
+$ coqc /home/yangfp/CAV/C/CAV/output/verify_20260607_101730_p064_vowels_count/original/p064_vowels_count.v
+rc=0
+
+
+$ coqc /home/yangfp/CAV/C/CAV/output/verify_20260607_101730_p064_vowels_count/coq/generated/p064_vowels_count_goal.v
+rc=1
+File "/home/yangfp/CAV/C/CAV/output/verify_20260607_101730_p064_vowels_count/coq/generated/p064_vowels_count_goal.v", line 34, characters 11-22:
+Error: The reference ascii_range was not found in the current environment.
+
+

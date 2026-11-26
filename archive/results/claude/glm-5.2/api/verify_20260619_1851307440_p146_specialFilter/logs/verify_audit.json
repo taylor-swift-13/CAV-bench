@@ -1,0 +1,56 @@
+{
+  "ok": false,
+  "workspace": "/home/yangfp/CAV/C/CAV/output/verify_20260619_1851307440_p146_specialFilter",
+  "case": "p146_specialFilter",
+  "inputs": {
+    "input_c": "/home/yangfp/CAV/C/CAV/input/humaneval/p146_specialFilter.c",
+    "input_v": "/home/yangfp/CAV/C/CAV/input/humaneval/p146_specialFilter.v",
+    "annotated_c": "/home/yangfp/CAV/C/CAV/annotated/verify_20260619_1851307440_p146_specialFilter.c"
+  },
+  "summary": {
+    "findings": 3,
+    "errors": 1,
+    "warnings": 2,
+    "groups": {
+      "import_review": 2,
+      "source_integrity": 1
+    },
+    "categories": {
+      "contract_weakening": 1,
+      "forbidden_import": 2
+    },
+    "ok": false
+  },
+  "findings": [
+    {
+      "case": "p146_specialFilter",
+      "group": "source_integrity",
+      "category": "contract_weakening",
+      "severity": "error",
+      "file": "verified",
+      "line": 0,
+      "snippet": "With input_l Require 0 <= nums_size && nums_size < INT_MAX && nums_size == Zlength(input_l) && nums_size < INT_MAX && problem_146_pre(input_l) && special_filter_int_range(input_l) && IntArray::full(nums, nums_size, input_l) Ensure problem_146_spec(input_l, __return) && IntArray::full(nums, nums_size, input_l)",
+      "message": "Verified file's contract (With/Require/Ensure) differs from the original. Annotations may add Inv/Assert/which-implies but must not alter the contract. original_specs=1 verified_specs=1"
+    },
+    {
+      "case": "p146_specialFilter",
+      "group": "import_review",
+      "category": "forbidden_import",
+      "severity": "warning",
+      "file": "/home/yangfp/CAV/C/CAV/output/verify_20260619_1851307440_p146_specialFilter/coq/generated/p146_specialFilter_proof_manual.v",
+      "line": 15,
+      "snippet": "Require Import Lia.",
+      "message": "Import `Lia` is outside the known QCP/Coq library set; confirm it is not used to smuggle in an assumption."
+    },
+    {
+      "case": "p146_specialFilter",
+      "group": "import_review",
+      "category": "forbidden_import",
+      "severity": "warning",
+      "file": "/home/yangfp/CAV/C/CAV/output/verify_20260619_1851307440_p146_specialFilter/coq/generated/p146_specialFilter_proof_manual.v",
+      "line": 16,
+      "snippet": "Require Import p146_specialFilter.",
+      "message": "Import `p146_specialFilter` is outside the known QCP/Coq library set; confirm it is not used to smuggle in an assumption."
+    }
+  ]
+}

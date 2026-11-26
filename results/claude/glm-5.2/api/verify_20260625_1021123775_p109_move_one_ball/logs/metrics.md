@@ -1,0 +1,34 @@
+# Verify Metrics
+
+- Stage: `verify`
+- Status: `Success`
+- Attempts: `1`
+- Last agent exit code: `0`
+- Start time: `2026-06-25 10:21:13 +0800`
+- End time: `2026-06-25 10:51:47 +0800`
+- Wall-clock time (seconds): `1834.05`
+- Agent: `claude`
+- Model: `glm-5.2`
+- Reasoning effort: `api`
+- Input C: `/home/yangfp/CAV/C/CAV/input/humaneval/p109_move_one_ball.c`
+- Input V: `/home/yangfp/CAV/C/CAV/input/humaneval/p109_move_one_ball.v`
+- Annotated C snapshot: `/home/yangfp/CAV/C/CAV/output/verify_20260625_1021123775_p109_move_one_ball/annotated/verify_20260625_1021123775_p109_move_one_ball.c`
+- Annotated C global cleanup: `deleted /home/yangfp/CAV/C/CAV/annotated/verify_20260625_1021123775_p109_move_one_ball.c`
+- Prompt file: `/home/yangfp/CAV/C/CAV/output/verify_20260625_1021123775_p109_move_one_ball/logs/agent_prompt_20260625_102113.txt`
+- Agent stdout: `/home/yangfp/CAV/C/CAV/output/verify_20260625_1021123775_p109_move_one_ball/logs/agent_stdout_20260625_102113.jsonl`
+- Agent stdout timeline: `/home/yangfp/CAV/C/CAV/output/verify_20260625_1021123775_p109_move_one_ball/logs/agent_stdout_20260625_102113.jsonl.timeline.tsv`
+- Agent stderr: `/home/yangfp/CAV/C/CAV/output/verify_20260625_1021123775_p109_move_one_ball/logs/agent_stderr_20260625_102113.log`
+- Agent last message: `/home/yangfp/CAV/C/CAV/output/verify_20260625_1021123775_p109_move_one_ball/logs/agent_last_message_20260625_102113.txt`
+- Agent CLI input_tokens: `6825553`
+- Agent CLI output_tokens: `80582`
+- Agent CLI total_tokens: `6906135`
+- Agent CLI uncached_input_tokens: `167825`
+- Agent CLI cache_creation_input_tokens: `0`
+- Agent CLI cache_read_input_tokens: `6657728`
+- Agent CLI claude_stream_input_tokens: `0`
+- Agent CLI claude_stream_output_tokens: `0`
+- Agent CLI claude_stream_cache_creation_input_tokens: `0`
+- Agent CLI claude_stream_cache_read_input_tokens: `0`
+- Agent CLI claude_stream_assistant_events: `161`
+- Experience updates: none
+Final Result: Success

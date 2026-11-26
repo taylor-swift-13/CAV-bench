@@ -1,0 +1,16 @@
+Implemented the QCP verification case end to end in the active mirror.
+
+Changed:
+- Added/adjusted C annotations in `verify_20260626_02350718727_p056_correct_bracketing.c`
+- Filled `p056_correct_bracketing_proof_manual.v` with real manual witness proofs
+- Wrote `logs/issues.md` and `logs/metrics.md`
+
+Verified:
+- Formal symexec succeeds.
+- Active-case isolated dependency-ordered Coq check compiles through `p056_correct_bracketing_goal_check.v`.
+- Manual proof has no `Admitted`, no `Axiom`, and only witness lemmas.
+- Active case `.tmp` and Coq build artifacts were cleaned.
+
+Note: the prompt’s exact `coqc -R examples ...` sequence is locally blocked by an unrelated stale bare `string_bridge.vo` in another CAV workspace; I did not modify unrelated workspaces. The active case itself passes in an isolated active-case overlay.
+
+Final Result: Success

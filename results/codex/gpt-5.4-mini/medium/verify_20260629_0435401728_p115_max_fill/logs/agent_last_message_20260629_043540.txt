@@ -1,0 +1,1 @@
+Blocked on `p115_max_fill_proof_manual.v`: the proof of `proof_of_max_fill_safety_wit_6` is still not compiling, and the remaining issue is a term-normalization mismatch in the row-prefix `Forall` subproof. I have not reached a runner-ready state.

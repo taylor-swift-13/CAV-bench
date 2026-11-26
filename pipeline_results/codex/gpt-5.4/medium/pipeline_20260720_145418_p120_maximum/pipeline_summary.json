@@ -1,0 +1,11 @@
+{
+  "status": "eval_gate_failed",
+  "name": "p120_maximum",
+  "workspaces": [
+    "/home/yangfp/CAV/main/CAV-bench/pipeline_results/codex/gpt-5.4/medium/contract_20260720_145418c_p120_maximum",
+    "/home/yangfp/CAV/main/CAV-bench/pipeline_results/codex/gpt-5.4/medium/eval_20260720_145418e_p120_maximum"
+  ],
+  "generated_input": "/home/yangfp/CAV/main/CAV-bench/mid/humaneval/p120_maximum.c",
+  "generated_input_dir": "/home/yangfp/CAV/main/CAV-bench/mid/humaneval",
+  "generated_input_cleanup": "deleted /home/yangfp/CAV/main/CAV-bench/mid/humaneval/p120_maximum.c, /home/yangfp/CAV/main/CAV-bench/mid/humaneval/p120_maximum.v"
+}

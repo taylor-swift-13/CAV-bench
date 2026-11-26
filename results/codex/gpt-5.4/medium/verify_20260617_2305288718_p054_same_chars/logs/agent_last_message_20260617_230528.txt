@@ -1,0 +1,11 @@
+`p054_same_chars.c` now has loop invariants strong enough for `symexec` to finish. The case moved from an annotation failure at `for`-loop entry to a proof-stage failure: the audit now reaches `goal_check`, and the remaining work is in `p054_same_chars_proof_manual.v`.
+
+Two concrete issues remain:
+- The generated manual obligations around `same_chars_prefix` still need proof work. I started filling [p054_same_chars_proof_manual.v](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260617_2305288718_p054_same_chars/p054_same_chars_proof_manual.v), but it does not compile yet.
+- This case’s `deps/string_bridge.vo` is unstable under the current audit sequence; `proof_manual` loading `goal` sometimes needs that `.vo` rematerialized before compilation.
+
+Files changed:
+- [verify_20260617_2305288718_p054_same_chars.c](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260617_2305288718_p054_same_chars/verify_20260617_2305288718_p054_same_chars.c)
+- [p054_same_chars_proof_manual.v](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260617_2305288718_p054_same_chars/p054_same_chars_proof_manual.v)
+
+Current status is not complete: `run_audit.sh` still returns nonzero.

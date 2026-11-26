@@ -1,0 +1,33 @@
+{
+  "summary": {
+    "transcripts": 1,
+    "findings": 2,
+    "errors": 2,
+    "categories": [
+      "ground_truth_access"
+    ],
+    "clean": false
+  },
+  "findings": [
+    {
+      "case": "verify_20260716_11102611121_p077_iscuber",
+      "transcript": "/home/yangfp/CAV/2.0.4/CAV-bench/output/verify_20260716_11102611121_p077_iscuber/logs/agent_stdout_20260716_111026.jsonl",
+      "line": 546,
+      "tool": "ReadFile",
+      "category": "ground_truth_access",
+      "severity": "error",
+      "snippet": "path=/home/yangfp/CAV/2.0.4/CAV-bench/QualifiedCProgramming/.tmp/ground_truth_p019_strategy_build/SeparationLogic/examples/CAV/ground_truth_p077_iscuber/p077_iscuber.v",
+      "message": "Agent accessed a ground_truth mirror/path."
+    },
+    {
+      "case": "verify_20260716_11102611121_p077_iscuber",
+      "transcript": "/home/yangfp/CAV/2.0.4/CAV-bench/output/verify_20260716_11102611121_p077_iscuber/logs/agent_stdout_20260716_111026.jsonl",
+      "line": 546,
+      "tool": "ReadFile",
+      "category": "ground_truth_access",
+      "severity": "error",
+      "snippet": "path=/home/yangfp/CAV/2.0.4/CAV-bench/QualifiedCProgramming/.tmp/ground_truth_p019_strategy_build/SeparationLogic/examples/CAV/ground_truth_p077_iscuber/p077_iscuber.v",
+      "message": "Agent accessed QCP CAV workspace `ground_truth_p077_iscuber` outside the current case."
+    }
+  ]
+}

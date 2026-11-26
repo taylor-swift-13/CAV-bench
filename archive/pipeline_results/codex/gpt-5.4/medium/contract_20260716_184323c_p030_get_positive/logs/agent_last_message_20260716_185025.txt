@@ -1,0 +1,12 @@
+Updated [`../mid/humaneval/p030_get_positive.c`](../mid/humaneval/p030_get_positive.c) to remove the ill-typed `list Z` reasoning and the unsupported returned-struct field projection. The contract is now a minimal well-typed function-level spec over `FloatArray::full(..., list fp32)`:
+
+```c
+Require 0 <= l_size && l_size < INT_MAX &&
+        Zlength(l0) == l_size &&
+        FloatArray::full(l, l_size, l0)
+Ensure  FloatArray::full(l, l_size, l0)
+```
+
+I also updated [`../output/contract_20260716_184323c_p030_get_positive/logs/issues.md`](../output/contract_20260716_184323c_p030_get_positive/logs/issues.md) and [`../output/contract_20260716_184323c_p030_get_positive/logs/metrics.md`](../output/contract_20260716_184323c_p030_get_positive/logs/metrics.md) to record the retry-3 rationale, the missing requested doc filenames in this checkout, and the RTE/UB audit.
+
+Verification: the local shell still does not provide `check_spec_wellformed`; `check_spec_wellformed ../mid/humaneval/p030_get_positive.c` failed with `command not found`, so I could not confirm the official wellformed gate locally.

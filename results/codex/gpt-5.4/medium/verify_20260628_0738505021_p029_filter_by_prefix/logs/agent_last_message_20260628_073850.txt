@@ -1,0 +1,5 @@
+当前没有完成 runner 可接受状态。
+
+我已按要求读完 repo-level verify skill、QCP orchestration/annotation/vc/final-check skills 和相关 docs，并把工作集中在 active case 上。修改了 [verify_20260628_0738505021_p029_filter_by_prefix.c](/home/yangfp/CAV/DLC/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260628_0738505021_p029_filter_by_prefix/verify_20260628_0738505021_p029_filter_by_prefix.c) 的 loop invariant、`CharPtrArray2` 拆分断言、以及 `strncmp` 前的桥接 annotation。当前 symexec 仍未通过，阻塞点已经收敛到 `strncmp` 前 `which implies` 的 frame 传递：`PtrArray.seg` / `PtrArray.undef_seg` 在 bridge 中无法被 partial solve 保持。没有发现 `contract_program_mismatch_blocker`。
+
+我把失败证据和已尝试修正写入了 [issues.md](/home/yangfp/CAV/DLC/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260628_0738505021_p029_filter_by_prefix/logs/issues.md) 和 [metrics.md](/home/yangfp/CAV/DLC/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260628_0738505021_p029_filter_by_prefix/logs/metrics.md)。由于既未完成 symexec，也未进入 Coq 编译链，我没有写 `Final Result: Success`，也不能写 `Final Result: Fail`。

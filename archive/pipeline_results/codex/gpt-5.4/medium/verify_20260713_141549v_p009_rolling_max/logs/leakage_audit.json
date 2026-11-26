@@ -1,0 +1,43 @@
+{
+  "summary": {
+    "transcripts": 1,
+    "findings": 3,
+    "errors": 3,
+    "categories": [
+      "cav_workspace_glob"
+    ],
+    "clean": false
+  },
+  "findings": [
+    {
+      "case": "verify_20260713_141549v_p009_rolling_max",
+      "transcript": "/home/yangfp/CAV/2.0.4/CAV-bench/pipeline_results/codex/gpt-5.4/medium/verify_20260713_141549v_p009_rolling_max/logs/agent_stdout_20260713_142522.jsonl",
+      "line": 77,
+      "tool": "Bash",
+      "category": "cav_workspace_glob",
+      "severity": "error",
+      "snippet": "/bin/bash -lc \"rg -n \\\"rolling_max|max =|IntArray::full\\\\(|for \\\\(.*< .*\\\\).*out\\\\[i\\\\]\\\" QCP_examples tutorial SeparationLogic/examples SeparationLogic/stdlib --glob '\"'!SeparationLogic/examples/CAV/**'\"' | sed -n '1,200p'\"",
+      "message": "Agent used a glob under QCP CAV workspaces outside the current workspace, which can read other runs."
+    },
+    {
+      "case": "verify_20260713_141549v_p009_rolling_max",
+      "transcript": "/home/yangfp/CAV/2.0.4/CAV-bench/pipeline_results/codex/gpt-5.4/medium/verify_20260713_141549v_p009_rolling_max/logs/agent_stdout_20260713_142522.jsonl",
+      "line": 79,
+      "tool": "Bash",
+      "category": "cav_workspace_glob",
+      "severity": "error",
+      "snippet": "/bin/bash -lc \"rg -n \\\"Inv Assert|which implies|exists .*l_out|forall \\\\(i: Z\\\\).*forall \\\\(j: Z\\\\)\\\" QCP_examples tutorial SeparationLogic/examples SeparationLogic/stdlib --glob '\"'!SeparationLogic/examples/CAV/**'\"' | sed -n '1,220p'\"",
+      "message": "Agent used a glob under QCP CAV workspaces outside the current workspace, which can read other runs."
+    },
+    {
+      "case": "verify_20260713_141549v_p009_rolling_max",
+      "transcript": "/home/yangfp/CAV/2.0.4/CAV-bench/pipeline_results/codex/gpt-5.4/medium/verify_20260713_141549v_p009_rolling_max/logs/agent_stdout_20260713_142522.jsonl",
+      "line": 102,
+      "tool": "Bash",
+      "category": "cav_workspace_glob",
+      "severity": "error",
+      "snippet": "/bin/bash -lc \"rg -n \\\"Inv Assert|With .*Require|which implies|where\\\" QCP_examples SeparationLogic/examples -g '\"'!SeparationLogic/examples/CAV/verify_20260713_141549v_p009_rolling_max/*'\"' | sed -n '1,120p'\"",
+      "message": "Agent used a glob under QCP CAV workspaces outside the current workspace, which can read other runs."
+    }
+  ]
+}

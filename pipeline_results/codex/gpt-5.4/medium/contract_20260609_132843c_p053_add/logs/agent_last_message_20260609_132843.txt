@@ -1,0 +1,3 @@
+Created [p053_add.c](/home/yangfp/CAV/C/CAV/mid/humaneval/p053_add.c:1) with a direct function contract: the precondition excludes signed-overflow UB by requiring `INT_MIN <= x + y <= INT_MAX`, and the postcondition states the returned mathematical sum. No companion `.v` was needed.
+
+Updated [issues.md](/home/yangfp/CAV/C/CAV/output/contract_20260609_132843c_p053_add/logs/issues.md:1) with the RTE/UB audit and [metrics.md](/home/yangfp/CAV/C/CAV/output/contract_20260609_132843c_p053_add/logs/metrics.md:1) with the contract-stage result. Verified the generated C with `check_spec_wellformed`: `well_formed` (`symexec_exit=0`).

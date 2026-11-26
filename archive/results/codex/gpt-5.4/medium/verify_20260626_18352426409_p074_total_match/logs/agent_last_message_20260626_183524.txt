@@ -1,0 +1,28 @@
+未完成。
+
+当前进展：
+- `symexec` 已经能在弱化后的本地 `strlen` 规格下跑通，active C 的主要 annotation 已补上。
+- `deps/p074_total_match.v`、`goal.v`、`proof_auto.v` 经过若干 case-local/import 适配后可以分别编译。
+- `goal_check.v` 目前仍失败，首批缺失的是 manual witness；我已定位到 `proof_of_total_match_safety_wit_6` / `9` 以及一组 `entail_wit_*` / `return_wit_*`。
+
+当前阻塞点：
+- 为了让 `symexec` 通过，我把 active case 的 `strlen` helper 规格改成了较弱的 existential 版；这使生成的 manual VC 缺少 `retval = row_len` 这类强关系，后续手工证明复杂度明显上升。
+- 我尝试恢复更强的 `With l n` + `where` 版本，但在当前 QCP 组合下又会重新触发 `strlen` precondition derivation failure。
+- 因此目前还没有把 `proof_manual.v` 补到 `goal_check.v` 可编译的状态。
+
+已改动的关键文件：
+- [verify_20260626_18352426409_p074_total_match.c](/home/yangfp/CAV/DLC/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260626_18352426409_p074_total_match/verify_20260626_18352426409_p074_total_match.c)
+- [string.h](/home/yangfp/CAV/DLC/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260626_18352426409_p074_total_match/string.h)
+- [p074_total_match_goal.v](/home/yangfp/CAV/DLC/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260626_18352426409_p074_total_match/p074_total_match_goal.v)
+- [p074_total_match_proof_auto.v](/home/yangfp/CAV/DLC/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260626_18352426409_p074_total_match/p074_total_match_proof_auto.v)
+- [p074_total_match_proof_manual.v](/home/yangfp/CAV/DLC/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260626_18352426409_p074_total_match/p074_total_match_proof_manual.v)
+- [deps/p074_total_match.v](/home/yangfp/CAV/DLC/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260626_18352426409_p074_total_match/deps/p074_total_match.v)
+- [deps/string_lib.v](/home/yangfp/CAV/DLC/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260626_18352426409_p074_total_match/deps/string_lib.v)
+- [spec/74.v](/home/yangfp/CAV/DLC/CAV/QualifiedCProgramming/spec/74.v)
+- [spec/74.v](/home/yangfp/CAV/DLC/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260626_18352426409_p074_total_match/spec/74.v)
+
+关键失败现状：
+- `goal_check.v` 报错缺少 `proof_of_total_match_safety_wit_6`，后续预计还会继续缺 `safety_wit_9`、`entail_wit_*`、`return_wit_*`。
+- 我用 `coqtop` 确认了 `proof_of_total_match_safety_wit_6` 在 `pre_process.` 后会化成纯算术 entailment，但因为当前 `strlen` VC 不再把 `retval` 绑定到 `row_len`，直接 `entailer!; lia.` 不足以完成所有缺失 witness。
+
+我没有写 `Final Result: Success`，因为 runner 复检目前不会通过；这也不是 `contract_program_mismatch_blocker`。

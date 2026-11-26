@@ -1,0 +1,10 @@
+Completed the contract workflow for `p131_digits`.
+
+The generated contract files are [p131_digits.c](/home/yangfp/CAV/C/CAV/mid/humaneval/p131_digits.c:1) and [p131_digits.v](/home/yangfp/CAV/C/CAV/mid/humaneval/p131_digits.v:1). I also snapshot them into the requested workspace at [input/p131_digits.c](/home/yangfp/CAV/C/CAV/pipeline_results/codex/gpt-5.4/medium/contract_20260609_202844c_p131_digits/input/p131_digits.c:1) and [input/p131_digits.v](/home/yangfp/CAV/C/CAV/pipeline_results/codex/gpt-5.4/medium/contract_20260609_202844c_p131_digits/input/p131_digits.v:1).
+
+The required logs are in place: [issues.md](/home/yangfp/CAV/C/CAV/pipeline_results/codex/gpt-5.4/medium/contract_20260609_202844c_p131_digits/logs/issues.md:1) and [metrics.md](/home/yangfp/CAV/C/CAV/pipeline_results/codex/gpt-5.4/medium/contract_20260609_202844c_p131_digits/logs/metrics.md:1). Gate results:
+- `check_spec_wellformed`: `well_formed` with symexec exit `1`
+- `.v` definition-only gate: passed
+- `coqc` on `mid/humaneval/p131_digits.v`: passed with exit `0`
+
+Relevant gate logs are in the workspace under `logs/`, including [contract_annotation_gate.log](/home/yangfp/CAV/C/CAV/pipeline_results/codex/gpt-5.4/medium/contract_20260609_202844c_p131_digits/logs/contract_annotation_gate.log:1), [contract_include_gate.log](/home/yangfp/CAV/C/CAV/pipeline_results/codex/gpt-5.4/medium/contract_20260609_202844c_p131_digits/logs/contract_include_gate.log:1), and [input_v_coqc.log](/home/yangfp/CAV/C/CAV/pipeline_results/codex/gpt-5.4/medium/contract_20260609_202844c_p131_digits/logs/input_v_coqc.log:1).

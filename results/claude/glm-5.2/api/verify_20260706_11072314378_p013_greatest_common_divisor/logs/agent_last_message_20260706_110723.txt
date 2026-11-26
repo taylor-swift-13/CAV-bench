@@ -1,0 +1,25 @@
+The verification is complete. Here's a summary of the work done:
+
+## Summary
+
+**Case**: `p013_greatest_common_divisor` — Euclidean GCD (iterative loop-based)
+
+### Annotation Fix
+- Fixed a broken Coq import: `/*@ Import Coq Require Import coins_13 */` → `/*@ Import Coq Require Import p013_greatest_common_divisor */` to match the actual staged deps file name
+- Re-ran symexec to regenerate all target `.v` files with the corrected import
+- No changes to the function contract (Require/Ensure), loop invariant (Inv), or executable C code
+
+### Manual Proofs (4 obligations, all discharged)
+1. **`entail_wit_2_1`** — Loop step preservation when `a < b` (swap + remainder): proved using `aggressive_pre_process` + `entailer!` + `Z.gcd_rem` + `Z.rem_bound_pos_pos`
+2. **`entail_wit_2_2`** — Loop step preservation when `a >= b` (direct remainder): proved using `try entailer!` workaround (entailer! fails but partial results are usable) + `Z.gcd_rem` + `Z.gcd_comm`
+3. **`return_wit_1`** — Return correctness when `a < b`: proved using helper `gcd_rem_zero_eq` (via `Z.divide_antisym`) + `Z.mod_divide` + `Z.gcd_divide_l/r` + `Z.gcd_greatest`
+4. **`return_wit_2`** — Return correctness when `a >= b`: proved using helper `gcd_rem_zero_eq_r` + same GCD lemmas
+
+### Key Technical Challenges
+- `entailer!` tactic consistently fails for `entail_wit_2_2` despite identical VC structure to `entail_wit_2_1`; worked around with `try entailer!` + manual goal handling
+- `nia` (nonlinear arithmetic) couldn't directly solve `Zgcd = a` from divisibility equations; used `Z.divide_antisym` instead
+- `nia` couldn't directly prove `x ≤ a` from `a = k·x`; added `assert (k ≥ 1) by nia` as intermediate hint
+
+### Final Compilation: All 5 steps pass (deps → goal → proof_auto → proof_manual → goal_check), `run_audit.sh` SUCCESS
+
+Final Result: Success

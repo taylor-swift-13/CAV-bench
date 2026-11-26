@@ -1,0 +1,11 @@
+Final Result: Success
+
+The active QCP mirror is ready for runner acceptance. I updated the C annotations, regenerated symexec targets, completed all manual Rocq obligations, and passed the full final-check compile sequence:
+
+`deps -> goal -> proof_auto -> proof_manual -> goal_check`
+
+I also wrote:
+- `SeparationLogic/examples/CAV/verify_20260621_11454128622_p127_intersection/logs/issues.md`
+- `SeparationLogic/examples/CAV/verify_20260621_11454128622_p127_intersection/logs/metrics.md`
+
+Final audit found no `Admitted.` or extra `Axiom` in the hand-written proof/spec files, and active case scratch / `.aux` artifacts were cleaned.

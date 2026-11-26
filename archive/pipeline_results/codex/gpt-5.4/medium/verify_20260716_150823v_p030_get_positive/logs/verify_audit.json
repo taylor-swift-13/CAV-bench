@@ -1,0 +1,57 @@
+{
+  "ok": false,
+  "workspace": "/home/yangfp/CAV/2.0.4/CAV-bench/pipeline_results/codex/gpt-5.4/medium/verify_20260716_150823v_p030_get_positive",
+  "case": "verify_20260716_150823v_p030_get_positive",
+  "inputs": {
+    "input_c": "/home/yangfp/CAV/2.0.4/CAV-bench/mid/humaneval/p030_get_positive.c",
+    "input_v": "/home/yangfp/CAV/2.0.4/CAV-bench/mid/humaneval/p030_get_positive.v",
+    "annotated_c": "/home/yangfp/CAV/2.0.4/CAV-bench/annotated/verify_20260716_150823v_p030_get_positive.c"
+  },
+  "summary": {
+    "findings": 3,
+    "errors": 3,
+    "warnings": 0,
+    "groups": {
+      "import_review": 1,
+      "source_integrity": 2
+    },
+    "categories": {
+      "contract_weakening": 1,
+      "executable_c_changed": 1,
+      "forbidden_import": 1
+    },
+    "ok": false
+  },
+  "findings": [
+    {
+      "case": "verify_20260716_150823v_p030_get_positive",
+      "group": "source_integrity",
+      "category": "contract_weakening",
+      "severity": "error",
+      "file": "verified",
+      "line": 0,
+      "snippet": "With n Require size == n * sizeof(int) && 0 <= n && n <= INT_MAX / 4 && emp Ensure (__return == 0 && emp) || IntArray::undef_full(__return, n)",
+      "message": "Verified file's contract (With/Require/Ensure) differs from the original. Annotations may add Inv/Assert/which-implies but must not alter the contract. original_specs=1 verified_specs=2"
+    },
+    {
+      "case": "verify_20260716_150823v_p030_get_positive",
+      "group": "source_integrity",
+      "category": "executable_c_changed",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/2.0.4/CAV-bench/annotated/verify_20260716_150823v_p030_get_positive.c",
+      "line": 0,
+      "snippet": "",
+      "message": "Verified C changes executable code after removing comments/QCP annotations."
+    },
+    {
+      "case": "verify_20260716_150823v_p030_get_positive",
+      "group": "import_review",
+      "category": "forbidden_import",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/2.0.4/CAV-bench/pipeline_results/codex/gpt-5.4/medium/verify_20260716_150823v_p030_get_positive/coq/generated/p030_get_positive_proof_manual.v",
+      "line": 20,
+      "snippet": "Require Import malloc.",
+      "message": "Import `malloc` is outside the known QCP/Coq library set; confirm it is not used to smuggle in an assumption."
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+Implemented and verified `p051_remove_vowels`.
+
+Changed:
+- Added loop/final annotations in `verify_20260619_23153620146_p051_remove_vowels.c`
+- Replaced all manual `Admitted` proofs in `p051_remove_vowels_proof_manual.v`
+- Wrote `logs/issues.md` and `logs/metrics.md`
+
+Final checks passed:
+- symexec reached end of function
+- `coqc` passed in dependency order for both deps, goal, proof_auto, proof_manual, and goal_check
+- formal manual proof has no `Admitted`, no extra `Axiom`, and no helper top-level definitions
+
+Cleanup removed case `.tmp`/Coq compile artifacts where possible; two sandbox-held mount entries under `logs/.tmp` remained busy inside the running environment.
+
+Final Result: Success

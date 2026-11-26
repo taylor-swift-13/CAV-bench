@@ -1,0 +1,16 @@
+在 [verify_20260611_172915v_p040_triples_sum_to_zero.c](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260611_172915v_p040_triples_sum_to_zero/verify_20260611_172915v_p040_triples_sum_to_zero.c) 里补上了三层循环的 `Inv Assert`，并加了 return 前的 bridging `Assert`。这些改动能把 symexec 从“loop lacks assertions”推进到函数尾，且不改 executable C。
+
+当前仍未完成。`run_audit.sh` 要求 function contract 文本逐字保持原样；在这个前提下，`linux-binary/symexec` 每次都会在 symbolic execution 结束后以同一生成器错误退出：
+
+```text
+The array k_331 of Znth is not a list type.
+The type is Z
+```
+
+我验证过：如果只做语义等价的 contract 改写（比如把 contract 里的列表索引改成显式 `Znth`），symexec 能成功结束，但 audit 会立刻报 `contract changed`。所以当前卡点不是 proof，也不是 contract/program 语义冲突，而是“runner 冻结的 exact contract text”和当前 symexec 生成器之间的不兼容。
+
+状态已经写入：
+[issues.md](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260611_172915v_p040_triples_sum_to_zero/logs/issues.md)
+[metrics.md](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260611_172915v_p040_triples_sum_to_zero/logs/metrics.md)
+
+未能把 audit 跑到 0。

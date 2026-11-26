@@ -1,0 +1,5 @@
+Updated [p022_filter_integers.c](../mid/humaneval/p022_filter_integers.c) and [p022_filter_integers.v](../mid/humaneval/p022_filter_integers.v) to address the retry failure. The C file now uses only bare verification includes, removes the parser-breaking `<...>` system headers, avoids `size_t`, and keeps the contract at function level only. The companion `.v` stays definition-only and still provides the `FilteredIntegers` semantics.
+
+`coqc ../mid/humaneval/p022_filter_integers.v` passes. I also updated [issues.md](../output/contract_20260716_182837c_p022_filter_integers/logs/issues.md) and [metrics.md](../output/contract_20260716_182837c_p022_filter_integers/logs/metrics.md) for this retry.
+
+I could not rerun the required QCP wellformed gate on July 16, 2026 because `check_spec_wellformed` is not installed in this shell: `/bin/bash: line 1: check_spec_wellformed: command not found`. So the parser fix is applied, but I cannot truthfully claim the wellformed gate passed from this environment.

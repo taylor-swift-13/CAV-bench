@@ -1,0 +1,31 @@
+Verification complete. All completion requirements are satisfied.
+
+## Summary
+
+**Case:** `p083_starts_one_ends` — counts n-digit positive integers that start or end with 1 (`18 * 10^(n-2)` for n≥2, `1` for n=1).
+
+**What I did (all inside the active case workspace):**
+
+1. **Annotation (only).** The staged C had no loop invariant, so `symexec` aborted (`Lack of assertions in some paths for the loop!`). I added a pure loop invariant — without touching the executable body or the `Require`/`Ensure` contract:
+   ```c
+   /*@ Inv Assert
+       n == n@pre && n <= 9 && 2 <= i && i <= n &&
+       out == 18 * Z::pow(10, i - 2)
+   */
+   ```
+   I also replaced the unused, undefined `Extern Coq (Zpow: …)` with `Extern Coq (Z::pow: …)` so the invariant uses the real `Z.pow` (`::`→`.` as in `delta.c`). After this, `symexec` generated goal/proof_auto/proof_manual/goal_check.
+
+2. **Manual proofs.** Discharged all 5 manual obligations in `proof_manual.v` with real proofs (no `Admitted`/`Axiom`/helpers):
+   - `safety_wit_8` (int mult overflow): `Z.pow_le_mono_r` bounds `10^(i-2)` ≤ `10^6` (and ≥ 1), then `nia`.
+   - `entail_wit_1` (init): `pre_process.` (closes all, incl. the computational `18 = 18 * 10^0`).
+   - `entail_wit_2` (preservation): `Z.pow_succ_r` + `Z.mul_assoc`/`Z.mul_comm`.
+   - `return_wit_1` (loop exit → spec): `i = n_pre`, then Z→nat bridge via `Z2Nat.inj_mul/inj_pow/inj_sub`.
+   - `return_wit_2` (n=1 branch): `n_pre = 1`, `simpl`, left disjunct.
+   
+   `proof_auto.v` was left untouched. The 6 `_split_goal_*` entries are QCP-generated `Abort` diagnostics, not `VC_Correct` obligations.
+
+3. **Final-check (clean rebuild, dependency order, all EXIT 0):** deps → goal → proof_auto → proof_manual → goal_check.
+
+4. **Logs:** wrote `logs/issues.md` and `logs/metrics.md`; temp probes kept under the active Coq dir `.tmp/`.
+
+Final Result: Success

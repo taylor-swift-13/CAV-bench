@@ -1,0 +1,5 @@
+Wrote the contract to [p035_max_element.c](/home/yangfp/CAV/2.0.4/CAV-bench/mid/humaneval/p035_max_element.c:1). It keeps the implementation unchanged and gives a function-level spec that states the result is an array element and an upper bound of all elements, with the necessary preconditions `1 <= l_size` and `forall i, -10000.0 <= xs[i]` to account for the code’s `-10000` sentinel.
+
+I also recorded the semantic restriction and gate status in [issues.md](/home/yangfp/CAV/2.0.4/CAV-bench/pipeline_results/codex/gpt-5.4/medium/contract_20260716_160150c_p035_max_element/logs/issues.md:1) and [metrics.md](/home/yangfp/CAV/2.0.4/CAV-bench/pipeline_results/codex/gpt-5.4/medium/contract_20260716_160150c_p035_max_element/logs/metrics.md:1).
+
+Verification note: I could not run `check_spec_wellformed` because it is not installed in this environment (`command not found`). No companion `.v` file was needed.

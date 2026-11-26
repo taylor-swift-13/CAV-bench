@@ -1,0 +1,16 @@
+Final Result: Success
+
+Completed the QCP case in the active mirror. I repaired the C annotations for the two pointer-array loads, regenerated symexec outputs, proved all manual VC obligations in `p074_total_match_proof_manual.v`, and ran the dependency-ordered final sequence successfully:
+
+- symexec passed
+- deps compiled
+- goal compiled
+- proof_auto compiled unchanged
+- proof_manual compiled
+- goal_check compiled
+
+I also wrote the required logs:
+- `SeparationLogic/examples/CAV/verify_20260629_05153523443_p074_total_match/logs/issues.md`
+- `SeparationLogic/examples/CAV/verify_20260629_05153523443_p074_total_match/logs/metrics.md`
+
+No manual `Admitted`, new `Axiom`, forbidden lemma usage, or Coq build artifacts remain in the active case.

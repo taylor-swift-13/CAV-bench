@@ -1,0 +1,20 @@
+The verification is complete. Here's a summary of what was accomplished:
+
+**Task**: Complete the QCP separation logic verification of `p136_largest_smallest_integers` — a C function that finds the largest negative and smallest positive integers in an array.
+
+**Starting state** (from prior agent): Annotation and symexec were done. `proof_manual.v` had 9 manual VCs but was broken — 8 calls to undefined Ltac tactics (`lns_nonneg`/`sps_nonpos`) and a non-compiling `return_wit_1` proof.
+
+**Fixes applied**:
+- Replaced all 8 `lns_nonneg`/`sps_nonpos` calls with inline `rewrite Hext; unfold ... in Hlns/Hsps; destruct ...` code, matching the pattern already used in the working VCs
+- Fixed `return_wit_1` spatial entailment: `entailer!` couldn't construct `IntArray.full` from individual cells — solved by `unfold IntArray.full; cbn` to expose the underlying `store_array` fixpoint, then `entailer!`
+- Fixed `return_wit_1` pure part: `repeat split` over-decomposed `largest_smallest_prefix` — replaced with targeted `split; [reflexivity|]. split; [ | cbn; split ]` producing exactly 3 subgoals
+- Fixed `assumption` failure: added `rewrite Hsub in Ha; rewrite Hsub in Hb` before the goal rewrite
+
+**Final state**:
+- All 9 manual VCs proven (no `Admitted`, no extra `Axiom`)
+- `proof_manual.v` contains only 3 `Ltac` definitions + 9 witness theorem proofs
+- Full compile chain passes: deps → goal → proof_auto → proof_manual → goal_check
+- Temp files (`.tmp/`, `.aux`, `.bak`) cleaned up
+- `logs/issues.md` and `logs/metrics.md` written
+
+Final Result: Success

@@ -1,0 +1,11 @@
+The active proof-only case is not staged correctly, so I can’t start the proof loop.
+
+What’s missing under [`SeparationLogic/examples/CAV/verify_20260715_232255v_p045_triangle_area`](/home/yangfp/CAV/2.0.4/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260715_232255v_p045_triangle_area) is the entire generated VC snapshot:
+- `p045_triangle_area_goal.v`
+- `p045_triangle_area_proof_auto.v`
+- `p045_triangle_area_proof_manual.v`
+- `p045_triangle_area_goal_check.v`
+
+I verified the required skill/docs set and confirmed `coqc` is `8.20.1`. The case-local [`run_audit.sh`](/home/yangfp/CAV/2.0.4/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260715_232255v_p045_triangle_area/run_audit.sh) expects those exact files, but the directory currently contains only `deps/`, `logs/`, and `run_audit.sh`.
+
+Because your prompt explicitly says proof-only mode must not rerun `symexec`, I cannot regenerate the missing files myself. Restage the active Coq mirror with the generated `.v` files, or explicitly authorize switching out of proof-only mode for this case.

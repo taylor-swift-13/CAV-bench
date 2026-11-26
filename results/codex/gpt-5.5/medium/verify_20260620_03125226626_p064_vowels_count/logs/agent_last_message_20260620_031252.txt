@@ -1,0 +1,16 @@
+Implemented and verified the case in the active QCP mirror.
+
+Changed:
+- Added predicate-first annotations to `verify_20260620_03125226626_p064_vowels_count.c`.
+- Re-generated official QCP target files with symexec.
+- Replaced all 19 `Admitted` manual witnesses in `p064_vowels_count_proof_manual.v` with real proofs.
+- Wrote `logs/issues.md` and `logs/metrics.md`.
+
+Verified:
+- Final symexec passed.
+- Dependency-ordered `coqc` passed for `string_bridge.v`, `p064_vowels_count.v`, goal, proof_auto, proof_manual, and goal_check.
+- Final scan found no `Admitted`, extra `Axiom`, helper import, or top-level helper definitions in `proof_manual.v`.
+
+Cleanup completed for case `.tmp` and Coq build artifacts. Two environment-held mount dirs under `logs/.tmp` remained busy and are documented in logs.
+
+Final Result: Success

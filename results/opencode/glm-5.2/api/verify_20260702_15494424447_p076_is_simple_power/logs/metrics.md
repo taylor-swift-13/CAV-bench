@@ -1,0 +1,31 @@
+# Verify Metrics
+
+- Stage: `verify`
+- Status: `Success`
+- Attempts: `1`
+- Last agent exit code: `0`
+- Start time: `2026-07-02 15:49:44 +0800`
+- End time: `2026-07-02 16:55:38 +0800`
+- Wall-clock time (seconds): `3954.36`
+- Agent: `opencode`
+- Model: `glm-5.2`
+- Reasoning effort: `api`
+- Input C: `/home/yangfp/CAV/C/CAV-bench/input/humaneval/p076_is_simple_power.c`
+- Input V: `/home/yangfp/CAV/C/CAV-bench/input/humaneval/p076_is_simple_power.v`
+- Annotated C snapshot: `/home/yangfp/CAV/C/CAV-bench/results/opencode/glm-5.2/api/verify_20260702_15494424447_p076_is_simple_power/annotated/verify_20260702_15494424447_p076_is_simple_power.c`
+- Annotated C global cleanup: `deleted /home/yangfp/CAV/C/CAV-bench/annotated/verify_20260702_15494424447_p076_is_simple_power.c`
+- Prompt file: `/home/yangfp/CAV/C/CAV-bench/results/opencode/glm-5.2/api/verify_20260702_15494424447_p076_is_simple_power/logs/agent_prompt_20260702_154944.txt`
+- Agent stdout: `/home/yangfp/CAV/C/CAV-bench/results/opencode/glm-5.2/api/verify_20260702_15494424447_p076_is_simple_power/logs/agent_stdout_20260702_154944.jsonl`
+- Agent stdout timeline: `/home/yangfp/CAV/C/CAV-bench/results/opencode/glm-5.2/api/verify_20260702_15494424447_p076_is_simple_power/logs/agent_stdout_20260702_154944.jsonl.timeline.tsv`
+- Agent stderr: `/home/yangfp/CAV/C/CAV-bench/results/opencode/glm-5.2/api/verify_20260702_15494424447_p076_is_simple_power/logs/agent_stderr_20260702_154944.log`
+- Agent last message: `/home/yangfp/CAV/C/CAV-bench/results/opencode/glm-5.2/api/verify_20260702_15494424447_p076_is_simple_power/logs/agent_last_message_20260702_154944.txt`
+- Agent CLI input_tokens: `26253723`
+- Agent CLI output_tokens: `165974`
+- Agent CLI total_tokens: `26549791`
+- Agent CLI reasoning_output_tokens: `130094`
+- Agent CLI uncached_input_tokens: `689243`
+- Agent CLI cached_input_tokens: `25564480`
+- Agent CLI cache_creation_input_tokens: `0`
+- Agent CLI opencode_usage_events: `259`
+- Experience updates: none
+Final Result: Success

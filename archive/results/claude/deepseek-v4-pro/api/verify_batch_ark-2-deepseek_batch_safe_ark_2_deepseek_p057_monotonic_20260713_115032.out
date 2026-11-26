@@ -1,0 +1,4 @@
+[ark-2-deepseek] START p057_monotonic ts=20260713_11503216260
+[ark-2-deepseek] RUN_DONE p057_monotonic rc=1 workspace=output/verify_20260713_11503216260_p057_monotonic
+[ark-2-deepseek] COPIED p057_monotonic -> /home/yangfp/CAV/2.0.4/CAV-bench/results/claude/deepseek-v4-pro/api/verify_20260713_11503216260_p057_monotonic
+[ark-2-deepseek] DONE p057_monotonic rc=1 workspace=output/verify_20260713_11503216260_p057_monotonic

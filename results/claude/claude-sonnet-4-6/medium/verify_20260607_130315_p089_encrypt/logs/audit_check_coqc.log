@@ -1,0 +1,30 @@
+removed generated non-v entry: /home/yangfp/CAV/C/CAV/output/verify_20260607_130315_p089_encrypt/coq/generated/p089_encrypt_proof_auto.glob -> /home/yangfp/CAV/C/CAV/output/verify_20260607_130315_p089_encrypt/coq/generated/p089_encrypt_proof_auto.glob
+
+removed generated non-v entry: /home/yangfp/CAV/C/CAV/output/verify_20260607_130315_p089_encrypt/coq/generated/p089_encrypt_proof_auto.vok -> /home/yangfp/CAV/C/CAV/output/verify_20260607_130315_p089_encrypt/coq/generated/p089_encrypt_proof_auto.vok
+
+removed generated non-v entry: /home/yangfp/CAV/C/CAV/output/verify_20260607_130315_p089_encrypt/coq/generated/p089_encrypt_proof_auto.vo -> /home/yangfp/CAV/C/CAV/output/verify_20260607_130315_p089_encrypt/coq/generated/p089_encrypt_proof_auto.vo
+
+removed generated non-v entry: /home/yangfp/CAV/C/CAV/output/verify_20260607_130315_p089_encrypt/coq/generated/p089_encrypt_proof_manual.glob -> /home/yangfp/CAV/C/CAV/output/verify_20260607_130315_p089_encrypt/coq/generated/p089_encrypt_proof_manual.glob
+
+removed generated non-v entry: /home/yangfp/CAV/C/CAV/output/verify_20260607_130315_p089_encrypt/coq/generated/p089_encrypt_goal.vo -> /home/yangfp/CAV/C/CAV/output/verify_20260607_130315_p089_encrypt/coq/generated/p089_encrypt_goal.vo
+
+removed generated non-v entry: /home/yangfp/CAV/C/CAV/output/verify_20260607_130315_p089_encrypt/coq/generated/p089_encrypt_goal.vok -> /home/yangfp/CAV/C/CAV/output/verify_20260607_130315_p089_encrypt/coq/generated/p089_encrypt_goal.vok
+
+removed generated non-v entry: /home/yangfp/CAV/C/CAV/output/verify_20260607_130315_p089_encrypt/coq/generated/.p089_encrypt_proof_manual.aux -> /home/yangfp/CAV/C/CAV/output/verify_20260607_130315_p089_encrypt/coq/generated/.p089_encrypt_proof_manual.aux
+
+removed generated non-v entry: /home/yangfp/CAV/C/CAV/output/verify_20260607_130315_p089_encrypt/coq/generated/.p089_encrypt_proof_auto.aux -> /home/yangfp/CAV/C/CAV/output/verify_20260607_130315_p089_encrypt/coq/generated/.p089_encrypt_proof_auto.aux
+
+removed generated non-v entry: /home/yangfp/CAV/C/CAV/output/verify_20260607_130315_p089_encrypt/coq/generated/p089_encrypt_proof_auto.vos -> /home/yangfp/CAV/C/CAV/output/verify_20260607_130315_p089_encrypt/coq/generated/p089_encrypt_proof_auto.vos
+
+removed generated non-v entry: /home/yangfp/CAV/C/CAV/output/verify_20260607_130315_p089_encrypt/coq/generated/.p089_encrypt_goal.aux -> /home/yangfp/CAV/C/CAV/output/verify_20260607_130315_p089_encrypt/coq/generated/.p089_encrypt_goal.aux
+
+removed generated non-v entry: /home/yangfp/CAV/C/CAV/output/verify_20260607_130315_p089_encrypt/coq/generated/p089_encrypt_goal.vos -> /home/yangfp/CAV/C/CAV/output/verify_20260607_130315_p089_encrypt/coq/generated/p089_encrypt_goal.vos
+
+removed generated non-v entry: /home/yangfp/CAV/C/CAV/output/verify_20260607_130315_p089_encrypt/coq/generated/p089_encrypt_goal.glob -> /home/yangfp/CAV/C/CAV/output/verify_20260607_130315_p089_encrypt/coq/generated/p089_encrypt_goal.glob
+
+$ coqc /home/yangfp/CAV/C/CAV/output/verify_20260607_130315_p089_encrypt/original/p089_encrypt.v
+rc=1
+File "/home/yangfp/CAV/C/CAV/output/verify_20260607_130315_p089_encrypt/original/p089_encrypt.v", line 59, characters 15-28:
+Error: Cannot find a physical path bound to logical path string_bridge.
+
+

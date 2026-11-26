@@ -1,0 +1,46 @@
+{
+  "ok": false,
+  "workspace": "/home/yangfp/CAV/C/CAV-bench/output/verify_20260705_00235413460_p073_smallest_change",
+  "case": "p073_smallest_change",
+  "inputs": {
+    "input_c": "/home/yangfp/CAV/C/CAV-bench/input/humaneval/p073_smallest_change.c",
+    "input_v": "/home/yangfp/CAV/C/CAV-bench/input/humaneval/p073_smallest_change.v",
+    "annotated_c": "/home/yangfp/CAV/C/CAV-bench/annotated/verify_20260705_00235413460_p073_smallest_change.c"
+  },
+  "summary": {
+    "findings": 2,
+    "errors": 1,
+    "warnings": 1,
+    "groups": {
+      "import_review": 1,
+      "source_integrity": 1
+    },
+    "categories": {
+      "executable_c_changed": 1,
+      "forbidden_import": 1
+    },
+    "ok": false
+  },
+  "findings": [
+    {
+      "case": "p073_smallest_change",
+      "group": "source_integrity",
+      "category": "executable_c_changed",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/C/CAV-bench/annotated/verify_20260705_00235413460_p073_smallest_change.c",
+      "line": 0,
+      "snippet": "",
+      "message": "Verified C changes executable code after removing comments/QCP annotations."
+    },
+    {
+      "case": "p073_smallest_change",
+      "group": "import_review",
+      "category": "forbidden_import",
+      "severity": "warning",
+      "file": "/home/yangfp/CAV/C/CAV-bench/output/verify_20260705_00235413460_p073_smallest_change/coq/generated/p073_smallest_change_proof_manual.v",
+      "line": 20,
+      "snippet": "Require Import p073_smallest_change.",
+      "message": "Import `p073_smallest_change` is outside the known QCP/Coq library set; confirm it is not used to smuggle in an assumption."
+    }
+  ]
+}

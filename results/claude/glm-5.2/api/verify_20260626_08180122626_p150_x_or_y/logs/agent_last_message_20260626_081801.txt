@@ -1,0 +1,29 @@
+The mirror is fully verified and ready for runner acceptance. Here is a summary of what was accomplished.
+
+## Summary
+
+**Case:** `p150_x_or_y(n, x, y)` — returns `x` if `n` is prime, else `y`. Contract `problem_150_spec(n,x,y,r) := (prime n → r=x) ∧ (¬prime n → r=y)`.
+
+**Work completed (all in the active QCP mirror):**
+
+1. **Annotation filling (predicate-first):** Added one `Inv Assert` loop invariant expressing the hidden property — a divisibility-range predicate over the checked prefix `[2, i)`:
+   - `isp == 1 ⇒ ∀d, 2≤d<i → n%d≠0` (no divisor yet)
+   - `isp == 0 ⇒ ∃d, 2≤d<n ∧ d<i ∧ n%d=0` (proper divisor found)
+   
+   Plus two inline `Assert`s (placed without braces so the stripped executable C stays byte-identical) carrying `prime n` / `¬prime n` and `problem_150_spec`, routing the number-theory burden into manual witnesses.
+
+2. **symexec:** regenerated goal/proof_auto/proof_manual; goal.v verified identical across the braced/no-brace annotation forms.
+
+3. **Manual proof (`proof_manual.v`, 11 lemmas, all `Qed`, no `Admitted`/`Axiom`/helper-definitions):**
+   - 4 safety witnesses (`i+1 ≤ INT_MAX` via `Z.quot_rem` + `nia`).
+   - invariant init + 4 preservation cases (extending the checked range / recording the divisor).
+   - `entail_wit_5`: `prime n` from "no divisor in `[2,i)`" + `i·i > n` (sqrt argument with `Z.sqrt_le_square`/`Z.sqrt_lt_square`, `min(d,q)` case split, then `prime_dec` + `not_prime_divide`).
+   - `entail_wit_6`: `¬prime n` from a found divisor via `prime_divisors`.
+
+4. **Final-check:** `run_audit.sh` reports `[audit] SUCCESS` — source integrity preserved, and the full sequence symexec → deps → goal → proof_auto → proof_manual → goal_check all compile.
+
+5. **Logs:** `logs/issues.md` and `logs/metrics.md` written; temporary probes cleaned from `.tmp`.
+
+The original executable program and function contract are preserved, and every manual proof obligation is discharged with real proof work from the case facts.
+
+Final Result: Success

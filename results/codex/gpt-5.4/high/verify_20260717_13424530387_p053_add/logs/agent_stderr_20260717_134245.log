@@ -1,0 +1,5 @@
+2026-07-17T05:50:16.908551Z ERROR codex_core::tools::router: error=apply_patch verification failed: Failed to find expected lines in /home/yangfp/CAV/2.0.4/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260717_13424530387_p053_add/p053_add_proof_manual.v:
+Lemma proof_of_add_return_wit_1 : add_return_wit_1.
+Proof.
+  pre_process.
+Qed.

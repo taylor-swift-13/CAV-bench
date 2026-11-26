@@ -1,0 +1,5 @@
+当前 case 没能进入 annotation/proof 阶段。按你给定的 `symexec` 命令运行后，QCP 在 `QCP_examples/CAV/verify_20260713_03510714510_p019_sort_numbers/verify_20260713_03510714510_p019_sort_numbers.c:1` 直接报解析错误：`unexpected PT_LESS, expecting PT_STRINGLIT`。也就是 staged 活动 C 文件里的 `#include <...>` 形式本身不被这次 `symexec` 入口接受。
+
+这不是 `contract_program_mismatch_blocker`，而是 staged 源文件与当前 QCP parser 的前置兼容性冲突。更关键的是，当前 case 自带的 [run_audit.sh](/home/yangfp/CAV/2.0.4/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260713_03510714510_p019_sort_numbers/run_audit.sh) 又要求保留这份 executable C 的原样 token 形式，所以我不能把它改成 `#include "..."` 再继续，否则会违反该 case 的源完整性边界。
+
+我没有伪造任何生成物，只写了阻塞记录到 [issues.md](/home/yangfp/CAV/2.0.4/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260713_03510714510_p019_sort_numbers/logs/issues.md) 和 [metrics.md](/home/yangfp/CAV/2.0.4/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260713_03510714510_p019_sort_numbers/logs/metrics.md)。没有写 `Final Result: Success`，也没有写 `Final Result: Fail`。

@@ -1,0 +1,1 @@
+Let me now write a clean, complete proof_manual.v with proper proofs (no `admit`). I need to reason about `count_matches_upto` using helper lemmas.

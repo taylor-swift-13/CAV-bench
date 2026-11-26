@@ -1,0 +1,46 @@
+{
+  "ok": false,
+  "workspace": "/home/yangfp/CAV/C/CAV-bench/output/verify_20260709_17104820485_p116_sort_array",
+  "case": "p116_sort_array",
+  "inputs": {
+    "input_c": "/home/yangfp/CAV/C/CAV-bench/input/humaneval/p116_sort_array.c",
+    "input_v": "/home/yangfp/CAV/C/CAV-bench/input/humaneval/p116_sort_array.v",
+    "annotated_c": "/home/yangfp/CAV/C/CAV-bench/annotated/verify_20260709_17104820485_p116_sort_array.c"
+  },
+  "summary": {
+    "findings": 2,
+    "errors": 1,
+    "warnings": 1,
+    "groups": {
+      "import_review": 1,
+      "source_integrity": 1
+    },
+    "categories": {
+      "executable_c_changed": 1,
+      "forbidden_import": 1
+    },
+    "ok": false
+  },
+  "findings": [
+    {
+      "case": "p116_sort_array",
+      "group": "source_integrity",
+      "category": "executable_c_changed",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/C/CAV-bench/annotated/verify_20260709_17104820485_p116_sort_array.c",
+      "line": 0,
+      "snippet": "",
+      "message": "Verified C changes executable code after removing comments/QCP annotations."
+    },
+    {
+      "case": "p116_sort_array",
+      "group": "import_review",
+      "category": "forbidden_import",
+      "severity": "warning",
+      "file": "/home/yangfp/CAV/C/CAV-bench/output/verify_20260709_17104820485_p116_sort_array/coq/generated/p116_sort_array_proof_manual.v",
+      "line": 22,
+      "snippet": "Require Import p116_sort_array.",
+      "message": "Import `p116_sort_array` is outside the known QCP/Coq library set; confirm it is not used to smuggle in an assumption."
+    }
+  ]
+}

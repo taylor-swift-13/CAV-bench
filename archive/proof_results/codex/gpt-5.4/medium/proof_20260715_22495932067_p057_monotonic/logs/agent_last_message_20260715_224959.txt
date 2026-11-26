@@ -1,0 +1,5 @@
+Completed the proof-only run for `p057_monotonic`. I ran symexec exactly once, proved all manual obligations in [p057_monotonic_proof_manual.v](/home/yangfp/CAV/2.0.4/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/proof_20260715_22495932067_p057_monotonic/p057_monotonic_proof_manual.v), and verified the case with source-integrity checks plus the full Coq compile order through `p057_monotonic_goal_check.v`.
+
+The only non-blocking issue was that the provided raw `coqc` line was missing the case-local `-R examples/CAV/proof_20260715_22495932067_p057_monotonic SimpleC.EE.CAV.proof_20260715_22495932067_p057_monotonic` binding required by the generated imports; I used the corrected binding for final verification and recorded that in [issues.md](/home/yangfp/CAV/2.0.4/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/proof_20260715_22495932067_p057_monotonic/logs/issues.md). Metrics and final status are in [metrics.md](/home/yangfp/CAV/2.0.4/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/proof_20260715_22495932067_p057_monotonic/logs/metrics.md).
+
+Final Result: Success

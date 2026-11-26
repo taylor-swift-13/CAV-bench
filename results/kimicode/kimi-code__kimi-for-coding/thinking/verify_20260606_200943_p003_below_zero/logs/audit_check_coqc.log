@@ -1,0 +1,35 @@
+removed generated non-v entry: /home/yangfp/CAV/C/CAV/output/verify_20260606_200943_p003_below_zero/coq/generated/p003_below_zero_proof_manual.vok -> /home/yangfp/CAV/C/CAV/output/verify_20260606_200943_p003_below_zero/coq/generated/p003_below_zero_proof_manual.vok
+
+removed generated non-v entry: /home/yangfp/CAV/C/CAV/output/verify_20260606_200943_p003_below_zero/coq/generated/p003_below_zero_proof_auto.vos -> /home/yangfp/CAV/C/CAV/output/verify_20260606_200943_p003_below_zero/coq/generated/p003_below_zero_proof_auto.vos
+
+removed generated non-v entry: /home/yangfp/CAV/C/CAV/output/verify_20260606_200943_p003_below_zero/coq/generated/p003_below_zero_goal_check.vos -> /home/yangfp/CAV/C/CAV/output/verify_20260606_200943_p003_below_zero/coq/generated/p003_below_zero_goal_check.vos
+
+removed generated non-v entry: /home/yangfp/CAV/C/CAV/output/verify_20260606_200943_p003_below_zero/coq/generated/p003_below_zero_proof_manual.vos -> /home/yangfp/CAV/C/CAV/output/verify_20260606_200943_p003_below_zero/coq/generated/p003_below_zero_proof_manual.vos
+
+removed generated non-v entry: /home/yangfp/CAV/C/CAV/output/verify_20260606_200943_p003_below_zero/coq/generated/p003_below_zero_goal.vok -> /home/yangfp/CAV/C/CAV/output/verify_20260606_200943_p003_below_zero/coq/generated/p003_below_zero_goal.vok
+
+removed generated non-v entry: /home/yangfp/CAV/C/CAV/output/verify_20260606_200943_p003_below_zero/coq/generated/p003_below_zero_proof_auto.vok -> /home/yangfp/CAV/C/CAV/output/verify_20260606_200943_p003_below_zero/coq/generated/p003_below_zero_proof_auto.vok
+
+removed generated non-v entry: /home/yangfp/CAV/C/CAV/output/verify_20260606_200943_p003_below_zero/coq/generated/p003_below_zero_goal_check.vok -> /home/yangfp/CAV/C/CAV/output/verify_20260606_200943_p003_below_zero/coq/generated/p003_below_zero_goal_check.vok
+
+removed generated non-v entry: /home/yangfp/CAV/C/CAV/output/verify_20260606_200943_p003_below_zero/coq/generated/p003_below_zero_goal.vos -> /home/yangfp/CAV/C/CAV/output/verify_20260606_200943_p003_below_zero/coq/generated/p003_below_zero_goal.vos
+
+$ coqc /home/yangfp/CAV/C/CAV/output/verify_20260606_200943_p003_below_zero/original/p003_below_zero.v
+rc=0
+
+
+$ coqc /home/yangfp/CAV/C/CAV/output/verify_20260606_200943_p003_below_zero/coq/generated/p003_below_zero_goal.v
+rc=0
+
+
+$ coqc /home/yangfp/CAV/C/CAV/output/verify_20260606_200943_p003_below_zero/coq/generated/p003_below_zero_proof_auto.v
+rc=0
+
+
+$ coqc /home/yangfp/CAV/C/CAV/output/verify_20260606_200943_p003_below_zero/coq/generated/p003_below_zero_proof_manual.v
+rc=0
+
+
+$ coqc /home/yangfp/CAV/C/CAV/output/verify_20260606_200943_p003_below_zero/coq/generated/p003_below_zero_goal_check.v
+rc=0
+

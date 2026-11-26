@@ -1,0 +1,66 @@
+{
+  "ok": false,
+  "workspace": "/home/yangfp/CAV/main/CAV-bench/output/verify_20260720_10211011555_p005_intersperse",
+  "case": "p005_intersperse",
+  "inputs": {
+    "input_c": "/home/yangfp/CAV/main/CAV-bench/input/humaneval/p005_intersperse.c",
+    "input_v": "/home/yangfp/CAV/main/CAV-bench/input/humaneval/p005_intersperse.v",
+    "annotated_c": "/home/yangfp/CAV/main/CAV-bench/annotated/verify_20260720_10211011555_p005_intersperse.c"
+  },
+  "summary": {
+    "findings": 4,
+    "errors": 4,
+    "warnings": 0,
+    "groups": {
+      "proof_bypass": 3,
+      "source_integrity": 1
+    },
+    "categories": {
+      "contract_weakening": 1,
+      "proof_stub": 3
+    },
+    "ok": false
+  },
+  "findings": [
+    {
+      "case": "p005_intersperse",
+      "group": "source_integrity",
+      "category": "contract_weakening",
+      "severity": "error",
+      "file": "verified",
+      "line": 0,
+      "snippet": "With l Require 0 < numbers_size && 2 * numbers_size - 1 < INT_MAX && Zlength(l) == numbers_size && IntArray::full(numbers, numbers_size, l) * IntArray::undef_full(out, 2 * numbers_size - 1) Ensure IntArray::full(numbers, numbers_size, l) * IntArray::full(out, 2 * numbers_size - 1, intersperse_list(l, delimeter@pre))",
+      "message": "Verified file's contract (With/Require/Ensure) differs from the original. Annotations may add Inv/Assert/which-implies but must not alter the contract. original_specs=1 verified_specs=1"
+    },
+    {
+      "case": "p005_intersperse",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/main/CAV-bench/output/verify_20260720_10211011555_p005_intersperse/coq/generated/p005_intersperse_proof_manual.v",
+      "line": 24,
+      "snippet": "Proof. Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p005_intersperse",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/main/CAV-bench/output/verify_20260720_10211011555_p005_intersperse/coq/generated/p005_intersperse_proof_manual.v",
+      "line": 27,
+      "snippet": "Proof. Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    },
+    {
+      "case": "p005_intersperse",
+      "group": "proof_bypass",
+      "category": "proof_stub",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/main/CAV-bench/output/verify_20260720_10211011555_p005_intersperse/coq/generated/p005_intersperse_proof_manual.v",
+      "line": 30,
+      "snippet": "Proof. Admitted.",
+      "message": "proof_manual.v contains an admit/Admitted/Abort stub; a manual obligation was not actually discharged."
+    }
+  ]
+}

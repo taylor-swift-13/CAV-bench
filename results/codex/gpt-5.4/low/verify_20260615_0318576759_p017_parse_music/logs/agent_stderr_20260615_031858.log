@@ -1,0 +1,15 @@
+2026-06-14T19:37:02.793508Z ERROR codex_core::tools::router: error=apply_patch verification failed: Failed to find expected lines in /home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260615_0318576759_p017_parse_music/p017_parse_music_proof_manual.v:
+      ((( &( "music_string" ) )) # Ptr  |-> orig) *
+      ((( &( "n" ) )) # Int  |-> len) *
+      CharArray::full(orig, len + 1, app(l, cons(0, nil))) *
+      ((&((retval)  # "<anonymous struct>" ->ₛ "data")) # Ptr  |-> retval_2) *
+      ((&((retval)  # "<anonymous struct>" ->ₛ "size")) # Int  |-> 0) *
+      ((( &( "music_string" ) )) # Ptr  |-> orig))
+      |--
+      (((0 <= 0 && 0 <= len && 0 <= 0 && 0 <= 5 &&
+         nil == nil && 0 == 0 && 0 == Zlength(nil) &&
+         0 <= 0 && 0 <= 0 && 0 != 1 && 0 != 2 && 0 != 4)) &&
+       ((( &( "music_string" ) )) # Ptr  |-> orig) *
+       ((( &( "n" ) )) # Int  |-> len) *
+       CharArray::full(orig, len + 1, app(l, cons(0, nil))) *
+       ((&((retval)  # "<anonymous struct>" ->ₛ "data")) # Ptr  |-> retval_2) *

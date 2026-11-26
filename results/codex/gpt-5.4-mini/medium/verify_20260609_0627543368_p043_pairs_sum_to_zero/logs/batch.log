@@ -1,0 +1,27 @@
+[codex-54-mini-medium] START p043_pairs_sum_to_zero ts=20260609_0627543368
+[verify] workspace=/home/yangfp/CAV/C/CAV/output/verify_20260609_0627543368_p043_pairs_sum_to_zero
+[verify] input_c=/home/yangfp/CAV/C/CAV/input/humaneval/p043_pairs_sum_to_zero.c
+[verify] function_name=p043_pairs_sum_to_zero
+[verify] input_v=/home/yangfp/CAV/C/CAV/input/humaneval/p043_pairs_sum_to_zero.v
+[verify] annotated_c=/home/yangfp/CAV/C/CAV/annotated/verify_20260609_0627543368_p043_pairs_sum_to_zero.c
+[verify] qcp_agent_c=/home/yangfp/CAV/C/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260609_0627543368_p043_pairs_sum_to_zero/verify_20260609_0627543368_p043_pairs_sum_to_zero.c
+[verify] agent=codex
+[verify] model=gpt-5.4-mini
+[verify] reasoning_effort=medium
+[verify] reasoning_effort_supported=False
+[verify] claude_effort_supported=False
+[verify] agent_exec_start attempt=1 round_timeout_seconds=5399 total_budget_seconds=5400
+[verify] codex_reasoning_effort_mode=config value=medium
+[verify] deps_spec_integrity=passed
+[verify] agent_exec_completed attempt=1 exit_code=0
+[verify] annotated_collection=collected QCP annotated C: /home/yangfp/CAV/C/CAV/annotated/verify_20260609_0627543368_p043_pairs_sum_to_zero.c <- /home/yangfp/CAV/C/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260609_0627543368_p043_pairs_sum_to_zero/verify_20260609_0627543368_p043_pairs_sum_to_zero.c
+[verify] log_collection count=0
+[verify] artifact_collection count=4
+[verify] verify_incomplete attempt=1 final_result=missing_metrics:/home/yangfp/CAV/C/CAV/output/verify_20260609_0627543368_p043_pairs_sum_to_zero/logs/metrics.md detail=source_integrity_failed:/home/yangfp/CAV/C/CAV/output/verify_20260609_0627543368_p043_pairs_sum_to_zero/logs/source_integrity_gate.log;audit_check_coqc_failed:/home/yangfp/CAV/C/CAV/output/verify_20260609_0627543368_p043_pairs_sum_to_zero/logs/audit_check_coqc.log
+[verify] cleaned_compile_artifacts count=0
+[verify] stdout_jsonl=/home/yangfp/CAV/C/CAV/output/verify_20260609_0627543368_p043_pairs_sum_to_zero/logs/agent_stdout_20260609_062754.jsonl
+[verify] stdout_timeline=/home/yangfp/CAV/C/CAV/output/verify_20260609_0627543368_p043_pairs_sum_to_zero/logs/agent_stdout_20260609_062754.jsonl.timeline.tsv
+[verify] stderr_log=/home/yangfp/CAV/C/CAV/output/verify_20260609_0627543368_p043_pairs_sum_to_zero/logs/agent_stderr_20260609_062754.log
+[verify] last_message=/home/yangfp/CAV/C/CAV/output/verify_20260609_0627543368_p043_pairs_sum_to_zero/logs/agent_last_message_20260609_062754.txt
+/home/yangfp/CAV/C/CAV/output/verify_20260609_0627543368_p043_pairs_sum_to_zero
+[codex-54-mini-medium] DONE p043_pairs_sum_to_zero rc=1 workspace=output/verify_20260609_0627543368_p043_pairs_sum_to_zero

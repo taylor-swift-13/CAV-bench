@@ -1,0 +1,5 @@
+未完成。
+
+我把 case 推进到了 `symexec` 成功、`deps/goal/proof_auto` 串行编译通过，并修正了 generated Coq 对 bare spec 的导入路径问题。当前卡在 `proof_manual.v`：`goal_check.v` 首个缺口来自 `p088_sort_array_entail_wit_1`，本质是 loop-entry witness 里遗留了 local `t` 的 store，而 RHS invariant 没把这块 store 保留下来，导致出现 `&( "t") # Int |-> 0 ** (...) |-- (...)` 这一类空间目标。
+
+我已经把现场和证据写到了 [issues.md](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260616_01403425481_p088_sort_array/logs/issues.md) 和 [metrics.md](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260616_01403425481_p088_sort_array/logs/metrics.md)。当前改动主要在 [verify_20260616_01403425481_p088_sort_array.c](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260616_01403425481_p088_sort_array/verify_20260616_01403425481_p088_sort_array.c) 和 [p088_sort_array_proof_manual.v](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260616_01403425481_p088_sort_array/p088_sort_array_proof_manual.v)。审计还没有通过，所以这次不能写 `Final Result: Success`。

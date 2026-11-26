@@ -1,0 +1,19 @@
+**Final Result: Success**
+
+The `p003_below_zero` case is complete. Here's a summary:
+
+**What was done:**
+- Added a loop invariant (`Inv Assert`) to the for loop in `verify_20260711_20160430429_p003_below_zero.c`
+- The invariant tracks: `@pre` bridges, loop bounds, INT range, running sum `num == sum(sublist(0, i, l))`, and the key property that no prefix sum has gone negative so far
+- symexec regenerated all 4 target `.v` files
+- Proved all 5 manual witnesses in `p003_below_zero_proof_manual.v`:
+  - `safety_wit_3`: overflow safety of `num += operations[i]`
+  - `entail_wit_1`: invariant initialization
+  - `entail_wit_2`: invariant preservation (when `num + l[i] >= 0`)
+  - `return_wit_1`: `return 0` case (all prefixes non-negative)
+  - `return_wit_2`: `return 1` case (found negative prefix)
+
+**Files modified:**
+- `QCP_examples/CAV/verify_20260711_20160430429_p003_below_zero/verify_20260711_20160430429_p003_below_zero.c` — added loop invariant
+- `SeparationLogic/examples/CAV/verify_20260711_20160430429_p003_below_zero/p003_below_zero_proof_manual.v` — all 5 witness proofs
+- `logs/issues.md` and `logs/metrics.md`

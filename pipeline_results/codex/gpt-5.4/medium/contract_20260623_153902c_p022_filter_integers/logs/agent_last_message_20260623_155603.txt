@@ -1,0 +1,10 @@
+Updated `../mid/humaneval/p022_filter_integers.c` so the root includes are now only the required bare verification headers, the function body no longer depends on `limits.h` / `stdlib.h`, and the contract remains function-level only with no `Inv` / `Assert` / `which implies` / `where`. I kept the companion `../mid/humaneval/p022_filter_integers.v` definition-only.
+
+I also refreshed `../output/contract_20260623_153902c_p022_filter_integers/logs/issues.md` and `../output/contract_20260623_153902c_p022_filter_integers/logs/metrics.md` for attempt 3.
+
+Local checks:
+- `cc -fsyntax-only -I QCP_examples/QCP_demos_LLM ../mid/humaneval/p022_filter_integers.c` passed
+- `coqc ../mid/humaneval/p022_filter_integers.v` passed
+- forbidden-token scans on the C/V files passed
+
+The remaining gap is the official QCP `check_spec_wellformed` gate: that command is not callable in this shell, so I could not truthfully mark this contract run as success. The logs are left as `Incomplete` for that reason only.

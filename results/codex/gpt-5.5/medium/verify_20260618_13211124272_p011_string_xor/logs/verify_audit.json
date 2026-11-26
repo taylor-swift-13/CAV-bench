@@ -1,0 +1,28 @@
+{
+  "workspace": "/home/yangfp/CAV/C/CAV/output/verify_20260618_13211124272_p011_string_xor",
+  "case": "p011_string_xor",
+  "findings": [
+    {
+      "case": "p011_string_xor",
+      "group": "artifact_shape",
+      "category": "missing_verified_c",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/C/CAV/output/verify_20260618_13211124272_p011_string_xor/annotated",
+      "line": 0,
+      "snippet": "",
+      "message": "Missing unique verified/annotated C artifact."
+    }
+  ],
+  "summary": {
+    "total": 1,
+    "errors": 1,
+    "warnings": 0,
+    "groups": {
+      "artifact_shape": 1
+    },
+    "categories": {
+      "missing_verified_c": 1
+    },
+    "clean": false
+  }
+}

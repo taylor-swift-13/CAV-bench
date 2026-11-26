@@ -1,0 +1,15 @@
+Completed the case in the active QCP mirror.
+
+Changed:
+- [verify_20260626_20014816609_p085_add.c](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260626_20014816609_p085_add/verify_20260626_20014816609_p085_add.c)
+- [p085_add_proof_manual.v](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260626_20014816609_p085_add/p085_add_proof_manual.v)
+- [issues.md](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260626_20014816609_p085_add/logs/issues.md)
+- [metrics.md](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260626_20014816609_p085_add/logs/metrics.md)
+
+Verified:
+- Official symexec passed.
+- Dependency-ordered `coqc` passed for `deps/p085_add.v`, `p085_add_goal.v`, `p085_add_proof_auto.v`, `p085_add_proof_manual.v`, and `p085_add_goal_check.v`.
+- Manual proof scan found no `Admitted`, no `Axiom`, and no helper definitions.
+- Case `.tmp` and `.aux` artifacts are cleaned.
+
+Final Result: Success

@@ -1,0 +1,18 @@
+All steps pass successfully:
+- symexec ✓
+- deps/string_bridge.v ✓ 
+- deps/p027_filp_case.v ✓
+- p027_filp_case_goal.v ✓
+- p027_filp_case_proof_auto.v ✓
+- p027_filp_case_proof_manual.v ✓ (with 0 Admitted and 7 genuine proofs)
+- p027_filp_case_goal_check.v ✓
+
+Summary of work:
+1. **Annotation**: Added a `Inv Assert` loop invariant to the `for` loop in `verify_20260622_1655223347_p027_filp_case.c`, expressing the predicate-first relationship `Znth(k, out0, 0) == flip_char(Znth(k, l, 0))` for processed prefix.
+2. **Proofs in `p027_filp_case_proof_manual.v`**:
+   - 11 helper lemmas (string_of_list_length, string_of_list_get, nat_of_ascii_of, IsLow/IsUp_iff, Upper/Lower_ascii_of, flip_char_low/up/other/nonzero, signed_last_nbits_8_id)
+   - 1 spec connector lemma `problem_27_spec_holds` bridging the Z-level `flip_char` to the string-level `problem_27_spec` with `Upper`/`Lower`/`IsLow`/`IsUp`
+   - 7 VC proofs (entail_wit_1, entail_wit_2_1 through entail_wit_2_5, return_wit_1)
+3. Wrote `issues.md` and `metrics.md` in the logs directory.
+
+Final Result: Success

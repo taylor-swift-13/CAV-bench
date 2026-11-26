@@ -1,0 +1,4 @@
+[codex-54-xhigh] START p142_sum_squares ts=20260710_0658143957
+[codex-54-xhigh] RUN_DONE p142_sum_squares rc=0 workspace=output/verify_20260710_0658143957_p142_sum_squares
+[codex-54-xhigh] COPIED p142_sum_squares -> /home/yangfp/CAV/C/CAV-bench/results/codex/gpt-5.4/xhigh/verify_20260710_0658143957_p142_sum_squares
+[codex-54-xhigh] DONE p142_sum_squares rc=0 workspace=output/verify_20260710_0658143957_p142_sum_squares

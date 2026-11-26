@@ -1,0 +1,12 @@
+Follow this skill as the complete workflow: /home/yangfp/CAV/C/CAV/skills/eval/SKILL.md
+
+Inputs:
+- Implementation/spec C: `/home/yangfp/CAV/C/CAV/mid/humaneval/p134_check_if_last_char_is_a_letter.c`
+- Target function: `p134_check_if_last_char_is_a_letter`
+- Workspace: `/home/yangfp/CAV/C/CAV/pipeline_results/codex/gpt-5.4/medium/eval_20260609_165843e_p134_check_if_last_char_is_a_letter`
+- Evaluation directory: `/home/yangfp/CAV/C/CAV/pipeline_results/codex/gpt-5.4/medium/eval_20260609_165843e_p134_check_if_last_char_is_a_letter/evaluation`
+
+Stage boundary:
+- Eval only judges semantic adequacy by final LLM judge and optional compute_queries/vm_compute.
+- Contract runner owns check_spec_wellformed, coqc parse/compile gate for the companion .v file, verify-annotation scan, and forbidden-assumption scan.
+- Eval no longer generates or gates on positive/negative test cases.

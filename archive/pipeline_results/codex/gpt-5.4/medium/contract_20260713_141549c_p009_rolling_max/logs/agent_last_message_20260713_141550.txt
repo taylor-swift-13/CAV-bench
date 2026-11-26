@@ -1,0 +1,12 @@
+Blocked by missing required inputs in this workspace.
+
+I read `../skills/contract/SKILL.md` exactly as requested. I then tried the mandated QCP doc paths before any edit:
+
+- `.agents/skills/annotation-checking/docs/spec-quality-checklist.md`
+- `.agents/skills/annotation-filling/docs/annotation-rules.md`
+- `.agents/skills/annotation-filling/docs/predicate-first-annotation.md`
+- and the corresponding sibling docs
+
+Those paths do not exist under the current root `QualifiedCProgramming`, and `../.agents/...` does not exist either. I also confirmed `../mid/humaneval/` exists but is empty, so the target output file has not been created yet.
+
+Because you required those docs to be read before editing, I did not modify any files. If you want me to continue, send the correct relative paths for the QCP docs, or explicitly allow a best-effort fallback without them.

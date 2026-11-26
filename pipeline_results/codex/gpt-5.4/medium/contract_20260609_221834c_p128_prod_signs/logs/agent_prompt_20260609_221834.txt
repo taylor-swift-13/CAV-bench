@@ -1,0 +1,8 @@
+Follow this skill as the complete workflow: /home/yangfp/CAV/C/CAV/skills/contract/SKILL.md
+
+Inputs:
+- Raw markdown: `/home/yangfp/CAV/C/CAV/raw/humaneval/p128_prod_signs.md`
+- Target function: `p128_prod_signs`
+- Workspace: `/home/yangfp/CAV/C/CAV/pipeline_results/codex/gpt-5.4/medium/contract_20260609_221834c_p128_prod_signs`
+- Output C: `/home/yangfp/CAV/C/CAV/mid/humaneval/p128_prod_signs.c`
+- Optional output V: `/home/yangfp/CAV/C/CAV/mid/humaneval/p128_prod_signs.v`

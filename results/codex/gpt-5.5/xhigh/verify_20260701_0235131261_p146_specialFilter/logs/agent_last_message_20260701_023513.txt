@@ -1,0 +1,15 @@
+Completed the case end to end.
+
+Updated:
+- [annotated C](/home/yangfp/CAV/C/CAV-bench/QualifiedCProgramming/QCP_examples/CAV/verify_20260701_0235131261_p146_specialFilter/verify_20260701_0235131261_p146_specialFilter.c)
+- [manual proof](/home/yangfp/CAV/C/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260701_0235131261_p146_specialFilter/p146_specialFilter_proof_manual.v)
+- [issues.md](/home/yangfp/CAV/C/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260701_0235131261_p146_specialFilter/logs/issues.md)
+- [metrics.md](/home/yangfp/CAV/C/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260701_0235131261_p146_specialFilter/logs/metrics.md)
+
+Final checks passed:
+- `symexec` reached the end of `p146_specialFilter`
+- `coqc` passed in dependency order for deps, goal, proof_auto, proof_manual, and goal_check
+- `proof_manual.v` has only the eight witness lemmas, with no `Admitted`, `Axiom`, or debug commands
+- active case `.tmp` scratch and `.aux` files were cleaned
+
+Final Result: Success

@@ -28,6 +28,9 @@ Local Open Scope list_scope.
 
 (* Proof helpers moved from p126_is_sorted.v so public contract files expose definitions only. *)
 
+Require Import gt_qcp210_compat.
+Ltac pre_process ::= gt_pre_process.
+
 Lemma sorted_no_triple_prefix_1 : forall l,
   sorted_no_triple_prefix 1 l.
 Proof.
@@ -145,35 +148,20 @@ Qed.
 Lemma proof_of_p126_is_sorted_return_wit_1 : p126_is_sorted_return_wit_1.
 Proof.
   pre_process.
-  asrt_simpl_pure; sepcon_assoc_change; andp_cancel; simpl_entail.
-  right.
-  split.
-  - hnf. lia.
-  - split.
-    + hnf. apply problem_126_spec_true_of_exit with (i := i); auto; lia.
-    + assumption.
+  entailer!.
+  eapply problem_126_spec_true_of_exit; eauto; lia.
 Qed. 
 
 Lemma proof_of_p126_is_sorted_return_wit_2 : p126_is_sorted_return_wit_2.
 Proof.
   pre_process.
-  asrt_simpl_pure; sepcon_assoc_change; andp_cancel; simpl_entail.
-  left.
-  split.
-  - hnf. reflexivity.
-  - split.
-    + hnf. apply problem_126_spec_false_of_triple with (i := i); auto; lia.
-    + assumption.
+  entailer!.
+  eapply problem_126_spec_false_of_triple; eauto; lia.
 Qed. 
 
 Lemma proof_of_p126_is_sorted_return_wit_3 : p126_is_sorted_return_wit_3.
 Proof.
   pre_process.
-  asrt_simpl_pure; sepcon_assoc_change; andp_cancel; simpl_entail.
-  left.
-  split.
-  - hnf. reflexivity.
-  - split.
-    + hnf. apply problem_126_spec_false_of_desc with (i := i); auto; lia.
-    + assumption.
+  entailer!.
+  eapply problem_126_spec_false_of_desc; eauto; lia.
 Qed. 

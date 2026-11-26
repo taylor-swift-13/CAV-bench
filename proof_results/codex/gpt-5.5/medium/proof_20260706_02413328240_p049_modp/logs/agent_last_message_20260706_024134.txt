@@ -1,0 +1,9 @@
+Implemented the manual proofs in [p049_modp_proof_manual.v](/home/yangfp/CAV/DLC/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/proof_20260706_02413328240_p049_modp/p049_modp_proof_manual.v). No C, annotation, deps, generated goal/auto/check files were edited.
+
+Symexec was run exactly once and succeeded. The manual proof validates under a temporary `coins_49` overlay, but the official final-check sequence is blocked before proof compilation because generated [p049_modp_goal.v](/home/yangfp/CAV/DLC/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/proof_20260706_02413328240_p049_modp/p049_modp_goal.v:19) imports `coins_49`, while the active deps directory only contains `p049_modp.v`.
+
+Recorded details in:
+- [issues.md](/home/yangfp/CAV/DLC/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/proof_20260706_02413328240_p049_modp/logs/issues.md)
+- [metrics.md](/home/yangfp/CAV/DLC/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/proof_20260706_02413328240_p049_modp/logs/metrics.md)
+
+Final Result: Blocked.

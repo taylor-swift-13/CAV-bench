@@ -1,0 +1,5 @@
+更新后的 contract 在 [p022_filter_integers.c](/home/yangfp/CAV/2.0.4/CAV-bench/mid/humaneval/p022_filter_integers.c:1) 去掉了所有标准库头，只保留裸名验证头，并把 `malloc` 改成局部 `extern` 声明、把 `NULL`/`size_t` 依赖去掉了。函数规约仍然只包含 `Require`/`Ensure`，没有引入 `Inv`/`Assert`/`which implies`，同时把 `size == 0` 的返回情况放宽到兼容 `malloc(0)` 返回非空指针。
+
+我也更新了本次 contract run 的日志：[issues.md](/home/yangfp/CAV/2.0.4/CAV-bench/pipeline_results/codex/gpt-5.4/medium/contract_20260715_222138c_p022_filter_integers/logs/issues.md:1) 和 [metrics.md](/home/yangfp/CAV/2.0.4/CAV-bench/pipeline_results/codex/gpt-5.4/medium/contract_20260715_222138c_p022_filter_integers/logs/metrics.md:1)，并去掉了绝对路径残留。需要说明的是，你点名的几份 `annotation-filling/docs/...` 文件在这个仓库里不存在，我改读了当前目录下最接近的对应文档。
+
+验证方面，`gcc -fsyntax-only -IQCP_examples/QCP_demos_LLM ../mid/humaneval/p022_filter_integers.c` 通过；官方 `check_spec_wellformed` 在这个 shell 里不在 `PATH`，所以我没法在本地确认 wellformed gate 的最终结果。

@@ -1,0 +1,13 @@
+I got the case through annotation, symexec, and most of the manual witness set, but `goal_check` is still failing on `proof_of_p098_count_upper_return_wit_1`.
+
+What is done:
+- Fixed the `strlen` call-site instantiation in [the annotated C file](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260609_1609287266_p098_count_upper/verify_20260609_1609287266_p098_count_upper.c).
+- Regenerated the Rocq artifacts with `symexec`.
+- Proved the manual safety witnesses and the branch entailment witnesses already required by `goal_check` up through the step cases in [the manual proof file](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260609_1609287266_p098_count_upper/p098_count_upper_proof_manual.v).
+
+Current blocker:
+- The remaining witness is `proof_of_p098_count_upper_return_wit_1`.
+- The current `goal_check` failure is specifically on that field.
+- The missing proof is the bridge from the loop count spec `count_upper_even_upto` to the exported return spec `problem_98_spec`, i.e. proving the `count_upper_even_from 0 l` postcondition from the generated loop invariant.
+
+I did not complete final-check or audit because this return-witness proof is still open.

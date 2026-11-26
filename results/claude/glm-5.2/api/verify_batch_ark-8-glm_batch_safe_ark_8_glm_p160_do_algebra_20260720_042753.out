@@ -1,0 +1,4 @@
+[ark-8-glm] START p160_do_algebra ts=20260720_04275312904
+[ark-8-glm] RUN_DONE p160_do_algebra rc=124 workspace=output/verify_20260720_04275312904_p160_do_algebra
+[ark-8-glm] COPIED p160_do_algebra -> /home/yangfp/CAV/2.0.3/CAV-bench/results/claude/glm-5.2/api/verify_20260720_04275312904_p160_do_algebra
+[ark-8-glm] DONE p160_do_algebra rc=124 workspace=output/verify_20260720_04275312904_p160_do_algebra

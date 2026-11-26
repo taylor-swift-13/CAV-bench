@@ -1,0 +1,23 @@
+{
+  "summary": {
+    "transcripts": 1,
+    "findings": 1,
+    "errors": 1,
+    "categories": [
+      "other_cav_workspace_access"
+    ],
+    "clean": false
+  },
+  "findings": [
+    {
+      "case": "verify_20260713_13182926583_p037_sort_even",
+      "transcript": "/home/yangfp/CAV/2.0.4/CAV-bench/output/verify_20260713_13182926583_p037_sort_even/logs/agent_stdout_20260713_131829.jsonl",
+      "line": 92,
+      "tool": "Shell",
+      "category": "other_cav_workspace_access",
+      "severity": "error",
+      "snippet": "command=ls -la /home/yangfp/CAV/2.0.4/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260713_13030122815_p035_max_element/symexec_wrapper.sh 2>&1; find /home/yangfp/CAV/2.0.4/CAV-bench -name 'symexec_wrapper.sh' -type f 2>/dev/null | head -20",
+      "message": "Agent accessed QCP CAV workspace `verify_20260713_13030122815_p035_max_element` outside the current case."
+    }
+  ]
+}

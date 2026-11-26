@@ -1,0 +1,24 @@
+## Final Result: Fail
+
+**Reason**: `contract_program_mismatch_blocker`
+
+The program `p086_anti_shuffle` cannot be verified with QCP's current symbolic executor. After extensive analysis (~30+ symexec attempts and systematic testing), I've identified three fundamental limitations:
+
+### 1. Opaque Coq Functions in Array Content
+The invariant must use `anti_out_prefix(i, l)` and `anti_cur_prefix(i, l)` as array contents. These are defined externally and are opaque to the symexec - it cannot reduce `anti_out_prefix(0, l)` to `[]`, so the initial invariant check cannot match `undef_full` with `full(out, 0, anti_out_prefix(0, l))`.
+
+### 2. Function Call Variable Consumption
+QCP consumes caller variables when passed as function parameters. After `copy_char_array(out, old_out_len, cur, old_cur_len, cap)`, the variables `old_out_len` and `old_cur_len` are consumed. The resource expressions in the postcondition then reference consumed variables, making subsequent array writes impossible.
+
+### 3. CharArray Strategy Limitation
+The CharArray strategy only supports reading and extending arrays, not overwriting. The program pattern `cur_len = 0; cur[0] = new_char` attempts to overwrite, which the strategy cannot handle without explicit free/re-allocate.
+
+### What Worked
+- Simple non-space loop pattern: `cur[cur_len] = s[i]; cur_len++` with concrete content (`nil`) - verified successfully
+- `exists` form invariant: passes the loop entry check by separating opaque functions into pure facts
+- The `sort_char_array` call alone works for simple cases
+
+### Recommended Actions
+1. Redesign the specification to use simpler, reducible content predicates that don't require opaque Coq functions
+2. Restructure the program to inline `copy_char_array` operations (avoiding function call variable consumption)
+3. Add explicit `free`/`malloc` for `cur` array reuse instead of `cur_len = 0` overwrite pattern

@@ -1,0 +1,11 @@
+Final Result: Success
+
+The case is now closed in the QCP mirror. I restored the audited contract and adjusted the loop reasoning in [verify_20260613_093655517_p100_make_a_pile.c](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260613_093655517_p100_make_a_pile/verify_20260613_093655517_p100_make_a_pile.c) so the return VC keeps `n0`, then reproved the manual obligations in [p100_make_a_pile_proof_manual.v](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260613_093655517_p100_make_a_pile/p100_make_a_pile_proof_manual.v). I also wrote [issues.md](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260613_093655517_p100_make_a_pile/logs/issues.md) and [metrics.md](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260613_093655517_p100_make_a_pile/logs/metrics.md).
+
+Verification status:
+- `p100_make_a_pile_proof_manual.v` compiled.
+- `p100_make_a_pile_goal_check.v` compiled.
+- `run_audit.sh` returned `0`.
+- `proof_manual.v` has no `Admitted` / `admit` / `Abort` / `Axiom`.
+
+Cleanup status: I removed the case-local `.tmp` and root `.aux` files I was allowed to touch. The remaining `logs/.tmp` entries are busy runner/agent mount points, and `deps/.p100_make_a_pile.aux` was left untouched to respect the read-only `deps/` boundary.

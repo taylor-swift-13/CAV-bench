@@ -1,0 +1,16 @@
+Implemented and verified the case in the active QCP mirror.
+
+Changed:
+- Added predicate-first loop annotations in `verify_20260712_0927374869_p149_sorted_list_sum.c`.
+- Regenerated QCP goal/auto/manual/check files with symexec.
+- Completed all manual Rocq obligations in `p149_sorted_list_sum_proof_manual.v`.
+- Wrote `logs/issues.md` and `logs/metrics.md`.
+
+Validated:
+- Final symexec passed.
+- Dependency-ordered `coqc` passed for dep, goal, proof_auto, proof_manual, and goal_check.
+- Final scans found no `Admitted.`, `Axiom`, `Abort`, or forbidden lemma names in `proof_manual.v`.
+
+Note: `logs/.tmp` contains live sandbox mount entries that could not be removed from inside the sandbox; this is recorded in `issues.md`.
+
+Final Result: Success

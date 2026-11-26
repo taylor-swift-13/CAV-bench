@@ -1,0 +1,17 @@
+[codex-54-medium] START_PROOF_ONLY p156_int_to_mini_romank ts=20260626_01145531865 annotated=/home/yangfp/CAV/C/CAV/annotated_input/humaneval/p156_int_to_mini_romank.c
+[proof] workspace=/home/yangfp/CAV/C/CAV/output/proof_20260626_01145531865_p156_int_to_mini_romank
+[proof] input_c=/home/yangfp/CAV/C/CAV/annotated_input/humaneval/p156_int_to_mini_romank.c
+[proof] annotated_input_c=/home/yangfp/CAV/C/CAV/annotated_input/humaneval/p156_int_to_mini_romank.c
+[proof] function_name=p156_int_to_mini_romank
+[proof] qcp_agent_c=/home/yangfp/CAV/C/CAV/QualifiedCProgramming/QCP_examples/CAV/proof_20260626_01145531865_p156_int_to_mini_romank/proof_20260626_01145531865_p156_int_to_mini_romank.c
+[proof] agent=codex
+[proof] model=gpt-5.4
+[proof] reasoning_effort=medium
+[proof] agent_exec_completed exit_code=0
+[proof] annotated_collection=collected QCP annotated C: /home/yangfp/CAV/C/CAV/annotated/proof_20260626_01145531865_p156_int_to_mini_romank.c <- /home/yangfp/CAV/C/CAV/QualifiedCProgramming/QCP_examples/CAV/proof_20260626_01145531865_p156_int_to_mini_romank/proof_20260626_01145531865_p156_int_to_mini_romank.c
+[proof] log_collection count=2
+[proof] artifact_collection count=4
+[proof] proof_incomplete detail=verify_audit_failed:/home/yangfp/CAV/C/CAV/output/proof_20260626_01145531865_p156_int_to_mini_romank/logs/verify_audit.json:categories=forbidden_import,proof_stub
+[proof] cleaned_compile_artifacts count=0
+/home/yangfp/CAV/C/CAV/output/proof_20260626_01145531865_p156_int_to_mini_romank
+[codex-54-medium] RUN_DONE p156_int_to_mini_romank rc=1 workspace=output/proof_20260626_01145531865_p156_int_to_mini_romank

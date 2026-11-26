@@ -29,6 +29,9 @@ Local Open Scope list_scope.
 
 (* Proof helpers moved from p155_even_odd_count.v so public contract files expose definitions only. *)
 
+Require Import gt_qcp210_compat.
+Ltac pre_process ::= gt_pre_process.
+
 Lemma c_digits_fuel_to_digits_fuel_nonzero : forall fuel n,
   0 <= n ->
   c_digits_fuel fuel n = to_digits_fuel_nonzero fuel n.
@@ -332,7 +335,7 @@ Proof. pre_process. Qed.
 Lemma proof_of_abs_return_wit_2 : abs_return_wit_2.
 Proof. pre_process. Qed.
 
-Lemma proof_of_p155_even_odd_count_entail_wit_1_1 : p155_even_odd_count_entail_wit_1_1.
+Lemma proof_of_p155_even_odd_count_entail_wit_1_2 : p155_even_odd_count_entail_wit_1_2.
 Proof.
   pre_process.
   entailer!.
@@ -343,7 +346,7 @@ Proof.
   lia.
 Qed.
 
-Lemma proof_of_p155_even_odd_count_entail_wit_1_2 : p155_even_odd_count_entail_wit_1_2.
+Lemma proof_of_p155_even_odd_count_entail_wit_1_1 : p155_even_odd_count_entail_wit_1_1.
 Proof.
   pre_process.
   entailer!.

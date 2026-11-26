@@ -1,0 +1,33 @@
+# Verify Metrics
+
+- Stage: `verify`
+- Status: `Success`
+- Attempts: `1`
+- Last agent exit code: `0`
+- Start time: `2026-07-06 14:57:30 +0800`
+- End time: `2026-07-06 15:19:15 +0800`
+- Wall-clock time (seconds): `1305.32`
+- Agent: `claude`
+- Model: `glm-5.2`
+- Reasoning effort: `api`
+- Input C: `/home/yangfp/CAV/DLC/CAV-bench/input/humaneval/p041_car_race_collision.c`
+- Input V: `/home/yangfp/CAV/DLC/CAV-bench/input/humaneval/p041_car_race_collision.v`
+- Annotated C snapshot: `/home/yangfp/CAV/DLC/CAV-bench/output/verify_20260706_14573017947_p041_car_race_collision/annotated/verify_20260706_14573017947_p041_car_race_collision.c`
+- Annotated C global cleanup: `deleted /home/yangfp/CAV/DLC/CAV-bench/annotated/verify_20260706_14573017947_p041_car_race_collision.c`
+- Prompt file: `/home/yangfp/CAV/DLC/CAV-bench/output/verify_20260706_14573017947_p041_car_race_collision/logs/agent_prompt_20260706_145730.txt`
+- Agent stdout: `/home/yangfp/CAV/DLC/CAV-bench/output/verify_20260706_14573017947_p041_car_race_collision/logs/agent_stdout_20260706_145730.jsonl`
+- Agent stdout timeline: `/home/yangfp/CAV/DLC/CAV-bench/output/verify_20260706_14573017947_p041_car_race_collision/logs/agent_stdout_20260706_145730.jsonl.timeline.tsv`
+- Agent stderr: `/home/yangfp/CAV/DLC/CAV-bench/output/verify_20260706_14573017947_p041_car_race_collision/logs/agent_stderr_20260706_145730.log`
+- Agent last message: `/home/yangfp/CAV/DLC/CAV-bench/output/verify_20260706_14573017947_p041_car_race_collision/logs/agent_last_message_20260706_145730.txt`
+- Agent CLI input_tokens: `3856407`
+- Agent CLI output_tokens: `48863`
+- Agent CLI total_tokens: `3905270`
+- Agent CLI uncached_input_tokens: `112023`
+- Agent CLI cache_creation_input_tokens: `0`
+- Agent CLI cache_read_input_tokens: `3744384`
+- Agent CLI claude_stream_input_tokens: `0`
+- Agent CLI claude_stream_output_tokens: `0`
+- Agent CLI claude_stream_cache_read_input_tokens: `0`
+- Agent CLI claude_stream_assistant_events: `139`
+- Experience updates: none
+Final Result: Success

@@ -1,0 +1,8 @@
+Not finished. I updated the annotation in [verify_20260717_16005125304_p057_monotonic.c](/home/yangfp/CAV/2.0.4/CAV-bench/QualifiedCProgramming/QCP_examples/CAV/verify_20260717_16005125304_p057_monotonic/verify_20260717_16005125304_p057_monotonic.c) to add the loop invariant, reran `symexec`, and started the manual proof file in [p057_monotonic_proof_manual.v](/home/yangfp/CAV/2.0.4/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260717_16005125304_p057_monotonic/p057_monotonic_proof_manual.v).
+
+Current state:
+- `symexec` now succeeds and generates `p057_monotonic_goal.v`, `p057_monotonic_proof_auto.v`, and `p057_monotonic_goal_check.v`.
+- The compile sequence still fails in `p057_monotonic_proof_manual.v`.
+- The remaining blocker is the return-proof section, where the current proof shape still needs to be rewritten around the spatial `IntArray.full` context.
+
+I did not write `issues.md` / `metrics.md` yet because the case is not ready for acceptance.

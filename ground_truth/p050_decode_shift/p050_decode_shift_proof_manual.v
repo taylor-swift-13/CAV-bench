@@ -29,6 +29,9 @@ Local Open Scope list_scope.
 
 (* Proof helpers moved from p050_decode_shift.v so public contract files expose definitions only. *)
 
+Require Import gt_qcp210_compat.
+Ltac pre_process ::= gt_pre_process.
+
 Lemma lower_char_from_problem_50_pre : forall s k,
   problem_50_pre s ->
   0 <= k < Zlength s ->
@@ -249,7 +252,7 @@ Proof.
   assert (i = len) by lia.
   subst i.
   Exists out_l_2.
-  rewrite (CharArray.undef_seg_empty out (len + 1)).
+  try rewrite (CharArray.undef_seg_empty out (len + 1)).
   entailer!.
   - match goal with
     | Hlen : Zlength out_l_2 = len |- _ => rewrite Hlen
@@ -288,7 +291,7 @@ Proof.
   assert (i = len) by lia.
   subst i.
   Exists out_l_2.
-  rewrite (CharArray.undef_seg_empty out (len + 1)).
+  try rewrite (CharArray.undef_seg_empty out (len + 1)).
   entailer!.
   - match goal with
     | Hlen : Zlength out_l_2 = len |- _ => rewrite Hlen
@@ -303,3 +306,15 @@ Proof.
   - solve_output_nonzero.
   - solve_input_nonzero.
 Qed. 
+
+Lemma proof_of_encode_shift_partial_solve_wit_1_pure : encode_shift_partial_solve_wit_1_pure.
+Proof.
+  pre_process.
+  all: try solve [(entailer!; intros; lia) | entailer! | lia | nia | tauto].
+Qed.
+
+Lemma proof_of_p050_decode_shift_partial_solve_wit_1_pure : p050_decode_shift_partial_solve_wit_1_pure.
+Proof.
+  pre_process.
+  all: try solve [(entailer!; intros; lia) | entailer! | lia | nia | tauto].
+Qed.

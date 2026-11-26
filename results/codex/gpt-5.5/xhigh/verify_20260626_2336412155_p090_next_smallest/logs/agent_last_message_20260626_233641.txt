@@ -1,0 +1,15 @@
+Completed the case in the active QCP mirror.
+
+Changed:
+- [verify_20260626_2336412155_p090_next_smallest.c](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260626_2336412155_p090_next_smallest/verify_20260626_2336412155_p090_next_smallest.c)
+- [p090_next_smallest_proof_manual.v](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260626_2336412155_p090_next_smallest/p090_next_smallest_proof_manual.v)
+- [issues.md](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260626_2336412155_p090_next_smallest/logs/issues.md)
+- [metrics.md](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260626_2336412155_p090_next_smallest/logs/metrics.md)
+
+Verified:
+- symexec completed successfully.
+- `coqc` passed in order for dep, goal, proof_auto, proof_manual, and goal_check.
+- Manual proof has no `Admitted`, no extra `Axiom`, and only witness proof lemmas.
+- Temporary `.tmp` and Coq build byproducts were cleaned.
+
+Final Result: Success

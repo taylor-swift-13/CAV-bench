@@ -1,0 +1,15 @@
+Final Result: Success
+
+Completed the QCP mirror verification for `p146_specialFilter`.
+
+What changed:
+- Added predicate-first C annotations/invariants in `verify_20260621_2244523694_p146_specialFilter.c`.
+- Refreshed generated Coq targets with symexec.
+- Completed all 10 manual witness proofs in `p146_specialFilter_proof_manual.v`.
+- Wrote `logs/issues.md` and `logs/metrics.md`.
+
+Final checks passed:
+- `symexec` completed successfully.
+- `coqc` passed in order: deps, goal, proof_auto, proof_manual, goal_check.
+- Manual proof scan found no `Admitted`, `Axiom`, helper top-level definitions, or debug commands.
+- Case-local `.tmp` and Coq build byproducts were cleaned. The only remaining `logs/.tmp` is an environment-owned busy sandbox mount that could not be removed from this process.

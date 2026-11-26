@@ -1,0 +1,37 @@
+2026-07-05T21:22:08.083023Z ERROR codex_core::tools::router: error=write_stdin failed: stdin is closed for this session; rerun exec_command with tty=true to keep stdin open
+2026-07-05T21:26:58.906940Z ERROR codex_core::tools::router: error=apply_patch verification failed: Failed to find expected lines in /home/yangfp/CAV/DLC/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260706_05115516586_p039_prime_fib/p039_prime_fib_lib.v:
+  repeat match type of Hstate with
+  | _ \/ _ => destruct Hstate as [Hstate | Hstate]
+  end.
+  destruct Hstate as [Hcount [Hcur Hnxt]].
+  subst.
+  - firstorder nia.
+  - firstorder nia.
+  - firstorder nia.
+  - assert (Hlt : 2 <= 2 < w) by nia.
+    pose proof (Hprime 2 Hlt) as Hmod.
+    vm_compute in Hmod.
+    exfalso.
+    apply Hmod.
+    reflexivity.
+  - firstorder nia.
+  - assert (Hlt : 2 <= 3 < w) by nia.
+    pose proof (Hprime 3 Hlt) as Hmod.
+    vm_compute in Hmod.
+    exfalso.
+    apply Hmod.
+    reflexivity.
+  - assert (Hlt : 2 <= 2 < w) by nia.
+    pose proof (Hprime 2 Hlt) as Hmod.
+    vm_compute in Hmod.
+    exfalso.
+    apply Hmod.
+    reflexivity.
+  - assert (Hlt : 2 <= 5 < w) by nia.
+    pose proof (Hprime 5 Hlt) as Hmod.
+    vm_compute in Hmod.
+    exfalso.
+    apply Hmod.
+    reflexivity.
+  - firstorder nia.
+2026-07-05T21:46:26.168932Z ERROR codex_models_manager::manager: failed to refresh available models: timeout waiting for child process to exit

@@ -1,0 +1,21 @@
+The case is complete and verified. Here's a summary of what was done:
+
+## Summary
+
+**Case:** `p039_prime_fib` — verifying `prime_fib(n)` returns the n-th number that is both a Fibonacci number and prime, for `1 ≤ n ≤ 5` (results 2, 3, 5, 13, 89).
+
+**Approach:** The C annotations were already fully staged and correct, and the read-only `deps/p039_prime_fib.v` already provided a clean finite-state-machine spec (`pf_state`) plus all bridging lemmas. So this was a symexec + `proof_manual.v` task (no annotation change, no contract/program change).
+
+**Manual work:** symexec produced 9 witness obligations (+ 14 `_split_goal_*` Abort scaffolding). I discharged all 9 with genuine proofs mapping 1:1 to the staged deps lemmas:
+- `entail_wit_1` → `pf_state_init`; `return_wit_1` → `pf_state_prime_return`
+- `entail_wit_4_1` → `pf_state_prime_step` (prime found, continue)
+- `entail_wit_4_2` → `pf_state_nonprime_step` (isprime=0 composite)
+- `entail_wit_4_3` → `prime_candidate_mod_nonzero` (rules out f1∈{2,3,5,13,89}) + `pf_state_nonprime_step`
+- `entail_wit_2` → `pf_state_bounds` + vacuous-quantifier; `safety_wit_5` → `pf_state_bounds` + `lia`
+- `safety_wit_8`, `entail_wit_3` → closed by `pre_process`/`aggressive_pre_process` alone (arithmetic automation)
+
+**Key issue resolved:** purely-arithmetic `\/` disjuncts are fully closed by the pre-process tactic, so appending `entailer!`/`nia`/`lia` produced `Error: No such goal` — fixed by using the single pre-process tactic there.
+
+**Verification:** The full runner sequence re-run from a clean state — symexec (preserving `proof_manual.v`), then `deps → goal → proof_auto → proof_manual → goal_check` — all compile (`exit=0`). `proof_manual.v` has 9 `Qed`, **zero** `Admitted`/`admit`/extra `Axiom`, and **zero** forbidden lemmas. Build artifacts and `.tmp` backups cleaned; `logs/issues.md` and `logs/metrics.md` written.
+
+Final Result: Success

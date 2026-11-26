@@ -1,0 +1,14 @@
+Implemented and verified the case.
+
+Changed:
+- Fixed the C annotation import from `coins_13` to `p013_greatest_common_divisor`.
+- Proved all four manual VC obligations in `p013_greatest_common_divisor_proof_manual.v`.
+- Wrote `logs/issues.md` and `logs/metrics.md`.
+
+Verified:
+- Official symexec passed.
+- Dependency-ordered `coqc` passed for dep, goal, proof_auto, proof_manual, and goal_check.
+- No `Admitted` / extra `Axiom` in manual/spec.
+- No forbidden lemma hits.
+
+Final Result: Success

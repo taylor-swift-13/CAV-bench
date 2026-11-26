@@ -1,0 +1,13 @@
+Blocked.
+
+- `symexec` still fails on the first memory read in [verify_20260609_1843437723_p114_minSubArraySum.c](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260609_1843437723_p114_minSubArraySum/verify_20260609_1843437723_p114_minSubArraySum.c#L41) with `Cannot derive the precondition of Memory Read`.
+- I tried multiple annotation variants:
+  - pre-read `Assert` with bounds and ownership facts
+  - `nums[0]` and `*nums`
+  - `@pre`-based loop invariant
+  - explicit `nums != 0` and `INT_MAX` bounds
+- The active log summaries are written to [issues.md](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260609_1843437723_p114_minSubArraySum/logs/issues.md) and [metrics.md](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260609_1843437723_p114_minSubArraySum/logs/metrics.md).
+
+No generated `goal / proof_auto / proof_manual / goal_check` files were produced, so the required audit sequence cannot pass yet.
+
+I have not confirmed a `contract_program_mismatch_blocker`. The remaining next step is to decide whether this case needs upstream contract/spec clarification or a QCP strategy fix for the `LongArray` first-read path.

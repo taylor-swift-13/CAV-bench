@@ -1,0 +1,15 @@
+Completed the proof stage for `p064_vowels_count` without changing the annotated C, contracts, loop invariants, assertions, or generated `goal/auto/goal_check` sources.
+
+I proved all manual obligations in [p064_vowels_count_proof_manual.v](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/proof_20260624_11064127361_p064_vowels_count/p064_vowels_count_proof_manual.v) and wrote the run logs to [issues.md](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/proof_20260624_11064127361_p064_vowels_count/logs/issues.md) and [metrics.md](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/proof_20260624_11064127361_p064_vowels_count/logs/metrics.md).
+
+Verification status:
+- `symexec` was run exactly once.
+- `deps/string_bridge.v` compiled.
+- `deps/p064_vowels_count.v` compiled.
+- `p064_vowels_count_goal.v` compiled.
+- `p064_vowels_count_proof_auto.v` compiled.
+- `p064_vowels_count_proof_manual.v` compiled.
+- `p064_vowels_count_goal_check.v` compiled.
+- `p064_vowels_count_proof_manual.v` has no `Admitted`, `Axiom`, or forbidden top-level definitions.
+
+Final Result: Success

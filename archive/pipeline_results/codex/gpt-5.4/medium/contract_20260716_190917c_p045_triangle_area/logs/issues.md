@@ -1,0 +1,3 @@
+- `check_spec_wellformed` is not installed in this environment (`/bin/bash: check_spec_wellformed: command not found`), so the official runner gate could not be executed here.
+- Fallback validation: `cc -fsyntax-only -IQCP_examples/QCP_demos_LLM ../mid/humaneval/p045_triangle_area.c` passed.
+- RTE/UB audit for `p045_triangle_area`: no pointer dereference, no array access, no integer arithmetic, no division, and no shift operations. The contract requires nonnegative side length and height to match the problem statement's geometric intent.

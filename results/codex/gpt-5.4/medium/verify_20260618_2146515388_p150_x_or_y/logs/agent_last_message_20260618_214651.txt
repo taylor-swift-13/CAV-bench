@@ -1,0 +1,5 @@
+已按要求读取指定 skills/docs，并在 active QCP mirror 内推进到以下状态：
+
+`QCP_examples/CAV/verify_20260618_2146515388_p150_x_or_y/verify_20260618_2146515388_p150_x_or_y.c` 已补上 loop invariant，`symexec` 已成功生成当前 case 的 `goal/proof_auto/proof_manual/goal_check`。我还在 `SeparationLogic/examples/CAV/verify_20260618_2146515388_p150_x_or_y/.tmp/` 里保留了本轮重跑前的 `.v` 备份。
+
+当前没有完成 runner 可接受的 final-check。主要阻塞不在 contract mismatch，而在 `p150_x_or_y_proof_manual.v` 的 manual entailment proofs：我已经补了 `safety_wit_19..22` 和 return/entail 证明骨架，但 `coqc` 仍卡在 `entail_wit_2_1` 一组 QCP 逻辑层 `||`/`&&` entailment tactic 组织上，尚未把 `proof_manual.v` 编译通过。另一个已确认问题是：按你给的 compile 命令原样运行时，`proof_auto.v` / `proof_manual.v` / `goal_check.v` 需要额外显式加当前 case 目录的 `-R examples/CAV/verify_20260618_2146515388_p150_x_or_y SimpleC.EE.CAV.verify_20260618_2146515388_p150_x_or_y` 才能解析 `From SimpleC.EE.CAV.verify_... Require Import p150_x_or_y_goal`。

@@ -1,0 +1,7 @@
+- RTE/UB audit: added `0 <= lst_size && lst_size < INT_MAX` so both `malloc_int_array` calls satisfy their stub preconditions and all loop/index arithmetic stays within signed-int range.
+- RTE/UB audit: `Zlength(l) == lst_size` together with `IntArray::full(lst, lst_size, l)` covers every read from `lst[i]`; the second loop indices `i / 2` and `lst_size - 1 - (i / 2)` are in bounds for `0 <= i < lst_size`.
+- Spec fix: the first version of `p070_strange_sort_list.v` used a non-structural recursive call in `nondecreasing` / `nonincreasing`; both definitions were rewritten to recurse on the tail variable accepted by Coq.
+- Gate result: `coqc ../mid/humaneval/p070_strange_sort_list.v` passed after the recursive-definition fix.
+- Environment issue: `check_spec_wellformed ../mid/humaneval/p070_strange_sort_list.c` could not be run in this shell because `check_spec_wellformed` is not installed (`/bin/bash: line 1: check_spec_wellformed: command not found`).
+- Static fallback: `gcc -fsyntax-only ../mid/humaneval/p070_strange_sort_list.c` passed.
+- Contract hygiene: `../mid/humaneval/p070_strange_sort_list.c` contains no verify-phase annotations (`Inv Assert`, `Assert`, `which implies`, `where`, spec-derivation labels), and `../mid/humaneval/p070_strange_sort_list.v` contains no forbidden definition-only keywords.

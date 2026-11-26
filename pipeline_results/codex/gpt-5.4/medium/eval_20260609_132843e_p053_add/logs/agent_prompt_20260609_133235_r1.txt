@@ -1,0 +1,12 @@
+Follow this skill as the complete workflow: /home/yangfp/CAV/C/CAV/skills/eval/SKILL.md
+
+Inputs:
+- Implementation/spec C: `/home/yangfp/CAV/C/CAV/mid/humaneval/p053_add.c`
+- Target function: `p053_add`
+- Workspace: `/home/yangfp/CAV/C/CAV/output/eval_20260609_132843e_p053_add`
+- Evaluation directory: `/home/yangfp/CAV/C/CAV/output/eval_20260609_132843e_p053_add/evaluation`
+
+Stage boundary:
+- Eval only judges semantic adequacy by final LLM judge and optional compute_queries/vm_compute.
+- Contract runner owns check_spec_wellformed, coqc parse/compile gate for the companion .v file, verify-annotation scan, and forbidden-assumption scan.
+- Eval no longer generates or gates on positive/negative test cases.

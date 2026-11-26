@@ -1,0 +1,7 @@
+$ coqc /home/yangfp/CAV/C/CAV/mid/humaneval/p139_special_factorial.v
+rc=0
+
+# stdout
+
+# stderr
+

@@ -35,6 +35,9 @@ Local Open Scope sac.
 
 
 
+
+Require Import gt_qcp210_heap_compat.
+
 Lemma contains_zb_125_true_of_Znth : forall s c i,
   0 <= i < Zlength s ->
   Znth i s 0 = c ->
@@ -814,15 +817,26 @@ Lemma char_undef_missing_i_tail_pos_125 : forall x pos,
   CharArray.undef_missing_i x pos 0 (pos + 1) |--
   CharArray.undef_seg x 0 pos.
 Proof.
-  intros.
-  replace (CharArray.undef_missing_i x pos 0 (pos + 1))
-    with (CharArray.undef_missing_i x (pos + 1 - 1) 0 (pos + 1))
-    by (f_equal; lia).
-  replace (CharArray.undef_seg x 0 pos)
-    with (CharArray.undef_seg x 0 (pos + 1 - 1))
-    by (f_equal; lia).
-  apply CharArray.undef_missing_i_to_undef_seg_tail.
-  lia.
+  intros x pos Hpos.
+  assert (Hgeneral : forall n lo hi,
+    n = Z.to_nat (hi - lo) -> lo <= hi ->
+    CharArray.undef_missing_i x hi lo (hi + 1) |-- CharArray.undef_seg x lo hi).
+  { induction n; intros lo hi Hlen Hle.
+    - assert (hi = lo) by lia. subst hi.
+      rewrite CharArray.undef_missing_i_unfold by lia.
+      rewrite CharArray.undef_seg_empty.
+      Split; repeat rewrite CharArray.undef_seg_empty; entailer!.
+    - assert (lo < hi) by lia.
+      rewrite CharArray.undef_missing_i_unfold by lia.
+      rewrite CharArray.undef_seg_unfold by lia.
+      Split; Intros; try lia.
+      sep_apply (IHn (lo + 1) hi ltac:(lia) ltac:(lia)).
+      entailer!.
+      rewrite (CharArray.undef_seg_unfold x lo hi) by lia.
+      unfold StoreCharAsElement.undefstoreA.
+      entailer!.
+  }
+  apply (Hgeneral (Z.to_nat pos) 0 pos); lia.
 Qed.
 
 Lemma char_full_cons_merge_125 : forall buf pos len v done,
@@ -897,7 +911,7 @@ Proof.
   pre_process_default.
   Exists (signed_last_nbits (48 + tmp % 10) 8 :: done_2).
   entailer!.
-  - sep_apply_l_atomic (char_undef_missing_i_tail_pos_125 buf_pre pos ltac:(lia)).
+  - try (sep_apply_l_atomic (char_undef_missing_i_tail_pos_125 buf_pre pos ltac:(lia))).
     replace (pos - 1 + 1) with pos by lia.
     replace (digits_pre - (pos - 1) - 1) with ((digits_pre - pos - 1) + 1) by lia.
     sep_apply_l_atomic (char_full_cons_merge_125
@@ -935,43 +949,38 @@ Proof.
     lia.
 Qed.
 
-Lemma proof_of_split_words_entail_wit_1_1 : split_words_entail_wit_1_1.
-Proof.
-  pre_process_default.
-  eapply derivable1_trans.
-  2: apply derivable1_orp_intros2.
-  split_words_entailer_125.
-Qed.
-
 Lemma proof_of_split_words_entail_wit_1_2 : split_words_entail_wit_1_2.
 Proof.
   pre_process_default.
-  eapply derivable1_trans.
-  2: apply derivable1_orp_intros1.
+  try (eapply derivable1_trans; [| apply derivable1_orp_intros2]).
+  split_words_entailer_125.
+Qed.
+
+Lemma proof_of_split_words_entail_wit_1_1 : split_words_entail_wit_1_1.
+Proof.
+  pre_process_default.
+  try (eapply derivable1_trans; [| apply derivable1_orp_intros1]).
   split_words_entailer_125.
 Qed.
 
 Lemma proof_of_split_words_entail_wit_2_1 : split_words_entail_wit_2_1.
 Proof.
   pre_process_default.
-  eapply derivable1_trans.
-  2: apply c125_orp_intros_4_3.
+  try (eapply derivable1_trans; [| apply c125_orp_intros_4_3]).
   split_words_scan_init_125.
 Qed.
 
 Lemma proof_of_split_words_entail_wit_2_2 : split_words_entail_wit_2_2.
 Proof.
   pre_process_default.
-  eapply derivable1_trans.
-  2: apply c125_orp_intros_4_2.
+  try (eapply derivable1_trans; [| apply c125_orp_intros_4_2]).
   split_words_scan_init_125.
 Qed.
 
 Lemma proof_of_split_words_entail_wit_3_1 : split_words_entail_wit_3_1.
 Proof.
   pre_process_default.
-  eapply derivable1_trans.
-  2: apply c125_orp_intros_4_2.
+  try (eapply derivable1_trans; [| apply c125_orp_intros_4_2]).
   Exists output_ptrs_2 output_rows_2.
   sep_apply_l_atomic (CharArray.undef_full_to_undef_seg retval ((i - start) + 1)).
   replace (word_payload_125 str_l start (start + 0)) with (@nil Z)
@@ -996,8 +1005,7 @@ Qed.
 Lemma proof_of_split_words_entail_wit_3_2 : split_words_entail_wit_3_2.
 Proof.
   pre_process_default.
-  eapply derivable1_trans.
-  2: apply c125_orp_intros_3_2.
+  try (eapply derivable1_trans; [| apply c125_orp_intros_3_2]).
   Exists output_ptrs_2 output_rows_2.
   sep_apply_l_atomic (CharArray.undef_full_to_undef_seg retval ((i - start) + 1)).
   replace (word_payload_125 str_l start (start + 0)) with (@nil Z)
@@ -1022,8 +1030,7 @@ Qed.
 Lemma proof_of_split_words_entail_wit_4_1 : split_words_entail_wit_4_1.
 Proof.
   pre_process_default.
-  eapply derivable1_trans.
-  2: apply c125_orp_intros_4_2.
+  try (eapply derivable1_trans; [| apply c125_orp_intros_4_2]).
   Exists output_ptrs_2 output_rows_2.
   unfold store_string.
   entailer!;
@@ -1035,8 +1042,7 @@ Qed.
 Lemma proof_of_split_words_entail_wit_4_2 : split_words_entail_wit_4_2.
 Proof.
   pre_process_default.
-  eapply derivable1_trans.
-  2: apply c125_orp_intros_3_2.
+  try (eapply derivable1_trans; [| apply c125_orp_intros_3_2]).
   Exists output_ptrs_2 output_rows_2.
   unfold store_string.
   entailer!;
@@ -1045,45 +1051,10 @@ Proof.
   reflexivity.
 Qed.
 
-Lemma proof_of_split_words_entail_wit_5_1 : split_words_entail_wit_5_1.
-Proof.
-  pre_process_default.
-  eapply derivable1_trans.
-  2: apply c125_orp_intros_3_2.
-  replace k with len in * by lia.
-  Exists (output_ptrs_2 ++ (w :: nil))
-    (output_rows_2 ++ (word_row_125 str_l start i :: nil)).
-  assert (Hrow_len : Zlength (word_row_125 str_l start i) = len + 1).
-  {
-    rewrite word_row_125_unfold.
-    rewrite Zlength_app, Zlength_cons, Zlength_nil.
-    rewrite Zlength_word_payload_125 by (unfold string_length in *; lia).
-    lia.
-  }
-  rewrite <- word_row_125_unfold.
-  replace (word_row_125 str_l start (start + len))
-    with (word_row_125 str_l start i) by (f_equal; lia).
-  replace (len + 1) with (Zlength (word_row_125 str_l start i)) by lia.
-  sep_apply (split_words_rows_heap_125_app_single
-    output_ptrs_2 output_rows_2 w (word_row_125 str_l start i) ltac:(lia)).
-  unfold store_string.
-  rewrite Zlength_app, Zlength_cons, Zlength_nil.
-  entailer!;
-  try solve [assumption | lia | rewrite Zlength_app, Zlength_cons, Zlength_nil; lia].
-  apply split_scan_state_125_step_delim_nonempty.
-  - assumption.
-  - lia.
-  - rewrite PreH17 in PreH18.
-    rewrite c_string_Znth_before_125 in PreH18 by (unfold string_length in *; lia).
-    exact PreH18.
-  - unfold string_length in *; lia.
-Qed.
-
 Lemma proof_of_split_words_entail_wit_5_2 : split_words_entail_wit_5_2.
 Proof.
   pre_process_default.
-  eapply derivable1_trans.
-  2: apply c125_orp_intros_4_2.
+  try (eapply derivable1_trans; [| apply c125_orp_intros_3_2]).
   replace k with len in * by lia.
   Exists (output_ptrs_2 ++ (w :: nil))
     (output_rows_2 ++ (word_row_125 str_l start i :: nil)).
@@ -1113,11 +1084,43 @@ Proof.
   - unfold string_length in *; lia.
 Qed.
 
-Lemma proof_of_split_words_entail_wit_6_1 : split_words_entail_wit_6_1.
+Lemma proof_of_split_words_entail_wit_5_1 : split_words_entail_wit_5_1.
 Proof.
   pre_process_default.
-  eapply derivable1_trans.
-  2: apply c125_orp_intros_4_3.
+  try (eapply derivable1_trans; [| apply c125_orp_intros_4_2]).
+  replace k with len in * by lia.
+  Exists (output_ptrs_2 ++ (w :: nil))
+    (output_rows_2 ++ (word_row_125 str_l start i :: nil)).
+  assert (Hrow_len : Zlength (word_row_125 str_l start i) = len + 1).
+  {
+    rewrite word_row_125_unfold.
+    rewrite Zlength_app, Zlength_cons, Zlength_nil.
+    rewrite Zlength_word_payload_125 by (unfold string_length in *; lia).
+    lia.
+  }
+  rewrite <- word_row_125_unfold.
+  replace (word_row_125 str_l start (start + len))
+    with (word_row_125 str_l start i) by (f_equal; lia).
+  replace (len + 1) with (Zlength (word_row_125 str_l start i)) by lia.
+  sep_apply (split_words_rows_heap_125_app_single
+    output_ptrs_2 output_rows_2 w (word_row_125 str_l start i) ltac:(lia)).
+  unfold store_string.
+  rewrite Zlength_app, Zlength_cons, Zlength_nil.
+  entailer!;
+  try solve [assumption | lia | rewrite Zlength_app, Zlength_cons, Zlength_nil; lia].
+  apply split_scan_state_125_step_delim_nonempty.
+  - assumption.
+  - lia.
+  - rewrite PreH17 in PreH18.
+    rewrite c_string_Znth_before_125 in PreH18 by (unfold string_length in *; lia).
+    exact PreH18.
+  - unfold string_length in *; lia.
+Qed.
+
+Lemma proof_of_split_words_entail_wit_6_2 : split_words_entail_wit_6_2.
+Proof.
+  pre_process_default.
+  try (eapply derivable1_trans; [| apply c125_orp_intros_4_3]).
   replace start with (-1) in * by lia.
   Exists output_ptrs_2 output_rows_2.
   unfold store_string.
@@ -1130,11 +1133,10 @@ Proof.
   - unfold string_length in *; lia.
 Qed.
 
-Lemma proof_of_split_words_entail_wit_6_2 : split_words_entail_wit_6_2.
+Lemma proof_of_split_words_entail_wit_6_1 : split_words_entail_wit_6_1.
 Proof.
   pre_process_default.
-  eapply derivable1_trans.
-  2: apply c125_orp_intros_4_2.
+  try (eapply derivable1_trans; [| apply c125_orp_intros_4_2]).
   replace start with (-1) in * by lia.
   Exists output_ptrs_2 output_rows_2.
   unfold store_string.
@@ -1147,11 +1149,10 @@ Proof.
   - unfold string_length in *; lia.
 Qed.
 
-Lemma proof_of_split_words_entail_wit_7_1 : split_words_entail_wit_7_1.
+Lemma proof_of_split_words_entail_wit_7_4 : split_words_entail_wit_7_4.
 Proof.
   pre_process_default.
-  eapply derivable1_trans.
-  2: apply c125_orp_intros_4_3.
+  try (eapply derivable1_trans; [| apply c125_orp_intros_4_3]).
   Exists output_ptrs_2 output_rows_2.
   assert (Hchar_range : 0 <= Znth i (c_string str_l) 0 <= 127)
     by (apply all_ascii_c_string_Znth_125; [exact PreH23 | unfold string_length in *; lia]).
@@ -1168,11 +1169,10 @@ Proof.
   - unfold string_length in *; lia.
 Qed.
 
-Lemma proof_of_split_words_entail_wit_7_2 : split_words_entail_wit_7_2.
+Lemma proof_of_split_words_entail_wit_7_3 : split_words_entail_wit_7_3.
 Proof.
   pre_process_default.
-  eapply derivable1_trans.
-  2: apply c125_orp_intros_4_2.
+  try (eapply derivable1_trans; [| apply c125_orp_intros_4_2]).
   Exists output_ptrs_2 output_rows_2.
   assert (Hchar_range : 0 <= Znth i (c_string str_l) 0 <= 127)
     by (apply all_ascii_c_string_Znth_125; [exact PreH24 | unfold string_length in *; lia]).
@@ -1189,11 +1189,10 @@ Proof.
   - unfold string_length in *; lia.
 Qed.
 
-Lemma proof_of_split_words_entail_wit_7_3 : split_words_entail_wit_7_3.
+Lemma proof_of_split_words_entail_wit_7_2 : split_words_entail_wit_7_2.
 Proof.
   pre_process_default.
-  eapply derivable1_trans.
-  2: apply c125_orp_intros_4_3.
+  try (eapply derivable1_trans; [| apply c125_orp_intros_4_3]).
   replace start with (-1) in * by lia.
   Exists output_ptrs_2 output_rows_2.
   assert (Hchar_range : 0 <= Znth i (c_string str_l) 0 <= 127)
@@ -1210,11 +1209,10 @@ Proof.
   - unfold string_length in *; lia.
 Qed.
 
-Lemma proof_of_split_words_entail_wit_7_4 : split_words_entail_wit_7_4.
+Lemma proof_of_split_words_entail_wit_7_1 : split_words_entail_wit_7_1.
 Proof.
   pre_process_default.
-  eapply derivable1_trans.
-  2: apply c125_orp_intros_4_2.
+  try (eapply derivable1_trans; [| apply c125_orp_intros_4_2]).
   replace start with (-1) in * by lia.
   Exists output_ptrs_2 output_rows_2.
   assert (Hchar_range : 0 <= Znth i (c_string str_l) 0 <= 127)
@@ -1234,8 +1232,7 @@ Qed.
 Lemma proof_of_split_words_entail_wit_9_1 : split_words_entail_wit_9_1.
 Proof.
   pre_process_default.
-  eapply derivable1_trans.
-  2: apply c125_orp_intros_4_2.
+  try (eapply derivable1_trans; [| apply c125_orp_intros_4_2]).
   replace i with n in * by lia.
   Exists output_ptrs_2 output_rows_2.
   sep_apply_l_atomic (CharArray.undef_full_to_undef_seg retval ((n - start) + 1)).
@@ -1256,8 +1253,7 @@ Qed.
 Lemma proof_of_split_words_entail_wit_9_2 : split_words_entail_wit_9_2.
 Proof.
   pre_process_default.
-  eapply derivable1_trans.
-  2: apply c125_orp_intros_3_2.
+  try (eapply derivable1_trans; [| apply c125_orp_intros_3_2]).
   replace i with n in * by lia.
   Exists output_ptrs_2 output_rows_2.
   sep_apply_l_atomic (CharArray.undef_full_to_undef_seg retval ((n - start) + 1)).
@@ -1278,8 +1274,7 @@ Qed.
 Lemma proof_of_split_words_entail_wit_10_1 : split_words_entail_wit_10_1.
 Proof.
   pre_process_default.
-  eapply derivable1_trans.
-  2: apply c125_orp_intros_4_2.
+  try (eapply derivable1_trans; [| apply c125_orp_intros_4_2]).
   Exists output_ptrs_2 output_rows_2.
   unfold store_string.
   entailer!;
@@ -1291,8 +1286,7 @@ Qed.
 Lemma proof_of_split_words_entail_wit_10_2 : split_words_entail_wit_10_2.
 Proof.
   pre_process_default.
-  eapply derivable1_trans.
-  2: apply c125_orp_intros_3_2.
+  try (eapply derivable1_trans; [| apply c125_orp_intros_3_2]).
   Exists output_ptrs_2 output_rows_2.
   unfold store_string.
   entailer!;
@@ -1301,14 +1295,13 @@ Proof.
   reflexivity.
 Qed.
 
-Lemma proof_of_split_words_entail_wit_11_1 : split_words_entail_wit_11_1.
+Lemma proof_of_split_words_entail_wit_11_4 : split_words_entail_wit_11_4.
 Proof.
   pre_process_default.
   assert (Hi : i = n) by lia.
   assert (Hs : start = -1) by lia.
   subst i start.
-  eapply derivable1_trans.
-  2: apply c125_orp_intros_4_2.
+  try (eapply derivable1_trans; [| apply c125_orp_intros_4_2]).
   Exists output_ptrs_2 output_rows_2.
   unfold store_string.
   entailer!;
@@ -1319,14 +1312,13 @@ Proof.
   exact PreH26.
 Qed.
 
-Lemma proof_of_split_words_entail_wit_11_2 : split_words_entail_wit_11_2.
+Lemma proof_of_split_words_entail_wit_11_3 : split_words_entail_wit_11_3.
 Proof.
   pre_process_default.
   assert (Hi : i = n) by lia.
   assert (Hs : start = -1) by lia.
   subst i start.
-  eapply derivable1_trans.
-  2: apply c125_orp_intros_4_3.
+  try (eapply derivable1_trans; [| apply c125_orp_intros_4_3]).
   Exists output_ptrs_2 output_rows_2.
   unfold store_string.
   entailer!;
@@ -1337,7 +1329,7 @@ Proof.
   exact PreH27.
 Qed.
 
-Lemma proof_of_split_words_entail_wit_11_3 : split_words_entail_wit_11_3.
+Lemma proof_of_split_words_entail_wit_11_2 : split_words_entail_wit_11_2.
 Proof.
   pre_process_default.
   assert (Hk : k = len) by lia.
@@ -1350,8 +1342,7 @@ Proof.
     unfold word_row_125, c_string.
     reflexivity.
   }
-  eapply derivable1_trans.
-  2: apply c125_orp_intros_4_2.
+  try (eapply derivable1_trans; [| apply c125_orp_intros_4_2]).
   Exists (output_ptrs_2 ++ cons w nil)
     (output_rows_2 ++ cons (word_row_125 str_l start n) nil).
   replace (len + 1) with (Zlength (word_row_125 str_l start n)).
@@ -1377,7 +1368,7 @@ Proof.
   exact PreH27.
 Qed.
 
-Lemma proof_of_split_words_entail_wit_11_4 : split_words_entail_wit_11_4.
+Lemma proof_of_split_words_entail_wit_11_1 : split_words_entail_wit_11_1.
 Proof.
   pre_process_default.
   assert (Hk : k = len) by lia.
@@ -1390,8 +1381,7 @@ Proof.
     unfold word_row_125, c_string.
     reflexivity.
   }
-  eapply derivable1_trans.
-  2: apply c125_orp_intros_4_3.
+  try (eapply derivable1_trans; [| apply c125_orp_intros_4_3]).
   Exists (output_ptrs_2 ++ cons w nil)
     (output_rows_2 ++ cons (word_row_125 str_l start n) nil).
   replace (len + 1) with (Zlength (word_row_125 str_l start n)).
@@ -1526,7 +1516,7 @@ Proof.
   pre_process_default.
   Exists (cons retval_2 nil) out_l.
   sep_apply_l_atomic (PtrArray.seg_single data 0 retval_2).
-  sep_apply_l_atomic (PtrArray.undef_missing_i_to_undef_seg_head data 0 (n + 1) ltac:(lia)).
+  try (sep_apply_l_atomic (PtrArray.undef_missing_i_to_undef_seg_head data 0 (n + 1) ltac:(lia))).
   unfold store_string.
   entailer!;
   try solve [

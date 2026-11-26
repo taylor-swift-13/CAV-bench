@@ -1,0 +1,5 @@
+确认了 `contract_program_mismatch_blocker`，没有继续进入 proof/final-check。
+
+核心问题在 [verify_20260623_221032v_p062_derivative.c](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260623_221032v_p062_derivative/verify_20260623_221032v_p062_derivative.c:16) 和 [p062_derivative.v](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260623_221032v_p062_derivative/deps/p062_derivative.v:1)：C 程序实际操作的是 `float*`，但 staged bare spec 把 `float_array` 建模成依赖 `IntArray.full` 的整数数组断言。按当前 QCP workflow，symexec 无法从这个 opaque external predicate 推出 `xs[i]` / `out.data[i - 1]` 的读写权限，因此卡在 loop 前的 memory-read precondition，且这个问题不能靠只改 annotation 或 manual proof 修复，必须回到 contract/spec 决策层。
+
+我把结论和证据写到了 [issues.md](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260623_221032v_p062_derivative/logs/issues.md:1) 和 [metrics.md](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260623_221032v_p062_derivative/logs/metrics.md:1)。Final Result: Fail

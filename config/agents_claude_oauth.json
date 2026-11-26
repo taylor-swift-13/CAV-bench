@@ -1,0 +1,5 @@
+{
+  "bins": {
+    "claude": "/home/yangfp/CAV/DLC/CAV-bench/scripts/claude_oauth_wrapper.sh"
+  }
+}

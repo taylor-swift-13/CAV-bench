@@ -1,0 +1,5 @@
+Implemented the contract artifacts for `p011_string_xor` in [p011_string_xor.c](/home/yangfp/CAV/C/mid/humaneval/p011_string_xor.c) and [p011_string_xor.v](/home/yangfp/CAV/C/mid/humaneval/p011_string_xor.v). The C contract preserves the required `strlen`/`malloc_char_array` stubs, uses the required bare include names, and specifies the function’s mathematical effect via a definition-only companion predicate `string_xor_result`.
+
+I also updated [issues.md](/home/yangfp/CAV/C/output/contract_20260610_233924c_p011_string_xor/logs/issues.md) and [metrics.md](/home/yangfp/CAV/C/output/contract_20260610_233924c_p011_string_xor/logs/metrics.md). One substantive contract tightening was necessary: both input lengths are required to be `< INT_MAX - 1`, so the internal `malloc_char_array(n + 1)` call is provably within its stub contract.
+
+I could not run the contract gates in this shell: `check_spec_wellformed` and `coqc` were not available in `PATH`.

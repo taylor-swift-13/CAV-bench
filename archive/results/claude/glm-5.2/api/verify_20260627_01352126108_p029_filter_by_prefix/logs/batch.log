@@ -1,0 +1,26 @@
+[ark-4-glm] START p029_filter_by_prefix ts=20260627_01352126108
+[verify] workspace=/home/yangfp/CAV/DLC/CAV/output/verify_20260627_01352126108_p029_filter_by_prefix
+[verify] input_c=/home/yangfp/CAV/DLC/CAV/input/humaneval/p029_filter_by_prefix.c
+[verify] function_name=p029_filter_by_prefix
+[verify] input_v=/home/yangfp/CAV/DLC/CAV/input/humaneval/p029_filter_by_prefix.v
+[verify] annotated_c=/home/yangfp/CAV/DLC/CAV/annotated/verify_20260627_01352126108_p029_filter_by_prefix.c
+[verify] qcp_agent_c=/home/yangfp/CAV/DLC/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260627_01352126108_p029_filter_by_prefix/verify_20260627_01352126108_p029_filter_by_prefix.c
+[verify] agent=claude
+[verify] model=glm-5.2
+[verify] reasoning_effort=api
+[verify] reasoning_effort_supported=False
+[verify] claude_effort_supported=True
+[verify] agent_exec_start attempt=1 round_timeout_seconds=5399 total_budget_seconds=5400
+[verify] deps_spec_integrity=passed
+[verify] agent_exec_completed attempt=1 exit_code=0
+[verify] annotated_collection=collected QCP annotated C: /home/yangfp/CAV/DLC/CAV/annotated/verify_20260627_01352126108_p029_filter_by_prefix.c <- /home/yangfp/CAV/DLC/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260627_01352126108_p029_filter_by_prefix/verify_20260627_01352126108_p029_filter_by_prefix.c
+[verify] log_collection count=2
+[verify] artifact_collection count=4
+[verify] verify_completed=verify_audit_success:/home/yangfp/CAV/DLC/CAV/output/verify_20260627_01352126108_p029_filter_by_prefix/logs/verify_audit.json;audit_check_success:/home/yangfp/CAV/DLC/CAV/output/verify_20260627_01352126108_p029_filter_by_prefix/logs/audit_check_coqc.log
+[verify] cleaned_compile_artifacts count=0
+[verify] stdout_jsonl=/home/yangfp/CAV/DLC/CAV/output/verify_20260627_01352126108_p029_filter_by_prefix/logs/agent_stdout_20260627_013522.jsonl
+[verify] stdout_timeline=/home/yangfp/CAV/DLC/CAV/output/verify_20260627_01352126108_p029_filter_by_prefix/logs/agent_stdout_20260627_013522.jsonl.timeline.tsv
+[verify] stderr_log=/home/yangfp/CAV/DLC/CAV/output/verify_20260627_01352126108_p029_filter_by_prefix/logs/agent_stderr_20260627_013522.log
+[verify] last_message=/home/yangfp/CAV/DLC/CAV/output/verify_20260627_01352126108_p029_filter_by_prefix/logs/agent_last_message_20260627_013522.txt
+/home/yangfp/CAV/DLC/CAV/output/verify_20260627_01352126108_p029_filter_by_prefix
+[ark-4-glm] RUN_DONE p029_filter_by_prefix rc=0 workspace=output/verify_20260627_01352126108_p029_filter_by_prefix

@@ -1,0 +1,19 @@
+Everything is confirmed green. The `Print Assumptions` shows only the standard QCP framework axioms (`CNotation.*` C-front-end and `functional_extensionality`) that are inherent to every QCP separation-logic proof — I introduced no new axioms and no `Admitted`.
+
+## Summary
+
+The case `verify_20260711_17505324781_p006_parse_nested_parens` is fully verified.
+
+**What I did (contract + executable program preserved verbatim):**
+- Added a single verification annotation — an `Inv Assert` loop invariant for the main scanning `for` loop — expressed predicate-first over the staged `paren_prefix_*` / `paren_step_*` observers. No change to the function `Require`/`Ensure` or the C body.
+- Ran symexec, iterating the invariant twice to make it provable/complete:
+  - added `0 <= in_group && in_group <= 1` so symexec could derive the `out->size < len` bound for the int `undef_seg` boundary write (fixed an `Assign Exec fail`);
+  - carried `Zlength l = len` and `forall k, 0<=k<len -> Znth k l 0 <> 0` so the return witnesses are dischargeable.
+- Wrote `proof_manual.v`: 9 pure helper lemmas (a `paren_scan_aux` fold-over-append + one-character step lemmas, proved by induction) and all **9 manual witnesses** (`entail_wit_1`, `entail_wit_2_1..2_6`, `return_wit_1/2`), each genuinely proved with `Qed` — no `Admitted`, no added `Axiom`. `proof_auto.v` was left untouched.
+
+**Final-check (dependency-ordered coqc, all EXIT 0):**
+`deps/string_bridge → deps/p006 → goal → proof_auto → proof_manual → goal_check`. `goal_check.v` (`Module VC_Correctness : VC_Correct`) compiles, so every VC (auto + manual) is discharged.
+
+**Deliverables:** annotated C, four target `.v` files, and `logs/issues.md` + `logs/metrics.md` are in the QCP mirror; temporary probes/backups under the Coq dir's `.tmp/` were cleaned. The read-only `deps/` were not modified.
+
+Final Result: Success

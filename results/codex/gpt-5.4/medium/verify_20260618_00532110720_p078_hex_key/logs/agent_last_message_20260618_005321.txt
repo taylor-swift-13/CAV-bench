@@ -1,0 +1,8 @@
+`p078_hex_key` 的 annotation 已补上并能通过 `symexec`，当前生成文件也已刷新；阻塞点在 `p078_hex_key_proof_manual.v` 的 manual witness 证明接线。我尝试把缺失的 `entail/return` witness 做成正式 Coq 证明，也尝试按当前 `goal.v` 的生成结构最小接入，但还没有得到能通过 `goal_check` 和 `run_audit.sh` 的版本。
+
+当前可确认的状态：
+- [verify_20260618_00532110720_p078_hex_key.c](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260618_00532110720_p078_hex_key/verify_20260618_00532110720_p078_hex_key.c) 已加入循环 `Inv Assert`，`symexec` 成功。
+- [p078_hex_key_goal.v](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260618_00532110720_p078_hex_key/p078_hex_key_goal.v) / `proof_auto.v` / `goal_check.v` 已生成。
+- 当前失败点是 [p078_hex_key_proof_manual.v](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260618_00532110720_p078_hex_key/p078_hex_key_proof_manual.v) 的 witness 证明未完成，因此完整 `coqc` 链和 audit 还没过。
+
+我没有写 `Final Result: Success`，也没有确认 `contract_program_mismatch_blocker`。

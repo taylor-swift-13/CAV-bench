@@ -1,0 +1,15 @@
+Blocked on symexec before goal generation.
+
+What I changed:
+- Added the `strlen` call-site binding `/*@ where l = l, n = len */` in [`verify_20260608_23510225487_p006_parse_nested_parens.c`](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260608_23510225487_p006_parse_nested_parens/verify_20260608_23510225487_p006_parse_nested_parens.c).
+- Iterated on loop invariants and branch asserts, but QCP still rejects the loop path around `out`.
+
+Current blocker:
+- `symexec` stops with `cannot find the program variable out(375) in assertion` at the loop entry / branch path.
+- The generated Rocq files remain empty, so `coqc` and `run_audit.sh` have not reached a passing state.
+
+Logs recorded here:
+- [`issues.md`](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260608_23510225487_p006_parse_nested_parens/logs/issues.md)
+- [`metrics.md`](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260608_23510225487_p006_parse_nested_parens/logs/metrics.md)
+
+This does not look like a confirmed contract-program mismatch blocker yet. The remaining issue is an assertion-shape / pointer-bridge problem around `out` in the loop.

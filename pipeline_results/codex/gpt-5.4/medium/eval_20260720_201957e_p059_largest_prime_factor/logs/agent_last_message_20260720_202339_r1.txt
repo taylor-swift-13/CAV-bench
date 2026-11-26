@@ -1,0 +1,13 @@
+Judgment is complete. I wrote the required files under `../output/eval_20260720_201957e_p059_largest_prime_factor/logs/`:
+
+- `issues.md`
+- `metrics.md`
+- `final_result.md`
+
+The verdict is `Spec verdict: Buggy`, `Judge verdict: Fail`, `Final Result: Fail`.
+
+The two substantive reasons are:
+1. The precondition is too strong because `(! prime(n))` excludes prime inputs, even though `LargestPrimeFactor(n, n)` is valid for prime `n`.
+2. The precondition is not safe enough because `i * i <= n` can overflow signed `int` on admitted inputs such as `n = 2147483646` when `i` reaches `46341`.
+
+One requested doc path, `.agents/skills/annotation-filling/docs/predicate-first-annotation.md`, does not exist in this repo. I noted that in `metrics.md` and used `.agents/skills/annotation-filling/docs/pure-proposition-predicates.md` as the closest predicate-first fallback within the allowed doc directory.

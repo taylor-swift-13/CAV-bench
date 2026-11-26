@@ -1,0 +1,12 @@
+Manual proof is still not compiling. The VC is now back in the stronger shape from the regenerated goal, but `p087_get_row_proof_manual.v` is blocked on one stubborn `nth` rewrite in the `Hlens_bound` branch.
+
+What’s done:
+- `QCP_examples/CAV/verify_20260629_03073017018_p087_get_row/verify_20260629_03073017018_p087_get_row.c` is annotated with the stronger loop invariants.
+- `SeparationLogic/examples/CAV/verify_20260629_03073017018_p087_get_row/deps/p087_get_row.v` is updated and compiles.
+- `symexec` was rerun and regenerated the goal files.
+- I refreshed the generated deps/goal/auto `.vo` files so the current VC shape is visible to Coq.
+
+Current blocker:
+- `SeparationLogic/examples/CAV/verify_20260629_03073017018_p087_get_row/p087_get_row_proof_manual.v` fails in the proof of `proof_of_get_row_safety_wit_3`, specifically in the list-bound branch around the `nth`/`firstn` rewrite.
+
+I have not written `logs/issues.md` / `logs/metrics.md` yet, and I have not completed the final QCP compile chain.

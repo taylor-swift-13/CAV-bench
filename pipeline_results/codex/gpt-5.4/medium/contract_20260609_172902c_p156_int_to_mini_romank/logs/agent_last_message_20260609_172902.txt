@@ -1,0 +1,8 @@
+Completed the contract workflow for `p156_int_to_mini_romank`.
+
+The generated artifacts are [p156_int_to_mini_romank.c](/home/yangfp/CAV/C/CAV/mid/humaneval/p156_int_to_mini_romank.c:1) and [p156_int_to_mini_romank.v](/home/yangfp/CAV/C/CAV/mid/humaneval/p156_int_to_mini_romank.v:1). I also updated [issues.md](/home/yangfp/CAV/C/CAV/pipeline_results/codex/gpt-5.4/medium/contract_20260609_172902c_p156_int_to_mini_romank/logs/issues.md:1) and [metrics.md](/home/yangfp/CAV/C/CAV/pipeline_results/codex/gpt-5.4/medium/contract_20260609_172902c_p156_int_to_mini_romank/logs/metrics.md:1).
+
+Verification gates passed:
+- `check_spec_wellformed`: `well_formed` with `symexec_exit=0`
+- definition-only audit on `.v`: pass
+- `coqc mid/humaneval/p156_int_to_mini_romank.v`: pass

@@ -1,0 +1,15 @@
+Completed the QCP mirror verification for `p078_hex_key`.
+
+Updated:
+- [verify_20260626_1519361093_p078_hex_key.c](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260626_1519361093_p078_hex_key/verify_20260626_1519361093_p078_hex_key.c)
+- [p078_hex_key_proof_manual.v](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260626_1519361093_p078_hex_key/p078_hex_key_proof_manual.v)
+- [issues.md](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260626_1519361093_p078_hex_key/logs/issues.md)
+- [metrics.md](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260626_1519361093_p078_hex_key/logs/metrics.md)
+
+Verified:
+- `symexec` passed.
+- All provided `coqc` commands passed through `p078_hex_key_goal_check.v`.
+- `p078_hex_key_proof_manual.v` has no `Admitted`, no top-level `Axiom`, and no helper definitions/lemmas.
+- Active case `.tmp` and `.aux` files were cleaned. `logs/.tmp` has busy tool-runtime mount points that could not be removed from inside the process; this is recorded in `metrics.md`.
+
+Final Result: Success

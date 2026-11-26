@@ -1,0 +1,4 @@
+[opencode-ark-8-glm] START p109_move_one_ball ts=20260720_23080417914
+[opencode-ark-8-glm] RUN_DONE p109_move_one_ball rc=0 workspace=output/verify_20260720_23080417914_p109_move_one_ball
+[opencode-ark-8-glm] COPIED p109_move_one_ball -> /home/yangfp/CAV/main/CAV-bench/results/opencode/glm-5.2/api/verify_20260720_23080417914_p109_move_one_ball
+[opencode-ark-8-glm] DONE p109_move_one_ball rc=0 workspace=output/verify_20260720_23080417914_p109_move_one_ball

@@ -1,0 +1,16 @@
+2026-06-12T08:14:35.239311Z ERROR codex_core::tools::router: error=exec_command failed for `/bin/bash -lc 'rm -f SeparationLogic/examples/CAV/verify_20260611_17150426251_p127_intersection/deps/p127_intersection.vo SeparationLogic/examples/CAV/verify_20260611_17150426251_p127_intersection/deps/p127_intersection.glob SeparationLogic/examples/CAV/verify_20260611_17150426251_p127_intersection/deps/p127_intersection.vos SeparationLogic/examples/CAV/verify_20260611_17150426251_p127_intersection/deps/p127_intersection.vok SeparationLogic/examples/CAV/verify_20260611_17150426251_p127_intersection/deps/.p127_intersection.aux'`: CreateProcess { message: "Rejected(\"`/bin/bash -lc 'rm -f SeparationLogic/examples/CAV/verify_20260611_17150426251_p127_intersection/deps/p127_intersection.vo SeparationLogic/examples/CAV/verify_20260611_17150426251_p127_intersection/deps/p127_intersection.glob SeparationLogic/examples/CAV/verify_20260611_17150426251_p127_intersection/deps/p127_intersection.vos SeparationLogic/examples/CAV/verify_20260611_17150426251_p127_intersection/deps/p127_intersection.vok SeparationLogic/examples/CAV/verify_20260611_17150426251_p127_intersection/deps/.p127_intersection.aux'` rejected: blocked by policy\")" }
+2026-06-12T08:25:34.271969Z ERROR codex_core::tools::router: error=Exit code: 1
+Wall time: 0.4 seconds
+Output:
+Failed to write file /home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260612_16002313418_p127_intersection/run_audit.sh
+
+2026-06-12T08:25:57.710243Z ERROR codex_core::tools::router: error=Exit code: 1
+Wall time: 0.4 seconds
+Output:
+Failed to write file /home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260612_16002313418_p127_intersection/run_audit.sh
+
+2026-06-12T08:57:59.120678Z ERROR codex_api::endpoint::responses_websocket: failed to connect to websocket: IO error: tls handshake eof, url: wss://chatgpt.com/backend-api/codex/responses
+2026-06-12T08:57:59.618916Z ERROR codex_api::endpoint::responses_websocket: failed to connect to websocket: IO error: tls handshake eof, url: wss://chatgpt.com/backend-api/codex/responses
+2026-06-12T08:58:00.537765Z ERROR codex_api::endpoint::responses_websocket: failed to connect to websocket: IO error: tls handshake eof, url: wss://chatgpt.com/backend-api/codex/responses
+2026-06-12T08:58:02.172375Z ERROR codex_api::endpoint::responses_websocket: failed to connect to websocket: IO error: tls handshake eof, url: wss://chatgpt.com/backend-api/codex/responses
+2026-06-12T08:58:05.478254Z ERROR codex_api::endpoint::responses_websocket: failed to connect to websocket: IO error: tls handshake eof, url: wss://chatgpt.com/backend-api/codex/responses

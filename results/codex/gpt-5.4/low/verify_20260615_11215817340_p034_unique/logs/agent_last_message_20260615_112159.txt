@@ -1,0 +1,11 @@
+目前没完成。`symexec` 已经跑通，当前修改在 [verify_20260615_11215817340_p034_unique.c](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260615_11215817340_p034_unique/verify_20260615_11215817340_p034_unique.c) 给 `contains` 和 `p034_unique` 两个循环补上了 invariant；但 final audit 仍未通过。
+
+卡点在 [p034_unique_proof_manual.v](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260615_11215817340_p034_unique/p034_unique_proof_manual.v)。`run_audit.sh` 重新跑完整链路后，`goal_check` 需要的 manual witnesses 至少还缺这些：
+`proof_of_contains_return_wit_1`
+`proof_of_contains_return_wit_2`
+`proof_of_p034_unique_entail_wit_1`
+`proof_of_p034_unique_entail_wit_2_1`
+`proof_of_p034_unique_entail_wit_2_2`
+`proof_of_p034_unique_return_wit_1`
+
+当前没有写 `issues.md` / `metrics.md`，因为结果还不是成功，也还没确认是 `contract_program_mismatch_blocker`。

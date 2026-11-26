@@ -1,0 +1,30 @@
+Everything is complete. Here's a summary of the work done:
+
+**Final Result: Success**
+
+## Summary
+
+### Annotation
+Added a loop invariant (`Inv Assert`) before the `for` loop at line 49-59 with:
+- `n == len` - connection between local variable and parameter
+- `str == str@pre` - pointer stability
+- `2 <= n` - lower bound from if-check
+- `n <= 2147302921` - upper bound from function Require
+- `2 <= i` - loop counter range
+- `(i-1)*(i-1) <= n` - bounds `i` for overflow safety of `i*i`
+- `forall k...` - no zero bytes in string
+- `prime_prefix(i, n)` - no divisors found in [2, i)
+- `CharArray::full(...)` - string memory permission
+
+### Proofs (7 manual witnesses)
+All 7 manual witnesses in `proof_manual.v` are fully proved with no `Admitted`:
+1. `safety_wit_4` - `i*i` overflow safety
+2. `safety_wit_8` - `i+1` overflow safety
+3. `entail_wit_1` - loop invariant establishment (with store value rewrite)
+4. `entail_wit_2` - loop invariant preservation (prime_prefix extension)
+5. `return_wit_1` - return 1 (prime length proven via prime_prefix + i*i > len)
+6. `return_wit_2` - return 0 from loop (divisor found contradicts prime_len)
+7. `return_wit_3` - return 0 for n < 2 (contradicts prime_len requirement)
+
+### Compilation
+All files compile in dependency order: deps → goal → proof_auto → proof_manual → goal_check.

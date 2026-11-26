@@ -1,0 +1,19 @@
+{
+  "ok": true,
+  "workspace": "/home/yangfp/CAV/main/CAV-bench/pipeline_results/codex/gpt-5.4/medium/verify_20260720_060934v_p079_decimal_to_binary",
+  "case": "verify_20260720_060934v_p079_decimal_to_binary",
+  "inputs": {
+    "input_c": "/home/yangfp/CAV/main/CAV-bench/mid/humaneval/p079_decimal_to_binary.c",
+    "input_v": "/home/yangfp/CAV/main/CAV-bench/mid/humaneval/p079_decimal_to_binary.v",
+    "annotated_c": "/home/yangfp/CAV/main/CAV-bench/annotated/verify_20260720_060934v_p079_decimal_to_binary.c"
+  },
+  "summary": {
+    "findings": 0,
+    "errors": 0,
+    "warnings": 0,
+    "groups": {},
+    "categories": {},
+    "ok": true
+  },
+  "findings": []
+}

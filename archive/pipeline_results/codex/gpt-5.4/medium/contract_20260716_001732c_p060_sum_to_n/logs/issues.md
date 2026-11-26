@@ -1,0 +1,6 @@
+- RTE/UB audit:
+  - Restricted input to `1 <= n <= 65535` so `n + 1`, `n * (n + 1)`, and the final result `n * (n + 1) / 2` stay within signed 32-bit `int`.
+- Gate issue:
+  - `check_spec_wellformed ../mid/humaneval/p060_sum_to_n.c` could not be executed because `check_spec_wellformed` is not available on `PATH` in this environment (`/bin/bash: line 1: check_spec_wellformed: command not found`).
+- Sanity checks completed:
+  - `cc -fsyntax-only -IQCP_examples/QCP_demos_LLM ../mid/humaneval/p060_sum_to_n.c` passed.

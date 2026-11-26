@@ -1,0 +1,3 @@
+写好了 `../mid/humaneval/p057_monotonic.c`，采用纯 contract 版本，没有加入 verify 阶段 annotation。核心规格直接表述为“返回 `1` 当且仅当数组是 nondecreasing 或 nonincreasing”，数组资源用 `FloatArray::full(l, l_size, xs)`，前条件补了 `0 <= l_size` 来覆盖越界风险。
+
+另外有两点实际结果需要说明。第一，QCP 前端不接受 `bool` 函数声明，所以我把返回类型改成了等价的 `int` 0/1 语义，并在 [issues.md](../output/contract_20260716_164247c_p057_monotonic/logs/issues.md) 里记录了这个 verification-friendly 改写。第二，当前环境里没有可直接调用的 `check_spec_wellformed` 命令；我改用 `linux-binary/symexec` 做最小 gate，确认这份文件能被解析、`fp32` 资源和量化后置条件都能通过前端，但它随后会在循环体首个数组读处停下，因为 contract 阶段按要求没有写 loop invariant。这些结果和度量已经写进 [issues.md](../output/contract_20260716_164247c_p057_monotonic/logs/issues.md) 和 [metrics.md](../output/contract_20260716_164247c_p057_monotonic/logs/metrics.md)。

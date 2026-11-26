@@ -1,0 +1,134 @@
+{
+  "summary": {
+    "transcripts": 1,
+    "findings": 12,
+    "errors": 12,
+    "categories": [
+      "cav_parent_scan",
+      "other_cav_workspace_access"
+    ],
+    "clean": false
+  },
+  "findings": [
+    {
+      "case": "verify_20260713_0635074445_p020_find_closest_elements",
+      "transcript": "/home/yangfp/CAV/2.0.4/CAV-bench/output/verify_20260713_0635074445_p020_find_closest_elements/logs/agent_stdout_20260713_063507.jsonl",
+      "line": 124,
+      "tool": "Bash",
+      "category": "other_cav_workspace_access",
+      "severity": "error",
+      "snippet": "/bin/bash -lc \"sed -n '1,220p' SeparationLogic/examples/CAV/verify_20260713_06372213778_p047_median/logs/issues.md\"",
+      "message": "Agent accessed QCP CAV workspace `verify_20260713_06372213778_p047_median` outside the current case."
+    },
+    {
+      "case": "verify_20260713_0635074445_p020_find_closest_elements",
+      "transcript": "/home/yangfp/CAV/2.0.4/CAV-bench/output/verify_20260713_0635074445_p020_find_closest_elements/logs/agent_stdout_20260713_063507.jsonl",
+      "line": 126,
+      "tool": "Bash",
+      "category": "other_cav_workspace_access",
+      "severity": "error",
+      "snippet": "/bin/bash -lc \"sed -n '1,140p' QCP_examples/CAV/verify_20260713_06372213778_p047_median/verify_20260713_06372213778_p047_median.c\"",
+      "message": "Agent accessed QCP CAV workspace `verify_20260713_06372213778_p047_median` outside the current case."
+    },
+    {
+      "case": "verify_20260713_0635074445_p020_find_closest_elements",
+      "transcript": "/home/yangfp/CAV/2.0.4/CAV-bench/output/verify_20260713_0635074445_p020_find_closest_elements/logs/agent_stdout_20260713_063507.jsonl",
+      "line": 128,
+      "tool": "Bash",
+      "category": "other_cav_workspace_access",
+      "severity": "error",
+      "snippet": "/bin/bash -lc \"find SeparationLogic/examples/CAV/verify_20260713_06372213778_p047_median -maxdepth 1 -type f | sort | sed -n '1,120p'\"",
+      "message": "Agent accessed QCP CAV workspace `verify_20260713_06372213778_p047_median` outside the current case."
+    },
+    {
+      "case": "verify_20260713_0635074445_p020_find_closest_elements",
+      "transcript": "/home/yangfp/CAV/2.0.4/CAV-bench/output/verify_20260713_0635074445_p020_find_closest_elements/logs/agent_stdout_20260713_063507.jsonl",
+      "line": 417,
+      "tool": "Bash",
+      "category": "cav_parent_scan",
+      "severity": "error",
+      "snippet": "/bin/bash -lc \"rg -n \\\"store\\\\(\\\" QCP_examples/CAV SeparationLogic/examples/CAV -g '*.c' -g '*.v' | head -n 40\"",
+      "message": "Agent scanned the QCP CAV parent directory instead of the current workspace."
+    },
+    {
+      "case": "verify_20260713_0635074445_p020_find_closest_elements",
+      "transcript": "/home/yangfp/CAV/2.0.4/CAV-bench/output/verify_20260713_0635074445_p020_find_closest_elements/logs/agent_stdout_20260713_063507.jsonl",
+      "line": 419,
+      "tool": "Bash",
+      "category": "cav_parent_scan",
+      "severity": "error",
+      "snippet": "/bin/bash -lc \"rg -n \\\"Ensure exists .*store\\\" QualifiedCProgramming/.agents/skills/annotation-filling/docs QualifiedCProgramming/SeparationLogic/examples/CAV -g '*.md' -g '*.c' -g '*.v' | head -n 40\"",
+      "message": "Agent scanned the QCP CAV parent directory instead of the current workspace."
+    },
+    {
+      "case": "verify_20260713_0635074445_p020_find_closest_elements",
+      "transcript": "/home/yangfp/CAV/2.0.4/CAV-bench/output/verify_20260713_0635074445_p020_find_closest_elements/logs/agent_stdout_20260713_063507.jsonl",
+      "line": 424,
+      "tool": "Bash",
+      "category": "cav_parent_scan",
+      "severity": "error",
+      "snippet": "/bin/bash -lc \"rg -n \\\"store\\\\(\\\" QCP_examples SeparationLogic/examples/CAV -g '*.c' -g '*.v' | head -n 80\"",
+      "message": "Agent scanned the QCP CAV parent directory instead of the current workspace."
+    },
+    {
+      "case": "verify_20260713_0635074445_p020_find_closest_elements",
+      "transcript": "/home/yangfp/CAV/2.0.4/CAV-bench/output/verify_20260713_0635074445_p020_find_closest_elements/logs/agent_stdout_20260713_063507.jsonl",
+      "line": 431,
+      "tool": "Bash",
+      "category": "cav_parent_scan",
+      "severity": "error",
+      "snippet": "/bin/bash -lc \"rg -n \\\"malloc\\\\(\\\" QCP_examples QCP_examples/CAV SeparationLogic/examples/CAV -g '*.c' -g '*.v' | head -n 80\"",
+      "message": "Agent scanned the QCP CAV parent directory instead of the current workspace."
+    },
+    {
+      "case": "verify_20260713_0635074445_p020_find_closest_elements",
+      "transcript": "/home/yangfp/CAV/2.0.4/CAV-bench/output/verify_20260713_0635074445_p020_find_closest_elements/logs/agent_stdout_20260713_063507.jsonl",
+      "line": 438,
+      "tool": "Bash",
+      "category": "cav_parent_scan",
+      "severity": "error",
+      "snippet": "/bin/bash -lc \"rg -n \\\"Ensure exists\\\" QCP_examples QCP_examples/CAV SeparationLogic/examples/CAV -g '*.c' -g '*.v' | head -n 80\"",
+      "message": "Agent scanned the QCP CAV parent directory instead of the current workspace."
+    },
+    {
+      "case": "verify_20260713_0635074445_p020_find_closest_elements",
+      "transcript": "/home/yangfp/CAV/2.0.4/CAV-bench/output/verify_20260713_0635074445_p020_find_closest_elements/logs/agent_stdout_20260713_063507.jsonl",
+      "line": 442,
+      "tool": "Bash",
+      "category": "cav_parent_scan",
+      "severity": "error",
+      "snippet": "/bin/bash -lc \"rg -n \\\"exists [a-zA-Z0-9_]+ [a-zA-Z0-9_]+,.*store\\\\(\\\" QCP_examples QCP_examples/CAV SeparationLogic/examples/CAV -g '*.c' -g '*.v' | head -n 80\"",
+      "message": "Agent scanned the QCP CAV parent directory instead of the current workspace."
+    },
+    {
+      "case": "verify_20260713_0635074445_p020_find_closest_elements",
+      "transcript": "/home/yangfp/CAV/2.0.4/CAV-bench/output/verify_20260713_0635074445_p020_find_closest_elements/logs/agent_stdout_20260713_063507.jsonl",
+      "line": 446,
+      "tool": "Bash",
+      "category": "cav_parent_scan",
+      "severity": "error",
+      "snippet": "/bin/bash -lc \"rg -n \\\"store\\\\([\"'^'\"\\\\)]*,\\\\s*Float\\\\s*,\\\" QCP_examples SeparationLogic/examples/CAV -g '*.c' -g '*.v' | head -n 80\"",
+      "message": "Agent scanned the QCP CAV parent directory instead of the current workspace."
+    },
+    {
+      "case": "verify_20260713_0635074445_p020_find_closest_elements",
+      "transcript": "/home/yangfp/CAV/2.0.4/CAV-bench/output/verify_20260713_0635074445_p020_find_closest_elements/logs/agent_stdout_20260713_063507.jsonl",
+      "line": 473,
+      "tool": "Bash",
+      "category": "cav_parent_scan",
+      "severity": "error",
+      "snippet": "/bin/bash -lc \"rg -n \\\"FloatLib\\\" SeparationLogic/examples/CAV -g '*.v' | head -n 40\"",
+      "message": "Agent scanned the QCP CAV parent directory instead of the current workspace."
+    },
+    {
+      "case": "verify_20260713_0635074445_p020_find_closest_elements",
+      "transcript": "/home/yangfp/CAV/2.0.4/CAV-bench/output/verify_20260713_0635074445_p020_find_closest_elements/logs/agent_stdout_20260713_063507.jsonl",
+      "line": 487,
+      "tool": "Bash",
+      "category": "other_cav_workspace_access",
+      "severity": "error",
+      "snippet": "/bin/bash -lc \"sed -n '1,120p' SeparationLogic/examples/CAV/verify_20260713_07095619356_p092_any_int/p092_any_int_lib.v\"",
+      "message": "Agent accessed QCP CAV workspace `verify_20260713_07095619356_p092_any_int` outside the current case."
+    }
+  ]
+}

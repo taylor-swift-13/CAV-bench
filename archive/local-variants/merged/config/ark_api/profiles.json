@@ -1,0 +1,92 @@
+{
+  "ark-1-deepseek": {
+    "agent": "claude",
+    "api_key": "[REDACTED_CREDENTIAL]",
+    "base_url": "https://ark.cn-beijing.volces.com/api/coding",
+    "model": "deepseek-v4-pro"
+  },
+  "ark-1-glm": {
+    "agent": "claude",
+    "api_key": "[REDACTED_CREDENTIAL]",
+    "base_url": "https://ark.cn-beijing.volces.com/api/coding",
+    "model": "glm-5.2"
+  },
+  "ark-2-deepseek": {
+    "agent": "claude",
+    "api_key": "[REDACTED_CREDENTIAL]",
+    "base_url": "https://ark.cn-beijing.volces.com/api/plan",
+    "model": "deepseek-v4-pro"
+  },
+  "ark-2-glm": {
+    "agent": "claude",
+    "api_key": "[REDACTED_CREDENTIAL]",
+    "base_url": "https://ark.cn-beijing.volces.com/api/plan",
+    "model": "glm-5.2"
+  },
+  "ark-3-deepseek": {
+    "agent": "claude",
+    "api_key": "[REDACTED_CREDENTIAL]",
+    "base_url": "https://ark.cn-beijing.volces.com/api/plan",
+    "model": "deepseek-v4-pro"
+  },
+  "ark-3-glm": {
+    "agent": "claude",
+    "api_key": "[REDACTED_CREDENTIAL]",
+    "base_url": "https://ark.cn-beijing.volces.com/api/plan",
+    "model": "glm-5.2"
+  },
+  "ark-4-deepseek": {
+    "agent": "claude",
+    "api_key": "[REDACTED_CREDENTIAL]",
+    "base_url": "https://ark.cn-beijing.volces.com/api/plan",
+    "model": "deepseek-v4-pro"
+  },
+  "ark-4-glm": {
+    "agent": "claude",
+    "api_key": "[REDACTED_CREDENTIAL]",
+    "base_url": "https://ark.cn-beijing.volces.com/api/plan",
+    "model": "glm-5.2"
+  },
+  "ark-5-deepseek": {
+    "agent": "claude",
+    "api_key": "[REDACTED_CREDENTIAL]",
+    "base_url": "https://ark.cn-beijing.volces.com/api/plan",
+    "model": "deepseek-v4-pro"
+  },
+  "ark-5-glm": {
+    "agent": "claude",
+    "api_key": "[REDACTED_CREDENTIAL]",
+    "base_url": "https://ark.cn-beijing.volces.com/api/plan",
+    "model": "glm-5.2"
+  },
+  "ark-7-deepseek": {
+    "agent": "claude",
+    "api_key": "[REDACTED_CREDENTIAL]",
+    "base_url": "https://ark.cn-beijing.volces.com/api/plan",
+    "model": "deepseek-v4-pro"
+  },
+  "ark-7-glm": {
+    "agent": "claude",
+    "api_key": "[REDACTED_CREDENTIAL]",
+    "base_url": "https://ark.cn-beijing.volces.com/api/plan",
+    "model": "glm-5.2"
+  },
+  "ark-8-deepseek": {
+    "agent": "claude",
+    "api_key": "[REDACTED_CREDENTIAL]",
+    "base_url": "https://ark.cn-beijing.volces.com/api/plan",
+    "model": "deepseek-v4-pro"
+  },
+  "ark-8-glm": {
+    "agent": "claude",
+    "api_key": "[REDACTED_CREDENTIAL]",
+    "base_url": "https://ark.cn-beijing.volces.com/api/plan",
+    "model": "glm-5.2"
+  },
+  "ark-6-glm": {
+    "agent": "claude",
+    "api_key": "[REDACTED_CREDENTIAL]",
+    "base_url": "https://ark.cn-beijing.volces.com/api/coding",
+    "model": "glm-5.2"
+  }
+}

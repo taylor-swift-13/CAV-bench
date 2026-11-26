@@ -1,0 +1,5 @@
+Completed in [p097_multiply_proof_manual.v](/home/yangfp/CAV/2.0.4/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/proof_20260717_09080929427_p097_multiply/p097_multiply_proof_manual.v). I ran symexec exactly once, proved the generated manual obligations, and then passed the full final audit in [run_audit.sh](/home/yangfp/CAV/2.0.4/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/proof_20260717_09080929427_p097_multiply/run_audit.sh), including source-integrity preservation and the full `deps -> goal -> proof_auto -> proof_manual -> goal_check` compile chain.
+
+The required logs are in [issues.md](/home/yangfp/CAV/2.0.4/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/proof_20260717_09080929427_p097_multiply/logs/issues.md) and [metrics.md](/home/yangfp/CAV/2.0.4/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/proof_20260717_09080929427_p097_multiply/logs/metrics.md).
+
+Final Result: Success

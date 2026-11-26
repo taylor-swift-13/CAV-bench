@@ -1,0 +1,10 @@
+当前没有完成到 `Final Result: Success`。
+
+已完成的部分：
+`QCP_examples/CAV/verify_20260611_210111v_p056_correct_bracketing/verify_20260611_210111v_p056_correct_bracketing.c` 里补了 `strlen` 的 `where` 绑定、循环 invariant，以及 `bracket_balance` / `PrefixBalanced` 的 `Extern Coq` 声明。
+`symexec` 现在能跑通，`goal.v` / `proof_auto.v` / `proof_manual.v` 都能生成，且我已经补上并编过 `safety_wit_4` 和 `safety_wit_7` 的 manual proofs。
+
+当前卡点：
+`SeparationLogic/examples/CAV/verify_20260611_210111v_p056_correct_bracketing/p056_correct_bracketing_proof_manual.v` 还在继续补 `entail/return` witnesses，`proof_of_p056_correct_bracketing_return_wit_1` 这条 proof 仍有未关闭子目标，所以 `goal_check.v` 还没通过，完整 audit 也还没到 0。
+
+我没有把未完成状态伪装成成功，也没有写 `Final Result: Success`。

@@ -1,0 +1,5 @@
+我按要求先读了 repo-level verify skill、`MODE_PROOF_ONLY.md`、全部指定的 QCP 官方 skill 和相关 docs，然后检查了当前 active case 目录。
+
+当前不能继续 proof-only：`SeparationLogic/examples/CAV/verify_20260716_121829v_p045_triangle_area/` 里只有 `run_audit.sh`、`logs/` 和空的 `deps/`，缺少应当已 staged 的四个 target 文件 `p045_triangle_area_goal.v`、`p045_triangle_area_proof_auto.v`、`p045_triangle_area_proof_manual.v`、`p045_triangle_area_goal_check.v`，也没有 `last/` 快照可供只读参考。与此同时，你又明确禁止在 proof-only 模式下重跑 `symexec`，所以当前没有可编辑或可编译的 proof target。这不是 `contract_program_mismatch_blocker`，而是 workspace staging mismatch。
+
+我已经把这个 blocker 记录到 [issues.md](/home/yangfp/CAV/2.0.4/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260716_121829v_p045_triangle_area/logs/issues.md) 和 [metrics.md](/home/yangfp/CAV/2.0.4/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260716_121829v_p045_triangle_area/logs/metrics.md)。如果你要我继续，需要二选一：补齐这四个 staged `.v` 文件到 active Coq 目录，或明确允许我先运行 prompt 里的 `symexec` 命令生成它们。

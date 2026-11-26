@@ -26,6 +26,9 @@ Local Open Scope list_scope.
 
 (* Proof helpers moved from p128_prod_signs.v so public contract files expose definitions only. *)
 
+Require Import gt_qcp210_compat.
+Ltac pre_process ::= gt_pre_process.
+
 Lemma fold_right_add_app_single : forall (xs : list Z) (x : Z),
   fold_right Z.add 0 (xs ++ [x]) = fold_right Z.add 0 xs + x.
 Proof.
@@ -293,7 +296,7 @@ Proof.
   apply prod_signs_prefix_neg with (x := Znth i input_l 0); try assumption; lia.
 Qed. 
 
-Lemma proof_of_p128_prod_signs_entail_wit_3_2 : p128_prod_signs_entail_wit_3_2.
+Lemma proof_of_p128_prod_signs_entail_wit_3_3 : p128_prod_signs_entail_wit_3_3.
 Proof.
   pre_process.
   subst current.
@@ -302,7 +305,7 @@ Proof.
   apply prod_signs_prefix_pos with (x := Znth i input_l 0); try assumption; lia.
 Qed. 
 
-Lemma proof_of_p128_prod_signs_entail_wit_3_3 : p128_prod_signs_entail_wit_3_3.
+Lemma proof_of_p128_prod_signs_entail_wit_3_2 : p128_prod_signs_entail_wit_3_2.
 Proof.
   pre_process.
   subst current.

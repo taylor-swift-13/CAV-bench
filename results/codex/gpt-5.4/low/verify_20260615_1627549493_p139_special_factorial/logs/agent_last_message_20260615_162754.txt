@@ -1,0 +1,5 @@
+我完成了当前 case 内允许范围的修复：在 [verify_20260615_1627549493_p139_special_factorial.c](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260615_1627549493_p139_special_factorial/verify_20260615_1627549493_p139_special_factorial.c) 给 `for` 循环补了 invariant，`symexec` 现在已经到文件尾，生成了新的 `goal/proof_auto/goal_check`，而 [p139_special_factorial_proof_manual.v](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260615_1627549493_p139_special_factorial/p139_special_factorial_proof_manual.v) 仍为空。
+
+剩下的失败不是这个 case 的 annotation/proof 问题，而是官方编译链的外部环境冲突：`coqc` 在编译当前 `goal.v` 时发现 bare import `p139_special_factorial` 同时匹配两个 workspace 下的 `.vo`，其中一个在 `verify_20260615_15495019301_p139_special_factorial`。按你给的边界，我不能修改那个 unrelated workspace，所以无法把 `run_audit.sh` 跑到 0。相关记录已写到 [issues.md](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260615_1627549493_p139_special_factorial/logs/issues.md) 和 [metrics.md](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260615_1627549493_p139_special_factorial/logs/metrics.md)。
+
+如果你允许清理那个旧 workspace 的冲突 `.vo`，我可以继续把官方 audit 跑完。

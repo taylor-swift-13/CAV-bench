@@ -1,0 +1,8 @@
+Follow this skill as the complete workflow: /home/yangfp/CAV/C/CAV/skills/contract/SKILL.md
+
+Inputs:
+- Raw markdown: `/home/yangfp/CAV/C/CAV/raw/humaneval/p159_eat.md`
+- Target function: `p159_eat`
+- Workspace: `/home/yangfp/CAV/C/CAV/pipeline_results/codex/gpt-5.4/medium/contract_20260609_162853c_p159_eat`
+- Output C: `/home/yangfp/CAV/C/CAV/mid/humaneval/p159_eat.c`
+- Optional output V: `/home/yangfp/CAV/C/CAV/mid/humaneval/p159_eat.v`

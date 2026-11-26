@@ -1,0 +1,37 @@
+2026-06-26T07:34:25.554493Z ERROR codex_core::tools::router: error=apply_patch verification failed: Failed to find expected lines in /home/yangfp/CAV/DLC/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260626_15283923006_p007_filter_by_substring/verify_20260626_15283923006_p007_filter_by_substring.c:
+                  output_size == Zlength(output_rows) &&
+                  output_size == Zlength(output_ptrs) &&
+                  ! substring_match_z_7(row, substring_l) &&
+                  hit == 0 &&
+                  data_at(&(out -> data), data) *
+                  data_at(&(out -> size), 0) *
+                  CharPtrArray2::full(strings@pre, strings_size@pre, rows) *
+                  store_string(substring@pre, substring_l) *
+                  PtrArray::seg(data, 0, output_size, output_ptrs) *
+                  PtrArray::undef_seg(data, output_size, strings_size@pre)
+            */
+2026-06-26T07:37:11.372639Z ERROR codex_core::tools::router: error=apply_patch verification failed: Failed to find expected lines in /home/yangfp/CAV/DLC/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260626_15283923006_p007_filter_by_substring/verify_20260626_15283923006_p007_filter_by_substring.c:
+        /*@ Assert
+            exists output_rows output_ptrs row row_ptr,
+              0 <= i && i < strings_size@pre &&
+              0 <= strings_size@pre && strings_size@pre <= 100 &&
+              strings_size == strings_size@pre &&
+              strings == strings@pre &&
+              substring == substring@pre &&
+              out != 0 &&
+              data == out->data &&
+              cur == row_ptr &&
+              row == Znth(i, rows, nil) &&
+              row == c_string(row_payload_z_7(row)) &&
+2026-06-26T07:37:49.231722Z ERROR codex_models_manager::manager: failed to refresh available models: timeout waiting for child process to exit
+2026-06-26T07:44:08.272396Z ERROR codex_core::tools::router: error=apply_patch verification failed: Failed to find expected lines in /home/yangfp/CAV/DLC/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260626_15283923006_p007_filter_by_substring/verify_20260626_15283923006_p007_filter_by_substring.c:
+              data == out->data &&
+              substring != 0 &&
+              row == Znth(i, rows, nil) &&
+              cur == row_ptr &&
+              cur != 0 &&
+              hit == hit_v &&
+              row == c_string(row_payload_z_7(row)) &&
+              valid_string(row_payload_z_7(row)) &&
+              Zlength(row) == string_length(row_payload_z_7(row)) + 1 &&
+              string_length(row_payload_z_7(row)) < INT_MAX &&

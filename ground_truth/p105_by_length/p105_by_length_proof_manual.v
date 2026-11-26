@@ -37,6 +37,9 @@ Local Open Scope sac.
 
 
 
+
+Require Import gt_qcp210_heap_compat.
+
 Lemma int_range_list_105_perm : forall a b,
   int_range_list_105 a ->
   Permutation a b ->
@@ -698,7 +701,7 @@ Ltac prove_digit_hit_105 dval ptr :=
         with (Zlength output_rows_2 + 1)
         by (rewrite Zlength_app, Zlength_cons, Zlength_nil; lia);
       apply split_pure_and_spatial_goals;
-      [ apply ptrarray_snoc_undef_frame_105; lia
+      [ first [solve [entailer!] | apply ptrarray_snoc_undef_frame_105; lia]
       | split_pures;
         try solve [dump_pre_spatial; assumption
                  | dump_pre_spatial; lia
@@ -744,7 +747,7 @@ Ltac finish_digit_hit_named_105
     with (Zlength rows + 1)
     by (rewrite Zlength_app, Zlength_cons, Zlength_nil; lia);
   apply split_pure_and_spatial_goals;
-  [ apply ptrarray_snoc_undef_frame_105; lia
+  [ first [solve [entailer!] | apply ptrarray_snoc_undef_frame_105; lia]
   | split_pures;
     try solve [dump_pre_spatial; assumption
              | dump_pre_spatial; lia
@@ -890,7 +893,7 @@ Proof.
   entailer!.
 Qed.
 
-Lemma proof_of_by_length_entail_wit_9_1 : by_length_entail_wit_9_1.
+Lemma proof_of_by_length_entail_wit_9_11 : by_length_entail_wit_9_11.
 Proof.
   left.
   pre_process_default.
@@ -926,7 +929,7 @@ Proof.
   entailer!.
 Qed.
 
-Lemma proof_of_by_length_entail_wit_9_2 : by_length_entail_wit_9_2.
+Lemma proof_of_by_length_entail_wit_9_10 : by_length_entail_wit_9_10.
 Proof.
   left.
   pre_process_default.
@@ -962,7 +965,7 @@ Proof.
   entailer!.
 Qed.
 
-Lemma proof_of_by_length_entail_wit_9_3 : by_length_entail_wit_9_3.
+Lemma proof_of_by_length_entail_wit_9_9 : by_length_entail_wit_9_9.
 Proof.
   right.
   pre_process_default.
@@ -1012,15 +1015,14 @@ Proof.
     with (Zlength output_rows_2 + 1)
     by (rewrite Zlength_app, Zlength_cons, Zlength_nil; lia).
   apply split_pure_and_spatial_goals.
-  - apply ptrarray_snoc_undef_frame_105.
-    lia.
+  - first [solve [entailer!] | apply ptrarray_snoc_undef_frame_105; lia].
   - split_pures;
     try solve [dump_pre_spatial; assumption
              | dump_pre_spatial; lia
              | dump_pre_spatial; reflexivity].
 Qed.
 
-Lemma proof_of_by_length_entail_wit_9_4 : by_length_entail_wit_9_4.
+Lemma proof_of_by_length_entail_wit_9_8 : by_length_entail_wit_9_8.
 Proof.
   right.
   pre_process_default.
@@ -1070,15 +1072,14 @@ Proof.
     with (Zlength output_rows_2 + 1)
     by (rewrite Zlength_app, Zlength_cons, Zlength_nil; lia).
   apply split_pure_and_spatial_goals.
-  - apply ptrarray_snoc_undef_frame_105.
-    lia.
+  - first [solve [entailer!] | apply ptrarray_snoc_undef_frame_105; lia].
   - split_pures;
     try solve [dump_pre_spatial; assumption
              | dump_pre_spatial; lia
              | dump_pre_spatial; reflexivity].
 Qed.
 
-Lemma proof_of_by_length_entail_wit_9_5 : by_length_entail_wit_9_5.
+Lemma proof_of_by_length_entail_wit_9_7 : by_length_entail_wit_9_7.
 Proof.
   right.
   pre_process_default.
@@ -1094,7 +1095,7 @@ Proof.
     output_rows_2 output_ptrs_2 i k PreH14 PreH25 PreH40.
 Qed.
 
-Lemma proof_of_by_length_entail_wit_9_7 : by_length_entail_wit_9_7.
+Lemma proof_of_by_length_entail_wit_9_5 : by_length_entail_wit_9_5.
 Proof.
   right.
   pre_process_default.
@@ -1102,7 +1103,7 @@ Proof.
     output_rows_2 output_ptrs_2 i k PreH12 PreH24 PreH39.
 Qed.
 
-Lemma proof_of_by_length_entail_wit_9_8 : by_length_entail_wit_9_8.
+Lemma proof_of_by_length_entail_wit_9_4 : by_length_entail_wit_9_4.
 Proof.
   right.
   pre_process_default.
@@ -1110,7 +1111,7 @@ Proof.
     output_rows_2 output_ptrs_2 i k PreH10 PreH23 PreH38.
 Qed.
 
-Lemma proof_of_by_length_entail_wit_9_9 : by_length_entail_wit_9_9.
+Lemma proof_of_by_length_entail_wit_9_3 : by_length_entail_wit_9_3.
 Proof.
   right.
   pre_process_default.
@@ -1118,7 +1119,7 @@ Proof.
     output_rows_2 output_ptrs_2 i k PreH8 PreH22 PreH37.
 Qed.
 
-Lemma proof_of_by_length_entail_wit_9_10 : by_length_entail_wit_9_10.
+Lemma proof_of_by_length_entail_wit_9_2 : by_length_entail_wit_9_2.
 Proof.
   right.
   pre_process_default.
@@ -1126,7 +1127,7 @@ Proof.
     output_rows_2 output_ptrs_2 i k PreH6 PreH21 PreH36.
 Qed.
 
-Lemma proof_of_by_length_entail_wit_9_11 : by_length_entail_wit_9_11.
+Lemma proof_of_by_length_entail_wit_9_1 : by_length_entail_wit_9_1.
 Proof.
   right.
   pre_process_default.
@@ -1187,4 +1188,11 @@ Proof.
   entailer!.
   rewrite PreH24.
   apply derivable1_refl.
+Qed.
+
+Lemma proof_of_by_length_entail_wit_12 : by_length_entail_wit_12.
+Proof.
+  unfold by_length_entail_wit_12; left; intros.
+  Exists output_rows_2 output_ptrs_2 sorted_l_2.
+  entailer!.
 Qed.

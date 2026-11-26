@@ -1,0 +1,5 @@
+`symexec` was run exactly once and succeeded. I edited only [p152_compare_proof_manual.v](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/proof_20260625_23540131885_p152_compare/p152_compare_proof_manual.v) plus the two log files, and the manual proof now discharges the simple arithmetic witnesses and most of the array-shape obligations.
+
+The run is not complete. The remaining blocker is in `proof_of_p152_compare_return_wit_1`, inside the local proof of `problem_152_spec` for `compare_list`; the current compile failure is recorded in [issues.md](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/proof_20260625_23540131885_p152_compare/logs/issues.md). I also recorded the exact status in [metrics.md](/home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/proof_20260625_23540131885_p152_compare/logs/metrics.md).
+
+I did not report `Final Result: Success`, because the QCP final-check sequence did not complete successfully.

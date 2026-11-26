@@ -1,0 +1,8 @@
+Follow this skill as the complete workflow: /home/yangfp/CAV/C/CAV/skills/contract/SKILL.md
+
+Inputs:
+- Raw markdown: `/home/yangfp/CAV/C/CAV/raw/humaneval/p097_multiply.md`
+- Target function: `p097_multiply`
+- Workspace: `/home/yangfp/CAV/C/CAV/pipeline_results/codex/gpt-5.4/medium/contract_20260609_225746c_p097_multiply`
+- Output C: `/home/yangfp/CAV/C/CAV/mid/humaneval/p097_multiply.c`
+- Optional output V: `/home/yangfp/CAV/C/CAV/mid/humaneval/p097_multiply.v`

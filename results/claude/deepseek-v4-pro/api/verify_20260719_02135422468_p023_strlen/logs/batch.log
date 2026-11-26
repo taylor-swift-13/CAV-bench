@@ -1,0 +1,26 @@
+[ark-7-deepseek] START p023_strlen ts=20260719_02135422468
+[verify] workspace=/home/yangfp/CAV/main/CAV-bench/output/verify_20260719_02135422468_p023_strlen
+[verify] input_c=/home/yangfp/CAV/main/CAV-bench/input/humaneval/p023_strlen.c
+[verify] function_name=p023_strlen
+[verify] input_v=/home/yangfp/CAV/main/CAV-bench/input/humaneval/p023_strlen.v
+[verify] annotated_c=/home/yangfp/CAV/main/CAV-bench/annotated/verify_20260719_02135422468_p023_strlen.c
+[verify] qcp_agent_c=/home/yangfp/CAV/main/CAV-bench/QualifiedCProgramming/QCP_examples/CAV/verify_20260719_02135422468_p023_strlen/verify_20260719_02135422468_p023_strlen.c
+[verify] agent=claude
+[verify] model=deepseek-v4-pro
+[verify] reasoning_effort=api
+[verify] reasoning_effort_supported=False
+[verify] claude_effort_supported=True
+[verify] agent_exec_start attempt=1 round_timeout_seconds=5399 total_budget_seconds=5400
+[verify] deps_spec_integrity=passed
+[verify] agent_exec_completed attempt=1 exit_code=0
+[verify] annotated_collection=collected QCP annotated C: /home/yangfp/CAV/main/CAV-bench/annotated/verify_20260719_02135422468_p023_strlen.c <- /home/yangfp/CAV/main/CAV-bench/QualifiedCProgramming/QCP_examples/CAV/verify_20260719_02135422468_p023_strlen/verify_20260719_02135422468_p023_strlen.c
+[verify] log_collection count=2
+[verify] artifact_collection count=4
+[verify] verify_incomplete attempt=1 final_result=metrics_missing_final_result detail=leakage_audit_failed:/home/yangfp/CAV/main/CAV-bench/output/verify_20260719_02135422468_p023_strlen/logs/leakage_audit.json:categories=other_cav_workspace_access
+[verify] cleaned_compile_artifacts count=0
+[verify] stdout_jsonl=/home/yangfp/CAV/main/CAV-bench/output/verify_20260719_02135422468_p023_strlen/logs/agent_stdout_20260719_021355.jsonl
+[verify] stdout_timeline=/home/yangfp/CAV/main/CAV-bench/output/verify_20260719_02135422468_p023_strlen/logs/agent_stdout_20260719_021355.jsonl.timeline.tsv
+[verify] stderr_log=/home/yangfp/CAV/main/CAV-bench/output/verify_20260719_02135422468_p023_strlen/logs/agent_stderr_20260719_021355.log
+[verify] last_message=/home/yangfp/CAV/main/CAV-bench/output/verify_20260719_02135422468_p023_strlen/logs/agent_last_message_20260719_021355.txt
+/home/yangfp/CAV/main/CAV-bench/output/verify_20260719_02135422468_p023_strlen
+[ark-7-deepseek] RUN_DONE p023_strlen rc=1 workspace=output/verify_20260719_02135422468_p023_strlen

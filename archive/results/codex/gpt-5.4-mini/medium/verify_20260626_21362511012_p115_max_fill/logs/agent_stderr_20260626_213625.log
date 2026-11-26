@@ -1,0 +1,42 @@
+2026-06-26T13:40:03.251877Z ERROR codex_core::tools::router: error=apply_patch verification failed: Failed to find expected lines in /home/yangfp/CAV/DLC/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260626_21362511012_p115_max_fill/verify_20260626_21362511012_p115_max_fill.c:
+    for (int i=0;i<grid_rows;i++)
+    {
+        int sum=0;
+        /*@ Inv Assert
+            exists row_ptr,
+            0 <= j && j <= grid_cols@pre &&
+            0 <= grid_rows@pre && grid_rows@pre <= 100 &&
+            0 <= grid_cols@pre && grid_cols@pre <= 100 &&
+2026-06-26T13:50:27.517508Z ERROR codex_core::tools::router: error=failed to parse function arguments: duplicate field `tty` at line 1 column 208
+2026-06-26T13:54:35.264034Z ERROR codex_core::tools::router: error=apply_patch verification failed: Failed to read file to update /home/yangfp/CAV/DLC/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_202626_21362511012_p115_max_fill/p115_max_fill_proof_manual.v: No such file or directory (os error 2)
+2026-06-26T13:55:05.824589Z ERROR codex_core::tools::router: error=apply_patch verification failed: Failed to find expected lines in /home/yangfp/CAV/DLC/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260626_21362511012_p115_max_fill/p115_max_fill_proof_manual.v:
+        replace (Z.of_nat (S n)) with (Z.of_nat n + 1) by lia.
+        rewrite trips_prefix_z_step by lia.
+        assert (Hrow : 0 <= row_trip_z (Znth (Z.of_nat n) rows nil) capacity_pre <= grid_cols_pre).
+        { apply row_trip_z_nonneg_bound with (n := grid_cols_pre); try lia.
+          - apply Hrowlen. lia.
+          - apply row_sum_prefix_z_nonneg_bound.
+            intros c Hc. apply PreH15. repeat split; lia. }
+2026-06-26T13:55:48.355994Z ERROR codex_core::tools::router: error=apply_patch verification failed: Failed to find expected lines in /home/yangfp/CAV/DLC/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260626_21362511012_p115_max_fill/p115_max_fill_proof_manual.v:
+        replace (Z.of_nat (S n)) with (Z.of_nat n + 1) by lia.
+        rewrite trips_prefix_z_step by lia.
+        assert (Hrow : 0 <= row_trip_z (Znth (Z.of_nat n) rows nil) capacity_pre <= grid_cols_pre).
+        { apply row_trip_z_nonneg_bound with (n := grid_cols_pre); try lia.
+          - rewrite (Znth_indep rows (Z.of_nat n) nil __default__List_Z) by lia.
+            apply PreH14. lia.
+          - apply row_sum_prefix_z_nonneg_bound.
+            intros c Hc.
+            rewrite (Znth_indep rows (Z.of_nat n) nil __default__List_Z) by lia.
+            apply PreH15. repeat split; lia. }
+2026-06-26T14:00:41.136132Z ERROR codex_core::tools::router: error=apply_patch verification failed: Failed to find expected lines in /home/yangfp/CAV/DLC/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260626_21362511012_p115_max_fill/p115_max_fill_proof_manual.v:
+  }
+  - assert (0 <= Z.quot (sum - 1) capacity_pre) by (apply Z.quot_pos; lia).
+    lia.
+Qed.
+2026-06-26T14:02:20.760200Z ERROR codex_core::tools::router: error=apply_patch verification failed: Failed to find expected lines in /home/yangfp/CAV/DLC/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260626_21362511012_p115_max_fill/p115_max_fill_proof_manual.v:
+    assert (Hout : 0 <= out <= i * grid_cols_pre).
+    { subst out.
+      assert (Hprefix : forall n, 0 <= Z.of_nat n < grid_rows_pre ->
+            0 <= trips_prefix_z rows (Z.of_nat n) capacity_pre <= Z.of_nat n * grid_cols_pre).
+      { induction n as [| n IH]; intros Hn.
+        - simpl in Hn. rewrite trips_prefix_z_0. lia.

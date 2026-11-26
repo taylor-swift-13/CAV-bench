@@ -1,0 +1,15 @@
+Completed the QCP mirror verification for `p088_sort_array`.
+
+Changed:
+- Added verification annotations in `QCP_examples/CAV/verify_20260620_15265821124_p088_sort_array/verify_20260620_15265821124_p088_sort_array.c`
+- Added real manual witness proofs in `SeparationLogic/examples/CAV/verify_20260620_15265821124_p088_sort_array/p088_sort_array_proof_manual.v`
+- Wrote `logs/issues.md` and `logs/metrics.md`
+
+Final checks passed:
+- `symexec`
+- `coqc` for deps, goal, proof_auto, proof_manual, goal_check
+- manual proof scan: no `Admitted`, `Axiom`, `Abort`, `Show`, or forbidden top-level definitions
+
+No `.aux` files remain. The only leftover `.tmp` entries are active synthetic mount files recreated by the execution environment, not annotation/proving scratch.
+
+Final Result: Success

@@ -1,0 +1,4 @@
+2026-06-23T08:09:07.707255Z ERROR codex_models_manager::manager: failed to refresh available models: timeout waiting for child process to exit
+2026-06-23T08:18:21.160131Z ERROR codex_models_manager::manager: failed to refresh available models: timeout waiting for child process to exit
+2026-06-23T08:24:12.588089Z ERROR codex_core::tools::router: error=apply_patch verification failed: Failed to read file to update /home/yangfp/CAV/C/CAV/QualifiedCProgramming/mid/humaneval/p028_concatenate.c: No such file or directory (os error 2)
+2026-06-23T08:25:10.837945Z ERROR codex_core::tools::router: error=apply_patch verification failed: Failed to read file to update /home/yangfp/CAV/C/CAV/QualifiedCProgramming/mid/humaneval/p028_concatenate.v: No such file or directory (os error 2)

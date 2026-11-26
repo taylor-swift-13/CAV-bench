@@ -1,0 +1,5 @@
+Completed `p009_rolling_max`.
+
+Added the loop invariant, regenerated QCP goals, proved all 7 manual witnesses, and final-checked with the required sequence: symexec, dep, goal, proof_auto, proof_manual, goal_check. Wrote `logs/issues.md` and `logs/metrics.md`. Case `.tmp` artifacts and `.aux` files were cleaned.
+
+Final Result: Success

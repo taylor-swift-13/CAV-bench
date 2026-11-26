@@ -1,0 +1,4 @@
+[codex-ark-1-glm] START p142_sum_squares ts=20260722_07153318895
+[codex-ark-1-glm] RUN_DONE p142_sum_squares rc=0 workspace=output/verify_20260722_07153318895_p142_sum_squares
+[codex-ark-1-glm] COPIED p142_sum_squares -> /home/yangfp/CAV/main/CAV-bench/results/codex/glm-5.2/api/verify_20260722_07153318895_p142_sum_squares
+[codex-ark-1-glm] DONE p142_sum_squares rc=0 workspace=output/verify_20260722_07153318895_p142_sum_squares

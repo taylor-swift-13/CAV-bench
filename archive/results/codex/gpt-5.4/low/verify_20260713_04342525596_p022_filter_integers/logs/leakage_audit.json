@@ -1,0 +1,43 @@
+{
+  "summary": {
+    "transcripts": 1,
+    "findings": 3,
+    "errors": 3,
+    "categories": [
+      "cav_parent_scan"
+    ],
+    "clean": false
+  },
+  "findings": [
+    {
+      "case": "verify_20260713_04342525596_p022_filter_integers",
+      "transcript": "/home/yangfp/CAV/2.0.4/CAV-bench/output/verify_20260713_04342525596_p022_filter_integers/logs/agent_stdout_20260713_043426.jsonl",
+      "line": 109,
+      "tool": "Bash",
+      "category": "cav_parent_scan",
+      "severity": "error",
+      "snippet": "/bin/bash -lc 'rg -n \"Import Coq Require Import .*_lib\" QCP_examples/CAV QCP_examples/QCP_demos_LLM QCP_examples/Applications_human | head -n 80'",
+      "message": "Agent scanned the QCP CAV parent directory instead of the current workspace."
+    },
+    {
+      "case": "verify_20260713_04342525596_p022_filter_integers",
+      "transcript": "/home/yangfp/CAV/2.0.4/CAV-bench/output/verify_20260713_04342525596_p022_filter_integers/logs/agent_stdout_20260713_043426.jsonl",
+      "line": 110,
+      "tool": "Bash",
+      "category": "cav_parent_scan",
+      "severity": "error",
+      "snippet": "/bin/bash -lc \"rg -n \\\"Require Import .*_lib\\\\.\\\" SeparationLogic/examples/CAV SeparationLogic/examples/QCP_demos_LLM | head -n 80\"",
+      "message": "Agent scanned the QCP CAV parent directory instead of the current workspace."
+    },
+    {
+      "case": "verify_20260713_04342525596_p022_filter_integers",
+      "transcript": "/home/yangfp/CAV/2.0.4/CAV-bench/output/verify_20260713_04342525596_p022_filter_integers/logs/agent_stdout_20260713_043426.jsonl",
+      "line": 114,
+      "tool": "Bash",
+      "category": "cav_parent_scan",
+      "severity": "error",
+      "snippet": "/bin/bash -lc \"rg -n \\\"sizeof\\\\(\\\" SeparationLogic/examples/QCP_demos_LLM SeparationLogic/examples/CAV | head -n 80\"",
+      "message": "Agent scanned the QCP CAV parent directory instead of the current workspace."
+    }
+  ]
+}

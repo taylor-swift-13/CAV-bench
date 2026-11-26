@@ -1,0 +1,17 @@
+Current state is not runner-ready.
+
+I completed:
+- Read the required repo/QCP skill docs and followed the QCP mirror workflow.
+- Fixed the active C annotation so `symexec` reaches EOF.
+- Re-ran `symexec` in the active mirror.
+- Reworked `proof_manual.v` so the earlier safety, invalid-char, loop-step, row-finish, and final-success obligations compile much further than before.
+- Fixed the invalid-char branch annotation in [verify_20260626_19175421581_p095_check_dict_case.c](/home/yangfp/CAV/DLC/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260626_19175421581_p095_check_dict_case/verify_20260626_19175421581_p095_check_dict_case.c).
+
+What is still failing:
+- `p095_check_dict_case_proof_manual.v` is still blocked in the final return-witness proofs, specifically the spatial merge on the mixed-case/invalid return paths.
+- The current compile failure is inside [p095_check_dict_case_proof_manual.v](/home/yangfp/CAV/DLC/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260626_19175421581_p095_check_dict_case/p095_check_dict_case_proof_manual.v), around `proof_of_check_dict_case_return_wit_2`, where the proof needs to convert the post-`pre_process_default` spatial hypothesis
+  `((CharArray.full ** CharPtrArray2.missing_i) ** data_at ptr)`
+  into the antecedent shape expected by `CharPtrArray2.missing_i_merge_to_full`.
+- Because `proof_manual.v` does not compile yet, I did not run `goal_check.v` or write final `issues.md` / `metrics.md`.
+
+This is not a confirmed `contract_program_mismatch_blocker`; it is an unfinished proof-engineering issue. Final Result: not yet success.

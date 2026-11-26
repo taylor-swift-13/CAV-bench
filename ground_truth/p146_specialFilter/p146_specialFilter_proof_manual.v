@@ -29,6 +29,9 @@ Local Open Scope list_scope.
 
 (* Proof helpers moved from p146_specialFilter.v so public contract files expose definitions only. *)
 
+Require Import gt_qcp210_compat.
+Ltac pre_process ::= gt_pre_process.
+
 Lemma special_filter_prefix_0 : forall nums,
   special_filter_prefix 0 nums 0.
 Proof.

@@ -1,0 +1,13 @@
+Symexec now succeeds for [verify_20260629_1112065045_p087_get_row.c](/home/yangfp/CAV/DLC/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260629_1112065045_p087_get_row/verify_20260629_1112065045_p087_get_row.c), and the generated `deps`, `goal`, `proof_auto`, and current `proof_manual` all compile individually. The remaining failure is `goal_check.v`: the case still needs real manual proofs in [p087_get_row_proof_manual.v](/home/yangfp/CAV/DLC/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260629_1112065045_p087_get_row/p087_get_row_proof_manual.v).
+
+What I changed:
+- Added loop/row-scan annotations to the active C file, including the `row_ptr` exposure pattern required by `int_ptr_array2`.
+- Regenerated `p087_get_row_goal.v`, `p087_get_row_proof_auto.v`, `p087_get_row_goal_check.v`, and `p087_get_row_proof_manual.v`.
+- Started `proof_manual.v` with the missing witness lemmas, but they are not finished.
+
+Current blocker:
+- The first unsolved manual witness is `proof_of_get_row_safety_wit_3`.
+- This is not a contract/program mismatch. It is a proof gap: the remaining manual obligations need arithmetic/list reasoning around `total_cells_prefix_87`, `row_sizes_match_87`, `prefix_state_87`, and `scan_state_87`.
+- In particular, the proof needs a local derivation of the prefix-sum step `total + Znth i sizes 0 = total_cells_prefix_87 matrix (i + 1)` and then the later state-transition obligations built on that fact.
+
+I did not write `Final Result: Success`, because the mirror is not yet runner-ready.

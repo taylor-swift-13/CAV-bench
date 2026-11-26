@@ -1,0 +1,10 @@
+# Issues
+
+- Modeling adjustment: preserved the typed helper stubs requested by the task by keeping `malloc_char_array(total)` and `memcpy(..., len)` instead of the raw `malloc` / `size_t` forms from the reference implementation.
+- Retry root cause fixed: the previous companion `../mid/humaneval/p028_concatenate.v` imported `SimpleC.StdLib.string_lib`, which fails the bare `coqc ../mid/humaneval/p028_concatenate.v` gate used by the syntax checker. The retry removes all non-stdlib imports from the companion file and keeps only definition-only pure functions `row_payload_28` and `concatenate_rows_28`.
+- Spec restructuring: moved the per-row string well-formedness facts back into the C precondition, using `row_payload_28` to describe each input row with its trailing NUL removed, and kept the function effect in the postcondition as `store_string(__return, concatenate_rows_28(rows))`.
+- RTE/UB audit: the precondition now requires every row to equal `app(row_payload_28(row), cons(0, nil))`, each payload to satisfy `valid_string`, `all_ascii`, and `string_length(...) < INT_MAX`, and the concatenated payload to satisfy `valid_string` plus `string_length(...) + 1 < INT_MAX`. Because all string lengths are nonnegative and the total concatenated length is bounded by `INT_MAX - 1`, all intermediate values of `total`, `len`, and `k` stay in range, the allocation size is positive, every `strlen` / `memcpy` length argument is safe, and the final `out[k] = 0` write stays in-bounds.
+- Local gate status: bare `coqc`, `_CoqProject`-backed `coqc`, definition-only scan, and `gcc -fsyntax-only` all pass. `gcc` still emits the expected builtin-name warnings for the local `strlen` and `memcpy` stubs.
+- External runner status: the standalone `check_spec_wellformed` command is not available in the current shell environment, so the official wellformed gate still needs the external syntax-check runner to rerun. The previous runner log had already reported `well_formed` before this retry; this retry is specifically aimed at removing the bare-`coqc` failure.
+
+Final Result: Ready for external syntax-check rerun.

@@ -1,0 +1,15 @@
+2026-06-13T15:07:43.661630Z ERROR codex_core::tools::router: error=apply_patch verification failed: Failed to find expected lines in /home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260613_22383826958_p056_correct_bracketing/p056_correct_bracketing_proof_manual.v:
+    unfold angle_nonnegative_prefix in *.
+    intros k Hk.
+    destruct (Z_lt_ge_dec k i) as [Hlt | Hge].
+    + apply H14. lia.
+    + assert (k = i) by lia. subst k.
+      match goal with
+      | Hlvl : level = angle_level_upto i l,
+        Hchr : Znth i l 0 = 60 |- _ =>
+2026-06-13T15:18:18.132774Z ERROR codex_core::tools::router: error=Exit code: 1
+Wall time: 0.3 seconds
+Output:
+Failed to write file /home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260613_22383826958_p056_correct_bracketing/run_audit.sh
+
+2026-06-13T15:30:54.401869Z ERROR codex_core::tools::router: error=exec_command failed for `/bin/bash -lc "rm -rf /home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260613_22383826958_p056_correct_bracketing/.tmp /home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260613_22383826958_p056_correct_bracketing/logs/.tmp && find /home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260613_22383826958_p056_correct_bracketing -name '*.aux' -delete"`: CreateProcess { message: "Rejected(\"`/bin/bash -lc \\\"rm -rf /home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260613_22383826958_p056_correct_bracketing/.tmp /home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260613_22383826958_p056_correct_bracketing/logs/.tmp && find /home/yangfp/CAV/C/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260613_22383826958_p056_correct_bracketing -name '*.aux' -delete\\\"` rejected: blocked by policy\")" }

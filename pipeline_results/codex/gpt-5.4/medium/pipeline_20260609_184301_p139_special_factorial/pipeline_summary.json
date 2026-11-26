@@ -1,0 +1,12 @@
+{
+  "status": "success",
+  "name": "p139_special_factorial",
+  "workspaces": [
+    "/home/yangfp/CAV/C/CAV/pipeline_results/codex/gpt-5.4/medium/contract_20260609_184301c_p139_special_factorial",
+    "/home/yangfp/CAV/C/CAV/pipeline_results/codex/gpt-5.4/medium/eval_20260609_184301e_p139_special_factorial",
+    "/home/yangfp/CAV/C/CAV/pipeline_results/codex/gpt-5.4/medium/verify_20260609_184301v_p139_special_factorial"
+  ],
+  "generated_input": "/home/yangfp/CAV/C/CAV/mid/humaneval/p139_special_factorial.c",
+  "generated_input_dir": "/home/yangfp/CAV/C/CAV/mid/humaneval",
+  "generated_input_cleanup": "deleted /home/yangfp/CAV/C/CAV/mid/humaneval/p139_special_factorial.c, /home/yangfp/CAV/C/CAV/mid/humaneval/p139_special_factorial.v"
+}

@@ -1,0 +1,46 @@
+{
+  "ok": false,
+  "workspace": "/home/yangfp/CAV/C/CAV/output/verify_20260623_23224126788_p043_pairs_sum_to_zero",
+  "case": "p043_pairs_sum_to_zero",
+  "inputs": {
+    "input_c": "/home/yangfp/CAV/C/CAV/input/humaneval/p043_pairs_sum_to_zero.c",
+    "input_v": "/home/yangfp/CAV/C/CAV/input/humaneval/p043_pairs_sum_to_zero.v",
+    "annotated_c": "/home/yangfp/CAV/C/CAV/annotated/verify_20260623_23224126788_p043_pairs_sum_to_zero.c"
+  },
+  "summary": {
+    "findings": 2,
+    "errors": 1,
+    "warnings": 1,
+    "groups": {
+      "import_review": 1,
+      "source_integrity": 1
+    },
+    "categories": {
+      "executable_c_changed": 1,
+      "forbidden_import": 1
+    },
+    "ok": false
+  },
+  "findings": [
+    {
+      "case": "p043_pairs_sum_to_zero",
+      "group": "source_integrity",
+      "category": "executable_c_changed",
+      "severity": "error",
+      "file": "/home/yangfp/CAV/C/CAV/annotated/verify_20260623_23224126788_p043_pairs_sum_to_zero.c",
+      "line": 0,
+      "snippet": "",
+      "message": "Verified C changes executable code after removing comments/QCP annotations."
+    },
+    {
+      "case": "p043_pairs_sum_to_zero",
+      "group": "import_review",
+      "category": "forbidden_import",
+      "severity": "warning",
+      "file": "/home/yangfp/CAV/C/CAV/output/verify_20260623_23224126788_p043_pairs_sum_to_zero/coq/generated/p043_pairs_sum_to_zero_proof_manual.v",
+      "line": 19,
+      "snippet": "Require Import p043_pairs_sum_to_zero.",
+      "message": "Import `p043_pairs_sum_to_zero` is outside the known QCP/Coq library set; confirm it is not used to smuggle in an assumption."
+    }
+  ]
+}

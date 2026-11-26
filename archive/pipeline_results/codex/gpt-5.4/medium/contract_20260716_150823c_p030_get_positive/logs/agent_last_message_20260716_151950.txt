@@ -1,0 +1,10 @@
+Updated [p030_get_positive.c](/home/yangfp/CAV/2.0.4/CAV-bench/mid/humaneval/p030_get_positive.c), plus the workspace logs [issues.md](/home/yangfp/CAV/2.0.4/CAV-bench/pipeline_results/codex/gpt-5.4/medium/contract_20260716_150823c_p030_get_positive/logs/issues.md) and [metrics.md](/home/yangfp/CAV/2.0.4/CAV-bench/pipeline_results/codex/gpt-5.4/medium/contract_20260716_150823c_p030_get_positive/logs/metrics.md).
+
+The contract fix was to keep only the required bare verification headers, preserve the pointer-out API from retry 2, and make the file self-contained without reintroducing system headers by adding a local `malloc` declaration and using `0` instead of `NULL`. The companion [p030_get_positive.v](/home/yangfp/CAV/2.0.4/CAV-bench/mid/humaneval/p030_get_positive.v) was already definition-only and did not need changes.
+
+Verification run in this shell:
+- `cc -I QCP_examples/QCP_demos_LLM -fsyntax-only ../mid/humaneval/p030_get_positive.c` passed
+- `coqc ../mid/humaneval/p030_get_positive.v` passed
+- workspace gate logs report `Contract include gate passed.` and `Contract annotation gate passed.`
+
+What I could not do here is rerun the exact `check_spec_wellformed` executable, because it is not present in `PATH` in this environment.

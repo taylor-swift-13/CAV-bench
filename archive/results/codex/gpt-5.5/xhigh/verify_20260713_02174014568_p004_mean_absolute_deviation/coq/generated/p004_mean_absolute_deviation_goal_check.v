@@ -1,0 +1,6 @@
+From SimpleC.EE.CAV.verify_20260713_02174014568_p004_mean_absolute_deviation Require Import p004_mean_absolute_deviation_goal p004_mean_absolute_deviation_proof_auto p004_mean_absolute_deviation_proof_manual.
+
+Module VC_Correctness : VC_Correct.
+  Include p004_mean_absolute_deviation_proof_auto.
+  Include p004_mean_absolute_deviation_proof_manual.
+End VC_Correctness.

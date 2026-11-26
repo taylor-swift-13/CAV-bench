@@ -1,0 +1,14 @@
+Final Result: Fail
+
+The case is not ready for runner acceptance.
+
+- I refreshed the annotation once, removing the over-strong `rows_have_uniform_case_z(rows)` loop assertion after it produced an impossible bridge VC.
+- Symexec was rerun successfully on the updated C file.
+- The manual proof file is still not discharged, so `p095_check_dict_case_goal_check.v` is not yet proven.
+- I updated the case logs to reflect the current blocked state.
+
+Relevant files:
+- [annotated C](/home/yangfp/CAV/DLC/CAV/QualifiedCProgramming/QCP_examples/CAV/verify_20260629_04095926536_p095_check_dict_case/verify_20260629_04095926536_p095_check_dict_case.c)
+- [manual proof](/home/yangfp/CAV/DLC/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260629_04095926536_p095_check_dict_case/p095_check_dict_case_proof_manual.v)
+- [issues log](/home/yangfp/CAV/DLC/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260629_04095926536_p095_check_dict_case/logs/issues.md)
+- [metrics log](/home/yangfp/CAV/DLC/CAV/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260629_04095926536_p095_check_dict_case/logs/metrics.md)

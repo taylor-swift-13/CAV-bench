@@ -1,0 +1,19 @@
+$ coqc /home/yangfp/CAV/C/CAV/output/verify_20260607_152224_p072_will_it_fly/original/p072_will_it_fly.v
+rc=0
+
+
+$ coqc /home/yangfp/CAV/C/CAV/output/verify_20260607_152224_p072_will_it_fly/coq/generated/p072_will_it_fly_goal.v
+rc=0
+
+
+$ coqc /home/yangfp/CAV/C/CAV/output/verify_20260607_152224_p072_will_it_fly/coq/generated/p072_will_it_fly_proof_auto.v
+rc=0
+
+
+$ coqc /home/yangfp/CAV/C/CAV/output/verify_20260607_152224_p072_will_it_fly/coq/generated/p072_will_it_fly_proof_manual.v
+rc=0
+
+
+$ coqc /home/yangfp/CAV/C/CAV/output/verify_20260607_152224_p072_will_it_fly/coq/generated/p072_will_it_fly_goal_check.v
+rc=0
+

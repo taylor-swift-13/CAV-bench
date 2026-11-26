@@ -1,0 +1,8 @@
+Not finished.
+
+Current state:
+- `p036_fizz_buzz_proof_manual.v` has several repaired proofs, including the `3_x`, `4`, and `5_x` families.
+- The next blocker is still in the `6_1` / `6_2` family. The proof shape there is different: `split_pure_spatial` opens a spatial cancellation goal plus a pure postcondition that needs `fizzbuzz_upto_step_div11` / `fizzbuzz_upto_step_div13` and a square bound.
+- I have not completed the full compile/final-check cycle yet, so I did not write the final `logs/issues.md` / `logs/metrics.md`, and I did not claim success.
+
+If you want, I can continue from the current file state and finish the remaining `6_x` and later witnesses.

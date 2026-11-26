@@ -1,0 +1,21 @@
+All checks pass. Here's a summary of what was done:
+
+**Case**: `p150_x_or_y.c` — primality test returning `x` if `n` is prime, `y` otherwise. Direct proof mode.
+
+**Fixes applied** (building on previous model's work):
+- Added `mod_zero_divide` lemma to `p150_x_or_y_lib.v` to replace inaccessible `Zmod_divide` in `sac` scope
+- Removed duplicate `Hn_nonneg` assertion in `entail_wit_2_1`
+- Fixed tactic count for `mod_not_zero_not_divide` in `entail_wit_2_4` (3→2 branches)
+- Added `Require Import Coq.ZArith.Znumtheory` to `proof_manual.v` for `prime` accessibility
+- Provided explicit `n_pre i` arguments to `apply` for primality lemmas (conclusion doesn't mention `i`)
+- Replaced `intro _` with `intro Hj` (Coq 8.20 parser issue)
+
+**Final state**:
+- 11 manual VCs all proved with genuine proofs — 0 `Admitted`, 0 extra `Axiom`
+- Full compilation chain passes: deps → lib → goal → proof_auto → proof_manual → goal_check
+- `proof_manual.v` contains only 11 witness theorem proofs (no helper lemmas or forbidden definitions)
+- Symexec rerun confirms stable annotation (generated files unchanged)
+- `.tmp/` and `.aux` temporary files cleaned up
+- `logs/issues.md` and `logs/metrics.md` written
+
+Final Result: Success

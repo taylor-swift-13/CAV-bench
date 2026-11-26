@@ -1,0 +1,11 @@
+Completed the QCP verification case in the active mirror.
+
+Updated [p013_greatest_common_divisor_proof_manual.v](/home/yangfp/CAV/DLC/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260707_2154319111_p013_greatest_common_divisor/p013_greatest_common_divisor_proof_manual.v) by replacing the four manual `Admitted` obligations with real proofs. Wrote [issues.md](/home/yangfp/CAV/DLC/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260707_2154319111_p013_greatest_common_divisor/logs/issues.md) and [metrics.md](/home/yangfp/CAV/DLC/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260707_2154319111_p013_greatest_common_divisor/logs/metrics.md).
+
+Final checks passed:
+- symexec reached end of function
+- `coqc` passed for dep, goal, proof_auto, proof_manual, and goal_check in order
+- no manual `Admitted`, `Abort`, extra `Axiom`, or forbidden lemma hits
+- case-local `.tmp` and Coq build artifacts cleaned
+
+Final Result: Success

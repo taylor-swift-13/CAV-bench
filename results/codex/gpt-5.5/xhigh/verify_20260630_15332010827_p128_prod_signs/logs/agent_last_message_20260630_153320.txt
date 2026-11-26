@@ -1,0 +1,14 @@
+Completed the QCP case in the active mirror.
+
+Changed:
+- Added approved annotations to `verify_20260630_15332010827_p128_prod_signs.c`
+- Replaced all manual `Admitted`s in `p128_prod_signs_proof_manual.v` with real proofs
+- Wrote `logs/issues.md` and `logs/metrics.md`
+- Removed active case `.tmp` scratch and `.aux` files
+
+Verified:
+- Final symexec passed
+- Ordered `coqc` sequence passed: deps, goal, proof_auto, proof_manual, goal_check
+- Formal manual proof has no `Admitted`/`Axiom` and only the expected witness lemmas
+
+Final Result: Success

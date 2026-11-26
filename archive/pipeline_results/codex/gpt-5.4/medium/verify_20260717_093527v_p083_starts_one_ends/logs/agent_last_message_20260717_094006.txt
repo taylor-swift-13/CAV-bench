@@ -1,0 +1,5 @@
+Added a loop invariant to [verify_20260717_093527v_p083_starts_one_ends.c](/home/yangfp/CAV/2.0.4/CAV-bench/QualifiedCProgramming/QCP_examples/CAV/verify_20260717_093527v_p083_starts_one_ends/verify_20260717_093527v_p083_starts_one_ends.c) so `symexec` can carry the enumerated `out` values through the `for` loop without changing the contract or executable code.
+
+I then ran the required QCP sequence on July 17, 2026: `symexec`, `coqc` for `goal`, `proof_auto`, `proof_manual`, and `goal_check`. All passed. `proof_manual.v` had no manual obligations. I also wrote [issues.md](/home/yangfp/CAV/2.0.4/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260717_093527v_p083_starts_one_ends/logs/issues.md) and [metrics.md](/home/yangfp/CAV/2.0.4/CAV-bench/QualifiedCProgramming/SeparationLogic/examples/CAV/verify_20260717_093527v_p083_starts_one_ends/logs/metrics.md).
+
+Final Result: Success

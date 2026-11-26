@@ -1,0 +1,25 @@
+2026-07-15T16:56:15.846886Z ERROR codex_core::tools::router: error=apply_patch verification failed: Failed to find expected lines in /home/yangfp/CAV/2.0.4/CAV-bench/pipeline_results/codex/gpt-5.4/medium/contract_20260716_004051c_p071_triangle_area/input/p071_triangle_area.c:
+#include "verification_stdlib.h"
+
+/*@ Import Coq Require Import p071_triangle_area. */
+/*@ Extern Coq
+      (he_pow_spec : fp64 -> fp64 -> fp64 -> Prop)
+      (triangle_valid : fp32 -> fp32 -> fp32 -> Prop)
+      (triangle_area_result : fp32 -> fp32 -> fp32 -> fp32 -> Prop)
+ */
+
+double he_external_pow(double x, double y)
+/*@ Require emp
+    Ensure he_pow_spec(x, y, __return)
+*/;
+
+float p071_triangle_area(float a, float b, float c)
+/*@ Require emp
+    Ensure
+      (((! triangle_valid(a, b, c)) && __return == -1.0) ||
+       (triangle_valid(a, b, c) && triangle_area_result(a, b, c, __return))) &&
+      emp
+*/
+{
+    if (a + b <= c || a + c <= b || b + c <= a) {
+        return -1.0f;

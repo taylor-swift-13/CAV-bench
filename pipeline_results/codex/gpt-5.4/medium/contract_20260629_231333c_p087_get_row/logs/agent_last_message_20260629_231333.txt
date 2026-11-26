@@ -1,0 +1,8 @@
+Implemented `../mid/humaneval/p087_get_row.c` as a contract-stage artifact with a full function contract and no verify-phase annotations. The contract models the ragged `int **` input via `IntPtrArray2::full`, keeps `row_sizes` consistent with each row length, rules out integer-overflow/UB on the total allocation bound, and specifies the result as a flat coordinate array that is valid, row-ascending, column-descending within a row, and complete for all matches of `x`.
+
+I also rewrote the body to allocate once using the exact upper bound `2 * sum(row_sizes)` instead of keeping the reference `realloc` loop. That change is recorded in `../output/contract_20260629_231333c_p087_get_row/logs/issues.md`, and `../output/contract_20260629_231333c_p087_get_row/logs/metrics.md` records the docs/examples read and gate status.
+
+Verification:
+- `gcc -fsyntax-only -I../mid/humaneval -IQCP_examples/QCP_demos_LLM ../mid/humaneval/p087_get_row.c` passed.
+- `check_spec_wellformed` could not be run in this environment because no such runner executable was available in the current shell/opam toolchain.
+- No companion `../mid/humaneval/p087_get_row.v` was needed.
