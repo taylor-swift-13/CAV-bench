@@ -390,15 +390,9 @@ for target_raw in mappings.values():
 
 for target_raw in mappings.values():
     base = Path(target_raw).name
-    shutil.rmtree(root / "QualifiedCProgramming" / "QCP_examples" / "CAV" / base, ignore_errors=True)
-    shutil.rmtree(root / "QualifiedCProgramming" / ".tmp" / "QCP_examples" / "CAV" / base, ignore_errors=True)
-    shutil.rmtree(root / "QualifiedCProgramming" / "SeparationLogic" / "examples" / "CAV" / base, ignore_errors=True)
-    shutil.rmtree(root / "QualifiedCProgramming" / ".tmp" / "SeparationLogic" / "examples" / "CAV" / base, ignore_errors=True)
-    shutil.rmtree(root / "QualifiedCProgramming" / "SeparationLogic" / "_cav_locks" / base, ignore_errors=True)
-    shutil.rmtree(root / "QualifiedCProgramming" / ".tmp" / "SeparationLogic" / "_cav_locks" / base, ignore_errors=True)
-    annotated = root / "annotated" / f"{base}.c"
-    if annotated.exists():
-        annotated.unlink()
+    sys.path.insert(0, str(root / "scripts"))
+    from cleanup_qcp_workspace import cleanup_mirror
+    cleanup_mirror(base)
 
 for old, new in mappings.items():
     print(f"archived {old} -> {new}")

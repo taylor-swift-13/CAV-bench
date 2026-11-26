@@ -24,6 +24,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import agent_config
 import agent_metrics
 import run_verify as rv
+import coq_runner
+import qcp_toolchain
 
 
 def emit_log(message: str) -> None:
@@ -108,6 +110,10 @@ def stage_qcp_mirror_for_proof(
     if annotated_input_path.parent != input_path.parent:
         rv._copy_header_deps(annotated_input_path.parent, qcp_input_dir)
     rv.stage_original_v_deps(input_path, input_v_path, qcp_deps_dir)
+    for directory in (input_path.parent, annotated_input_path.parent):
+        rv._copy_strategy_v_deps(directory, qcp_examples_dir,
+                                workspace_logic_path=f"SimpleC.EE.CAV.{workspace_path.name}",
+                                case_module=input_path.stem)
     return {
         "qcp_input_dir": qcp_input_dir,
         "qcp_examples_dir": qcp_examples_dir,
@@ -140,36 +146,18 @@ def write_qcp_proof_audit_script(
     expected_executable = rv.normalize_c_without_annotations(original_text)
     expected_contracts = rv.check_verify_audit.extract_contract_specs(original_text)
 
-    coq_args = [
-        "-Q", deps_rel, "",
-        "-R", "flocq/src", "Flocq",
-        "-R", "SeparationLogic", "SimpleC.SL",
-        "-R", "unifysl", "Logic",
-        "-R", "sets", "SetsClass",
-        "-R", "compcert_lib", "compcert.lib",
-        "-R", "auxlibs", "AUXLib",
-        "-R", "examples", "SimpleC.EE",
-        "-R", "stdlib", "SimpleC.StdLib",
-        "-R", "StrategyLib", "SimpleC.StrategyLib",
-        "-R", "Common", "SimpleC.Common",
-        "-R", "fixedpoints", "FP",
-        "-R", "MonadLib", "MonadLib",
-        "-R", "listlib", "ListLib",
-        "-R", "MaxMinLib", "MaxMinLib",
-        "-R", "GraphLib", "GraphLib",
-        "-R", "SumLib", "SumLib",
-        "-R", "tracelib", "TraceLib",
-        "-R", "coq-record-update/src", "RecordUpdate",
-        "-Q", "algorithms", "Algorithms",
-    ]
+    coq_args = [*coq_runner._base_args(), "-Q", deps_rel, ""]
 
     commands: list[list[str]] = []
     for source in rv.original_v_dependency_closure(input_path, input_v_path):
-        commands.append(["bash", "-lc", _shell_join(["cd", "SeparationLogic"]) + " && " + _shell_join(["coqc", *coq_args, f"examples/CAV/{workspace}/deps/{source.name}"])])
-    for source in rv.local_strategy_v_sources(input_path.parent, annotated_input_path.parent):
-        commands.append(["bash", "-lc", _shell_join(["cd", "SeparationLogic"]) + " && " + _shell_join(["coqc", *coq_args, f"examples/CAV/{workspace}/{source.name}"])])
+        commands.append(["bash", "-lc", _shell_join(["cd", "Rocq"]) + " && " + _shell_join([coq_runner.coqc_bin(), *coq_args, f"examples/CAV/{workspace}/deps/{source.name}"])])
+    commands.append(rv.qcp_helper_compile_command(rv.qcp_case_coq_dir(workspace_path), function_name,
+                                                  rv.qcp_case_deps_dir(workspace_path), "goal"))
     for suffix in ("goal", "proof_auto", "proof_manual", "goal_check"):
-        commands.append(["bash", "-lc", _shell_join(["cd", "SeparationLogic"]) + " && " + _shell_join(["coqc", *coq_args, f"examples/CAV/{workspace}/{function_name}_{suffix}.v"])])
+        if suffix == "proof_manual":
+            commands.append(rv.qcp_helper_compile_command(rv.qcp_case_coq_dir(workspace_path), function_name,
+                                                          rv.qcp_case_deps_dir(workspace_path)))
+        commands.append(["bash", "-lc", _shell_join(["cd", "Rocq"]) + " && " + _shell_join([coq_runner.coqc_bin(), *coq_args, f"examples/CAV/{workspace}/{function_name}_{suffix}.v"])])
 
     script = f"""#!/usr/bin/env bash
 set -u
@@ -301,52 +289,22 @@ def build_run_proof_prompt(
     qcp_c_rel = f"QCP_examples/CAV/{workspace}/{annotated_c_path.name}"
     coq_dir_rel = f"Rocq/examples/CAV/{workspace}"
     deps_rel = f"examples/CAV/{workspace}/deps"
-    symexec_cmd = (
-        f"linux-binary/symexec --goal-file={coq_dir_rel}/{function_name}_goal.v "
-        f"--proof-auto-file={coq_dir_rel}/{function_name}_proof_auto.v "
-        f"--proof-manual-file={coq_dir_rel}/{function_name}_proof_manual.v "
-        f"--coq-logic-path=SimpleC.EE.CAV.{workspace} "
-        f"-IQCP_examples/stdlib/ "
-        f"-slp QCP_examples/stdlib/ SimpleC.StdLib "
-        f"-IQCP_examples/QCP_demos_LLM/ "
-        f"-slp QCP_examples/QCP_demos_LLM/ SimpleC.EE.QCP_demos_LLM "
-        f"--input-file={qcp_c_rel} --no-exec-info"
-    )
-    coq_args = (
-        f"-Q {deps_rel} '' "
-        "-R flocq/src Flocq "
-        "-R SeparationLogic SimpleC.SL "
-        "-R unifysl Logic "
-        "-R sets SetsClass "
-        "-R compcert_lib compcert.lib "
-        "-R auxlibs AUXLib "
-        "-Q examples SimpleC.EE "
-        "-R stdlib SimpleC.StdLib "
-        "-R StrategyLib SimpleC.StrategyLib "
-        "-R Common SimpleC.Common "
-        "-R fixedpoints FP "
-        "-R MonadLib MonadLib "
-        "-R listlib ListLib "
-        "-R MaxMinLib MaxMinLib "
-        "-R GraphLib GraphLib "
-        "-R SumLib SumLib "
-        "-R tracelib TraceLib "
-        "-R coq-record-update/src RecordUpdate "
-        "-Q algorithms Algorithms"
-    )
+    symexec_cmd = _shell_join(qcp_toolchain.symexec_command(
+        rv.qcp_agent_c_path(workspace_path, annotated_c_path), rv.qcp_case_coq_dir(workspace_path),
+        function_name, f"SimpleC.EE.CAV.{workspace}"))
+    coq_args = _shell_join([*coq_runner._base_args(), "-Q", deps_rel, ""])
+    coqc = shlex.quote(coq_runner.coqc_bin())
     deps_commands = [
-        f"cd Rocq && coqc {coq_args} examples/CAV/{workspace}/deps/{source.name}"
+        f"(cd Rocq && {coqc} {coq_args} examples/CAV/{workspace}/deps/{source.name})"
         for source in rv.original_v_dependency_closure(input_path, input_v_path)
     ]
-    strategy_commands = [
-        f"cd Rocq && coqc {coq_args} examples/CAV/{workspace}/{source.name}"
-        for source in rv.local_strategy_v_sources(input_path.parent, annotated_input_path.parent)
-    ]
+    strategy_commands = [_shell_join(rv.qcp_helper_compile_command(rv.qcp_case_coq_dir(workspace_path),
+                               function_name, rv.qcp_case_deps_dir(workspace_path), "goal"))]
     lines = [
         "Run proof stage only. The C file is already fully annotated; do not edit function contracts, executable C, loop invariants, assertions, or any annotation in the staged C.",
         "",
         "Read this repo-level CAV verify skill before working:",
-        f"- `{Path('../skills/verify/SKILL.md')}`",
+        f"- `{rv.REPO_ROOT / 'skills/verify/SKILL.md'}`",
         "",
         rv._qcp_skill_list(),
         "",
@@ -366,10 +324,12 @@ def build_run_proof_prompt(
         symexec_cmd,
         *deps_commands,
         *strategy_commands,
-        f"cd Rocq && coqc {coq_args} examples/CAV/{workspace}/{function_name}_goal.v",
-        f"cd Rocq && coqc {coq_args} examples/CAV/{workspace}/{function_name}_proof_auto.v",
-        f"cd Rocq && coqc {coq_args} examples/CAV/{workspace}/{function_name}_proof_manual.v",
-        f"cd Rocq && coqc {coq_args} examples/CAV/{workspace}/{function_name}_goal_check.v",
+        f"(cd Rocq && {coqc} {coq_args} examples/CAV/{workspace}/{function_name}_goal.v)",
+        f"(cd Rocq && {coqc} {coq_args} examples/CAV/{workspace}/{function_name}_proof_auto.v)",
+        _shell_join(rv.qcp_helper_compile_command(rv.qcp_case_coq_dir(workspace_path), function_name,
+                                                rv.qcp_case_deps_dir(workspace_path), "proof")),
+        f"(cd Rocq && {coqc} {coq_args} examples/CAV/{workspace}/{function_name}_proof_manual.v)",
+        f"(cd Rocq && {coqc} {coq_args} examples/CAV/{workspace}/{function_name}_goal_check.v)",
         "```",
         "",
         "Write only `<function>_proof_manual.v` and `logs/issues.md` / `logs/metrics.md` after symexec generates files. Do not edit proof_auto.v, goal.v, goal_check.v, deps, or the annotated C.",

@@ -24,7 +24,7 @@ ps -eo pid=,ppid=,stat=,etime=,args= | rg 'batch_safe_|run_verify.py|run_proof.p
 
 - `output/` 下面的 workspace 目录。
 - `QualifiedCProgramming/QCP_examples/CAV/` 下面的 mirror 目录。
-- `QualifiedCProgramming/SeparationLogic/examples/CAV/` 下面的 mirror 目录。
+- `QualifiedCProgramming/Rocq/examples/CAV/` 下面的 mirror 目录。
 - `output/` 下面不超过 1KB 且未被打开的 `.out` 文件。
 - `results/`、`proof_results/`、`pipeline_results/` 下面不超过 1KB 且未被打开的 `.out` 文件。
 

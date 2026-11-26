@@ -1,13 +1,12 @@
 #!/usr/bin/env bash
 # Audit-driven continuation for GLM-5.2 and DeepSeek-V4-Pro primary runs.
 # Waits for the ordinary fill launcher, then force-reruns every task absent from
-# the paper's strict audit.  Ark keys rotate after every individual task.
+# the completed-attempt coverage queue.  Ark keys rotate after every individual task.
 set -uo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-CAV_ROOT="$(cd "$ROOT/../.." && pwd)"
 PROFILE_CONFIG="${ARK_PROFILE_CONFIG:-$ROOT/config/ark_api/profiles.json}"
-AUDIT_SCRIPT="${AUDIT_SCRIPT:-/home/yangfp/Overleaf/AAAI2027/scripts/collect_stats.py}"
+AUDIT_SCRIPT="${AUDIT_SCRIPT:-$ROOT/scripts/list_missing_attempts.py}"
 DATASET="${DATASET:-humaneval}"
 TIMEOUT="${TIMEOUT:-5400}"
 MAX_AUDIT_CYCLES="${MAX_AUDIT_CYCLES:-3}"
@@ -19,6 +18,10 @@ LOCK_FILE="${LOCK_FILE:-$ROOT/output/.glm_deepseek_fill_rotate.lock}"
 PID_FILE="${PID_FILE:-$ROOT/output/glm_deepseek_audit_fill_rotate.pid}"
 
 read -r -a ARK_KEYS <<< "${ARK_KEY_LIST:-1 5 6 7 8}"
+
+if [[ "${1:-}" == "--list-only" ]]; then
+  exec python3 "$AUDIT_SCRIPT" --root "$ROOT" --dataset "$DATASET"
+fi
 
 mkdir -p "$ROOT/output"
 printf '%s\n' "$$" > "$PID_FILE"
@@ -94,43 +97,7 @@ wait_for_next_key() {
 load_audit_queue() {
   local queue_file
   queue_file="$(mktemp)"
-  if ! python3 - "$CAV_ROOT" "$AUDIT_SCRIPT" > "$queue_file" <<'PY'
-import importlib.util
-import sys
-from pathlib import Path
-
-cav_root = Path(sys.argv[1])
-audit_script = Path(sys.argv[2])
-spec = importlib.util.spec_from_file_location("cav_fill_audit", audit_script)
-if spec is None or spec.loader is None:
-    raise SystemExit(f"cannot import {audit_script}")
-audit = importlib.util.module_from_spec(spec)
-sys.modules[spec.name] = audit
-spec.loader.exec_module(audit)
-
-targets = [
-    ("main", cav_root / "main" / "CAV-bench", "deepseek-v4-pro"),
-    ("main", cav_root / "main" / "CAV-bench", "glm-5.2"),
-    ("2.0.3", cav_root / "2.0.3" / "CAV-bench", "deepseek-v4-pro"),
-    ("2.0.3", cav_root / "2.0.3" / "CAV-bench", "glm-5.2"),
-    ("2.0.4", cav_root / "2.0.4" / "CAV-bench", "deepseek-v4-pro"),
-    ("2.0.4", cav_root / "2.0.4" / "CAV-bench", "glm-5.2"),
-]
-queues = []
-for split, root, model in targets:
-    tasks = audit.ground_truth_tasks(root)
-    row = audit.summarize_config(
-        "Claude Code", root / "results" / "claude" / model / "api", tasks, False
-    )
-    present = set(row.get("per_task", {})) if row else set()
-    queues.append([split, root, model, sorted(set(tasks) - present)])
-
-# Interleave model/split targets while preserving task order inside each target.
-while any(queue for _split, _root, _model, queue in queues):
-    for split, root, model, queue in queues:
-        if queue:
-            print(f"{split}|{root}|{model}|{queue.pop(0)}")
-PY
+  if ! python3 "$AUDIT_SCRIPT" --root "$ROOT" --dataset "$DATASET" > "$queue_file"
   then
     rm -f "$queue_file"
     echo "[$(date '+%F %T %z')] audit queue generation failed" >&2
@@ -148,14 +115,14 @@ if [[ -f "$STATE_FILE" ]]; then
   fi
 fi
 
-echo "[$(date '+%F %T %z')] START strict-audit timeout=$TIMEOUT keys=${ARK_KEYS[*]} key_index=$key_index"
+echo "[$(date '+%F %T %z')] START coverage timeout=$TIMEOUT keys=${ARK_KEYS[*]} key_index=$key_index"
 
 for ((cycle = 1; cycle <= MAX_AUDIT_CYCLES; cycle++)); do
   [[ -f "$STOP_FILE" ]] && break
   load_audit_queue || exit 1
   echo "[$(date '+%F %T %z')] AUDIT cycle=$cycle missing=${#AUDIT_QUEUE[@]}"
   if [[ ${#AUDIT_QUEUE[@]} -eq 0 ]]; then
-    echo "[$(date '+%F %T %z')] COMPLETE strict audit has no missing GLM/DeepSeek tasks"
+    echo "[$(date '+%F %T %z')] COMPLETE no missing completed GLM/DeepSeek attempts"
     exit 0
   fi
 

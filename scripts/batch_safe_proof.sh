@@ -186,15 +186,7 @@ cleanup_workspace_after_result_copy() {
     echo "refusing to clean unexpected workspace path: $workspace" >&2
     return 1
   fi
-  rm -rf \
-    "$ROOT/QualifiedCProgramming/QCP_examples/CAV/$base" \
-    "$ROOT/QualifiedCProgramming/.tmp/QCP_examples/CAV/$base" \
-    "$ROOT/QualifiedCProgramming/SeparationLogic/examples/CAV/$base" \
-    "$ROOT/QualifiedCProgramming/.tmp/SeparationLogic/examples/CAV/$base" \
-    "$ROOT/QualifiedCProgramming/SeparationLogic/_cav_locks/$base" \
-    "$ROOT/QualifiedCProgramming/.tmp/SeparationLogic/_cav_locks/$base" \
-    "$ROOT/annotated/$base.c" \
-    "$workspace"
+  python3 "$ROOT/scripts/cleanup_qcp_workspace.py" "$workspace"
 }
 
 copy_workspace_to_result_dir() {

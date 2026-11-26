@@ -4,6 +4,7 @@ import datetime as dt
 import hashlib
 import json
 import os
+import qcp_toolchain
 from pathlib import Path
 import re
 import shlex
@@ -23,7 +24,7 @@ import check_verify_audit
 REPO_ROOT = Path(__file__).resolve().parents[1]
 import coq_runner
 
-QCP_ROOT = Path(os.environ.get("QCP_ROOT", str(REPO_ROOT / "QualifiedCProgramming")))
+QCP_ROOT = qcp_toolchain.qcp_root()
 QCP_SL_DIR = QCP_ROOT / "Rocq"
 QCP_CAV_INPUT_ROOT = QCP_ROOT / "QCP_examples" / "CAV"
 QCP_CAV_EXAMPLES_ROOT = QCP_SL_DIR / "examples" / "CAV"
@@ -36,12 +37,12 @@ DEFAULT_MODEL = "gpt-5.4"
 DEFAULT_CLAUDE_MODEL = "sonnet"
 DEFAULT_REASONING_EFFORT = "medium"
 QCP_SKILL_PATHS = (
-    "QualifiedCProgramming/.agents/skills/verification-orchestrator/SKILL.md",
-    "QualifiedCProgramming/.agents/skills/annotation-filling/SKILL.md",
-    "QualifiedCProgramming/.agents/skills/annotation-checking/SKILL.md",
-    "QualifiedCProgramming/.agents/skills/vc-checking/SKILL.md",
-    "QualifiedCProgramming/.agents/skills/group-worker-proving/SKILL.md",
-    "QualifiedCProgramming/.agents/skills/final-check/SKILL.md",
+    ".agents/skills/verification-orchestrator/SKILL.md",
+    ".agents/skills/annotation-filling/SKILL.md",
+    ".agents/skills/annotation-checking/SKILL.md",
+    ".agents/skills/vc-checking/SKILL.md",
+    ".agents/skills/group-worker-proving/SKILL.md",
+    ".agents/skills/final-check/SKILL.md",
 )
 
 # Agent-facing rules live in skills/verify/SKILL.md (see §4.0 read/write
@@ -254,15 +255,27 @@ def paired_input_v(input_path: Path) -> Path | None:
 
 
 def imported_coq_dependency_paths(input_path: Path) -> list[Path]:
-    text = input_path.read_text(encoding="utf-8", errors="replace")
-    import_groups = re.findall(r"Import\s+Coq\s+Require\s+Import\s+([A-Za-z0-9_ ]+)", text)
-    modules = sorted({module for group in import_groups for module in group.split()})
-    deps: list[Path] = []
-    for module in modules:
-        candidate = input_path.parent / f"{module}.v"
-        if candidate.exists():
-            deps.append(candidate)
-    return deps
+    """Collect mathematical module imports from C and its quoted header closure."""
+    sources, seen = [input_path], set()
+    dependencies: dict[Path, Path] = {}
+    while sources:
+        source = sources.pop()
+        if source.resolve() in seen:
+            continue
+        seen.add(source.resolve())
+        text = source.read_text(encoding="utf-8", errors="replace")
+        for header in re.findall(r'#\s*include\s+"([^\"]+)"', text):
+            candidate = source.parent / header
+            if candidate.is_file():
+                sources.append(candidate)
+        for group in re.findall(r"Import\s+Coq\s+Require\s+Import\s+([A-Za-z0-9_ ]+)", text):
+            for module in group.split():
+                for directory in (source.parent, input_path.parent):
+                    candidate = directory / f"{module}.v"
+                    if candidate.is_file():
+                        dependencies[candidate.resolve()] = candidate
+                        break
+    return sorted(dependencies.values())
 
 
 def qcp_agent_c_path(workspace_path: Path, annotated_c_path: Path) -> Path:
@@ -278,7 +291,7 @@ def qcp_case_deps_dir(workspace_path: Path) -> Path:
 
 
 def qcp_rel(path: Path) -> str:
-    return str(Path(path).resolve().relative_to(QCP_ROOT))
+    return str(Path(path).resolve().relative_to(QCP_ROOT.resolve()))
 
 
 def _qcp_skill_list() -> str:
@@ -287,21 +300,21 @@ def _qcp_skill_list() -> str:
         *[f"- `{path}`" for path in QCP_SKILL_PATHS],
         "",
         "Also read the relevant QCP docs:",
-        "- `QualifiedCProgramming/.agents/skills/annotation-checking/docs/spec-quality-checklist.md` — spec-quality criteria and external predicate definition requirements.",
-        "- `QualifiedCProgramming/.agents/skills/annotation-filling/docs/annotation-guide.md` — annotation syntax and placement rules.",
-        "- `QualifiedCProgramming/.agents/skills/annotation-filling/docs/pure-proposition-predicates.md` — mathematical predicates instead of algorithm mirrors.",
-        "- `QualifiedCProgramming/.agents/skills/annotation-filling/docs/array-string-guide.md` — built-in array/string predicate support and required side conditions.",
-        "- `QualifiedCProgramming/.agents/skills/group-worker-proving/docs/` — proof tactics and separation-logic proof patterns.",
-        "- `QualifiedCProgramming/.agents/skills/final-check/` — final compile/check workflow.",
-        "Use `verification-orchestrator` as the orchestration entry point. Use `annotation-filling` and `annotation-checking` for annotation/symexec. Use `vc-checking` and `group-worker-proving` for manual VC diagnosis/proofs. Use `final-check` to validate the current case before completion.",
+        "- `.agents/skills/annotation-checking/docs/spec-quality-checklist.md` — spec-quality criteria and external predicate definition requirements.",
+        "- `.agents/skills/annotation-filling/docs/annotation-guide.md` — annotation syntax and placement rules.",
+        "- `.agents/skills/annotation-filling/docs/pure-proposition-predicates.md` — mathematical predicates instead of algorithm mirrors.",
+        "- `.agents/skills/annotation-filling/docs/array-string-guide.md` — built-in array/string predicate support and required side conditions.",
+        "- `.agents/skills/group-worker-proving/docs/` — proof tactics and separation-logic proof patterns.",
+        "- `.agents/skills/final-check/` — final compile/check workflow.",
+        "The CAV runner owns orchestration and provides the exact case commands. Use the official annotation/proof skills as syntax and tactic references; do not start a separate upstream controller run or change the fixed contract/read-only definitions. Use the supplied case audit for final checking.",
     ]
     return "\n".join(lines)
 
 
 def _repo_skill_list(skill_path: Path, *, proof_only: bool = False) -> str:
-    paths = [Path("../skills/verify/SKILL.md")]
+    paths = [REPO_ROOT / "skills/verify/SKILL.md"]
     if proof_only:
-        paths.append(Path("../skills/verify/MODE_PROOF_ONLY.md"))
+        paths.append(REPO_ROOT / "skills/verify/MODE_PROOF_ONLY.md")
     lines = [
         "Read this repo-level CAV verify skill before editing this case:",
         *[f"- `{path}`" for path in paths],
@@ -339,41 +352,23 @@ def _qcp_final_check_commands(
     qcp_c_rel = f"QCP_examples/CAV/{workspace}/{annotated_c_path.name}"
     coq_dir_rel = f"Rocq/examples/CAV/{workspace}"
     deps_rel = f"examples/CAV/{workspace}/deps"
-    sl_coq_args = (
-        f"-Q {deps_rel} '' "
-        "-R flocq/src Flocq "
-        "-R SeparationLogic SimpleC.SL "
-        "-R unifysl Logic "
-        "-R sets SetsClass "
-        "-R compcert_lib compcert.lib "
-        "-R auxlibs AUXLib "
-        "-Q examples SimpleC.EE "
-        "-R stdlib SimpleC.StdLib "
-        "-R StrategyLib SimpleC.StrategyLib "
-        "-R Common SimpleC.Common "
-        "-R fixedpoints FP "
-        "-R MonadLib MonadLib "
-        "-R listlib ListLib "
-        "-R MaxMinLib MaxMinLib "
-        "-R GraphLib GraphLib "
-        "-R SumLib SumLib "
-        "-R tracelib TraceLib "
-        "-R coq-record-update/src RecordUpdate "
-        "-Q algorithms Algorithms"
-    )
-    commands = [
-        f"linux-binary/symexec --goal-file={coq_dir_rel}/{function_name}_goal.v --proof-auto-file={coq_dir_rel}/{function_name}_proof_auto.v --proof-manual-file={coq_dir_rel}/{function_name}_proof_manual.v --coq-logic-path=SimpleC.EE.CAV.{workspace} -IQCP_examples/stdlib/ -slp QCP_examples/stdlib/ SimpleC.StdLib -IQCP_examples/QCP_demos_LLM/ -slp QCP_examples/QCP_demos_LLM/ SimpleC.EE.QCP_demos_LLM --input-file={qcp_c_rel} --no-exec-info",
-    ]
+    sl_coq_args = _shell_join([*coq_runner._base_args(), "-Q", deps_rel, ""])
+    coqc = shlex.quote(coq_runner.coqc_bin())
+    commands = [_shell_join(qcp_toolchain.symexec_command(
+        qcp_agent_c_path(workspace_path, annotated_c_path), qcp_case_coq_dir(workspace_path),
+        function_name, f"SimpleC.EE.CAV.{workspace}"))]
     for source in original_v_dependency_closure(input_path, input_v_path):
-        commands.append(f"cd Rocq && coqc {sl_coq_args} examples/CAV/{workspace}/deps/{source.name}")
-    for source in local_strategy_v_sources(input_path.parent):
-        commands.append(f"cd Rocq && coqc {sl_coq_args} examples/CAV/{workspace}/{source.name}")
+        commands.append(f"(cd Rocq && {coqc} {sl_coq_args} examples/CAV/{workspace}/deps/{source.name})")
+    commands.append(_shell_join(qcp_helper_compile_command(qcp_case_coq_dir(workspace_path),
+                         function_name, qcp_case_deps_dir(workspace_path), "goal")))
     commands.extend(
         [
-            f"cd Rocq && coqc {sl_coq_args} examples/CAV/{workspace}/{function_name}_goal.v",
-            f"cd Rocq && coqc {sl_coq_args} examples/CAV/{workspace}/{function_name}_proof_auto.v",
-            f"cd Rocq && coqc {sl_coq_args} examples/CAV/{workspace}/{function_name}_proof_manual.v",
-            f"cd Rocq && coqc {sl_coq_args} examples/CAV/{workspace}/{function_name}_goal_check.v",
+            f"(cd Rocq && {coqc} {sl_coq_args} examples/CAV/{workspace}/{function_name}_goal.v)",
+            f"(cd Rocq && {coqc} {sl_coq_args} examples/CAV/{workspace}/{function_name}_proof_auto.v)",
+            _shell_join(qcp_helper_compile_command(qcp_case_coq_dir(workspace_path), function_name,
+                                                   qcp_case_deps_dir(workspace_path), "proof")),
+            f"(cd Rocq && {coqc} {sl_coq_args} examples/CAV/{workspace}/{function_name}_proof_manual.v)",
+            f"(cd Rocq && {coqc} {sl_coq_args} examples/CAV/{workspace}/{function_name}_goal_check.v)",
         ]
     )
     return "\n".join(
@@ -410,12 +405,12 @@ def build_prompt(
         "",
         "Persistence requirement: default the contract to correct. If annotation, symexec, proof, or final-check fails while you are working, do not exit; keep editing annotation/proof and rerun the relevant QCP check. Writing issues.md or metrics.md is not permission to stop. The only exception is a confirmed contract_program_mismatch_blocker: the Contract and original program semantics conflict and the case must return to Contract/user decision.",
         "",
-        "Compile boundary: use the QCP final-check sequence summarized here and cross-check it against read-only QCP `QualifiedCProgramming/.agents/skills/` docs: symexec, then dependency-ordered coqc for original deps, goal, proof_auto, proof_manual, and goal_check. The current case is already staged in the current workspace's QCP mirror under QualifiedCProgramming. Do all annotation, symexec, proof, and coqc work there. Do not compile under output/coq/generated, do not parallelize a dependency-ordered QCP final-check sequence, and never copy .vo/.glob/.aux files back to output.",
+        "Compile boundary: use the QCP final-check sequence summarized here and cross-check it against read-only QCP `.agents/skills/` docs: symexec, then dependency-ordered coqc for original deps, goal, proof_auto, proof_manual, and goal_check. The current case is already staged in the current workspace's QCP mirror under QualifiedCProgramming. Do all annotation, symexec, proof, and coqc work there. Do not compile under output/coq/generated, do not parallelize a dependency-ordered QCP final-check sequence, and never copy .vo/.glob/.aux files back to output.",
         "Runner artifact boundary: do not write output/, annotated/, repo-level logs, or staged bare spec deps yourself. Write only issues.md and metrics.md under the active QCP logs directory; do not put probe files, proof backups, or temporary Coq files under logs. Use a `.tmp/` directory inside the active QCP Coq directory for temporary probes/backups. The runner collects the current QCP annotated C, QCP logs, and final target .v artifacts from the QCP mirror after the agent exits.",
         "",
-        "Repository read/write boundary: after reading this prompt, the repo-level CAV skill files listed above, and the read-only QCP `QualifiedCProgramming/.agents/skills/` docs, write only the active QCP annotated C, active QCP Coq directory, and issues.md/metrics.md in active QCP logs. The active QCP deps directory is read-only. Do not read or write output/, annotated/, scripts/, input/, QCP source files outside `QualifiedCProgramming/.agents/skills/`, unrelated QCP mirror workspaces, git history, or agent stdout logs. The only repo-level files you may read are the listed `../skills/...` files.",
+        "Repository read/write boundary: after reading this prompt, the repo-level CAV skill files listed above, and the read-only QCP `.agents/skills/` docs, write only the active QCP annotated C, active QCP Coq directory, and issues.md/metrics.md in active QCP logs. The active QCP deps directory is read-only. Do not read or write output/, annotated/, scripts/, input/, QCP source files outside `.agents/skills/`, unrelated QCP mirror workspaces, git history, or agent stdout logs. The only repo-level files you may read are the listed `../skills/...` files.",
         "",
-        "Read boundary: the current QCP mirror directories listed in Inputs are in scope, along with the listed repo-level CAV skill files, `QualifiedCProgramming/.agents/skills/`, `QualifiedCProgramming/tutorial/`, `QualifiedCProgramming/QCP_examples/{Applications_human,LLM_bench,QCP_demos_human,QCP_demos_LLM,stdlib}/`, `QualifiedCProgramming/Rocq/stdlib/`, and `QualifiedCProgramming/Rocq/examples/{Applications_human,LLM_bench,QCP_demos_human,QCP_demos_LLM}/` for required related examples. The output workspace is runner-owned and must not be read by the agent.",
+        "Read boundary: the current QCP mirror directories listed in Inputs are in scope, along with the listed repo-level CAV skill files, `.agents/skills/`, `QualifiedCProgramming/tutorial/`, `QualifiedCProgramming/QCP_examples/{Applications_human,LLM_bench,QCP_demos_human,QCP_demos_LLM,stdlib}/`, `QualifiedCProgramming/Rocq/stdlib/`, and `QualifiedCProgramming/Rocq/examples/{Applications_human,LLM_bench,QCP_demos_human,QCP_demos_LLM}/` for required related examples. The output workspace is runner-owned and must not be read by the agent.",
         "",
         "Symexec rerun rule: work in the QCP mirror. If you rerun symexec after annotation changes, preserve the previous target .v files inside the current QCP mirror for reference before regenerating, then manually reuse old proof structure where witness statements still match.",
         "",
@@ -448,12 +443,12 @@ def build_proof_only_prompt(
         "",
         "Persistence requirement: proof-only mode must keep proving while proof_manual.v can still be edited. If proof or final-check fails while you are working, do not exit; keep editing proof_manual.v and rerun the relevant QCP check. Writing issues.md or metrics.md is not permission to stop. The only exception is a confirmed contract_program_mismatch_blocker: the Contract and original program semantics conflict and the case must return to Contract/user decision.",
         "",
-        "Compile boundary: use the QCP final-check sequence summarized here and cross-check it against read-only QCP `QualifiedCProgramming/.agents/skills/` docs: dependency-ordered coqc for original deps, goal, proof_auto, proof_manual, and goal_check. The current case is already staged in the current workspace's QCP mirror under QualifiedCProgramming. Do all proof and coqc work there. Do not compile under output/coq/generated, do not parallelize a dependency-ordered QCP final-check sequence, and never copy .vo/.glob/.aux files back to output.",
+        "Compile boundary: use the QCP final-check sequence summarized here and cross-check it against read-only QCP `.agents/skills/` docs: dependency-ordered coqc for original deps, goal, proof_auto, proof_manual, and goal_check. The current case is already staged in the current workspace's QCP mirror under QualifiedCProgramming. Do all proof and coqc work there. Do not compile under output/coq/generated, do not parallelize a dependency-ordered QCP final-check sequence, and never copy .vo/.glob/.aux files back to output.",
         "Runner artifact boundary: do not write output/, annotated/, repo-level logs, or staged bare spec deps yourself. Write only issues.md and metrics.md under the active QCP logs directory; do not put probe files, proof backups, or temporary Coq files under logs. Use a `.tmp/` directory inside the active QCP Coq directory for temporary probes/backups. The runner collects the current QCP annotated C, QCP logs, and final target .v artifacts from the QCP mirror after the agent exits.",
         "",
-        "Repository read/write boundary: after reading this prompt, the repo-level CAV skill files listed above, and the read-only QCP `QualifiedCProgramming/.agents/skills/` docs, write only the active QCP annotated C, active QCP Coq directory, and issues.md/metrics.md in active QCP logs. The active QCP deps directory is read-only. Do not read or write output/, annotated/, scripts/, input/, QCP source files outside `QualifiedCProgramming/.agents/skills/`, unrelated QCP mirror workspaces, git history, or agent stdout logs. The only repo-level files you may read are the listed `../skills/...` files.",
+        "Repository read/write boundary: after reading this prompt, the repo-level CAV skill files listed above, and the read-only QCP `.agents/skills/` docs, write only the active QCP annotated C, active QCP Coq directory, and issues.md/metrics.md in active QCP logs. The active QCP deps directory is read-only. Do not read or write output/, annotated/, scripts/, input/, QCP source files outside `.agents/skills/`, unrelated QCP mirror workspaces, git history, or agent stdout logs. The only repo-level files you may read are the listed `../skills/...` files.",
         "",
-        "Read boundary: the current QCP mirror directories listed in Inputs are in scope, along with the listed repo-level CAV skill files, `QualifiedCProgramming/.agents/skills/`, `QualifiedCProgramming/tutorial/`, `QualifiedCProgramming/QCP_examples/{Applications_human,LLM_bench,QCP_demos_human,QCP_demos_LLM,stdlib}/`, `QualifiedCProgramming/Rocq/stdlib/`, and `QualifiedCProgramming/Rocq/examples/{Applications_human,LLM_bench,QCP_demos_human,QCP_demos_LLM}/` for required related examples. The output workspace is runner-owned and must not be read by the agent.",
+        "Read boundary: the current QCP mirror directories listed in Inputs are in scope, along with the listed repo-level CAV skill files, `.agents/skills/`, `QualifiedCProgramming/tutorial/`, `QualifiedCProgramming/QCP_examples/{Applications_human,LLM_bench,QCP_demos_human,QCP_demos_LLM,stdlib}/`, `QualifiedCProgramming/Rocq/stdlib/`, and `QualifiedCProgramming/Rocq/examples/{Applications_human,LLM_bench,QCP_demos_human,QCP_demos_LLM}/` for required related examples. The output workspace is runner-owned and must not be read by the agent.",
         "",
         "Do not rerun symexec in proof-only mode. If a prior generated snapshot exists under coq/last, it is read-only reference material for proof structure.",
         "",
@@ -653,6 +648,9 @@ def stage_qcp_mirror_for_agent(
     shutil.copy2(annotated_c_path, qcp_annotated)
     _copy_header_deps(input_path.parent, qcp_input_dir)
     stage_original_v_deps(input_path, input_v_path, qcp_deps_dir)
+    _copy_strategy_v_deps(input_path.parent, qcp_examples_dir,
+                          workspace_logic_path=f"SimpleC.EE.CAV.{workspace_name}",
+                          case_module=input_path.stem)
     return {
         "qcp_input_dir": qcp_input_dir,
         "qcp_examples_dir": qcp_examples_dir,
@@ -663,6 +661,37 @@ def stage_qcp_mirror_for_agent(
 
 def _shell_join(argv: list[str]) -> str:
     return " ".join(shlex.quote(arg) for arg in argv)
+
+
+def qcp_helper_compile_command(case_dir: Path, function_name: str, deps_dir: Path,
+                               phase: str = "proof") -> list[str]:
+    """Generate a current-case helper compiler; no unrelated strategies are loaded."""
+    code = f"""import sys
+from pathlib import Path
+sys.path.insert(0, {str(REPO_ROOT / 'scripts')!r})
+import run_verify as rv
+import coq_runner
+case = Path({str(case_dir)!r})
+standard = rv.standard_generated_v_names({function_name!r})
+early = []
+for suffix in ['goal', 'proof_auto']:
+    early.extend(rv.local_coq_dependency_order(case / ({function_name!r} + '_' + suffix + '.v'), case))
+phase = sys.argv[1]
+paths = early if phase == 'goal' else rv.local_coq_dependency_order(case / {function_name + '_proof_manual.v'!r}, case)
+already = set() if phase == 'goal' else set(early)
+seen = set()
+for path in paths:
+    if path.name in standard or path in seen or path in already:
+        continue
+    seen.add(path)
+    rc, out, err = coq_runner.run_coqc(path, extra_q=[({str(deps_dir)!r}, '')])
+    print(out + err, end='')
+    if rc:
+        raise SystemExit(rc)
+"""
+    helper = case_dir / "compile_helpers.py"
+    helper.write_text(code, encoding="utf-8")
+    return [sys.executable, str(helper), phase]
 
 
 def write_qcp_agent_audit_script(
@@ -687,47 +716,19 @@ def write_qcp_agent_audit_script(
     expected_executable = normalize_c_without_annotations(original_text)
     expected_contracts = check_verify_audit.extract_contract_specs(original_text)
 
-    coq_args = [
-        "-Q", deps_rel, "",
-        "-R", "flocq/src", "Flocq",
-        "-R", "SeparationLogic", "SimpleC.SL",
-        "-R", "unifysl", "Logic",
-        "-R", "sets", "SetsClass",
-        "-R", "compcert_lib", "compcert.lib",
-        "-R", "auxlibs", "AUXLib",
-        "-R", "examples", "SimpleC.EE",
-        "-R", "stdlib", "SimpleC.StdLib",
-        "-R", "StrategyLib", "SimpleC.StrategyLib",
-        "-R", "Common", "SimpleC.Common",
-        "-R", "fixedpoints", "FP",
-        "-R", "MonadLib", "MonadLib",
-        "-R", "listlib", "ListLib",
-        "-R", "MaxMinLib", "MaxMinLib",
-        "-R", "GraphLib", "GraphLib",
-        "-R", "SumLib", "SumLib",
-        "-R", "tracelib", "TraceLib",
-        "-R", "coq-record-update/src", "RecordUpdate",
-        "-Q", "algorithms", "Algorithms",
-    ]
-    commands: list[list[str]] = [[
-        "linux-binary/symexec",
-        f"--goal-file={coq_dir_rel}/{function_name}_goal.v",
-        f"--proof-auto-file={coq_dir_rel}/{function_name}_proof_auto.v",
-        f"--proof-manual-file={coq_dir_rel}/{function_name}_proof_manual.v",
-        f"--coq-logic-path=SimpleC.EE.CAV.{workspace}",
-        "-IQCP_examples/stdlib/",
-        "-slp", "QCP_examples/stdlib/", "SimpleC.StdLib",
-        "-IQCP_examples/QCP_demos_LLM/",
-        "-slp", "QCP_examples/QCP_demos_LLM/", "SimpleC.EE.QCP_demos_LLM",
-        f"--input-file={qcp_c_rel}",
-        "--no-exec-info",
-    ]]
+    coq_args = [*coq_runner._base_args(), "-Q", deps_rel, ""]
+    commands: list[list[str]] = [qcp_toolchain.symexec_command(
+        qcp_agent_c_path(workspace_path, annotated_c_path), qcp_case_coq_dir(workspace_path),
+        function_name, f"SimpleC.EE.CAV.{workspace}")]
     for source in original_v_dependency_closure(input_path, input_v_path):
-        commands.append(["bash", "-lc", _shell_join(["cd", "SeparationLogic"]) + " && " + _shell_join(["coqc", *coq_args, f"examples/CAV/{workspace}/deps/{source.name}"])])
-    for source in local_strategy_v_sources(input_path.parent):
-        commands.append(["bash", "-lc", _shell_join(["cd", "SeparationLogic"]) + " && " + _shell_join(["coqc", *coq_args, f"examples/CAV/{workspace}/{source.name}"])])
+        commands.append(["bash", "-lc", _shell_join(["cd", "Rocq"]) + " && " + _shell_join([coq_runner.coqc_bin(), *coq_args, f"examples/CAV/{workspace}/deps/{source.name}"])])
+    commands.append(qcp_helper_compile_command(qcp_case_coq_dir(workspace_path), function_name,
+                                               qcp_case_deps_dir(workspace_path), "goal"))
     for suffix in ("goal", "proof_auto", "proof_manual", "goal_check"):
-        commands.append(["bash", "-lc", _shell_join(["cd", "SeparationLogic"]) + " && " + _shell_join(["coqc", *coq_args, f"examples/CAV/{workspace}/{function_name}_{suffix}.v"])])
+        if suffix == "proof_manual":
+            commands.append(qcp_helper_compile_command(qcp_case_coq_dir(workspace_path), function_name,
+                                                       qcp_case_deps_dir(workspace_path)))
+        commands.append(["bash", "-lc", _shell_join(["cd", "Rocq"]) + " && " + _shell_join([coq_runner.coqc_bin(), *coq_args, f"examples/CAV/{workspace}/{function_name}_{suffix}.v"])])
 
     script = f"""#!/usr/bin/env bash
 set -u
@@ -1104,28 +1105,11 @@ def run_symexec(
         if old.exists():
             old.unlink()
     logic_path = f"SimpleC.EE.CAV.{workspace_path.name}"
-    cmd = [
-        str(REPO_ROOT / "QualifiedCProgramming" / "linux-binary" / "symexec"),
-        f"--goal-file={generated_dir / f'{function_name}_goal.v'}",
-        f"--proof-auto-file={generated_dir / f'{function_name}_proof_auto.v'}",
-        f"--proof-manual-file={generated_dir / f'{function_name}_proof_manual.v'}",
-        f"--coq-logic-path={logic_path}",
-        f"-I{REPO_ROOT / 'QualifiedCProgramming' / 'QCP_examples' / 'stdlib'}/",
-        "-slp", str(REPO_ROOT / "QualifiedCProgramming" / "QCP_examples" / "stdlib") + "/", "SimpleC.StdLib",
-        # Strategy lib path = canonical QCP_demos_LLM strategies, qualified to
-        # SimpleC.EE.QCP_demos_LLM so generated goal.v emits prefixed requires
-        # (`From SimpleC.EE.QCP_demos_LLM Require Import int_array_strategy_goal`),
-        # which resolve uniquely even with duplicate demo dirs on the load-path.
-        # humaneval cases reuse the generic, pre-built int/char-array strategies.
-        f"-I{REPO_ROOT / 'QualifiedCProgramming' / 'QCP_examples' / 'QCP_demos_LLM'}/",
-        "-slp", str(REPO_ROOT / "QualifiedCProgramming" / "QCP_examples" / "QCP_demos_LLM") + "/", "SimpleC.EE.QCP_demos_LLM",
-        f"--input-file={annotated_c_path}",
-        "--no-exec-info",
-    ]
+    cmd = qcp_toolchain.symexec_command(annotated_c_path, generated_dir, function_name, logic_path)
     try:
         proc = subprocess.run(
             cmd,
-            cwd=REPO_ROOT / "QualifiedCProgramming",
+            cwd=QCP_ROOT,
             text=True,
             stdout=subprocess.PIPE,
             stderr=subprocess.PIPE,
@@ -1327,6 +1311,16 @@ def _rewrite_local_strategy_v(text: str, workspace_logic_path: str, case_module:
         f"From {workspace_logic_path} Require Import \\1.",
         text,
     )
+    text = re.sub(
+        r"^Require\s+Import\s+([A-Za-z0-9_ ]*strategy[A-Za-z0-9_ ]*)\s*\.",
+        lambda match: "\n".join(
+            (f"From {workspace_logic_path} Require Import {module}."
+             if "strategy" in module else f"Require Import {module}.")
+            for module in match.group(1).split()
+        ),
+        text,
+        flags=re.M,
+    )
     return text
 
 
@@ -1379,19 +1373,31 @@ def local_coq_dependency_order(root_v: Path, staged_dir: Path) -> list[Path]:
     return order
 
 
-def canonicalize_manual_goal_import(manual_path: Path, function_name: str, logic_path: str) -> None:
+def canonicalize_manual_goal_import(manual_path: Path, function_name: str, logic_path: str,
+                                    protected_modules: set[str] | None = None) -> None:
+    """Rebind case-local proof imports, keeping immutable spec imports unchanged."""
+    protected = protected_modules or set()
+    local = {path.stem for path in manual_path.parent.glob("*.v")} - protected
+    local |= {f"{function_name}_{suffix}" for suffix in ("goal", "proof_auto", "proof_manual", "goal_check")}
     text = manual_path.read_text(encoding="utf-8", errors="replace")
-    pattern = re.compile(
-        rf"^\s*From\s+SimpleC\.EE(?:\.[A-Za-z0-9_]+)*\s+Require\s+Import\s+{re.escape(function_name)}_goal\s*\.",
-        re.M,
-    )
-    replacement = f"From {logic_path} Require Import {function_name}_goal."
-    new_text, count = pattern.subn(replacement, text)
-    if count == 0:
-        bare_pattern = re.compile(rf"^\s*Require\s+Import\s+{re.escape(function_name)}_goal\s*\.", re.M)
-        new_text = bare_pattern.sub(replacement, text)
-    if new_text != text:
-        manual_path.write_text(new_text, encoding="utf-8")
+
+    def qualified(match):
+        modules = match.group(1).split()
+        if all(module in local for module in modules):
+            return f"From {logic_path} Require Import {' '.join(modules)}."
+        return match.group(0)
+
+    text = re.sub(r"^From\s+SimpleC\.EE\.CAV(?:\.[A-Za-z0-9_]+)*\s+Require\s+Import\s+([A-Za-z0-9_ ]+)\s*\.",
+                  qualified, text, flags=re.M)
+
+    def bare(match):
+        return "\n".join(
+            (f"From {logic_path} Require Import {module}." if module in local
+             else f"Require Import {module}.") for module in match.group(1).split()
+        )
+
+    text = re.sub(r"^Require\s+Import\s+([A-Za-z0-9_ ]+)\s*\.", bare, text, flags=re.M)
+    manual_path.write_text(text, encoding="utf-8")
 
 
 def acquire_qcp_mirror_lock(workspace_name: str, timeout_seconds: int) -> Path:
@@ -1470,22 +1476,15 @@ def compile_generated_via_qcp_mirror(
             shutil.copy2(source, target)
             logs.append(f"staged local generated dep: {target} <- {source}")
         shutil.copy2(manual_path, qcp_manual_path)
-        canonicalize_manual_goal_import(qcp_manual_path, function_name, logic_path)
+        protected_modules = {source.stem for source in original_v_dependency_closure(input_path, input_v_path)}
+        for proof_source in qcp_examples_dir.glob("*.v"):
+            # Never rewrite symexec-owned files or the original read-only specifications.
+            if proof_source.name in standard_names and proof_source != qcp_manual_path:
+                continue
+            canonicalize_manual_goal_import(proof_source, function_name, logic_path, protected_modules)
         logs.append(f"staged proof_manual: {qcp_manual_path} <- {manual_path}")
 
-        sym_cmd = [
-            str(QCP_ROOT / "linux-binary" / "symexec"),
-            f"--goal-file=Rocq/examples/CAV/{workspace_name}/{function_name}_goal.v",
-            f"--proof-auto-file=Rocq/examples/CAV/{workspace_name}/{function_name}_proof_auto.v",
-            f"--proof-manual-file=Rocq/examples/CAV/{workspace_name}/{function_name}_proof_manual.v",
-            f"--coq-logic-path={logic_path}",
-            "-IQCP_examples/stdlib/",
-            "-slp", "QCP_examples/stdlib/", "SimpleC.StdLib",
-            "-IQCP_examples/QCP_demos_LLM/",
-            "-slp", "QCP_examples/QCP_demos_LLM/", "SimpleC.EE.QCP_demos_LLM",
-            f"--input-file=QCP_examples/CAV/{workspace_name}/{qcp_annotated.name}",
-            "--no-exec-info",
-        ]
+        sym_cmd = qcp_toolchain.symexec_command(qcp_annotated, qcp_examples_dir, function_name, logic_path)
         try:
             proc = subprocess.run(
                 sym_cmd,
@@ -1710,6 +1709,7 @@ def bootstrap_workspace(workspace_path: Path, input_path: Path, input_v_path: Pa
             continue
         shutil.copy2(dep_v, dst_v)
 
+    _copy_header_deps(input_path.parent, annotated_c.parent)
     return annotated_c
 
 

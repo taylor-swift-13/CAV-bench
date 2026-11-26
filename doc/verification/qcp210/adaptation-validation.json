@@ -1,0 +1,297 @@
+{
+  "schema_version": "cav-qcp210-adaptation-validation/v1",
+  "qcp_commit": "8ed089eb91746e14ab04ad99eb97e29effa4ecc6",
+  "coq": "8.20.1",
+  "proof_only_vcg": {
+    "attempted": 140,
+    "passed": 140
+  },
+  "external_checkout_runner_replays": [
+    {
+      "name": "p088_sort_array",
+      "check": "runner fresh VCG/artifact/Coq chain",
+      "passed": true,
+      "seconds": 37.34,
+      "diagnostic": ""
+    },
+    {
+      "name": "p114_minSubArraySum",
+      "check": "runner fresh VCG/artifact/Coq chain",
+      "passed": true,
+      "seconds": 37.41,
+      "diagnostic": ""
+    },
+    {
+      "name": "p117_select_words",
+      "check": "runner fresh VCG/artifact/Coq chain",
+      "passed": true,
+      "seconds": 87.87,
+      "diagnostic": ""
+    }
+  ],
+  "default_installation_portable_smoke": {
+    "schema_version": "cav-qcp210-smoke/v1",
+    "fixture_checks": [
+      {
+        "task": "p088_sort_array",
+        "stage": "fresh VCG/artifact audit/Rocq",
+        "passed": true,
+        "seconds": 26.26
+      },
+      {
+        "task": "p114_minSubArraySum",
+        "stage": "fresh VCG/artifact audit/Rocq",
+        "passed": true,
+        "seconds": 27.99
+      },
+      {
+        "task": "p117_select_words",
+        "stage": "fresh VCG/artifact audit/Rocq",
+        "passed": true,
+        "seconds": 67.87
+      }
+    ],
+    "passed": true,
+    "model_calls": 0
+  },
+  "generated_primary_and_proof_audits": [
+    {
+      "name": "p088_sort_array",
+      "mode": "verify",
+      "passed": true,
+      "seconds": 24.86,
+      "diagnostic": ""
+    },
+    {
+      "name": "p088_sort_array",
+      "mode": "source-tamper rejection",
+      "passed": true
+    },
+    {
+      "name": "p114_minSubArraySum",
+      "mode": "proof",
+      "passed": true,
+      "seconds": 27.07,
+      "diagnostic": ""
+    }
+  ],
+  "harness_preparation": {
+    "passed": 24,
+    "total": 24,
+    "model_calls": 0
+  },
+  "installed_harness_help": [
+    {
+      "cli": "codex",
+      "found": 1,
+      "help_exit": 0,
+      "flags": [
+        "--json",
+        "--ephemeral",
+        "--sandbox",
+        "--model"
+      ],
+      "diagnostic": ""
+    },
+    {
+      "cli": "claude",
+      "found": 1,
+      "help_exit": 0,
+      "flags": [
+        "--json",
+        "--output-format",
+        "--effort",
+        "--input-format",
+        "--model"
+      ],
+      "diagnostic": ""
+    },
+    {
+      "cli": "kimi",
+      "found": 0
+    },
+    {
+      "cli": "opencode",
+      "found": 1,
+      "help_exit": 0,
+      "flags": [
+        "--format",
+        "--model"
+      ],
+      "diagnostic": ""
+    }
+  ],
+  "complete_scalar_fixture_run": {
+    "check": "real primary runner on scalar fixture",
+    "passed": true,
+    "returncode": 0,
+    "diagnostic": ""
+  },
+  "batch_pipeline_archive": {
+    "passed": true,
+    "returncode": 0,
+    "summaries": 1,
+    "diagnostic": ""
+  },
+  "checks": [
+    {
+      "check": "ark_profile_env.py --help",
+      "passed": true
+    },
+    {
+      "check": "batch_safe_pipeline.sh syntax",
+      "passed": true
+    },
+    {
+      "check": "batch_safe_proof.sh syntax",
+      "passed": true
+    },
+    {
+      "check": "batch_safe_verify.sh syntax",
+      "passed": true
+    },
+    {
+      "check": "cav_auto_scheduler.sh syntax",
+      "passed": true
+    },
+    {
+      "check": "check_environment.py --help",
+      "passed": true
+    },
+    {
+      "check": "check_leakage.py --help",
+      "passed": true
+    },
+    {
+      "check": "check_spec_wellformed.py --help",
+      "passed": true
+    },
+    {
+      "check": "check_verify_audit.py --help",
+      "passed": true
+    },
+    {
+      "check": "check_verify_pass.py --help",
+      "passed": true
+    },
+    {
+      "check": "claude_ark_wrapper.sh syntax",
+      "passed": true
+    },
+    {
+      "check": "claude_oauth_wrapper.sh syntax",
+      "passed": true
+    },
+    {
+      "check": "cleanup_qcp_workspace.py --help",
+      "passed": true
+    },
+    {
+      "check": "codex_ark_wrapper.sh syntax",
+      "passed": true
+    },
+    {
+      "check": "import_multi_dimensional_updates.py --help",
+      "passed": true
+    },
+    {
+      "check": "list_missing_attempts.py --help",
+      "passed": true
+    },
+    {
+      "check": "opencode_ark_wrapper.sh syntax",
+      "passed": true
+    },
+    {
+      "check": "run_contract.py --help",
+      "passed": true
+    },
+    {
+      "check": "run_deepseek_three_harness_rotate.sh syntax",
+      "passed": true
+    },
+    {
+      "check": "run_eval.py --help",
+      "passed": true
+    },
+    {
+      "check": "run_glm_deepseek_audit_fill_rotate.sh syntax",
+      "passed": true
+    },
+    {
+      "check": "run_glm_deepseek_fill_rotate.sh syntax",
+      "passed": true
+    },
+    {
+      "check": "run_pipeline.py --help",
+      "passed": true
+    },
+    {
+      "check": "run_proof.py --help",
+      "passed": true
+    },
+    {
+      "check": "run_verify.py --help",
+      "passed": true
+    },
+    {
+      "check": "sanitize_ground_truth_inputs.py --help",
+      "passed": true
+    },
+    {
+      "check": "smoke_qcp210.py --help",
+      "passed": true
+    },
+    {
+      "check": "split_ground_truth_v_proofs.py --help",
+      "passed": true
+    },
+    {
+      "check": "verify_ground_truth.py --help",
+      "passed": true
+    },
+    {
+      "check": "GT/public input integrity",
+      "passed": true
+    },
+    {
+      "check": "default toolchain environment",
+      "passed": true
+    },
+    {
+      "check": "boundary regression tests",
+      "passed": true
+    },
+    {
+      "check": "patch whitespace",
+      "passed": true
+    },
+    {
+      "check": "official skill/doc links",
+      "passed": true
+    },
+    {
+      "check": "real closed-term Coq computation",
+      "passed": true
+    },
+    {
+      "check": "all 140 supplied annotated programs/contracts unchanged",
+      "passed": true
+    },
+    {
+      "check": "GT/paper/historical experiments/archives unchanged",
+      "passed": true
+    },
+    {
+      "check": "unified read-only continuation queue",
+      "passed": true,
+      "missing_attempts": 9
+    },
+    {
+      "check": "default submodule source clean and pinned",
+      "passed": true
+    }
+  ],
+  "model_calls": 0,
+  "programs_contracts_gt_and_paper_unchanged": true
+}

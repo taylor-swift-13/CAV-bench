@@ -45,3 +45,5 @@ in .example.json/.example.toml retain profile structure and require local keys.
 Compiler products and disposable authentication/runtime stores are not published.
 
 Committed source variants that differ from the unified tree are preserved in `archive/branch-snapshots/`; see `committed-source-variants.json`. The `repair-report.md` and `final-summary.json` files describe the earlier isolated verification stage: their no-merge/no-push fields apply to that stage, before this branch consolidation.
+
+Runner adaptation and no-model integration checks are documented in [adaptation.md](adaptation.md).

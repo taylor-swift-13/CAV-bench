@@ -12,6 +12,9 @@ for case in manifest['cases']:
  for name,h in case['sha256'].items():
   p=ROOT/name;checked+=1
   if not p.is_file() or hashlib.sha256(p.read_bytes()).hexdigest()!=h:errors.append(name)
+for name,h in manifest.get('public_input_sha256',{}).items():
+ p=ROOT/name;checked+=1
+ if not p.is_file() or hashlib.sha256(p.read_bytes()).hexdigest()!=h:errors.append(name)
 if errors:
  print('Reference integrity FAILED:');print('\n'.join(errors));sys.exit(1)
-print(f'PASS: {len(actual)} tasks, {checked} reference/input files; QCP {manifest["qcp_tag"]} ({manifest["qcp_commit"]}).')
+print(f'PASS: {len(actual)} tasks, {checked} reference/input/support files; QCP {manifest["qcp_tag"]} ({manifest["qcp_commit"]}).')

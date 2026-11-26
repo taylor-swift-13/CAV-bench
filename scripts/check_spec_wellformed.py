@@ -20,6 +20,7 @@ from __future__ import annotations
 
 import argparse
 import os
+import qcp_toolchain
 import shutil
 from pathlib import Path
 import re
@@ -28,7 +29,7 @@ import sys
 import tempfile
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
-QCP_ROOT = Path(os.environ.get("QCP_ROOT", str(REPO_ROOT / "QualifiedCProgramming")))
+QCP_ROOT = qcp_toolchain.qcp_root()
 SYMEXEC = QCP_ROOT / "linux-binary" / "symexec"
 # Output marker that means symbolic execution actually started (spec parsed).
 _STARTED_RE = re.compile(r"Symbolic Execution into function")
@@ -58,6 +59,10 @@ def prepare_input(src_c: Path, dst_c: Path) -> None:
         "int_array_def.h",
         "char_array_def.h",
     })
+    # Nested includes and local strategy declarations must travel together.
+    for source in src_c.parent.iterdir():
+        if source.is_file() and source.suffix in {".h", ".strategies"}:
+            shutil.copy2(source, dst_c.parent / source.name)
     for header in copied_repo_headers:
         src = src_c.parent / header
         if not src.exists():
@@ -77,19 +82,7 @@ def check(input_c: Path, timeout_seconds: int = 120) -> tuple[str, int | None, s
     try:
         prepared = tmp / input_c.name
         prepare_input(input_c, prepared)
-        cmd = [
-            str(SYMEXEC),
-            f"--goal-file={tmp / 'wf_goal.v'}",
-            f"--proof-auto-file={tmp / 'wf_proof_auto.v'}",
-            f"--proof-manual-file={tmp / 'wf_proof_manual.v'}",
-            "--coq-logic-path=SimpleC.EE.WF",
-            "-IQCP_examples/stdlib/",
-            "-slp", "QCP_examples/stdlib/", "SimpleC.StdLib",
-            "-IQCP_examples/QCP_demos_LLM/",
-            "-slp", "QCP_examples/QCP_demos_LLM/", "SimpleC.EE.QCP_demos_LLM",
-            f"--input-file={prepared}",
-            "--no-exec-info",
-        ]
+        cmd = qcp_toolchain.symexec_command(prepared, tmp, "wf", "SimpleC.EE.WF")
         try:
             proc = subprocess.run(
                 cmd, cwd=QCP_ROOT, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,

@@ -136,7 +136,7 @@ IntArray *p088_sort_array(int *array, int array_size)
         IntArray::full(data, array_size, input_l)
     */
 
-    sort_int_array(data, array_size);
+    sort_int_array(data, array_size) /*@ where l = input_l, input_l = input_l */;
 
     if ((array[0] + array[array_size - 1]) % 2 == 0)
     {

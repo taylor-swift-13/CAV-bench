@@ -2,6 +2,7 @@
 import argparse
 import datetime as dt
 import os
+import qcp_toolchain
 from pathlib import Path
 import re
 import shutil
@@ -17,7 +18,7 @@ import coq_runner
 
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
-QCP_ROOT = Path(os.environ.get("QCP_ROOT", str(REPO_ROOT / "QualifiedCProgramming")))
+QCP_ROOT = qcp_toolchain.qcp_root()
 DEFAULT_SKILL = REPO_ROOT / "skills" / "contract" / "SKILL.md"
 OUTPUT_ROOT = REPO_ROOT / "output"
 MID_ROOT = REPO_ROOT / "mid"

@@ -93,10 +93,10 @@ The transcript check flags actual agent tool calls that read or enumerate:
 - `annotated_input/`;
 - repo-level `annotated/verify_*`;
 - another `QualifiedCProgramming/QCP_examples/CAV/verify_*` workspace;
-- another `QualifiedCProgramming/SeparationLogic/examples/CAV/verify_*`
+- another `QualifiedCProgramming/Rocq/examples/CAV/verify_*`
   workspace;
 - wildcard or parent-directory scans under QCP CAV workspace roots, such as
-  `find SeparationLogic/examples/CAV` or `grep ... QCP_examples/CAV/*/...`.
+  `find Rocq/examples/CAV` or `grep ... QCP_examples/CAV/*/...`.
 
 The current QCP mirror workspace is allowed. By default, reads of the current
 `output/verify_*` workspace are also allowed because runner logs may refer to it.
@@ -122,7 +122,7 @@ old workspaces:
 
 ```bash
 find QualifiedCProgramming/QCP_examples/CAV \
-     QualifiedCProgramming/SeparationLogic/examples/CAV \
+     QualifiedCProgramming/Rocq/examples/CAV \
      -maxdepth 1 -mindepth 1 -type d \
      \( -name 'verify_*' -o -name 'ground_truth*' \) -print
 ```

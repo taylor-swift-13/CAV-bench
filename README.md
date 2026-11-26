@@ -12,7 +12,7 @@ CAV-Bench combines executable C programs, functional contracts, auxiliary annota
 - [Reference artifacts](ground_truth/) · [Reference layout](ground_truth/README.md)
 - [Execution documentation](doc/run.md) · [Audit policy](doc/check_cheating.md)
 
-The paper's consolidated corpus contains **140 tasks**, **5,562 generated VCs**, and **62,812 lines of nongenerated Rocq proof**. Under the audited 90-minute primary-task budget, GPT-5.5 xhigh with Codex succeeds on **78/140 tasks (55.7%)**. The frozen paper statistics specify the selected runs; historical files elsewhere in the repository are not a substitute for that selection.
+The paper's consolidated corpus contains **140 tasks**, **5,562 generated VCs**, and **62,812 lines of nongenerated Rocq proof**. The frozen paper statistics specify the selected runs; historical files elsewhere in the repository are not a substitute for that selection.
 
 ## Task settings
 
@@ -47,7 +47,7 @@ This unified branch contains all **140 active references**, migrated and replaye
 
 - Linux or WSL and Python 3.
 - QCP's C/symbolic-execution toolchain and Rocq/Coq. The local experiments used Coq 8.20.1; follow the upstream build instructions for its dependencies.
-- A supported agent CLI and provider access. The current runners support Codex, Claude Code, OpenCode, and Kimi Code; consult each branch's `--help` for available options.
+- A supported agent CLI and provider access. The current runners support Codex, Claude Code, OpenCode, and Kimi Code; consult each runner's `--help` for available options.
 - A LaTeX installation with BibTeX to rebuild the paper PDFs.
 
 ```bash
@@ -114,3 +114,33 @@ python3 scripts/verify_ground_truth.py --keep-workspace --timeout 300
 ```
 
 The QCP submodule is pinned to `8ed089eb91746e14ab04ad99eb97e29effa4ecc6`. Provide local API credentials using the sanitized configuration examples; credentials and compiler caches are excluded.
+
+## QCP 2.1.0 compatibility checks
+
+Select Coq 8.20.x on PATH, or set `COQC=/absolute/path/to/coqc`. `QCP_ROOT`
+optionally selects an existing QCP-v2.1.0 checkout; otherwise the pinned
+`QualifiedCProgramming/` submodule is used. Build the Rocq base libraries first
+and ensure `linux-binary/symexec` is executable.
+
+```bash
+python3 scripts/check_environment.py
+python3 -m unittest discover -s tests -v
+python3 scripts/smoke_qcp210.py --report /tmp/cav-qcp210-smoke.json
+# Also regenerate VCs for every supplied reference annotation:
+python3 scripts/smoke_qcp210.py --all-vcg --report /tmp/cav-qcp210-all.json
+```
+
+These checks invoke no model. The smoke test deliberately uses reference proofs
+as integration fixtures; its output is not a model evaluation. Pipeline
+`--dry-run` records `dry_run`, never a successful verification, and does not
+delete existing generated inputs. Historical paper results are unchanged and
+are not new model measurements on QCP 2.1.0.
+
+The GLM/DeepSeek continuation queue is self-contained. Inspect it without
+launching runs using `bash scripts/run_glm_deepseek_audit_fill_rotate.sh --list-only`.
+Completed failures and timeouts count as attempts; this queue is not a
+success-rate calculator. The historical multidimensional importer accepts
+`--source` or `QCP_MULTI_SOURCE`; its old source bundles are not included in
+QCP 2.1.0, and the importer never writes unless explicitly given `--write`.
+
+See [adaptation details and validation](doc/verification/qcp210/adaptation.md).

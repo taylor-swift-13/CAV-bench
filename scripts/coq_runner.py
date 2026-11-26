@@ -15,13 +15,14 @@ replay cross-check.
 from __future__ import annotations
 
 import os
+import qcp_toolchain
 from pathlib import Path
 import subprocess
 
 
 # This module lives at <repo>/scripts/, so the repo root is one level up.
 REPO_ROOT = Path(__file__).resolve().parents[1]
-QCP_SL_DIR = Path(os.environ.get("QCP_ROOT", str(REPO_ROOT / "QualifiedCProgramming"))) / "Rocq"
+QCP_SL_DIR = qcp_toolchain.qcp_root() / "Rocq"
 
 # Base load-path, relative to QCP_SL_DIR.
 BASE_LOAD_PATH: list[tuple[str, str]] = [
@@ -43,6 +44,7 @@ BASE_LOAD_PATH: list[tuple[str, str]] = [
     ("SumLib", "SumLib"),
     ("tracelib", "TraceLib"),
     ("coq-record-update/src", "RecordUpdate"),
+    ("algorithms", "Algorithms"),
 ]
 
 
@@ -80,7 +82,7 @@ def clean_compile_artifacts(directory: Path, *, recursive: bool = True) -> list[
 def _base_args() -> list[str]:
     args: list[str] = []
     for path, prefix in BASE_LOAD_PATH:
-        args += ["-R", path, prefix]
+        args += ["-Q" if path in {"examples", "algorithms"} else "-R", path, prefix]
     return args
 
 

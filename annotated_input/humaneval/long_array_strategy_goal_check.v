@@ -1,0 +1,5 @@
+From SimpleC.EE.CAV.ground_truth_p114_minSubArraySum Require Import long_array_strategy_goal long_array_strategy_proof.
+
+Module long_array_Strategy_Correctness : long_array_Strategy_Correct.
+  Include long_array_strategy_proof.
+End long_array_Strategy_Correctness.

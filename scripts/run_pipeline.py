@@ -132,6 +132,11 @@ def main() -> int:
         return 2
     name = args.function_name or target.stem
     ds = args.dataset
+    if ds is None and target.suffix == ".md" and target.parent.parent == REPO_ROOT / "raw":
+        ds = target.parent.name
+    if ds is not None and (Path(ds).is_absolute() or ".." in Path(ds).parts):
+        print("dataset must be a repository-relative name without '..'", file=sys.stderr)
+        return 2
     is_raw = target.suffix == ".md"
     base_ts = dt.datetime.now().strftime("%Y%m%d_%H%M%S")
     pipeline_dir = OUTPUT_ROOT / f"pipeline_{base_ts}_{name}"
@@ -150,14 +155,21 @@ def main() -> int:
         contract_ws = OUTPUT_ROOT / f"contract_{ts}_{name}"
         cmd = [sys.executable, str(SCRIPTS / "run_contract.py"), str(target),
                "--function-name", name, "--timestamp", ts, "--workspace-name", name,
-               "--timeout-seconds", str(args.contract_timeout), "--dataset", ds,
-               "--keep-mid-output", *cf]
+               "--timeout-seconds", str(args.contract_timeout),
+               *(["--dataset", ds] if ds else []), "--keep-mid-output", *cf]
         contract_rc = run_stage(cmd)
         workspaces.append(contract_ws)
-        if contract_rc != 0 and not args.dry_run:
+        if contract_rc != 0:
             emit(f"contract gate failed rc={contract_rc}; stopping before eval")
             _finish(workspaces, pipeline_dir, args, name, status="contract_gate_failed", generated_input=input_c if is_raw else None)
             return 1
+
+        if args.dry_run:
+            # Contract generation is intentionally not executed, so its C does not exist.
+            # Record the remaining plan without reading or deleting any older mid output.
+            emit(f"dry-run: eval/verify planned for {input_c}; contract generation not executed")
+            _finish(workspaces, pipeline_dir, args, name, status="dry_run", generated_input=input_c)
+            return 0
 
         # ---- Eval block ----
         if not args.skip_eval:
@@ -198,12 +210,12 @@ def main() -> int:
            "--timeout-seconds", str(args.verify_timeout), *cf]
     verify_rc = run_stage(cmd)
     workspaces.append(verify_ws)
-    verify_ok = verify_rc == 0 or args.dry_run
+    verify_ok = verify_rc == 0
     emit(f"verify audit_check={'passed' if verify_ok else f'failed exit={verify_rc}'}")
 
-    status = "success" if verify_ok else "audit_check_failed"
+    status = ("dry_run" if args.dry_run else "success") if verify_ok else "audit_check_failed"
     _finish(workspaces, pipeline_dir, args, name, status=status, generated_input=input_c if is_raw else None)
-    return 0 if status == "success" else 1
+    return 0 if status in {"success", "dry_run"} else 1
 
 
 def _finish(workspaces, pipeline_dir, args, name, *, status, generated_input: Path | None = None) -> None:
@@ -220,13 +232,15 @@ def _finish(workspaces, pipeline_dir, args, name, *, status, generated_input: Pa
     if generated_input is not None:
         summary["generated_input"] = str(generated_input)
         summary["generated_input_dir"] = str(generated_input.parent)
-        summary["generated_input_cleanup"] = cleanup_generated_input(generated_input)
+        summary["generated_input_cleanup"] = "not run during dry-run" if args.dry_run else cleanup_generated_input(generated_input)
     (pipeline_dir / "pipeline_summary.json").write_text(
         json.dumps(summary, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     emit(f"status={status} workspaces={len(workspaces)} summary={pipeline_dir / 'pipeline_summary.json'}")
 
 
 def cleanup_generated_input(input_c: Path) -> str:
+    if input_c.resolve() == MID_ROOT.resolve() or not input_c.resolve().is_relative_to(MID_ROOT.resolve()):
+        raise ValueError(f"refusing generated-input cleanup outside mid/: {input_c}")
     input_v = input_c.with_suffix(".v")
     removed: list[str] = []
     failed: list[str] = []

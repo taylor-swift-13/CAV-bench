@@ -1,3 +1,8 @@
+> QCP 2.1.0: run `python3 scripts/check_environment.py` first. `QCP_ROOT`
+> selects a QCP checkout and `COQC` selects Coq 8.20.x. Current Coq files live
+> under `QualifiedCProgramming/Rocq/`. For no-model integration checks, run
+> `python3 scripts/smoke_qcp210.py`; see [adaptation notes](verification/qcp210/adaptation.md).
+
 # Batch-Safe Run Scripts
 
 当前批量入口只有三个：

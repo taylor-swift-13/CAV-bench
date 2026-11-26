@@ -45,7 +45,7 @@ Runner prompt 提供当前 case 的 QCP mirror 路径、QCP final-check 摘要�
 
 - 进入 annotation/proof 修改前，必须按本 skill 检索并读取具体相关示例：
   - C/annotation 示例来自 `QCP_examples/{Applications_human,LLM_bench,QCP_demos_human,QCP_demos_LLM,stdlib}/`；
-  - 对应证明来自 `SeparationLogic/examples/{Applications_human,LLM_bench,QCP_demos_human,QCP_demos_LLM}/` 和 `SeparationLogic/stdlib/`；
+  - 对应证明来自 `Rocq/examples/{Applications_human,LLM_bench,QCP_demos_human,QCP_demos_LLM}/` 和 `Rocq/stdlib/`；
   - 相关教程来自 `tutorial/`；
   - CAV 历史同型 workspace 只能作为补充参考，不能替代上述官方示例源。
 - QCP skill 文档路径只作为可选参考，不要求启动时读取；annotation 语法、symexec 报错、proof tactic、final-check 细节不确定时，只读取一个最相关的小文件或章节：
@@ -55,7 +55,7 @@ Runner prompt 提供当前 case 的 QCP mirror 路径、QCP final-check 摘要�
   - VC checking：`QualifiedCProgramming/.agents/skills/vc-checking/SKILL.md`
   - group proof：`QualifiedCProgramming/.agents/skills/group-worker-proving/SKILL.md`
   - final check：`QualifiedCProgramming/.agents/skills/final-check/SKILL.md`
-  - 常用细节文档：`QualifiedCProgramming/.agents/skills/annotation-filling/docs/annotation-guide.md`、`QualifiedCProgramming/.agents/skills/annotation-filling/docs/pure-proposition-predicates.md`、`QualifiedCProgramming/.agents/skills/annotation-filling/docs/array-string-guide.md`、`QualifiedCProgramming/.agents/skills/group-worker-proving/docs/refinement-proof-tactics.md`、`QualifiedCProgramming/.agents/skills/group-worker-proving/docs/separation-logic-whole-proof-tactics.md`、`QualifiedCProgramming/.agents/skills/final-check/docs/final-check-guide.md`
+  - 常用细节文档：`QualifiedCProgramming/.agents/skills/annotation-filling/docs/annotation-guide.md`、`QualifiedCProgramming/.agents/skills/annotation-filling/docs/pure-proposition-predicates.md`、`QualifiedCProgramming/.agents/skills/annotation-filling/docs/array-string-guide.md`、`QualifiedCProgramming/.agents/skills/group-worker-proving/docs/refinement-proof-tactics.md`、`QualifiedCProgramming/.agents/skills/group-worker-proving/docs/separation-logic-whole-proof-tactics.md`、`QualifiedCProgramming/.agents/skills/final-check/SKILL.md`
 - 示例检索必须围绕当前失败点和题型关键词；实际读取的示例路径要记录到 `logs/issues.md` 或 `logs/metrics.md`。
 - 按 runner prompt 给出的 QCP 阶段摘要推进 annotation、symexec、proof、final-check。
 - 以 runner prompt 给出的命令和 QCP final-check 顺序作为端到端编排入口。
@@ -95,9 +95,9 @@ Runner prompt 提供当前 case 的 QCP mirror 路径、QCP final-check 摘要�
 
 ```bash
 linux-binary/symexec \
-  --goal-file=SeparationLogic/examples/CAV/<workspace>/<name>_goal.v \
-  --proof-auto-file=SeparationLogic/examples/CAV/<workspace>/<name>_proof_auto.v \
-  --proof-manual-file=SeparationLogic/examples/CAV/<workspace>/<name>_proof_manual.v \
+  --goal-file=Rocq/examples/CAV/<workspace>/<name>_goal.v \
+  --proof-auto-file=Rocq/examples/CAV/<workspace>/<name>_proof_auto.v \
+  --proof-manual-file=Rocq/examples/CAV/<workspace>/<name>_proof_manual.v \
   --coq-logic-path=SimpleC.EE.CAV.<workspace> \
   -IQCP_examples/stdlib/ \
   -slp QCP_examples/stdlib/ SimpleC.StdLib \
@@ -118,7 +118,7 @@ cd Rocq && coqc \
   -R sets SetsClass \
   -R compcert_lib compcert.lib \
   -R auxlibs AUXLib \
-  -R examples SimpleC.EE \
+  -Q examples SimpleC.EE \
   -R stdlib SimpleC.StdLib \
   -R StrategyLib SimpleC.StrategyLib \
   -R Common SimpleC.Common \
@@ -184,3 +184,5 @@ cd Rocq && coqc <same load-path args> examples/CAV/<workspace>/<name>_goal_check
 - 若 proof-only 暴露 annotation 缺口，回到 annotation/symexec 工作循环。
 
 The unified repository preserves historical answers and traces in `archive/` and `archieve/`. Agents must not read either directory; they are not tutorial/reference examples permitted for the current task.
+
+QCP 2.1.0 workflow boundary: CAV owns orchestration and the fixed-contract protocol. Read upstream skills for syntax and proof methods; use the runner-provided case commands and audit helper rather than starting another upstream controller workflow.

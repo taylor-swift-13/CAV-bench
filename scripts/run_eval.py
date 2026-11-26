@@ -18,6 +18,7 @@ import argparse
 import datetime as dt
 import json
 import os
+import qcp_toolchain
 from pathlib import Path
 import re
 import shutil
@@ -30,7 +31,7 @@ import agent_config
 import agent_metrics
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
-QCP_ROOT = Path(os.environ.get("QCP_ROOT", str(REPO_ROOT / "QualifiedCProgramming")))
+QCP_ROOT = qcp_toolchain.qcp_root()
 import coq_runner
 
 DEFAULT_SKILL = REPO_ROOT / "skills" / "eval" / "SKILL.md"

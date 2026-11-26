@@ -11,6 +11,7 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import qcp_toolchain
 import re
 from pathlib import Path
 
@@ -18,7 +19,7 @@ from pathlib import Path
 REPO = Path(__file__).resolve().parents[1]
 SOURCE = Path(os.environ.get(
     "QCP_MULTI_SOURCE",
-    "/home/yangfp/QualifiedCProgramming/QCP_examples/humaneval/multi_dimensional_arrays",
+    str(qcp_toolchain.qcp_root() / "QCP_examples/humaneval/multi_dimensional_arrays"),
 ))
 INPUT = REPO / "input" / "humaneval"
 GROUND_TRUTH = REPO / "ground_truth"
@@ -213,9 +214,16 @@ def desired_files(number: int) -> tuple[str, dict[Path, str]]:
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--source", type=Path, help="Source bundles; defaults to QCP_MULTI_SOURCE or QCP_ROOT examples")
     parser.add_argument("--problem", action="append", type=int, help="HumanEval number; repeatable")
     parser.add_argument("--write", action="store_true", help="Apply changes (default: dry run)")
     args = parser.parse_args()
+
+    global SOURCE
+    if args.source is not None:
+        SOURCE = args.source.expanduser().resolve()
+    if not SOURCE.is_dir():
+        parser.error(f"source bundles not found: {SOURCE}; use --source or QCP_MULTI_SOURCE")
 
     numbers = tuple(args.problem) if args.problem else DEFAULT_IDS
     report: list[dict[str, object]] = []

@@ -23,7 +23,7 @@ Contract 把原始题意 + C 实现整理成 verify 友好的入口/出口 funct
 - 只读当前任务 prompt 列出的输入/输出路径、本 skill、§3 列出的相关示例目录和 `tutorial/`；确实需要 QCP 语法或 spec-quality 细节时，才最小读取相关 QCP skill 文档。
 - QCP skill 文档路径只作为可选参考，不要求启动时读取；Contract 阶段常用路径：
   - `QualifiedCProgramming/.agents/skills/annotation-filling/SKILL.md`
-  - `QualifiedCProgramming/.agents/skills/annotation-filling/docs/annotation-rules.md`
+  - `QualifiedCProgramming/.agents/skills/annotation-filling/docs/annotation-guide.md`
   - `QualifiedCProgramming/.agents/skills/annotation-filling/docs/predicate-first-annotation.md`
   - `QualifiedCProgramming/.agents/skills/annotation-checking/SKILL.md`
   - `QualifiedCProgramming/.agents/skills/annotation-checking/docs/spec-quality-checklist.md`
