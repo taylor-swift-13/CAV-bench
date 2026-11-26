@@ -1,55 +1,61 @@
-# Humaneval Ground Truth 标准
+# DLC HumanEval Ground Truth 标准
 
-`ground_truth/<problem>` 是最终可验证证明库，不是中间导入缓存。每个 case 入库前必须在新版 QCP 下完整编译通过。
+`ground_truth/<problem>` 是最终可重放的证明库，不是中间导入缓存。目录存在不等于通过验收；每个 case 必须有独立的成功日志。
 
-## 来源
+## 数据分层
 
-- 题目全集以 `/home/yangfp/CAV/C/CAV/input/humaneval` 为准，共 102 题。
-- C 函数签名、函数 contract、`Require`/`Ensure` 的 spec 以 `input/humaneval/<problem>.c` 为准。
-- Coq spec 辅助文件优先使用 `input/humaneval/<problem>.v`。
-- 证明优先从 `/home/yangfp/QualifiedCProgramming/QCP_examples/humaneval` 的完整证明迁移。
+- 更新来源：`/home/yangfp/QualifiedCProgramming/QCP_examples/humaneval/multi_dimensional_arrays`。
+- `input/humaneval` 只保留程序、函数 contract、`Extern Coq` / `Import Coq` 和必要接口；不得包含循环 invariant、内部 `Assert`、`where` hint 或证明。
+- `annotated_input/humaneval` 的 C 文件保留完整 annotation，但对应 `.v` 仍不得暴露 helper lemma 或证明。
+- 完整 annotation、case-local support、生成的 VC 和人工证明只保留在 `ground_truth/<problem>`。
+- 使用 DLC 固定的 `QualifiedCProgramming` 子模块；可以迁移 case-local 证明代码，不能迁移外部 QCP 库改动。
 
 ## 迁移规则
 
-- 先复制 `input/humaneval` 中对应题目的 C 输入，再补 annotation。
-- annotation 可以参考旧 QCP humaneval case，但不能改变 input 的函数签名和函数 contract。
-- 如果旧 QCP proof 的 contract 与 input 不一致，以 input 为准改写 proof。
-- 只有 contract 不同、函数名/变量名不同、annotation 形状不同，或新版 QCP API 不兼容时，才修改旧证明。
-- 旧证明中的 helper lemma 要尽量复用；例如 `coins_N.v` 中真正用于证明的定义和 lemma 可以迁移成 case 根目录下的 `<problem>.v`。
-- 旧 QCP `deps/` 不作为 ground truth 内容保留，除非确实是该题必要且已验证的本地 support 文件。
-- 新版 QCP 生成的 assertion 使用引号形式，旧 `[| ... |]` 不能直接入库。
-- `proof_auto.v` 是 symexec 生成的占位证明文件，可以保留生成的 `Admitted`，不要手写 auto 证明。
-- 人工迁移和修改的目标是 `proof_manual.v` 以及必要的 support `.v`；`proof_manual.v` 不允许出现 `Admitted`、`admit`、`Abort` 或自造 `Axiom`。
+- 文件统一使用真实题名 `pNNN_name`，不保留 `coins_N` / `C_N` 模块名。
+- 必要但不属于 DLC 固定 QCP 库的定义必须放在 case-local `<problem>.v` 中。例如 p007 的 `substring_at` / `strstr_result`。
+- `proof_manual.v` 不允许出现 `Admitted`、`admit`、`Abort` 或自造 `Axiom`。
+- `goal.v`、`proof_auto.v`、`goal_check.v` 必须由当前 DLC `symexec` 重新生成；不能把旧生成文件直接当作通过证据。
+- 不提交 `.vo`、`.vok`、`.vos`、`.glob`、`.aux`、cache 或旧 `deps/`。
 
 ## 验收
 
-每个 case 必须用新版 QCP 重新跑 symexec 并编译：
+在仓库根目录运行：
 
 ```bash
-python3 scripts/verify_ground_truth_humaneval.py --problem <problem> --timeout 180 --keep-workspace
+COQC='opam exec --switch=qcp-8.20 -- coqc' \
+python3 scripts/legacy/verify_ground_truth_humaneval.py \
+  --problem pNNN_name
 ```
 
-只有输出 `Success stage=verified` 才算通过。只迁移文件、只跑旧 QCP、或只通过 `run_verify` 的 proof-only fast path 都不算 ground truth 通过。
-验证脚本始终使用 fresh symexec 生成的 `proof_auto.v`，只用 ground truth 中的 `proof_manual.v` 覆盖 generated manual proof。
+验收顺序为 symexec、support、goal、proof_auto、proof_manual、goal_check。成功后，`ground_truth/<problem>/verify_ground_truth.log` 必须包含 5 个 `[OK]`，且不包含 `[FAIL]` 或 `Error:`。
 
-批量完成时运行：
+公开输入由下列命令从已验收 ground truth 派生；必须显式指定 case，避免误改其他任务：
 
 ```bash
-python3 scripts/verify_ground_truth_humaneval.py --timeout 180
+python3 scripts/sanitize_ground_truth_inputs.py --write \
+  --problem pNNN_name
 ```
 
-要求 102 题全部 `Success`。
+## 2026-07-12 多维任务更新
 
-## 目录内容
+已在 DLC 环境中完成 fresh replay 并收录 16 个更新：
 
-每个 `ground_truth/<problem>` 只保留必要文件：
+- `p001_separate_paren_groups`
+- `p007_filter_by_substring`
+- `p014_all_prefixes`
+- `p028_concatenate`
+- `p029_filter_by_prefix`
+- `p074_total_match`
+- `p101_words_string`
+- `p105_by_length`
+- `p112_reverse_delete`
+- `p113_odd_count`
+- `p117_select_words`
+- `p147_get_matrix_triples`
+- `p149_sorted_list_sum`
+- `p153_Strongest_Extension`
+- `p158_find_max`
+- `p160_do_algebra`
 
-- `<problem>.c`
-- `<problem>_goal.v`
-- `<problem>_proof_auto.v`
-- `<problem>_proof_manual.v`
-- `<problem>_goal_check.v`
-- 必要的 case-local support `.v`
-- `verify_ground_truth.log`
-
-不保留 `manifest.json`，也不把冗余旧 QCP workspace/deps 作为完成标准。
+本轮未收录：p012、p087、p095、p115、p129、p148 的源证明仍含未完成项；p125 仍在验证中。仓库中其他既有目录未在本轮重新分类。

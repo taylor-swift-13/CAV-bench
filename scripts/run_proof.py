@@ -125,6 +125,7 @@ def write_qcp_proof_audit_script(
     workspace_path: Path,
     input_path: Path,
     input_v_path: Path | None,
+    annotated_input_path: Path,
     annotated_c_path: Path,
     function_name: str,
 ) -> Path:
@@ -147,6 +148,7 @@ def write_qcp_proof_audit_script(
         "-R", "compcert_lib", "compcert.lib",
         "-R", "auxlibs", "AUXLib",
         "-R", "examples", "SimpleC.EE",
+        "-R", "stdlib", "SimpleC.StdLib",
         "-R", "StrategyLib", "SimpleC.StrategyLib",
         "-R", "Common", "SimpleC.Common",
         "-R", "fixedpoints", "FP",
@@ -157,6 +159,8 @@ def write_qcp_proof_audit_script(
     commands: list[list[str]] = []
     for source in rv.original_v_dependency_closure(input_path, input_v_path):
         commands.append(["bash", "-lc", _shell_join(["cd", "SeparationLogic"]) + " && " + _shell_join(["coqc", *coq_args, f"examples/CAV/{workspace}/deps/{source.name}"])])
+    for source in rv.local_strategy_v_sources(input_path.parent, annotated_input_path.parent):
+        commands.append(["bash", "-lc", _shell_join(["cd", "SeparationLogic"]) + " && " + _shell_join(["coqc", *coq_args, f"examples/CAV/{workspace}/{source.name}"])])
     for suffix in ("goal", "proof_auto", "proof_manual", "goal_check"):
         commands.append(["bash", "-lc", _shell_join(["cd", "SeparationLogic"]) + " && " + _shell_join(["coqc", *coq_args, f"examples/CAV/{workspace}/{function_name}_{suffix}.v"])])
 
@@ -282,6 +286,7 @@ def build_run_proof_prompt(
     input_v_path: Path | None,
     function_name: str,
     workspace_path: Path,
+    annotated_input_path: Path,
     annotated_c_path: Path,
     restart_context: str | None = None,
 ) -> str:
@@ -294,6 +299,9 @@ def build_run_proof_prompt(
         f"--proof-auto-file={coq_dir_rel}/{function_name}_proof_auto.v "
         f"--proof-manual-file={coq_dir_rel}/{function_name}_proof_manual.v "
         f"--coq-logic-path=SimpleC.EE.CAV.{workspace} "
+        f"-IQCP_examples/stdlib/ "
+        f"-slp QCP_examples/stdlib/ SimpleC.StdLib "
+        f"-IQCP_examples/QCP_demos_LLM/ "
         f"-slp QCP_examples/QCP_demos_LLM/ SimpleC.EE.QCP_demos_LLM "
         f"--input-file={qcp_c_rel} --no-exec-info"
     )
@@ -305,6 +313,7 @@ def build_run_proof_prompt(
         "-R compcert_lib compcert.lib "
         "-R auxlibs AUXLib "
         "-R examples SimpleC.EE "
+        "-R stdlib SimpleC.StdLib "
         "-R StrategyLib SimpleC.StrategyLib "
         "-R Common SimpleC.Common "
         "-R fixedpoints FP "
@@ -314,6 +323,10 @@ def build_run_proof_prompt(
     deps_commands = [
         f"cd SeparationLogic && coqc {coq_args} examples/CAV/{workspace}/deps/{source.name}"
         for source in rv.original_v_dependency_closure(input_path, input_v_path)
+    ]
+    strategy_commands = [
+        f"cd SeparationLogic && coqc {coq_args} examples/CAV/{workspace}/{source.name}"
+        for source in rv.local_strategy_v_sources(input_path.parent, annotated_input_path.parent)
     ]
     lines = [
         "Run proof stage only. The C file is already fully annotated; do not edit function contracts, executable C, loop invariants, assertions, or any annotation in the staged C.",
@@ -338,6 +351,7 @@ def build_run_proof_prompt(
         "```bash",
         symexec_cmd,
         *deps_commands,
+        *strategy_commands,
         f"cd SeparationLogic && coqc {coq_args} examples/CAV/{workspace}/{function_name}_goal.v",
         f"cd SeparationLogic && coqc {coq_args} examples/CAV/{workspace}/{function_name}_proof_auto.v",
         f"cd SeparationLogic && coqc {coq_args} examples/CAV/{workspace}/{function_name}_proof_manual.v",
@@ -465,7 +479,7 @@ def main() -> int:
         rc_path = Path(args.restart_context_file)
         if rc_path.exists():
             restart_context = rc_path.read_text(encoding="utf-8", errors="replace")
-    prompt = build_run_proof_prompt(skill_path, input_path, input_v_path, function_name, workspace_path, annotated_c_path, restart_context)
+    prompt = build_run_proof_prompt(skill_path, input_path, input_v_path, function_name, workspace_path, annotated_input_path, annotated_c_path, restart_context)
     ensure_parent(prompt_path)
     prompt_path.write_text(prompt, encoding="utf-8")
     if args.dry_run:
