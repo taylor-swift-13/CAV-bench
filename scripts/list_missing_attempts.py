@@ -38,7 +38,7 @@ def missing_attempts(root: Path, dataset: str, models: list[str]):
         for model, queue in queues:
             task = next(queue, None)
             if task is not None:
-                yield f'qcp-2.1.0|{root}|{model}|{task}'
+                yield f'main|{root}|{model}|{task}'
                 remaining.append((model, queue))
         queues = remaining
 

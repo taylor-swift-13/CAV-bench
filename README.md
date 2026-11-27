@@ -51,7 +51,7 @@ This unified branch contains all **140 active references**, migrated and replaye
 - A LaTeX installation with BibTeX to rebuild the paper PDFs.
 
 ```bash
-git clone --branch qcp-2.1.0 --recurse-submodules https://github.com/taylor-swift-13/CAV-bench.git
+git clone --branch main --recurse-submodules https://github.com/taylor-swift-13/CAV-bench.git
 cd CAV-bench
 git submodule update --init --recursive
 ```

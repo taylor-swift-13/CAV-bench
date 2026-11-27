@@ -23,8 +23,8 @@ read -r -a ARK_KEYS <<< "${ARK_KEY_LIST:-1 5 6 7 8}"
 # targets are skipped, so after GLM's two missing tasks finish the same loop
 # naturally continues with only DeepSeek work.
 TARGETS=(
-  "qcp-2.1.0|$ROOT|deepseek-v4-pro"
-  "qcp-2.1.0|$ROOT|glm-5.2"
+  "main|$ROOT|deepseek-v4-pro"
+  "main|$ROOT|glm-5.2"
 )
 
 mkdir -p "$ROOT/output"
