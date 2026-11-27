@@ -52,3 +52,11 @@ The public-input integrity section additionally protects the supplied
 proof-only C/spec files and common headers/strategies. The original GT and
 primary C/spec hashes remain unchanged. Paper sources/PDFs, the rebuttal, and
 all historical experiment results are unchanged.
+
+## Kimi Code entry discovery
+
+Kimi Code may be installed through uv with a `kimi-cli` entry instead of `kimi`.
+For those default aliases the runner checks PATH, then the standard user-local
+and uv tool directories. Explicit custom binary names/paths still take priority.
+The installed CLI 1.50.0 was rechecked with the runner's arguments in help mode;
+no model request was made. Seven boundary/entry regression tests pass.

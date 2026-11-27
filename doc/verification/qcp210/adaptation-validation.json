@@ -108,7 +108,20 @@
     },
     {
       "cli": "kimi",
-      "found": 0
+      "found": 1,
+      "version": "1.50.0",
+      "help_exit": 0,
+      "flags": [
+        "--print",
+        "--work-dir",
+        "--input-format",
+        "--output-format",
+        "--thinking",
+        "--no-thinking",
+        "--model"
+      ],
+      "adapter_argument_help_exit": 0,
+      "recheck_note": "The initial PATH-only lookup missed the uv installation and kimi-cli entry."
     },
     {
       "cli": "opencode",
@@ -293,5 +306,10 @@
     }
   ],
   "model_calls": 0,
-  "programs_contracts_gt_and_paper_unchanged": true
+  "programs_contracts_gt_and_paper_unchanged": true,
+  "kimi_entry_recheck": {
+    "regression_tests_passed": 7,
+    "real_cli_version": "1.50.0",
+    "model_calls": 0
+  }
 }

@@ -6,12 +6,26 @@ import unittest
 from unittest.mock import patch
 
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'scripts'))
+import agent_config
 import cleanup_qcp_workspace as cleanup
 import list_missing_attempts as attempts
 import run_verify as verify
 
 
 class CompatibilityTests(unittest.TestCase):
+    def test_kimi_uv_entry_without_path_activation(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            home=Path(temporary)
+            binary=home/'.local/share/uv/tools/kimi-cli/bin/kimi-cli'
+            binary.parent.mkdir(parents=True)
+            binary.write_text('#!/bin/sh\nexit 0\n');binary.chmod(0o755)
+            with patch.object(agent_config.Path,'home',return_value=home),patch.object(agent_config.shutil,'which',return_value=None):
+                self.assertEqual(agent_config.Config({}).bin('kimicode','kimi'),str(binary))
+
+    def test_kimi_custom_binary_override_is_preserved(self):
+        configured=agent_config.Config({'bins':{'kimicode':'/custom/selected/kimi'}})
+        self.assertEqual(configured.bin('kimicode','kimi'),'/custom/selected/kimi')
+
     def test_transitive_header_spec_is_staged(self):
         with tempfile.TemporaryDirectory() as temporary:
             root=Path(temporary)

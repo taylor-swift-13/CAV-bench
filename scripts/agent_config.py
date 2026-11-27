@@ -18,6 +18,7 @@ from __future__ import annotations
 
 import json
 import os
+import shutil
 import subprocess
 from pathlib import Path
 
@@ -91,7 +92,25 @@ class Config:
         return self._section("model_display").get(agent) or model
 
     def bin(self, agent: str, builtin: str) -> str:
-        return self._section("bins").get(agent) or builtin
+        selected = self._section("bins").get(agent) or builtin
+        # uv installations may export kimi-cli while the underlying CLI is kimi.
+        # Explicit custom binary names/paths are never silently replaced.
+        if agent != "kimicode" or selected not in {"kimi", "kimi-cli"}:
+            return selected
+        if shutil.which(selected):
+            return selected
+        aliases = [selected, "kimi-cli" if selected == "kimi" else "kimi"]
+        for alias in aliases:
+            resolved = shutil.which(alias)
+            if resolved:
+                return resolved
+        home = Path.home()
+        for directory in (home / ".local/bin", home / ".local/share/uv/tools/kimi-cli/bin"):
+            for alias in aliases:
+                candidate = directory / alias
+                if candidate.is_file() and os.access(candidate, os.X_OK):
+                    return str(candidate)
+        return selected
 
     def default_model(self, agent: str, builtin: str) -> str:
         """Default model for non-solver single-stage runs, per agent backend."""
