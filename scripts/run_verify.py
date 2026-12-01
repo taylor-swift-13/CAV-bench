@@ -254,10 +254,9 @@ def paired_input_v(input_path: Path) -> Path | None:
     return None
 
 
-def imported_coq_dependency_paths(input_path: Path) -> list[Path]:
-    """Collect mathematical module imports from C and its quoted header closure."""
+def case_header_sources(input_path: Path):
+    """Yield the C file and its reachable quoted headers, including cycles only once."""
     sources, seen = [input_path], set()
-    dependencies: dict[Path, Path] = {}
     while sources:
         source = sources.pop()
         if source.resolve() in seen:
@@ -268,6 +267,13 @@ def imported_coq_dependency_paths(input_path: Path) -> list[Path]:
             candidate = source.parent / header
             if candidate.is_file():
                 sources.append(candidate)
+        yield source, text
+
+
+def imported_coq_dependency_paths(input_path: Path) -> list[Path]:
+    """Collect mathematical module imports from C and its quoted header closure."""
+    dependencies: dict[Path, Path] = {}
+    for source, text in case_header_sources(input_path):
         for group in re.findall(r"Import\s+Coq\s+Require\s+Import\s+([A-Za-z0-9_ ]+)", text):
             for module in group.split():
                 for directory in (source.parent, input_path.parent):
@@ -648,7 +654,7 @@ def stage_qcp_mirror_for_agent(
     shutil.copy2(annotated_c_path, qcp_annotated)
     _copy_header_deps(input_path.parent, qcp_input_dir)
     stage_original_v_deps(input_path, input_v_path, qcp_deps_dir)
-    _copy_strategy_v_deps(input_path.parent, qcp_examples_dir,
+    _copy_strategy_v_deps(input_path.parent, qcp_examples_dir, staged_c=qcp_annotated,
                           workspace_logic_path=f"SimpleC.EE.CAV.{workspace_name}",
                           case_module=input_path.stem)
     return {
@@ -1284,20 +1290,17 @@ def _copy_header_deps(source_dir: Path, target_dir: Path) -> list[str]:
     return copied
 
 
-def local_strategy_v_sources(*source_dirs: Path, include_checks: bool = False) -> list[Path]:
-    seen: set[str] = set()
-    sources: list[Path] = []
-    suffixes = ("_strategy_goal.v", "_strategy_proof.v")
-    if include_checks:
-        suffixes = suffixes + ("_strategy_goal_check.v",)
-    for source_dir in source_dirs:
-        for suffix in suffixes:
-            for source in sorted(source_dir.glob(f"*{suffix}")):
-                if source.name in seen:
-                    continue
-                seen.add(source.name)
-                sources.append(source)
-    return sources
+def local_strategy_v_sources(input_path: Path, source_dir: Path) -> list[Path]:
+    """Resolve local Rocq companions of the strategies used by this case."""
+    sources = set()
+    for _, text in case_header_sources(input_path):
+        for name in re.findall(r'/\*@\s*include\s+strategies\s+"([^"]+\.strategies)"\s*\*/', text):
+            stem = Path(name).stem
+            for suffix in ("_strategy_goal.v", "_strategy_proof.v", "_strategy_goal_check.v"):
+                candidate = source_dir / (stem + suffix)
+                if candidate.is_file():
+                    sources.add(candidate)
+    return sorted(sources)
 
 
 def _rewrite_local_strategy_v(text: str, workspace_logic_path: str, case_module: str) -> str:
@@ -1324,10 +1327,10 @@ def _rewrite_local_strategy_v(text: str, workspace_logic_path: str, case_module:
     return text
 
 
-def _copy_strategy_v_deps(source_dir: Path, target_dir: Path, *, workspace_logic_path: str, case_module: str) -> list[str]:
+def _copy_strategy_v_deps(source_dir: Path, target_dir: Path, *, staged_c: Path, workspace_logic_path: str, case_module: str) -> list[str]:
     target_dir.mkdir(parents=True, exist_ok=True)
     copied: list[str] = []
-    for source in local_strategy_v_sources(source_dir, include_checks=True):
+    for source in local_strategy_v_sources(staged_c, source_dir):
         target = target_dir / source.name
         text = source.read_text(encoding="utf-8", errors="replace")
         target.write_text(_rewrite_local_strategy_v(text, workspace_logic_path, case_module), encoding="utf-8")
@@ -1462,6 +1465,7 @@ def compile_generated_via_qcp_mirror(
             _copy_strategy_v_deps(
                 input_path.parent,
                 qcp_examples_dir,
+                staged_c=qcp_annotated,
                 workspace_logic_path=f"SimpleC.EE.CAV.{workspace_name}",
                 case_module=input_path.stem,
             )

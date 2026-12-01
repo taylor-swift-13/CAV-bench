@@ -111,7 +111,7 @@ def stage_qcp_mirror_for_proof(
         rv._copy_header_deps(annotated_input_path.parent, qcp_input_dir)
     rv.stage_original_v_deps(input_path, input_v_path, qcp_deps_dir)
     for directory in (input_path.parent, annotated_input_path.parent):
-        rv._copy_strategy_v_deps(directory, qcp_examples_dir,
+        rv._copy_strategy_v_deps(directory, qcp_examples_dir, staged_c=qcp_annotated,
                                 workspace_logic_path=f"SimpleC.EE.CAV.{workspace_path.name}",
                                 case_module=input_path.stem)
     return {

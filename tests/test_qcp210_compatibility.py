@@ -36,6 +36,15 @@ class CompatibilityTests(unittest.TestCase):
             self.assertEqual([p.name for p in verify.original_v_dependency_closure(root/'case.c',None)],
                              ['custom_memory.v'])
 
+    def test_strategy_companions_are_scoped_to_the_input(self):
+        inputs = verify.REPO_ROOT / "input" / "humaneval"
+        self.assertEqual(verify.local_strategy_v_sources(inputs / "p053_add.c", inputs), [])
+        required = verify.local_strategy_v_sources(inputs / "p114_minSubArraySum.c", inputs)
+        self.assertEqual({path.name for path in required}, {
+            "long_array_strategy_goal.v", "long_array_strategy_proof.v",
+            "long_array_strategy_goal_check.v",
+        })
+
     def test_proof_import_rebinding_does_not_shadow_spec(self):
         with tempfile.TemporaryDirectory() as temporary:
             root=Path(temporary)
