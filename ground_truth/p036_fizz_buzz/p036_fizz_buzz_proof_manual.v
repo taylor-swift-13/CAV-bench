@@ -346,6 +346,110 @@ Proof.
   apply Nat2Z.inj_le.
   apply fizz_buzz_impl_le_square_nat.
 Qed.
+(* The number of occurrences of 7 at decimal place d below n. *)
+Definition sevens_at (n d : Z) : Z :=
+  (n / (10*d))*d + Z.min d (Z.max 0 (n mod (10*d) - 7*d)).
+
+Lemma sevens_at_step : forall n d, 0 <= n -> 0 < d ->
+  sevens_at (n+1) d = sevens_at n d +
+    (if (n/d mod 10 =? 7)%Z then 1 else 0).
+Proof.
+  intros n d Hn Hd. unfold sevens_at.
+  pose (q := n / (10*d)). pose (r := n mod (10*d)).
+  assert (E : n = (10*d)*q+r) by (apply Z.div_mod; lia).
+  assert (R : 0 <= r < 10*d) by (apply Z.mod_pos_bound; lia).
+  assert (digit : n/d mod 10 = r/d).
+  { rewrite E at 1. replace ((10*d)*q+r) with (r+(10*q)*d) by ring.
+    rewrite Z.div_add by lia. replace (r / d + 10*q) with (r/d+q*10) by ring.
+    rewrite Z.mod_add by lia. apply Z.mod_small. split.
+    - apply Z.div_pos; lia.
+    - apply Z.div_lt_upper_bound; lia. }
+  rewrite digit. fold q r.
+  destruct (Z.eq_dec (r+1) (10*d)) as [Hend|Hmid].
+  - assert (next : n+1 = (q+1)*(10*d)) by nia. rewrite next.
+    rewrite Z.div_mul, Z.mod_mul by lia.
+    assert (idx : r/d = 9) by (symmetry; apply Z.div_unique with (r:=d-1); [left; lia|nia]).
+    rewrite idx. change (9 =? 7)%Z with false. rewrite Z.max_l by lia. rewrite Z.min_r by lia.
+    rewrite Z.max_r by lia. rewrite Z.min_l by lia. ring.
+  - assert (next : n+1 = r+1 + q*(10*d)) by nia. rewrite next.
+    rewrite Z.div_add, Z.mod_add by lia. rewrite Z.div_small, Z.mod_small by lia.
+    destruct (r/d =? 7)%Z eqn:D.
+    + apply Z.eqb_eq in D. pose proof (Z.div_mod r d ltac:(lia)).
+      pose proof (Z.mod_pos_bound r d Hd). rewrite D in *.
+      repeat rewrite Z.max_r by lia. repeat rewrite Z.min_r by lia. ring.
+    + apply Z.eqb_neq in D. destruct (Z_lt_ge_dec r (7*d)).
+      * repeat rewrite Z.max_l by lia. repeat rewrite Z.min_r by lia. ring.
+      * assert (8*d <= r).
+        { destruct (Z_lt_ge_dec r (8*d)); [|lia]. exfalso. apply D. symmetry.
+          apply Z.div_unique with (r:=r-7*d); [left; lia|ring]. }
+        repeat rewrite Z.max_r by lia. repeat rewrite Z.min_l by lia. ring.
+Qed.
+
+Fixpoint sevens_prefix (k : nat) (n d : Z) : Z :=
+  match k with O => 0 | S j => sevens_at n d + sevens_prefix j n (10*d) end.
+
+Lemma sevens_prefix_step : forall k n d, 0 <= n -> 0 < d ->
+  n / d < 10 ^ Z.of_nat k ->
+  sevens_prefix k (n+1) d = sevens_prefix k n d + count_digit7 (n/d).
+Proof.
+  induction k as [|k IH]; intros n d Hn Hd Hwidth.
+  - cbn in Hwidth |- *. assert (n/d = 0) by (pose proof (Z.div_pos n d Hn Hd); lia).
+    rewrite H. reflexivity.
+  - change (sevens_at (n+1) d + sevens_prefix k (n+1) (10*d) =
+            sevens_at n d + sevens_prefix k n (10*d) + count_digit7 (n/d)).
+    rewrite sevens_at_step by lia.
+    assert (Hdiv : n / (10*d) = n/d / 10).
+    { rewrite Z.div_div by lia. f_equal; ring. }
+    assert (W : n / (10*d) < 10 ^ Z.of_nat k).
+    { rewrite Hdiv. apply Z.div_lt_upper_bound; [lia|].
+      rewrite Nat2Z.inj_succ, Z.pow_succ_r in Hwidth by lia. lia. }
+    rewrite (IH n (10*d) Hn ltac:(lia) W).
+    rewrite Hdiv.
+    destruct (Z.eq_dec (n/d) 0) as [->|Hnz]; [change (count_digit7 (0/10)) with 0;
+      change (count_digit7 0) with 0; cbn; lia|].
+    assert (Hpos : 0 < n/d) by (pose proof (Z.div_pos n d Hn Hd); lia).
+    destruct (n/d mod 10 =? 7)%Z eqn:D.
+    + apply Z.eqb_eq in D. rewrite (count_digit7_step_hit (n/d) Hpos D); lia.
+    + apply Z.eqb_neq in D. rewrite (count_digit7_step_miss (n/d) Hpos D); lia.
+Qed.
+
+Lemma fizzbuzz_upto_le_prefix : forall i, 0 <= i <= 2147483647 ->
+  fizzbuzz_upto i <= sevens_prefix 10 i 1.
+Proof.
+  intros i Hi. destruct Hi as [Hi Hcap]. revert Hcap.
+  apply (Z.le_ind (fun j => j <= 2147483647 -> fizzbuzz_upto j <= sevens_prefix 10 j 1) _ 0); try assumption.
+  - intros _. change (0 <= 0); lia.
+  - intros j Hj IH Hrange. rename i into original, j into i. specialize (IH ltac:(lia)).
+    replace (Z.succ i) with (i+1) by lia.
+    rewrite sevens_prefix_step by (try lia; rewrite Z.div_1_r; change (i < 10000000000); lia).
+    rewrite Z.div_1_r. destruct (Z.eq_dec (i mod 11) 0) as [H11|H11].
+    + rewrite fizzbuzz_upto_step_div11 by lia. lia.
+    + destruct (Z.eq_dec (i mod 13) 0) as [H13|H13].
+      * rewrite fizzbuzz_upto_step_div13 by lia. lia.
+      * rewrite fizzbuzz_upto_step_nondiv by lia. pose proof (count_digit7_nonneg i); lia.
+Qed.
+
+Lemma sevens_prefix_mono : forall i j, 0 <= i -> i <= j -> j <= 2147483647 ->
+  sevens_prefix 10 i 1 <= sevens_prefix 10 j 1.
+Proof.
+  intros i j Hi Hij. apply (Z.le_ind (fun k => k <= 2147483647 ->
+    sevens_prefix 10 i 1 <= sevens_prefix 10 k 1) _ i); try assumption.
+  - intros; lia.
+  - intros k Hk IH Hcap. specialize (IH ltac:(lia)).
+    replace (Z.succ k) with (k+1) by lia.
+    rewrite sevens_prefix_step by (try lia; rewrite Z.div_1_r; change (k < 10000000000); lia).
+    pose proof (count_digit7_nonneg k). rewrite Z.div_1_r. lia.
+Qed.
+
+Lemma fizzbuzz_upto_int_bound : forall i, 0 <= i <= 2147483647 ->
+  fizzbuzz_upto i <= 2147483647.
+Proof.
+  intros i Hi. eapply Z.le_trans; [apply fizzbuzz_upto_le_prefix; exact Hi|].
+  eapply Z.le_trans; [apply (sevens_prefix_mono i 2147483647); lia|].
+  vm_compute. discriminate.
+Qed.
+
+
 End MigratedCompanionProofs.
 Export MigratedCompanionProofs.
 (* END migrated companion-spec proofs *)
@@ -370,10 +474,11 @@ Proof.
   }
   assert (Hnonneg : 0 <= count_digit7 (q / 10)).
   { apply count_digit7_nonneg. }
-  assert (Hbound : count + 1 <= i_2 * (i_2 + 1)).
-  { rewrite Hqdigit in PreH10. lia. }
-  assert (Hi2bound : i_2 * (i_2 + 1) <= 46340 * 46341) by nia.
-  nia.
+  assert (Hcap : fizzbuzz_upto (i_2+1) <= 2147483647).
+  { apply fizzbuzz_upto_int_bound. lia. }
+  assert (Hmod : i_2 mod 11 = 0) by (rewrite <- Z.rem_mod_nonneg by lia; assumption).
+  rewrite fizzbuzz_upto_step_div11 in Hcap by lia.
+  lia.
 Qed.
 
 Lemma proof_of_fizz_buzz_safety_wit_23 : fizz_buzz_safety_wit_23.
@@ -396,10 +501,11 @@ Proof.
   }
   assert (Hnonneg : 0 <= count_digit7 (q / 10)).
   { apply count_digit7_nonneg. }
-  assert (Hbound : count + 1 <= i_2 * (i_2 + 1)).
-  { rewrite Hqdigit in PreH11. lia. }
-  assert (Hi2bound : i_2 * (i_2 + 1) <= 46340 * 46341) by nia.
-  nia.
+  assert (Hcap : fizzbuzz_upto (i_2+1) <= 2147483647).
+  { apply fizzbuzz_upto_int_bound. lia. }
+  assert (Hmod : i_2 mod 13 = 0) by (rewrite <- Z.rem_mod_nonneg by lia; assumption).
+  rewrite fizzbuzz_upto_step_div13 in Hcap by lia.
+  lia.
 Qed.
 
 Lemma proof_of_fizz_buzz_entail_wit_1 : fizz_buzz_entail_wit_1.
@@ -408,7 +514,7 @@ Proof.
   left.
   intros.
   Intros.
-  entailer!.
+  entailer!; unfold fizzbuzz_limit; lia.
 Qed.
 
 Lemma proof_of_fizz_buzz_entail_wit_2 : fizz_buzz_entail_wit_2.
@@ -583,7 +689,7 @@ Proof.
   left.
   intros.
   Intros.
-  entailer!;
+  entailer!; try solve [match goal with |- _ <= fizzbuzz_limit _ => unfold fizzbuzz_limit; lia end];
     [ apply store_int_undef_store_int
     | (assert (Hq : q = 0) by lia;
        subst q;
@@ -606,7 +712,7 @@ Proof.
   left.
   intros.
   Intros.
-  entailer!;
+  entailer!; try solve [match goal with |- _ <= fizzbuzz_limit _ => unfold fizzbuzz_limit; lia end];
     [ apply store_int_undef_store_int
     | (assert (Hq : q = 0) by lia;
        subst q;
@@ -647,6 +753,7 @@ Proof.
   pose proof (fizzbuzz_upto_step_nondiv i PreH4 Hmod11 Hmod13) as Hstep.
   rewrite Hstep.
   exact PreH6.
+  unfold fizzbuzz_limit; lia.
 Qed.
 
 Lemma proof_of_fizz_buzz_return_wit_1 : fizz_buzz_return_wit_1.
@@ -656,11 +763,9 @@ Proof.
   intros.
   Intros.
   entailer!.
-  unfold problem_36_spec_z, problem_36_spec.
-  assert (Hi_eq : i = n_pre) by lia.
-  subst i.
-  subst count.
-  unfold fizzbuzz_upto.
-  rewrite Nat2Z.id.
-  reflexivity.
+  unfold problem_36_spec_z, fizzbuzz_limit in *.
+  destruct (Z_le_gt_dec 0 n_pre).
+  - assert (i = n_pre) by lia. congruence.
+  - assert (i = 0) by lia. subst i count.
+    unfold fizzbuzz_upto. replace (Z.to_nat n_pre) with 0%nat by lia. reflexivity.
 Qed.

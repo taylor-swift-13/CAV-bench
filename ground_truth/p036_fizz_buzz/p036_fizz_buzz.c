@@ -9,14 +9,15 @@ Return the number of times the digit 7 appears in integers less than n which are
 */
 #include "../../verification_stdlib.h"
 
-/*@ Extern Coq (fizzbuzz_upto: Z -> Z)
+/*@ Extern Coq (fizzbuzz_limit: Z -> Z)
+               (fizzbuzz_upto: Z -> Z)
                (count_digit7: Z -> Z) */
 /*@ Extern Coq (problem_36_spec_z: Z -> Z -> Prop) */
 /*@ Import Coq Require Import p036_fizz_buzz */
 
 int fizz_buzz(int n)
 /*@ Require
-        0 <= n && n <= 46340 && emp
+        INT_MIN <= n && n <= INT_MAX && emp
     Ensure
         problem_36_spec_z(n@pre, __return) && emp
 */
@@ -25,7 +26,7 @@ int fizz_buzz(int n)
     int i;
     int q;
     /*@ Inv
-        0 <= i && i <= n@pre &&
+        0 <= i && i <= fizzbuzz_limit(n@pre) &&
         count == fizzbuzz_upto(i) &&
         0 <= count && count <= i * i
     */

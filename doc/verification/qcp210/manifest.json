@@ -25,15 +25,15 @@
       "source_cohort": "main",
       "full_replay": "Success",
       "sha256": {
-        "ground_truth/p005_intersperse/p005_intersperse_proof_auto.v": "7488a918c55671a820e2a7f79582fd7e5aebc37d3ac746d5704da61294d62a57",
-        "ground_truth/p005_intersperse/p005_intersperse_proof_manual.v": "04865e3e6141cd399610d863433a523cba4a89fac6842f9a5a329177a97d1646",
-        "ground_truth/p005_intersperse/p005_intersperse_goal.v": "aaad8cc78cd22a9605c9e007f42d07cf3b167b54dfabd7c9a4a203620bf23d6e",
-        "ground_truth/p005_intersperse/p005_intersperse.c": "c121db1fb6166a4d9fdac1664799cd2e413e2caea0b2a1500b21054374528216",
+        "ground_truth/p005_intersperse/p005_intersperse_proof_auto.v": "8dc7c21f0a27962fce65c038ca95dd1f0947285467881873c450437294e8244b",
+        "ground_truth/p005_intersperse/p005_intersperse_proof_manual.v": "4d041098f8983e960f988274e25c516318e9a816071f67a43cd87599445a97a9",
+        "ground_truth/p005_intersperse/p005_intersperse_goal.v": "9700cf7768e60b5584d98d9185216a719eb74af8a6ebbd48466daa83515d79c3",
+        "ground_truth/p005_intersperse/p005_intersperse.c": "389dd3472f08a402595da3574ecda4b09779a5ce1f48acb97fd9fe4a3c9c5247",
         "ground_truth/p005_intersperse/gt_qcp210_compat.v": "c3bcf8e6e0a7ff9eac39c970e8d55ac03aafb6a8971302749fcbc2ae87f4e0dc",
         "ground_truth/p005_intersperse/p005_intersperse_goal_check.v": "b5a312ccc513fccd3433f94c70125952cb28865e4ea9b3c61f18319c94e6bcec",
-        "ground_truth/p005_intersperse/p005_intersperse.v": "dd978c946ed01b45845f6d0756e275a784478b3c830f82596f2b83917d4d66fc",
-        "input/humaneval/p005_intersperse.c": "3f4cffe795e70503fb9d754dad5c80362b2a647ee3175450275dae4bdd0aaef2",
-        "input/humaneval/p005_intersperse.v": "dd978c946ed01b45845f6d0756e275a784478b3c830f82596f2b83917d4d66fc"
+        "ground_truth/p005_intersperse/p005_intersperse.v": "76c02c04b648b527891e78d404a90712dd850433182452b8a54e46b7ab3575a1",
+        "input/humaneval/p005_intersperse.c": "e71cf3692a6b9bbe46c4b38ce300a8e3d9615c0486181ae03cbfedb8a99d87e2",
+        "input/humaneval/p005_intersperse.v": "76c02c04b648b527891e78d404a90712dd850433182452b8a54e46b7ab3575a1"
       }
     },
     {
@@ -1769,14 +1769,14 @@
       "source_cohort": "2.0.3",
       "full_replay": "Success",
       "sha256": {
-        "ground_truth/p036_fizz_buzz/p036_fizz_buzz_goal.v": "72b766b0cd87c8e6e4c43c368f6d990bcbe7f944ee99b057a1948bfba2989a14",
-        "ground_truth/p036_fizz_buzz/p036_fizz_buzz.c": "99cd10721bfb5211650672f5e819335727f489e27406af8730403c1d4eab9c33",
+        "ground_truth/p036_fizz_buzz/p036_fizz_buzz_goal.v": "ae88aa2d37cdbc560199e7e654d77498ec17b2e7ac6c55901afc67cc1744ba5b",
+        "ground_truth/p036_fizz_buzz/p036_fizz_buzz.c": "5e3ba0a936cebc9916010781efd83534c5d8ce8be61a1999f76780f7f7b14800",
         "ground_truth/p036_fizz_buzz/p036_fizz_buzz_goal_check.v": "93697d78a7159414f17a379daf6cc13f5e9abc06993c15733237ccc184d402f0",
-        "ground_truth/p036_fizz_buzz/p036_fizz_buzz.v": "6472552259f1b417a7175714323e7f4c58e931c697031d5189cfcb8b81770f6e",
+        "ground_truth/p036_fizz_buzz/p036_fizz_buzz.v": "d478cde506721223dd0b8114fb98beb0e0d4a52031d6e11233a90d09cdfcd53e",
         "ground_truth/p036_fizz_buzz/p036_fizz_buzz_proof_auto.v": "004241ebade76b2bed8aaf7a53260a9b84a7cd1df7c75a5e2787d562cb5e9d43",
-        "ground_truth/p036_fizz_buzz/p036_fizz_buzz_proof_manual.v": "ca7e4638e1db892d0675376ac7b509d1910ca63beb3f78b2b866ebea07ec5b52",
-        "input/humaneval/p036_fizz_buzz.c": "b2d853636d4a121ead0ff68e3fbf2914d6e77ace2b7226b2638753330675e1cf",
-        "input/humaneval/p036_fizz_buzz.v": "6472552259f1b417a7175714323e7f4c58e931c697031d5189cfcb8b81770f6e"
+        "ground_truth/p036_fizz_buzz/p036_fizz_buzz_proof_manual.v": "42369c19a5e94176b9047f874a2b35373869914b2faa3fa76952fcf2ab0fa2e9",
+        "input/humaneval/p036_fizz_buzz.c": "a79ca79b3f78a7c4145e048a55e59f91a6718776c7c73fa69bdf258b7b554b3b",
+        "input/humaneval/p036_fizz_buzz.v": "d478cde506721223dd0b8114fb98beb0e0d4a52031d6e11233a90d09cdfcd53e"
       }
     },
     {
@@ -2255,8 +2255,8 @@
     "annotated_input/humaneval/p001_separate_paren_groups.v": "f1dad3c2bbd6969f40faf94013cc291dfede9e452b810900653a598554b27342",
     "annotated_input/humaneval/p003_below_zero.c": "9d6ff320df329c3f790c71056f2c0245b2d1a1dab404c78dcfcfea763ae75586",
     "annotated_input/humaneval/p003_below_zero.v": "87d5efd7eca70a74783cacc2f9384f1b620cc550c134ca6a0a81ec0869ae8fc1",
-    "annotated_input/humaneval/p005_intersperse.c": "c121db1fb6166a4d9fdac1664799cd2e413e2caea0b2a1500b21054374528216",
-    "annotated_input/humaneval/p005_intersperse.v": "dd978c946ed01b45845f6d0756e275a784478b3c830f82596f2b83917d4d66fc",
+    "annotated_input/humaneval/p005_intersperse.c": "389dd3472f08a402595da3574ecda4b09779a5ce1f48acb97fd9fe4a3c9c5247",
+    "annotated_input/humaneval/p005_intersperse.v": "76c02c04b648b527891e78d404a90712dd850433182452b8a54e46b7ab3575a1",
     "annotated_input/humaneval/p006_parse_nested_parens.c": "7d2d3932506efe2ce5c17999fa246427dea785da1c77a1541d8b7ae26de2c2a9",
     "annotated_input/humaneval/p006_parse_nested_parens.v": "c01a67b313e17f2ee17b7dbbd9eae23a59dffa21dd463cbe3d3c99246dab3605",
     "annotated_input/humaneval/p007_filter_by_substring.c": "6add8edba8b9c9a97e3460bbdfbe714314b69ead3e823b55069e530db0ac4a54",
@@ -2302,8 +2302,8 @@
     "annotated_input/humaneval/p033_sort_third.v": "28ec47c54220cc06796b98ea2534ffeeff1f035d24507d7352419dffffc84939",
     "annotated_input/humaneval/p034_unique.c": "b215e6559ffec28f61bd799f692fa5f671f150a06630d1d5c71804e1b71e13b3",
     "annotated_input/humaneval/p034_unique.v": "5dd2f50d9c9c32fad189f1e2d7e352ea80313e68fa3ba2a01e7e9ae09bde6cc1",
-    "annotated_input/humaneval/p036_fizz_buzz.c": "99cd10721bfb5211650672f5e819335727f489e27406af8730403c1d4eab9c33",
-    "annotated_input/humaneval/p036_fizz_buzz.v": "6472552259f1b417a7175714323e7f4c58e931c697031d5189cfcb8b81770f6e",
+    "annotated_input/humaneval/p036_fizz_buzz.c": "5e3ba0a936cebc9916010781efd83534c5d8ce8be61a1999f76780f7f7b14800",
+    "annotated_input/humaneval/p036_fizz_buzz.v": "d478cde506721223dd0b8114fb98beb0e0d4a52031d6e11233a90d09cdfcd53e",
     "annotated_input/humaneval/p038_decode_cyclic.c": "309f121d4e79a6e4c4428347d37b376c784427c50ebf50f20c2378bbc3894edc",
     "annotated_input/humaneval/p038_decode_cyclic.v": "4b99ab095be68bccd7f2fcf37cb85a388b8eee780b724f9a3a4efd2dad485ec3",
     "annotated_input/humaneval/p039_prime_fib.c": "ef7b9c2c68fdf50c7bc40117a0aebe21fafb34fd743f1b075de555f30195ae90",

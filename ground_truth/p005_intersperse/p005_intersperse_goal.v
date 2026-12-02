@@ -30,53 +30,40 @@ From SimpleC.EE.QCP_demos_LLM Require Import array_shape_strategy_proof.
 (*----- Function p005_intersperse -----*)
 
 Definition p005_intersperse_safety_wit_1 := 
-forall (out_pre: Z) (delimeter_pre: Z) (numbers_size_pre: Z) (numbers_pre: Z) (l: (@list Z)) (PreH1 : (0 < numbers_size_pre)) (PreH2 : (((2 * numbers_size_pre ) - 1 ) < INT_MAX)) (PreH3 : ((Zlength (l)) = numbers_size_pre)) ,
+forall (out_pre: Z) (delimeter_pre: Z) (numbers_size_pre: Z) (numbers_pre: Z) (l: (@list Z)) (PreH1 : (0 <= numbers_size_pre)) (PreH2 : (((2 * numbers_size_pre ) - 1 ) <= INT_MAX)) (PreH3 : ((Zlength (l)) = numbers_size_pre)) ,
   ((( &( "k" ) )) # Int  |->_)
   **  ((( &( "numbers" ) )) # Ptr  |-> numbers_pre)
   **  ((( &( "numbers_size" ) )) # Int  |-> numbers_size_pre)
   **  ((( &( "delimeter" ) )) # Int  |-> delimeter_pre)
   **  ((( &( "out" ) )) # Ptr  |-> out_pre)
   **  (IntArray.full numbers_pre numbers_size_pre l )
-  **  (IntArray.undef_full out_pre ((2 * numbers_size_pre ) - 1 ) )
+  **  (IntArray.undef_full out_pre (intersperse_size (numbers_size_pre)) )
 |--
   “ (0 <= INT_MAX) ” 
   &&  “ ((INT_MIN) <= 0) ”
 .
 
 Definition p005_intersperse_safety_wit_2 := 
-forall (out_pre: Z) (delimeter_pre: Z) (numbers_size_pre: Z) (numbers_pre: Z) (l: (@list Z)) (PreH1 : (0 < numbers_size_pre)) (PreH2 : (((2 * numbers_size_pre ) - 1 ) < INT_MAX)) (PreH3 : ((Zlength (l)) = numbers_size_pre)) ,
+forall (out_pre: Z) (delimeter_pre: Z) (numbers_size_pre: Z) (numbers_pre: Z) (l: (@list Z)) (PreH1 : (0 <= numbers_size_pre)) (PreH2 : (((2 * numbers_size_pre ) - 1 ) <= INT_MAX)) (PreH3 : ((Zlength (l)) = numbers_size_pre)) ,
   ((( &( "k" ) )) # Int  |-> 0)
   **  ((( &( "numbers" ) )) # Ptr  |-> numbers_pre)
   **  ((( &( "numbers_size" ) )) # Int  |-> numbers_size_pre)
   **  ((( &( "delimeter" ) )) # Int  |-> delimeter_pre)
   **  ((( &( "out" ) )) # Ptr  |-> out_pre)
   **  (IntArray.full numbers_pre numbers_size_pre l )
-  **  (IntArray.undef_full out_pre ((2 * numbers_size_pre ) - 1 ) )
+  **  (IntArray.undef_full out_pre (intersperse_size (numbers_size_pre)) )
 |--
   “ (0 <= INT_MAX) ” 
   &&  “ ((INT_MIN) <= 0) ”
 .
 
 Definition p005_intersperse_safety_wit_3 := 
-forall (out_pre: Z) (delimeter_pre: Z) (numbers_size_pre: Z) (numbers_pre: Z) (l: (@list Z)) (PreH1 : (numbers_size_pre = 0)) (PreH2 : (0 < numbers_size_pre)) (PreH3 : (((2 * numbers_size_pre ) - 1 ) < INT_MAX)) (PreH4 : ((Zlength (l)) = numbers_size_pre)) ,
-  ((( &( "k" ) )) # Int  |-> 0)
-  **  ((( &( "numbers" ) )) # Ptr  |-> numbers_pre)
+forall (out_pre: Z) (delimeter_pre: Z) (numbers_size_pre: Z) (numbers_pre: Z) (l: (@list Z)) (k: Z) (PreH1 : (k = 0)) (PreH2 : (0 < numbers_size_pre)) (PreH3 : (((2 * numbers_size_pre ) - 1 ) <= INT_MAX)) (PreH4 : ((Zlength (l)) = numbers_size_pre)) ,
+  ((( &( "numbers" ) )) # Ptr  |-> numbers_pre)
   **  ((( &( "numbers_size" ) )) # Int  |-> numbers_size_pre)
   **  ((( &( "delimeter" ) )) # Int  |-> delimeter_pre)
   **  ((( &( "out" ) )) # Ptr  |-> out_pre)
-  **  (IntArray.full numbers_pre numbers_size_pre l )
-  **  (IntArray.undef_full out_pre ((2 * numbers_size_pre ) - 1 ) )
-|--
-  “ False ”
-.
-
-Definition p005_intersperse_safety_wit_4 := 
-forall (out_pre: Z) (delimeter_pre: Z) (numbers_size_pre: Z) (numbers_pre: Z) (l: (@list Z)) (PreH1 : (numbers_size_pre <> 0)) (PreH2 : (0 < numbers_size_pre)) (PreH3 : (((2 * numbers_size_pre ) - 1 ) < INT_MAX)) (PreH4 : ((Zlength (l)) = numbers_size_pre)) ,
-  ((( &( "k" ) )) # Int  |-> 0)
-  **  ((( &( "numbers" ) )) # Ptr  |-> numbers_pre)
-  **  ((( &( "numbers_size" ) )) # Int  |-> numbers_size_pre)
-  **  ((( &( "delimeter" ) )) # Int  |-> delimeter_pre)
-  **  ((( &( "out" ) )) # Ptr  |-> out_pre)
+  **  ((( &( "k" ) )) # Int  |-> k)
   **  (IntArray.full numbers_pre numbers_size_pre l )
   **  (IntArray.undef_full out_pre ((2 * numbers_size_pre ) - 1 ) )
 |--
@@ -84,54 +71,54 @@ forall (out_pre: Z) (delimeter_pre: Z) (numbers_size_pre: Z) (numbers_pre: Z) (l
   &&  “ ((INT_MIN) <= 0) ”
 .
 
-Definition p005_intersperse_safety_wit_5 := 
-forall (out_pre: Z) (delimeter_pre: Z) (numbers_size_pre: Z) (numbers_pre: Z) (l: (@list Z)) (PreH1 : (numbers_size_pre <> 0)) (PreH2 : (0 < numbers_size_pre)) (PreH3 : (((2 * numbers_size_pre ) - 1 ) < INT_MAX)) (PreH4 : ((Zlength (l)) = numbers_size_pre)) ,
-  (((out_pre + (0 * sizeof(INT)))) # Int  |-> (Znth 0 l 0))
-  **  (IntArray.undef_seg out_pre 1 ((2 * numbers_size_pre ) - 1 ) )
+Definition p005_intersperse_safety_wit_4 := 
+forall (out_pre: Z) (delimeter_pre: Z) (numbers_size_pre: Z) (numbers_pre: Z) (l: (@list Z)) (k: Z) (PreH1 : (k = 0)) (PreH2 : (0 < numbers_size_pre)) (PreH3 : (((2 * numbers_size_pre ) - 1 ) <= INT_MAX)) (PreH4 : ((Zlength (l)) = numbers_size_pre)) ,
+  (IntArray.undef_seg out_pre (0 + 1 ) ((2 * numbers_size_pre ) - 1 ) )
+  **  (((out_pre + (k * sizeof(INT)))) # Int  |-> (Znth 0 l 0))
   **  (IntArray.full numbers_pre numbers_size_pre l )
-  **  ((( &( "k" ) )) # Int  |-> 0)
   **  ((( &( "numbers" ) )) # Ptr  |-> numbers_pre)
   **  ((( &( "numbers_size" ) )) # Int  |-> numbers_size_pre)
   **  ((( &( "delimeter" ) )) # Int  |-> delimeter_pre)
   **  ((( &( "out" ) )) # Ptr  |-> out_pre)
+  **  ((( &( "k" ) )) # Int  |-> k)
 |--
-  “ ((0 + 1 ) <= INT_MAX) ” 
-  &&  “ ((INT_MIN) <= (0 + 1 )) ”
+  “ ((k + 1 ) <= INT_MAX) ” 
+  &&  “ ((INT_MIN) <= (k + 1 )) ”
+.
+
+Definition p005_intersperse_safety_wit_5 := 
+forall (out_pre: Z) (delimeter_pre: Z) (numbers_size_pre: Z) (numbers_pre: Z) (l: (@list Z)) (k: Z) (PreH1 : (k = 0)) (PreH2 : (0 < numbers_size_pre)) (PreH3 : (((2 * numbers_size_pre ) - 1 ) <= INT_MAX)) (PreH4 : ((Zlength (l)) = numbers_size_pre)) ,
+  (IntArray.undef_seg out_pre (0 + 1 ) ((2 * numbers_size_pre ) - 1 ) )
+  **  (((out_pre + (k * sizeof(INT)))) # Int  |-> (Znth 0 l 0))
+  **  (IntArray.full numbers_pre numbers_size_pre l )
+  **  ((( &( "numbers" ) )) # Ptr  |-> numbers_pre)
+  **  ((( &( "numbers_size" ) )) # Int  |-> numbers_size_pre)
+  **  ((( &( "delimeter" ) )) # Int  |-> delimeter_pre)
+  **  ((( &( "out" ) )) # Ptr  |-> out_pre)
+  **  ((( &( "k" ) )) # Int  |-> k)
+|--
+  “ (1 <= INT_MAX) ” 
+  &&  “ ((INT_MIN) <= 1) ”
 .
 
 Definition p005_intersperse_safety_wit_6 := 
-forall (out_pre: Z) (delimeter_pre: Z) (numbers_size_pre: Z) (numbers_pre: Z) (l: (@list Z)) (PreH1 : (numbers_size_pre <> 0)) (PreH2 : (0 < numbers_size_pre)) (PreH3 : (((2 * numbers_size_pre ) - 1 ) < INT_MAX)) (PreH4 : ((Zlength (l)) = numbers_size_pre)) ,
-  (((out_pre + (0 * sizeof(INT)))) # Int  |-> (Znth 0 l 0))
-  **  (IntArray.undef_seg out_pre 1 ((2 * numbers_size_pre ) - 1 ) )
+forall (out_pre: Z) (delimeter_pre: Z) (numbers_size_pre: Z) (numbers_pre: Z) (l: (@list Z)) (k: Z) (PreH1 : (k = 0)) (PreH2 : (0 < numbers_size_pre)) (PreH3 : (((2 * numbers_size_pre ) - 1 ) <= INT_MAX)) (PreH4 : ((Zlength (l)) = numbers_size_pre)) ,
+  ((( &( "i" ) )) # Int  |->_)
+  **  (IntArray.undef_seg out_pre (0 + 1 ) ((2 * numbers_size_pre ) - 1 ) )
+  **  (((out_pre + (k * sizeof(INT)))) # Int  |-> (Znth 0 l 0))
   **  (IntArray.full numbers_pre numbers_size_pre l )
-  **  ((( &( "k" ) )) # Int  |-> 0)
   **  ((( &( "numbers" ) )) # Ptr  |-> numbers_pre)
   **  ((( &( "numbers_size" ) )) # Int  |-> numbers_size_pre)
   **  ((( &( "delimeter" ) )) # Int  |-> delimeter_pre)
   **  ((( &( "out" ) )) # Ptr  |-> out_pre)
+  **  ((( &( "k" ) )) # Int  |-> (k + 1 ))
 |--
   “ (1 <= INT_MAX) ” 
   &&  “ ((INT_MIN) <= 1) ”
 .
 
 Definition p005_intersperse_safety_wit_7 := 
-forall (out_pre: Z) (delimeter_pre: Z) (numbers_size_pre: Z) (numbers_pre: Z) (l: (@list Z)) (PreH1 : (numbers_size_pre <> 0)) (PreH2 : (0 < numbers_size_pre)) (PreH3 : (((2 * numbers_size_pre ) - 1 ) < INT_MAX)) (PreH4 : ((Zlength (l)) = numbers_size_pre)) ,
-  ((( &( "i" ) )) # Int  |->_)
-  **  (((out_pre + (0 * sizeof(INT)))) # Int  |-> (Znth 0 l 0))
-  **  (IntArray.undef_seg out_pre 1 ((2 * numbers_size_pre ) - 1 ) )
-  **  (IntArray.full numbers_pre numbers_size_pre l )
-  **  ((( &( "k" ) )) # Int  |-> (0 + 1 ))
-  **  ((( &( "numbers" ) )) # Ptr  |-> numbers_pre)
-  **  ((( &( "numbers_size" ) )) # Int  |-> numbers_size_pre)
-  **  ((( &( "delimeter" ) )) # Int  |-> delimeter_pre)
-  **  ((( &( "out" ) )) # Ptr  |-> out_pre)
-|--
-  “ (1 <= INT_MAX) ” 
-  &&  “ ((INT_MIN) <= 1) ”
-.
-
-Definition p005_intersperse_safety_wit_8 := 
-forall (out_pre: Z) (delimeter_pre: Z) (numbers_size_pre: Z) (numbers_pre: Z) (l: (@list Z)) (k: Z) (i: Z) (PreH1 : (i < numbers_size_pre)) (PreH2 : (0 < numbers_size_pre)) (PreH3 : (((2 * numbers_size_pre ) - 1 ) < INT_MAX)) (PreH4 : ((Zlength (l)) = numbers_size_pre)) (PreH5 : (1 <= i)) (PreH6 : (i <= numbers_size_pre)) (PreH7 : (k = ((2 * i ) - 1 ))) ,
+forall (out_pre: Z) (delimeter_pre: Z) (numbers_size_pre: Z) (numbers_pre: Z) (l: (@list Z)) (k: Z) (i: Z) (PreH1 : (i < numbers_size_pre)) (PreH2 : (0 < numbers_size_pre)) (PreH3 : (((2 * numbers_size_pre ) - 1 ) <= INT_MAX)) (PreH4 : ((Zlength (l)) = numbers_size_pre)) (PreH5 : (1 <= i)) (PreH6 : (i <= numbers_size_pre)) (PreH7 : (k = ((2 * i ) - 1 ))) ,
   (IntArray.seg out_pre 0 (k + 1 ) (app ((intersperse_list ((sublist (0) (i) (l))) (delimeter_pre))) ((cons (delimeter_pre) ((@nil Z))))) )
   **  (IntArray.undef_seg out_pre (k + 1 ) ((2 * numbers_size_pre ) - 1 ) )
   **  ((( &( "numbers" ) )) # Ptr  |-> numbers_pre)
@@ -146,8 +133,8 @@ forall (out_pre: Z) (delimeter_pre: Z) (numbers_size_pre: Z) (numbers_pre: Z) (l
   &&  “ ((INT_MIN) <= (k + 1 )) ”
 .
 
-Definition p005_intersperse_safety_wit_9 := 
-forall (out_pre: Z) (delimeter_pre: Z) (numbers_size_pre: Z) (numbers_pre: Z) (l: (@list Z)) (k: Z) (i: Z) (PreH1 : (i < numbers_size_pre)) (PreH2 : (0 < numbers_size_pre)) (PreH3 : (((2 * numbers_size_pre ) - 1 ) < INT_MAX)) (PreH4 : ((Zlength (l)) = numbers_size_pre)) (PreH5 : (1 <= i)) (PreH6 : (i <= numbers_size_pre)) (PreH7 : (k = ((2 * i ) - 1 ))) ,
+Definition p005_intersperse_safety_wit_8 := 
+forall (out_pre: Z) (delimeter_pre: Z) (numbers_size_pre: Z) (numbers_pre: Z) (l: (@list Z)) (k: Z) (i: Z) (PreH1 : (i < numbers_size_pre)) (PreH2 : (0 < numbers_size_pre)) (PreH3 : (((2 * numbers_size_pre ) - 1 ) <= INT_MAX)) (PreH4 : ((Zlength (l)) = numbers_size_pre)) (PreH5 : (1 <= i)) (PreH6 : (i <= numbers_size_pre)) (PreH7 : (k = ((2 * i ) - 1 ))) ,
   (IntArray.seg out_pre 0 (k + 1 ) (app ((intersperse_list ((sublist (0) (i) (l))) (delimeter_pre))) ((cons (delimeter_pre) ((@nil Z))))) )
   **  (IntArray.undef_seg out_pre (k + 1 ) ((2 * numbers_size_pre ) - 1 ) )
   **  ((( &( "numbers" ) )) # Ptr  |-> numbers_pre)
@@ -162,8 +149,8 @@ forall (out_pre: Z) (delimeter_pre: Z) (numbers_size_pre: Z) (numbers_pre: Z) (l
   &&  “ ((INT_MIN) <= 1) ”
 .
 
-Definition p005_intersperse_safety_wit_10 := 
-forall (out_pre: Z) (delimeter_pre: Z) (numbers_size_pre: Z) (numbers_pre: Z) (l: (@list Z)) (k: Z) (i: Z) (PreH1 : (i < numbers_size_pre)) (PreH2 : (0 < numbers_size_pre)) (PreH3 : (((2 * numbers_size_pre ) - 1 ) < INT_MAX)) (PreH4 : ((Zlength (l)) = numbers_size_pre)) (PreH5 : (1 <= i)) (PreH6 : (i <= numbers_size_pre)) (PreH7 : (k = ((2 * i ) - 1 ))) ,
+Definition p005_intersperse_safety_wit_9 := 
+forall (out_pre: Z) (delimeter_pre: Z) (numbers_size_pre: Z) (numbers_pre: Z) (l: (@list Z)) (k: Z) (i: Z) (PreH1 : (i < numbers_size_pre)) (PreH2 : (0 < numbers_size_pre)) (PreH3 : (((2 * numbers_size_pre ) - 1 ) <= INT_MAX)) (PreH4 : ((Zlength (l)) = numbers_size_pre)) (PreH5 : (1 <= i)) (PreH6 : (i <= numbers_size_pre)) (PreH7 : (k = ((2 * i ) - 1 ))) ,
   (IntArray.seg out_pre 0 ((k + 1 ) + 1 ) (app ((app ((intersperse_list ((sublist (0) (i) (l))) (delimeter_pre))) ((cons (delimeter_pre) ((@nil Z)))))) ((cons ((Znth i l 0)) ((@nil Z))))) )
   **  (IntArray.undef_seg out_pre ((k + 1 ) + 1 ) ((2 * numbers_size_pre ) - 1 ) )
   **  (IntArray.full numbers_pre numbers_size_pre l )
@@ -178,8 +165,8 @@ forall (out_pre: Z) (delimeter_pre: Z) (numbers_size_pre: Z) (numbers_pre: Z) (l
   &&  “ ((INT_MIN) <= ((k + 1 ) + 1 )) ”
 .
 
-Definition p005_intersperse_safety_wit_11 := 
-forall (out_pre: Z) (delimeter_pre: Z) (numbers_size_pre: Z) (numbers_pre: Z) (l: (@list Z)) (k: Z) (i: Z) (PreH1 : (i < numbers_size_pre)) (PreH2 : (0 < numbers_size_pre)) (PreH3 : (((2 * numbers_size_pre ) - 1 ) < INT_MAX)) (PreH4 : ((Zlength (l)) = numbers_size_pre)) (PreH5 : (1 <= i)) (PreH6 : (i <= numbers_size_pre)) (PreH7 : (k = ((2 * i ) - 1 ))) ,
+Definition p005_intersperse_safety_wit_10 := 
+forall (out_pre: Z) (delimeter_pre: Z) (numbers_size_pre: Z) (numbers_pre: Z) (l: (@list Z)) (k: Z) (i: Z) (PreH1 : (i < numbers_size_pre)) (PreH2 : (0 < numbers_size_pre)) (PreH3 : (((2 * numbers_size_pre ) - 1 ) <= INT_MAX)) (PreH4 : ((Zlength (l)) = numbers_size_pre)) (PreH5 : (1 <= i)) (PreH6 : (i <= numbers_size_pre)) (PreH7 : (k = ((2 * i ) - 1 ))) ,
   (IntArray.seg out_pre 0 ((k + 1 ) + 1 ) (app ((app ((intersperse_list ((sublist (0) (i) (l))) (delimeter_pre))) ((cons (delimeter_pre) ((@nil Z)))))) ((cons ((Znth i l 0)) ((@nil Z))))) )
   **  (IntArray.undef_seg out_pre ((k + 1 ) + 1 ) ((2 * numbers_size_pre ) - 1 ) )
   **  (IntArray.full numbers_pre numbers_size_pre l )
@@ -194,8 +181,8 @@ forall (out_pre: Z) (delimeter_pre: Z) (numbers_size_pre: Z) (numbers_pre: Z) (l
   &&  “ ((INT_MIN) <= 1) ”
 .
 
-Definition p005_intersperse_safety_wit_12 := 
-forall (out_pre: Z) (delimeter_pre: Z) (numbers_size_pre: Z) (numbers_pre: Z) (l: (@list Z)) (k: Z) (i: Z) (PreH1 : (i < numbers_size_pre)) (PreH2 : (0 < numbers_size_pre)) (PreH3 : (((2 * numbers_size_pre ) - 1 ) < INT_MAX)) (PreH4 : ((Zlength (l)) = numbers_size_pre)) (PreH5 : (1 <= i)) (PreH6 : (i <= numbers_size_pre)) (PreH7 : (k = ((2 * i ) - 1 ))) ,
+Definition p005_intersperse_safety_wit_11 := 
+forall (out_pre: Z) (delimeter_pre: Z) (numbers_size_pre: Z) (numbers_pre: Z) (l: (@list Z)) (k: Z) (i: Z) (PreH1 : (i < numbers_size_pre)) (PreH2 : (0 < numbers_size_pre)) (PreH3 : (((2 * numbers_size_pre ) - 1 ) <= INT_MAX)) (PreH4 : ((Zlength (l)) = numbers_size_pre)) (PreH5 : (1 <= i)) (PreH6 : (i <= numbers_size_pre)) (PreH7 : (k = ((2 * i ) - 1 ))) ,
   (IntArray.seg out_pre 0 ((k + 1 ) + 1 ) (app ((app ((intersperse_list ((sublist (0) (i) (l))) (delimeter_pre))) ((cons (delimeter_pre) ((@nil Z)))))) ((cons ((Znth i l 0)) ((@nil Z))))) )
   **  (IntArray.undef_seg out_pre ((k + 1 ) + 1 ) ((2 * numbers_size_pre ) - 1 ) )
   **  (IntArray.full numbers_pre numbers_size_pre l )
@@ -212,44 +199,71 @@ forall (out_pre: Z) (delimeter_pre: Z) (numbers_size_pre: Z) (numbers_pre: Z) (l
 
 Definition p005_intersperse_entail_wit_1 := 
 (
-forall (out_pre: Z) (delimeter_pre: Z) (numbers_size_pre: Z) (numbers_pre: Z) (l: (@list Z)) (PreH1 : (numbers_size_pre <> 0)) (PreH2 : (0 < numbers_size_pre)) (PreH3 : (((2 * numbers_size_pre ) - 1 ) < INT_MAX)) (PreH4 : ((Zlength (l)) = numbers_size_pre)) ,
-  (((out_pre + (0 * sizeof(INT)))) # Int  |-> (Znth 0 l 0))
-  **  (IntArray.undef_seg out_pre 1 ((2 * numbers_size_pre ) - 1 ) )
-  **  (IntArray.full numbers_pre numbers_size_pre l )
+forall (out_pre: Z) (numbers_size_pre: Z) (numbers_pre: Z) (l: (@list Z)) (PreH1 : (numbers_size_pre <> 0)) (PreH2 : (0 <= numbers_size_pre)) (PreH3 : (((2 * numbers_size_pre ) - 1 ) <= INT_MAX)) (PreH4 : ((Zlength (l)) = numbers_size_pre)) ,
+  (IntArray.full numbers_pre numbers_size_pre l )
+  **  (IntArray.undef_full out_pre (intersperse_size (numbers_size_pre)) )
 |--
-  “ (0 < numbers_size_pre) ” 
-  &&  “ (((2 * numbers_size_pre ) - 1 ) < INT_MAX) ” 
-  &&  “ ((Zlength (l)) = numbers_size_pre) ” 
-  &&  “ (1 <= 1) ” 
-  &&  “ (1 <= numbers_size_pre) ” 
-  &&  “ ((0 + 1 ) = ((2 * 1 ) - 1 )) ”
+  “ (0 = 0) ” 
+  &&  “ (0 < numbers_size_pre) ” 
+  &&  “ (((2 * numbers_size_pre ) - 1 ) <= INT_MAX) ” 
+  &&  “ ((Zlength (l)) = numbers_size_pre) ”
   &&  (IntArray.full numbers_pre numbers_size_pre l )
-  **  (IntArray.seg out_pre 0 (0 + 1 ) (intersperse_list ((sublist (0) (1) (l))) (delimeter_pre)) )
-  **  (IntArray.undef_seg out_pre (0 + 1 ) ((2 * numbers_size_pre ) - 1 ) )
+  **  (IntArray.undef_full out_pre ((2 * numbers_size_pre ) - 1 ) )
 ) \/
 (
-forall (out_pre: Z) (delimeter_pre: Z) (numbers_size_pre: Z) (l: (@list Z)) (PreH1 : ((Znth 0 l 0) <= INT_MAX)) (PreH2 : ((Znth 0 l 0) >= INT_MIN)) (PreH3 : (numbers_size_pre <> 0)) (PreH4 : (0 < numbers_size_pre)) (PreH5 : (((2 * numbers_size_pre ) - 1 ) < INT_MAX)) (PreH6 : ((Zlength (l)) = numbers_size_pre)) ,
-  (((out_pre + (0 * sizeof(INT)))) # Int  |-> (Znth 0 l 0))
+forall (out_pre: Z) (numbers_size_pre: Z) (l: (@list Z)) (PreH1 : (numbers_size_pre <> 0)) (PreH2 : (0 <= numbers_size_pre)) (PreH3 : (((2 * numbers_size_pre ) - 1 ) <= INT_MAX)) (PreH4 : ((Zlength (l)) = numbers_size_pre)) ,
+  (IntArray.undef_full out_pre (intersperse_size (numbers_size_pre)) )
 |--
-  (IntArray.seg out_pre 0 (0 + 1 ) (intersperse_list ((sublist (0) (1) (l))) (delimeter_pre)) )
+  (IntArray.undef_full out_pre ((2 * numbers_size_pre ) - 1 ) )
 ).
 
 Definition p005_intersperse_entail_wit_1_split_goal_spatial := 
-forall (out_pre: Z) (delimeter_pre: Z) (numbers_size_pre: Z) (l: (@list Z)) (PreH1 : ((Znth 0 l 0) <= INT_MAX)) (PreH2 : ((Znth 0 l 0) >= INT_MIN)) (PreH3 : (numbers_size_pre <> 0)) (PreH4 : (0 < numbers_size_pre)) (PreH5 : (((2 * numbers_size_pre ) - 1 ) < INT_MAX)) (PreH6 : ((Zlength (l)) = numbers_size_pre)) ,
-  (((out_pre + (0 * sizeof(INT)))) # Int  |-> (Znth 0 l 0))
+forall (out_pre: Z) (numbers_size_pre: Z) (l: (@list Z)) (PreH1 : (numbers_size_pre <> 0)) (PreH2 : (0 <= numbers_size_pre)) (PreH3 : (((2 * numbers_size_pre ) - 1 ) <= INT_MAX)) (PreH4 : ((Zlength (l)) = numbers_size_pre)) ,
+  (IntArray.undef_full out_pre (intersperse_size (numbers_size_pre)) )
 |--
-  (IntArray.seg out_pre 0 (0 + 1 ) (intersperse_list ((sublist (0) (1) (l))) (delimeter_pre)) )
+  (IntArray.undef_full out_pre ((2 * numbers_size_pre ) - 1 ) )
 .
 
 Definition p005_intersperse_entail_wit_2 := 
 (
-forall (out_pre: Z) (delimeter_pre: Z) (numbers_size_pre: Z) (numbers_pre: Z) (l: (@list Z)) (k: Z) (i: Z) (PreH1 : (i < numbers_size_pre)) (PreH2 : (0 < numbers_size_pre)) (PreH3 : (((2 * numbers_size_pre ) - 1 ) < INT_MAX)) (PreH4 : ((Zlength (l)) = numbers_size_pre)) (PreH5 : (1 <= i)) (PreH6 : (i <= numbers_size_pre)) (PreH7 : (k = ((2 * i ) - 1 ))) ,
+forall (out_pre: Z) (delimeter_pre: Z) (numbers_size_pre: Z) (numbers_pre: Z) (l: (@list Z)) (k: Z) (PreH1 : (k = 0)) (PreH2 : (0 < numbers_size_pre)) (PreH3 : (((2 * numbers_size_pre ) - 1 ) <= INT_MAX)) (PreH4 : ((Zlength (l)) = numbers_size_pre)) ,
+  (IntArray.undef_seg out_pre (0 + 1 ) ((2 * numbers_size_pre ) - 1 ) )
+  **  (((out_pre + (k * sizeof(INT)))) # Int  |-> (Znth 0 l 0))
+  **  (IntArray.full numbers_pre numbers_size_pre l )
+|--
+  “ (0 < numbers_size_pre) ” 
+  &&  “ (((2 * numbers_size_pre ) - 1 ) <= INT_MAX) ” 
+  &&  “ ((Zlength (l)) = numbers_size_pre) ” 
+  &&  “ (1 <= 1) ” 
+  &&  “ (1 <= numbers_size_pre) ” 
+  &&  “ ((k + 1 ) = ((2 * 1 ) - 1 )) ”
+  &&  (IntArray.full numbers_pre numbers_size_pre l )
+  **  (IntArray.seg out_pre 0 (k + 1 ) (intersperse_list ((sublist (0) (1) (l))) (delimeter_pre)) )
+  **  (IntArray.undef_seg out_pre (k + 1 ) ((2 * numbers_size_pre ) - 1 ) )
+) \/
+(
+forall (out_pre: Z) (delimeter_pre: Z) (numbers_size_pre: Z) (l: (@list Z)) (k: Z) (PreH1 : ((Znth 0 l 0) <= INT_MAX)) (PreH2 : ((Znth 0 l 0) >= INT_MIN)) (PreH3 : (k = 0)) (PreH4 : (0 < numbers_size_pre)) (PreH5 : (((2 * numbers_size_pre ) - 1 ) <= INT_MAX)) (PreH6 : ((Zlength (l)) = numbers_size_pre)) ,
+  (((out_pre + (k * sizeof(INT)))) # Int  |-> (Znth 0 l 0))
+|--
+  (IntArray.seg out_pre 0 (k + 1 ) (intersperse_list ((sublist (0) (1) (l))) (delimeter_pre)) )
+).
+
+Definition p005_intersperse_entail_wit_2_split_goal_spatial := 
+forall (out_pre: Z) (delimeter_pre: Z) (numbers_size_pre: Z) (l: (@list Z)) (k: Z) (PreH1 : ((Znth 0 l 0) <= INT_MAX)) (PreH2 : ((Znth 0 l 0) >= INT_MIN)) (PreH3 : (k = 0)) (PreH4 : (0 < numbers_size_pre)) (PreH5 : (((2 * numbers_size_pre ) - 1 ) <= INT_MAX)) (PreH6 : ((Zlength (l)) = numbers_size_pre)) ,
+  (((out_pre + (k * sizeof(INT)))) # Int  |-> (Znth 0 l 0))
+|--
+  (IntArray.seg out_pre 0 (k + 1 ) (intersperse_list ((sublist (0) (1) (l))) (delimeter_pre)) )
+.
+
+Definition p005_intersperse_entail_wit_3 := 
+(
+forall (out_pre: Z) (delimeter_pre: Z) (numbers_size_pre: Z) (numbers_pre: Z) (l: (@list Z)) (k: Z) (i: Z) (PreH1 : (i < numbers_size_pre)) (PreH2 : (0 < numbers_size_pre)) (PreH3 : (((2 * numbers_size_pre ) - 1 ) <= INT_MAX)) (PreH4 : ((Zlength (l)) = numbers_size_pre)) (PreH5 : (1 <= i)) (PreH6 : (i <= numbers_size_pre)) (PreH7 : (k = ((2 * i ) - 1 ))) ,
   (IntArray.seg out_pre 0 ((k + 1 ) + 1 ) (app ((app ((intersperse_list ((sublist (0) (i) (l))) (delimeter_pre))) ((cons (delimeter_pre) ((@nil Z)))))) ((cons ((Znth i l 0)) ((@nil Z))))) )
   **  (IntArray.undef_seg out_pre ((k + 1 ) + 1 ) ((2 * numbers_size_pre ) - 1 ) )
   **  (IntArray.full numbers_pre numbers_size_pre l )
 |--
   “ (0 < numbers_size_pre) ” 
-  &&  “ (((2 * numbers_size_pre ) - 1 ) < INT_MAX) ” 
+  &&  “ (((2 * numbers_size_pre ) - 1 ) <= INT_MAX) ” 
   &&  “ ((Zlength (l)) = numbers_size_pre) ” 
   &&  “ (1 <= (i + 1 )) ” 
   &&  “ ((i + 1 ) <= numbers_size_pre) ” 
@@ -259,51 +273,73 @@ forall (out_pre: Z) (delimeter_pre: Z) (numbers_size_pre: Z) (numbers_pre: Z) (l
   **  (IntArray.undef_seg out_pre ((k + 1 ) + 1 ) ((2 * numbers_size_pre ) - 1 ) )
 ) \/
 (
-forall (delimeter_pre: Z) (numbers_size_pre: Z) (l: (@list Z)) (k: Z) (i: Z) (PreH1 : (i < numbers_size_pre)) (PreH2 : (0 < numbers_size_pre)) (PreH3 : (((2 * numbers_size_pre ) - 1 ) < INT_MAX)) (PreH4 : ((Zlength (l)) = numbers_size_pre)) (PreH5 : (1 <= i)) (PreH6 : (i <= numbers_size_pre)) (PreH7 : (k = ((2 * i ) - 1 ))) ,
+forall (delimeter_pre: Z) (numbers_size_pre: Z) (l: (@list Z)) (k: Z) (i: Z) (PreH1 : (i < numbers_size_pre)) (PreH2 : (0 < numbers_size_pre)) (PreH3 : (((2 * numbers_size_pre ) - 1 ) <= INT_MAX)) (PreH4 : ((Zlength (l)) = numbers_size_pre)) (PreH5 : (1 <= i)) (PreH6 : (i <= numbers_size_pre)) (PreH7 : (k = ((2 * i ) - 1 ))) ,
   TT && emp 
 |--
   “ ((app ((app ((intersperse_list ((sublist (0) (i) (l))) (delimeter_pre))) ((cons (delimeter_pre) ((@nil Z)))))) ((cons ((Znth i l 0)) ((@nil Z))))) = (intersperse_list ((sublist (0) ((i + 1 )) (l))) (delimeter_pre))) ”
   &&  emp
 ).
 
-Definition p005_intersperse_entail_wit_2_split_goal_1 := 
-forall (delimeter_pre: Z) (numbers_size_pre: Z) (l: (@list Z)) (k: Z) (i: Z) (PreH1 : (i < numbers_size_pre)) (PreH2 : (0 < numbers_size_pre)) (PreH3 : (((2 * numbers_size_pre ) - 1 ) < INT_MAX)) (PreH4 : ((Zlength (l)) = numbers_size_pre)) (PreH5 : (1 <= i)) (PreH6 : (i <= numbers_size_pre)) (PreH7 : (k = ((2 * i ) - 1 ))) ,
+Definition p005_intersperse_entail_wit_3_split_goal_1 := 
+forall (delimeter_pre: Z) (numbers_size_pre: Z) (l: (@list Z)) (k: Z) (i: Z) (PreH1 : (i < numbers_size_pre)) (PreH2 : (0 < numbers_size_pre)) (PreH3 : (((2 * numbers_size_pre ) - 1 ) <= INT_MAX)) (PreH4 : ((Zlength (l)) = numbers_size_pre)) (PreH5 : (1 <= i)) (PreH6 : (i <= numbers_size_pre)) (PreH7 : (k = ((2 * i ) - 1 ))) ,
   ((app ((app ((intersperse_list ((sublist (0) (i) (l))) (delimeter_pre))) ((cons (delimeter_pre) ((@nil Z)))))) ((cons ((Znth i l 0)) ((@nil Z))))) = (intersperse_list ((sublist (0) ((i + 1 )) (l))) (delimeter_pre)))
 .
 
 Definition p005_intersperse_return_wit_1 := 
 (
-forall (out_pre: Z) (delimeter_pre: Z) (numbers_size_pre: Z) (numbers_pre: Z) (l: (@list Z)) (k: Z) (i: Z) (PreH1 : (i >= numbers_size_pre)) (PreH2 : (0 < numbers_size_pre)) (PreH3 : (((2 * numbers_size_pre ) - 1 ) < INT_MAX)) (PreH4 : ((Zlength (l)) = numbers_size_pre)) (PreH5 : (1 <= i)) (PreH6 : (i <= numbers_size_pre)) (PreH7 : (k = ((2 * i ) - 1 ))) ,
+forall (out_pre: Z) (delimeter_pre: Z) (numbers_size_pre: Z) (numbers_pre: Z) (l: (@list Z)) (PreH1 : (numbers_size_pre = 0)) (PreH2 : (0 <= numbers_size_pre)) (PreH3 : (((2 * numbers_size_pre ) - 1 ) <= INT_MAX)) (PreH4 : ((Zlength (l)) = numbers_size_pre)) ,
+  (IntArray.full numbers_pre numbers_size_pre l )
+  **  (IntArray.undef_full out_pre (intersperse_size (numbers_size_pre)) )
+|--
+  (IntArray.full numbers_pre numbers_size_pre l )
+  **  (IntArray.full out_pre (intersperse_size (numbers_size_pre)) (intersperse_list (l) (delimeter_pre)) )
+) \/
+(
+forall (out_pre: Z) (delimeter_pre: Z) (numbers_size_pre: Z) (l: (@list Z)) (PreH1 : (numbers_size_pre = 0)) (PreH2 : (0 <= numbers_size_pre)) (PreH3 : (((2 * numbers_size_pre ) - 1 ) <= INT_MAX)) (PreH4 : ((Zlength (l)) = numbers_size_pre)) ,
+  (IntArray.undef_full out_pre (intersperse_size (numbers_size_pre)) )
+|--
+  (IntArray.full out_pre (intersperse_size (numbers_size_pre)) (intersperse_list (l) (delimeter_pre)) )
+).
+
+Definition p005_intersperse_return_wit_1_split_goal_spatial := 
+forall (out_pre: Z) (delimeter_pre: Z) (numbers_size_pre: Z) (l: (@list Z)) (PreH1 : (numbers_size_pre = 0)) (PreH2 : (0 <= numbers_size_pre)) (PreH3 : (((2 * numbers_size_pre ) - 1 ) <= INT_MAX)) (PreH4 : ((Zlength (l)) = numbers_size_pre)) ,
+  (IntArray.undef_full out_pre (intersperse_size (numbers_size_pre)) )
+|--
+  (IntArray.full out_pre (intersperse_size (numbers_size_pre)) (intersperse_list (l) (delimeter_pre)) )
+.
+
+Definition p005_intersperse_return_wit_2 := 
+(
+forall (out_pre: Z) (delimeter_pre: Z) (numbers_size_pre: Z) (numbers_pre: Z) (l: (@list Z)) (k: Z) (i: Z) (PreH1 : (i >= numbers_size_pre)) (PreH2 : (0 < numbers_size_pre)) (PreH3 : (((2 * numbers_size_pre ) - 1 ) <= INT_MAX)) (PreH4 : ((Zlength (l)) = numbers_size_pre)) (PreH5 : (1 <= i)) (PreH6 : (i <= numbers_size_pre)) (PreH7 : (k = ((2 * i ) - 1 ))) ,
   (IntArray.full numbers_pre numbers_size_pre l )
   **  (IntArray.seg out_pre 0 k (intersperse_list ((sublist (0) (i) (l))) (delimeter_pre)) )
   **  (IntArray.undef_seg out_pre k ((2 * numbers_size_pre ) - 1 ) )
 |--
-  EX (outl: (@list Z)) ,
-  “ ((Zlength (outl)) = ((2 * numbers_size_pre ) - 1 )) ”
-  &&  (IntArray.full numbers_pre numbers_size_pre l )
-  **  (IntArray.full out_pre ((2 * numbers_size_pre ) - 1 ) outl )
+  (IntArray.full numbers_pre numbers_size_pre l )
+  **  (IntArray.full out_pre (intersperse_size (numbers_size_pre)) (intersperse_list (l) (delimeter_pre)) )
 ) \/
 (
-forall (delimeter_pre: Z) (numbers_size_pre: Z) (l: (@list Z)) (k: Z) (i: Z) (PreH1 : (i >= numbers_size_pre)) (PreH2 : (0 < numbers_size_pre)) (PreH3 : (((2 * numbers_size_pre ) - 1 ) < INT_MAX)) (PreH4 : ((Zlength (l)) = numbers_size_pre)) (PreH5 : (1 <= i)) (PreH6 : (i <= numbers_size_pre)) (PreH7 : (k = ((2 * i ) - 1 ))) ,
-  TT && emp 
+forall (out_pre: Z) (delimeter_pre: Z) (numbers_size_pre: Z) (l: (@list Z)) (k: Z) (i: Z) (PreH1 : (i >= numbers_size_pre)) (PreH2 : (0 < numbers_size_pre)) (PreH3 : (((2 * numbers_size_pre ) - 1 ) <= INT_MAX)) (PreH4 : ((Zlength (l)) = numbers_size_pre)) (PreH5 : (1 <= i)) (PreH6 : (i <= numbers_size_pre)) (PreH7 : (k = ((2 * i ) - 1 ))) ,
+  (IntArray.seg out_pre 0 k (intersperse_list ((sublist (0) (i) (l))) (delimeter_pre)) )
 |--
-  “ ((Zlength ((intersperse_list ((sublist (0) (i) (l))) (delimeter_pre)))) = ((2 * numbers_size_pre ) - 1 )) ”
-  &&  emp
+  (IntArray.full out_pre (intersperse_size (numbers_size_pre)) (intersperse_list (l) (delimeter_pre)) )
 ).
 
-Definition p005_intersperse_return_wit_1_split_goal_1 := 
-forall (delimeter_pre: Z) (numbers_size_pre: Z) (l: (@list Z)) (k: Z) (i: Z) (PreH1 : (i >= numbers_size_pre)) (PreH2 : (0 < numbers_size_pre)) (PreH3 : (((2 * numbers_size_pre ) - 1 ) < INT_MAX)) (PreH4 : ((Zlength (l)) = numbers_size_pre)) (PreH5 : (1 <= i)) (PreH6 : (i <= numbers_size_pre)) (PreH7 : (k = ((2 * i ) - 1 ))) ,
-  ((Zlength ((intersperse_list ((sublist (0) (i) (l))) (delimeter_pre)))) = ((2 * numbers_size_pre ) - 1 ))
+Definition p005_intersperse_return_wit_2_split_goal_spatial := 
+forall (out_pre: Z) (delimeter_pre: Z) (numbers_size_pre: Z) (l: (@list Z)) (k: Z) (i: Z) (PreH1 : (i >= numbers_size_pre)) (PreH2 : (0 < numbers_size_pre)) (PreH3 : (((2 * numbers_size_pre ) - 1 ) <= INT_MAX)) (PreH4 : ((Zlength (l)) = numbers_size_pre)) (PreH5 : (1 <= i)) (PreH6 : (i <= numbers_size_pre)) (PreH7 : (k = ((2 * i ) - 1 ))) ,
+  (IntArray.seg out_pre 0 k (intersperse_list ((sublist (0) (i) (l))) (delimeter_pre)) )
+|--
+  (IntArray.full out_pre (intersperse_size (numbers_size_pre)) (intersperse_list (l) (delimeter_pre)) )
 .
 
 Definition p005_intersperse_partial_solve_wit_1 := 
-forall (out_pre: Z) (numbers_size_pre: Z) (numbers_pre: Z) (l: (@list Z)) (PreH1 : (numbers_size_pre <> 0)) (PreH2 : (0 < numbers_size_pre)) (PreH3 : (((2 * numbers_size_pre ) - 1 ) < INT_MAX)) (PreH4 : ((Zlength (l)) = numbers_size_pre)) ,
+forall (out_pre: Z) (numbers_size_pre: Z) (numbers_pre: Z) (l: (@list Z)) (k: Z) (PreH1 : (k = 0)) (PreH2 : (0 < numbers_size_pre)) (PreH3 : (((2 * numbers_size_pre ) - 1 ) <= INT_MAX)) (PreH4 : ((Zlength (l)) = numbers_size_pre)) ,
   (IntArray.full numbers_pre numbers_size_pre l )
   **  (IntArray.undef_full out_pre ((2 * numbers_size_pre ) - 1 ) )
 |--
-  “ (numbers_size_pre <> 0) ” 
+  “ (k = 0) ” 
   &&  “ (0 < numbers_size_pre) ” 
-  &&  “ (((2 * numbers_size_pre ) - 1 ) < INT_MAX) ” 
+  &&  “ (((2 * numbers_size_pre ) - 1 ) <= INT_MAX) ” 
   &&  “ ((Zlength (l)) = numbers_size_pre) ”
   &&  (((numbers_pre + (0 * sizeof(INT)))) # Int  |-> (Znth 0 l 0))
   **  (IntArray.missing_i numbers_pre 0 0 numbers_size_pre l )
@@ -311,28 +347,28 @@ forall (out_pre: Z) (numbers_size_pre: Z) (numbers_pre: Z) (l: (@list Z)) (PreH1
 .
 
 Definition p005_intersperse_partial_solve_wit_2 := 
-forall (out_pre: Z) (numbers_size_pre: Z) (numbers_pre: Z) (l: (@list Z)) (PreH1 : (numbers_size_pre <> 0)) (PreH2 : (0 < numbers_size_pre)) (PreH3 : (((2 * numbers_size_pre ) - 1 ) < INT_MAX)) (PreH4 : ((Zlength (l)) = numbers_size_pre)) ,
+forall (out_pre: Z) (numbers_size_pre: Z) (numbers_pre: Z) (l: (@list Z)) (k: Z) (PreH1 : (k = 0)) (PreH2 : (0 < numbers_size_pre)) (PreH3 : (((2 * numbers_size_pre ) - 1 ) <= INT_MAX)) (PreH4 : ((Zlength (l)) = numbers_size_pre)) ,
   (IntArray.full numbers_pre numbers_size_pre l )
   **  (IntArray.undef_full out_pre ((2 * numbers_size_pre ) - 1 ) )
 |--
-  “ (numbers_size_pre <> 0) ” 
+  “ (k = 0) ” 
   &&  “ (0 < numbers_size_pre) ” 
-  &&  “ (((2 * numbers_size_pre ) - 1 ) < INT_MAX) ” 
+  &&  “ (((2 * numbers_size_pre ) - 1 ) <= INT_MAX) ” 
   &&  “ ((Zlength (l)) = numbers_size_pre) ”
-  &&  (((out_pre + (0 * sizeof(INT)))) # Int  |->_)
-  **  (IntArray.undef_seg out_pre 1 ((2 * numbers_size_pre ) - 1 ) )
+  &&  (((out_pre + (k * sizeof(INT)))) # Int  |->_)
+  **  (IntArray.undef_missing_i out_pre k 0 ((2 * numbers_size_pre ) - 1 ) )
   **  (IntArray.full numbers_pre numbers_size_pre l )
 .
 
 Definition p005_intersperse_partial_solve_wit_3 := 
-forall (out_pre: Z) (delimeter_pre: Z) (numbers_size_pre: Z) (numbers_pre: Z) (l: (@list Z)) (k: Z) (i: Z) (PreH1 : (i < numbers_size_pre)) (PreH2 : (0 < numbers_size_pre)) (PreH3 : (((2 * numbers_size_pre ) - 1 ) < INT_MAX)) (PreH4 : ((Zlength (l)) = numbers_size_pre)) (PreH5 : (1 <= i)) (PreH6 : (i <= numbers_size_pre)) (PreH7 : (k = ((2 * i ) - 1 ))) ,
+forall (out_pre: Z) (delimeter_pre: Z) (numbers_size_pre: Z) (numbers_pre: Z) (l: (@list Z)) (k: Z) (i: Z) (PreH1 : (i < numbers_size_pre)) (PreH2 : (0 < numbers_size_pre)) (PreH3 : (((2 * numbers_size_pre ) - 1 ) <= INT_MAX)) (PreH4 : ((Zlength (l)) = numbers_size_pre)) (PreH5 : (1 <= i)) (PreH6 : (i <= numbers_size_pre)) (PreH7 : (k = ((2 * i ) - 1 ))) ,
   (IntArray.full numbers_pre numbers_size_pre l )
   **  (IntArray.seg out_pre 0 k (intersperse_list ((sublist (0) (i) (l))) (delimeter_pre)) )
   **  (IntArray.undef_seg out_pre k ((2 * numbers_size_pre ) - 1 ) )
 |--
   “ (i < numbers_size_pre) ” 
   &&  “ (0 < numbers_size_pre) ” 
-  &&  “ (((2 * numbers_size_pre ) - 1 ) < INT_MAX) ” 
+  &&  “ (((2 * numbers_size_pre ) - 1 ) <= INT_MAX) ” 
   &&  “ ((Zlength (l)) = numbers_size_pre) ” 
   &&  “ (1 <= i) ” 
   &&  “ (i <= numbers_size_pre) ” 
@@ -344,14 +380,14 @@ forall (out_pre: Z) (delimeter_pre: Z) (numbers_size_pre: Z) (numbers_pre: Z) (l
 .
 
 Definition p005_intersperse_partial_solve_wit_4 := 
-forall (out_pre: Z) (delimeter_pre: Z) (numbers_size_pre: Z) (numbers_pre: Z) (l: (@list Z)) (k: Z) (i: Z) (PreH1 : (i < numbers_size_pre)) (PreH2 : (0 < numbers_size_pre)) (PreH3 : (((2 * numbers_size_pre ) - 1 ) < INT_MAX)) (PreH4 : ((Zlength (l)) = numbers_size_pre)) (PreH5 : (1 <= i)) (PreH6 : (i <= numbers_size_pre)) (PreH7 : (k = ((2 * i ) - 1 ))) ,
+forall (out_pre: Z) (delimeter_pre: Z) (numbers_size_pre: Z) (numbers_pre: Z) (l: (@list Z)) (k: Z) (i: Z) (PreH1 : (i < numbers_size_pre)) (PreH2 : (0 < numbers_size_pre)) (PreH3 : (((2 * numbers_size_pre ) - 1 ) <= INT_MAX)) (PreH4 : ((Zlength (l)) = numbers_size_pre)) (PreH5 : (1 <= i)) (PreH6 : (i <= numbers_size_pre)) (PreH7 : (k = ((2 * i ) - 1 ))) ,
   (IntArray.seg out_pre 0 (k + 1 ) (app ((intersperse_list ((sublist (0) (i) (l))) (delimeter_pre))) ((cons (delimeter_pre) ((@nil Z))))) )
   **  (IntArray.undef_seg out_pre (k + 1 ) ((2 * numbers_size_pre ) - 1 ) )
   **  (IntArray.full numbers_pre numbers_size_pre l )
 |--
   “ (i < numbers_size_pre) ” 
   &&  “ (0 < numbers_size_pre) ” 
-  &&  “ (((2 * numbers_size_pre ) - 1 ) < INT_MAX) ” 
+  &&  “ (((2 * numbers_size_pre ) - 1 ) <= INT_MAX) ” 
   &&  “ ((Zlength (l)) = numbers_size_pre) ” 
   &&  “ (1 <= i) ” 
   &&  “ (i <= numbers_size_pre) ” 
@@ -363,14 +399,14 @@ forall (out_pre: Z) (delimeter_pre: Z) (numbers_size_pre: Z) (numbers_pre: Z) (l
 .
 
 Definition p005_intersperse_partial_solve_wit_5 := 
-forall (out_pre: Z) (delimeter_pre: Z) (numbers_size_pre: Z) (numbers_pre: Z) (l: (@list Z)) (k: Z) (i: Z) (PreH1 : (i < numbers_size_pre)) (PreH2 : (0 < numbers_size_pre)) (PreH3 : (((2 * numbers_size_pre ) - 1 ) < INT_MAX)) (PreH4 : ((Zlength (l)) = numbers_size_pre)) (PreH5 : (1 <= i)) (PreH6 : (i <= numbers_size_pre)) (PreH7 : (k = ((2 * i ) - 1 ))) ,
+forall (out_pre: Z) (delimeter_pre: Z) (numbers_size_pre: Z) (numbers_pre: Z) (l: (@list Z)) (k: Z) (i: Z) (PreH1 : (i < numbers_size_pre)) (PreH2 : (0 < numbers_size_pre)) (PreH3 : (((2 * numbers_size_pre ) - 1 ) <= INT_MAX)) (PreH4 : ((Zlength (l)) = numbers_size_pre)) (PreH5 : (1 <= i)) (PreH6 : (i <= numbers_size_pre)) (PreH7 : (k = ((2 * i ) - 1 ))) ,
   (IntArray.full numbers_pre numbers_size_pre l )
   **  (IntArray.seg out_pre 0 (k + 1 ) (app ((intersperse_list ((sublist (0) (i) (l))) (delimeter_pre))) ((cons (delimeter_pre) ((@nil Z))))) )
   **  (IntArray.undef_seg out_pre (k + 1 ) ((2 * numbers_size_pre ) - 1 ) )
 |--
   “ (i < numbers_size_pre) ” 
   &&  “ (0 < numbers_size_pre) ” 
-  &&  “ (((2 * numbers_size_pre ) - 1 ) < INT_MAX) ” 
+  &&  “ (((2 * numbers_size_pre ) - 1 ) <= INT_MAX) ” 
   &&  “ ((Zlength (l)) = numbers_size_pre) ” 
   &&  “ (1 <= i) ” 
   &&  “ (i <= numbers_size_pre) ” 
@@ -399,10 +435,11 @@ Axiom proof_of_p005_intersperse_safety_wit_8 : p005_intersperse_safety_wit_8.
 Axiom proof_of_p005_intersperse_safety_wit_9 : p005_intersperse_safety_wit_9.
 Axiom proof_of_p005_intersperse_safety_wit_10 : p005_intersperse_safety_wit_10.
 Axiom proof_of_p005_intersperse_safety_wit_11 : p005_intersperse_safety_wit_11.
-Axiom proof_of_p005_intersperse_safety_wit_12 : p005_intersperse_safety_wit_12.
 Axiom proof_of_p005_intersperse_entail_wit_1 : p005_intersperse_entail_wit_1.
 Axiom proof_of_p005_intersperse_entail_wit_2 : p005_intersperse_entail_wit_2.
+Axiom proof_of_p005_intersperse_entail_wit_3 : p005_intersperse_entail_wit_3.
 Axiom proof_of_p005_intersperse_return_wit_1 : p005_intersperse_return_wit_1.
+Axiom proof_of_p005_intersperse_return_wit_2 : p005_intersperse_return_wit_2.
 Axiom proof_of_p005_intersperse_partial_solve_wit_1 : p005_intersperse_partial_solve_wit_1.
 Axiom proof_of_p005_intersperse_partial_solve_wit_2 : p005_intersperse_partial_solve_wit_2.
 Axiom proof_of_p005_intersperse_partial_solve_wit_3 : p005_intersperse_partial_solve_wit_3.

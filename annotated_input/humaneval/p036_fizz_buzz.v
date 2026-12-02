@@ -49,6 +49,8 @@ Require Import Coq.ZArith.ZArith.
 Require Import Lia.
 Open Scope Z_scope.
 
+Definition fizzbuzz_limit (n : Z) : Z := Z.max 0 n.
+
 Definition fizzbuzz_upto (n : Z) : Z :=
   Z.of_nat (fizz_buzz_impl (Z.to_nat n)).
 
@@ -56,7 +58,7 @@ Definition count_digit7 (n : Z) : Z :=
   Z.of_nat (count_digit_7 (Z.to_nat n)).
 
 Definition problem_36_spec_z (n r : Z) : Prop :=
-  problem_36_spec (Z.to_nat n) (Z.to_nat r).
+  r = fizzbuzz_upto n.
 
 Local Open Scope nat_scope.
 

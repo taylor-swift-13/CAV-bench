@@ -12,3 +12,5 @@ Fixpoint intersperse_list (input : list Z) (d : Z) : list Z :=
   | x :: nil => x :: nil
   | x :: xs => x :: d :: intersperse_list xs d
   end.
+
+Definition intersperse_size (n : Z) : Z := Z.max 0 (2 * n - 1).

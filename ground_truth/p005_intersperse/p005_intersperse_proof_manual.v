@@ -71,38 +71,23 @@ Proof.
   simpl in H0.
   lia.
 Qed.
-Lemma intersperse_list_length : forall (l : list Z) d,
-  l <> nil ->
-  Zlength (intersperse_list l d) = 2 * Zlength l - 1.
-Proof.
-  induction l as [| x xs IH]; intros d Hne.
-  - contradiction.
-  - destruct xs as [| y ys].
-    + cbn [intersperse_list]. rewrite !Zlength_cons. simpl. lia.
-    + assert (Hne' : y :: ys <> nil) by discriminate.
-      specialize (IH d Hne').
-      cbn [intersperse_list].
-      change (match ys with
-              | [] => [y]
-              | _ :: _ => y :: d :: intersperse_list ys d
-              end) with (intersperse_list (y :: ys) d).
-      rewrite !Zlength_cons.
-      rewrite IH.
-      rewrite !Zlength_cons.
-      lia.
-Qed.
-
-
 Lemma proof_of_p005_intersperse_entail_wit_1 : p005_intersperse_entail_wit_1.
 Proof.
+  unfold p005_intersperse_entail_wit_1. right. intros.
+  unfold intersperse_size. rewrite Z.max_r by lia. entailer!.
+Qed.
+
+Lemma proof_of_p005_intersperse_entail_wit_2 : p005_intersperse_entail_wit_2.
+Proof.
   pre_process.
+  try subst k.
   prop_apply (IntArray.full_length numbers_pre). Intros.
   rewrite intersperse_list_sublist_one by lia.
   sep_apply (IntArray.seg_single out_pre 0 (Znth 0 l 0)).
   entailer!.
 Qed.
 
-Lemma proof_of_p005_intersperse_entail_wit_2 : p005_intersperse_entail_wit_2.
+Lemma proof_of_p005_intersperse_entail_wit_3 : p005_intersperse_entail_wit_3.
 Proof.
   pre_process.
   prop_apply (IntArray.full_length numbers_pre). Intros.
@@ -112,6 +97,15 @@ Proof.
 Qed.
 
 Lemma proof_of_p005_intersperse_return_wit_1 : p005_intersperse_return_wit_1.
+Proof.
+  unfold p005_intersperse_return_wit_1. right. intros. subst numbers_size_pre.
+  assert (Hl : l = nil).
+  { destruct l; [reflexivity | rewrite Zlength_cons, Zlength_correct in PreH4; lia]. }
+  subst l. change (IntArray.undef_full out_pre 0 |-- IntArray.full out_pre 0 nil).
+  rewrite IntArray.undef_full_empty, IntArray.full_empty. entailer!.
+Qed.
+
+Lemma proof_of_p005_intersperse_return_wit_2 : p005_intersperse_return_wit_2.
 Proof.
   pre_process.
   assert (Hi : i = numbers_size_pre) by lia.
@@ -129,16 +123,10 @@ Proof.
     end.
   }
   rewrite Hsl.
-  Exists (intersperse_list l delimeter_pre).
+  unfold intersperse_size. rewrite Z.max_r by lia.
   rewrite (IntArray.undef_seg_empty out_pre (2 * numbers_size_pre - 1)).
   sep_apply (IntArray.seg_to_full out_pre 0 (2 * numbers_size_pre - 1)).
   replace (out_pre + 0 * sizeof (INT)) with out_pre by lia.
   replace (2 * numbers_size_pre - 1 - 0) with (2 * numbers_size_pre - 1) by lia.
   entailer!.
-  rewrite intersperse_list_length.
-  - rewrite H2. lia.
-  - intro Hnil.
-    subst l.
-    rewrite Zlength_nil in H2.
-    lia.
 Qed.

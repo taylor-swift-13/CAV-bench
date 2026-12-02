@@ -53,9 +53,6 @@ Proof. Admitted.
 Lemma proof_of_p005_intersperse_safety_wit_11 : p005_intersperse_safety_wit_11.
 Proof. Admitted. 
 
-Lemma proof_of_p005_intersperse_safety_wit_12 : p005_intersperse_safety_wit_12.
-Proof. Admitted. 
-
 Lemma proof_of_p005_intersperse_partial_solve_wit_1 : p005_intersperse_partial_solve_wit_1.
 Proof. Admitted. 
 
