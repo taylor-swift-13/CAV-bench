@@ -1,0 +1,13 @@
+verified
+[kernel] Parsing /home/yangfp/CAV-bench/ground_truth_ports/frama-c/p115_max_fill/p115_max_fill.c (with preprocessing)
+[wp] Running WP plugin...
+[rte:annot] annotating function max_fill
+[wp] 31 goals scheduled
+[wp] Proved goals:   33 / 33
+  Terminating:       1
+  Unreachable:       1
+  Qed:              18 (8ms-10ms-62ms)
+  Alt-Ergo 2.6.2:   11 (12ms-41ms)
+  Z3 4.13.3:         2 (20ms-37ms)
+
+Verified all 31 WP report goals, 0 via Coq; replayed 0 saved Coq proofs.

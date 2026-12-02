@@ -1,0 +1,8 @@
+verified
+p044_change_base.c:62:17: warning: focus: index added, no effect on existing resources (yet).
+            /*@ focus RW<char>, i; @*/
+                ^~~~~~~~~~~~~~~~~~ 
+p044_change_base.c:62:17: warning: focus: index added, no effect on existing resources (yet).
+            /*@ focus RW<char>, i; @*/
+                ^~~~~~~~~~~~~~~~~~ 
+[1/1]: p044_change_base -- pass

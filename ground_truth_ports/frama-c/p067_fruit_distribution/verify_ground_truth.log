@@ -1,0 +1,14 @@
+verified
+[kernel] Parsing /home/yangfp/CAV-bench/ground_truth_ports/frama-c/p067_fruit_distribution/p067_fruit_distribution.c (with preprocessing)
+[wp] Running WP plugin...
+[rte:annot] annotating function p067_fruit_distribution
+[kernel:annot:missing-spec] /home/yangfp/CAV-bench/ground_truth_ports/frama-c/p067_fruit_distribution/p067_fruit_distribution.c:10: Warning: 
+  Neither code nor explicit exits and terminates for function strlen,
+   generating default clauses. See -generated-spec-* options for more info
+[wp] 36 goals scheduled
+[wp] Proved goals:   36 / 36
+  Qed:              20 (15ms-188ms-1.4s)
+  Alt-Ergo 2.6.2:   13 (18ms-122ms-450ms)
+  Z3 4.13.3:         3 (53ms-89ms-150ms)
+
+Verified all 36 WP report goals, 0 via Coq; replayed 0 saved Coq proofs.

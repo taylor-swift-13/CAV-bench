@@ -1,0 +1,5 @@
+verified
+p072_will_it_fly.c:33:13: warning: focus: index added, no effect on existing resources (yet).
+        /*@ focus RW<int>, q_size-1-i; @*/
+            ^~~~~~~~~~~~~~~~~~~~~~~~~~ 
+[1/1]: p072_will_it_fly -- pass

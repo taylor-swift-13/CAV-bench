@@ -1,0 +1,12 @@
+verified
+[kernel] Parsing /home/yangfp/CAV-bench/ground_truth_ports/frama-c/p126_is_sorted/p126_is_sorted.c (with preprocessing)
+[wp] Running WP plugin...
+[rte:annot] annotating function p126_is_sorted
+[wp] 20 goals scheduled
+[wp] Proved goals:   22 / 22
+  Terminating:       1
+  Unreachable:       1
+  Qed:              14 (3ms-3ms-24ms)
+  Alt-Ergo 2.6.2:    6 (17ms-54ms-182ms)
+
+Verified all 20 WP report goals, 0 via Coq; replayed 0 saved Coq proofs.

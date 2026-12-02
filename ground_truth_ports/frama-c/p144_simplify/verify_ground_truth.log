@@ -1,0 +1,14 @@
+verified
+[kernel] Parsing /home/yangfp/CAV-bench/ground_truth_ports/frama-c/p144_simplify/p144_simplify.c (with preprocessing)
+[wp] Running WP plugin...
+[rte:annot] annotating function p144_simplify
+[kernel:annot:missing-spec] /home/yangfp/CAV-bench/ground_truth_ports/frama-c/p144_simplify/p144_simplify.c:10: Warning: 
+  Neither code nor explicit exits and terminates for function strlen,
+   generating default clauses. See -generated-spec-* options for more info
+[wp] 94 goals scheduled
+[wp] Proved goals:   94 / 94
+  Qed:              60 (11ms-14ms-67ms)
+  Alt-Ergo 2.6.2:   28 (16ms-49ms-92ms)
+  Z3 4.13.3:         6 (19ms-26ms-38ms)
+
+Verified all 94 WP report goals, 0 via Coq; replayed 0 saved Coq proofs.

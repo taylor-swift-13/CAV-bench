@@ -1,0 +1,63 @@
+verified
+[kernel] Parsing /home/yangfp/CAV-bench/ground_truth_ports/frama-c/p013_greatest_common_divisor/p013_greatest_common_divisor.c (with preprocessing)
+[wp] Running WP plugin...
+[rte:annot] annotating function greatest_common_divisor
+[wp] 17 goals scheduled
+[wp] [Timeout] typed_greatest_common_divisor_loop_invariant_2_preserved (Qed 16ms) (Alt-Ergo)
+[wp] Proved goals:   18 / 19
+  Terminating:       1
+  Unreachable:       1
+  Qed:              10 (12ms-6ms-18ms)
+  Alt-Ergo 2.6.2:    5 (12ms-56ms-215ms)
+  Z3 4.13.3:         1 (13ms)
+  Timeout:           1
+
+[kernel] Parsing /home/yangfp/CAV-bench/ground_truth_ports/frama-c/p013_greatest_common_divisor/p013_greatest_common_divisor.c (with preprocessing)
+[wp] Running WP plugin...
+[rte:annot] annotating function greatest_common_divisor
+[wp] 17 goals scheduled
+[wp] [Unknown] typed_greatest_common_divisor_loop_invariant_preserved (Qed 12ms) (Coq)
+[wp] [Unknown] typed_greatest_common_divisor_ensures_2 (Qed 14ms) (Coq)
+[wp] [Unknown] typed_greatest_common_divisor_ensures (Qed 13ms) (Coq)
+[wp] [Unknown] typed_greatest_common_divisor_loop_invariant_2_preserved (Qed 15ms) (Coq)
+[wp] [Unknown] typed_greatest_common_divisor_assert_rte_signed_overflow (Qed 14ms) (Coq)
+[wp] [Unknown] typed_greatest_common_divisor_loop_variant_decrease (Qed 19ms) (Coq)
+[wp] [Unknown] typed_greatest_common_divisor_loop_variant_positive (Qed 19ms) (Coq)
+[wp] Proved goals:   12 / 19
+  Terminating:     1
+  Unreachable:     1
+  Qed:            10 (12ms-6ms-19ms)
+  Unknown:         7
+
+greatest_common_divisor_loop_invariant_2_preserved.v
+wp_goal
+     : forall i i1 i2 i3 i4 i5 i6 i7 : int,
+       let x := Z.rem i2 i6 in
+       i6 <> 0 ->
+       x <> 0 ->
+       0 < i7 ->
+       0 < i6 ->
+       0 < i5 ->
+       0 < i4 ->
+       0 < i1 ->
+       0 < i ->
+       0 < x ->
+       i2 ÷ i6 <= 2147483647 ->
+       is_sint32 i6 ->
+       is_sint32 i5 ->
+       is_sint32 i4 ->
+       is_sint32 i3 ->
+       is_sint32 i2 ->
+       is_sint32 i1 ->
+       is_sint32 i ->
+       is_sint32 x ->
+       i1 < i5 /\ ((i6 = i3 /\ i5 = i2) /\ i6 = i1) /\ i3 = i1 \/
+       ~ i1 < i5 /\ i6 = i5 /\ i2 = i1 ->
+       (forall i8 : int,
+        0 < i8 ->
+        Z.rem i5 i8 = 0 /\ Z.rem i1 i8 = 0 <->
+        Z.rem i4 i8 = 0 /\ Z.rem i i8 = 0) ->
+       Z.rem i6 i7 = 0 /\ Z.rem x i7 = 0 <->
+       Z.rem i4 i7 = 0 /\ Z.rem i i7 = 0
+
+Verified all 17 WP report goals, 1 via Coq; replayed 1 saved Coq proofs.

@@ -1,0 +1,14 @@
+verified
+[kernel] Parsing /home/yangfp/CAV-bench/ground_truth_ports/frama-c/p082_prime_length/p082_prime_length.c (with preprocessing)
+[wp] Running WP plugin...
+[rte:annot] annotating function p082_prime_length
+[kernel:annot:missing-spec] /home/yangfp/CAV-bench/ground_truth_ports/frama-c/p082_prime_length/p082_prime_length.c:10: Warning: 
+  Neither code nor explicit exits and terminates for function strlen,
+   generating default clauses. See -generated-spec-* options for more info
+[wp] 30 goals scheduled
+[wp] Proved goals:   30 / 30
+  Qed:              21 (3ms-3ms-40ms)
+  Alt-Ergo 2.6.2:    7 (16ms-28ms)
+  Z3 4.13.3:         2 (12ms-32ms)
+
+Verified all 30 WP report goals, 0 via Coq; replayed 0 saved Coq proofs.

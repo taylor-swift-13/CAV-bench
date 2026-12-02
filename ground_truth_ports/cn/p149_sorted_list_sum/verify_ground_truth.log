@@ -1,0 +1,12 @@
+verified
+p149_sorted_list_sum.c:78:14: warning: experimental keyword 'cn_ghost' (use of experimental features is discouraged)
+    requires cn_ghost integer capacity; !is_null(base); 0<=nmemb && nmemb<=capacity && capacity<2147483647;
+             ^~~~~~~~ 
+p149_sorted_list_sum.c:11:37: warning: CN pointer equality is not the same as C's (will not warn again). Please use `ptr_eq` or `is_null` (maybe `addr_eq`).
+    take P=RW<char *>(cell); assert(P==ptr);
+                                    ~^~~~~ 
+[1/2]: cmp_word -- pass
+p149_sorted_list_sum.c:119:17: warning: focus: index added, no effect on existing resources (yet).
+            /*@ focus RW<char *>, output_size; @*/
+                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ 
+[2/2]: sorted_list_sum -- pass

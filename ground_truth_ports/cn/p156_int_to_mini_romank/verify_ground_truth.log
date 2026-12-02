@@ -1,0 +1,93 @@
+verified
+p156_int_to_mini_romank.c:14:14: warning: experimental keyword 'cn_ghost' (use of experimental features is discouraged)
+/*@ requires cn_ghost integer cap; 0<=pos && pos+4<cap && cap<=2147483647;
+             ^~~~~~~~ 
+p156_int_to_mini_romank.c:30:13: warning: focus: index added, no effect on existing resources (yet).
+        /*@ focus RW<char>, pos; @*/
+            ^~~~~~~~~~~~~~~~~~~~ 
+p156_int_to_mini_romank.c:35:13: warning: focus: index added, no effect on existing resources (yet).
+        /*@ focus RW<char>, pos; @*/
+            ^~~~~~~~~~~~~~~~~~~~ 
+p156_int_to_mini_romank.c:38:13: warning: focus: index added, no effect on existing resources (yet).
+        /*@ focus RW<char>, pos + 1; @*/
+            ^~~~~~~~~~~~~~~~~~~~~~~~ 
+p156_int_to_mini_romank.c:43:13: warning: focus: index added, no effect on existing resources (yet).
+        /*@ focus RW<char>, pos; @*/
+            ^~~~~~~~~~~~~~~~~~~~ 
+p156_int_to_mini_romank.c:46:13: warning: focus: index added, no effect on existing resources (yet).
+        /*@ focus RW<char>, pos + 1; @*/
+            ^~~~~~~~~~~~~~~~~~~~~~~~ 
+p156_int_to_mini_romank.c:49:13: warning: focus: index added, no effect on existing resources (yet).
+        /*@ focus RW<char>, pos + 2; @*/
+            ^~~~~~~~~~~~~~~~~~~~~~~~ 
+p156_int_to_mini_romank.c:54:13: warning: focus: index added, no effect on existing resources (yet).
+        /*@ focus RW<char>, pos; @*/
+            ^~~~~~~~~~~~~~~~~~~~ 
+p156_int_to_mini_romank.c:57:13: warning: focus: index added, no effect on existing resources (yet).
+        /*@ focus RW<char>, pos + 1; @*/
+            ^~~~~~~~~~~~~~~~~~~~~~~~ 
+p156_int_to_mini_romank.c:62:13: warning: focus: index added, no effect on existing resources (yet).
+        /*@ focus RW<char>, pos; @*/
+            ^~~~~~~~~~~~~~~~~~~~ 
+p156_int_to_mini_romank.c:67:13: warning: focus: index added, no effect on existing resources (yet).
+        /*@ focus RW<char>, pos; @*/
+            ^~~~~~~~~~~~~~~~~~~~ 
+p156_int_to_mini_romank.c:70:13: warning: focus: index added, no effect on existing resources (yet).
+        /*@ focus RW<char>, pos + 1; @*/
+            ^~~~~~~~~~~~~~~~~~~~~~~~ 
+p156_int_to_mini_romank.c:75:13: warning: focus: index added, no effect on existing resources (yet).
+        /*@ focus RW<char>, pos; @*/
+            ^~~~~~~~~~~~~~~~~~~~ 
+p156_int_to_mini_romank.c:78:13: warning: focus: index added, no effect on existing resources (yet).
+        /*@ focus RW<char>, pos + 1; @*/
+            ^~~~~~~~~~~~~~~~~~~~~~~~ 
+p156_int_to_mini_romank.c:81:13: warning: focus: index added, no effect on existing resources (yet).
+        /*@ focus RW<char>, pos + 2; @*/
+            ^~~~~~~~~~~~~~~~~~~~~~~~ 
+p156_int_to_mini_romank.c:86:13: warning: focus: index added, no effect on existing resources (yet).
+        /*@ focus RW<char>, pos; @*/
+            ^~~~~~~~~~~~~~~~~~~~ 
+p156_int_to_mini_romank.c:89:13: warning: focus: index added, no effect on existing resources (yet).
+        /*@ focus RW<char>, pos + 1; @*/
+            ^~~~~~~~~~~~~~~~~~~~~~~~ 
+p156_int_to_mini_romank.c:92:13: warning: focus: index added, no effect on existing resources (yet).
+        /*@ focus RW<char>, pos + 2; @*/
+            ^~~~~~~~~~~~~~~~~~~~~~~~ 
+p156_int_to_mini_romank.c:95:13: warning: focus: index added, no effect on existing resources (yet).
+        /*@ focus RW<char>, pos + 3; @*/
+            ^~~~~~~~~~~~~~~~~~~~~~~~ 
+p156_int_to_mini_romank.c:100:13: warning: focus: index added, no effect on existing resources (yet).
+        /*@ focus RW<char>, pos; @*/
+            ^~~~~~~~~~~~~~~~~~~~ 
+p156_int_to_mini_romank.c:103:13: warning: focus: index added, no effect on existing resources (yet).
+        /*@ focus RW<char>, pos + 1; @*/
+            ^~~~~~~~~~~~~~~~~~~~~~~~ 
+[1/2]: append_roman_digit -- pass
+p156_int_to_mini_romank.c:131:13: warning: focus: index added, no effect on existing resources (yet).
+        /*@ focus RW<char>, 0; @*/
+            ^~~~~~~~~~~~~~~~~~ 
+p156_int_to_mini_romank.c:137:9: warning: focus: index added, no effect on existing resources (yet).
+    /*@ focus RW<char>, 0; @*/
+        ^~~~~~~~~~~~~~~~~~ 
+p156_int_to_mini_romank.c:141:9: warning: focus: index added, no effect on existing resources (yet).
+    /*@ focus RW<char>, 0; @*/
+        ^~~~~~~~~~~~~~~~~~ 
+p156_int_to_mini_romank.c:145:9: warning: focus: index added, no effect on existing resources (yet).
+    /*@ focus RW<char>, 0; @*/
+        ^~~~~~~~~~~~~~~~~~ 
+p156_int_to_mini_romank.c:148:9: warning: focus: index added, no effect on existing resources (yet).
+    /*@ focus RW<char>, k; @*/
+        ^~~~~~~~~~~~~~~~~~ 
+p156_int_to_mini_romank.c:137:9: warning: focus: index added, no effect on existing resources (yet).
+    /*@ focus RW<char>, 0; @*/
+        ^~~~~~~~~~~~~~~~~~ 
+p156_int_to_mini_romank.c:141:9: warning: focus: index added, no effect on existing resources (yet).
+    /*@ focus RW<char>, 0; @*/
+        ^~~~~~~~~~~~~~~~~~ 
+p156_int_to_mini_romank.c:145:9: warning: focus: index added, no effect on existing resources (yet).
+    /*@ focus RW<char>, 0; @*/
+        ^~~~~~~~~~~~~~~~~~ 
+p156_int_to_mini_romank.c:148:9: warning: focus: index added, no effect on existing resources (yet).
+    /*@ focus RW<char>, k; @*/
+        ^~~~~~~~~~~~~~~~~~ 
+[2/2]: p156_int_to_mini_romank -- pass

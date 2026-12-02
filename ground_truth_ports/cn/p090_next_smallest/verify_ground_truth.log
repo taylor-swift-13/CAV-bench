@@ -1,0 +1,5 @@
+verified
+p090_next_smallest.c:14:14: warning: experimental keyword 'cn_ghost' (use of experimental features is discouraged)
+    requires cn_ghost map<integer,integer> a; !is_null(array); 0<=init_size && init_size<=size && size<2147483647;
+             ^~~~~~~~ 
+[1/1]: p090_next_smallest -- pass

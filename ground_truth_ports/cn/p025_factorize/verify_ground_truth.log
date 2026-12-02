@@ -1,0 +1,8 @@
+verified
+p025_factorize.c:49:61: warning: CN pointer equality is not the same as C's (will not warn again). Please use `ptr_eq` or `is_null` (maybe `addr_eq`).
+        take D=RW<int *>(member_shift<IntArray>(out,data)); D==data;
+                                                            ~^~~~~~ 
+p025_factorize.c:63:17: warning: focus: index added, no effect on existing resources (yet).
+            /*@ focus W<int>, N; @*/
+                ^~~~~~~~~~~~~~~~ 
+[1/1]: p025_factorize -- pass

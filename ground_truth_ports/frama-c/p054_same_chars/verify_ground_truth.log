@@ -1,0 +1,19 @@
+verified
+[kernel] Parsing /home/yangfp/CAV-bench/ground_truth_ports/frama-c/p054_same_chars/p054_same_chars.c (with preprocessing)
+[wp] Running WP plugin...
+[rte:annot] annotating function p054_same_chars
+[kernel:annot:missing-spec] /home/yangfp/CAV-bench/ground_truth_ports/frama-c/p054_same_chars/p054_same_chars.c:10: Warning: 
+  Neither code nor explicit exits and terminates for function strlen,
+   generating default clauses. See -generated-spec-* options for more info
+[kernel:annot:missing-spec] /home/yangfp/CAV-bench/ground_truth_ports/frama-c/p054_same_chars/p054_same_chars.c:21: Warning: 
+  Neither code nor explicit exits and terminates for function strchr,
+   generating default clauses. See -generated-spec-* options for more info
+[wp] 54 goals scheduled
+[wp] Proved goals:   54 / 54
+  Qed:              43 (6ms-5ms-105ms)
+  Alt-Ergo 2.6.2:   11 (20ms-39ms-119ms)
+[wp:pedantic-assigns] /home/yangfp/CAV-bench/ground_truth_ports/frama-c/p054_same_chars/p054_same_chars.c:21: Warning: 
+  No 'assigns \result \from ...' specification for function 'strchr'returning pointer type.
+  Callers assumptions might be imprecise.
+
+Verified all 54 WP report goals, 0 via Coq; replayed 0 saved Coq proofs.

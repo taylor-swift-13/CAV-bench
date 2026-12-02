@@ -1,0 +1,8 @@
+verified
+p115_max_fill.c:2:36: warning: CN pointer equality is not the same as C's (will not warn again). Please use `ptr_eq` or `is_null` (maybe `addr_eq`).
+    take P=RW<int *>(cell); assert(P==row);
+                                   ~^~~~~ 
+p115_max_fill.c:15:14: warning: experimental keyword 'cn_ghost' (use of experimental features is discouraged)
+/*@ requires cn_ghost map<integer,map<integer,integer> > rows, map<integer,pointer> ptrs;
+             ^~~~~~~~ 
+[1/1]: max_fill -- pass

@@ -1,0 +1,5 @@
+verified
+p079_decimal_to_binary.c:83:17: warning: focus: index added, no effect on existing resources (yet).
+            /*@ focus RW<char>, i + 2; @*/
+                ^~~~~~~~~~~~~~~~~~~~~~ 
+[1/1]: p079_decimal_to_binary -- pass

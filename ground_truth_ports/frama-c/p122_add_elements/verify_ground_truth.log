@@ -1,0 +1,12 @@
+verified
+[kernel] Parsing /home/yangfp/CAV-bench/ground_truth_ports/frama-c/p122_add_elements/p122_add_elements.c (with preprocessing)
+[wp] Running WP plugin...
+[rte:annot] annotating function p122_add_elements
+[wp] 17 goals scheduled
+[wp] Proved goals:   19 / 19
+  Terminating:       1
+  Unreachable:       1
+  Qed:              11 (3ms-4ms-27ms)
+  Alt-Ergo 2.6.2:    6 (16ms-29ms)
+
+Verified all 17 WP report goals, 0 via Coq; replayed 0 saved Coq proofs.

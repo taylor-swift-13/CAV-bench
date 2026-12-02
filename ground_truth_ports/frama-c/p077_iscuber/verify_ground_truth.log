@@ -1,0 +1,60 @@
+verified
+[kernel] Parsing /home/yangfp/CAV-bench/ground_truth_ports/frama-c/p077_iscuber/p077_iscuber.c (with preprocessing)
+[wp] Running WP plugin...
+[rte:annot] annotating function abs
+[rte:annot] annotating function iscuber
+[wp] 38 goals scheduled
+[wp] [Timeout] typed_iscuber_ensures (Qed 14ms) (Alt-Ergo)
+[wp] Proved goals:   39 / 40
+  Terminating:       1
+  Unreachable:       1
+  Qed:              30 (4ms-1ms-14ms)
+  Alt-Ergo 2.6.2:    7 (9ms-325ms-2.2s)
+  Timeout:           1
+
+[kernel] Parsing /home/yangfp/CAV-bench/ground_truth_ports/frama-c/p077_iscuber/p077_iscuber.c (with preprocessing)
+[wp] Running WP plugin...
+[rte:annot] annotating function abs
+[rte:annot] annotating function iscuber
+[wp] 38 goals scheduled
+[wp] [Unknown] typed_abs_ensures (Qed 4ms) (Coq)
+[wp] [Unknown] typed_iscuber_ensures (Qed 16ms) (Coq)
+[wp] [Unknown] typed_iscuber_loop_invariant_preserved (Qed 12ms) (Coq)
+[wp] [Unknown] typed_iscuber_loop_invariant_2_preserved (Qed 10ms) (Coq)
+[wp] [Unknown] typed_iscuber_assert_rte_signed_overflow_2 (Qed 4ms) (Coq)
+[wp] [Unknown] typed_iscuber_assert_rte_signed_overflow (Qed 5ms) (Coq)
+[wp] [Unknown] typed_iscuber_assert_rte_signed_overflow_3 (Qed 4ms) (Coq)
+[wp] [Unknown] typed_iscuber_assert_rte_signed_overflow_4 (Qed 5ms) (Coq)
+[wp] Proved goals:   32 / 40
+  Terminating:     1
+  Unreachable:     1
+  Qed:            30 (4ms-2ms-16ms)
+  Unknown:         8
+
+iscuber_ensures.v
+wp_goal
+     : forall i i1 i2 i3 i4 : int,
+       let x := i1 * i1 in
+       let x1 := i1 * to_sint32 x in
+       let x2 := L_magnitude i in
+       let x3 := i1 * i1 * i1 in
+       0 <= i1 ->
+       - (2147483647) <= i ->
+       - (2146689000) <= i ->
+       i1 <= 1290 ->
+       i <= 2146689000 ->
+       - (2147483648) <= x ->
+       x <= 2147483647 ->
+       - (2147483648) <= x1 ->
+       x1 <= 2147483647 ->
+       is_sint32 i4 ->
+       is_sint32 i3 ->
+       is_sint32 i2 ->
+       is_sint32 i1 ->
+       is_sint32 i ->
+       is_sint32 x2 ->
+       x3 <= x2 /\ i2 = 1 /\ x3 = x2 \/ ~ x3 <= x2 /\ i2 = 0 ->
+       (forall i5 : int, 0 <= i5 -> i5 < i1 -> i5 * i5 * i5 < x2) ->
+       (exists i5 : int, i5 * i5 * i5 = i) <-> i2 <> 0
+
+Verified all 38 WP report goals, 1 via Coq; replayed 1 saved Coq proofs.

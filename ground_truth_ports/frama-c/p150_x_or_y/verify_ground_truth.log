@@ -1,0 +1,74 @@
+verified
+[kernel] Parsing /home/yangfp/CAV-bench/ground_truth_ports/frama-c/p150_x_or_y/p150_x_or_y.c (with preprocessing)
+[wp] Running WP plugin...
+[rte:annot] annotating function p150_x_or_y
+[wp] 21 goals scheduled
+[wp] [Timeout] typed_p150_x_or_y_ensures (Qed 8ms) (Alt-Ergo)
+[wp] [Timeout] typed_p150_x_or_y_ensures_2 (Qed 8ms) (Alt-Ergo)
+[wp] Proved goals:   21 / 23
+  Terminating:       1
+  Unreachable:       1
+  Qed:              14 (4ms-3ms-13ms)
+  Alt-Ergo 2.6.2:    5 (14ms-18ms-25ms)
+  Timeout:           2
+
+[kernel] Parsing /home/yangfp/CAV-bench/ground_truth_ports/frama-c/p150_x_or_y/p150_x_or_y.c (with preprocessing)
+[wp] Running WP plugin...
+[rte:annot] annotating function p150_x_or_y
+[wp] 21 goals scheduled
+[wp] [Unknown] typed_p150_x_or_y_loop_invariant_preserved (Qed 9ms) (Coq)
+[wp] [Unknown] typed_p150_x_or_y_ensures (Qed 9ms) (Coq)
+[wp] [Unknown] typed_p150_x_or_y_ensures_2 (Qed 8ms) (Coq)
+[wp] [Unknown] typed_p150_x_or_y_loop_invariant_2_preserved (Qed 13ms) (Coq)
+[wp] [Unknown] typed_p150_x_or_y_loop_invariant_3_preserved (Qed 13ms) (Coq)
+[wp] [Unknown] typed_p150_x_or_y_assert_rte_signed_overflow (Qed 6ms) (Coq)
+[wp] [Unknown] typed_p150_x_or_y_assert_rte_signed_overflow_3 (Qed 11ms) (Coq)
+[wp] Proved goals:   16 / 23
+  Terminating:     1
+  Unreachable:     1
+  Qed:            14 (6ms-3ms-13ms)
+  Unknown:         7
+
+p150_x_or_y_ensures.v
+wp_goal
+     : forall i i1 i2 i3 : int,
+       let x := i1 ÷ i in
+       let x1 := - (1) + i in
+       i <> 0 ->
+       0 < i1 ->
+       i <= i1 ->
+       x < i ->
+       x1 * x1 <= i1 ->
+       2 <= i1 ->
+       2 <= i ->
+       x <= 2147483647 ->
+       is_sint32 i3 ->
+       is_sint32 i2 ->
+       is_sint32 i1 ->
+       is_sint32 i ->
+       P_prime_trial i1 ->
+       (exists i4 : int, (Z.rem i1 i4 = 0 /\ i4 < i) /\ 2 <= i4) -> i3 = i2
+
+p150_x_or_y_ensures_2.v
+wp_goal
+     : forall i i1 i2 i3 i4 : int,
+       let x := i2 ÷ i in
+       let x1 := - (1) + i in
+       i1 <> 0 ->
+       i <> 0 ->
+       0 < i2 ->
+       i <= i2 ->
+       x < i ->
+       x1 * x1 <= i2 ->
+       2 <= i2 ->
+       2 <= i ->
+       x <= 2147483647 ->
+       is_sint32 i4 ->
+       is_sint32 i3 ->
+       is_sint32 i2 ->
+       is_sint32 i1 ->
+       is_sint32 i ->
+       ~ P_prime_trial i2 ->
+       (forall i5 : int, i5 < i -> 2 <= i5 -> Z.rem i2 i5 <> 0) -> i4 = i3
+
+Verified all 21 WP report goals, 2 via Coq; replayed 2 saved Coq proofs.

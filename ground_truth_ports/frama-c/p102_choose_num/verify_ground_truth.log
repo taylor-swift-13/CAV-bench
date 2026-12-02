@@ -1,0 +1,12 @@
+verified
+[kernel] Parsing /home/yangfp/CAV-bench/ground_truth_ports/frama-c/p102_choose_num/p102_choose_num.c (with preprocessing)
+[wp] Running WP plugin...
+[rte:annot] annotating function p102_choose_num
+[wp] 6 goals scheduled
+[wp] Proved goals:    8 / 8
+  Terminating:       1
+  Unreachable:       1
+  Qed:               5 (5ms)
+  Alt-Ergo 2.6.2:    1 (23ms)
+
+Verified all 6 WP report goals, 0 via Coq; replayed 0 saved Coq proofs.

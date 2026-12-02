@@ -1,0 +1,8 @@
+verified
+p084_solve.c:88:17: warning: focus: index added, no effect on existing resources (yet).
+            /*@ focus RW<char>, i; @*/
+                ^~~~~~~~~~~~~~~~~~ 
+p084_solve.c:88:17: warning: focus: index added, no effect on existing resources (yet).
+            /*@ focus RW<char>, i; @*/
+                ^~~~~~~~~~~~~~~~~~ 
+[1/1]: p084_solve -- pass

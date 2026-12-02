@@ -1,0 +1,159 @@
+verified
+[kernel] Parsing /home/yangfp/CAV-bench/ground_truth_ports/frama-c/p076_is_simple_power/p076_is_simple_power.c (with preprocessing)
+[wp] Running WP plugin...
+[rte:annot] annotating function p076_is_simple_power
+[wp] 82 goals scheduled
+[wp] [Timeout] typed_p076_is_simple_power_ensures (Qed 40ms) (Alt-Ergo)
+[wp] [Timeout] typed_p076_is_simple_power_assert_rte_signed_overflow_2 (Qed 13ms) (Alt-Ergo)
+[wp] Proved goals:   82 / 84
+  Terminating:       1
+  Unreachable:       1
+  Qed:              45 (2ms-8ms-40ms)
+  Alt-Ergo 2.6.2:   35 (9ms-20ms-40ms)
+  Timeout:           2
+
+[kernel] Parsing /home/yangfp/CAV-bench/ground_truth_ports/frama-c/p076_is_simple_power/p076_is_simple_power.c (with preprocessing)
+[wp] Running WP plugin...
+[rte:annot] annotating function p076_is_simple_power
+[wp] 82 goals scheduled
+[wp] [Unknown] typed_p076_is_simple_power_ensures (Qed 40ms) (Coq)
+[wp] [Unknown] typed_p076_is_simple_power_loop_invariant_preserved (Qed 10ms) (Coq)
+[wp] [Unknown] typed_p076_is_simple_power_loop_invariant_5_preserved (Qed 13ms) (Coq)
+[wp] [Unknown] typed_p076_is_simple_power_loop_invariant_7_preserved (Qed 14ms) (Coq)
+[wp] [Unknown] typed_p076_is_simple_power_loop_invariant_6_preserved (Qed 12ms) (Coq)
+[wp] [Unknown] typed_p076_is_simple_power_loop_invariant_8_preserved (Qed 14ms) (Coq)
+[wp] [Unknown] typed_p076_is_simple_power_loop_invariant_9_preserved (Qed 13ms) (Coq)
+[wp] [Unknown] typed_p076_is_simple_power_loop_invariant_10_preserved (Qed 12ms) (Coq)
+[wp] [Unknown] typed_p076_is_simple_power_loop_invariant_11_preserved (Qed 15ms) (Coq)
+[wp] [Unknown] typed_p076_is_simple_power_loop_invariant_12_preserved (Qed 13ms) (Coq)
+[wp] [Unknown] typed_p076_is_simple_power_loop_invariant_13_preserved (Qed 12ms) (Coq)
+[wp] [Unknown] typed_p076_is_simple_power_loop_invariant_14_preserved (Qed 15ms) (Coq)
+[wp] [Unknown] typed_p076_is_simple_power_loop_invariant_15_preserved (Qed 15ms) (Coq)
+[wp] [Unknown] typed_p076_is_simple_power_loop_invariant_16_preserved (Qed 17ms) (Coq)
+[wp] [Unknown] typed_p076_is_simple_power_loop_invariant_17_preserved (Qed 17ms) (Coq)
+[wp] [Unknown] typed_p076_is_simple_power_loop_invariant_18_preserved (Qed 15ms) (Coq)
+[wp] [Unknown] typed_p076_is_simple_power_loop_invariant_19_preserved (Qed 17ms) (Coq)
+[wp] [Unknown] typed_p076_is_simple_power_loop_invariant_20_preserved (Qed 16ms) (Coq)
+[wp] [Unknown] typed_p076_is_simple_power_loop_invariant_21_preserved (Qed 14ms) (Coq)
+[wp] [Unknown] typed_p076_is_simple_power_loop_invariant_22_preserved (Qed 17ms) (Coq)
+[wp] [Unknown] typed_p076_is_simple_power_loop_invariant_23_preserved (Qed 17ms) (Coq)
+[wp] [Unknown] typed_p076_is_simple_power_loop_invariant_24_preserved (Qed 15ms) (Coq)
+[wp] [Unknown] typed_p076_is_simple_power_loop_invariant_25_preserved (Qed 17ms) (Coq)
+[wp] [Unknown] typed_p076_is_simple_power_loop_invariant_26_preserved (Qed 22ms) (Coq)
+[wp] [Unknown] typed_p076_is_simple_power_loop_invariant_27_preserved (Qed 17ms) (Coq)
+[wp] [Unknown] typed_p076_is_simple_power_loop_invariant_28_preserved (Qed 18ms) (Coq)
+[wp] [Unknown] typed_p076_is_simple_power_loop_invariant_29_preserved (Qed 19ms) (Coq)
+[wp] [Unknown] typed_p076_is_simple_power_loop_invariant_30_preserved (Qed 18ms) (Coq)
+[wp] [Unknown] typed_p076_is_simple_power_loop_invariant_31_preserved (Qed 19ms) (Coq)
+[wp] [Unknown] typed_p076_is_simple_power_loop_invariant_32_preserved (Qed 18ms) (Coq)
+[wp] [Unknown] typed_p076_is_simple_power_loop_invariant_33_preserved (Qed 16ms) (Coq)
+[wp] [Unknown] typed_p076_is_simple_power_loop_invariant_34_preserved (Qed 18ms) (Coq)
+[wp] [Unknown] typed_p076_is_simple_power_loop_invariant_35_preserved (Qed 18ms) (Coq)
+[wp] [Unknown] typed_p076_is_simple_power_loop_invariant_35_established (Qed 2ms) (Coq)
+[wp] [Unknown] typed_p076_is_simple_power_loop_invariant_36_preserved (Qed 20ms) (Coq)
+[wp] [Unknown] typed_p076_is_simple_power_assert_rte_signed_overflow (Qed 11ms) (Coq)
+[wp] [Unknown] typed_p076_is_simple_power_assert_rte_signed_overflow_2 (Qed 10ms) (Coq)
+[wp] Proved goals:   47 / 84
+  Terminating:     1
+  Unreachable:     1
+  Qed:            45 (2ms-7ms-40ms)
+  Unknown:        37
+
+p076_is_simple_power_assert_rte_signed_overflow_2.v
+wp_goal
+     : forall i i1 i2 : int,
+       let x := L_natural_power i1 i in
+       let x1 := i1 * x in
+       L_natural_power i1 0 = 1 ->
+       x <> i2 ->
+       0 < i2 ->
+       0 < i1 ->
+       0 <= i ->
+       0 < x ->
+       x <= i2 ->
+       i <= 99 ->
+       i <= 100 ->
+       i1 * i2 <= 2147483647 ->
+       - (2147483648) <= x1 ->
+       is_sint32 i2 ->
+       is_sint32 i1 ->
+       is_sint32 i ->
+       is_sint32 x ->
+       (i2 <> 1 \/ i1 <> 1) \/ i = 0 ->
+       i1 <> 1 \/ x = 1 ->
+       (i1 = 1 \/ i <= 0) \/ 2 <= x ->
+       (i1 = 1 \/ i <= 1) \/ 4 <= x ->
+       (i1 = 1 \/ i <= 2) \/ 8 <= x ->
+       (i1 = 1 \/ i <= 3) \/ 16 <= x ->
+       (i1 = 1 \/ i <= 4) \/ 32 <= x ->
+       (i1 = 1 \/ i <= 5) \/ 64 <= x ->
+       (i1 = 1 \/ i <= 6) \/ 128 <= x ->
+       (i1 = 1 \/ i <= 7) \/ 256 <= x ->
+       (i1 = 1 \/ i <= 8) \/ 512 <= x ->
+       (i1 = 1 \/ i <= 9) \/ 1024 <= x ->
+       (i1 = 1 \/ i <= 10) \/ 2048 <= x ->
+       (i1 = 1 \/ i <= 11) \/ 4096 <= x ->
+       (i1 = 1 \/ i <= 12) \/ 8192 <= x ->
+       (i1 = 1 \/ i <= 13) \/ 16384 <= x ->
+       (i1 = 1 \/ i <= 14) \/ 32768 <= x ->
+       (i1 = 1 \/ i <= 15) \/ 65536 <= x ->
+       (i1 = 1 \/ i <= 16) \/ 131072 <= x ->
+       (i1 = 1 \/ i <= 17) \/ 262144 <= x ->
+       (i1 = 1 \/ i <= 18) \/ 524288 <= x ->
+       (i1 = 1 \/ i <= 19) \/ 1048576 <= x ->
+       (i1 = 1 \/ i <= 20) \/ 2097152 <= x ->
+       (i1 = 1 \/ i <= 21) \/ 4194304 <= x ->
+       (i1 = 1 \/ i <= 22) \/ 8388608 <= x ->
+       (... \/ ...) \/ 16777216 <= x ->
+       (...) \/ 33554432 <= x -> ... \/ ... -> ... -> ...
+
+p076_is_simple_power_ensures.v
+wp_goal
+     : forall i i1 i2 i3 i4 i5 : int,
+       let x := L_natural_power i1 i in
+       L_natural_power i1 0 = 1 ->
+       0 < i5 ->
+       0 < i1 ->
+       0 <= i ->
+       0 < x ->
+       i <= 100 ->
+       i1 * i5 <= 2147483647 ->
+       is_sint32 i5 ->
+       is_sint32 i4 ->
+       is_sint32 i3 ->
+       is_sint32 i2 ->
+       is_sint32 i1 ->
+       is_sint32 i ->
+       is_sint32 x ->
+       x <= i5 /\ (i <= 99 /\ i2 = 1 /\ x = i5 \/ ~ i <= 99 /\ i2 = 0) \/
+       ~ x <= i5 /\ i2 = 0 ->
+       (i5 <> 1 \/ i1 <> 1) \/ i = 0 ->
+       i1 <> 1 \/ x = 1 ->
+       (i1 = 1 \/ i <= 0) \/ 2 <= x ->
+       (i1 = 1 \/ i <= 1) \/ 4 <= x ->
+       (i1 = 1 \/ i <= 2) \/ 8 <= x ->
+       (i1 = 1 \/ i <= 3) \/ 16 <= x ->
+       (i1 = 1 \/ i <= 4) \/ 32 <= x ->
+       (i1 = 1 \/ i <= 5) \/ 64 <= x ->
+       (i1 = 1 \/ i <= 6) \/ 128 <= x ->
+       (i1 = 1 \/ i <= 7) \/ 256 <= x ->
+       (i1 = 1 \/ i <= 8) \/ 512 <= x ->
+       (i1 = 1 \/ i <= 9) \/ 1024 <= x ->
+       (i1 = 1 \/ i <= 10) \/ 2048 <= x ->
+       (i1 = 1 \/ i <= 11) \/ 4096 <= x ->
+       (i1 = 1 \/ i <= 12) \/ 8192 <= x ->
+       (i1 = 1 \/ i <= 13) \/ 16384 <= x ->
+       (i1 = 1 \/ i <= 14) \/ 32768 <= x ->
+       (i1 = 1 \/ i <= 15) \/ 65536 <= x ->
+       (i1 = 1 \/ i <= 16) \/ 131072 <= x ->
+       (i1 = 1 \/ i <= 17) \/ 262144 <= x ->
+       (i1 = 1 \/ i <= 18) \/ 524288 <= x ->
+       (i1 = 1 \/ i <= 19) \/ 1048576 <= x ->
+       (i1 = 1 \/ i <= 20) \/ 2097152 <= x ->
+       (i1 = 1 \/ i <= 21) \/ 4194304 <= x ->
+       (i1 = 1 \/ i <= 22) \/ 8388608 <= x ->
+       (i1 = 1 \/ i <= 23) \/ 16777216 <= x ->
+       (... \/ ...) \/ 33554432 <= x ->
+       (...) \/ 67108864 <= x -> ... \/ ... -> ... -> ...
+
+Verified all 82 WP report goals, 2 via Coq; replayed 2 saved Coq proofs.

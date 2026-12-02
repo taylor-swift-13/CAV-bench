@@ -1,0 +1,20 @@
+verified
+p101_words_string.c:3:14: warning: experimental keyword 'cn_ghost' (use of experimental features is discouraged)
+    requires cn_ghost integer size;
+             ^~~~~~~~ 
+p101_words_string.c:65:63: warning: CN pointer equality is not the same as C's (will not warn again). Please use `ptr_eq` or `is_null` (maybe `addr_eq`).
+        take D=RW<char **>(member_shift<StrArray>(out,data)); D==data; take N=RW<int>(member_shift<StrArray>(out,size)); N==out_size;
+                                                              ~^~~~~~ 
+p101_words_string.c:96:25: warning: focus: index added, no effect on existing resources (yet).
+                    /*@ focus RW<char>, k; @*/
+                        ^~~~~~~~~~~~~~~~~~ 
+p101_words_string.c:103:21: warning: focus: index added, no effect on existing resources (yet).
+                /*@ focus Word, out_size; @*/
+                    ^~~~~~~~~~~~~~~~~~~~~ 
+p101_words_string.c:135:17: warning: focus: index added, no effect on existing resources (yet).
+            /*@ focus RW<char>, k; @*/
+                ^~~~~~~~~~~~~~~~~~ 
+p101_words_string.c:142:13: warning: focus: index added, no effect on existing resources (yet).
+        /*@ focus Word, out_size; @*/
+            ^~~~~~~~~~~~~~~~~~~~~ 
+[1/1]: words_string -- pass

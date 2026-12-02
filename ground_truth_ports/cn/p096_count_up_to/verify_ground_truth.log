@@ -1,0 +1,46 @@
+verified
+p096_count_up_to.c:26:14: warning: experimental keyword 'cn_ghost' (use of experimental features is discouraged)
+/*@ requires cn_ghost map<integer,integer> primes,map<integer,integer> count;
+             ^~~~~~~~ 
+p096_count_up_to.c:49:65: warning: CN pointer equality is not the same as C's (will not warn again). Please use `ptr_eq` or `is_null` (maybe `addr_eq`).
+            take D=RW<int *>(member_shift<IntArray>(out,data)); D==data;
+                                                                ~^~~~~~ 
+p096_count_up_to.c:63:21: warning: focus: index added, no effect on existing resources (yet).
+                /*@ focus RW<int>, output_size; @*/
+                    ^~~~~~~~~~~~~~~~~~~~~~~~~~~ 
+p096_count_up_to.c:95:21: warning: focus: index added, no effect on existing resources (yet).
+                /*@ focus RW<int>, (j<output_size ? j : output_size-1); @*/
+                    ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ 
+p096_count_up_to.c:100:25: warning: focus: index added, no effect on existing resources (yet).
+                    /*@ focus RW<int>, output_size; @*/
+                        ^~~~~~~~~~~~~~~~~~~~~~~~~~~ 
+p096_count_up_to.c:86:25: warning: focus: index added, no effect on existing resources (yet).
+                    /*@ focus RW<int>, j; @*/
+                        ^~~~~~~~~~~~~~~~~ 
+p096_count_up_to.c:92:25: warning: focus: index added, no effect on existing resources (yet).
+                    /*@ focus RW<int>, j; @*/
+                        ^~~~~~~~~~~~~~~~~ 
+p096_count_up_to.c:91:25: warning: focus: index added, no effect on existing resources (yet).
+                    /*@ focus RW<int>, j+1; @*/
+                        ^~~~~~~~~~~~~~~~~~~ 
+p096_count_up_to.c:92:25: warning: focus: index added, no effect on existing resources (yet).
+                    /*@ focus RW<int>, j; @*/
+                        ^~~~~~~~~~~~~~~~~ 
+p096_count_up_to.c:92:25: warning: focus: index added, no effect on existing resources (yet).
+                    /*@ focus RW<int>, j; @*/
+                        ^~~~~~~~~~~~~~~~~ 
+p096_count_up_to.c:91:25: warning: focus: index added, no effect on existing resources (yet).
+                    /*@ focus RW<int>, j+1; @*/
+                        ^~~~~~~~~~~~~~~~~~~ 
+p096_count_up_to.c:92:25: warning: focus: index added, no effect on existing resources (yet).
+                    /*@ focus RW<int>, j; @*/
+                        ^~~~~~~~~~~~~~~~~ 
+p096_count_up_to.c:95:21: warning: focus: index added, no effect on existing resources (yet).
+                /*@ focus RW<int>, (j<output_size ? j : output_size-1); @*/
+                    ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ 
+p096_count_up_to.c:100:25: warning: focus: index added, no effect on existing resources (yet).
+                    /*@ focus RW<int>, output_size; @*/
+                        ^~~~~~~~~~~~~~~~~~~~~~~~~~~ 
+Using quantifiers to describe result of an array merge.
+Using quantifiers to describe result of an array merge.
+[1/1]: p096_count_up_to -- pass

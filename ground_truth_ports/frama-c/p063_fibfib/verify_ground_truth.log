@@ -1,0 +1,12 @@
+verified
+[kernel] Parsing /home/yangfp/CAV-bench/ground_truth_ports/frama-c/p063_fibfib/p063_fibfib.c (with preprocessing)
+[wp] Running WP plugin...
+[rte:annot] annotating function p063_fibfib
+[wp] 24 goals scheduled
+[wp] Proved goals:   26 / 26
+  Terminating:       1
+  Unreachable:       1
+  Qed:              14 (4ms-5ms-40ms)
+  Alt-Ergo 2.6.2:   10 (12ms-22ms)
+
+Verified all 24 WP report goals, 0 via Coq; replayed 0 saved Coq proofs.

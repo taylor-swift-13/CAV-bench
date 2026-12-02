@@ -1,0 +1,7 @@
+verified
+p154_cycpattern_check.c:3:14: warning: experimental keyword 'cn_ghost' (use of experimental features is discouraged)
+    requires cn_ghost integer len;
+             ^~~~~~~~ 
+[1/3]: rotation_match_at -- pass
+[2/3]: rotation_occurs_at_shift -- pass
+[3/3]: p154_cycpattern_check -- pass

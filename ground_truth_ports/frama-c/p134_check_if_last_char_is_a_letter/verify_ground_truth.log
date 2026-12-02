@@ -1,0 +1,13 @@
+verified
+[kernel] Parsing /home/yangfp/CAV-bench/ground_truth_ports/frama-c/p134_check_if_last_char_is_a_letter/p134_check_if_last_char_is_a_letter.c (with preprocessing)
+[wp] Running WP plugin...
+[rte:annot] annotating function p134_check_if_last_char_is_a_letter
+[kernel:annot:missing-spec] /home/yangfp/CAV-bench/ground_truth_ports/frama-c/p134_check_if_last_char_is_a_letter/p134_check_if_last_char_is_a_letter.c:10: Warning: 
+  Neither code nor explicit exits and terminates for function strlen,
+   generating default clauses. See -generated-spec-* options for more info
+[wp] 23 goals scheduled
+[wp] Proved goals:   23 / 23
+  Qed:              18 (4ms-10ms-189ms)
+  Alt-Ergo 2.6.2:    5 (18ms-25ms-37ms)
+
+Verified all 23 WP report goals, 0 via Coq; replayed 0 saved Coq proofs.

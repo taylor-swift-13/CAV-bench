@@ -1,0 +1,17 @@
+verified
+[kernel] Parsing /home/yangfp/CAV-bench/ground_truth_ports/frama-c/p012_longest/p012_longest.c (with preprocessing)
+[wp] Running WP plugin...
+[rte:annot] annotating function longest
+[kernel:annot:missing-spec] FRAMAC_SHARE/libc/string.h:172: Warning: 
+  Neither code nor explicit exits and terminates for function strlen,
+   generating default clauses. See -generated-spec-* options for more info
+[wp] 26 goals scheduled
+[wp] Proved goals:   26 / 26
+  Qed:              19 (25ms-14ms-97ms)
+  Alt-Ergo 2.6.2:    5 (30ms-46ms-79ms)
+  Z3 4.13.3:         2 (39ms)
+[wp:pedantic-assigns] /home/yangfp/CAV-bench/ground_truth_ports/frama-c/p012_longest/p012_longest.c:20: Warning: 
+  No 'assigns \result \from ...' specification for function 'longest'returning pointer type.
+  Callers assumptions might be imprecise.
+
+Verified all 26 WP report goals, 0 via Coq; replayed 0 saved Coq proofs.

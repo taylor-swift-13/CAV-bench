@@ -1,0 +1,20 @@
+verified
+p088_sort_array.c:29:14: warning: experimental keyword 'cn_ghost' (use of experimental features is discouraged)
+    requires cn_ghost map<integer,integer> contents,map<integer,integer> input;
+             ^~~~~~~~ 
+p088_sort_array.c:62:61: warning: CN pointer equality is not the same as C's (will not warn again). Please use `ptr_eq` or `is_null` (maybe `addr_eq`).
+        take D=RW<int *>(member_shift<IntArray>(out,data)); D==data; take N=RW<int>(member_shift<IntArray>(out,size)); N==array_size;
+                                                            ~^~~~~~ 
+p088_sort_array.c:74:13: warning: focus: index added, no effect on existing resources (yet).
+        /*@ focus RW<int>, i; @*/
+            ^~~~~~~~~~~~~~~~~ 
+p088_sort_array.c:81:9: warning: focus: index added, no effect on existing resources (yet).
+    /*@ focus RW<int>, array_size-1; @*/
+        ^~~~~~~~~~~~~~~~~~~~~~~~~~~~ 
+p088_sort_array.c:100:17: warning: focus: index added, no effect on existing resources (yet).
+            /*@ focus RW<int>, i; @*/
+                ^~~~~~~~~~~~~~~~~ 
+p088_sort_array.c:101:17: warning: focus: index added, no effect on existing resources (yet).
+            /*@ focus RW<int>, array_size-1-i; @*/
+                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ 
+[1/1]: p088_sort_array -- pass

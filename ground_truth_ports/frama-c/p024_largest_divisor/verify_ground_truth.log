@@ -1,0 +1,81 @@
+verified
+[kernel] Parsing /home/yangfp/CAV-bench/ground_truth_ports/frama-c/p024_largest_divisor/p024_largest_divisor.c (with preprocessing)
+[wp] Running WP plugin...
+[rte:annot] annotating function largest_divisor
+[wp] 22 goals scheduled
+[wp] [Timeout] typed_largest_divisor_ensures (Qed 8ms) (Alt-Ergo)
+[wp] [Timeout] typed_largest_divisor_ensures_2 (Qed 9ms) (Alt-Ergo)
+[wp] Proved goals:   22 / 24
+  Terminating:       1
+  Unreachable:       1
+  Qed:              14 (3ms-2ms-9ms)
+  Alt-Ergo 2.6.2:    5 (9ms-15ms-23ms)
+  Z3 4.13.3:         1 (12ms)
+  Timeout:           2
+
+[kernel] Parsing /home/yangfp/CAV-bench/ground_truth_ports/frama-c/p024_largest_divisor/p024_largest_divisor.c (with preprocessing)
+[wp] Running WP plugin...
+[rte:annot] annotating function largest_divisor
+[wp] 22 goals scheduled
+[wp] [Unknown] typed_largest_divisor_ensures_2 (Qed 9ms) (Coq)
+[wp] [Unknown] typed_largest_divisor_loop_invariant_preserved (Qed 3ms) (Coq)
+[wp] [Unknown] typed_largest_divisor_ensures (Qed 10ms) (Coq)
+[wp] [Unknown] typed_largest_divisor_loop_invariant_2_preserved (Qed 3ms) (Coq)
+[wp] [Unknown] typed_largest_divisor_assert_rte_signed_overflow (Qed 2ms) (Coq)
+[wp] [Unknown] typed_largest_divisor_assert_rte_signed_overflow_2 (Qed 2ms) (Coq)
+[wp] [Unknown] typed_largest_divisor_assert_rte_signed_overflow_3 (Qed 3ms) (Coq)
+[wp] [Unknown] typed_largest_divisor_loop_variant_positive (Qed 5ms) (Coq)
+[wp] Proved goals:   16 / 24
+  Terminating:     1
+  Unreachable:     1
+  Qed:            14 (2ms-2ms-10ms)
+  Unknown:         8
+
+largest_divisor_ensures.v
+wp_goal
+     : forall i i1 : int,
+       let x := i * i in
+       let x1 := i1 ÷ i in
+       i <> 0 ->
+       Z.rem i1 i = 0 ->
+       x <= i1 ->
+       2 <= i1 ->
+       2 <= i ->
+       i <= 46340 ->
+       i1 <= 2147395600 ->
+       x1 <= 2147483647 ->
+       - (2147483648) <= x ->
+       x <= 2147483647 ->
+       is_sint32 i1 ->
+       is_sint32 i ->
+       is_sint32 x1 ->
+       i1 <> 2147395600 \/ i = 2 ->
+       (forall i2 : int, i2 < i -> 2 <= i2 -> Z.rem i1 i2 <> 0) ->
+       (Z.rem i1 x1 = 0 /\ 0 < x1) /\ x1 < i1
+
+largest_divisor_ensures_2.v
+wp_goal
+     : forall i i1 i2 i3 i4 i5 : int,
+       let x := i1 * i1 in
+       let x1 := i3 ÷ i1 in
+       Z.rem i3 i = 0 ->
+       0 < i ->
+       i < i3 ->
+       2 <= i3 ->
+       2 <= i1 ->
+       i1 <= 46340 ->
+       i3 <= 2147395600 ->
+       - (2147483648) <= x ->
+       x <= 2147483647 ->
+       is_sint32 i5 ->
+       is_sint32 i4 ->
+       is_sint32 i3 ->
+       is_sint32 i2 ->
+       is_sint32 i1 ->
+       x <= i3 /\
+       ((i1 <> 0 /\ x1 = i2) /\ Z.rem i3 i1 = 0) /\ x1 <= 2147483647 \/
+       ~ x <= i3 /\ i2 = 1 ->
+       i3 <> 2147395600 \/ i1 = 2 ->
+       (forall i6 : int, i6 < i1 -> 2 <= i6 -> Z.rem i3 i6 <> 0) -> i <= i2
+
+Verified all 22 WP report goals, 2 via Coq; replayed 2 saved Coq proofs.

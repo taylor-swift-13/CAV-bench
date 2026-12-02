@@ -1,0 +1,13 @@
+verified
+[kernel] Parsing /home/yangfp/CAV-bench/ground_truth_ports/frama-c/p085_add/p085_add.c (with preprocessing)
+[wp] Running WP plugin...
+[rte:annot] annotating function p085_add
+[wp] 25 goals scheduled
+[wp] Proved goals:   27 / 27
+  Terminating:       1
+  Unreachable:       1
+  Qed:              15 (3ms-4ms-27ms)
+  Alt-Ergo 2.6.2:    9 (17ms-38ms-74ms)
+  Z3 4.13.3:         1 (8ms)
+
+Verified all 25 WP report goals, 0 via Coq; replayed 0 saved Coq proofs.

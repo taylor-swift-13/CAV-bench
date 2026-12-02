@@ -1,0 +1,14 @@
+verified
+[kernel] Parsing /home/yangfp/CAV-bench/ground_truth_ports/frama-c/p078_hex_key/p078_hex_key.c (with preprocessing)
+[wp] Running WP plugin...
+[rte:annot] annotating function p078_hex_key
+[kernel:annot:missing-spec] /home/yangfp/CAV-bench/ground_truth_ports/frama-c/p078_hex_key/p078_hex_key.c:10: Warning: 
+  Neither code nor explicit exits and terminates for function strlen,
+   generating default clauses. See -generated-spec-* options for more info
+[wp] 31 goals scheduled
+[wp] Proved goals:   31 / 31
+  Qed:              24 (3ms-11ms-149ms)
+  Alt-Ergo 2.6.2:    5 (25ms-32ms-45ms)
+  Z3 4.13.3:         2 (13ms-19ms)
+
+Verified all 31 WP report goals, 0 via Coq; replayed 0 saved Coq proofs.

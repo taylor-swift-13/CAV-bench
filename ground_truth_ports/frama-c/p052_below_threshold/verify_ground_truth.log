@@ -1,0 +1,12 @@
+verified
+[kernel] Parsing /home/yangfp/CAV-bench/ground_truth_ports/frama-c/p052_below_threshold/p052_below_threshold.c (with preprocessing)
+[wp] Running WP plugin...
+[rte:annot] annotating function p052_below_threshold
+[wp] 14 goals scheduled
+[wp] Proved goals:   16 / 16
+  Terminating:       1
+  Unreachable:       1
+  Qed:              11 (7ms-2ms-14ms)
+  Alt-Ergo 2.6.2:    3 (13ms-18ms-21ms)
+
+Verified all 14 WP report goals, 0 via Coq; replayed 0 saved Coq proofs.

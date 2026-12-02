@@ -1,0 +1,12 @@
+verified
+[kernel] Parsing /home/yangfp/CAV-bench/ground_truth_ports/frama-c/p023_strlen/p023_strlen.c (with preprocessing)
+[wp] Running WP plugin...
+[rte:annot] annotating function p023_strlen
+[wp] 13 goals scheduled
+[wp] Proved goals:   15 / 15
+  Terminating:       1
+  Unreachable:       1
+  Qed:               9 (3ms-1ms-4ms)
+  Alt-Ergo 2.6.2:    4 (16ms-19ms-24ms)
+
+Verified all 13 WP report goals, 0 via Coq; replayed 0 saved Coq proofs.

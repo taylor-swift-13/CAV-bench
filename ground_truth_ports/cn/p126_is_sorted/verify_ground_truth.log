@@ -1,0 +1,5 @@
+verified
+p126_is_sorted.c:24:13: warning: focus: index added, no effect on existing resources (yet).
+        /*@ focus RW<int>, i-2; @*/
+            ^~~~~~~~~~~~~~~~~~~ 
+[1/1]: p126_is_sorted -- pass

@@ -1,0 +1,50 @@
+verified
+p095_check_dict_case.c:2:43: warning: CN pointer equality is not the same as C's (will not warn again). Please use `ptr_eq` or `is_null` (maybe `addr_eq`).
+    take P=RW<const char *>(cell); assert(P==ptr);
+                                          ~^~~~~ 
+p095_check_dict_case.c:19:14: warning: experimental keyword 'cn_ghost' (use of experimental features is discouraged)
+/*@ requires cn_ghost map<integer,map<integer,integer> > rows, map<integer,integer> lens, map<integer,pointer> ptrs;
+             ^~~~~~~~ 
+p095_check_dict_case.c:70:21: warning: focus: index added, no effect on existing resources (yet).
+                /*@ focus RW<char>, i; @*/
+                    ^~~~~~~~~~~~~~~~~~ 
+p095_check_dict_case.c:73:21: warning: focus: index added, no effect on existing resources (yet).
+                /*@ focus TextRow, k; @*/
+                    ^~~~~~~~~~~~~~~~~ 
+p095_check_dict_case.c:76:17: warning: focus: index added, no effect on existing resources (yet).
+            /*@ focus RW<char>, i; @*/
+                ^~~~~~~~~~~~~~~~~~ 
+p095_check_dict_case.c:61:21: warning: focus: index added, no effect on existing resources (yet).
+                /*@ focus RW<char>, i; @*/
+                    ^~~~~~~~~~~~~~~~~~ 
+p095_check_dict_case.c:64:21: warning: focus: index added, no effect on existing resources (yet).
+                /*@ focus TextRow, k; @*/
+                    ^~~~~~~~~~~~~~~~~ 
+p095_check_dict_case.c:70:21: warning: focus: index added, no effect on existing resources (yet).
+                /*@ focus RW<char>, i; @*/
+                    ^~~~~~~~~~~~~~~~~~ 
+p095_check_dict_case.c:73:21: warning: focus: index added, no effect on existing resources (yet).
+                /*@ focus TextRow, k; @*/
+                    ^~~~~~~~~~~~~~~~~ 
+p095_check_dict_case.c:76:17: warning: focus: index added, no effect on existing resources (yet).
+            /*@ focus RW<char>, i; @*/
+                ^~~~~~~~~~~~~~~~~~ 
+p095_check_dict_case.c:61:21: warning: focus: index added, no effect on existing resources (yet).
+                /*@ focus RW<char>, i; @*/
+                    ^~~~~~~~~~~~~~~~~~ 
+p095_check_dict_case.c:64:21: warning: focus: index added, no effect on existing resources (yet).
+                /*@ focus TextRow, k; @*/
+                    ^~~~~~~~~~~~~~~~~ 
+p095_check_dict_case.c:61:21: warning: focus: index added, no effect on existing resources (yet).
+                /*@ focus RW<char>, i; @*/
+                    ^~~~~~~~~~~~~~~~~~ 
+p095_check_dict_case.c:64:21: warning: focus: index added, no effect on existing resources (yet).
+                /*@ focus TextRow, k; @*/
+                    ^~~~~~~~~~~~~~~~~ 
+p095_check_dict_case.c:82:13: warning: focus: index added, no effect on existing resources (yet).
+        /*@ focus RW<char>, lens[k]; @*/
+            ^~~~~~~~~~~~~~~~~~~~~~~~ 
+p095_check_dict_case.c:83:13: warning: focus: index added, no effect on existing resources (yet).
+        /*@ focus TextRow, k; @*/
+            ^~~~~~~~~~~~~~~~~ 
+[1/1]: check_dict_case -- pass

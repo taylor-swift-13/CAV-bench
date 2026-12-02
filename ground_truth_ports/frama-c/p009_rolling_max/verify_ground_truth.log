@@ -1,0 +1,16 @@
+verified
+[kernel] Parsing /home/yangfp/CAV-bench/ground_truth_ports/frama-c/p009_rolling_max/p009_rolling_max.c (with preprocessing)
+[wp] Running WP plugin...
+[rte:annot] annotating function p009_rolling_max
+[wp] 20 goals scheduled
+[wp] Proved goals:   22 / 22
+  Terminating:       1
+  Unreachable:       1
+  Qed:              13 (8ms-7ms-40ms)
+  Alt-Ergo 2.6.2:    6 (23ms-48ms-98ms)
+  Z3 4.13.3:         1 (171ms)
+[wp:pedantic-assigns] /home/yangfp/CAV-bench/ground_truth_ports/frama-c/p009_rolling_max/p009_rolling_max.c:11: Warning: 
+  No 'assigns \result \from ...' specification for function 'p009_rolling_max'returning pointer type.
+  Callers assumptions might be imprecise.
+
+Verified all 20 WP report goals, 0 via Coq; replayed 0 saved Coq proofs.

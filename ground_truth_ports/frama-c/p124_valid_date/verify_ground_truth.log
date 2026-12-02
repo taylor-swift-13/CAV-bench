@@ -1,0 +1,14 @@
+verified
+[kernel] Parsing /home/yangfp/CAV-bench/ground_truth_ports/frama-c/p124_valid_date/p124_valid_date.c (with preprocessing)
+[wp] Running WP plugin...
+[rte:annot] annotating function p124_valid_date
+[kernel:annot:missing-spec] /home/yangfp/CAV-bench/ground_truth_ports/frama-c/p124_valid_date/p124_valid_date.c:10: Warning: 
+  Neither code nor explicit exits and terminates for function strlen,
+   generating default clauses. See -generated-spec-* options for more info
+[wp] 47 goals scheduled
+[wp] Proved goals:   47 / 47
+  Qed:              28 (4ms-27ms-1s)
+  Alt-Ergo 2.6.2:   17 (12ms-36ms-72ms)
+  Z3 4.13.3:         2 (15ms-219ms)
+
+Verified all 47 WP report goals, 0 via Coq; replayed 0 saved Coq proofs.

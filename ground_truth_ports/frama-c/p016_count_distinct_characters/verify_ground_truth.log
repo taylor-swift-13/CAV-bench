@@ -1,0 +1,14 @@
+verified
+[kernel] Parsing /home/yangfp/CAV-bench/ground_truth_ports/frama-c/p016_count_distinct_characters/p016_count_distinct_characters.c (with preprocessing)
+[wp] Running WP plugin...
+[rte:annot] annotating function p016_count_distinct_characters
+[kernel:annot:missing-spec] /home/yangfp/CAV-bench/ground_truth_ports/frama-c/p016_count_distinct_characters/p016_count_distinct_characters.c:10: Warning: 
+  Neither code nor explicit exits and terminates for function strlen,
+   generating default clauses. See -generated-spec-* options for more info
+[wp] 36 goals scheduled
+[wp] Proved goals:   36 / 36
+  Qed:              26 (4ms-11ms-123ms)
+  Alt-Ergo 2.6.2:    7 (18ms-31ms-47ms)
+  Z3 4.13.3:         3 (11ms-19ms)
+
+Verified all 36 WP report goals, 0 via Coq; replayed 0 saved Coq proofs.

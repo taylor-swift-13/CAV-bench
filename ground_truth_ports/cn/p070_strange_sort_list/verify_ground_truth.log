@@ -1,0 +1,17 @@
+verified
+p070_strange_sort_list.c:36:14: warning: experimental keyword 'cn_ghost' (use of experimental features is discouraged)
+    requires cn_ghost map<integer,integer> a; !is_null(array); 0<=init_size && init_size<=size && size<2147483647;
+             ^~~~~~~~ 
+p070_strange_sort_list.c:74:137: warning: CN pointer equality is not the same as C's (will not warn again). Please use `ptr_eq` or `is_null` (maybe `addr_eq`).
+        take D=RW<int *>(member_shift<IntArray>(out,data)); !is_null(D); take N=RW<int>(member_shift<IntArray>(out,size)); N==lst_size; D==data;
+                                                                                                                                        ~^~~~~~ 
+p070_strange_sort_list.c:87:17: warning: focus: index added, no effect on existing resources (yet).
+            /*@ focus RW<int>, i; @*/
+                ^~~~~~~~~~~~~~~~~ 
+p070_strange_sort_list.c:90:17: warning: focus: index added, no effect on existing resources (yet).
+            /*@ focus RW<int>, i; @*/
+                ^~~~~~~~~~~~~~~~~ 
+p070_strange_sort_list.c:69:13: warning: focus: index added, no effect on existing resources (yet).
+        /*@ focus RW<int>, i; @*/
+            ^~~~~~~~~~~~~~~~~ 
+[1/1]: p070_strange_sort_list -- pass

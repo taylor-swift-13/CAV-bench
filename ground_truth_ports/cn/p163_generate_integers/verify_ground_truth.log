@@ -1,0 +1,8 @@
+verified
+p163_generate_integers.c:53:63: warning: CN pointer equality is not the same as C's (will not warn again). Please use `ptr_eq` or `is_null` (maybe `addr_eq`).
+        take D = RW<int *>(member_shift<IntArray>(out,data)); D==data;
+                                                              ~^~~~~~ 
+p163_generate_integers.c:65:17: warning: focus: index added, no effect on existing resources (yet).
+            /*@ focus RW<int>, output_size; @*/
+                ^~~~~~~~~~~~~~~~~~~~~~~~~~~ 
+[1/1]: p163_generate_integers -- pass

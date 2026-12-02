@@ -1,0 +1,12 @@
+verified
+[kernel] Parsing /home/yangfp/CAV-bench/ground_truth_ports/frama-c/p135_can_arrange/p135_can_arrange.c (with preprocessing)
+[wp] Running WP plugin...
+[rte:annot] annotating function p135_can_arrange
+[wp] 16 goals scheduled
+[wp] Proved goals:   18 / 18
+  Terminating:       1
+  Unreachable:       1
+  Qed:              11 (5ms-3ms-19ms)
+  Alt-Ergo 2.6.2:    5 (12ms-28ms)
+
+Verified all 16 WP report goals, 0 via Coq; replayed 0 saved Coq proofs.

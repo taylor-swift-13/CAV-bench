@@ -1,0 +1,14 @@
+verified
+p123_get_odd_collatz.c:37:14: warning: experimental keyword 'cn_ghost' (use of experimental features is discouraged)
+    requires cn_ghost map<integer,integer> a; !is_null(array); 0<=init_size && init_size<=size && size<2147483647;
+             ^~~~~~~~ 
+p123_get_odd_collatz.c:71:61: warning: CN pointer equality is not the same as C's (will not warn again). Please use `ptr_eq` or `is_null` (maybe `addr_eq`).
+        take D=RW<int *>(member_shift<IntArray>(out,data)); D==data; take N=RW<int>(member_shift<IntArray>(out,size)); N==0;
+                                                            ~^~~~~~ 
+p123_get_odd_collatz.c:63:9: warning: focus: index added, no effect on existing resources (yet).
+    /*@ focus RW<int>, 0; @*/
+        ^~~~~~~~~~~~~~~~~ 
+p123_get_odd_collatz.c:84:17: warning: focus: index added, no effect on existing resources (yet).
+            /*@ focus RW<int>, output_size; @*/
+                ^~~~~~~~~~~~~~~~~~~~~~~~~~~ 
+[1/1]: p123_get_odd_collatz -- pass

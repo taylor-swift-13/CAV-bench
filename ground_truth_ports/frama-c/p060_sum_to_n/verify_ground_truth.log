@@ -1,0 +1,13 @@
+verified
+[kernel] Parsing /home/yangfp/CAV-bench/ground_truth_ports/frama-c/p060_sum_to_n/p060_sum_to_n.c (with preprocessing)
+[wp] Running WP plugin...
+[rte:annot] annotating function sum_to_n
+[wp] 9 goals scheduled
+[wp] Proved goals:   11 / 11
+  Terminating:       1
+  Unreachable:       1
+  Qed:               2 (0.93ms-1ms-4ms)
+  Alt-Ergo 2.6.2:    6 (12ms-17ms-25ms)
+  Z3 4.13.3:         1 (12ms)
+
+Verified all 9 WP report goals, 0 via Coq; replayed 0 saved Coq proofs.

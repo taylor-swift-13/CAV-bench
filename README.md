@@ -9,7 +9,7 @@ CAV-Bench combines executable C programs, functional contracts, auxiliary annota
 - [Main paper](paper/main.pdf) · [Supplementary material](paper/appendix.pdf) · [Reproducibility checklist](paper/ReproducibilityChecklist.pdf)
 - [Paper sources and build instructions](paper/README.md)
 - [Author response](paper/rebuttal.md), including the AI-review response and AC letter
-- [Reference artifacts](ground_truth/) · [Reference layout](ground_truth/README.md)
+- [Reference artifacts](ground_truth/) · [Reference layout](ground_truth/README.md) · [Frama-C and CN references](ground_truth_ports/README.md)
 - [Execution documentation](doc/run.md) · [Audit policy](doc/check_cheating.md)
 
 The paper's consolidated corpus contains **140 tasks**, **5,562 generated VCs**, and **62,812 lines of nongenerated Rocq proof**. The frozen paper statistics specify the selected runs; historical files elsewhere in the repository are not a substitute for that selection.

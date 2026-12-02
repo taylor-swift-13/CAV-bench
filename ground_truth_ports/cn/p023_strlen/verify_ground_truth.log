@@ -1,0 +1,5 @@
+verified
+p023_strlen.c:2:14: warning: experimental keyword 'cn_ghost' (use of experimental features is discouraged)
+/*@ requires cn_ghost integer n;
+             ^~~~~~~~ 
+[1/1]: p023_strlen -- pass

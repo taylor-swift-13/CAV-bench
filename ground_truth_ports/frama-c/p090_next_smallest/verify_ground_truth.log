@@ -1,0 +1,88 @@
+verified
+[kernel] Parsing /home/yangfp/CAV-bench/ground_truth_ports/frama-c/p090_next_smallest/p090_next_smallest.c (with preprocessing)
+[wp] Running WP plugin...
+[rte:annot] annotating function p090_next_smallest
+[kernel:annot:missing-spec] /home/yangfp/CAV-bench/ground_truth_ports/frama-c/p090_next_smallest/p090_next_smallest.c:19: Warning: 
+  Neither code nor explicit exits and terminates for function sort_int_array,
+   generating default clauses. See -generated-spec-* options for more info
+[wp] 29 goals scheduled
+[wp] [Timeout] typed_p090_next_smallest_ensures_2 (Qed 70ms) (Alt-Ergo)
+[wp] Proved goals:   28 / 29
+  Qed:              20 (15ms-10ms-70ms)
+  Alt-Ergo 2.6.2:    8 (21ms-45ms-91ms)
+  Timeout:           1
+
+[kernel] Parsing /home/yangfp/CAV-bench/ground_truth_ports/frama-c/p090_next_smallest/p090_next_smallest.c (with preprocessing)
+[wp] Running WP plugin...
+[rte:annot] annotating function p090_next_smallest
+[kernel:annot:missing-spec] /home/yangfp/CAV-bench/ground_truth_ports/frama-c/p090_next_smallest/p090_next_smallest.c:19: Warning: 
+  Neither code nor explicit exits and terminates for function sort_int_array,
+   generating default clauses. See -generated-spec-* options for more info
+[wp] 29 goals scheduled
+[wp] [Unknown] typed_p090_next_smallest_ensures_2 (Qed 102ms) (Coq)
+[wp] [Unknown] typed_p090_next_smallest_ensures (Qed 64ms) (Coq)
+[wp] [Unknown] typed_p090_next_smallest_loop_invariant_2_preserved (Qed 21ms) (Coq)
+[wp] [Unknown] typed_p090_next_smallest_assert_rte_mem_access (Qed 21ms) (Coq)
+[wp] [Unknown] typed_p090_next_smallest_assert_rte_mem_access_2 (Qed 17ms) (Coq)
+[wp] [Unknown] typed_p090_next_smallest_assert (Qed 17ms) (Coq)
+[wp] [Unknown] typed_p090_next_smallest_assert_2 (Qed 17ms) (Coq)
+[wp] [Unknown] typed_p090_next_smallest_assert_3 (Qed 18ms) (Coq)
+[wp] [Unknown] typed_p090_next_smallest_assert_4 (Qed 26ms) (Coq)
+[wp] Proved goals:   20 / 29
+  Qed:            20 (17ms-10ms-102ms)
+  Unknown:         9
+
+p090_next_smallest_ensures_2.v
+wp_goal
+     : forall (t : int -> int) (t1 t2 t3 : addr -> int) 
+         (i : int) (a : addr) (i1 i2 i3 i4 i5 : int),
+       let a1 := p090_next_smallest_ensures_2.shift a 0 in
+       let a2 := p090_next_smallest_ensures_2.shift a i in
+       let x := t2 a2 in
+       let x1 := - (1) + i in
+       let x2 := t2 a1 in
+       0 <= i1 ->
+       region (base a) <= 0 ->
+       i1 <= 2147483646 ->
+       is_sint32_chunk t2 ->
+       is_sint32_chunk t1 ->
+       linked t ->
+       is_sint32 i5 ->
+       is_sint32 i4 ->
+       is_sint32 i3 ->
+       is_sint32 i2 ->
+       is_sint32 i1 ->
+       is_sint32 i ->
+       valid_rw t a1 i1 ->
+       i1 <= 1 /\ i2 = - (1) \/
+       ~ i1 <= 1 /\
+       (((((((((null <> a /\ memcpy t1 a1 t3 a1 i1 = t2) /\ 0 < i1) /\ 0 < i) /\
+             i <= i1) /\
+            (i < i1 /\
+             (((((... /\ ...) /\ valid_rd t a2 1) /\
+                valid_rd t (p090_next_smallest_ensures_2.shift a (...)) 1) /\
+               (forall i6 : int, P_member_val t2 a i1 i6 -> x2 <= i6)) /\
+              (forall i6 : int, x2 < i6 -> P_member_val t2 a i1 i6 -> x <= i6)) /\
+             (forall i6 : int,
+              let x3 := t2 (p090_next_smallest_ensures_2.shift a i6) in
+              0 <= i6 -> i6 < i1 -> x3 = x2 \/ x <= x3) \/
+             ~ i < i1 /\ i2 = - (1))) /\
+           (forall i6 : int,
+            L_multiplicity t2 a i1 i6 = L_multiplicity t1 a i1 i6)) /\
+          (forall i6 : int,
+           P_member_val t2 a i1 i6 <-> P_member_val t1 a i1 i6)) /\
+         (forall i6 : int,
+          0 <= i6 ->
+          i6 < i -> t2 (p090_next_smallest_ensures_2.shift a i6) = x2)) /\
+        (forall i6 : int,
+         i6 <= 0 ->
+         0 <= i6 -> t2 (p090_next_smallest_ensures_2.shift a i6) = x2)) /\
+       (forall i6 i7 : int,
+        i7 < i1 ->
+        0 <= i6 ->
+        i6 < i7 ->
+        t2 (p090_next_smallest_ensures_2.shift a i6) <=
+        t2 (p090_next_smallest_ensures_2.shift a i7)) ->
+       (2 <= i1 -> null <> a) -> P_next_value t1 a i1 i2
+
+Verified all 29 WP report goals, 1 via Coq; replayed 1 saved Coq proofs.

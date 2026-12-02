@@ -1,0 +1,23 @@
+verified
+[kernel] Parsing /home/yangfp/CAV-bench/ground_truth_ports/frama-c/p158_find_max/p158_find_max.c (with preprocessing)
+[kernel] /home/yangfp/CAV-bench/ground_truth_ports/frama-c/p158_find_max/p158_find_max.c:4: Warning: 
+  found two contracts (old location: FRAMAC_SHARE/libc/string.h:180). Merging them
+[wp] Running WP plugin...
+[rte:annot] annotating function find_max
+[kernel:annot:missing-spec] FRAMAC_SHARE/libc/string.h:172: Warning: 
+  Neither code nor explicit exits and terminates for function strlen,
+   generating default clauses. See -generated-spec-* options for more info
+[kernel:annot:missing-spec] FRAMAC_SHARE/libc/string.h:186: Warning: 
+  Neither code nor explicit exits and terminates for function strcmp,
+   generating default clauses. See -generated-spec-* options for more info
+[wp] Computing [100 goals...]
+[wp] 108 goals scheduled
+[wp] Proved goals:  108 / 108
+  Qed:              75 (23ms-52ms-853ms)
+  Alt-Ergo 2.6.2:   28 (19ms-62ms-253ms)
+  Z3 4.13.3:         5 (12ms-28ms-81ms)
+[wp:pedantic-assigns] /home/yangfp/CAV-bench/ground_truth_ports/frama-c/p158_find_max/p158_find_max.c:42: Warning: 
+  No 'assigns \result \from ...' specification for function 'find_max'returning pointer type.
+  Callers assumptions might be imprecise.
+
+Verified all 108 WP report goals, 0 via Coq; replayed 0 saved Coq proofs.

@@ -1,0 +1,14 @@
+verified
+p106_f.c:48:63: warning: CN pointer equality is not the same as C's (will not warn again). Please use `ptr_eq` or `is_null` (maybe `addr_eq`).
+        take D = RW<int *>(member_shift<IntArray>(out,data)); D==data;
+                                                              ~^~~~~~ 
+p106_f.c:64:13: warning: focus: index added, no effect on existing resources (yet).
+        /*@ focus RW<int>, i; @*/
+            ^~~~~~~~~~~~~~~~~ 
+p106_f.c:64:13: warning: focus: index added, no effect on existing resources (yet).
+        /*@ focus RW<int>, i; @*/
+            ^~~~~~~~~~~~~~~~~ 
+p106_f.c:64:13: warning: focus: index added, no effect on existing resources (yet).
+        /*@ focus RW<int>, i; @*/
+            ^~~~~~~~~~~~~~~~~ 
+[1/1]: p106_f -- pass

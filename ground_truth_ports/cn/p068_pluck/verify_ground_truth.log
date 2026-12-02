@@ -1,0 +1,29 @@
+verified
+p068_pluck.c:47:63: warning: CN pointer equality is not the same as C's (will not warn again). Please use `ptr_eq` or `is_null` (maybe `addr_eq`).
+        take D = RW<int *>(member_shift<IntArray>(out,data)); D==data;
+                                                              ~^~~~~~ 
+p068_pluck.c:60:13: warning: focus: index added, no effect on existing resources (yet).
+        /*@ focus RW<int>, 0; @*/
+            ^~~~~~~~~~~~~~~~~ 
+p068_pluck.c:63:13: warning: focus: index added, no effect on existing resources (yet).
+        /*@ focus RW<int>, 1; @*/
+            ^~~~~~~~~~~~~~~~~ 
+p068_pluck.c:67:17: warning: focus: index added, no effect on existing resources (yet).
+            /*@ focus RW<int>, 0; @*/
+                ^~~~~~~~~~~~~~~~~ 
+p068_pluck.c:68:13: warning: focus: index added, no effect on existing resources (yet).
+        /*@ focus RW<int>, 1; @*/
+            ^~~~~~~~~~~~~~~~~ 
+p068_pluck.c:61:13: warning: focus: index added, no effect on existing resources (yet).
+        /*@ focus W<int>, 0; @*/
+            ^~~~~~~~~~~~~~~~ 
+p068_pluck.c:62:13: warning: focus: index added, no effect on existing resources (yet).
+        /*@ focus W<int>, 1; @*/
+            ^~~~~~~~~~~~~~~~ 
+p068_pluck.c:67:17: warning: focus: index added, no effect on existing resources (yet).
+            /*@ focus RW<int>, 0; @*/
+                ^~~~~~~~~~~~~~~~~ 
+p068_pluck.c:68:13: warning: focus: index added, no effect on existing resources (yet).
+        /*@ focus RW<int>, 1; @*/
+            ^~~~~~~~~~~~~~~~~ 
+[1/1]: p068_pluck -- pass

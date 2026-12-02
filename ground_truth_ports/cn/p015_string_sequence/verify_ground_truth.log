@@ -1,0 +1,5 @@
+verified
+p015_string_sequence.c:81:17: warning: focus: index added, no effect on existing resources (yet).
+            /*@ focus RW<char>, k+j; @*/
+                ^~~~~~~~~~~~~~~~~~~~ 
+[1/1]: p015_string_sequence -- pass

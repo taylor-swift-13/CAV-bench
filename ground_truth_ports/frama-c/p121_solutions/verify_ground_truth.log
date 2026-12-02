@@ -1,0 +1,12 @@
+verified
+[kernel] Parsing /home/yangfp/CAV-bench/ground_truth_ports/frama-c/p121_solutions/p121_solutions.c (with preprocessing)
+[wp] Running WP plugin...
+[rte:annot] annotating function p121_solutions
+[wp] 22 goals scheduled
+[wp] Proved goals:   24 / 24
+  Terminating:       1
+  Unreachable:       1
+  Qed:              13 (3ms-4ms-27ms)
+  Alt-Ergo 2.6.2:    9 (12ms-30ms-51ms)
+
+Verified all 22 WP report goals, 0 via Coq; replayed 0 saved Coq proofs.

@@ -1,0 +1,8 @@
+verified
+p051_remove_vowels.c:9:14: warning: experimental keyword 'cn_ghost' (use of experimental features is discouraged)
+    requires cn_ghost integer len;
+             ^~~~~~~~ 
+p051_remove_vowels.c:57:17: warning: focus: index added, no effect on existing resources (yet).
+            /*@ focus RW<char>, j; @*/
+                ^~~~~~~~~~~~~~~~~~ 
+[1/1]: p051_remove_vowels -- pass

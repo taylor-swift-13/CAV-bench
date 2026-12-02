@@ -1,0 +1,13 @@
+verified
+[kernel] Parsing /home/yangfp/CAV-bench/ground_truth_ports/frama-c/p128_prod_signs/p128_prod_signs.c (with preprocessing)
+[wp] Running WP plugin...
+[rte:annot] annotating function abs
+[rte:annot] annotating function p128_prod_signs
+[wp] 32 goals scheduled
+[wp] Proved goals:   34 / 34
+  Terminating:       1
+  Unreachable:       1
+  Qed:              19 (4ms-9ms-74ms)
+  Alt-Ergo 2.6.2:   13 (9ms-20ms-34ms)
+
+Verified all 32 WP report goals, 0 via Coq; replayed 0 saved Coq proofs.

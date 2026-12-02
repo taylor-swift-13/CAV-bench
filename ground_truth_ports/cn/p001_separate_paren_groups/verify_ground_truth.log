@@ -1,0 +1,14 @@
+verified
+p001_separate_paren_groups.c:3:14: warning: experimental keyword 'cn_ghost' (use of experimental features is discouraged)
+    requires cn_ghost integer size;
+             ^~~~~~~~ 
+p001_separate_paren_groups.c:66:63: warning: CN pointer equality is not the same as C's (will not warn again). Please use `ptr_eq` or `is_null` (maybe `addr_eq`).
+        take D=RW<char **>(member_shift<StrArray>(out,data)); D==data; take N=RW<int>(member_shift<StrArray>(out,size)); N==out_size;
+                                                              ~^~~~~~ 
+p001_separate_paren_groups.c:106:29: warning: focus: index added, no effect on existing resources (yet).
+                        /*@ focus RW<char>, k; @*/
+                            ^~~~~~~~~~~~~~~~~~ 
+p001_separate_paren_groups.c:112:25: warning: focus: index added, no effect on existing resources (yet).
+                    /*@ focus ParenGroup, out_size; @*/
+                        ^~~~~~~~~~~~~~~~~~~~~~~~~~~ 
+[1/1]: separate_paren_groups -- pass

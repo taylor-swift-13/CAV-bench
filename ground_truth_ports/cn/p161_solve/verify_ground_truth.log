@@ -1,0 +1,14 @@
+verified
+p161_solve.c:9:14: warning: experimental keyword 'cn_ghost' (use of experimental features is discouraged)
+    requires cn_ghost integer len;
+             ^~~~~~~~ 
+p161_solve.c:85:13: warning: focus: index added, no effect on existing resources (yet).
+        /*@ focus RW<char>, n-1-i; @*/
+            ^~~~~~~~~~~~~~~~~~~~~~ 
+p161_solve.c:88:17: warning: focus: index added, no effect on existing resources (yet).
+            /*@ focus RW<char>, i; @*/
+                ^~~~~~~~~~~~~~~~~~ 
+p161_solve.c:88:17: warning: focus: index added, no effect on existing resources (yet).
+            /*@ focus RW<char>, i; @*/
+                ^~~~~~~~~~~~~~~~~~ 
+[1/1]: p161_solve -- pass

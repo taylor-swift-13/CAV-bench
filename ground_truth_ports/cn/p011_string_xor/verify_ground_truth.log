@@ -1,0 +1,8 @@
+verified
+p011_string_xor.c:9:14: warning: experimental keyword 'cn_ghost' (use of experimental features is discouraged)
+    requires cn_ghost integer len;
+             ^~~~~~~~ 
+p011_string_xor.c:57:13: warning: focus: index added, no effect on existing resources (yet).
+        /*@ focus RW<char>, i; @*/
+            ^~~~~~~~~~~~~~~~~~ 
+[1/1]: p011_string_xor -- pass

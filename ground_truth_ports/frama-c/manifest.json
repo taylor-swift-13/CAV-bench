@@ -1,0 +1,615 @@
+{
+  "backend": "frama-c",
+  "verified_task_count": 73,
+  "checker": {
+    "tool": "Frama-C/WP",
+    "version": "31.0 (Gallium)",
+    "sha256": "cffb9dbae46ac449c7287f61da9d19929bd7eac54a23699c9c9d928468ad2ab9"
+  },
+  "command": "python3 verify.py <task>",
+  "replay_sha256": "c4268d1b39030c3710b7fea2398985ef7d75be6b18abb92453a13bb39f28ffa2",
+  "cases": [
+    {
+      "task": "p003_below_zero",
+      "status": "verified",
+      "files": {
+        "p003_below_zero.c": "03c7c10eeb7f3886a26f7ac39937c157fa85d576d2db002796ca32ba23350f93",
+        "verify_ground_truth.log": "883b1886beec0391aa89abb260f1521f03732cea0eeba9f24797d33f94f40676"
+      }
+    },
+    {
+      "task": "p005_intersperse",
+      "status": "verified",
+      "files": {
+        "p005_intersperse.c": "f2b703b38e94fc0229aee220107b0555c18498c701067be783f0e0238a9b13ab",
+        "verify_ground_truth.log": "f37e1aedf6903dc2beb13ff3c462adeb24eacc429429601e8d8edaae39c67695"
+      }
+    },
+    {
+      "task": "p009_rolling_max",
+      "status": "verified",
+      "files": {
+        "p009_rolling_max.c": "0c8b61518a7f0fcfb470165056d1df6baf95444729c4d3a767f6e976651d9ee5",
+        "verify_ground_truth.log": "b0c91917ce27455b658e177e81020dc18fbb141d42329bfa1a333ad68547a74d"
+      }
+    },
+    {
+      "task": "p012_longest",
+      "status": "verified",
+      "files": {
+        "p012_longest.c": "1ed47e250426d027335e068c14cf4f7ba6a658e6159a76b112f1b0e6afdf6f3f",
+        "verify_ground_truth.log": "22590559b01ca605ae01d0e37646c1a8a7498b850e1324e5d6c2c855be149e3d"
+      }
+    },
+    {
+      "task": "p013_greatest_common_divisor",
+      "status": "verified",
+      "files": {
+        "greatest_common_divisor_loop_invariant_2_preserved.v": "dc7c7bb8d08e9c865179e966a612c27ba66bf036630d9ff69df55fc8aa935368",
+        "p013_greatest_common_divisor.c": "24ee4254adbde025af2c2bd3e40645d5abddd6c25b0b90d36eeb81439db44de1",
+        "verify_ground_truth.log": "adff3223f060cce79812bdf2924337d7b0c47c91b403c1e8087affef72f60dbd"
+      }
+    },
+    {
+      "task": "p016_count_distinct_characters",
+      "status": "verified",
+      "files": {
+        "p016_count_distinct_characters.c": "4ad99f0a36c8eb868d76038f2fc449badcd665023a5e012d3e05b8e20cbaf910",
+        "verify_ground_truth.log": "c5e2debc2bbe843971678ea2ed031ae08d13058d9a1eeb37ae21ccb81abd54b0"
+      }
+    },
+    {
+      "task": "p018_how_many_times",
+      "status": "verified",
+      "files": {
+        "p018_how_many_times.c": "d915effc16297db3008e3fdaa861ec0b08b4d2e044fb1b7d6c75d14aeef5786b",
+        "verify_ground_truth.log": "b750fdd0c7986171d62414891636995b621fcde1d06f28178724bbc65b88d610"
+      }
+    },
+    {
+      "task": "p023_strlen",
+      "status": "verified",
+      "files": {
+        "p023_strlen.c": "6805f644d0bc2e0be4d21a56329510cfdf956156e4b3944c7f1e5d6f9ae1ae5c",
+        "verify_ground_truth.log": "057de6b1cccd5e6f276ea4e79e38741623a0cc60266584b2c4c9dfc28b771082"
+      }
+    },
+    {
+      "task": "p024_largest_divisor",
+      "status": "verified",
+      "files": {
+        "largest_divisor_ensures.v": "5fe490f689cdd3e4824adb0cb36c48ccc9c42047ad8fdea50ebf08512f6b6bdf",
+        "largest_divisor_ensures_2.v": "7844cc760da5beb08ac8b78b58a96399fa8d87eafeef5dfcec6ddbc1072b24e4",
+        "p024_largest_divisor.c": "6b75f78665492bffbe29480d38d172c1a3e1c9000b575a065c49c733c7b21119",
+        "verify_ground_truth.log": "cc4330a90cc2f85d36f86c3507b7c97a3fb3945db83fbcb8867e35b21216a422"
+      }
+    },
+    {
+      "task": "p031_is_prime",
+      "status": "verified",
+      "files": {
+        "p031_is_prime.c": "cfeb3849a3980bbc08c073e6a4cb86c235f772b051d02f77b10de9e1b374a941",
+        "verify_ground_truth.log": "7fef02e28fcf1cf9a3a8457a529e5de0a0da3212091fd90d477de16b696109f6"
+      }
+    },
+    {
+      "task": "p036_fizz_buzz",
+      "status": "verified",
+      "files": {
+        "fizz_buzz_assert_reference_bound.v": "4574a7c06af72191711dabd97a532eb49b4666c9b639f435c8d9ba2dd649ce1c",
+        "fizz_buzz_loop_invariant_preserved.v": "3b6254de32ef56472b745400468eabd7f579b98d73b96d4cef42b59f78a3198c",
+        "lemma_sevens_nonnegative.v": "67dd1fa287cd5e9c4167250cf730a32b4ce4f6f3e955de6e7b3fee79ac713677",
+        "p036_fizz_buzz.c": "39a63cce8cd482c0352e8c1cf74d64d0d7b2b0b886a2a3b59ea80e5d4de369be",
+        "verify_ground_truth.log": "8d02da3d25f6337314b52c13afd79905f103162f18f0da5b058f5215298c259a"
+      }
+    },
+    {
+      "task": "p039_prime_fib",
+      "status": "verified",
+      "files": {
+        "p039_prime_fib.c": "830c13a627db363432d0d10291986a667931be6ea9f97ee15a857c5faf847293",
+        "verify_ground_truth.log": "7d2bab7ef5bad9af2a0ec83b8a4ecc022ca3e53bb80afc5b1dac7b001892b8f9"
+      }
+    },
+    {
+      "task": "p040_triples_sum_to_zero",
+      "status": "verified",
+      "files": {
+        "p040_triples_sum_to_zero.c": "6360cb06fd3e4bfe6d4f7d5c8c3f34e7e27ce7bb0a9c8df58c0f1984c8f3dfea",
+        "verify_ground_truth.log": "d447f9f145f2c0ec7c836a80292cdf749528befcb00299f0d4bcaa68e542a290"
+      }
+    },
+    {
+      "task": "p041_car_race_collision",
+      "status": "verified",
+      "files": {
+        "p041_car_race_collision.c": "7154377258278332485e8ee834faa55685dcd357c71db3afa006a65c9baf99be",
+        "verify_ground_truth.log": "3fc30c3f4bf3a0d9106eb8847d4a507fb6985ee8a899729f5569f82f7787da5a"
+      }
+    },
+    {
+      "task": "p043_pairs_sum_to_zero",
+      "status": "verified",
+      "files": {
+        "p043_pairs_sum_to_zero.c": "b96c448ec8803c2a9eafc2a73d0b3f79c2a4e9765507794136434c60c00cfd45",
+        "verify_ground_truth.log": "0393dba8d871170cf72fe29e78956e1550f10a408697a8eafbf96bfbdf1cd64d"
+      }
+    },
+    {
+      "task": "p046_fib4",
+      "status": "verified",
+      "files": {
+        "p046_fib4.c": "09b57409376a68e0575adce697317f86a544e6db863836bf703a7c534c598c08",
+        "verify_ground_truth.log": "ac124d9a49b589c20901894e374c853c555f963b3b9fb671f83560f4dfb9acee"
+      }
+    },
+    {
+      "task": "p048_is_palindrome",
+      "status": "verified",
+      "files": {
+        "p048_is_palindrome.c": "7d7c9009023ac86edf59b63ea3cc10fc7bd178a43ee0fd5264255c7f96b25635",
+        "verify_ground_truth.log": "a77137f5deca04b6d43cd5ee08c0f4816516493c44a556ee3b98e35be7e3c658"
+      }
+    },
+    {
+      "task": "p049_modp",
+      "status": "verified",
+      "files": {
+        "p049_modp.c": "cdb0d8c6bca1c6b50b8ba7dc185f4ec8b98b76a9f4ef415c61141c3ea04c4454",
+        "verify_ground_truth.log": "54072aa2f4342a716ce7b1afd3b4117b6808faa5b4627f150b635f8528767c52"
+      }
+    },
+    {
+      "task": "p052_below_threshold",
+      "status": "verified",
+      "files": {
+        "p052_below_threshold.c": "a6769b8d16b46381bf3e1a029727c74e2adb620ff27c359d7ffe2aacfbe35c34",
+        "verify_ground_truth.log": "d19ab60f354f731f9f173bfca59be3d7fd965b7c682d04cde58531cd6da723d6"
+      }
+    },
+    {
+      "task": "p053_add",
+      "status": "verified",
+      "files": {
+        "p053_add.c": "c29d5952137d7096c565c482ba0fb96ea8ebeacddd0197c4afa34ce0b8228881",
+        "verify_ground_truth.log": "792eafdcc6c484b6ae397631476d4148a28149cc17237d153df9f481804a06d2"
+      }
+    },
+    {
+      "task": "p054_same_chars",
+      "status": "verified",
+      "files": {
+        "p054_same_chars.c": "4c08bb6a8ca0f23f726cdb36287bd69f933936ef5bbe6dd84b503d612f59fbd8",
+        "verify_ground_truth.log": "1d75d2f697a6ffb40a7e61764ff6c2d6023f9e72321766804b0eed8993dbe2fc"
+      }
+    },
+    {
+      "task": "p055_fib",
+      "status": "verified",
+      "files": {
+        "p055_fib.c": "ff12980a8e30d5543c4160f8a9f1bd5f2d9d95168b85654cb906cdf0d3f15a34",
+        "verify_ground_truth.log": "8b2975206e1003de8c33df8f8b0f67d06acc24bb1a0b5d541329da52c125fe9a"
+      }
+    },
+    {
+      "task": "p056_correct_bracketing",
+      "status": "verified",
+      "files": {
+        "p056_correct_bracketing.c": "f666e9e574cd418f3ffd4f41dafd4e643db623033b48455ac59ad6df965f5869",
+        "verify_ground_truth.log": "bb04d0a0e7a360c2468d4452abaf8b07c9085c72f90df636f6c8779ead417044"
+      }
+    },
+    {
+      "task": "p059_largest_prime_factor",
+      "status": "verified",
+      "files": {
+        "largest_prime_factor_loop_variant_2_decrease.v": "d68b684cfd78f79cd6b6d81b3652d363f1324b4ee6549c44a73e9694472dcf10",
+        "p059_largest_prime_factor.c": "b7c3e5f6d9fa384dc8173641d2aaf70a89ea2a87576c7e12c7be61c5f59702ec",
+        "verify_ground_truth.log": "be9594caecbe47f2ceb179fe0ab72bcda774531bece8c25045b8d9726e961b9c"
+      }
+    },
+    {
+      "task": "p060_sum_to_n",
+      "status": "verified",
+      "files": {
+        "p060_sum_to_n.c": "c70fca05303d1873bb170d0974748614ca4d4ba6b336180caeb0a5cf28abf880",
+        "verify_ground_truth.log": "f8fdfb43a7b48dc70432553f61d8f5875849b14da8376199aa839ecdc2f3e185"
+      }
+    },
+    {
+      "task": "p061_correct_bracketing",
+      "status": "verified",
+      "files": {
+        "p061_correct_bracketing.c": "624484e1246b2b6840fbbe17c0e49012907b951501bef3e3811bade3fbb07a23",
+        "verify_ground_truth.log": "9b148e183cd5c359986ca54f1ef88f00ec94f242c5f1a0cabf3ab38f354061be"
+      }
+    },
+    {
+      "task": "p063_fibfib",
+      "status": "verified",
+      "files": {
+        "p063_fibfib.c": "3e588beeec0ee5572c74ca3b46d3313f86fbdc2c1dc9011e08ea04f454721c43",
+        "verify_ground_truth.log": "a6ef3b793d01bdfe02a99922f8556d16a09e840f3b85b7c00128909ad5b43be9"
+      }
+    },
+    {
+      "task": "p064_vowels_count",
+      "status": "verified",
+      "files": {
+        "p064_vowels_count.c": "3c45f18708770302731e13f5518d0d6f2c5a72b4d241e6eb32eb381f7448f6ff",
+        "verify_ground_truth.log": "0da46550e95db02a6a998ca7969985cb8f0b8e2fa0470b72eaf787816b622a53"
+      }
+    },
+    {
+      "task": "p066_digitSum",
+      "status": "verified",
+      "files": {
+        "p066_digitSum.c": "077dce03bdcda2b5cd1350c1b26230c18cc5a71e53d9e82fbe026f5346e70c9f",
+        "verify_ground_truth.log": "bf0d795f7bb07a412c55f527e5ec640ba778ff59e36323e74de1637aca21f145"
+      }
+    },
+    {
+      "task": "p067_fruit_distribution",
+      "status": "verified",
+      "files": {
+        "p067_fruit_distribution.c": "efc1226eaf8e72e5d9a25da44d8b6085c45bf58d8a9d8687c40353d698658051",
+        "verify_ground_truth.log": "3b55dd6b0437aae35c0801f69dab080181b2bcc3359e16af4ec69b8964e12814"
+      }
+    },
+    {
+      "task": "p072_will_it_fly",
+      "status": "verified",
+      "files": {
+        "p072_will_it_fly.c": "c464d27a3e3f9d64a2a5d7b4d54a83afa86a1d9287f10bc5d318743a124162d9",
+        "verify_ground_truth.log": "743455e70cdb117c0dd7568ebbd12e9b2bc7d1c45689c4113d1395bb61944ef3"
+      }
+    },
+    {
+      "task": "p073_smallest_change",
+      "status": "verified",
+      "files": {
+        "p073_smallest_change.c": "bbdba63de7addbaf2882e57a8c0089ac115936d04b88041cd377b4f979939f7e",
+        "verify_ground_truth.log": "270e7c2e674c5d5be34ae73a1cf084d052e446b8b7b9a12545986f02f5241318"
+      }
+    },
+    {
+      "task": "p075_is_multiply_prime",
+      "status": "verified",
+      "files": {
+        "p075_is_multiply_prime.c": "6d1e704ddf9df6e589eed7b25f79c094a65de36856aaf0a347c40b8b7a67b6c0",
+        "variants/quantified/FactorBridge.v": "9a10d1c5d5111e264b3206756b99d388525a2daa63c10a4be4637facc2eebe82",
+        "variants/quantified/lemma_factor_bridge.v": "cd0a855749cba552da9c596d9f12a4fe0ee544eafd348a3e90a234e259ac7a06",
+        "variants/quantified/replay_wp.py": "f90fecf6d5636cee45d51b617a76c2e6cee3f0e911ad231630fe37eca5ff49aa",
+        "variants/quantified/verify_ground_truth.log": "afe72b01579ba6e9ef227740b685b56c34ba9df9ca38061f3f857b95c9f9e478",
+        "variants/quantified/wp.c": "c14574fe1edde48cb97cf247f0957cf580fc77ab8c4bd71bff403c8a42f28c66",
+        "verify_ground_truth.log": "200882cd8af6bbb4d1b3c5094d9b51ba4a3128550b62ee1bbee2887ce82681ae"
+      }
+    },
+    {
+      "task": "p076_is_simple_power",
+      "status": "verified",
+      "files": {
+        "p076_is_simple_power.c": "aa2a92fc5be9e343a9fb7b32512940406dff4ee0c659fbdda5605d7e8b73b850",
+        "p076_is_simple_power_assert_rte_signed_overflow_2.v": "eb72ed04b49007c68fe4c464d58f783e74587c7fca47ae47f224a6c0a0271d1f",
+        "p076_is_simple_power_ensures.v": "cfb993fdcc058f8b1efb851a3ea7c292c334516db394bb002bd5835a15450dd9",
+        "verify_ground_truth.log": "b4c6c40af91e54af7316dd1e0dd2aef5ab52edd2d9c77830197e4ed81a41b60d"
+      }
+    },
+    {
+      "task": "p077_iscuber",
+      "status": "verified",
+      "files": {
+        "iscuber_ensures.v": "17ecbf71722063b7fcfbf18af94f9f908259dcc2b0acaeb4d6053982e7d723de",
+        "p077_iscuber.c": "cfc95db706c206c1a1b52009780a74d6743bd7e420de16c97e10ce13d3e2f72b",
+        "verify_ground_truth.log": "edfc62c05b2c9c1db5f3b868ad6bbfeb8a28fb02339a4bc4765ca71c195a1292"
+      }
+    },
+    {
+      "task": "p078_hex_key",
+      "status": "verified",
+      "files": {
+        "p078_hex_key.c": "9523221bd6d38a84160d8c80c8241b092331788a5e460fa249dab7b753b5e6d1",
+        "verify_ground_truth.log": "d6f23177e360e1ee18fb9440ac22ba02f4f41f2b09f6e9a7e6acc019907dd996"
+      }
+    },
+    {
+      "task": "p080_is_happy",
+      "status": "verified",
+      "files": {
+        "p080_is_happy.c": "427dc6a4ca2e180fc0eb3c11259698345757a3d357cfa3c218a21ee07d19881f",
+        "verify_ground_truth.log": "b5b9d198fb53fb775131a314fc5e77e465febe2b76bfe3f174642850b80604c2"
+      }
+    },
+    {
+      "task": "p082_prime_length",
+      "status": "verified",
+      "files": {
+        "p082_prime_length.c": "9195ba58948add88dcfd8198561abb866ca496d8f2578aa5b6cb218a55a19794",
+        "verify_ground_truth.log": "978310aef62812d29962e5265eded8fdd3f6b31e53f0b79301e138c9583abc99"
+      }
+    },
+    {
+      "task": "p083_starts_one_ends",
+      "status": "verified",
+      "files": {
+        "p083_starts_one_ends.c": "779a96284a4acb187327025e5af78742c286b8a44da8fa3d21713b99440338be",
+        "verify_ground_truth.log": "fef8f4eaee7bde960234203bc838dbc72c9fe5f5082913695b2e20cd129a3f37"
+      }
+    },
+    {
+      "task": "p085_add",
+      "status": "verified",
+      "files": {
+        "p085_add.c": "e8b7dab497087872cf4a181dbca6dcfcf192f1ef2f78829097a12e44fa476eb2",
+        "verify_ground_truth.log": "9b1fe09f08b2cd94b3eb55266fc67060c67c796db32cabd8568d9e03f36862b3"
+      }
+    },
+    {
+      "task": "p090_next_smallest",
+      "status": "verified",
+      "files": {
+        "p090_next_smallest.c": "056c4079ae9aa47df7532c703ccdf17241fa15db8e6bd1130b0da7419bbf4664",
+        "p090_next_smallest_ensures_2.v": "54054e2f4b2a497d4ec2709145efd1a1c68c6679cb5b692a575d7981a8d11aba",
+        "verify_ground_truth.log": "0e248419598d980cf69a24cb9eb0922590be49454f798298f0ee1b2eea7c0e01"
+      }
+    },
+    {
+      "task": "p091_is_bored",
+      "status": "verified",
+      "files": {
+        "p091_is_bored.c": "312462586c901f85d225e19325e92ab655bc82fb7b5ed605910be84478c2a6de",
+        "verify_ground_truth.log": "5f6f5b4105b3f3f0ff0fa4c0682bf3307c9a1d01f72e41a2405d0db131d4aa31"
+      }
+    },
+    {
+      "task": "p094_skjkasdkd",
+      "status": "verified",
+      "files": {
+        "p094_skjkasdkd.c": "373d3d22584125ffc9fb52c87d14baa87f52bd1082471f55e331379cd049bcb0",
+        "verify_ground_truth.log": "5a867d77dad26b74aa06ef760775445a6af5311878249057d5302100a7d1aeba"
+      }
+    },
+    {
+      "task": "p095_check_dict_case",
+      "status": "verified",
+      "files": {
+        "p095_check_dict_case.c": "77e46b1ff4b2696b858ea0bcd08fcd642002c7670da4675242730064ab621e03",
+        "verify_ground_truth.log": "427f7f88f2b485ffa3f1fce07c53cb9b43de3034b497a54f39eb0b58b6d30a68"
+      }
+    },
+    {
+      "task": "p097_multiply",
+      "status": "verified",
+      "files": {
+        "p097_multiply.c": "34c7ec471d0819bc6d1928c5e897972182b715e4c5727930141c8668b374853e",
+        "verify_ground_truth.log": "408558d5354c2221c5827d2e68fed01c6e7c9e575e4a02a020163479b44b8831"
+      }
+    },
+    {
+      "task": "p098_count_upper",
+      "status": "verified",
+      "files": {
+        "p098_count_upper.c": "cb1b06eb68b0344968369f40fb24c45110e13e4add59ea8af02f10676f330ec4",
+        "verify_ground_truth.log": "cbf39fec7cceab597c20a5875ed1de17484f4fe2770c916e6712b0b7fc16ef26"
+      }
+    },
+    {
+      "task": "p102_choose_num",
+      "status": "verified",
+      "files": {
+        "p102_choose_num.c": "36f4d6fd053fa4393ac12aaa72c283e73f46a08b0bf77ea1fe18874571ff0d27",
+        "verify_ground_truth.log": "ccc16e23fb7f457280062f7843cf4a3a67f28094b4b474f938e6db47d56e9528"
+      }
+    },
+    {
+      "task": "p108_count_nums",
+      "status": "verified",
+      "files": {
+        "p108_count_nums.c": "349a4e4e1d76c05e561896ed7d48be7957c435729d9735356e5c8bd58312a92d",
+        "verify_ground_truth.log": "f5e2099ee4dba5f563695afd61536a329de6aa9bf29541bd5f2a0759995fb2cc"
+      }
+    },
+    {
+      "task": "p109_move_one_ball",
+      "status": "verified",
+      "files": {
+        "p109_move_one_ball.c": "a1a82defed35bf27c9b51fd1b156d01ab198d13822d2bdb629ee98e39dae82ef",
+        "verify_ground_truth.log": "53a96e6d5cfc8746201aeb004230d707ec7924f350df430dbd71a88d248fa4e0"
+      }
+    },
+    {
+      "task": "p110_exchange",
+      "status": "verified",
+      "files": {
+        "p110_exchange.c": "ec30c54340fee15f1e3ab0a7467a63353d2271d5c1ea1ef168d7a7cf2945dab5",
+        "verify_ground_truth.log": "e0ae6e59ea3cd75481ce2554e0bc57b14ef8dd30af7166c6a35a7fb547e55748"
+      }
+    },
+    {
+      "task": "p114_minSubArraySum",
+      "status": "verified",
+      "files": {
+        "p114_minSubArraySum.c": "e653599289abf9e5ebcb9b8f7589521a5a0b0fa195b6c8722ba6c744c3d08608",
+        "verify_ground_truth.log": "539cef2f51cf34663ed3364843e5114e42392266ed08fab326a95e41375a7645"
+      }
+    },
+    {
+      "task": "p115_max_fill",
+      "status": "verified",
+      "files": {
+        "p115_max_fill.c": "041cb7092e72a36c52d74d1f99c063d83446c166ba1f821ebf31107a85a9f1f4",
+        "verify_ground_truth.log": "5a7ab64e7d6259a67d902a9476c03c4bb9f7a8954472b35c6369dec2da6b3af9"
+      }
+    },
+    {
+      "task": "p119_match_parens",
+      "status": "verified",
+      "files": {
+        "p119_match_parens.c": "887bc5a5e73cde53034d26e16c100a80b48b666d925d56b74048b13854f05d07",
+        "verify_ground_truth.log": "f4f2fdda3bff35cbc0850dba60d6bfd6bd0af557854ff9128235f7bd0ec879dc"
+      }
+    },
+    {
+      "task": "p121_solutions",
+      "status": "verified",
+      "files": {
+        "p121_solutions.c": "32c7a1ecc6e5a34b822f7509a737498e6a06ecc27d0cfa8bc2fd821f70d70856",
+        "verify_ground_truth.log": "a4eaf07d42e35a7ed0c04b015652cad2054c53f82510335f95e3ce45813ad91b"
+      }
+    },
+    {
+      "task": "p122_add_elements",
+      "status": "verified",
+      "files": {
+        "p122_add_elements.c": "ae0b19422f502934437f7fe612a55938c5cf06223bf66fe9e45a0681177451de",
+        "verify_ground_truth.log": "836ac3ed39aeb2fd71f6638bf205200dbe24f4042fa49aec3511b29d32b357aa"
+      }
+    },
+    {
+      "task": "p124_valid_date",
+      "status": "verified",
+      "files": {
+        "p124_valid_date.c": "efcd85ff50681e4728afeed111fe1aa7cc45dacc490ca450d8aab102b559b34a",
+        "verify_ground_truth.log": "492106872b128d085ef7679a1567a54517037da5d5fce50d6b8310a2885e2a4d"
+      }
+    },
+    {
+      "task": "p126_is_sorted",
+      "status": "verified",
+      "files": {
+        "p126_is_sorted.c": "687d2c57ce68398a6e203ff197ec27b1c2274da9090a82f6ea5d34465f1dd5e3",
+        "verify_ground_truth.log": "aeb34584ad6156fe9b56ae0b52933fd33f8b8f9bb88650a555c5940fb9c6286d"
+      }
+    },
+    {
+      "task": "p127_intersection",
+      "status": "verified",
+      "files": {
+        "p127_intersection.c": "c9ab84ba73c10adceab83eea611302437ecdfbf337f1b1ec5d7394c270947a80",
+        "verify_ground_truth.log": "00d3ec9b632bc29cf82d5ff9a519b1e8c0e713bad1fd4e64d4feaf62dc266dae"
+      }
+    },
+    {
+      "task": "p128_prod_signs",
+      "status": "verified",
+      "files": {
+        "p128_prod_signs.c": "cc10f4b60f80726181180902712e6b3f295661e00ddde4a9077d670e83f5733a",
+        "verify_ground_truth.log": "4c2c47f8858218d59336904b2922470f94168bf217d19d258df565b757379d20"
+      }
+    },
+    {
+      "task": "p131_digits",
+      "status": "verified",
+      "files": {
+        "p131_digits.c": "25a55fe5489e48decdef82a9875528b96b37112d8312940b7729d29573f2c67d",
+        "verify_ground_truth.log": "03969b3390ce6266ffbeccf3ec88cc1d818400958bea23ab028c010bd9278d12"
+      }
+    },
+    {
+      "task": "p132_is_nested",
+      "status": "verified",
+      "files": {
+        "p132_is_nested.c": "3b634c526a7ebbe20bcf67b9f45d777db9cd1ed1e5ccd496a50bd2ec27c5ef6e",
+        "verify_ground_truth.log": "3ab21ec2a17bb328a12f86e9898b8951801f281679a805baf43f48f5041f15b5"
+      }
+    },
+    {
+      "task": "p134_check_if_last_char_is_a_letter",
+      "status": "verified",
+      "files": {
+        "p134_check_if_last_char_is_a_letter.c": "2c2d2df9bdbe15028c3e58d2b7120c9f92f2cf0573f9640f943a41e3f1a3de42",
+        "verify_ground_truth.log": "acddeba6ffd480d6fd042e00b6edf95281242afe9ffd58260dfb7db456e690f4"
+      }
+    },
+    {
+      "task": "p135_can_arrange",
+      "status": "verified",
+      "files": {
+        "p135_can_arrange.c": "06e6335669c4c607dde1c3bd56135586174f4460e29c9e1e6193966db4489b58",
+        "verify_ground_truth.log": "3e7fc32eb76d88feb3f116d77319e0d2c4c225b89e56c2485d7e5ca1c896d3d6"
+      }
+    },
+    {
+      "task": "p138_is_equal_to_sum_even",
+      "status": "verified",
+      "files": {
+        "p138_is_equal_to_sum_even.c": "673774c5c94ac09de2b344c039998629244d1b60e5a4c7a458f44d4922f1cbe1",
+        "verify_ground_truth.log": "1e2158c43b092d285d60969957dba26a42dca0a6ca843772317c935fb6e19e65"
+      }
+    },
+    {
+      "task": "p139_special_factorial",
+      "status": "verified",
+      "files": {
+        "p139_special_factorial.c": "b90a46a648ea8945d5efd7a549301fcc3f7d05b8ac677822eb1eb086d38a97a4",
+        "verify_ground_truth.log": "a3d0d9670943420bf876978a11e9f330546c03ed07676ebf49aaee1eb35734e2"
+      }
+    },
+    {
+      "task": "p141_file_name_check",
+      "status": "verified",
+      "files": {
+        "p141_file_name_check.c": "4207ccc2b428178fff1196a271a42aead14d5b528ed1c02bd6120d53597fa0a4",
+        "verify_ground_truth.log": "453a2a8184165c4699d7d6f5586a2051e6cdb86ecddc555867ad04548bd911a3"
+      }
+    },
+    {
+      "task": "p142_sum_squares",
+      "status": "verified",
+      "files": {
+        "p142_sum_squares.c": "64fae4b66cef03b08f50c8a3e55b58aadb1a03bf20944d24fc2e2535889a2030",
+        "verify_ground_truth.log": "1bd21e9f9f55dc7e8c51f2f2bcd521db653f1ee86a3aacdd620f2138150e97c1"
+      }
+    },
+    {
+      "task": "p144_simplify",
+      "status": "verified",
+      "files": {
+        "p144_simplify.c": "3391c59c5aef65a2dc5a11eb4c6a01fe8c015de30a950fe1a40721f9c90c1576",
+        "verify_ground_truth.log": "60170d2afca4884e4f1f699d16220cb82b4bb4f219b76d671e2566b25e44595f"
+      }
+    },
+    {
+      "task": "p146_specialFilter",
+      "status": "verified",
+      "files": {
+        "p146_specialFilter.c": "58b49fcf8c7508fba793c767ec580e426336520f4a3d10536b60e7b8acddbecd",
+        "verify_ground_truth.log": "d26419c9211f7e8eb9a09f819ee0bb748562e5fd834a619f8103eb7b82ffc6a2"
+      }
+    },
+    {
+      "task": "p147_get_matrix_triples",
+      "status": "verified",
+      "files": {
+        "p147_get_matrix_triples.c": "ceca3bca2409e13c1c8d1639279316df554ff2d448fe4606bb19b092107bdb04",
+        "verify_ground_truth.log": "e279a58d955bb3c9e9485fb8b696daeed93797909c683f50e7b164602ab4ffa7"
+      }
+    },
+    {
+      "task": "p150_x_or_y",
+      "status": "verified",
+      "files": {
+        "p150_x_or_y.c": "018692592d27efea56afda0700b72c1cc180496addfa0c06ca3e962cd0fa0fff",
+        "p150_x_or_y_ensures.v": "ca2232fce0537c2b5ad787cb9ea0a1546cb58e671187e4d1bcd7fa512efc323f",
+        "p150_x_or_y_ensures_2.v": "95a6d67ed5d12fa140781fa8d3c53f582aef49ac2310d5b96e6723ef02e9bcbe",
+        "verify_ground_truth.log": "5b729f72d59393ca04670c9392dcf3f1e4fa382203aa35fae77013d38489cf74"
+      }
+    },
+    {
+      "task": "p154_cycpattern_check",
+      "status": "verified",
+      "files": {
+        "p154_cycpattern_check.c": "cc5273bbfdca040e6edd24c435c97a0c8fe22b399068e7039207fe79f852c7ef",
+        "verify_ground_truth.log": "3094c5b15fb6d5bd11fc07e759f4d1fc79959811c52842a6930d53f45aed6dd0"
+      }
+    },
+    {
+      "task": "p158_find_max",
+      "status": "verified",
+      "files": {
+        "p158_find_max.c": "cbde2c49f52a4b3c9ba65e68d642c4375041718ebf3fceab1fc7db21f6e68437",
+        "verify_ground_truth.log": "3a369f75747ec1315ca027fc686a12f97c5e60d1e4822ce25abc04f9fe5c246e"
+      }
+    }
+  ]
+}

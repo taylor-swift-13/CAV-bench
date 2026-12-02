@@ -1,0 +1,21 @@
+verified
+p116_sort_array.c:129:61: warning: CN pointer equality is not the same as C's (will not warn again). Please use `ptr_eq` or `is_null` (maybe `addr_eq`).
+        take D=RW<int *>(member_shift<IntArray>(out,data)); D==data; take R=RW<int>(member_shift<IntArray>(out,size)); R==arr_size;
+                                                            ~^~~~~~ 
+[1/2]: abs -- pass
+p116_sort_array.c:81:13: warning: focus: index added, no effect on existing resources (yet).
+        /*@ focus RW<int>, i; @*/
+            ^~~~~~~~~~~~~~~~~ 
+p116_sort_array.c:158:21: warning: focus: index added, no effect on existing resources (yet).
+                /*@ focus RW<int>, j; @*/
+                    ^~~~~~~~~~~~~~~~~ 
+p116_sort_array.c:159:21: warning: focus: index added, no effect on existing resources (yet).
+                /*@ focus RW<int>, j-1; @*/
+                    ^~~~~~~~~~~~~~~~~~~ 
+p116_sort_array.c:158:21: warning: focus: index added, no effect on existing resources (yet).
+                /*@ focus RW<int>, j; @*/
+                    ^~~~~~~~~~~~~~~~~ 
+p116_sort_array.c:159:21: warning: focus: index added, no effect on existing resources (yet).
+                /*@ focus RW<int>, j-1; @*/
+                    ^~~~~~~~~~~~~~~~~~~ 
+[2/2]: p116_sort_array -- pass

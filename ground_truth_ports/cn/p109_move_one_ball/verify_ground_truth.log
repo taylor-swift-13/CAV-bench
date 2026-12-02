@@ -1,0 +1,5 @@
+verified
+p109_move_one_ball.c:38:9: warning: focus: index added, no effect on existing resources (yet).
+    /*@ focus RW<int>, (arr_size-1); @*/
+        ^~~~~~~~~~~~~~~~~~~~~~~~~~~~ 
+[1/1]: p109_move_one_ball -- pass

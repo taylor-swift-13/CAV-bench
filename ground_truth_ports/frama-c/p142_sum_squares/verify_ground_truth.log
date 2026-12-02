@@ -1,0 +1,13 @@
+verified
+[kernel] Parsing /home/yangfp/CAV-bench/ground_truth_ports/frama-c/p142_sum_squares/p142_sum_squares.c (with preprocessing)
+[wp] Running WP plugin...
+[rte:annot] annotating function p142_sum_squares
+[wp] 28 goals scheduled
+[wp] Proved goals:   30 / 30
+  Terminating:       1
+  Unreachable:       1
+  Qed:              10 (5ms-7ms-46ms)
+  Alt-Ergo 2.6.2:   15 (13ms-27ms-37ms)
+  Z3 4.13.3:         3 (10ms-15ms)
+
+Verified all 28 WP report goals, 0 via Coq; replayed 0 saved Coq proofs.

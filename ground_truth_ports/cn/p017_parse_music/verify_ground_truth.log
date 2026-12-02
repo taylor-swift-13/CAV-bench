@@ -1,0 +1,26 @@
+verified
+p017_parse_music.c:22:14: warning: experimental keyword 'cn_ghost' (use of experimental features is discouraged)
+    requires cn_ghost integer len;
+             ^~~~~~~~ 
+p017_parse_music.c:70:61: warning: CN pointer equality is not the same as C's (will not warn again). Please use `ptr_eq` or `is_null` (maybe `addr_eq`).
+        take D=RW<int *>(member_shift<IntArray>(out,data)); D==data;
+                                                            ~^~~~~~ 
+p017_parse_music.c:86:21: warning: focus: index added, no effect on existing resources (yet).
+                /*@ focus RW<int>, count_notes(A,i); @*/
+                    ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ 
+p017_parse_music.c:91:21: warning: focus: index added, no effect on existing resources (yet).
+                /*@ focus RW<int>, count_notes(A,i); @*/
+                    ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ 
+p017_parse_music.c:96:21: warning: focus: index added, no effect on existing resources (yet).
+                /*@ focus RW<int>, count_notes(A,i); @*/
+                    ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ 
+p017_parse_music.c:117:13: warning: focus: index added, no effect on existing resources (yet).
+        /*@ focus RW<int>, count_notes(A,len); @*/
+            ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ 
+p017_parse_music.c:122:13: warning: focus: index added, no effect on existing resources (yet).
+        /*@ focus RW<int>, count_notes(A,len); @*/
+            ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ 
+p017_parse_music.c:127:13: warning: focus: index added, no effect on existing resources (yet).
+        /*@ focus RW<int>, count_notes(A,len); @*/
+            ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ 
+[1/1]: p017_parse_music -- pass

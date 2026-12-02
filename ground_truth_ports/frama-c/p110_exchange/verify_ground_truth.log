@@ -1,0 +1,12 @@
+verified
+[kernel] Parsing /home/yangfp/CAV-bench/ground_truth_ports/frama-c/p110_exchange/p110_exchange.c (with preprocessing)
+[wp] Running WP plugin...
+[rte:annot] annotating function p110_exchange
+[wp] 27 goals scheduled
+[wp] Proved goals:   29 / 29
+  Terminating:       1
+  Unreachable:       1
+  Qed:              17 (6ms-6ms-37ms)
+  Alt-Ergo 2.6.2:   10 (17ms-28ms-61ms)
+
+Verified all 27 WP report goals, 0 via Coq; replayed 0 saved Coq proofs.

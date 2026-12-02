@@ -1,0 +1,13 @@
+verified
+[kernel] Parsing /home/yangfp/CAV-bench/ground_truth_ports/frama-c/p039_prime_fib/p039_prime_fib.c (with preprocessing)
+[wp] Running WP plugin...
+[rte:annot] annotating function prime_fib
+[wp] 39 goals scheduled
+[wp] Proved goals:   41 / 41
+  Terminating:       1
+  Unreachable:       1
+  Qed:              25 (5ms-11ms-97ms)
+  Alt-Ergo 2.6.2:   13 (13ms-20ms-36ms)
+  Z3 4.13.3:         1 (9ms)
+
+Verified all 39 WP report goals, 0 via Coq; replayed 0 saved Coq proofs.

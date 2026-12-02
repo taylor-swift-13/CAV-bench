@@ -1,0 +1,11 @@
+verified
+[kernel] Parsing /home/yangfp/CAV-bench/ground_truth_ports/frama-c/p053_add/p053_add.c (with preprocessing)
+[wp] Running WP plugin...
+[rte:annot] annotating function add
+[wp] 4 goals scheduled
+[wp] Proved goals:    6 / 6
+  Terminating:     1
+  Unreachable:     1
+  Qed:             4
+
+Verified all 4 WP report goals, 0 via Coq; replayed 0 saved Coq proofs.

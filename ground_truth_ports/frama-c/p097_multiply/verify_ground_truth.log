@@ -1,0 +1,13 @@
+verified
+[kernel] Parsing /home/yangfp/CAV-bench/ground_truth_ports/frama-c/p097_multiply/p097_multiply.c (with preprocessing)
+[wp] Running WP plugin...
+[rte:annot] annotating function abs
+[rte:annot] annotating function multiply
+[wp] 17 goals scheduled
+[wp] Proved goals:   19 / 19
+  Terminating:       1
+  Unreachable:       1
+  Qed:              15 (3ms-0.45ms-4ms)
+  Alt-Ergo 2.6.2:    2 (49ms-586ms)
+
+Verified all 17 WP report goals, 0 via Coq; replayed 0 saved Coq proofs.

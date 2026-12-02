@@ -1,0 +1,23 @@
+verified
+p069_search.c:14:14: warning: experimental keyword 'cn_ghost' (use of experimental features is discouraged)
+/*@ requires cn_ghost map<integer,integer> keys,map<integer,integer> pos,map<integer,integer> size,map<integer,map<integer,integer> > counts,map<integer,integer> best;
+             ^~~~~~~~ 
+p069_search.c:57:13: warning: focus: index added, no effect on existing resources (yet).
+        /*@ focus RW<int>, i; @*/
+            ^~~~~~~~~~~~~~~~~ 
+p069_search.c:74:21: warning: focus: index added, no effect on existing resources (yet).
+                /*@ focus RW<int>, j; @*/
+                    ^~~~~~~~~~~~~~~~~ 
+p069_search.c:78:21: warning: focus: index added, no effect on existing resources (yet).
+                /*@ focus RW<int>, j; @*/
+                    ^~~~~~~~~~~~~~~~~ 
+p069_search.c:78:21: warning: focus: index added, no effect on existing resources (yet).
+                /*@ focus RW<int>, j; @*/
+                    ^~~~~~~~~~~~~~~~~ 
+p069_search.c:78:21: warning: focus: index added, no effect on existing resources (yet).
+                /*@ focus RW<int>, j; @*/
+                    ^~~~~~~~~~~~~~~~~ 
+p069_search.c:87:17: warning: focus: index added, no effect on existing resources (yet).
+            /*@ focus W<int>, freq_size; @*/
+                ^~~~~~~~~~~~~~~~~~~~~~~~ 
+[1/1]: p069_search -- pass

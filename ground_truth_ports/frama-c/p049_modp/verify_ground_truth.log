@@ -1,0 +1,12 @@
+verified
+[kernel] Parsing /home/yangfp/CAV-bench/ground_truth_ports/frama-c/p049_modp/p049_modp.c (with preprocessing)
+[wp] Running WP plugin...
+[rte:annot] annotating function modp
+[wp] 17 goals scheduled
+[wp] Proved goals:   19 / 19
+  Terminating:       1
+  Unreachable:       1
+  Qed:              13 (2ms-1ms-8ms)
+  Alt-Ergo 2.6.2:    4 (14ms-19ms)
+
+Verified all 17 WP report goals, 0 via Coq; replayed 0 saved Coq proofs.

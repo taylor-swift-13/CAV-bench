@@ -1,0 +1,14 @@
+verified
+[kernel] Parsing /home/yangfp/CAV-bench/ground_truth_ports/frama-c/p141_file_name_check/p141_file_name_check.c (with preprocessing)
+[wp] Running WP plugin...
+[rte:annot] annotating function p141_file_name_check
+[kernel:annot:missing-spec] /home/yangfp/CAV-bench/ground_truth_ports/frama-c/p141_file_name_check/p141_file_name_check.c:10: Warning: 
+  Neither code nor explicit exits and terminates for function strlen,
+   generating default clauses. See -generated-spec-* options for more info
+[wp] 45 goals scheduled
+[wp] Proved goals:   45 / 45
+  Qed:              32 (8ms-113ms-1.1s)
+  Alt-Ergo 2.6.2:    9 (18ms-40ms-86ms)
+  Z3 4.13.3:         4 (21ms-25ms-35ms)
+
+Verified all 45 WP report goals, 0 via Coq; replayed 0 saved Coq proofs.

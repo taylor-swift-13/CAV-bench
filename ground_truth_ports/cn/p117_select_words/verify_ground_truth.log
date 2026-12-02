@@ -1,0 +1,21 @@
+verified
+p117_select_words.c:3:14: warning: experimental keyword 'cn_ghost' (use of experimental features is discouraged)
+    requires cn_ghost integer size;
+             ^~~~~~~~ 
+p117_select_words.c:82:63: warning: CN pointer equality is not the same as C's (will not warn again). Please use `ptr_eq` or `is_null` (maybe `addr_eq`).
+        take D=RW<char **>(member_shift<StrArray>(out,data)); D==data; take N=RW<int>(member_shift<StrArray>(out,size)); N==out_size;
+                                                              ~^~~~~~ 
+[1/2]: is_consonant_char -- pass
+p117_select_words.c:114:29: warning: focus: index added, no effect on existing resources (yet).
+                        /*@ focus RW<char>, k; @*/
+                            ^~~~~~~~~~~~~~~~~~ 
+p117_select_words.c:120:25: warning: focus: index added, no effect on existing resources (yet).
+                    /*@ focus Word, out_size; @*/
+                        ^~~~~~~~~~~~~~~~~~~~~ 
+p117_select_words.c:165:21: warning: focus: index added, no effect on existing resources (yet).
+                /*@ focus RW<char>, k; @*/
+                    ^~~~~~~~~~~~~~~~~~ 
+p117_select_words.c:171:17: warning: focus: index added, no effect on existing resources (yet).
+            /*@ focus Word, out_size; @*/
+                ^~~~~~~~~~~~~~~~~~~~~ 
+[2/2]: select_words -- pass

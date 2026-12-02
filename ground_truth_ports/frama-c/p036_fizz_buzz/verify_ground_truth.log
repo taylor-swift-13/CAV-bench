@@ -1,0 +1,100 @@
+verified
+[kernel] Parsing /home/yangfp/CAV-bench/ground_truth_ports/frama-c/p036_fizz_buzz/p036_fizz_buzz.c (with preprocessing)
+[wp] Running WP plugin...
+[rte:annot] annotating function fizz_buzz
+[wp] 30 goals scheduled
+[wp] [Timeout] typed_lemma_sevens_nonnegative (Alt-Ergo)
+[wp] [Timeout] typed_fizz_buzz_loop_invariant_preserved (Qed 54ms) (Alt-Ergo)
+[wp] [Timeout] typed_fizz_buzz_assert_reference_bound (Qed 6ms) (Alt-Ergo)
+[wp] Proved goals:   29 / 32
+  Terminating:       1
+  Unreachable:       1
+  Qed:              16 (0.94ms-6ms-54ms)
+  Alt-Ergo 2.6.2:   11 (13ms-21ms-35ms)
+  Timeout:           3
+
+[kernel] Parsing /home/yangfp/CAV-bench/ground_truth_ports/frama-c/p036_fizz_buzz/p036_fizz_buzz.c (with preprocessing)
+[wp] Running WP plugin...
+[rte:annot] annotating function fizz_buzz
+[wp] 30 goals scheduled
+[wp] [Unknown] typed_fizz_buzz_loop_invariant_preserved (Qed 58ms) (Coq)
+[wp] [Unknown] typed_fizz_buzz_ensures (Qed 4ms) (Coq)
+[wp] [Unknown] typed_lemma_sevens_nonnegative (Coq)
+[wp] [Unknown] typed_fizz_buzz_loop_invariant_established (Qed 2ms) (Coq)
+[wp] [Unknown] typed_fizz_buzz_assert (Qed 4ms) (Coq)
+[wp] [Unknown] typed_fizz_buzz_assert_reference_bound (Qed 4ms) (Coq)
+[wp] [Unknown] typed_fizz_buzz_loop_invariant_2_preserved (Qed 22ms) (Coq)
+[wp] [Unknown] typed_fizz_buzz_assert_2 (Qed 8ms) (Coq)
+[wp] [Unknown] typed_fizz_buzz_assert_rte_signed_overflow (Qed 9ms) (Coq)
+[wp] [Unknown] typed_fizz_buzz_loop_invariant_4_preserved (Qed 24ms) (Coq)
+[wp] [Unknown] typed_fizz_buzz_assert_3 (Qed 10ms) (Coq)
+[wp] [Unknown] typed_fizz_buzz_assert_rte_signed_overflow_2 (Qed 9ms) (Coq)
+[wp] [Unknown] typed_fizz_buzz_loop_variant_3_decrease (Qed 20ms) (Coq)
+[wp] [Unknown] typed_fizz_buzz_loop_variant_2_decrease (Qed 21ms) (Coq)
+[wp] Proved goals:   18 / 32
+  Terminating:     1
+  Unreachable:     1
+  Qed:            16 (2ms-6ms-58ms)
+  Unknown:        14
+
+fizz_buzz_assert_reference_bound.v
+wp_goal
+     : forall i i1 : int,
+       let x := L_fizz i in
+       L_fizz 0 = 0 ->
+       0 <= i ->
+       i < i1 ->
+       0 <= x ->
+       is_sint32 i1 ->
+       is_sint32 i ->
+       is_sint32 x -> i = 0 \/ i <= i1 -> L_fizz (1 + i) <= 2147483647
+
+fizz_buzz_loop_invariant_preserved.v
+wp_goal
+     : forall i i1 i2 i3 i4 i5 i6 i7 i8 i9 i10 : int,
+       let x := L_fizz i5 in
+       let x1 := Z.rem i5 11 in
+       let x2 := Z.rem i5 13 in
+       let x3 := L_sevens i5 in
+       let x4 := x + if_term x1 x2 x3 in
+       let x5 := 1 + i5 in
+       let x6 := i2 + x3 in
+       let x7 := L_sevens i7 in
+       let x8 := i4 + x3 in
+       let x9 := L_sevens i9 in
+       L_fizz 0 = 0 ->
+       x4 = L_fizz x5 ->
+       0 <= i5 ->
+       i5 < i6 ->
+       0 <= x ->
+       i5 <= 2147483646 ->
+       x4 <= 2147483647 ->
+       is_sint32 i10 ->
+       is_sint32 i9 ->
+       is_sint32 i8 ->
+       is_sint32 i7 ->
+       is_sint32 i6 ->
+       is_sint32 i5 ->
+       is_sint32 i4 ->
+       is_sint32 i3 ->
+       is_sint32 i2 ->
+       is_sint32 i1 ->
+       is_sint32 i ->
+       is_sint32 x ->
+       is_sint32 x5 ->
+       x1 = 0 /\
+       ((((((... /\ ...) /\ i7 <= 0) /\ 0 <= i7) /\ i7 <= i5) /\ 0 <= i2) /\
+        x7 <= x6) /\ x6 <= 2147483647 \/
+       x1 <> 0 /\
+       (x = i4 /\
+        (x2 = 0 /\ (x3 = 0 \/ x2 = 0) \/ x2 <> 0 /\ (x3 = 0 \/ x2 <> 0))) /\
+       (x2 = 0 /\
+        ((((... /\ ...) /\ i9 <= i5) /\ 0 <= i4) /\ x9 <= x8) /\
+        x8 <= 2147483647 \/ x2 <> 0 /\ i4 = i) ->
+       i5 = 0 \/ i5 <= i6 -> (x4 = i /\ 0 <= i) /\ - (1) <= i5
+
+lemma_sevens_nonnegative.v
+wp_goal
+     : forall i : int, 0 <= i -> 0 <= L_sevens i
+
+Verified all 30 WP report goals, 3 via Coq; replayed 3 saved Coq proofs.

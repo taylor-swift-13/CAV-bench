@@ -1,0 +1,18 @@
+verified
+[kernel] Parsing /home/yangfp/CAV-bench/ground_truth_ports/frama-c/p154_cycpattern_check/p154_cycpattern_check.c (with preprocessing)
+[wp] Running WP plugin...
+[rte:annot] annotating function p154_cycpattern_check
+[kernel:annot:missing-spec] /home/yangfp/CAV-bench/ground_truth_ports/frama-c/p154_cycpattern_check/p154_cycpattern_check.c:10: Warning: 
+  Neither code nor explicit exits and terminates for function strlen,
+   generating default clauses. See -generated-spec-* options for more info
+[rte:annot] annotating function rotation_match_at
+[rte:annot] annotating function rotation_occurs_at_shift
+[wp] 87 goals scheduled
+[wp] Proved goals:   89 / 89
+  Terminating:       1
+  Unreachable:       1
+  Qed:              57 (5ms-8ms-53ms)
+  Alt-Ergo 2.6.2:   29 (12ms-30ms-77ms)
+  Z3 4.13.3:         1 (12ms)
+
+Verified all 87 WP report goals, 0 via Coq; replayed 0 saved Coq proofs.

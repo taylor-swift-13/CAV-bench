@@ -1,0 +1,5 @@
+verified
+p018_how_many_times.c:3:14: warning: experimental keyword 'cn_ghost' (use of experimental features is discouraged)
+    requires cn_ghost integer len;
+             ^~~~~~~~ 
+[1/1]: p018_how_many_times -- pass

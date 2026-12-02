@@ -1,0 +1,5 @@
+verified
+p042_incr_list.c:49:63: warning: CN pointer equality is not the same as C's (will not warn again). Please use `ptr_eq` or `is_null` (maybe `addr_eq`).
+        take D = RW<int *>(member_shift<IntArray>(out,data)); D == data;
+                                                              ~~^~~~~~~ 
+[1/1]: p042_incr_list -- pass

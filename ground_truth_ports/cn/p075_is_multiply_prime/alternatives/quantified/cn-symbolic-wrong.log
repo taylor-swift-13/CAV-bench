@@ -1,0 +1,8 @@
+[1/1]: is_multiply_prime -- fail
+cn-symbolic-wrong.c:120:17: error: Unprovable constraint
+    if (num==2) return 0;
+                ^~~~~~~~~ 
+Constraint from cn-symbolic-wrong.c:30:13:
+    ensures (return!=0)==three_primes(original); @*/
+            ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ 
+State file: file:///tmp/state__cn-symbolic-wrong.c__is_multiply_prime.html

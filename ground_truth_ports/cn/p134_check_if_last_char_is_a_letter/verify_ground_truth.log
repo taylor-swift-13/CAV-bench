@@ -1,0 +1,5 @@
+verified
+p134_check_if_last_char_is_a_letter.c:3:14: warning: experimental keyword 'cn_ghost' (use of experimental features is discouraged)
+    requires cn_ghost integer len;
+             ^~~~~~~~ 
+[1/1]: p134_check_if_last_char_is_a_letter -- pass

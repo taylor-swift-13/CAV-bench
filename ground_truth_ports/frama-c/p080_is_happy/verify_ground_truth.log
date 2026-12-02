@@ -1,0 +1,14 @@
+verified
+[kernel] Parsing /home/yangfp/CAV-bench/ground_truth_ports/frama-c/p080_is_happy/p080_is_happy.c (with preprocessing)
+[wp] Running WP plugin...
+[rte:annot] annotating function p080_is_happy
+[kernel:annot:missing-spec] /home/yangfp/CAV-bench/ground_truth_ports/frama-c/p080_is_happy/p080_is_happy.c:10: Warning: 
+  Neither code nor explicit exits and terminates for function strlen,
+   generating default clauses. See -generated-spec-* options for more info
+[wp] 34 goals scheduled
+[wp] Proved goals:   34 / 34
+  Qed:              25 (4ms-4ms-68ms)
+  Alt-Ergo 2.6.2:    7 (21ms-41ms-101ms)
+  Z3 4.13.3:         2 (8ms-42ms)
+
+Verified all 34 WP report goals, 0 via Coq; replayed 0 saved Coq proofs.

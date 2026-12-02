@@ -1,0 +1,11 @@
+verified
+p029_filter_by_prefix.c:39:14: warning: experimental keyword 'cn_ghost' (use of experimental features is discouraged)
+    requires cn_ghost map<integer,integer> a,map<integer,integer> b,integer na,integer nb;
+             ^~~~~~~~ 
+p029_filter_by_prefix.c:11:37: warning: CN pointer equality is not the same as C's (will not warn again). Please use `ptr_eq` or `is_null` (maybe `addr_eq`).
+    take P=RW<char *>(cell); assert(P==ptr);
+                                    ~^~~~~ 
+p029_filter_by_prefix.c:105:17: warning: focus: index added, no effect on existing resources (yet).
+            /*@ focus RW<char *>, output_size; @*/
+                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ 
+[1/1]: filter_by_prefix -- pass

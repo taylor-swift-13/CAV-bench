@@ -1,0 +1,11 @@
+verified
+p009_rolling_max.c:11:5: warning: CN pointer equality is not the same as C's (will not warn again). Please use `ptr_eq` or `is_null` (maybe `addr_eq`).
+    return==out; each (integer j; 0<=j && j<numbers_size) { O[j]==maximum(A,j+1) };
+    ~~~~~~^~~~~ 
+p009_rolling_max.c:32:13: warning: focus: index added, no effect on existing resources (yet).
+        /*@ focus RW<int>, i; @*/
+            ^~~~~~~~~~~~~~~~~ 
+p009_rolling_max.c:32:13: warning: focus: index added, no effect on existing resources (yet).
+        /*@ focus RW<int>, i; @*/
+            ^~~~~~~~~~~~~~~~~ 
+[1/1]: p009_rolling_max -- pass

@@ -1,0 +1,12 @@
+verified
+[kernel] Parsing /home/yangfp/CAV-bench/ground_truth_ports/frama-c/p072_will_it_fly/p072_will_it_fly.c (with preprocessing)
+[wp] Running WP plugin...
+[rte:annot] annotating function p072_will_it_fly
+[wp] 24 goals scheduled
+[wp] Proved goals:   26 / 26
+  Terminating:       1
+  Unreachable:       1
+  Qed:              13 (3ms-6ms-39ms)
+  Alt-Ergo 2.6.2:   11 (9ms-32ms)
+
+Verified all 24 WP report goals, 0 via Coq; replayed 0 saved Coq proofs.

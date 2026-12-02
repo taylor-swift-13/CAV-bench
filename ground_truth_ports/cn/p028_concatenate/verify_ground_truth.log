@@ -1,0 +1,50 @@
+verified
+p028_concatenate.c:43:14: warning: experimental keyword 'cn_ghost' (use of experimental features is discouraged)
+    requires cn_ghost integer count,map<integer,integer> offsets;
+             ^~~~~~~~ 
+p028_concatenate.c:15:37: warning: CN pointer equality is not the same as C's (will not warn again). Please use `ptr_eq` or `is_null` (maybe `addr_eq`).
+    take P=RW<char *>(cell); assert(P==ptr);
+                                    ~^~~~~ 
+p028_concatenate.c:16:55: warning: annotation on array_shift suggests P has type byte* but it has type char*.
+    take B=each(integer k; 0<=k && k<size) { RW<byte>(array_shift<byte>(P,k)) };
+                                                      ^~~~~~~~~~~~~~~~~~~~~~ 
+p028_concatenate.c:27:74: warning: annotation on array_shift suggests &p[start] has type byte* but it has type char*.
+        take row=each(integer j; 0<=j && j<offsets[i+1]-start) { W<byte>(array_shift<byte>(array_shift<char>(p,start),j)) };
+                                                                         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ 
+p028_concatenate.c:36:77: warning: annotation on array_shift suggests &p[start] has type byte* but it has type char*.
+        take row=each(integer j; 0<=j && j<offsets[count]-start) { RW<byte>(array_shift<byte>(array_shift<char>(p,start),j)) };
+                                                                            ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ 
+p028_concatenate.c:9:59: warning: annotation on array_shift suggests s has type byte* but it has type char*.
+        take B=each(integer k; 0<=k && k<size) { RW<byte>(array_shift<byte>(s,k)) };
+                                                          ^~~~~~~~~~~~~~~~~~~~~~ 
+p028_concatenate.c:11:63: warning: annotation on array_shift suggests s has type byte* but it has type char*.
+    ensures take R=each(integer k; 0<=k && k<size) { RW<byte>(array_shift<byte>(s,k)) };
+                                                              ^~~~~~~~~~~~~~~~~~~~~~ 
+p028_concatenate.c:106:13: warning: focus: index added, no effect on existing resources (yet).
+        /*@ focus W<byte>, 0; @*/
+            ^~~~~~~~~~~~~~~~~ 
+p028_concatenate.c:107:13: warning: focus: index added, no effect on existing resources (yet).
+        /*@ focus W<byte>, 0; @*/
+            ^~~~~~~~~~~~~~~~~ 
+p028_concatenate.c:109:13: warning: focus: index added, no effect on existing resources (yet).
+        /*@ focus TextRow, i; @*/
+            ^~~~~~~~~~~~~~~~~ 
+p028_concatenate.c:106:13: warning: focus: index added, no effect on existing resources (yet).
+        /*@ focus W<byte>, 0; @*/
+            ^~~~~~~~~~~~~~~~~ 
+p028_concatenate.c:107:13: warning: focus: index added, no effect on existing resources (yet).
+        /*@ focus W<byte>, 0; @*/
+            ^~~~~~~~~~~~~~~~~ 
+p028_concatenate.c:109:13: warning: focus: index added, no effect on existing resources (yet).
+        /*@ focus TextRow, i; @*/
+            ^~~~~~~~~~~~~~~~~ 
+p028_concatenate.c:107:13: warning: focus: index added, no effect on existing resources (yet).
+        /*@ focus W<byte>, 0; @*/
+            ^~~~~~~~~~~~~~~~~ 
+p028_concatenate.c:109:13: warning: focus: index added, no effect on existing resources (yet).
+        /*@ focus TextRow, i; @*/
+            ^~~~~~~~~~~~~~~~~ 
+p028_concatenate.c:82:13: warning: focus: index added, no effect on existing resources (yet).
+        /*@ focus TextRow, i; @*/
+            ^~~~~~~~~~~~~~~~~ 
+[1/1]: concatenate -- pass

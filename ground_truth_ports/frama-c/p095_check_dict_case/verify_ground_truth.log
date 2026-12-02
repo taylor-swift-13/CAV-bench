@@ -1,0 +1,13 @@
+verified
+[kernel] Parsing /home/yangfp/CAV-bench/ground_truth_ports/frama-c/p095_check_dict_case/p095_check_dict_case.c (with preprocessing)
+[wp] Running WP plugin...
+[rte:annot] annotating function check_dict_case
+[wp] 50 goals scheduled
+[wp] Proved goals:   52 / 52
+  Terminating:       1
+  Unreachable:       1
+  Qed:              34 (11ms-43ms-732ms)
+  Alt-Ergo 2.6.2:   10 (21ms-38ms-71ms)
+  Z3 4.13.3:         6 (42ms-281ms-574ms)
+
+Verified all 50 WP report goals, 0 via Coq; replayed 0 saved Coq proofs.

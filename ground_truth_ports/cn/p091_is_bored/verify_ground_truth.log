@@ -1,0 +1,5 @@
+verified
+p091_is_bored.c:3:14: warning: experimental keyword 'cn_ghost' (use of experimental features is discouraged)
+    requires cn_ghost integer len;
+             ^~~~~~~~ 
+[1/1]: p091_is_bored -- pass

@@ -1,0 +1,6 @@
+verified
+p152_compare.c:67:63: warning: CN pointer equality is not the same as C's (will not warn again). Please use `ptr_eq` or `is_null` (maybe `addr_eq`).
+        take D = RW<int *>(member_shift<IntArray>(out,data)); D == data;
+                                                              ~~^~~~~~~ 
+[1/2]: abs -- pass
+[2/2]: p152_compare -- pass

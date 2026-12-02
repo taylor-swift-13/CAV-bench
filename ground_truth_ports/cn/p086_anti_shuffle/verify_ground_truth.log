@@ -1,0 +1,12 @@
+verified
+p086_anti_shuffle.c:46:14: warning: experimental keyword 'cn_ghost' (use of experimental features is discouraged)
+    requires cn_ghost map<integer,integer> joined; 0<=off && 0<=len && off+len<=cap; take B=each(integer j; 0<=j && j<off) { RW<char>(array_shift<char>(dst,j)) }; take U=each(integer j; off<=j && j<cap) { W<char>(array_shift<char>(dst,j)) }; take S=each(integer j; 0<=j && j<len) { RW<char>(array_shift<char>(src,j)) }; each(integer j; 0<=j && j<off) { B[j]==joined[j] }; each(integer j; off<=j && j<off+len) { S[j-off]==joined[j] };
+             ^~~~~~~~ 
+p086_anti_shuffle.c:87:17: warning: focus: index added, no effect on existing resources (yet).
+            /*@ focus RW<char>, cur_len; @*/
+                ^~~~~~~~~~~~~~~~~~~~~~~~ 
+p086_anti_shuffle.c:97:17: warning: focus: index added, no effect on existing resources (yet).
+            /*@ focus RW<char>, out_len; @*/
+                ^~~~~~~~~~~~~~~~~~~~~~~~ 
+Using quantifiers to describe result of an array merge.
+[1/1]: p086_anti_shuffle -- pass

@@ -1,0 +1,12 @@
+verified
+[kernel] Parsing /home/yangfp/CAV-bench/ground_truth_ports/frama-c/p003_below_zero/p003_below_zero.c (with preprocessing)
+[wp] Running WP plugin...
+[rte:annot] annotating function p003_below_zero
+[wp] 20 goals scheduled
+[wp] Proved goals:   22 / 22
+  Terminating:       1
+  Unreachable:       1
+  Qed:              13 (4ms-3ms-20ms)
+  Alt-Ergo 2.6.2:    7 (13ms-21ms)
+
+Verified all 20 WP report goals, 0 via Coq; replayed 0 saved Coq proofs.

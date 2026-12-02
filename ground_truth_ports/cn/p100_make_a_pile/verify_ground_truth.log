@@ -1,0 +1,8 @@
+verified
+p100_make_a_pile.c:47:63: warning: CN pointer equality is not the same as C's (will not warn again). Please use `ptr_eq` or `is_null` (maybe `addr_eq`).
+        take D = RW<int *>(member_shift<IntArray>(out,data)); D == data;
+                                                              ~~^~~~~~~ 
+p100_make_a_pile.c:55:13: warning: focus: index added, no effect on existing resources (yet).
+        /*@ focus RW<int>, i; @*/
+            ^~~~~~~~~~~~~~~~~ 
+[1/1]: p100_make_a_pile -- pass

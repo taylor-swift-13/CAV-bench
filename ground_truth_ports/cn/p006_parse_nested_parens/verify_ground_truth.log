@@ -1,0 +1,14 @@
+verified
+p006_parse_nested_parens.c:22:14: warning: experimental keyword 'cn_ghost' (use of experimental features is discouraged)
+    requires cn_ghost integer len;
+             ^~~~~~~~ 
+p006_parse_nested_parens.c:72:61: warning: CN pointer equality is not the same as C's (will not warn again). Please use `ptr_eq` or `is_null` (maybe `addr_eq`).
+        take D=RW<int *>(member_shift<IntArray>(out,data)); D==data;
+                                                            ~^~~~~~ 
+p006_parse_nested_parens.c:89:21: warning: focus: index added, no effect on existing resources (yet).
+                /*@ focus RW<int>, groups(A,i); @*/
+                    ^~~~~~~~~~~~~~~~~~~~~~~~~~~ 
+p006_parse_nested_parens.c:112:13: warning: focus: index added, no effect on existing resources (yet).
+        /*@ focus RW<int>, groups(A,len); @*/
+            ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~ 
+[1/1]: p006_parse_nested_parens -- pass

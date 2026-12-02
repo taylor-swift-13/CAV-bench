@@ -1,0 +1,5 @@
+verified
+p054_same_chars.c:17:14: warning: experimental keyword 'cn_ghost' (use of experimental features is discouraged)
+    requires cn_ghost integer len; 0<=len && len<2147483647;
+             ^~~~~~~~ 
+[1/1]: p054_same_chars -- pass

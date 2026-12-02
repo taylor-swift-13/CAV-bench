@@ -1,0 +1,6 @@
+verified
+p050_decode_shift.c:9:14: warning: experimental keyword 'cn_ghost' (use of experimental features is discouraged)
+    requires cn_ghost integer len;
+             ^~~~~~~~ 
+[1/2]: encode_shift -- pass
+[2/2]: p050_decode_shift -- pass

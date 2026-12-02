@@ -1,0 +1,8 @@
+verified
+p103_rounded_avg.c:65:17: warning: focus: index added, no effect on existing resources (yet).
+            /*@ focus RW<char>, i; @*/
+                ^~~~~~~~~~~~~~~~~~ 
+p103_rounded_avg.c:65:17: warning: focus: index added, no effect on existing resources (yet).
+            /*@ focus RW<char>, i; @*/
+                ^~~~~~~~~~~~~~~~~~ 
+[1/1]: p103_rounded_avg -- pass

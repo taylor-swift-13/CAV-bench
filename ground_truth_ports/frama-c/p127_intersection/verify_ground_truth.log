@@ -1,0 +1,13 @@
+verified
+[kernel] Parsing /home/yangfp/CAV-bench/ground_truth_ports/frama-c/p127_intersection/p127_intersection.c (with preprocessing)
+[wp] Running WP plugin...
+[rte:annot] annotating function p127_intersection
+[wp] 27 goals scheduled
+[wp] Proved goals:   29 / 29
+  Terminating:       1
+  Unreachable:       1
+  Qed:              15 (6ms-18ms-108ms)
+  Alt-Ergo 2.6.2:   10 (13ms-23ms-52ms)
+  Z3 4.13.3:         2 (13ms-70ms)
+
+Verified all 27 WP report goals, 0 via Coq; replayed 0 saved Coq proofs.

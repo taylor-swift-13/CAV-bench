@@ -1,0 +1,12 @@
+verified
+[kernel] Parsing /home/yangfp/CAV-bench/ground_truth_ports/frama-c/p139_special_factorial/p139_special_factorial.c (with preprocessing)
+[wp] Running WP plugin...
+[rte:annot] annotating function p139_special_factorial
+[wp] 33 goals scheduled
+[wp] Proved goals:   35 / 35
+  Terminating:       1
+  Unreachable:       1
+  Qed:              24 (1ms-2ms-13ms)
+  Alt-Ergo 2.6.2:    9 (11ms-28ms-67ms)
+
+Verified all 33 WP report goals, 0 via Coq; replayed 0 saved Coq proofs.

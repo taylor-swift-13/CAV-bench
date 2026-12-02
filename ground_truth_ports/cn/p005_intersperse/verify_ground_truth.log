@@ -1,0 +1,8 @@
+verified
+p005_intersperse.c:33:13: warning: focus: index added, no effect on existing resources (yet).
+        /*@ focus RW<int>, k; @*/
+            ^~~~~~~~~~~~~~~~~ 
+p005_intersperse.c:39:13: warning: focus: index added, no effect on existing resources (yet).
+        /*@ focus RW<int>, k; @*/
+            ^~~~~~~~~~~~~~~~~ 
+[1/1]: p005_intersperse -- pass

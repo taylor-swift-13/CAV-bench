@@ -1,0 +1,14 @@
+verified
+[kernel] Parsing /home/yangfp/CAV-bench/ground_truth_ports/frama-c/p098_count_upper/p098_count_upper.c (with preprocessing)
+[wp] Running WP plugin...
+[rte:annot] annotating function p098_count_upper
+[kernel:annot:missing-spec] /home/yangfp/CAV-bench/ground_truth_ports/frama-c/p098_count_upper/p098_count_upper.c:10: Warning: 
+  Neither code nor explicit exits and terminates for function strlen,
+   generating default clauses. See -generated-spec-* options for more info
+[wp] 30 goals scheduled
+[wp] Proved goals:   30 / 30
+  Qed:              23 (3ms-12ms-169ms)
+  Alt-Ergo 2.6.2:    5 (21ms-30ms-45ms)
+  Z3 4.13.3:         2 (13ms-20ms)
+
+Verified all 30 WP report goals, 0 via Coq; replayed 0 saved Coq proofs.

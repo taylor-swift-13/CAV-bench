@@ -1,0 +1,33 @@
+verified
+p014_all_prefixes.c:7:14: warning: experimental keyword 'cn_ghost' (use of experimental features is discouraged)
+    requires cn_ghost integer size;
+             ^~~~~~~~ 
+p014_all_prefixes.c:34:61: warning: annotation on array_shift suggests row has type byte* but it has type char*.
+    take Chars=each(integer k; 0<=k && k<length) { RW<byte>(array_shift<byte>(row,k)) };
+                                                            ^~~~~~~~~~~~~~~~~~~~~~~~ 
+p014_all_prefixes.c:9:59: warning: annotation on array_shift suggests s has type byte* but it has type char*.
+        take B=each(integer k; 0<=k && k<size) { RW<byte>(array_shift<byte>(s,k)) };
+                                                          ^~~~~~~~~~~~~~~~~~~~~~ 
+p014_all_prefixes.c:11:63: warning: annotation on array_shift suggests s has type byte* but it has type char*.
+    ensures take R=each(integer k; 0<=k && k<size) { RW<byte>(array_shift<byte>(s,k)) };
+                                                              ^~~~~~~~~~~~~~~~~~~~~~ 
+p014_all_prefixes.c:30:118: warning: annotation on array_shift suggests return has type byte* but it has type char*.
+    requires 0<size && size<2147483647; ensures !is_null(return); take U=each(integer k; 0<=k && k<size-1) { W<byte>(array_shift<byte>(return,k)) }; take tail=W<char>(array_shift<char>(return,size-1));
+                                                                                                                     ^~~~~~~~~~~~~~~~~~~~~~~~~~~ 
+p014_all_prefixes.c:40:131: warning: annotation on array_shift suggests str has type byte* but it has type char*.
+/*@ requires cn_ghost integer len,map<integer,integer> orig; 0<=len && len<=100; take A=each(integer k; 0<=k && k<len) { RW<byte>(array_shift<byte>(str,k)) };
+                                                                                                                                  ^~~~~~~~~~~~~~~~~~~~~~~~ 
+p014_all_prefixes.c:44:54: warning: annotation on array_shift suggests str has type byte* but it has type char*.
+    take B=each(integer k; 0<=k && k<len) { RW<byte>(array_shift<byte>(str,k)) }; take tail=RW<char>(array_shift<char>(str,len)); tail==0; each(integer k; 0<=k && k<len) { is_some(B[k]) && (integer)get_opt(B[k])==orig[k] };
+                                                     ^~~~~~~~~~~~~~~~~~~~~~~~ 
+p014_all_prefixes.c:55:134: warning: CN pointer equality is not the same as C's (will not warn again). Please use `ptr_eq` or `is_null` (maybe `addr_eq`).
+        take D=RW<char **>(member_shift<StrArray>(out,data)); !is_null(D); take N=RW<int>(member_shift<StrArray>(out,size)); N==len; D==data;
+                                                                                                                                     ~^~~~~~ 
+p014_all_prefixes.c:56:58: warning: annotation on array_shift suggests O_str0 has type byte* but it has type char*.
+        take B=each(integer k; 0<=k && k<len) { RW<byte>(array_shift<byte>(str,k)) }; take tail=RW<char>(array_shift<char>(str,len)); tail==0; each(integer k; 0<=k && k<len) { is_some(B[k]) && (integer)get_opt(B[k])==orig[k] };
+                                                         ^~~~~~~~~~~~~~~~~~~~~~~~ 
+p014_all_prefixes.c:66:13: warning: focus: index added, no effect on existing resources (yet).
+        /*@ focus PrefixRow, i; @*/
+            ^~~~~~~~~~~~~~~~~~~ 
+Using quantifiers to describe result of an array merge.
+[1/1]: all_prefixes -- pass

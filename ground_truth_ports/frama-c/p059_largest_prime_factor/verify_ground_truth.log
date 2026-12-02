@@ -1,0 +1,63 @@
+verified
+[kernel] Parsing /home/yangfp/CAV-bench/ground_truth_ports/frama-c/p059_largest_prime_factor/p059_largest_prime_factor.c (with preprocessing)
+[wp] Running WP plugin...
+[rte:annot] annotating function largest_prime_factor
+[wp] 20 goals scheduled
+[wp] [Timeout] typed_largest_prime_factor_loop_variant_2_decrease (Qed 6ms) (Alt-Ergo)
+[wp] Proved goals:   21 / 22
+  Terminating:       1
+  Unreachable:       1
+  Qed:              13 (2ms-2ms-11ms)
+  Alt-Ergo 2.6.2:    6 (13ms-23ms-35ms)
+  Timeout:           1
+
+[kernel] Parsing /home/yangfp/CAV-bench/ground_truth_ports/frama-c/p059_largest_prime_factor/p059_largest_prime_factor.c (with preprocessing)
+[wp] Running WP plugin...
+[rte:annot] annotating function largest_prime_factor
+[wp] 20 goals scheduled
+[wp] [Unknown] typed_largest_prime_factor_loop_invariant_preserved (Qed 9ms) (Coq)
+[wp] [Unknown] typed_largest_prime_factor_assert_rte_signed_overflow (Qed 3ms) (Coq)
+[wp] [Unknown] typed_largest_prime_factor_ensures (Qed 2ms) (Coq)
+[wp] [Unknown] typed_largest_prime_factor_loop_invariant_2_preserved (Qed 7ms) (Coq)
+[wp] [Unknown] typed_largest_prime_factor_loop_invariant_2_established (Qed 3ms) (Coq)
+[wp] [Unknown] typed_largest_prime_factor_assert_rte_signed_overflow_2 (Qed 3ms) (Coq)
+[wp] [Unknown] typed_largest_prime_factor_loop_variant_2_decrease (Qed 5ms) (Coq)
+[wp] Proved goals:   15 / 22
+  Terminating:     1
+  Unreachable:     1
+  Qed:            13 (2ms-2ms-9ms)
+  Unknown:         7
+
+largest_prime_factor_loop_variant_2_decrease.v
+wp_goal
+     : forall i i1 i2 i3 : int,
+       let x := L_last_factor i1 2 in
+       let x1 := (1 + i)%Z in
+       let x2 := (i2 ÷ i)%Z in
+       let x3 := (i3 ÷ i)%Z in
+       i <> 0%Z ->
+       Z.rem i2 i = 0%Z ->
+       L_composite_from i1 2 = 1%Z ->
+       L_last_factor i3 i = x ->
+       L_last_factor (L_strip_factor i3 i) x1 = x ->
+       L_last_factor (L_strip_factor i2 i) x1 = x ->
+       L_last_factor (L_strip_factor x2 i) x1 = x ->
+       (i < i2)%Z ->
+       (i <= x3)%Z ->
+       (2 <= i3)%Z ->
+       (2 <= i2)%Z ->
+       (2 <= i1)%Z ->
+       (2 <= i)%Z ->
+       (i <= 46340)%Z ->
+       (i <= 46341)%Z ->
+       (i3 <= 2147483647)%Z ->
+       (i2 <= 2147483647)%Z ->
+       (i1 <= 2147483647)%Z ->
+       (2 <= x2)%Z ->
+       (x3 <= 2147483647)%Z ->
+       (x2 <= 2147483647)%Z ->
+       is_sint32 i3 ->
+       is_sint32 i2 ->
+       is_sint32 i1 -> is_sint32 i -> is_sint32 x2 -> (x2 < i2)%Z
+
+Verified all 20 WP report goals, 1 via Coq; replayed 1 saved Coq proofs.

@@ -1,0 +1,13 @@
+verified
+[kernel] Parsing /home/yangfp/CAV-bench/ground_truth_ports/frama-c/p114_minSubArraySum/p114_minSubArraySum.c (with preprocessing)
+[wp] Running WP plugin...
+[rte:annot] annotating function p114_minSubArraySum
+[wp] 18 goals scheduled
+[wp] Proved goals:   20 / 20
+  Terminating:       1
+  Unreachable:       1
+  Qed:               9 (3ms-8ms-57ms)
+  Alt-Ergo 2.6.2:    8 (15ms-28ms)
+  Z3 4.13.3:         1 (11ms)
+
+Verified all 18 WP report goals, 0 via Coq; replayed 0 saved Coq proofs.

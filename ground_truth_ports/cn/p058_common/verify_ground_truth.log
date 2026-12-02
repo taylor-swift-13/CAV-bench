@@ -1,0 +1,12 @@
+verified
+p058_common.c:60:14: warning: experimental keyword 'cn_ghost' (use of experimental features is discouraged)
+    requires cn_ghost map<integer,integer> a; !is_null(array); 0<=init_size && init_size<=size && size<2147483647;
+             ^~~~~~~~ 
+p058_common.c:87:92: warning: CN pointer equality is not the same as C's (will not warn again). Please use `ptr_eq` or `is_null` (maybe `addr_eq`).
+        !is_null(out); !is_null(data); take D=RW<int *>(member_shift<IntArray>(out,data)); D==data; take N=RW<int>(member_shift<IntArray>(out,size)); N==0;
+                                                                                           ~^~~~~~ 
+[1/2]: contains -- pass
+p058_common.c:104:17: warning: focus: index added, no effect on existing resources (yet).
+            /*@ focus RW<int>, output_size; @*/
+                ^~~~~~~~~~~~~~~~~~~~~~~~~~~ 
+[2/2]: p058_common -- pass

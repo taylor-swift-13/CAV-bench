@@ -1,0 +1,14 @@
+verified
+[kernel] Parsing /home/yangfp/CAV-bench/ground_truth_ports/frama-c/p018_how_many_times/p018_how_many_times.c (with preprocessing)
+[wp] Running WP plugin...
+[rte:annot] annotating function p018_how_many_times
+[kernel:annot:missing-spec] /home/yangfp/CAV-bench/ground_truth_ports/frama-c/p018_how_many_times/p018_how_many_times.c:10: Warning: 
+  Neither code nor explicit exits and terminates for function strlen,
+   generating default clauses. See -generated-spec-* options for more info
+[wp] 47 goals scheduled
+[wp] Proved goals:   47 / 47
+  Qed:              27 (6ms-12ms-103ms)
+  Alt-Ergo 2.6.2:   19 (14ms-24ms-57ms)
+  Z3 4.13.3:         1 (29ms)
+
+Verified all 47 WP report goals, 0 via Coq; replayed 0 saved Coq proofs.

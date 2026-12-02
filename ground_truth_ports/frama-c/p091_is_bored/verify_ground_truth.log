@@ -1,0 +1,14 @@
+verified
+[kernel] Parsing /home/yangfp/CAV-bench/ground_truth_ports/frama-c/p091_is_bored/p091_is_bored.c (with preprocessing)
+[wp] Running WP plugin...
+[rte:annot] annotating function p091_is_bored
+[kernel:annot:missing-spec] /home/yangfp/CAV-bench/ground_truth_ports/frama-c/p091_is_bored/p091_is_bored.c:10: Warning: 
+  Neither code nor explicit exits and terminates for function strlen,
+   generating default clauses. See -generated-spec-* options for more info
+[wp] 24 goals scheduled
+[wp] Proved goals:   24 / 24
+  Qed:              17 (5ms-17ms-340ms)
+  Alt-Ergo 2.6.2:    6 (17ms-37ms)
+  Z3 4.13.3:         1 (23ms)
+
+Verified all 24 WP report goals, 0 via Coq; replayed 0 saved Coq proofs.

@@ -1,0 +1,23 @@
+verified
+[kernel] Parsing wp.c (with preprocessing)
+[wp] Running WP plugin...
+[rte:annot] annotating function is_multiply_prime
+[wp] 1 goal scheduled
+[wp] [Unknown] typed_lemma_factor_bridge (Coq)
+[wp] Proved goals:    0 / 1
+  Qed:             0
+  Unknown:         1
+[kernel] Parsing wp.c (with preprocessing)
+[wp] Running WP plugin...
+[rte:annot] annotating function is_multiply_prime
+[wp] 24 goals scheduled
+[wp] Warning: Missing script(s) for prover Coq 8.20.1.
+  Use -wp-interactive=fix for interactive proving.
+[wp] Proved goals:   26 / 26
+  Terminating:       1
+  Unreachable:       1
+  Qed:              14 (3ms-4ms-21ms)
+  Alt-Ergo 2.6.2:    8 (15ms-35ms)
+  Coq 8.20.1:        1 (231ms)
+  Z3 4.13.3:         1 (16ms)
+24 report entries passed, including the Coq bridge and C postcondition.
