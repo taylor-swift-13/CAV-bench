@@ -263,7 +263,8 @@ Definition p080_is_happy_return_wit_1 :=
 forall (s_pre: Z) (len: Z) (l: (@list Z)) (i: Z) (PreH1 : (i >= len)) (PreH2 : (3 <= len)) (PreH3 : (len < INT_MAX)) (PreH4 : ((Zlength (l)) = len)) (PreH5 : (problem_80_pre l )) (PreH6 : (ascii_range l )) (PreH7 : forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < len)) -> ((Znth (k_2) (l) (0)) <> 0))) (PreH8 : (2 <= i)) (PreH9 : (i <= len)) (PreH10 : (happy_prefix i l )) (PreH11 : (happy_adjacent i l )) ,
   (CharArray.full s_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
 |--
-  “ forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0)) ” 
+  “ (1 = 1) ” 
+  &&  “ forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0)) ” 
   &&  “ (problem_80_spec l 1 ) ”
   &&  (CharArray.full s_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
 ) \/
@@ -291,7 +292,8 @@ Definition p080_is_happy_return_wit_2 :=
 forall (s_pre: Z) (len: Z) (l: (@list Z)) (i: Z) (PreH1 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) = (Znth (i - 2 ) (app (l) ((cons (0) ((@nil Z))))) 0))) (PreH2 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <> (Znth (i - 1 ) (app (l) ((cons (0) ((@nil Z))))) 0))) (PreH3 : (i < len)) (PreH4 : (3 <= len)) (PreH5 : (len < INT_MAX)) (PreH6 : ((Zlength (l)) = len)) (PreH7 : (problem_80_pre l )) (PreH8 : (ascii_range l )) (PreH9 : forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < len)) -> ((Znth (k_2) (l) (0)) <> 0))) (PreH10 : (2 <= i)) (PreH11 : (i <= len)) (PreH12 : (happy_prefix i l )) (PreH13 : (happy_adjacent i l )) ,
   (CharArray.full s_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
 |--
-  “ forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0)) ” 
+  “ (0 = 0) ” 
+  &&  “ forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0)) ” 
   &&  “ (problem_80_spec l 0 ) ”
   &&  (CharArray.full s_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
 ) \/
@@ -319,7 +321,8 @@ Definition p080_is_happy_return_wit_3 :=
 forall (s_pre: Z) (len: Z) (l: (@list Z)) (i: Z) (PreH1 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) = (Znth (i - 1 ) (app (l) ((cons (0) ((@nil Z))))) 0))) (PreH2 : (i < len)) (PreH3 : (3 <= len)) (PreH4 : (len < INT_MAX)) (PreH5 : ((Zlength (l)) = len)) (PreH6 : (problem_80_pre l )) (PreH7 : (ascii_range l )) (PreH8 : forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < len)) -> ((Znth (k_2) (l) (0)) <> 0))) (PreH9 : (2 <= i)) (PreH10 : (i <= len)) (PreH11 : (happy_prefix i l )) (PreH12 : (happy_adjacent i l )) ,
   (CharArray.full s_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
 |--
-  “ forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0)) ” 
+  “ (0 = 0) ” 
+  &&  “ forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0)) ” 
   &&  “ (problem_80_spec l 0 ) ”
   &&  (CharArray.full s_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
 ) \/
@@ -347,7 +350,8 @@ Definition p080_is_happy_return_wit_4 :=
 forall (s_pre: Z) (len: Z) (l: (@list Z)) (retval: Z) (PreH1 : ((Znth 0 (app (l) ((cons (0) ((@nil Z))))) 0) = (Znth 1 (app (l) ((cons (0) ((@nil Z))))) 0))) (PreH2 : (retval >= 3)) (PreH3 : (retval = len)) (PreH4 : forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < len)) -> ((Znth (k_2) (l) (0)) <> 0))) (PreH5 : (0 <= len)) (PreH6 : (len < INT_MAX)) (PreH7 : ((Zlength (l)) = len)) (PreH8 : (problem_80_pre l )) (PreH9 : (ascii_range l )) (PreH10 : forall (k_3: Z) , (((0 <= k_3) /\ (k_3 < len)) -> ((Znth (k_3) (l) (0)) <> 0))) ,
   (CharArray.full s_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
 |--
-  “ forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0)) ” 
+  “ (0 = 0) ” 
+  &&  “ forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0)) ” 
   &&  “ (problem_80_spec l 0 ) ”
   &&  (CharArray.full s_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
 ) \/
@@ -375,7 +379,8 @@ Definition p080_is_happy_return_wit_5 :=
 forall (s_pre: Z) (len: Z) (l: (@list Z)) (retval: Z) (PreH1 : (retval < 3)) (PreH2 : (retval = len)) (PreH3 : forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < len)) -> ((Znth (k_2) (l) (0)) <> 0))) (PreH4 : (0 <= len)) (PreH5 : (len < INT_MAX)) (PreH6 : ((Zlength (l)) = len)) (PreH7 : (problem_80_pre l )) (PreH8 : (ascii_range l )) (PreH9 : forall (k_3: Z) , (((0 <= k_3) /\ (k_3 < len)) -> ((Znth (k_3) (l) (0)) <> 0))) ,
   (CharArray.full s_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
 |--
-  “ forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0)) ” 
+  “ (0 = 0) ” 
+  &&  “ forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0)) ” 
   &&  “ (problem_80_spec l 0 ) ”
   &&  (CharArray.full s_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
 ) \/

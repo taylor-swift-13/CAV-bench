@@ -65,7 +65,8 @@ int p054_same_chars(char *s0, char *s1)
             no_zero(l1) &&
             CharArray::full(s0, n0 + 1, app(l0, cons(0, nil))) *
             CharArray::full(s1, n1 + 1, app(l1, cons(0, nil)))
-    Ensure problem_54_spec(l0, l1, __return) &&
+    Ensure (__return == 0 || __return == 1) &&
+        problem_54_spec(l0, l1, __return) &&
            (forall (k: Z), (0 <= k && k < n0) => Znth(k, l0, 0) != 0) &&
            (forall (k: Z), (0 <= k && k < n1) => Znth(k, l1, 0) != 0) &&
            CharArray::full(s0, n0 + 1, app(l0, cons(0, nil))) *

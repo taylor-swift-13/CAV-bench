@@ -349,7 +349,8 @@ Definition p134_check_if_last_char_is_a_letter_return_wit_1 :=
 forall (txt_pre: Z) (len: Z) (l: (@list Z)) (chr: Z) (PreH1 : ((Znth (len - 2 ) (app (l) ((cons (0) ((@nil Z))))) 0) <> 32)) (PreH2 : (1 < len)) (PreH3 : (chr = (Znth ((len - 1 )) (l) (0)))) (PreH4 : (is_alpha chr )) (PreH5 : ((Zlength (l)) = len)) (PreH6 : (ascii_range l )) (PreH7 : (problem_134_pre l )) (PreH8 : forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < len)) -> ((Znth (k_2) (l) (0)) <> 0))) ,
   (CharArray.full txt_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
 |--
-  “ forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0)) ” 
+  “ (0 = 0) ” 
+  &&  “ forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0)) ” 
   &&  “ (problem_134_spec l 0 ) ”
   &&  (CharArray.full txt_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
 ) \/
@@ -377,7 +378,8 @@ Definition p134_check_if_last_char_is_a_letter_return_wit_2 :=
 forall (txt_pre: Z) (len: Z) (l: (@list Z)) (chr: Z) (PreH1 : ((Znth (len - 2 ) (app (l) ((cons (0) ((@nil Z))))) 0) = 32)) (PreH2 : (1 < len)) (PreH3 : (chr = (Znth ((len - 1 )) (l) (0)))) (PreH4 : (is_alpha chr )) (PreH5 : ((Zlength (l)) = len)) (PreH6 : (ascii_range l )) (PreH7 : (problem_134_pre l )) (PreH8 : forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < len)) -> ((Znth (k_2) (l) (0)) <> 0))) ,
   (CharArray.full txt_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
 |--
-  “ forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0)) ” 
+  “ (1 = 1) ” 
+  &&  “ forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0)) ” 
   &&  “ (problem_134_spec l 1 ) ”
   &&  (CharArray.full txt_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
 ) \/
@@ -405,7 +407,8 @@ Definition p134_check_if_last_char_is_a_letter_return_wit_3 :=
 forall (txt_pre: Z) (len: Z) (l: (@list Z)) (retval: Z) (PreH1 : (retval = 1)) (PreH2 : ((Znth (retval - 1 ) (app (l) ((cons (0) ((@nil Z))))) 0) <= 122)) (PreH3 : ((Znth (retval - 1 ) (app (l) ((cons (0) ((@nil Z))))) 0) <= 90)) (PreH4 : ((Znth (retval - 1 ) (app (l) ((cons (0) ((@nil Z))))) 0) >= 65)) (PreH5 : (retval <> 0)) (PreH6 : (retval = len)) (PreH7 : forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < len)) -> ((Znth (k_2) (l) (0)) <> 0))) (PreH8 : (0 <= len)) (PreH9 : (len < INT_MAX)) (PreH10 : ((Zlength (l)) = len)) (PreH11 : (ascii_range l )) (PreH12 : (problem_134_pre l )) (PreH13 : forall (k_3: Z) , (((0 <= k_3) /\ (k_3 < len)) -> ((Znth (k_3) (l) (0)) <> 0))) ,
   (CharArray.full txt_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
 |--
-  “ forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0)) ” 
+  “ (1 = 1) ” 
+  &&  “ forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0)) ” 
   &&  “ (problem_134_spec l 1 ) ”
   &&  (CharArray.full txt_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
 ) \/
@@ -433,7 +436,8 @@ Definition p134_check_if_last_char_is_a_letter_return_wit_4 :=
 forall (txt_pre: Z) (len: Z) (l: (@list Z)) (retval: Z) (PreH1 : (retval = 1)) (PreH2 : ((Znth (retval - 1 ) (app (l) ((cons (0) ((@nil Z))))) 0) <= 122)) (PreH3 : ((Znth (retval - 1 ) (app (l) ((cons (0) ((@nil Z))))) 0) >= 97)) (PreH4 : ((Znth (retval - 1 ) (app (l) ((cons (0) ((@nil Z))))) 0) > 90)) (PreH5 : ((Znth (retval - 1 ) (app (l) ((cons (0) ((@nil Z))))) 0) >= 65)) (PreH6 : (retval <> 0)) (PreH7 : (retval = len)) (PreH8 : forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < len)) -> ((Znth (k_2) (l) (0)) <> 0))) (PreH9 : (0 <= len)) (PreH10 : (len < INT_MAX)) (PreH11 : ((Zlength (l)) = len)) (PreH12 : (ascii_range l )) (PreH13 : (problem_134_pre l )) (PreH14 : forall (k_3: Z) , (((0 <= k_3) /\ (k_3 < len)) -> ((Znth (k_3) (l) (0)) <> 0))) ,
   (CharArray.full txt_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
 |--
-  “ forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0)) ” 
+  “ (1 = 1) ” 
+  &&  “ forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0)) ” 
   &&  “ (problem_134_spec l 1 ) ”
   &&  (CharArray.full txt_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
 ) \/
@@ -461,7 +465,8 @@ Definition p134_check_if_last_char_is_a_letter_return_wit_5 :=
 forall (txt_pre: Z) (len: Z) (l: (@list Z)) (retval: Z) (PreH1 : ((Znth (retval - 1 ) (app (l) ((cons (0) ((@nil Z))))) 0) > 122)) (PreH2 : ((Znth (retval - 1 ) (app (l) ((cons (0) ((@nil Z))))) 0) >= 97)) (PreH3 : ((Znth (retval - 1 ) (app (l) ((cons (0) ((@nil Z))))) 0) > 90)) (PreH4 : ((Znth (retval - 1 ) (app (l) ((cons (0) ((@nil Z))))) 0) >= 65)) (PreH5 : (retval <> 0)) (PreH6 : (retval = len)) (PreH7 : forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < len)) -> ((Znth (k_2) (l) (0)) <> 0))) (PreH8 : (0 <= len)) (PreH9 : (len < INT_MAX)) (PreH10 : ((Zlength (l)) = len)) (PreH11 : (ascii_range l )) (PreH12 : (problem_134_pre l )) (PreH13 : forall (k_3: Z) , (((0 <= k_3) /\ (k_3 < len)) -> ((Znth (k_3) (l) (0)) <> 0))) ,
   (CharArray.full txt_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
 |--
-  “ forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0)) ” 
+  “ (0 = 0) ” 
+  &&  “ forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0)) ” 
   &&  “ (problem_134_spec l 0 ) ”
   &&  (CharArray.full txt_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
 ) \/
@@ -489,7 +494,8 @@ Definition p134_check_if_last_char_is_a_letter_return_wit_6 :=
 forall (txt_pre: Z) (len: Z) (l: (@list Z)) (retval: Z) (PreH1 : ((Znth (retval - 1 ) (app (l) ((cons (0) ((@nil Z))))) 0) < 97)) (PreH2 : ((Znth (retval - 1 ) (app (l) ((cons (0) ((@nil Z))))) 0) > 90)) (PreH3 : ((Znth (retval - 1 ) (app (l) ((cons (0) ((@nil Z))))) 0) >= 65)) (PreH4 : (retval <> 0)) (PreH5 : (retval = len)) (PreH6 : forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < len)) -> ((Znth (k_2) (l) (0)) <> 0))) (PreH7 : (0 <= len)) (PreH8 : (len < INT_MAX)) (PreH9 : ((Zlength (l)) = len)) (PreH10 : (ascii_range l )) (PreH11 : (problem_134_pre l )) (PreH12 : forall (k_3: Z) , (((0 <= k_3) /\ (k_3 < len)) -> ((Znth (k_3) (l) (0)) <> 0))) ,
   (CharArray.full txt_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
 |--
-  “ forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0)) ” 
+  “ (0 = 0) ” 
+  &&  “ forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0)) ” 
   &&  “ (problem_134_spec l 0 ) ”
   &&  (CharArray.full txt_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
 ) \/
@@ -517,7 +523,8 @@ Definition p134_check_if_last_char_is_a_letter_return_wit_7 :=
 forall (txt_pre: Z) (len: Z) (l: (@list Z)) (retval: Z) (PreH1 : ((Znth (retval - 1 ) (app (l) ((cons (0) ((@nil Z))))) 0) < 65)) (PreH2 : (retval <> 0)) (PreH3 : (retval = len)) (PreH4 : forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < len)) -> ((Znth (k_2) (l) (0)) <> 0))) (PreH5 : (0 <= len)) (PreH6 : (len < INT_MAX)) (PreH7 : ((Zlength (l)) = len)) (PreH8 : (ascii_range l )) (PreH9 : (problem_134_pre l )) (PreH10 : forall (k_3: Z) , (((0 <= k_3) /\ (k_3 < len)) -> ((Znth (k_3) (l) (0)) <> 0))) ,
   (CharArray.full txt_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
 |--
-  “ forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0)) ” 
+  “ (0 = 0) ” 
+  &&  “ forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0)) ” 
   &&  “ (problem_134_spec l 0 ) ”
   &&  (CharArray.full txt_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
 ) \/
@@ -545,7 +552,8 @@ Definition p134_check_if_last_char_is_a_letter_return_wit_8 :=
 forall (txt_pre: Z) (len: Z) (l: (@list Z)) (retval: Z) (PreH1 : (retval = 0)) (PreH2 : (retval = len)) (PreH3 : forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < len)) -> ((Znth (k_2) (l) (0)) <> 0))) (PreH4 : (0 <= len)) (PreH5 : (len < INT_MAX)) (PreH6 : ((Zlength (l)) = len)) (PreH7 : (ascii_range l )) (PreH8 : (problem_134_pre l )) (PreH9 : forall (k_3: Z) , (((0 <= k_3) /\ (k_3 < len)) -> ((Znth (k_3) (l) (0)) <> 0))) ,
   (CharArray.full txt_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
 |--
-  “ forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0)) ” 
+  “ (0 = 0) ” 
+  &&  “ forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0)) ” 
   &&  “ (problem_134_spec l 0 ) ”
   &&  (CharArray.full txt_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
 ) \/

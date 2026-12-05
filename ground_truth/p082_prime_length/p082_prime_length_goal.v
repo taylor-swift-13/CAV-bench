@@ -191,7 +191,8 @@ Definition p082_prime_length_return_wit_1 :=
 forall (str_pre: Z) (len: Z) (l: (@list Z)) (i: Z) (PreH1 : ((i * i ) > len)) (PreH2 : ((Zlength (l)) = len)) (PreH3 : (problem_82_pre l )) (PreH4 : forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < len)) -> ((Znth (k_2) (l) (0)) <> 0))) (PreH5 : (2 <= len)) (PreH6 : (len <= 2147302921)) (PreH7 : (2 <= i)) (PreH8 : (i <= 46340)) (PreH9 : (prime_prefix i len )) ,
   (CharArray.full str_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
 |--
-  “ forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0)) ” 
+  “ (1 = 1) ” 
+  &&  “ forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0)) ” 
   &&  “ (problem_82_spec l 1 ) ”
   &&  (CharArray.full str_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
 ) \/
@@ -219,7 +220,8 @@ Definition p082_prime_length_return_wit_2 :=
 forall (str_pre: Z) (len: Z) (l: (@list Z)) (i: Z) (PreH1 : ((len % ( i ) ) = 0)) (PreH2 : ((i * i ) <= len)) (PreH3 : ((Zlength (l)) = len)) (PreH4 : (problem_82_pre l )) (PreH5 : forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < len)) -> ((Znth (k_2) (l) (0)) <> 0))) (PreH6 : (2 <= len)) (PreH7 : (len <= 2147302921)) (PreH8 : (2 <= i)) (PreH9 : (i <= 46340)) (PreH10 : (prime_prefix i len )) ,
   (CharArray.full str_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
 |--
-  “ forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0)) ” 
+  “ (0 = 0) ” 
+  &&  “ forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0)) ” 
   &&  “ (problem_82_spec l 0 ) ”
   &&  (CharArray.full str_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
 ) \/
@@ -247,7 +249,8 @@ Definition p082_prime_length_return_wit_3 :=
 forall (str_pre: Z) (len: Z) (l: (@list Z)) (retval: Z) (PreH1 : (retval < 2)) (PreH2 : (retval = len)) (PreH3 : forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < len)) -> ((Znth (k_2) (l) (0)) <> 0))) (PreH4 : (0 <= len)) (PreH5 : (len <= 2147302921)) (PreH6 : ((Zlength (l)) = len)) (PreH7 : (problem_82_pre l )) (PreH8 : forall (k_3: Z) , (((0 <= k_3) /\ (k_3 < len)) -> ((Znth (k_3) (l) (0)) <> 0))) ,
   (CharArray.full str_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
 |--
-  “ forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0)) ” 
+  “ (0 = 0) ” 
+  &&  “ forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0)) ” 
   &&  “ (problem_82_spec l 0 ) ”
   &&  (CharArray.full str_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
 ) \/

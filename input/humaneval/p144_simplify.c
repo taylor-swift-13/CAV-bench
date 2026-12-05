@@ -57,6 +57,7 @@ int p144_simplify(char *x, char *n)
         CharArray::full(x, lenx + 1, app(lx, cons(0, nil))) *
         CharArray::full(n, lenn + 1, app(ln, cons(0, nil)))
     Ensure
+        (__return == 0 || __return == 1) &&
         (forall (k: Z), (0 <= k && k < lenx) => Znth(k, lx, 0) != 0) &&
         (forall (k: Z), (0 <= k && k < lenn) => Znth(k, ln, 0) != 0) &&
         problem_144_spec(lx, ln, __return) &&

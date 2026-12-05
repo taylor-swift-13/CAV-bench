@@ -206,7 +206,8 @@ Definition p048_is_palindrome_return_wit_1 :=
 forall (text_pre: Z) (n: Z) (l: (@list Z)) (j: Z) (i: Z) (PreH1 : (i >= j)) (PreH2 : (0 < n)) (PreH3 : (n < INT_MAX)) (PreH4 : ((Zlength (l)) = n)) (PreH5 : (problem_48_pre l )) (PreH6 : (ascii_range l )) (PreH7 : forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < n)) -> ((Znth (k_2) (l) (0)) <> 0))) (PreH8 : (0 <= i)) (PreH9 : (i <= n)) (PreH10 : (0 <= j)) (PreH11 : (j < n)) (PreH12 : ((i + j ) = (n - 1 ))) (PreH13 : forall (k_3: Z) , (((0 <= k_3) /\ (k_3 < i)) -> ((Znth (k_3) (l) (0)) = (Znth (((n - 1 ) - k_3 )) (l) (0))))) ,
   (CharArray.full text_pre (n + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
 |--
-  “ forall (k: Z) , (((0 <= k) /\ (k < n)) -> ((Znth (k) (l) (0)) <> 0)) ” 
+  “ (1 = 1) ” 
+  &&  “ forall (k: Z) , (((0 <= k) /\ (k < n)) -> ((Znth (k) (l) (0)) <> 0)) ” 
   &&  “ (problem_48_spec l 1 ) ”
   &&  (CharArray.full text_pre (n + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
 ) \/
@@ -234,7 +235,8 @@ Definition p048_is_palindrome_return_wit_2 :=
 forall (text_pre: Z) (n: Z) (l: (@list Z)) (j: Z) (i: Z) (PreH1 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <> (Znth j (app (l) ((cons (0) ((@nil Z))))) 0))) (PreH2 : (i < j)) (PreH3 : (0 < n)) (PreH4 : (n < INT_MAX)) (PreH5 : ((Zlength (l)) = n)) (PreH6 : (problem_48_pre l )) (PreH7 : (ascii_range l )) (PreH8 : forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < n)) -> ((Znth (k_2) (l) (0)) <> 0))) (PreH9 : (0 <= i)) (PreH10 : (i <= n)) (PreH11 : (0 <= j)) (PreH12 : (j < n)) (PreH13 : ((i + j ) = (n - 1 ))) (PreH14 : forall (k_3: Z) , (((0 <= k_3) /\ (k_3 < i)) -> ((Znth (k_3) (l) (0)) = (Znth (((n - 1 ) - k_3 )) (l) (0))))) ,
   (CharArray.full text_pre (n + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
 |--
-  “ forall (k: Z) , (((0 <= k) /\ (k < n)) -> ((Znth (k) (l) (0)) <> 0)) ” 
+  “ (0 = 0) ” 
+  &&  “ forall (k: Z) , (((0 <= k) /\ (k < n)) -> ((Znth (k) (l) (0)) <> 0)) ” 
   &&  “ (problem_48_spec l 0 ) ”
   &&  (CharArray.full text_pre (n + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
 ) \/
@@ -262,7 +264,8 @@ Definition p048_is_palindrome_return_wit_3 :=
 forall (text_pre: Z) (n: Z) (l: (@list Z)) (retval: Z) (PreH1 : (retval = 0)) (PreH2 : (retval = n)) (PreH3 : forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < n)) -> ((Znth (k_2) (l) (0)) <> 0))) (PreH4 : (0 <= n)) (PreH5 : (n < INT_MAX)) (PreH6 : ((Zlength (l)) = n)) (PreH7 : (problem_48_pre l )) (PreH8 : (ascii_range l )) (PreH9 : forall (k_3: Z) , (((0 <= k_3) /\ (k_3 < n)) -> ((Znth (k_3) (l) (0)) <> 0))) ,
   (CharArray.full text_pre (n + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
 |--
-  “ forall (k: Z) , (((0 <= k) /\ (k < n)) -> ((Znth (k) (l) (0)) <> 0)) ” 
+  “ (1 = 1) ” 
+  &&  “ forall (k: Z) , (((0 <= k) /\ (k < n)) -> ((Znth (k) (l) (0)) <> 0)) ” 
   &&  “ (problem_48_spec l 1 ) ”
   &&  (CharArray.full text_pre (n + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
 ) \/

@@ -412,7 +412,8 @@ forall (s1_pre: Z) (s0_pre: Z) (n1: Z) (l1: (@list Z)) (n0: Z) (l0: (@list Z)) (
   (CharArray.full s0_pre (n0 + 1 ) (app (l0) ((cons (0) ((@nil Z))))) )
   **  (CharArray.full s1_pre (n1 + 1 ) (app (l1) ((cons (0) ((@nil Z))))) )
 |--
-  “ (problem_54_spec l0 l1 1 ) ” 
+  “ (1 = 1) ” 
+  &&  “ (problem_54_spec l0 l1 1 ) ” 
   &&  “ forall (k: Z) , (((0 <= k) /\ (k < n0)) -> ((Znth (k) (l0) (0)) <> 0)) ” 
   &&  “ forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < n1)) -> ((Znth (k_2) (l1) (0)) <> 0)) ”
   &&  (CharArray.full s0_pre (n0 + 1 ) (app (l0) ((cons (0) ((@nil Z))))) )
@@ -449,7 +450,8 @@ forall (s1_pre: Z) (s0_pre: Z) (n1: Z) (l1: (@list Z)) (n0: Z) (l0: (@list Z)) (
   (CharArray.full s0_pre (n0 + 1 ) (app (l0) ((cons (0) ((@nil Z))))) )
   **  (CharArray.full s1_pre (n1 + 1 ) (app (l1) ((cons (0) ((@nil Z))))) )
 |--
-  “ (problem_54_spec l0 l1 0 ) ” 
+  “ (0 = 0) ” 
+  &&  “ (problem_54_spec l0 l1 0 ) ” 
   &&  “ forall (k: Z) , (((0 <= k) /\ (k < n0)) -> ((Znth (k) (l0) (0)) <> 0)) ” 
   &&  “ forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < n1)) -> ((Znth (k_2) (l1) (0)) <> 0)) ”
   &&  (CharArray.full s0_pre (n0 + 1 ) (app (l0) ((cons (0) ((@nil Z))))) )
@@ -486,7 +488,8 @@ forall (s1_pre: Z) (s0_pre: Z) (n1: Z) (l1: (@list Z)) (n0: Z) (l0: (@list Z)) (
   (CharArray.full s1_pre (n1 + 1 ) (app (l1) ((cons (0) ((@nil Z))))) )
   **  (CharArray.full s0_pre (n0 + 1 ) (app (l0) ((cons (0) ((@nil Z))))) )
 |--
-  “ (problem_54_spec l0 l1 0 ) ” 
+  “ (0 = 0) ” 
+  &&  “ (problem_54_spec l0 l1 0 ) ” 
   &&  “ forall (k: Z) , (((0 <= k) /\ (k < n0)) -> ((Znth (k) (l0) (0)) <> 0)) ” 
   &&  “ forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < n1)) -> ((Znth (k_2) (l1) (0)) <> 0)) ”
   &&  (CharArray.full s0_pre (n0 + 1 ) (app (l0) ((cons (0) ((@nil Z))))) )

@@ -2312,7 +2312,8 @@ forall (n_pre: Z) (x_pre: Z) (dn: Z) (cn: Z) (bx: Z) (ax: Z) (sn: Z) (sx: Z) (le
   (CharArray.full x_pre (lenx + 1 ) (app (lx) ((cons (0) ((@nil Z))))) )
   **  (CharArray.full n_pre (lenn + 1 ) (app (ln) ((cons (0) ((@nil Z))))) )
 |--
-  “ forall (k: Z) , (((0 <= k) /\ (k < lenx)) -> ((Znth (k) (lx) (0)) <> 0)) ” 
+  “ (0 = 0) ” 
+  &&  “ forall (k: Z) , (((0 <= k) /\ (k < lenx)) -> ((Znth (k) (lx) (0)) <> 0)) ” 
   &&  “ forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < lenn)) -> ((Znth (k_2) (ln) (0)) <> 0)) ” 
   &&  “ (problem_144_spec lx ln 0 ) ”
   &&  (CharArray.full x_pre (lenx + 1 ) (app (lx) ((cons (0) ((@nil Z))))) )
@@ -2349,7 +2350,8 @@ forall (n_pre: Z) (x_pre: Z) (dn: Z) (cn: Z) (bx: Z) (ax: Z) (sn: Z) (sx: Z) (le
   (CharArray.full x_pre (lenx + 1 ) (app (lx) ((cons (0) ((@nil Z))))) )
   **  (CharArray.full n_pre (lenn + 1 ) (app (ln) ((cons (0) ((@nil Z))))) )
 |--
-  “ forall (k: Z) , (((0 <= k) /\ (k < lenx)) -> ((Znth (k) (lx) (0)) <> 0)) ” 
+  “ (1 = 1) ” 
+  &&  “ forall (k: Z) , (((0 <= k) /\ (k < lenx)) -> ((Znth (k) (lx) (0)) <> 0)) ” 
   &&  “ forall (k_2: Z) , (((0 <= k_2) /\ (k_2 < lenn)) -> ((Znth (k_2) (ln) (0)) <> 0)) ” 
   &&  “ (problem_144_spec lx ln 1 ) ”
   &&  (CharArray.full x_pre (lenx + 1 ) (app (lx) ((cons (0) ((@nil Z))))) )

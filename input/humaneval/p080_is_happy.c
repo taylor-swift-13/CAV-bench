@@ -44,6 +44,7 @@ int p080_is_happy(char *s)
         (forall (k: Z), (0 <= k && k < len) => Znth(k, l, 0) != 0) &&
         CharArray::full(s, len + 1, app(l, cons(0, nil)))
     Ensure
+        (__return == 0 || __return == 1) &&
         (forall (k: Z), (0 <= k && k < len) => Znth(k, l, 0) != 0) &&
         problem_80_spec(l, __return) &&
         CharArray::full(s, len + 1, app(l, cons(0, nil)))

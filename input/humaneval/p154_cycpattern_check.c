@@ -126,6 +126,7 @@ int p154_cycpattern_check(char *a, char *b)
         CharArray::full(a, n + 1, app(a_l, cons(0, nil))) *
         CharArray::full(b, m + 1, app(b_l, cons(0, nil)))
     Ensure
+        (__return == 0 || __return == 1) &&
         (forall (k: Z), (0 <= k && k < n) => Znth(k, a_l, 0) != 0) &&
         (forall (k: Z), (0 <= k && k < m) => Znth(k, b_l, 0) != 0) &&
         problem_154_spec(a_l, b_l, __return) &&

@@ -50,6 +50,7 @@ Proof.
   split_pure_spatial.
   - cancel (CharArray.full text_pre (n + 1) (app l (cons 0 nil))).
   - split_pures.
+    + dump_pre_spatial; reflexivity.
     + dump_pre_spatial; assumption.
     + dump_pre_spatial.
       unfold problem_48_spec, bool_of, palindrome.
@@ -73,6 +74,7 @@ Proof.
   split_pure_spatial.
   - cancel (CharArray.full text_pre (n + 1) (app l (cons 0 nil))).
   - split_pures.
+    + dump_pre_spatial; reflexivity.
     + dump_pre_spatial; assumption.
     + dump_pre_spatial.
       unfold problem_48_spec, bool_of, palindrome.
@@ -107,6 +109,7 @@ Proof.
   split_pure_spatial.
   - cancel (CharArray.full text_pre (n + 1) (app l (cons 0 nil))).
   - split_pures.
+    + dump_pre_spatial; reflexivity.
     + dump_pre_spatial; assumption.
     + dump_pre_spatial.
       unfold problem_48_spec, bool_of, palindrome.

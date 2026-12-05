@@ -415,7 +415,8 @@ Definition p061_correct_bracketing_return_wit_1 :=
 forall (brackets_pre: Z) (len: Z) (l: (@list Z)) (level: Z) (i: Z) (PreH1 : (level = 0)) (PreH2 : (i >= len)) (PreH3 : (0 <= len)) (PreH4 : (len < INT_MAX)) (PreH5 : ((Zlength (l)) = len)) (PreH6 : (ascii_range l )) (PreH7 : (problem_61_pre l )) (PreH8 : (0 <= i)) (PreH9 : (i <= len)) (PreH10 : (0 <= level)) (PreH11 : (level <= i)) (PreH12 : (level = (paren_level_upto (i) (l)))) (PreH13 : (paren_nonnegative_prefix i l )) ,
   (CharArray.full brackets_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
 |--
-  “ forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0)) ” 
+  “ (1 = 1) ” 
+  &&  “ forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0)) ” 
   &&  “ (problem_61_spec l 1 ) ”
   &&  (CharArray.full brackets_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
 ) \/
@@ -443,7 +444,8 @@ Definition p061_correct_bracketing_return_wit_2 :=
 forall (brackets_pre: Z) (len: Z) (l: (@list Z)) (level: Z) (i: Z) (PreH1 : (level <> 0)) (PreH2 : (i >= len)) (PreH3 : (0 <= len)) (PreH4 : (len < INT_MAX)) (PreH5 : ((Zlength (l)) = len)) (PreH6 : (ascii_range l )) (PreH7 : (problem_61_pre l )) (PreH8 : (0 <= i)) (PreH9 : (i <= len)) (PreH10 : (0 <= level)) (PreH11 : (level <= i)) (PreH12 : (level = (paren_level_upto (i) (l)))) (PreH13 : (paren_nonnegative_prefix i l )) ,
   (CharArray.full brackets_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
 |--
-  “ forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0)) ” 
+  “ (0 = 0) ” 
+  &&  “ forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0)) ” 
   &&  “ (problem_61_spec l 0 ) ”
   &&  (CharArray.full brackets_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
 ) \/
@@ -471,7 +473,8 @@ Definition p061_correct_bracketing_return_wit_3 :=
 forall (brackets_pre: Z) (len: Z) (l: (@list Z)) (level: Z) (i: Z) (PreH1 : ((level - 1 ) < 0)) (PreH2 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) = 41)) (PreH3 : ((Znth i (app (l) ((cons (0) ((@nil Z))))) 0) <> 40)) (PreH4 : (i < len)) (PreH5 : (0 <= len)) (PreH6 : (len < INT_MAX)) (PreH7 : ((Zlength (l)) = len)) (PreH8 : (ascii_range l )) (PreH9 : (problem_61_pre l )) (PreH10 : (0 <= i)) (PreH11 : (i <= len)) (PreH12 : (0 <= level)) (PreH13 : (level <= i)) (PreH14 : (level = (paren_level_upto (i) (l)))) (PreH15 : (paren_nonnegative_prefix i l )) ,
   (CharArray.full brackets_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
 |--
-  “ forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0)) ” 
+  “ (0 = 0) ” 
+  &&  “ forall (k: Z) , (((0 <= k) /\ (k < len)) -> ((Znth (k) (l) (0)) <> 0)) ” 
   &&  “ (problem_61_spec l 0 ) ”
   &&  (CharArray.full brackets_pre (len + 1 ) (app (l) ((cons (0) ((@nil Z))))) )
 ) \/

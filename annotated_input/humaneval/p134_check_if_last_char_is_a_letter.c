@@ -42,6 +42,7 @@ int p134_check_if_last_char_is_a_letter(char *txt)
         (forall (k: Z), (0 <= k && k < len) => Znth(k, l, 0) != 0) &&
         CharArray::full(txt, len + 1, app(l, cons(0, nil)))
     Ensure
+        (__return == 0 || __return == 1) &&
         (forall (k: Z), (0 <= k && k < len) => Znth(k, l, 0) != 0) &&
         problem_134_spec(l, __return) &&
         CharArray::full(txt, len + 1, app(l, cons(0, nil)))

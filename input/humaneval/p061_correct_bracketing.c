@@ -45,6 +45,7 @@ int p061_correct_bracketing(char *brackets)
         (forall (k: Z), (0 <= k && k < len) => Znth(k, l, 0) != 0) &&
         CharArray::full(brackets, len + 1, app(l, cons(0, nil)))
     Ensure
+        (__return == 0 || __return == 1) &&
         (forall (k: Z), (0 <= k && k < len) => Znth(k, l, 0) != 0) &&
         problem_61_spec(l, __return) &&
         CharArray::full(brackets, len + 1, app(l, cons(0, nil)))

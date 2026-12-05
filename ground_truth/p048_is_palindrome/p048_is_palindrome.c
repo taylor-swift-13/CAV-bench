@@ -41,6 +41,7 @@ int p048_is_palindrome(char *text)
         (forall (k: Z), (0 <= k && k < n) => Znth(k, l, 0) != 0) &&
         CharArray::full(text, n + 1, app(l, cons(0, nil)))
     Ensure
+        (__return == 0 || __return == 1) &&
         (forall (k: Z), (0 <= k && k < n) => Znth(k, l, 0) != 0) &&
         problem_48_spec(l, __return) &&
         CharArray::full(text, n + 1, app(l, cons(0, nil)))
