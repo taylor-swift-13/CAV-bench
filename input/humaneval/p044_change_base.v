@@ -80,6 +80,7 @@ Definition problem_44_pre (x base : Z) : Prop :=
 
 Definition problem_44_spec (x base : Z) (output : list Z) : Prop :=
   Forall (fun c => 48 <= c < 48 + base) output /\
+  ((1 < List.length output)%nat -> List.hd 48 output <> 48) /\
   fold_left (fun acc c => acc * base + (c - 48)) output 0 = x.
 
 Definition digit_value (c : Z) : Z := c - 48.

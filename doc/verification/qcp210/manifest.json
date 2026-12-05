@@ -344,12 +344,12 @@
         "ground_truth/p044_change_base/gt_qcp210_compat.v": "c3bcf8e6e0a7ff9eac39c970e8d55ac03aafb6a8971302749fcbc2ae87f4e0dc",
         "ground_truth/p044_change_base/p044_change_base_proof_auto.v": "8cfcdd0d2d3a33fbeb6a2121670cbb0bb3dd7b7ea271bcf1de7fb091beb5dc26",
         "ground_truth/p044_change_base/p044_change_base_goal.v": "b8f42ec6270211985821245e68e109b11f4fcd9728cb5b7f4fabd437bbd4e135",
-        "ground_truth/p044_change_base/p044_change_base_proof_manual.v": "8e33c9cf7764c5b57bbacc9029e57d1d72ae65be670a5d7f301d3508c63b53bf",
+        "ground_truth/p044_change_base/p044_change_base_proof_manual.v": "7b552f936fe88108f2b11dfc62bf42f556434b7e03890e4bfce9fc2b8d08b8ae",
         "ground_truth/p044_change_base/p044_change_base.c": "a5b5efdb399322a5e5fac03eda1993dce8869001e654b4104f6ebbd53a9bd791",
         "ground_truth/p044_change_base/p044_change_base_goal_check.v": "f7a9e2221050474efa0349efb68d54dc0a66a3039541f0aebd1751809bc88653",
-        "ground_truth/p044_change_base/p044_change_base.v": "68da683535e7f69c5cd3cd96bf27191400eddbf9f643aa182ca32b80a6f3cd71",
+        "ground_truth/p044_change_base/p044_change_base.v": "fa88b8ba801d4ab626cf69bce164afda3222403ab4ca0ff261d1ae67b471af2f",
         "input/humaneval/p044_change_base.c": "4650f44bba079fc71b89ff4a0222cbfdbee44944d5ab9ba6d99bf83725ac3a1c",
-        "input/humaneval/p044_change_base.v": "68da683535e7f69c5cd3cd96bf27191400eddbf9f643aa182ca32b80a6f3cd71"
+        "input/humaneval/p044_change_base.v": "fa88b8ba801d4ab626cf69bce164afda3222403ab4ca0ff261d1ae67b471af2f"
       }
     },
     {
@@ -2317,7 +2317,7 @@
     "annotated_input/humaneval/p043_pairs_sum_to_zero.c": "1824f832c54da95b6369e86d229463086a779e18519b0ffad242a5a482c2ded9",
     "annotated_input/humaneval/p043_pairs_sum_to_zero.v": "9b76b2da6ae289c79ee0b34831d6b9cb6a97d4d1915fdbbd8bdf36e6206112ba",
     "annotated_input/humaneval/p044_change_base.c": "a5b5efdb399322a5e5fac03eda1993dce8869001e654b4104f6ebbd53a9bd791",
-    "annotated_input/humaneval/p044_change_base.v": "68da683535e7f69c5cd3cd96bf27191400eddbf9f643aa182ca32b80a6f3cd71",
+    "annotated_input/humaneval/p044_change_base.v": "fa88b8ba801d4ab626cf69bce164afda3222403ab4ca0ff261d1ae67b471af2f",
     "annotated_input/humaneval/p046_fib4.c": "122c9f6984d9321e1c07b9bd31de67d50a38272a6e07a7274a348981bcab814d",
     "annotated_input/humaneval/p046_fib4.v": "21572bbaac133edd96cdc4b8be4f0bd652d1079fad50e6a9def2c74e71f717d9",
     "annotated_input/humaneval/p048_is_palindrome.c": "78c492ab1bda7d0ef342261aa5c7b3a4dc8aae296382b75587783dcdf04cfc5d",

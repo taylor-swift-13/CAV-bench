@@ -387,6 +387,22 @@ Proof.
   intros n base Hbase Hn.
   exact (base_digits_value_zero_aux (Z.to_nat n) n base (Nat.le_refl _) Hbase Hn).
 Qed.
+Lemma base_digits_positive_head : forall n base,
+  2 <= base -> 0 < n -> List.hd 48 (base_digits n base) <> 48.
+Proof.
+  intros n base.
+  induction n as [n IH] using (well_founded_induction (well_founded_ltof Z Z.to_nat)).
+  intros Hbase Hn. rewrite base_digits_equation.
+  destruct (Z.leb_spec base 1); [lia |].
+  destruct (Z.leb_spec n 0); [lia |].
+  destruct (Z.ltb_spec n base).
+  - change (48 + n <> 48). lia.
+  - assert (Hpos : 0 < n / base) by (apply Z.div_str_pos; lia).
+    assert (Hlt : ltof Z Z.to_nat (n / base) n).
+    { unfold ltof. apply Z2Nat.inj_lt; try lia. apply Z.div_lt; lia. }
+    pose proof (IH (n / base) Hlt Hbase Hpos) as Hhead.
+    destruct (base_digits (n / base) base); simpl in Hhead |- *; congruence.
+Qed.
 Lemma problem_44_spec_intro : forall x base output,
   0 < x ->
   2 <= base ->
@@ -398,7 +414,9 @@ Proof.
   unfold problem_44_spec.
   split.
   - apply base_digits_range; lia.
-  - apply base_digits_value_zero; lia.
+  - split.
+    + intros _. apply base_digits_positive_head; lia.
+    + apply base_digits_value_zero; lia.
 Qed.
 Lemma problem_44_spec_zero : forall base,
   2 <= base ->
@@ -408,7 +426,7 @@ Proof.
   unfold problem_44_spec.
   split.
   - constructor; [lia | constructor].
-  - simpl. lia.
+  - split; simpl; lia.
 Qed.
 
 
