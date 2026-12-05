@@ -1197,15 +1197,15 @@
       "source_cohort": "main",
       "full_replay": "Success",
       "sha256": {
-        "ground_truth/p124_valid_date/p124_valid_date.v": "26a6d97edd71af8c1f3257970396c10b982e28f9e474426e816ca68a40b4301b",
+        "ground_truth/p124_valid_date/p124_valid_date.v": "8eb8c68f9b4539743c3a3bc9e814a99bc1b267262ede709ae3fcb304a6dfe374",
         "ground_truth/p124_valid_date/gt_qcp210_compat.v": "c3bcf8e6e0a7ff9eac39c970e8d55ac03aafb6a8971302749fcbc2ae87f4e0dc",
         "ground_truth/p124_valid_date/p124_valid_date_goal_check.v": "e32f6dbe880e2d782e3acdcbc566b9b49b5cde316e1cb7de113cd34dbebe46f2",
         "ground_truth/p124_valid_date/p124_valid_date.c": "5102b3221af61225ab1d1a09033eb86c7dd39c191d3541354c4ea5427b4b030e",
         "ground_truth/p124_valid_date/p124_valid_date_goal.v": "31133e3f873cab5e3f53c37eb55f7c42621411c54bc7c1dba068ec8fb368d4a3",
-        "ground_truth/p124_valid_date/p124_valid_date_proof_manual.v": "ff57cb24dd53178efa44c308f0d4067bbafcc777a6bd11d6c0c2c76ce1cdcfa4",
+        "ground_truth/p124_valid_date/p124_valid_date_proof_manual.v": "d69155d97bf8827308e2c3c451f2be17ca06fc2ce777715a9d8a0c5608adc681",
         "ground_truth/p124_valid_date/p124_valid_date_proof_auto.v": "91d663f79da9429279ffce3011fd47d95285abbbdcd88e0dd16bbd130891e1fb",
         "input/humaneval/p124_valid_date.c": "a04e645955ae0ff89ca58d69bb5929c41a8a5621fefd05c38e2b370fc5780df7",
-        "input/humaneval/p124_valid_date.v": "26a6d97edd71af8c1f3257970396c10b982e28f9e474426e816ca68a40b4301b"
+        "input/humaneval/p124_valid_date.v": "8eb8c68f9b4539743c3a3bc9e814a99bc1b267262ede709ae3fcb304a6dfe374"
       }
     },
     {
@@ -1801,15 +1801,15 @@
       "source_cohort": "2.0.3",
       "full_replay": "Success",
       "sha256": {
-        "ground_truth/p041_car_race_collision/p041_car_race_collision_proof_manual.v": "17f2f143bb192b81827cec80c86349fd35dd18caac8ea389ea22a2ec08da869c",
+        "ground_truth/p041_car_race_collision/p041_car_race_collision_proof_manual.v": "1fedc4bb63e8cb1d59d58595ab993f68ff0f95d988dbc60248a803d7c2c3549c",
         "ground_truth/p041_car_race_collision/gt_qcp210_compat.v": "c3bcf8e6e0a7ff9eac39c970e8d55ac03aafb6a8971302749fcbc2ae87f4e0dc",
         "ground_truth/p041_car_race_collision/p041_car_race_collision_proof_auto.v": "04909665b577bec224605632b7c2180ec0e80655f73d5169b713a19dc6fae1bb",
-        "ground_truth/p041_car_race_collision/p041_car_race_collision.v": "e6a7c4b537262f9566db0dbf57bd44c33227e9372e22937635e8b4c0d54f5549",
+        "ground_truth/p041_car_race_collision/p041_car_race_collision.v": "55fdaf8a87be8a035b625788b8c175f1d6c5cf9a404cd641c3323f2738a0e5cb",
         "ground_truth/p041_car_race_collision/p041_car_race_collision.c": "9fea6d5e072fbbf811301b2f68b7ad6302b27d8ce1206faa47a899d1d2bd29d8",
         "ground_truth/p041_car_race_collision/p041_car_race_collision_goal_check.v": "03e321a898c9d8a56bd7843fe794c018f0b51118c3e8013e6ef63d671829b4f4",
         "ground_truth/p041_car_race_collision/p041_car_race_collision_goal.v": "b0d0b595578e91f4a9176b5027ab569eeb844ce11b6ed4f83653525601b253d0",
         "input/humaneval/p041_car_race_collision.c": "9fea6d5e072fbbf811301b2f68b7ad6302b27d8ce1206faa47a899d1d2bd29d8",
-        "input/humaneval/p041_car_race_collision.v": "e6a7c4b537262f9566db0dbf57bd44c33227e9372e22937635e8b4c0d54f5549"
+        "input/humaneval/p041_car_race_collision.v": "55fdaf8a87be8a035b625788b8c175f1d6c5cf9a404cd641c3323f2738a0e5cb"
       }
     },
     {
@@ -2311,7 +2311,7 @@
     "annotated_input/humaneval/p040_triples_sum_to_zero.c": "3e75df64ed5a9273993bb6beef3410215b62182088f94ef74f2d443683a8fff2",
     "annotated_input/humaneval/p040_triples_sum_to_zero.v": "7e291f59ae6be212641f33a6931f084d0c6cd14cc40b1afb2b20985070af783a",
     "annotated_input/humaneval/p041_car_race_collision.c": "9fea6d5e072fbbf811301b2f68b7ad6302b27d8ce1206faa47a899d1d2bd29d8",
-    "annotated_input/humaneval/p041_car_race_collision.v": "e6a7c4b537262f9566db0dbf57bd44c33227e9372e22937635e8b4c0d54f5549",
+    "annotated_input/humaneval/p041_car_race_collision.v": "55fdaf8a87be8a035b625788b8c175f1d6c5cf9a404cd641c3323f2738a0e5cb",
     "annotated_input/humaneval/p042_incr_list.c": "65a76460305a495140702ad94f4f8f5324ed47c61967552c3ea8a3f4eaa17157",
     "annotated_input/humaneval/p042_incr_list.v": "6a3f274832c3c5ffef9983019fcc154ebb41c8fc30a5703586559d3534ec82e2",
     "annotated_input/humaneval/p043_pairs_sum_to_zero.c": "1824f832c54da95b6369e86d229463086a779e18519b0ffad242a5a482c2ded9",
@@ -2461,7 +2461,7 @@
     "annotated_input/humaneval/p123_get_odd_collatz.c": "0fdac2370c05a378c664cabfd7d20aa8d7802f4d778d50417d8a6f58c9c44a5c",
     "annotated_input/humaneval/p123_get_odd_collatz.v": "57876e34e8c4a2ae46366142a33f2ff8cd057fe2f5cf140e7fba6c8f160007e1",
     "annotated_input/humaneval/p124_valid_date.c": "5102b3221af61225ab1d1a09033eb86c7dd39c191d3541354c4ea5427b4b030e",
-    "annotated_input/humaneval/p124_valid_date.v": "26a6d97edd71af8c1f3257970396c10b982e28f9e474426e816ca68a40b4301b",
+    "annotated_input/humaneval/p124_valid_date.v": "8eb8c68f9b4539743c3a3bc9e814a99bc1b267262ede709ae3fcb304a6dfe374",
     "annotated_input/humaneval/p125_split_words.c": "0f87661eca0f2a09c2031320e7afca1f47097938e088f74fb5f30981798fab91",
     "annotated_input/humaneval/p125_split_words.v": "9084060c20f1aeabad26272cd2230b2f59d58bf5c553f82cac9431f0e21352f8",
     "annotated_input/humaneval/p126_is_sorted.c": "7e08d4b9ea1850fb3231cae02e37b92f9ba8ec3c5851a576017b1aaed85f90f6",

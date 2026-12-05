@@ -363,7 +363,8 @@ Proof.
   change (is_digit z7) in H7.
   change (is_digit z8) in H8.
   change (is_digit z9) in H9.
-  unfold problem_124_spec.
+  unfold problem_124_spec, date_fields_124.
+  split; [right; reflexivity |].
   split; intros _.
   {
   simpl.
@@ -402,8 +403,8 @@ Lemma problem_124_spec_to_valid_date : forall l,
   valid_date l.
 Proof.
   intros l Hrange Hspec.
-  unfold problem_124_spec in Hspec.
-  destruct Hspec as [Hspec _].
+  unfold problem_124_spec, date_fields_124 in Hspec.
+  destruct Hspec as [_ [Hspec _]].
   specialize (Hspec eq_refl).
   destruct_date_list l.
   destruct Hspec as [Hsep2 [Hsep5 [m [d [y [Hm [Hd [Hy [Hmonth Hday]]]]]]]]].
@@ -504,14 +505,7 @@ Lemma problem_124_spec_true : forall l,
   valid_date l ->
   problem_124_spec l 1.
 Proof.
-  intros l Hrange H.
-  unfold problem_124_spec.
-  split; intros _.
-  - pose proof (valid_date_to_problem_124_spec l Hrange H) as Hspec.
-    unfold problem_124_spec in Hspec.
-    apply Hspec.
-    reflexivity.
-  - reflexivity.
+  exact valid_date_to_problem_124_spec.
 Qed.
 Lemma problem_124_spec_false : forall l,
   ascii_range l ->
@@ -519,13 +513,15 @@ Lemma problem_124_spec_false : forall l,
   problem_124_spec l 0.
 Proof.
   intros l Hrange H.
-  unfold problem_124_spec.
+  unfold problem_124_spec, date_fields_124.
+  split; [left; reflexivity |].
   split; intros Hbad.
   - lia.
   - exfalso.
     apply H.
     apply problem_124_spec_to_valid_date; [assumption |].
-    unfold problem_124_spec.
+    unfold problem_124_spec, date_fields_124.
+    split; [right; reflexivity |].
     split; intros _; [exact Hbad | reflexivity].
 Qed.
 

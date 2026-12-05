@@ -33,6 +33,7 @@ Proof.
   Intros.
   entailer!.
   unfold problem_41_spec_z, problem_41_spec.
+  split; [nia |].
   rewrite Z2Nat.inj_mul by lia.
   lia.
 Qed.

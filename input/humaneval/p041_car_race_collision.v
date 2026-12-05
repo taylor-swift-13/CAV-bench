@@ -22,4 +22,5 @@ Definition problem_41_spec(input output : nat) : Prop :=
 Require Import Coq.ZArith.ZArith.
 Open Scope Z_scope.
 
-Definition problem_41_spec_z (n r : Z) : Prop := problem_41_spec (Z.to_nat n) (Z.to_nat r).
+Definition problem_41_spec_z (n r : Z) : Prop :=
+  0 <= r /\ problem_41_spec (Z.to_nat n) (Z.to_nat r).

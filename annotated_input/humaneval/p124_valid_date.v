@@ -132,8 +132,8 @@ Definition valid_date (l : list Z) : Prop :=
 Definition problem_124_pre (s : list Z) : Prop :=
   True.
 
-Definition problem_124_spec (s : list Z) (output : Z) : Prop :=
-  output = 1 <-> ((match list_ascii_of_string ((string_of_list s)) with
+Definition date_fields_124 (s : list Z) : Prop :=
+  ((match list_ascii_of_string ((string_of_list s)) with
     (* 模式匹配 "mm-dd-yyyy" 格式。这隐式地检查了列表长度为10 *)
     | [m1; m2; sep1; d1; d2; sep2; y1; y2; y3; y4] =>
         (* 1. 检查分隔符是否为 '-' *)
@@ -150,3 +150,6 @@ Definition problem_124_spec (s : list Z) (output : Z) : Prop :=
     (* 如果字符列表不符合 10 个字符的格式，则直接判定为无效 *)
     | _ => False
     end)%nat).
+
+Definition problem_124_spec (s : list Z) (output : Z) : Prop :=
+  (output = 0 \/ output = 1) /\ (output = 1 <-> date_fields_124 s).
